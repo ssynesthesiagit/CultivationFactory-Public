@@ -30,4 +30,4 @@ Boro Kes of the green silk died this morning in full possession of the wages of 
 
 He left a staircase in my bank with a step for every year of his life. I went up it myself this morning. Even a man with a bad leg could have got out.
 
-I give him that much. He did excellent work.
+I give him that much. He did excellent work. Should his family offer his services again I shall want it in his own hand that he remembers which side pays him.

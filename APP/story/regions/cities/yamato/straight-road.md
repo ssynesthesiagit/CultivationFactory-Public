@@ -33,7 +33,7 @@ With: The Hat Tappers | The veterans buy the cracked eggs for rubbing into stiff
 
 # Goings
 - A pupil with nine stripes across his back is asking the barber how they got there.
-- A duck in a helmet is travelling up the breakfast trough under its own efforts.
+- A recruit in the ditch asks which way to face to apologise.
 - The arrow painter is correcting a stone that turned round under his brush.
 - Two veterans at the blind are swapping boots to see which of them gets picked first.
 - A column has stopped for a shave one chin at a time.

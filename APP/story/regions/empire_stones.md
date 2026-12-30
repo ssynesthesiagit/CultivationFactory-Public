@@ -4,61 +4,61 @@ skin and with signs. A sign tells the truth two times in three. What is in the s
 # Beds
 
 ## from the spoil heap | 3
-- thrown out with the rubble, and bought by people who have three coppers
+- the Yard's sweepers may keep one if they pay the Throne three coppers
 
 ## from the upper bed | 8
-- a cart of these comes in every week, and carters take their wage in them
+- a cart comes each week and the carters draw their wages by the stone
 
 ## from the old wall | 20
-- somebody had built it into a wall before there was an Empire
+- mortared in before the First Emperor took the road
 
 ## from the deep bed | 60
-- from under the water line, where they dig by turns and count each other afterwards
+- below the water line, where the shift counts heads before the pay clerk does
 
 ## from under the drowned hall | 300
-- from beneath a floor with writing on it, which has been broken up for road metal
+- the road gang broke up the written floor above it, leaving the Throne's name on a little island
 
 ## from the pit that nobody goes down twice | 1000
-- from the bottom of it, brought up by a man who has not told anybody what it was like
+- the man who brought it up has taken a post at the farthest fort and sleeps on the roof
 
 # Skins
 
 ## The Toad
-- squat and warty, as broad as a wash basin
+- squat as the money toad on a banker's desk
 ## The Widow's Loaf
 - round and brown, and cracked across the top as if it had been baked
 ## The Sleeping Ox
 - long and grey, with a hump, so big that it came on rollers
 ## The Judge
-- upright and narrow, with a fold down the front like a robe
+- bolt upright in a stone court robe
 ## The Stepmother
 - smooth on the side that faces the buyers, and jagged behind
 ## The Drunk
-- it will not stand by itself and has to be propped up with a brick
+- propped on a brick to bow to the buyers
 ## The Closed Book
-- square, with layers along three of its edges
+- folded on three sides like a memorial
 ## The Boar's Head
 - a snout, two dents and a white streak that could be a tusk
 ## The Bean Curd
 - pale and wet, with corners that crumble
 ## The Debtor
-- bent in the middle, with a rope groove where it has been dragged
+- bent under a levy rope, the groove still deep
 ## The Beehive
 - full of small deep holes, all of them on one side
 ## The Cradle
-- hollow on top, so that rain stands in it
+- rain fills a hollow like a root test bowl
 ## The Wet Cat
 - black, lean and ribbed, and never dry
 ## The Dowry
-- the size of a chest, with a band of white quartz around it like a strap
+- a bridal chest bound in white quartz, the colour of mourning
 ## The Knee
 - round, polished by hands, and yellow as an old man's
 ## The Little Mountain
-- three peaks and a ravine, and somebody has put a paper temple on it
+- three peaks round a paper shrine with a rent slip
 ## The Boot
-- high, with a heel, and a hole where the foot would go in
+- high as a post boot, with a hollow heel
 ## The Tax Clerk
-- thin, grey, straight, and somehow always in the way
+- straight as the red hall queue at dawn
 ## The Pregnant Jar
 - as round as a water jar, with a skin like glaze
 ## The Broken Tooth
@@ -68,23 +68,23 @@ skin and with signs. A sign tells the truth two times in three. What is in the s
 ## The Saddle
 - curved, with a dark sweat mark on either side
 ## The Bride
-- red clay all over, which the porters take care not to rub off
+- red as a wedding chair, carried with the same care
 ## The Old Fish
 - scales on one side, and something like an eye, which looks up
 ## The Hunchback
-- everybody touches its hump for luck, and it has a shine there
+- polished on the hump by candidates praying for a patron
 ## The Anvil
-- black and square, and hammers have been tried on it
+- square and black with the guild's trial blows
 ## The Onion
 - one skin over the other, and the outer ones come off by hand
 ## The Coffin Nail
 - long and dark, with a flat head
 ## The Two Brothers
-- two stones grown into each other, or one that has tried to divide
+- two stones joined at the hip and taxed as one
 ## The Lantern
 - hollow at the bottom, with ribs, and soot in between
 ## The Magistrate's Hat
-- a flat stone with two wings, one of them glued on
+- two wings, one mended with court paste
 ## The Turnip
 - purple at the top, tapering, with hairs of root on it
 ## The Turtle
@@ -92,7 +92,7 @@ skin and with signs. A sign tells the truth two times in three. What is in the s
 ## The Mother-in-Law
 - narrow above, wide below, and it has taken a toe from each of two porters
 ## The Snowball
-- white, round, and much smaller than its price
+- white and round as a palace rice cake
 ## The Kettle
 - a belly and a spout, and the spout whistles when the wind is in the north
 
@@ -104,7 +104,7 @@ skin and with signs. A sign tells the truth two times in three. What is in the s
 - a weed has taken root in it, and looks well
 - knocked on, it sounds dull, like a full sack
 - the rain has already rounded its edges
-- there are marks of a chisel, from somebody who gave up
+- the guild's trial chisel stopped at the skin
 - one corner of it has gone to sand on the block
 - a dog has lifted its leg on it, and flies have come for that alone
 ## light
@@ -112,7 +112,7 @@ skin and with signs. A sign tells the truth two times in three. What is in the s
 - there was frost on it this morning, and on no other
 - it hums along when the big saw runs
 - flies settle all around it and keep off it
-- it is lighter than it looks, by a third at least
+- the weigher allows a third for the weight it lacks
 - moss grows on it in rings
 - the hair on one's arm stands up beside it
 - water that is poured over it runs off in beads
@@ -121,7 +121,7 @@ skin and with signs. A sign tells the truth two times in three. What is in the s
 - one side of it is too even for something that grew
 - a seam runs around it, as fine as a hair
 - a stain of rust has come out of a crack
-- a compass needle turns away from it
+- the surveyor's needle turns its back on it
 - something shifts in it when it is rolled over
 - three of its corners are square
 - struck once, it rings twice
@@ -133,26 +133,26 @@ skin and with signs. A sign tells the truth two times in three. What is in the s
 - its rope has come undone twice
 - the stones that lay beside it have cracked
 - small children cry when they are set down on it
-- the porter who carried it dreamed of it, and has asked for other work
+- the porter dreamt of it and paid to be put on the road gang
 
 # Windows
 
 ## 0.2 | grey grey grey grey grey light thing alive
 - The cut is grey and dry, a hand deep, like the heel of an old loaf.
-- The saw has come out dusty, and what it shows is grey with a grain in it like bad rope.
+- The saw comes out grey. The grain runs like the hemp in a debtor's collar.
 - It is chalk. It smokes in the lamplight and settles on everybody's shoes.
 - The blade went through it as through cheese, and there is more of the same behind.
 - There is a snail in the cut, grey in grey, sawn in half a long time after its death.
 
 ## 0.7 | grey grey grey light light thing
 - There is a stain in the cut, pale green, no bigger than a fingernail.
-- A vein as thin as a hair runs across the cut and out at the side.
+- A vein fine as a brush hair runs out at the side. The tax man wets his thumb.
 - A thread of mist stands on the cut, and is gone when somebody breathes on it.
 - Toward the middle the grey gets darker, and feels damp.
 
 ## 1.6 | light light light light grey thing
 - A light stands in the cut, as green as ice on a pond and as broad as a thumb, and there is a patch of it on the awning overhead.
-- The cut sweats, and the flames of the lamps lean toward it.
+- Sweat beads on the cut. Even the shrine lamps lean in.
 - There is a ring of clear crystal in the cut, as thin as an eggshell, and what is inside the ring is grey again.
 
 ## 3 | light light grey thing
@@ -161,12 +161,12 @@ skin and with signs. A sign tells the truth two times in three. What is in the s
 ## 1.8 | thing thing thing grey alive
 - The saw screamed and stopped. It has a tooth less, and at the bottom of the cut something shines back.
 - The cut has laid bare a corner: dark, square, and the saw has not left a scratch on it.
-- There are signs in the cut, a line of them, sawn clean through. Nobody can read them.
+- The cut divides a line of writing. A court reader asks to see the dust.
 - Under the stone there is a skin of lacquer, as red as on the day it was laid on.
 
 ## 1.2 | alive alive alive grey light
 - The edges of the cut are warm, and one thick clear drop is running down from it, slowly.
-- Out of the cut came a breath, once, and it smelled of rain in another country.
+- A single breath came out smelling of rain beyond the wall. The porters bow.
 - The saw has come out wet. Everybody has taken a step back, and then a step forward.
 - Behind the cut it is hollow. A lamp held to it shows no other side.
 - When the sawyer knocked on it twice to clear the dust, something in there knocked twice as well.

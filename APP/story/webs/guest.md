@@ -16,7 +16,7 @@ Seen: When the line comes tight she puts the pot back. A man's voice under the t
 Seen: She counts out six words on the ladle and pays a copper to send them across. A spoon goes on scraping the empty pot.
 Cover: She feeds the Post Families on the platform and has a gift for bringing a letter down to the size of a small coin.
 Knot: She sent the first half to Nemu. She keeps the guest talking about sheep when the families are eating close enough to hear.
-Wants: Find a carrier who heard the beginning of a sentence ending with the words under my good boot.
+Wants: A way to keep the guest on sheep till the water men go. They have orders to take his last word as a bid.
 Says: "I can afford six words. If he starts describing the ears again we're here all night."
 Knows: The line sags before a heavy letter comes back. A hand under the table can feel the change before the platform keeper calls the weight.
 
@@ -36,7 +36,7 @@ Seen: At supper a boot walks out from under the bench. They hook it back by the 
 Seen: In the morning they shake sand from its toe into a white bowl and pick out a worn bead of caravan pay clay.
 Cover: They cut straps for the parties that follow the Home Bearers. Mina buys the odd lengths for small bundles.
 Knot: Nemu pays them to leave the boot story out. They sent the bead to Seli because their mother never came home with her wages.
-Wants: Find the matching boot on a painted hide that went east with a party carrying an old man's ashes.
+Wants: Somebody to try on the boot under shade. Whoever it fits must finish their mother's walk for her and collect.
 Says: "You want the dead man to stay put, talk to him. Leather only works on the shoe."
 Knows: The Bearers tie the home end of a strap with the knot used at the dead person's first hearth. A follower can read the destination by touch.
 
@@ -46,7 +46,7 @@ Seen: A kettle boils over in the shaft room. The water in the jar goes down by t
 Seen: She adds a thumb of water to a cup of flour and rolls out six little pay beads beside the old one.
 Cover: She keeps the figures for deliveries outside the walls and knows what a thirsty household can promise for seven years.
 Knot: Adun sent her the bead. She asks Terek for the words the guest says when he gets to the bottom of a cup.
-Wants: Get a clean impression of the caravan pay stamp from a worker who still has the last bead he earned.
+Wants: A reckoning of how much a dead guest drinks. She has been paying for the drop in the jar out of her own draw.
 Says: "A man can drink his wages. I've got half a jar of somebody else's right here."
 Knows: The Court marks water issued to a file against its keeper. A family charged for a dead porter's drink can ask to see the keeper's tally.
 
@@ -66,6 +66,6 @@ Seen: An empty coat sits up at the table and asks how far it is to the fair. She
 Seen: When it slumps she slips the paper into a fresh seam. Five other little squares crackle under her fingers.
 Cover: She mends the coats people leave with the seal cutters and can get an old traveller's voice out of a collar once.
 Knot: She wrote all six invitations for the drover. She knows only Yera among the living hosts and sends the coat there for winter.
-Wants: Get her a good account of his funeral from somebody who actually walked the road. She means to break the news over supper.
+Wants: A scrap of lining from before he died. She would like to ask the coat what he wanted while he was warm.
 Says: "He'll want to know who came. I'd like to be able to tell him somebody did."
 Knows: A coat left for a season keeps the name its owner wore on arrival. The lining can answer a challenge even after the keeper has cut a new seal.

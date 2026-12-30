@@ -1,7 +1,7 @@
 # City
 name: Nandipura
 size: town
-trades: Sell a cart in pieces and buy a seat on whatever gets past the last rut.
+trades: The last rut decides what a cart is worth. Seats sell better than wheels.
 
 # Places
 - The Hundredth Bowl | A cook sets a bowl of hot porridge on the last pace of the cart run. Whoever reaches it without spilling a spoonful pays only 1 CC.
@@ -10,7 +10,7 @@ trades: Sell a cart in pieces and buy a seat on whatever gets past the last rut.
 - The Chest Steps | Porters pile travelling chests in the order they must come off a cart. Hire a step for 1 CC and sleep on your goods while the teams wait.
 
 # People
-- Vattamugi | The Wheel Grave | A finder of 49 with a round scar on her palm, she rolls a wheel alongside her as she talks. | Somebody has planted a row of perfectly sound wheels among the wrecks. She offers 6 CC to find their owners before the kitchen fuel buyers arrive.
+- Vattamugi | The Wheel Grave | A finder of 49 with a round scar on her palm, she rolls a wheel alongside her as she talks. | Sound wheels among the wrecks. She pays 6 CC to find the owners before the cooks bid. A carter who walks in loses his turn at the ruts.
 - Sumaithel | The Chest Steps | This porter of 32 has a wrestler's neck and a small careful voice that carries well over a queue. | A chest near the bottom has begun to ask for air. He offers a night's bed and 4 CC for help shifting the six above it.
 - Kanjimel | The Hundredth Bowl | A cook of 65 with an unsteady chin, she carries twelve full bowls on a board balanced on her head. | Her best board has a new tilt. She wants a drover to walk beside her with a cup of water for a free breakfast and 3 CC.
 - Naanvel | The Loose End | A brown ox of 54 with a split ear, he sells used harness and always lets the customer pull first. | His old yoke has turned up with a prince's mark burnt over his own. He offers a coil of silk rope for the name of the seller.
@@ -36,7 +36,7 @@ With: The Fennel Rings | The field takes the overflow of sleeping customers when
 - The cook has put a fennel seed on each bowl to show where the first ripple starts.
 - A wheel with a nesting pigeon in its hub is being rolled a quarter turn at a time.
 - An ox has drawn the same length of rope out of both ends of the heap.
-- A sleeper at the top of the steps has asked the guards how much further it is to the gate.
+- A carter is carrying his wheels through the gate to prove he arrived on foot.
 
 # Schemes
 ## The six round beds

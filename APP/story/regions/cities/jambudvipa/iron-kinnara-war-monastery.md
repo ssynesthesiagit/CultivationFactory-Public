@@ -1,7 +1,7 @@
 # City
 name: The Iron Kinnara War Monastery
 size: town
-trades: Hire shoulders for the descent and buy a cushion cut to fit the promise you intend to make.
+trades: Hire a back going down. Going up, the cushion sellers want to know what you swore.
 
 # Places
 - The Knee Garden | Round hollows in a gravel bed hold cushions of different depths. Try three for 1 CC while a tailor watches how you get to your feet.
@@ -37,7 +37,7 @@ With: The Hollow Knees | The tailors mend split carrying bands between the eveni
 - A basket passenger has turned round twice and wants half his money back.
 - A cook is trying to get a promise of onions out of a stoppered jar.
 - A tailor has knelt in every hollow looking for her thimble.
-- The bell has called three empty coats to attention on their pegs.
+- Three empty coats have reported for duty. Nobody will say dismissed.
 
 # Schemes
 ## The soft descent

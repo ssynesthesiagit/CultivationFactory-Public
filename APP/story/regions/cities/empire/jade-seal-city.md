@@ -40,8 +40,8 @@ trades: Buy a mark to wear at your throat for life, try the ink on a sparrow in 
 # Powers
 ## Rain Sparrow
 a company of bird catchers | trials of ink on sparrow rings | Liao Huanrong | 3
-Every sparrow in the city wears a ring. The catchers put the trial paper over the old band and give the customer a choice of perches. A bird that brings a deed home legible after a full day's rain earns its weight in millet.
-Secret: The Lesser River has taken the low roost twice this season. Liao wants the roof above Meng's grinding slabs. She has sent her fastest dozen there for grain each morning and asked the river wardens who must shelter a registered flock that already sleeps on a man's tiles.
+Every sparrow in the city wears a ring. The catchers put the trial paper over the old band and give the customer a choice of perches. A bird that brings a deed home legible after a full day's rain earns its weight in millet. Millet patters on Meng’s tiles at dawn.
+Secret: The Liao grain factors have bought the river wardens’ boats and are bargaining for their badges. The Lesser River took the roost twice. A dozen fast birds fed over Meng’s slabs each morning will let Liao claim the roof as shelter for a registered flock.
 Against: Ox Paste | Meng will make room for the whole flock in exchange for the oldest ring. Its owner can still demand the return of the paper.
 With: Neck Jade Cutters | Ou pays the catchers for the first trial of every lifetime seal and repairs the little brass leg bands at cost.
 
@@ -78,14 +78,14 @@ With: Window Crust | Convicted members of the company get a pie every night at t
 - Two men from Donglin have brought an antler barge to the jade shops and are asking which of them has the right to stamp the receipt for the free seal.
 - A bird has landed in the waiting bowl at Dry Glove Court and the banker must now decide whether it came before the man from the ridge.
 - The pie porter is tapping the number of a cell back to an old man who keeps answering with the number of his son's place in the family.
-- At Ox Slab a new husband stands up to his knees in the Lesser River trying to rub a wedding promise off with sand.
+- Fire makes a mark public. A throat under a scarf must wait for a cloudy day to pass the seal gate.
 - The singer at the Red Perch has taken two coppers from each of the parties to a land sale and has a whole verse left to fill with the names of the oxen.
 - A boat in the long line at Bamboo Sill has drifted under a copy window and the borrower is arguing with the version of his mother's will coming out of it.
 - At Filing Drain a sweeper has found a whole little mountain cut in jade and is going from shop to shop asking who lost the back of a seal.
-- A baker has brought a pie with nine joints to Crust Hatch and the porter has asked for a drawing of how to put it together again.
-- A man in grey gloves has stood so long at Empty Socket that three visitors have given him reports for Keeper Hua.
+- A blind sparrow draws the daily grain for carrying messages to a fort swallowed by the Lesser River.
+- The seal cutter lets a guest make the first impression in the soft part of his own wrist.
 - Someone has paid to have a very short promise sung all evening at the Red Perch until the man who made it comes out of the gaol with his wages.
-- At the Finger Bank a dumpling boat has run aground on the line of Hua's life and the passengers are taking turns to walk along it.
+- A convict refuses to improve the stroke that got him sentenced. Collectors send back their copies and demand the crooked one.
 
 # Schemes
 ## The address on the pastry

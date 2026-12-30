@@ -139,7 +139,7 @@ Under: shrine, tomb
 Ground: f h | Many: 7 | Souls: 42 215 | Near: any | Bad: 1
 Names: {word} Twist, The {number} Knots, Long {word}
 Lives: twisting rice straw round occupied trees; measuring boulders for shrine ropes; replacing wet strands a handful at a time; carrying news of cut ropes by other paths; selling clean straw to castles; guiding families to greet a new resident
-Looks: long walks between forked posts; straw under high wooden caps; a side path behind every house; trees belted far above reach; braiding stools on runners; a shrine with two ways down
+Looks: rope walks wide enough for a funeral litter; straw under high wooden caps; paths round trees in mourning; belts far above reach; braiding stools on runners; a shrine with two ways down
 Lacks: straw long enough for a single turn; a second route over the ridge; dry storage; a climber with tender hands; word from the far side; an onmyoji free before dusk
 Rule: the twister takes dues in sheaves; the shrine bars cutters from occupied trees; path wardens turn debtors back at forks; elders fine false alarms a season's rope; climbers hold ladders for payment; clan guards close a path at the first cut
 Strange: A rope lengthens round something invisible until it encloses a field; A cut end drags itself along the route the kami took; One tree steps out of its belt leaving a standing circle; A single strand bears the weight of a moving cliff; Every knot tightens when a visitor gives a false name; A straw loop hangs high in the air where a peak once stood; The walk grows another turn each time the resident changes shape; A rope laid across water encloses a moving patch of dry ground

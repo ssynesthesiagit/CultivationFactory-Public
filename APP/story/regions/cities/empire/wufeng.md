@@ -19,8 +19,8 @@ trades: Hire a clean patch of air for drying a letter nobody else may read.
 # Powers
 ## The Blue Threads
 a partnership | private letter drying | Kou Lanqin | 2
-Blue thread runs from roof to roof through holes in the parapets. A writer ties a knot for every sheet sent down. When a knot comes back with soot on it the partners pay for fresh paper.
-Secret: The partners want the combers to clear a second shaft above the kitchen. They have bought up every apology written after the suspended argument and promised the writers a private descent before the fire watch changes hands tonight.
+Blue thread runs from roof to roof through holes in the parapets. A writer ties a knot for every sheet sent down. When a knot comes back with soot on it the partners pay for fresh paper. Apologies fetch a price tonight.
+Secret: The Kou kitchens want the fire watch when it changes tonight. They bought every apology after the suspended argument. A private descent for the writers depends on the combers opening a second shaft above the stove.
 Against: The Black Twigs | The combers shake their trays over the lines.
 With: The Black Twigs | The combers can lift a whole column of smoke on a forked branch.
 
@@ -32,10 +32,10 @@ Against: The Blue Threads | The partners cut threads too short for binding.
 With: The Blue Threads | The writers buy enough ink to keep the apprentices in rice.
 
 # Goings
-- A sweep is trimming a column of bean smoke to clear a washing line.
-- Two listeners meet halfway up the ladder and resume their quarrel in writing.
-- A cook cuts a slab of yesterday's steam away from the rice pot.
-- A letter comes down with a black thumbprint precisely over the word clean.
+- Wood gives Air the clean shaft. The cook’s smoke takes the stairs.
+- A watchman tests for wind in the sealed chimney.
+- Let a guest read his letter in the draught behind your back.
+- A comber returns an apology unread. Both parties now blame him.
 - An apprentice carries a branch of wedding smoke home for his mother to taste.
 
 # Schemes

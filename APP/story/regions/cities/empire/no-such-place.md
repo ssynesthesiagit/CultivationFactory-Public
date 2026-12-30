@@ -19,8 +19,8 @@ trades: Pay for a seat at supper that someone will keep even after they forget y
 # Powers
 ## The Far Diners
 a household | keeping supper places | Xu Yanshuo | 2
-Every evening the diners lay one more place than they have customers for. The last plate goes down the table empty. If it comes back with food on it they set another stool outside the wall.
-Secret: The diners want the harness makers to stitch a seat number beside every spoon. They have kept the cold dinners of three missing customers under covers and sent the smell down the road in a covered cart.
+Every evening the diners lay one more place than they have customers for. The last plate goes down the table empty. If it comes back with food on it they set another stool outside the wall. Cold suppers go out by cart.
+Secret: The Xu coach family wants the census rounds. Three cold dinners in a covered cart tell the harness makers how many paying passengers are missing. A seat number sewn beside each spoon gives the drivers a way to collect.
 Against: The Road Stitch | A spoon alone can bring a whole family to one paid seat.
 With: The Road Stitch | The straps bring back customers who have forgotten the way to dinner.
 
@@ -32,11 +32,11 @@ Against: The Far Diners | A seat number can outlast the person who paid for it.
 With: The Far Diners | The far table receives stray reins after a driver has given up.
 
 # Goings
-- A cart waits at the bend for its driver to recognise his own sleeve.
+- Set your spoon across the gap when a neighbour reaches for a name.
 - The survey peg has acquired the name of a horse in wet clay.
-- Two diners are passing an empty bowl back and forth through the wall.
-- A loaf comes out bearing the impression of an entire household.
-- A woman at the harness tree is trying to match a loose thread to her reflection in a spoon.
+- Earth requires a seat at supper even for a man the town has forgotten.
+- The name reader clears his throat over a page worn quite blank.
+- An old diner gives his chair to a stranger. His own wife charges him for standing room.
 
 # Schemes
 ## The horse at supper

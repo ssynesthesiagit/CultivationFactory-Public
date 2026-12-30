@@ -19,8 +19,8 @@ trades: Buy a windproof lamp hood or sell a night's fuel in the shape of a weddi
 # Powers
 ## The Lee Pots
 a family of lamp potters | the making of lamp hoods | Xiang Lihong | 2
-Their hoods have a long clay nose turned inland and a slit just wide enough to light the next pair of feet. At dusk the makers walk the road in single file looking for light between one another's ankles.
-Secret: Xiang wants Du to set aside the shortest dry billets for a firing before the next road inspection. She has paid the hole counter to bring her the depth of every socket a clay foot must fit.
+Their hoods have a long clay nose turned inland and a slit just wide enough to light the next pair of feet. At dusk the makers walk the road in single file looking for light between one another's ankles. Du gets the depth of each socket.
+Secret: The Xiang kilns want the road inspection. Socket depths from the hole counter tell Du how many short dry billets to hold back for the firing. The first clay feet to fit will carry his lamp hoods.
 Against: The Married Sticks | Du wraps the best kiln wood in bridal colours as soon as it comes ashore.
 With: The Married Sticks | The potters make clay marriage tokens and get the trimmings of each stack for kindling.
 
@@ -32,10 +32,10 @@ Against: The Lee Pots | The potters split marked wood so small that nobody can c
 With: The Lee Pots | The dressers supply firing wood on credit and take their payment in hoods for winter weddings.
 
 # Goings
-- A bride is counting her new relations by the knots in the fuel cord.
-- A trial hood has blown down the table with its flame still inside.
-- Two guards at the Smile House are practising the same laugh in opposite mirrors.
-- The hole counter has found a small flatfish exactly one knot deep.
+- Fire has safe passage. A wedding party opens ranks for a lamp.
+- A man fits clay feet to the line of a road the wind buried.
+- A groom keeps the fuel for his bride’s stove. The road men take back their song.
+- Shield a host’s lamp with the broad side of your gift.
 - A potter is following a line of light with a broom to see where it goes to sea.
 
 # Schemes

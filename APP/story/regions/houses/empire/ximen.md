@@ -3,7 +3,7 @@ name: Ximen of the Moss
 order: clan
 size: great
 line: The Ximen hunt in the Antler Woods. Under the family marriage contract the woods can hunt them at home.
-creed: We share our hunting grounds with the forest because every third generation one of us marries it. You'll learn to ask a tree to grow you a hiding place. Out on the hunt you can sit snug among the leaves and watch the deer go by. At home we practise keeping still without so much as a leaf to hide behind. The woods get hungry too.
+creed: Every third generation we marry the woods. The marriage clerk puts us both down as Wood and leaves a generous space for issue. You'll learn to grow a hide in the branches and watch the deer go by under your feet. At home keep still even in bed. Our kin have the run of the house in hunting season.
 law: Always ask permission before you cut anything.
 trial: Let a tree choose you. Sleep at its foot for three nights. On the third morning try to get up. If the tree lets you stand, you can swear your oath for a green coat, a mat and a place on the hunt.
 host: a grey-haired huntress with a long plait wound round her neck
@@ -22,7 +22,7 @@ wants: plants
 Dame Fei Chunya | A woman of seventy with a long stride and a white silk scarf over her hair. She measures the timber for every house in Bark. | She knows which roofs will have to come off if the Husband gives the clearings back. She is buying barges so her neighbours can float their houses down to Donglin whole.
 Four days into the forest from Donglin, Bark stands on a bank of oak peelings left by generations of tanners. The houses have steep roofs of red hide. When the fog lifts one can see the stitches from the hill.
 - On the morning of a hunt the tanners fit the runners with wet shoes that dry to the shape of their feet.
-- A widow hangs her husband's antlers over the door until somebody offers to hunt for her household.
+- A widow hangs up antlers for the royal hunt to pass under. The hunt moved south before her mother married.
 - When the deer come through the village the people lift the tiled ridge of the covered bridge to let the tall ones pass.
 
 # Places
@@ -32,22 +32,22 @@ Four days into the forest from Donglin, Bark stands on a bank of oak peelings le
 - market | The Hide Walk | Hides pegged out to dry make narrow lanes where the marriage clerks examine the shoes of prospective sons for the long narrow heel of a forest runner.
 - hall | The Hall of the Marriage | Under the Husband's chair a great root divides into forty lesser ones. At each sits a clerk who knows the hunting days of one clan and hears its complaints.
 - mat | The Hinds' Shed | The young retainers sleep against the warm wall of the winter fold. A doe in labour can put her nose through the slats and wake the nearest hunter.
-- books | The Dowry Gallery | The marriage contracts lie under glass in order of the land given away. At the far end the maps are so large that readers walk over them in stockings.
+- books | The Dowry Gallery | The fur buyers own the marriage maps. In stockings a bride can walk the length of her dowry and feel the pins under the silk where the traps will go.
 - chamber | The Hollow Lime | For twenty merit one may sleep inside a lime tree that draws a night's breath in through its leaves and lends it all to the sleeper at dawn.
 - ring | The Fallen Crown | The outspread boughs of a fallen oak hold a broad bed of moss above the earth. The family sit along the trunk to watch the wrestling.
-- yards | The Long Glade | A stag can clear this stretch of turf in six bounds. The best of the foot hunters keep up with him long enough to take a ribbon off his neck.
+- yards | The Long Glade | Six bounds take a stag across the turf. Under it is the winter den where the Lady's kin teach Spirit Companions. The roof shakes at every landing.
 - kitchen | The Table for Two | At one end of a silver table green with moss the family dine in their hundreds. At the other a single place is laid for the woods.
 - more | The High Graveyard | In the great oak above the hall the Ximen dead sit in their feast clothes, tied securely at the waist so that they can lean forward to see visitors.
-- more | The Bridal House | On the last night before a forest wedding the family bring their best clothes here and fill a lacquer box. In the morning the chosen one dresses alone.
+- more | The Bridal House | The permit for Dreams covers the choice of a spouse. The inspector sleeps across the door in his wedding clothes in case the choice falls on him.
 
 # People
 - host | Ximen Qiusheng | The Edge of the Oaks | The mistress of the hunt is sixty-eight. She winds her silver plait tight round her neck before going under low branches. | Her son, the Husband's grandson, is due to marry the woods. She will teach any new hunter who asks the way out of the forest, hoping one will take him along.
-- clerk | Ximen Shutan | The Hall of the Marriage | A younger son of thirty-six with short legs and a wonderful clear voice that carries to the last root. | He has been giving the best hunting days to a clan that will take his widowed sister back if she comes with a rich enough dowry.
+- clerk | Ximen Shutan | The Hall of the Marriage | A younger son of thirty-six with short legs and a wonderful clear voice that carries to the last root. | His sister needs a dowry. He has been taking green spoons to Axeless Wood in his sleeve. A sprout at supper gives her another acre to hunt when she goes back.
 - judge | Ximen Leyi | The Hall of the Marriage | At eighty-two she still wears the green silk of her first wedding. She lets both parties sit on the train. | Her marriage ended when her husband went into the woods to marry them. She wants the first contract recognised so that she can claim his lands for their daughters.
 - inn | Fei Xianglu | The Fallow Doe | A thickset man of forty, Chunya's youngest, who can settle a nervous guest by laying a warm palm on their back. | He walked in his sleep on the third night and lost his place. He wants a candidate to ask his tree where he went.
-- mate | Shan Bizhen | The Hinds' Shed | A tanner of twenty with strong white teeth. She pulls every stitch tight with them, even in fine silk. | Her people have dressed the Ximen dead for ten generations. She wants a place at table to ask why her father had to be buried in the mud.
+- mate | Shan Bizhen | The Hinds' Shed | A tanner of twenty with strong white teeth. She pulls every stitch tight with them, even in fine silk. | For ten generations her people have dressed the dead. Her father lies in mud because the oak refused his weight. She wants the scales the fur buyers used.
 - mate | Fu Nanshu | The Hinds' Shed | At seventeen he can outrun most of the hunt. He spends the evening rubbing oil into his swollen knees. | He dropped on the road carrying news that a man given up for dead has come home. He needs another runner to stop the widow marrying again tonight.
-- mate | Mou Xiaodie | The Hinds' Shed | A slender woman of twenty-nine with a deep carrying laugh. The hinds know her well enough to sleep through it. | Her wife went out hunting with a rival clan last winter and stayed. Xiaodie wants to cross the boundary on duty to ask her in person why.
+- mate | Mou Xiaodie | The Hinds' Shed | A slender woman of twenty-nine with a deep carrying laugh. The hinds know her well enough to sleep through it. | Her wife hunts with the next clan. Xiaodie let the hinds choose which side to go with. She lost the winter hunt and half the herd still comes to sleep against her wall.
 - master | Ximen Zhisong | The Bridal House | A courtly man of seventy in heavy green satin. He keeps both hands out of his sleeves so people can see when he sleeps. | In sleep his hands begin to dress him for a wedding. He has recognised the coat his twin wore into the woods and wants a pupil to follow him there.
 - master | Ximen Jiufang | The Long Glade | A small woman of fifty with powerful legs and a broken front tooth. She walks among the stags at calving time. | The oldest stag has shown her where the herd goes to die. Her cousins want the ivory and she needs somebody to help her close the path.
 
@@ -89,7 +89,7 @@ The Edge of the Oaks | Way of Verdant Growth | 13
 She gives her pupil a pair of shoes split at the toes. They learn to draw grass through the seams as they run until they can cross a thorn brake dry shod.
 Takes: Somebody who went round a sapling in a close race and lost by a stride.
 Says: "I saw where you put your foot. I should like to show you what grew there."
-Forbids: Forcing a tree to bear fruit twice in a season.
+Forbids: Feeding a tree meat from your own plate at a wedding.
 Leaves: She plants the worn shoes at the edge of the path and shows the new runners where to turn.
 
 ## Ximen Zhisong
@@ -97,7 +97,7 @@ The Bridal House | Way of Dreams | 12
 He sleeps beside the open box of wedding clothes. Each night he dreams of wearing a different gown. A pupil learns to enter the dream and unpick one stitch that stays undone at waking.
 Takes: Someone who woke a sleeper before asking them a question they had refused to answer awake.
 Says: "Please sit where I can see you when I come home."
-Forbids: Leaving a companion asleep in somebody else's dream.
+Forbids: Waking the inspector before the bride knows his scent.
 Leaves: He goes through his dreams with the pupil and together they take out everything that belongs to them.
 
 ## Ximen Jiufang
@@ -105,14 +105,14 @@ The Long Glade | Way of Spirit Companions | 14
 She teaches a pupil and a young stag to trade places in a running herd. At first they exchange only the sight of their eyes. By autumn each can run on the other's legs.
 Takes: A hunter who turned back to free a stag too old to keep up.
 Says: "He has seen you at your best. Come in the morning and meet his daughters."
-Forbids: Riding in the body of a beast that is trying to sleep.
+Forbids: Naming a hunting partner to a man who keeps a stud book.
 Leaves: She takes the stag and the pupil to opposite ends of the glade and lets them decide whether to meet again.
 
 # Tests
 ## A roof for the tanners
 Bark | 5 | 1
 To win a Keeper's hood, find an oak willing to give a beam for the roof of the tannery before the rain comes tonight. The village has a whole winter's leather drying under it.
-- The only willing tree stands on a boundary. The clan beyond it threatens to claim the tannery if its timber goes into the roof.
+- The oak wants a place in the high graveyard for the tanner. A seat among the Ximen dead would put his sons in the hunt.
 - Every oak refuses because the tanners tip their waste into the stream. The owner will dig a pit if the hunt lends hands.
 - One oak offers its longest limb. A family of hunters has built a house up there and will need it brought down whole.
 - The tanners already have a beam. Their foreman cut it without asking and begs for leave to use it before the Husband hears.
@@ -120,7 +120,7 @@ To win a Keeper's hood, find an oak willing to give a beam for the roof of the t
 ## The division of a stag
 The Table for Two | 6 | 2
 Two clan chiefs each want the head of a stag for their father's grave. It was killed on the last day of their feud. Earn your place beside the woods by dividing the stag and getting the chiefs to eat together before their armed sons return.
-- The fathers were brothers. Their sister will take both heads of household to the same grave if they acknowledge her share of the land.
+- Their aunt offers her own grave for both fathers. The chiefs have always counted her as part of the dowry of the woods.
 - One clan sold its right to the head to buy rice. Its chief will fight to keep his sons from hearing how poor they are.
 - The stag was the companion of a dead hunter. His widow has brought his will asking that the pair be buried together.
 - An arrow in the neck proves that a third clan took the first shot. Its hunters demand the head and both chiefs want the arrow burnt.
@@ -144,7 +144,7 @@ Walk the young deer under the low training arches until they learn how far to lo
 ## Read the old boundaries
 The Dowry Gallery | 3 | History
 Show the newly married couples where their dowries lie on the maps made before the river changed its course.
-- A couple who thought they had married for a patch of reeds find they own the ferry landing. They give {name} free passage.
+- The new bank belongs to the bride's mother. She waves {name} across on her ferry under the flag of a house extinct since spring.
 - Two husbands recognise the same house. Their fathers are sent for and the new wives go home together to see who lives there.
 
 # Called to account
@@ -174,7 +174,7 @@ A cousin married to the woods has begun visiting {master} in sleep to ask for he
 ## The hunter's last run
 The Long Glade | 5 | 2
 An old hunting companion of {master} has gone blind. Tonight his sons will take his bow away unless he can still bring down a deer. Help him make one clean shot by sound for {master}.
-- He wants the bow taken away. His wife has begged him to keep hunting because the sons have promised to send them away when he stops.
+- He can hear his own marriage bells on the stag. His sons bought them from the fur men to learn which family he will feed.
 - His companion stag offers him the use of its eyes. The hunter will have to see the kill from inside the herd.
 - His eldest son is hiding in the cover to drive a deer within reach. The old man has already turned towards his footfall.
 
@@ -210,7 +210,7 @@ Six hunters lie asleep in the straw, running so hard in a common dream that thei
 ## Turn the herd from Bark
 The Long Glade | 7 | 3
 A fire on the north ridge has driven a thousand deer as tall as houses towards Bark. Lead the herd down the glade to the ford before the first rank reaches the tanners' roofs.
-- A rival clan has strung a killing net across the ford. Its chief has sworn to feed three hungry villages on this hunt.
+- A chief has netted the ford to feed three villages. By the marriage map the ford is the bride's threshold. He has his shoes off.
 - The lead hind turns back for a calf trapped under a fallen trunk. The trunk asks for a year of service before it will let itself be cut.
 - The ford is crowded with people fleeing the fire. Their ferryman will beach his boats to turn the herd if somebody can save his passengers.
 

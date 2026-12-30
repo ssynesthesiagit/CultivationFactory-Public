@@ -102,8 +102,8 @@ Stir it into rice and a short evening sitting does the work of two.
 
 ## Sandal Plum
 1 | Somatirtha | mends
-By the pilgrims' bathing place a low plum tree carries brown fruit in pairs joined by soft leather straps.
-Find a pair that fits and walk them off the branch towards the water. In a pair too small your toes stay curled till the next pilgrimage.
+By the baths pilgrims hang up worn sandals. The plum beside them grows its fruit in pairs on soft leather straps.
+Walk a pair off the bough to the water. The tree accepts even a short pilgrimage. Lie about your size and your toes stay curled till the next one.
 Eat both stones ground fine and the pain of an old heel fracture goes.
 
 ## Tailor's Rice
@@ -132,8 +132,8 @@ Eat the rind and the lips of a fresh belly wound stick fast.
 
 ## Salt Parasol
 2 | Lavanasetu | sits
-On the white flats a single pink leaf turns on its stem to keep its own small shadow over the root.
-Set up a larger parasol and move it till the leaf stops turning. Cut the stem then. In full sun it spins a fine spray of salt into your eyes.
+On the flats a single pink leaf shades its own root. The salt hands bow to it as they would to a king.
+Offer a larger parasol. When the leaf stops turning you have the place of bearer and may cut the stem. Let sun touch it and salt blinds you.
 Dissolve the leaf on your tongue and each breath brings in a little more qi.
 
 ## Potter's Knuckle
@@ -144,8 +144,8 @@ Roast them in their clay and a hand stiff from a crushing blow opens flat again.
 
 ## Rose Wick
 2 | Deepa-Sreni | closes
-Below the ledges where the evening lamps stand, a creeping rose dips its long yellow tips in the spilt oil.
-Float a little oil on water in a saucer and lead a tip across it. Snip where the oil ends. Cut through oily stem and the stump spits flame up your sleeve.
+The lamp tenders of Deepa-Sreni forgive a little theft. A rose runs under the ledges there, its yellow tips fat with oil.
+Lay the rose's share on water. Draw a tip across the saucer till it leaves the oil and snip there. Take back a drop of the gift and your sleeve goes up.
 Chewing the tip lays a thin skin over a fresh burn.
 
 ## Dust Sails

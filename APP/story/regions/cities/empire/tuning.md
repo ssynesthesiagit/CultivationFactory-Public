@@ -19,8 +19,8 @@ trades: Buy a silk string by the hour of your life you can bear to hear again.
 # Powers
 ## The Silver Splices
 a workshop | joining broken strings | An Shuyue | 2
-Women carrying little silver hooks go from house to house after a concert. They splice the ends in front of the listener who must say exactly where the remembered hour broke off before they charge for it.
-Secret: The joiners want the tasters to certify a splice that loses only a mouthful of supper. They have collected a dozen witnesses who remember putting down their spoons and cannot remember what they had for pudding.
+Women carrying little silver hooks go from house to house after a concert. They splice the ends in front of the listener who must say exactly where the remembered hour broke off before they charge for it. Diners ask what came after the soup.
+Secret: A dozen diners remember putting down spoons and forget their pudding. The An silk family needs that loss certified as a mouthful before it buys the public tuning rooms. The tasters can name their dessert.
 Against: The Dinner Guests | The tasters deduct a whole course for one missing bite.
 With: The Dinner Guests | The salt test tells the joiners which end goes first.
 
@@ -32,11 +32,11 @@ Against: The Silver Splices | A bad splice costs the tasters an afternoon of wor
 With: The Silver Splices | The joiners can separate two dinners played on one string.
 
 # Goings
-- A rower on the grass ducks under a bridge only his passenger remembers.
-- A woman licks salt and asks for the recipe.
+- Metal taxes Music. A player has to declare the length of a lost hour.
+- A tuner bows to the empty string rack.
 - Three baskets rock to the same tune until the smallest comes to a knot.
-- The pickle seller is accepting wooden spoons in payment.
-- A concert guest carries a pear stalk home wrapped in a ticket.
+- Muffle your spoon when a guest hears home.
+- A taster asks to forget on purpose. The joiners stop his supper.
 
 # Schemes
 ## The missing pear

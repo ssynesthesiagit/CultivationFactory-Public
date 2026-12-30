@@ -3,7 +3,7 @@ name: Ten Thousand Handles
 order: sect
 size: vast
 line: The Empire's finest swordsmen come here for lessons. Sometimes the sword stays on and the man goes home.
-creed: We teach you to hear what a sword thinks of the man who wields it. Up on the mountain the swords of the dead stand waiting for somebody new. Take one down and we'll teach you to fight together. By supper you'll be quite sure the sword is yours. Ask it whose hand that is.
+creed: Metal judges. A sword decides. When the examiner asks you the difference, keep your mouth shut. Up the hill the swords of the dead are waiting. Take one down. By supper you'll be sure the sword is yours. Ask it whose hand that is.
 law: Once you draw a blade, cut something before you put it away.
 trial: Climb up among the swords the dead left standing on the mountain. Find one willing to let go and bring it down. You'll get plum silk to wear, a mat among the scabbards and a job oiling steel.
 host: a slight young woman with a white forelock and beautifully scarred thumbs
@@ -21,33 +21,33 @@ wants: relics
 4 | 40 71.5 | from Huangjing by the silk road to the fork marked with a pair of crossed files
 Lady Pu Fine Grit | A neat woman of 76 with a fringe cut level with her eyebrows. She keeps a basin of water by her chair for settling the order of precedence. | She dips the visitors' swords in water and gives the first seat to the blade that makes the larger ripple. For a pearl she will tip the basin in a guest's favour.
 Whetstone is a town of long low shops at the foot of the sword mountain. People come from Huangjing to have their names put on steel and wait in a tea garden to see how well they take.
-- A barber sits outside the tea garden with strips of clean linen for guests who nick their own thumbs after drawing in greeting.
+- A barber binds the thumbs nicked in greeting. At dusk his boy reads curfew to the blades that lost their scabbards in the war.
 - Criers walk backwards up the street reading out the challenges declined that morning, with the reasons rendered in elegant verse.
 - A duellist who lost his last fight by a hair earns two copper a day showing visitors the parting his opponent cut.
 
 # Places
 - house | Ten Thousand Handles | Red galleries wind up a whole mountain of naked steel. Every court has an outer stair for the public and a narrow inner stair up which two people can carry a third unnoticed.
 - start | Honourable Retirement | A guesthouse with polished black floors and chairs set far enough apart to allow a full draw. Each room has a little cupboard for the sword a candidate meant to bring home.
-- gate | The Borrowed Sleeve | A long pavilion in the tea garden where the ladies of the town lend candidates a piece of their sleeve to wrap round the first handle.
+- gate | The Borrowed Sleeve | A lady cuts silk from her sleeve to wrap a first handle. The cut must run west. A guest with a hatchet gets the selvedge.
 - market | The Second Hand | Two streets of dealers in grips and cords, a row of barrows loaded with cut silk and a covered walk where the newly rejected sell the entire outfit together.
 - hall | The Hall of Presentations | Appointments hang in lacquer racks by the doors. At the far end of ten acres of white gravel two cushions face the judge, one for the bearer and a longer one for the sword.
 - mat | The Empty Cases | Long cedar drawers in banks of six line both sides of the dormitory. The bottom drawer in each bank pulls out into a bed. Five swords sleep above it.
-- books | The Book of Edges | The school keeps its teaching on lengths of silk cut by the masters themselves. Two readers stretch a length between them in the sunlight to see where a stroke hesitated.
+- books | The Book of Edges | Masters cut their lessons into silk. Two readers stretch it in the sun. The first stroke tells them the master's rank. At the first check they learn what frightened him.
 - chamber | The Tempering Bath | A still pool of camellia oil a finger deep over polished steel. The sitter's own weight slowly brings a keen edge up along the bones of the forearm.
 - ring | The Court of Plum Rain | A flowering plum stretches over a sunken court. In the front seats the wealthy sit close enough to catch the petals that fall with the first exchange of blows.
-- yards | The Salutation Walk | Juniors bow to two rows of wicker gentlemen in fine silk. On the way back they cut off the buttons without nicking the cloth.
-- kitchen | The Hundred Wafers | A gallery lined with chopping blocks. A single pear goes all the way down the tables in slices thin enough to see a neighbour's disappointment through.
+- yards | The Salutation Walk | Two rows of wicker gentlemen wear court silk. Juniors bow and cut off the buttons on the way back. A scratch on a cuff counts as striking an official.
+- kitchen | The Hundred Wafers | When the Weeping Blade visits, a pear goes down the gallery in slices fine enough to read through. The steward presents the core on a cushion of its own.
 - more | The Hill of Bequests | The dead of the school have their blades sunk to the guard in the slope above the roofs. In the wind the tassels all stream one way except where somebody is climbing.
 - more | The Audience of Forty Years | Keepers who have gone forty years without drawing sit in the inner circle round this little court. They can cut falling leaves in half with their swords still in their cases.
 
 # People
 - host | Mistress Ruan Shuangke | The Borrowed Sleeve | Twenty-seven, fine wrists, a single white lock over her nose. The scars on her thumbs lie one inside another like fans. | Her sword went back to the hill, leaving her its handle. She fears losing her place if anyone asks her to open the case she still wears.
-- clerk | Steward Fang Brocade | The Hall of Presentations | A man of 49 with a high smooth brow, trailing sleeves and a way of saying Junior that can empty a room. | He lets a rich family buy the first place in the line every morning. Their last six sons were rejected and he fears they will ask for their money back.
+- clerk | Steward Fang Brocade | The Hall of Presentations | A man of 49 with a high smooth brow, trailing sleeves and a way of saying Junior that can empty a room. | Six sons of a rich house paid for first place and went home empty. If the Blade cuts the core tonight it will take their case to Justice. He needs a seedless pear.
 - judge | Grandmother Tu of the Point | The Hall of Presentations | Eighty-eight, a very small woman with a split lower lip, who puts her head on one side to consider a salute. | She promised to serve her sword and its heir. The sword died last winter with eighteen years still to run. She must now report to a small kitchen knife each morning.
 - inn | Scholar He Pith | Honourable Retirement | A smiling man of 37 with a scholar's long nails on his left hand. He tests the floor polish in his socks. | He writes the rejection verses for the criers. A prince paid him to finish one for tomorrow and has yet to tell him which of the guests is to be the subject.
-- mate | Dai Almond | The Empty Cases | A round girl of eighteen with cropped hair, a strong country accent and sleeves beautifully embroidered by her own hand. | The sword in the third drawer cut an offer of service into the floor under her mat. She wants somebody of rank to introduce them before the steward sells it.
-- mate | Peng Little Preface | The Empty Cases | Twenty-three, lean and pale, with the posture of a reader. He always begins a speech two sentences too early. | His father wrote a life of the grandmistress. The last page accuses her of murder. He wants it cut from every copy before his father is arrested.
-- mate | Sister Shu Broom | The Salutation Walk | A cleaning woman of 51 with massive wrists and an easy laugh who passed the trial on her day off. | She wants her old post back at a cultivator's wages. The sword that chose her has taken to drawing itself whenever a senior drops anything on the floor.
+- mate | Dai Almond | The Empty Cases | A round girl of eighteen with cropped hair, a strong country accent and sleeves beautifully embroidered by her own hand. | The sword in the third drawer offered service in writing under her mat. A country girl needs an introduction. She has asked the sword to write one for her.
+- mate | Peng Little Preface | The Empty Cases | Twenty-three, lean and pale, with the posture of a reader. He always begins a speech two sentences too early. | His father's life of the grandmistress ends with a charge of murder. He wants the last leaf tried as a petition before Justice burns the book as slander.
+- mate | Sister Shu Broom | The Salutation Walk | A cleaning woman of 51 with massive wrists and an easy laugh who passed the trial on her day off. | She wants her broom back at a cultivator's wage. The steward offered her a pupil to sweep. She took him to the pay desk and asked for his wages too.
 - master | Master Yun Unopened | The Audience of Forty Years | A courtly man of 70 with a pointed beard, faultless cuffs and two astonishingly smooth thumbs which he displays when pouring tea. | He drew in the bath after thirty-nine years. His reflection in the oil still shows the naked steel. He pays the attendants to keep the pool dark.
 - master | Madam Mu Winter Tin | The Tempering Bath | A big woman of 44 with a ruddy face and a heavy brass bangle. She smells a blade before giving an opinion. | She recognises the smell of the chain that bound the founder on his way here. Half the finest swords were forged from it. She wants to know who brought him here in irons.
 - master | Gentleman Duan Parasol | The Salutation Walk | A stooping man of 56, exquisitely bald, who holds a paper parasol low enough to oblige other people to stoop too. | He protected a wedding party from a volley of arrows. His first pupil fired them. He wants to meet the bride alone to tell her who paid for the attack.
@@ -87,7 +87,7 @@ Grandmother Tu ties one white hair across the guard of {name}'s sword. Two duell
 The Audience of Forty Years | Way of the Sword | 14
 He sets a ripe peach on the arm of his chair and asks for the stone. Without drawing, the pupil must make the edge of the sword reach through the case and pare away the flesh.
 Takes: Somebody who brought two quarrelling blades home in one case with the divider still in its paper.
-Says: "You may have the fruit. Eat it somewhere else."
+Says: "The cut began when you chose the pear."
 Forbids: Loosening the blade in its scabbard before a lesson.
 Leaves: He empties his sleeves into their lap. Out come the peach stones of all those summers, each carved into a little likeness of the pupil.
 
@@ -95,7 +95,7 @@ Leaves: He empties his sleeves into their lap. Out come the peach stones of all 
 The Tempering Bath | Way of Metal | 12
 She lends a pupil a little pair of scales and has them weigh a drawn blade before and after a compliment. Fine metal takes a good polish from praise. Cheap metal will swell to twice its weight.
 Takes: A bearer who told a lord to his face what his grandfather's sword smelt of.
-Says: "Wash that scent off. I want to see if I like you."
+Says: "Wash off the incense. Metal remembers the hand."
 Forbids: Putting a maker's mark on any work done in company.
 Leaves: She pulls a bright thread of steel out of their sleeve seam. The whole robe drops in two pieces.
 
@@ -103,7 +103,7 @@ Leaves: She pulls a bright thread of steel out of their sleeve seam. The whole r
 The Salutation Walk | Way of Protection | 10
 He walks behind his pupil under the parasol while a dozen bearers flick drops of red dye off their points at his cuffs. When the pupil can save his coat he lends it to the worst shot.
 Takes: Somebody who stepped into a public rejection and got the bearer away with the crowd still bowing.
-Says: "I am particularly fond of this pattern round the hem."
+Says: "Guard the hem. It's the part that kneels for you."
 Forbids: Accepting thanks while still in reach of either blade.
 Leaves: He returns the pupil's first coat, washed and pressed, with little plum blossoms embroidered over every spot.
 
@@ -111,7 +111,7 @@ Leaves: He returns the pupil's first coat, washed and pressed, with little plum 
 ## An introduction at noon
 The Hall of Presentations | 4 | 2
 A visiting lord expects you to present a drawn sword and make the customary cut in front of two hundred cousins. To become an Offered Hand, win his recommendation and get the sword back in its sheath without giving the family any reason to fight a duel.
-- The visitor has brought a padded thumb to offer for the cut. His cousins will take any mark on the padding for a declaration of war.
+- A cousin offers his queue for the cut. He wants the hall to witness his release from a vow of service.
 - The sword once rejected the visitor in public. It leaps from {name}'s hands towards him and he dares it to refuse him again.
 - The case is an inch too short. Fang offers a longer one if {name} will put his nephew's name on the recommendation.
 - The eldest cousin claims the sword owes her a duel. She bares her neck and dares {name} to make the first cut.
@@ -119,7 +119,7 @@ A visiting lord expects you to present a drawn sword and make the customary cut 
 ## A place among the chairs
 The Audience of Forty Years | 6 | 3
 A man drew his sword by mistake and now he has to cut something. To earn a Keeper's chair, escort him across the court and find him something to cut before tea. If a seated Keeper draws a sword to stop him, they lose forty years and the test ends.
-- He drew in his sleep. His point rests in a Keeper's lap and his wife swears he lashes out when woken.
+- A petitioner holds out a writ. Cut along the red line and the prisoner named on it goes free.
 - There is blood on the blade. A Keeper will swear the cut already took place if he learns who was hurt.
 - The Keepers recognise the man who murdered their teacher. They are prepared to lose forty years to avenge her.
 - The blade refuses to cut anything except a white hair. Its bearer is bald and a single white hair seals each Keeper's sword.
@@ -162,21 +162,21 @@ The bearer kneels on the square cushion and lays the sword on the long one. Tu h
 ## The courtesy cut
 The Second Hand | 3 | 1
 A prince must draw his sword in greeting today, and he's afraid to nick his thumb as custom demands. Before he arrives, {master} wants {name} to buy silk that bleeds red when cut. He can wrap it round his thumb and cut the silk instead.
-- Only the executioner has any left. He will lend it if his son gets an introduction to the prince.
+- The silk dealer sells the stain of several ranks. Princely red is reserved for use on the scaffold.
 - A rival pupil used the last roll to bind a wound the prince gave her. She wants a public apology before she parts with it.
 - The seller has promised the silk to a musician who also has to draw today. One cut could cost him his living.
 
 ## An old appointment
 The Hill of Bequests | 5 | 2
 A lady's sword still challenges people to duels thirty years after her burial. Anyone who leaves a challenge unanswered has to fight. Before dawn {master} asks {name} to go up the hill and tuck a written refusal under the guard of the sword.
-- The lady's family have put a guard on the grave. They want the duel fought by her daughter to restore their name.
+- Her title has passed to a niece. A refusal addressed to the wrong lady will put the niece under arms by sunrise.
 - The sword is gone. A candidate is carrying it downhill and will inherit the duel when he reaches the school.
 - The last messenger agreed to fight in his master's place. The sword pins the new card to the earth and demands the same terms.
 
 ## The first inch
 The Tempering Bath | 4 | 3
 A Keeper says he hasn't drawn his sword in forty years. The oil in the bath remembers the last sword it saw drawn. Before he takes a seat among the inner Keepers, {master} asks {name} to spread white silk over the oil and bring back the cut as proof.
-- The Keeper drew an inch to cut a drowning man's belt free. The man begs to have his own name put on the silk.
+- The oil shows a kitchen blade. The Keeper asks to have a cook sit with the judges before they decide what counts.
 - The screen round the bath is thin enough to show the cut to every spectator. The Keeper's family are waiting outside with stones.
 - The reflection strikes at every witness. A bather holds up his bandaged wrists and offers to take the far end for a purse of silver.
 
@@ -184,21 +184,21 @@ A Keeper says he hasn't drawn his sword in forty years. The oil in the bath reme
 ## Seat the rejected party
 The Hall of Presentations | 3 | 1
 A sword has leapt from its bearer's hand in the middle of a formal bow. Seat them separately with equal honour before the next presentation or the visiting schools will take sides in the quarrel.
-- The bearer is still bowing and wants a chair low enough to hide in. His family has paid for the very highest seat.
+- The blade outranks its bearer by an old grant. The long cushion lies a finger lower than the short one.
 - The sword has pinned a visitor's sleeve to a chair. He wants the bearer made to kneel before he surrenders his seat.
 - Both insist on the longer cushion. A servant offers to cut it in half with the blade that caused the trouble.
 
 ## Collect the little debts
 Honourable Retirement | 4 | 1
 The ladies of Whetstone lent silk sleeves to yesterday's climbers. Collect the sleeves before the ladies choose their champions at noon. If a sleeve comes back with a cut in it, its owner can send the person who borrowed it to fight for her today.
-- A candidate burnt his torn strip rather than fight his brother. The lady has brought the matching cuff and a witness.
+- A sleeve has a writ of revenge sewn inside. Its owner needs a champion before the autumn court rises.
 - A lady cut her silk before lending it. Her maid saw her do it and wants a new post before she speaks.
 - Every scrap fits the same cuff. The lady who lent it means to put an entire class into the field against her sister's champion.
 
 ## Part the upper drawers
 The Empty Cases | 5 | 2
 Two swords have fought in the drawers all night. Slide copper between them before they cut through to the beds. Show each the mark it has made so it will agree to go back into its case.
-- The first cut opened the floor under a sleeping bearer. He is clinging to the lower blade with both hands to keep from falling through.
+- The elder sword claims the younger as tribute. The mint mark on the copper could settle which province owned them.
 - It is a lesson. The shorter blade has its first public engagement today and has paid its senior in advance for another hour.
 - Each blade claims the other stole the family name cut into its handle. The maker offers to file both names off.
 
@@ -300,6 +300,6 @@ Its rule: After dark give up the bed to anyone who has just turned aside a killi
 - The cook planted a hair from his own head to ruin a Keeper who refused to teach him. {who} saw him and wants to spare him the punishment for a false charge.
 
 # Corners
-- Outside the garden a thumb painter fills scars with gold dust for the afternoon promenade and charges by the branch.
+- A petitioner waits for a kitchen knife to finish the onions and hear his appeal.
 - The Criers' Bench has a lip along the back for catching the copper thrown by families relieved to hear a refusal.
 - In a shop the width of a scabbard two men sit back to back unpicking family names from good silk.

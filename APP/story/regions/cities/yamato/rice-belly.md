@@ -11,7 +11,7 @@ trades: Sell the weight of a good dinner or buy a shoulder broad enough for the 
 
 # People
 - Masatake | The Shoulder Library | At 41 the booking master has one low shoulder and an encouraging word for every doubtful seat. | A cast has split across the neck under a very light customer. He offers 5 CC for help fetching the original to sit for another.
-- Kozuho | The Goose Bath | A cook of 56 with shining elbows, she always asks which way a customer intends to travel. | A man has dipped the same rice ball since breakfast. She offers a full bowl to whoever can discover where he puts the fat.
+- Kozuho | The Goose Bath | A cook of 56 with shining elbows, she always asks which way a customer intends to travel. | A carrier keeps dipping a cold rice ball for his master. She offers a full bowl to whoever can get him to admit the master eats better than he does.
 - Haruji | The Shrine of Salt | The keeper is 33, a solemn man with salt in his beard who bows equally to both plates. | One plate has sunk into the shelf. He lends his best scales to anyone who can get underneath without touching the rim.
 - Fusaori | The Homeward Stone | A stone washer of 75 with powerful forearms, she knows the successful pilgrims by their heels. | A set of prints ends on the wrong side of the stone. She offers supper to a walker willing to repeat the last few yards backwards.
 - Suekane | The Shoulder Library | This goose boy of 14 has a piping voice and walks with his hands folded behind him. | He taught a goose to fetch rice balls and it took a customer's purse. He offers six eggs for help following it through the baths.
@@ -33,7 +33,7 @@ With: The Plaster Backs | The porters bring salt back in their collars for the s
 
 # Goings
 - A pilgrim has asked for the shoulder cast by itself at half fare.
-- The goose boy is calling a purse by the name of a favourite bird.
+- The master watches his new pupil walk. “Who had your dinner?”
 - A plaster thumbprint has come home stuck to a rice ball.
 - The stone washer has sold a rubbing of two perfect heels to a doubtful husband.
 - The top of the broth has set hard enough to carry a pinch of salt downstream.

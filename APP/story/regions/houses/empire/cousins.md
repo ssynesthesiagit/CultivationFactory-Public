@@ -3,7 +3,7 @@ name: Cousins of the Throne
 order: clan
 size: great
 line: Any of these four thousand cousins could be called to rule the Empire. Practising for the job is treason.
-creed: We have to be ready in case the palace sends for one of us. So you'll settle fights over washing water and stretch our allowance to feed four thousand relatives. It hasn't gone up since Granny was young. We'll teach you to seal a door with a paper charm. Handy when you need five minutes away from your family.
+creed: The Throne may call for any of us. Until then a fight over wash water is as much government as you dare attempt. Feed four thousand on Granny's allowance. Seal a door with a charm when the creditors arrive. Take five minutes to yourself. If anyone asks, you were changing your cuffs.
 law: Never count how many people stand between you and the Throne.
 trial: Walk up Stipend Lane from the lowest door to the highest. Get every household's title right as you greet them. Swear your oath at the top for a grey robe, a bed under the eaves and the job of announcing visitors.
 host: a stately woman with a high yellow collar and a long jaw
@@ -21,7 +21,7 @@ wants: books
 5 | 86.9 61.2 | by chair from the middle wall of the Celestial Capital along the edge of the cloud
 Dyer Guo Fen | A narrow man of seventy with yellow hands. He holds a strip of white silk against a sleeve before he will give an opinion. | His apprentice dyed a whole branch one shade too deep. He needs the coats back before the wearers go to court dressed as their own uncles.
 On the eastern edge of the Celestial Capital a single lane climbs through the houses of four thousand cousins of the Throne. At each degree of kinship further from the ruling line the permitted yellow grows a shade paler.
-- At the foot of the lane a prince's coat hung out to dry can scarcely be told from the linen beside it.
+- A pensioner comes each dawn to test the echo for a herald whose office was abolished at his birth.
 - The poorer cousins hire themselves to the richer ones to sit through the long afternoons of condolence.
 - On pay day the servants of the highest houses come down first to settle what their masters owe the shops.
 
@@ -29,25 +29,25 @@ On the eastern edge of the Celestial Capital a single lane climbs through the ho
 - house | Cousins of the Throne | A mile of yellow roofs rises above the cloud in shallow steps. From the palace wall the open courtyards look like the squares of an immense family register.
 - start | The Penniless Prince | A prince whose stipend goes entirely to his creditors lets his reception rooms to candidates. They sleep beneath portraits of the sovereigns from whom he draws his income.
 - gate | The Door of Unbleached Silk | At the lowest door a woman holds up a bolt of raw silk beside the gate curtain. Candidates must see the difference before they can hope to greet the owner properly.
-- market | The Lane of Allowances | Merchants buy next winter's allowance of silk from relations who need money now. The stalls are laden with fine things still bearing the names of the people who pawned them.
+- market | The Lane of Allowances | A prince pawns next winter's silk a sleeve at a time. Buyers hold it to the light. A trace of the wrong yellow can buy a house or lose a head.
 - hall | The Embroidery Hall | The clerk gives out duties at the foot of a long frame stretched with silk. At the other end the judge hears disputes over who may wear which yellow.
 - mat | The Eaves of the Lesser Court | Beds fold up into the roof above the callers' benches. At the first knock a new retainer can put a foot straight down into a pair of court shoes.
 - books | The Register in Silk | The branches hang on separate rolls under lock. A reader may follow a single family back to its founder. The keys to neighbouring cases are kept in different houses.
-- chamber | The Southern Exposure | For fifty merit a cultivator sits above the cloud in a chamber lined with gold leaf. The walls give back the heat of the noon sun all night.
+- chamber | The Southern Exposure | For fifty merit sit above the cloud in gold leaf that holds noon all night. The Yang licence hangs on the inspector's fan. He sits in the only shade.
 - ring | The Terrace of Precedence | A broad flight of shallow steps leads up to a seat cut in the rock. The only way to reach it is past the fighter coming down.
 - yards | The Court of Little Causes | Children of the blood sit in judgement here on complaints brought by the servants. A tutor stands ready to pay for any damage their decisions do.
-- kitchen | The Kitchen of Four Thousand | A raised walk runs above the rice bins so that a cousin trusted with the accounts can see just how far the allowance has to stretch.
+- kitchen | The Kitchen of Four Thousand | Four thousand eat here. When a Bu tutor visits, a cousin walks the length of the rice bins peeling a pear without letting the skin break.
 - more | The Tea Apartments | The prince who gave up the Throne lived out his days here. The poorest relations may bring a guest to tea in the rooms on the anniversary of his abdication.
 - more | The Hill of Pale Stone | The family carries its dead up above the last roof. At the summit the graves of the disowned face down the lane towards their own front doors.
 
 # People
 - host | Zhao Wanyi | The Door of Unbleached Silk | A woman of fifty-two with a long jaw held high above her collar. The cousins still stand when their former governess passes. | She taught a prince to judge disputes too well. He is on trial for practising to rule and she wants the servants whose cases he heard to speak for him.
-- clerk | Zhao Dingyuan | The Embroidery Hall | A plump man of thirty-eight with very pale sleeves. He gives out the orders sitting on a stool brought up from his own house. | His father has drawn the pay of a dead brother for nine years. He means to put the money back before his father dies and leaves him the debt.
+- clerk | Zhao Dingyuan | The Embroidery Hall | A plump man of thirty-eight with very pale sleeves. He gives out the orders sitting on a stool brought up from his own house. | For nine years his father has drawn a dead brother's pay. A bare pear earns the branch a Bu tutorship. He could return the money if his father would let him practise.
 - judge | Zhao Shouyi | The Embroidery Hall | A widower of eighty-six with a round head shaved clean. He takes off his yellow coat to hear a case against his own branch. | He signed the order cutting his son out of the blood for counting heirs. He has since found the list was a burial order and wants the original read aloud.
 - inn | Zhao Pinghu | The Penniless Prince | A handsome prince of sixty in a well brushed gown with thin elbows. He makes a formal presentation of every room key. | His creditors offered to forgive everything if he would tell them whom the Aunt is educating. He needs a guest to take the offer up the lane for him.
-- mate | Bao Yinquan | The Eaves of the Lesser Court | A carter of twenty-three with a broken front tooth. He practises giving the titles in the long breath he used for calling oxen. | His mother fed a princess at her breast. He wants to find his milk sister and ask why the pension stopped when his mother went blind.
+- mate | Bao Yinquan | The Eaves of the Lesser Court | A carter of twenty-three with a broken front tooth. He practises giving the titles in the long breath he used for calling oxen. | The pension stopped when his mother went blind. Her milk daughter now has to recognise her by touch before the court. He wants to teach the princess his mother's hands.
 - mate | Fei Manyue | The Eaves of the Lesser Court | A slight woman of twenty-nine with a seamstress's sharp eyes. She can place a cousin within two doors by the colour of a cuff. | She made the coat a man wore to his execution for claiming a higher rank. She kept the order for the darker dye and wants the judge to see who paid.
-- mate | He Qizhou | The Eaves of the Lesser Court | A boy of sixteen with a scholar's careful hand. He reads the day's callers back to himself before he lies down. | He came to learn enough law to get his father out of a labour gang. Every tutor he asks wants a copy of the visitors' names in exchange.
+- mate | He Qizhou | The Eaves of the Lesser Court | A boy of sixteen with a scholar's careful hand. He reads the day's callers back to himself before he lies down. | He gives each tutor a different spelling of a caller's name. When Justice sends for that caller he'll know who can get his father off the gang.
 - master | Zhao Hanzhi | The Southern Exposure | A grey woman of seventy-five with bare brown arms and an easy stride. She climbs from the lowest door every morning before the carriers stir. | She was taught to warm the hands of a dying sovereign until his heir could arrive. She wants the art used in the poor houses below the cloud.
 - master | Zhao Kuan | The Terrace of Precedence | A man of forty with a wrestler's shoulders and a soft, careful step. He lifts the old cousins down from their chairs himself. | His brother has challenged him for the right to lead their branch. He needs a pupil strong enough to keep them apart when their mother announces her choice.
 
@@ -86,21 +86,21 @@ The Aunt makes the last stitch at {name}'s throat while they stand before her. S
 The Southern Exposure | Way of Yang | 14
 She brings a stone cold from the night air and lays it against the pupil's breast. They learn to send the heat of a whole afternoon into it without raising a sweat.
 Takes: Someone who gave away their padded coat on the steps and finished the climb.
-Says: "Give me your hands. You will be able to do that in winter too."
+Says: "Warm just the hands. The rest requires a fresh warrant."
 Forbids: Keeping a dying person warm merely to give somebody time to change a will.
 Leaves: She sends the pupil home with the stone wrapped in wool to warm a bed.
 ## Zhao Kuan
 The Terrace of Precedence | Way of Force | 12
 He stands a pupil on the lowest step and leans down on their shoulders. They learn to carry his weight through the soles into the stone until the step begins to sink.
 Takes: Somebody who caught a falling chair and kept the person in it from noticing the fall.
-Says: "I saw what it cost you to put her down gently. We shall begin there."
+Says: "Force is for beginners. How fortunate we never come of age."
 Forbids: Using the weight of a crowd against the people at the front of it.
 Leaves: He walks the pupil down the whole flight with a light hand under their elbow.
 ## Zhao Wanyi
 The Court of Little Causes | Way of Talismans | 13
 She has a pupil write a household order on silk and pin it to a gate. The gate obeys the exact words. She brings a crowd of relatives to try the exceptions.
 Takes: A caller who read an order of exclusion to the end and let the children through.
-Says: "Their father was forbidden this house. I am glad you took the trouble to read his name."
+Says: "Trade ink beside a prince's name. Hold it to the window and see which one fades."
 Forbids: Putting the seal of a living cousin on an order they have never heard.
 Leaves: She takes down the pupil's orders and walks with them through every gate that opens.
 
@@ -108,14 +108,14 @@ Leaves: She takes down the pupil's orders and walks with them through every gate
 ## A coat for the hearing
 The Embroidery Hall | 4 | 2
 A poor prince promised that his family would pay his late brother's debts. Take his place at the hearing with the creditors and settle matters by noon so his brother's widow can keep living in her home. That earns you the right to wear yellow.
-- The widow lent the money herself through a broker. She wants the prince out of the house before his creditors discover what she owns.
+- A creditor offers to take the dead man's place at the spring rites. He brings his own tablet, already gilded.
 - A creditor will release the house in exchange for the prince's yellow collar. He intends to wear it past the palace guard tonight.
 - The brother has come back alive. He begs to be kept outside because the widow has drawn a pension since his reported death.
 - The prince has already sold the roof beams. The buyers have men on the tiles and will take a year's wages to come down.
 ## A lesson in government
 The Court of Little Causes | 6 | 3
 A tutor stands accused of teaching a young cousin to rule because the boy has been settling disputes. To sit with the royal family, defend the tutor at this evening's hearing. Prove to the magistrate before it ends that every dispute was within the boy's own household.
-- A laundress asked the boy to divide the water of a canal. She will withdraw her plea if the houses upstream open their sluice today.
+- The last case was a quarrel over rice. A servant called the ruling wise. His mother begs to be allowed to beat him for flattery.
 - The tutor once governed a province. He has been giving the boy his old judgements to correct and paying the servants to act them out.
 - The boy heard a petition from a whole regiment. Its captain says every man in it draws a wage from the boy's mother.
 - The magistrate has orders to bring back a conviction. He offers to accept a confession from the person who put the tutor's name forward.
@@ -155,19 +155,19 @@ The judge hears the facts with both parties in plain grey. He says what he would
 ## A lesson in rice
 The Kitchen of Four Thousand | 3 | 1
 A prince of six wants to know how long the capital could feed itself if the barges stopped coming. Anyone who answers risks being accused of teaching him to rule. {master} asks {name} to find a cook who can answer safely before his tutor returns.
-- The cook who knows the answer has a brother in prison for teaching the same lesson. She asks for his release in writing.
+- A baker will answer in loaves. The boy has already drawn the wards in flour on the board.
 - A ministry clerk offers to do the sums himself. He wants the name of whoever first asked the boy to consider a siege.
 - The boy learnt the answer from the carters. He wants somebody to tell the Aunt how much grain goes missing between the quay and the bins.
 ## A grave facing home
 The Hill of Pale Stone | 4 | 1
 A disowned princess is to be buried facing the door she left. Her brothers have bricked it up. {master} asks {name} to get it opened before the mourners arrive so her daughter can come out to meet the bier.
-- The daughter laid the first brick. She will open the door if her uncles tell the mourners why her mother was sent away.
+- The bricks bear the mark of a royal tomb. Break one and the brothers can call the mourners grave robbers.
 - The brothers sold the house to pay for the funeral. The new owner will admit the bier if his own father can be buried on the hill.
 - A talisman on the bricks forbids the princess to enter even in death. Her brother will lift it only if her daughter leaves with the mourners.
 ## The cup kept for visitors
 The Tea Apartments | 3 | 2
 The cousins exchange cups at a formal visit to show that neither fears poison. A guest of {master} has just refused the exchange. Find out which cup he fears before the refusal becomes a public accusation at dinner.
-- He poisoned his own cup to die before his creditors could have him arrested. He begs to finish it in the garden.
+- His own cup is a gift from the palace. Passing it to anyone of lesser blood would put the donor below the salt.
 - The maid has put her own sleeping draught into the wrong cup. He saw her do it and fears for her place if he tells.
 - He recognises the cup his father drank from before he abdicated. He wants the Aunt to tell him exactly what was in it.
 
@@ -187,19 +187,19 @@ A dying father wants his daughter back in the family after a merchant adopted he
 ## Take down the order
 The Court of Little Causes | 4 | 2
 A young cousin wrote an order on silk to bar creditors from the yard. Now the gate has closed on the very minister who lent the family money for the house. Take down the order and free him before his guard breaks in and arrests the tutor.
-- The minister has his arm through the gate and the silk tightens when he pulls. He will release the debt if somebody cuts him free.
+- The order calls him Cousin. He begs them to burn the silk before Appointments learns how close he came to the blood.
 - The tutor wrote the order himself. He is burning the other lessons before the minister can see how many concern the palace gates.
 - The gate will open for a man who is owed nothing. The minister has the bond in his pocket and refuses to tear it up.
 ## Bring back the yellow sleeves
 The Lane of Allowances | 5 | 2
 Six servants pawned their princes' yellow sleeves to buy food. Buy the sleeves back before this afternoon's audience at the ministry. If the princes turn up in grey, they'll have to admit they can't feed their servants.
-- The pawnbroker has stitched the sleeves onto the coats of six men who are entering the ministry by the servants' stair.
+- The broker has cut off the cuffs. A sleeve buys lunch. A cuff admits a caller to the lesser court.
 - One sleeve bears an order for the arrest of its owner sewn into the lining. The arresting officer wants it back unopened.
 - The princes pawned the sleeves themselves. They will have the servants flogged for theft if the broker is allowed to speak at the hearing.
 ## Get the register off the cloud
 The Register in Silk | 8 | 3
 The keeper will hang if inspectors find that someone has stitched the family lists together to show who inherits the throne after whom. Unpick the stitches and take the separate rolls down to the harbour before the inspectors arrive at dawn.
-- A cousin has locked herself inside the case with the silk. She wants to read far enough to know whether to send her son away.
+- The stitches are the late keeper's examination piece. Unpick them and his widow loses her proof of office.
 - The inspectors have a man at the foot of every stair. A fisherman offers to catch the rolls if dropped over the edge, but things take a day to fall.
 - The join between two rolls is sewn through the hand of the clerk who tried to stop the work. He begs to be taken along as a witness.
 
@@ -287,6 +287,6 @@ Its rule: When the lower houses are short of charcoal the lodger gives up the mo
 - The woman was his nurse in his last illness. The son belongs to the lawful widow and has paid her to draw the Aunt out of the rooms so he can search them for his father's last letter.
 
 # Corners
-- At the foot of the lane a shop sells thread picked out of the sleeves of princes fallen in rank.
+- A tutor hires out his lap for practising the safe way to climb down from a high seat.
 - Behind the dyer's vats a strip of cloud shows through where a debtor lowered his furniture to the bay.
 - A row of stone benches faces the highest door for those whose petitions have outlived the people who wrote them.

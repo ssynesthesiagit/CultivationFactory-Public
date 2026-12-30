@@ -1,7 +1,7 @@
 # City
 name: Tilapura
 size: town
-trades: Buy next harvest's massage by the spoon or sell a clean thumbprint to a man with oily hands.
+trades: Press men sell next harvest's rub before sowing. A clean thumb to seal it costs extra.
 
 # Places
 - The Elbow Reckoning | Masseurs line up clay elbows on a sill and pour the spoons owed them into the bends. A copper buys whatever reaches the fingertips.
@@ -10,7 +10,7 @@ trades: Buy next harvest's massage by the spoon or sell a clean thumbprint to a 
 - The Cake Window | Two shutters open out flat above the kitchen drain. For a copper a diner gets a hot crisp edge and a seat facing the argument inside.
 
 # People
-- Olavetti | The Elbow Reckoning | A big woman of 55 with very small hands, she buys oil shares and kneads while she counts. | Her best clay elbow has drunk a month's supply. She offers three treatments for a potter willing to break it over a clean bowl.
+- Olavetti | The Elbow Reckoning | A big woman of 55 with very small hands, she buys oil shares and kneads while she counts. | Her clay elbow drank a month's oil. Three treatments to break it over a bowl. She wants to see whose harvest went in.
 - Sirukadan | The Heel Kiln | A red clay spirit of 70 with a flat instep, he fires impressions and limps in sympathy with customers. | He sold a spare heel to a priest who walks on his toes. He pays 6 CC to learn which jar it stamped.
 - Veyyali | The Seed Pillow | A talking shrew of 26 with a white muzzle, she keeps the sacks and weighs every guest twice. | A guest has lost a stone overnight and his sack has gained it. She offers a bed for help sifting the seed before pressing.
 - Muttarivu | The Cake Window | A half-spirit cook of 31 with transparent wrists, he trims cakes and eats the corners in strict rotation. | His mother sent him a pan marked with grey cloth. He gives supper for a clean sample of the meal behind the kitchen door.
@@ -33,7 +33,7 @@ With: The Bent Measure | The guild advances the fuel money for the first firing 
 
 # Goings
 - A clay hand has dropped a single tear of oil into a waiting customer's eye.
-- Three men are trying to weigh a potter without getting him off the massage mat.
+- Three men want the potter's thumb off the mat before the oil reaches it.
 - The shrew has turned a sack over and found a sleeper still clinging to the seam.
 - A diner holds his cake up to the window to compare its colour with the cook's wrists.
 - Nalumeti is hopping home to preserve a particularly good impression of her left foot.

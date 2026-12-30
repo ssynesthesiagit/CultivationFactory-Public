@@ -292,6 +292,6 @@ Its rule: Answer every sentry who tries the tube at the start of a watch and rep
 - The soldiers deserted and took their families over the pass. Their captain pays actors to answer for them and sells the firewood. His men are waiting outside to collect it.
 
 # Corners
-- At the foot of the Fee Stairs a charcoal seller buys the burnt ends of examination benches by weight.
+- On the Fee Stairs a man sifts the ash for a name. He means to appeal as soon as his examiner comes back.
 - In the Broken Tutor Quarter a woman holds a book open with her bad wrist while four pupils copy the exercise.
 - The god of the Foreign Hostels eats seven breakfasts because each visiting class draws its own doorstep at a different hour.

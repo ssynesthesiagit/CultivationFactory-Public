@@ -145,7 +145,7 @@ The dealer draws a numbered bean blind from five and hides a brass mouse under c
 - Someone has paid Katha to put a second set of horns on the landlord in the bull play and the landlord has paid for gilt on all four.
 - A lamp moth has drunk the light behind the screen and the shadow bull is making a circuit of the barn on its back.
 - Three Hops Late is trying to settle a bet on a button that has a sickle on one face and a louse on the other.
-- Under the market a woman is pulling up her skirts to step over the reflection of a sickle lying across the paving stones.
+- A farmer has come to town in his scarecrow's best coat. The field spirit on his arm keeps trying to introduce him as a cousin.
 
 # Schemes
 ## The cows that eat sleeves

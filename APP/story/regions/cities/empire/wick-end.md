@@ -19,8 +19,8 @@ trades: Hire a voice to carry a grievance up the street or buy enough lamp trimm
 # Powers
 ## The Near Ears
 a listeners' society | the rehearsal of appeals | Xue Lianpo | 2
-A woman in a felt hood sits at each landing and raises a finger when a word goes missing. A petitioner who gets all the way up without seeing a finger generally buys the listeners milk.
-Secret: Xue wants the trimmers to give her the last hour of light on the steps for people who work till dark. She is collecting the names of petitioners sent home with their first sentence still in their mouths.
+A woman in a felt hood sits at each landing and raises a finger when a word goes missing. A petitioner who gets all the way up without seeing a finger generally buys the listeners milk. Xue lists the unheard petitioners.
+Secret: The Xue oil factors are buying the evening hearings. A list of workers turned away mid sentence tells the trimmers how much lamp oil will sell on the steps if the last hour goes to those who work till dark.
 Against: The Short Scissors | The scissors start clipping halfway through the evening rehearsals.
 With: The Short Scissors | The listeners send the trimmers customers who want a longer hearing at home.
 
@@ -32,11 +32,11 @@ Against: The Near Ears | The listeners charge seat rent even for a stack of pans
 With: The Near Ears | The scissors light the landings and the listeners certify the length of each round.
 
 # Goings
-- A listener has put up a thumb for a particularly clear sneeze.
-- A milk skin bearing the first line of a plea is drying on the screen.
+- Fire hears claims till the wick dies. A runner shouts uphill.
+- A boy lights the steps of a court moved across the street.
 - Two sisters are rehearsing opposite sides of a claim to one brass dish.
-- A trimmer has cut a visitor's dangling sleeve cord out of the flame.
-- The plasterer is taking down a wall one earful at a time.
+- A trimmer gives the sick his last hour. The speakers dock him a day.
+- A caller trims a host’s lamp at the end of a long plea.
 
 # Schemes
 ## The round after dark

@@ -302,4 +302,4 @@ Its rule: Each night at the last turn an empty litter comes out along the pier. 
 # Corners
 - The low stump behind the inn has an ear of wood worn smooth by people trying out a last line.
 - A litter stand looks out over the wall with a second pair of poles set at the height of a crab.
-- Beside the barber's step a line of little tufts of hair dries in the sun, each tied to its own prayer.
+- At the barber's step the drowned get a lock of hair. A man who hears his name sung shaves his head.

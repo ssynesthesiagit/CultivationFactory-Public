@@ -19,8 +19,8 @@ trades: Bring a dented mess cup and leave with a porcelain rim fit for drinking 
 # Powers
 ## The White Rims
 A guild of china binders | the repair of drinking cups | Pan Weiqin | 2
-Their women carry rings up the slope on strings round their necks. A man can pay for a repair in broken porcelain if the pieces bear a regimental badge. The guild sets the badges into the rims of presentation cups.
-Secret: Pan wants Shen to stop taking chipped cups as payment for meals. She has sent Fang down to buy back every fragment with a badge before Shen grinds it up to scour the bottoms of his pans.
+Their women carry rings up the slope on strings round their necks. A man can pay for a repair in broken porcelain if the pieces bear a regimental badge. The guild sets the badges into the rims of presentation cups. Fang buys the chips with badges.
+Secret: Fang has till Shen scours his pans to buy back the chips with badges. The Pan china house is buying the mess allowance. Each badge left in the kitchen is a meal the army has already paid for.
 Against: The Soft Bills | Shen gives a whole dinner for a cup the binders value at a single copper.
 With: The Soft Bills | The cook sends every man with a tender mouth to have the sharp edges covered.
 
@@ -32,10 +32,10 @@ Against: The White Rims | Pan sells a smooth cup as a way to go straight back to
 With: The White Rims | The binders buy the cooks' sticky bean skins to hold a cracked cup together during winding.
 
 # Goings
-- A general is eating his third duck whilst the farrier counts the teeth he has left.
-- The laundry has hung two surrender letters back to back to keep the signatures apart.
-- A taster has spat into the wrong army's dish and both sides want his opinion in writing.
-- Fang is crossing the plank with a cup in every pocket and a saucer balanced on her head.
+- A drummer beats the second pouring for a mess whose general now eats alone.
+- Drink from the dented side when a man of higher rank lends his cup.
+- Fire makes a gentleman of tin. A soldier holds his new porcelain rim out for inspection.
+- A potter sets her badge above a colonel’s. He keeps the cup and cancels the order.
 - Six men in clean collars are passing a single carrot beak along the bench to a waiting mule.
 
 # Schemes

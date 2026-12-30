@@ -3,7 +3,7 @@ name: Lighthouse of the Second Sun
 order: lighthouse
 size: small
 line: Cling to a broken mast thirty miles out at sea and their lamp can keep you warm till rescue comes.
-creed: We light the only safe way in from the northern sea. When a ship breaks up out there, you'll learn to send heat along the beam to the people in the water. You might spend all night at the lamp keeping one man alive. Then it's two hours in a shared bunk and back up those stairs.
+creed: Radiance is clean Fire. Send it to sea and even a tax man will cheer. Send heat along it and he'll fetch the Yang inspector. You'll keep one man alive on a mast thirty miles out. Share your stool with the inspector. He'll be there till you get your two hours in bed.
 law: Keep the lamp burning. Never sleep more than two hours at a stretch.
 trial: At dusk you take charge of the great lamp alone. Whatever comes to put it out, keep it burning till sunrise. You'll earn a wool jersey, half a bunk and a turn carrying oil up the stairs.
 host: a stooping man with red eyes and a tea cosy on his head
@@ -22,31 +22,31 @@ wants: beasts
 Auntie Wake | A boatwoman of 65 with a deep cleft in her chin. She sings passengers to sleep before the crossing between the reefs. | Her brother lights a false beacon on the next island to lure ships onto the rocks for plunder. He moves it inland for her crossings. She can tell the keepers when it will be safe to go and take him.
 A dozen stone houses cling to the sheltered end of a black rock on the way south from Songtao. At the other end a white tower shows a broad band of clean stone where the waves come up in winter.
 - Each household hangs a spare coat on a peg outside for whoever comes ashore in the night, with the sleeves turned right way out.
-- The boatmen lash the empty oil jars under their seats so that even a boat full of water will float.
+- The Yao have bought the coast oil stores. The boatmen get the empty jars to lash under their seats for floats.
 - Once a year a ship answers the lamp, and every family with somebody aboard keeps supper hot until she turns back out to sea.
 
 # Places
 - house | Lighthouse of the Second Sun | The white tower gets narrower as it goes up until the head of it opens like a lily. At the centre of the flower a flame as high as a man leans out to sea.
 - start | The Whole Night | A turf roof and two thicknesses of sailcloth at each window keep out the light. At the foot of every bed there is a little seat for a visitor from the tower who would like to see somebody asleep.
 - gate | The Oil Steps at Oil Landing | Steps rise from the landing straight into a slit in the base of the tower. A wet black line down the middle marks the way a jar goes when it gets away from the bearer.
-- market | The Pocket Sail | At the last bollard the boat people spread out the contents of their pockets on a piece of old sail. Among the fish hooks one can generally get a letter to the wreckers at a fair price.
+- market | The Pocket Sail | Wreck sail goes by the palm. A sailor from the islands has to fetch a mainland hand to measure with. The dealer lends his wife for a copper.
 - hall | The Relief | A half circle of stone seats faces the sea. Here Petty Officer Plum assigns the watches and Master Four Wicks hears complaints. The accused stands up to stay awake.
 - mat | The Warm Exchange | Each bunk sleeps two keepers in turn. When the cold one comes in, the warm one rubs their feet till the feeling comes back and then goes up on watch.
-- books | The Day Book | A narrow room inside the stair has the journals of the keepers bound up in sailcloth. They lie open under little stones at the drawings made by people too tired to remember the name of a thing.
-- chamber | The Spare Noon | Sunlight caught at midsummer heats this round stone room all year. For fifteen merit a keeper may spend the night practising how to send that warmth through their hands to somebody else.
+- books | The Day Book | Every rescuer gets a line in red. For a mortal the keeper writes the name of the boat. Whole families have sailed under a grandmother's name.
+- chamber | The Spare Noon | A Yang warrant allows the lamp a second noon. The inspector keeps a raw egg in a spoon at the edge of the beam. When it sets he calls a halt.
 - ring | The Sea Door | A pair of broad doors has been taken off a wreck and laid across the water between two rocks. A brass knocker goes up and down at each end as the sea lifts under the boards.
 - yards | The Oil Walk | A parapet with a drop on either side goes round the tower under the flower. Here one practises walking into a wind with a naked flame in the cup of one hand and a jar in the other.
-- kitchen | The First Breakfast | The cook serves breakfast whenever a watch comes off duty. She chalks a stroke on each bowl to count the meals. On bad nights the strokes go right round before dawn.
+- kitchen | The First Breakfast | For the Yao the night watch serves breakfast with the shutters up. Everyone gets a crisp fish with the head towards the lamp.
 - more | The Great Lamp | A bronze pan on three legs stands inside a ring of beaten copper petals. The wick comes up out of the oil in a thick flat tongue. Round the lip a little ledge is worn hollow by knees.
 - more | The Empty Berth | Five stone posts stand ready for the ship that answers every year. The families keep dry shoes there in the sizes their people wore when they sailed.
 
 # People
 - host | Head Keeper Shenxi | The Oil Steps at Oil Landing | A thin, stooping man of 54 with red eyes. His wife knitted the tea cosy he wears over his ears. | His wife tends the signal lamp on the ship that answers once a year. He knows her hand by the pause between the last two flashes. Last year she signalled that another sailor had joined them. He wants to know how.
-- clerk | Petty Officer Plum | The Relief | A neat woman of 40 with a fringe burnt very short and a soft clean handkerchief for wiping the corners of other people's eyes. | Each night she makes out two lists, one for the work and one of people who must be got to laugh before morning. She has put herself down on the second for six nights running.
+- clerk | Petty Officer Plum | The Relief | A neat woman of 40 with a singed fringe. For six nights she's made two lists. On one, the watch. On the other, guests who need their fish boned. | The Yao want the lamps lit from inland. If their buyer eats by dawn light before his oil arrives she can claim a night without supply and get the stores back.
 - judge | Master Four Wicks | The Relief | An old seaman of 73 with a beard plaited into four little oily points. He gives a person time to get the right word and often needs it himself. | He once put the lamp out to keep a ship carrying fever away from Songtao. His son died aboard her. He asks the other judges along the coast what sentence they would give him.
 - inn | Pillowman Dun | The Whole Night | A square young man of 28 in soft felt shoes. He takes his guests' boots off for them when they fall asleep at supper. | He sells tired keepers two hours of sleep that feel like a whole night. He steals the extra sleep from passengers on the mast ships. Last winter they came ashore wide awake and hunting him.
 - mate | Soft Crab Ying | The Warm Exchange | A girl of 19 with a red nose and a gentle, serious manner. She carries a hot stone about in a sock to put under cold arms. | Her brother works for the wreckers. He has offered to take her back to their mother's house if she leaves a rope hanging from the Oil Walk tonight. She wants someone to stand guard there with her.
-- mate | Fan Tail Jiu | The First Breakfast | At 36 he has the broad back and the permanent forward lean of a man used to carrying hot soup on a moving deck. | He used to cook for the wreckers. He wants to carry soup up to the lamp tonight so he can point out the boat his old friends use to board a stranded ship.
+- mate | Fan Tail Jiu | The First Breakfast | At 36 he has the broad back and the permanent forward lean of a man used to carrying hot soup on a moving deck. | He wrote a wreck cook's name in red for keeping a crew alive. They made him scrape it off. Now he carves the names in the spoons.
 - mate | Ding Never Better | The Warm Exchange | A retired net maker of 62 with a pink scalp and a bad stammer which goes away when he tells one particular long joke about a sole. | He told that joke the night his crew drowned. He wants somebody to help him tell their widows why he was the only one wearing a cork jacket.
 - master | Madam Nacre | The Great Lamp | A pearl diver of 47 with one milky eye and a laugh like a gull choking on a winkle. She takes her pupils by the chin to look at them. | She found her husband's coat in a wreck that the captain swore he never boarded. She will teach a pupil to light the seabed if they go down with her to look for him.
 - master | Tao Boiling Hands | The Spare Noon | A thickset woman of 68 with short yellow hair and a constant smell of toast. People put their hands into hers on the way past and leave them there. | She sends warmth down the beam to a crew trapped in the air under an upturned boat. Her hands are cold enough to hold snow. She needs a relief before she freezes.
@@ -95,7 +95,7 @@ Leaves: She gives the pupil a pearl to light their way home and turns their chai
 The Spare Noon | Way of Yang | 11
 She puts a hot stone between two pupils. Each draws heat from it with one hand and passes it to the other pupil with the other. By dawn both must be warm and the stone cold.
 Takes: A keeper who got up out of a warm bed to put somebody else's socks inside their jersey.
-Says: "That's a nice bit of fish you've brought me. Hold on, I can feel a thumb."
+Says: "The egg's still clear. Warm his thumb till he can hook it round the line."
 Forbids: Taking the warmth out of a room in which anybody sleeps.
 Leaves: She sits with them until the kettle boils and carefully returns every scrap of warmth they ever gave her.
 
@@ -139,9 +139,9 @@ Take the blue scum off the top of the cold oil for the lamp and leave the good w
 
 ## Put the names back in
 The Day Book | 3 | Insight
-Sit with the keeper coming off watch and write the names of things under last night's drawings before the pictures cease to mean anything to either of you.
+Give last night's drawings their proper names while the keeper can still speak. The Yao pay oil for a rescue and charge it back for a false light.
 - The thing with the wings and four handles proves to be the cook taking two kettles up against the wind. She asks for a copy.
-- A drawing of a reef goes down as a sleeping seal. The next pilot to consult the book sets a course straight over it.
+- A reef goes down as a seal. The oil man charges the watch for warming an animal already dressed for winter.
 
 ## Polish the undersides
 The Great Lamp | 4 | Sleight of Hand
@@ -184,9 +184,9 @@ Ding Never Better once kept six freezing sailors awake till rescue with a long j
 ## Put out the coats
 Oil Landing | 3 | 1
 Six men coming off a broken ship will need dry coats and something to eat. At dusk go along the row of houses and make sure every coat hangs ready on its peg with the sleeves turned out and a little dry bread in the pocket.
-- The six are prisoners. Their guard wants to keep them in their wet clothes so they will be too cold to run.
+- The six wear prison brands. A keeper has put the Throne's yellow coats out. The guard won't dare strip those off.
 - The families have used every spare coat to wrap a neighbour's body for burial. Her husband has just finished sewing the shroud.
-- An old sailor recognises the men who robbed his sinking ship. He will take down every coat unless the judge comes to meet them.
+- A sailor knows the wreckers' stitch in every cuff. The Yao pay for coats by the rescue. He wants the pockets turned inside out.
 
 ## Fetch the sand back
 The Pocket Sail | 4 | 1
@@ -301,5 +301,5 @@ Its rule: At the first call for help the lodger must leave the bed to the coldes
 
 # Corners
 - In the lee of the last house a seal has got both front flippers into a coat and is working on the buttons.
-- On a black rock beside the slip a woman sits with a pot of white paint putting the names back on lifebelts.
+- A lamp boy trims the wick of the harbour light on a chart. The rock it stood on went under years ago.
 - A little bench behind the oil store faces inland for the use of sailors who have seen enough.

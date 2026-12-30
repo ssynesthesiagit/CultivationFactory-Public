@@ -1,7 +1,7 @@
 # City
 name: Setubandha
 size: town
-trades: Hire a diver by the span of his fingers and sell him the coins you lost off the bridge.
+trades: A diver can buy your lost money on the bridge. Look at the spread of his fingers before you sell.
 
 # Places
 - The Blind Wall | A wall under a brown pond has cracks of every width. Pay 1 CC to put an arm through a sleeve and guess which one needs a prop.
@@ -10,7 +10,7 @@ trades: Hire a diver by the span of his fingers and sell him the coins you lost 
 - The Dry Arch | A full arch of bread stands over a cook's board. Pull out a roll for 1 CC and pay for the lot if the crown comes down.
 
 # People
-- Sutteli | The Blind Wall | A diving mistress of 40 with very long thumbs, she closes her eyes whenever anyone asks for a measurement. | She felt a pulse in the practice wall. She offers two lessons for a swimmer who will take the other side and tap when it beats.
+- Sutteli | The Blind Wall | A diving mistress of 40 with very long thumbs, she closes her eyes whenever anyone asks for a measurement. | A wall has a pulse. Two lessons to swim round and tap in time. If it's the arch itself she'll call the divers out.
 - Marukko | The Hanging Stable | A groom of 55 with a grey queue, he makes a brushing motion whenever a horse comes into view. | He has fed a pair of horses for three days on credit. He offers 6 CC to bring the nobleman's purse down from the carriage box.
 - Tholumi | The Mouth Exchange | This copper spirit of 88 has a green tongue and remembers every hand that ever paid a bridge toll. | She has met a coin she cannot place. She offers its value twice over for the name of the diver who brought it up.
 - Kettuvan | The Dry Arch | A square baker of 27 with floury elbows, he gives each customer a minute to study the load. | His bread arch fell without a sale. He offers the broken rolls to anyone who finds which end of the board sank first.
@@ -36,7 +36,7 @@ With: The Span Sisters | Their pupils untie feed cords that catch under the arch
 - A driver has lowered one embroidered shoe and a promise of the other.
 - The otter is measuring a sneeze in reeds.
 - A groom is picking vinegar coins out of the oats.
-- Two divers at the pond are quarrelling over whose thumb fits a royal crack.
+- Two divers have found the same coin. The arch god wants the face.
 
 # Schemes
 ## The double pull

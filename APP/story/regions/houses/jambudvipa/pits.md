@@ -295,6 +295,6 @@ Its rule: At the first sound of a new spring the tenant must wake every family w
 - The merchant's son has learnt to call in his father's voice. He stole a string of oxen with it. The father wants him brought in before the ploughmen recognise him and take the law into their hands.
 
 # Corners
-- At the north gate a deaf potter sells cups with a little ledge for a finger inside the rim.
+- A deaf potter sells cups that carry the pit alarm to a finger curled inside the rim.
 - The street god of the singers sits facing a wall of wet clay to keep his replies for the night shift.
 - On the pit road the flour lines go up doorposts to meet those drawn by the bats hanging above.

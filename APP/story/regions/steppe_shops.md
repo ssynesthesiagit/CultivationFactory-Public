@@ -12,48 +12,48 @@ Secret: Seseg led the remounts round in circles to grow a second crop. Follow th
 
 ## The Brown Burr
 pills | town | 1
-Keeper: Toli | he, 21 | Burrs chase his boots across his blanket. | He wants to be the first in his family to wake to qi.
+Keeper: Toli | he, 21 | Burrs chase his boots across his blanket. | He wants to feel the wind in his chest before his borrowed pony goes home.
 Goods: He rolls a travelling burr in a strip of mint. It wriggles on your tongue. The first mile in the saddle gives you twice the usual qi.
-Never: He won't sell loose burrs. One customer rode all day trying to get away from the scratching inside his trousers.
-Price: Bring a worn felt sock for packing and save copper. Ask him to catch a particular burr and pay for his time.
-Queue: A failed pupil wants one more try before her horse goes back to its owner. She has only the return fare.
-Secret: Toli put burrs in the lining of his boots to carry them past the tea guards. Borrow a boot and shake it over a warm blanket for a dozen.
+Never: He won't sell to a rider who plans to sit still. The burr will go looking for a moving leg.
+Price: Walk back in worn felt socks and he'll pay for the burrs you catch. Pick a fast one and he charges for the chase.
+Queue: A failed pupil wants another mile with her mare before the owner takes it away at dusk. She's spent the fare home.
+Secret: Toli has been giving his own share of each ride's qi to the pony. Put a hand on its neck. The pony is waiting for him to breathe in.
 
 ## The Twin Lambs
 pills | village | 2
-Keeper: Erel | she, 65 | She carries two little rams carved from bone. | She wants to throw her elder twin once before they turn seventy.
+Keeper: Erel | she, 65 | She carries two little rams carved from bone. | Her twin has carried her over the ice every spring since she broke her collarbone. She wants a turn.
 Goods: Erel dries the milk inside a woolly plant called Lamb's Pocket. The soft pills squeak between your teeth. An old collarbone break stops grinding when you lift a man.
-Never: She won't buy split pods. A picker squeezed one dry and the ram it called broke her table.
-Price: Tap the pods loose with both fists for a discount. Bring a dog that worries sheep and she adds a shepherd's wage.
-Queue: A woman who hoists wool bales wants to get back to work. Her foreman has paid her off in fleece.
-Secret: Erel taught her tame ram to charge at a clap so rivals would leave the patch alone. Feed him willow tips and he'll lead you there.
+Never: She refuses split pods. The little ram inside calls its flock and every loose pod runs.
+Price: Help her work the patch before the flock moves for a saving. Bring a sheep dog and pay for the scattered crop.
+Queue: A wool carrier needs her shoulder back by morning. Her pay rides on the cart she must unload.
+Secret: The twins bet their carved rams on tomorrow's crossing. The elder will throw the bout if someone can show her that Erel can carry her safely home.
 
 ## The Anvil Rut
 pills | city | 3
-Keeper: Dorji | he, 39 | Square red marks cover his fingertips. | He wants to swing the great hammer at the spring gathering.
+Keeper: Dorji | he, 39 | Square red marks cover his fingertips. | He wants the smiths to lead the spring march for once. The riders always put them behind the dung carts.
 Goods: He chills Red Nail shoots that grow in deep wheel tracks in a saddle flask and pounds them into tablets. They taste of rust. A smith gains a winter's worth of qi in his hammer arm.
-Never: He refuses hot shoots. One drove itself through the bottom of his cart.
-Price: Lend him a heavy anvil to deepen the wheel tracks and save gold. Make him fetch it and pay for oxen.
-Queue: An armourer needs strength to finish a coat of mail. The buyer died owing him half the price.
-Secret: Dorji moved the trail flags to run the smiths over soft ground. Show the drivers the old firm track and they'll haul your goods free.
+Never: He won't take shoots from a halted wheel. They harden in his hand before he can chill them.
+Price: Lend weight to the forge cart for a saving. Make the team wait for you and pay for a lost stretch of shoots.
+Queue: An armourer wants to take the great hammer tomorrow. His best mail went to the riders in place of a fee.
+Secret: Dorji moved the flags onto soft ground to grow a crop deep enough to arm every apprentice. Help the first team out of the mud and the drivers will hear him at supper.
 
 ## The Camel's Lip
 pills | village | 1
-Keeper: Bolor | she, 31 | She talks through a gap in a wooden face guard. | She wants to eat a salted chop without flinching.
+Keeper: Bolor | she, 31 | She talks through a gap in a wooden face guard. | She wants to say her groom's name clearly before the families finish their disclosures tonight.
 Goods: She dips camel thorn tips in the bush's own thick spit and dries them on a shield. Bite through the sour crust and even the corners of a split lip knit together.
-Never: She won't buy juice scraped off a guard. A splinter sealed itself into her lip.
-Price: Bring two sacks of equal weight to load the bush and pay less. Spill the juice and pay for another picking.
-Queue: A flute player has a wedding tonight and a bleeding mouth. His fee comes after the dancing.
-Secret: Bolor loaded one bush unevenly to spit at thieves. Approach from the heavy side and you can gather the tips while it aims the other way.
+Never: She won't touch juice from a face guard. It closed her lip over a splinter at her own betrothal.
+Price: Bring balanced loads for the bush and save a few coppers. Tip it towards the guests and pay to clean their coats.
+Queue: A penniless flute player needs his mouth healed before he calls the wedding carts together.
+Secret: The player is her brother. Both split their lips on the same night when their father broke a promise. He'll show the matching scars if she can't tell the groom in time.
 
 ## The Rush Quiver
 pills | town | 2
-Keeper: Shono | he, 57 | His right shoulder sits higher than his left. | He wants to draw his mother's hunting bow to the ear.
+Keeper: Shono | he, 57 | His right shoulder sits higher than his left. | He needs a straight draw for tonight's flight. His mother's bow carries the call that brings her kin home.
 Goods: He scrapes the marrow from flying white rushes into little balls on his quiver lid. They taste of pond water. A shoulder that set crooked after a fall stretches to its old reach.
-Never: He won't take rushes caught on a taut string. The last one shot through his thigh.
-Price: Clap two wings together to flush the rushes and pay less. Ask for winter stock and pay for ice.
-Queue: A falconer can barely lift his glove. He has a fine hawk and no silver.
-Secret: Shono tethered geese in the reeds to save himself the clapping. Scatter grain beyond them and their wings will put a whole bed of rushes up for you.
+Never: He refuses rushes caught on a string. They're still pulling for their nesting ground.
+Price: Bring two wings to beat above the reeds for a saving. Ask him to disturb nesting birds and pay for the lost eggs.
+Queue: A falconer offers his glove. His shoulder won't lift high enough to release his bird at dawn.
+Secret: Shono heard his mother's call answered from under the ice last year. He'll share the winter stock with anyone who can get a lake fisher to listen tonight.
 
 ## The Stone Flock
 pills | city | 3
@@ -66,12 +66,12 @@ Secret: Alima fed the lead ewe powdered jade to make it easy to find. Follow the
 
 ## The Forked Stem
 pills | town | 3
-Keeper: Tenger | he, 70 | He taps his breastbone between customers. | He wants a partner who can beat a drum faster than his heart.
+Keeper: Tenger | he, 70 | He taps his breastbone between customers. | He wants a drummer close enough to hear his heart while he picks. The nearest tent keeps moving away.
 Goods: He crushes the forks of Hide Beater stalks in a horn cup. The pills thump against your teeth. Blood runs back into a fresh wound and the skin closes over it.
-Never: He won't buy from a lone picker. His last supplier died kneeling beside a stalk that had slowed his heart to a stop.
-Price: Keep time on his back for a cheaper dose. Interrupt a picking and pay for the lost stem.
-Queue: A butcher holds her forearm shut. All her money is tied up in a steer still on the hoof.
-Secret: Tenger tied padded sticks to his pony's saddle to beat his back at a trot. Copy the rig to harvest with only a horse for company.
+Never: He won't buy a lone picker's stems. They slow a heart till it needs another beat to follow.
+Price: Keep time against his back and save copper. Break the rhythm and pay for the stem he drops.
+Queue: A butcher holds her arm shut. She's already given her last sheep to the drummer.
+Secret: The drummer is her husband. Tenger sent his tent to the edge with the other spirit riders. Bring his drum to the patch tonight and the whole camp will hear whose heart skips first.
 
 ## The Cut Rein
 oils | village | 1
@@ -84,12 +84,12 @@ Secret: Selenge tied a second strip to her own belt to study the scout's mount. 
 
 ## The Soot Horn
 oils | town | 2
-Keeper: Orso | he, 52 | A black streak runs from his ear to his chin. | He wants the men who burnt his hay to come within bowshot.
+Keeper: Orso | he, 52 | A black streak runs from his ear to his chin. | He wants to warn his brother's tent before the night riders reach the winter hay.
 Goods: He shakes burnt dung and pine oil together in a horn. Smear a line across a bow. The string feels slack against your fingers and makes no sound when you loose.
-Never: He won't coat signal arrows. A whole flank once waited for a whistle that never came.
-Price: Bring dry fuel and pay less. Order enough for a night raid and he wants a horse.
-Queue: A sentry needs to shoot the wolf among the remounts without starting a stampede. Her pay is a share of the foals.
-Secret: Orso left the captain's bow untreated so his brother would hear the shot that starts the ambush. Follow his brother to safety when the string snaps.
+Never: He leaves signal bows alone. A flank once waited all night for the sound of a single string.
+Price: Bring fuel and pay less. Ask him to quiet a whole raid and he wants a fresh mount.
+Queue: A watch rider needs to spare the herd a fright when she shoots. The captain owes her a winter's pay.
+Secret: Her captain ordered every bow treated. Orso left his own brother's hunting tune scratched on the horn. Play it downwind at dusk and the hay guards will know to move the herd.
 
 ## The White Tail
 oils | city | 3
@@ -102,21 +102,21 @@ Secret: Mandal gave every decoy her own tail to spare her friends a wasted shot.
 
 ## The Low Thunder
 oils | town | 2
-Keeper: Khasar | he, 46 | He keeps a wad of fleece in each ear. | He wants a war drum that one man can carry at a run.
+Keeper: Khasar | he, 46 | He keeps a wad of fleece in each ear. | He wants the red arrow carried past his tent without waking his old war horse.
 Goods: He seals a scrap of drumskin in a twist of oiled hide. Stamp on it and a deep beat shakes the ground. Horses rear and you feel it in your knees.
-Never: He won't sell near a foaling pen. A mare kicked his folding bench to pieces.
-Price: Bring a torn drumhead and pay less. Ask for a trial and pay for the animals he must move.
-Queue: A shepherd wants to turn a mounted raid away from her flock. She has nothing smaller than a ewe.
-Secret: Khasar buried three twists along the approach to his cart after a beating. Walk in his wheel tracks and let your pursuers take the shorter way.
+Never: He won't sell beside the remounts. Even a pensioned horse tries to answer the charge.
+Price: Bring a split drumhead and save copper. Ask for a trial and pay to lead the herd away.
+Queue: A shepherd wants the raiders off her flock tonight. She has only the ewe that leads it.
+Secret: His horse has followed every muster since its rider died. Khasar buried three twists along the way home. Set them off in turn and the mare will follow the beat back to her foal.
 
 ## The Saddle Bath
 baths | village | 1
-Keeper: Ujin | she, 59 | She sits astride a tub with her skirts tucked into her boots. | She wants to finish a night of practice beside her lame mare.
+Keeper: Ujin | she, 59 | She sits astride a tub with her skirts tucked into her boots. | She wants her mare beside her when she takes the first watch on the winter road tonight.
 Goods: Ujin slings a hide full of warm juniper water beneath a saddle frame. Sit with your legs in it and stiff knees ease enough to hold a riding seat till dawn.
-Never: She won't heat the bath with red stones. One burnt through the hide and scalded her mare.
-Price: Carry water up from the hollow for a saving. A second heating costs a sack of dung.
-Queue: An old bowman needs to practise the seated draw. His pension is three bags of salt.
-Secret: Ujin dug a shallow pit under her bath so her mare could lie beside her. Lift the hide and you have a sheltered bed for an injured horse.
+Never: She won't heat red stones under the hide. Her mare still shies at the hiss.
+Price: Carry the water at a walk for a saving. A second heating takes a sack of dung.
+Queue: An old archer wants his seat back before the watch is called. His pension comes in three bags of salt.
+Secret: He gave Ujin the mare when he could no longer ride. She dug a hollow beside the bath so the mare could lie down and choose whose knees to warm tonight.
 
 ## The Breath Cups
 baths | city | 2
@@ -138,30 +138,30 @@ Secret: Yesui saved a bud from the dead herdsman's funeral fire for his dog. Let
 
 ## The Salt Crust
 baths | village | 1
-Keeper: Arban | he, 40 | Salt rims the legs of his trousers. | He wants his father to sit through the night without getting up to check the weather.
+Keeper: Arban | he, 40 | Salt rims the legs of his trousers. | He wants his father to trust a blind guide with the salt train before the pass closes tonight.
 Goods: He boils black tea with salt skimmed off a dead lake. The first mouthful puckers your cheeks. After that you can feel a change in the wind against your teeth with your eyes shut.
-Never: He won't brew it in iron. He spent a whole night tasting the buckle of his saddle.
-Price: Skim the pan while he sits and pay less. Ask for tea away from the lake and pay camel hire.
-Queue: A blind kite hand wants to practise judging gusts. His last coins went on a silk patch.
-Secret: Arban spread a wet hide to catch the salt spray for himself. Scrape the white side at dawn for enough salt to make a pot.
+Never: He won't use iron. The taste of a buckle once kept him riding into a headwind till dawn.
+Price: Skim salt as the camp rolls by for a saving. Off the lake road he adds camel hire.
+Queue: A blind kite hand offers his patched silk for a taste. He needs the lead driver's wages.
+Secret: Arban's father follows the blind man every evening to learn where the gusts come through. Take him a cup on the ridge and he'll let the guide call the first turn.
 
 ## The Short Spear
 smith | village | 1
-Keeper: Erdene | she, 35 | She carries a little anvil against one hip. | She wants to bring a boar home on her own spear.
+Keeper: Erdene | she, 35 | She carries a little anvil against one hip. | She wants a wood hunter to guide her back to the sow she wounded on the last move.
 Goods: At a folding forge she beats a crossbar into a boar spear a hand below the point. You feel the bar bite when a charging beast tries to run up the shaft at you.
-Never: She won't fit a long shaft for scrub. Her first caught between two birches and the boar got past.
-Price: Bring straight birch for a saving. Ask for a boar's head in silver on the bar and pay a week's wages.
-Queue: A root picker needs a spear for the sow digging beside her patch. She has only a basket of roots.
-Secret: Erdene baited a pit with those roots to get her boar. Look for fresh birch cuttings before you follow the tracks across it.
+Never: No long shafts in the birches. She caught hers between two trunks and lost the sow.
+Price: Show her a second gap out of the wood for a saving. Ask for silver work and pay a week's wages.
+Queue: A root picker needs a spear to reach her winter store. The sow is digging up her payment.
+Secret: The hunter calls the sow his aunt. Erdene will put the spear away if he leads her in to offer the beast a strip of blue cloth for the wound before the herd moves.
 
 ## The Sled Hammer
 smith | town | 2
-Keeper: Bileg | he, 61 | His hammer rides on a little sled pulled by a dog. | He wants enough iron to shoe the whole winter caravan.
+Keeper: Bileg | he, 61 | His hammer rides on a little sled pulled by a dog. | He wants the last sled over the ice before his old dog follows its first master north.
 Goods: He cuts teeth into the back of a rider's axe and hardens them in snow. Swing it behind you on ice and the teeth catch hard enough to stop a slide. He recuts worn teeth at each halt.
-Never: He won't grind an edge on both sides. A driver opened his thigh climbing back on a sled.
-Price: Pull the sled uphill and pay less. Bring a blade chipped on stone and pay by the missing tooth.
-Queue: A lake hunter needs an axe to get out on the first ice. His money comes from the catch.
-Secret: Bileg cut a line of test holes to choose the crossing for his oxen. Follow the plugs of blue ice to stay on the thickest stretch.
+Never: He won't sharpen both sides. A driver cut the harness trying to stop a slide.
+Price: Pull the hammer up the bank for a saving. Strike rock and pay by the tooth he replaces.
+Queue: A fisher needs an axe to cross tonight. The only skin he can pledge still belongs to a living otter.
+Secret: The dog's master died on the crossing. His grave moves under the ice and the dog follows the cracks. Bileg plugs each with blue ice. Follow the unbroken strip beside it.
 
 ## The Hollow Point
 smith | city | 3
@@ -219,12 +219,12 @@ Secret: Yeke packed the bell with wax to make it fail when a general tried to bu
 
 ## The Winter Coat
 pawn | village | 1
-Keeper: Urna | she, 63 | She wears a coat with sleeves of six different furs. | She wants to take every coat back to its owner before snow.
+Keeper: Urna | she, 63 | She wears a coat with sleeves of six different furs. | She wants to return the coats before the families send for drummers to call their missing souls.
 Goods: She lends on winter clothes from a pack saddle. Her best unclaimed coat has two fox skins sewn fur to fur. Slip your hands into the breast and your fingers warm up to the nails.
-Never: She won't take a summer coat in winter. A man pledged his last dry clothes and froze that night.
-Price: Carry a bundle to the next halt and pay less interest. Leave wet fur and pay for drying.
-Queue: A shearer needs her coat back for a ride north. She's been paid in lambs too young to travel.
-Secret: Urna let the shearer's mother sew silver into the hem to keep it from a gambling husband. Ask the mother to come and open the seam.
+Never: She won't take a sleeper's coat. A white hare followed one into her bedding and never left.
+Price: Carry a bundle to its own fire for less interest. Wet fur costs extra to dry without losing the scent.
+Queue: A shearer needs her mother's coat before the drummer leaves. All she has is a lamb too young to wean.
+Secret: Urna fed the hare crumbs from the shearer's tent. Hold the coat open when the lamb calls and see whose shoulder the hare settles on.
 
 ## The Empty Scabbard
 pawn | town | 2
@@ -237,12 +237,12 @@ Secret: Koke lent her blade to his cousin for protection. Take her to the cousin
 
 ## The Silver Harness
 pawn | city | 3
-Keeper: Odon | she, 49 | She weighs silver on a scale hung from her plait. | She wants a team fine enough to draw a bride's wagon.
+Keeper: Odon | she, 49 | She weighs silver on a scale hung from her plait. | She wants a bride to take her mother's team instead of the groom's fine parade horses.
 Goods: She advances gold on parade harness from a cart lined with calfskin. A forfeited breast strap carries silver fish on little pivots. Run a finger along them and they swim upstream.
-Never: She won't take bits. A debtor put a rope in his stallion's mouth instead and lost three teeth.
-Price: Redeem the harness before moving day and save the cartage. Leave it on a horse and pay for oats.
-Queue: A driver needs the silver fish back for his employer's wedding. He pawned them to buy oats when his wages stopped.
-Secret: Odon bought the drivers' unpaid wages for half their worth. Bring them together at the wedding and the bride will hear what her groom owes before she ties the knot.
+Never: She refuses bits. A debtor tried to lead a team on voice alone and came back three teeth short.
+Price: Redeem before the move to save cartage. Leave a team in harness and pay for oats.
+Queue: A driver needs the silver fish by tonight's wedding. The groom paid him in a share of a boat he can't find.
+Secret: The fish turn towards the water where the bride's mother winters. Odon took the harness to hide the lake kin till the match was made. Fit the strap before the third evening and the bride can speak for herself.
 
 ## The Mare Book
 books | village | 1

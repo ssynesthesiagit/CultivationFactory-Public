@@ -1,7 +1,7 @@
 # City
 name: Ashvaloka
 size: town
-trades: Sell a saddle by the mile or hire a mule to remember what you said when you bought it.
+trades: Saddle hire runs by the mile. The mule can give your exact words in court. Ask her fee first.
 
 # Places
 - The Hanging Mile | Saddles swing above a terrace on ropes of plaited mane. For 1 CC ride one through a hundred jolts before buying.
@@ -10,7 +10,7 @@ trades: Sell a saddle by the mile or hire a mule to remember what you said when 
 - The Apple Roof | Riders pitching apple cores into the chimney get a second helping of millet for nothing. The first costs 1 CC.
 
 # People
-- Peruvatti | The Hanging Mile | A saddler of 51 with immense wrists, she rocks each customer herself and stops at the first swear word. | She needs a rider with a sore back to test a felt lining before the guard buys. She offers a saddlebag.
+- Peruvatti | The Hanging Mile | A saddler of 51 with immense wrists, she rocks each customer herself and stops at the first swear word. | The guard wants softer saddles. She offers a saddlebag to a sore rider who'll let the mule give its side first.
 - Kottivel | The Deposition Trough | This speaking mule of 29 has a white muzzle and gives dates by the crops he ate that year. | He needs a reader to check his first deposition against a new copy. He offers a lift up three terraces.
 - Nallurmi | The Spare Rump | At 36 this red-haired modeller kneads clay with her feet and measures horses with her arms round them. | Somebody has narrowed a royal mount overnight. She offers 6 CC for a fresh girth measurement before she fires the model.
 - Sevuttan | The Apple Roof | A cook of 64 with one pink eye, he catches the cores in a sieve above the millet. | He found a courier's seal in the sieve and offers breakfast for a week to find which roof guest lost it.
@@ -37,7 +37,7 @@ With: The Felt Seats | Saddlers send disputed accounts to the trough and get rel
 - The clay likeness of a stallion has received a proposal from a mare's owners.
 - A mule has asked for a deposition to be read again at chewing speed.
 - Two grooms are jolting a sleeping customer gently to see how far he gets.
-- An apple core tied to a letter has earned its sender another bowl by return.
+- A mule has named the road her rider swore to. His brother is getting off.
 
 # Schemes
 ## The red bench

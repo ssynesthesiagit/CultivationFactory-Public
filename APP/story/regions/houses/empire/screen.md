@@ -3,7 +3,7 @@ name: Lantern Screen
 order: troupe
 size: small
 line: These travelling players bring shadow puppets to life. Their villain's been collecting rent on stage for two hundred years.
-creed: We'll teach you to bring a little copy of yourself to life on the screen. First you cut out the figure. Then we take turns working the rods at every show until one evening it walks off to earn its own living. You might think you'll miss it. Wait till it comes back to ask for its share of the takings.
+creed: The town pays craft rates for Wood. That's the puppet and the hands that work it. Water gets it off the screen and Fire makes you believe it can earn a living. You'll learn all that under the inspector's nose. When your little copy comes back for its share, try telling it how little a craftsman gets.
 law: Only say the last line of a play aloud when you have an audience.
 trial: Play servant to the Landlord in a show where tenants drown his rent collector. Keep the Landlord dry from dusk till dawn. Slip out of character and your puppet takes over one of your joints. Finish for a black coat, a bed under the stage and washing duty.
 host: a thin old man with a green nose and beautifully mended cuffs
@@ -22,32 +22,32 @@ wants: books
 Mistress Tam of the Accounts | A dressmaker of 64 with a soft round face, a bamboo measure laid along her forearm and a needle working in and out of her cuff while she talks. | The troupe owes her for every costume on the road. She has sewn the unpaid bills end to end and will stretch them from the theatre to the magistrate's house on opening night.
 The roofs at Backstage come down in steps to the wagon road to Qianjie. The lower houses sew for the theatre and the upper houses have a view of everything that goes on behind the screen. The upper houses let seats.
 - When a wagon comes home the tailors stretch a cord across the street and let the driver through when he pays for the costumes.
-- In the play about the rent collector the audience stamp to make thunder whilst the tenants drown him in the rain.
+- The crier calls for the lord's pleasure to begin. The lord's box has gone round the country holding onions.
 - A man at the tea stall sells news of the parts the travelling players have given their neighbours in the next town.
 
 # Places
 - house | Lantern Screen | A theatre of black wood up on legs over a gully full of tree ferns. At the back a bridge with one rail leads straight onto the beds of the travelling wagons.
 - start | The Extra Bed | A lodging for candidates and visiting relatives. The bedsteads have little cotton curtains on rings. Draw them at night and the doings of the room come out very clearly on the cotton.
-- gate | The Bill of Parts | A jointed leather puppet hangs from each peg of a great board under the tea stall eaves. Candidates turn the puppets over to read the duties of each part.
+- gate | The Bill of Parts | Permits for Shadow and Illusion share a nail. The inspector has a speaking part in both shows. He can stop either by forgetting his line.
 - market | The Nose Fair | On high counters rows of false noses stand ready for the players. A stallholder who knows the local magistrates will pick out a likeness for each town on the road.
 - hall | The Green Room Under the Rain | A room papered with playbills. Work for the house goes on the wall facing the benches and work on the road goes opposite. The roof leaks on both companies equally.
 - mat | The Thunder Boards | The lowest players sleep under the loose planks that give the sound of bad weather when kicked. The first warning of a storm is a foot feeling about for the loose plank above the pillow.
-- books | The Last Leaves | The last page of each play hangs apart from the rest. Anyone reading an ending bites a strip of felt to keep from saying the last line aloud.
+- books | The Last Leaves | Patterns for the faces of officials survive each change of office. A new nose costs the town extra. Appointments pays to have the ears right.
 - chamber | The Still Wick | A single lamp in a box lined with polished tin. A sitter casts nine shadows on the lid and brings them into one by drawing the breath in through the corners of the mouth.
 - ring | The White Calico | A fighting floor between a row of oil lamps and the theatre cloth. From the benches a fighter at the back looks a good deal bigger than the one about to hit them.
 - yards | The Court of Hinges | A roofed yard hung with little jointed figures of people still alive. The company practises getting the walk right while the originals come to the well or hang out washing.
-- kitchen | The Property Kitchen | The supper things and the stage things live on opposite shelves. A dish of carved turnips has played a fine roast pork for six years and smells quite strongly of gravy.
+- kitchen | The Property Kitchen | For six years the Rui have had the same carved goose at supper. The guests take turns making it ask how much it owes for admission.
 - more | The Landlord's Lodging | The puppet who plays the Landlord has collected rent on stage for two hundred years. He lives under a paper umbrella in a room with a bed as long as a forearm.
 - more | The Returning Bridge | Planks over the gully, wide at the theatre end and narrow at the wagons. The actors meet their replacements here and walk backwards with them for a bit to get the legs alike.
 
 # People
 - host | Uncle Green Pip | The Bill of Parts | A thin actor of 68 with a patch of green on his nose. He can get a laugh by putting his head round a door at the right moment. | He played a magistrate for so long on the road that Qianjie sent him his pension. The real magistrate is due here for a benefit and expects to be recognised.
-- clerk | Douzi Half a Share | The Green Room Under the Rain | A sharp little woman of 38 with a mouthful of brass pins which she shifts from cheek to cheek to mark a change of speaker. | She pays the tailors from her own share and tells the players the costumes are theirs. Tomorrow she loses her house unless the troupe repays her.
+- clerk | Douzi Half a Share | The Green Room Under the Rain | A sharp little woman of 38 with a mouthful of brass pins which she shifts from cheek to cheek to mark a change of speaker. | The Rui owe for years of borrowed crowds. She has pinned the bill inside the goose. If the beak opens at supper the tailors can serve their claim before witnesses.
 - judge | Old Man in the Pit | The Green Room Under the Rain | Ninety, with a long new beard and two small cushions tied on behind. He gives his whole attention to whoever is having trouble getting a word in. | He can remember every player whose puppet took over their part. He still buys two seats when his wife's puppet performs, in case she comes home.
 - inn | Red Bean Huaizhi | The Extra Bed | A gracious landlady of 40 with a big red mole on the chin. She knocks on the bedpost and waits for the end of the scene. | She used to let penniless actors sleep here for a song. Her son has bought the inn and she needs to find beds for six old friends before he takes over.
-- mate | Luozi the Front Half | The Thunder Boards | A boy of 18 with powerful thighs who spent five years as the head of a festival lion. He takes any steps two at a time. | He wants the hind legs to join the troupe. They had an argument over the proceeds in Qianjie and he has had to do the whole lion ever since.
+- mate | Luozi the Front Half | The Thunder Boards | A boy of 18 with powerful thighs who spent five years as the head of a festival lion. He takes any steps two at a time. | His old partner in Qianjie wants half the lion's fee. He agrees. The guild pays the back legs as porters and has taken away his head for saying so.
 - mate | Yu Sanni | The Court of Hinges | A quiet paper cutter of 26 with a nick in the end of a long nose. She holds people's faces between finger and thumb at a distance. | She sent her puppet out to collect her wages. It has spent the lot on a silk lining. She wants the coat back before the tailors see it.
-- mate | Lucky Half Sole | The Property Kitchen | A former shoemaker of 54 with quick grey eyes and a fine voice for a wronged woman. He sings to the turnips while he peels them. | He made the Landlord's first pair of silk shoes after joining the troupe. He needs them back to prove to his old guild that he can still do fine work.
+- mate | Lucky Half Sole | The Property Kitchen | A former shoemaker of 54 with quick grey eyes and a fine voice for a wronged woman. He sings to the turnips while he peels them. | He made the Landlord silk shoes. The guild will take him back if he proves a puppet wears through leather at the same rate as a taxpayer.
 - master | Mistress of a Hundred Wrists | The Court of Hinges | A woman of 49 with great bags under her eyes. Little copies of her climb down from the shelves to greet visitors. | She has trained a dozen little copies of herself to help with lessons. One has asked for wages and she fears the others will hear.
 - master | The Widow Baihe | The White Calico | A short stout woman of 57 with a beautiful speaking voice, who cries at the funny parts and takes an orange into every performance. | Her late husband played the rent collector. His puppet comes to share her orange after every show. She wants to retire but fears it will die if the play closes.
 
@@ -95,7 +95,7 @@ The Court of Hinges | Way of Puppetry | 11
 She hangs a figure of the pupil at the far end of the yard and puts the rods in their hands. She calls for a bow. The first one of the two to straighten up has to do it again.
 Takes: A hand who has made two figures carry a stretcher and given the weight to the one going downhill.
 Says: "I could see how heavy that patient was. Let me show you how to get him up the stairs."
-Forbids: Straightening a puppet's back to flatter a paying customer who walks bent double.
+Forbids: Making a puppet bow from the waist to a man who only paid for the neck.
 Leaves: She gives the pupil the rods of their own figure and pays them for the last performance they gave together.
 
 ## The Widow Baihe
@@ -103,7 +103,7 @@ The White Calico | Way of Illusion | 13
 She sets an empty bowl before her pupils. Each must describe peeling an orange until the front row can smell it. When somebody reaches out for a piece she lets them try their hand at fish.
 Takes: Anybody who has got an audience to lift their feet clear of a flood with a single wet cough.
 Says: "That was good water. I could taste the little dead things in it."
-Forbids: Frightening an audience so badly that somebody runs for the door.
+Forbids: Showing a court robe in Fire before the inspector has counted the dragons.
 Leaves: She wishes them good fortune on the road and sends a shower after them as far as the first bend.
 
 # Tests
@@ -118,7 +118,7 @@ The magistrate pays for any likeness that helps catch a fugitive, and the player
 ## A full house on credit
 The White Calico | 7 | 3
 The players owe the tailors two hundred years' worth of bills. Win the lamp by performing the last act of The Landlord of the Rain for them before midnight. If every tailor stays to hear the last line they'll forgive the debt, otherwise they'll take the costumes.
-- The tailors take back a yard of cloth at every change of scene. By the drowning there will be just enough screen left for a hat.
+- The tailors hold a licence for clothes worn by men. If the Landlord undresses they can seize his robe.
 - The Landlord refuses to come out of his little room. He wants a tailor to mend the hole in his umbrella first.
 - A rival troupe promises the tailors double the debt if they leave early. The youngest tailor needs his share tonight to save his shop.
 - The road company needs the same puppet tonight. The wagon master has packed his legs and refuses to leave without the rest.
@@ -127,7 +127,7 @@ The players owe the tailors two hundred years' worth of bills. Win the lamp by p
 ## Give the town its knees
 The Court of Hinges | 3 | Sleight of Hand
 Put fresh horn pins in the knees of the market puppets before the scene in which they all kneel for rain.
-- A fishwife sees her figure rise without help for the first time in years. She comes round with a fish for {name}.
+- A fishwife gets up before the prefect. The pit takes up her cry of relief and {name} gets a bow.
 - The melon seller's puppet pitches head first into the scales. The seller demands his money back before his customers see the scene.
 
 ## Take the rain in
@@ -183,7 +183,7 @@ Last spring a player wearing a false copy of the magistrate's nicked nose ordere
 ## Collect the hems at dusk
 Backstage | 3 | 1
 The tailors kept the bottom foot of every robe until the company paid its debts. Tonight they have lent the hems back for one performance. Sew them on before the procession or the audience will see the bride's muddy boots.
-- A tailor sewed the magistrate's hem to the prisoner's gown. The magistrate himself is in the front row to see his new robes.
+- The magistrate's hem has the prisoner's rank sewn into it. Both men look forward to the promotion.
 - The bills are sewn inside each hem. A creditor has paid the dancers to lift their skirts so everyone can see what the company owes.
 - The bride's train still runs back to the sewing room. The seamstress has caught her sleeve in it and the procession has begun.
 
@@ -211,7 +211,7 @@ A merchant has come for his bride, but he married a travelling puppet acting for
 ## Bring the Landlord home
 The Landlord's Lodging | 8 | 3
 The puppet who plays the villain in The Landlord of the Rain has missed his first entrance in two hundred years. Only his umbrella appeared. Find him before the scene where the tenants drown his rent collector or the audience will want its money back.
-- He is up the hill collecting real rain in the folds of his gown. The gully has run dry and a crowd below has put a price on the first drop.
+- The inspector has called him as a witness in a rent case. The clerk will let him go as soon as someone swears to working the rods.
 - The travelling players have put him up for a night in the town where his original lived. He wants a day to see what became of the tenants.
 - He is in the pit with a ticket. He wants to hear the end of the play from this side and has brought a figure of {name} to collect in his place.
 
@@ -301,4 +301,4 @@ Its rule: The Landlord pays for a private stair to the little house. The lodger 
 # Corners
 - A little flight of painted stairs on the wall of the tea stall goes up to a real pair of slippers.
 - In a yard below the tailors' windows a man tries on a patched coat whilst his wife pours water over him.
-- A woman at the wagon turn rents out the shoulders of a very tall cousin for a view of the stage.
+- A puppet in a green cap takes down the laughter in the front row with a brush made of a single hair.

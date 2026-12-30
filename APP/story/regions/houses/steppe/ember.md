@@ -294,6 +294,6 @@ Its rule: At the call for a search the lodger goes out first in the coat of the 
 - Six is the weight at which the clerk must call in a judge. The cook and her brother sold all six bags. They have put the money down on a team to start a line of their own.
 
 # Corners
-- At the cheese kettle a driver sharpens the edge of his spoon on a lump of salt the size of a saddle.
+- A driver pares salt into the cheese pot. The cook calls out the names of those whose shares go in.
 - Beside the empty panniers three women take turns mending a single great mitten for carrying the fire bowl.
 - A little way beyond the kneeling cloth the oldest yak in camp takes his ten paces each morning for a handful of grain.

@@ -19,8 +19,8 @@ trades: Buy a page that will take back a sentence or sell the blank half of a po
 # Powers
 ## The Spare Edge
 a cutters' guild | court paper remnants | Meng Suyue | 3
-The cutters sell clean edges by the finger and written edges by the word. A poet can leave a deposit for the next wide margin. An anxious family can pay the same amount to have it burnt before the poets arrive.
-Secret: Meng wants Dai to read out all the written edges before sale so she can charge for the best phrases. She has sent him a roll of narrow slips and promised him half of anything that makes the listeners laugh.
+The cutters sell clean edges by the finger and written edges by the word. A poet can leave a deposit for the next wide margin. An anxious family can pay the same amount to have it burnt before the poets arrive. Dai tries the funniest bits aloud.
+Secret: The Meng stationers are buying the right to publish judgments. The narrow roll offers Dai half the takings on any edge that gets a laugh. Meng needs to hear him read them before she sets a price.
 Against: The Lower Voice | The listeners tell families which pieces to buy back before bidding opens.
 With: The Lower Voice | Dai can tell where a sentence ends when the ink runs through three folded sheets.
 
@@ -32,11 +32,11 @@ Against: The Spare Edge | The cutters leave just enough of a name on a slip to i
 With: The Spare Edge | Meng supplies thin paper that will rise up the shaft on a puff of air.
 
 # Goings
-- A poet has bought the bottom of a tax demand for the excellent way it ends.
-- Two brothers are leaning over the well to hear which of them sounds older in writing.
+- Metal cuts the sentence. A judge must use a fresh edge for an appeal.
+- A boy rules a margin for the seal of a court abolished long ago.
 - The rice cook is serving a customer under an umbrella and watching the rim very closely.
-- A guest has turned his board over to see if the other side will finish the sentence.
-- The paper roof has come down a handspan under the weight of a newly extended title.
+- A caller leaves room at the foot for a host to improve his compliment.
+- A cutter saves the words of an acquitted thief. Her best customer walks out.
 
 # Schemes
 ## The laugh below

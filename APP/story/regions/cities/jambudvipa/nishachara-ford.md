@@ -98,7 +98,7 @@ Five shuttered lanterns stand in a straight row numbered one to five. Call befor
 - Three men on Coin Stoops have dropped the same borrowed copper and their relief shadows are fighting over who should give it back.
 - A big dog has shed its winter coat and two little black dogs are shaking themselves dry on the wall behind it.
 - Pavai is letting out a wedding shadow to allow for a turban the bridegroom forgot to wear to the fitting.
-- At the Dry Crossing a woman has caught her husband by the ear just short of a very expensive river fish.
+- A woman at the Dry Crossing refuses to leave her shadow in pawn. It knows the way home and she doesn't.
 - Patrol Mistress Kala's shadow has arrived a pace early at the saluting place and found the relief already asleep.
 - A wheel of the lost oil train is turning slowly across the back of a guard who took daylight work to get clear of it.
 - A teacher from Uttarmath has brought the bearers' old carrying pole to measure the free room he was promised.

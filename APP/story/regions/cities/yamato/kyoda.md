@@ -10,7 +10,7 @@ trades: Hire a steady hand to wear your colours and buy back the clean half of t
 - Shrine of the Third Bow | Keeper Mitsuho brings a clean cuff to the sand kami who preserves the footprints of the party he thinks should apologise. Nobody may sweep inside the rope.
 
 # People
-- Hisamitsu | The Borrowed Back | The crest tailor of 45 has a long upper lip and pins a patch in place with his chin. | Two clients have sent identical crests. He offers a spare coat for a runner to get leave to turn one bird upside down.
+- Hisamitsu | The Borrowed Back | The crest tailor of 45 has a long upper lip and pins a patch in place with his chin. | Two clients sent the same crest. He offers a spare coat to anyone who can get one brother to fight in their mother's colours.
 - Itonami | The First Cup | A tea seller of 58 with an impressively level gaze, she pours with both elbows tucked against her waist. | Her left spout runs slow at the sight of one client. She offers 5 CC for someone to change seats with him and try it.
 - Mitsuho | Shrine of the Third Bow | This keeper of 34 has a round face and a habit of stepping exactly in a visitor's tracks outside the rope. | A set of prints has come in backwards from the water. She offers a silver to a swimmer who will search for a discarded coat.
 - Yuzumaro | The Finger Orchard | A fruit grower of 66 with swollen knuckles, he always cuts a plum into five equal pieces for company. | A man has paid to have one pine bent lower overnight. He wants a witness to the original height and offers a basket of fruit.
@@ -34,7 +34,7 @@ With: The Pinned Birds | The tailors give the tea girls a scrap of each client's
 # Goings
 - A tailor has turned a duck into a hawk on one side and is waiting for instructions about the other.
 - Two clients are measuring the distance between their cups with a spare sword belt.
-- A plum has come down with a little square of cuff still caught on its cord.
+- A champion begs pardon in advance. The seconds fetch longer blades.
 - Both champions have bowed to the same set of footprints and gone off together for breakfast.
 - The doctor is trying to close his hand round five cups while the grower counts aloud.
 

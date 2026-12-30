@@ -1,7 +1,7 @@
 # City
 name: Vamsapura
 size: town
-trades: Buy a bamboo room afloat and pay a knotter to put it upstairs when you get it home.
+trades: Bamboo rooms arrive by water. Hire a knotter to tell the upstairs from the raft.
 
 # Places
 - The Floating Upstairs | Four furnished rooms ride on separate rafts beside a bare ground floor. For 1 CC visitors can try a bed while the seller rocks the foundations.
@@ -10,7 +10,7 @@ trades: Buy a bamboo room afloat and pay a knotter to put it upstairs when you g
 - The Short Shadow | Poles stand upright through holes in a high walkway. At noon buyers chalk the shadows on the boards and come back to see which poles have shifted.
 
 # People
-- Mudivel | The Knee School | A knot teacher of 57 with deep grooves in both kneecaps, he ties his beard up before a demonstration. | His best joint slipped on a bridal room. He offers a coil of good rope for someone to test the fibre left in the soaking tub.
+- Mudivel | The Knee School | A knot teacher of 57 with deep grooves in both kneecaps, he ties his beard up before a demonstration. | A bridal joint slipped. A coil of rope to test the soaking tub. Both families blame the knot and he tied it himself.
 - Arumpuli | The Floating Upstairs | A broad half-spirit of 43, she sells rooms and walks across the water to straighten a prospective buyer's pillow. | She financed a fourth room with the first three deposits. She offers 6 CC to find a tenant who can pay before the boats separate.
 - Sottali | The Split Lunch | A cook of 64 with a green thumb, she judges the rice by the pitch of escaping steam. | One tube plays a wedding air and refuses to split. She offers a week's meals for a flute maker who will open it without spoiling lunch.
 - Kuruventhali | The Short Shadow | A speaking crane of 32, he marks shadows with chalk held between the toes of his raised foot. | His own shadow has been sold as a crooked pole. He offers half the sale price for help proving it moves when he does.
@@ -36,7 +36,7 @@ With: The Crossed Knees | The school certifies each lift and the fleet gives you
 - A buyer is asking for the view on the other side of his own house.
 - Three pupils have carried a bouncing customer right down to the river.
 - A chalk line has acquired toes since the crane went to lunch.
-- Two diners are blowing across their empty rice tubes to find the missing part of a wedding air.
+- Two diners are piping a marriage tune through the walls. Upstairs a stranger has answered.
 
 # Schemes
 ## The sitting examination

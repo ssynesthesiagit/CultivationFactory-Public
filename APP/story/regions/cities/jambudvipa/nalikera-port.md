@@ -1,7 +1,7 @@
 # City
 name: Nalikera Port
 size: town
-trades: Sell a storm's worth of fallen nuts and buy a cabin roof that folds into your dinner basket.
+trades: Fallen nuts belong to the storm till the catchers settle. Their cabin roofs fold into baskets.
 
 # Places
 - The Fall Court | Chalk circles under a leaning palm show where a nut struck and where it stopped. For 1 CC hire a witness to the bounce.
@@ -10,7 +10,7 @@ trades: Sell a storm's worth of fallen nuts and buy a cabin roof that folds into
 - The Wick Race | A hundred short wicks burn along a sheltered bench. Bet a copper on which grower's oil lasts through the tide.
 
 # People
-- Mattulasi | The Fall Court | A sturdy nut catcher of 39 with a dented brass hat, she gives evidence with both feet firmly together. | A nut bounced from her hat into a private yard. She offers a day's oil for anyone who saw the first contact.
+- Mattulasi | The Fall Court | A sturdy nut catcher of 39 with a dented brass hat, she gives evidence with both feet firmly together. | Her hat sent a nut over a wall. A day's oil if you saw the first strike. The house says the storm delivered it in person.
 - Vennadu | The Wick Race | At 52 this lamp dresser has yellow fingers and trims his beard to the length of the winning wick. | His shortest wick has burnt since yesterday. He will pay 5 CC to watch the bench while he gets some sleep.
 - Peyarini | The Half Hulls | This talking gull of 26 sells cups in a piercing voice and accepts small fish at a generous rate. | She sold two left halves to a wedding party. She offers a cup apiece for help matching them before the toast.
 - Kottumelan | The Leaf Berth | A wiry landlord of 67 with a green headcloth, he greets guests by estimating their weight in sardines. | A guest has stitched a purse into the roof. He wants a witness to the opening and offers two dry nights.
@@ -36,7 +36,7 @@ With: The Brass Hats | The dressers light the fall lines before dawn and get fre
 - A guest has woken to find his roof halfway down the fish steps.
 - Two gulls have entered a matched pair of cups in a swimming race.
 - A lamp dresser has measured his beard against the wrong post and lost a wager.
-- A catcher is wearing her new hat upside down to collect the oil it saved.
+- A catcher wants the wind paid off before the temple takes its oil.
 
 # Schemes
 ## The hats on the lamps

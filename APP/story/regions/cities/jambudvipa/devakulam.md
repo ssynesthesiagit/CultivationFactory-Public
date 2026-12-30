@@ -1,7 +1,7 @@
 # City
 name: Devakulam
 size: town
-trades: Buy a share in a stretch of clear water or sell a clean sheet against a hospital debt.
+trades: A clean sheet earns a sick man credit. His kin bid for the water to wash it in.
 
 # Places
 - The White Furrow | A sheet pegged along the ditch shows every fleck coming down from the tank. Farmers pay 1 CC to have the first stain cut out for evidence.
@@ -10,7 +10,7 @@ trades: Buy a share in a stretch of clear water or sell a clean sheet against a 
 - The Backwater School | A turtle draws channels in the mud with his tail. For 1 CC pupils try to get a cupful to their own rice without wetting his feet.
 
 # People
-- Vilumai | The White Furrow | At 43 this thin stain cutter wears a necklace of cloth squares and speaks with painful precision. | Her first square today is black on the upper side only. She offers 5 CC to find what passed over the sheet before sunrise.
+- Vilumai | The White Furrow | At 43 this thin stain cutter wears a necklace of cloth squares and speaks with painful precision. | Her first sheet went black on the sky side. Find what flew over for 5 CC. The ward means to charge the man who lay under it.
 - Arasettu | The Fold Meadow | A broad half-spirit of 38 with soft white paws, he counts linen and hates a sharp crease. | He owes the healers nine sheets that went out as evidence. He offers a dry bed for each square recovered intact.
 - Kettilavi | The Priest's Dinner | A demon of good family aged 65, she cooks with her horns wrapped and serves the smallest bowl first. | She sent the priest a bill under his rice. She gives dinner for fetching his answer from the tray stranded at the locked door.
 - Puravon | The Backwater School | A speaking turtle of 88 with a chip in his shell, he teaches ditch work at a tremendous pace. | His fastest pupil has drawn a channel he recognises from the forbidden feeder. He pays 6 CC to follow the boy's drawing upstream.
@@ -36,7 +36,7 @@ With: The First Fleck | A clean water certificate buys another month's credit fr
 - Two farmers are racing a stain along the ditch with their scissors open.
 - A turtle pupil has flooded the master's tail and is claiming credit for dry feet.
 - Three patients have sent back the same reed with very different accounts of their health.
-- A lodger has rolled downhill inside his sheet and arrived at the hospital cart early.
+- A washer has brought the town a bill for the river. She has washed it all the way to the gate.
 
 # Schemes
 ## The clean end of the cord

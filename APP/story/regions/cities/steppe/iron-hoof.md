@@ -34,9 +34,9 @@ With: The Ear Smiths | The smiths hear a leak through the hammering and send a r
 # Goings
 - Dorgelu has offered a refund to a pupil who shod the leg with the toe behind.
 - A fort buyer is learning his mare's trot on four iron spoons.
-- The onion pot has crept a hand's breadth towards the biggest hammer since breakfast.
-- Two apprentices are picking white hairs off a black horse and putting them in separate bags.
-- A drummer has taken a seat on the bellows and risen considerably in the course of his tune.
+- A rider calls the smith a coward. She hands him the hot end of the shoe.
+- Two apprentices share a coat. Each claims the other kept him warm all winter.
+- A drummer rides the bellows. Outside, a dead smith's mare comes up for her usual trim.
 
 # Schemes
 ## The fifth note

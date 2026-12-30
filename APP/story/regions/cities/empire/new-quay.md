@@ -19,8 +19,8 @@ trades: Buy the hour of a wreck from a shell or hire a steady moving deck for a 
 # Powers
 ## The Lip Readers
 a family of oyster keepers | the certification of ebb times | Su Lianhai | 2
-The readers chalk a small mouth beside each time on a wreck claim. An open mouth costs the claimant a second visit. A closed one goes straight to the interpreters with a square of shell for a seal.
-Secret: Su wants Qiu to stop the practice waves while she takes the ebb record. She has hired the soup hands to stand with dry spoons along the pit and count the splashes that reach the clock.
+The readers chalk a small mouth beside each time on a wreck claim. An open mouth costs the claimant a second visit. A closed one goes straight to the interpreters with a square of shell for a seal. Dry spoons line the practice pit.
+Secret: The Su shipyards are buying the tide clock. Dry spoons along the pit count splashes at the ebb. Qiu can still the practice waves for Su or lose a minute of wedding hire for every wet spoon.
 Against: The Brass Brides | A practice wave can put a wreck on the wrong side of a tide.
 With: The Brass Brides | The readers certify the depth for bridal lessons and borrow rafts to clean the glass.
 
@@ -32,11 +32,11 @@ Against: The Lip Readers | Su bills the guild for each disputed hour on a claim.
 With: The Lip Readers | The rafts carry shell keepers along the piers and get a warning when the mud rises too close for a fall.
 
 # Goings
-- A pot under a pirate flag has been claimed by four separate breakfast parties.
-- A bride is making waves with the full weight of her mother aboard.
-- A scribe has rubbed the number of a house onto its former owner's back.
+- Water gives the hour of a wreck. The court listens to a shell before the crew.
+- A pilot signals the depth beside the old quay on dry land.
+- A bride’s people stand to windward to give the groom a steady deck.
 - Two interpreters are trying to agree on the word for a half open oyster.
-- A pensioner has hung his old colours over the pot he means to eat from tomorrow.
+- A mate dates a wreck by his hunger. The owner strikes him off the dinner list.
 
 # Schemes
 ## The dry bride's hour

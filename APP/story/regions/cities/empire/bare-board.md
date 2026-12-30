@@ -19,8 +19,8 @@ trades: Buy linen by the shadow it casts and a witnessed dinner by the mouthful.
 # Powers
 ## Open Mouths
 a company of witnesses | dinner certificates | Xun Qiaolan | 1
-The witnesses carry little bags of plum stones and move one across the table for each mouthful. After dinner they draw a circle round the pile in ink. A landlord can send the tablecloth home as proof of good feeding.
-Secret: Xun wants Gao to give her a year's cloth on credit before the inspector arrives. She has been feeding his night hands out of her own pot and has kept the stones for every meal in a separate jar.
+The witnesses carry little bags of plum stones and move one across the table for each mouthful. After dinner they draw a circle round the pile in ink. A landlord can send the tablecloth home as proof of good feeding. Gao gets a jar of clean plum stones.
+Secret: Xun fed Gao’s night hands. A jar of plum stones tells him what he owes in linen. The Xun drapers are bidding for the ration office and need a year’s cloth on show for the inspector.
 Against: Twin Shuttles | Their finest cloth lets the ink run right through to the boards.
 With: Twin Shuttles | They weave a narrow border for the date and the witness seal.
 
@@ -32,11 +32,11 @@ Against: Open Mouths | A long sitting can hold up a whole wedding order.
 With: Open Mouths | The witnesses send their richest diners to buy clean linen after a messy course.
 
 # Goings
-- A plum stone has rolled under the mirror and earned a second helping.
-- A pillow guest is picking his breakfast out of the hem.
-- A cook has recognised his own spoon by a bite in the handle.
+- Fire demands proof. Dining mirrors go up at noon.
+- A clerk weighs bones on the old meatless ration.
+- A witness signs for soup. Her molars earn nothing today.
 - Two villas are pulling the same tablecloth towards different weddings.
-- A witness is practising chewing backwards in the tin.
+- A guest chews slowly till the poorest plate is bare.
 
 # Schemes
 ## The short dinner

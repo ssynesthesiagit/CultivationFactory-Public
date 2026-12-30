@@ -1,7 +1,7 @@
 # City
 name: Shaligrama Ford
 size: town
-trades: Hire a pair of lungs for the deep gravel and a padded seat for your witness on the way home.
+trades: The gravel men hire lungs to go down. Whatever comes up may need a seat beside you in court.
 
 # Places
 - The Nose Rack | Divers hang wooden nose clips in order of depth along a pole. A copper buys a trial in the shallows with somebody holding the other end of the cord.
@@ -36,7 +36,7 @@ With: The Cradle Aunts | The aunts keep the deep finds talking until a buyer has
 - Six relatives counting on the bank have reached seven different answers.
 - A customer has come back with the bones of his eel laid out in a perfect spiral.
 - A stone at the window asks to have the tub turned so it can address the crab.
-- An otter goes down the rack closing each clip on the tail of the next otter.
+- An otter has taken the witness seat. The gravel men are bidding for the rest of the bench.
 
 # Schemes
 ## The stone that calls for its aunt

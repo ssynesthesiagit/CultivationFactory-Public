@@ -6,7 +6,7 @@ Baizha | open | 1 | along the ditch under the lowest floating terrace
 See: Rice water falls from the sky in long streaks. Wherever it lands the millet bends flat and a dozen people hurry out with their mats.
 Does: Anyone cultivating under the falling water makes twice the usual progress while the millet lies flat. The wet strip moves with the terrace above as the Granary hands pay out rope.
 Asks: Stand the stalks up behind you. A candidate who left a swathe flat woke with his back bent double and missed the Cloud Stair trial.
-Keeps: Broad Aunt Lu knows when the ropes will shift. She offers the driest mat to anyone who will take her place weeding before the terrace overseer comes round.
+Keeps: Broad Aunt Lu can tell from the ropes when the terrace will swing. The overseer lets her sell the dry mats as long as he can count her among the weeders. Take her hoe when he comes and have the driest.
 sits
 
 ## The Magpies' Drill
@@ -14,7 +14,7 @@ Jiubao | wood | 2 | past the ditch where the garrison buries its horses
 See: Magpies stand a spear length apart along two parallel rows of elms. Veterans sit between the rows with their army caps pulled down over their eyes.
 Does: At each change of guard the birds beat their wings in time with the muster drum. Whoever cultivates between the rows at that pace gains twice as much until the birds settle.
 Asks: Give up a brass button before the drum sounds. A captain who kept his buttons had both ear lobes torn through before he could draw steel.
-Keeps: Sergeant Min has gone deaf at sixty. He offers his winter boots for someone to tap the beat on his knee today before his regiment marches north.
+Keeps: At sixty Sergeant Min can march a regiment by watching a magpie. The army pays a deaf man to dig. Tap the beat on his knee till the regiment turns north today and his winter boots are yours.
 sits
 
 ## The Hanging Bean Patch
@@ -30,7 +30,7 @@ Wuying | open | 2 | beyond the last post inn where the mountain road turns north
 See: A buck with a strip of postal yellow caught in his antlers grazes among tethered mules. Patches of white hair mark the places where his knees have rested.
 Does: Once each evening the buck kneels to chew. Anyone cultivating within reach of his antlers gains twice as much until he rises. He stands at the smell of horse sweat.
 Asks: Untether a grazing beast for the night. A courier who left his mule tied spent the night dragging its picket about by his ankle.
-Keeps: Tall Ma drives the post mules. He offers a ride uphill for help rounding them up before the inspector sees how many have wandered off their allotted pasture.
+Keeps: Tall Ma's post mules have eaten across a boundary nobody has seen since the flood. The inspector brings the old map. Help Ma get them back on the proper grass for a ride uphill.
 sits
 
 ## The Soft Bark Poplar
@@ -38,7 +38,7 @@ The Iron Gate | wood | 1 | through the army woodlot behind the hiring bench
 See: Two men are pressing a woman's shoulders into a poplar. When she steps away the bark bears the deep square rim of a wooden labour collar.
 Does: Each spring the tree takes one old crushing injury from each person held against its trunk from dawn until the first cart passes. The damaged flesh fills out as the bark sinks in.
 Asks: Pad the hollow with clean wool before leaving. A discharged soldier used straw and found the whole dent back in his shoulder full of splinters.
-Keeps: Widow Jing buys wool with her pension. She offers breakfast to anyone who delays the mine carts tomorrow because her bent husband walks very slowly from the barracks.
+Keeps: Widow Jing buys wool with her pension. The mine declared her husband dead when he could no longer stand up in the cage. There's breakfast for holding the carts tomorrow till he walks bent from the barracks.
 mends
 
 ## The Singing Leeks
@@ -46,7 +46,7 @@ Heiquan | open | 1 | along the path where court servants shake the dust from rug
 See: Wind crosses a bed of hollow leeks and makes a thin piping sound. The court criers queue along the furrows with cups of hot water.
 Does: Blowing through one rooted leaf until it splits restores a voice damaged by an old throat injury. Each throat heals once and takes the pitch of the leaf that split.
 Asks: Recite a whole public notice for the next patient. A crier who went straight to court could only pipe through his nose for a year.
-Keeps: Old Peng announces sentences for the magistrate. He pays a silver tael for a deep leaf before the executions because the crowd laughed all through his last announcement.
+Keeps: Old Peng reads sentences for the magistrate. He needs a deep leaf before the executions. A crowd that laughs through a death sentence can be charged with contempt. He has a silver tael and a daughter in the crowd.
 mends
 
 ## The White Crab Nursery
@@ -54,7 +54,7 @@ Yanqiao | water | 2 | down the brine ditch behind the salt weighers' sheds
 See: White crabs the size of copper cash crowd round ankles in the shallows. Salt porters have driven stakes into the mud to grip with both hands.
 Does: At low water the crabs pick every grain of grit from one old wound per bather. Flesh closes soundly behind them. They follow buried fragments right down to bone.
 Asks: Let them finish and feed them a strip of pork skin. A porter who shook them off still has six working under his kneecap.
-Keeps: Salt weigher Du has iron filings in her palm from a broken scale. She offers a sack of salt to hold her steady before tomorrow's inspection of weights.
+Keeps: Salt weigher Du has filings in her palm from a broken scale. The new examiner tests the hand before the weights. Steady her tomorrow for a sack of salt. Her master has already brought his nephew to work.
 mends
 
 ## The Petitioners' Gourd Vine
@@ -70,7 +70,7 @@ Under the Eaves | open | 2 | across the flood pasture to the silk bleachers' dry
 See: Swifts build nests of coloured thread under the crossbars. Families waiting for the bridge census have pinned their dated silk patches to the lines below.
 Does: Each dusk a swift pulls one thread from each patch and stitches it into the clothing of the last person paid to claim the bearer as kin. It follows them anywhere in town.
 Asks: Supply a hank of plain silk for repairs. A merchant who gave cotton had his entire wedding coat picked apart on the way home.
-Keeps: Guild dyer Bao suspects his brothers bought themselves extra grain shares. He lends his loft to anyone who follows the blue thread before the grain goes out tomorrow.
+Keeps: Guild dyer Bao's brothers sent him a bowl of rice heaped over the rim, the portion for a guest. Trace the blue thread before tomorrow's grain goes out and sleep in his loft. He thinks they have divided his share.
 shows
 
 ## The Tax Pears
@@ -94,7 +94,7 @@ Jiubao | open | 3 | out through the gap in the disused cavalry pens
 See: Dry burrs race uphill against the wind in long brown files. A line of army boots lies on its side with every toe pointing uphill.
 Does: At sunset burrs caught in army felt tug towards the nearest concealed military shelter still holding provisions. They follow the shortest walking route even where an enemy has occupied the shelter.
 Asks: Leave the felt at the entrance. A scout kept his hat and the burrs dragged him by the scalp to the next shelter three ridges away.
-Keeps: Corporal Xie came home alone from a patrol of eight. She offers her horse to anyone who finds which shelter fed the others before she faces court tomorrow.
+Keeps: Corporal Xie rode home alone out of eight. Her report says the others ate under a roof. That makes them men on billet till the court meets tomorrow. Her horse goes to whoever finds which shelter fed them.
 leads
 
 ## The Willow Hem
@@ -110,7 +110,7 @@ Wuying | height | 3 | along the cheese porters' track below the silver ladder
 See: Bamboo grows sideways out over the ravine in thick green shelves. Porters stand underneath with their baskets open while their partners lean out above with knives.
 Does: Anything dropped through a complete ring of growing bamboo falls no faster than a snowflake until it touches ground. A cut through the ring ends the effect on everything still falling.
 Asks: Bind a split stem for every load sent down. A porter who left three splits open lost his brothers when the wind widened one.
-Keeps: Round faced Gou has a load of medicine halfway down. He offers a gold tael to brace its ring before the ladder porters cut through it to clear their view.
+Keeps: The ladder porters have a right to a clear view down the shaft. Round faced Gou paid the fee for a blind load to the men at the top. A gold tael to brace his medicine ring while the men below consider their share.
 odd
 
 ## The Tea Hedge Gap
@@ -126,7 +126,7 @@ Baizha | open | 1 | beside the soup kitchen's allotment beyond the lock
 See: Pale squashes lie end to end in a furrow. The kitchen hands have fitted a wooden rice measure over each stalk and put bowls beneath the flowers.
 Does: At sunrise whatever liquid fills the first hollow stalk runs out of every flower in equal quantity and strength. One spoonful fills the stalk. The row flowers once a day.
 Asks: Empty every bowl before standing up. A Granary cook who left a spoonful had a belly full of broth for nine days.
-Keeps: Cook Shan found sleeping draught in the first stalk. He offers free dinners for a watch tonight because tomorrow's soup goes to the men guarding the grain fleet.
+Keeps: Cook Shan found sleeping draught in the first stalk. Tomorrow he feeds the grain fleet guard. The captain sent back a clean bowl with his compliments before tasting a drop. Shan offers dinners for a watch tonight.
 odd
 
 ## The Grey Pigeon Lawn
@@ -142,7 +142,7 @@ Yanqiao | wood | 3 | inland from the salt sheds by the lamp trimmers' path
 See: Yellow candles stand in forks of the trees. A salt guard touches a flame with his bare hand while his partner holds a pan beneath another candle.
 Does: Light two candles made from the same tree here. Until either goes out all heat from the first flame comes off the second instead. Both give their usual light.
 Asks: Return both candle ends to the fork. A guard who sold his ends for grease burnt to death when his buyer lit a stove.
-Keeps: Salt runner Mei needs a cold lantern past the powdery dry reeds tonight. She offers a boat passage to anyone who will tend the hot candle ashore.
+Keeps: Salt runner Mei must show a lit candle at both ends of the reeds. A cold lantern is safer in between. Tend the flame ashore for a boat passage. Her uncle wrote the fire rule and still inspects the wicks.
 odd
 
 ## The Mule Grass Circle
@@ -158,7 +158,7 @@ Wufeng | wood | 4 | over the garden wall where the noon orchard opens
 See: Moonlight catches white petals drifting upwards through the boughs. Twelve grey sect robes hang high in the branches with the belts still fastened round dry ribs.
 Does: Each blossom pressed flat against bare skin makes its wearer rise one arm's length above the ground. The heights add together and each flower holds until its petals fall at dawn.
 Asks: Pick only from the ground and bury each stalk. A disciple who stripped a bough rose through the crown and struck the cliff above it.
-Keeps: Old Han recognises his wife's belt among the robes. He offers her map of the orchard to anyone who brings her bones down before the sect burns the trees tomorrow.
+Keeps: Old Han knows his wife's belt among the robes. The sect calls a death in the trees an ascent and keeps the estate. Bring down her bones before tomorrow's burning and take her map of the orchard.
 odd
 
 ## The Lock Teeth
@@ -174,7 +174,7 @@ Brushwater | stone | 1 | through the spoil heaps behind the makers of examinatio
 See: Black rainwater has dried into a crust across a shallow quarry. People squat on boards round the rim with brushes clamped between their teeth.
 Does: From dawn to noon anyone cultivating while tracing a continuous stroke in the crust with a brush gains twice the benefit. Crossing any earlier stroke ends the benefit for that day.
 Asks: Smooth the crust with a board at dusk. A tutor who left his work for pupils to admire found the stroke scored across his teeth.
-Keeps: Toothless Uncle Wei teaches poor candidates to guide a brush with their lips. He gives a lesson for help levelling yesterday's crust before the ink buyers break it up.
+Keeps: Toothless Uncle Wei teaches poor candidates to guide a brush with their lips. A hired hand in the examination hall costs a head. A hired mouth is still before the board. Level yesterday's crust before the ink buyers break it up for a lesson.
 sits
 
 ## The Halted Snow
@@ -182,7 +182,7 @@ Wuying | snow | 3 | up the winter post track above the last shelter
 See: Snow hangs motionless over a hollow worn by the runners of post sledges. A line of porters kneel with their mouths open under separate flakes.
 Does: A flake melts on the tongue of anyone who kneels beneath it for a hundred breaths. Cultivation then goes twice as fast until the tongue warms enough to taste salt again.
 Asks: Carry a pan of meltwater back to the shelter. A porter who drank his on the way froze solid beside the kitchen fire.
-Keeps: Post widow Ning boils tea for stranded drivers. Her water jars split last night so she lends fur coats to travellers who will fill her copper kettle before dark.
+Keeps: Post widow Ning lends fur coats to drivers who fill her kettle before dark. Her jars split last night. The post supplies new ones only against a full jar of tea served to a visiting rider.
 sits
 
 ## The Banner Holes
@@ -198,7 +198,7 @@ Slagmouth | stone | 2 | behind the slag bank where the barracks roof tiles were 
 See: Each tile on the cooling shelf has a different bend. An army surgeon lays them against the arms of veterans until the curves match exactly.
 Does: Set a crookedly healed limb against a matching tile and warm both over the kiln mouth. As the clay straightens so does the bone. Each tile straightens only once.
 Asks: Lay the spent tile on a roof open to rain. A veteran who sold his for paving broke his arm again under a passing cart.
-Keeps: Surgeon Pan wants the pension ward roof finished before the rains. She will set a stranger's bone in return for hauling the sound tiles up her ladder.
+Keeps: Surgeon Pan sets a bone for anyone who hauls sound tiles up her ladder before the rains. The pension ward was roofed at public expense last year. She has the painted view of it to prove it.
 mends
 
 ## The Ear Cups
@@ -206,7 +206,7 @@ Bugle | height | 2 | round the signal hill to its sheltered southern face
 See: Rain fills pairs of hollows in the rock at head height. Men from the signal tower press their ears to them while an officer beats a kettle below.
 Does: At the first blast of the morning bugle a full hollow restores hearing lost to an old injury in the ear touching it. That ear hears the blast at full strength.
 Asks: Line the hollow with wet felt beforehand. A trumpeter who trusted his good health heard one clear note and has heard nothing since.
-Keeps: Deaf Captain Ou needs to hear an order at tomorrow's review or lose his command. He offers his spare mount for a square of saddle felt tonight.
+Keeps: Deaf Captain Ou expects to lose his command at review. His orderly can tap out an order through saddle felt. Bring a square tonight for Ou's spare mount. The orderly turned down that very command yesterday.
 mends
 
 ## The Blue Mortar Bath
@@ -214,7 +214,7 @@ Under the Eaves | water | 1 | down the bridge masons' stair to the lowest pier
 See: Water seeps through blue mortar into a basin worn smooth by hands. Silk workers sit with their wrists submerged and a neighbour to comb their hair.
 Does: Soaking from one tide to the next frees tendons caught in old scar tissue. The fingers set in whatever position they hold when the last water drains from the basin.
 Asks: Spread both hands on a piece of bridge silk. A dyer who gripped her purse still has to eat with a closed fist.
-Keeps: Weaver Jin has her first Guild order in years and both hands in the bath. She will weave a winter lining for anyone who turns her loom until evening.
+Keeps: Weaver Jin sits with both hands in the bath. Her first Guild order in years pays by the turn of the loom. Keep it turning till evening and she will weave a winter lining. The Guild counter has never seen the cloth.
 mends
 
 ## The Seal Maker's Gutter
@@ -238,7 +238,7 @@ Mourners' Rest | stone | 1 | up the slope behind the coffin carriers' eating hou
 See: Each grave has a small stone cupboard for bowls of funeral rice. Visitors bring ancestral tablets wrapped in white cloth and hold them close to the hinges.
 Does: Shut a tablet inside at sunrise. The cupboard recites the names of everyone the family deliberately left out of that ancestor's funeral invitation list. It speaks once for each tablet.
 Asks: Set a place at supper for each name heard. A widow who set none spent the night serving rice to an empty room until her bin was bare.
-Keeps: Short, stout Fan seeks a sister his uncles deny ever lived. He offers the family guest room for help setting places before the uncles arrive for supper.
+Keeps: Short, stout Fan has set out the family bowls in order of birth. His uncles deny he had a sister. Help him leave the right gap before supper and sleep in the guest room. The eldest uncle always counts from the salt dish.
 shows
 
 ## The Split Ferry Weight
@@ -262,7 +262,7 @@ Condolence Lane | height | 3 | up the funeral road to the abandoned family vault
 See: Six steep steps join two stretches of road a hundred feet apart. Coffin bearers practise on them with empty boxes full of loose wooden pegs.
 Does: Anything inside a closed coffin carried up these steps arrives at the top a day older for each step climbed. Opening the lid stops the ageing until the coffin reaches the bottom again.
 Asks: Burn a day's incense for each step. A vinegar maker who hurried through without incense came out six years older than his elder twin.
-Keeps: Young Madam Ji has promised mature vinegar for a clan funeral tomorrow. She pays double bearers' wages because her regular men heard knocking from the last batch.
+Keeps: Young Madam Ji promised mature vinegar for tomorrow's clan funeral. Her bearers heard knocking in the last batch. She pays double for men willing to carry it past the old man's chair without stopping for instructions.
 odd
 
 ## The Dry Canal Arch
@@ -270,7 +270,7 @@ Baizha | stone | 2 | along the drained feeder canal behind the grain scales
 See: Two stone boats face each other under a brick arch. One sits low in its bed of gravel while the other barely touches the ground.
 Does: Whenever both boats hold cargo the lighter load takes on the weight of the heavier and the heavier becomes equally light. The exchange lasts until either load passes beneath another arch.
 Asks: Sweep both boats clean between loads. A hauler who left a grain of rice was crushed when his straw hat took the weight of yesterday's stone.
-Keeps: Porter Qiu needs a temple bell moved before the canal fills tonight. He offers the bell's old bronze fittings to anyone who can get it past three bridges.
+Keeps: Porter Qiu must move a temple bell past three bridges before the canal fills tonight. At each the guard expects a stroke for the Throne. Get it through and keep the old bronze fittings. Qiu has stuffed the bell with his bedding.
 odd
 
 ## The Chalk Ditch
@@ -286,7 +286,7 @@ The Celestial Capital | stone | 1 | through the broken rear wall of the palace b
 See: A clay bell mould stands upside down in a pit. Petitioners lower folded stools into it and take turns sitting inside while friends wait by the road.
 Does: The first sentence spoken inside after each palace bell stroke reaches every ear within a mile in the speaker's own voice. Even a tightly covered mouth carries clearly.
 Asks: Allow the previous speaker time to climb out. A merchant who climbed over a widow broadcast the sound of his breathing for three days.
-Keeps: Blind Aunt Xun has one chance to call her missing guide before the night curfew. She offers a warm bed to anyone who keeps the petition writers off her stool.
+Keeps: Blind Aunt Xun's stool goes to the petition writers at curfew. They have bought the right to every cry for help after dark. Keep them off it while she calls her missing guide for a warm bed.
 odd
 
 ## The Black Brine Pan
@@ -302,7 +302,7 @@ Changping | open | 1 | between the two postal pastures beside the quarantine roa
 See: Steam rises from a stone marking the boundary of two counties. Horse doctors press cloths to one face while inn servants stack quilts against the other.
 Does: Each noon the stone exchanges the temperature of whatever touches its north face with that of whatever touches its south face. Only the first object laid against each face that morning qualifies.
 Asks: Cool the bare stone with a bucket of well water afterwards. An inn maid who left it steaming found her whole stack of quilts burnt through by morning.
-Keeps: Doctor Lian needs ice for the fever ward today. She offers a clean bill of health for fetching the last block from the post icehouse before the inn servants arrive.
+Keeps: Doctor Lian wants the last block from the post icehouse for her fever ward. The inn has a better claim. Its guest is a peach on the way to court. Fetch the ice before the servants arrive for a clean bill of health.
 odd
 
 ## The Umbrella Crossing
@@ -318,7 +318,7 @@ Wufeng | stone | 2 | by the waste tip behind the makers of tribute bowls
 See: A low wall of unfired clay bears thousands of fingertip hollows. Potters lay wet bowls against one side while apprentices work the clay on the other.
 Does: Every push into the east face produces an equal bulge on the west face at the same height. The pressure travels through the wall even where it runs beneath the tribute warehouse.
 Asks: Fill every hollow with fresh clay at sunset. A potter who left a row open found matching dents in his skull when he took off his cap.
-Keeps: Kiln mistress Shao heard a trapped apprentice tapping under the warehouse after a roof fall. She offers her finest porcelain for help pushing the floor up before the night rain.
+Keeps: Kiln mistress Shao hears her apprentice tapping under the fallen floor. The warehouse master insists the tapping is a cooling jar. He owes a year's keep for a buried hand. Help raise the floor before the night rain for Shao's finest porcelain.
 odd
 
 ## The Founders' Footbath

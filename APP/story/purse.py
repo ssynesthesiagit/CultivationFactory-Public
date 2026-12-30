@@ -116,8 +116,9 @@ def bill(one, items, wall, scene=None):
 
 
 def first(one):
-    """The first season boundary at least a full season after joining."""
-    return one["data"]["house"]["joined"] * DAY // SEASON + 2 if one["data"].get("house") else 0
+    """The first season boundary at least a full season after joining a house, or without one after their story began."""
+    house = one["data"].get("house")
+    return (house["joined"] * DAY if house else one["at"]) // SEASON + 2
 
 
 def owes(scene, one):

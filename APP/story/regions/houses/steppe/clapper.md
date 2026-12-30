@@ -295,5 +295,5 @@ Its rule: The holder stays in the saddle till every camel has knelt and answers 
 
 # Corners
 - At the shearing cloth the first naked camel stands broadside to the wind and draws the other camels round her.
-- A porter sits under the scales carving little bowls out of horn for people who like their tea in a hurry.
+- A porter carves bowls thin as eggshells. Even the weakest hand between the bales can lift them.
 - Beside the last bales two men practise walking as fast as they can under the eye of a tea pourer.

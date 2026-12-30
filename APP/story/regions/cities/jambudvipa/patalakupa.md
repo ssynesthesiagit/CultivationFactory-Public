@@ -1,7 +1,7 @@
 # City
 name: Patalakupa
 size: town
-trades: Buy a wet sleeve for the journey or sell the use of your shoulders for a single long pull.
+trades: A wet sleeve proves you took a turn at the rope. Broad shoulders can live on the proof.
 
 # Places
 - The Elbow Spout | A stone arm catches the run from the haulers' elbows. For 1 CC hold a lime underneath until the rind goes soft.
@@ -10,7 +10,7 @@ trades: Buy a wet sleeve for the journey or sell the use of your shoulders for a
 - The Hollow Loaf | Bakers press dough round the bottoms of water jars and bake it on hot gravel. A loaf holds a ladle of stew and costs 1 CC.
 
 # People
-- Taluppi | The Jacket Bank | This square little pawnbroker of 58 has wet cuffs and a habit of feeling a customer's collar during negotiations. | Six guards returned coats stiff with salt. She offers a day's hire to whoever can trace the brine before she loses another customer.
+- Taluppi | The Jacket Bank | This square little pawnbroker of 58 has wet cuffs and a habit of feeling a customer's collar during negotiations. | Six guards brought back salt coats. A day's hire to trace the brine. She lent on fresh water and the well crew won't touch salt.
 - Nerradu | The Elbow Spout | A water spirit of 43, he has a man's shape down to the wrists and pours when excited. | His haulers are slipping on spilled juice. He will give a lime a day to a hand who cuts footholds in the stone.
 - Vellakori | The Hollow Loaf | At 26 this floury woman with a shaven crown can toss a loaf over a queue without spilling the stew. | A jar has split inside her best loaf. She needs someone to find its maker before lunch and offers the whole crust.
 - Idumbanai | The Long Shadow | The 70-year-old strand walker has a single long tooth and walks forwards only when he goes to prayers. | He thinks his turn has shortened by four paces. He offers 5 CC to lay out his old stride marks under the new cloth.
@@ -36,7 +36,7 @@ With: The Cool Backs | Their waxed hides save the last water overnight and the h
 - Two guards are sharing a wet coat by taking an arm apiece.
 - A woman has brought an onion to the spout and the lime buyers are demanding a separate rate.
 - The longest shadow in the street belongs to a loaf drying on a measuring pole.
-- A hauler taking an oath has emptied his left sleeve into the judge's lap.
+- A hauler is wringing his wet sleeve out in court. The judge has put a cup under it.
 
 # Schemes
 ## The coat on the fourth peg

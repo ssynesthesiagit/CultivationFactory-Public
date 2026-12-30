@@ -292,5 +292,5 @@ Its rule: Each evening call down the road to ask how many travellers need a bed 
 
 # Corners
 - Behind the fish stalls a barber holds a mirror so his customer can go on bidding under the cloth.
-- On the far side of the wall a grandmother conducts a shouting match among the children with a wooden spoon.
+- Beyond the wall a grandmother trains children to shout against the surf. She lost her beach by a breath.
 - At the inland turn a row of porters sits facing the sea, each with a slab across both knees.

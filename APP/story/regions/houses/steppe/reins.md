@@ -296,4 +296,4 @@ Its rule: The lodger must wake when any traveller misses the camp in the dark an
 # Corners
 - Beside the last wedding cart an uncle with a wooden leg practises the bride's first dance on one foot.
 - At the end of the mare rope a man mends the same halter every day his daughter is overdue.
-- Under the tilt of a string cart the newly engaged pass each other nuts down the cord in a little leather cup.
+- A bride feeds her father nuts down the cord. He sends back the shells so she can hear how near he is.

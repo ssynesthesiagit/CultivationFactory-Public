@@ -19,8 +19,8 @@ trades: Sell a worn sail for a ceiling or have your sea pay dried one page at a 
 # Powers
 ## Round Doors
 a joiners' family | shutter plugs | Rong Bixia | 2
-The family cut a plug from the same wood as the hull whenever they can. A pale circle in a dark roof means the owner owes for a better fit. Neighbours bring their buckets round when the sea gets up.
-Secret: Rong wants Hu to give her the names of men due prize money before the next tide. She has offered him a tight roof over the drying stones if he will mark good prospects with a circle in the margin.
+The family cut a plug from the same wood as the hull whenever they can. A pale circle in a dark roof means the owner owes for a better fit. Neighbours bring their buckets round when the sea gets up. Hu draws neat rings in the margin.
+Secret: Hu’s circles name sailors due prize money before the tide turns. Rong’s kin need their backing to buy the prize court. The tight roof she offers over the drying stones will have a fine room for a clerk.
 Against: Flat Stones | The dryers burn offcuts needed for small holes.
 With: Flat Stones | Hu dries the patterns taken from wet hulls.
 
@@ -33,10 +33,10 @@ With: Round Doors | The runners deliver dry papers through windows at high tide.
 
 # Goings
 - A cook has stopped the mast with a knot of apron until the soup catches up.
-- Two sailors are turning a pay page round to see whose debt it is.
-- An apprentice has plugged the cat's way out with a cork bracelet.
-- A bride has brought her own mattress to the Little Capsize.
-- The salt off an admiral's orders is going round the supper table in a shell.
+- Salt Water stains on a pay book get a hearing before dry ink.
+- Give a sailor the lee of the sheet while you read his pay aloud.
+- A clerk issues sailcloth to the mast now holding up his roof.
+- A captain lists a drowned man as paid to his mother. He rows for the balance.
 
 # Schemes
 ## The dry ceiling

@@ -19,8 +19,8 @@ trades: Buy a cool handle for a hot pot and have the fit tried on the rim before
 # Powers
 ## The Fired Fingers
 a workshop | making pot handles | Zhou Danxia | 2
-Each potter leaves a clay print of the buyer's grip on the wall until the handle has survived a full turn of the wind. A black finger on the print gives the buyer a free replacement without a hearing.
-Secret: The potters need the sleeve cutters to leave the palms bare for fitting. They have collected handles dropped by gloved cooks and laid them in the trench by size so the watch can see how often a grip slips.
+Each potter leaves a clay print of the buyer's grip on the wall until the handle has survived a full turn of the wind. A black finger on the print gives the buyer a free replacement without a hearing. The trench fills with fallen handles.
+Secret: The Zhou clay house has advanced the watch its pay against the sale of the fitting office. Handles laid by size in the trench tell the sleeve cutters how much business they lose if they cover the palms again.
 Against: The Inner Hide | A thick palm adds a finger to the measure.
 With: The Inner Hide | The cutters lend scraps for wrapping a handle during its first firing.
 
@@ -32,11 +32,11 @@ Against: The Fired Fingers | Bare fittings mean the cutters must unpick finished
 With: The Fired Fingers | The clay hands let a cutter test a seam without wearing it.
 
 # Goings
-- A cook shakes hands with every palm in the orchard before choosing a pot.
-- A lid rolls down the trench with two lenders walking beside it like mourners.
-- A seed cone pops under the sleeve of a man claiming he has eaten nothing.
+- A Fire cook can insist on a handle trial with the broth boiling.
+- A cutter trusts a cook to feel heat through wool and owes her a month’s dinners.
+- The pot watch calls for sand at the mouth of a cold trench.
 - Three growers carry a single pot up the cutting by its experimental handles.
-- The dry ash has taken a clear impression of a watchman's seated figure.
+- Turn the handle to the visitor’s strong hand before asking his name.
 
 # Schemes
 ## The small thumb

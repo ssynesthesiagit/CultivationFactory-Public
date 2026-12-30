@@ -6,7 +6,7 @@ Kamisaki | open | 1 | up the dry branch of the castle ditch
 See: Grass grows shoulder high on the upper terraces. Geese have trodden lanes through it and each lane ends at a little bank of earth with a sitting goose on top.
 Said: The castle pays for long wing feathers to put on arrows. We take the loose ones after the birds leave. Last spring a fletcher tried plucking a live gander and fell backwards down six terraces to his death.
 Live: Drink from the upper ditch, roast grass seeds and sleep in the thatched threshing sheds. Sell bundles of straight feathers.
-- The Goose Ladder: somebody has cut steps up the banks and a lame gander takes them one at a time.
+- The Goose Ladder: a lame gander takes one step at a time. Soldiers wait. He outranks them.
 - The Meal Patch: a woman of 80 grinds grass seed for half of whatever goes through her mill.
 - The Wet Target: arrows stick out of a straw lord whose face the rain has washed quite clean.
 - The Frog Run: a boy of 14 hires out little baskets that let the small frogs escape.

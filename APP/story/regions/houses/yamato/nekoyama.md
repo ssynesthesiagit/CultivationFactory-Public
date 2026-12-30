@@ -299,6 +299,6 @@ Its rule: Follow the tom when he gets up to hunt. Take back any mouse wearing th
 - The doctor came through the door himself last night and turned their mother away for lack of money. He will stay if somebody guarantees his fare home.
 
 # Corners
-- The gull's perch: a bare spar over the channel holds a single disconsolate bird with a fine view of the fish market.
+- The gull's perch: a single bird keeps the cats looking up. The mice pay in fish and lose a courier most weeks.
 - The fishwives' bench: six aprons are laid out along it for the cats to keep warm while the women work.
 - The small customs house: a hole in the landing post has a copper roof and a mouse in a very fine hat.

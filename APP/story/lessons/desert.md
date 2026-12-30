@@ -22,7 +22,7 @@ See: At Kuru you find a wooden chair floating upright in the baths. Sira sits on
 Closer: Sit on the bottom step and rinse her linen cloths. Sweet water poured over her knuckles leaves white rings too. Ask her to wring a cloth over your open hand.
 Way: Tend the tubs through a night or bring her a skin of good sweet water to spoil.
 Inside: The smallest crack in your thumb lights up. You draw the sting back through your wrist and a bitter taste floods your mouth. When you reach for the sweet skin a clear bead swells on your fingertip. It dries white on the wood and the next drop bites deeper still.
-After: Sira keeps a separate cup for you from then on.
+After: Sira marks your cup with the sign for a salt pit.
 
 ## The Hen's Appeal
 bucket court | town | dawn | technique tianxia.aspect.scoundrel
@@ -62,7 +62,7 @@ See: You see ripe pears swinging on black branches in the middle storm. A picker
 Closer: Get down beside him. The little hairs on his wrist lie flat when a flash is near enough to see. Watch what they do while the sky beyond the trees is clear.
 Way: Carry his basket for a picking or wait in the ditch through a change of wind.
 Inside: A fine comb seems to pass up the inside of your sleeve. Your hand ducks under your arm. Far off across the clear sand a blue fork opens from the ground up. You rub the place where the comb went and feel a second set of teeth coming from the west.
-After: The picker offers you the west end of the ditch.
+After: He signs for you to take the west. His hands shake.
 
 ## The Men Behind the Reed Fence
 abandoned file | water | summer | technique tianxia.aspect.guardian
@@ -142,7 +142,7 @@ See: In a furrow outside Hara you see a glass cutter through a clear wall. He li
 Closer: Walk round the furrow. He is shut in on every side. Put a hand against the spot where the saw lands and feel the tiny grains turning under the smooth face.
 Way: Answer each stroke from outside or crawl under the lip and help him lift the saw.
 Inside: The teeth hit glass. Your palm grinds sideways with a little crunch that you feel in your jaw. The whole clear box goes soft between your fingers. A ring of sharp sand bursts out at knee height and the cutter sits down in full daylight still sawing away at empty air.
-After: He fills your pockets with the best of the yellow grit.
+After: He writes his name in the grit. You can hear it.
 
 ## The Barefoot Guide
 backward track | wild | dawn | version Mercy of the Open Dune
@@ -190,7 +190,7 @@ See: At Tamar Well you see a mason lowering his face into a square hole in the w
 Closer: Take the brick out again. A gourd lies on its side just out of reach. The water inside goes down a long way when you breathe out into the opening.
 Way: Lay the next course with him or keep the hole shaded until the afternoon heat passes.
 Inside: Your breath drops down the dark neck of the gourd. Your belly follows it with a sudden lurch and settles somewhere cool and very deep. You breathe in again without coming up. A bead of warmth sinks through you after each breath till you can feel it resting far below your feet.
-After: The mason lets you have the first drink when the wall is done.
+After: He offers you first draw. A queue of neighbours rises to plead.
 
 ## The Hat at Hanging Pass
 loop hat | road | any | technique tianxia.aspect.gravity

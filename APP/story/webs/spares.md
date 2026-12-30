@@ -17,7 +17,7 @@ Seen: A woman puts a cracked teacup on the counter. He gives her enough paper mo
 Seen: At closing time he makes a rubbing of the underside of the handle and slips it into the rent book under her name.
 Cover: He supplies paper for land petitions to the dead and knows which rooms get an answer quickest in damp weather.
 Knot: He finds families for Pan. His own father has earned more in the last seven years than he made in thirty at the kiln.
-Wants: Get him an answer from a dead landlord who keeps sending his rent back in the shape of smoke.
+Wants: A family willing to call its father's wages kiln rent. The burial licence lets him house the dead. He daren't employ them.
 Says: "You'd be surprised what a good handle is worth to a man with one finger."
 Knows: Petitions sent down the old west stair come out in a room the Linghu paper sorters visit only on paydays. Go early to withdraw one.
 
@@ -32,11 +32,11 @@ Says: "Of course it looks like your hand. Where do you suppose you got it?"
 Knows: A prince's foot takes a square peg. The round sockets in the south field belong to a much older levy buried underneath.
 
 ## Yuan Doujin | pack fitter, he, 57 | empire, Last Muster | 0 none
-Seen: Nine strangers try on a load together. He asks the two at the back whether either can hear somebody tapping.
+Seen: Nine strangers try on a load together. A customs man hangs a little clay thumb from the lightest pack and wishes it a good journey.
 Seen: He packs an empty pot with straw until it weighs as much as a full one and puts it under a pensioner's elbow.
 Seen: At the dry pass a tap comes from the rear pot. He shifts it forward and the tapping goes down the line.
 Cover: He fits the shared loads and keeps an open account for veterans whose pensions arrive after the train has gone.
-Knot: Pan gives him the pots. He pays Eri at Eren by the number that still answer a work call after the crossing.
+Knot: Pan gives him the pots. He pays Eri at Eren by the number that still answer a work call after the crossing. The thumb buys passage for the pot. Eri will take it for the worker's mark of consent.
 Wants: Hire a deaf drummer who can keep nine tired men walking together without answering the tapping in the load.
 Says: "You may sit down when the other eight do. We've all got knees."
 Knows: The old pay chests have different locks for arrears. On a day the marshal pays late the second key travels with the saddlers.
@@ -57,7 +57,7 @@ Seen: At the well he buys a cup from a stranger and bites the rim hard enough to
 Seen: A row of cups dries on the parapet. Each has a little rest for a thumb and a bite taken out of the lip.
 Cover: He can set a file to work fine enough to thread a loom. The Water Court lets him a room over the shaft.
 Knot: He hires Eri's hands and sends the first cups to Tola to see who comes looking for them. He suspects the double rent.
-Wants: Bring him two cups with the same bite sold on opposite sides of the pass in the same season.
+Wants: A living hand to put under a dead one at pay time. He wants to see which way the fingers close when offered leave.
 Says: "A ghost will tell you he was a genius. Give me ten minutes with the wrist."
 Knows: The well crew working the east draw has two heads for one paid body. Both families can claim the room if they come together.
 
@@ -67,6 +67,6 @@ Seen: A widow at the Home Bearers' yard turns a cup upside down and bursts out l
 Seen: After the widow leaves she paints a tiny thumb rest on the bare patch and rolls the hide round an empty sleeve.
 Cover: People following the order buy her pictures so an old man can see his own roof all the way home.
 Knot: She shows Sadu's cups to the families. She has begun saving the names of those who can recognise a hand by touch.
-Wants: Carry her first painted roll to the widow lodging above the paper shop without letting a buyer see the roof on it.
+Wants: A mother who will swear the cup is her son's and let him stop. His wages keep her well rope in repair.
 Says: "She laughed because he always put it on the wrong side. She was left handed."
 Knows: The order will bring a single finger home for the same gift it takes for a whole man. The family has to ask before the straps go on.

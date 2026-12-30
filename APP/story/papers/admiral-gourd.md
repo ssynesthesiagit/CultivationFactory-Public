@@ -18,7 +18,7 @@ We have a bean that high.
 
 The bean is in flower and must be excused.
 
-Somebody put a hat on the long gourd at this point and the chair called for a show of hands. Both ends of the bed voted. Objection from the owner of the hat. Objection withdrawn on the understanding that the hat goes in to dinner on its own plate and comes out dry.
+Somebody put a hat on the long gourd. Both ends of the bed voted for him. The owner of the hat objected that the thing had never brought a crew home. His wife asked him how many he had lost. The owner withdrew and lent his good hat.
 
 ## Tonight aboard | a playbill
 Lies: ocean, Palm Stair | inn

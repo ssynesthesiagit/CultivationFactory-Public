@@ -104,7 +104,7 @@ Stake in fives. Two white and two brown shells have a flat face marked with a po
 - A half-spirit grandmother has come out of the fitting shop with six tails through five holes and asks to be taken back in the order in which she came out.
 - A brush has fallen into the pepper broth and Mellu is asking the apprentice to buy the pot before he starts fishing for it with another brush.
 - One of the birds held after the riders from Garudanest flew into the Roof has learnt to call the paint carriers up by name.
-- A man on the balcony has touched the first rain with all ten fingers and the pay clerk is asking to see the ten spans he painted.
+- At first rain a man shows the pay clerk ten blue fingers. The clerk wants ten spans of sky. Down in the Drip his wife is scraping blue out of the rice.
 - A tenant is lowering his mirror past six neighbours' windows so his mother in the alley can see the Vetra rise without getting out of bed.
 - An empty pot coming down Heel Ladder has left a trail of the same dark earth the masons are digging out from under the royal gardens.
 - The sling under the betting room has tipped a winning hand of coppers into a basket of pepper and the seller is offering to let the player smell them.

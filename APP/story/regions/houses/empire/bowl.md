@@ -3,7 +3,7 @@ name: Open Bowl
 order: fellowship
 size: vast
 line: Beg on a bridge anywhere in the Empire and by lunchtime you'll know who's on the way to kill you.
-creed: We can find anyone in the Empire. There's one of us begging on every bridge, and people talk freely in front of an empty bowl. You'll sleep at a different door each night till you know every squeaky hinge in the street. If someone comes looking for you, we'll teach you to put his sword arm to sleep with a touch.
+creed: A man with a roof thinks he knows where he lives. Ask him which side of the bridge the census stopped at. Water goes under it. So do we. You'll sleep at a different door each night. Soon you'll know where to put a finger to stop a sword arm and where to put a bowl to hear who paid for the sword.
 law: Own only what you can fit in one bowl.
 trial: Find six people who'd rather hang on to their belongings. Talk each one into giving you something. Bring all six gifts back in one bowl and we'll lend you clothes, give you a mat under the bridge and find you a street to work.
 host: a plump little gentleman with a torn ear and a court bow
@@ -21,33 +21,33 @@ wants: relics
 3 | 51 77 | by the high road out of Qianjie to the great bridge, then down either bank
 Umbrella Aunt Gui | A small woman of 68 with a shop on her head. She sells needles and scraps of silk from the ribs of a red parasol. | She sews a backwards stitch into the patches of people wanted by the Jade Curtain, the imperial spies. She tells the spies where to look and gives the beggars a day's warning.
 The houses along the approach to the great bridge lean out over the road till the tiles touch. A man can come from Qianjie in a downpour and be asked at the far end how the weather is.
-- At dawn the shopkeepers put stools in their doorways to keep the worst beggars off and the best ones comfortable.
+- The ward crier reads the ban on sleeping under the old arch into the new pier that fills it.
 - A lad takes bets on which sedan will drop its curtains at the first sight of a particular outstretched hand.
 - The watch shake out their coats each morning because a beggar once slipped a summons into the captain's sleeve.
 
 # Places
 - house | Open Bowl | Under the great bridge a town of rush screens stretches from bank to bank on the stone footings. A cloth cap on a pole marks the place to ask after anybody in the Empire.
 - start | The Inn of Other People's Relations | Guests sleep in the front room behind a blind. In the back a dozen presentable old folk sit ready to come out and recognise a traveller in difficulty over papers.
-- gate | The Shut Fist | A stone fist juts out of the parapet. Candidates hang all their possessions on its thumb before they take an empty bowl down the street.
-- market | The Tail End | A spill of street stalls along the backs of respectable shops. A goose roasted in front goes round the corner as bones and comes back down the street as soup.
-- hall | The Cap on the Pole | On the widest footing a patched cap turns in the wind above a barber's chair. The clerk shaves heads here and calls out the vacant pitches over the shoulder of each customer.
+- gate | The Shut Fist | A stone fist holds the candidates' goods on its thumb. Under it the Water mark has worn smooth from people rubbing their passes against it for luck.
+- market | The Tail End | Best trade in worn shoes comes after the levy. A pair walked down on the inside buys a month of limping lessons.
+- hall | The Cap on the Pole | Below the patched cap the barber calls out vacant pitches between strokes of the razor. The Dugu pay the ward officer now. The cap has had to be let out.
 - mat | The Feet of the Travellers | In the first arch a shelf of planks runs just under the roadway. The sleepers get a little shower of grit whenever a rich man goes over with a running footman.
 - books | The Paste Wall | Notices from a thousand towns hang below the ledge. For five merit a beggar may read the advice on the back, written by people who escaped the watch.
 - chamber | The Begging Ear | Five merit buys a night in a hollow behind the spout. The stone carries the sound of every breath overhead. Pupils learn to follow a single traveller through a market crowd.
 - ring | The Hat Ground | A clear space on the shingle at the town end, bounded by borrowed hats set crown down. A bench stands well back for the owners of good hats.
 - yards | The Row of Rebuffs | Nineteen doors salvaged from a fire stand on props. Behind each waits a senior pretending to be a tradesman. Pupils practise asking again after the first refusal.
-- kitchen | The Earful Steps | Pots on little charcoal fires follow the curve of a pier. People squatting on the steps eat for one piece of news, and for two they get a choice of pot.
+- kitchen | The Earful Steps | A piece of news buys soup on the steps. Two buy a choice of pots. Du floats the pork from the Dugu high table back upstream in a bowl.
 - more | The Common Coat | An enormous coat spread on the underside of the bridge, with sleeves over two arches. The pockets hold the fellowship's entire wardrobe, sorted according to the sort of weather it lets in.
 - more | The Small Hours Exchange | A dozen punts moored nose to nose below the last arch. People who need a thing out of their possession before morning go from punt to punt with it under an arm.
 
 # People
 - host | Mister Du of No Fixed Palace | The Shut Fist | A neat little man of 54 with the left ear torn through. He bows to a midden sweeper with the full nine inclinations. | He is a prince who took a wager to live on alms for a day. An elder brother has been sending him the winnings in a succession of larger and larger chests for thirty years.
-- clerk | Barber Cui Fen | The Cap on the Pole | A cross-eyed woman of 38 with two long razors tucked through her bun. She gives excellent directions with the end of a wet brush. | She sends news to court inside false plaits worn by bald men. Half her customers still owe her the messenger's fare and she keeps their replies until they pay.
+- clerk | Barber Cui Fen | The Cap on the Pole | A cross-eyed woman of 38 with two long razors tucked through her bun. She gives excellent directions with the end of a wet brush. | She knows the Dugu paid to clear the bridge for their guests. If the pork comes back with a bite out of it she must find beds for the whole ward tonight.
 - judge | Granny Offcut | The Cap on the Pole | At 90 she has shrunk into a coat made entirely of rank patches. She takes her sandals off to hear a case. | She can feel a second bowl touch the paving through her bare feet. For a year somebody has set one down with hers. She wants a watcher under the arch to catch them.
 - inn | Kong Yifu | The Inn of Other People's Relations | A handsome man of 42 with a narrow waist and six different local accents. He assigns a family by looking at the ears. | He hires his father out as an uncle. The old man saves every copper to buy back the family home before his son learns he gambled it away.
-- mate | Flute Girl Xue | The Feet of the Travellers | Fourteen, with a row of small close teeth and ribbons in her plaits, she can whistle the call of any hawker in Qianjie. | She wants the pitch outside the music school so she can learn the flute by ear. She practises every tune on a hollow chestnut shell.
-- mate | Yao Red Shins | The Feet of the Travellers | A big rawboned man of 28 who walks everywhere on his knees in the street and runs races on foot under the bridge. | A surgeon put a silver plate in his knee and now wants it back for want of payment. He needs a witness who heard the surgeon promise free treatment.
-- mate | Auntie Goose Droppings | The Feet of the Travellers | A former goose girl of 61 with smooth cheeks and a carrying voice. She looks pleased even when hard things come out of windows. | She sold her flock to buy her sister out of prison. Now she begs a feather from each buyer to fill a winter coat for the day of her release.
+- mate | Flute Girl Xue | The Feet of the Travellers | Fourteen, with a row of small close teeth and ribbons in her plaits, she can whistle the call of any hawker in Qianjie. | The Music school won't licence a street girl. She knows a chestnut shell tune the master claims he wrote. She'd settle for a pitch under his window.
+- mate | Yao Red Shins | The Feet of the Travellers | A big rawboned man of 28 who walks everywhere on his knees in the street and runs races on foot under the bridge. | His knee was plated at the free clinic. The surgeon calls the silver a loan to the lower roll. He wants a scholar with the same limp to walk beside him in court.
+- mate | Auntie Goose Droppings | The Feet of the Travellers | A former goose girl of 61 with smooth cheeks and a carrying voice. She looks pleased even when hard things come out of windows. | She begs feathers for her sister's prison coat. The gaoler weighs each gift as a bribe. Down costs her least and makes him sneeze all afternoon.
 - master | Pinch Hou | The Row of Rebuffs | A cheerful woman of 47 with a long yellow thumbnail, always straightening a collar or brushing a little lint off a visitor. | She can silence a person by touching the throat. Her husband wants her to silence a witness at his trial. She is looking for a safe bed for the witness.
 - master | The Gentleman at the Back | The Hat Ground | He is 33 and quite eight feet high. He stands at the back of every gathering and stoops to let people see over him. | He came looking for the man who threw his father off a bridge. Now a letter says his father jumped. His father cannot write and he wants the scribe found.
 
@@ -86,7 +86,7 @@ Two hundred people turn their backs on {name} at once. A loose end of thread han
 The Shut Fist | Way of the Scoundrel | 12
 He borrows a sedan chair and sends the pupil to get into it at a busy crossing. Each day there is a different great person inside. He gives marks for how far the bearers carry the pupil afterwards.
 Takes: Someone who got the toll man to hold their bowl while they went over for change.
-Says: "You have a relation at court now. I should make very sparing use of him."
+Says: "Scoundrel, lower Water. It's the only honest thing on my slip."
 Forbids: Telling a lie about the price of a meal to anybody who has yet to eat.
 Leaves: He bows from his seat as their sedan goes by and calls them by their full name to the watch.
 
@@ -94,7 +94,7 @@ Leaves: He bows from his seat as their sedan goes by and calls them by their ful
 The Row of Rebuffs | Way of Pressure Points | 10
 She puts a spot of white on the wrist of a man shutting a door. Press that spot before the latch falls and his fingers will pull the door open again however hard he tries to close it.
 Takes: Anybody who has got a coin out of a clenched fist without waking the sleeper or taking the coin away.
-Says: "The mayor has a very good wrist. Come and meet him."
+Says: "Justice likes a witness awake for the bamboo."
 Forbids: Touching the little hollow beside the ear of a person giving evidence.
 Leaves: She touches a spot on her own wrist and lets go of their sleeve, which has been in her hand all the way from town.
 
@@ -102,7 +102,7 @@ Leaves: She touches a spot on her own wrist and lets go of their sleeve, which h
 The Hat Ground | Way of the Brute | 11
 He puts on a padded coat and crowds the pupil against the shafts of a sedan chair. First they learn to slip out sideways. Then they learn to lift him bodily out of the way.
 Takes: A beggar who has taken the side of the road with the horses to make room for a slower walker.
-Says: "Here's the coat. Call out when you think you've got to my ribs."
+Says: "Mind his collar. They've put the interest on in wet paint."
 Forbids: Lifting a debtor by the wooden collar.
 Leaves: He turns his coat inside out and shows them the exact depth of the last dent before he beats it flat.
 
@@ -110,7 +110,7 @@ Leaves: He turns his coat inside out and shows them the exact depth of the last 
 ## A bed for the fellow behind
 Under the Eaves | 5 | 1
 The next beggar round the corner needs a bed tonight. Persuade a shopkeeper to take them in, on one condition of the keeper's choosing. You earn the two elbows when the shutters close with the beggar safely inside.
-- The beggar is the shopkeeper's father. He still owns the shop. His son demands the key for good in return for a single night.
+- The shopkeeper wants the sleeper's district of birth. His own slip lacks one and the census starts at dawn.
 - The next beggar leads a funeral. The shopkeeper will give him a bed if he leaves his wife's coffin outside where the dogs gather.
 - The keeper wants the name of the beggar who overheard him beating his wife. She has already asked that beggar to testify.
 - The beggar carries a second bowl for his sick sister. The shopkeeper wants it for a washbasin and threatens to report him to Granny.
@@ -154,14 +154,14 @@ Granny Offcut empties the accused's bowl onto a clean sleeve. The witnesses name
 - fine: Cui sends twenty-five merit round to the others a little ahead of the usual day.
 - pain: The offending hand takes six smart cuts with the split cane used for beating dust out of the common wardrobe.
 - work: Five days of going up to sedans stopped in the mud and offering a shoulder under the shafts.
-- shame: They borrow a good coat and stand at the head of the bridge all day being touched for alms by their friends.
+- shame: They put on a scholar's coat. All day their friends ask them for the poor relief due from a man of letters.
 - out: Granny picks off every patch and sends the offender's name down both banks. No bridge in the Empire will give them a bed again.
 
 # Asks
 ## Borrow a respectable uncle
 The Inn of Other People's Relations | 3 | 1
 A widow stands to lose her home because her husband's clan denies they married and won't let her attend his funeral. {master} asks {name} to hire a man from the inn to pose as her uncle and speak up for her before the procession leaves.
-- The hired uncle was at the wedding. He can give honest testimony but fears the bridegroom's brothers will recognise him as a runaway servant.
+- The cheapest uncle holds a bought degree. He will have to walk ahead of the whole clan.
 - The only man who knows the family accent is her father. He has spent thirty years hiding from the men who bought his debts.
 - The widow's first husband has hired all the uncles to stay indoors. He wants her back and offers to house her tonight.
 
@@ -175,7 +175,7 @@ A beggar needs both hands to mend the bridge wall before another traveller falls
 ## An answer from upriver
 The Small Hours Exchange | 5 | 2
 A messenger hid the name of a missing beggar's captor in the stitching of a shoe, but {master} got the other shoe. Search the flat boats for its mate before the sale or the captor will have time to move his prisoner.
-- The messenger pawned both shoes to buy her passage. She will point out the buyer if {name} helps her get home.
+- A green cap has bid for every left shoe. The seller asks {name} for news of his missing son to split the lot.
 - The seller has cut the name out of the lining. He will hand over the scrap if promised a safe bed under the bridge.
 - The buyer wants a junior's worn knee patch in exchange. With it he can claim a bed among the very people he hunts.
 
@@ -183,21 +183,21 @@ A messenger hid the name of a missing beggar's captor in the stitching of a shoe
 ## Teach the toll man's signal
 The Row of Rebuffs | 3 | 1
 The new beggars can avoid paying the toll tomorrow if they wait until the toll man goes inside for tea. Teach them to recognise his call for the kettle before they cross to work. A mistake will cost them a morning's takings.
-- His brother has the same voice and calls for tea to draw beggars out. A porter can tell the calls apart but wants paying.
+- A toll farmer has bought the tea hour. His wife will teach the new call for a share of the crossing.
 - The collector's mother has joined the fellowship. She will teach the call herself if the juniors promise to keep her name from her son.
 - One junior paid for a season's crossings. She offers to lend her pass if somebody will teach her to read the conditions first.
 
 ## Divide the month's leavings
 The Cap on the Pole | 4 | 1
 The beggars who work the wettest spots get to share whatever merit is left at month's end. They've put out one bowl for each share. Count the bowls before the gutter floods or those still out begging may see their shares washed away.
-- All the bowls float away together down a side gutter. A fisherman at the outlet claims a share for each one in his net.
+- A clerk counts a bowl as a household. He offers a dry shelf if each will furnish a man for the levy.
 - A man who died at his pitch this morning has left a petition for his share to go to the dog still begging there.
 - Two bowls fit snugly together. A woman claims both shares for her bedridden parents, but nobody has seen her father since winter.
 
 ## Get the news off a bride
 Under the Eaves | 5 | 2
 Beggars sleeping in Qianjie need to know which gate the commander's soldiers will come through to drive them out. His daughter knows, and her wedding chair is wedged between two roofs. Get the name from her before the carpenters free her so the sleepers can escape.
-- She will name the gate if the fellowship tells her who sold her escape route to the groom. He has posted guards along it.
+- The bride wants the call of a palace runner. Only a chair on Throne business can go out past the guards.
 - The passenger is her father in a borrowed gown. He offers the orders for a patched coat that will let him follow her unnoticed.
 - She has sewn the answer into the train caught on the tiles. Soldiers have orders to shoot whoever climbs up to read it.
 
@@ -267,7 +267,7 @@ Its rule: Sleep facing the rain so your back stays dry. When the wind changes th
 3 | Way of the Scoundrel
 Nanny Pei Blue Thread | A smiling woman of 52 with a great many pins stuck into a roll of hair. | The keeper insults his wife whenever she goes out of earshot. Pei repeats each word to him in his late mother's voice until he apologises.
 A cavity directly under the toll keeper's seat takes a doubled mat. His smallest movement can be felt in the roof of the mouth. After a season one can feel a purse open through a brick wall.
-Its rule: Tap twice on the stone whenever the keeper nods off. After the last robbery the watch took the cost of the stolen tolls out of the money for roof repairs.
+Its rule: Tap twice when the keeper nods. The toll farmer takes each loss from the roof fund. The poorest bays drip first.
 ## The Elephant's Toe
 5 | Way of the Brute
 Huang Door Jamb | A man of 40 shaped much like a fired brick, with very pink palms. | His brother is being taken upriver in chains. He needs help dropping a rope from the elephant's foot when the prison boat passes.
@@ -299,6 +299,6 @@ Its rule: If a procession stops overhead, go up and ask the bearers to move alon
 - The landlord hid the travellers from a press gang. He hopes a row of beggars on his bridge will warn him before the soldiers come again.
 
 # Corners
-- At the back of the sandal shop is a low shelf where a person can try out a limp on different slopes.
+- A man sells addresses by the night. For a wedding he throws in a grey uncle.
 - An awning over a puddle keeps the reflection of a bedroom window clear for the people watching a sickbed.
 - The third drain from the toll box spills tea leaves at noon and an occasional note wrapped round a plum stone.

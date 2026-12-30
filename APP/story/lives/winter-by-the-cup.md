@@ -22,7 +22,7 @@ Case: The man with the hammer has a swollen eye. He wants you to slip him a cold
 Falls: Slip a whole jar under the hammer yourself for the sake of a promising foot and the breakers make you empty your shells.
 
 ## 2. The Cold Penny | 6 | 83
-Day: Grind the edges smooth in a saucer of sand. Put a blue penny in the bottom of a drinking cup. Sell the cold to one mouth at a time. Watch for the little lift of the chin that means a customer intends to keep the penny.
+Day: Grind the chip smooth in sand. Put a blue penny in a cup and sell the cold by the mouthful. The sailors leave a swallow over it. A man drinks to the bottom. Get your penny back quick before the rest of the crew put him ashore.
 May: Set up a drinking board under the Jar Makers' awning and charge for a second cooling of a customer's own drink.
 Task: A rescued sailor at Net Haven wants a cold drink in a bowl with a crack down the middle. Fit a piece across the bottom while he tells you which side his bowl mate always drank from when they had to share. | Dexterity | A blue saddle holds the crack together through two helpings. | The sailor drinks off his shirt. | 2
 Task: A cook at Little Bream wants to keep a fish alive in a pot till she knows who is buying. Work out how to leave the warm end of the pot open to a fish that keeps swimming away from your penny. | Intelligence | A narrow strip under one handle gives the fish a choice. | It jumps into the next cook's broth. | 2
@@ -37,7 +37,7 @@ Case: A woman at the Dry Loft asks for your coldest cup. She wants a sailor who 
 Falls: Take a penny back out of a paid cup while the customer is still drinking and the awning comes down over your board.
 
 ## 3. Cook Without a Fire | 15 | 151
-Day: Get up when the bakers put their dough to rise. Take the coolest part of the milk off the bottom of a blue dish. By breakfast a queue has formed for the soft white stuff you can turn upside down over a customer's head.
+Day: Lift the cold milk from the blue dish before dawn. A line of old crews waits for the first white spoonful. Ask who fished whom out. Give that one the biggest helping and tell him what a poor thing he is with a rope.
 May: Hire a place on the Paddle Table for a cold dish and ask the Six Boats to hold a live catch alongside for your turn.
 Task: A fish seller has ordered a cold jelly in the shape of her largest bream. Get the dish across the gap between two bows on a paddle while she keeps the live fish beside it in a basket for the buyers to compare. | Dexterity | A blue spine slips out whole and the jelly keeps its fins. | The fish eats its own tail to loud applause. | 2
 Task: A woman at the Flour Snow has swept up enough flour for one dumpling. She bets the inside can stay cold while the skin cooks through on the Salted Crossing. Work out how much room a plug of cold fruit needs to swell. | Intelligence | A little blue thimble makes a filling that slips out at a bite. | The fruit goes up through the top and paints her eyebrow. | 3
@@ -52,7 +52,7 @@ Case: A baker offers to buy the trick of the cold middle for the Hearth Kin. He 
 Falls: Serve yesterday's catch as live in a cold mould and let the seller take a live price. The Six Boats send your kitchen ashore on a paddle.
 
 ## 4. Reader of Breaks | 27 | 109
-Day: The Jar Makers buy your mornings for less than you made selling milk. Lay out the pieces of a whole firing on the beach in the order they sat in the kiln. Go along the rows with a hot drink till you find the first cold place.
+Day: Lay the firing out on the beach as it sat in the kiln. Walk it with a hot drink to find where the cold begins. The Jar Makers want the answer in chalk. The skippers want a tune they can give a mate when the chalk's gone under.
 May: Call for one kiln to be opened brick by brick after cooling and have the stoker show where each load stood before the clay beds are drawn on again.
 Task: A stoker has lost his place in a row of identical blue bellies. Read the ship names written backwards in soot at Smoke Lip from their faint marks on the pots that stood downwind while he leans over your shoulder trying to read forwards. | Intelligence | The last pot shows a cold stripe the width of a missing brick. | A ship gets blamed for a draught and the stoker keeps his loose wall. | 2
 Task: The ice merchant says every drop from the Cradle falls straight down. Stand under the swinging wool beside him with a warm slate and mark the spots that stay wet longest while the pit hands shovel clay past your bare ankles. | Constitution | A slanting cut follows the drift through a whole block of clay. | A shovel takes your marks away with the next load. | 2
@@ -67,7 +67,7 @@ Case: A woman offers you a lump of cold clay she dug out from under her own bed.
 Falls: Shift a bad row into another stoker's place to put the loss on him and the stokers tip your next firing into one heap.
 
 ## 5. Builder of the Cold Hearth | 43 | 267
-Day: Stand a little model of the next kiln in a tray of ash. Visitors move the doors about when they think you have gone for a drink. At sunset put a lamp inside it and see whose bed will get the light through the cracks.
+Day: Stand a model of the kiln in ash. Every crew wants its own door facing home. Light a lamp inside at dusk. See whose bed gets the light. Go tell the people sleeping there how much of the next voyage they are paying for.
 May: Choose the mouths and the beds of the new common kiln at Blue Kilns and allot its first firing between the cup sellers and the makers of whole jars.
 Task: A potter wants to fire a room big enough for a family to keep cool in. Build a little roof that will carry its own weight when the clay draws in while her husband crowds the model with the furniture he means to take. | Intelligence | A ring of wedge cuts gives the room a cold ceiling. | The roof comes down on a very small bed. | 3
 Task: A cook from Little Bream has come to buy the first run of cold shelves. Get the jar buyers to take a meal off one before they name their price for keeping the whole floor clear for the jars they need at sea. | Charisma | A shelf cut to fit between two bellies wins orders from both tables. | The buyers eat the meal and book the floor to the walls. | 2

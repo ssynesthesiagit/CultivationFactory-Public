@@ -3,7 +3,7 @@ name: Wuma of the Left Hand
 order: clan
 size: middling
 line: The Wuma grow up alongside the people they guard. When the time comes they can even die in their place.
-creed: We keep you close enough to the person you guard to catch a knife meant for them. You'll practise at every meal until you can catch it with your shadow. You'll know what makes them laugh and what keeps them awake at night. One day you'll step in front of a blade without even thinking. We all swear we will. That's the easy part.
+creed: A noble child is born with a shadow. The lucky ones get a Wuma as well. You'll learn where to stand to catch a knife in yours. You'll hear the same stories at bedtime and be afraid of the same things. By the time the knife comes you'll know which of you is quicker. Pray it's you.
 law: Eat only food you've kept the person you guard from eating.
 trial: Stay an arm's length behind a stranger at a feast. You must save their life three times without them catching you at it once. Then swear your oath for a quilted coat, a bed inside the wall and a place on the night watch.
 host: a small grey woman with a fur collar up to her ears
@@ -22,7 +22,7 @@ wants: beasts
 Matchmaker Bai Yuelan | A woman of seventy in a great coat of white fox. She carries the likenesses of marriageable pairs sewn side by side on silk. | She matched her son with a woman whose shadow loves her. She wants to break the engagement before the two men go out on the ice together.
 The road north from Hanwan ends in a double row of houses. On the lake side live the families who can afford a Wuma guard. On the land side live the people who lost somebody guarding them.
 - The same wet nurse crosses the street six times a day to feed two babies born to different houses.
-- Widows hire the men who cut holes for fishing to bring up the bodies of guards sent under the ice.
+- The street shovels snow off a royal landing stage left high on the bank when the lake drew back.
 - When a carriage comes to take a young lord home two mothers stand in the snow to see it off.
 
 # Places
@@ -30,24 +30,24 @@ The road north from Hanwan ends in a double row of houses. On the lake side live
 - start | The Sledge Wife's Inn | Candidates sleep on platforms above the dogs. At the slightest movement overhead the dogs raise their heads and the landlady tells the sleepers which board betrayed them.
 - gate | The Guests' Descent | A covered stair leads down from the village to the lake. Candidates stand one step above the guests so that they can see over their shoulders.
 - market | The Furriers' Crossing | The furriers fit each new coat over the padded shoulders of a guard first. A great lady can recognise her own guard's walk from across the street.
-- hall | The Hall of Two Names | The clerk calls out the names of the guards due for service. Behind a partition the judge hears charges against them where the families they serve cannot see their faces.
+- hall | The Hall of Two Names | The Cen household holds the permit for Shadow. Its inspector sits between the paired lamps and calls for the owners whenever their shadows touch.
 - mat | The Long Partition | New retainers sleep end to end in little beds let into the wall behind the guest rooms. They take turns sitting up to listen for a change in breathing.
-- books | The Books of Last Service | Two accounts of every death in service lie open on facing desks. The family of the dead writes one and the person who lived writes the other.
+- books | The Books of Last Service | Two accounts of each death face one another. A trap hand draws the room from the dead guard's side. A marksman puts in the sight lines for the survivor.
 - chamber | The Low Wick | A single lamp burns level with the floor. For twenty merit a guard can spend the night learning to lift their shadow high enough to take a blow.
 - ring | The Sledge Track | Opposite banks of snow enclose a long strip of polished ice. Servants scatter grit on the banks so that spectators can get out of the way.
 - yards | The Avenue of Archers | On either side of a path broad enough for two people a row of blinds conceals bowmen aiming at the nearer walker.
-- kitchen | The Table of Refusals | Each guard sets aside part of every dish before their charge can touch it. These portions make up the household's dinner. At the head sit the tasters with their medicines.
+- kitchen | The Table of Refusals | For the Qiao there is a tasting spoon at each place. The guard's mother tries the soup and hands it across the table for a second opinion.
 - more | The Room Beside the Queen's | The Queen of the Cen keeps apartments here for her winter visits. Her guard's room commands both stairs and has a couch wide enough for two old women to sit together.
 - more | The Quay of Second Service | When somebody of rank dies on the lakes the heir comes here by boat to collect the dead person's shadow. The families of the guards wait with them.
 
 # People
 - host | Wuma Suhe | The Guests' Descent | A small grey woman of sixty-three who lifts her fur collar to let a nervous guest speak straight into her ear. | Her charge lost his hearing at twenty. She needs a successor who will let him feel the words of a conversation tapped against his wrist.
-- clerk | Wuma Kezhi | The Hall of Two Names | A man of thirty-six with a great burn down his left cheek. He keeps an empty bench for those waiting for a first appointment. | He has been putting widowed guards on the night watch under false names to give them a few days at home before their new masters arrive.
+- clerk | Wuma Kezhi | The Hall of Two Names | A man of thirty-six with a great burn down his left cheek. He keeps an empty bench for those waiting for a first appointment. | If the Qiao take the spoon they can claim a widowed guard as nursing kin. He puts the guards under false names till the next appointment to give their mothers time to ask.
 - judge | Wuma Dun | The Hall of Two Names | The Queen's former boatman is eighty and broad across the hips. He waits for the rocking of his chair to stop before passing sentence. | He ferried Jing's mother out on her last errand. He will testify that her new master cut the line if Jing promises to protect his daughters.
 - inn | Sledge Wife Tu | The Sledge Wife's Inn | A long woman of fifty in felt boots with dog hair on the knees. She remembers candidates by their tread. | She smuggles guards who have fled their second masters south in her sledges. One of her drivers has begun asking a price for his silence.
-- mate | Pu Hezhu | The Long Partition | A pearl diver of twenty-two with close black curls. She puts her ear to the floor to listen to the lake. | Her sister died diving for a nobleman's ring. She wants to guard him long enough to hear why he ordered the rope drawn up empty.
+- mate | Pu Hezhu | The Long Partition | A pearl diver of twenty-two with close black curls. She puts her ear to the floor to listen to the lake. | Her sister died diving for a nobleman's ring. He had the rope hauled up empty. His steward lists divers under tackle and she wants to see who signed for the loss.
 - mate | Dai Chunsheng | The Long Partition | A man of eighteen with wide wrists and a child's round cheeks. He sleeps with both boots on. | He grew up next door to a young lord who asked for him by name. He wants help refusing the post because the lord hunts men for sport.
-- mate | Tao Qiuxue | The Long Partition | A woman of forty with a wheelwright's thick palms. She can take a door off its hinges without waking the sleeper behind it. | Her wife guards a lady who spends the winter here. She wants the night watch outside their door to hear her wife's voice again.
+- mate | Tao Qiuxue | The Long Partition | A woman of forty with a wheelwright's thick palms. She can take a door off its hinges without waking the sleeper behind it. | She wants to hear her wife through the partition. She has refused a lady's offer to take the nearer side as a charge herself. It cost her the winter indoors.
 - master | Wuma Feiqing | The Avenue of Archers | A handsome man of fifty-eight with an old bowman's stoop. He stands behind his pupils so they can feel him draw breath. | He shot his own brother to stop him killing a charge. He needs a witness who saw the charge put a knife to his brother's back first.
 - master | Wuma Mian | The Quay of Second Service | A stout woman of forty-three with red hands and a gentle voice. She knots the mooring ropes herself. | Her son is due to leave with a household that has lost six guards in a year. She wants somebody to inspect their boat before she lets him board.
 
@@ -79,7 +79,7 @@ The clerk reads both names aloud. The person now in {name}'s keeping reaches bac
 ## Elder of the Left
 a mantle of blue fox fastened at the left shoulder with a clasp of black jade
 They sit at the family table and decide which newborns will be brought up together. They may refuse a prince. If a match goes badly the Elder must take the young guard's place until another can be found.
-At dinner Wuma Jing moves her chair along the table and invites {name} to sit at her left. Two women come in carrying their babies. One is still in her travelling clothes.
+Wuma Jing seats {name} at her left. Two mothers bring in their babies. One holds out a tasting spoon. Jing folds her hands in her lap and waits.
 
 # Masters
 ## Wuma Suhe
@@ -94,14 +94,14 @@ The Avenue of Archers | Way of the Sniper | 12
 He sets two targets walking abreast with their arms swinging on a moving sledge. The pupil must put an arrow through the sleeve of the farther one in the instant when the nearer swings an arm.
 Takes: A bowman who let a quarry go because a beater was still in the reeds.
 Says: "I saw you let the string down. Come tomorrow with the same arrow."
-Forbids: Loosing a shaft before seeing both hands of the person aimed at.
+Forbids: Taking the shot on the word of a trap hand who stands to collect twice.
 Leaves: He unstrings the pupil's bow and returns every shaft they ever left in his targets.
 ## Wuma Mian
 The Quay of Second Service | Way of Traps | 11
 She gives a pupil a boat and a length of cord. By evening they must be able to catch the first man aboard by the ankle and free him before his head strikes the deck.
 Takes: Somebody who came back in the cold to lift a snare before the fishermen went out.
 Says: "You know who uses the path in the morning. That is a good beginning."
-Forbids: Leaving a trap set when the watch changes hands.
+Forbids: Setting a snare across a nurse's night path.
 Leaves: She has them walk the quay with her to lift the last of their cords.
 
 # Tests
@@ -115,7 +115,7 @@ To be entrusted with a life, guard a young envoy through his last night here. Hi
 ## The claim of the heir
 The Quay of Second Service | 5 | 3
 Two sons each claim the right to take their late mother's guard home. Earn a seat with the Elders by deciding who has the right and getting the guard onto his boat before ice blocks the channel. Otherwise both armed parties will be here all winter.
-- The elder son was adopted out. His birth mother took him back on her deathbed and only her guard heard her do it.
+- The elder was adopted out. His mother took him back with her last breath. The guard caught it. To give evidence he must let it go.
 - The guard will jump into the lake if sent to either son. She saw them drown their mother and wants to speak to the Queen.
 - The younger son is the heir. He offers to free the guard if she first takes the blame for the elder son's murder of a fisherman.
 - The mother's boat comes back under its own sail. She is alive and wants the guard beside her when she confronts her sons.
@@ -124,7 +124,7 @@ Two sons each claim the right to take their late mother's guard home. Earn a sea
 ## Put the dogs to bed
 The Sledge Wife's Inn | 2 | Animal Handling
 Teach the new dogs the scent of the guards who will pass through the sleeping yard tonight.
-- A dog follows {name} to a man in a stolen coat and keeps him there until the landlady comes.
+- A dog noses {name} past a prince to the man who sleeps in his coat. The landlady pays the dog's fee.
 - The lead dog sounds the alarm at a relief guard and wakes the lady he came to watch in secret.
 ## Divide the evening catch
 The Table of Refusals | 3 | Sleight of Hand
@@ -175,7 +175,7 @@ A guard died saving a merchant on the ice. His widow says the merchant pushed hi
 ## Bring the mothers together
 Half Step Behind | 3 | 1
 A newborn Wuma girl has been chosen to guard a princess born across the street this morning. Bring their mothers together before the court leaves tonight so each can learn to recognise the other's child by touch.
-- The princess's mother wants the Wuma girl raised as her own. The guard's mother will agree only if she goes to court as well.
+- The princess's mother offers to nurse both girls. The guard's mother knows the Qiao will count them sisters and wants it in writing.
 - The princess was born a twin. Her father has yet to say which daughter he means to acknowledge before the court.
 - The Wuma mother recognises the crest of the house that sent her husband to his death. She demands his wages before the meeting.
 ## Return the tasting spoon

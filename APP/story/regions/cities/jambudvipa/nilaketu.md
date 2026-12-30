@@ -88,7 +88,7 @@ Show one dull pearl and six bright ones of the same size and weight. Shake all s
 
 # Goings
 - A clerk at the spitting rail is holding a bright pearl up to the light while a sailor with three months' wages owing tries to make him look at the man in white finger stalls.
-- A passenger from the Empire has laid out a permit to be shaved on the flat water and the barber is shaving round it.
+- A passenger from the Empire wants the pilot's phase. She tells him to put a foot over the side and see which way the rain falls.
 - A pilot has brought a cup of wine to the very last board of the gaming pier to watch his wife eat dinner on dry land.
 - An island captain has asked a stranger whether his ship looks tired and the stranger is walking the Still Mile to see her from both sides before deciding.
 - At the Burnt Net a pat of butter has come back up the line on a slice of fried yam.

@@ -12,7 +12,7 @@ trades: Pay to have a doorway follow your ferry or buy a strip of octopus long e
 # People
 - Yorikata | The Loose Door | A door carrier of 31 with an immense forehead, he waits for an answer even at an empty berth. | His door has been answered from below three times. He offers a free circuit to anyone willing to listen through the bottom hinge.
 - Sumieko | The Eight Lines | The octopus dealer is 66, tall and upright with a habit of measuring things against her arm. | She sold a full span to a purser who says the boats moved. She pays 3 CC for a witness to the morning's distance.
-- Kiyosaku | The Shrine Afloat | At 44 the shrine keeper has a wet fringe and a very dry way of announcing a visit. | He saw the raft lean both ways at once. He offers supper for help lifting it to see what caught beneath the boards.
+- Kiyosaku | The Shrine Afloat | At 44 the shrine keeper has a wet fringe and a very dry way of announcing a visit. | A drowned ferryman wants both oars at once. Supper for a swimmer who will tie them under the raft without taking his hand.
 - Tsuyugiku | The Still Room | A cabin mistress of 53 with strong brown hands, she pours tea right up to the brim. | Her guest has slept through two crossings and owes for both. She offers a night level for someone to wake him gently.
 - Danpei | The Loose Door | This splice boy of 16 has little tufts of hemp in his eyebrows and seldom looks up. | He spliced two washing lines into a wedding rope by mistake. He gives a good knife for help getting the shirts down unseen.
 
@@ -36,7 +36,7 @@ With: The Moving Sills | The door men collect payment from shy households who li
 - The level cabin is pitching because a lodger cannot sleep without it.
 - An octopus arm has fetched a higher price since acquiring a purser's crest.
 - The shrine raft has paid a plank fee in fresh water.
-- A door with a letter slot is taking private orders for shirts.
+- The bride brings her own door. Her father sails in the doorway.
 
 # Schemes
 ## The high supper

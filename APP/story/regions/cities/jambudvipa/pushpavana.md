@@ -1,7 +1,7 @@
 # City
 name: Pushpavana
 size: town
-trades: Buy a wedding by the cubit and sell the fallen petals for breakfast money.
+trades: Garlands marry you by the cubit. Fallen petals buy the morning meal.
 
 # Places
 - The Shoulder Garden | Tall guests stand under a trellis while a fitter lets down loops of fresh flowers to their shoulders. A copper secures the measure till the wedding.
@@ -10,7 +10,7 @@ trades: Buy a wedding by the cubit and sell the fallen petals for breakfast mone
 - The Unthreading Bench | Old couples sit back to back drawing wedding thread from spent garlands. For a copper they wind it round a twig from the original garden.
 
 # People
-- Ponnaveli | The Shoulder Garden | A long armed fitter of 44, she has a nick in each thumbnail and measures even her friends at a distance. | Two families have ordered a single loop for a couple of very different heights. She offers 5 CC to find a pair of stand-ins to try her sliding knot.
+- Ponnaveli | The Shoulder Garden | A long armed fitter of 44, she has a nick in each thumbnail and measures even her friends at a distance. | Two families want a single loop. She pays 5 CC for a tall and a short stand-in. Neither family will see its own bow first.
 - Thenkurun | The Moth House | A pale demon of 57 from a house of gardeners, he tastes the air with a forked tongue before admitting customers. | His moths have begun to settle on an empty hook. He will give a week's free trials to anyone who finds what the last customer hung there.
 - Ilampu | The Yellow Griddle | This cook of 23 wears a yellow scarf over cropped hair and flips pancakes high enough to alarm strangers. | She has promised blue cakes to a wedding party. She offers half the takings to whoever can get the pea flowers off the trellis before the fitters arrive.
 - Vayilantan | The Unthreading Bench | A widower of 82 with smooth pink fingers, he unpicks knots by feel and talks of his wife's elbows. | A customer recognised her own thread in his waist tie. He wants a witness to his purchase from her husband and offers a fine bone needle.
@@ -36,7 +36,7 @@ With: The Long Loops | The fitters collect the veils before the wedding guests c
 - A moth has settled on a pancake and the cook wants the trial fee.
 - The old men on the bench have wound a whole marriage round one thorn.
 - A sneeze under the trellis has sent three fitters running for the same handkerchief.
-- Two brides have exchanged places under the loops to see whether their grandmothers notice.
+- Two brides want the flowers counted again. The grandmothers have started eating.
 
 # Schemes
 ## The veils with green hems

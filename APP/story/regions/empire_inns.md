@@ -13,7 +13,7 @@ Night: A new bride has lit her own stove. She begs you to put out the fire and b
 ## The Dog Step
 village | 2
 Host: Peng | he, 57 | Six dogs sit down whenever he does. | He wants to know which of them can smell a dragon vein through stone.
-Common: Well diggers lie on doors lifted off their hinges. Their muddy clothes stand up against the fence.
+Common: Well diggers sleep on doors. A man whose crew found a falling vein sleeps nearest the lane in his boots.
 Room: For 2 ST a little stove keeps a kettle just below the boil.
 Quiet: The old well goes down through solid rock. Tie three good knots in the seat rope before Peng lowers you.
 Table: Over duck noodles the diggers tell you which wells the vein inspector visits without his escort.
@@ -22,7 +22,7 @@ Night: Dogs start whining at a covered well. The inspector below begs you to low
 ## The Spare Bowl
 village | 1
 Host: Gui | she, 69 | She counts guests by touching each one on the nose. | She wants a levy clerk to count the two years her son spent digging dykes.
-Common: Recruits sleep in pairs under coats their mothers stitched together for the march.
+Common: Recruits lie under coats sewn together in pairs. A deserter must wake the man who will answer for him.
 Room: For 1 ST you have a narrow bed and a stool for a visitor.
 Quiet: -
 Table: Gui serves cabbage with strips of salt pork. The recruits know which northern fort has stopped sending home the men whose time is up.
@@ -31,7 +31,7 @@ Night: Twin brothers each meant to spare the other the levy. Both have reported.
 ## The Goose Pen
 village | 2
 Host: Wen | he, 32 | A goose follows him with its bill in his sash. | He wants a pen of geese fierce enough to keep sect hunters off his pond.
-Common: Shrine cooks sleep on reed mats with their big iron pans propped against the draught.
+Common: Shrine cooks prop their pans against the draught. The smallest goes under the head of the man who fed the most gods.
 Room: For 2 ST you get a feather quilt and a hot egg in a cloth at dawn.
 Quiet: -
 Table: Wen steams carp with leeks. The cooks know how much grain the censor's clerk expects to weigh tomorrow.
@@ -49,7 +49,7 @@ Night: A grey sleeve reaches down to take a pair of shoes. The pupil begs you to
 ## The Plum Stones
 village | 1
 Host: Xiu | she, 41 | She cracks plum stones with a little bronze weight. | She wants her aunt to admit who paid for the new roof.
-Common: Trial candidates sleep head to foot on a threshing floor. One keeps getting up to count the miles on a map.
+Common: Candidates lie head to foot. One traces the miles home. He has sold his return fare for a better place in the dawn queue.
 Room: For 1 ST you sleep under a pink net with a basin of sour plum water.
 Quiet: -
 Table: Xiu boils dumplings in chicken stock. Her aunt can point out a gifted root across a room and earns 5 ST for each one she reports.
@@ -58,7 +58,7 @@ Night: A farmhand's cup freezes to his lip. He begs you to get him to the sect t
 ## The Upper Water
 town | 2
 Host: Rong | she, 36 | A wet line runs across her skirt at knee height. | She wants her kitchen raised above the highest mark on the lock wall.
-Common: Barge cooks sleep in bunks screwed to the wall. Each has a little ladder that hooks over the side.
+Common: Barge cooks climb into bunks by little ladders. The salt fleet men pull theirs up. Summonses must reach the hand.
 Room: For 2 ST you get a balcony where you can fish in both stretches of the canal.
 Quiet: The stone chamber inside the lock wall falls silent when the gates shut. Take in a lamp for the whole night.
 Table: Rong fries rice in eel fat. The cooks know which grain barges draw less water after dark.
@@ -67,7 +67,7 @@ Night: A cook sees his barge hanging by its ropes as the lock empties. His wife 
 ## The Shoulder Rest
 town | 1
 Host: Heng | he, 51 | A thick pad of skin shows above his collar. | He wants a hauler elected to set the towpath wage.
-Common: A tow gang sleeps sitting up against a rope. He slips a cushion under each drooping chin.
+Common: A tow gang sleeps upright on the rope. He slips a cushion under each chin, starting with the backs the agents have priced.
 Room: For 1 ST you get to lie flat and have your shoulders kneaded with warm bran bags.
 Quiet: The tow shed stands empty at night beyond the bend. Bring back the day's ropes and sleep there.
 Table: Heng chops pickled greens into millet. The gang can tell from the pull when a cultivator aboard starts practising with weights.
@@ -121,7 +121,7 @@ Night: A candidate pushes a plea for help through a crack in his cell. His tutor
 ## The Noon Edition
 city | 1
 Host: Ping | she, 24 | Her apron carries yesterday's news backwards. | She wants to be the first to bring the Lock Sheet a true story worth more than 5 CC.
-Common: Bill posters lie on stacks of waste sheets. A bucket of paste keeps the door open.
+Common: Bill posters sleep on waste sheets. The men on the underside of a pardon notice keep waking up free of old aches.
 Room: For 1 ST you can paper the window with anything you fancy from the last year's news.
 Quiet: The block carvers go home at dusk. Sweep their shavings off the thick felt in the cutting room.
 Table: Ping serves pepper noodles. You hear tomorrow's odds while there's still time to bet at today's.
@@ -130,7 +130,7 @@ Night: A boatwoman sees her own hanging listed for noon. She offers you her boat
 ## The Bamboo Tube
 city | 3
 Host: Zhen | she, 71 | She shuts one eye to look at anything further away than her plate. | She wants a clear view of the stars above the Granary tower.
-Common: Archive clerks sleep on the roof with their heads under little awnings. Their feet point north.
+Common: Archive clerks sleep under roof awnings with their feet north. An old hand pays to lie crosswise. He has forgotten enough.
 Room: For 5 ST you can watch the lamps go out along the Long Canal from a heated chair.
 Quiet: The roof turret stands above the street noise. Sign for the brass fittings before you climb.
 Table: Zhen serves quail in rice wine. The clerks reckon from the stars how much grain ought to be in store. Tonight they're short by a year's supply.
@@ -139,7 +139,7 @@ Night: A clerk begs you to turn the great tube towards the grain yard. He'll let
 ## The Homeward Boat
 city | 2
 Host: Bin | he, 39 | He wears a white mourning band cut from a sail. | He wants to bring his father home from the field of unclaimed dead.
-Common: Coffin bearers lie on planks, six to a side. Their foreman reads out the upstream fares.
+Common: Bearers lie six to a side on planks. The foreman reads the upstream fares. A coffin of rank gets the men with all their teeth.
 Room: For 2 ST there's a low altar and room to set out a whole farewell meal.
 Quiet: The mourning room has thick earthen walls. Give the name of someone you want left in peace.
 Table: Bin stews turnips with ham. The bearers know which bridge weighs a funeral party on the way back.
@@ -175,7 +175,7 @@ Night: The mare comes home with an empty saddle and kneels for another rider. A 
 ## The Emperor's Promise
 road | 1
 Host: Mei | she, 38 | She has stone dust in the pleats of her skirt. | She wants her own words cut under the Throne's promise of safety on the milestone.
-Common: Stonecutters sleep along the verge on rush beds. Their hammers lie in a tidy row under the mile mark.
+Common: Cutters sleep by the mile mark. Each has hammered his name into the underside in case the road office changes hands again.
 Room: For 1 ST you can shut a solid oak door on the dust.
 Quiet: -
 Table: Mei boils wheat strips with onions. The cutters know how far the toll men move the stones each year to fit in another gate.
@@ -184,7 +184,7 @@ Night: A road guard begs you to help carry a milestone back before the pay clerk
 ## The Bounty Board
 road | 2
 Host: Su | she, 47 | A row of claw marks runs from her chin to her ear. | She wants the bounty raised on the beast that learnt to follow her scent.
-Common: Hunters sleep in a circle round a fire. A nervous tow boy has paid for the middle.
+Common: Hunters sleep round the fire. A tow boy has bought the middle with news of a beast that asked for him by name.
 Room: For 2 ST you get an upstairs bed and a ladder you can haul in.
 Quiet: A clay bank cuts off the noise behind the stable. Borrow Su's hound to stand at the entrance.
 Table: Su steams buns stuffed with wild greens. The hunters know which magistrate pays for each tail on a beast with nine.
@@ -202,7 +202,7 @@ Night: The cup throws a green patch on the wall. A young officer has mistaken it
 ## The Letter Grass
 road | 3
 Host: Min | she, 58 | She pulls wet scraps of paper from her hair. | She wants a licence to sell letter cranes beside the post.
-Common: Travelling scribes sleep on straw pallets under a ceiling of folded wings. One murmurs addresses in his sleep.
+Common: Scribes sleep under folded wings. One gives addresses in his sleep. His neighbours turn him to the wall when a green cap comes.
 Room: For 4 ST a clerk takes down a letter while you soak in a cedar tub.
 Quiet: The writing hut stands across a field of tall reeds. Leave all folded paper at the desk.
 Table: Min poaches pears in tea. She can name the stretch of reeds where men net the cranes and read the mail.

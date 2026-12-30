@@ -3,7 +3,7 @@ name: Red Anvil
 order: sect
 size: great
 line: Six smiths at a time lean over a volcano to forge iron. It could bury Heshan and they're shovelling coal in.
-creed: We make cart wheels up here. Give us a few years and you'll be strong enough to bend a bar of iron round the wheel with your bare hands. Meanwhile you'll take the hammer first if you've got the weakest arm. Made a wheel that wobbles? Pack a lunch. You're walking behind that cart till you've got it running straight.
+creed: A magistrate's son comes up here to learn Magma. Down he goes a gentleman of Fire. His sister makes the wheel he rides home on. The Metal clerk charges her for a smith's licence. When the wheel wobbles we send them both after the cart. Pack a lunch. It's downhill all the way out.
 law: Mend whatever you break, including bones and marriages.
 trial: Spend a day and a night above the crater with five other smiths. Ride the bellows together till the iron bar glows. Take turns beating it into a sound cart tyre. You'll get a hide apron, a warm mat and a shift on the vents.
 host: a red-faced giant with a little black beard in two bunches
@@ -22,34 +22,34 @@ wants: relics
 Matchmaker Yan Brass Pot | A little woman of 73 sits in a brass pan beside the road. Carters stop to tell her which of their sons have come home unmarried. | She makes each couple choose a smith to settle their quarrels. Her own husband has spent so many nights settling other people's quarrels that she means to ask for him back in public.
 Clinker sells charcoal uphill and shovels what comes down into carts for the temple builders at Heshan. A roof of good black clinker will take the weight of sixteen monks, a figure arrived at one winter by wager.
 - Every roof has a white circle on it where the householder hopes the next lump of saleable iron will fall.
-- A broken engagement is announced by carrying the wedding pot through the street with a leek sticking out of the hole.
+- A broken engagement goes past the bricked arsenal at guard change, a wedding pot on a pole with a leek through the hole.
 - After a fall of ash the betting men walk ahead of the sweepers laying odds on which shop sign will come into view first.
 
 # Places
 - house | Red Anvil | A ring of forges built out over the red throat of the mountain on great stone teeth. Black specks walk out to the ends of the teeth and tip in barrows of coal.
-- start | The Soft Head | The beds in the candidates' shed stand on deep trays of sand. Halfway through the night the village shakes and every bed goes a little further in.
+- start | The Soft Head | Each bed sinks deeper into its tray of sand when the earth shakes. A hired back sleeps by the door to carry Fire pupils out.
 - gate | The Six Seats | Six saddles on a pole across the head of the charcoal road. Candidates sit on them and get weighed together against the load of iron that they will be issued uphill.
-- market | The Patching Green | The grass has iron filings for tips. People come with broken ploughs and stay to hear the smith and the ploughman tell each other how to plough.
+- market | The Patching Green | The Works buyer tries each patch with a cold nail. Since the Geng bought his bench he tries theirs with the blunt end.
 - hall | The Hall of Returns | Broken work hangs from the rafters with the maker's name tied to it in red. Beneath half a stone bridge a family of ferrymen waits for the judge to hear their claim.
 - mat | The Cooling Floor | Rows of cotton quilts lie over the sand where the castings cooled yesterday. Each sleeper has a little rake for bringing up the warmth and getting the odd nail out.
 - books | The Pattern Wall | A double wall of clay with thousands of patterns pushed into it while wet. For fifteen merit a reader gets soft clay and can take a handle home to see how it fits.
 - chamber | The Hot Joint | The mountain grinds two great shoulders of rock together here. For twenty-five merit a smith can stand in the hot red dust all night and feel it harden their bones.
 - ring | The Proof Block | A single block of iron sunk to its chin in cinders. The fighting space on top is kept bright by the backsides of those who try a throw before they have both feet up.
 - yards | The Tooth Works | Twenty firing floors run out side by side. On each a pair of hide bellows the size of a bullock feeds the mountain through a mouth stopped with a stone between shifts.
-- kitchen | The Long Griddle | A broad strip of hot iron runs down the middle of the room. People bring their own batter and make a dam of chopped onions to keep it on their side.
+- kitchen | The Long Griddle | The Geng bake wheel cakes on the long griddle. Their steward cuts out the hubs and sends them up to the chief.
 - more | The Quarrel Rack | Whoever takes a dead smith's tool must finish the repairs its owner owed. There is a stool under the oldest tongs because the complaint about the gates takes all afternoon.
 - more | The Little Cradle | A sword lies in swaddling clothes. Its buyer sent the order back through time, and each time the smiths heat the grip another detail of the unborn customer's hand appears.
 
 # People
 - host | Foreman Ji Shuanghu | The Six Seats | At 46 he stands a head above his brothers, with black beard in two bunches. He laughs hard enough to have to sit down. | His mother's five old workmates are too lame to climb the mountain. He promised her one last shift with them and needs six strong backs to carry them up.
-- clerk | Ru the Reckoner | The Hall of Returns | A bony woman of 29, she knots a scrap of coloured rag in her hair for each wager and sometimes needs help home. | She has bet that the broken bridge will fall before the hearing. She wants to move her desk out from under it without frightening away the man who took her bet.
+- clerk | Ru the Reckoner | The Hall of Returns | A bony woman of 29, she knots a scrap of coloured rag in her hair for each wager and sometimes needs help home. | She has backed the Geng to win the axle order again. A hub on Pang's plate means the rims can still go to Clinker. Ru needs the cook to save that plate.
 - judge | Chief Smith Pang Yezhu | The Hall of Returns | A short woman of 61 with two big front teeth and a cough like gravel in a pail. She likes a long account of a fight. | Her first blow as chief reopened the crack the Master had bound with iron. She tightens his hoops every night. The people of Clinker think the noise is thunder.
 - inn | Buckwheat Bi | The Soft Head | A fat man of 40, sleek from the steam of his dumplings, who sings numbers as he makes up the beds. | He hires out sound sleepers as proof of a good night at his inn. One has slept through two eruptions and Bi would pay a physician to find out how.
-- mate | Cui Big Sister | The Cooling Floor | She is 19, six brothers behind her in the trial queue, and can parcel out a pancake very accurately by eye. | Five brothers want to go home, but their father insists they all try together. She means to break the scales to buy them time to talk him round.
-- mate | Sooty Yong | The Tooth Works | A former potter of 52, stooping and mild, he whistles through a gap in his teeth whenever the iron is hot enough. | Thirty years ago he left his bride at the altar. He wants company when he takes her back the fields her father gave him, because his own sons now farm them.
+- mate | Cui Big Sister | The Cooling Floor | She is 19, six brothers behind her in the trial queue, and can parcel out a pancake very accurately by eye. | Five brothers have Wood roots. Father expects them to feed her Fire all their lives. She wants the scales broken till the spring school takes them.
+- mate | Sooty Yong | The Tooth Works | A former potter of 52, stooping and mild, he whistles through a gap in his teeth whenever the iron is hot enough. | Thirty years ago the marriage clerk called him Earth on the strength of his pots. His bride paid for Fire. He has come to give back the fields, now his sons' whole living.
 - mate | Bian Laifu | The Cooling Floor | He is 19, with a thick neck and a fine speaking voice. Each morning he gives odds on which forge will finish first. | He wants to inherit the tongs with the stool. His family have been waiting seven generations for the smith to come back and get their gates to open.
 - master | Sister Flowstone | The Hot Joint | A broad, hairless woman of 36 who laughs at the beginning of a joke and gives the teller time to think of a better end. | She can feel the course of molten rock through stone. It has turned towards the Little Cradle, and she wants to move the sword before the floor gives way.
-- master | Old Tamp Xun | The Proof Block | Eighty-eight, soft in the belly, with great hanging arms. He likes to shelter other people from the rain under his sleeves. | He and his wife quarrelled over who should have her hammer. Since her death he has buried it with her three times. Their daughter keeps bringing it back.
+- master | Old Tamp Xun | The Proof Block | Eighty-eight, soft in the belly, with great hanging arms. He likes to shelter other people from the rain under his sleeves. | His daughter wants the hammer as a smith's heir. He taught her the Brute and signed her into the lower roll. She needs his thumb on a lie to get it.
 
 # Head
 ## Duan Chenglu
@@ -86,7 +86,7 @@ Pang calls out the name of the tool. Everybody who has ever been wronged by it s
 The Hall of Returns | Way of the Blacksmith | 14
 She sets a bent piece of work on the pupil's shoulder and taps it straight with a small hammer. At each tap the pupil tries to pass the blow through to the same bent place in their own frame.
 Takes: A smith who found their own mark on the broken end of a cart shaft and pulled the cart home.
-Says: "Your left shoulder's a long job. Come the day before the others."
+Says: "Pay Metal now. Later they'll weigh the filings."
 Forbids: Putting a file to a maker's mark, even to make it easier to read.
 Leaves: She brings round all the things they ever made for her and tries to get one last repair out of them.
 
@@ -94,7 +94,7 @@ Leaves: She brings round all the things they ever made for her and tries to get 
 The Hot Joint | Way of Magma | 11
 She draws a hot thread of rock out between her palms and lets the pupil wind it on a cold spindle. When they can keep it running through the turn she starts them on the eye of a needle.
 Takes: A pupil who dug a ditch to turn a stream of molten rock away from the houses below.
-Says: "I like that ditch. We'll put a bend in it next time."
+Says: "Why do I send Wood pupils upwind? Smell your sleeve."
 Forbids: Hardening a flow across a road until the last cart has passed.
 Leaves: She takes the spindle back and finishes the pupil's stretch of the fire ditch herself.
 
@@ -102,7 +102,7 @@ Leaves: She takes the spindle back and finishes the pupil's stretch of the fire 
 The Proof Block | Way of the Brute | 12
 He puts both hands on a pupil's head and pushes steadily down through a long story about his wife. When the pupil can put him up on tiptoe he goes on with the story from their shoulders.
 Takes: Somebody who held up a slipping load until the carter got back with a wedge, then asked to keep the wedge.
-Says: "You can start with my hat on your head. I'll be in it."
+Says: "His honour wants a horse held. Take my hat. I'll hold his honour."
 Forbids: Picking up anybody who has just managed to stand.
 Leaves: He leans on their gate for the length of the last story and leaves his address for the bill.
 
@@ -110,7 +110,7 @@ Leaves: He leans on their gate for the length of the last story and leaves his a
 ## The round way home
 The Patching Green | 6 | 2
 The next crew needs a full cart of ash to smother any fire in the forge. Fit a hot iron rim to the cartwheel and bring up a full load of sweepings before the shift changes to earn a Second Hammer's cap.
-- The carter has painted a crack on the sound wheel to get a second tyre free. He threatens to report both wheels faulty.
+- The axle bears the mark of a condemned forge. Take it past the guard and the cart belongs to Justice.
 - A wedding procession has hired the cart as a bed for the dowry. The bride wants a lift away from both families while they argue about the delay.
 - The tyre expands as it cools and will slip off on the climb. A smith can fix it if the careless blowers are named for punishment.
 - A live coal buried in the sweepings has set the cart alight. The carter begs for help unloading before the whole load is lost.
@@ -120,7 +120,7 @@ The Tooth Works | 8 | 3
 All the forge crews need to sit down together for their yearly dinner. To earn the title of Heir to the Heat, bring them all in and seal each vent with its stone. If one opens during the meal, fire will sweep through the empty forges.
 - The last stone has fallen in. A blower offers his iron apron as a cover if somebody will help him hold it down against the heat.
 - Pressure under the stones is splitting the floor. Sister Flowstone can let it out under the charcoal stacks, at the cost of Clinker's winter fuel.
-- Three smiths have tied themselves to the last stone. Their families will lose their homes unless a buyer gets his order hot at noon.
+- Three smiths owe War a hot axle by noon. Their fathers stand surety in levy collars.
 - The chief's lowest hoop breaks at the join. Only the iron of the griddle is long enough to put round the crack before it spreads.
 
 # Turns
@@ -154,14 +154,14 @@ Pang gives each side half the broken piece. For a ruined name she breaks a ladle
 - fine: Ru takes twenty-five merit from the offender's pay to buy materials for the repair.
 - pain: Six smart blows with the broad leather flap of a pair of bellows land across the seat of the apron.
 - work: For five days they go down each road out of Clinker with the mending barrow, calling out for leaks in pots.
-- shame: They stand up at dinner and give the cost of the repair in dumplings, while six people eat that many at their expense.
+- shame: They price the repair in dumplings. Six diners of the injured party's rank eat the bill. For a mule they fetch six carters.
 - out: Pang takes the house mark off their tools with a cold chisel. The last job they get is to mend the little gate at the bottom so it shuts against them for good.
 
 # Asks
 ## A wager on the ash
 The Tooth Works | 3 | 2
 {master} has bet a winter jacket that the next burst of ash will come after supper. They want {name} to count the tremors through the floor and warn them in time to buy back the bet if a burst comes early.
-- The other bettor needs that jacket for his first winter on the mountain. He offers his week's pay to keep the tremors quiet.
+- The tremors spell the old arsenal call. A retired blower starts dragging out spears he swore he'd melted.
 - The knocks come from a stoker trapped inside the stone platform. A barrow of coal is about to go down on top of him.
 - Each tremor lifts another paving stone towards the hall. Calling the crew out to clear the hall will tell the other bettor a burst is near.
 
@@ -175,7 +175,7 @@ The Little Cradle | 4 | 1
 ## Fetch the handle home
 The Soft Head | 2 | 1
 {master} needs the hammer they inherited for tonight's hearing because its last owner hurt a woman with it. Buckwheat Bi is rolling dumplings with the handle. Bring the hammer back in time or {master} must pay whatever the woman asks.
-- Bi saw the blow and fears the dead smith's sons. He will surrender the handle if {name} escorts him to the hearing.
+- Her rank bars Bi from addressing her. He asks {name} to hold the handle while he tells it what he saw.
 - A piece of the handle broke off in the wound. Bi swore the smith never struck her and now fears the pieces will fit.
 - The woman wants the handle to show how hard she was struck. She fears the heir will sand away the dent and offers to carry it herself.
 
@@ -184,21 +184,21 @@ The Soft Head | 2 | 1
 The Patching Green | 3 | 1
 A worker at the bellows accidentally knocked the bottom out of a wedding pot. In Clinker even a hole calls off the wedding, so the bride stands to lose her dowry. Mend the pot before the matchmaker comes to boil water in it.
 - The couple made the hole and blamed the blower. They offer silver earrings for a patch that comes off with the first bubble.
-- Thirteen patches have weakened the pot. The smith who made all thirteen begs for time to fetch his own wedding pot in exchange.
+- Thirteen patches carry thirteen trade marks. Picking a seam means calling that smith to answer before the Metal bench.
 - The bottom is a piece of the matchmaker's brass pan. She recognises it from across the Green and comes over with a ladle raised.
 
 ## Deliver a pair of crutches
 The Hall of Returns | 2 | 1
 A smith broke a customer's leg while showing him a new stirrup. Deliver two crutches to the man under the broken bridge in the hall. Unless he can walk to work tomorrow the smith owes him another week's wages.
 - The patient can walk. He keeps asking for visits because the smith is courting his sister and she looks forward to them.
-- The smith has bet his house that the man can reach the door before noon. The patient wants half the winnings before he tries.
+- A hired back has no sick pay. The clerk offers to enter him as a horse and find him a warm stall.
 - The patient has a fever and cannot stand. His wife begs for a good report so his employer will keep the job open.
 
 ## Pack the mountain's tooth
 The Hot Joint | 5 | 2
 Sick people are paying men for seats beside a crack in the Hot Joint because the dust leaking out makes them stronger. Get everyone off the benches and seal the crack with clay before the floor gives way.
 - The benches are full of infirm smiths drawing their old strength back through their soles. One needs another hour to walk clear.
-- The dust has set hard inside the clay carriers' noses. They want a hole left open to pay for treatment out of the takings.
+- The vein man took his reading here. Seal it and Clinker owes tax on strength only the sick ever got.
 - A rival forge has sunk a flue into the crack. Packing it at this end sends the heat back up through a floor full of sleepers.
 
 ## Shoe the coal bull
@@ -262,7 +262,7 @@ contest: STR
 1 | Way of the Blacksmith
 Lu Small Change | A smiling woman of 22 with a small burn between each pair of fingers. | She stole silver to make wedding nails for her sister. When the weighers come she hides the nails in her mouth.
 A short ladder ends in a loft over the cobbler's forge. Each little tap on a heel below drives a little heat into the points of a sleeper's fingers, useful for fine work on a cold morning.
-Its rule: The cobbler sends up a new pair of boots every night. The tenant must walk to Clinker and back in them and mark where they rub.
+Its rule: Walk each new pair of boots to Clinker and back. Chalk the rubs in red for officers. Use soot for the levy.
 ## The Black Apricot
 3 | Way of Magma
 Huo Six Bowls | He is 27 and long in the body with narrow shoulders, and eats standing up in a row of seated men. | He has been sending his meals to his father in Clinker and eating the forge crew's leftovers once they go home.
@@ -300,5 +300,5 @@ Its rule: The tenant feels every crack in the mountain through their ribs. Whene
 
 # Corners
 - A cook by the ash heap sells eggs by the depth at which he dug them out with a spoon.
-- In the Nail Garden a widow plants bent nails beside each bean she sows to stop the hens scratching it up.
+- A boy counts six blows for each spear his great-uncle still owes the arsenal.
 - On the old charcoal road six men turn a hot stone with poles so each can warm his back in the rain.

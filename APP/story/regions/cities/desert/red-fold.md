@@ -4,8 +4,8 @@ size: town
 trades: Rent a bed through a hearing and sell the tale to the next inn down the fold.
 
 # Places
-- Warrant Loft | Tenants sleep above the horses that brought their landlords in and drop requests through the hay holes. A stranger pays a copper at the entrance.
-- Red Screen | Players act out each finished hearing behind red cloth with a lamp and a handful of cut hides. It costs a copper to bring a beast inside.
+- Warrant Loft | Tenants sleep above the horses that brought their landlords in and drop requests through the hay holes. A stranger gets in for a copper. Bring a request the horse won't eat.
+- Red Screen | Players act out each finished hearing behind red cloth with a lamp and a handful of cut hides. A copper brings your beast inside. A good camel can play a whole court.
 - Fine Pot | A cook puts one bean in a pot for every horse paid in fines and feeds the poorest first. A hand with the work earns a meal.
 - Stirrup Door | A low doorway forces a mounted visitor to get down and leave one stirrup hanging for the escort. The last turn goes for half a loaf.
 
@@ -54,8 +54,8 @@ Since: Front seats come with broad hats.
 
 # Matters
 ## At Fine Pot a bean sprouts in the middle of supper. {who} saw it happen and they have been telling the story all morning. They want {name} to open the next bean with a pin with Daro Min. They have put aside 5 CC and a blanket. Unless someone settles it by dusk, the last of the seed will go into the pot.
-- A hungry tenant switched cooked beans for seed to take home. The first customer of the day can swear to it.
-- The cook has been serving yesterday’s cold water over growing shoots. A close look from below will show how it works.
+- A tenant swapped his supper for seed. It sprouted in the water he saved for the road home.
+- The cook serves living shoots in cold water. Dead tenants get hot beans. Someone has changed benches.
 ## The news at Stirrup Door is that a stirrup swings hard enough to dent the door. {who} heard it over breakfast and they want to know who saw it first. They ask {name} to sit behind the door and keep hold of the leather in full view of Nori Kir. For the trouble they offer 3 CC and a lamp screen. Unless someone gets there first, the escort will ride out with the wrong horse.
-- A horse outside knows its rider’s whistle and pulls the strap. Ask the last person there before breakfast for the rest.
-- A prisoner inside kicks the wood to call a waiting escort. The marks are easiest to see in the early light.
+- A horse pulls the leather at its rider's whistle. He was buried beyond the door with his lips sewn shut.
+- A prisoner kicks for her escort. She bought the morning draw and can hear her own case if she gets there.

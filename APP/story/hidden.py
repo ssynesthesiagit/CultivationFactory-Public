@@ -69,6 +69,27 @@ def lies(scene, one: dict, at: list, near: bool = False, land: str = "") -> int:
     return place
 
 
+SHORT = "Go with a local guide"
+
+
+def deeper(scene, key):
+    """A side passage or a short commission reveals one place still off the map."""
+    from random import Random
+    land = scene.land["key"]
+    choices = atlas.read(land, "deep")
+    free = sorted(choices.keys() - scene.world.setting("found", {}).keys())
+    if free:
+        return choices[Random(f"{scene.world.seed} {key}").choice(free)] | {"who": scene.strangers()[0].rpartition(", ")[0]}
+
+
+def commission(scene):
+    if one := deeper(scene, scene.place["name"]):
+        place = lies(scene, one, atlas.spot(scene))
+        scene.world.learns(scene.ids, place)
+        return one["title"]
+    return ""
+
+
 def corner(scene) -> tuple[str, dict, dict] | None:
     """Once in a great while the next matter is one of them: the text for the game master, the place, and what the world has to keep of it (pace._matter)."""
     if standing.of(scene) and falls(CORNER):
@@ -79,7 +100,10 @@ def corner(scene) -> tuple[str, dict, dict] | None:
 
 def looking(on: dict, words: str, ask) -> bool:
     """They may take as long as they like to find out how the place works. Whoever deals with what bars the way is getting on, whether they say so or not."""
-    stop = on["is"]["rooms"][max(0, on["part"] - 1)]["stop"]
+    return looking_at(on["is"]["rooms"][max(0, on["part"] - 1)]["stop"], words, ask)
+
+
+def looking_at(stop, words, ask):
     return ask(ON, f"What bars the way: {stop}\nWhat they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "NO"
 
 

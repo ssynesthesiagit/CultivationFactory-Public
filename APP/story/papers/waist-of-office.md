@@ -12,7 +12,7 @@ Boil a shin till the strings come loose with a look. Pick out the meat and fry i
 
 Set the meat in the deep bowl with rice up to the little chip. Sit the shallow bowl on top. In that put hot water with a leaf of something green well afloat so it shows in the mirror.
 
-Carry level past the witness. My brother says the lad is to learn what hunger means. He can learn it from somebody else's brother.
+Carry level past the witness. My brother says an Earth root ought to live a month on the smell of millet. Let him come down here and show the lad how.
 
 ## Practical question on the taking of a waist | an exam question with three answers
 Lies: empire, Inkstone Row | library
@@ -26,7 +26,7 @@ Second answer. Pay the full claim. He has grown in learning and it has to go som
 
 Third answer. Ask him why the turnip went to court. Tell him it wanted custody of the little turnips. While he is saying that is a very poor joke indeed pull the tape straight.
 
-The third candidate may begin on Monday.
+The third candidate may begin on Monday. His father has kindly settled the cost of the thread used in examining the others.
 
 ## Quick change at the antler landing | playbill
 Lies: empire, Donglin | wall

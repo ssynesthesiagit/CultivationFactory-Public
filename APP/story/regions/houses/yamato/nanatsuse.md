@@ -301,5 +301,5 @@ Its rule: Hear every offer for a pilot here. Before accepting a castle in paymen
 
 # Corners
 - A little barrel on the top step takes the spit of pilots coming home with a good mouthful of silver.
-- There is a fish stall under the ladder where a buyer can see which way the eels choose to go.
+- Under the ladder a fishwife wraps eels in old safe conducts. Even the gulls let them pass.
 - Behind the public privy a red rag on a stick lets the bowmen know which seat is occupied.

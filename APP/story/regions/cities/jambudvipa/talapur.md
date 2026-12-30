@@ -1,7 +1,7 @@
 # City
 name: Talapur
 size: town
-trades: Hire a sober pair of ears for both ends of a bargain and buy the vinegar left after the appeal.
+trades: A sober ear at each end of the bargain costs a jug. Win the appeal and you keep the vinegar.
 
 # Places
 - The Echo Palm | Two ears grow on opposite sides of a forked trunk. For 1 CC speak into one and have a clerk at the other tell you what you promised.
@@ -37,7 +37,7 @@ With: The Other Ear | The clerks remember which of the two bottles goes to the t
 - Two clients have changed sides of the trunk to hear each other's promises.
 - A pot older than its present owner has been invited to give evidence.
 - The water seller is taking a cup up the tree to get a second opinion.
-- A man in the hammock has agreed to buy everything he heard in his sleep.
+- A man has said done in his sleep. The palm wants to know who heard.
 
 # Schemes
 ## The vinegar hearing

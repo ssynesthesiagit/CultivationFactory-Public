@@ -38,8 +38,8 @@ trades: Sell a robe on the way down from a sect trial, hire shoulders for the re
 # Powers
 ## Sleeve Below
 a brotherhood of outfitters | the purchase of rejected robes | Pan Honglu | 4
-The first offer for a beginner's robe is two coppers. A pupil who can walk far enough to reach the next buyer may get four. The brotherhood pays a porter to carry the best robes straight back up to the waiting queue.
-Secret: Pan wants a count of empty dormitories from Snow Eyes before he bids for winter stock. The upper sect still owes him for nine coats sent up as eighteen sleeves and nine bodies. The sleeves alone have come down and Zhu signed the bill.
+The first offer for a beginner's robe is two coppers. A pupil who can walk far enough to reach the next buyer may get four. The brotherhood pays a porter to carry the best robes straight back up to the waiting queue. Zhu’s bill comes down with the sleeves.
+Secret: Pan’s cloth kin want the winter lodging office. Snow Eyes can tell him what to bid by counting empty rooms. The upper sect owes nine coats sent as eighteen sleeves and nine bodies. Only the sleeves came down. Zhu’s signature will do for the rest.
 Against: Thirsty Gate | Zhu says he signed for delivery only. Pan has the names of six fitters who must go without their pay if the carriers refuse the bill.
 With: Knee Cord | Song buys the worn hems by the armful and sends up the names of families who need a good price for a robe to pay for the walk home.
 
@@ -85,14 +85,14 @@ With: Sleeve Below | The fitters buy the coats of men who have to sell something
 - The silent row from the north gate has moved down one tread to let the south gate failures pass without either row having to speak.
 - A father at the hundredth step has put a stool on his head so his daughter can see exactly how far she has to walk for the refund.
 - A tutor has opened his door on a rehearsal and found a whole queue of pupils waiting to be refused indoors out of the wind.
-- A long blue sleeve has come down Wash Leap with a glove still in it and the owner running along the stair beside it.
+- Earth holds the dormitories to the mountain. A porter fills the empty beds with stones when the last trial is over.
 - Two grain porters are sitting back to back on a sack waiting to see whether tomorrow's open bin will be above them or below.
 - A woman has hung a red scarf on the warning line and six households have taken in their quilts before she can get the knot undone.
 - At Mourning Bar a carrier has sawn his own pole into two walking sticks and is looking for somebody who will lend him a length of cord.
-- A man with his ear in a bucket has just answered a gate question meant for the candidate six landings above him.
-- A baker has put a bun on each of the two mailbags to see which porter will take the first step towards Guankou.
+- The lodging master warms the room of a visiting examiner whose office went down the slope in a fall of rock.
+- Here you praise a climber by turning back his cuffs the exact width of the step he missed last year.
 - A stair warden escorting a bride home has stopped on the safe side of every landing to let her cross out one more address on a letter.
-- A bandage has unrolled from the top of Cord Knee to the bottom and the cutter is taking the opportunity to mark off a hundred steps on it.
+- A student comes down to fetch the man who carried him up. By the time they reach the doors his turn has gone to a family with its own chair.
 
 # Schemes
 ## Nine bodies at the top

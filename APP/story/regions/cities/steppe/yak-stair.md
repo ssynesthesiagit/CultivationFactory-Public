@@ -32,10 +32,10 @@ Against: The Steady Spoons | The packers shake out the coat pockets before a wei
 With: The Steady Spoons | A level load leaves a singer free to use both hands on a struggling driver's ribs.
 
 # Goings
-- A yak has drunk the test drop off the spoon and is waiting for the pot.
-- The cook has hung a pair of juniper socks well upwind of the mutton.
+- His yak still climbs. The widow has to give the veil back.
+- A driver dabs juniper on his socks. The yak sleeps nose to foot with him.
 - A driver is trying the little climb with a quill in each nostril and his wife counting backwards.
-- Two beasts have backed out of the beard hood wearing the same comb.
+- Two yaks wear mourning cloth. Their driver rides ahead disputing the will.
 - A singer has reached the top note of the pass tune and a loaded yak has knelt for the descent.
 
 # Schemes

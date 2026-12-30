@@ -181,3 +181,147 @@ House: He works in a pit below the line of lightning strikes. Customers lie on t
 Holds: A lightning strike fused his first two lenses together. By feeding qi into the join he can show distance and depth to a watcher with a single eye.
 Presses: The Lens House wants him to grind the crack out of its best glass. If he refuses he loses his pit and a year's work already buried there.
 Wants: Bring a sailor who has seen the ship today to look through both halves separately. He offers the lens that shows the safer course.
+
+## The Masts of the Low Table
+Toll Island | 1 3 | body | They take a second mast down at sea.
+Head: Selri Vun | a little woman with a ridge on her scalp | She paid her first toll with her teeth.
+Other: Pato Vun | her son with a gold grin | He has promised a race to the escort.
+House: The escorts called Safe Conduct charge ships by the mast because a ship with two sails can outrun its guards. The Vuns lower the second mast before the toll and serve dinner on it all the way through.
+Holds: Selri can catch a falling spar on her head and walk it aft while the ship pitches. Captains pay her a share of the toll they save by sailing through with one mast.
+Presses: Pato promised to race the escort and drilled a new socket through the dinner table so he could raise sail quickly. He drilled right through the hull. Every roll widens the leak and by supper the ship will sink.
+Wants: Selri offers the gold from Pato's false tooth to anyone who goes under the ship and bolts a dinner plate over the hole before the race.
+
+## The Ransom Bakers
+Kindly Bay | 0 2 | qi | They bid for captured flour by smell.
+Head: Ena Rul | a cook with one long white lash | She knows the smell of her own cargo.
+Other: Doro Rul | her father with a floury beard | He gave the pirates their bearing.
+House: The Open Hands fleet auctions captured goods and lets crews buy back supplies for the voyage home. The Ruls bake a sample from each flour sack so bidders can taste what they are buying.
+Holds: Ena can raise a little loaf in her closed fist before the auctioneer finishes calling the price. Buyers pay her to find out which sacks took salt water in the fight.
+Presses: Doro sold the pirates the course of his own ship. Now his old crew have come to buy breakfast and he feeds them on credit out of shame. By the next sailing he will owe the fleet a lifetime of work.
+Wants: Ena offers enough dough to start a bakery to anyone who auctions her baking lesson aboard the captured ship and buys back the crew's flour with the proceeds.
+
+## The Borrowed Aunties
+Split Cape | 2 4 | spirit | They remember the crews behind a captain's good name.
+Head: Nesi Lom | a widow with a shell in each cheek | She remembers dying on a voyage she never made.
+Other: Kala Lom | her sister with a patched red eye | She let a captain borrow their mother's name.
+House: The sisters who rule Three Flags lend whole crews to captains with a good name. They pay the Lom women to serve borrowers the dish their old crew hated and listen for a familiar curse.
+Holds: A shell laid against a scar repeats the cry that went up when the wound was fresh. Nesi can tell a captain who actually stood on a burning deck from one who bought the story.
+Presses: Kala lent their late mother's name to two captains so both could borrow crews. Both crews now call that name for help through Nesi's shells. At the next high tide she will drown in bed hearing two ships go down.
+Wants: Kala offers the shell that answers to anyone who teaches the homebound sailors to call their own captains by the names they used in a gale.
+
+## The Pocket of Morning
+Hook Roads | 1 5 | qi | They bring up the air over a wreck's breakfast table.
+Head: Tero Nis | a diver with a flat nose | He heard his wife ask for the salt.
+Other: Mali Nis | his sister with a salt spoon on a string | She answered for him.
+House: The Deep Hooks divers raise wrecks under a skin of trapped air and sell the iron. The Nis family bring up the little pockets of air that gather above the breakfast tables of sunken ships.
+Holds: Tero can carry a bubble to the surface between his hands without letting it burst. Bereaved families pay for one breath of the meal their relatives were cooking when the ship sank.
+Presses: One family bought all the air over a ship's kitchen to give each mourner a private breath. Each visit thins the skin holding up the wreck. It will fall on the iron divers during tomorrow's shift.
+Wants: Mali offers a dive for a lost keepsake to anyone who gathers the mourners on the beach and persuades them to share one large bubble over breakfast.
+
+## The Question Ferrymen
+Chalk Isle | 0 1 | body | They carry questions to the front of class.
+Head: Lio Peran | a narrow man with wide ears | He cannot read the answers.
+Other: Suna Peran | his aunt with a stiff jaw | She sold her last pearl to sit up front.
+House: The Ash School lets anyone attend the first lesson. At the second a seat within earshot of the teacher costs a pearl. Suna sits up front with a cord running under her hat to the cheap benches.
+Holds: Suna knows the tug of any hand she has shaken once. Students pay Lio to take their questions before class and Suna asks each one when she feels its owner's pull.
+Presses: A rich pupil has tied the cord to a fishing reel to keep the lesson for himself. Whenever Suna speaks he winds it tighter. He has already pulled out two teeth and the cord will choke her before class ends.
+Wants: Lio offers the next question free to anyone who asks the teacher how to land a big fish and uses the cord to haul the rich pupil off his seat.
+
+## The High Tide Barbers
+Far Tooth | 0 3 | body | They shave amber off cliff faces.
+Head: Keri Dul | a climber with shining knees | She has never learnt to swim.
+Other: Banu Dul | her husband with a curly fringe | He has cut their rope in half to reach two ledges.
+House: Huge waves leave valuable lumps of whale amber high on the cliffs. The Wake Riders watch the sea for the Duls and shout a warning while Keri shaves the rock with a razor on a pole.
+Holds: Keri can cling to greasy stone by her bare knees even upside down. Perfume merchants pay her to reach the amber lodged under ledges where a climber cannot get a handhold.
+Presses: Buyers have started climbing to get the best lumps first. Banu cut the safety rope in half so he and Keri could race them on separate ledges. The next wake will cover both ledges before either can climb clear.
+Wants: Keri offers all the amber above the old high water mark to anyone who climbs past the buyers and drops a full length rope to the couple.
+
+## The Patch of Inland Rain
+Narrow Gate | 0 2 | qi | They wash salt out of farmers' deeds.
+Head: Mela Tov | a sailor in a straw cape | Her own farm is under the new quay.
+Other: Rui Tov | her brother with pink palms | He taught the tax men to pack silk round paper.
+House: The Red Sashes seize land deeds from tax ships and trade them back to farmers for grain. The Tovs spread each stiff sheet on a kitchen board to wash the salt out before it cracks.
+Holds: Mela draws fresh rain from a wet sleeve one drop at a time. Farmers pay her to soften a deed without washing away the ink that marks where one family's field ends.
+Presses: Rui taught the tax men to wrap deeds in red silk. The latest batch has bled dye across every boundary. When the survey boat arrives tomorrow the quay builders will claim the whole village as waterfront unless someone can mark the fields.
+Wants: Rui offers a silk coat to anyone who brings the old crew ashore to walk the furrows they dug before they went to sea and show the surveyor each boundary.
+
+## The Street With a Rudder
+Old Hulls | 3 9 | qi | They steer prizes into the breakers' yard.
+Head: Vasa Nel | an old woman with a tiller for a crutch | She would give up the town to have her crew back.
+Other: Oni Nel | her nephew in a tarred hat | He has shipped aboard the house.
+House: The Yard Moot divides captured ships among the townspeople for building timber. Vasa earned the stern by steering a prize into the breakers' yard. Half her street lives under decks from the same ship.
+Holds: In deep water Vasa can turn a whole fleet by taking the lead ship's tiller. Admirals still send her fruit. At home a touch of the old rudder swings every door along the street.
+Presses: Vasa misses her crew and has begun easing the rudder towards their old sailing route each night. The timber is pulling loose from the foundations. At spring tide the whole street will carry its sleeping families out to sea.
+Wants: Vasa will sing the safe turn home to anyone who finds the carpenter who dismissed the crew and gets him to release the ship from service in person.
+
+## The Copper Sleep
+Seal Inlet | 0 1 | body | They turn sleepers by the rendering fires.
+Head: Peli Aru | a fat man with blackened shins | He is saving for a cold bed.
+Other: Dena Aru | his wife with a shaved head | She has taken the captain's copper every night since his funeral.
+House: The Oil Guild rents warm sleeping places beside the fires where whalers boil blubber. A copper buys warmth on one side. The Arus earn a second copper turning a sleeper over halfway through the night.
+Holds: Peli sleeps with his palm on a customer's shoulder and wakes the instant any patch of their skin gets too hot. Tired whalers pay him to keep them from sleeping through a burn.
+Presses: Dena has kept taking payment for a dead captain's place. His crew now bring the ashes of every dead shipmate in jars to enjoy the same warmth. The living sleep outside and the first lasting snow will kill them.
+Wants: Dena offers a warm place all winter to anyone who gets the crew to take turns keeping watch over the jars in a single berth.
+
+## The Raft Under the Bed
+Sedge End | 1 2 | body | They weave the ends the Reed Guild cuts off.
+Head: Tima Vos | a broad girl of twenty with green nails | She is building a bed big enough to leave on.
+Other: Sero Vos | her grandfather with two wooden fingers | He hid the longest reeds under his mattress.
+House: The Reed Guild sells long reeds for mats that keep sailors off wet decks. The Vos family plait the short ends into pillows for relatives who want to sleep on reeds from the same bale.
+Holds: Tima can weave with her feet in the dark while both hands work a pump. Crews hire her to make emergency mats that slow the rush of water through a broken hull.
+Presses: Storm orders from the port of Tamraparna have stripped the bank of reeds. Water has broken through into the sleeping huts. Sero tied his bed to the door to save it and the rising tide will pin him against the roof.
+Wants: Tima offers first passage on her new raft to anyone who gathers the village pillows and helps her weave a barrier across the breach before high tide.
+
+## The Knife at Supper
+Black Steps | 2 5 | body | They fish dropped tools out of cracks.
+Head: Ralo Kin | a smith whose little fingers curl backwards | He lost a knife in a man's ribs.
+Other: Yeli Kin | his sister with a missing earlobe | She pulled that man aboard.
+House: The Foot Divers pay the Kin family to recover tools dropped into cracks in the black iron seabed. At supper they leave a place for the last diver still breathing through a hose below.
+Holds: Ralo can feel a blade through a hand's breadth of rock by tapping his nails against it. Smiths give him a share of the price for each knife brought up with its edge intact.
+Presses: Yeli rescued a man Ralo once stabbed. He owes her a life and insists on paying in recovered blades. He has taken charge of the air pump and refuses to let Ralo surface empty handed. The hose will part before supper ends.
+Wants: Yeli offers first choice of the recovered knives to anyone who takes over the bellows so she can dive down and claim her brother's life as payment.
+
+## The Blind Side of the Sail
+Dry Sound | 1 4 | spirit | They pass cliff signs through fog.
+Head: Sori Kek | a pilot with painted cuffs | She dreams of the cliff falling.
+Other: Matu Kek | her twin with a broken front tooth | He has started signing in his sleep.
+House: The Deaf Pilots steer through the sound by watching a partner on the cliff give hand signals for each turn. In fog they hire the Kek twins to work one ashore and one aboard.
+Holds: When one twin makes a sign they practised together the other feels the turn coming in the palm. Both eat with their weaker hand so the steering hand is always free.
+Presses: Matu has begun signalling in his sleep from the night perch. Yesterday Sori obeyed a false order to turn hard and scraped the keel on rock. Tonight a ship drawing another foot of water will strike the reef and split.
+Wants: Sori offers a sailing verse kept for family to anyone who climbs to the perch and practises a sign with Matu that wakes him before he gives a turn.
+
+## The Boat Left Over
+Net Haven | 0 2 | body | They turn donated rescue boats into floating sickrooms.
+Head: Rilo Vek | a carpenter with a fishbone through his cap | He jumped overboard to escape his last captain.
+Other: Mena Vek | his sister with a sailor's rolling walk | She pulled that captain out after him.
+House: Captains saved by the Return Nets often give their rescuers a boat. The Veks fit it with hanging beds for survivors. Rima Ko finds each patient a companion to share a bowl at supper.
+Holds: Rilo can take the roll of a boat into his hips while the beds stay level. Surgeons pay him to stand between the beds during the long work of setting broken bones.
+Presses: The captain Rilo fled has donated his boat with his sick crew aboard. He claims they owe him their lives for bringing them in and has ordered them back to sea at dusk. Half will die trying to work the sails.
+Wants: The Veks offer a fitted ship's bed to anyone who rows Mena alongside to claim command for one tide in payment for saving the captain's life.
+
+## The Inch Widows
+White Mat | 1 3 | spirit | They rent the last strip of mat at a crowded auction.
+Head: Sali Orr | a tall widow with a tiny purse | She kept a thumb of sail from the wreck.
+Other: Vena Orr | her sister with a sailor's green chin | She knows their husbands made it ashore.
+House: The auctioneers called the Mat Keepers charge sellers by the length of mat their goods cover. Keshi Vao opens the bales for the widows to take a thread from each and sell a cargo on a hand's width.
+Holds: A thread cut in front of witnesses tugs towards its cloth whenever the cloth takes wind. Buyers pay the widows to prove the sail being hoisted aboard is the one they bought.
+Presses: Sali kept a scrap from the ship that supposedly drowned both husbands. It now pulls towards a salvage ship whose crew may have put the men ashore. At sundown the buyers will cut up the sail that can lead the widows to them.
+Wants: The widows offer their next commission to anyone who gets the buyers to sail once with the old sail and a loose tiller and follows the course it remembers.
+
+## The Salad Ballast
+Many Roofs | 0 1 | qi | They trim floating gardens to keep roofs level.
+Head: Nori Pelu | a gardener with a cabbage under one arm | She eats the roots before she weighs the crop.
+Other: Avo Pelu | her grandfather with a sunken cheek | He has forgotten the verse for getting home.
+House: Families grow vegetables on floating frames beside their houseboats. Ven Suri tends the wheat while the Pelus paddle between kitchens swapping heavy roots for light leaves until the soup sits level in every pot.
+Holds: Avo can grow a root through two garden frames overnight and bind them together. Captains hire him to join a floating garden to the ship before a long voyage without fresh food.
+Presses: Avo has forgotten the song that gives the turns home. Afraid of drifting away alone he has joined every house on the street. This morning a swell lifted one end clear of the water. The next will snap the middle houses apart.
+Wants: Nori offers a garden small enough for a skiff to anyone who paddles beside Avo singing the turns between kitchens while he cuts the houses loose.
+
+## The Sand Below Dinner
+Red Shoal | 2 4 | body | They carry clean sand out to ships with hot cook fires.
+Head: Jena Tirru | a woman with a burn across her heel | She once put a deck fire out with the crew's drinking water.
+Other: Olo Tirru | her son in a stiff salt shirt | He sold the spare sand for lamp oil.
+House: Ships cook over beds of sand to keep fire off the wooden deck. Nar Bina calls fish away from the steering oars so the Tirrus can bring a low boat full of clean sand under the stern.
+Holds: Jena feels a hot coal through a plank with her bare heel long before the wood smokes. Cooks pay her the first fried fish to find where the sand has worn thin.
+Presses: Olo sold the spare sand for cheap lamp oil. The captain ordered a feast to use it up and forbade the cook to leave his post. Jena feels a hot line under the kitchen floor that will reach the oil jars before dinner.
+Wants: Olo offers a ride home and his supper to anyone who empties the sand ballast from the captain's racing canoe over the hot boards before the jars catch.

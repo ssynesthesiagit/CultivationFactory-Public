@@ -32,10 +32,10 @@ Knows: The prison accepts copper by the sealed roll after midday. The money chan
 
 ## Qu Mingsui | advocate, she, 47 | empire, New Quay | 0 none
 Seen: She sits between two interpreters at the Duke's quay and pays each to read the other's bill backwards.
-Seen: In court she changes chairs halfway through a speech. A man in the gallery changes the colour of his cap.
+Seen: In court she changes chairs halfway through a speech. The usher dusts the one she leaves and sits his mother in it.
 Seen: The judge awards costs to the chair by the window. She takes a purse out of each sleeve and pays herself.
 Cover: She once argued a salvage claim under four flags and came away with the ship's only dry mattress.
-Knot: She represents Wen Dazhi on loans and Oru Nemi on sales. Both have signed away the right to hire her against the other.
+Knot: She represents Wen Dazhi on loans and Oru Nemi on sales. Both have signed away the right to hire her against the other. His mother holds the prison loan. The next sale will have to clear her debt first.
 Wants: A witness to the height of the tide on the night a box of pledges came ashore ahead of its boat.
 Says: "I quite agree with my learned friend. Give me a moment to get over there."
 Knows: The oyster women cut their marks on the landward face too. A claim can survive a duke's man scraping the sea side clean.
@@ -46,7 +46,7 @@ Seen: A pupil puts a pearl on each patch of cloth. The caller strikes the bench 
 Seen: One pearl rolls into a waiting palm. The pupil gets a place near the front of the second class.
 Cover: They can sell a seat beside the rector before the man sitting in it has finished his question.
 Knot: They pair the catch by weight and movement for Qu Mingsui. Seli Vao brings the best of the fair crop.
-Wants: A level bench borrowed from the school before a bidder finds out how badly the old one slopes.
+Wants: A bidder who can keep a crew together. The court wants the divers sold their gear one piece at a time.
 Says: "I'll sell you the pair. Which one you give your teacher is between you and your future."
 Knows: The last bench inside the school touches the wall of the bakehouse. A baker hears every answer through the flour chute.
 
@@ -56,7 +56,7 @@ Seen: A long time later a hand comes up under the boat and taps the bottom just 
 Seen: She climbs in with both hands full and spits a thin brown stream over the bow before asking for another cup.
 Cover: She can carry a fouled anchor up a reef on her back. Lady Sa has twice offered to buy her retirement.
 Knot: She matches Pan Liusha's shell and sends Oru Nemi pearls from beds the Shell Bank already knows how to reach.
-Wants: A boat to tow an empty diving raft out past the bank's watchers while she goes to see a sick friend.
+Wants: A way to get a jailed diver out before his rescuer sails. She owes him her life and he needs a hand at the pump.
 Says: "Tea was cold when I went in. Mind telling me how you managed that?"
 Knows: The Tide Families still let a swimmer through the lower road at slack water. A bank boat would lose its roof.
 
@@ -66,6 +66,6 @@ Seen: When one toe bends he drops the shirt and throws a gourd overboard. A litt
 Seen: At the fair a stranger gives him a shirt with a flag sewn over the heart. He bites the stitches out.
 Cover: He takes in sewing on long dives and charges extra for buttons that have to go through two layers.
 Knot: He marks the place of each dive for Seli Vao. He sews the bearings into the clothes of Qu Mingsui's witnesses.
-Wants: A sailor to wear a patched jacket all the way to New Quay without selling it at the first warm port.
+Wants: A sailor to wear a patched jacket to New Quay and unpick the bearing before court. He gave that road to a woman he loves.
 Says: "I'm happy to mend the pocket. Take the eel out yourself."
 Knows: The buyer offering extra for a shut shell pays his boatman in Shell Bank meal tickets. The boatman sells them by the pier.

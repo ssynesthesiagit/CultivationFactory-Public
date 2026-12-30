@@ -14,7 +14,7 @@ By leave of the gardeners a good seat has been kept for him. He will sit through
 
 When the ropes come off, watch his mouth.
 
-Those who have paid for an opening line may use it up to the moment the ropes come off. After that the house begs you to let the lady inside the mask have the first word. She has spent half her life waiting for it.
+Use your paid opening line before the ropes come off. Then let the lady inside the mask have the first word. If you hear the old gentleman answer, keep to your seats. The shrine has the use of the aisle.
 
 ## For my sister on the road | dresser's directions
 Lies: yamato, Glue and Hair | house

@@ -5,16 +5,16 @@ time, and only the game master is told.
 ## Win a bout for a coward
 Furnace Market | 5 | 2
 A retainer with a cold has been challenged to a fight at Furnace Market. Wear his mask and win for him, then bow and return the mask. Try to make it a close fight.
-- The other one is wearing a mask as well, and has been hired by the same house.
+- The other one wears a mask too. Their swords are wed. Neither may let the other be hurt.
 - He has no cold. He wants to stand in the crowd and see how it looks when he is brave, and he has invited a lady.
 - The challenge is for the death of a child. The family has come along and has asked to see his face at the end.
 
 ## Dive for something small
 Barnacle Row | 5 | 3
-A boat sank off Barnacle Row with a chest aboard and the owner wants a hairpin from it. Dive down forty feet at most and fetch it. Keep everything else you find in the chest.
-- The hairpin is in somebody's hair, and she shakes her head, very slowly, with the current or without it.
-- The chest stands on a sea floor that has been swept, among many others, all in rows and each with a tag.
-- The divers will not go, and have said why. The owner has left that out, and it can be read on his face when one has already got the rope on.
+A boat went down off Barnacle Row. The owner wants a hairpin from the chest forty feet below before his eldest daughter takes the family debts tonight. Keep the rest. Take a comb along.
+- His wife wears the pin. Comb the weed from her hair and she will let it go without taking your hand.
+- Each chest on the swept sea floor bears a family tag. The pin holds the lid on the only chest still knocking.
+- A diver pledged the pin for air from her partner. He wants the breaths back before the family sells it.
 
 ## Keep a wake quiet
 The Tanner's Loft | 6 | 2
@@ -25,10 +25,10 @@ A family wants the skin from Father's back before the tanner hangs it up. Keep w
 
 ## Carry a lady over the ridge
 The Ridge Road | 10 | 2
-A lady needs four bearers to carry her over the ridge without lamps or stops. She won't speak on the way. If the litter gets lighter, keep walking.
-- It gets heavier. By the second toll bar there is laughter in it, and it is two people's.
-- She is a hostage who is being exchanged, and the one she is being exchanged for has been dead since yesterday. She knows it.
-- The litter has been empty since the gate. Everybody who is following it is meant to follow it for as long as possible.
+A lady hires four bearers for the Ridge Road. Her family counts a lamp at either toll bar as a signal to bring her home. Walk in the dark. If the litter gets lighter, keep going.
+- At the second bar two women laugh inside. The lady has picked up the servant who spent seven years in her place.
+- Her clan promised a living hostage for a living hostage. The one coming back died yesterday. She means to cross before the news.
+- She got out at the gate. Her pursuers recognise the family by the limp of its bearers.
 
 ## Take back a scar
 The Reading House | 7 | 2
@@ -39,10 +39,10 @@ A man has had somebody else's deed carved into his skin. Go to the Reading House
 
 ## Lose at shells
 The Net Sheds | 4 | 1
-A captain won't sail when he's sad, so he needs to win at shells tonight. Play him at the Net Sheds and lose slowly. It's his money anyway.
-- He notices, and is ashamed, and puts up his ship so as to lose honestly.
-- The others at the table have been paid by somebody who wants him not to sail, and they are losing upward.
-- He is waiting to be told that his crew is dead. Everybody here knows it, and that is why he is being allowed to win.
+A captain pledged his rudder at shells. His crew put up their supper money to win it back. Lose to him slowly at the Net Sheds or he will call it charity and miss the tide.
+- He spots the gift and stakes his ship to pay it back.
+- His mate needs another night to buy his sword back before inspection. He keeps raising the stakes.
+- The rudder belongs to a ship lost last winter. The captain's widow has come to claim it for his funeral boat.
 
 ## Bring a runaway puppet back
 The Ashfall Quarter | 5 | 2
@@ -53,24 +53,24 @@ A runaway puppet needs bringing back from the Ashfall Quarter. It's the size of 
 
 ## Guard a man who is to die on the tenth
 The Borrowed Mat | 8 | 2
-A man has announced he'll die on the tenth and sent out invitations. He'd like to live to see the day. Guard him at the Borrowed Mat because some people can't wait that long.
-- He owes money to nobody and has hurt nobody. He has only announced it because until then nobody ever came to see him.
-- He has been poisoned already, a slow one, and it is timed for the eleventh. The cook would like to sell him the rest.
-- He has invited the one whom he wants to take with him, and that person has accepted, and is very polite, and has the same idea.
+A retainer has booked a white mat at the Borrowed Mat for the tenth. Guard him until then. His lord granted him the right to end his own life. The family he wronged want him outside tonight.
+- He asked for the tenth because his eldest comes down from service then. He wants to cross the last debt himself.
+- The cook has orders to poison him on the eleventh if he loses his nerve. She wants him warned.
+- His closest friend must stand behind him with a sword. The friend has only bamboo and needs time to borrow steel.
 
 ## Break a bloom that will not break
 The Breaking Yard | 4 | 1
-The Breaking Yard pays by the blow to break open a lump of metal that's already broken three smiths' hammers. Whatever you find inside belongs to whoever bet on it.
-- It hums before each blow, on the same note as whoever is about to strike.
-- It rang once in the night by itself, and since then the dogs have been lying around it in a ring, looking outward.
-- The bookmaker has filled it with lead, and would like somebody from outside to have been the one who swung the hammer.
+Three smiths broke their hammers on a single bloom. The Breaking Yard pays by the blow until it opens. The crowd bet on what's inside. Give the winner the pieces before the smiths rake the sand.
+- It hums in the striker's voice. The smiths have each heard the oath they took over the fire.
+- The dogs guard it because it smells of their master. His sons want the iron for his grave.
+- The bookmaker poured lead into a crack. He wants a stranger's hammer mark over his own before the yard weighs the halves.
 
 ## Stand in for the dead
 Shrine of the Drowned Bell | 6 | 1
-A family holding a feast tonight needs somebody in their dead grandfather's seat. Sit in his place at the Shrine of the Drowned Bell, eat and nod. They'll do all the talking.
-- They have questions. There are nine of them, and each has been saving one up for a year.
-- Grandfather comes as well. He stands behind the cushion and is too well brought up to say anything.
-- One of them has poisoned the dish that only he would have taken, to find out whether he was really the one.
+Grandfather's family want a living guest in his seat at the Shrine of the Drowned Bell. Eat his share tonight. Nod at the news. If anybody asks a question, send for the keeper.
+- Nine heirs each want permission to sell the boat. The eldest takes a nod for an answer.
+- Grandfather comes too. He waits behind the cushion for his eldest to serve him first.
+- The cook left out the fish that killed him. A wet hand keeps pushing the plate back through the screen.
 
 ## Get somebody out of the castle
 House of Ash | 8 | 3
@@ -95,7 +95,7 @@ The captain of the Third Crane needs a live crab slipped past the harbour watch 
 
 ## Teach a clerk to be afraid
 The Reading House | 4 | 2
-A clerk at the Reading House keeps reading out marks that aren't there. Frighten him enough to write a different list by morning. Don't break any bones.
-- He is not afraid of anything any more. They have his daughter, and she writes the lists.
-- He is glad about it. He has been waiting for a year for something to show that he could not do otherwise.
-- The people who are paying for it are on the list with good reason, and what he has left out, from kindness, is worse.
+A clerk keeps calling out debts on clean arms. His neighbours want a fright big enough to change his list before the funeral tonight. Leave his bones whole. He still has to hold the brush.
+- His daughter writes the list from the marks on the dead. He reads it to the eldest children before the cutter comes.
+- He needs a bruise to show the steward why he stopped collecting for a year.
+- The neighbours bought smooth skin. The clerk still knows their debts by the order in which they thank him.

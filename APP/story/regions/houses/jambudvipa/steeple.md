@@ -293,4 +293,4 @@ Its rule: When the watch rings for fire the lodger has to get the clapper moving
 # Corners
 - A man on the third landing sells the things he has shaken out of the carpets to the people upstairs.
 - At the ferry a shrine hangs face down over the water so the god can see who arrives under the jetty.
-- A grandmother on the roof takes a copper to show a newcomer how to sit on a ridge without sliding.
+- A woman on the roof sells a view of the king at eye level. The porters get it for nothing.

@@ -16,16 +16,16 @@ After: Even the stone lions wear cuffs.
 ## Catch the Watch
 whole land | Autumn Equinox | 8 | 1 | 1
 Why: The town owes its constables a dinner.
-True: A captain needed witnesses that his men could still run.
+True: A captain had to prove his men earned their rice.
 Eve: White circles appear on shop doors. Cooks soak lengths of gut for sausage.
 Day: The police eat on the run. At sunrise each man gets a loop of sausage over one ear and a street to cross. Catch him inside a white circle and he must hear a complaint to the end. In Huangjing the circles take in whole courtyards. At Lamp Tax they fit on a stool. By dark the captains have a stack of complaints high enough to rest a chin on while eating.
 Strangers: Stand clear of the chalk unless you have business or give a statement under oath.
 Do: Corner a runner | dexterity | You get a signed hearing date | He slips through your legs
 Do: Keep up with the captain till supper | constitution | You learn his whole patrol route | You miss the free meal
 World: open | watch kitchen
-Wrong: A runner vanishes | A shop floor lifts over a drain
-Wrong: All the circles wash off | A butcher sold chalk cut with flour
-Wrong: One complaint screams | A soul master put the witness in the paper
+Wrong: A runner bolts | His own petition is in the circle
+Wrong: Chalk rings shrink | A rich shop has bought the beat
+Wrong: One complaint screams | A licensed open door took it down alive
 After: Greasy thumb marks ring the door latches.
 
 ## The Door That Sings
@@ -39,22 +39,22 @@ Do: Tune a hinge with a file | dexterity | You keep a clear high pair | You owe 
 Do: Carry a gate through the tune | strength | The yard hires you for the next pour | You flatten a stall
 World: price | hinges 2
 Wrong: A door opens onto snow | It came off a cold store with its ward intact
-Wrong: The pupil refuses | The tune insults his teacher
+Wrong: The pupil bows | The tune gives him a trade
 Wrong: Green flakes cut feet | A buyer cooled her strip too fast
 After: A lane of bare posts still has a doorman.
 
 ## The Wet Receipt
 Well of Three Prices | Grain Rain | 9 | 3 | 2
 Why: A driver should know what his silver buys.
-True: A gang used to collect twice after every shower.
+True: Rain let the toll buyers charge twice.
 Eve: Coppersmiths fill tubs in the street. Drivers write their sweetest lies on thin paper.
-Day: A camel kneels by the first tub at dawn. The driver ties a case to its nose and drops a plum in the water. How long can a camel fish for a plum? Long enough to ruin half the cases at the Well. After supper the gangs buy the dry lies and read them aloud over wine. The best goes into the lid of next year's case.
+Day: At dawn the driver ties a receipt case to a camel’s nose and drops a plum in a tub. Long before the camel gets the plum half the claims at the Well have run to pulp. The gangs bid for the driest lie. Next year it goes inside every lid with the ruling that made it law.
 Strangers: Show an empty palm before touching a case or answer for its contents.
 Do: Fold a copper lip | dexterity | Your case earns a maker's punch | Your lie floats out
 Do: Invent a robbery nobody has tried | intelligence | A gang pays for the tale | The victim in the front row wants his boots back
 World: price | copper 2
 Wrong: The tubs turn red | A dyer from Brushwater is testing seams
-Wrong: A camel bolts | A plum still holds a wasp
+Wrong: A camel bolts | It knows the levy brand
 Wrong: The gangs return every receipt | Two chiefs have sold the same stretch of road
 After: Plum stones crunch under the camels.
 
@@ -76,9 +76,9 @@ After: Yellow ankles show below every working skirt.
 ## A Head Start
 Tinder | Beginning of Spring | 11 | 1 | 1
 Why: Every bride should know the way home.
-True: Mo Feixia's first class found their hired camels tied to the same iron ring.
+True: Mo Feixia’s first class rode home to keep their names on the rolls.
 Eve: Saddles stand on kitchen tables. Brothers practise tying knots with one hand.
-Day: At first light married women ride out of Tinder in their wedding skirts. Their brothers have until the rice boils to get out of bed and follow on foot. A sister can turn round wherever she likes. Some go as far as the Well of Three Prices. The Hua pay for the hours. After dark husbands sit outside with hot bricks wrapped in towels for the returning feet.
+Day: At first light married women ride out of Tinder in their wedding skirts. Brothers have till the rice boils to follow on foot. A sister may turn at her mother’s gate or ride clear to the Well of Three Prices. The Hua pay for the hours. At dark husbands wait with hot bricks for their feet. A wife who hands hers to her brother sleeps under her old roof tonight.
 Strangers: Leave a clear path to every saddle or run with the brothers.
 Do: Free a tangled skirt at a trot | dexterity | The rider lends you her spare mount | You carry the torn train home
 Do: Keep rice just below the boil | intelligence | A slow brother gets his breakfast | His mother puts you on pot duty
@@ -91,22 +91,22 @@ After: Skirt braid hangs from the thorn bushes.
 ## The Ninth Back
 Last Muster | White Dew | 5 | 2 | 1
 Why: Nobody should carry a dead comrade's share alone.
-True: One pay chest came home full of stones and the bearers had to prove how heavy it was.
+True: One pay chest came back full of stones. The army charged the backs for the silver.
 Eve: Nine stools stand round each chest. Saddlers chalk shoulders through shirts.
-Day: At roll call eight pensioners pick a ninth off the street. They pack a day's bread and the weight of a man in stones. Each takes the load for as long as a story about the missing man lasts. A much loved officer can break your back. At sunset they build low walls with the stones and eat the bread sitting on them, facing the pass.
+Day: Eight pensioners pick a ninth off the street. They pack a day’s bread and a man’s weight in stones. Carry him for as long as a story about him lasts. An officer can break your back. The story of a body refiner used to be his name. This year a cook has brought a stool and the whole pass settles in to listen. At sunset they build low walls and eat there.
 Strangers: Answer only to your own name or spend the day as somebody's uncle.
 Do: Take the uphill stretch | strength | Eight households vouch for you at the pass | You pay a saddler for a split strap
 Do: Tell a mercifully short story | charisma | The next bearer shares his pension wine | The veterans demand the long version
 World: open | Helian saddle stores
 Wrong: A chest rattles after emptying | A false bottom holds unpaid silver
-Wrong: Nobody picks a ninth | The whole company survived
+Wrong: Nobody picks a ninth | The pay clerk is watching
 Wrong: A wall walks away | The stones came from Kneading Yard wrapped in clay
 After: Low walls divide the dust into rooms.
 
 ## Turn Him Over
 Kneading Yard | Waking of Insects | 7 | 1 | 3
 Why: The prince's men must be easy in their beds.
-True: A buried file rolled over together and took half a field with it.
+True: A buried file obeyed an old order to turn and took half a field along.
 Eve: Ploughs lie on their sides. Old robbers put their ears to the troughs.
 Day: At dawn a clay soldier lies face down in every furrow. The farmers spend the morning kneading him a soft belly. After lunch a retired thief taps the ground with a spoon. Where he hears a spoon tap back the whole line turns its men face up. At night the farmers sleep in the fields with a hand on the chest of the nearest man.
 Strangers: Step over no waist or get hauled back by the belt.
@@ -114,16 +114,16 @@ Do: Find the answering stroke | wisdom | A farmer shows you the hollow under his
 Do: Work a belly smooth | strength | Yellow Cellar buys your day's work | The clay splits under a button
 World: price | clay 2
 Wrong: A soldier sits up | Somebody fitted an old head with orders still in it
-Wrong: The troughs empty | A new crack runs under the yard
+Wrong: No reply comes | The field changed regiments by marriage
 Wrong: Spoons bend in every hand | A buried captain is calling for swords
 After: Clay faces look up through the shoots.
 
 ## Noon Below
 Lamp Tax | Winter Solstice | 1 | 1 | 1
 Why: The salt crews deserve one long day.
-True: A miner died paying for light twice on a climb through somebody's bedroom.
+True: A miner paid twice for the same sun under rival Fire leases.
 Eve: Mirrors lean against the mint. Tenants mark the edges of their beds in flour.
-Day: Zeng Shoulu takes his copper at sunrise and gives each payer a little looking glass. From an upstairs bed you can send a patch of sun down a row of glasses to the salt face. At noon the crews open their shirts to it. By supper the light is climbing back up, passed hand to hand from a single lamp paid for out of the gate money.
+Day: Zeng Shoulu takes his copper at sunrise and gives each payer a looking glass. A patch of sun goes from bed to bed down to the salt face. At noon the crews bare their chests. The light comes up again at supper from a single lamp bought with the gate money. A tenant may turn his glass to the wall. Next winter he will need a friend to buy salt for him.
 Strangers: Take off your shoes in the bedrooms or pay to wash the sheets.
 Do: Hold a beam through dinner | constitution | A crew cuts you a slab of pink salt | Your neighbours eat your share
 Do: Set the corner glass | intelligence | You see the mint floor from below | The beam goes into a pillow
@@ -136,7 +136,7 @@ After: Flour footprints lead up the walls.
 ## His Excellency's Itch
 Gilt | Beginning of Autumn | 10 | 1 | 2
 Why: An elephant needs a good scratch.
-True: A gilder put a flea the size of a dog under a straw ear to make his mate laugh.
+True: The Rui let a gilder name the official who was living off the procession. He made a flea.
 Eve: People bring long rakes into Gilt. The Rui reserve a balcony for a physician.
 Day: The physician feels a straw trunk at breakfast and declares the case hopeless. Out come the rakes. With every scratch the men inside the elephant run another few steps towards Huangjing. At noon a great gilded flea drops off. Its bearers spend the afternoon trying to get it onto the balcony. By lamplight the physician has it in bed beside him and is asking after its appetite.
 Strangers: Scratch when asked or the flea comes home in your cart.
@@ -144,14 +144,14 @@ Do: Steer the hind legs | strength | You get the gold under one ear | You sit in
 Do: Diagnose the flea | charisma | The physician buys your drinks | You play its nurse till dark
 World: price | straw 2
 Wrong: The trunk sneezes | A pepper cart has tipped inside
-Wrong: The balcony gives way | The Rui brought their stone chairs
+Wrong: A balcony empties | The Rui have named the flea
 Wrong: A second flea arrives | Huangjing wants half the gate money
 After: A gilded leg sticks out of the physician's window.
 
 ## The Loose Belt Supper
 Bare Board | Lesser Heat | 3 | 4 | 1
 Why: Lean House pupils should see what they have given up.
-True: Cooks grew tired of fathers disputing a finger's loss at the waist.
+True: Lean House fees fell due on proof of a finger’s loss at the waist.
 Eve: Seamstresses stretch cords across alleys. Ducks arrive under linen covers.
 Day: At breakfast each pupil steps through the loop that fitted on arrival. All day the cooks set out duck in thin slices on the far side of narrower loops. The last slice has all the crisp skin. A pupil can always walk round the end and ask for a plate. By evening the fathers who have paid most for lost flesh stand there begging them to do it.
 Strangers: Let a pupil offer the first bite or his father adds you to the bill.
@@ -159,14 +159,14 @@ Do: Cut a duck fine enough to read through | dexterity | The kitchen gives you t
 Do: Spot a stretched cord | wisdom | A father pays you to witness the measure | The seamstresses measure you in public
 World: price | duck 3
 Wrong: A loop draws tight | A pupil used his master's sword cord
-Wrong: The slices turn blue | The linen came wet from Brushwater
+Wrong: The loops widen | A father has paid for a pass
 Wrong: A father faints | He has been taking the course by stealth
 After: Belt holes newly cut have pale edges.
 
 ## Someone at the Well
 Huangjing | Frost's Descent | 6 | 3 | 1
 Why: The missing should hear good news too.
-True: A factor bought his partner's herd for a song while the man lay sick within earshot.
+True: A factor used the roll of missing men to buy his sick partner’s herd for a song.
 Eve: Empty jars arrive on camel back. Storytellers take honey in their tea.
 Day: A caller draws a name at dawn and gives it the best news money can buy. A lost driver has won a house in Gilt. His wife has sold the roof for twice its worth. Anyone can buy the next sentence. At sundown a second caller reads the plain facts into the well and waits for the splash of a stone from somebody who knows better.
 Strangers: Give a source for plain news or buy a round of honey tea.
@@ -174,7 +174,7 @@ Do: Keep a tale alive through lunch | charisma | The factors hire you for auctio
 Do: Trace a driver by his saddle burns | intelligence | His partners show you their last camp on a map | You spend supper naming camels
 World: shut | estate auction
 Wrong: A jar calls back | A sick driver has crawled inside for shade
-Wrong: Honey tastes of salt | A merchant packed it under a leaking slab
+Wrong: Honey goes free | The buyers want a driver declared dead
 Wrong: The well splashes before the facts | A widow has a pocket full of stones
 After: Good news in cheap ink blows along the well curb.
 
@@ -188,7 +188,7 @@ Strangers: Eat facing the shop or the next door bolts against you.
 Do: Slip a cake past a warped sill | dexterity | The lodgers show you their best crack | An officer gets your thumbprint in grease
 Do: Argue that a deed is a recipe | charisma | The cook gets her pan back | You spend the night at the watch house
 World: custom | Even an empty ink pot earns a fine in the street.
-Wrong: Every cake rises | The flour seller mixed in yeast
+Wrong: A cake comes sealed | The cook won her suit
 Wrong: A crack returns a deed | The claimant already owns the grave above it
 Wrong: Officers go straight to one door | A rival bought the cook's apron
 After: Street dogs lick the same lines in the paving.
@@ -196,7 +196,7 @@ After: Street dogs lick the same lines in the paving.
 ## Half a Horse
 Rimside | Summer Solstice | 4 | 2 | 3
 Why: Buyers and riders should agree on a pound.
-True: Odu Broad Hat once had to carry a lame mare out of a patch where it weighed less than her hat.
+True: Odu Broad Hat carried a lame mare lighter than her hat past a man collecting duty at its full weight.
 Eve: Scales hang from lance heads. Riders sew handles onto blankets.
 Day: At sunup teams carry a mare in a blanket round the rim. Where two people can lift her they plant a red flag. Where it takes ten they stop for lunch. Buyers follow behind with lumps of star iron and mark their own bargains on the flags. At dusk Odu leads the mare onto honest grass and makes the boldest buyer lift just one end.
 Strangers: Drop your pack before stepping on a blanket or buy its weight in iron.
@@ -204,6 +204,6 @@ Do: Take the head end | strength | The riders lend you a remount | You land nose
 Do: Plot a cheap way up the rim | intelligence | A buyer pays for your map | His iron pins your pack down
 World: price | blankets 2
 Wrong: Flags drift skyward | An iron peg has crossed a light patch
-Wrong: The mare refuses honest grass | She smells a snake under the scale pan
+Wrong: A mare balks | The tax man has her old blanket
 Wrong: A buyer lifts her alone | He has been hiding his Body training
 After: Red threads mark a winding road across the grass.

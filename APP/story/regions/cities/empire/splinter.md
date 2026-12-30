@@ -19,8 +19,8 @@ trades: Buy a doorstep a pace ahead of your front door or sell a well that has j
 # Powers
 ## The Bucket Map
 a surveyors' partnership | well transfers | Xia Shufen | 2
-The surveyors take the depth of each well with a knotted string before they move a bucket. A shallow well brings its old owner a basket of onions. A deep one can pay the hire of a whole ox team.
-Secret: Xia wants Gong to leave a gap in every abandoned oven wide enough for a bucket to pass. She is measuring the wells that will fall inside hearths and bringing the thirsty households round to try their luck with a ladle.
+The surveyors take the depth of each well with a knotted string before they move a bucket. A shallow well brings its old owner a basket of onions. A deep one can pay the hire of a whole ox team. A thirsty crowd tries Xia’s ladle.
+Secret: The Xia water carriers are bargaining for the public ovens. Each thirsty family brought round with a ladle shows Gong a hearth about to swallow a well. Leave a bucket gap in each and he keeps the trade in lids.
 Against: The Hearth Buyers | An oven over a well puts a whole square of the map out of use.
 With: The Hearth Buyers | Gong supplies broken brick to line the wells that crumble under moving houses.
 
@@ -32,11 +32,11 @@ Against: The Bucket Map | A hole for a bucket lets the heat out under the bread.
 With: The Bucket Map | The map tells Gong which ovens will have paying kitchens over them by nightfall.
 
 # Goings
-- A loaf marked North Lane has been delivered to South Lane for the third spring running.
-- A man is standing on his old doorstep waiting for his new house to catch up.
+- Earth moves the boundary. A hearth owner boils water for the surveyor in the neighbour’s well.
+- Knock on the paving a pace ahead of a door to give the household warning.
 - Two ox drivers are measuring a pace with opposite ends of the same ox.
-- A willow has left a root wrapped round the handle of a bucket claimed by three kitchens.
-- The clerk is reading a claim backwards from the impression it left in the mud.
+- A mason follows a spring across a boundary and digs for both kitchens. Neither will board him.
+- A woman hangs a street lamp at the height of a doorstep long since walked away.
 
 # Schemes
 ## The bottomless loaf

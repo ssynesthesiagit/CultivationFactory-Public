@@ -1,86 +1,86 @@
 - A woman of 38 in a white feather cape sights along a blunt arrow | {who} wants {name} to ride across the skyline six times under fire because the Cranes have refused to let them practise on their own riders again.
-- A man of 70 with a split lip steps out dragging a brass wash tub | {who} wants every scrap of soap that {name} carries to wash a stolen dun horse white again before the searchers reach the ford.
-- A squat woman in a fort cloak plants a spear across the cart ruts | {who} demands a wheel's worth of iron from {name} for crossing the grass where their father once mended a road for the Empire.
-- A boy of 16 with a yellow bead swings a weighted plait of horsehair | {who} wants the right boot off {name} because their master has sworn to keep them sewing until they can copy a stranger's boot exactly.
+- A man of 70 kneels in a brass wash tub full of tea | {who} needs soap from {name}. The blind mare will smell the stolen tea on him when she judges the theft at noon.
+- A squat woman in a fort cloak holds out a wheel rim | {who} orders {name} to help her roll away the land her father bought from the Empire. The surveyors come for rent tonight.
+- A boy of 16 swings a boot from his yellow apprentice braid | {who} needs the right boot of {name} to show his master a toe turned up far enough to spare the earth.
 - A broad woman of 62 leads a saddled yak with an empty coat strapped upright | {who} means to put {name} inside the coat so their Salt Rider husband can appear at his own trial while he makes for the passes.
 - A thin man with a wolf's ears crouches beside a freshly skinned ewe | {who} wants {name} to carry the skin out to the edge of the flock before the shepherd sees where they took the ewe.
-- A wrestler of 29 with silver teeth blocks the track with both arms spread | {who} has bet a mare on throwing the next traveller without using their hands and wants {name} down in the dust before the witnesses catch up.
+- A wrestler of 29 holds his arms out for a coat | {who} begs {name} for a sleeve. His kin will see his wolf stripe at the bout before his bride hears of it tonight.
 - A bearded man of 46 in a scorched apron holds a ladle full of boiling fat | {who} wants the tent felt off {name} to smother a dung fire creeping towards the Black Kettles' stores and has already burnt through two coats.
 - A woman of 80 in bridal silver lifts a very short bow from a chest | {who} takes {name} for the knot reader who missed a marriage braid at yesterday's funeral and demands a divorce before the new husband wakes up.
-- A man of 32 with bare feet stands astride a line of knucklebones | {who} wants {name} to stake a saddle on one throw because the winner of their boots will only sell them back for riding gear.
+- A man of 32 with bare feet shakes knucklebones in a boot | {who} offers {name} his last throw. He lost his name at midnight and his mother is calling him home.
 - A tall woman with a grey stripe down the back bares two rows of teeth | {who} smells a missing littermate on {name} and means to cut open every bag and padded seam until they find the source.
-- A shaven man of 55 balances a sickle on the end of a hay fork | {who} wants a day's mowing from {name} to replace the hay trampled by the City That Walks and has set ankle snares in the verge.
+- A shaven man of 55 hooks a bundle of hay across the track | {who} begs a ride from {name} under the hay. The summer peace protects everyone except a man who cut off his oaths.
 - A girl of 17 with frost on both eyebrows rides out swinging a live coal in a basket | {who} needs the dry dung and spare wool off {name} to keep the family hearth alive until their slowest cart catches up.
-- A red-faced man with a bone bead draws a knife from a fiddle case | {who} wants {name} to sing the last verse of a raid song because it names the thief who rode away on their father's best stallion.
+- A red-faced man holds a knife against his fiddle strings | {who} needs {name} to finish the winter tale before dark. The rider left hanging over a cliff has come for the fiddler.
 - A woman of 43 in a clerk's cap shoulders a heavy wooden door | {who} wants a thumbprint from {name} on a receipt for a settled household because the Bureau will take back their stove unless they find a neighbour.
-- A lean man of 25 spits out a mouthful of blood and raises a padded club | {who} has learnt to turn a blow aside with the tongue against the teeth and insists on trying it once more with {name} holding the club.
-- A woman in a coat of stitched fish skins stretches a fine net across the path | {who} wants the oil and salt off {name} because the Reed Lake catch is spoiling and their share has to feed six people through winter.
+- A lean man of 25 spits blood and raises a padded club | {who} boasted of turning blows with the tongue against the teeth. The riders want a lesson. Will {name} strike softly just this once?
+- A woman in fish skins spreads a net under a passing cart | {who} wants {name} to catch six falling pike. Her cousins have hidden their winter food under the cart to pass for herders.
 - A man of 67 with a hawk's hooked nose slips a hood off a golden eagle | {who} wants a strip of fresh meat from the mount or provisions of {name} because their bird is due for release and has eaten the farewell leg already.
 - A woman with three red beads sets a clean pair of boots beside the track | {who} wants {name} to walk through the mud in the boots so a Red Threshold tracker will follow the wrong footprints until the summer peace begins.
 - A round man of 40 uncoils a rope from the neck of a kneeling camel | {who} demands that {name} haul water for 40 camels because the well keeper may never refuse water and both their palms have split.
 - A drummer of 59 with bells sewn inside the sleeves beats a stick against one knee | {who} sees a second soul riding behind {name} and means to beat it loose before it follows them home to the sick tent.
-- A scarred man in a coat lined with small mirrors levels a long fork | {who} wants every piece of bright metal on {name} to fill the gaps in their coat before they face a beast that freezes whatever it sees.
+- A scarred man in a coat of mirrors lowers a long fork | {who} orders {name} to turn round. A second shadow has climbed up behind the saddle and he's trying to see whose face it wears.
 - A small woman of 34 with blue fingers holds up a freshly painted red arrow | {who} wants {name} to carry the call to war into the next camp because their own brothers have sworn to break the arm that brings it.
 - A man of 90 sits on a low pony with a drawn bow across its ears | {who} gave away everything at their last feast and survived the winter. They want the kettle off {name} so they can invite the family back for tea.
 
-- A woman of 45 in a dead soldier's scale coat lowers a lance | {who} demands the silver off {name} as back pay for guarding the wall through two winters after the fort stopped sending wages.
-- A young man with a torn ear holds a loop of rawhide between two ponies | {who} wants {name} tied behind the second pony until a rich uncle pays ransom and will settle for the name of any prosperous relative.
+- A woman of 45 in a dead soldier's mail offers a sheep | {who} wants {name} to take it to the family guarding the gap. The fort owes them a spring payment and her father never made it.
+- A young man has tied his own wrists to a saddle | {who} begs {name} to ride him home as a captured horse thief. His hosts must give him soup before his brothers can call it a feud.
 - A thin woman of 60 in a stolen Bureau cap unfolds a sheet of painted hide | {who} charges {name} a sheep for grazing on land the Empire bought yesterday and has two daughters waiting to collect in goods instead.
 - A man with a split nose and four companions bars the road with a tent pole | {who} means to put {name} in the front rank of a pasture war because four cousins drew lots for the place and all four ran away.
-- A girl of 17 with a yellow apprentice bead draws a small skinning knife | {who} wants the apprenticeship fee in silver from {name} before the master sells another season of their work to the Slow Camels.
+- A girl of 17 holds a knife against her yellow bead | {who} wants {name} to witness her last lesson before the caravan leaves. Her master keeps riding ahead whenever she brings her finished saddle.
 - A bald man of 50 swings a stone in a knotted sleeve | {who} wants a cap from {name} deep enough to hide the stubble where they cut away every oath before the summer judges see it.
-- A broad woman with a baby asleep on her back sets a hatchet against the nearest wheel | {who} demands a full sack of curds from {name} because the last milking ewe died and the whole family has eaten grass seed for days.
+- A broad woman braces a hatchet against the last cart | {who} asks {name} for curds a second time. Her family will eat tonight even if nobody ever invites her to bargain again.
 - A man in a new white coat lays an open book across his saddle | {who} takes {name} for a Red Threshold cousin and demands nine horses for a killing entered against the wrong branch of the family.
-- A short woman of 36 with a wolf's yellow eyes slips a chain off a post | {who} wants {name} chained to a stake until the shepherd who caught their brother in a wolf trap agrees to an exchange.
-- An old man in a faded blue sash draws a bow with his feet | {who} demands a quarter of everything {name} carries because a quarter share in a horse was all the City gave them for 40 years of service.
-- A woman of 28 with a strip of red silk across one eye lifts a hooked pole | {who} wants the best outer coat off {name} to sell at the next fair and has a buyer waiting who never asks about bloodstains.
-- A boy of 16 with a shaved chin blows a fort whistle and levels a spear | {who} wants {name} to dig a latrine for the next garrison camp because every soldier the boy tried to order laughed and rode on.
-- A thickset woman carrying three empty scabbards steps between the wheel tracks | {who} demands every long blade on {name} to arm three sisters going home to drive a violent uncle out of their mother's tent.
-- A man of 65 with a white marriage bead steadies a sling against his cheek | {who} wants {name} to hand over a wedding gift worth a mare because their new in-laws have turned up a year earlier than expected.
-- A woman in a fishbone breastplate has six cousins drawing a net tight behind the traveller | {who} needs {name} to row through the night on a Reed Lake boat because half the hired hands slipped away with their advance.
-- A red-haired man of 30 balances a stone hammer on a little brass weight | {who} demands that {name} buy a pound of grit at the price of salt to repay what the Salt Riders charged for a spoiled load.
+- A short woman of 36 with yellow eyes drags a wolf trap | {who} wants {name} to carry it to the wedding kettle. Her brother must show the bride what took his paw before the third evening ends.
+- An old man in a faded blue sash offers a cut halter | {who} wants {name} to find the other three colts who shared his mare. After 40 years she has come back alone for their help.
+- A woman of 28 hooks a coat off a baggage roll | {who} orders {name} to leave it on the grass. Her sister's lost soul followed its smell and is crouching under the sleeve.
+- A boy of 16 blows a fort whistle into his sleeve | {who} begs {name} to pitch a tent over him before the patrol arrives. He knows what a host owes a runaway for three days.
+- A woman carrying three scabbards holds up a tent flap | {who} demands the blades of {name}. Her sisters took a guest's knives inside by mistake and the judge is counting weapons outside.
+- A man of 65 with a white bead offers a riding whip | {who} wants {name} to steal him before supper. His bride's brothers rode off with the wrong groom in the wedding raid last night.
+- A woman in fishbone armour holds a net with six cousins | {who} wants {name} to ride between the swimming horses. Each cousin promised to bring the catch in and none dares be seen steering a boat.
+- A red-haired man of 30 weighs dust on his palm | {who} asks {name} to taste it. His father's yak left salt in these tracks and his brothers are already sharing out the dead man's goods.
 - A woman of 72 rides out with a spear laid across a saddle made for two | {who} wants {name} on the spare seat as a captive to show the grandchildren that their grandmother can still take someone alive in a raid.
-- A barefoot man in a cook's apron points a long meat fork at the baggage | {who} wants to search every bag belonging to {name} for a stolen Black Kettles ladle and will take the price of one if the search fails.
+- A barefoot cook lays a ladle across the cart ruts | {who} needs the fire pan of {name} on the ridge. The armies below can no longer see the smoke that keeps the cooks safe.
 - A woman with a burn across her brow has a string of fire arrows ready | {who} demands the name of the driver who took {name} past the winter hay stacks because somebody burnt them and the tracks run together here.
-- A man of 41 with a green bead holds out a bag of clipped copper | {who} insists that {name} change the copper for good silver at full weight before a lender comes to collect the last instalment on a bull.
-- A heavy woman in a patched guard cloak spreads iron spikes across the ruts | {who} wants the next three travellers including {name} to stand watch over a wool caravan tonight so the paid guards can attend a funeral.
-- A young man with a hare lip has an arrow trained on the nearest waterskin | {who} wants every drop of drinking water from {name} for a hidden still where the last batch of mare's milk boiled dry.
+- A man of 41 holds a green bead against a calf's ear | {who} wants {name} to help deliver the calf before dawn. His father promised a cow and died last night leaving the debt in his hair.
+- A woman in a patched guard cloak unrolls a funeral coat | {who} needs {name} and the next three riders to speak of a dead man's horse. His guard never knew he walked to war.
+- A young man with a split lip holds out a milk skin | {who} asks {name} to strike it once. His guests have gone to bed a blow short of the count that makes the milk a prayer.
 - A grey-haired woman in a judge's fur collar draws a cudgel from under the bench | {who} fines {name} a cow for contempt of a travelling court that packed up yesterday and will take a tooth instead to make the accounts agree.
-- A man of 22 with a blue friendship bead tosses a noose over the road | {who} means to drag {name} before a khan as the thief of a missing stallion because the reward will buy a friend's freedom.
-- A tall woman with a scarred throat whistles two great sheepdogs forward | {who} wants the grease from every saddlebag on {name} to smear over a stolen ram so the owner's dogs lose the scent at the crossing.
+- A man of 22 with a blue bead casts a loop round his own feet | {who} wants {name} to haul him off the grass. He swore to follow a friend who has just ridden into a mound.
+- A tall woman whistles two sheepdogs off a blanket | {who} orders {name} to lift a corner. Her father was left behind here and the dogs won't let her see who came to lie beside him.
 - A man of 80 in a spotless riding coat raises a crossbow from a lap rug | {who} demands that {name} carry a sealed accusation into the White Tent because the guards have sworn to turn away every member of their family.
-- A woman of 33 with a bloodied bandage round one fist pulls a barbed arrow to the ear | {who} wants the healer travelling behind {name} held down until the woman gets back the silver paid for a hand that still will not close.
-- A narrow man in a coat of white feathers sets a wicker cage across the path | {who} insists that {name} buy a sick hunting hawk for the price of a sound one before the bird dies and the debt falls due.
+- A woman of 33 holds up a tightly bandaged fist | {who} wants {name} to open it before the groom passes. She meant to pour out his cup in refusal and froze fast to the rim.
+- A man in white feathers balances a cage on one foot | {who} wants {name} to take the hawk over the ridge. His father freed her this morning and will turn round if he hears her call.
 - A woman with two missing fingers runs a long knife along a taut bowstring | {who} wants a lock of hair from {name} to show the men who hired them to kill a stranger with much the same face.
 - A man of 39 and an elderly couple step out carrying the sharpened ribs of a tent | {who} means to take everything from {name} down to the felt soles because the iron snow took the flock and yesterday they burnt the last furniture.
 
 - A woman of 52 cracks a flat stone between two fingers and beckons | {who} wants {name} to enter the wrestling ring as their pupil because a master without a pupil has no vote in tonight's choice of khan.
-- A bald rider with a yellow sash leads a pony across the track backwards | {who} must beat a stranger in a race facing backwards to finish their training and means to tie {name} into the other saddle.
-- A woman in a wet coat rises out of a dry cattle trough | {who} claims the water in the blood of {name} because their spring went dry when the last herd drank and the herd has gone.
-- A man of 24 holds a drawn bow with the string between his toes | {who} takes {name} for the archer who shot down their hunting hawk and demands an eye to send home with the bird.
-- A broad woman in a blue sash rolls an iron hoop around one wrist | {who} wants {name} inside the hoop to test how long a living person can stand the pressure before their master tries it on them.
+- A bald rider leads a pony backwards across the track | {who} asks {name} to ride it facing home. He promised never to look back after the burial and his mother's mound is following too close.
+- A woman in a wet coat climbs out of a dry trough | {who} orders {name} to loose the reins. Her river moved last night and only a thirsty horse can find it before the herd arrives.
+- A man of 24 draws a bow with his toes | {who} wants {name} to lift his hood. He'll lose sight of his eagle at sunset and he's sworn to keep his hands off her now she's free.
+- A woman in a blue sash rolls an iron hoop along the ruts | {who} calls for {name} to catch it before the oxen follow. It's the bell rim from the City's last hitching post.
 - A grey stallion with a man's hands opens the gate of a travelling pen | {who} wants the thumbs of {name} pressed into hot wax so a smith can make two more hands for their eldest colt.
-- A young woman with a split yellow bead draws a hook from each sleeve | {who} wants the braid of {name} to knot into their own hair because their teacher turns away pupils who come back without a trophy.
-- A man of 61 in a fox cap swings down from a floating plank | {who} wants {name} to ride the plank over the next hollow because the last two passengers fell off and the buyer wants another trial.
-- A woman with a mouth full of grass bars the track with a scythe | {who} claims a strip of skin from each heel of {name} in return for the turf cut away to roof a winter shelter.
-- A rider of 19 in a coat of white feathers holds out a cracked cup | {who} wants {name} to admit breaking the cup because their first lesson in moving things by thought has cost their mother a wedding present.
+- A young woman holds out a broken yellow bead | {who} needs {name} to follow the other half. Her master tied it to a foal and she'll be a groom when she brings them both back.
+- A man of 61 steps off a plank floating above the grass | {who} wants {name} to weigh it down. The two horses that usually pull his tent are grazing up on the storm road.
+- A woman spits out grass and blocks the trail with a scythe | {who} begs {name} to stop the mowers. She can taste her father's burial coat in the turf coming up behind the camp.
+- A rider of 19 holds out a cracked cup of ash | {who} asks {name} to swear how much he drank. The war band leaves tonight and a mouthful binds him to ride with his ten.
 - A woman of 70 walks straight through a team of oxen without disturbing them | {who} wants to borrow the body of {name} for one evening to put a widower out of the tent they shared in life.
-- A heavy man with three black beads levels a lance tipped with blue stone | {who} takes {name} for the last surviving guard of a murdered khan and demands the hiding place of the khan's war chest.
-- A woman in a patched fur hood holds a live snake by the neck | {who} wants {name} to take a bite from the snake because their cure for venom needs a public success before the market closes.
+- A heavy man with three black beads lowers his lance | {who} begs {name} to call his horse away. He promised three deaths and the mare keeps taking him back to the same tent.
+- A woman in a patched hood holds a snake out at arm's length | {who} wants {name} to whistle outside. Her guest whistled inside the tent and now the whole brood is nesting in his bed.
 - A man with ice instead of teeth kneels across both wheel ruts | {who} claims the first hot meal that {name} eats each day until the thaw because their mother gave shelter to the winter sun.
-- A girl of 16 wears stone weights on both ankles and carries another pair | {who} needs {name} to sink with them to the bottom of the ford because the master there teaches only in pairs.
+- A girl of 16 carries stone weights in her boots | {who} wants {name} to hold her coat. Her shoulder soul fell off at the ford and won't come near while she's wearing it.
 - A man in a torn blue sash pulls a long silver needle from one ear | {who} wants to prick the tongue of {name} to keep news of their defeat from reaching the City before they can challenge again.
 - A stout woman whose shadow has wings crouches over a heap of torn saddlebags | {who} takes {name} for the dealer who bought their stolen eggs and intends to open every parcel down to the last tea brick.
-- A man of 33 carries a carved wooden head that mouths each word twice | {who} wants the voice of {name} for the head because their dead teacher left lessons in it and wore out the first voice yesterday.
-- A lean woman with one red eye steps off a galloping horse onto the air | {who} means to drop {name} from the height of a tent to prove to watching cousins that they can catch a falling rider.
+- A man of 33 carries a wooden head that sings in two voices | {who} needs {name} to cover its mouth. The road song has started backwards and the wedding herd is turning home.
+- A lean woman steps off a galloping horse onto the air | {who} wants {name} to lead her mare downhill. They share a breath and the mare won't let it out till her rider touches grass.
 - A man of 48 in a salt crusted coat grips a pair of branding irons | {who} wants to mark {name} as a disciple of their rival so the next insult they give the Salt Riders starts a feud.
 - A woman with a dog's muzzle and silver earrings sniffs the dust on both knees | {who} wants {name} to dig out a badger demon because it knows the smell of every hunter in the family and will bolt.
-- A giant of a man rolls up a felt screen pierced by fist holes | {who} wants {name} to strike through the felt at their chest because they can turn aside any blow they see coming.
-- A woman of 44 has a rope of black smoke wound around both fists | {who} wants the breath of {name} in a leather bottle to blow a rival's curse back through the smoke hole tonight.
+- A giant rolls up a felt screen full of fist holes | {who} wants {name} to stand behind it and cough. His pupil can strike through felt and must learn to spare a sleeping guest before tonight.
+- A woman of 44 winds black smoke round her fists | {who} needs a breath from {name} to keep her drummer's way home open. The family breathing for him fell asleep before he reached the dead.
 - A man of 75 with antlers sawn short raises a forked staff | {who} recognises the gait of a hunter reborn in {name} and demands seven years of tending the deer left motherless last time.
 - A young woman in a guard's helmet drags a magnet on a rawhide thong | {who} wants every iron point on {name} before their master passes because the old woman's new armour draws arrows from closed quivers.
-- A red-haired man with a long scar down his nose balances on a spear butt | {who} wants {name} to kneel as the defeated challenger before a passing wedding party because their bride has been promised a champion.
+- A red-haired man balances on a spear butt | {who} wants {name} to lead his pony under him. He boasted he'd ride to his wedding without touching the ground and his cousins are checking.
 - A woman of 60 with frostbitten ears holds open a sack full of thunder | {who} needs the name of a living traveller to send a storm south and means to beat the name out of {name}.
-- A young man wearing a dead eagle across his shoulders draws a skinning knife | {who} takes {name} for a healer who can put wings on people and wants the work done before the joints go stiff.
-- A woman in lacquered scales sets a copper basin spinning on the point of a sword | {who} wants {name} to spit blood into the basin because it shows the nearest living relative of whoever bleeds and their quarry escaped.
+- A young man carries a dead eagle on his shoulders | {who} wants {name} to tell his father she flew away. He kept her past the eighth spring and the hunters come for the release at dawn.
+- A woman in scales spins a copper basin above her head | {who} calls for {name} to duck. She's pouring milk upwards for the Eye and the wind keeps giving it back to the wrong family.
 - A man of 86 with a boy's smooth hands plants two sticks across the path | {who} wants a year of life from {name} to finish teaching a granddaughter how to break a horse without touching it.

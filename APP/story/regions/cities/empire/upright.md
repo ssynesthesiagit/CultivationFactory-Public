@@ -19,8 +19,8 @@ trades: Buy a seat over deep water or a wax tablet that will take dictation in t
 # Powers
 ## The Fish Pens
 A scribes' partnership | the recording of last words | Ji Yantong | 2
-Each scribe carries a wooden fish with a slit in its belly for the fee. A family can pay by instalments. The scribe adds a scale in ink after every visit until the fish is black from head to tail.
-Secret: Ji wants Bai to let a copyist sit free under the rail on busy mornings. He has promised a widow a second copy of her husband's directions if she asks for a witness every time she takes a seat.
+Each scribe carries a wooden fish with a slit in its belly for the fee. A family can pay by instalments. The scribe adds a scale in ink after every visit until the fish is black from head to tail. A widow keeps asking for a witness.
+Secret: Ji’s wax merchants want the recorders’ seats. A second copy of her husband’s directions buys a widow willing to call for a witness at every sitting. When the queue reaches the rail Bai will let a copyist sit free.
 Against: The Dry Chins | Bai charges a full listening fee for a scribe who spends the whole visit writing.
 With: The Dry Chins | The hostesses can tell a scribe which hole gives the clearest account of a particular company.
 
@@ -32,10 +32,10 @@ Against: The Fish Pens | A written account can serve a whole company of relative
 With: The Fish Pens | The scribes read the names on visiting stools for householders who never learnt their letters.
 
 # Goings
-- A little mirror has caught the face of a fisher three floors away trying to retrieve his hook.
-- A widow has brought a perch long enough to keep two scribes busy until dinner.
-- A pair of negotiators are walking backwards out of the reeds with each other's hats on.
-- The hook shelf holds seven identical footstools and one very anxious reservation slip.
+- Water holds the record. A copyist warms a wax tablet inside his coat and sits over the rail.
+- A host lets a guest dictate the part where the host comes out badly.
+- A caller takes the depth beneath a judge’s seat that has stood empty since the ice gave way.
+- A widow asks to read her own words back. The clerk charges her a witness fee.
 - A copyist is scratching scales off a wooden fish after a customer paid with a live one.
 
 # Schemes

@@ -19,8 +19,8 @@ trades: Hire a cousin for an afternoon or buy a mourning sleeve pale enough to w
 # Powers
 ## The Step Mothers
 a family of colour matchers | the certification of mourning sleeves | Bian Suqing | 2
-Each mother wears a string of numbered steps in carved bone. On the day of a large funeral the family sends a runner ahead with a list of places where the guests may safely stand together.
-Secret: Bian wants Jiang's school to buy a new matching slip for each sitting. She has sent her sweepers to count how many cousins pass the same certified sleeve down the couch behind the backs of the bereaved.
+Each mother wears a string of numbered steps in carved bone. On the day of a large funeral the family sends a runner ahead with a list of places where the guests may safely stand together. Sweepers count sleeves by the couch.
+Secret: The Bian cloth house wants the kinship desk. Its sweepers count each hand a sleeve passes through behind the couch. Jiang can buy a fresh slip for every sitting or see his school named among the bereaved.
 Against: The Long Couch | The school pays for a single sleeve to seat a whole branch.
 With: The Long Couch | The mothers supply faded practice clothes and the school sends them every guest who rises too soon.
 
@@ -32,10 +32,10 @@ Against: The Step Mothers | Bian reckons every separate elbow as a fresh fitting
 With: The Step Mothers | The school hires the stair for rehearsals and gives the mothers the first seats at paid memorials.
 
 # Goings
-- A row of cousins has turned sideways to get its common sleeve through a door.
-- The custard seller is moving three spoons uphill on news of a birth.
-- A chair has come up out of the cloud full of onion skins.
-- Two brothers are waiting for sunset to find out which owes the other a bow.
+- A sweeper sits down for an uncle of her own. Her place is filled before she rises.
+- Earth sets the mourning table. The nearest cousin tests the bench.
+- Give a hired cousin time to remember which arm you broke.
+- A clerk checks the mourning shade against a bolt faded quite white.
 - A mourner has risen for the portrait painter and refuses to sit down again.
 
 # Schemes

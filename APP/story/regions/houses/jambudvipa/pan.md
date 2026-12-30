@@ -292,5 +292,5 @@ Its rule: Half the crack belongs to the fort. Any patrol may wake the tenant to 
 
 # Corners
 - Under the inspection bench a cobbler makes a living cutting boots off feet twice their usual size.
-- At the turn into Remedy Lane a man holds purses open for customers who still cannot move their thumbs.
+- A man holds purses open in Remedy Lane. His captain can tell by the tremor in a coin when to send him back.
 - On the prison wall the gaolers have painted each household's tail at the height of a man carrying a board.

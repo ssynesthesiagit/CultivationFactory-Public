@@ -1,7 +1,7 @@
 # City
 name: Aster-Bridge City
 size: town
-trades: Hire a coat in your grandfather's cut and come back with his tailor's unpaid bill.
+trades: A dead man's tailor knows him in any coat. Hire Grandfather's and see what you owe.
 
 # Places
 - The Hem Rail | Coats hang over the parapet with their sleeves tied in pairs. For 2 CC a dresser turns yours inside out to suit the court across the joint.
@@ -36,7 +36,7 @@ With: The Midnight Hemmers | The dressers can tell which court will still recogn
 - A rice basket comes up with a bill for a banquet tucked under the lid.
 - An heir is letting his beard grow on one side while a dresser shaves the other.
 - Two guards are comparing the lengths of the same hair across the joint.
-- A pear put in at the near lock has come out of the far one in a little pot of jam.
+- The tailor knows that stoop. One moment while he finds the bill from last life.
 
 # Schemes
 ## The debtor's shoulders

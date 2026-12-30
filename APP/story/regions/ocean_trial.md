@@ -6,18 +6,18 @@
 + A fishing crew calls the old name of {name} from the wrong side of the rocks. They offer a tow straight home.
 
 ## The Green Turn
-- A wave breaks over the bow. In the bottom of the boat the water looks black. Over the side it is still green enough to see the sand.
-- The steering oar catches in weed. Ahead the green ends in a straight black line. A loose rope goes over that line and stands on end.
-- A floating basket reaches black water. It folds in half and vanishes straight down. Green water runs to the left along the reef.
-+ A chest like the one {name} lost turns slowly in the green. It will reach black water in ten strokes.
-+ For a moment {name} sees their own wet face in the water as it looked from the net. The current has begun to turn the boat.
+- Spray fills the boat. Against the tarred boards it looks black. Over the side the green water still shows every ripple in the sand.
+- Weed grips the steering oar. Where the green ends, a loose rescue line stands straight up. The downrush is pulling the other end under.
+- A basket from the training raft folds and vanishes straight down. To the left a trail of green still hugs the reef.
++ A chest like the one {name} lost drifts towards the drop. In ten strokes it will take the line trailing behind it down too.
++ In the green {name} sees the face that looked up through the rescue net. While the eyes meet, the bow swings towards black water.
 
 ## The Bell Post
-- The bell hangs from a loop too high to reach sitting down. Each passing swell brings the gunwale level with it for one breath.
-- A gull has built round the loop with scraps of old fishing line. One trails down under the boat and tightens when {name} backs away.
-- There are two bells. One is a reflection in water so still that the first touch of an oar breaks it apart.
-+ An old cut in the post bears the mark of somebody {name} hoped had lived. Below it a fresh cut points back towards the green.
-+ The bell has the same voice as the one that called {name} to supper at home. The next wave is already lifting the boat.
+- The keeper tied the loop just beyond a seated hand. Each swell lifts the side of the boat level with it for one breath.
+- A gull has woven old net line through the loop. One end runs under the keel. When {name} backs away the bell lifts out of reach.
+- A second bell hangs below the first. A stroke of the oar breaks the lower bell into bright rings on the water.
++ Someone {name} hoped had lived cut a crew mark here. Beside it a fresh arrow points towards the green way home.
++ The bell sounds like the one that called {name} home for supper. From shore a crew calls back. The next swell lifts the boat.
 
 ## The Boats
 - a little boat with a sail patched in green and a steering oar worn smooth under the thumb

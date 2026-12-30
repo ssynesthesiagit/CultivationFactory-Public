@@ -19,8 +19,8 @@ trades: Sell rain caught above the bridge or buy a dry address at which to recei
 # Powers
 ## The Cup Fleet
 a roof tenants’ guild | rainwater sales | Cao Dilian | 1
-The tenants keep the roof pond sweet by drawing off the first rain into the street drains. One floating cup goes in for every paid jar. On windy mornings men with fishing rods sort out the orders from opposite ends.
-Secret: Cao needs Meng's upper room for a settling tank. She has promised his landlord water free for life and is sending up jars of brown sediment to show what the household has been drinking since the last repairs.
+The tenants keep the roof pond sweet by drawing off the first rain into the street drains. One floating cup goes in for every paid jar. On windy mornings men with fishing rods sort out the orders from opposite ends. Brown jars go up to Meng’s landlord.
+Secret: Brown sediment goes up to Meng’s landlord with a promise of free water for life. Cao’s rich kin are buying the bridge cisterns. His upper room as a settling tank will give them clean water before the next count.
 Against: The Cane Teeth | The letter racks block the only stair wide enough for a tank.
 With: The Cane Teeth | The address lists let Cao collect from travellers who have moved on.
 
@@ -32,11 +32,11 @@ Against: The Cup Fleet | Cao's overflow wets the lower row of letters.
 With: The Cup Fleet | The tenants know which roof will bear a runner taking an urgent reply.
 
 # Goings
-- A silk buyer has taken delivery of a cup of rain with a live minnow in it.
-- Deng is stepping over a line of petitioners who insist on keeping their places lying down.
-- A widow has brought her own cloud of flour to show where the yard gets wet.
+- Hold out your sleeve to take the drip above a visitor’s address.
+- A silk clerk counts the people awake as well. He has to find them dry patches himself.
+- A rent collector knocks on the stone where the gate to the upper rooms stood.
 - The lower end of the ladle has come up with a marriage proposal tied to it.
-- A pigeon has carried a letter of complaint up to the pond for nesting material.
+- Earth counts sleepers under the bridge. A man rolls over into a dearer district.
 
 # Schemes
 ## The indoor shower

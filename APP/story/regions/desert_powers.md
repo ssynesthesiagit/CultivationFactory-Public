@@ -12,13 +12,13 @@ Foe: Brass Mile | Nalin claims the porters on the buried road owe him salt miles
 
 ## The Split Fort
 Lives: Farmers pay in grain for a garrison drawn from the fallen. The court sells spare horses and the right to graze behind the wall.
-Under: The Second Watch | They sell a place inside the gap after the stockade closes and take the cattle of anyone short of cash. | Their captain needs a herd to pay his wife's family before the spring fair.
+Under: The Second Watch | They admit cattle at dusk under the names of fallen farmers. Living sons must pay to get their herds back. | Their captain owes his wife's kin a herd by spring. His dead father still guards their gate.
 Friend: Lamp Pass | Iri shelters the wounded on her pilgrim road. Temur marches beside her processions when they cross disputed ground.
 Foe: Saddle Gap | Kes took the tax train for the ninth fort. The General has put a price on every copper fringe brought in with a name.
 
 ## Brass Mile
 Lives: The court buys funeral bills at a discount. The dead haul salt under keepers until the family can pay the balance or the miles run out.
-Under: The Short Rods | They measure a load with a hollow weight and sell the missing salt in cups. | A clerk pays their rent for slipping extra bills into the baskets of customers who cannot read.
+Under: The Short Rods | They shorten the rod that measures a porter's stride. Families pay to have the lost miles counted again. | A clerk saves the old rods. His mother has walked far enough to come home tomorrow.
 Friend: Spear Bed | Tura took payment in salt for a day's work by a buried host. Nalin has the first pick of what they dig.
 Foe: Seven Jars | The blue leases stand between the Treasurer and six carts of paid freight. His new channel would take their water too.
 
@@ -42,7 +42,7 @@ Foe: Spear Bed | Tura's picks are lifting the floors of Needle Rock. The clan is
 
 ## Saddle Gap
 Lives: The court takes its share of fines in horses and sells remounts. Tenants keep the rest and give the riders food and shelter on the road.
-Under: The White Knots | They sell false safe conduct to wanted landlords and rob them on the way to trial. | A groom brings them saddles from the judge's own wall to make the promise look good.
+Under: The White Knots | They tie white hearing cords to the saddles of wanted landlords and charge for a judge's protection. | A groom lends them the judge's saddles. His father needs a landlord alive to answer for a stolen well.
 Friend: Tamar Well | The order brings fallen riders back to their families. The stable always has a fresh horse for a search.
 Foe: The Split Fort | Temur wants the train money back. Kes keeps the receipts where every farmer who paid can see them.
 
@@ -50,7 +50,7 @@ Foe: The Split Fort | Temur wants the train money back. Kes keeps the receipts w
 Rule: The Bar Guild | A council of smiths | Tola | 14 | The guild lends winter fuel to miners and holds their ore against it.
 Wants: Tola needs the east gallery opened before her brother's shift runs out of air.
 Lives: Buyers pay extra for bars stamped with a camel because the same mark buys iron back on the Steppe.
-Under: The Tongs | They pinch off a hot corner before the bar goes on the scales. | A foreman saves the pieces to buy his crew out of the winter debt.
+Under: The Tongs | They nip the camel off a hot bar and sell the stamp to smiths across the pass. | A foreman needs good iron to buy back his crew's winter hires before a keeper comes.
 Friend: Cloud Comb Peak | The abbey sends cloud water to temper steel. The smiths keep the bridge in iron.
 Foe: The Lime Pits | Yun Se sent plague linen round a load of charcoal. The smiths have seized his winter iron.
 
@@ -58,7 +58,7 @@ Foe: The Lime Pits | Yun Se sent plague linen round a load of charcoal. The smit
 Rule: The Cloud Abbey | A house of climbing monks | Bayan | 17 | The abbot controls the only safe bridge and lets each ledge for a season.
 Wants: Bayan has a week's rent ready for anyone who can bring the woman down before she reaches the dining hall.
 Lives: Families wring the mist out of wool and sell it to smiths and healers in sealed flasks.
-Under: The Loose Ends | They shorten climbing ropes and charge a second fee to lower the missing length. | A novice keeps the longest cuts for a private path past the bridge.
+Under: The Loose Ends | They knot burial slings short and charge the bereaved for every extra arm's length down. | A novice splices the ends into a way past the bridge for families who carry their own.
 Friend: Golden Forge | The smiths send chain links in exchange for the first water of the day.
 Foe: Kite Hollow | A mail line cut through a climbing rope. The abbey now takes every kite that lands on the peak.
 
@@ -74,7 +74,7 @@ Foe: The Long Fair | Erket honours marriages made under travelling names. Sen re
 Rule: The Shade Owners | A company of bone landlords | Odan | 12 | Each house pays for the hours its roof stays cool.
 Wants: He needs the wedges back before the rent collectors go into the third street.
 Lives: Bowyers buy curved slivers from the highest bones. The rents pay the climbers who brace the streets.
-Under: The Saw Teeth | They cut the braces out at night and sell them for ivory. | The richest buyer has houses on either side of the street that will fall.
+Under: The Saw Teeth | They saw out braces at night and sell the shade of the sinking rib by morning. | A landlord owns both sides. Once the roofs touch he owes shelter to everyone caught between.
 Friend: Needle Rock | Dena sends readers to listen for cracks. Odan keeps a quiet bed for the old ones.
 Foe: The Sunken Yard | Lale bought the stolen wedges to prop up her street and refuses to pull them out.
 
@@ -82,7 +82,7 @@ Foe: The Sunken Yard | Lale bought the stolen wedges to prop up her street and r
 Rule: The Night Watch | A company of mill owners' daughters | Rima | 11 | The watch seals every door at dawn and can order a house opened after dark.
 Wants: Rima needs a second pair of eyes on the flour carts while the watch sleeps.
 Lives: Dead labour turns the millstones under living keepers. The families pack fine flour into skins for the desert roads.
-Under: The Day Shift | They load a third cart for every two at a mill and take it out through the pond yard. | The head miller feeds a private guard in case the watch comes by day.
+Under: The Day Shift | They load a third cart for every two and call it the dead millers' wages. | A head miller feeds his private guard with it. The families come for their share at dawn.
 Friend: Silt End | The villages send onions for the night meal. Narin returns meal for Ama's guards.
 Foe: The Empty Pens | Kara sold the last camels pledged to carry the winter flour. The watch holds her deposit.
 
@@ -90,7 +90,7 @@ Foe: The Empty Pens | Kara sold the last camels pledged to carry the winter flou
 Rule: The Pit Partners | A fellowship of diggers | Boro | 10 | A show of shares settles every sale and Boro counts them.
 Wants: He wants his wife treated before the next vote forces a second cut.
 Lives: Diggers sell blind stones from six beds. Even the cooks own a finger's width of the big stone under the saw.
-Under: The Wet Skins | They paint the outside of poor stones with crushed crystal and fat. | Their best customer buys bad stones to keep a rival's money tied up until the vote.
+Under: The Wet Skins | They grease poor stones with crystal dust and sell mourners a glimpse of a face. | Their best buyer wants a widow to spend her voting share before she sees the second cut.
 Friend: The Sunken Yard | Lale weighs disputed stones for the partners. They send her a fresh saw when the old one bites bone.
 Foe: Hara | Darun bought the sawyer's share to force a sale. The partners have stopped taking his glass as payment.
 
@@ -98,7 +98,7 @@ Foe: Hara | Darun bought the sawyer's share to force a sale. The partners have s
 Rule: The Three Gardens | A league of onion growers | Ama | 2 | She has the only trained hand in three villages and the right to call the watch.
 Wants: She needs the first rider to tell the others there are twelve more like her.
 Lives: Onion bulbs keep under dry clay for a season. The villages trade them for flour and lessons for their guard.
-Under: The Second Pick | They dig up seed onions after dark and sell them to hungry trains. | The schoolmaster spends the money on coats for the dummy guards.
+Under: The Second Pick | They lift the bulbs laid on growers' graves and sell them as seed from guarded fields. | The schoolmaster buys coats for straw guards. His pupils know whose sleeves should hang empty.
 Friend: Narin | Flour comes down the road in return for onions and a bed for the sleeping drivers.
 Foe: Copper Shade | The roof owners took the villages' winter wool as toll for a stretch without a roof.
 
@@ -114,7 +114,7 @@ Foe: Eren | The keepers hold the travelling coats of two spouses whose witnesses
 Rule: The Block Crews | An elected company of salt cutters | Sira | 14 | Whoever lifts the greatest weight chooses where the next cut goes.
 Wants: Sira will empty the pit if someone can get her wife's body past the factor.
 Lives: Cutters float salt blocks across pink brine on rafts of hide. Buyers pay extra for salt clean enough to pack a body.
-Under: The Pink Nails | They chip a little out of each block and mend the gap with wet clay. | A diver uses the take to hire men to open the flooded gallery against Sira's orders.
+Under: The Pink Nails | They hollow out blocks to ferry bones past the factor and seal them with pink brine. | A diver spends the fares on opening the gallery. His partner lies below Sira's wife.
 Friend: Cold Hearth | Ishar supplies coal to dry the salt. Sira lays salt on the icy road to the refuge.
 Foe: The Low Steps | Ari charged the crews for every stair the brine crossed on its way down.
 
@@ -138,7 +138,7 @@ Foe: Far Bell | Dev sold the judges evidence in a dead voice. They have seized t
 Rule: The Stair Owners | A family of spring keepers | Ari | 9 | He holds the law as far up the steps as his spring wets the stone.
 Wants: He wants the prisoners upstairs before anyone sees the gap where the last flight was.
 Lives: Travellers pay for water on the way down and for a back to carry it on the way up.
-Under: The Ladder Men | They cut footholds smooth to force buyers onto hired ladders. | The gaoler paid for a ladder long enough to empty the prison.
+Under: The Ladder Men | They rent ladders to families whose dead still owe a last climb. The fee rises with each missing step. | The gaoler hired their longest ladder. He means to send the living up first.
 Friend: The Empty Pens | Kara sends hunters down with meat and gets water for bait in return.
 Foe: Kuru | Salt cutters have refused the stair tax and tipped brine down the drinking shaft.
 
@@ -146,7 +146,7 @@ Foe: Kuru | Salt cutters have refused the stair tax and tipped brine down the dr
 Rule: The Hill Court | A band of robber judges | Ulan | 16 | The riders take a rich train aside until its owner has heard the charges.
 Wants: Ulan needs to know who put her father in an escort before she tries the landlord who sent it.
 Lives: Fines pay for the hearing and the tenants' journey. The inns keep their rooms full even after a lord goes free.
-Under: The Back Door | They sell an escape through the kitchens and collect the reward for bringing the accused back. | The innkeeper's wife is saving to move her family out of the fold.
+Under: The Back Door | They offer accused landlords shade in the kitchen. A seat costs a promise to hear a tenant there tonight. | The innkeeper's wife has a claim her dead father brings to supper every evening.
 Friend: White Bench | The judges recognise Ulan's decisions when the accused has had safe passage and a witness.
 Foe: The Lime Pits | A witness disappeared inside the pits. Ulan has detained the next wash train until he comes back.
 
@@ -154,7 +154,7 @@ Foe: The Lime Pits | A witness disappeared inside the pits. Ulan has detained th
 Rule: The Shoe Families | A gathering of mat makers | Ketu | 8 | The head of the leading family tests the lake bed and chooses where the others sleep.
 Wants: Ketu needs another walker with reed shoes to follow the wet prints through the dune.
 Lives: A mat lets a laden beast cross wet sand. The families rent them out in long strips and lift the rear as the train goes by.
-Under: The Cut Rushes | They slip weak stems into a mat and charge to pull a beast out. | A rival guide pays them to strand the first family at the bank.
+Under: The Cut Rushes | They weave a dead owner's mark into bad mats so his family must pay for every beast that sinks. | A guide wants the family kept ashore until the lake covers their claim.
 Friend: The Long Fair | The drovers shift the reed loads for the use of dry footing at each crossing.
 Foe: Blue Clay | The potters diverted the spring flood into buried jars. Ketu lost a season of reeds.
 
@@ -186,7 +186,7 @@ Foe: Cloud Comb Peak | The abbey holds the post's best kite as payment for a sev
 Rule: The Jar Houses | A family of flood potters | Ravi | 12 | He controls the river bank and the right to set a jar in the flood channel.
 Wants: He wants the bones named before the southern buyers dig under his house.
 Lives: A train can buy its water by the cart here. The empty pots come back full of southern grain.
-Under: The False Bottoms | They glaze a shelf inside the big jars and sell air at the price of water. | Ravi's sister uses the gaps to bring in letters past a creditor.
+Under: The False Bottoms | They glaze a shelf inside each jar and carry a handful of named bones home under the water. | Ravi's sister sends letters in the gaps. Her creditor has begun tapping the bases.
 Friend: Far Bell | The mourners guide the southern buyers to the flood jars and get clay bowls for their singers.
 Foe: The Reed Camp | Ketu has threatened to lay his mats over the jars before the first flood reaches them.
 
@@ -194,7 +194,7 @@ Foe: The Reed Camp | Ketu has threatened to lay his mats over the jars before th
 Rule: The Pen Owners | An association of herders | Kara | 12 | She lets out the pens and holds the key to the bait room.
 Wants: She wants the cat killed before a hunter learns what draws it out.
 Lives: Hunters rent a pen, a bell and a share of the meat. The cook sells the eyes and teeth separately.
-Under: The Bell Pullers | They draw a cat near a rival's camp with a bell on a long string. | A bankrupt herdsman wants the price on the cat high enough to buy back his best mare.
+Under: The Bell Pullers | They ring a bait bell inside a dead hunter's tent and charge his family to quiet it. | A herdsman wants the cat bounty high enough to buy back the mare that carried his wife home.
 Friend: The Low Steps | The spring feeds the bait pens. The hunters give Ari the first meat from each kill.
 Foe: Narin | The millers kept the carriage deposit after the herd was sold. Kara has taken their carts.
 
@@ -210,7 +210,7 @@ Foe: Needle Rock | The Sen want to cut through the oldest roots to save a chambe
 Rule: The Roof Families | A league of tent makers | Nima | 8 | She sets the toll by the length of shadow a family keeps on the road.
 Wants: She needs somebody to hear her brother admit cutting the ropes before the burn claims fall on her.
 Lives: The families charge a copper for each shaded stretch. A wet shirt costs another at the last post.
-Under: The Hot Walk | They move the toll posts closer together and make the same traveller pay twice. | A roofer is buying rope to put back a stretch her brother cut down.
+Under: The Hot Walk | They move the posts to leave a gap at noon and sell fresh shelter to guests already under contract. | A roofer spends her share replacing the ropes her brother cut before the burns are counted.
 Friend: The Lime Pits | The burners send clean bandages in return for a shaded drying yard.
 Foe: Silt End | The growers have dug up a line of roof posts since losing their winter wool on a bare stretch.
 
@@ -218,7 +218,7 @@ Foe: Silt End | The growers have dug up a line of roof posts since losing their 
 Rule: The Coal Men | A company of night hosts | Ishar | 9 | The oldest host chooses which stove gets the last of the winter coal.
 Wants: He needs a load before the next train arrives and a quiet word with his daughter.
 Lives: Coal cutters haul their winter loads on runners. Every buyer leaves a small sack for the refuge.
-Under: The Black Mittens | They tuck a lump into each glove as the sacks go by. | A teacher has promised them places for their kin if they can heat her school.
+Under: The Black Mittens | They fill their gloves from the funeral coal and leave the dead a thin layer over black stone. | A teacher promises their kin winter beds if her pupils can feel their fingers well enough to sign.
 Friend: Kuru | Salt keeps the refuge road open and the crews buy the first coal of the season.
 Foe: Golden Forge | The smiths bid the winter price up until the refuge lost its regular supply.
 

@@ -5,8 +5,8 @@ trades: Buy pink salt afloat and a tub of fresh water for the cuts between your 
 
 # Places
 - Skin Dock | Raft hands blow up hides through the leg ends until a whole ox stands round again. Pay 2 CC to go first.
-- Foot Orchard | Rows of tubs stand beneath a single vine trained to give each pair of feet one leaf of shade. It costs a copper to bring a beast inside.
-- Pink Shelf | A shallow ledge lets a cook float bowls out to cutters too sore to walk ashore for dinner. The early hands get breakfast with their pay.
+- Foot Orchard | Rows of tubs stand beneath a single vine trained to give each pair of feet one leaf of shade. A copper admits a beast if its owner will lend it a leaf.
+- Pink Shelf | A shallow ledge lets a cook float bowls out to cutters too sore to walk ashore for dinner. At dawn a hand gets breakfast with pay, floating over the lost shift.
 - Salt Comb | Cutters drag broad combs through the drying pans and sell the little white teeth that break away. A bowl of meal settles the charge.
 
 # People
@@ -54,8 +54,8 @@ Since: A raft gets its load after a cold dip.
 
 # Matters
 ## Someone has run all the way from Pink Shelf to tell {who} that supper drifts against the wind towards the pit. They want a second opinion. They ask {name} to set two empty bowls adrift a pole apart in the company of Neru Sal. The pay is 5 CC and a hide float. If they have to wait another hour, the next meal will carry a week’s wages out to the cut.
-- A diver tows the bowls by a hair line for his crew. The people on the early shift saw the whole thing.
-- Brine is draining through a fresh hole below the shelf. A neighbour saw it from the far side and kept quiet.
+- A diver tows the bowls to the pit by a hair line. The hands searching for their kin won't come up for food.
+- Brine drains through a fresh hole. A widow can follow the crumbs down to the shift her husband worked.
 ## Someone has run all the way from Salt Comb to tell {who} that a tooth bears the shape of a human ear. They want a second opinion. They want {name} to take a soft impression before the salt dries beside Sodu Tesh. They can spare 6 CC and a foot cloth. Unless someone gets there first, the comb crew will crush the whole row.
-- A mould maker tried out a funeral cast in the pan. A neighbour saw it from the far side and kept quiet.
-- A sleeping cutter lay in the crust as it set. There is still time to catch it happening again.
+- A mould maker tried a funeral cast. The family knew him only by the nick where his ear plug sat.
+- A tired cutter slept in the crust. Her ear is clear down to the little knot of wax.

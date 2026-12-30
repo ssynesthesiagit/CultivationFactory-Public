@@ -21,16 +21,16 @@ Grandmother wants her last look at the tent where she was born. Carry her across
 - The mat bears the mark of a thief who stole it from her.
 ### The Missing Blue
 the dye pans | 3 | 1
-Our paint came off in the frost. Find out what the clay seller mixed with it before the night party goes out. Bring me a batch that sticks and take the bad lot for your own pots.
+The frost took our blue paint off. A bare heel in its own track runs straight back into the dunes. Find what the seller mixed in and bring paint that holds before dark. Keep the spoiled clay.
 - His new apprentice used brine because fresh water now costs half her wages.
 - A rival guide has been washing the painted heels with sour milk while people sleep.
-- The clay works well on skin. Every pair of new soles came greased.
+- The new batch sticks to skin. The guides greased their soles to stop the dead learning their prints.
 ### Hold the Last Foot
 the flax beds | 5 | 3
-My brother stepped in his own print while he was cutting flax. He keeps going back down the slope. Catch him from the side with a tent cloth and his share of the harvest is yours.
+My brother keeps running backwards down the flax slope. He steps in his own print each time he tries to climb out. Catch him sideways in a tent cloth before dark for his share of the flax.
 - He has tied his load round his waist and it outweighs two men.
 - The first pass takes him through a patch of broken black glass.
-- His partner wants him left there until he admits who sold their route.
+- His partner knows where to cover the track. She wants the buyers of their road named first.
 ### The Coal Wedding
 the refuge yard | 6 | 1
 My wife and I want separate tents. Our last marriage witness drives coal and leaves tonight. Get him here before he loads up and we will give you the camel we bought together.
@@ -69,16 +69,16 @@ My mother is taking down the ladder she climbed on her wedding day. Three cousin
 - Mother has promised the whole ladder to a buyer for burial costs.
 ### A Lid of Felt
 the drying bank | 4 | 1
-A potter wants to see how we carry open water under the wind. Make a felt cover that never touches the surface. He pays a silver tael for every dry lid that crosses the bank.
+A potter offers a silver tael for a felt lid that crosses the bank dry. Whoever dips cloth in a guest's water owes a fresh draw. Fit a cover before the wind rises.
 - He has wet the rims so he can keep the lids for nothing.
 - His daughter needs a cover wide enough to shelter a whole litter.
-- A cat follows the bell on the potter's measuring string.
+- His measuring string carries the bell of a dead drawer. Her sons claim the first cup it touches.
 ### Catch the White Claws
 the hanging pond | 6 | 3
-Shrimp have cut the ropes under our nursery pots. Catch the big white pair alive for breeding and take the rest to market. Keep a hand on the dry wall when the pond climbs.
+The nursery ropes parted where the white shrimp feed. Catch the big pair alive before the pond climbs. The family that can breed them keeps its draw. Sell the rest for supper.
 - The female has eggs and the old fishers will block the sale.
 - A rope cutter has scattered broken claws to cover his work.
-- The pond is carrying a load of loose stone from the quarry.
+- The pond lifts a quarryman's grave into the nets. His kin want the catch put back.
 ### The Water Suit
 the first spill | 8 | 2
 A buyer claims the first bucket because he dug the channel. Find the jar my aunt sank before he came. Its date will win our hearing and we will give you a household draw for life.
@@ -99,10 +99,10 @@ Law: The escort keeps the fee and gives the household all gifts from the grave. 
 Now: A hooded choir wants the soft street for a shrine. Orel will yield it to hear her wife again. Togu and the felt makers have started packing the street onto camels.
 ### The Cracked Clapper
 the southern arch | 2 | 2
-Someone has cut the felt off the great bell. Climb the arch before the evening wind and tie the clapper fast. Take the old lining for a pair of boots if you find it.
+Someone stripped the great bell. A stroke here brings the sound down on the heads of the mourners below. Bind the clapper before the evening wind. The lining will shoe you for winter.
 - The clapper has split and both halves swing separately.
 - A mourner has tied his petition round it with a wire that sings in the wind.
-- The choir offers a gold tael for one clear stroke.
+- The choir offers a gold tael to let the dead hear their own farewell just once.
 ### A Visitor's Mouth
 the meal tent | 3 | 1
 My wife used to sing while kneading. A visitor sings her song with her very voice. Get him to sing the verse about the burnt loaf in private and I will pay your way across.
@@ -117,10 +117,10 @@ Two carts went over the felt and the axles began to squeal. Get the drivers out 
 - A third cart is coming fast with its driver listening to the bones.
 ### Wool for a Wake
 the shearers' pens | 4 | 1
-We need twelve fleeces for a path to my aunt's grave. The shearers owe us six. Get the rest by mending their quiet gate and keep the wool from the black ewe.
+My aunt carried twelve neighbours home. I want a fleece under each of their feet when they come to her grave. The shearers owe six. Quiet their gate for the rest and keep the black wool.
 - The gate scrapes because a buried hand is pushing up the sill.
 - The black ewe belongs to a bride who has come to claim her beasts.
-- The shearers paid my aunt before she died and have her thumb mark.
+- The shearers paid her alive. Her thumb mark sits beside a promise to come back and shear.
 ### Carry the Last Note
 the singing ditch | 6 | 2
 A dying singer wants his daughter to feel his last song. Take her across the ditch with her hands free for his throat. She will teach you the signs we use in a storm.
@@ -147,16 +147,16 @@ A dealer has the last strip of my wedding coat. Hold it up against the light and
 - A second bride recognises her own wedding date in the thread.
 ### A Kite Too Heavy
 the first updraught | 4 | 2
-Our post kite has stopped climbing. Take the bare ridge and see what caught the line. Deliver the letters dry and the post women will carry one parcel anywhere in the basin for you.
+Our kite hangs still above the pass. The post owes a journey on foot for every letter it drops. Follow the bare ridge and bring the mail across dry. Your next parcel goes free.
 - A man hanging by his plait has caught the line in his teeth.
 - The letters contain wet clay seals that will crumble if dried.
-- A rival flyer has tied a lead fish under the tail.
+- A widow tied her husband's lead fish to the tail so his ghost could find the crossing.
 ### The Knife Lesson
 the practice ledge | 2 | 1
-Three new hands keep cutting their coats instead of the ties. Show them how to slip a blade under a tight cord without drawing blood. Save all three coats and take a new one home.
+Three hands nearly lost their coats learning to cut a lifting loop. Show them how to slip a knife under the ties before the pass lifts them again. Save all three coats and take a new one.
 - One pupil has only one hand and needs a different grip.
 - The cord seller has slipped copper wire into the braid.
-- A gust has carried the practice pole into the pass.
+- A dead climber's practice pole rises overhead. His daughter wants his lesson marks back.
 ### The Hanging Lunch
 the hawks' bend | 5 | 3
 Six climbers have lost their food to the pass. Take bread up in open palms and feed them where they hang. Each has promised a day's climbing to whoever gets there first.
@@ -189,10 +189,10 @@ Hulan's widow wants him decent when he passes her stall. Measure his arm with a 
 - A second woman comes with a sleeve already made.
 ### The Wet Bundle
 the seal keepers' drying yard | 4 | 2
-We sent six aprons in with a traveller's clothes. Get them out before the clerks hang everything up by name. You can keep the silver buttons if you bring back every scrap of blue.
+Six blue aprons went in with a traveller's wash. If the clerks hang them under his name tonight his heirs will owe six men's work. Fetch the blue cloth and keep the silver buttons.
 - A clerk has put on an apron to wash his horse.
 - The traveller paid to have his whole bundle burnt.
-- Water has washed the names off two wooden seals.
+- Two seals washed clean. A keeper offers to write in the names of his own missing men.
 ### A Shorter Round
 the potters' fork | 5 | 2
 Our lame carrier wears through a hem every day. Walk both roads to the kilns and show his keeper which has fewer steps. He'll give us the work on his whole file if we save him an hour.
@@ -201,10 +201,10 @@ Our lame carrier wears through a hem every day. Walk both roads to the kilns and
 - The keeper earns extra money delivering along the longer road.
 ### Pins in the Dust
 the old dressing shed | 2 | 1
-Somebody keeps leaving pins in the sand where we kneel. Spread this white scrap under the floorboards and shake them. Bring me what falls through and take first choice of tomorrow's sewing.
+Pins prick our knees through the sand. Shake the boards over white cloth before the file comes for repairs. I need to know whose shroud came apart here. Take first choice of tomorrow's sewing.
 - A girl who lost a gold earring has already lifted the boards.
 - The shed stands over a pit of discarded joints.
-- Our best customer recognises the pins as her own.
+- A customer recognises the pins she put in her mother's sleeves to keep them out of the jars.
 ### The Seventh Knot
 the court washing stones | 6 | 3
 One of our women tied her wedding ring into her man's apron. He's due to be stripped tonight. Get a place at the tubs and fish it out. She'll teach you the stitch that holds wet leather.
@@ -225,10 +225,10 @@ Law: The smith gets half the salvage and the riders divide the rest. Test every 
 Now: Orun wants the next train through before the buyers go home. Seya has given every rider a file to scrape beneath the stamps. His sister leads the train.
 ### The Hollow Stamp
 the lower weighing bench | 3 | 2
-A buyer says we changed his bar after weighing it. Press the stamp into warm wax and compare it with the one on his receipt. Win the argument and his weighing fee is yours.
+A northern buyer says we switched his iron. His dead partner took the camel stamp in wax between his palms. Match it to the receipt before the hands stiffen and take the weighing fee.
 - The smith has cut a new stamp since breakfast.
 - Hot grit sticks fast to the face of the wax.
-- The buyer's guard has the receipt sewn into his collar.
+- The guard sewed the receipt in his burial collar. He expects the buyer to outlive him.
 ### Teeth Below the Grate
 the cold furnace | 5 | 2
 The men won't rake out the furnace while teeth keep coming through. Take the long tongs and lift the grate from the side. I'll pay a silver tael for whatever is caught beneath it.
@@ -237,10 +237,10 @@ The men won't rake out the furnace while teeth keep coming through. Take the lon
 - The foreman has promised the furnace to another crew.
 ### A Camel Kneels
 the steep ore road | 4 | 3
-Our lead beast went down with six bars on each side. Sling the bars from the rock above before you cut the girth. Bring her up sound and she's yours for the winter.
+Our lead camel knelt with six bars either side and won't rise over her old driver's grave. Hang the iron from the rock before cutting the girth. Get her up and take her for winter.
 - The rock shifts whenever the camel tries to rise.
 - A loaded sledge is coming down without a brake man.
-- The camel bites anyone wearing a smith's leather gloves.
+- She smells her driver's gloves on the smith. She bites when he tries to leave.
 ### The Buyer's Ear
 the wool tents | 2 | 1
 The northern buyer can't hear our hammer through his wax. Find a way for him to feel the difference between good iron and bad. He'll buy the lot and you'll get a fleece.
@@ -273,10 +273,10 @@ There's water running out of a crack where we never set teeth. Follow the wet li
 - The water tastes of the salt used on hides.
 ### Bread by Weight
 the abbey kitchen | 3 | 1
-We carried up sixteen jars and got eight little loaves. Weigh one against yesterday's loaf in front of the cook. If he makes up the difference you get the first hot one.
+We took up sixteen jars for eight loaves. The cook says a dead climber's share weighs less. Weigh yesterday's loaf against today's while his widow watches. You get the first hot one.
 - Yesterday's bread has soaked up a night of cloud.
 - The cook feeds six stranded pilgrims from our allowance.
-- The kitchen scales hang from a beam that bends.
+- The beam bows each time the widow steps on the ledge. Her weight counts against his bread.
 ### A Foot Above Air
 the highest ledge | 6 | 3
 The last two climbers stepped through what looked like solid ground. Tap ahead with a comb handle and peg a safe way to the upper trough. You'll have the first squeeze all week.
@@ -285,10 +285,10 @@ The last two climbers stepped through what looked like solid ground. Tap ahead w
 - Somebody on the far side is pulling the pegs out.
 ### Wool Downhill
 the goat path | 5 | 1
-Our fleeces have gone hard with ice. Get them down to the sunny stones on a hide and dry them before dark. The loose wool will buy you a pair of mittens.
+Ice has sealed a winter's mist in our wool. Slide it downhill on a hide and catch the thaw on the sunny stones before dark. Our lowest neighbours get the water. Take the loose wool.
 - Goats have taken shelter on the only sunny patch.
 - The hide runs faster than a person can walk.
-- A wool merchant has put his dye on our fleeces.
+- A merchant dyed the fleece to claim the water. His blue runs into the first cup.
 ### The Man on Two Ropes
 the western lip | 3 | 3
 A man hangs between our line and the abbey's. Each side thinks the other has him. Go out along ours and get a sling under his knees. His family offers a gold tael.
@@ -321,10 +321,10 @@ Six families want to move together and nobody wants the end bed. Lay the beds ro
 - One family reckons a camel counts as a sleeper.
 ### The Falling Flake
 the underside of the rib | 3 | 3
-A slice of bone hangs by one end over the bread stalls. Pull it down with a hooked line once the bakers are clear. Take the clean pieces to sell for knife handles.
+The bakers paid for shade under that hanging flake. Pull it down by the loose end before it kills a customer. Save the edge that shows how much roof they lost and sell the rest.
 - The hook pulls loose a second much larger slice.
 - A baker has gone back for his rising dough.
-- A bone buyer has men waiting under the awnings.
+- A buyer has men waiting to carry off the edge before the rent hearing.
 ### Rent in the Sun
 the outer stake line | 5 | 2
 A rent man has sold the same hour to two caravans. Get both to pitch on his side of the rope and leave ours clear. Split whatever refund you can get with the drivers.
@@ -333,10 +333,10 @@ A rent man has sold the same hour to two caravans. Get both to pitch on his side
 - A dust storm blots out every trace of shade.
 ### A Cupboard Goes Missing
 the moving dune | 6 | 2
-Old Ina went to sleep in a cupboard and woke up halfway down the slope. Find the other cupboard by the tracks of its brass feet. Her wedding cloth is inside. She pays in silk.
+Old Ina woke halfway downhill in her cupboard. Follow the brass tracks to its mate before the street moves again. Her wedding cloth inside proves she owns shade enough for both. She pays in silk.
 - The brass feet came off at the first turn.
 - A family downhill has already moved into the cupboard.
-- Sand pours out when anyone pulls the door open.
+- Sand pours from a fold in the cloth. Ina recognises the red grit from her husband's grave.
 
 ## The Flour Watch
 mill hands | word | Narin | open | 0 2 | 3 body
@@ -351,16 +351,16 @@ Law: Every watcher gets a copper before the rest goes to buy grain. Eat only fro
 Now: Reni wants to weigh all the sweepings. Doru's drivers have barred the mill door with their poles. The watchers inside have eaten nothing since the stars came out.
 ### The Double Bottom
 the night scales | 3 | 2
-A barrel weighs right going in and comes out a bowl short. Pour the grain on a black cloth and turn the empty barrel over. Show me where it goes and keep the missing bowl.
+Our mill owes a bowl to the family of each dead hand. The barrel comes back exactly that much short. Empty it over black cloth before the keeper calls the roll. Find the leak for a bowl.
 - The barrel belongs to the captain of the watch.
 - A loose board drops out with the first grain.
-- The owner insists on keeping the barrel upright for luck.
+- The owner won't tip it. His mother's name is cut underneath and he fears a keeper will read it.
 ### A Mule's Supper
 the outer mill | 4 | 1
-Our blind mule stops at the same spot every turn. Walk with her and see who feeds her there. Save her from being sold for meat and I'll give you her foal.
+Our blind mule stops where her old driver died. The miller wants her sold for meat tonight. Walk a turn beside her and show him who still feeds her there. I'll give you her foal.
 - The mule balks at the smell of fresh leather.
 - The miller has already spent the butcher's advance.
-- A hollow under the track carries the sound of chewing.
+- Chewing comes up through the track. A keeper is eating in the room where he locks the dead between turns.
 ### White Footprints
 the sleeping court | 2 | 2
 Somebody crossed six beds in floury shoes to reach the grain keys. Copy the prints in damp meal before the sleepers get up. The owner pays a silver tael for a match.
@@ -369,10 +369,10 @@ Somebody crossed six beds in floury shoes to reach the grain keys. Copy the prin
 - The keys hang round a dog's neck by day.
 ### Cakes for the Watch
 the dawn ovens | 5 | 1
-We promised the watch hot cakes if they let the drivers sleep till noon. Borrow an oven and turn out forty before the first patrol comes back. The last tray is yours to sell.
+The watch lets drivers sleep till noon for forty hot cakes. Tonight the drivers have to sit up with their dead. Borrow an oven and finish before patrol. Sell the last tray.
 - The bakers have used all the dry camel dung.
 - A patrol comes back early with twelve hungry prisoners.
-- The flour smells strongly of the onions stored below.
+- The onion smell brings a dead guard to the oven. He used to cook for the watch.
 ### The Wheel Below
 the old grain pit | 7 | 3
 I can feel a mill turning through the floor after all the mules go home. Go down by the grain chute and find what drives it. The watch offers half the fine for proof.
@@ -393,16 +393,16 @@ Law: Take one copper in ten from the seller and divide it among the hands on tha
 Now: Joro has promised six buyers a full hand's depth. Suli has stopped the saw a finger short. The cutters want their wages before anyone puts a hand near the slit.
 ### The Wooden Hand
 the public saw | 2 | 1
-A buyer says our measure has lost a finger's width since yesterday. Take it to the carver and fit it into the block it came from. Clear our name and take the morning fees.
+A buyer says we shaved a finger off the hand that sets the first cut. Fit it back in the block before the saw starts. My father's name is on the measure. Clear it for the fees.
 - The carver has burnt the block to heat his glue.
 - Wet wood has swollen inside the saw frame.
-- The buyer brings a measure made for his own enormous hand.
+- The buyer brings a copy of his own hand. The cooks could lose their whole share in the extra cut.
 ### Bids Behind Cloth
 the widows' bench | 4 | 2
-A widow wants to sell without her brothers hearing the price. Take bids behind a hanging cloth and bring her the best in a closed fist. She'll pay you a tenth of the increase.
+A widow must sell before her brothers pledge her dead husband for another season. Take bids behind cloth and put the best price in her palm. She'll give you a tenth of the increase.
 - Her brothers recognise the sound of every buyer's voice.
 - The highest bidder offers a share in another stone.
-- Wind lifts the cloth just as money changes hands.
+- The cloth lifts. Her brothers see the keeper bidding with their own money.
 ### The Seventh Heap
 the waste slope | 5 | 2
 Six beds sent six loads and there are seven heaps of chips. Fit the chips to the broken corners in the yard. Find the extra load and its cart hire is yours.
@@ -417,10 +417,10 @@ Our best listener keeps answering when the bones call at night. Sit facing her a
 - Her teacher comes in person and calls from behind.
 ### Carry It Whole
 the buyers' ramp | 6 | 2
-The town wants one stone carried up where everyone can see the first cut. Build a cradle from the old saw frame. Deliver it without a chip and you can auction the first seat.
+The cooks own the first chips. They won't leave the kitchen till their dead finish turning the stones. Sling the stone in the saw frame and take the first cut to them. Sell the front seat.
 - The ramp turns too sharply for the long frame.
 - A bidder has greased the stones under the last bend.
-- The owner changes his mind halfway up the slope.
+- The owner sees a face under the stone halfway up. He wants the cooks paid to stay inside.
 
 ## The Onion Ditches
 farm guards | force | Silt End | open | 0 3 | 5 qi
@@ -441,16 +441,16 @@ Ride the edge of the wet strip with an empty saddle behind you. We need to know 
 - Scouts are following close enough to see the hoof marks.
 ### Supper in a Helmet
 the ditch kitchen | 2 | 1
-Our cook wants the owner's name before she gives back that helmet. Rub the soot off the inside and ask among the old levy men. Bring her a proper pot and keep the reward.
+The cook won't boil supper in a helmet till she knows who wore it. A familiar smell can turn a dead soldier out of line. Clean the soot off and ask the levy men for a reward.
 - Three levy men have worn it in three different battles.
 - The owner still wears his open red coat in death.
-- The cook has promised soup to a whole patrol.
+- A patrol is due for soup. The cook knows its keeper took her husband last spring.
 ### Seed for Shoes
 the smith's awning | 4 | 2
-A smith offers seed by the weight of the shoes we bring. Knock the packed mud out in front of him and make him do the same with his seed sacks. Keep the difference.
+Our smith trades onion seed for horseshoes by weight. The shoes came off a dead patrol and the mud belongs on their graves. Knock it out and have him shake his sacks too. Keep the difference.
 - The sacks are wet from a burst water skin.
 - One shoe bears the mark of a stolen stallion.
-- The smith's wife has already planted half the seed.
+- His wife planted half the seed on the patrol's graves. She wants the shoes back to mark the rows.
 ### Skins Down the Ditch
 the southern village | 6 | 1
 The tail end of the ditch gets nothing while the upper beds drink. Float these onion skins down it and follow where they turn off. Get the last bed wet for a sack of sweet bulbs.
@@ -489,10 +489,10 @@ Both spouses want the tent and each says the other left first. Lay out the pegs 
 - The couple start putting the tent back up together.
 ### The Running Bridegroom
 the summer track | 5 | 2
-A bridegroom rode off to catch a runaway camel halfway through the vows. Find him by the drag of the loose rein and bring him back willing. His father pays in good Steppe wool.
+The groom ran after a loose camel halfway through his vows. Our witnesses leave tonight and we need the same people to see a marriage end. Follow the dragging rein. His father pays wool for a willing return.
 - The camel is running towards a voice in the sand.
 - The bridegroom has caught up with his first wife.
-- The father wants the camel back before the man.
+- His father wants the camel first. Its calf paid for the groom's last tent.
 ### Two Places at Supper
 the witnesses' cook fire | 4 | 2
 Our oldest pair haven't spoken since they quarrelled over a stew. Get them to eat where the couple can see both faces together. Finish this parting tonight and their return fare goes to you.
@@ -501,10 +501,10 @@ Our oldest pair haven't spoken since they quarrelled over a stew. Get them to ea
 - A drover wants to buy one witness's seat for the evening.
 ### A Tent on Credit
 the last cloth cart | 7 | 2
-The tent seller is leaving with six calves and six tents still rolled up. Get ahead of the cart and trade him a safe way past the loose dune for delivery. Take a spare roof cloth.
+The tent seller has six calves on his rope and six new households sleeping under the sky. He fears the loose dune. Offer a crossing for the tents before the calves change hands again. Keep a spare roof.
 - His lead camel knows a shorter way over stone.
 - Two calves have slipped their halters in the dark.
-- The loose dune has poured across the safe way.
+- The safe track is gone. A dead witness's litter still lies across the old crossing.
 
 ## The Brine Divers
 salt hands | word | Kuru | water | 0 3 | 5 body
@@ -531,16 +531,16 @@ We found a comb tangled in hair below the pay steps. Find out who carved the lit
 - The boat comes away when the brine dries out.
 ### Wages on a Raft
 the pay shaft | 6 | 3
-Tie empty skins under the chest and fill them through these reeds. Bring it up level so the lid stays shut. The men have agreed on a silver tael for every dry purse.
+Tie empty skins under the pay chest and blow through these reeds. The dead men's wages are written inside the lid in salt. Bring it up level before the marks wash off. A silver tael per dry purse.
 - A roof beam rests on one brass corner.
 - The skins leak where the salt has cut them.
-- The owner waits above with an order to seize everything.
+- The owner has a seizure order for living wages. He wants the lid rinsed before anyone reads it.
 ### Salt in the Eyes
 the freshwater trough | 4 | 2
-Our divers need a cup of sweet water apiece to wash their eyes. Take this fine salt to the trough and bargain for a fixed daily measure. Keep whatever salt you bring back.
+Our divers save their drinking cups to wash the brine from their eyes. By dusk they can't tell a face well enough to name the drowned. Trade fine salt for a daily rinse. Keep the change.
 - The owner has sold the first bucket to a judge.
 - A driver has let his sick camel drink upstream.
-- The judge wants our best diver to appear today.
+- The judge wants our best diver to name a body today before he gets his eyes washed.
 ### A Door of Salt
 the old spoil bank | 5 | 2
 A widow wants her man carried home dry. Lay a bed of coarse salt on a door and take him round the flooded cut. She'll give you the door with its copper hinges.
@@ -567,10 +567,10 @@ Press warm wax along the inside of this bowl. Take the strip to the mould sheds 
 - A guild man wants the strip destroyed before noon.
 ### The Padded Cart
 the black glass road | 5 | 2
-Our cart came back full of splinters after a perfectly smooth run. Ride in the back under the padding and see who gets aboard at the bend. Catch the culprit and take his seat money.
+The bowls rode smooth and came home in splinters. Hide under the pads at the bend where families wave to their dead in the glass. Show me who climbs aboard and take the fare.
 - The padding is full of sharp bits of yesterday's load.
 - The driver stops to pick up his lame father.
-- A reader can feel a buried road giving way below.
+- A reader hears paving give way at the bend. The families want the cart stopped over the sound.
 ### Two Lips Together
 the lamp niche | 2 | 3
 Hold one bowl steady while I turn the other against it. Tell me when the kneeling row comes round to my pupil. I'll give you the glass that lets me see through the black.
@@ -579,10 +579,10 @@ Hold one bowl steady while I turn the other against it. Tell me when the kneelin
 - Every face turns towards a gap in the ring.
 ### A Maker's Hands
 the cooling trench | 3 | 1
-The youngest maker owes us thirty broken bowls. Watch him lift one from the trench and see where his hands shake. Find him a steadier way to lift and he'll make you a cup.
+Our youngest maker owes thirty bowls for breakage. He'll be lifting after death at this rate. Watch his wrists at the trench and find a steadier lift before his next turn. He pays in cups.
 - He shakes only when his master comes near.
 - The long tongs have one jaw shorter than the other.
-- The guild charges for each extra moment of cooling.
+- The guild charges cooling time against his hire. His father is still paying off a slow hand.
 ### Shards for Sand
 the southern glass beds | 7 | 3
 Someone has been mixing our broken bowls into fresh sand. Sift a cartload over white wool before it reaches the furnace. Bring me a piece that fits yesterday's break for a purse of silver.
@@ -609,10 +609,10 @@ The owner sells the law with the first bucket at noon. Buy us the last quarter h
 - The rope is too short to reach the falling water.
 ### A Cough in Court
 the veiled shelter | 2 | 1
-One judge coughs so hard nobody hears the last witness. Take honey to every seat behind the cloth so nobody knows which is hers. Finish the hearing and take your pick of the spare veils.
+A judge coughs through the last witness every time he names his dead employer. Carry honey to every seat so her face stays hidden. Get his evidence heard before the bucket empties and take a veil.
 - The witness earns his living selling bitter cough tea.
 - The honey brings on a fit of sneezing instead.
-- One seat holds a folded coat and a speaking tube.
+- A speaking tube runs into an empty coat. The judge is coughing in a sickroom across the well.
 ### Six Blind Turns
 the claimants' lane | 4 | 2
 A landlord follows his tenants from our stools to see who complains. Lead them through the six turns in borrowed coats and get them home unseen. They'll pay you in onions and lamp oil.
@@ -621,10 +621,10 @@ A landlord follows his tenants from our stools to see who complains. Lead them t
 - One tenant wants the landlord to follow him alone.
 ### Saffron on the Cord
 the cord market | 5 | 1
-Our cords keep coming back a thumb short. Mark the loose ends with saffron and follow one through a hearing. Find who's trimming them and the dyer will give you a day's work.
+A white cord buys a hearing. Ours come back a thumb short and the poor can't afford a fresh length tomorrow. Dye the tips with saffron and follow a case. The dyer offers work.
 - A judge cuts a piece off for each adjournment.
 - The saffron comes off on a witness's wet palm.
-- A rival seller buys every used cord by weight.
+- A rival buys the trimmings and knots them into free cords for people the judge turned away.
 ### Water for Evidence
 the dry appeal pit | 6 | 3
 A digger says the two sellers draw from one spring. Take a reader down the dry pit and let her listen under both wells. Prove it and the villages will pay our debts for a year.
@@ -651,10 +651,10 @@ The water has dropped another arm's length. Join these short cords into a line t
 - The men inside fight over the first wet cord.
 ### The Collector's Boots
 the top landing | 4 | 2
-A collector climbs faster than any of us in his new boots. Get a look at the soles while he sleeps in the sun. Show our cobbler how they grip and take the first pair.
+The collector gets upstairs before the quickest water seller and buys the law before breakfast. Copy his soles while he sleeps. Our cobbler will make you the first pair if you show him how they grip.
 - He sleeps with both heels tucked under his coat.
 - The soles leave little iron teeth in the wood.
-- The cobbler owes the collector three climbs already.
+- The cobbler owes him three climbs. He wants soles that work on a dead man's dragging foot.
 ### Ladders Across the Gap
 the prison stair | 6 | 3
 We need a bridge across the gap for a woman who can't use her arms. Lash two ladders together and test them with sacks. Get her across and her brothers will carry you out for free.
@@ -663,10 +663,10 @@ We need a bridge across the gap for a woman who can't use her arms. Lash two lad
 - The woman's brothers are coming up under guard.
 ### A Pot of Fares
 the cook's sling | 3 | 1
-Yesterday's fares fell into the stew and the cook sent out twenty bowls before she noticed. Collect the coins before the collectors recognise their stamps. Keep every copper that comes back clean.
+Yesterday's stair fares went into the stew. Twenty bowls went out. Get the coins back before the collectors charge each diner for a climb. Keep the clean coppers.
 - A hungry climber swallowed something hard in his soup.
 - The cook counted two bowls for each paying guest.
-- A collector has come back asking for a second helping.
+- A collector asks for seconds. His first bowl held a fare stamped for a prisoner who died below.
 ### A Way for Ari
 the upper crack | 5 | 3
 Ari wants a private climb beyond the reach of his own men. Take him up the crack blindfolded so he can't sell the way tomorrow. He offers a season's water for the kitchen.
@@ -687,10 +687,10 @@ Law: Give back the rent by fields and share the fines by riders. Hear every tena
 Now: Sarai wants to hear the tenants defending their landlord. Nuro fears a count of the fields. His riders have led the witnesses' mounts away and say the hearing is over.
 ### A Cap for Each Field
 the hearing hollow | 3 | 1
-Hang a cap on a plough for every field that paid rent. Walk the line with the oldest farmer and find which caps belong together. You can keep the spare wool after the count.
+Set a cap on each plough that paid rent. The oldest farmer knows which dead men still own the ground their sons work. Walk with him before the hearing. Take any spare wool.
 - A widow farms both sides of the same ditch.
 - A dead salt porter still has a field in his name.
-- The wind takes three caps into the judges' laps.
+- Three caps land in the judges' laps. Each judge knows the same dead man's stitching.
 ### The Unarmed Escort
 the red pass | 5 | 3
 Our witness won't ride with a sword anywhere near him. Get him through the pass with nothing but a plough team and a load of straw. His testimony buys the village its spring back.
@@ -699,10 +699,10 @@ Our witness won't ride with a sword anywhere near him. Get him through the pass 
 - Sand runs under the cart at the narrowest turn.
 ### A Landlord's Meal
 the prisoner tents | 2 | 1
-The prisoner says he fed all his tenants through the lean winter. Cook one meal from the measure he claims he gave each family. If it feeds five I'll give you his silver spoon.
+Our prisoner says he fed his tenants through winter. Cook his daily measure before the hearing. If it feeds five living people he keeps the spring and you get his silver spoon.
 - His measure has a removable bottom of thick wood.
 - The tenants bring the wild roots they added themselves.
-- The prisoner insists on eating with his former cook.
+- His old cook insists the dead sat down too. The landlord counted their bowls as full rations.
 ### The Bank Between
 the rent road | 4 | 3
 A keeper rides behind the rent cart with three dead guards. Raise the sand between him and the file when they turn downhill. Get the cart clear untouched and take the lead mare.
@@ -735,10 +735,10 @@ Roll yourself inside a mat and let the current take you past the first rank. Cou
 - Somebody on shore mistakes the roll for an empty mat.
 ### Green Enough to Bend
 the last reed bed | 4 | 1
-We need reeds that will turn a corner without splitting for a wedding floor. Cut them below the wet mark and bring them wrapped in wool. The couple offers a place at supper.
+A wedding floor must bend round the graves on the bank. Cut reeds below the wet mark and wrap them in wool before they split. The couple have saved you a place at supper.
 - The wet mark lies well below the shifting sand.
 - Another cutter has paid for the whole outer row.
-- The wedding party moves on before the reeds arrive.
+- The party has moved with the lake. The bride stayed behind to show you where her mothers lie.
 ### The Mother's Peg
 the narrow inlet | 2 | 2
 Take the weight off my mother's mat with a skin full of air. Read the name burnt into the peg underneath and leave it where it stands. I'll weave you a sleeping mat for the trouble.
@@ -747,10 +747,10 @@ Take the weight off my mother's mat with a skin full of air. Read the name burnt
 - Two names are burnt into opposite sides of the wood.
 ### Dry Beds Tonight
 the sinking tents | 5 | 2
-The lake turned east while the families slept. Get a roll under the first tent and walk it to the gravel without waking the old man inside. He pays well for a full night's sleep.
+The lake went east in the night. Roll wet reed under the first tent and walk it to gravel while the old man sleeps. Awake he won't leave the spot where his wife went under. He pays for quiet.
 - His bed legs go straight through the floor.
 - His dog wakes at the smell of wet reeds.
-- The gravel begins bubbling when the tent reaches it.
+- The gravel bubbles. The old man recognises the noise and starts rolling the tent back himself.
 ### A Toll in Poles
 the far gravel spit | 6 | 2
 The pole men want a copper every time a mat touches bottom. Mark the depth along a crossing with dyed reeds and prove we can float the whole way. Take half the toll we save.
@@ -777,10 +777,10 @@ Tap three times and wait for her to finish before you start again. Find out how 
 - A court scout lies with his ear against the kerb.
 ### A Soft Night
 the readers' beds | 5 | 1
-My mother wears through her ankle ties before dawn. Weave a broad band from the felt scraps and sit with her till sunrise. If her feet stay clean you get my next fee.
+My mother digs in her sleep. She taught me never to bind a reader by the wrists. Weave felt round her ankles and sit with her till dawn. Clean soles earn my next fee.
 - She has hidden a paving nail under her tongue.
 - Her partner gets up first and pulls her along.
-- A real visitor comes asking for her help at midnight.
+- A visitor needs her to listen for a living hand below. Her feet start moving towards his voice.
 ### Blue on the Wrist
 the first buried rank | 4 | 3
 A family wants to know whether their son's lease went underground with him. Take a rubbing of the writing on the nearest blue tie without shifting the arm. They offer a year's water for his name.
@@ -795,10 +795,10 @@ The stone that stood here kept one slab level. Fill sacks with gravel until the 
 - A voice below cries out when the slab settles.
 ### Nails in a Bowl
 the night watch ledge | 6 | 2
-The nails jump before a sleeper starts to dig. Set a bowl at each end of the ledge and watch which jumps first. Trace the footsteps for us and keep the silver bowl.
+The nails jump before a reader gets up to dig. Set bowls on the ledge and follow the first rattle. We need the sleeper clear before she hears her teacher's step. Keep the silver bowl.
 - The wind shakes one ledge harder than the other.
 - A sleeper empties a bowl into her own pocket.
-- The footsteps stop directly underneath the waking partner.
+- The steps stop under the waking partner. His own nails start jumping in his boots.
 
 ## The Linen Rakers
 grave washers | word | The Lime Pits | stone | 0 3 | 5 body
@@ -819,10 +819,10 @@ Push a hollow reed through the lower hinge and see if anyone can breathe through
 - One hand holds tight and never passes it on.
 ### The Unpicked Hem
 the lower bath | 4 | 1
-A widow says her man sewed his savings into his shroud. Spread the cloth over steam and find where the thread draws tight. She'll give you the loose coins if you find the gold.
+A widow says her man sewed gold into his shroud to buy his body free. Steam the hem before the keeper arrives. Find the tight stitch and she'll give you the loose coins.
 - Three families used the same roll of grave linen.
 - The gold is beaten thin enough to tear like cloth.
-- The widow's sister paid for the funeral and wants her share.
+- Her sister paid for the funeral. She wants the gold before the keeper can offer a better price.
 ### A Hood Too Many
 the pilgrim laundry | 5 | 2
 We sent out nine washed hoods and ten men came back wearing them. Hang the hoods inside out and find which lacks our yellow repair. Get me its owner's name for a clean travelling coat.
@@ -831,10 +831,10 @@ We sent out nine washed hoods and ten men came back wearing them. Hang the hoods
 - One of the men is alive and afraid to move.
 ### Rakes Across the Pit
 the hot lime trench | 3 | 3
-A wash girl of twenty is stranded on the middle stones. Lash the long rakes across the trench and pull her over on a dry sheet. Her mother will teach you to treat a lime burn.
+A washer of twenty stands on the middle stones with the last named sheet from the pit. Bridge the trench with rakes and pull her in before the lime eats the writing. Her mother teaches burn care.
 - The rake handles have rotted inside their iron sockets.
 - A leaking jar rolls towards the hot white heap.
-- She refuses to leave the other end of her sheet.
+- She won't let go of the sheet. A hand on the far end has signed for help.
 ### Clean Enough for Home
 the mourners' gate | 6 | 1
 A family turned back our best linen because it still smells of the pit. Air it on the high stones with their own wool and take it home by dark. Keep the wool if they accept.
@@ -861,16 +861,16 @@ Wrap two flat loaves round the string and slide them down when the wind drops. W
 - A hand below ties a stone on in payment.
 ### The Weight of Ink
 the post scales | 2 | 1
-A merchant pays for a single sheet and sends a letter heavy as a purse. Weigh his ink pot before and after he writes. Catch him cheating and take half the extra postage.
+A merchant pays for a sheet and sends a purse's weight in ink. Weigh his pot as he writes. Names going home for burial travel free. Find what else he sends for half the postage.
 - His clerk keeps topping up the pot from a flask.
 - The merchant writes on thin sheets of beaten silver.
-- A gust carries the little weights over the lip.
+- The weights go over the edge. A mourner below offers to weigh the letter against his brother's ashes.
 ### A Wing in Rags
 the eastern spur | 5 | 3
-Our biggest kite has wrapped itself round a dead thorn above the drop. Climb down from the spur and cut the cloth clear of the thorns. Save both spars and you can fly your own load.
+Our kite caught on a thorn above the drop. The families below are waiting for word of who came home alive. Free the cloth from the spur before they pay for another call. Save the spars for a free flight.
 - The thorn comes out by the roots under a boot.
 - A sealed message is pinned through by three spikes.
-- The far crew starts hauling as the cloth comes free.
+- Three spikes pin a sealed message. A voice below offers a name for each hole.
 ### Earrings on a String
 the jewellers' tents | 4 | 1
 A pair of earrings went across in a letter and came back in a man's ear. Find the smith who fitted the new hooks. Bring me the old ones and I'll settle your next debt here.
@@ -903,10 +903,10 @@ Take a pinch from each blue seam and fire it on a shovel. Match the colour to th
 - The clay spits sharp chips as it dries too fast.
 ### A Flood in Miniature
 the practice channel | 2 | 1
-Our new hands keep pointing the jars straight into the rush. Cut a little channel and show them with cups how to turn the mouths aside. You can sell whatever cups survive the lesson.
+Our new hands face the jars straight into the flood and catch bone with the water. Show them with cups in a little channel how to turn a mouth aside. Sell the cups that last.
 - The practice water belongs to a passing onion grower.
 - One hand has wagered a week's pay on the wrong angle.
-- The real flood arrives while everyone is watching the cups.
+- The flood beats the lesson. A potter has only the water in his cup to wash a name clean.
 ### A Thirsty Rank
 the southern yard | 4 | 2
 The southern drivers insist on drawing by rank and the beasts are falling down. Bargain for a separate trough fed from the overflow. Get the last beast watered and take the empty jars.
@@ -921,10 +921,10 @@ Shake each jar before the buyers seal it. Put the rattlers aside and find out wh
 - A buyer wants every rattling jar at twice the price.
 ### Down with the Jars
 the flood bend | 3 | 3
-The bank has gone and our jars are floating towards the houses. Stretch a net from the old kiln to the poplar and turn them into the side cut. Keep the first three you land.
+Jars are floating towards the houses. Our buyers claim every roof they touch owes them a draw. Net the flood between kiln and poplar and turn it aside. Keep the first three jars.
 - One jar holds a potter who climbed inside for shelter.
 - The old kiln begins to lean as the net tightens.
-- A cart blocks the mouth of the side cut.
+- A burial cart blocks the side cut. The bearers need hands before they'll put a named passenger down.
 
 ## The Muffled Bells
 cat hunters | force | The Empty Pens | sand | 3 6 | 9 body
@@ -945,10 +945,10 @@ Walk the pole downwind and let the bell ring once at each ridge. Bring the cat r
 - The pole splits where the bell rope passes through.
 ### Clappers in a Sack
 the goat market | 4 | 1
-Somebody has sold a sack of brass clappers as weights. Buy one and fit it to Kara's little bell in front of the traders. Get the seller's name and keep the brass.
+Someone sold bell clappers as weights. Fit one to Kara's little bell at market before a drover buys his own warning back by the pound. Name the seller and keep the brass.
 - The trader has filed every clapper to a different weight.
 - The little bell rings as the clapper slips in.
-- A goat thief offers more for silence than we pay.
+- A goat thief offers double to keep quiet. His dead partner used to carry that bell.
 ### A Dog Under Felt
 the east rail | 2 | 2
 Our oldest dog won't come out from under the rail. Slide a strip of meat along the ground and see what he's guarding. Bring him back quiet and you can have his best pup.
@@ -957,10 +957,10 @@ Our oldest dog won't come out from under the rail. Slide a strip of meat along t
 - The pup starts barking when it smells the strip.
 ### Four Silent Hooves
 the gravel run | 5 | 2
-A lame mare strikes sparks with one iron shoe. Wrap all four feet so she can pass the pens with the others. Her owner offers a silver tael if the wraps last to stone.
+Our mare strikes sparks with a shoe. The hunters watch the dark for that flash to tell them when to ring for cats. Wrap all four feet till she reaches stone for a silver tael.
 - Sharp gravel works straight through the first layer of felt.
 - The mare stamps whenever a hunter touches her hind leg.
-- The owner has hidden coins inside the loose shoe.
+- Her owner hid his burial coins under the shoe. Each step rings even through felt.
 ### A Bowl at Dusk
 the feeding hollow | 6 | 3
 Set my old bowl in the hollow and tap twice with a bone. Watch from the rock till you see which way the cat takes its meat. Find its den and I'll show you the hunters' well.
@@ -987,10 +987,10 @@ Cut a sliver from each of these six pears and mix them up on a plate. Let him ta
 - A buyer has paid for all six to stay whole.
 ### The Glass Beads
 the scorched fence | 4 | 2
-Our net keeps catching on the burnt stumps. Thread these round beads over the edge and try it along the fence. Bring back a full net without a tear and keep the spare glass.
+Thread glass beads on our net so it rides over the burnt stumps. The last net dragged up a picker whose family paid for a quiet burial. Try the fence before the storm and keep the spare glass.
 - One bead splits into sharp halves under tension.
 - A stump comes up with fingers tangled in its roots.
-- The cord stretches just short of the last tree.
+- The cord stops short at the last tree. A family has tied it to a wrist under the ash.
 ### A Farm for Fruit
 the deed shelter | 2 | 2
 Read the farm deed aloud before he hands it over. Find out where the people living there will go if the buyer takes it tonight. Win them another harvest and they'll give you a room.
@@ -1005,10 +1005,10 @@ Roots have lifted a hand out of the ash under our best tree. Clear enough earth 
 - A picker recognises a ring and tries to pull it free.
 ### A Cold Journey
 the orchard boundary | 7 | 2
-Pears freeze against the saddle before dawn and turn to pulp at sunrise. Pack a basket inside two wool coats and carry it against your belly. Deliver it firm and keep both coats.
+A buyer wants a firm pear for his last meal before he faces Heaven. Pack the basket inside two coats against your belly. Arrive before sunrise turns frozen fruit to pulp and keep the wool.
 - The buyer insists on waiting for full sunlight to inspect.
 - A coat has a rent down the back seam.
-- The smell of ripe fruit draws a loose camel after you.
+- A camel follows the scent. Its rider faced Heaven yesterday and the saddle is empty.
 
 ## The Spare Roofs
 tent menders | word | Copper Shade | sand | 0 3 | 5 body
@@ -1029,10 +1029,10 @@ A loaded litter casts a shadow wider than our roof at noon. Try the poles at dif
 - The passenger insists on keeping his tall hat on.
 ### The Burnt Eyelet
 the rope sellers' row | 2 | 1
-Take this blackened ring to the rope sellers. Find the man who threaded it and ask which end burnt first. Bring him to the hearing and I'll mend your tent for life.
+Show the rope sellers this burnt ring. If the roof end caught first we owe shade to every guest who ran. Bring the man who threaded it to the hearing. I'll mend your tent for life.
 - The seller has taken money to blame a knife.
 - Three ropes went through the ring on different days.
-- A fresh length of rope smells strongly of lamp oil.
+- The new rope smells of lamp oil. A seller has been lighting the way for his dead father beneath the cloth.
 ### Shade on Credit
 the sick tents | 5 | 1
 My father can stitch from bed if somebody keeps the sun off him. Trade his work for the use of a roof till evening. He'll sew a hidden pocket into your pack while you wait.
@@ -1047,10 +1047,10 @@ A water carrier fell in the open with his jar still strapped on. Slide a rope be
 - A living driver has taken shelter in the jar's shadow.
 ### Copper in the Wind
 the high anchors | 6 | 3
-Our rings are coming out of the rock one by one. Climb above the roofs and pass a spare line through the old holes. Hold the road together till dusk for a roll of canvas.
+Our rings are pulling free. Pass a spare line through the old holes before the roof goes. We promised shade to a file whose keeper won't come till dusk. Hold it for a roll of canvas.
 - A ring flies up hard enough to split a pole.
 - The old holes are full of sharp black glass.
-- The far crew pulls tight before the line is through.
+- The far crew hauls early. Their dead have stood up together and the cloth is catching on their poles.
 
 ## The Bench Burners
 coal thieves | force | Cold Hearth | stone | 1 4 | 6 qi
@@ -1071,10 +1071,10 @@ The ghost says he worked a warm seam as a boy. Give him your place till he draws
 - A sleeping traveller has paid for the same place.
 ### Nails in Boots
 the refuge door | 2 | 1
-The owner wants proof we burnt his bench before he'll sell us more wood. Find six square nails among the round ones by the door. He'll take them against the bill and give you hot broth.
+Our host says his dead father still sits on the bench we burnt. Find six square nails among the round ones before he charges us rent for the seat. He offers broth for proof.
 - A cobbler has driven three into a driver's heel.
 - The square nails came from a court coffin.
-- The owner counts eight holes in the surviving board.
+- He counts eight holes. He wants to know who has been walking about in his father's nails.
 ### The Second Charge
 the midnight gate | 5 | 2
 Go through with this marked coal and buy your warmth like a stranger. When the second collector comes, make him weigh what's left in front of the sleepers. Keep whatever he gives back.
@@ -1083,10 +1083,10 @@ Go through with this marked coal and buy your warmth like a stranger. When the s
 - The sleepers have been adding their own coal all night.
 ### Under the Sleepers
 the wooden floor | 4 | 2
-My baskets are under the boards where the drovers sleep. Lift one end with a cart pole and slide the baskets out without tipping anyone into the fire. One basket in six is yours.
+My baskets hold the coal each driver owes the refuge. Lever up the floor under the sleepers before the next train asks for heat. Keep one basket in six if nobody wakes by the fire.
 - The drovers have tied their money bags underneath.
 - A hot coal drops through the first open seam.
-- The floor carries the weight of the chimney stones.
+- The chimney rests on the boards. A dead mason taps the safe end from inside the flue.
 ### A Skin of Ice
 the exposed saddle | 6 | 3
 A coal train stopped on the saddle when the drivers' water froze. Take hot stones up in a lined bucket and get them drinking again. Bring the train down and take a mule load.
@@ -1113,10 +1113,10 @@ The shelf is damp and the ink still comes off on a finger. Slip a dry tile under
 - A buyer outside wants his family name cut away.
 ### Six Weights Down
 the sledge track | 4 | 1
-Carry one weight from each of the six beds down the same track. Weigh them again at the bottom and find where the loss begins. Clear our scales and take the weighing fee.
+The diggers pay their dead by the weight that reaches daylight. Walk a weight from each of the six beds downhill and find where it changes. Clear the scales and take the fee.
 - Sand packed into the hollows works loose on the slope.
 - The lower balance rests on a rocking paving stone.
-- A rival buyer insists on riding on the sledge.
+- A buyer insists on riding down. His mother's wages have shrunk every trip since burial.
 ### The Door That Swings
 the buried side lane | 5 | 3
 We hear a door swing every time a load goes up. Wedge it open from the hinge side and see what holds the roof above it. Save the lane and claim the first loose fitting.
@@ -1125,10 +1125,10 @@ We hear a door swing every time a load goes up. Wedge it open from the hinge sid
 - The lifting rope runs through the brass knocker below.
 ### A Mother's Load
 the uphill sale | 2 | 1
-My mother insists on carrying her own stone to the sale. Rig a sling that lets me take half the weight without walking in front of her. She'll pay you with her old digging tools.
+My mother means to carry her stone to market. The first back through the gate owns the find. Sling half the weight on me without putting me ahead. She offers her old tools.
 - She knows exactly how heavy the stone should feel.
 - The sling covers the spot where the water runs out.
-- The buyer refuses anything two people have handled together.
+- The buyer counts two hands on the sling as partners. He wants my share for an old water debt.
 ### Ink Across Centuries
 the paper stall | 6 | 2
 Take these two loose ends to the paper seller. Ask how one ink could stay the same across twenty centuries of family entries. Bring back his test cloth and I'll tell you where we dug.
@@ -1167,16 +1167,16 @@ We need to tell a returning echo from the bones tonight. Fill three cups to the 
 - All three cups spill before the caller opens his mouth.
 ### Breakfast Beyond Guest Right
 the southern approach | 7 | 2
-A family coming from the south lost guest right at sunrise. Meet them with food before the toll men sell them another night's shelter. Bring them to the stools and share their travelling money.
+Guest right ended at sunrise. Feed the family outside before the toll men sell them shelter again. They spent their last night listening for a son who still owes a reply. Bring them to the stools for a fare.
 - The family refuses to eat before hearing the last name.
 - The toll men have moved the guest tent across the road.
-- A sand call draws the lead driver towards the drop.
+- The driver walks towards a call. His passengers swear the missing son never learnt the driver's name.
 ### A Bell Without Sound
 the far ledge | 5 | 3
-The family opposite can't hear us through the wind. Tie a bright cloth inside the bell and swing it for each name so they can count. Finish their list and take the bell rope home.
+The wind took the names out of our call. Swing a bright cloth inside the bell for each name so the far family can count its dead without a sound. Finish before dusk and keep the rope.
 - The clapper is too heavy for one person to shift.
 - The family starts counting while the cloth is being tied.
-- A cat comes along the ledge at the first stroke.
+- A cat stirs at the first stroke. The family keeps waving for the name they missed.
 
 ## The Seventh Year Counters
 lease counters | word | Eren | open | 0 3 | 6 spirit
@@ -1197,16 +1197,16 @@ The widow cut her man's hair for forty years. Get a lock from the carrier when t
 - Fresh stitching runs all the way round the neck.
 ### The Waiting Years
 the unused jar yard | 5 | 2
-Find the first jar issued to my husband by the little house scratched underneath. Count the winter cracks in the glaze for me. Prove how long it stood empty and I'll pay in silver.
+Find my husband's jar by the house scratched underneath. Count the winter cracks before they glaze it again. His hire began when we first drank and they charged him for the empty years. I'll pay silver.
 - A potter has glazed over all the house marks.
 - The keeper uses old jars to store lease cords.
-- The yard wall is built of broken blue handles.
+- Broken handles cover the yard wall. His first jar may already be holding up the gate.
 ### A Cup for Two
 the dry households | 4 | 1
-Two families have lived on one draw for years. Sit at their doors today and measure what each actually drinks. Get them to agree on a division and take the spare water skin.
+Two households drink from one dead woman's draw. Measure what goes through each door before her keeper cuts the smaller household off. Win a division both can live on and take the spare skin.
 - Both families have invited relatives to swell their numbers.
 - One grandmother eats at both doors every day.
-- A court clerk comes to collect the unused allowance.
+- Grandmother eats at both doors. She wants her share sent to her sister's grave instead.
 ### The Heavy Shelf
 the return road | 6 | 3
 Carry the last shelf level all the way to the court gate. Let the waiting families pick out their own figures before the clerks touch them. Each family will put a copper in your bowl.
@@ -1239,16 +1239,16 @@ The cook used red thread to mark the corner where he hid the offer. Open the sea
 - The cook's daughter wants the bedding buried with him.
 ### A Count at Sunset
 the northern muster road | 4 | 3
-The levy counts coats from the watch ledge at sunset. Put three coats on poles behind the cart and walk three men out underneath. Those men will owe you a crossing of the pass.
+The levy counts open coats at dusk. Hang three on poles and walk three men out under the cart before their fathers take the night watch. The men owe you safe passage.
 - The officer comes down to inspect their open collars.
 - One man refuses to leave his dead friend behind.
-- The cart stops beside a file waiting for orders.
+- The cart stops beside the waiting file. A father stoops to look under it when he smells his son's supper.
 ### Winter for Brothers
 the farm granary | 5 | 1
-My brothers get grain only while their names stay on the roll. Find them work turning the grain before it spoils and get their keep promised in writing. I'll give you my winter boots.
+My brothers eat while their names stay on the roll. Find them work turning grain tonight before the levy offers them winter food for service after death. Get a written promise and take my boots.
 - The farmer has hired dead hands for the whole winter.
 - The grain is already hot below the top layer.
-- One brother has learnt to like giving orders.
+- One brother wants the keeper's job. He has already practised giving orders to our father.
 ### The Living Reply
 the lower watch fire | 2 | 2
 A sentry on the ridge keeps calling for relief. Go close enough to see his breath before you answer with a flag. Bring back a living man and his watch pay goes to you.
@@ -1281,16 +1281,16 @@ Ask the undertaker for a grave for each funeral on this board. Get him to mark t
 - A treasury guard insists on coming along with a shovel.
 ### Salt Left Behind
 the shoulder rest | 3 | 1
-Spread cloth under the rack before the file sets down its loads. Weigh the salt that falls off and make the clerk credit the porters for it. Take the sweepings home for your pot.
+The clerk weighs what reaches the rack. The dead carry what falls off too. Spread cloth before they unload and make him credit the lost salt before he adds another trip. Keep the sweepings.
 - The clerk has already sold the sweepings to a cook.
 - A wet cloth weighs more than the salt on it.
-- A porter sets his load on the balance itself.
+- A porter sets his sack on the balance and won't let go. His daughter wants his hand weighed separately.
 ### One Day Alive
 the long salt incline | 6 | 3
-Carry my mother's rear sack up the incline while I take the front. Keep pace with the dead till we reach the weighing post. Prove the load needs two living backs for a double wage.
+My mother carried this salt alone in life. Take her rear sack while I lift the front. Keep pace with the dead to the post and prove it takes two living backs. We can claim double pay.
 - The keeper orders the file to run the last stretch.
 - The porter behind walks straight over anything that falls.
-- Sweat opens an old seam along the rear sack.
+- Sweat opens the rear seam. The salt spills over a patch sewn with her old wage.
 ### A Cord Cut Short
 the release stall | 2 | 2
 A paid man's yellow cord is still tied into the main bundle. Follow it back from his wrist and undo his knot alone. Get him clear and the bearers will give you a place on their cart.
@@ -1323,10 +1323,10 @@ A mother can see her son's face only when the black bowls go by. Carry a polishe
 - The keeper recognises the mother and quickens his pace.
 ### The Spare Shoulder
 the broken stair | 5 | 3
-We need someone to stand where the guard fell through last year. Brace a staff across the gap and pass pilgrims over one at a time. Get the last one up and take my spare staff.
+The pilgrims leave a gap for a guard who fell through last year. Brace your staff across it and pass them over singly. His wife wants the last place. Bring her up and keep my spare staff.
 - The next step cracks when two pilgrims crowd together.
 - A dead guard tries to take the same position.
-- The last pilgrim carries his wife on his back.
+- The last pilgrim carries his wife. She recognises the gap and asks to be put down beside it.
 ### Yellow Thread Inside
 the hood makers' court | 4 | 1
 Our refusals were sewn in before the yellow linings went on. Find a maker who remembers doing the work and bring her to the gate. I'll pay her fare and yours in silk.
@@ -1335,10 +1335,10 @@ Our refusals were sewn in before the yellow linings went on. Find a maker who re
 - A court buyer offers her a lifetime of steady work.
 ### A Procession Divided
 the fork before the pass | 6 | 3
-The mourners want the short road and the faithful want the long one. Divide the living before the keepers divide the guards. Get both parties through with an escort and collect both fees.
+Mourners want the grave road. The faithful want every lamp. Sort the living before the keepers divide their dead kin between the roads. Find each party an escort before dark for both fees.
 - Each party insists on the same dead swordsman.
 - The short road has room for only one file.
-- A red coat rides in with orders to turn north.
+- A red coat orders the guards north. He offers to take the mourners along to claim their sons.
 ### The Guard's Own Wish
 the travellers' stove | 2 | 1
 A father says his son gave his body freely. The son's wife says he refused. Find the stove man who heard him decide and buy him supper. The family will cover your bed tonight.
@@ -1365,16 +1365,16 @@ Pull one spear straight up and look for fresh roots cut by the point. Show the v
 - A family has planted flowers over the newest hole.
 ### The Open Doorway
 the half buried house | 2 | 2
-The miller's wife is still inside and the file is coming round again. Prop the roof on two spades and slide her out on her mat. She'll give you the mill key for the season.
+The miller's wife is inside. Her dead husband was told to bank sand against the door. Prop the roof on two spades and slide her mat out before the file returns. Take the mill key for the season.
 - The mat is pegged down beneath the sleeping platform.
 - The dead miller keeps filling the opening with sand.
-- His wife insists on bringing the heavy top stone.
+- She wants the top stone too. Her husband wore his thumb mark into it and she can prove whose hands are at the door.
 ### A Bend for Water
 the outer bank | 5 | 1
-Make a little bend where the women wash so the current carries dirty water away from the reed cutters. Try it with a handful of chaff. Keep the clean reeds the cutters promised us.
+The cutters drink below the shroud wash. Bend the current away from their reeds before the next file brings linen. Try it with chaff and take the first clean bundle as pay.
 - The current reverses as the lake moves west.
 - The women want still water to soak their linen.
-- A builder has planted his supper onions on the bend.
+- A builder planted supper onions in the bend. Each bulb marks a digger he has yet to take home.
 ### One Hour of Digging
 the hired file | 3 | 2
 The keeper charges us from the moment his men lift their spades. Count how long they spend waiting for him to finish bargaining at each hut. Save us an hour and take its price.
@@ -1407,16 +1407,16 @@ The drummer's arms are giving out. Take her sticks and match the beat to my fath
 - A stick goes straight through a worn patch of hide.
 ### The Dry Song
 the landlord's hole | 5 | 2
-Follow the song he bought and bring me a rubbing of the last turn scratched on rock. I need to know who added a verse. I'll give you the true turn in private.
+My father bought a well song that ends before it says how the last party died. Rub the last turn off the rock and find who changed the verse. I'll sing you the safe way privately.
 - His men have camped directly on the scratched stone.
 - The new verse leads back under the tenants' beds.
-- A thirsty guide has sold the same verse twice.
+- A guide sold the verse twice. The second family heard the first singing under their feet.
 ### A Wall With Steps
 the bucket path | 3 | 2
-Raise a bank high enough to turn a horse and leave steps for the women carrying water. Get a full bucket over without spilling a cup. They'll give you a draw whenever you pass.
+Bank earth against the riders and leave steps for water carriers. A keeper can order the dead to climb where a horse balks. Test the steps with a full bucket before dark for a standing draw.
 - The horse follows the first woman up the steps.
 - A seam of loose sand splits the bank lengthways.
-- The well owner wants a toll seat at the top.
+- The owner wants a toll seat at the top. He charges extra for shoulders that never tire.
 ### A Sound Under Bone
 the leaning rib | 6 | 3
 Put your ear to the bone where the stone holds it up. Tell me whether the footsteps travel along the rib or across the ground. A true direction earns you a reader's lesson.
@@ -1449,10 +1449,10 @@ My old mare is in the paddock with a guard's brand over mine. Get a look beneath
 - A witness needs that very mare to escape tonight.
 ### A Passenger on Foot
 the lowest stair | 3 | 1
-A potter won't leave the ground since his last fall. Walk a horse beside him with an empty saddle where the guards can see it. Get him to the hearing unseen and keep his riding fare.
+A potter won't ride since his fall. Walk a horse in sight of the guards while he goes on foot. They expect a witness worth hearing to own a saddle. Get him in for his fare.
 - The potter stops to mend a stranger's broken jar.
 - The horse keeps following the potter instead of the road.
-- The guards have orders to search everyone on foot.
+- The guards search walkers. One asks the potter to mend the jar that holds his mother's ashes.
 ### Red Across the Sand
 the lower fork | 5 | 3
 A keeper and his dead guards have closed the fork. Drag a red scarf behind two mounts to show our sand reader where to raise the bank. Buy us one clear crossing for a fresh horse.
@@ -1461,10 +1461,10 @@ A keeper and his dead guards have closed the fork. Drag a red scarf behind two m
 - The witness is caught on the wrong side of the line.
 ### Four Paid Seats
 the creditors' fire | 2 | 2
-My four debtors have enough between them to settle one debt. Get the creditors to choose who goes free and find us one spare seat. The freed rider will pay you in work at home.
+My four debtors can clear one debt between them. Choose with the creditors whose seat we can spare. Each saw a guard take the horse and the judge draws at noon. The freed rider owes you work.
 - All four debts belong to the same quiet woman.
 - One debtor has pledged the horse he sits on.
-- The creditors want evidence heard before accepting any money.
+- The creditors want the evidence first. The guard will own the well by evening if the sale stands.
 ### Home After Judgement
 the return slope | 7 | 3
 A woman spoke against her own sons today and wants to sleep in her own bed tonight. Take her home by the long slope and stay till the lamps go out. She offers her copper bridle.
@@ -1491,10 +1491,10 @@ Take my stool to the carpenter and ask him to rub flour into the cuts underneath
 - A senior bearer offers a new stool in exchange.
 ### A Sister's Place
 the adoption tents | 4 | 2
-My sister has room at her table for one more. Find out whether she'd take a brother she thought was dead before you tell her where I live. Bring me her answer and take my silver comb.
+My sister sets a place for the missing. Ask if she'd feed a brother she buried before you say where I live. I need to know whose bones she carried home. Bring her answer for my silver comb.
 - Her adoptive parents still search for their own son.
 - She has promised the place to a stranger from Rush Well.
-- A clerk wants proof of kinship before opening the tent.
+- A clerk wants proof. She knows her brother by the way he holds a spoon and offers the clerk supper.
 ### A Guard Comes Home
 the hooded road | 6 | 3
 A keeper agreed to give back a guard when the last pilgrim passes. Stand at the rear with a clean strap and count them through. Help me carry him home for a share of the family's gift.
@@ -1503,10 +1503,10 @@ A keeper agreed to give back a guard when the last pilgrim passes. Stand at the 
 - The family recognises the hood and disputes the face.
 ### The Longest Strap
 the practice shaft | 5 | 3
-We need to know whether our longest strap can bring a living digger up round a bend. Lower me to the bottom and haul me back without scraping either shoulder. Keep the spare length for your pack.
+A living digger needs room to breathe where the shaft bends. Lower me on our longest strap and haul me up without scraping a shoulder. If I can still give the wrist signal you keep the spare length.
 - The wet strap stretches beyond the bottom ledge.
 - A stone lip cuts through the first white loop.
-- A reader hears knocking under the practice shaft.
+- A reader hears knocking below the practice shaft. She wants the strap left down for whoever answers.
 ### One More Bowl
 the onion kitchens | 3 | 1
 A widower wants company at meals and a carter wants a home between journeys. Get them cooking together before either hears the word adoption. If they choose each other you can take the spare cooking pot.

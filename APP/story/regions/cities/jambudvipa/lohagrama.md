@@ -1,7 +1,7 @@
 # City
 name: Lohagrama
 size: town
-trades: Bring a bent plough and go home with a straight one and a bill for the music it made.
+trades: Bring a bent plough to the common fire. Leave with a straight one and a tune.
 
 # Places
 - The Hinge Walk | A strip of flagstones beside the west leaves bears nine hundred little scratches. For a copper a listener names the lane responsible for the latest squeak.
@@ -36,7 +36,7 @@ With: The Two Ears | The listeners tell the dealers when the gate will shake loo
 - The man in the levy banner is refusing to stand up for the inspector.
 - Two listeners hold a stone between them while a smith tries to prolong the note with his breath.
 - Onion skins are falling out of the common flue onto a scribe's fresh copy of the treaty.
-- A hinge has kept squeaking on the walk after being carried away in a basket.
+- A smith has recognised a stolen plough by the tune a gate hinge makes.
 
 # Schemes
 ## The silent opening

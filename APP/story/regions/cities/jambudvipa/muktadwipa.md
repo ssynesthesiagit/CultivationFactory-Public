@@ -1,7 +1,7 @@
 # City
 name: Muktadwipa
 size: town
-trades: Sell the use of one good eye for an afternoon or buy back your reputation by the spoonful.
+trades: An afternoon's use of one good eye can pay for a spoonful of your good name.
 
 # Places
 - The Squint Pier | Readers shut one eye and call the cargo marks on distant hulls. A correct reading earns 2 CC from the lender aboard.
@@ -10,7 +10,7 @@ trades: Sell the use of one good eye for an afternoon or buy back your reputatio
 - The Borrowed View | A wall of pierced shutters faces the quay. Hire a hole at your own height for 1 CC until the tide turns.
 
 # People
-- Olikanni | The Squint Pier | This one-eyed reader of 48 wears a blue patch and gives distances in lengths of her father's boat. | A lender disputes her reading of a sail now folded away. She offers 6 CC for a deckhand who saw it lowered.
+- Olikanni | The Squint Pier | This one-eyed reader of 48 wears a blue patch and gives distances in lengths of her father's boat. | A lender says a single eye is half a witness. She pays 6 CC to find the deckhand who saw the sail go down.
 - Maruttuvanai | The Milk Beach | A round cheesemaker of 56 with webbed fingers, he talks softly to the curds before cutting them. | A cheese keeps reciting figures in his sleep. He promises a whole round to whoever can write them down without waking him.
 - Piraimuttu | The Blue Ladder | At 24 this pearl spirit wears a human ear for an earring and teaches sums by pinching toes. | Her pupils all forget the same sum. She wants a stranger to try the rung and offers a free diving lesson.
 - Arasendi | The Borrowed View | A 71-year-old shutter keeper with a low stoop, she looks everybody squarely in the belt when bargaining. | Someone bored a hole from the quay side. She will pay 4 CC to sit facing inland and name the watcher.
@@ -36,7 +36,7 @@ With: The Blue Patches | The dairy lends its high drying racks to lookouts and g
 
 # Goings
 - A scholar is cross-examining a cheese with a warm knife.
-- Two readers have hired opposite eyes of a man with a remarkably wide nose.
+- Two readers hired opposite eyes. The left has seen enough to acquit.
 - A diver has surfaced with the price of the ladder itself and an offer to buy.
 - A milk boat has painted its hour of arrival on the sail in advance.
 - The lowest shutter is earning twice its keep from a crab with several creditors.

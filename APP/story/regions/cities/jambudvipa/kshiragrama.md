@@ -1,7 +1,7 @@
 # City
 name: Kshiragrama
 size: town
-trades: Sell clean straw for packing sickroom pots and take home a pillow that smells of cardamom.
+trades: A sick man gets his pot in clean straw. The packers sleep on the scent of cardamom.
 
 # Places
 - The Spoon Orchard | Hundreds of wooden spoons hang from a tamarind by coloured threads. For 1 CC a convalescent can taste the day's curds without sharing a spoon.
@@ -10,7 +10,7 @@ trades: Sell clean straw for packing sickroom pots and take home a pillow that s
 - The Cool Elbow | A bend between the walls holds a breeze all afternoon. Carriers rent a shoulder pad here for a copper and leave a shoe as pledge.
 
 # People
-- Nalluri | The Sleeping Pots | A packer of 56 with a straw plait round her brow, she rocks her head along with each pot. | She has promised the bakers clean bedding for their dough jars. She offers 4 CC to sort the dry straw before the sickroom rounds come in.
+- Nalluri | The Sleeping Pots | A packer of 56 with a straw plait round her brow, she rocks her head along with each pot. | The bakers want clean straw. She pays 4 CC to sort it before the sickroom rounds. Her own bed goes to the jars if there's too little.
 - Venmadu | Whey Steps | A baker of 42 with floury lashes, he breaks every cake in front of the customer to show the holes. | He owes the packers six baskets of cakes. He offers breakfast for a week to anyone who can get the top baker to release the whey.
 - Pirangi | The Spoon Orchard | A little tree spirit of 72, she carves spoons with a curved nail and hates being asked for forks. | A spoon has sprouted in a patient's mouth and been planted at home. She offers a silver tael for the address before it bears cutlery.
 - Kottelu | The Cool Elbow | A speaking ram aged 23, he hires out pads and sorts the pledged shoes by the taste of the leather. | Two left sandals bear the same tooth marks. He needs someone to visit the lame ward with both and will forgive a week's hire.
@@ -36,7 +36,7 @@ With: The Straw Nurses | The nurses wrap hot cakes for the rounds and the bakers
 - The ram is refusing to accept a hoof print as a pledge.
 - A packer rocks a pot to sleep while its owner follows with a blanket.
 - A baker is counting the holes in a rival's cake through a slice of his own.
-- Six carriers have put their bare feet into the same patch of afternoon breeze.
+- Six carriers are asking a sick cow's leave to sell her milk.
 
 # Schemes
 ## The seventh cup

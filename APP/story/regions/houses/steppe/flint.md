@@ -295,5 +295,5 @@ Its rule: When the slab repeats a word out of the quarry the lodger must wake Si
 
 # Corners
 - Beside the boot sellers a strip of hide studded with sharp flint tests the claims they make for their soles.
-- Behind the counters a man fits flint teeth into a horn jaw for a judge from Nine Cairns.
+- A cutter fits a judge from Nine Cairns with teeth. They try out the word guilty.
 - The Dun riders have a little fire to themselves where they soften the cold heart in hot milk before the cutters see.

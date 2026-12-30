@@ -19,8 +19,8 @@ trades: Buy an onion by the flight of stairs it takes a porter to bring it down.
 # Powers
 ## The Air Farmers
 a cooperative | letting roof beds | Ning Suqin | 2
-A hanging bed costs less above the live pens because the ducks get the first green shoots. The farmers send up a little flag on a pole whenever a tenant has paid enough to raise the bed another foot.
-Secret: The farmers want the basket men to bring the fallen soil back upstairs at half rate. They have marked a hundred grains of clay with blue paint and sent them down among the roots to count the waste.
+A hanging bed costs less above the live pens because the ducks get the first green shoots. The farmers send up a little flag on a pole whenever a tenant has paid enough to raise the bed another foot. Blue grains ride down with the roots.
+Secret: A hundred blue grains have gone down among the roots. The Ning landlords will use the count to buy the soil dues for a song unless the basket men bring fallen earth up at half rate.
 Against: The Shaking Stair | The baskets shed a season's manure on the stairs.
 With: The Shaking Stair | The men carry fresh pen sweepings up with empty baskets.
 
@@ -32,11 +32,11 @@ Against: The Air Farmers | High beds cost the men another pair of shoulders.
 With: The Air Farmers | The farmers let the carriers sleep under empty beds in summer.
 
 # Goings
-- A tenant raises his bed an inch every time a duck stretches its neck.
-- Two diners try to fish the same onion out of opposite ends of a bowl.
-- A porter has grown a line of green shoots in the hem of his coat.
+- Earth goes upstairs in baskets. A porter has to account for the dirt on his shoes.
+- The stair reeve counts the landings of a flight buried under onions.
+- Let a host blame the onions if his eyes fill at your news.
 - The duck caller has lost his voice and is borrowing a cook's whistle.
-- A blue footprint climbs halfway up the stair and comes down backwards.
+- A farmer shakes his roots clean. The carriers charge him for the missing weight.
 
 # Schemes
 ## The blue duck supper

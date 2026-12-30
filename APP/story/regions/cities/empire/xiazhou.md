@@ -19,8 +19,8 @@ trades: Buy a dry place to stand whilst the two families decide who owns the rai
 # Powers
 ## The Porcelain Brood
 a company | testing bridal canopies | Jiao Wenxia | 2
-Each duck holds a cupful before it tips and strikes the table with its bill. Mothers pay the company to count the knocks during a shower and enter the figure on the list of wedding presents.
-Secret: The testers want a share of the gutter makers' repair fees. They are collecting the chipped bills from a season of weddings to show the prefect how much damage a badly aimed spout does to a hired bird.
+Each duck holds a cupful before it tips and strikes the table with its bill. Mothers pay the company to count the knocks during a shower and enter the figure on the list of wedding presents. Birds with chipped bills go to court.
+Secret: The Jiao roofers are bargaining for the gutter court. Chipped bills after a season of weddings tell the prefect what a bad spout costs in hired birds. A share of repairs will keep the testers from bringing the flock in.
 Against: The Jaw House | The dragons spit straight into the ducks.
 With: The Jaw House | The carvers supply boards of exactly the right slope for testing.
 
@@ -32,11 +32,11 @@ Against: The Porcelain Brood | The testers charge twice for a roof with bamboo g
 With: The Porcelain Brood | A dry certificate brings the family orders from the marriage schools.
 
 # Goings
-- Two mothers are each trying to make the other take the lower jaw.
+- Water law begins at the eaves. A bride waits for rain to fall on her side.
 - A registrar has fallen asleep in the sample bed with his measuring rod across his knees.
-- A painted duck tips every time the bride sneezes.
-- The plum cook is fishing a gold tooth out of the brine.
-- A tenant has hung a dragon's beard on his bamboo gutter.
+- A clerk dries the obsolete rain chart.
+- Give a guest the strip between the spouts.
+- A tester lets the bird fly home. Both houses want their fee.
 
 # Schemes
 ## The duck with a plum in it

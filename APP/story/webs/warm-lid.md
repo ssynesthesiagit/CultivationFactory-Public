@@ -16,7 +16,7 @@ Seen: A dog brings her a brass lid. She reads the underside and adds a second sp
 Seen: At the end of supper she eats the fruit herself. The woman beside her takes the bowl away quite clean.
 Cover: She gave milk to a hill king and says he was perfectly reasonable until somebody gave him teeth.
 Knot: She calls the yearly supper and keeps her old rival Melli Koravi a place. Suda Pallan makes the travelling lids.
-Wants: A cook who remembers the name of the green fruit the king ate on the last good day they spent together.
+Wants: An objection to the supper worth hearing. The kings have agreed on the menu and neither cook will taste it now.
 Says: "He could have had the whole hill. He wanted the bit his brother was sitting on."
 Knows: The Brass Calf kitchens keep yesterday's starter in a cool hole under the flagstones. Even after a fire a ward can begin again by noon.
 
@@ -26,7 +26,7 @@ Seen: A visitor in a costly coat lifts the lid. She raps his knuckles with the s
 Seen: He comes back through the kitchen door in his shirt sleeves. She hands him the spoon and sits down beside the fire.
 Cover: She nursed the lord of the lower orchards and gets a basket from every tree he took in settlement of a debt.
 Knot: She tells Pavi Nettal how the surviving ruler fares. Rani Talavi gets a jar whenever the orchard court sits late.
-Wants: A strong back to carry a sealed year's rice to a cook turned out of service with one good hand.
+Wants: A fruit seller to argue for sour fruit. Nobody else at court has dared suggest the ruler likes it.
 Says: "I said he could come to dinner. I said nothing about bringing the court."
 Knows: Potter Smoke sells jars with chipped handles for the price of the clay. The Great Hearths' seal takes just as well on those.
 
@@ -56,7 +56,7 @@ Seen: A broker offers to change a letter. She sends him out for an onion the siz
 Seen: When he returns she lays it on the bill. It covers the whole allowance for a week of state dinners.
 Cover: She gave milk to a river prince who now rules six towns and still sends her every kitchen bill he signs.
 Knot: She compares the copies for Kala Peruni and warns Rani Talavi when a steward cuts the food money before a journey.
-Wants: A market seller to price a week's onions in open court with the prince's steward standing close enough to smell them.
+Wants: A bill for the mouths outside the dome. The steward has struck them off as travellers though they built the gate.
 Says: "He's feeding twenty rowers on that? I'd like to see the size of his boat."
 Knows: The House of the Blank Arch keeps the first copy flat under a board till dusk. A buyer can still catch an added stroke by touch.
 
@@ -66,6 +66,6 @@ Seen: A little voice inside asks for more. A passing official drops his left san
 Seen: She opens the jar for a tired porter. The voice asks again in the deep tones of a full grown man.
 Cover: She nursed a ruler of the old toll houses and can call up every voice he ever had.
 Knot: She keeps Melli Koravi's jars for hungry travellers and uses Veni Aruli's bills to find which retinues will arrive unfed.
-Wants: A pair of sandals large enough for the official who has now worn through his first pair coming back to listen.
+Wants: Someone to bring a claim against her while the court is eating. She needs the hearing to last till the hungry men get in.
 Says: "You may tell him I heard him the first time. I was busy."
 Knows: The bench at the sandal gate takes a kitchen tally in place of coin from a porter bringing sealed rice up to the temple.

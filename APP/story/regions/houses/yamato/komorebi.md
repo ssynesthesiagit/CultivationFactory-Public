@@ -299,6 +299,6 @@ Its rule: At first light the room comes off the tree. Open the door on the way d
 - The visitor traps foxes for their pelts. He has brought a net and will throw it over whoever casts the shadow.
 
 # Corners
-- The rain barrel: newlyweds lean over the rim to see how well they will look in old age together.
+- The rain barrel: a bride sees whom she would have chosen. The groom holds her hair out of the water.
 - The paper stag: a life-size beast leans against a hedge with a gap in its side for paying pilgrims.
 - The fox's breakfast: a tiny stall opens at noon for anybody still waiting for the truth about the morning's business.

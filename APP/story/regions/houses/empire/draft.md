@@ -22,32 +22,32 @@ wants: books
 Fifth Aunt Rongbi | A lady of sixty in a boat with a red canopy. She has several hundred little portraits tied up by the ears in pairs. | She arranges marriages by examination rank. Every spring she moves her own portrait down a class in the hope of finding the boatman who has failed for thirty years.
 A mile of tutors' houses stands on piles along a canal above Baizha. In the front rooms the tutors prepare candidates for their examinations. In the back rooms they hire poor scholars to sit the papers for the rich.
 - At the first smell of burning the tutors' wives go out in punts to catch scraps of answers to sell to next year's candidates.
-- A good essay fetches a silver piece more if the author has since been put to death.
+- A sand boy dries the orders the river took to obeying while the ink was wet.
 - When the list goes up the little bridge beside it is taken away until the pushing is over.
 
 # Places
 - house | Academy of the Ninth Draft | Nine walled squares of blue tile, a town apiece, with straight cuts between them for the paper boats. Smoke rises from eight. Over the ninth the air is full of kites with the day's orders on them.
 - start | The High Pass | The bed boards have old essays pasted underneath. A candidate on the bottom shelf can read all night by the lamp of the one above, through a hole burnt by a predecessor.
-- gate | The Shaking Porch | A covered landing where candidates stand on their heads on cushions and two beadles shake the little books out of their sleeves. The books fall through the slats into a boat.
-- market | Sleeve Boat | The boat under the examination porch sells the little books shaken from candidates' sleeves. Customers board in pairs of equal weight to keep the gunwales above water.
-- hall | Hall of Fair Copies | There are eighty desks for the issue of work and one for its correction. A clerk keeps the two queues apart with a brush long enough to paint a shop front.
+- gate | The Shaking Porch | Under a shaking Fire plate two beadles shake the books from the sleeves of upended candidates. Each book falls through the slats to the boat with a price already on it.
+- market | Sleeve Boat | The boat sells the books shaken out above. Board in pairs of equal weight. A failed essay buys a bun. Official paper keeps it hot all the way home.
+- hall | Hall of Fair Copies | Eighty desks issue orders. One corrects them. Copies for Works lie beneath stones. The river rises at night to read what lies in store for it.
 - mat | The Pigeonholes | Six hundred square berths let into the sides of the paper shed. Each has a flap for the feet with a square outside for instructions should the sleeper be wanted in the night.
 - books | The Long Index | The shelves run for miles beside the canal. Any disciple may read here free of charge. At every turning a scholar helps readers find the old rulings that might save them a lawsuit.
 - chamber | The Emperor's Full Stop | The emperor pressed his seal clean through the floor when he founded the Academy. Beneath the hole scholars learn to bear the weight of that seal on their chests and still breathe evenly.
 - ring | The Lower Margin | Scholars carve disputed footnotes into the terrace and fight for them on the white sand below. Two narrow flights lead down, one from each side of the argument.
 - yards | The Water Desks | Stone desks stand knee deep in a branch of the canal. Pupils write on the moving surface with the butt of the brush. A good page holds up a duck.
-- kitchen | The Refectory of Examples | Each mess has a model dinner in coloured wax under a basket. A beadle hears complaints of short measure and is allowed to take the lid off.
+- kitchen | The Refectory of Examples | The beadle lifts the basket off a wax dinner. On visits from the Painted Caves he invites the painters to carve the melon. He supplies a real knife.
 - more | Eight Mouths | Each of the eight furnaces burns one set of rough drafts. Readers listen at clay pipes to hear the mistakes read aloud by the fire before they mark the final copies.
 - more | The Examination Comb | Two thousand partition walls stick out into the cut, each pair enclosing one seat and a little brazier. Water rats run the length of the benches by holes cut for the distribution of questions.
 
 # People
 - host | Rector Chai Suyue | The Shaking Porch | At sixty-three the Rector in charge of examinations has a very high forehead. She eats mulberries out of a sleeve and laughs with her mouth firmly shut. | She got in on a paper written by her mother. The old lady wants to sit in her own name this spring. She means to put in the same paper.
-- clerk | Zhuan Longarm | Hall of Fair Copies | A left-handed man of thirty with a short right arm, a magnificent parting and a strong preference for receiving praise in public. | He writes boating orders with his left hand and claims the fares with his right. The receipts paid for a fine house. He wants the first boatman who noticed it posted upriver.
+- clerk | Zhuan Longarm | Hall of Fair Copies | A left-handed man of thirty with a short right arm, a magnificent parting and a strong preference for receiving praise in public. | He gets a boat fare for every pip moved on the painters' map. If they cut the wax he'll have to carry the evicted families free. He has warmed the knife himself.
 - judge | Provost Qu Boru | Hall of Fair Copies | Seventy-eight, a tall stooping gentleman with a large wen on his neck. He likes to be read to while he eats pears. | He hid the last governor's orders for the arrest of innocent men. Now the governor is back in office and Qu needs a reader willing to publish them before the arrests begin again.
 - inn | Granny Top Shelf | The High Pass | A very short woman of eighty-six, still able to hoist herself from bunk to bunk by the strength of her elbows. | She pasted up the essays in the order in which she failed with them. One has lately been set as a model answer and she means to sue.
 - mate | Shen Douchi | The Pigeonholes | A dyer's daughter of eighteen with violet palms, who goes pink whenever she is called upon to read her work aloud. | She writes the scandalous little lives of examiners sold on Sleeve Boat. She needs a seat near the desk of correction to see which families pay to have marks changed.
-- mate | Cadet Mo Jinshu | The Pigeonholes | Thirty-five, a retired cavalryman with bowed legs and a very little voice, who can draw a horse from any end. | He drew a picture of the general running away. He needs to get high enough to recall all copies of a certain primer in which it illustrates the word haste.
-- mate | Little Gouzi | The Pigeonholes | A lad of sixteen, beautifully turned out down to the last lace, who borrows a comb six times a day. | His parents promised him to whoever comes third this year. The goose keeper he loves came thirty places lower. He needs help telling his parents before they sign.
+- mate | Cadet Mo Jinshu | The Pigeonholes | Thirty-five, a retired cavalryman with bowed legs and a very little voice, who can draw a horse from any end. | His drawing of a fleeing general illustrates haste in a primer. War has made it the proper seat for a retreat. He'll lose his pension if he corrects the feet.
+- mate | Little Gouzi | The Pigeonholes | A lad of sixteen, beautifully turned out down to the last lace, who borrows a comb six times a day. | His parents promised him to third place. His goose keeper came thirty places lower. He means to ask the examiner what it costs to be marked down as a couple.
 - master | Librarian Nie Wan | The Long Index | Forty-one, broad and sandy-haired, a country woman who spits a great distance out of the open windows into the cut. | She has traced every copy of a banned book to its reader through the threads of the index. She means to cut those threads before the governor comes for the names.
 - master | Doctor Pounce | The Water Desks | A mild boyish man of fifty with a fine white powder in the lines of his face and a taste for swimming races. | He lost his legs when a bridge fell. Two strokes of ink serve him just as well until it rains. His pupils pay for waterproof ink out of their allowances without knowing it.
 
@@ -86,7 +86,7 @@ Qu Boru lays a dry reed across {name}'s palm. On the far bank half a mile of ree
 The Long Index | Way of Qiweaving | 10
 She draws a thread of breath from the pupil's nose. They sew a page to its entry in the index with it. She takes the book down the canal and pulls. The pupil must open the index at the right place.
 Takes: A reader who has found a book by the pull on its thread in the index.
-Says: "Sneeze now, before we get to the maps."
+Says: "No phase. No fee. Hold the thread."
 Forbids: Binding rival accounts of a battle with one man's thread, which lets him pull both accounts out at once.
 Leaves: She picks out the stitches of their first book and returns their breath in a skein.
 
@@ -94,7 +94,7 @@ Leaves: She picks out the stitches of their first book and returns their breath 
 The Water Desks | Way of Ink | 8
 He has pupils write the word for a plank on the canal. When they finish he steps on it. If the hook on the last stroke curls the wrong way he takes his hat off before he goes under.
 Takes: Somebody who wrote a second plank half a pace ahead of the first before he asked.
-Says: "I like a little spring in it."
+Says: "Fire first. Dry the verb."
 Forbids: Writing a well on the floor of an upper room.
 Leaves: He walks back over the water picking up the planks as he goes.
 
@@ -102,7 +102,7 @@ Leaves: He walks back over the water picking up the planks as he goes.
 The Lower Margin | Way of Force | 14
 The Rector dictates a long order for the removal of a stone from a field. She cuts out a word each day until the pupil can send the stone over the wall with the dot at the end.
 Takes: Somebody who got the farmer to show them where he wanted the stone.
-Says: "You have strength enough. Now show me where the farmer's fence used to be."
+Says: "Force is for beginners. Start with the fence. Leave the province alone."
 Forbids: Putting their whole strength into a stroke that goes towards the capital.
 Leaves: She sends them the stone by boat, with the long order on it in her best hand.
 
@@ -110,7 +110,7 @@ Leaves: She sends them the stone by boat, with the long order on it in her best 
 ## The petition of the laundresses
 The Water Desks | 5 | 2
 The laundresses have just one set of wedding linen for a daughter and furnace ash is coming down the river. To earn a Reader's place, write an order in the moving water to send the ash elsewhere. Give them an hour of clean water at noon.
-- The only other channel feeds the paper makers' vats. Ash in the pulp will cost them a whole winter's wages.
+- The cloth is down as mourning white. The river refuses to wash it until the dead man's term is up.
 - A fisherman pays to salvage orders from the soot. He produces a signed order forbidding any change to the current until his lease ends.
 - The bride has sewn a stolen essay into the hem in soluble thread. She needs time to copy it before the washing begins.
 - An old diversion order wakes when the brush touches water. The current turns towards the examination cells where half the readers sleep.
@@ -118,7 +118,7 @@ The laundresses have just one set of wedding linen for a daughter and furnace as
 ## A correction to the map
 The Long Index | 8 | 3
 The county can't agree where the ferries should cross tonight. To become a Hand of the Throne, settle the dispute before the boats leave. Whatever line you draw on the map with the official brush can move the river itself, so leave every village a crossing.
-- The surveyor left out a village to hide his seizure of its landing. He will burn the old map if asked for proof.
+- The old ferry charter says east of the magistrate. He is in a chair halfway across on a raft.
 - A merchant fleet bought the right to cut through a bean field. The farmer has a written promise that it will stay dry until harvest.
 - The ferryman runs both crossings at low water. At high water he can reach only one and each village has a market tomorrow.
 - The map is reversed. A captain has sent soldiers across to arrest smugglers and is about to raid his own supply camp.
@@ -153,7 +153,7 @@ Read the merits of today's model dinner aloud to the tables whilst the real one 
 The accused writes what they did in the left column of a sheet. The Provost puts the written order they were given on the right. He underlines each difference and calls the person who wrote the order to explain it before he passes judgement.
 - fine: The Provost strikes twenty-five merit from the offender's account to pay the scholars who must put the work right.
 - pain: He writes six downstrokes on the backs of the legs with the flat of a bamboo ruler, dipping it each time.
-- work: For five days they crawl under the examination seats scraping off the notes for next year.
+- work: For five days they scrape forbidden answers off the seats and paste the good ones into next year's primer.
 - shame: In the refectory they read both columns aloud before every meal with the proper gestures for each.
 - out: The square with their name is cut out of the strip. In its place the Provost pastes a permanent order to the beadles to turn them away.
 
@@ -161,21 +161,21 @@ The accused writes what they did in the left column of a sheet. The Provost puts
 ## The little life
 Sleeve Boat | 3 | 1
 A printer on Sleeve Boat is about to publish the life of an examiner who sold high marks. The illustrations show the pupils who gave evidence. {master} wants {name} to buy up the copies before their families face reprisals.
-- The printer has already sent a copy to the examiner. His boatman will turn back if he gets enough to pay for a lost day's trade.
+- The printer has given each informer an official's hat. The families are buying copies to send to matchmakers.
 - The writer needs the sales to pay for her father's defence. She will take the pictures out if {master} agrees to speak for him.
 - A pupil drew his own likeness to force a public hearing. He will call the crowd over if {name} tries to buy his silence.
 
 ## A place in the Comb
 The Examination Comb | 4 | 2
 A young woman will lose her place in tonight's examination because a dead scholar is still sitting the exam he took during the Great Drought. {master} asks {name} to find the mistake that keeps his ghost at the desk so he'll give up the seat.
-- He ordered rain in his first draft and fears it will fall when he burns the sheet. His village now lies under a full reservoir.
+- The dead man wrote rain in the wrong tense. Weather still holds him to the promise.
 - The question gave the wrong year. Proving it will release a whole class of dead scholars to claim posts held by living officials.
 - He put his wife's name in the square by habit. She has held the post for years and comes each night to rub out his corrections.
 
 ## A quiet footnote
 The Lower Margin | 2 | 2
 A scholar wrote on the stone terrace that a ferryman stole some money. Tonight {master} found the money and asks {name} to wipe the words away with a damp cuff. If anyone reads that footnote aloud tomorrow, the ferryman could lose his boat.
-- The ferryman has already challenged the author to a duel. Whoever lifts the note takes the author's place on the sand.
+- The stone has taken the scholar's rank. A sleeve without a civil degree leaves the charge twice as dark.
 - The author is the thief. He wants the accusation removed too and offers a purse to leave the missing money where it was.
 - The ferryman's daughter carved the note to force him into court. He took her marriage money as well and she needs witnesses.
 
@@ -183,7 +183,7 @@ A scholar wrote on the stone terrace that a ferryman stole some money. Tonight {
 ## Issue the order to rise
 The Pigeonholes | 2 | 1
 The grain boat crews won't get out of bed without written orders, and someone has sorted all six hundred by prettiest handwriting. Find the orders for the first shift and get each to the right bed before dawn or the boats will miss the tide.
-- A scholar has spent his last copper on a handsome order to sleep in. The man hired to row for him has a broken wrist.
+- A crew from the islands got pictures of oars for orders. Their captain reads court script and wants his name in full.
 - The hundred finest orders call up men who died last winter. The widows have been drawing their pay and beg to row in their stead.
 - A mouse ate the names off the bottom row. Two scholars claim the same place on the only boat going home.
 
@@ -204,14 +204,14 @@ A written order to open the west sluice blew off a kite into six thousand sheets
 ## Empty the eighth mouth
 Eight Mouths | 6 | 2
 The eighth furnace is throwing out half-burnt orders that appoint whoever catches them to distant posts. Clear the grate before the next shift comes in. Two stokers already have to leave their families tonight.
-- A cook wants to get out of a lifetime's service in the kitchen. He blocks the rake until an order comes out for him.
+- A stoker caught a post keeping a dry canal wet. His wife offers her dowry for a scrap appointing her to the other bank.
 - A ninth draft fell in by mistake. Its author offers a post near home to whoever saves her only chance of passing.
 - The grate has fallen through into a cellar of hidden crib books. Their owners are coming with shovels to bury the evidence.
 
 ## Keep the cut in its bed
 The Examination Comb | 7 | 3
 The dead scholars finally passed their examination on floods. Their written order has lifted the canal over Baizha to save the fields, and now the brickwork is cracking. Bring them written orders to stop before the canal falls on the town.
-- Their examiner is alive and on the other bank. He will rescind the marks for a promise to leave his name out of the report.
+- The old men will obey only a higher mark than theirs. The examiner who failed them is still alive and sells buns.
 - They will obey only an order addressed to the whole class by name. Somebody scraped the poorest candidates off the roll.
 - The rising water has exposed a lower row of cells. The living scholars inside offer to hold it up until dawn for full marks.
 
@@ -299,6 +299,6 @@ Its rule: Before breakfast the lodger must recover every order washed away in er
 - The voice belongs to the canal. A surveyor misspelt its name and sent it through town. It will return to its old bed, leaving Baizha's boats on dry land.
 
 # Corners
-- At the Rabbit Comb a man draws a brush down each animal's back and prices the width of the line.
+- A widow buys the drafts of her husband's appointment and burns a promotion for him every autumn.
 - The Bridegroom's Step has seven different heights on it to suit the portraits sent down from the capital.
 - In Blot Alley a disgraced scholar sells endings for essays and lets his customers try them aloud before they pay.

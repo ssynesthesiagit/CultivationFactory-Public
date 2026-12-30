@@ -78,7 +78,7 @@ With: Kiln Sisters | The sisters keep an extra row at saddle height for men comi
 # Goings
 - A turner at Scald Bank has poured out a bowl for a buyer and the blood has kept the shape of a closed fist.
 - Two cousins have come to the ring with a silver each and a third has brought the soldier home on his back.
-- A keeper at the hottest shelf is walking down the row with wool for the bells because the army band has begun to practise.
+- At the hottest shelf a keeper is muffling the bells. The army band has started and the blood of old soldiers is answering.
 - The little parasol of a surgeon from Red Verandas has stopped outside the soup shed and his whole family is on the rail calling it home.
 - Six empty bowls bound for Uttarmath have gone down to the guarded carts with the names of the two officers held there painted three times apiece.
 - A driver from Tailapura is rubbing free oil into a soldier's feet while he tells the man how the clinics saved the whole brood of vault civets.

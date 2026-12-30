@@ -97,7 +97,7 @@ Loses: He offers the singer the first foal of each mare she gets back for him.
 she, 40 | 6 | 2 | pills
 A splint sticks out of her sash. She wants a pain pill strong enough for a wrestler whose shoulder she must set before his wife learns he entered the games again.
 Bids: She raises fast whenever he groans. At her limit she stuffs his cap in his mouth.
-Talk: Offer to hold him still and keep the crowd outside.
+Talk: Offer to take his place in the next bout.
 Loses: She sends for his wife. The wrestler sits very still.
 
 ## The Little Champion

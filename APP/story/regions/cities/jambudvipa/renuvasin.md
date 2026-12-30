@@ -79,7 +79,7 @@ With: Hedge Bell | Velliri lets the men practise on her cart shed before she sen
 
 # Goings
 - Two newly married sweepers are joining their tracks on the plaster and have found they first met in a lender's kitchen eleven moons ago.
-- A creditor has laid a little reed ladder against the Purse Wall to let the widow see which coins he means from above.
+- A widow has set a ladder against the Purse Wall. She wants the men outside to see how much of their dust money blew in.
 - The Wind Towers have let out another length of storm cloth and the only thing moving in the market is the hand raising the price of millet for the second time since breakfast.
 - A guard at the numbered bins has tipped a sandal out and found a whole day's journey from the other foot inside it.
 - A woman at Horizon Whetstone is trying on her dead sister's eye cups to see whether her mother was right about the family nose.

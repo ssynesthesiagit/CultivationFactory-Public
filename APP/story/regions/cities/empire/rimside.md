@@ -19,8 +19,8 @@ trades: Sell a heavy stone on the outer grass and buy a hat that will stay on ov
 # Powers
 ## The Gravel Pockets
 A tailors' guild | the weighting of riding clothes | Wen Shuqiao | 2
-The tailors stitch the day's safe distance into each hem in yellow thread. At breakfast visitors stand in their shirts whilst the women let out another finger of cloth or take a handful of stones out for a quieter day.
-Secret: Wen wants Boru to lend her the willow roof for a public trial of weighted horse blankets. She has put a pocket over each shoulder and borrowed a steady old mare to wear the first one as the pull rises.
+The tailors stitch the day's safe distance into each hem in yellow thread. At breakfast visitors stand in their shirts whilst the women let out another finger of cloth or take a handful of stones out for a quieter day. An old mare wears shoulder pockets.
+Secret: Wen’s stone family is buying the weighing ground. If Boru lends the willow roof for her trial the pockets over the mare’s shoulders will carry his weights. Everyone will see whose stones hold when the pull rises.
 Against: The Willow Backs | The grooms forbid weighted blankets in case a pony rolls over on a hard stone.
 With: The Willow Backs | The night grooms tell the tailors how far the pull has spread before customers dress.
 
@@ -32,10 +32,10 @@ Against: The Gravel Pockets | A rider in a heavy coat can break through the will
 With: The Gravel Pockets | The tailors mend the hide straps that fasten the wicker to the pasture posts.
 
 # Goings
-- A dumpling has rolled into a mare's mouth and the cook wants to know who invited her.
-- A rider is stitching his race number to a hat held down by two friends.
-- The pebble sorter has spat a stone into the air and is waiting with his mouth open.
-- A groom on the roof is being carried from stall to stall by a succession of curious noses.
+- A patrol rides the line of a fence pulled over the edge in a storm.
+- Take the outside of a guest’s hat brim when you greet him.
+- A horse doctor asks the mare which way is down. The school withdraws his board.
+- Earth hangs on by weight. An inspector slips a finger under a mare’s blanket at the lip.
 - Three men in their shirts are following a runaway yellow hem towards the outer grass.
 
 # Schemes

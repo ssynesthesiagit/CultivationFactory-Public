@@ -90,7 +90,7 @@ Stake multiples of five on a verse or half of a six-verse song before Sennor sha
 
 # Goings
 - A smith at the harbour gate has had to sing a whole wedding song because the bride chose it for the name of her sword.
-- At Plait Hearth a man who sold his hair yesterday has come to buy back the curl his wife knew him by.
+- At Plait Hearth a widow wants a curl back. The sword that inherited it has asked to see the marriage knot.
 - Three smiths have fetched a stool for the envoy sent down the mine over a sword's right to a firing night and he keeps asking how far down he must carry it.
 - The canal sword's tenants have brought two baskets of fish as rent and the steward is making room along the sheath for the eels.
 - A crow with a copper beak ring is working down the side of a ferry while the boatman works up it with a hammer.

@@ -1,4 +1,4 @@
-Places with one strange power. Under each name: town, country, danger and way there; what one sees, what happens,
+Places with one strange power. Under each name: camp, country, danger and way there; what one sees, what happens,
 what it asks and who keeps it. Last, what it gives: sits, mends, shows, leads or odd.
 
 ## The Close Cropped Mile
@@ -102,7 +102,7 @@ Sixty Wheels | open | 1 | outside the autumn wheel ruts by the dung gatherers' c
 See: A line of chestnut mares stands tail to tail in the dust. Behind them a heavy kitchen cart has left two smooth strips through a field of deep hoofprints.
 Does: Anything that passes under two touching tails leaves no mark on the ground until it next stops moving. Each pair of mares gives passage once between feeds.
 Asks: Comb both tails clear of burrs first. A thief in a hurry left a trail of chestnut hair from his belt to his bed.
-Keeps: An old dung gatherer feeds the mares. She offers a passage for help moving her fuel before the town's sixty carts grind it into dust tomorrow.
+Keeps: An old dung gatherer feeds the mares. She offers a passage for help moving her fuel before the camp's sixty carts grind it into dust tomorrow.
 odd
 
 ## The Kettle Onions
@@ -171,7 +171,7 @@ sits
 
 ## The Loose Paving
 Sixty Wheels | stone | 3 | under the old paving on the southern approach to the winter grounds
-See: A road of loose slabs runs along the floor of a shallow cutting. Each slab rocks on a round stone and bears two deep grooves the width of the town carts.
+See: A road of loose slabs runs along the floor of a shallow cutting. Each slab rocks on a round stone and bears two deep grooves the width of the camp carts.
 Does: A cultivator walking beside a moving cart here gains twice the usual benefit from each breath drawn while balancing a slab level between the passage of the front and back wheels.
 Asks: Turn one slab over afterwards to expose fresh stone. A wheelwright who left the worn face up had his foot crushed flat between two slabs.
 Keeps: A lame wheelwright wants a partner to turn the last slab before the heavy halls arrive. She offers a place on her cart for the winter move.

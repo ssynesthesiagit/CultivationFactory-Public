@@ -7,7 +7,7 @@ Shape: Start in the middle of a pull with a person out of sight at the other end
 Counts: rope ends
 
 ## 1. Hair Picker | 0 | 45
-Day: Sit between the knees of the picker behind you with a board across your lap. Tease out the old twist. Pick out grit by feel. At the end of the bench a woman works good hair into a running line as fast as the rest can free it.
+Day: Sit between the knees of the picker behind you. Pick grit out of the twist by feel. If you find a braid leave it whole. The woman making line at the end knows which mouth it came out of and whether the hair has to go back in before dark.
 May: Take discarded line from under a guild basket and claim a place at the soup wheel on a day you work it loose.
 Task: A net mender at Guaya has caught a brass bed in the net under a rich man's gallery. Its feet stick through the mesh. Get out on the boards with her and pick the good hair free before the owner remembers what he kept under his mattress. | Dexterity | The bed comes up on your line with a purse still tied underneath. | A foot goes through and the mender charges you for a square of net. | 1
 Task: A Shiqiao groom brings a tail that could furnish a whole bench. The mule still wears it. Sit down where she can see the comb and get the loose hair out while the groom swings a basket past her nose for the first time. | Wisdom | A lead spun from the combings holds her on the practice plank. | She backs into the soup and the bench eats cold cakes. | 1
@@ -37,7 +37,7 @@ Case: A mule is stuck on a plank above Shiqiao. Behind her stand six more with w
 Falls: Step off a live brake without putting another heel there and the wheel hands send you down to pick hair.
 
 ## 3. First Across | 15 | 130
-Day: Go up light before the sun loosens stones. Carry a fine line in a basket on your back. Somebody will pull a heavier one after it. The whole morning's work may hang on whether the woman feeding out the fine one knows how fast you walk.
+Day: Go light with the fine line on your back. Before you step out, give the far wall the knock you learnt at home. A woman behind you catches your belt. Here that one means you're coming straight in. Stand on one foot and wait for an answer.
 May: Choose your own far hand from a paid crew and take the first crossing free of freight or passengers.
 Task: At the Shouting Pass Captain Tuo has raised a flag you cannot see edge on. The wind is giving your name back much improved. Get far enough sideways on the scree to read his order without letting the fine line slip downhill into a drift. | Dexterity | His flag brings you in through the sheltered notch with the line dry. | A drift takes the basket and the soldiers haul you in by your coat. | 2
 Task: A mason on the Cairn Road counts another heap after the last good one. Sit back against it with him till sun comes. Keep the coil out of the wet while he repeats what the stones just said about his wife and the price of cabbage. | Constitution | At sunrise the line runs clean to the right heap. | The turns freeze together and he goes back to warn his wife. | 2
@@ -67,7 +67,7 @@ Case: The crew have come down singing a filthy song about the abbess's best bree
 Falls: Call a crew twice on the same promise of pay and the short ends go back to their owners.
 
 ## 5. Keeper of the Last Coil | 39 | 240
-Day: Spread a model of the ridges on the inn floor with bowls upside down for peaks. Lay the season's rope over it. By noon there are people standing in the street craning to see which bowl gets lifted away to make room for the soup.
+Day: Make a mountain of upturned soup bowls. Lay next winter's rope across them. At noon the innkeeper takes away the bowl under his own village. He's held the far end for years. You'll have to ask him in front of everybody what he felt last night.
 May: Strip a seasonal freight span for its rope and move the whole raising to another pass. The guild honours your choice on both approaches until thaw.
 Task: The innkeeper puts a full bowl over the road to Heitan. He says the heat under it will show you where the snow goes first. Go up with his lame cook to look for the little vents before a loaded string commits itself to the crust. | Constitution | The cook marks a dry shelf and the coal gets through. | A leg goes through warm slush and the string winters at the inn. | 2
 Task: A master offers to carry the first rope through the air. The man who must catch it shows you a stone melted round the last one. Get the master to take a turn on the receiving end while the crew sends up an empty sling. | Charisma | He sets his own feet against the shock and pays for a stone pier. | He flies off with the line and leaves the crew a smoking stump. | 3

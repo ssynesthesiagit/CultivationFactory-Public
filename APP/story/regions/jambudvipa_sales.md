@@ -25,17 +25,17 @@ Back: A naga judge sells the contents of vaults left shut for three lifetimes. R
 
 ## Captain Thenmozhi
 she, 39 | 5 | 2 | arms
-She has a white streak in her plait and a shield split down the middle. She needs six more shields before her company walks home past the archers who split it.
+She has a white streak in her plait and a split shield. She needs six shields for wounded men the king won't count as soldiers till they walk under arms again.
 Bids: She bids for the whole bundle. When she starts counting men who could share, she's spent her allowance.
-Talk: Offer to escort her wounded men by boat and she'll leave the shields to you.
-Loses: She waits at the door to hire the winner and the shields for one day.
+Talk: Find a beast willing to carry the men and swear they rode on duty.
+Loses: She asks the buyer to lend the shields for the march past the pay window at dawn.
 
 ## Ilango the Diver
 he, 31 | 7 | 1 | pills
-He has a pearl stuck in one ear. He wants to stay under water long enough to free his father's foot from a wreck before the river takes the body away.
+A pearl plugs one ear. His father's foot is caught in a wreck. He must stay down long enough to free it before the salvage court sells the hull with everything aboard.
 Bids: He goes up a gold at a time. At his limit he pulls at the pearl.
-Talk: Lend him a sharp hook and two good swimmers to haul on his line.
-Loses: He follows the buyer to the river and offers every pearl he can find on the way down.
+Talk: Send two swimmers down with a hook to mark the body for the funeral crew.
+Loses: He asks the buyer to dive as witness. The river will hear claims only until the tide turns.
 
 ## Mistress Vanathi
 she, 68 | 12 | 4 | books
@@ -53,10 +53,10 @@ Loses: He props the lintel across the exit until somebody agrees to look at it.
 
 ## Advocate Rani
 she, 36 | 2 | 3 | anything
-A small grey monkey in a stiff gold collar, she has come to buy everything her client lost at dice before his mother gets here.
+A small grey monkey in a stiff gold collar, she needs her client's dice losses back. His mother pledged them to ransom the family's next birth.
 Bids: She raises a finger for each gold piece. When she starts unlacing the collar her client's money is gone.
-Talk: Promise before three witnesses to let the family buy the goods back at cost.
-Loses: She asks the dice players to name the three people who heard the wager. She needs one of them to deny it.
+Talk: Swear before three witnesses to honour the pledge until the mother gets here.
+Loses: She asks which three players heard the wager. Whoever admits knowing about the pledge must help her pay it by dusk.
 
 ## Venu of the Ash Benches
 he, 24 | 6 | 1 | arms
@@ -67,10 +67,10 @@ Loses: He challenges the buyer to a staff bout for the right to carry it on the 
 
 ## Auntie Padma
 she, 82 | 0 | 3 | pills
-She has tied a knot in her shawl for each grandchild. She wants a pill to keep her awake through all nine nights of the youngest one's first play.
+A knot in her shawl for each grandchild. She needs to stay awake all nine nights. The youngest is playing a dismissed god who gets his shrine back if anyone watches to the end.
 Bids: She waves away little bids and adds twenty. At her limit she tucks both hands under her arms.
-Talk: Give her a seat beside the drummer and have him nudge her before each entrance.
-Loses: She buys up the sweet tea outside and sells it by the cup to make up the difference for a second offer.
+Talk: Put her by the drummer where she can feel each entrance in her ribs.
+Loses: She offers the buyer the knot for tomorrow's dinner. Untie it at her house and the whole family must feed you.
 
 ## The Salt Inspector
 he, 52 | 8 | 3 | books
@@ -88,17 +88,17 @@ Loses: She brings the winner a steaming basket of fish and asks them to come and
 
 ## The Prince's Cook
 he, 57 | 1 | 4 | anything
-He wears the royal umbrella folded down his back. His prince has sent him to buy a wedding gift nobody on either side has ever seen.
+The royal umbrella lies folded down his back. He needs a wedding gift that neither family's birth-reader can claim was given at an earlier wedding of the same couple.
 Bids: He tops every bid by the cost of a feast. At his limit he starts asking how many guests could eat standing up.
-Talk: Show him a gift that can walk into the wedding on its own.
-Loses: He invites the winner to supper and seats them beside the bride, who has never been refused a present.
+Talk: Show him something made this morning and a witness to its making.
+Loses: He brings both readers to supper to argue over the gift. The prince can marry as soon as they disagree.
 
 ## Kani the Archer
 she, 19 | 4 | 1 | arms
-She has drawn a bowstring so often that two fingers shine like polished wood. She wants a bow short enough to use from a basket hanging outside the wall.
+Two fingers shine from drawing the string. She needs a short bow for the basket outside the wall. The watch won't let an archer born beyond the dome stand on top.
 Bids: She bids the instant a rival draws breath. When she starts chewing her fingers she has spent her prize money.
-Talk: Secure her a place on top of the wall where she can use her longbow.
-Loses: She offers to shoot a date off a post for a gold piece a try until she can afford to buy the bow from you.
+Talk: Persuade the watch to count her basket as a post on the wall.
+Loses: She sells shots at dates for a gold piece each. Tonight the families below have only her longbow between them and the grass.
 
 ## Doctor Iniyan
 he, 63 | 10 | 3 | pills
@@ -109,24 +109,24 @@ Loses: He calls the other patients in from the yard. They block the seller's car
 
 ## The Lamp Librarian
 she, 49 | 9 | 2 | books
-She carries her reading lamp in a cage. She wants the missing end of a lesson her pupils have been stuck halfway through since the last teacher died.
+Her lamp travels in a cage. She wants the end of a lesson the dead teacher divided between rival schools so his pupils would have to meet.
 Bids: She adds the price of a day's copying each time. At her limit she blows out the lamp.
-Talk: Take her pupils for one afternoon and show them how to finish the exercise safely.
-Loses: She offers a year at her best reading desk in exchange for the last page.
+Talk: Bring the other class for an afternoon and let each side teach its half.
+Loses: She invites the winner to defend the last page against her pupils at breakfast. They'll copy it while they argue.
 
 ## Karun the Bell Founder
 he, 70 | 13 | 4 | relics
-He has to watch your lips to know what you say. He wants a piece of the first temple bell to melt into the last one he'll ever cast.
+He watches your lips. He wants metal from the first temple bell in his last casting so the street god will recognise the call after the shrine moves.
 Bids: He holds up a slate with the new sum already written. A clean slate means the foundry has nothing left.
-Talk: Bring the keeper who rang the first bell to bless the new mould.
-Loses: He offers to cast the winner's name in letters a foot high if they'll give him a chip.
+Talk: Bring the old ringer to lead the god to the new tower tonight.
+Loses: He offers the buyer's name on the rim for a chip. The old tower comes down tomorrow.
 
 ## The Widow in Blue
 she, 33 | 7 | 2 | anything
-She has put away her mourning white today. She wants a business that will earn her enough to move out of her husband's family home.
+She's put away mourning white. Her husband's family will house her until his next birth. The reader comes tomorrow. She wants a business with somewhere to sleep.
 Bids: She asks what each lot earned last year and bids half. When she folds her blue shawl over her purse she's done.
-Talk: Offer her a paid share in your next venture with a room above the shop.
-Loses: She visits the workers first and finds out how much they'd pay to have her run the place.
+Talk: Offer her a paid share and a room in her own name above the shop.
+Loses: She asks the workers to hire her tonight. In return she'll argue their right to live over the workrooms too.
 
 ## Brother Murali
 he, 28 | 5 | 1 | books
@@ -137,10 +137,10 @@ Loses: He asks to carry the book home for the winner and walks as slowly as he c
 
 ## The Gate Wrestler
 she, 55 | 14 | 3 | arms
-Her shoulders fill a doorway. She wants iron sleeves so she can hold the gate open under a rain of arrows until the last cart gets through.
+Her shoulders fill a doorway. She wants iron sleeves to hold the gate against arrows while the carts carrying families from outside pass beneath her arms.
 Bids: She lets the crowd thin out and then triples the price. If anyone tops that she sits down.
-Talk: Pledge your shield and your presence at the next retreat.
-Loses: She buys the heaviest practice club in the yard and asks the winner to prove the sleeves are worth it.
+Talk: Offer your shield and swear to stay till the last outside cart is in.
+Loses: She takes the buyer to the gate. The carters are auctioning their oxen to pay for another breath before the bar drops.
 
 ## The Man with Two Cups
 he, 40 | 6 | 2 | pills
@@ -158,17 +158,17 @@ Loses: She calls every crow who saw the jade leave the shrine to come and name t
 
 ## The Bride's Brother
 he, 22 | 0 | 1 | anything
-His palms are still yellow from the wedding. He has to replace a gift he dropped into the fire before the two mothers finish their meal.
+His palms are yellow from the wedding. He burnt the mothers' gift by mistake. The fire claims a place in the marriage unless he replaces it before supper ends.
 Bids: He adds a gold piece whenever he hears laughter from the kitchen. At his limit he takes off his only ring.
-Talk: Give him a brass pot engraved with both names before the feast ends.
-Loses: He tries to hire the lot for the length of the procession and runs alongside the buyer explaining the accident.
+Talk: Bring a brass pot bearing both names for the mothers to accept together.
+Loses: He asks to borrow the lot for the procession. Behind him the cooks are laying a place for the fire.
 
 ## Thamarai the Painter
 she, 27 | 8 | 2 | books
-A second pair of eyes blinks in her palms. She wants a book of shield patterns she can read while hanging by her knees above the street.
+Eyes blink in her palms. She needs a shield pattern small enough to read hanging by her knees where the dome bends round the last occupied roof.
 Bids: She holds the price up on painted fingers. When both palms close she has run through her advance.
-Talk: Copy the pattern she needs onto the inside of her safety belt.
-Loses: She offers to paint a shield over the buyer's roof in exchange for a morning with the book.
+Talk: Copy the bend inside her belt so she can read it by touch.
+Loses: She promises to cover the buyer's roof too if she can study the book before the next family moves outside.
 
 ## The Hill King's Uncle
 he, 75 | 15 | 4 | arms
@@ -181,8 +181,8 @@ Loses: He bows to the winning blade and asks its owner to receive a deputation f
 she, 17 | 3 | 1 | pills
 She keeps jogging on the spot. She wants a pill to clear the dust from her lungs before she has to call the names of the missing at the western gate.
 Bids: She adds one gold without breaking stride. When she stops moving she has reached the end of the collection.
-Talk: Take the long list and read it out beside her so she can rest between names.
-Loses: She asks the crowd for a copper each and starts another collection on the steps.
+Talk: Read the long list with her. Wait for the cart families to answer between names.
+Loses: She offers the buyer her wages. Tonight the ladder man cuts the names nobody answers for into stone.
 
 ## Master Parithi
 he, 60 | 18 | 3 | anything
@@ -196,32 +196,32 @@ Loses: He hires a procession to follow the winning lot home and gives the god cr
 ## The Orchard in the Well
 place | 18 | 1
 "Here are the roots of forty mango trees drawn from below. Follow the longest one and you'll come up inside an orchard with a roof of solid rock."
-True: A well digger traced the roots through a flooded passage. He died before the drought opened a way through. One ripe mango came down the shaft this morning.
-Use: Take a ladder and claim the first harvest. The digger's daughters will bring baskets if you give them half.
+True: A well digger followed the roots before he died. The drought opened his passage this morning. His daughters sent down a funeral meal and got the plate back with a ripe mango.
+Use: Climb down before the merchants arrive. The daughters offer half the crop for a witness that the orchard accepted their offering.
 
 ## The Fort on the Move
 place | 1600 | 12
 "Three forts lost the same pay cart in the same place. Here is a map of the place on the back of the beast that carried it away."
-True: Lookouts drew the paths between the trees on its back from three hilltops. They've spotted a stockade built round the cart. Nobody has yet climbed up to it.
-Use: Get aboard when the beast kneels to drink. The surviving guards want their pay and the company wants the cart burnt before anyone counts the gold.
+True: Lookouts on three hills saw the guards build a stockade round the cart. They still hoist the company flag each payday so their kin can claim wages.
+Use: Climb up when the beast drinks. The company wants the flag down by tomorrow. The guards want someone below to call their names and hear them answer.
 
 ## The Potter's Stair
 place | 45 | 3
 "Fit these six broken water pots together and the scratches make a map. Count the steps down to a kiln big enough to bake a city gate."
-True: A potter copied the plans before the king buried the works under a parade ground. The king's men have dug up every stair except the one marked inside the handles.
-Use: Lift the stone under the royal drum to reach the kiln. The gate masons will pay for any bricks that survived the last firing.
+True: A potter hid the stair plan inside the handles when the king buried the kiln. The last bricks carry the outer ward's promise of a gate. The parade ground covers the other stairs.
+Use: Lift the stone under the royal drum. The masons pay for a brick with the promise intact before the king reviews them tomorrow.
 
 ## The Island Between Calls
 place | 380 | 7
 "Two pilots drew this chart from opposite ends of the bay. Both saw the same white beach and the same ship sitting in the trees."
-True: A sandbank rises between the call that sends the fleet out and the one that brings it home. The pilots took soundings but neither dared land before the second call.
-Use: Hire a quiet crew to reach the ship and bring down its brass cargo. Its captain's ghost comes aboard at the sound of his own conch.
+True: The bank rises between fleet calls. The pilots took soundings and heard the captain answering both by name. Neither would set foot on a ship that still counted him as crew.
+Use: Bring off the brass before the second call or sound the captain's conch. His ghost owes the crew a hearing before he can sail.
 
 ## The Empty Press
 vein | 95 | 4
 "The last oil mill on the lane closed yesterday. Buy the way to a seat where one breath of qi will fill a pupil's lamp for a night."
-True: For nine hundred years the heavy press drove the qi down into the rock. When the millers lifted it for sale, the bare stone filled every lamp in the shed.
-Use: Sit in the round hollow before the new owner bolts down a grain mill. He'll hear an offer for the floor alone.
+True: Nine hundred years of pressing drove qi into the floor. When the press came up, every lamp filled. The workers claim the light as wages for their grandparents' labour.
+Use: Sit in the hollow before the grain mill arrives. The owner will sell the floor if the workers get the night hours.
 
 ## The Cold Finger of the River
 vein | 740 | 9
@@ -232,20 +232,20 @@ Use: Tie yourself to the pole and breathe there between dives. A naga physician 
 ## The King's New Weight
 vein | 3200 | 13
 "Here is the exact weight of a king, his throne and four bearers. Put that much stone on the palace scales and a room below fills with qi."
-True: The counterweight plugs a deep spring. For centuries the throne was weighed empty. Yesterday a sick king stayed seated and the keeper below felt his old scars close.
-Use: Hire the scales after court and train in the pit. The keeper wants his own turn. The royal physician wants to know why the king was carried home still ill.
+True: The counterweight opens a spring below. Yesterday the king stayed on the throne for weighing. The keeper's scars closed and the court credited the royal physician with a cure.
+Use: Train in the pit after court. The keeper will share his turn if you bring the sick king down before his physician takes the reward tomorrow.
 
 ## A Lesson at the Dinner Table
 teacher | 28 | 1
 "The woman who caught a knife between two fingers at the king's supper will teach one guest to do it with a spoon."
-True: She turned down the royal school to care for her husband. He sold his place opposite her for seven dinners to pay for a new roof.
-Use: Learn to read a thrower's shoulder before the hand moves. The king's bodyguard comes to watch because he missed the knife.
+True: Her husband sold seven dinners opposite her to mend their roof. The royal school calls catching a weapon military service. She insists she's teaching table manners.
+Use: Watch the thrower's shoulder. The guard who missed the knife will try again tonight with a spoon to keep her out of uniform.
 
 ## The Last Boat Down
 teacher | 210 | 5
 "The pilot who took a raft over the falls with every lamp still lit has agreed to take a passenger at the steering oar."
-True: He refuses apprentices since his partner drowned. He needs two hands on the oar now and will teach you to feel a rock through the current.
-Use: Learn the passage and beat the toll boats by a day. The toll keeper sends his sons to haul the raft ashore above the falls.
+True: The pilot's drowned partner still draws two hands' pay. The toll keeper disputes it. Take the spare place and feel him steer round the rocks through your hands.
+Use: Learn the passage a day ahead of the toll boats. The widow needs your testimony before the keeper divides her husband's share among his sons.
 
 ## A Morning in the Coals
 teacher | 850 | 10
@@ -256,8 +256,8 @@ Use: Learn to carry a burning beam out of a house. An army clerk comes at noon t
 ## The Patient Tiger
 teacher | 4600 | 15
 "The tiger who brought down a charging hill beast without breaking stride will spend three nights hunting with one of you."
-True: He has eaten alone for forty years. Age has cost him the sight of one eye and he'll teach a partner where to strike in return for watching his blind side.
-Use: Learn to feel the instant a great beast lifts its weight off one foot. His last rival has caught his scent and follows on the second night.
+True: He has hunted alone for forty years. Now blind in one eye, he needs a witness who can see both sides of the boundary when he strikes. The city pays only for kills outside.
+Use: Learn when a great beast takes its weight off a foot. On the second night his rival moves the boundary stakes and calls the watch.
 
 ## One Open Gate
 favour | 75 | 2
@@ -268,8 +268,8 @@ Use: Get a stranded party inside the wall. The captain's wife arrives on foot ne
 ## A Day Without Tolls
 favour | 180 | 4
 "The river council will lift every chain on its stretch of water for one day of your choosing. There is no limit on boats."
-True: The council owes a day to the diver who cleared the gates after a flood. She has given the choice of day to the buyer in front of three pilots.
-Use: Charge a fleet half the usual toll to travel with you. The pilots who normally pocket the difference turn up asking for work.
+True: The council owes the diver a day for clearing the flood gates. Before three pilots she sold that day to pay the fines of boat families who passed while the chains were down.
+Use: Take a fleet through at half toll. The pilots want the empty boats held back. They're carrying the fined families home and have no cargo to sell.
 
 ## The Queen's Spare Chair
 favour | 950 | 8
@@ -280,14 +280,14 @@ Use: Bring a grievance the governor has buried. He sends a carriage to collect y
 ## The Hand on the Drum
 favour | 5200 | 14
 "One order to halt the royal army, good from the first beat of the drum to sunset."
-True: A general gave his word to the healers who saved his men. They need gold for a hospital now. The order binds every soldier who took pay from him.
-Use: Walk a village out between two armies. The other king's envoy comes to buy the hour of the halt so his cavalry can ride through first.
+True: A general vowed to stop for the healers who saved his troops. They are selling the halt to build a hospital on the ground both kings intend to fight over.
+Use: Get a village clear between two armies. The builders want the hour kept quiet till they can draw a doorstep round the site and put it beyond either king.
 
 ## The House with Two Kitchens
 deed | 38 | 0
 "Two hearths, two courtyards and a mango tree that drops fruit into both. Stand in one kitchen and you can hear the river boiling in the other kettle."
-True: A human cook and her river husband built adjoining homes on either side of the bank. One kitchen fills with water at noon.
-Use: Feed boatmen above and naga below. The cook's brothers come for their jars of pickles every year and know both sets of customers.
+True: A cook and her river husband built a kitchen apiece. At noon the lower one floods. Each promised their kin the first hot meal off the other's stove.
+Use: Feed boatmen above and naga below. The brothers bring pickle jars at noon to see who eats first. A tray across the waterline will seat both families.
 
 ## Six Steps in the Shade
 deed | 85 | 2
@@ -298,8 +298,8 @@ Use: Open a rest stop or live on the top step and rent out five. A family from t
 ## The Pepper Widow's Loft
 deed | 290 | 4
 "Pull this rope and the whole floor rises above the flood. The loft holds eight beds or a year's pepper from three gardens."
-True: A widow bought the space between two warehouses and hung her home on chains. The sale includes a dry stair up through the spice shop.
-Use: Keep goods dry when the river rises. The shopkeeper comes for the first month's rent on the bottom stair, which he owns.
+True: The widow hung her home between two warehouses to escape both landlords. The spice shop owes her dry passage upstairs for keeping its accounts through the floods.
+Use: Raise the floor to save the pepper. The shopkeeper wants rent on the first stair. His wet books are drying upstairs with the agreement open.
 
 ## The Field That Comes Home
 deed | 1200 | 8
@@ -311,7 +311,7 @@ Use: Sell the roots to healers or plant rice. A ferryman arrives with a boatload
 book | 170 | 4
 "Learn to sound a call that only one boat in a fleet can hear. The pilot on the far bank is waving his answer now."
 True: The book teaches you to match your breath to the note a hull makes when struck. You must visit the boat once to learn its sound.
-Use: Call a rescue boat without alerting the harbour guard. A pepper captain wants to know who else has learnt the sound of her ship.
+Use: A pepper captain wants to call her own ship as a witness. From the harbour court you can hear a hull knock against the pier.
 
 ## How to Carry a Door
 book | 680 | 8
@@ -322,20 +322,20 @@ Use: Move a shelter round someone too ill to lift. The night masons come to ask 
 ## A Hundred Borrowed Hands
 book | 2900 | 12
 "The dancer on this page catches every drop from an overturned jug. Watch the wet prints appear on the paper."
-True: A master of the Cast Skin drew the practice in stages. Each shed skin repeats one catch. A reader with only two hands can learn the first two catches in a season.
-Use: Learn to turn a shower of knives aside. The dancer's former partners demand their share of any prize you win with the technique.
+True: A master of the Cast Skin drew each partner making one catch. Each skin repeats its part. With two hands you can learn the first two catches in a season.
+Use: Turn knives aside in public. The shed partners will ask the prize judge to count every hand that took part before you collect.
 
 ## The Corner with the Dog
 piece | 120 | 3
 "This is the foot of the founder's broken jade portrait. The little dog at his heel has just pricked up its ears."
-True: The dog was carved to hear the other pieces when they come near. One ear points at the buyers' benches.
-Use: Carry it down the rows to find a second piece. A dealer with a bandaged knee gets up and makes for the door.
+True: The dog's ears turn towards the other pieces. A dealer bound the founder's knee against his own to claim a crippled teacher's seat at the sale.
+Use: Follow the ear along the benches. The dealer bolts when the dog stirs. The real teacher is still waiting at the cheap door.
 
 ## The Jade Eyelid
 piece | 1400 | 9
 "Hold this sliver of the founder's face over your eye. You can see the brush marks under nine coats of whitewash."
-True: It shows the first pattern the founder painted on any wall he touched. His pupils covered several doors when they quarrelled over who could use them.
-Use: Trace a private way into a sealed teaching yard. The last pupil's descendants arrive with bricks and a bucket of lime.
+True: It reveals the founder's first pattern. His pupils whitewashed the doors when families from outside began using the teaching yard as shelter. The pattern still lets them through.
+Use: Trace the way in before dusk. The pupils' heirs bring lime. The families bring lamps and offer to keep watch if you'll leave a door visible.
 
 ## The Half Palm
 piece | 8600 | 16
@@ -346,8 +346,8 @@ Use: Hold a bridge against a stampede if the timbers bear you. A general brings 
 ## The Reader's Breakfast
 pass | 55 | 1
 "A year in the great library from first light until the breakfast pans come off the fire. The fee includes a hot meal."
-True: The kitchen endowed one reader's place in the hall of herb books. The reader must read a page aloud to the cooks each morning.
-Use: Study medicines while you eat. The head cook brings a leaf from the governor's soup and asks you to find its picture before lunch.
+True: The cooks paid for a reader to tell them what the herb books say about kitchen cures. Read a page aloud each morning to keep the seat.
+Use: Study over breakfast. Today the head cook needs a leaf named before lunch. The governor calls it poison when the poor use it and medicine in his own soup.
 
 ## A Seat Below Water
 pass | 480 | 6
@@ -364,8 +364,8 @@ Use: Rehearse a siege from either side. A veteran recognises your lamp in the wi
 ## The Long Saddle
 beast | 14 | 0
 "This quiet hill goat carries two grown riders up a stair and turns on a landing without putting either of them down."
-True: She grew up carrying baskets of temple flowers. She kneels at the smell of jasmine, even halfway up a climb.
-Use: Carry a wounded companion out of the hills. The garland sellers follow with flowers to make her kneel outside their stalls.
+True: She carried flowers for the temple. Jasmine makes her kneel for a blessing even on steep stairs. The garland sellers count each kneeling as a visit owed to their shrine.
+Use: Carry a wounded friend uphill. The sellers will scatter jasmine tonight unless the shrine agrees to count both riders as pilgrims.
 
 ## A Hound for Bad Rice
 beast | 48 | 2
@@ -376,8 +376,8 @@ Use: Inspect a caravan before buying a share. A grain factor comes with a whole 
 ## The Brass Wing
 beast | 390 | 6
 "Let this little hawk see your face once. She will find you in a crowd under a thousand umbrellas."
-True: She follows the heat of a person's breath. She has carried light parcels through monsoon rain and always lands on the left shoulder.
-Use: Send medicine to a friend cut off by floodwater. A fort messenger comes to collect a reply still tucked under her wing.
+True: She knows a face by the heat of its breath. Her last fort still pays her to bring replies through the rains. Feel under her left wing before sending her out.
+Use: Fly medicine over the flood. A messenger claims the reply at dusk. It names the households the relief cart passed by.
 
 ## The Red Earth Swimmer
 beast | 3100 | 12
@@ -412,8 +412,8 @@ Use: Arrange a meeting on a ferry where the king can begin to repay him. Both ar
 ## A Drum Full of Letters
 matter | 9 | 0
 "The post drummer died on the road. His drum rattles when you turn it over and a corner of a letter sticks out through the skin."
-True: He hid a season's undelivered letters inside to keep his job after he lost the use of one leg. The first letter promises a reward for bringing a runaway ox home.
-Use: Deliver the letters and collect what rewards still stand. An ox with a royal umbrella painted on its flank follows the drum out of the sale.
+True: He hid the letters after losing the use of one leg. The company pays a full round only if the drum reaches every post. A runaway ox carried it for him.
+Use: Deliver the letters for the rewards. The ox with the royal umbrella on its flank follows you to claim the drummer's road pay.
 
 ## The Unfinished Meal
 matter | 65 | 3

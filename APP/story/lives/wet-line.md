@@ -22,7 +22,7 @@ Case: A dead porter comes back along the lane with a little water in the hollow 
 Falls: Tip a catch into your own skin before the door sees it and the keepers take away your pan.
 
 ## 2. Cutter of Cups | 7 | 65
-Day: Set a jar on level earth. Fill the house cup over and over till the jar gives out. Cut a nick for each cup on a stick split down the middle. Send one half with the keeper. Leave the other where the cook can reach it.
+Day: Sit a jar on level ground. Cut the cups on a split stick. Give half to the keeper and leave half by the cook. His grandmother comes in at night to feel the nicks. She bought the first jar and still has an opinion about the size of a cup.
 May: Put a house cup beside the well owner's measure and have a round poured again in public if the two halves disagree.
 Task: Merat Duni has brought a brass cup with a fat bottom. A widow says it holds less in the afternoon. Stand it in the sun beside her clay one and trace the shadow cast inside by the lip when the keeper calls a full cup. | Intelligence | The keeper fills to the cut instead and the widow gets her missing mouthful. | The shadow moves before the owner comes and the widow pays for the hearing. | 2
 Task: A reader of the Sen Clan takes one draw in ten at a new spring. The first nine were cloudy. Get the men waiting with their skins to let her stir the basin before she takes hers. One has already paid for clear water by the hoof. | Charisma | She takes an even share and shows them where the sand settles fastest. | The men trample the bank and everybody takes mud home. | 2
@@ -37,7 +37,7 @@ Case: An old camel driver brings a silver drinking bowl. Melt it down and it wil
 Falls: Recut one half of a stick behind the other holder's back and the owners break your knife at the rim.
 
 ## 3. Hand at the Funeral | 15 | 100
-Day: Sit by the door before the mourners arrive. Ask when the last jar came and at what hour the cloth went over the face. Draw a line through the days ahead. Spend the rest of the day finding out where yesterday's water ought to go.
+Day: Sit by the door. Find out when the last jar came and when the cloth went over the face. Ask the dead buyer separately. Yesterday's water may still be his. He has the length of a funeral to think of somebody he'd carry it to.
 May: Hold back a final delivery for one night while rival heirs bring their halves of a stick. Release it to a named heir in front of the keeper.
 Task: A Seven Jars keeper says the last delivery arrived at first light. The cook says she lit the death lamp before it came. Find the woman who trims the wicks and have her show how much oil she poured before the apron ties brushed the flame. | Intelligence | A scorched tie puts the file at the right hour and the estate gets yesterday's jar. | The lamp is refilled and tomorrow's claim goes in with yesterday's. | 2
 Task: Two brothers at Heel Crag have inherited alternate turns at a seep. Their mother used to say whose day it was by which knee hurt. Ask the woman who rubbed oil into her legs to walk you through the last week on the steps. | Wisdom | Each brother takes his proper morning and the oil woman gets her fee. | Both turn up at dawn and one goes away with the spout. | 2

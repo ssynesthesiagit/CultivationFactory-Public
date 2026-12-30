@@ -5,13 +5,13 @@ has lost.
 
 ## The Audit Comes Up the Ladder
 The Toll Landing | 6 | 50 | 65 | Soldier of the Vermilion Audit in red lacquer, tied to the next one by a rope, who is trying not to look down | Vein Surveyor of the Audit, in a coat with brass scales on it, with a rod that hums
-Before: The Foot Inn has been full for days, of soldiers who are practising on a barn ladder. The Office of Weights has cleaned its windows. In the Basket House they are greasing the hooks, and nobody says what for.
-The Audit has been waiting for two hundred years to hear what the mountain is, and now it has sent people to fetch the answer. They are coming up the ladder in the first light, sixty-five in red, one tied to the other. The guild, the Loose Stones and the sect are standing on the landing side by side for the first time in anybody's memory, and are not looking at one another.
-- Weigher Ruan has written to them himself. The mountain is getting lighter, and he did not want to be the only one who knows it.
-- They have come for one single thing, a grey hand as big as a hut, and nobody in the town has the least idea what they are talking about.
-- The Hundred Mouths have been granted the ninth licence, and it is only the escort. Nobody down there has thought of saying so.
-Held: The Audit has gone down again, one tied to the other. A new sheet lies in the Office of Weights: the vein remains in suspense, and somebody will have to pay for sixty-five ropes.
-Lost: The red ones have the landing. They are weighing everybody in the town, one after the other, and those who come to more than last year are asked to step to one side.
+Before: At the Foot Inn soldiers practise climbing a barn ladder tied together. Every porter asks who holds the rope at the top. The officers point to the Basket House. The guild has heard nothing about it.
+For two hundred years the Office of Weights has weighed loads while the Audit decides whether the mountain counts as a dragon vein. This morning sixty-five soldiers in red are bringing up a rod to settle it. Their surveyor orders the town to hold his line while he drives it into the Toll Landing. The guild bars the steps. Behind them the Loose Stones and the sect have their ears to the floor.
+- Weigher Ruan added up the loads. The mountain loses weight even when nobody climbs. He wants the Audit to hear the hollow under the scale before it gives way.
+- The rod answers a grey hand as big as a hut beneath the landing. The surveyor thinks it holds up the town. He has orders to weigh one finger.
+- The ninth licence has come for the Hundred Mouths. The escort must plant the imperial rod before reading it. The sect has promised the tenant below that no iron will go through his roof.
+Held: The soldiers carry the rod back down. The Office enters the vein in suspense again. The guild sends down a bill for sixty-five ropes and the name of the hand that held each.
+Lost: The soldiers take the scale. Anyone heavier than last year waits on the landing while the surveyor measures how much breath the mountain has put into them.
 
 ## The Breath That Came Out on Foot
 The Lamp Bench | 4 | 45 | 60 | Grey person of stone dust and stale air, with a miner's lamp in place of a face | Foreman of the lost shifts, twice as tall, with a pick that has worn down to the handle
@@ -25,13 +25,13 @@ Lost: They have come home. They are sitting in their old places at sixty tables,
 
 ## The Riders Under the Pass
 The Shouting Pass | 5 | 55 | 70 | Rider from the Steppe on foot, in a wolfskin, with a short bow and a rope full of stolen hooks | Raid leader with a silver rung for a mace, and braids to the belt
-Before: The pass has been shouting names for three days that belong to nobody here. Captain Tuo has hung out all his flags at once. The salt caravan is late, and its lead camel came alone.
-Seventy riders have left their horses on the other side and are climbing. They have seen the ladder from the grass, for years, shining, and somebody has told them that it is of silver, all of it. The fort has fourteen soldiers. Whoever in the mountain has a spade, a hook or a pan is on the way up to it.
-- They want one rung, only one. It is missing from a ladder of their own, out there in the hollow, and it is the lowest.
-- They are fleeing, with wives and children in the second row, and have put the fiercest in front so that nobody notices.
-- They were hired by a gentleman from the plain, who would like to see how long the mountain can manage without soldiers.
-Held: The pass is shouting the names of the riders after them as they go down, and gets them all right. In the snow lies one stolen hook, and beside it, politely, the money for it.
-Lost: They have been in the town for two days, and have taken what shone. They have unscrewed the lowest nine rungs, and one has to jump now.
+Before: For three days the Shouting Pass has called the names of riders still out in the snow. Captain Tuo signals shelter with every flag he has. The salt train's lead camel arrives alone with a string of hooks on its saddle.
+Seventy riders have left their horses on the grass and climbed on foot. They lash stolen hooks into a chain behind them. Captain Tuo's fourteen soldiers cut it loose at the gate. The riders draw bows. Down in Guaya the porters see the captain's flag for a broken line and run up with their spades. The pass is still calling names from below the gate.
+- They need one rung for a ladder in a hollow where their herd is trapped. They brought one of their own to show the size. They think the hooks belong to the road.
+- Their families wait on the second shelf. The riders swore to get them under cover before dusk. They read the shelter flags as a promise.
+- A dealer on the plain hired them to take the post road while his salt train goes round the scale. He told them the fort takes hooks as toll.
+Held: The riders go down as the pass calls them by name. Beside one hook in the snow lies the price of its hire. The porters argue over who should carry the change down.
+Lost: Two days later the lowest nine rungs are gone. The riders took them down to the hollow. Guaya hangs a rope in the gap and pays a porter to hold it.
 
 ## The Weight From Above
 Guaya | 23 | 50 | 55 | Thin bright person with no shadow and rope burns on both palms, who falls slowly | Rung-Setter from the upper ladder, in a robe of beaten silver, who comes down head first

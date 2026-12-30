@@ -98,7 +98,7 @@ The dealer drops five white bones and one red into a covered bowl. Two diners ta
 # Goings
 - A bride at Mask Streets has paid the keeper to put her husband's old name on the highest peg until she can get a ladder.
 - Under the red canopy a cook has agreed to buy a heart by the beat and his wife is fanning it with a tray of ice.
-- A porter at the Salt Theatre has licked his seat down to the gold ring a bidder dropped at last year's sale.
+- A porter has licked his seat down to last year's lost ring. The Salt Theatre wants a share as next of kin to the seat.
 - The root of a liver is creeping along the Long Carving towards the stall where its owner used to buy breakfast.
 - Three plaster jaws on Apricot Steps fit the same scar and a very old demon is telling the brokers how often his teeth come through.
 - A woman at Thumb Cushions has brought a travelling rug for the witness who heard her husband say he would be back before dark.

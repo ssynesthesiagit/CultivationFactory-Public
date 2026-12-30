@@ -295,5 +295,5 @@ Its rule: At the close of court the lodger must come down to catch the last judg
 
 # Corners
 - At the vinegar stall a man writes down the morning's offers of marriage for people who come back alone.
-- Beside the gate a salt worker has drawn the causeway in flour and left a gap the width of a cart.
+- A salt worker has left a gap in the flour road. He wants the palms heard before the carts go through.
 - Above the potter's roof two climbers practise apologising to one another, taking turns to be the more deeply offended.

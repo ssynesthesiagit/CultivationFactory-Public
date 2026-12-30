@@ -36,7 +36,7 @@ A sand cat can follow a bell in the dark. At the first halt the driver wraps eve
 At the Long Fair each spouse keeps the beasts they came with. The first calf pays for a tent either can take away. A poor couple I know have been sleeping in the open for two summers because each thinks the calf will fetch a better price next week.
 
 ## The wedding witnesses
-You need the same people to see you part who saw you marry. Choose friends who mean to travel the same way. At the fair a couple can spend a whole season following a witness round the stalls, each trying to buy him a faster camel.
+You need the same people to see you part who saw you marry. Choose friends who mean to travel the same way. A couple at the fair paid to have their last witness carried home. He died on the road. They still quarrel over which of them must pay to have him asked.
 
 ## The white cord
 A white cord buys a hearing at White Bench. The judges cover their faces and the witnesses turn their backs. A woman who has waited all night tells her son to leave off crying when he speaks. A rich man can hear a poor boy in the first sniff.
@@ -79,7 +79,7 @@ A file left to itself will defend itself. Give the dead room. At the Walking Sho
 There was so little meal at Rush Well that a family took turns shaking out the mill cloth. In one night the raiders took the herd and the people and cut the rope. A bearer found a survivor holding the end. At Tamar Well there is room on the search roll.
 
 ## The Home Bearers
-Look for two white loops on a strap. A bearer will bring a dead stranger home for what the family can give. If nobody comes to claim you there is a place for you at their table. The cook can make a bowl of thin soup taste of roast lamb.
+Look for two white loops on a strap. A bearer will bring a dead stranger home for what the family can give. If nobody comes to claim you there is a place for you at their table. The cook learns how you hold a spoon. Somebody may yet come asking.
 
 ## The first night out
 Sela lets you feel on her wrist the difference between a signal and a tug on the sling. Then you take a stranger home between you and another beginner. The family has dug the grave by the door. Bring both bearers back even if the load must wait.
@@ -128,7 +128,7 @@ Secret: Leave the contents to the game. Even a thing alive can come out.
 The guild wants glass that has taken two strokes of lightning. In the furrows a man can see another party through the side of a ridge. A master put his teeth to a sheet to test it and heard the bones through his jaw. Both wax plugs were still in.
 
 ## The onion watch
-Three villages at Silt End grow onions. Ama can stop one rider. At the evening meal the growers argue about which rider she should stop. The children have been told to sleep with their shoes on.
+Three villages at Silt End grow onions. Ama can stop one rider. The growers trace the riders' paths in spilled meal. Each wants Ama at the well where his dead draw. The children sleep in their shoes.
 
 ## Salt in the pit
 At Kuru the salt wall cracks in the heat and the gate opens in the cool. Sira has a season's wages under water in the pit, and her wife's body. The cutters soak their feet in tubs. Every tenth night there is business to do in the baths.

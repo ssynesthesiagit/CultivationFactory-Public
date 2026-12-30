@@ -302,4 +302,4 @@ Its rule: Open the partition when the white guest knocks through the ice. She sl
 # Corners
 - In a dry notch above the post stand the little boots of dogs retired from the long road.
 - The axe shed has a high stool for a visiting lord to sit on while somebody roughens his hands with bark.
-- A patch of snow behind the hatch bears the print of a whole suit of armour from neck to heels.
+- Behind the hatch a killer packs snow into a crack. His pursuer sleeps on the draughty side.

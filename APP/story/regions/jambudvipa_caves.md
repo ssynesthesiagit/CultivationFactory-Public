@@ -17,7 +17,7 @@ Its rule: One plate always comes back full. Take it up a step each night and lea
 2 | Way of Sound
 Nallakili | He is a green parrot of 34 with a silver licence on one leg and the clipped speech of a court usher. | His last owner taught him the answer to a question about a murder. He has been avoiding that stair for eleven years.
 The landing outside the novices' reading room has a low vault of hollow bricks. Speak up into it and each brick gives back one syllable. A pupil can hear exactly where the breath failed and train it a little further each time.
-Its rule: A mason left a cough in the brick over the bed. Pat the wall till it brings something up and sweep that out before prayers.
+Its rule: A mason died halfway through his objection. Pat the brick over the bed till he clears his throat. Hear him out before prayers.
 
 ## The Small Estate
 4 | Way of Life

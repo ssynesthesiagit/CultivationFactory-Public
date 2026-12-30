@@ -3,7 +3,7 @@ name: Menagerie of Patient Teeth
 order: menagerie
 size: great
 line: Here the beasts decide for themselves whether they'll stay. A tiger sits on the council.
-creed: We give beasts a place to live where they can come and go as they please. Your first job on the meat cart is to learn whose yard you're in and how far you're welcome to step inside. Then we'll teach you to grow a hide like your neighbour's. If you get his appetite too, leave some meat for him.
+creed: Wood gives a tiger his stripes and a scholar the wit to count them. The scholar goes home before council. The tiger stays. You'll take the meat cart round till you know where to stop and ask leave. In time we'll teach you to grow a hide like your neighbour's. See if he'll lend you a comb.
 law: Never put a leash on anything at all.
 trial: Spend the night in a cage with the door open. Any beast can walk in. Win the council tiger's trust by breakfast and you'll get a spotted jacket, a straw mattress and a place on the meat cart.
 host: a grey woman with whiskers and very large round yellow eyes
@@ -21,32 +21,32 @@ wants: beasts
 3 | 44.5 65 | in a drover's cart from Huangjing, leaving the road at the first bones hung up in trees
 Uncle Pao Offal | Sixty-two, a clean white apron over a great belly, a sprig of mint in each nostril against the smell. His shop has counters at six different heights. | The lowest counter serves the ants. They tell him where every dead beast in Gristle lies buried. He will show a keeper the pits behind the garden buyers' stalls if somebody agrees to guard his shop.
 Gristle stood here when the road from Huangjing still ran straight through. Now it makes a wide sweep round a mud wallow and comes back into the village at the other end smelling strongly of pig.
-- A visitor who keeps a garden can have it tried for holes by a family of badgers at a copper a hole.
+- A garden tried by badgers earns the Sun mark for sound fences. The badgers get a copper a hole.
 - The town crier reads out the names of missing beasts, then waits for the beasts in the crowd to tell him which have simply left home.
 - The butcher puts the scraps for his biggest customer at the end of a pole and works it out through a hole in the shutters.
 
 # Places
 - house | Menagerie of Patient Teeth | A valley divided into yards by banks of flowering thorn. Broad paths of trampled earth run from one to the next. At the foot of each bank is a smaller path through it.
 - start | The Man's End | A long house of stalls bedded deep in chopped straw. Candidates have the end with the high troughs and a shutter at the head of each bed for letting out the smell.
-- gate | The Sniffing Rail | Between two smooth rails on the village green each candidate rolls up both sleeves. The council tiger leads a procession of beasts round them twice to learn their scent.
+- gate | The Sniffing Rail | Between two rails candidates bare both arms. The tiger leads the beasts round twice. A beast may refuse the scent. A keeper who refuses a sniff goes back to the road.
 - market | Gut Lane | Butchers' awnings shade a street of people selling gut by the yard. Under silk canopies the agents of noble families offer fortunes for beasts willing to live in a garden.
-- hall | The Sitting Tree | Each family of beasts has a seat in this great fig. Geng assigns work from a low branch. Complaints go up to Old Man Boar. The tiger chairs the council from the sunny side.
+- hall | The Sitting Tree | The council tiger has worn a hollow in the fork. A clerk from the breeding office takes down every word under Remarks on Temper.
 - mat | The Nest Boxes | Little rooms of split cane with a straw tick at the bottom and a round hole to get in by. The new arrivals get the holes at ground height.
-- books | The Droppings Room | Each book describes what one family eats and what its droppings ought to look like. Keepers compare the pictures with fresh samples in labelled pots to catch the first signs of illness.
+- books | The Droppings Room | The Sun hunt pays for a copy of the droppings book. A pupil has to know which way a beast was facing before he draws the hills.
 - chamber | The Common Belly | Bears sleep off their meals in a warm hollow under the bank. By matching their slow breathing for a night a keeper learns to live a whole winter on the fat under their skin.
-- ring | The Dust Bath | A round scrape in deep red dust. The regulars let the fighters use it in the hot part of the day and come back to roll in the dents they leave.
+- ring | The Dust Bath | A red patch of dust marks the Berserker ground. Grooms cool the fighters with wet sacking. A Beastmaster gets a towel of his own.
 - yards | The Long Scratch | A sloping meadow of rubbing posts at all angles. Keepers practise taking the weight of a bullock on the hip before they try to get a burr out of its ear.
-- kitchen | The Second Carcass | Low tables under a net of green branches. One side gets the meat cooked with leeks and the other gets the leeks with the earth still on, according to the teeth.
+- kitchen | The Second Carcass | The Five Jars breeders get a haunch on the bone. They bring enough little spoons to serve the marrow to the whole table.
 - more | The Empty Cage | An empty brass cage stands under a white mulberry. Each morning a keeper sweeps the floor smooth to see whether the leopard who once slept here has come home in the night.
 - more | The Garden of Samples | Before a noble household can invite a beast to live in its garden, it must build a little copy here. The beasts inspect the ponds first.
 
 # People
 - host | Great Aunt Lu Cattail | The Sniffing Rail | A woman of 68 with a soft pelt of grey down over her cheeks. Her pupils narrow to threads in the sun. | The council tiger is her elder twin. Their mother gave them one name, Lu Cattail. She takes the chair when he hunts. Old Man Boar has noticed that on one close vote both twins sat and voted.
-- clerk | Geng Trotter | The Sitting Tree | A brisk man of 34 with a little curling tuft behind each ear who goes up the tree head first and comes down the same way. | He takes money from buyers to feed visiting beasts before they choose a garden. He rubs the meat with the buyer's scent so the beasts follow the man home.
+- clerk | Geng Trotter | The Sitting Tree | A brisk man of 34 with curls behind his ears. He offers the Jars men a mallet and holds the bone steady. | The Jars claim the young of any beast they feed through winter. He's rubbed the marrow with their buyer's scent. He wants the sow to follow him home and claim his litter.
 - judge | Old Man Boar | The Sitting Tree | A grey bristling man of 71 with two lower teeth over his upper lip. He roots about in his pockets while listening. | He buried the leopard's mate beneath the mulberry. A lord paid him to say the beast had died fighting. He kept the arrow that proves it was shot from behind.
 - inn | Granddaughter Yin | The Man's End | A tall solemn woman of 24 who can take a flea off a nose in full conversation without losing a word. | She keeps a patch of each guest's bedding under their name. She can prove a buyer who swore he had never been here slept beside the missing leopard last spring.
 - mate | Du Soft Paws | The Nest Boxes | A heavy young man of 21 with a fine black moustache and callused palms, who kneads his bedding for a long time before sleep. | He eats from the meat cart in his sleep. One more theft will cost him his bed. He wants somebody to wake him before the wheels reach the boxes.
-- mate | Qiao Pip | The Nest Boxes | A bright-eyed girl of sixteen in a jacket lined with sunflower seeds, who turns her head to inspect a thing with each eye separately. | She wants the small birds to have a council seat. A hundred now vote together. Their spokesman can name the gardener who cuts down their nesting trees each spring.
+- mate | Qiao Pip | The Nest Boxes | A bright-eyed girl of sixteen in a jacket lined with sunflower seeds, who turns her head to inspect a thing with each eye separately. | She gave the small birds her place at council. A hundred vote together now. The clerk entered her as their perch. She has to travel in the baggage cart.
 - mate | Lu Two Dishes | The Second Carcass | A former inn cook of 50 with a great brown beard, who puts his ear to a pot and lets it tell him when. | He wants the house to take his wife as a paying guest. She is turning into a bear at home in Huangjing and has eaten half the winter bedding.
 - master | Nanny Xun Milk Tooth | The Common Belly | A broad woman of 57 with long soft arms and an irresistible yawn. Her right hand has one finger, which she wears ringed to the nail. | She raised the leopard that slept in the Empty Cage. It still comes to the click of her rings. A buyer has offered enough for that finger to keep her family for life.
 - master | Little Brother Zhi | The Long Scratch | A little man of 39 in a very large jacket. He lies down to talk business and expects the other party to join him. | He has never thrown the old bullock. It knows where he likes his back rubbed and stops the bout to oblige him. He wants a pupil to win fairly before it dies.
@@ -103,7 +103,7 @@ Leaves: She takes the pupil to open country for one last lesson in calling the b
 The Long Scratch | Way of Wrestling | 10
 He sets a basket of pears at the foot of a slope and lets a pig go at the top. The pupil must catch it and carry it down without bruising either of them.
 Takes: Whoever has brought a panicking pony down gently enough to leave the eggs in the panniers whole.
-Says: "Let him have the pears. I've got a sister of his for you."
+Says: "He's a wrestler too. Ask him which end he wants."
 Forbids: Holding on to a tuft of hair after the owner has let go of it.
 Leaves: He stands up to say goodbye. Several neighbours come down to the fence for a good look at his full height.
 
@@ -145,9 +145,9 @@ Catch the ripe figs shaken loose during the breakfast vote before they reach the
 
 ## Serve the broth backwards
 The Second Carcass | 3 | Animal Handling
-Walk backwards pouring broth so that the crocodiles at the end of the table can see the ladle coming and open their jaws in time.
-- A crocodile shuts her eyes in pleasure and lets {name} fish the ladle out with the long spoon.
-- A pelican at the far end has been holding his bill wide enough for two helpings. The whole row goes over head first trying to see into it.
+Back down the table serving broth. The crocodiles want a clear view of the ladle. The visiting breeder expects the first bowl by rank.
+- A crocodile holds the bowl for {name}. The breeder thanks her and asks who taught her the rites.
+- The breeder takes the first bowl. A crocodile asks for his pedigree. She has the book open at the page for river vermin.
 
 # Called to account
 ## The Neighbour's Complaint | Old Man Boar | he
@@ -184,8 +184,8 @@ A leopard comes back to the Empty Cage at night. {master} wants {name} to leave 
 ## Give the garden party
 The Garden of Samples | 3 | 1
 A nobleman wants a beast for his walled garden, but the beast gets to choose him too. Show him the model garden and let each animal sniff his hand. The house only gets a deposit if one licks him before dinner.
-- He has had the hand painted with a sleepy salve. The guest who licks it will wake up in a travelling basket.
-- A sow offers him truffles to come and dig a pond at her home instead. The steward threatens to have her butchered for the insult.
+- His hand bears the Sun hunt mark. A lick makes the beast a hound for life. He's offering a park big enough to get lost in.
+- A sow offers to hire him to dig her a pond. His steward starts to laugh. She names the sum his father paid to get him into office.
 - He wants the otter that swallowed his signet ring. His steward has brought a knife to get it back before the next council.
 
 ## Make up the morning pots
@@ -301,5 +301,5 @@ Its rule: Before the council sits the keeper goes up through the hollow trunk an
 
 # Corners
 - A low gate by the wallow has a scraper for each sort of foot and a damp rag on a stick for snakes.
-- At the mitten stall a keeper pays by the finger and gets a copper back for each one worn away on duty.
+- A keeper oils the cage lock for the annual count of escapes. The door serves as a gate across the butcher's drain.
 - The little shelf over the last butcher's drain has six saucers of milk and a polite notice asking customers to leave the last mouse.

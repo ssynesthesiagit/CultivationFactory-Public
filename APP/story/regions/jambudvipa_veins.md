@@ -129,7 +129,7 @@ Patalakosha | 6 | down the test shaft beside the treasury road
 Host: Jaya | clan | 12 | Her sisters hold the ropes of a great hide sling.
 Seat: service | Ride down with a cracked chest and bind it on the way. Stowaways come up dangling by one ankle.
 About: At the bottom a bed of purple crystals presses through the hide. Breathe in and your pulse strikes hard enough to shake the ropes.
-Trouble: Arun, a locksmith, comes to watch for the chest holding his impounded tools. Copy its marks so he can buy it at auction and he will keep your name off the list of passengers.
+Trouble: Arun, a locksmith, wants his seized tools to bid for themselves. Copy the marks on their chest and he'll strike you off the passenger list. A hammer can own a man down here.
 
 ## The Ivory Fence
 1 | soul | held

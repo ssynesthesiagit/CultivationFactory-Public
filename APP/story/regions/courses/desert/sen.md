@@ -54,3 +54,31 @@ Truth: A dampened room is harder to hear from outside. A pulse given by direct c
 Lesson: Ria muffles a chamber and sends Sen Mai inside with a wooden mallet. Sen Aru waits for a shout and hears nothing through the door. Ria puts his bare heel against the sill. Three taps come through and then a long scrape. He opens the door to find Sen Mai clawing at the tiles.
 Set: Agree on a stop signal through stone and practise lifting a listening partner clear at the first scrape.
 Gives: to keep contact with a reader inside a muffled room
+
+## Sen Yelchi
+Manner: She rides down the row of slings in a shopping basket and asks each old reader what they heard through the rock today. When the talk turns to family she sends the pupils to warm the bags of meal that go on the readers' feet.
+Before: She taught Sen Daro's mother to put her weight into a sheet so she could leave her bed. Lately Yelchi has felt a pull on that sheet from a long way below the crag.
+Holds: An old reader lifted clear of the ground ought to have a string to pull when they want to come down. A good story can last well past the call for supper.
+Of others: She thinks Sen Tor ought to spend an afternoon in her basket. She has had the handles padded so he can get a grip without using his nails.
+Class: Sen Mai can pick out a footstep under a roomful of talk. Sen Aru knows a digger who can get below the family wall. Yelchi wants them to agree where to drop a line before anybody starts digging.
+Year: She wants the loose end of the sheet back in Daro's hands. Through winter she marks where the pull is strongest under her basket. At the thaw she sends a line down the nearest shaft. By summer she hopes to lower a pupil far enough to tie the sheet to it.
+### Honey in the Tea
+Truth: Making yourself light lets you stand on a support that would bend under your usual weight.
+Lesson: Sen Aru steps onto a board laid across the arms of a pair of grandmothers. Their elbows drop to the table and tea runs down the board. He makes himself light before he steps up again. This time the lady at the far end has a hand free to stir in her honey.
+Set: Stand on a green branch over the path while a friend walks under it with a hat on.
+Gives: to lighten yourself before a frail support bends
+### The Shopping Basket Tips
+Truth: You can lighten another person for as long as you keep your mind on the work. Their weight comes back when your attention goes.
+Lesson: Sen Mai makes Yelchi light enough to lift in her basket with a finger. Somebody below whistles a tune she knows. She turns to listen and the basket comes down on her shoe. She has the whistler start again and keeps Yelchi aloft all the way through the long verse about the cook.
+Set: Carry a willing passenger low over a bed while the rest of the class try to make you laugh.
+Gives: to hold another person's weight steady through a distraction
+### The Feet at the Windlass
+Truth: Making yourself heavy on firm ground helps you hold your place when a load pulls hard.
+Lesson: A sack of meal goes over the edge. Sen Aru takes the rope and slides across the loose shale on his heels. Yelchi has him sweep a patch down to the rock and settle his weight there. When the sack drops again his feet stay put. The rope leaves a neat stripe down his coat.
+Set: Brace on bare stone and hold a swinging load while a partner winds the rope onto the drum.
+Gives: to stand fast above a drop
+### A Tug Below the Beds
+Truth: You can feel a change of weight made by another reader even when a floor hides them from you.
+Lesson: Sen Mai follows a tug on the blanket to a sleeping man turning over. Yelchi sends a reader below to grow heavy and light by turns. Mai feels the change under the next bed while the blanket lies perfectly still. She lowers a cord through the boards and the reader ties a cake to it.
+Set: Find a partner changing their weight below the floor and send a bag of warm meal down within reach.
+Gives: to locate a hidden reader by a change in weight

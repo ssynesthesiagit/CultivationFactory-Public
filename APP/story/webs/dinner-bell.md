@@ -16,7 +16,7 @@ Seen: At the landing she lowers a basket into the sea. The lid floats away and e
 Seen: She taps the side of her skiff with a spoon. A broad silver ribbon comes out of the basket and winds round the rudder.
 Cover: The Six Boats let her have the lively little ones that bruise themselves too badly for a fine table.
 Knot: She makes a new shoal every spring. She sends its first spoon to Tavi Senek and its hungriest mouths to Lio Barra.
-Wants: A way to tell two spoons cast in the same mould apart by ear. Two of her best shoals have begun eating together.
+Wants: A crew who have all lost somebody to the same reef. She will teach them the beat that brings a meal there in a calm.
 Says: "That little one there cost a gentleman his trousers."
 Knows: The Rens of the Third Basket leave a narrow space between the pens for fish to turn in. A swimmer can get from the tables to open water there.
 
@@ -26,7 +26,7 @@ Seen: A sailor comes up through the hatch with a spoon between his teeth. The sk
 Seen: At the next tap a sheet of silver rolls over beside the hull. The two men exchange spoons across the rail.
 Cover: He takes the Well House hands out to mend pipes where they go under the moorings.
 Knot: He teaches a hire crew the beat of Neri Olan's spoon through a hull. He hands the shoal over to Suma Heket at first light.
-Wants: A ship with an empty hold for a morning. He needs to hear what two beats sound like through a copper bottom.
+Wants: A mate who will take the spoon out of his hand when he starts beating the call in his sleep. His own men stand to.
 Says: "You heard supper. They heard a door slam."
 Knows: The Bais of the Lower Bucket keep a short spare pipe under the last float. Ask for it when a ship draws too much to come alongside.
 
@@ -46,7 +46,7 @@ Seen: A second captain comes in soaking wet and puts his foot across the mat. Sh
 Seen: At sunset she slides the boat back half the distance. The wet captain takes his foot away and gathers up his change.
 Cover: She rents a short mat from the Mat Keepers and settles arguments over how long a thing looked from another boat.
 Knot: She turns Suma Heket's morning count into hire money. She deducts Lio Barra's feed before paying anybody a copper back.
-Wants: A witness who was high enough to see whether the gap in yesterday's shoal went right across.
+Wants: A witness who will swear to the length of a wake without saying how many swimmers made it. The last one cleared the deck.
 Says: "How long was your boat before you saw my bill?"
 Knows: At the wet end of White Mat the sellers roll up a span each time the tide comes in. Pay for your length at the top of the tide.
 
@@ -66,6 +66,6 @@ Seen: He floats on his back with his feet crossed. A long dark gap in the shoal 
 Seen: On deck he turns the coat inside out. A single large tooth drops out of the thick pad between his shoulders.
 Cover: He gets paid to go down after whole racks of provisions when a line parts in a squall.
 Knot: He works for a share of whatever Suma Heket brings home alive. He used to wait for her signal. Now he watches which way she turns her head.
-Wants: A thicker pad that will still let him roll over fast enough to see what is coming up.
+Wants: A place at the pump for a man he pulled out. The fellow keeps following him into the sea to pay him back.
 Says: "I had a lovely view of the roof of its mouth."
 Knows: Beyond the last rack a cold current runs straight back to the landing under the warm water. Dive a man's height and let go of the line.

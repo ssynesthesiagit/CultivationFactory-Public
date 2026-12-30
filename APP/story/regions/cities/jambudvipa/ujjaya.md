@@ -1,7 +1,7 @@
 # City
 name: Ujjaya
 size: town
-trades: Sell a spare hour of river frontage and buy a dated excuse for coming home before you left.
+trades: River frontage goes by the hour. Buy a dated excuse for coming home before you left.
 
 # Places
 - The Dog Shelf | A long ledge above the river takes twelve sleeping dogs nose to tail. A copper rents the shadow of a muzzle for timing a short errand.
@@ -36,7 +36,7 @@ With: The Muzzle Line | Their runners carry the cups to the boats before the fir
 - The pantry cook has served the same clerk lunch three times and kept all three receipts.
 - A guest is knocking on the inn door from inside a day missing from the landlord's calendar.
 - The pale dog under the cloth has acquired a blue square between its ears.
-- A captain is blowing on a cup to keep his creditors from seeing the boat reflected in it.
+- A captain has come back early to warn himself against taking the loan.
 
 # Schemes
 ## The dry sailing

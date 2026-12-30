@@ -1,7 +1,7 @@
 # City
 name: Somatirtha
 size: town
-trades: Sell the last mile of a pilgrimage to a litter crew and buy a lesson in getting it back by breakfast.
+trades: The pious sell the last mile to the litter men at dusk. By dawn they're paying to walk it again.
 
 # Places
 - The Seventh Toe | A stone foot with seven toes lies beside the practice pool. For 1 CC a retired teacher shows which two a human pilgrim can safely leave out.
@@ -36,7 +36,7 @@ With: The Extra Toes | A teacher's scratch on a sandal proves a passenger can wa
 - A pilgrim has paid for a crowd and is waiting for his relations to take the best seats.
 - A bowl rings three times each time the mat beater raises her arm.
 - A retired beggar is climbing the sand stair backwards to give both legs a fair trial.
-- Two hostel keepers have caught opposite ends of a mat and are bidding for the sleeper.
+- Two hostel keepers are bidding for the last mile. The pilgrim has gone round again.
 
 # Schemes
 ## The road in the pit

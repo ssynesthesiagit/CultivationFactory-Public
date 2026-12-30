@@ -19,8 +19,8 @@ trades: Buy a second-hand dread of heights here or hire a pair of wheels for the
 # Powers
 ## Startled Hares
 a dealers' guild | resale of fears | Lou Jinzhu | 1
-The Hares sew a little picture of the cause on each bag. A hare running towards the picture means the owner got over it unaided. Those bags go cheaply to parents who want a grown son to give up climbing.
-Secret: Lou wants Han to put a bag of fear of walking on each downhill seat so that tired passengers will buy it to excuse the fare at home. She has given his mule a taste of fear of standing still.
+The Hares sew a little picture of the cause on each bag. A hare running towards the picture means the owner got over it unaided. Those bags go cheaply to parents who want a grown son to give up climbing. Han’s mule dances between the shafts.
+Secret: The Lou mule family is buying the downhill concession. A dose of fear of standing still for Han’s mule shows how brisk trade could be. A bag of fear on each seat would let passengers justify the fare at home.
 Against: Chalk Heels | The carts shake the labels off bags in transit.
 With: Chalk Heels | They bring back unsold fears from the Iron Gate.
 
@@ -32,10 +32,10 @@ Against: Startled Hares | A frightened walker often goes uphill again before pay
 With: Startled Hares | Lou buys the dread of steep slopes off new drivers.
 
 # Goings
-- A man has knocked both knees against the rail trying out a fear of barley.
-- Two bare feet are sticking out beneath a curtain marked vacant.
-- A mule is backing up the rut with a boot between its teeth.
-- A dealer has put a roof tile over a bag afraid of rain.
+- Earth keeps a level road on the map. A carter turns the map on its side.
+- A tired man admits he likes to ride. His sons refuse the fare.
+- The collector takes a bow at the doors of both fallen houses.
+- On a descent offer a guest the wheel that squeaks less.
 - Three customers are waiting for a doorstep to come back from the wash.
 
 # Schemes

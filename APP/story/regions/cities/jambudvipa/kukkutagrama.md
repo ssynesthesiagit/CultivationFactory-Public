@@ -1,7 +1,7 @@
 # City
 name: Kukkutagrama
 size: town
-trades: Buy a quilt that passes for family at fifty paces and hire a bird to try it on the wall.
+trades: At Corn Gate a bird can vouch for a whole family under a quilt. Insist on a daylight trial.
 
 # Places
 - The Rag Fold | Stuffed sheep stand nose to tail under the battlements. For 1 CC carry one across the lane and hear how far you get before the alarm.
@@ -37,7 +37,7 @@ With: The Rag Shepherds | The stuffers lend a different set of relatives for eac
 - An aunt is unpicking her name from a quilt before lunch.
 - The horn has spat a single pea into a merchant's eye.
 - Two men are teaching a rag ewe to limp like the one stolen last night.
-- A smith is frying an onion on a latch for the widow who brought it.
+- The gate bird has called a widow's quilt by her maiden name.
 
 # Schemes
 ## The bell supper

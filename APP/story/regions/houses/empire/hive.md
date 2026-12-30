@@ -3,7 +3,7 @@ name: Hanging Hive
 order: sect
 size: small
 line: Nobody can order these honey sellers about. To get the village behind you, dance alone on a cliff ledge.
-creed: You can lead the whole valley here if you can get us to follow. We keep bees in our families' coffins halfway down the cliff. You'll learn to coax flowers into bloom for them and read the directions they dance when they get home. We put our own plans to a vote the same way. Even our leader dances alone till somebody likes his idea.
+creed: Wood feeds Fire. Our flowers feed every altar candle in Chiyang and the wax men still make us come in by the orchard. Keep bees in the family coffin and you'll learn what blooms halfway down a cliff. Watch the dance when they come home. Want us to follow you? Take your shoes off and give us as good a reason.
 law: Tell the bees about every birth, death and lie the day it happens.
 trial: Climb over the cliff edge and down a rope ladder to the hives. Ask the bees for a comb. Bring one back and you'll get a yellow wrap, a bed in the rock and the job of telling the village news each day.
 host: a grandmother with a cropped head and a beard of live bees
@@ -21,18 +21,18 @@ wants: plants
 3 | 37 91.5 | west by red barge from Chiyang and inland on the path the honey bearers take
 Mother Spoonbill | A woman of 53 with a long flat spoon through the lobe of one ear. She uses it to taste the honey of the newly dead and tell their relations what flowers to bring. | Salt agents pay her to name the families too poor to salt their dead. She has given her own name twice to spare her daughters a fine.
 The red road out of Chiyang turns to white rock here and stops at a drop of eight hundred feet. The village lives round the edge with its feet over. Beneath each house the family coffins stick out like drawers.
-- When bees settle on bare rock a family builds a house round them before they can move on.
-- Lovers quarrel at the edge of the drop, where a gust from below periodically lifts both parties off their feet.
+- A swarm on bare rock earns its keeper a Wood allotment. Families sleep round it till survey day.
+- Sun officers on the lip learn to dance a request for honey. The updraught helps.
 - At the end of market the sellers count up the short measures they passed off as full and queue to tell the bees.
 
 # Places
 - house | Hanging Hive | A long yellow stain halfway down the white cliff breaks up on a nearer look into aprons on a washing line. Narrow shelves of rock carry the living between the ends of great black coffins.
 - start | The Cool Jar | A clay house packed in wet leaves holds the cold of the night till supper. Guests lie round a little pool with one clean stone in it. At dusk the stone is thick with drinking bees.
 - gate | The Lip | A root as thick as a thigh grows along the edge. A row of ladders hangs from it by two loops apiece, the rungs getting smaller as they go down and vanishing into brown dust.
-- market | The Licking Place | For a pinch of salt the dealer lets a buyer taste honey through a straw. Red honey makes people see things. A bench stands ready for anyone who tries it.
-- hall | The Dancing Shelf | Bare heels have worn the rock the colour of butter. Anyone can dance a proposal at the wide end. The clerk counts those who join in and the largest party gets its way.
+- market | The Licking Place | The Suns took over the salt dole. A pinch on the tongue buys a taste of the hills their scouts will cross.
+- hall | The Dancing Shelf | Bare heels have polished the ledge. The dance for asking leave to cut a ladder tree ends on a stump.
 - mat | The Common Fold | One long sheet of bark cloth passes in and out of a row of holes in the rock. At each fold a body lies curled up warm. A restless sleeper can have the whole row out by the roots.
-- books | The Wax Leaves | In a cool recess hang wooden frames coated in wax. Healers scratch the recipes for their salves on both sides and leave room for the next healer's corrections.
+- books | The Wax Leaves | The wooden leaves hang in wax jackets. Every spring the flower pupils open them eastward to air.
 - chamber | The Capped Cell | A stone room just big enough for one person curled up has a lid of soft white wax. Breathe in time with the hatching bees and feel their strength come into your back.
 - ring | The Bear's Nose | A great blunt nose of rock projects over the trees. The surface has been smeared with honey for a better footing. A pair of long black paws is painted at the inner edge for the spectators to stand behind.
 - yards | The Nursery Wall | Combs hang in curtains under the coffin boards. Nurses move along little ladders feeding the young bees with thin syrup and cooling the wax with wet moss.
@@ -42,12 +42,12 @@ The red road out of Chiyang turns to white rock here and stops at a drop of eigh
 
 # People
 - host | Grandmother Ai Duo | The Lip | A little woman of 79 with close white stubble all over her head. Her black beard comes off in the rain and takes shelter under her arms. | Each morning she tells the bees she will live till evening. Today they flew to the holes for lies. She wants her daughters fetched while she can still speak.
-- clerk | Footman Quanshi | The Dancing Shelf | A solemn potter of 45 with flat clay discs on the big toes of both feet. He keeps the time for duties with little slaps of the toes. | His wife went missing while guiding soldiers of the Sun family. He has learnt to dance the route to a flowering tree nearby so he can lead a search without alarming her mother.
-- judge | Honey Brother Xia | The Dancing Shelf | A barrel of a man of 38 with a red face and a voice made high with stings. He pats the rock beside him for company when he sits down. | He drinks red honey before each hearing. It makes him see colours where the witnesses stand. He thinks red means a liar and his wife has begun wearing red to prove him wrong.
+- clerk | Footman Quanshi | The Dancing Shelf | A solemn potter of 45 with clay discs on his big toes. He sends the Five Jars men their honey in the comb. | His wife vanished guiding Sun troops. The old quarrel is over who supplies their medicine. A broken cell lets the Jars charge for testing the lot. He wants their trackers in exchange.
+- judge | Honey Brother Xia | The Dancing Shelf | A barrel of a man of 38 with a red face and a voice made high with stings. He pats the rock beside him for company when he sits down. | He sees witnesses in colours after a sip of red honey. He let a jungle scout teach him the colours. His cousins have taken his daughters out of his class.
 - inn | Aunt Shiulu | The Cool Jar | A careful woman of 61 with wrists thick with little rings cut out of gourd. She moves them up and down her arms to keep count of the guests. | She keeps a ring for the queen. On nights when the gorge flowers fail, she leaves the pool uncovered and finds it dry at dawn.
 - mate | Bright Piao | The Common Fold | At 23 she has pale patches all over her brown face where bees have worked on the scars. She is very particular about the one on her chin. | She and her sister share a scar on the chin. By taking turns at the door they have persuaded the levy collector there is only one daughter fit for service.
 - mate | Jun Salt Duck | The Sour Pot | A former barge cook of 50 with a deep fold across his middle. He can dance perfectly well from the waist up and sits down to do it. | His captain threw a man overboard a year ago. He wants a witness beside him when he finally tells the bees because the captain still brings barges here.
-- mate | Ashen Ba | The Common Fold | A boy of 15 with a wide space between his teeth. He makes the sound of a queen in trouble through it and can clear the supper shelf. | Somebody slips out of the common bed every night. He wants help finding out who it is before the missing sleeper pulls the cloth loose and tips them all down the cliff.
+- mate | Ashen Ba | The Common Fold | A boy of 15 with a wide space between his teeth. He makes the sound of a queen in trouble through it and can clear the supper shelf. | He can hear a sleeper slipping out. The Suns pay a scout's wage for the dance of a new trail. He wants to sell the steps before the feet get home.
 - master | Granny Little Iron | The Nursery Wall | A straight-backed woman of 90 with hands the colour of red wood. She feels the weather coming in her old stings and names the place it will fall. | She made the first ladder from the cords that lowered her mother's coffin. The old knots are giving way. She wants help replacing them without opening the grave.
 - master | Duan Busy Feet | The Queen's Footbath | A slim man of 32 with a fine coat of gold dust up the backs of the legs. He continues a conversation with the feet when the mouth is full. | His feet keep dancing in his sleep. His wife followed the steps into the forest and found the queen's resting place. He wants her to keep the path secret from the honey traders.
 - master | Red Hibiscus Rong | The Wax Leaves | A woman of 56 with a white eye and a big red flower behind the other ear. She has a delicious smell of cut fruit and dislikes flies. | She grows the flowers that yield mad honey in soil taken from a warrior's coffin. His family have found out and want a share of every jar.
@@ -103,7 +103,7 @@ Leaves: He dances a warning to the swarms that the pupil is no longer a guide. T
 The Wax Leaves | Way of Flowers | 11
 She presses a flower between two leaves and has a pupil describe the taste of the honey it would make. She can bring the whole tree into flower inside the wax to settle a difference of opinion.
 Takes: Somebody who can smell the difference between a flower visited by a bee and one that wants a visit.
-Says: "Open your mouth. Now keep still till something takes an interest."
+Says: "What do you mean, a weed? Show me where the Throne's bees have refused it."
 Forbids: Wearing two flowers that open at different hours.
 Leaves: She takes a cutting of their scent and grows a small yellow flower which opens only when they are passing below the cliff.
 
@@ -145,9 +145,9 @@ Taste the rice along the hollow trunk with a clean straw and lay down salt to st
 
 ## Keep the time for the dead
 The Nursery Wall | 3 | Performance
-Tap the slow beat that tells a family when to push together as they slide a coffin into the cliff.
+Beat the coffin home at the pace allowed a Wood burial. The salt men charge for every stroke beyond it.
 - At the last stroke there is a single tap from inside. The family come up the ladder weeping with pleasure and invite {name} to eat with them.
-- The family push too soon and the coffin sticks halfway in. {name} must hold up the end until the bearers can get a rope under it.
+- The bearers rush the last beat. A salt man lends {name} his shoulder to get the coffin level and holds out his other hand for the fee.
 
 # Called to account
 ## The Small Dance | Honey Brother Xia | he
@@ -300,6 +300,6 @@ Its rule: Count the queen's steps overhead each night. If she stops above the ce
 - The father owes the Hive a basket of salt for each birth. He sold the second basket and has promised {who} half the proceeds for hiding the count.
 
 # Corners
-- The salt merchant has a little awning of tongue-shaped leaves and a row of gourds licked clean through at the bottom.
+- A man takes the blossom tally to a peach tree lost in a rockfall and comes back with a full basket of votes.
 - On the last rock before the path drops, a woman rents out soft shoes to mourners afraid of waking a swarm.
-- By the cold pool a mason bee is filling the ear of a clay dog with a very well made wall.
+- A wax dealer's sedan waits below. They let him climb for his change.

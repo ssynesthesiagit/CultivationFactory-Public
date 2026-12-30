@@ -23,8 +23,8 @@ Rule: Keep both hands above the desk.
 - Buyers scrape knives across written palm leaves. The copying manual explains how to make a coat of them.
 - A baker presses disputed letters into dough. His book shows which letters make bread rise even after the yeast dies.
 - Two painters seal the stair with a brush stroke. Above them hangs the word that opens a barred gate from outside.
-Talk: "I paid the man at the side door to change one letter. My fine became my neighbour's."
-Secret: The broker practised changing orders on the bakery bills and kept the extra flour. Lay yesterday's loaf on the altered bill. The stolen flour pours out wherever he hid it.
+Talk: "The baker won't slice my loaf till the court has seen how high my name rose."
+Secret: The broker changed a fine on the bakery bill to feed the striking clerks. The dough still rises round the old letters. Bake it before the hearing and the neighbour can show who owes what.
 
 ## The Elephants' Chests
 house | blaze
@@ -47,8 +47,8 @@ Rule: Read both leaves of every case.
 - Clerks call people back a year after the court cuts their ties. Read what each gave up to leave.
 - Returned gifts fill a cupboard. Each bears a ruling on who owns it after a marriage ends.
 - Two former enemies sit across the stair. Both must agree before you can copy the rite that ends a family feud.
-Talk: "We came back a year after the separation. We both wanted the dog."
-Secret: Ila left the army to escape an officer. Someone still sends her a soldier's share in a locked purse. Her ring opens it. She'll give you the money to find out who's paying.
+Talk: "We came back a year later to divide the dog. He'd already taken service with the army."
+Secret: The regiment still counts Ila married to a soldier she left to escape his officer. Her ring opens the pay purse. Tomorrow the officer collects it unless the former couple read their release together.
 
 ## The School of Hands
 house | bridal
@@ -59,8 +59,8 @@ Rule: Face the pool when you speak.
 - Advocates slap their palms against chalk outlines to learn the signs for accepting and refusing a marriage offer.
 - A bride can watch through a glass basin as a pupil repeats her vows the way a serpent sees them.
 - A naga judge coils round the stair to a book on making wedding rain repeat a couple's exact promises.
-Talk: "I blessed the couple. The judge thought I'd asked for their oxen."
-Secret: Varun kept a cracked basin to save the replacement cost. It doubles one finger. Show the last six brides what happened and they can demand new hearings.
+Talk: "I promised my bride a cow. Her mother saw me offer the herd."
+Secret: Varun's cracked basin doubles one finger. He kept it because the old judge learnt her human signs in it. The last six brides want her to watch them sign over still water before the cattle leave.
 
 ## The Confiscated Library
 house | chairs
@@ -73,8 +73,8 @@ Rule: Let sleepers wake at their own pace.
 - Dead lecturers answer questions through hollow chairs. Their notes list the hours they teach.
 - Grandfathers practise getting up without using their hands. They lend illustrated exercises for stiff knees.
 - A porter sleeps across the stair to the lesson on teaching pupils after death. He catches anyone who steps over him.
-Talk: "After one night under that quilt I could fill both lungs again."
-Secret: The college stopped paying the porter when he fell asleep on duty. Say his name backwards through his chair. He'll teach in his sleep to prove he still earns his keep.
+Talk: "The college billed me for lessons in my sleep. I asked who got the night pay."
+Secret: The porter teaches through his chair while asleep. The college credits a dead lecturer for his hours. Ask both chairs the same question tonight and let the pupils judge who deserves the wages.
 
 ## The Tables of Ascent
 house | cistern
@@ -98,8 +98,8 @@ Rule: Keep paired rolls tied together.
 - Cooks shout household totals down to the pots. Check the daily roll to claim a missed ration.
 - Follow a cord from the king's list to the kennel book. It shows how much meat each dog gets.
 - A mastiff sleeps on the recipe chest. Get him to move and you can learn to feed an army on rice husks.
-Talk: "I counted the dogs. Between them they draw as much as a troop of horse."
-Secret: Bela put deserters on the roll as dogs so they could eat. Follow the cord past the kennels at supper. Their captain offers his horse for a safe road home.
+Talk: "The kennel cook asked how many of our dogs took their rice with a spoon."
+Secret: Bela put deserters on the kennel roll to feed them. Now the mastiff wants their share for his litter. He'll lead the cooks to their camp at supper unless the captain finds them work.
 
 ## The Samples of Rent
 house | coats
@@ -110,8 +110,8 @@ Rule: Never try on a tenant's face.
 - Needles click as clerks stitch each year's rent beside the farmer's face. Tenants can trace a rise back to its first year.
 - One farmer gets thinner on every strip. His neighbours use the pictures to argue for lower rents in lean years.
 - A straw bailiff grabs trespassers by the collar. Behind him hang patterns for sewing a field spirit its own body.
-Talk: "I knew which strip was ours by Father's dimples."
-Secret: The landlord stitched grain into the thin farmer's belt to hide how much he took. Unpick it over a sack and the farmer has seed for next year.
+Talk: "Father's face on the rent strip smiled for the first time since the drought. We sent for a needle."
+Secret: The landlord paid to have the thin farmer's cheeks padded with seed grain. Tomorrow the judge sets rent by those cheeks. The farmer will share the seed with whoever unpicks them before court.
 
 ## The Book of Falls
 house | crook
@@ -122,8 +122,8 @@ Rule: Set every figure back as you found it.
 - Soldiers make wooden figures fall on little desks to show which injuries earned compensation.
 - One figure bends a jointed knee worth a year's wages. A surgeon left drawings for making another beside it.
 - A veteran hooks your ankles on the stair. Get past her for a manual on fighting from the ground with both legs broken.
-Talk: "She caught my belt before I hit the boards. Then she showed me how she did it."
-Secret: The surgeon built the knee to fit Tara, then kept it to attract paying pupils. Bring his signed drawings to the company and she can claim it.
+Talk: "I showed them where I fell. They paid the wooden soldier for a broken leg."
+Secret: The company counts the jointed knee as compensation delivered to Tara. The surgeon draws a teaching fee while it stays here. Have the figure stand beside her at tomorrow's muster to show who can walk.
 
 ## The Shelves of First Voices
 house | crumb
@@ -134,8 +134,8 @@ Rule: Open one jar at a time.
 - Lids rattle as poets search the jars for the first voice to speak a disputed line.
 - Bakers queue to borrow a jar of laughter. Open it beside a bowl and even heavy dough rises.
 - Three crows peck at hands reaching for the songbook that teaches you to carry your voice against the wind.
-Talk: "I sang both parts of a duet. The baker paid me twice."
-Secret: The baker shut Hari's voice in his till to call prices while he sleeps. The till opens whenever he gives something away. Persuade him to spare a crust and Hari can speak again.
+Talk: "The baker calls his prices in a sweet voice. Ask for yesterday's bread and hear him answer in his own."
+Secret: Hari lent his voice for a loaf. The baker counts every loaf it sells as a new loan. The till releases it for a gift. A hungry crow has been rehearsing a blessing outside since dawn.
 
 ## The High Water Copies
 house | current
@@ -147,8 +147,8 @@ Rule: Give swimmers room to turn.
 - Mangoes hang over the gallery beside a stone recording who may pick fruit when the orchard floods.
 - Witnesses practise wrestling in the current beside drawings of holds that keep them steady when the sluice opens.
 - Two otters wrestle visitors off the stair to the lesson on keeping an unconscious friend afloat.
-Talk: "I ate a mango straight off the branch without turning over."
-Secret: The orchard owner promised her creditors everything above water. She wedged the sluice shut to keep her trees submerged. Pull the wedge and the creditors can collect by noon.
+Talk: "The mangoes are under water. We have to ask the fish before we pick now."
+Secret: The orchard owner pledged everything above water to creditors and everything below to the fishers. She's wedged the sluice shut. At noon the fishers will sell the crop unless both sides read their oaths together.
 
 ## The Leaves of the Siege
 house | eaves
@@ -160,8 +160,8 @@ Rule: Finish laying out a plan before leaving.
 - Five families' plans cover the floor. Builders come to see where the pieces of the great Roof meet.
 - A mason sets a stool on empty air above a gap in the plans. He teaches how to test invisible supports.
 - Five door spirits bar the stair to instructions for shifting the Roof's weight off a collapsing house.
-Talk: "They gave me a whole day to lay out the siege plans."
-Secret: The builders scraped Ajit's street off the plan to avoid paying rent. Mark where the stool legs stand and dig there for his family's foundation stones.
+Talk: "My stool stood on a blank patch of the siege plan. Somebody underneath asked me to take my feet off his roof."
+Secret: The builders erased Ajit's street to divide its share of the Roof money. The stool still rests on a family support. At the next weighing his kin can lower it a finger's breadth and let the masons feel it.
 
 ## The Tables of Loss
 house | fig
@@ -173,8 +173,8 @@ Rule: Keep counting stones off the branches.
 - A net holds fruit that missed the marked squares. Its labels show how far the wind carried each load.
 - Buyers bid for places under tomorrow's jump using a chart of where the best fruit lands.
 - A monkey cuts the ladder ropes behind intruders. He keeps drawings of a fall that can snap a bridge rope.
-Talk: "I earned six copper just standing where the chart told me."
-Secret: Kaveri landed in a passing boat. The judges denied her winnings because nobody saw her touch down. Take the painted oar caught in the net to the docks to find her witness.
+Talk: "I earned six copper under the jump. The boatman got a whole purse for rowing out from under it."
+Secret: Kaveri landed in a boat the judges paid to move. They'd sold the same landing square twice. The painted oar in the net names the boat. Its owner sails with the stakes tonight.
 
 ## The Winter Walk
 house | graft
@@ -185,8 +185,8 @@ Rule: Let every bud open unaided.
 - Sandals crunch between bare trees. Pupils read out rulings on fruit that hangs over a neighbour's fence.
 - Two pears on one branch contain the closing speeches of rival gardeners. Bite one to hear that side's argument.
 - Thorns close round the stair to the gardener's book of cuts that let two trees exchange roots.
-Talk: "We read our boundary case three times. The whole bench woke up early."
-Secret: A neighbour led hot bathwater over one judge's roots to get a ruling before spring. Bring fuel for the bath and you can have your case heard today.
+Talk: "We read the case three times before the pear ripened. By then the other gardener had eaten his argument."
+Secret: A neighbour runs hot bathwater over the judge's roots to get an early ruling. Pran wants a gardener to move the rival branch into the warmth before the judge hears only the ripe side.
 
 ## The School of Lost Battles
 house | hills
@@ -199,8 +199,8 @@ Rule: Change the ground only in sight of both sides.
 - Mule drivers draw mountain tracks missing from the royal maps. They sell copies to travellers.
 - A defeated prince carries his opponent's books and reads out the argument that cost him his command.
 - Blind archers shoot at the sound of footsteps below the plan for taking a granary intact.
-Talk: "I beat a general by moving one spoon to the other side of a river."
-Secret: Devaki buried a causeway in her model to keep raiders away from her village. Pour water over the sand to find a dry route across the marsh.
+Talk: "My general lost a hill. The mule drivers put it back for the price of a drink."
+Secret: Devaki hid the causeway to spare her village a raid. Now the crown denies the hill exists and refuses famine rice. Flood the model before the ration carts leave to show the dry way in.
 
 ## The Rolls of Honour
 house | hosts
@@ -212,8 +212,8 @@ Rule: Stand when your host's name is read.
 - One account of serving tea runs the length of the room. It lists everyone the household owes protection.
 - Sword pupils use a banquet plan to seat enemies where neither can draw a blade without hitting a table.
 - A hostess challenges climbers to a duel. Upstairs lies the exact apology that lets both sides walk away with honour.
-Talk: "My washerwoman sits above me at every feast. I watched them look it up."
-Secret: Madan's uncle claimed credit for serving that tea to save a prince. The prince had the real server's name cut under the pot. The washerwoman still uses it.
+Talk: "My washerwoman gets the first cup. She brings her own pot in case we forget why."
+Secret: Madan's uncle claims he saved the prince by serving tea. The washerwoman washed the poison out first. The prince cut her name under the pot. She'll bring it tonight if her whole lane gets protection.
 
 ## The Low Water School
 house | keel
@@ -249,8 +249,8 @@ Rule: Give the worker the last word.
 - Workers clap when the clerk gets their words right. Compare both leaves to learn which complaints the clerks soften.
 - Rejected drafts fill a quilt that deadens the roar of the cotton floor. The sewing pattern hangs beside it.
 - Nine elected workers sit across the stair. They keep the instructions for stitching a mask that draws dust from the lungs.
-Talk: "One woman coughed. Every one of us put down her cotton until she could breathe."
-Secret: The dye merchant paid a clerk to leave blue dust out of the complaints. Shake the quilt over black cloth to show the workers what blows in from his shed.
+Talk: "I said the dust was blue. The clerk read back that the sky was clear."
+Secret: The merchant pays the clerk in dyed cotton for every complaint he settles. Mira sewed the rejected drafts into the quilt in the order the workers spoke. Open the blue seam before payday to hear their case in their own words.
 
 ## The Ward of Long Leaves
 house | lips
@@ -274,8 +274,8 @@ Rule: Read every amendment through the low window.
 - Prisoners knock on the wall when they want to change their funeral wishes. Families read the latest orders through a low window.
 - One prisoner drew his procession down to the dogs. Bearers borrow the drawing to plan a route through narrow lanes.
 - A litter bearer lays her poles across the stair. Above her lie directions for burning a plague camp without spreading sickness.
-Talk: "My brother changed his funeral music seven times. I had to sing each choice through the window."
-Secret: The prisoner trained his dogs to dig under his garden wall when the procession stops. He wants a friend to slip through and fetch his savings before his family gets them.
+Talk: "My brother changed his funeral music seven times. Each time his dogs learnt a different turn in the road."
+Secret: The prisoner taught the dogs to dig for his savings at the last turn. The bearers are owed their wages. His family has ordered a shorter route and the dogs are already scratching at the window.
 
 ## The Dry Bale Office
 house | mantles
@@ -287,8 +287,8 @@ Rule: Only the packer may undo a knot.
 - One bale still holds a hot meal packed last winter. Cooks come to copy the folds that keep the heat in.
 - Wagon sails hang beside accounts of deliveries through floods. Each driver marked how deep the cart could go.
 - Two teamsters bar the stair with a chain. Their knot book shows how to keep a cart upright in surf.
-Talk: "When they opened last winter's bale I could smell the ginger from the street."
-Secret: Balan wrapped the cook inside a fold to keep her feeding his crews all winter. Lift the bowl and untie the knot underneath. The cloth opens into her kitchen and she can walk out.
+Talk: "We opened last winter's supper. The cook asked whether the ferries were running again."
+Secret: Balan packed the cook's kitchen to save it from the flood. The crew keep ordering hot meals to hold her to a vow to serve the last guest. Lift the bowl and let her name that guest tonight.
 
 ## The Road in Clay
 house | pan
@@ -299,8 +299,8 @@ Rule: Lift your knees clear of fresh clay.
 - Patrols scratch the depth of water into tiles as they return. Drivers crawl along the road to count the wells still full.
 - One stretch sinks at a touch. Scouts practise feeling the difference between packed sand and the roof of a pit.
 - A scorpion captain feels every step on the stair. She keeps the patrol notes on hearing an ambush through rock.
-Talk: "I learnt the whole march by touch. We made it home in a sandstorm."
-Secret: Kamala laid the sinking tiles on wet sand to test recruits. She dug it from a spring beneath the barracks. Help dig a channel and she'll give your caravan first drink.
+Talk: "I learnt the march by touch. My fingers came up wet where the captain said we'd have to buy water."
+Secret: Kamala set the sinking tiles in sand from a spring under the barracks. The patrol pays a water seller to bring it back by cart. Trace the wet tiles before relief and the scouts can draw their own.
 
 ## The Pier Plans
 house | piers
@@ -335,8 +335,8 @@ Rule: Fasten the stone covers before moving a book.
 - Water drips upwards from the books. Residents look up what the wardens paid for furniture lost in the last flood.
 - A supper table sticks to the ceiling. Practise turning its bowls over without spilling soup before attempting a whole room.
 - A warden chains himself across the stair. His calculations show how to lift a street clear of a flood without dropping its people.
-Talk: "We ate upside down for a week while the river ran over our roof."
-Secret: Kiran wedged his bed against a loose peg to hold his street in the air. Moving it will drop the houses. The wardens will pay for a carpenter who can replace the peg under load.
+Talk: "Our table stayed up when the street came down. We ate upside down for a week to keep our claim."
+Secret: The wardens won't lower Kiran's bed because its weight holds the street up. They paid him for lost furniture. He'll give the money to a carpenter who can shift the load before tonight's flood.
 
 ## The Books of Hands
 house | portion
@@ -373,8 +373,8 @@ Rule: Leave the injured party a clear way down.
 - Families rehearse above the clatter of wine cups. Borrow a speech that won a neighbour's pardon last year.
 - A palm has grown round a list of offences. Press your ear to its trunk to hear what each offender still owes.
 - A vine snatches feet off the ladder. Above it lies the gardener's lesson for restoring years of growth to a tapped palm.
-Talk: "The palm apologised for dropping a bunch of fruit on my roof. Its owner still hasn't."
-Secret: Padma watered the wine to hide how much the palm drank through its roots. Catch the drops under her platform and let the judge taste how much wine the tree took.
+Talk: "The palm asked pardon for the fruit it dropped. The judge asked it to speak up from the bottom of his cup."
+Secret: Padma watered the wine because the palm drinks through its roots and repeats the judge's pardons while he's drunk. Catch the first drops tonight. The families need a sober judge to say which pardons hold.
 
 ## The Rack of Old Banks
 house | sideways
@@ -423,8 +423,8 @@ Rule: Demonstrate any correction you offer.
 - A potter guides your hands through the air. The clay on his bench follows your movements until you can shape a bowl.
 - Sleepers walk a carpet of leaves in their dreams. Lay out the turns of a road to practise going home safely.
 - A sentry sleeps across the stair with one eye open, barring the way to the lesson on hiding a town from an army.
-Talk: "That recipe had seven mistakes. I showed them one each morning and ate all week."
-Secret: Sarala laid the retired soldier's carpet towards the pass to find his old camp. Follow his muddy footprints before he wakes to see where the army sleeps.
+Talk: "I corrected seven mistakes in a recipe and ate all week. The soldier who taught it went hungry."
+Secret: Sarala laid the soldier's carpet towards his camp. In his sleep he feeds a company from a single pot. Count the handfuls before he wakes and the kitchen will hire him to teach the trick.
 
 ## The Post Loft
 house | thatch
@@ -459,8 +459,8 @@ Rule: Stand uphill of the leaf you read.
 - Trunks rasp along the carved orders that tell quarry crews when to pull together and when to scatter.
 - Each slab carries an elephant's footprint under the sand. Young haulers stand in the prints to learn where to put their weight.
 - A matriarch rolls stones down the slope at intruders. Her slab shows how to catch a falling gate on one foot.
-Talk: "My teacher felt the buried letters with her foot and read the last line aloud."
-Secret: Kesav arranged the prints to mark safe ground when he drops the old wall to make a pasture. Copy them into the yard before the haulers arrive.
+Talk: "My teacher read the last order with her foot. She sat down on it till the quarry men went home."
+Secret: Kesav set the retiring haulers' prints over the line where the old wall will fall. The quarry owes them pasture. Set out the prints again on soft ground before the crews pull and the herd can claim it safely.
 
 ## The Tables of Six
 house | wick
@@ -532,8 +532,8 @@ Rule: Lower books in closed baskets.
 - A model treasury hangs upside down above a lamp. Follow its shadow to find the shortest ladder to a vault.
 - Naga clerks squeeze between strongrooms and mark gaps wide enough for a new passage on clay plans.
 - A cashier checks every climber's deposit. He keeps the plans for fitting a new cellar between occupied rooms.
-Talk: "I watched them lower a king's ransom in a lunch basket."
-Secret: A cashier turned the model upside down to hide his private shaft. Turn it upright to trace the tenth shaft to his counting room. Bhanu pays for a rubbing of its seal.
+Talk: "I put a king's ransom down the well in a lunch basket. The clerk called out the price of a meal."
+Secret: A cashier reversed the model to hide a tenth shaft. He books deposits there as kitchen money. Turn it upright while the cooks lower dinner and Bhanu can count the extra room by the answering lamps.
 
 ## The Round Door School
 city | Nagapora
@@ -544,8 +544,8 @@ Rule: Keep the air holes clear.
 - Human readers tread water beside floating desks. Their maps mark every pocket of air along the spiral canals.
 - Families pose in all the shapes they can take. The portraits help boatmen recognise a passenger who returns as a serpent.
 - A tank judge coils across the stair. His drawings show how to change shape in deep water without dropping a passenger.
-Talk: "My aunt sat for three portraits. She wore the same necklace in every one."
-Secret: Meena's son stored air in the album's hollow spine so he could visit her without help. Borrow it and breathe through the binding to reach her submerged front door.
+Talk: "My aunt wore the same necklace for three portraits. The ferryman charged her for a family crossing."
+Secret: Meena's son stores air in the album spine to reach her door. The boatmen claim he drowned and charge her for searching. Take the album down before the next tide and bring him up to dispute the bill.
 
 ## The Hem Books
 clan | The Rain Cloth Pals
@@ -588,8 +588,8 @@ Stranger: Watch a pot until the skin on the curds cracks. Tell Asha when it happ
 Rule: Feed the hungriest reader first.
 - The first crack wakes the cooks. They compare the time with bedside notes to choose a gentle first meal after a fast.
 - The oldest cook keeps the recipe under her pillow. Wake her to learn how one warm spoonful and a breath of qi can start a whole pot.
-Talk: "I fell asleep before my first meal in ten days. They kept it warm for me."
-Secret: Asha put the last clean curds in a pilgrim's gourd to keep them away from the sweet seller who spoilt the milk. Catch him before breakfast and one spoonful can save the kitchen.
+Talk: "I slept through breakfast after ten days without food. They woke me to ask if keeping it warm broke my fast."
+Secret: Asha hid the clean curds in a pilgrim's gourd. The teacher promised to fast till the spoilt milk was replaced. Get a spoonful back before the pilgrim leaves and the teacher can start the new pot himself.
 
 ## The Noon Yard
 clan | The Shade Post Roys
@@ -599,7 +599,7 @@ Stranger: Water a driver's oxen and Bijoy will let you study the painted yard be
 Rule: Keep your shadow inside the chalk line.
 - Drivers call out distances as shadows cross a desert painted on the ground. Plan where to stop so your team rests in shade.
 - An old bull sleeps across the ramp. Beyond him lie drawings of the cuts that make a shade post follow the sun.
-Talk: "We took two posts across the salt flats. Even at noon the oxen walked in shade."
+Talk: "We took two posts across the salt flats. Now the collector says we never left town. He wants the stable tax."
 Secret: The collector kept a borrowed post to shade his toll queue. Bijoy rubbed salt into the wood so his bull would recognise it. Lead him past and he'll tug it loose for a lick.
 
 ## The Floating Tables
@@ -610,7 +610,7 @@ Stranger: Carry a loaded tray across the tank on the planks. Rekha admits you to
 Rule: Set the heaviest dish down first.
 - Planks creak over floating menus. Cooks check what the Naths put on each new leaf to make it grow large enough for dinner.
 - A palace cook pulls up the ladder after him. He keeps the table of weights for growing a single leaf big enough for a wedding party.
-Talk: "They floated the whole roast ox past us. The leaf barely dipped."
+Talk: "The ox went round on a leaf. My aunt paid the cook. The ferrymen say she owes them too."
 Secret: Rekha pressed the thieves' leaf between menu boards before the guards could destroy it. Float it in still water. Count the pairs of footprints to learn how many people crossed the noblewoman's moat.
 
 ## The Far Benches
@@ -621,8 +621,8 @@ Stranger: Stand across the square and repeat the price Tarun calls through his f
 Rule: Wait for the market women's answer.
 - Pupils chalk up the furthest bench that heard each word. Lecturers use the figures to pick a place to speak.
 - Two sisters stand at the stair with brass horns. They keep the plans for a trumpet that lets one person speak while another supplies the breath.
-Talk: "I heard the entire lecture from my bath two streets away."
-Secret: Tarun's mother lined the trumpet with wax to keep a record of disputed lectures. The last speaker named the author just as the sound failed. Draw a thorn along the grooves to hear whom he credited.
+Talk: "I heard the whole lecture from my bath. When the speaker thanked his teacher even the front bench asked him to repeat it."
+Secret: Tarun's mother kept the lecture in the trumpet wax. The speaker gave her credit on his last breath after his helper stopped blowing. Run a thorn along the groove before the sisters melt it for tomorrow's lesson.
 
 ## The Cool Court
 clan | The Red Oil Devs

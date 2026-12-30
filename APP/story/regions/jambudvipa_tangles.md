@@ -49,7 +49,7 @@ Ends:
 ## One Hip in the Butter
 Ground: grass hills | Level: 22 28 | Days: 11
 Seats: backwood landing, marrow cutting floor, nameless stake fort, smoke colour station, hide bending trench, footprint root ground
-Seen: When a wrestler falls on both shoulders and one hip in the pit on the great bull's back, the bull rolls over. The last fall laid a mile of forest flat and drove the trees through the roofs of two forts. Sixty three people died. The king who paid for the bout has promised the winner a fifth of everything under the bull when it rolls again. At {landing} the bull's hair has sawn through the white arch of a Builder's bridge. Only the two stone shoes of the gate figure are left. The pit goes by at a run between them.
+Seen: When a wrestler falls on both shoulders and one hip in the pit on the great bull's back, the bull rolls over. The last fall laid a mile of forest flat and drove the trees through the roofs of two forts. Sixty three people died. The king who paid for the bout has promised the winner a fifth of everything under the bull when it rolls again. At {landing} the bull's hair has sawn through the white arch of a Builder's bridge. Only the two stone shoes of the gate figure are left. The pit goes by at a run between them. Nandini offers the wrestlers her people's share of the prize to argue for a delay. Mayur will hear her if somebody takes her place below.
 Truth A: The pit sits on a patch of bare skin. A little digging beast lies just under it. Pin three of its air holes together and it bites deep enough to turn the bull over. The king's hunters have fed it marrow for six years to keep it there. They want the bull on its back across a ravine. There are two hundred spears set in the bottom. The next roll will take the fort down with it.
 Truth B: One wrestler can throw anything she has first rubbed down with her own hands. For nine years Rupa has worked oil into the bull a strip at a time. She needs both shoulders and a hip against the ground to get a purchase. She threw the bull from underneath her opponent. The king thinks she lost. She means to tip the bull into the only pool deep enough to drown the red cats in its coat. Last summer they ate everyone in her camp.
 Truth C: The bull has learnt the rules. It went to the bouts as a calf and rolled in the dust when the crowd gave the fall. Now the pit is so far up that it feels for the three thumps through its skin. It wants a turn on top. Each time it gets up it looks for the other wrestler. Yesterday it put one knee on a hill to see if the hill would yield.
@@ -80,11 +80,11 @@ Strands:
 - trench | Medha has pinned a piece of the bull's loose skin to a frame. | A: Hold it up. Three red tunnels join at one tooth mark. B: Rupa can throw the frame from the pit. Scrub the oil off and it stays put. C: It bears the round brand of a calf admitted to the royal pits. | ground, fort
 - ground | A man in the deepest print has laid out three sacks of butter. | A: Inside are live biters for a second bull and the huntsman's feeding spoons. B: The prints of Rupa's hands run right down the hoof in butter. A line of empty pots leads to the pool. C: The bull nudges the sacks into a triangle and waits for somebody to lie down. | fort, landing
 Clock:
-- 1 | The red cats come down the hanging roots in pairs. | beasts 3
-- 2 | The king's guests fill the last ring. The watch bar the trail. | shut
-- 2 | A cat takes Tamal off the shelf. His pole stands in the water. | dead Tamal Dongre
-- 3 | The huntsmen fire the dry grass to turn the bull. The flames take {trench}. | burnt trench
-- 3 | The return bout fills the ravine with trees, spears and broken stakes. The bull gets up on the east side. | empty 3
+- 1 | The red cats come down the hanging roots in pairs. Medha offers the temple door to whoever can skin them before the guests arrive. | beasts 3
+- 2 | The king seats his guests by the size of their bets. They fill the last ring. The watch bars the trail against the people who live there. | shut
+- 2 | Tamal plants his pole in the water to mark a way out for the crews. A cat takes him off the shelf while he waves them across. | dead Tamal Dongre
+- 3 | The huntsmen fire the dry grass to turn the bull. The guests vote to save the cane for the royal hunt. The flames take {trench}. | burnt trench
+- 3 | The king calls the return bout before the crews can bring a protest up to the pit. The bull rolls trees into the ravine and gets up on the east side. | empty 3
 Ends:
 - The fall is given in deep water. | Empty the fort under cover of the cane. Take down the spears. Get the biter, Rupa or the bull to give one last turn over the pool. Wear Medha's bait belt in the pit and hold the cats there as it goes under. | Both forts have new roofs. Your lungs will never take a full breath. The king has seized your share. | A school at {town} offers its entire purse for a lesson in throwing from below.
 - The king gets his bone. | Lure the bull across the ravine with cane and arrange the fall on the spears. | A thousand cutters eat well. The smell brings hunting packs right up to the first gate. | Three cities send champions to bid for the next hunt.
@@ -275,7 +275,7 @@ Ends:
 ## Who Is Knocking in the Salt
 Ground: hills plain | Level: 1 5 | Days: 16
 Seats: tub pairing court, half day drum ring, hide bending trench, nameless stake fort, smoke colour station, gall tasting house
-Seen: Every sound inside an empty salt tub comes out of every open tub made from the same tree. Somebody is beating four strokes over and over. In rain that means drop the goods and run east. A thousand carts have turned. Nine drivers died under the wheels. At {court} they pay 4 CC and a leaf of rice to sit on a lid and lift it when a woman waves a spoon. She has a question for the other end.
+Seen: Every sound inside an empty salt tub comes out of every open tub made from the same tree. Somebody is beating four strokes over and over. In rain that means drop the goods and run east. A thousand carts have turned. Nine drivers died under the wheels. At {court} they pay 4 CC and a leaf of rice to sit on a lid and lift it when a woman waves a spoon. She has a question for the other end. Champa wants a stranger to repeat the answer in front of the drivers. They trust a voice from a tub more than a watchman who draws a wage from the salt train.
 Truth A: Forty diggers are shut in a salt shed under a fallen bank. They have one tub and a hammer. A guard taught them four strokes for help. The bank fell across the old black palm gutter of a Long File shed at {trench}. Air still comes down the gutter. The captain of {fort} told the watch he had counted all his people in. He counts only those who draw a wage. The diggers work for a share.
 Truth B: Dinakar, rear guard for {house}, has a tub in a cart under a load of hides. His men beat the retreat when the rain hides the smoke towers. They want the forty carts of gall left on the road. Shefali has sent out forty carts of her own with a monk to pronounce the goods abandoned. The guard has taken a bed in the eye ward in payment. His wife has been waiting a year for an operation on her eyes.
 Truth C: A cooper at {ring} has four iron hoops to drive down on each new tub. He works inside an empty tub to keep his feet out of the mud. The cooper drives each hoop home on the tub between his knees with one heavy blow. The company has just ordered six thousand tubs out of one great banyan. The last time the road heard him at work there were only three tubs open and all three were in his shop.
@@ -306,11 +306,11 @@ Strands:
 - station | Anil holds a wet rag above a tub and follows the beat with a finger. | A: The beat gets weaker until a fresh hand takes over. The change comes with a cough. B: Every time the tower shows through the rain the knocking stops. A cart down below shows a white cloth. C: After every tenth set there is a long roll. Ten tubs roll down the ramp together. | ring, fort
 - gall | Shefali has a monk in the front cart. | A: He took the diggers' vows and knows the way to their air hole. B: His fee is one load. The promise in the rear guard's voice comes plainly through his open sample tub. C: He blesses each new batch. He can stop the noise by calling for his fee at any point in the work. | court, station
 Clock:
-- 1 | Drivers buy up the last soft caps at {trench}. | price hide 3
-- 2 | The salt train meets the retreat head on. The two lines fill the cut. | shut
-- 3 | The people of two roadside hamlets leave with the last rice carts. | empty 2
-- 4 | A driver beats Anil Ghantage to death with the drum stick. | dead Anil Ghantage
-- 6 | The watch goes home. Long noses lift the lids on six miles of carts. | beasts 3
+- 1 | Drivers buy up the last soft caps at {trench}. Each wants the right to hear the warning without having to pass it on. | price hide 3
+- 2 | The salt train meets the retreat head on. The two lines fill the cut while the captains argue which city taught the signal first. | shut
+- 3 | The people of two roadside hamlets leave with the last rice carts. They take the lids along to show the gate why they came. | empty 2
+- 4 | Anil Ghantage beats the order to advance over a driver's open tub. The driver hears his family calling inside and kills Anil with the drum stick. | dead Anil Ghantage
+- 6 | The watch goes home when the cities refuse to pay for a warning anyone can give. Long noses lift the lids on six miles of carts. | beasts 3
 Ends:
 - The salt is scattered. | Leave the four beats unanswered and the road blocked. | The grass stands high through the spokes. A guard earns twice a mason's pay to go a mile west. | A prince offers the whole trail to whoever brings back the forty loads.
 - The road hears one drum. | Find the hand with the hammer. Stop the blows and get the two cities to order every tub bound shut at all times on the road. | The carts move again. A man shut in a shed can beat his hands raw without raising help. | The diggers put a silver a head into a fund for their own tower.
@@ -320,7 +320,7 @@ Ends:
 ## The Stones Fall East
 Ground: grass hills | Level: 23 29 | Days: 8
 Seats: nameless stake fort, horn sounding ridge, backwood landing, ladder wall quarry, smoke colour station, marching formation yard
-Seen: When the long bone strikes the hollow in the side of the Dinner Gong, every standing stone for miles falls towards the sound. The beast stands in the west. This morning the stones fell east. At {quarry} the cutters are still getting the dead out from under a row of slabs. At {fort} a woman who can hold a gate up on one hand has both hands under a stone and her knees are going into the rock. Eight little rings stand between the sound and a cliff that leans over the only road home. When the pull turns west again the cliff will fall into the road.
+Seen: When the long bone strikes the hollow in the side of the Dinner Gong, every standing stone for miles falls towards the sound. The beast stands in the west. This morning the stones fell east. At {quarry} the cutters are still getting the dead out from under a row of slabs. At {fort} a woman who can hold a gate up on one hand has both hands under a stone and her knees are going into the rock. Eight little rings stand between the sound and a cliff that leans over the only road home. When the pull turns west again the cliff will fall into the road. Tarika needs somebody to take her load while she gets her feet out. The companies insist on hearing which of their rings she means to save first.
 Truth A: There are two Dinner Gongs. A young one lies on its side in the hollow east of {ridge}. The long bone swings across its ribs when it tries to stand. The old one has packed grass into its own hollow. It is waiting for the young one to follow. The prince who hired the cutters has put thirty gold on each flake of bronze from the little one's side. His climbers have tied its legs together.
 Truth B: A founder can make a second gong by fitting the fallen flakes together on the inside of a great horn. The prince tried it on the east face of {ridge}. He wants to pull down the towers of {foe} in one morning. The first stroke killed the men who swung the ram. It still hangs on its ropes. The wind from the old beast's hollow sets it swinging each time the beast draws breath.
 Truth C: A bronze flake driven into a standing stone makes that stone take the place of the gong when the bone strikes. The biggest flake takes the whole sound. A master from {yard} drove one into a pillar east of the forts to hold the cliff back during a retreat. The chief of {house} has kept it there to keep the cliff off his new quarry. Every blow drives the flake deeper. In eight days the pillar will split and the cliff will come down on the road.
@@ -351,11 +351,11 @@ Strands:
 - station | Arati has a strip of black cloth stretched between two sticks. | A: Through the slit one sees grass hanging out of the great hollow and another bare hollow below. B: The cloth streams towards the beast as the ram lifts clear of its bed. C: The edge gives the height of the pillar. A fresh split runs a spear length below the flake. | quarry, ridge
 - yard | Vikram has set eight bricks upright in a bowl of sand. | A: Two trails of shaking sand meet under the smallest brick. His scouts have brought back a tuft of soft bronze down. B: A little horn lined with flakes knocks all eight over when tapped. The prince's seal is on the handle. C: A chip tapped into one brick draws the other seven towards it. Vikram still has the chisel he used on the pillar. | ridge, landing
 Clock:
-- 1 | Both bowls spill at {fort}. Black smoke goes up over the first three rings. | shut
-- 1 | The last runner sees Tarika Shirsat go down under the join. | dead Tarika Shirsat
-- 2 | The foot of the ridge comes away. Two camps leave their ropes hanging. | empty 2
-- 1 | The beasts that fed outside the little rings come in to the wells. | beasts 4
-- 3 | The eastern slope gives way. The prince fires the last stockade to turn the beasts. | burnt fort
+- 1 | Both bowls spill at {fort}. Black smoke goes up over the first three rings. The companies send their own carts out ahead of the stone crews. | shut
+- 1 | The last runner stops to take Tarika Shirsat's name for the wall at home. She asks him to put down his pen and push. The join comes down on her. | dead Tarika Shirsat
+- 2 | The foot of the ridge comes away. Two camps leave their ropes hanging as proof they held their ground until the road broke. | empty 2
+- 1 | The beasts that fed outside the little rings come in to the wells. Refugees have to buy water from the same crews they paid to guard it. | beasts 4
+- 3 | The eastern slope gives way. The prince fires the last stockade to turn the beasts. His herald calls the fort a sacrifice and the garrison demands a funeral fee. | burnt fort
 Ends:
 - The hill lies across the trail. | Leave the second sound to bring down the rings. | A cart takes twenty days round the fall. There are bones on both sides of every turn. | Two cities offer a seat on the auction bench to anyone who cuts a shorter way.
 - The falls go west again. | Free the young one, drop the ram or prise out the flake while the carts are still running. | Seven forts stand. The western road under the cliff is a grave for the last convoy. | The kin of the drivers have hired a master to bring the prince down off his tower.
@@ -365,7 +365,7 @@ Ends:
 ## Grease the Wheels Before You Go
 Ground: grass hills | Level: 6 13 | Days: 24
 Seats: tub pairing court, hide bending trench, footprint root ground, marrow cutting floor, half day drum ring, nameless stake fort
-Seen: A furrow mouth will follow a track greased with the white fat from behind its jaw until it eats the wheel that laid it. A hunting captain needs sixty more relief carts greased by dark. He pays in advance. He says the beasts will eat the spare wheels slung behind. At {ring} a woman points to a spare wheel with the paint still fresh. The oxen, the driver and the first six beds have gone. The hunters brought eleven fine cores to the scales yesterday. The temple put up the money for the hunt.
+Seen: A furrow mouth will follow a track greased with the white fat from behind its jaw until it eats the wheel that laid it. A hunting captain needs sixty more relief carts greased by dark. He pays in advance. He says the beasts will eat the spare wheels slung behind. At {ring} a woman points to a spare wheel with the paint still fresh. The oxen, the driver and the first six beds have gone. The hunters brought eleven fine cores to the scales yesterday. The temple put up the money for the hunt. Nalini wants a driver to take that wheel to the temple. Only those who paid for the hunt may question the captain there. She means to show what a driver paid.
 Truth A: The captain has sold the company a hunt at a ford where the ground is too hard to dig a pit. He sends the carts down the ramp into soft mud at {ground} instead. His spears wait under the ramp. When the beasts open wide for a turning wheel the men go straight in under the tongue. The captain has taken the brakes off the carts so the drivers cannot stop short.
 Truth B: The captain has sold the rights to the hair of the yellow roots under three camps. The people at the pools refuse to move till the ground cools on the other side of the ridge. He has arranged a visit to each camp by the relief carts. He pays the hunters a second share for letting the beasts feed till the last hut comes down. The men bring back the brass rings from the tent poles for proof.
 Truth C: The temple pays the captain for every cart lost on the sick road. His partners on the bench of {house} send out a new cart at six times the price. Yesterday's carts had a team and a driver apiece. Each had orders to wait for patients at a different bend. The captain reckons a dead driver costs him one hunter's share. He has sent home eleven purses. The drivers never drew a hunter's wage in their lives.
@@ -396,11 +396,11 @@ Strands:
 - ring | The man under the drum draws his journey in spilled rice. | A: His brake rope came away in his hand at the top of the ramp. B: He was told to circle the tents till the poles fell. C: He waited alone for a patient on a bend where the captain's partner came to count the teams. | court, floor
 - fort | Kanchan opens a purse. Two slips of palm leaf fall out. | A: One pays the family. One pays a spearman below the ramp by the cart. B: The second gives double pay for the last brass ring in a camp. C: The second bills the temple for six carts in place of one. The bench takes five shares. | ground, ring
 Clock:
-- 2 | The first ten beds go west. The hunters follow with clean jars. | price oxen 2
-- 4 | The people at two pools see the grease and leave their tents standing. | empty 2
-- 3 | The watch finds the driver and Nalini Vatikar dead under the drum. | dead Nalini Vatikar
-- 6 | A line of wet mouths lies end to end along the relief road. | shut
-- 9 | The company burns the cart beds and the share rail at {fort} before going east for the sale. | burnt fort
+- 2 | The temple blesses the first ten beds going west. Families buy oxen to bring their sick back themselves. The hunters follow with clean jars. | price oxen 2
+- 4 | The people at two pools see the grease and leave their tents standing. They cut the household marks off the doors so the company cannot charge them for bait. | empty 2
+- 3 | Nalini Vatikar and the driver go to sound the alarm. The watch finds them dead under the drum, the painted wheel still between them. | dead Nalini Vatikar
+- 6 | A line of wet mouths lies end to end along the relief road. The auction guard refuses to leave the scales until the priest rules who owns a live catch. | shut
+- 9 | The company burns the cart beds and the share rail at {fort} before going east for the sale. Nobody at the scales can prove which dead drivers had a share. | burnt fort
 Ends:
 - Your purse comes home full. | Let the sixty carts go and the sale stand. | The company holds every hunting lease for a day's walk. The sick ride east tied to poles between oxen. | The captain gives you a pot of fat and the route of a rival company's pay cart.
 - The hunters go hungry. | Tip the fat into a pit, call in the carts and break the seals before the sale. | No more wheels are greased. The guards took their wages from the pool camps on the way home. | Rohini's kin post a price for every guard they can name.
@@ -500,7 +500,7 @@ Ends:
 ## Bow Practice in Yamato
 Ground: hills grass | Level: 12 20 | Days: 96
 Seats: marrow cutting floor, horn sounding ridge, nameless stake fort, hide bending trench, tub pairing court, smoke colour station
-Seen: Draw a bow backed with a strip of western jaw and the rest of that jaw bites down here at home. Forty forts use the great jaws for gates. Yesterday an archer in Yamato shot six arrows at a straw deer. At {fort} the teeth came together six times on a rice cart. The driver and both guards died at the first bite. The island smith showed the whole match in his talking mirror. A prince of {town} has bought the next forty gates. Tomorrow a master without a temple is coming to collect a gold tael a tooth for keeping the gates open.
+Seen: Draw a bow backed with a strip of western jaw and the rest of that jaw bites down here at home. Forty forts use the great jaws for gates. Yesterday an archer in Yamato shot six arrows at a straw deer. At {fort} the teeth came together six times on a rice cart. The driver and both guards died at the first bite. The island smith showed the whole match in his talking mirror. A prince of {town} has bought the next forty gates. Tomorrow a master without a temple is coming to collect a gold tael a tooth for keeping the gates open. Tejas wants someone to ask the smith for a pause while he gets food through. The lord's archers will interrupt practice for a fellow pupil. They have never heard of the fort.
 Truth A: The teeth bite only while a strip still has a live thread of white sinew on it. The master taught the cutters to leave it on. It gives a weak archer the pull of a strong one. He has sold the trick to an island lord who wants to win the autumn matches. He means to charge the forts for scraping the other ends of the threads out of the sockets. A butcher can do it with a hot spoon.
 Truth B: A bow and a jaw bite together when both bear the same pair of cuts from a Long File sandal sole. The master's pupils stamp the wet bone with their heels to keep the pieces of a kill together for sale. One pupil sold her pair to a bow shop in Yamato. A thousand bows there now carry the same mark as a dozen gates. The master needs the gold to buy the sandals back. A plane will take the cuts off any jaw in reach.
 Truth C: The master's great art lets him close every mouth he has fed with his own hand by crooking a finger. He fed the captive beasts through the bars before each hunt. The trick still works on the bare bone. Now he watches the archers in the smith's mirror and bends his finger when they draw. No bow has any power here. He wants the companies to turn the whole trade in bow strips over to his pupils. He has yet to find a way to make a jaw open against a wedge.
@@ -531,11 +531,11 @@ Strands:
 - court | Dipika covers the glass with a cloth and calls for three draws from behind it. | A: Only the gate that supplied the strip bites. The smith shows the white thread under the binding. B: Three gates with the same heel mark bite together. The smith holds up the sole he bought. C: Nothing moves till the cloth comes off. A pretended draw in full view brings the teeth down. | ridge, floor
 - station | Kshama has punched the hours of the bites in a strip of dry hide. | A: The gates stop biting in the order the master's spoon goes round. B: All twelve gates that bite at noon came from one stamping yard. Their strips left on different ships. C: There is a gap at the master's dinner hour even on the day the archers shot till dark. | trench, ridge
 Clock:
-- 6 | A bow breaks at practice. The last rice driver refuses to enter the teeth. | price rice 3
-- 10 | The garrisons take to climbing over the gums. The trade road shuts. | shut
-- 20 | A pair of pupils dies holding a jaw up. The others burn the bending poles at {trench}. | burnt trench
-- 25 | The archers begin trials for the lord's guard. Five companies leave by the well passages. | empty 5
-- 35 | The retreat reaches the dome. Beasts feed on the rice between the teeth. | beasts 4
+- 6 | A bow breaks at practice. The last rice driver refuses to enter the teeth until the smith swears on the mirror that every splinter is accounted for. | price rice 3
+- 10 | The garrisons climb over the gums. Porters demand the wage of a man who enters a beast to cut out its core. The merchants turn back. | shut
+- 20 | A pair of pupils dies holding a jaw up. The others burn the bending poles at {trench} as their share of the pyre and demand the master pay for the rest. | burnt trench
+- 25 | The archers begin trials for the lord's guard. Five companies leave by the well passages, carrying their gate gods down in buckets. | empty 5
+- 35 | The retreat reaches the dome. The city feeds the gate crews from the guards' pot and sends the drivers outside to claim their rice between the teeth. Beasts are eating it. | beasts 4
 Ends:
 - The lord has a fine shoot. | Leave the jaws in place through the trials. | The smith sells bows to every island in reach. The western buyers now pay a gold piece for a handful of lamp fat. | A fort sends its last guard across the sea to challenge the winner.
 - The master holds the keys. | Pay by the tooth and give his pupils the gate work. | Every cart passes under a pupil's hand. The old gate crews live on what the pupils let fall. | Yatin offers a little king a gate that can take the head off a single rider in a file.
@@ -545,7 +545,7 @@ Ends:
 ## The Laugh on the Flat Stone
 Ground: plain hills | Level: 3 10 | Days: 21
 Seats: witness roost, half day drum ring, flour line mills, invitation ground, refuge stake field, garland race beds
-Seen: Here a lie that gets a laugh on the debate stone comes true till the speaker lowers the raised arm. Yesterday a monkey with a brass licence said he had bought the whole district for a mango. The crowd laughed. Every rent box opened at his touch. He took out a copper and paid a porter to hold his elbow. Eight rent men died trying to get through the crowd. {house} has offered the monkey his weight in gold to scratch his nose. He says he would like to hear the other side.
+Seen: Here a lie that gets a laugh on the debate stone comes true till the speaker lowers the raised arm. Yesterday a monkey with a brass licence said he had bought the whole district for a mango. The crowd laughed. Every rent box opened at his touch. He took out a copper and paid a porter to hold his elbow. Eight rent men died trying to get through the crowd. {house} has offered the monkey his weight in gold to scratch his nose. He says he would like to hear the other side. The widows ask for a speaker who can make him laugh. They want the money owed to their husbands paid out while the boxes still open.
 Truth A: The old stone takes laughter from the mouths of the judges alone. The white crow who keeps score has a cough that sounds exactly like a laugh. She sits up half the night coughing. The other judges have gone home. A second speaker can take over by raising an arm and winning a cough for a better claim. He wants the porters to say they own the road. They fear a year in service if they lose.
 Truth B: The stone grants the lie to whoever made the crowd laugh. The monkey got a polite clap. A flower girl behind him did an excellent turn as the tax man biting into a mango and finding a copper inside. She still has one arm up inside a hollow garland pole. The monkey rented his licence to her for the day. Under the terms of the hire he may open the boxes for her. She wants the eight men's widows to collect in future.
 Truth C: Every laughing listener makes the lie good on the property that listener owns. The rent boxes belong to a club of collectors. All eight partners laughed. The ninth share belonged to a dead woman whose heirs have yet to meet. Her box is shut. The monkey needs one living heir on the stone to find out where the club hid ten years of road money. He has been paying the porters himself.
@@ -576,11 +576,11 @@ Strands:
 - mills | One box has a skin of flour over the seam. | A: A small lie about flour gets it open when the judge chokes. B: It opens for the flower girl's free hand. C: Its mark matches the purse. Let the heir laugh at a fresh sale and try again. | beds, ring
 - roost | The deputy has a little row of fruit stones for the score. | A: Each marks a fit of coughing. B: Each marks a turn by the girl behind the speaker. C: Each bears a different collector's house mark in wet ink. | ground, field
 Clock:
-- 2 | All carts must wait for a ruling on the toll. | shut
-- 3 | The porters eat the last of the offerings. | price rice 3
-- 4 | The captain sets fire to the paper loft at {ground}. | burnt ground
-- 5 | The widows go to {foe} for spears. Two settlements follow them. | empty 2
-- 7 | The relief of the stone begins with a volley from each house. | war
+- 2 | A driver offers the toll in mango stones. The judges call for the man who sold the fruit to value them. All carts must wait. | shut
+- 3 | The porters eat the last of the offerings. Pilgrims buy up the rice to feed the men who hold the elbow up, hoping to get their rents back. | price rice 3
+- 4 | The captain calls for a public reading of the accounts. While the clerks carry out the paid bills he sets fire to the paper loft at {ground}. | burnt ground
+- 5 | The widows go to {foe} for spears when the club demands receipts for the wages. Two settlements follow them with their empty pay bags. | empty 2
+- 7 | Each house sends men to relieve the porter at the elbow. Each claims the other is about to pull it down. Both fire before the judges can call a vote. | war
 Ends:
 - A road for a mango. | Show whose laugh or joke counts. Win the road for the carriers in open debate and stake your own next ten years of work on the missing bridges. | You sleep in a plank shed. Eight widows keep the books in public and even the lame get through by dusk. | The bridge crews demand a hearing about the price of timber.
 - The boxes go upstairs. | Help the captain get the arm down and take the accounts to {house}. | The club has a new name. Porters may cross free with a soldier on their backs. | The monkey opens a school for soldiers.
@@ -590,7 +590,7 @@ Ends:
 ## The River Takes Off Its Skin
 Ground: river plain | Level: 5 13 | Days: 30
 Seats: shed skin ford, elephant council bath, vow ballast yard, garland race beds, flour line mills, dome spill gardens
-Seen: Once in a hundred rains the river sheds a clear skin. Water runs along the inside even when the skin is hung up to dry. At {ford} a thousand naga have come to help peel it off. Halfway through the work the river went dry. The whole flow is pouring out of a little tear above the rice flats. Thirty farmers have drowned. The elephants of {house} have orders to tread the skin flat at noon tomorrow. A naga surgeon has laid herself across the fold.
+Seen: Once in a hundred rains the river sheds a clear skin. Water runs along the inside even when the skin is hung up to dry. At {ford} a thousand naga have come to help peel it off. Halfway through the work the river went dry. The whole flow is pouring out of a little tear above the rice flats. Thirty farmers have drowned. The elephants of {house} have orders to tread the skin flat at noon tomorrow. A naga surgeon has laid herself across the fold. Nalini wants a witness to feel inside the fold before the elephants step on it. The farmers on the bank want the witness to put a hand in their flooded grain bins first.
 Truth A: A river grows a new skin in the shelter of the old one. The peelers took both together. A line of silver eggs lies between them. The surgeon can part the two along that line with a blunt spoon. A tread will burst the eggs and stick the layers together for good. The peelers started early because the council promised the first clear length to a prince for a roof over his baths.
 Truth B: The old skin comes away with every stream that fed the river in its first year. One of those streams now runs under the floors of six hundred houses. The new mills draw on it. Each turn of a millstone winds another length round the shaft and pulls the tear wider. Flatten the skin here and the water will come out under the houses. The head miller has a plan of the buried course on his wall.
 Truth C: The river has a head at either end. In the last shedding the elephants held one end shut while the naga turned the other downstream. This time the elephants at the far end are on strike for dry beds. Water from both ends meets at the tear. Give either crew a dry place to lie and they will hold one end for a day. The council has been letting the sleeping banks to gardeners.
@@ -621,11 +621,11 @@ Strands:
 - beds | A wet bundle has soaked a prince's pillow. | A: The offcut parts easily along a row of eggs. B: A side tube in the scrap fits the plan of the public drain. C: Pinch either end of the scrap and the middle stops leaking. | yard, gardens
 - gardens | Six elephants stand asleep against a fence. | A: They brought spoonfuls of eggs from a second film still on the bank. B: Their feet feel a branch pulling tight under the houses. C: Their foreman has the last shedding order and six hundred cancelled bed tickets. | ford, beds
 Clock:
-- 1 | The first tread at the outer edge sends water across the cart road. | shut
-- 2 | Tenants abandon the low banks. | empty 3
-- 4 | The mills run out of dry grain. | price flour 5
-- 8 | A fight over the last dry mound ends with Ratan under a tusk. | dead Ratan Murkute
-- 15 | The full line treads. The river cuts a channel through the rice flats and takes the houses along it. | empty 6
+- 1 | The first tread at the outer edge sends water across the cart road. The elephants ask for an order they can show the families of the drowned. | shut
+- 2 | The tenants leave the low banks carrying wet clods to the rent court. The landlord has asked for proof that the river took their fields. | empty 3
+- 4 | The mills run out of dry grain. Householders scrape up yesterday's flour lines to draw again. The poor sleep in the doorways of the rich. | price flour 5
+- 8 | Ratan offers the last dry mound to guests who can swim. A family tries to put a bed there. Ratan dies under a tusk trying to drag it clear. | dead Ratan Murkute
+- 15 | The full line treads while the judges argue who may speak for the river. It cuts a channel through the rice flats. Houses float past the court with tenants still on the roofs. | empty 6
 Ends:
 - The old bed fills. | Prove what holds the water up. Part the films, unwind the branch or hire the sleepers as needed. Give your own weight by vow to hold the join for twelve rains. | Boats pass above your shoulders. The flats bear rice again. The prince takes the surgeon's house in payment. | The boatmen ask for a second living post upriver.
 - The prince swims. | Turn the tear into the palace tanks and cut his roof free. | Courtiers dive from the eaves. Farmers buy back their water by the jar. | The palace fish demand a seat on the council.
@@ -680,8 +680,8 @@ Ends:
 ## How Far Up Does It Hurt
 Ground: grass hills | Level: 6 14 | Days: 18
 Seats: backwood landing, marrow cutting floor, footprint root ground, gall tasting house, smoke colour station, nameless stake fort
-Seen: The great beast lying across the western trail feels a cut anywhere in the wood on its back. A single axe stroke makes it kick a trench a mile long. Nine hundred woodcutters live up there. Somebody is chopping steadily through the night. At {fort} men sleep with their boots on and a mouthful of dry rice. The last kick buried forty of them. {house} has sent up a surgeon with enough gall to put the beast to sleep for good. Its weight will close the trail for a generation.
-Truth A: The cutters have braced a falling tree over their village. They take a chip out of the trunk each time the beast breathes out so the tree will fall clear. The chips drop down a hollow root into a pool of gall. A rope from the landing could swing the crown away. The landing master cut the long ropes to sell as short ones when the wood went dear.
+Seen: The great beast lying across the western trail feels a cut anywhere in the wood on its back. A single axe stroke makes it kick a trench a mile long. Nine hundred woodcutters live up there. Somebody is chopping steadily through the night. At {fort} men sleep with their boots on and a mouthful of dry rice. The last kick buried forty of them. {house} has sent up a surgeon with enough gall to put the beast to sleep for good. Its weight will close the trail for a generation. Sonali wants cloth bright enough to signal through the leaves. The surgeon will wait for an answer if somebody can tell him who up there has the right to speak for the wood.
+Truth A: The cutters have braced a falling tree over their village. They take a chip out of the trunk each time the beast breathes out so the tree will fall clear. The chips drop down a hollow root into a pool of gall. A rope from the landing could swing the crown away. The landing master sold the rescue ropes in short lengths to pay the cutters' dome dues. He still has the receipt. It promises shelter to every soul up there.
 Truth B: The noise comes from inside the beast. The Grass Surgeons left a row of men in a deep sleep in a rib to wake if the bone broke again. The break came yesterday. They are chopping splints out of living roots and driving them into the gap. They need a long strip of dead bone. The fort has a roof made of just such strips. The men below take the tapping for a demand to surrender.
 Truth C: The beast chops its own wood. It has a little hard beak at the end of its tail. A bitter root growing through the hide will make it turn on its back to rub unless it gets the root out. The root diggers have kept it alive with buckets of dung. A finger of it pays for a year's work. The kick comes when the beak bites too deep.
 People:
@@ -711,11 +711,11 @@ Strands:
 - station | Blue smoke hangs in a gap. | A: Hands up there wave a short length of rope towards the crown. B: Smoke draws down into a split and comes out of the beast's side. C: A beak cuts a clean path across the smoke. | ground, fort
 - fort | The carpenter taps a question against the roof. | A: Cutters answer from high up with the sign for a hauling crew. B: A reply from below gives the width of the missing bone in hand spans. C: A tail rises at the noise with a mouthful of white fibres. | gall, landing
 Clock:
-- 1 | One kick scatters the escort beasts among the tents. | beasts 2
-- 2 | The cutters' buyers strip the fort of spare planks. | price timber 4
-- 3 | A swinging basket takes Pandu off the landing. | dead Pandu Shelke
-- 4 | The high fire falls into the store at {station}. | burnt station
-- 8 | The surgeon pours in the last jar. The trail sinks under a mountain of meat. | shut
+- 1 | One kick scatters the escort beasts among the tents. Their keepers refuse to call them back within reach of the surgeon's dose. | beasts 2
+- 2 | The cutters' buyers strip the fort of spare planks. They have promised the city a season's timber and the contracts say nothing about where it grew. | price timber 4
+- 3 | Pandu tries to weigh a load before it touches ground to settle whether the fort can tax it. A swinging basket knocks him off the landing and kills him. | dead Pandu Shelke
+- 4 | The high fire falls into the store at {station}. The bucket crew saves the gall first. The men who lost their bedding ask to sleep in the surgeon's tent. | burnt station
+- 8 | The surgeon pours in the last jar. The trail sinks under a mountain of meat. The fort sends for a funeral crew. The city sends butchers with a hunting licence. | shut
 Ends:
 - The herd moves on. | Find the wound. Swing the tree, fit the bone or salt the root clear. Spend your fortune on a new roof and carry the wounded through the first crossing yourself. | The high village sends down a basket of fruit each morning. The fort takes half for passage. | A second beast arrives with a ladder tied round one leg.
 - A trail over the top. | Give the dose early and cut steps up the flank while it settles. | The fort sells climbing rights. The woodcutters have to haul water up the steps each night. | A king offers gold for a stair down the other side.

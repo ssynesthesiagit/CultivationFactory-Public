@@ -1,7 +1,7 @@
 # City
 name: Ghatika
 size: town
-trades: Buy a measured rest between shifts or sell a good long breath to a temple choir.
+trades: At the tank a singer can sell a long breath. A tired man can buy it back as rest.
 
 # Places
 - The Chin Pool | Singers kneel chin deep and blow a line of bubbles beneath a marked plank. A breath long enough to reach the nail wins a paid audition.
@@ -10,7 +10,7 @@ trades: Buy a measured rest between shifts or sell a good long breath to a templ
 - The Last Fritter | A cook drops batter when a bowl sinks and fishes it out at the next. A copper buys the brown ones and an apology for the others.
 
 # People
-- Itaveli | The Chin Pool | A stout frog woman of 35 with a yellow throat, she hires singers and speaks on the inward breath. | She needs a bass who can finish a hymn with both knees bent. She offers 6 CC to bring the best diver from the ledger.
+- Itaveli | The Chin Pool | A stout frog woman of 35 with a yellow throat, she hires singers and speaks on the inward breath. | The choir insists a hymn takes a whole breath. She pays 6 CC to fetch a diver who can finish it on the way down.
 - Kerumon | Four Pillow Lane | A bald man of 59 hires out bolsters and wakes a guest by gently pulling one eyebrow. | A guest left a whole shift unclaimed. He offers the bed to anyone who finds the man's other three employers before dark.
 - Amminiqa | The Wet Ledger | This half-spirit clerk of 21 has black fingertips and counts aloud even when her lips are shut. | Her own stick has a wet nick for a shift she slept through. She pays 4 CC to find who stood in for her.
 - Tiruvak | The Last Fritter | A bronze spirit of 67 with a round green belly, he cooks in silence and eats the evidence promptly. | A batch came out raw while his bowl sank twice. He offers breakfast for a matching bowl borrowed from a temple.
@@ -36,7 +36,7 @@ With: The Nail Choir | Their spare voices cover the calls when the regular hands
 - The cook is floating a fritter in a bowl to see which sinks first.
 - A row of clerks has turned its sticks over to dry the afternoon side.
 - Somebody has chalked an ear on the pavement directly above the answering bell.
-- The eyebrow puller has come up with a fine low note and a mouthful of duckweed.
+- The singers have held the last note past a change of shift. Who owes the overtime?
 
 # Schemes
 ## The waking chord

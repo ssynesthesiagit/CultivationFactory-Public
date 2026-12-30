@@ -54,8 +54,8 @@ Since: Grain jars have a hand mark showing where to tip.
 
 # Matters
 ## {who} has a bet running at Throat Kiln. They say the potter answers from two jars. They ask {name} to tap a tune on both bellies and listen for a reply with Luma Tora. The fee comes to 6 CC and a sling. If the matter stands till supper, the mouths will be sealed for firing. Half the neighbours have already left their work to go and see for themselves. Nobody wants to be first to try.
-- A pipe joins the two necks under the drying floor. There is still time to catch it happening again.
-- A second potter is shut inside the wrong order. The marks are easiest to see in the early light.
+- The potter made speaking pipes for a keeper. One voice can drive two files if both pass close enough.
+- His dead partner answers out of the clay. He used her share of the bank against her last wish.
 ## At Duck Stair the highest duck is wet before the lowest. {who} saw it happen and they have been telling the story all morning. They need {name} to follow the wet mark up the bank in the company of Luma Uru. The fee comes to 3 CC and a grain sieve. Unless someone settles it by dusk, the carts will abandon a night of loading.
-- A lookout poured his drink on it to send the carts uphill. The first customer of the day can swear to it.
-- Water is coming through the bank from a lake above. The people on the early shift saw the whole thing.
+- The lookout spent his draw to start a flood scare. His wife has gone down alone for the bones in the bed.
+- The high lake is leaking. The clay under the ducks holds the print of a fish bigger than the stair.

@@ -19,8 +19,8 @@ trades: Buy dry pepper by the stair it reached and hire a pair of hands to move 
 # Powers
 ## The Dry Crack
 a spice graders' guild | the grading of spilled pepper | Duan Xiuying | 2
-The graders sit one above another and bite a single grain from each sweep. A good dry crack sends the sack up a step in price. A soft grain buys the nearest cook a cheap pot of sauce.
-Secret: Duan wants Cai to reserve a clear stair for pepper sweepers during the last dry hour. She has laid white cloths behind the moving stalls to show the owners how much pepper leaves on their wet feet.
+The graders sit one above another and bite a single grain from each sweep. A good dry crack sends the sack up a step in price. A soft grain buys the nearest cook a cheap pot of sauce. Wet feet pepper a white cloth.
+Secret: The Duan spice fleet is paying for the moving permits. White cloth behind the stalls shows Cai how much pepper goes away on wet feet. A clear stair for sweepers in the last dry hour will keep his name off the bill.
 Against: The Walking Tables | The tables go straight through the best grooves on their way uphill.
 With: The Walking Tables | The graders sell damp grains for sauce and hire the carriers to move the dry sacks clear.
 
@@ -33,10 +33,10 @@ With: The Dry Crack | The carriers buy the sweepings for their kitchens and get 
 
 # Goings
 - A pearl window is going upstairs with a customer still choosing on the other side.
-- Three diners are climbing backwards to keep the sauce in sight.
-- The lowest dry rag has a horsehair bow tied in its tail.
-- A pilot has put a pepper grain in each ear to practise reading flags in silence.
-- The mare at the window is waiting for the second verse of a stable song.
+- Water fixes the pepper duty by the highest wet tread.
+- A host takes the seaward handle of a caller’s shop.
+- A sweeper gives the spice back by the footprint. The crew cuts her share.
+- A runner warns the cellars of the tide. They are full of fish.
 
 # Schemes
 ## The pepper stair

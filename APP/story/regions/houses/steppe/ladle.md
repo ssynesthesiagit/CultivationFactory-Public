@@ -39,7 +39,7 @@ wants: beasts plants
 - clerk | Wood Counter Batsukh | The Wood Counter's Tilt | A bald man of fifty who can judge the weight of a sack of dry dung by lifting one corner. | He allots fuel to forty fires and has no more power over fire than any other mortal. His wife needs fuel for a bakery of her own. He has begun to give her a stick out of each load.
 - judge | Captain Tungalag | The Wood Counter's Tilt | At seventy she has to lean into the light to see a face. She knows every cook by the way they walk. | She struck the deepest dent in the Ox Pot stopping a fight between her sons. One is coming home at last and she wants the other to fetch him in under smoke.
 - inn | Baker Dulguun | The Dough Tent | A small man of thirty with a fine white dusting on his black braids. He loves a long story at bedtime. | His father sold the family oven to bring him home from the mine. He is baking for two captains on the same morning to buy it back.
-- mate | Khulan of the Third Fire | The Flour Train | A rosy woman of nineteen with a nose for burnt flour and an alarmingly good imitation of the khan. | She wants a seat on the cart going out to buy dung. The young man she hopes to marry is on the other end of the bargain.
+- mate | Khulan of the Third Fire | The Flour Train | A rosy woman of nineteen with a nose for burnt flour and an alarmingly good imitation of the khan. | She and a dung seller mean to marry. She needs a seat on the buying cart to smell his fuel burning before she says yes.
 - mate | Little Batmend | The Practice Hitches | He is sixteen, very large and gentle with the ponies. He has given each a name out of the war songs. | His father leads a band of avengers for Red Threshold. He wants to learn how to take a sword from a man's hand before his father comes to fetch him.
 - mate | Oyu the Lamp Trimmer | The Miners' Fire | A woman of thirty-eight with cropped eyebrows and the miner's habit of singing under her breath at work. | She wants a share of the fat sold to the mine for lamps. Her old crew pay for their own light and she could send it back to them for nothing.
 - master | Fire Tender Gantogoo | The Cart of Clay Stoves | A round man of sixty-four with beautifully embroidered cuffs who prefers to give a lesson in the rain. | He has taught his hands to stay hot even in sleep. His wife has spent twelve summers on the far side of the tent. He longs to learn how to stop.
@@ -291,6 +291,6 @@ Its rule: When two armies eat at the Ox Pot the lodger stays up until both capta
 - A driver stole the ox to make up for one he sold on the way here. He offers the two cooks a live ox if they will let the speech go on.
 
 # Corners
-- Behind the tallow cloths the dogs lie in a row with their noses turned towards the prevailing wind.
+- The dogs turn as the wind veers. Behind them the wounded hurry to stay under the smoke.
 - A blacksmith rides with the ovens and fits iron handles to the big bowls for guests who wear mittens.
 - Under the wood counter's awning a man peels wild onions into his cap and takes the blame for anybody crying nearby.

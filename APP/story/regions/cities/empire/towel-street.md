@@ -19,8 +19,8 @@ trades: Buy a dry patch of stair for your luggage or sell the heat left in a dep
 # Powers
 ## The Toe Holes
 a family workshop | shoe drying | Zuo Qinshao | 2
-A brass spoon above each hole shows which way the toes point. The family lets a poor customer turn the neighbours' shoes to pay for a drying. In the wet months a good turner can leave with money in both shoes.
-Secret: Zuo wants Fang to let her carry wet boots on the empty downhill trays. She has fitted little wicker feet under one tray to keep the leather clear of the paper and is waiting for an important passenger to try it.
+A brass spoon above each hole shows which way the toes point. The family lets a poor customer turn the neighbours' shoes to pay for a drying. In the wet months a good turner can leave with money in both shoes. Fang tries a tray with wicker feet.
+Secret: The Zuo warehouses are buying the stair lifts. Wicker feet under Fang’s tray keep wet boots off the paper. A high passenger who sends his boots down free will be asked to sign for the new service.
 Against: The Sun Porters | Drips from the returning trays fall straight into the best oven holes.
 With: The Sun Porters | The carriers bring a signed order for every pair collected on a customer's behalf.
 
@@ -32,11 +32,11 @@ Against: The Toe Holes | Grease from boot leather spoils the white trays.
 With: The Toe Holes | Zuo keeps the carriers' spare sandals dry for the first climb of the day.
 
 # Goings
-- A quarry clerk is following a red shadow up the steps with his brush still in his mouth.
-- A pair of felt slippers has shrunk far enough to disappear inside the drying hole.
+- A boot boy asks a lady if her feet hurt. She answers at length. The queue costs him his tips.
+- Fire lets a bather sell the last warmth in his shoes. A tax man tries them on.
 - Two guests have put their feet together to make up the print of a very large stranger.
-- The ginger cook has sent a whole root down the rail to clear a blockage.
-- A porter is walking backwards to keep the sun off the signature on a love letter.
+- A caller leaves a dry tread between his bundle and the host’s feet.
+- A porter calls for towels at the entrance to a bath long since let as a shop.
 
 # Schemes
 ## The downhill fee

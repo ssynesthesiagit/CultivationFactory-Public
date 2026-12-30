@@ -19,8 +19,8 @@ trades: Hire a steady buffalo to teach a young one which way to turn at the end 
 # Powers
 ## The Elder Cows
 a family | training plough pairs | Pang Huilan | 2
-An old cow goes out with every new pair for the first morning's work. Her owner follows with a stool and sits at the difficult end of the field. Payment falls due when he can sit through a turn.
-Secret: The family wants the willow cutters to leave the forks growing another season for the broadest pair. They have hung clay copies of the two necks from the orchard gate so buyers can see how little room remains.
+An old cow goes out with every new pair for the first morning's work. Her owner follows with a stool and sits at the difficult end of the field. Payment falls due when he can sit through a turn. Clay necks hang on the orchard gate.
+Secret: The Pang willow fortune is paying for the plough teams’ office. Two clay necks at the orchard gate show buyers what the broadest pair will fetch if the cutters leave the forks growing another season.
 Against: The Bent Willows | Narrow yokes rub the hair off a trained shoulder.
 With: The Bent Willows | The cutters fit a temporary bar for each teaching cow.
 
@@ -33,10 +33,10 @@ With: The Elder Cows | The teachers bring a season's worth of new buyers after e
 
 # Goings
 - A ploughman sits on his stool facing away from the turn to impress a buyer.
-- Two willow cutters argue over which branch belongs to the left ox.
-- A hoof print comes out bearing the potter's thumb between the toes.
-- A diner has tied a fly whisk to the shortest tail.
-- An old cow brings the entire lesson home at the sound of a pickle lid.
+- Wood pupils follow the oldest buffalo round the last turn.
+- A reeve counts the furrows of a field turned into a pond.
+- Give a guest the dry end of the yoke to lean on.
+- A ploughman lets the young beast lead. He must mend the bank alone.
 
 # Schemes
 ## A cow in the orchard

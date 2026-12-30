@@ -19,8 +19,8 @@ trades: Buy a stitched roof rolled up for the river or sell oak scraps by the dr
 # Powers
 ## The Ridge Needles
 a guild of roof sewers | the fitting of hide roofs | Mu Lianzhi | 2
-A needle as long as a forearm sticks through each master's belt. When a family moves the sewers walk round the house undoing one continuous seam. The roof comes off in a spiral and rolls up on a pole.
-Secret: Mu wants Jin to carry her roofs flat on top of the house frames. The last rolls split at the centre. She is saving the cracked strips to show the boat owners at the next trial under the oak.
+A needle as long as a forearm sticks through each master's belt. When a family moves the sewers walk round the house undoing one continuous seam. The roof comes off in a spiral and rolls up on a pole. Jin gets a strip split up the middle.
+Secret: The Mu timber kin are bidding for the public roof trial. Jin can have his split hides back if he carries Mu’s next roofs flat on the frames. Otherwise the boat owners get to see them.
 Against: The Down Loads | Jin collects a second fare for every roof too wide to roll.
 With: The Down Loads | The needles sew carrying slings for the stairs and the crew brings up their soaking water.
 
@@ -32,10 +32,10 @@ Against: The Ridge Needles | Mu has sewn a demonstration roof round the only tim
 With: The Ridge Needles | The carriers bring new hides from the bridge and get first choice of worn roof leather for their pads.
 
 # Goings
-- A kitchen is halfway down the Peel Stair with the soup still in it.
-- Two roof hands are winding a seam round a visitor who stood too near.
-- A deer has taken the clearance cord away between its antlers.
-- The cook is weighing a dog against a sack of ribs.
+- Wood roofs must sprout. A sewer tucks an acorn into a seam.
+- An oak cutter pays a tree what he owes it. His wife takes in work.
+- A bailiff marks the high snow line on a summer tent.
+- Visitors offer a dry shoulder to the dripping eaves.
 - A woman has asked for the rain trial to go on until her washing is rinsed.
 
 # Schemes

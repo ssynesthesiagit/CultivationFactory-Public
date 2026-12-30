@@ -3,7 +3,7 @@ name: Mang of the Shut Eyes
 order: clan
 size: small
 line: The Mang can hear you breathing under a landslide. Their lady can tell you how you're going to die.
-creed: Travellers pay us to guide them through the southern gorges. You'll learn to hear a rope starting to give way under a man's foot across the gorge. That's when you call him back, however sound the bridge looks. We keep our own eyes covered for the first seven years of our lives. You'll soon see why.
+creed: A Water child can keep a sound for life. We give ours seven years of sounds before we let them see the gorge. You'll learn to hear a strand go under a traveller's heel from the far bank. Call him back. If he's a Saber man he'll tell you he's crossed on worse. Call his mother.
 law: Never tell another member of the house what's in front of them.
 trial: Put on a blindfold and cross the gorge on the ropes. Twelve people will shout directions. Only one tells the truth. Swear on the far bank for a blue coat, a cane bed above the crossing and work on the ropes.
 host: a heavy man with beautiful white teeth and a boatman's voice
@@ -21,33 +21,33 @@ wants: books
 3 | 53.4 90.6 | west from Heiquan by the carriers' path through the southern woods
 Luo Fenniang | A woman of fifty with a red mark across her brow where the strap of her carrying basket sits. Half the valley calls her Mother. | She carried thirty people out of the last slide. She heard a thirty-first calling her by her childhood name and went home. Now her estranged brother's wife has come to ask where to dig.
 Bandage stands on the lip of the gorge at the end of the road from Heiquan. Generations of women here have earned their marriage silver weaving the fine white lawn the Mang tie over their eyes.
-- On washing days the lines of white cloth run out across the gorge and the guides read the wind from them.
+- Lines of white lawn stretch across the gorge on wash day. Works pays for a wind report by the yard.
 - A bride comes down her mother's steps blindfold and learns her husband's face with her hands before she goes into his chair.
 - At the first rumble of loose stone the carriers empty their baskets in the street and run uphill to bring down the old people.
 
 # Places
 - house | Mang of the Shut Eyes | Across the gorge a flight of blue roofs follows the cliff round to a pear orchard. Covered walks hang from the rock on bronze pegs as thick as a man's middle.
-- start | The Near Bank Inn | Candidates sleep in beds hung on ropes from the rafters. The innkeeper sets the beds swinging at dusk so that anyone likely to be sick can find out here.
+- start | The Near Bank Inn | A guide sleeps under every window. Travellers from the plains pay less upstairs. The family like to hear a man learning to trust a floor.
 - gate | The Winding Posts | The village street ends between two great drums wound with hemp. The foot rope runs out between them and drops so steeply that the first few walkers disappear from sight.
-- market | The Carriers' Porch | Here the guides try the weight of each load on their own shoulders before naming a price. The stalls sell everything that travellers have decided to leave behind.
+- market | The Carriers' Porch | Works has let the Mang hire all the chairs on the gorge road. A bearer with a mountain accent gets the downhill rate both ways.
 - hall | The Painted Hall of the Gorge | Painters from Heiquan have covered the walls with the story of the flood. The Mang have always entered blindfold in honour of the girl who saved them. Strangers come a hundred miles to see it.
 - mat | The Watch Gallery | Twelve narrow beds of woven cane hang over the house end of the walk. A tug on the rescue line lifts the foot of every bed.
-- books | The Press of Raised Maps | Mountain paths stand out in knotted silk on the great folding maps. A guide back from a journey sits with a needle until the map agrees with the road.
-- chamber | The Listening Cleft | For twenty merit a retainer can spend the night wedged between two smooth faces of rock where the movement of their qi sounds as loud as running water.
+- books | The Press of Raised Maps | The roads stand up on the paper. At the lake the reader's finger sinks into a hole worn by pupils tracing the road the survey still requires.
+- chamber | The Listening Cleft | Twenty merit buys a night between two walls of rock. Wensu's Darkness permit ends at the lip. An inspector stretches silk across it. A sleeve will set it singing.
 - ring | The Court of Dry Leaves | The gardeners keep a winter's fall of pear leaves dry under the high roof. Fighters scatter them over the boards before going in blindfold.
 - yards | The Hanging Stairs | Each stair hangs on its own pair of ropes. Guides practise carrying one another up to the orchard without waking a passenger who has fallen asleep.
-- kitchen | The House of Equal Bowls | The cook weighs each bowl of venison in her palm before it goes out. The blindfold children sit beside their elders and weigh the portions again.
+- kitchen | The House of Equal Bowls | Each guest gets the same bowl. The Lampless party get theirs on felt. The girls run to hear them put their spoons down.
 - more | The High Pears | The sixty families saved from the flood gave the Mang their best trees. Each spring they climb up to pollinate the blossom with brushes of rabbit hair.
 - more | The Lost Road | A strip of paving runs straight into the lake that covers the old estate. At low water the younger branch rows out to scrub the tops of its tombs.
 
 # People
 - host | Mang Zhiping | The Winding Posts | A great barrel of a man of fifty-four, with white teeth and a voice that reaches both banks in a gale. | His daughter wants to take the guides round the gorge on a new road. He will help her if a stranger can get a laden chair over it in a day.
-- clerk | Mang Yuelan | The Painted Hall of the Gorge | A widow of thirty-six in dark blue, who knows each of the carriers by the length of their stride. | Her husband's people have claimed his share of the tolls. She needs the men who carried him home to swear he lived long enough to hear of his daughter's birth.
+- clerk | Mang Yuelan | The Painted Hall of the Gorge | A widow of thirty-six in dark blue. She can name each carrier by his stride. She offers to shake the crumbs out of the felt. | Justice is choosing between the Mang and the Order again. She has put her husband's toll claim under the mat. If the blind guests hear the paper she'll hire them for her witnesses.
 - judge | Mang Tongshu | The Painted Hall of the Gorge | A handsome man of eighty with a very straight nose. He gives evidence himself whenever a hearing concerns the younger branch. | He inherited a drowned estate from his father. He means to win his people a share of the orchard before his sight goes.
 - inn | Pan Rui'e | The Near Bank Inn | A wiry woman of forty with the cracked heels of a barefoot walker. She holds a basin for the queasy. | She walked the ropes for seventeen years. She will teach a candidate to turn in a high wind if they help her old partner cross to visit her.
 - mate | Dou Zhenhai | The Watch Gallery | A ferryman of twenty-three with long wet lashes who sleeps with his hand round the rescue line. | His mother took a passenger across the lake who never came home. He wants to search the drowned houses before the magistrate charges her with murder.
 - mate | Gan Xiaotao | The Watch Gallery | A girl of seventeen with a very low voice. She sews a ridge along each seam to dress in the dark. | She has learnt the way into the sealed burial chamber from her grandmother. She wants to sell it to the younger branch so they can bring their dead ashore.
-- mate | Fu Shouan | The Watch Gallery | A former chair bearer of forty-nine, lame on the left side. He can still take the stairs two at a time. | He carried a bride away against her will years ago. Now her daughter has hired the same chair and he means to hear her wishes alone.
+- mate | Fu Shouan | The Watch Gallery | A former chair bearer of forty-nine, lame on the left side. He can still take the stairs two at a time. | He once carried off a bride who cried for help. He now stops for any voice under the hood. The marriage brokers won't hire him.
 - master | Mang Anci | The Court of Dry Leaves | A woman of sixty with a broad brow and cropped grey hair, who carries her sabre in a woollen sleeve. | She recognised her eldest son's step among the men who robbed a wedding party. She needs someone else to hear him walk before she brings a charge.
 - master | Mang Wensu | The Listening Cleft | A man of thirty-two, very slender, with the delicate hands of the silk workers who raised him in Bandage. | His father acknowledged him only after he learnt to draw darkness over a whole hillside. He wants his mother invited to dinner before he does it again.
 
@@ -99,7 +99,7 @@ Leaves: She slips the wool off her sabre and gives the pupil one last chance to 
 The Listening Cleft | Way of Darkness | 9
 He sets a lamp between their knees and has them draw the darkness close until it hides the flame. He turns the wick up each time the pupil manages to hide both their faces.
 Takes: Someone who put out a light to let a proud person weep in company.
-Says: "Your hands are shaking. Shall we begin with the lamp out?"
+Says: "Hear the silk? That's as far as we may go."
 Forbids: Leaving a frightened person alone in a darkness of one's making.
 Leaves: He walks with the pupil into daylight by degrees so that their eyes will be easy by the time they reach the stairs.
 
@@ -132,9 +132,9 @@ Serve equal helpings by hand to the young cousins who are eating blindfold for t
 - One bowl holds twice the meat of the others. The poorer cousins send theirs back and ask to eat at home.
 ## Sew the lower path
 The Press of Raised Maps | 4 | Sleight of Hand
-Unpick the silk road along the lake and sew in the bends of the path the bearers cut above the new waterline.
+Sew the bearers' new path above the lake in raised silk. Leave the drowned road flat for the surveyor's thumb.
 - A retired guide runs his fingers over the stitches and finds a way back to his family tomb for the first time in years.
-- A loop of slack silk leads a party of mourners to a sheer drop and they come back demanding their fare.
+- The surveyor feels a loop on the old road. Works sends the village a bill for a bridge under the lake.
 ## Bring the pollen up
 The High Pears | 3 | Nature
 Choose branches in full flower from the early trees below and bring them up before the high blossom closes.
@@ -174,8 +174,8 @@ A painter who worked on the hall is dying. He wants his wife to see his work bes
 ## Match the halves of silk
 The Watch Gallery | 3 | 1
 A guide died without telling us where to send his last year's pay. Three women each say they have the piece of silk that proves who should be paid. Before the burial, see whose piece fits the cut edge of the roll.
-- The edges fit all three pieces laid end to end. His sisters divided the silk and the eldest demands the whole sum.
-- The matching half belongs to a moneylender who took it from the guide's mother. His mother offers her loom to redeem it.
+- The three pieces fit together. A court in Heiquan once allowed sisters a son's share for weaving the shroud. They need a loom.
+- The lender holds the right half. His mother has the loom. By the silk guild's rule the cut belongs to whoever worked the treadle.
 - The guide cut his name from the roll before he died. His wife can show where he sewed it into his shroud.
 ## Lead the groom home
 Bandage | 4 | 1
@@ -288,4 +288,4 @@ Its rule: At blossom time the lodger sleeps with one hand among the roots and wa
 # Corners
 - Under the last loom in the street the weavers keep the first blindfold of every child who has married away.
 - In a recess beside the waiting chairs an old man teaches travellers to fall into a net without catching a thumb.
-- On the village lip a stone bench faces the orchard where families count the trees in blossom on their own ground.
+- A clerk calls the toll down the drowned road. This morning somebody sent up exact change.

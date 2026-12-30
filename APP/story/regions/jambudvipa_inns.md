@@ -7,8 +7,8 @@ Host: Valli | she, 63 | She has a white plait down to her knees. | She wants som
 Common: Two ferrymen have drawn their beds together on the porch. They roll dice in a saucer balanced on their knees.
 Room: For 1 ST you get the end room. In the morning you can sit up in bed and buy hot cakes from a passing boat.
 Quiet: -
-Table: Valli fries little fish whole. The ferrymen know which river turtle will take a passenger all the way to the sea.
-Night: A naga has caught his long serpent tail in the fish trap beneath the porch. Free him and he'll fetch up anything you've lost in the river. Cut the wrong cord and the iron weights will crush his tail.
+Table: Valli fries little fish whole. The ferrymen say the river turtle has called a hearing on traps before the tide turns.
+Night: A naga caught by the tail under the porch wants the trap left shut. He's the only witness who can show the turtle how it catches passengers. The fisherman is cutting him loose before she gets here. He offers you the catch to help.
 
 ## The Warm Brick
 village | 1
@@ -16,8 +16,8 @@ Host: Peran | he, 47 | He carries hot pots in his bare hands. | He wants his fat
 Common: Potters sleep on quilts over the flue. They leave the warmest patch for whoever comes in wet.
 Room: For 1 ST Peran brings a tub and pours in hot water until you tell him to stop.
 Quiet: A yard of packed clay keeps the firing shed quiet between batches. Help roll the next load out.
-Table: The beans bake all day under a clay lid. The potters know whose funeral urn the king ordered this morning.
-Night: A jar by the bed starts singing. A widower recognises his wife's voice and offers his best wheel if you can get the song into a smaller pot. The last man to lift the lid lost his hearing.
+Table: The beans bake under clay. A potter taps the lid to show how the king tests an urn for a voice inside.
+Night: A jar sings a widower's wedding song. The king buys singing jars to question the dead. The widower offers his best wheel if you'll ask the singer to name him before the buyer arrives. His wife never sang that verse in public.
 
 ## The Piebald Calf
 village | 2
@@ -25,8 +25,8 @@ Host: Mani | he, 26 | His left horn curls round his ear. | He wants a portrait o
 Common: A wedding party sleeps on fresh rushes. The bride's aunt is taking pins out of everybody's hair.
 Room: For 2 ST you get a wide swing bed and a bowl of thick cream with cane sugar.
 Quiet: The hayloft swallows every sound. Show Mani you can keep your belt lamp alight under a clay cover.
-Table: Mani steams rice cakes in leaves. The herdswomen can tell which royal cattle have had their white spots painted on.
-Night: The bride asks you to take her place at the window while she goes to meet the groom. They want to settle where to live before their mothers do. She offers a calf. Her brothers are fetching ladders.
+Table: Mani steams rice cakes in leaves. The herdswomen are judging which of the wedding gifts counts as a household of its own.
+Night: A bride offers you a calf to sit at her lit window in her veil. Her brothers are coming to fetch her. She and the groom need till dawn to draw a single doorstep round both houses so neither mother has to live outside it.
 
 ## The Yellow Cloth
 village | 1
@@ -43,8 +43,8 @@ Host: Malli | she, 35 | She wears little brass bells on the tips of her wings. |
 Common: Banana cutters lie in hammocks high enough to see over the fields.
 Room: For 2 ST the roof slides back above your pillow. A cord by your hand pulls it shut.
 Quiet: The singers practise facing away from the hill. Carry a jar of oil up to the little cell on the far slope.
-Table: Malli roasts green bananas in their skins. The cutters heard the elephants vote to move the village path.
-Night: An elephant comes to ask you to climb the stage and look for her sister's torch. She'll clear a path to your next stop. One post has come loose and the stage tips as you climb.
+Table: Malli roasts green bananas. The cutters say the elephants voted to move the path to keep the rain singers out of their nursery.
+Night: An elephant holds her torch up to the stage. Her sister voted from across the valley and nobody counted the light. Climb up and answer before the cutters fell the first tree and she'll carry you along the old path herself.
 
 ## The Long Supper
 village | 1
@@ -52,8 +52,8 @@ Host: Semban | he, 81 | He ties his beard up before tasting the pots. | He wants
 Common: Soldiers from two little kingdoms lie either side of the hearth with their feet towards the embers.
 Room: For 1 ST you get the only bed long enough for a spearman to stretch out on.
 Quiet: -
-Table: Semban brings out one dish at a time. The men eating his pepper stew have orders to attack as soon as supper ends.
-Night: A cook begs you to help stretch the meal out till his wounded friends can get away. He'll give you the password for both camps. A captain has just carried the last sack of rice outside.
+Table: Over Semban’s pepper stew the soldiers explain the kings' agreement. Fighting starts at the end of supper and stops for a wedding.
+Night: The cook wants witnesses for a wedding between wounded sweethearts from opposite camps. Both captains insist on hearing the vows before the last dish comes off. Get the couple here and the cook will give you both passwords.
 
 ## The Soft Heel
 town | 1
@@ -61,8 +61,8 @@ Host: Revati | she, 42 | She walks with a sandal in each hand. | She wants someo
 Common: Pilgrims lie on low cots with their feet up on rolls of cotton. A barber goes round cutting toenails.
 Room: For 1 ST Revati fits fresh straps to your sandals while you sleep behind a blue curtain.
 Quiet: The cellar under the cork store is silent. Leave your walking stick upstairs so she knows you're still below.
-Table: The cook crisps yesterday's rice in butter. A pilgrim clerk tells which prayers have been granted since the rains.
-Night: An old pilgrim's sandals walk out without him. He offers his silver staff if you can follow them to his runaway son, who wore them first. Other pairs are coming up the lane fast enough to break an ankle.
+Table: The cook fries rice in butter. A pilgrim clerk stamps the soles of every pair that finishes the road, whoever wore them.
+Night: An old pilgrim's sandals leave in the night. He offers his silver staff to anyone who can bring them back before the clerk sees. His son walked the hard miles. At dawn the temple will give the father all the merit.
 
 ## The Second Helping
 town | 2
@@ -89,7 +89,7 @@ Common: Drovers sleep in a row with their heads on warm sacks of bran. Their boo
 Room: For 1 ST the window opens straight into your stall so you can feed your ox a mango from bed.
 Quiet: The old grain bin has double walls packed with husks. Persuade the sitting hen to move.
 Table: Kittu splits hot millet cakes for the butter. The drovers know which army has bought up all the spare axles.
-Night: A driver hears a crack under a cart of medicine. Help him unload before the axle goes and he'll take your baggage free. The merchant has tied a bell to the cover and set two dogs loose.
+Night: Two dogs sit on the medicine cart. Each has sworn to deliver the whole load and the axle is splitting. The driver offers free carriage if you can show them how a load can travel whole on two carts.
 
 ## The Little Scales
 town | 3
@@ -97,8 +97,8 @@ Host: Devaki | she, 60 | A grey monkey in a pleated collar, she weighs your purs
 Common: Six traders have pooled their bedding to make one deep mattress. They take turns sleeping in the middle.
 Room: For 4 ST your door has two locks. You choose who keeps the other key.
 Quiet: The counting room stands on its own foundations. Deposit enough silver to replace the glass in the roof.
-Table: Devaki serves curds with pomegranate seeds. She knows how much of each ship the men unloading it own.
-Night: A porter has won a ship at dice and cannot pay the crew. He offers you a share to find a buyer by dawn. The former owner is going round the beds buying each witness's silence.
+Table: Devaki serves curds with pomegranate seeds. The stevedores name the ship that pays them in shares each time the tide turns.
+Night: A porter won a ship at dice. The crew have come to collect their shares before he sells at dawn. Devaki offers to argue for them if you'll wake the elephant who watched the game. The former owner has hired her for the first tide.
 
 ## The White Reel
 town | 2
@@ -106,8 +106,8 @@ Host: Iniyan | he, 19 | His fingers keep twisting thread even at dinner. | He wa
 Common: Lotus spinners lie on mats beside the pond. They pass a dish of sweets along till everybody has had one.
 Room: For 2 ST there is a quilt so light you can see your toes through it.
 Quiet: A word breaks the thread next door, so the whole floor keeps silent. Learn the signs for fire and help.
-Table: Iniyan stews lotus root with lime. The spinners point out the merchant selling cotton bandages at the price of lotus cloth.
-Night: A soldier's bandage keeps tightening. His sister offers her surgeon's kit if you can find the spinner who knows how to loosen it. Call out and a whole night's work will fall off the reels.
+Table: Iniyan stews lotus root with lime. Spinners pass a wet thread round the table to show how temple cloth tightens at a spoken vow.
+Night: A soldier swore on his bandage to fight till relieved. Now it's cutting into his leg. His sister offers her surgeon's kit for a substitute. The watch will take a sworn hour from anyone who can tell them whose war this is.
 
 ## The House of Late Breakfast
 city | 2
@@ -115,8 +115,8 @@ Host: Muthu | he, 67 | He wears a black patch over whichever eye faces the sun. 
 Common: Night clerks sleep till dusk behind wet grass blinds. Their pens stand in a melon by the door.
 Room: For 3 ST you get shutters tight enough to sleep through noon and hot tea at sunset.
 Quiet: The clock keeper sleeps in the next room and has had all the bells moved. Tell him when to wake you.
-Table: Muthu folds onions into eggs. The clerks know which marriages were entered twice, once by day and once by night.
-Night: A clerk wakes to find a second wedding ring on his finger. He'll pay a gold piece for an introduction to his new wife. His first wife has come to breakfast with her advocate.
+Table: Muthu folds onions into eggs. The day clerks and the night clerks have each brought a wedding book to breakfast.
+Night: A clerk wakes with a second ring. His wife wants both entries read aloud before sunrise. She married him twice to keep his night creditors from taking the bed. He offers a gold piece to learn what else he promised her.
 
 ## The Painted Cup
 city | 3
@@ -124,8 +124,8 @@ Host: Saroja | she, 46 | She pours tea from a cup split clean down the side. | S
 Common: Half-spirit apprentices have taken the window seats. A pair of soft tails hangs over the sill.
 Room: For 5 ST you can lie in a sunken bed and look down through thick glass at the spice market.
 Quiet: A pupil holds a shield round the attic to keep the noise out. Pay for her next lesson.
-Table: There are pepper dumplings in coconut milk. The painters know where the shield over the city will let rain through tomorrow.
-Night: A painter drops through the roof into your bed. His safety rope has been cut. He offers you a shield lesson to get him to his teacher. A man outside is pulling the rope back up.
+Table: Pepper dumplings float in coconut milk. The painters bet on which outer lane will get the rain when they mend the dome.
+Night: A painter falls through the roof clutching a plug. His mother needs the leak for her garden. His mates will seal it at dawn. He offers a lesson if you'll take her bucket up to show them how little she needs.
 
 ## The Red Earth
 city | 1
@@ -134,7 +134,7 @@ Common: Wrestlers sleep round the practice pit. A man with a broken collarbone i
 Room: For 1 ST you get a firm bed and a pot of warm sesame oil for sore joints.
 Quiet: Nobody trains during the midnight prayers. Sweep the pit and the room beneath it is yours till dawn.
 Table: The cook beats honey into curds. The gamblers here take a yawn as a signal that a wrestler means to lose.
-Night: A wrestler has been given a sleeping draught before a bout. Keep her awake till the doctor comes and she'll show you her best throw. Her backers have seen her yawn and want their money back.
+Night: A wrestler yawns. Her backers howl for a refund. She means to fight in her sleep as her dream teacher taught her. She'll show you the throw if you keep the doctor with the smelling salts away.
 
 ## The Sparrow Bath
 city | 2
@@ -142,8 +142,8 @@ Host: Theni | she, 58 | She wears her hair piled high round a cake of soap. | Sh
 Common: Advocates lie on warm tiles in dry bath shirts. A sleepy crow reads out tomorrow's cases.
 Room: For 3 ST a little hot spring fills the bath at the foot of your bed.
 Quiet: Steam pipes drown out the court next door. Hang up your towel outside the steam room to claim it.
-Table: Theni serves sour fish broth. The bath attendants know which judge holds his breath when he lies in hot water.
-Night: A washerman has been sentenced to pay for a missing pearl. He offers a year of clean linen if you'll search the drain. The judge's foot is over the hole and the water is getting hotter.
+Table: Theni serves sour fish broth. Bath attendants say a verdict holds here only as long as the judge can repeat it on the same breath.
+Night: A washerman owes the price of a pearl. He offers a year of clean linen if you can make the judge lift his foot. The pearl is under his heel and he's nearly through repeating the sentence.
 
 ## The Pillow Market
 city | 3
@@ -196,8 +196,8 @@ Host: Karun | he, 62 | His smile is red right to the last tooth. | He wants his 
 Common: Two families travelling to a funeral have hung curtains down the middle of the shed. Both sides have sent you supper.
 Room: For 1 ST you get the little room over the gate and a bell to call for company.
 Quiet: -
-Table: Karun serves nine bowls of vegetables. He was there when the dead man divided his fields and knows who got the well.
-Night: A ghost sits down beside you to practise an apology. He'll tell you where he buried his savings if you bring his widow to hear it. She has promised her sons the first man to mention the well will leave with a broken nose.
+Table: Karun serves nine bowls of vegetables. He heard the dead man give the well to whoever kept his widow in water.
+Night: A ghost is rehearsing an apology. He sold the same well in his last life. The buyer has come back with a rope and bucket. Bring the widow to hear both claims before her sons fill it in and the ghost will tell you where he hid the price.
 
 ## The Open Hand
 road | 3
@@ -206,7 +206,7 @@ Common: Caravan guards sleep beneath a high awning. A tame dove walks along thei
 Room: For 5 ST your luggage goes into a stone chest and a barber washes the road dust out of your hair.
 Quiet: The guard tower stands above the noise of the yard. Take the first watch to have it to yourself for the second.
 Table: Amala serves saffron rice with toasted nuts. She reads the signals that robbers scratch on the backs of milestones.
-Night: A guard finds a price for his head cut into the gatepost. He offers double wages to change cloaks with him. Amala sees three bows rise above the hedge.
+Night: A guard offers double wages for your cloak. His own has been sentenced to death for what its last wearer did. Amala sees three bows rise over the hedge.
 
 ## The Company's End
 road | 1

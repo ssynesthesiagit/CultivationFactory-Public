@@ -16,7 +16,7 @@ Seen: A ship's cook rents his mother's old kitchen for a feast. He makes her pro
 Seen: Next morning he climbs up with a black square burnt through the cloth and a fine smell of fried bread about him.
 Cover: The Deaf Pilots trust him to trim the tower lamp in a wind that will strip a hat off a nailed peg.
 Knot: He takes the light downstairs when Lio Varu gives the sign. Eni Salo keeps him in clear oil for the kitchen.
-Wants: A glazier to replace the pane that cracked in the heat before the next cook hires the room for a wedding.
+Wants: Somebody to take his watch in full knowledge of the bearing. He has run out of kin willing to die for a false light.
 Says: "My mother liked to see who was coming to supper. She had a very good view."
 Knows: The kitchen stair comes out below the cliff partners' station. At low tide a person can walk from there to the boat steps unseen.
 
@@ -26,7 +26,7 @@ Seen: A bread boat comes round the point. She drops one hand to her waist where 
 Seen: The boat turns broadside. In the high window behind her a man lifts a lamp down from its hook.
 Cover: Her father could bring a ship through on her signs alone before she was tall enough to see over the rail.
 Knot: She gives Vero Talan the hour and keeps her sister Lio Kesa clear of ships that have taken the wrong bearing.
-Wants: A lookout on the outer rock to warn her if another grain captain decides to follow the ransom ship this season.
+Wants: A skipper to swear at her sister over a meal. He came ashore alive and has yet to send so much as a fish.
 Says: "You can pay my partner when you land. Pay me while you can still see me."
 Knows: The white sheet comes down in a crosswind. Watch the partner's shadow on the chalk if spray hides the hands against the rock.
 
@@ -46,7 +46,7 @@ Seen: A flour cart pulls up before dawn. Two aprons go back on their hooks over 
 Seen: At noon the baker reaches up for a dry apron and gets a whispered complaint about the cold from behind it.
 Cover: They rent the warmest beds on the island and can tell by a man's cough how close he wants to sleep to the fire.
 Knot: They take Lio Kesa's passengers and send a count of empty bunks to Sana Ulo folded inside the hard bread.
-Wants: A quiet cart with a wheel that will get past the bunk room without waking every sailor on the first floor.
+Wants: A family ashore to take a bunk debt. The man who slept in it has shipped again under a better flag.
 Says: "That bed costs double. For a little more I'll make him stop snoring."
 Knows: The oldest oven stands cold on flour days. Its back door gives straight onto the cart yard where the morning loads are weighed.
 
@@ -56,7 +56,7 @@ Seen: A captain cracks his loaf on the rail. She catches a little folded square 
 Seen: By dusk she has paid for another quick answer out of her own pocket. The captain gets the crumbs in a bag.
 Cover: Lu Wen lets her work the urgent letters because she has never lost a coin to the wind.
 Knot: She matches Omi Parel's beds to the number Naro Eki sends from the ransom quay. The poorest families come first.
-Wants: A customer to pay for a fast reply on the morning the fleet sails. Her last silver went on a false start.
+Wants: News of the rest of a crew. A ransom letter gives a captain's name and expects her to know who to save.
 Says: "You paid for the answer. You never said how long I had to let you think."
 Knows: The Post House charges a copper for a letter going out with a loaf if the baker has already paid freight on the sack.
 
@@ -76,6 +76,6 @@ Seen: A fisherman offers her enough sand for a month of cook fires. She shakes h
 Seen: When the empty jar comes back she fits the burnt square of cloth round its belly before she washes it.
 Cover: The Net Mothers buy her clearest oil for the storm boats and let her keep whatever sticks to the pot.
 Knot: She sends Vero Talan oil that burns the same colour behind kitchen glass. Naro Eki pays her in stout cloth for the next straining.
-Wants: A scrap of the cracked window to test over a flame before she trusts a new batch to the bread boat.
+Wants: A wick that gutters once when the light goes low. Her own people know that hitch from the verse she gave them.
 Says: "That's a fine light for a wedding. Take it out in the rain and see who you married."
 Knows: The last sand unloaded at the shoal stays dry under the oil pots. The cooks sell it cheaply to anyone willing to shift the jars.

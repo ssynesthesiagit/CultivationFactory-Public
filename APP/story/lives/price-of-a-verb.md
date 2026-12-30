@@ -7,7 +7,7 @@ Shape: Give the player the long version and let them say the short one aloud. Cu
 Counts: spare words
 
 ## 1. Sixth Ear from the Oven | 0 | 27
-Day: Stand six people from the oven. Hear a piece of news and say it into the next available ear. A busy morning can take a message right across Narin before the bread comes out. By then most of the town knows who needs a loan.
+Day: Stand six people from the oven in Narin. Take the words into your good ear. Give them to the next mouth as quietly as you can. When a name comes along draw it in the flour on his back. By the time the loaf comes out you can brush a whole family off his coat.
 May: Put a spoken message into the practice queue for free and hear it back from the last mouth before the road bag shuts.
 Task: The woman with the loaf wants her husband told to come home with flour. He came home covered in it last time. Get the weight into the message without losing the bit about whose sack he is to bring it in. | Intelligence | He brings the right sack and she has a word left for thanks. | He comes home with a full sack and a mill guard after him. | 1
 Task: A keeper at the Noon Hatch whispers through a door full of cracks. His wife at the other end of the queue needs to know which mill will stop tonight. Find the crack his voice comes through clear of the grinding below. | Wisdom | She sends the repair hands straight there by the short name. | Two crews wait all night at a running stone. | 1
@@ -22,7 +22,7 @@ Case: A baker pays you to pass a price up the queue. By the time you get there t
 Falls: Put a joke of your own into a paid message and the queue turns its back when you speak.
 
 ## 2. Sitter at the Gap | 5 | 63
-Day: At Six Teeth move one seat along with each word. Leave a gap for anything a painter can put in the tail. The last seat has a nice hollow worn in it. On a good day you never get to sit there.
+Day: At Six Teeth move one seat along with each word. Leave room for a painted tail. A widow holds her finger up at the gap. Her husband said the next word after he died. It takes a whole seat to show which side of death he meant it from.
 May: Join messages from strangers on one paid strip and give either sender the unused places with both senders listening.
 Task: A man from Eren has two names and one coat waiting behind a wall. Get him to describe the patch on the elbow in fewer words than either name while a coat keeper tries the description on the sleeves along the walk. | Charisma | One sleeve waves and he has room to ask for boots. | Six sleeves come out and he pays for a private search. | 2
 Task: A bride has paid for a blue tail home. Her sister wants to say the blue dye has run out at their end. Mix the last scrapings at Tail Bath into a narrow stripe that will show the bottom of the trough through it. | Dexterity | The family sends dye and two more words ride for free. | They send a new wedding coat in a very pale blue. | 2
@@ -52,7 +52,7 @@ Case: A tailor sends you a tail made from the lining of a fine coat. A line of l
 Falls: Fly a private colour as a public signal without its owner's leave and the painters dip your reading cloth in black.
 
 ## 4. Buyer of Bad News | 28 | 96
-Day: Open the common purse at dawn. A word saved on a wedding can buy a warning for a mill. Go round finding out which bad thing will happen soonest. Your own pay comes out of the words still there when the supper boards go up.
+Day: Open the purse at dawn. A word saved on a wedding buys a warning for a mill. Start with the wells. A buyer who hears the price before his rivals can own the law by breakfast. His man is always here early, offering you shade.
 May: Spend the pooled words on a free warning and put it ahead of paid trade letters on the next ordinary flight.
 Task: A mill daughter brings you a broken tooth from a wheel. Get her to say which other mills bought teeth from the same cutter without saying anything about the night she spent trying to put this one back with flour paste. | Charisma | A cutter's mark brings two wheels to a safe stop. | The story of the paste arrives first and the mills keep turning. | 2
 Task: A caravan cook has sent a pinch of flour out of the sack at Mute Fold. There is a silver bell in it small enough to fit a beard. Find the man who left the fold with a bell still ringing before the sand cats do. | Wisdom | The right guide gets a picture of a chin and stops his train. | A bell rings out in the dark and the train drops its packs. | 3
@@ -67,7 +67,7 @@ Case: A man brings a warning in his mother's voice. You heard that voice yoursel
 Falls: Buy grain for yourself between taking a warning of shortage and sending it out and the families empty the purse into other hands.
 
 ## 5. Tongue of the Hollow | 44 | 6
-Day: Walk the length of the platform before breakfast. Everyone who had a thought in the night wants it flown before the price of something changes. At supper you get a copper cup to bang on the boards. It has teeth marks all round the rim.
+Day: Walk the platform with the copper cup. Put it to your ear. The night mouths have bitten their claims into the rim to spare the sleepers below. Read out the urgent ones with your hands. Give the cup to the man with the best teeth for tomorrow.
 May: Give the whole first flight out of Kite Hollow to a town cry and require the road mouths to repeat it free at every stop they serve.
 Task: Gorvi has hired a row of criers to shout a lower price a heartbeat after yours. Teach the crowd to finish your cry themselves from the fingers of one raised hand while the criers fill their lungs for another try. | Charisma | The price runs through the market before the hired voices start. | The two prices meet at the scales and trading stops. | 3
 Task: A storm has torn the bottom out of the town bag. A painter offers the hide off Wind Aunt's back. Hold the stuffed coat against the post while she cuts a strip wide enough for the cry with room for the return mark. | Strength | A single broad strip carries the news both ways. | The coat spins loose and the platform loses the morning wind. | 2

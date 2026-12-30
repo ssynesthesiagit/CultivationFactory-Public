@@ -3,7 +3,7 @@ name: Yuwen of the First Blood
 order: clan
 size: middling
 line: Here a kitchen maid can call a general out over breakfast. He has until noon to answer her.
-creed: We settle quarrels while everyone can still remember who said what. At breakfast you'll ask each side what would put things right. If they can't agree, each picks someone to watch the duel and keep it fair. That's where you earn your breakfast. We'll teach you to strike both blades with lightning the instant you see blood. A second cut is your fault.
+creed: A needle settles a quarrel in good Metal. It takes a pair of low blades to keep it settled. You'll hear both sides over breakfast and give them till noon. When the first blood shows, strike both blades with lightning. If there's a second cut the cook sets a place for you among the accused.
 law: Never let an insult go unanswered past noon.
 trial: Eat breakfast with a master of insults. Before noon you must pick the right quarrel and put yourself between two blades. Swear your oath and you'll get gloves, a bed under the balconies and work as a second overseeing duels.
 host: a handsome woman in a saffron coat with a duelling scar across her chin
@@ -23,31 +23,31 @@ Madam Duan Hongqiao | A woman of sixty in a long coat of dove grey, who writes l
 Nine days downriver from Qianjie the road divides round the town of Seconds. The arm along the water takes the parties to a quarrel to separate inns. On the upper road they ride home together if they can.
 - Glovers keep a cast of each swordsman's hand so a widow can order a last pair without disturbing the body.
 - At the morning ferry old soldiers compare the fine white scars on their wrists and introduce the men who gave them.
-- When the sand comes out of the yard at noon the gardeners take it for the red lilies along the road.
+- A ferryman calls for seconds to the far bank. The duelling ground over there went under in a flood.
 
 # Places
 - house | Yuwen of the First Blood | A square of gold balconies looks down into a yard of white sand. Two riding stairs lead up from the river so that enemies can enter the house with equal honour.
 - start | The Inn of the Near Stair | Candidates eat at little tables set just far enough apart for two strangers to draw at once. The innkeeper keeps the chairs against the wall until supper is over.
 - gate | The Breakfast Terrace | One long marble table runs above the ferry. Each place has a knife sharp enough to peel a peach in one turn and a clean card for writing a challenge.
-- market | The Street of Fine Hands | Glovers and surgeons share the same high windows for the light. In the shade beneath, the letter writers set out samples of their hands for the illiterate to choose from.
-- hall | The Hall of the Open Letters | Every unanswered challenge lies open on a sloping desk. The clerk brings in the seconds at first light and the judge takes the highest seat when the shadows begin to shorten.
+- market | The Street of Fine Hands | Glovers rent the light by the inch from the surgeons. A man can order a glove here with the exact reach of the hand a great family has hired him to fight.
+- hall | The Hall of the Open Letters | The highest desk goes to the reader of unanswered letters. The Suns have endowed a chair beside it for a man who can tell a challenge from a demand for wages.
 - mat | The Rooms under the Balconies | The lowest retainers sleep two to a bed under the stairs. Either can reach the paired rods on the wall without waking the other.
 - books | The Bookroom of Settlements | The challenge hangs on the left of each scroll and the terms on the right. Between them the seconds have drawn the positions of the feet at the moment they stepped in.
 - chamber | The Copper Verandah | For twenty merit one may spend a night on the copper floor above the river and learn to carry the charge of a distant storm from foot to hand.
 - ring | The Yard of White Sand | The sand is changed at noon. Above it each branch of the family has a balcony with its own steps down to the line where the seconds wait.
 - yards | The Lane of Pairs | Posts stand in pairs the width of a man's shoulders apart. A pupil runs between them turning two swinging blades outwards with the rods of a second.
-- kitchen | The Kitchen of the Pardon | The maid who won the boatmen their wages sits here for breakfast whenever she visits. Her chair stands at the head of the cooks' table and the best seat after it belongs to a guest of her choosing.
+- kitchen | The Kitchen of the Pardon | The maid who won the boatmen their pay chooses her neighbour at breakfast. A Sun captain will eat a whole fish standing up before he lets a pilot take that chair.
 - more | The Reach of Red Boats | The Suns keep two fast boats at the foot of the riding stairs. At the sight of the Red Lady's colours the head of the Yuwen must come aboard armed.
 - more | The Garden of Returned Swords | The swords of those killed after first blood hang over their graves. At each anniversary the second who failed to stop the bout comes to dress the blade with oil.
 
 # People
 - host | Yuwen Jinxia | The Breakfast Terrace | A striking woman of fifty-one in saffron silk. A curved scar runs across her chin and lifts when she laughs. | She once provoked a war by making a guest repeat an insult for the far end of the table. She has paid for the education of the dead men's daughters ever since.
-- clerk | Yuwen Ping'an | The Hall of the Open Letters | A man of thirty-four with a long fine nose and ink on his gold cuffs. He reads challenges in the writer's accent. | His branch has gone into debt keeping its balcony. He sells the first choice of opponents to men who need an easy victory before a wedding.
+- clerk | Yuwen Ping'an | The Hall of the Open Letters | A man of thirty-four with a long fine nose and ink on his gold cuffs. He reads challenges in the writer's accent. | A captain seated beside the maid accepts the arrears on his boat. He sells that place to pilots with claims and spends the money on the family balcony.
 - judge | Yuwen Xueqin | The Hall of the Open Letters | A woman of seventy-eight with a fencer's narrow shoulders. She always hears the person who stood farthest from the fight first. | She was second in the bout that cost the kitchen maid her champion. She has kept the first account of the maid's charge and means to read it at her own retirement.
 - inn | Meng Zhiren | The Inn of the Near Stair | A man of sixty-two in dark red, still light enough on his feet to get between two guests before either can rise. | His people have kept the inn through nine generations of the feud between the two stairs. His daughter is to marry the innkeeper's son across the road in secret.
-- mate | Rao Mingzhu | The Rooms under the Balconies | A woman of twenty with cropped hair and the powerful shoulders of a river pilot. She still walks barefoot indoors. | Her father was the last man to ask for wages at a Sun fort. She wants to learn who paid for the boat that brought his body home.
+- mate | Rao Mingzhu | The Rooms under the Balconies | A woman of twenty with cropped hair and the powerful shoulders of a river pilot. She still walks barefoot indoors. | Her father asked for wages at a Sun fort. The boat that brought his body back was paid for as a victory barge. She means to call out the man who took the salute.
 - mate | Kuang Ziye | The Rooms under the Balconies | A slight youth of seventeen with a splendid writing hand. He reads the morning letters aloud to anyone who asks. | He wrote a challenge for his elder brother and made it crueller than he was asked. He wants to find the recipient before it costs his brother a hand.
-- mate | Lu Fengsui | The Rooms under the Balconies | A mason of forty with pale lashes who can sleep through a bout on the stairs above his head. | His wife won a duel for a quarry and the loser still holds it. He wants the family to send him back with the power to enforce the terms.
+- mate | Lu Fengsui | The Rooms under the Balconies | A mason of forty with pale lashes who can sleep through a bout on the stairs above his head. | His wife won a quarry. He went to work for the loser to get her stone out. The seconds who saw her win have crossed his name off the breakfast list.
 - master | Yuwen Jiashu | The Copper Verandah | A tall man of fifty-six with gold rings on both thumbs and a formal bow even for the youngest pupil. | He taught the Red Lady's escort how to draw in a storm. They have asked him to keep that lesson from his cousins and offered his son a command.
 - master | Yuwen Meizhi | The Lane of Pairs | A small woman of sixty-nine whose hair reaches the sand when she kneels. She gives every pupil a pair of gloves she has sewn herself. | She stitched the wound in Que's hand when he came back from the Suns. She wants to know why his brother still wears the missing finger's ring.
 
@@ -86,21 +86,21 @@ The Breakfast Terrace | Way of Twin Weapons | 13
 She puts a peach between two plates and gives her pupil a knife for each hand. She attacks from either side while they peel it. At the end she weighs the fruit they have left her.
 Takes: A second who turned two blades aside without letting either point touch a diner.
 Says: "I saw you save the man who called you a coward. Come to breakfast early tomorrow."
-Forbids: Putting both weapons into the same opponent while another stands within reach.
+Forbids: Wearing the white gloves of a Needle examiner to stop a kitchen bout.
 Leaves: She lays one knife at each of two places and invites the pupil to breakfast as a guest.
 ## Yuwen Jiashu
 The Copper Verandah | Way of Lightning | 12
 He sends a small charge across the copper under his pupil's feet. They learn to meet it with the heel and send it out along the blade before the hand can close in pain.
 Takes: Someone who dropped a good sword to pull a boatman off the copper in a storm.
 Says: "Your grip will come back. I should like to teach you what to do with it."
-Forbids: Drawing a charge through another person's body.
+Forbids: Earthing a charge through the servants' stair.
 Leaves: He waits with them until the last storm has passed and sends them down the wooden stair.
 ## Yuwen Meizhi
 The Lane of Pairs | Way of the Piercing Needle | 14
 She stretches a white glove over a ripe plum. The pupil thrusts through the seam until they can bring back one drop of juice without cutting a thread of silk.
 Takes: Someone who won a quarrel with a wound too small to need a stitch.
 Says: "A little farther up the arm and he could have signed the settlement himself."
-Forbids: Taking the use of a hand to win a bout.
+Forbids: Pricking the duelling hand to draw an apology.
 Leaves: She unpicks the pupil's initials from the spare gloves and gives them the needle.
 
 # Tests
@@ -114,7 +114,7 @@ A noble passenger called his pilot a thief and now the pilot has a duel to settl
 ## Two seats at the same table
 The Kitchen of the Pardon | 5 | 2
 The boatmen need the kitchen maid and Yuwen Que's brother to agree how much they're still owed. Earn a sword at the family table by getting the two of them to breakfast together and settling the sum before the Sun boats take him back at noon.
-- She wants the interest paid to the widows. He offers his own house if his wife can stay there until she dies.
+- The maid wants interest for the widows. He offers his chair at breakfast. His wife has been sitting in it for years.
 - He admits to a second theft at the fort. She will sit down only when the captain of the Sun boats comes in to hear it.
 - The boatmen gave the maid their claim to the interest. She sold it to pay for her champion's burial. The buyer is waiting with an armed escort for the brother to come out.
 - The brother will meet her on the balcony of the main line. His sons have sworn to throw the first kitchen servant over the rail.
@@ -123,7 +123,7 @@ The boatmen need the kitchen maid and Yuwen Que's brother to agree how much they
 ## Rake out the yard
 The Yard of White Sand | 3 | Investigation
 Before the fresh sand goes down at noon, find every place where a fighter took a step after the second called a halt.
-- A heel mark clears a second of letting her cousin strike twice and she gives {name} her next fee.
+- The heel mark proves a second stepped between two noble blades barefoot. She gives {name} her fee in shoe money.
 - The rake takes out the print that would have proved a man was struck from behind and his widow asks for the name of the raker.
 ## Button the guests' gloves
 The Breakfast Terrace | 2 | Sleight of Hand
@@ -174,7 +174,7 @@ A woman died after the first blood was drawn in a duel and the man who killed he
 ## Answer the cook's challenge
 The Kitchen of the Pardon | 2 | 1
 A cousin has sent his breakfast back untouched for nine days. The cook has called him out for insulting her skill. Find out why he will not eat and bring her an answer before she leaves the ovens to fight.
-- His jaw was broken in a bout he fought for her son. He wants her to believe the boy won it himself.
+- He fought for her son under a kitchen name. His jaw set crooked. If he eats she'll know whose side he took.
 - He has promised to fast until his wife comes home. The cook knows where she went and wants a promise of safe passage for her.
 - He found a letter threatening poison under his first plate. The cook recognises her own daughter's hand and begs for time to find her.
 ## Deliver the challenge unopened
@@ -198,7 +198,7 @@ A pilot has named the Sun officer who sold his crew's salt and now the officer w
 ## Stand between the brothers
 The Lane of Pairs | 3 | 3
 Two brothers from the senior branch of the family have drawn swords over who must go to war for the Suns. Get between them and have one ready to sail before noon or the Red Lady's captain will take both.
-- Each wants to go so the other can marry. Their mother has locked both sets of armour in her chamber.
+- Each named the other as his second. The captain takes a second as baggage. Both sail and one goes unpaid.
 - One has already deserted the fort. The captain has brought a rope for him and his brother is trying to keep him ashore by wounding him.
 - They agreed last night to kill the captain together. The quarrel is meant to draw him down the lane between them.
 

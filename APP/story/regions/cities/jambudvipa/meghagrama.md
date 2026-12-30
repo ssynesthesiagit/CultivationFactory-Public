@@ -1,7 +1,7 @@
 # City
 name: Meghagrama
 size: town
-trades: Sell a damp blanket by weight on the way up and buy it back dry by the yard on the way down.
+trades: Cloud goes uphill by the pound in a blanket. Down comes dry cloth by the yard.
 
 # Places
 - The Weight of Sleep | A great balance holds a bed on either side. For 2 CC sleep opposite a sack of stones and learn how much water your blankets took up overnight.
@@ -10,7 +10,7 @@ trades: Sell a damp blanket by weight on the way up and buy it back dry by the y
 - The Lost Bell | A bell hangs below the path on a long strip of felt. Pull it once for a guide and twice to have a hot brick brought up for 2 CC.
 
 # People
-- Sirumel | The Weight of Sleep | A round innkeeper of 60 with a plumb line hanging from his ear, he speaks in careful fractions. | He lost a bronze weight down the privy and the guests doubt his stones. He gives a bed for a loan of a certified weight.
+- Sirumel | The Weight of Sleep | A round innkeeper of 60 with a plumb line hanging from his ear, he speaks in careful fractions. | His bronze weight went down the privy. Lend him a true one for a bed. The cloud carriers want the rain weighed again.
 - Tavviri | The Comb Ridge | This half-spirit dresser of 37 has curling white hair and likes to tease knots apart during a quarrel. | A comb snapped in a bridal cloth. She pays a copper per tooth to have all five found before the bride puts it on.
 - Mullavi | The Inside Eaves | At 81 this soup spirit has a face like a wet dumpling and calls every customer back for seconds. | A guest dropped a letter into the pot and she can taste bad news. She offers dinner for help fishing out the address.
 - Kerumol | The Lost Bell | A talking ram of 32 with felt round his horns, he guides strangers uphill at a very deliberate pace. | His bell rope came back smelling of another ram. He offers a free guide down for someone to sit above the bell and describe the visitor.
@@ -37,7 +37,7 @@ With: The Bed Weighers | The innkeepers buy the worn teeth to peg the leather co
 - The cook is asking the nearest roof to hold off till the onions soften.
 - A guide has led two hot bricks up to an empty pair of boots.
 - A bride has more teeth in her hair than her grandfather has in his head.
-- A strip of cloud is going down the ridge caught on a mule's tail.
+- A mule's tail has taken a cloud through customs. The sisters want it weighed.
 
 # Schemes
 ## The bald blanket

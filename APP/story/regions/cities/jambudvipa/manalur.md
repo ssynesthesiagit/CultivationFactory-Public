@@ -1,7 +1,7 @@
 # City
 name: Manalur
 size: town
-trades: Buy a fish by raising a knuckle and hire a loud voice to dispute the bill after lunch.
+trades: A raised knuckle buys the fish. It takes a hired throat to get the sea to hear your appeal.
 
 # Places
 - The Mitten Row | Customers put one hand inside a painted mitten to keep it out of the bidding. A copper hires a plain one till noon.
@@ -10,7 +10,7 @@ trades: Buy a fish by raising a knuckle and hire a loud voice to dispute the bil
 - The Finger Shadows | A sail stretched across a sunny alley shows a bidder's fingers twice life size. Rent the sunny side for 3 CC a sale.
 
 # People
-- Alangodi | The Finger Shadows | A shadow broker of 44 with exceptionally long nails, she demonstrates disputed prices on the back of her assistant. | Her sail has shrunk and cuts off high bids. She offers a morning's takings for help lowering the paving under the bidders.
+- Alangodi | The Finger Shadows | A shadow broker of 44 with exceptionally long nails, she demonstrates disputed prices on the back of her assistant. | Her sail cuts off the high bids. A morning's takings to lower the paving. She won't let a short man's beach go for a nod.
 - Temmayan | The Shout Well | At 61 this barrel-chested listener has a brass ear trumpet and asks for everything in the order it happened. | He heard a complaint before the gong from under his stool. He offers 5 CC to check the bottom after lunch.
 - Pulimeli | The Mitten Row | A glove knitter of 35 with dark blue palms, she counts customers by touching her thumb to each finger twice. | A buyer stitched a sixth finger into her best glove. She wants the sale it won traced and offers a pair in silk.
 - Senkuru | The Quiet Pan | This plump kitchen spirit of 78 has a lid for a hat and a deep dislike of crunchy food. | His ash bed has begun to crackle at every raised hand. He offers breakfast all week to find what went into it.
@@ -36,7 +36,7 @@ With: The High Fingers | The family hears their appeals first in rain and gets t
 - A cook is buying back crisp edges from the gulls before the next silent sitting.
 - The shadow of a washing line has put a firm limit on the price of mullet.
 - A red shell has come back up the shaft with a small live prawn attached.
-- Three runners are practising the same angry face for a delivery to the hill.
+- Three runners take the sea's side uphill. Who pays for the tide to come too?
 
 # Schemes
 ## The first voice of the afternoon

@@ -1,7 +1,7 @@
 # City
 name: Tumbapura
 size: town
-trades: Bring a cartful of green gourds and leave with a road bottle pitched to your favourite string.
+trades: A gourd must sing for its place on the cart. Bring your own string to choose a water bottle.
 
 # Places
 - Seed Rain Lane | Men shake dry shells above a sheet stretched across the lane. For 1 CC a grower keeps all the seeds that bounce into her open mouth.
@@ -10,7 +10,7 @@ trades: Bring a cartful of green gourds and leave with a road bottle pitched to 
 - The Thirsty Cart | A laden cart stands on a bed of round stones inside the wall. For 1 CC two men rock it hard enough to show a poor stopper.
 
 # People
-- Vennulai | Seed Rain Lane | A grey monkey of 39, she sorts seed with both feet and takes a dim view of chewing. | Her finest long stock came up round. She offers a sack of seed for the sheet used at last year's final shaking.
+- Vennulai | Seed Rain Lane | A grey monkey of 39, she sorts seed with both feet and takes a dim view of chewing. | Long seed came up round. A sack of seed for last year's shaking sheet. She'll let the gourds sing the case themselves.
 - Parukel | The Neck School | A demon of good family aged 56 with one spiral horn, he teaches pitch and answers in thirds. | He heard his father's cough through a sealed neck. He pays 6 CC to find the family that brought it down from the beam.
 - Omavatti | The Half Cup | A round half-spirit of 48 with a green fringe, she serves soup and remembers every broken pair. | She lent thirty halves to a physician for doses. She offers free dinners to fetch them before the evening rush leaves thirty customers waiting.
 - Nallurvi | The Thirsty Cart | This lean cart rocker of 20 has callused shoulders and a surprisingly tender way with a leaking bottle. | A customer's charm fell through the boards. He will rock a whole load free for help shifting the cart before its owner arrives.
@@ -33,7 +33,7 @@ With: The Open Mouths | The growers supply a new wall of necks every time the ol
 
 # Goings
 - A grower has asked for the salt dish to be held under her chin until the bidding ends.
-- The two cart rockers have shaken a perfect chord out of a physician's luggage.
+- The two cart rockers want a share of the song they shook out of a doctor's bag.
 - A stranger is carrying his broth round the lane looking for a shell with a wart on the left.
 - A school pupil has learnt to whistle round the outside of a stopped neck.
 - Chittaru has planted a quarrel in the cook's largest ladle.

@@ -1,7 +1,7 @@
 # City
 name: Vajragrama
 size: town
-trades: Sell a troublesome doorstep to a mason who can tell which house it would rather carry.
+trades: Ask a mason why your doorstep keeps leaving. He may know a family it would carry gladly.
 
 # Places
 - The Loose Stair | Each step rests on loose sand so a householder can take one away on trial. A second trip uphill with the same step costs 3 CC.
@@ -10,7 +10,7 @@ trades: Sell a troublesome doorstep to a mason who can tell which house it would
 - The Blue Skids | Sledge runners soak in long troughs of indigo water. Haulers earn 4 CC rubbing wax into the pale lengths where the wood has split.
 
 # People
-- Urumeli | The Loose Stair | A speaking cow elephant of 73 sells secondhand steps and taps each twice with a pink trunk. | Her own front step has begun climbing away at dusk. She offers an uphill lift to anyone who follows it tonight.
+- Urumeli | The Loose Stair | A speaking cow elephant of 73 sells secondhand steps and taps each twice with a pink trunk. | Her step climbs away at dusk. Follow it for an uphill lift. She'll honour its choice even if she has to move.
 - Kadavun | The Blue Skids | A wiry half-spirit of 38, he dresses runners and laughs through a mouth stained blue from testing dye. | His best trough leaks into the bread shop. He pays 5 CC to trace the blue seam before the next batch goes in.
 - Sitturai | The Bread Press | A stout demon of 51 from a family of priests, she bakes flat loaves and measures customers generously. | Her press now leaves a doorway in each loaf. She offers supper for a mason who can identify the house from the shape.
 - Veluruk | The Ear Pit | At 29 this quarry spirit has a vein of quartz across his face and listens with his mouth open. | He hears somebody counting empty pits below his own. He offers a day's fees to a partner willing to count back with him.
@@ -36,7 +36,7 @@ With: The Borrowed Stair | The clan lifts a loaded sledge while a fitter slides 
 - The baker has sold the doorway from a loaf separately to a very small man.
 - Blue tracks run uphill to a stool whose owner swears he lent it downhill.
 - A listener has asked the people in the hill to stop moving the furniture during dinner.
-- A calf is polishing a tax collector's heel mark with the end of its tail.
+- An elephant wants to know why the quarry got paid for the stone she caught.
 
 # Schemes
 ## The blue wedding train

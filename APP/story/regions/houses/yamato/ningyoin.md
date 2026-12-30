@@ -229,7 +229,7 @@ A merchant sent two talking dolls, a rice measurer and a porter, to deliver a sa
 + The smell of the rice brings back a meal somebody gave {name} when they had nothing to eat. The merchant asks who fed them and where that person lives. He says the widow will need just such a friend tonight. If {name} will give him the address he will tell them where he bought the missing rice. He buys on credit.
 ## The carrying charge | evening
 The lamps are lit below the table. Through the slots one can see the underside of a man's arm and a ring of keys swinging on a piece of gut. The hot dishes come up through a trap in the middle.
-The measurer had the store key, the porter carried the sack and the merchant paid the boatman. Let the thief give a weight or a fare that contradicts both other accounts. Before the sweets arrive the candidate may offer their left arm for a service mark. This binds them to deliver rice for life and spares the thief if they name the right one.
+The measurer had the store key, the porter carried the sack and the merchant paid the boatman. Let the thief give a weight or a fare that contradicts both other accounts. Before the sweets arrive the candidate may offer their left arm for a notch of service owed. This binds them to deliver rice for life and spares the thief if they name the right one.
 - The boatman charged by weight. The man below hands {name} a scale and offers to fetch the boatman's silver to prove how heavy the sack was when it left. The boatman is under arrest for taking too much. His wife asks {name} to leave the silver where it is until she has bought his release with it.
 - The porter offers to walk the route for {name} on the boards and show where he stopped to rest. His pole has caught in the cords holding up the hot dishes. Unless somebody takes their weight the soup will fall on the man below. The porter says he must start now to finish before the sweets.
 + The measurer asks {name} to recall the first time they saw a debt cost somebody their home. She wants them to tell the merchant what happened, so he will lend the widow rice against her house. He offers to open his accounts to {name} in exchange. His last borrower is sleeping on the quay.
@@ -299,6 +299,6 @@ Its rule: The great doll feeds her lodger at noon. Since she lost one glass eye 
 - The brother has slipped his hand through the sleeve of a wooden copy. The lord is asleep. The witness knows and will speak if promised a safe passage home.
 
 # Corners
-- Under the oil press a woman fishes lost combs out of the trough and sells them back to the wig makers.
+- Under the oil press a doll sorts combs by scent. It puts its mother's in its sleeve every time.
 - Along the seawall old wooden knees hang in nets by pairs for the tide to take the squeak out.
 - At the little landing a fleet of paper barges brings needles across the canal from the smith to the doll makers.

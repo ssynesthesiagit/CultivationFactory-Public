@@ -2,10 +2,10 @@ Kirin hangs these duties in the Return Hall. The place, hours and danger from 1 
 
 ## Fit the second loop
 The Carrying Yard | 3 | 1
-A new bearer has only one hand. Fit the two white loops to her carrying strap so she can release a load on loose ground without dropping her partner.
-- Her partner has been taking all the weight to spare her pride. His knees give way on the first corner.
+A new bearer can hold a wrist or a strap with her one hand. Fit the two white loops so she can let the load go and still lead her partner away from a call.
+- Her partner takes all the weight. At the first turn his knees fold and she has to give the warning with her elbow.
 - She wants the free loop round her waist. The last litter that went over the ridge took both its waist ropes with it.
-- She can tie a better knot with her teeth than the instructor can by hand. He insists she teach the whole yard before supper.
+- She ties the knot with her teeth. The instructor wants it taught before dusk to the pairs who came back missing fingers.
 
 ## Match a healed thigh
 The Name Room | 4 | 1
@@ -16,10 +16,10 @@ A porter came home from Brass Mile with the wrong name. Compare his healed thigh
 
 ## Watch the open slab
 The Still Grave | 3 | 2
-A pupil will lie under the slab to practise keeping her breath steady in grave qi. Hold her wrist and pull her out at the second squeeze.
+A pupil hears her dead class through the practice slab. She wants to learn to keep breathing without answering. Hold her wrist and haul her out at the second squeeze.
 - Her teacher has taught her to squeeze once for each voice. She hears a whole class calling before the slab is in place.
-- A loose stone catches the sleeve of the arm you hold. Her other hand is beating against the underside of the slab.
-- She wants to beat her brother's time and has packed both palms with wax so she cannot feel the answering squeeze.
+- Her sleeve catches. The beats under the slab keep time with her free hand until she opens it flat.
+- Her brother answered the same voices. She packed her palms with wax so she could stay till she heard his.
 
 ## Take a place at supper
 The Table of the Missing | 2 | 1
@@ -37,17 +37,17 @@ A family brought in a white hood lined with yellow. Unpick the lining in front o
 
 ## Turn the long litter
 The Carrying Yard | 4 | 2
-A fallen guard still wears the long iron brace that kept his back straight. Get him round the narrow posts without bending the brace or lifting him upright.
-- The brace hooks onto a second one. His shield mate is still on the far side of the gate.
-- His brother wants the brace for his own back and has loosened the pins while everyone ate.
+The guard promised his iron back brace to the next man on watch. His family fear the keeper will stand him up for another turn. Carry him flat round the posts with the brace straight.
+- The brace hooks onto its mate. A second family waits beyond the gate for the man at the other end.
+- His brother loosened the pins. He means to take the watch himself if the iron will hold his back straight.
 - The dead guard grips the posts when tipped. His keeper is close enough to call him back and has hidden among the mourners.
 
 ## Price the donated goods
 The Return Hall | 6 | 1
-Three families gave up their travel gear to pay for the next search. Lay it out for the evening sale and ask the guides what each piece will fetch.
-- A map shows a hidden well through pinholes in the hide. Its owner thought she had scraped the route away.
+Three households gave their last travel gear to send others looking for their kin. Price it with the guides before dusk. Leave each family a way to recognise whoever comes back.
+- Pinholes in a scraped hide still give the turns to a well. Its owner wants a missing daughter shown the way first.
 - Two saddles bear the same marriage brand. Selling them apart will cost a departing spouse the proof that one beast belongs to her.
-- A bidder wants a torn water skin because his father's last account is written inside. He has enough for the strap alone.
+- A bidder can afford only the strap. He knows his father's last salt account is sewn inside the skin.
 
 ## Wait beside the file
 The Common Draw | 7 | 3
@@ -72,17 +72,17 @@ A salt keeper lent a dead man a jaw so his family could recognise him. Take it b
 
 ## Sew in the gravel
 The Paired Beds | 5 | 1
-Two readers dig in their sleep. Sew loose gravel into the hems of their blankets so the night attendant will hear the first movement and wake them.
-- Both readers trace the same bend in the road. Their apprentices want the attendant to let them finish it once.
+Two sleeping readers dig towards the same spring. Their families want them woken before they meet under the floor. Sew gravel into the blankets so the watch hears the first turn.
+- The sleepers trace the same bend. Their pupils offer a share of the first draw to let them finish.
 - The attendant wears wax against the calls and hears nothing. He has been tying the blanket to his ankle instead.
-- One reader sleeps soundly until the other moves. Her husband wants separate rooms and she fears waking alone.
+- A husband wants separate beds. His wife shows the watch how her sleeping partner squeezes a warning just before she digs.
 
 ## Give the witness shade
 The Sand Ring | 4 | 2
-A rider has brought a witness to the sale of a burial ground. Keep her under the awning until the elders arrive and let nobody lead her away.
-- Her escort holds the deed as surety for a horse. Without it she can name the buyer but cannot prove the price.
+A witness to a burial sale has accepted our shade. That binds us to shelter her till the elders come. Keep the cloth over her as the sun moves and ask who bought the ground.
+- The rider pledged the deed for a horse. He will fetch it if the witness extends her shade to his mount.
 - A bereaved father wants her to name the wells that paid for the ground. His wife is still missing from one of them.
-- The witness is going blind in the glare. The only person she can identify by touch is the man holding the awning pole.
+- Glare has taken her sight. She knows the buyer by his grip and asks to hold the pole with him.
 
 ## Teach the quiet turn
 The Wax Bench | 3 | 1
@@ -93,24 +93,24 @@ Teach a pair of southern mourners to stop on firm ground, hold wrists and find t
 
 ## Fetch the last bench
 The Last Tent | 8 | 2
-A night refuge has burnt its last bench. Collect the long seat promised by the inn and take it to the coal train before the cold sets in.
+The refuge burnt its last bench. The inn offers a seat long enough for a bearer to lie down beside a stranger's body. Get it onto the coal train before the ground freezes.
 - A ghost paid for the warm end in perpetuity. It will go with the bench if someone promises a place near the new fire.
-- The seat is a door laid on bricks. The innkeeper needs it back on its hinges before the wind rises.
-- A coal man wants to saw it into fuel. Three travellers with frozen feet are waiting for a place above the floor.
+- The seat is a door. The innkeeper needs something to shut out the calls before he can let the bearers take it.
+- A coal man wants it for kindling. Three travellers offer their burial boards to keep the seat above the frost.
 
 ## Lower the spare strap
 The Carrying Yard | 6 | 3
-A rescue party needs a strap long enough to reach under a paved road. Test every join with a living weight and teach the pullers how to signal a stop.
-- The weight swings under the lip where the pullers cannot see it. A sharp edge has already parted the outer braid.
+A living digger signals from under the paving. Test the spare strap with someone who can signal back. The pullers must know when to stop even if the bones call for help.
+- The tester swings out of sight. A frayed braid brushes his wrist exactly like the warning he learnt in the yard.
 - A reader insists the knocking below comes in threes. Three pulls are the signal the party chose for hauling up.
-- A rider offers his horse for the test if the party will carry a witness to a hearing before a court can claim her.
+- A rider lends his horse for the test. He wants the first living witness carried straight to a hearing.
 
 ## Keep the grave dry
 The Still Grave | 5 | 2
-Water has begun to rise through a practice grave. Bail it into clean jars until the well owner can tell whether the spring has changed course.
+The practice grave is filling. The well owner claims the water and the pupils claim the first draw. Bail into clean jars and trace the spring before either side starts hearing cases.
 - Each bucket lowers the common draw by a finger. A queue of cooks has come to see who is taking their supper water.
-- The water tastes of lime. A washer has dug a drain through the grave wall to spare the family washing fees.
-- A hand presses up through the wet floor. A digger trapped in the lower passage has followed the sound of the buckets.
+- The water tastes of lime. A washer led her drain through the wall to give poor families a free last wash.
+- A digger follows the buckets up from below. She wants a hearing on who owns the shaft she cut.
 
 ## Walk a keeper home
 The Return Hall | 7 | 3

@@ -197,6 +197,11 @@ def great(one: dict) -> bool:
     return one["build"]["animal"] in beast.DRAGONS or "divine" in one["build"]
 
 
+def kind(key):
+    """Cave fauna also include bodies that never roam the roads."""
+    return kinds().get(key) or {"kind": beast.ANIMALS[key]["name"], "eats": "p"}
+
+
 def _called(world, build: dict, ground: str, trait: str = "") -> str:
     """What people call it: after what it does, or after its ground."""
     is_, taken = sheet(build), {row["name"] for row in world.rows("SELECT name FROM thing WHERE kind='person'")}
@@ -205,7 +210,7 @@ def _called(world, build: dict, ground: str, trait: str = "") -> str:
     from_ += [("Makes", build["template"])] if "template" in build else []
     from_ += [("Dragon Names", build["animal"])] if build["animal"] in beast.DRAGONS else []
     names = [name for name in ([is_["divine"]["title"]] if "divine" in is_ else [name for chapter, key in from_ for name in _lists(chapter)[key]]) if name not in taken]
-    noun = re.split(r",| that | with | as | which | on | who | in | without | like ", re.sub("^an? ", "", kinds()[build["animal"]]["kind"]))[0]
+    noun = re.split(r",| that | with | as | which | on | who | in | without | like ", re.sub("^an? ", "", kind(build["animal"])["kind"]))[0]
     if names:
         return mortal.chance.choice(names)
     if trait and (name := f"The {trait} {noun.title()}") not in taken:
@@ -613,6 +618,8 @@ def offers(scene) -> str:
 
 def on(scene, found: dict) -> dict:
     """The record of this one."""
+    if "patrol" in found["data"]:
+        return {"read": {}, "look": found["about"]}
     return next(one for one in scene.world.setting("beasts").values() if one["beast"] == found["id"])
 
 

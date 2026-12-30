@@ -1,7 +1,7 @@
 # City
 name: Kosal
 size: town
-trades: Sell a cow's good opinion of a crossing or buy enough turf to mend her last mistake.
+trades: A cow's word sells a ford in Kosal. Turf men patch her last mistake.
 
 # Places
 - The Hoof Library | Rows of dried hoof prints stand on dairy shelves. For 1 CC a herder borrows a likeness to press beside a stray's track in the mud.
@@ -36,7 +36,7 @@ With: The Four Impressions | The dairy names the owners who owe for damage to a 
 - A frog is calling for a vote from inside the milk jug.
 - The tailor is letting out the shade by the inch.
 - A cutter has threaded a needle through his neighbour's lunch leaf.
-- Two herders are following the prints of a man carrying a calf.
+- Two herders want a calf's objection put to the royal elephants.
 
 # Schemes
 ## The muddy bend

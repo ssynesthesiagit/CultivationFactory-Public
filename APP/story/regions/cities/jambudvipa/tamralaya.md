@@ -1,7 +1,7 @@
 # City
 name: Tamralaya
 size: town
-trades: Bring a ship's worn copper here for a second life as a rain spout with the face of a relation.
+trades: Old hulls live a second life on the eaves. Pick a face from the family to spit rain into the yard.
 
 # Places
 - The Chin Walk | A hundred copper chins project over the lane. For 2 CC a householder can stand under a trial chin while an apprentice pours a jar through its mouth.
@@ -36,7 +36,7 @@ With: The Long Faces | The spout makers beat out the dents in their tubs after a
 - A tub has walked up the sand to ask for a pickle.
 - The gulls have awarded a brass toe ring to the beach.
 - A roof boy has caught a shrimp in a magistrate's nostril.
-- Two captains are comparing the sound of their hulls by knocking on the pickle trough.
+- Two captains know that laugh in the spout. Each says the other sank his ship.
 
 # Schemes
 ## The third knock

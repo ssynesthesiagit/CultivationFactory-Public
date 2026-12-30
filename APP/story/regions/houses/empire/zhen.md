@@ -3,7 +3,7 @@ name: Zhen of the Covered Bowls
 order: clan
 size: great
 line: The Zhen can keep your reflection for a hundred years. It'll see to it you keep your wedding promises.
-creed: We find out how a bride feels about the husband her father chose. Watch the water when she takes his hand. She's smiling, and down there she's pulling away. You'll learn to keep that reflection alive long after you've forgotten her face. When a family quarrels over a will we can even ask the dead who gets the house. Sometimes I leave the lid on.
+creed: Glass comes out of Fire. We can teach you to make it remember like Water. Watch the bride take her husband's hand. Down in the bowl she's pulling away. In a hundred years when her sons ask what she promised you'll still be able to show them. Give her a moment to see who's asking before you lift the cloth.
 law: If there's a mirror, never look straight at a guest.
 trial: Sit in front of a covered bowl all night. At dawn tell the person who looked out exactly what you saw in them. Tell the truth and swear for a silk coat, a bed over water and a turn carrying the marriage bowls.
 host: a slender woman in wet green silk with a long plait
@@ -22,7 +22,7 @@ wants: relics
 Ferryman Kong Rulin | An old man in a white reed cape. He stands to row and looks down between his feet through a pane in the bottom of the boat. | His daughter married into the Zhen and came home unable to recognise him even in water. He has seen her old reflection swimming under the ferry and will take a diver out to speak to it.
 South of Wanghai the sea runs a mile inland beneath the houses of Ripple. Here the coast people come to have their daughters married on water and their missing sailors recognised by the Zhen.
 - Boatmen stop rowing when a wedding party comes in sight so that the water will be still for the signing.
-- The glass sellers set a price on a mirror according to the people who have looked into it.
+- A bell calls the tide jury to a sandbar. The last juror rows round it sounding for a place to sit.
 - Travellers from the Jade Curtain hire rooms with a private stair down to the water.
 
 # Places
@@ -30,24 +30,24 @@ South of Wanghai the sea runs a mile inland beneath the houses of Ripple. Here t
 - start | The Inn of the Near Shore | Each bed stands on a little landing of its own. A boat can draw alongside in the night to deliver a guest whose family would rather see them arrive alone.
 - gate | The Basin Steps | The steps go down from the last house in Ripple to a line of waiting boats. Candidates wash their faces in separate basins so the boatmen will know whom to bring back.
 - market | The Street of Silver Backs | Glass workers silver their mirrors in the open shops. Behind the bright new faces of the buyers the dealers watch for a second customer looking out.
-- hall | The Long Water | A floor of shallow water deepens to a channel in the middle. The clerk calls the duties from the near bank and the judge hears appeals from a boat.
+- hall | The Long Water | The judge hears appeals afloat. The inspector for Illusion and Stars wades beside the boat with both permits held high above the wash.
 - mat | The Cypress Berths | New retainers sleep close above the tide on slats of fragrant cypress. At night they roll felt over the gaps to keep their reflections out of the bedroom.
-- books | The Dry Copies | Every marriage written on water is copied on paper here for the children to read. The sentences run backwards because the clerks sit opposite the couple.
+- books | The Dry Copies | The Jade Curtain pays for a dry copy of each wedding. Children read the vows backwards over the clerk's shoulder before they learn to write their names.
 - chamber | The Silvered Keel | For thirty-five merit a pupil can practise breathing under a long curved mirror that shows the course of their breath down to the smallest branch of the lungs.
 - ring | The Two Rafts | Two squares of white timber float a pace apart. Judges sit high above them, where the water between the rafts reflects both fighters from head to foot.
 - yards | The Polishing Walk | A hundred slabs of rough glass lie beside the walk. Beginners work at them until they can see the mastheads of the ships beyond the inlet.
-- kitchen | The Dinner Landing | Before a guest sits down they lean over a bowl for the family to know them by. Servants carry the bowls ahead of the dishes to introduce each course of guests.
+- kitchen | The Dinner Landing | At a winery wedding two bowls travel ahead of the bride. A boatman skims the bubbles off the wine with a silver comb while the aunts are still laughing.
 - more | The Cellar of Eleven Hundred Bowls | Cloths hang over the rims of eleven hundred full bowls. At night some of the people kept in them talk from shelf to shelf about their families.
 - more | The First Stair | When an inheritance is in doubt the elders carry a lamp down this stair to the oldest bowl. The servant who holds the lamp is chosen for steady hands and a poor memory.
 
 # People
 - host | Zhen Luyi | The Basin Steps | A slender woman of thirty-eight in green silk dark with water. Her long plait leaves a wet line down her back. | Her twin went down to consult the first Zhen about their inheritance. The woman who came up remembers faces. Luyi wants a new retainer to ask the oldest bowl for her sister.
-- clerk | Zhen Haisheng | The Long Water | A broad man of sixty who calls a boatman by name from the first glimpse of him in the water. | His sight is going. He wants to retire before he sends another married woman out to a boat belonging to the wrong family.
+- clerk | Zhen Haisheng | The Long Water | A broad man of sixty who calls a boatman by name from the first glimpse of him in the water. | His eyes are going. He failed to skim the wine in time and a man married twice now has a single wife in the water. He needs the other woman's name before the next feast.
 - judge | Zhen Jingshu | The Long Water | A woman of seventy in black lacquered sandals. She sits very upright as the two parties row her out. | Her marriage required her to keep her husband's secrets even after his death. She has learnt he sold reflections to the Jade Curtain and wants a stranger to bring the charges.
 - inn | Gan Shaoyun | The Inn of the Near Shore | A small man of forty-six with a full beard gone white. He dries the feet of arrivals with warm towels. | His wife left him her reflection when she went to sea. He wants to know whether he is free to marry again now that her ship has been lost.
-- mate | Fan Mingke | The Cypress Berths | A shipwright of twenty with a level gaze and a long pale scar where a spar struck his chin. | His father built the cellar shelves. He wants to take the old man down before he dies to hear the voices of the crew he sailed with.
+- mate | Fan Mingke | The Cypress Berths | A shipwright of twenty with a level gaze and a long pale scar where a spar struck his chin. | His father built the cellar shelves. He took payment in places for his old crew. The son wants him down there to hear the vote before the fleet is sold.
 - mate | Mu Huandie | The Cypress Berths | A girl of seventeen with a thick braid wound round her neck. She walks on the balls of her feet. | Her reflection said yes to an engagement while she stood silent. She wants to learn which of them will be expected at the wedding.
-- mate | Xu Penglu | The Cypress Berths | A grey-haired woman of fifty-six with a pearl dealer's neat hands. She counts the berths each morning before she rises. | She gave a daughter to the house at birth. She wants to see all the young guards together in daylight to find the one with her husband's eyes.
+- mate | Xu Penglu | The Cypress Berths | A grey-haired woman of fifty-six with a pearl dealer's neat hands. She counts the berths each morning before she rises. | She gave her daughter to the house. She picks out the girl by her father's eyes on dry land. The family have put her off counting berths for remembering a face.
 - master | Zhen Shaobo | The Polishing Walk | A thickset man of sixty-six with fine white dust in the folds of his neck. He takes his pupils' hands to judge their work. | His finest mirror went to a bride who died at sea. He wants it back because her reflection saw the captain abandon her.
 - master | Zhen Xingni | The Two Rafts | A young widow of thirty-three with a high forehead and a sailor's easy balance. She gives lessons after dark. | She guided her husband's ship onto a reef by reading the wrong star. She is looking for the man who held a mirror over the light on shore.
 
@@ -87,21 +87,21 @@ The Polishing Walk | Way of Glass | 13
 He puts a pane between himself and the pupil. They grind it thinner each day until he can feel the warmth of their hand through it. Then they learn to turn a sword on its edge.
 Takes: Someone who saw a flaw in a finished mirror and took the whole surface down again.
 Says: "Your hands are still sore. Today I shall do the grinding and you can tell me when to stop."
-Forbids: Selling a mirror to be hung in a Zhen bedroom.
+Forbids: Polishing out the mark of a paid witness.
 Leaves: He breaks the pane between them and has the sharp edges rounded for two hand mirrors.
 ## Zhen Luyi
 The Dinner Landing | Way of Illusion | 12
 She seats a pupil opposite an empty chair. They must make the company see a late guest arriving and sitting down. The lesson ends when a servant offers the guest a bowl.
 Takes: Somebody who made a lonely visitor feel that a whole company had come to meet them.
 Says: "She kept turning to speak to her sister. We can give her somebody to turn to."
-Forbids: Letting an image give consent to a marriage.
+Forbids: Giving a bride the smile her mother paid for.
 Leaves: She draws the chair back and names the person the pupil most often put there.
 ## Zhen Xingni
 The Two Rafts | Way of the Stars | 11
 She turns a raft slowly under the pupil's feet. They keep one star in sight in the moving water and learn to feel the moment a ship has swung a finger's breadth off course.
 Takes: Someone who brought a fishing boat home by watching the stars between their feet.
 Says: "Show me which light you steered by. I shall show you where it will be in winter."
-Forbids: Guiding a ship by a single light when the coast is near.
+Forbids: Letting a pilot set his course by a light below the rail.
 Leaves: She rows the pupil out beyond the last headland and gives them the tiller for the journey back.
 
 # Tests
@@ -115,7 +115,7 @@ A couple about to sail still have one wedding promise to make. Earn a Witness's 
 ## The first question
 The First Stair | 6 | 3
 Two cousins want to ask the founder of the Zhen family which of them should inherit the fleet. Earn a place at the table by carrying their lamp down and bringing both cousins back up before the woman in the bowl can change places with either of them.
-- The first Zhen asks the elder cousin to lean closer. The other cousin sees a hand reach up to pull him in and begs for darkness.
+- The first Zhen asks for the elder by his childhood name. His cousin blows out the lamp. Only the servants ever called him that.
 - The younger cousin can remember faces already. He offers the lamp bearer a ship to keep the elders from asking when he acquired the gift.
 - The first Zhen answers the customary question about tides with a warning of wreck. One cousin wants to run for the harbour before she decides between them.
 - One cousin has promised the fleet to the Jade Curtain. Its men are waiting at the stair to seize the fleet if the wrong cousin wins.
@@ -124,7 +124,7 @@ Two cousins want to ask the founder of the Zhen family which of them should inhe
 ## Dry the marriage cloths
 The Dinner Landing | 2 | Sleight of Hand
 Lift the wet covers off the signed bowls without letting a drop fall back and disturb the writing before it is copied.
-- The clerk makes out a last small bequest to a maid who had already gone home empty-handed.
+- A maid gets her name back on the dry copy. Her mistress had signed over the last line with a wet thumb.
 - A blot covers the amount of a dowry and both families must wait for the water to settle before they can sail.
 ## Read the evening tide
 The Two Rafts | 3 | Nature
@@ -175,7 +175,7 @@ A pilot has seen a second guiding star in the inlet. {master} asks {name} to fin
 ## Introduce the missing guest
 The Dinner Landing | 2 | 1
 A bride's father has sent his reflection to dinner in a covered bowl. Carry him to the head of the table before the groom rises to speak or the marriage will be taken for an elopement.
-- The father is in prison. He begs to be introduced as a traveller because the groom's family will break the match over a conviction.
+- The father is in gaol. The Jade Curtain paid his fare in a bowl. He asks to be introduced by the name he used on the bench.
 - A servant has covered the wrong bowl. The bride's first husband looks up and asks why she has put off her mourning so soon.
 - The father will bless the marriage only if his daughter returns the money he gave her to run away from it.
 ## Copy the last promise
@@ -199,7 +199,7 @@ A bride came to the water with a reflection that belonged to somebody else. Her 
 ## Carry the oldest bowl upstairs
 The Cellar of Eleven Hundred Bowls | 8 | 3
 A post beneath the cellar has collapsed and the sea is pouring in. Carry the bowl holding the first woman of the Zhen family up to the hall. If you spill her into the tide she can take the place of any swimmer in the inlet.
-- The first Zhen offers to keep the sea out if the bearer leans down to her. The water is already at the mouths of the lowest bowls.
+- The first Zhen calls the bearer by name without seeing a reflection. The servant with the lamp drops to his knees and holds it out to her.
 - An heir who came back knowing faces bars the stair. She says the woman in the bowl is her sister and demands the right to carry her alone.
 - Men of the Jade Curtain have cut the pile. They are waiting at the only dry exit with a covered litter and orders to leave no witnesses.
 

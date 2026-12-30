@@ -61,16 +61,16 @@ Leaves: He smooths the paper over a knee and returns it folded along the lines o
 
 ## A post for the net
 The Black Beach | 6 | 2
-Two fishermen need someone to hold the seaward end of their net for a whole tide. Stand in for the missing post while they fish. They'll judge you by the catch, and at low tide Shiori will see how far your heels dug into the sand.
-- A porpoise has fouled the deep end. It can still breathe if given another two arm lengths of good fishing ground.
+Two fishermen gave the House their last net post for a funeral pyre. Shiori promised them a pupil in its place. Hold the seaward end for a tide. At low water she'll measure your heel marks while they divide the catch.
+- A porpoise rolls in the mesh. Give it two arm lengths of slack and the fish set aside for the dead will swim out too.
 - The net has caught the anchor of a boat coming ashore in pieces. The fishermen recognise the paint and begin cutting loose.
 - A rival has driven foot irons under the sand for a sure stance. A reader on shore will find their marks on bare ankles.
 - The fishermen are hauling in a catch pledged to another bay. A party from that shore waits with clubs above the tide line.
 
 ## Carry a full ladle
 The Bath House | 4 | 2
-Okun wants to see how steady your hand is when the older pupils get a grip on you. Carry a ladle of hot water at arm's length through eight pools while they practise their holds. Okun will count the drops left.
-- A boy slips under in the steam. His partner goes on applying a very good lock with both eyes tight shut.
+Okun owes the oldest bather hot water drawn by a steady hand. Carry his ladle through eight pools of pupils practising holds. He can tell from the weight how far along the line you got before you flinched.
+- A pupil taps surrender under the water. His partner keeps the lock on. He swore to hold it till he heard the word.
 - The ladle has a fine split which closes under a hard grip. The handle is hot enough to raise a white weal.
 - The last pair have been told to bow out for a cousin of the lord. They have mistaken the order of entry.
 - A physician wants the water tipped over a certain bather to bring up an old mark. He offers a written excuse for the loss.
@@ -85,68 +85,68 @@ Free a hostage from a ring of retainers with a bamboo sword sewn into one sleeve
 
 ## Stand for the hinge
 The Upper Wall | 8 | 3
-The carpenters need both iron straps off the little uphill gate at once. Hold it upright on one shoulder while they fit the new straps. Shiori will stand downhill with her back against the boards and feel every tremor.
+The oldest carpenter swore this gate would never come down again. He wants both straps off before the new iron cools. Take the weight on one shoulder. Shiori will stand with her back against the boards so he can work without looking up.
 - A voice outside calls the oldest carpenter by a childhood name. He starts to pull at the bar with the wedges still out.
 - The bottom socket has sunk into warm slag. Lowering the gate will dam a trickle heading for the sleeping quarters of the watch.
-- A patrol is running downhill ahead of a fall of stones. The captain gives the sign to open with his good arm.
+- A patrol races a rockfall downhill. The captain signals to open. The carpenter puts his own shoulder under the gate.
 - The new straps bear another clan's crest under the soot. Fitting them acknowledges a debt the lord has twice denied in public.
 
 ## Break out the heart
 The Great Furnace | 12 | 3
-On the fourth morning the furnace crew needs you to lead them in breaking open the clay. Turn the hot lump of metal by hand using long hooks. Yagoro watches the colour and the retainers watch the bow.
+On the fourth morning Yagoro lets the oldest furnace hand break the clay. His hands shake now. Take the long hooks and turn the bloom for him while he bows to the iron. The retainers will see who moves first.
 - A human handprint rises out of the bloom to meet the hook. An old widow at the back recognises the missing finger.
-- The far wall is falling in on a tread boy. The bloom can bear the weight if turned onto its soft face now.
-- A creditor has come to seize the first sound iron. He has taken off his leather shoes and stands inside the roof.
+- The wall tips towards a tread boy. Turn the soft face of the bloom under it and the House loses its best steel.
+- A creditor has come for the first sound iron. He sets his father's bamboo sword on the scales.
 - The hooks soften at a touch. A sword belonging to the oldest family present would serve as a lever for a single turn.
 
 # Turns
 
 ## Turn the boards
 The Long Floor | 4 | Athletics
-Lift the boards under the outer mats and rub the tongues with dry ash before bedding them again.
+Tome listens for feet after curfew. Lift the boards under the outer mats and ash the joints so each gives a clear note.
 - Each board gives its proper note under Tome's foot. She shows {name} one that can be played with the heel.
-- A board catches a sleeper by the hair. He brings a little black tuft to breakfast to lay beside {name}'s barley.
+- A board stays mute. Tome sends {name} to sleep beside it and count the boots that pass tonight.
 
 ## Comb the white sand
 The White Court | 3 | Perception
-Draw parallel furrows under the walk and pick out every bit of black grit carried in on sandals.
+Rake the sand before audience. A black grain in a heel print can give away a visit to the furnace.
 - The first sparrow leaves a perfect trail from the steps to the blind. A retainer shows {name} where it hopped sideways.
-- Shiori puts a black grain on a white thumbnail. She asks {name} to show her the mountain it came from.
+- Shiori lifts a black grain from a print. She sends {name} to fetch the smith before the family sees it.
 
 ## Splice the practice blades
 The Long Floor | 2 | Sleight of Hand
-Bind the split ends of the bamboo swords with wet hide and hang them clear of the sleeping mats.
+Bind the split bamboo in wet hide. Tomorrow the poorest retainers drill beside men who know the sound of steel.
 - Sute picks the plainest binding and beats it against a post. After twenty blows it comes back to {name} with a bow.
-- A strip comes flying off into a bowl of soup. Kumakichi fishes it out and very carefully thanks {name} for the meat.
+- A strip lands in Kumakichi's soup. He hides it under the bowl and asks {name} to mend his own blade after dark.
 
 ## Cool the brushes
 The Bath House | 3 | Medicine
-Scald the bath brushes after the wounded have gone through and feel the roots of the bristles for heat.
-- Okun lets {name} try the little horsehair brush reserved for faces. There is hardly a trace of ash left behind either ear.
-- A boy gets a red grid across his shoulder. He walks the length of the pools asking which end {name} held.
+Scald the brushes after the wounded leave. Test each on your own wrist. The men on loan won't say when it burns.
+- Okun shows {name} a clean wrist. The last man in the pool holds out his scarred arm for a turn.
+- A red grid rises on a boy's back. He thanks {name} so politely that Okun closes the pool.
 
 ## Read the family names
 The Breath Store | 4 | History
-Sound out old names for the younger pages as they copy the descent of the seven wall captains.
+The seven wall captains want their forebears named at muster. Teach the pages the names the family still use at home.
 - One page finds the name his grandmother used before she came here. He brings {name} a sweet she makes at home.
-- A captain acquires a fisherman for a father. His page asks {name} to be present when he breaks the news.
+- A captain hears his father's ugly childhood name. His page asks {name} to help him choose the right bow of apology.
 
 ## Air the shutters
 The Mountain Cells | 5 | Survival
-Ease the shutters open between sittings and wedge them against a change in the hot wind from below.
-- A small iron bead comes loose from the grain of a shutter. The cell boy threads it for {name} on red silk.
-- A shutter slams on the hem of a waiting man's jacket. He leaves the torn strip with {name} for matching.
+A pupil must leave a hot cell without help. Wedge the shutters open between sittings so the next can walk out alone.
+- A man walks out unaided. His sister gives {name} the red silk cord she brought to pull him out.
+- The shutter catches a man's hem. He asks {name} to cut him free before his pupils see him stuck.
 
 ## Lead the pack ponies
 The Black Beach | 4 | Animal Handling
-Walk the charcoal ponies through shallow water after unloading and rub salt out of the creases above their hoofs.
+The ponies work the same beach turns as the pupils. Wash their feet first or the drivers will keep the whole line standing.
 - The worst kicker in the string leans her forehead against {name}'s jacket. Her driver wants to know what they had for breakfast.
-- A wet pony sits on a dry saddle. The driver hands {name} a cloth the size of a small sail.
+- A pony lifts a salt sore hoof. The driver makes {name} walk the rest of its turn with the charcoal.
 
 ## Try the cords in pairs
 The Upper Wall | 3 | Athletics
-Lean off opposite sides of the parapet in turn to find the weak places in the watch ropes.
-- The watch captain lets {name} keep a sound short length. It has a loop exactly big enough for a sword bag.
+Trust your partner with your weight over the wall. Trade ends before either of you passes the cord for tonight's watch.
+- The captain cuts {name} a sword loop from his own watch cord. He asks for the next turn beside them.
 - A knot slips the width of a thumb. The captain makes {name} hold his tea while he ties every knot afresh.
 
 ## Lay the salt
@@ -163,15 +163,15 @@ Get the reasons for late returns out of the waiting pairs while Gorobei sharpens
 
 ## Stand in the smoke
 The Great Furnace | 5 | Cultivation
-Hold a long breath at each corner under the roof and mark where the smoke gets into the chest.
+Yagoro wants the furnace hands to taste supper again. Stand a breath at each corner and mark where the smoke catches.
 - A roofer shifts one wet board and the air comes sweet. He cuts {name} a whistle from the old peg.
-- Yagoro coughs black into a white rag. He pins it over the corner where {name} drew a little open mouth.
+- Yagoro coughs soot where {name} marked clean air. He sends the hands to eat in his room till the roof is fixed.
 
 ## Dry the foot cloths
 The Black Beach | 2 | Nature
-Find the strip of stones the tide has finished with and spread out the linen from morning practice.
+Lay the foot cloths above the tide in order of service. The last pupil out of the surf gets the warmest pair.
 - Sun and stone leave the linen stiff enough to stand up. The youngest sand makes a row of little white guards for {name}.
-- A curling green wave carries off the captain's good pair. He waits beside {name} to see what the next one brings.
+- A wave takes the captain's pair. He stands barefoot beside {name} till the last pupil has dry feet.
 
 ## Announce the callers
 The White Court | 4 | Performance
@@ -181,9 +181,9 @@ Call each visiting family from under the eaves in one breath with the oldest liv
 
 ## Fetch the stray pages
 The Breath Store | 3 | Persuasion
-Get the little pages out from under the reading desks when Soan wants to shut the heavy door.
-- The smallest comes out clutching a drawing of a knee bent correctly. He gives it to {name} in return for a ride.
-- One boy has to be taken home asleep on a desk. His tutor gives {name} the end with the drawers.
+The pages hide under desks to finish copying lessons they may only read kneeling. Get them out before Soan locks up.
+- The smallest hands {name} a drawing of the proper kneeling posture. He has given the figure a cushion.
+- A page has knelt till his legs are numb. Soan hands {name} the heavy end of the desk he won't let go.
 
 # Called to account
 
@@ -206,9 +206,9 @@ The White Court | 3 | 1
 
 ## Return a little heat
 The Mountain Cells | 6 | 2
-{master} owes the cell keeper the warmth of a winter sitting. Have {name} lie against the cold patch in the rock until it's warm again. Their shoulders are just as broad, so they can cover the same patch.
+Last winter the cell keeper warmed the stone with his back so {master} could finish a sitting. Now his daughter takes the same cell. Have {name} warm the cold patch before she arrives. She means to sit till dawn.
 - An occupied cell shares the patch. The man inside begins beating on his shutter long before the stone takes any warmth.
-- The keeper wants the heat in an iron box for sale to a rival house. The family mark is already on the lid.
+- The keeper brings an iron box bearing a rival crest. He sold the heat to pay for his daughter's place.
 - The cold has the outline of a small curled body. A woman arrives with a quilt and asks for another night.
 
 ## Get the loose tooth back
@@ -220,23 +220,23 @@ A visitor lost a tooth between the floorboards during a lesson with {master}. He
 
 ## Sound the shallow pool
 The Bath House | 4 | 2
-{master} wants to take an old swordsman bathing and needs to know how far he can wade safely with a stiff leg. Have {name} borrow a walking stick marked with ash and measure the water against the marks at every step.
-- The steps go down further under a fighting man's weight. Okun has a boy the right size who owes the swordsman a beating.
+An old swordsman has accepted a bath from {master}. He will follow his host step for step even if his stiff leg gives out. Have {name} mark a stick with ash and find a route they can walk together before the bath fills.
+- The steps sink under a fighter's weight. Okun offers to carry the swordsman's armour down to find out how far.
 - The stick takes a mark for every hurt it touches. Its owner will have to show the wood at a family hearing tomorrow.
 - A wounded prisoner is hidden on the lowest step breathing through a reed. He knows the visitor by the sound of his limp.
 
 ## Bring a clean handful
 The Great Furnace | 5 | 2
-{master} teaches pupils to take a blow in the belly, and rubs them with kiln clay first. Scrape a handful from under the lip of the kiln as soon as the first firing has cooled. {name} has the only scrapers small enough.
+The pupils of {master} wear a coat of kiln clay for their first belly blow. The smiths want all of it for repairs today. Send {name} with the narrow scrapers to take a handful from under the lip before the next firing.
 - The clay still carries a thumbprint wanted in a dispute over the last firing. The foreman has orders to smooth it away.
-- A thin place behind the lip shows daylight. A patch will take all the good clay within reach of the scraper.
+- Daylight shows through the lip. The youngest pupil offers to take his blow bare if the smiths can have his share.
 - The first lump closes round the blade. Yagoro will sing it open for the name of whoever wants to be proof against iron.
 
 ## Take the uphill end
 The Upper Wall | 8 | 3
-An old companion of {master} needs a partner for a whole watch on the wall without a word spoken. Have {name} take the uphill end. They know how to pass messages along the wall with one hand.
+A friend of {master} has sworn to keep a silent watch for a dead partner. The captain still needs an answer to every signal. Put {name} uphill on the cord to pass orders by hand till morning.
 - The companion means to give a private signal to someone uphill. His other hand has been tied shut by order of the captain.
-- A fall of hot grit cuts off the next pair. Reaching them will take both lengths of rope joined end to end.
+- Hot grit cuts off the next pair. The captain signals for both cords. The old friend won't untie a living partner.
 - The silence is sworn for a dead friend who comes to count the watch. This evening he is a man short.
 
 ## Win leave to read standing

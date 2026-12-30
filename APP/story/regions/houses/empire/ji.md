@@ -3,7 +3,7 @@ name: Ji of the Low Strings
 order: clan
 size: middling
 line: A musician can give you one more morning with your dead. Make sure you know whose mother you're remembering.
-creed: We play the hours people wish they could live again. Find the right note on a silk string and you can let a whole room remember an hour of somebody else's life. We spend years teaching you to tell whose memories you've heard. Go home too soon and you might set out to avenge a father you never had.
+creed: Music is a Metal trade. We pay by the string. Sound goes down with the barrack jokes and pays nothing, which is some comfort to your uncle. You'll learn to play a morning out of a dead man's life. Before you go home we'll want to hear you name your father. Take your time.
 law: Members of the house must never applaud.
 trial: Listen all night as the players play one piece on the low strings. At dawn tell them whose life you heard. Get it right and you can swear for a green gown, a mat above the kitchens and work beside the players.
 host: a small elderly man with long nails and a clear tenor voice
@@ -22,21 +22,21 @@ wants: books
 Fen Rumei | A boatwoman of sixty-eight with white brows who greets returning passengers by the name they gave her on the way up. | Her wife came home from a concert calling for a family in the lost city. She offers free passage to anyone who can find out whether they lived.
 The silk workers of Tuning came up from Jade Seal City after the fall of their own city sixty years ago. The valley gives back no echo, so they can hear a single thread break across the drying yard.
 - The boatmen ask each passenger to tell them one memory of home before they land so they can remind them on the way back.
-- Every house keeps a mulberry tree descended from a cutting carried out through the siege.
+- Each spring the spinners send a skein to the old city gate. The gate is in a prince's bedstead.
 - When a general comes upriver the spinners bring their wheels indoors and send their eldest to learn which town he means to take.
 
 # Places
 - house | Ji of the Low Strings | Long pavilions step down both banks to the water. Between them stretch the silk strings of zithers large enough to house whole branches of the family.
 - start | The Inn of Familiar Things | Each guest leaves something brought from home on a shelf beside the bed. The innkeeper asks them to tell its story again after the concert.
 - gate | The Listening Landing | Candidates take their places on a landing under the lowest strings. Here the host reads out the names of the people whose lives they may hear tonight.
-- market | The Mulberry Exchange | Spinners stretch silk between the stalls for buyers to try with a fingernail. The finest strands go to families who want to hear their dead.
-- hall | The Hall of the Rest | The Lady receives visitors between two stretches of open water. On the lower steps a clerk assigns a listener to each player hired for the day.
+- market | The Mulberry Exchange | Revenue sold the silk duty to the Pei. A girl at the scales plucks a thread from each bundle and names the wedding it will pay for.
+- hall | The Hall of the Rest | Between two stretches of open water the players sit below the salt. A pupil who passes the autumn Sword paper may come up and sit with his parents.
 - mat | The Listeners' Loft | The new retainers sleep over the kitchens. A cook who feels a foot beating time through the ceiling goes up to wake the dreamer.
-- books | The Lives in Silk | Each book holds the account of a life and a coil of the silk on which it was played. The families may come to correct the writing.
+- books | The Lives in Silk | Silk lives hang by the father's line. A married woman's childhood travels in the lining of her husband's case.
 - chamber | The Still Box | For thirty merit a listener can sleep inside a box of seasoned paulownia. In the stillness they learn to hear their breath move through each part of the body.
 - ring | The Bridge of Bows | A low bridge spans the river between the family seats. After a bout both banks bend forward together to honour the victor in silence.
 - yards | The String Walk | A covered walk runs beside the longest stretches of drying silk. Pairs of pupils practise passing the memory of a touch from one end to the other.
-- kitchen | The Kitchen of Hands | The deaf cooks give orders with their fingers and teach the signs to every new listener. At supper the whole family speaks with its hands.
+- kitchen | The Kitchen of Hands | The Nalan guests get hot dumplings. A player sits by to remind them how good the first was before they reach for another.
 - more | The Court of the Lost City | The survivors laid out the streets of their old city here in river pebbles. Their dead lie under the places where their houses stood.
 - more | The Night Pavilion | A player can sit behind a reed screen here and play to a hundred listeners along one string. Each rests a finger on the silk.
 
@@ -44,8 +44,8 @@ The silk workers of Tuning came up from Jade Seal City after the fall of their o
 - host | Ji Yusheng | The Listening Landing | A small man of eighty with long nails and a clear tenor. He sings each candidate's name once to fix it in his ear. | He is the Lady's younger brother. He has begun taking private commissions from generals because he believes his sister will die before she hears a whole army lay down its arms.
 - clerk | Ji Huanzi | The Hall of the Rest | A handsome woman of forty with the broad hands of a spinner. She signs as fast as she talks. | Her eldest son took a memory of battle to bed and woke asking for a sword. She has put his name down for kitchen work against his father's wishes.
 - judge | Ji Boling | The Hall of the Rest | A tall widower of seventy-two whose voice carries across the water. He asks witnesses to bring somebody who knew them before the concert. | His wife died believing herself married to a man in the lost city. He wants to meet the man's descendants before he decides where to bury her.
-- inn | Peng Xuelan | The Inn of Familiar Things | A grey-haired woman of fifty who sits in the passage sewing labels into the seams of travellers' belongings. | A general left his seal with her before a concert and refused to recognise it afterwards. She needs a witness when she takes it back to Jade Seal City.
-- mate | Yu Taosheng | The Listeners' Loft | A lanky boy of sixteen whose hands are stained with mulberry juice. He can sign in the dark by touch. | His parents have cooked here all their lives. He wants the players to give a concert his deaf mother can feel through her palms.
+- inn | Peng Xuelan | The Inn of Familiar Things | A grey-haired woman of fifty who sews in the passage. She sends the Duke's dreamers to bed with a hot dumpling in a napkin. | The Nalan have long claimed the fee for any visit to the lost city made in sleep. She wants a guest to wake with a bite still in his mouth and swear the music took him there.
+- mate | Yu Taosheng | The Listeners' Loft | A lanky boy of sixteen whose hands are stained with mulberry juice. He can sign in the dark by touch. | He gave the cooks a concert of their own. The steward docked him a season's silk for letting mortals hear what the generals ate.
 - mate | Ma Qiongyu | The Listeners' Loft | A woman of thirty-one with a long scar on her brow who wakes before the first boats come in. | She deserted a besieging army. She wants to hear the defenders' account of the night she opened a gate to let people out.
 - mate | Nie Chunya | The Listeners' Loft | A stout girl of nineteen who carries a brush behind each ear and writes down her dreams over breakfast. | Her older sister married into the family and stopped writing. She wants a turn serving in the great zithers to find which room holds her.
 - master | Ji Lanzhi | The Mulberry Exchange | A woman of fifty-six with white lashes who can part a knot of wet silk with one nail. | Her line has spun for the main house for eight generations. She wants a marriage that will give her daughters the right to play the strings they make.
@@ -103,7 +103,7 @@ Leaves: She cuts the line between their hands and stays until the pupil has woun
 The Bridge of Bows | Way of Sound | 11
 He stands on the far bank and speaks a sentence into the wind. The pupil learns to carry the words to one chosen person in a boat without waking the rower's sleeping wife.
 Takes: Somebody who heard a cry from the river through the noise of a wedding procession.
-Says: "I heard the splash. You heard her call for her brother."
+Says: "Sound has the low seat. From down here I heard who gave the order."
 Forbids: Calling to somebody in the voice of their dead.
 Leaves: He rows the pupil to the far bank and tells them in his ordinary voice how to find work there.
 
@@ -132,9 +132,9 @@ Pluck one strand from each bundle and set aside the silk that gives a rough note
 - A rough strand breaks during the bride's account of her childhood and her mother demands the full price back.
 ## Learn the supper signs
 The Kitchen of Hands | 2 | Performance
-Learn to tell the cooks in signs which guests must be kept apart because they have just heard different sides of a battle.
-- Two veterans eat in peace and ask the cooks to teach them how to thank each other across the room.
-- A defender finds himself facing the man who burnt his house and reaches across the table for a carving knife.
+Learn the supper signs for guests who have heard a surrender. The cooks must know whose hands may safely meet over the salt.
+- Two veterans pass the salt together. The cooks clap. Both can now swear the truce held through supper.
+- A general gets his rice in a covered bowl. He leaves by the servants' door before his old orderly can ask for arrears.
 ## Walk the lost streets
 The Court of the Lost City | 3 | History
 Guide the grandchildren of the survivors along the paths of pebbles to the exact places where their families once lived.
@@ -173,9 +173,9 @@ Two old boatmen want to relive the ferry crossing where they fell in love while 
 ## The page cut out
 The Lives in Silk | 5 | 2
 A page naming the people who gave the prince his victory has been cut from the siege book. Before the survivors meet tonight {master} wants {name} to recover it or the wrong family will be driven out.
-- The binder took the page to his dying father, who signed the surrender. His father wants one last chance to explain why before the elders hear his name.
-- The accused family took it. The page names a daughter they married into the prince's house as his guide. They fear for her descendants.
-- The survivors' spokesman has it sewn into his sleeve. His own name stands first and he has brought his sons to guard him.
+- The surrender bears a musician's trade stamp. His son cut it out. Justice accepts the stamp on a bill and he wants the same for a truce.
+- A daughter guided the prince. The family cut out her married name so her husband's house could still sit the autumn papers.
+- The prince paid by the gate. The spokesman has the page and wants the city measured again before he shares out the silver.
 
 # Duties
 ## Carry the right book home
@@ -298,5 +298,5 @@ Its rule: At the first sound of weeping the lodger must go out on the bank and c
 
 # Corners
 - At the foot of the landing an old woman knots a thread for each passenger still waiting to recognise home.
-- Behind the glass seller's stall a deaf girl shows boatmen how to call her across the river with a mirror.
+- A deaf girl flashes a mirror at the boats. The Sound pupils pay her to tell them how far a bow carries.
 - In a gap between the mulberries the survivors have laid a little stretch of the road they took out of the city.

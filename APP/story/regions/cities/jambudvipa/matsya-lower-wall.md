@@ -1,7 +1,7 @@
 # City
 name: Matsya Lower Wall
 size: town
-trades: Hire a diver to fetch your grandmother's washing from a street where the fish now take lodgings.
+trades: Divers know the old streets by the washing. Pay them to ask the fish for your grandmother's sheets.
 
 # Places
 - The Shirt Buoy | A shirt full of air stands up in the canal over each occupied dive. Pay 2 CC to have a name read from a submerged collar.
@@ -38,7 +38,7 @@ With: The Button Divers | Only the divers can rub a submerged plank without dist
 - A sleeping lodger has crossed the lock twice without paying a fare.
 - A fish seller is trying to salute with a basket stuck over his head.
 - Muttilai has hung sixty strips so close together that the boat shed needs lamps.
-- Three silver buttons are travelling upstream ahead of their shirt.
+- Three divers have come to vote for a street the fish live in now.
 
 # Schemes
 ## The shirts that paid their way

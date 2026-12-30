@@ -19,8 +19,8 @@ trades: Bring a crusted salt sack and go home with clean cloth and a crock of pi
 # Powers
 ## The Foot Tubs
 A washers' guild | the washing of salt sacks | Fang Yucai | 1
-The washers keep a board with a footprint for each regular carter. Stand on your own print and a pair of clogs comes out from under the bench. The clogs go against the cart if you take them away.
-Secret: Fang wants Jin to pay for wash water by the tub all year. He has taken a cartload of her winter greens on credit and set his night men to salting them down to show how well summer water keeps.
+The washers keep a board with a footprint for each regular carter. Stand on your own print and a pair of clogs comes out from under the bench. The clogs go against the cart if you take them away. Jin sends winter greens on credit.
+Secret: The Fang salt house is paying for the water office. A cart of winter greens on credit offers Jin a year at the old tub rate. The night men must prove the summer wash will keep them.
 Against: The Stair Pots | The pickle sellers refuse a whole tub for one floating thread.
 With: The Stair Pots | Jin buys the strong wash that would kill the neighbours' beans if poured away.
 
@@ -33,10 +33,10 @@ With: The Foot Tubs | The washers eat the loose leaves for breakfast when the la
 
 # Goings
 - A cabbage has rolled down the entire stair and collected three different family names.
-- Two carters in each other's clogs are disputing a footprint with a sixth toe.
-- The lowest lamp has gone out under the weight of a skewered turnip.
-- Xu has built a little model of shaft Nine out of standing cuffs for the vote tonight.
-- A farm woman is sewing a button on a miner whilst he turns the windlass.
+- Metal takes its autumn due. A clerk tastes the salt in the last rinse.
+- A winchman draws a dry bucket up a shaft filled in with rubble.
+- A washer returns the salt to a poor sack owner. His mates dock him a pickle a day.
+- A guest brings his own brine lest the host have to stint the greens.
 
 # Schemes
 ## The winter heads

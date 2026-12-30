@@ -19,8 +19,8 @@ trades: Hire a familiar voice for the last turning or buy straw cut to the lengt
 # Powers
 ## Home Throats
 a callers' guild | borrowed greetings | Fang Suyin | 1
-Families send a scrap of a favourite song written inside a hat. A caller learns it over breakfast and tries it at the fence. The right voice will fetch a dead man out of a column without disturbing his neighbours.
-Secret: Fang wants Nie to pack straw round the pipes to keep one greeting out of the other road. She has promised his widowed sister a place among the callers and is teaching her the voices of three whole villages.
+Families send a scrap of a favourite song written inside a hat. A caller learns it over breakfast and tries it at the fence. The right voice will fetch a dead man out of a column without disturbing his neighbours. Nie’s sister practises on the widows.
+Secret: The Fang undertakers want the office of last words. Nie’s widowed sister can learn the voices of three villages if he packs the pipes with straw. A farewell heard on both roads ruins a claim.
 Against: Even Stride | Loose straw in the mouth of a pipe spoils the low notes.
 With: Even Stride | The cutters mark where each walker will stand to hear the call.
 
@@ -32,10 +32,10 @@ Against: Home Throats | A sudden turn towards a voice scatters a whole night's l
 With: Home Throats | The callers bring walkers back to the first bundle after a false start.
 
 # Goings
-- Two pipes are arguing in the voice of the same grandmother.
-- A tall hat has gone past on a stake with a small man underneath.
-- A dumpling has left white prints all the way to the fork.
-- The lime girl is hopping beside a dead man to get his measure.
+- Metal owns the last cut. A widow blunts the straw knife.
+- A mute bell still draws a wage for its ringer.
+- Greet a caller in the voice she came with.
+- A son answers in his own voice. The mourners go home.
 - A widow has sent back a borrowed greeting for being too civil by half.
 
 # Schemes

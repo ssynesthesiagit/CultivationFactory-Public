@@ -292,5 +292,5 @@ Its rule: When the throwers ask for a wind at their backs the lodger has to get 
 
 # Corners
 - Behind the common kettle two soldiers practise the steps of a dance with their arms round an empty coat.
-- At the north end of the scales an old catcher makes cuffs for left-handed people and fits them over a cup of tea.
+- An old catcher sews lead into his cuff. His hands still reach out for tea in his sleep.
 - A mare stands by the swept line licking the salt off the handles of the catchers' brushes.

@@ -3,7 +3,7 @@ name: Geng of the Full Quiver
 order: clan
 size: middling
 line: The Geng get breakfast to an army before dawn. Once they held up a pay wagon and four generals died.
-creed: We keep an army on its feet. One broken bootlace and a man falls behind. His brother goes back for him. Now you've got two gaps in the line. That's why we check bootlaces all winter. At the forge you'll learn to swing an axe clean through an iron axle. You'll still have to check the bootlaces.
+creed: War sends for an Armaments hand when it wants a convoy. Come the victory feast they send for a swordsman. Sit by the door and check his bootlaces. If one breaks his brother will go back for him and we'll have two gaps in the line. We'll teach you to take an axe through an iron axle too.
 law: Try every tool on yourself before you hand it over.
 trial: Carry breakfast through a mock battle. All three hundred soldiers must get a hot meal. Bring back their empty bowls and swear to serve for a quilted coat, a mat among the harnesses and a job on the army wagons.
 host: a square woman with bright brown eyes and a long white braid
@@ -21,33 +21,33 @@ wants: relics
 3 | 73 50.8 | by the army wagons going out empty from Wuying
 Peng Huaiyu | A bow-legged woman of seventy-four with a carter's broad hat. Even the officers call her Mother when they come to claim a dead man's things. | She put the coat of the driver who brought the silver late in the army stores for safekeeping. Sewn into it is the order to wait. She wants his daughter to see whose hand wrote it before she takes command.
 The white lamps of Wuying shine on the roofs of Sparks Lane at every hour. The smiths here used to shoe the Nalan cavalry. Their grandchildren can tell a regiment coming home by the sound of its feet.
-- At the spring muster each household lays a place for the soldier whose winter boots it made.
+- A widow draws lamp oil for the beacon that went down the road on a cart when the front moved.
 - Women sit out under the lamps unpicking the gold embroidery on wedding invitations returned unopened by the older houses.
 - A cart goes from door to door at evening collecting the names of men who have come back too ill to report for pay.
 
 # Places
 - house | Geng of the Full Quiver | Great roofs of green tile cover the family yards. Under them rise aisle upon aisle of hemp rope hung in golden loops from rafters high enough to admit a siege tower.
 - start | The Axle Tree Inn | Candidates sleep in broad wagon beds on the ground floor. Above them retired drivers lie awake listening for the slightest fault in a wheel coming down the lane.
-- gate | The Breakfast Gate | At this gate in the outer wall three hundred bowls stand drying on pegs. The candidates can see the whole practice field through the gaps in the palisade.
+- gate | The Breakfast Gate | Three hundred bowls dry on pegs in the palisade. A Metal examiner tests them with a thumbnail. He has found flaws in armour by the same note.
 - market | The Remount Fair | Army horses past their best stand under white awnings. The stalls behind them sell every sort of harness and the names of officers who will buy a poor horse twice.
-- hall | The Hall of Harness | Ten thousand sets of harness hang in long rows. In the broad middle aisle the clerk calls the day's teams and the judge hears claims for losses on the road.
+- hall | The Hall of Harness | Ten thousand harnesses hang in rows. The clerk leaves a gap after each team for objections. A mule owner speaks before a hired back, even when it's the back that broke.
 - mat | The Collar Racks | New hands unroll their mats below the padded mule collars. In cold weather the smell of warm leather comes up through the floor from the harness makers' stoves.
 - books | The Winter Lists | A whole wall is given to each campaign. The lists show every article issued to the men and, in a smaller hand beside it, the place where it failed.
 - chamber | The Fitting Room | For twenty merit a retainer lies all night in a suit of a hundred overlapping plates. By morning they can feel which rivet pinches a man across the room.
 - ring | The Wheel Bed | A ring of wagon wheels laid flat holds the white sand in place. The families of both fighters sit on the rims with their feet against the spokes.
 - yards | The Field of Three Hundred | A stream divides a field of broken carts from a low earthwork. Three hundred veterans hold the bank beyond it against whoever the Quartermistress sends across.
-- kitchen | The Column Kitchen | A row of copper cauldrons hangs from beams long enough to rest on eight shoulders. The cooks practise feeding a marching company without making it break step.
+- kitchen | The Column Kitchen | Eight shoulders carry a beam of boiling pots. At the halt the steward cuts the hubs from Red Anvil's cakes and drops them in the gravy for the drivers.
 - more | The Honourable Dead of the Road | Below the family tombs a slope of green turf covers the drivers who died in service. From each grave one can see the first turn of the north road.
 - more | The Yard of First Use | The family forges stand open to the yard where each smith tries the day's work. Visitors can watch Dali's young cousins buckle themselves into armour still warm from the anvil.
 
 # People
 - host | Geng Lusha | The Breakfast Gate | The Quartermistress's cousin is a square woman of sixty-three with a white braid tucked under her belt when she carries a beam. | She led the company that first laid down its weapons for Dali's silver. The generals' sons have offered to restore her old command if she names the men who tied the ropes.
-- clerk | Geng Zhenwu | The Hall of Harness | A broad man of forty-two with delicate hands. He leaves a space after every order for a driver to object. | The country branch supplies the mules. He has found his father's mark on six stolen animals and wants them returned before the next count.
+- clerk | Geng Zhenwu | The Hall of Harness | A broad man of forty-two with delicate hands. He leaves a space after every order for a driver to object. | His father's mark is on six stolen mules. If the hubs go back to Clinker the smiths get the rim order and will know who drove the carts. He needs the drivers to eat fast.
 - judge | Geng Ailian | The Hall of Harness | At fifty-eight she walks with the rolling gait of a woman used to standing on a moving cart. She invites witnesses to sit. | Dali dismissed Ailian's husband for refusing to surrender his stores. She insists on hearing every appeal from the other dismissed officers before she lets him make his own.
 - inn | Hou Baolin | The Axle Tree Inn | A retired wheelwright of seventy with small gold rings in his ears. He goes out bareheaded to greet a widow. | He built the wagon that brought the silver late. The driver asked him to loosen a wheel to explain the delay. He has kept the wheel for the man's daughter.
-- mate | Fang Jisu | The Collar Racks | A cooper's daughter of nineteen with a strong back and a bad cough. She sleeps sitting up against the racks. | Her father's barrels leaked on the last march. She wants to find one still bearing his mark to prove that somebody changed the hoops after he delivered them.
-- mate | Shi Yongzai | The Collar Racks | A man of thirty-five with a narrow face and the stiff shoulders of a former officer. He stands whenever a driver enters. | He surrendered his command to spare his men a winter siege. His wife believes him dead. He wants a messenger who will tell him whether she has married again.
-- mate | Pan Cuilu | The Collar Racks | A lively girl of sixteen with two plaits and a fine singing voice that carries over the noise of the forges. | Her family have made rope for the army for ten generations. She wants the Quartermistress to hear how the women cough after a day beating hemp.
+- mate | Fang Jisu | The Collar Racks | A cooper's daughter of nineteen with a strong back and a bad cough. She sleeps sitting up against the racks. | Her father faces loss of his trade stamp for leaking barrels. The hoops were changed on the march. She knows the army size by the bruise round her own ribs.
+- mate | Shi Yongzai | The Collar Racks | A man of thirty-five with a narrow face and the stiff shoulders of a former officer. He stands whenever a driver enters. | He surrendered to save his men. His wife draws a widow's rice. He needs to know if she has married before he spoils the only good his death ever did her.
+- mate | Pan Cuilu | The Collar Racks | A lively girl of sixteen with two plaits and a fine singing voice that carries over the noise of the forges. | For ten generations her kin have beaten hemp for War. She sings the coughing into the work song. The women have stopped giving her a share of the rope money.
 - master | Geng Shouyi | The Yard of First Use | A compact man of fifty with wide cheeks and eyelashes burnt down to the roots. He listens with his whole head inclined. | He made the nails that once came through a regiment's boots. He has bought back every pair he can find and visits each man still lame.
 - master | Geng Huilong | The Field of Three Hundred | A long-limbed woman of forty-seven with a cavalryman's seat and a quiet delight in a well-felled tree. | Her father commanded the escort that killed Dali's brother. She has promised to give evidence against him when the driver's daughter brings the case.
 
@@ -87,7 +87,7 @@ Geng Dali seats {name} beside her at supper. When the first covered dish comes r
 The Breakfast Gate | Way of Armaments | 13
 She buckles her pupil into the kit of a man on the march. They learn to feel the pull of a badly hung sword on another's hip by walking beside him until their own hip aches.
 Takes: Someone who noticed a man shortening his stride and stopped the march to change his boots.
-Says: "I can teach you to feel that blister before he does."
+Says: "A blister is a hole in the levy. Find it before he does."
 Forbids: Issuing so much as a belt without walking a mile in it under a full pack.
 Leaves: She goes through the pupil's kit one last time and replaces what the road has worn out.
 
@@ -95,7 +95,7 @@ Leaves: She goes through the pupil's kit one last time and replaces what the roa
 The Field of Three Hundred | Way of the Axe | 12
 She puts a broken wagon on its side and climbs in. The pupil must clear a way out with as few strokes as possible. At the end she drives the axe into every sound beam they wasted.
 Takes: Somebody who cut a trapped horse free before going after the baggage thieves.
-Says: "You chose the right strap. Tomorrow we shall try it with the cart still moving."
+Says: "An axe gets the lower pay. See how much of that axle the sword took off."
 Forbids: Cutting the shaft of a cart before the animal pulling it has been freed.
 Leaves: She gives the pupil a haft cut to the length of their own arm and keeps the blade for a worthier hand.
 
@@ -103,7 +103,7 @@ Leaves: She gives the pupil a haft cut to the length of their own arm and keeps 
 The Yard of First Use | Way of the Blacksmith | 14
 He has a pupil fit a shoe to their own foot before they fit a mule. By feeling where the iron bears too hard they learn to soften a single place in a cold shoe with their thumbs.
 Takes: A smith who broke up a day's work after trying the last piece and finding it brittle.
-Says: "I shall lend you my stamp when you can tell me which blow did the damage."
+Says: "Your stamp buys your boy a forge. A bad blow buys him a lawsuit."
 Forbids: Filing the maker's mark off a piece that failed on the road.
 Leaves: He strikes the pupil's name out of the line of smiths entitled to use his stamp and pays their wages in full.
 
@@ -111,7 +111,7 @@ Leaves: He strikes the pupil's name out of the line of smiths entitled to use hi
 ## Six wagons without a wheel to spare
 The Remount Fair | 5 | 2
 To win command of six wagons, get six loads of fodder through the fair to the army pens before noon and bring every mule back sound. At noon frontier raiders seize whatever is still on the road.
-- A mare has foaled under the lead cart. Her owner refuses to move either animal until the foal can follow.
+- The fair judge wants a handful from each load for his horse. The animal wears a governor's seal on its halter.
 - Horse traders recognise the brands of their stolen mules. Their chief has put a man with a drawn bow at each exit.
 - The fodder is wet enough to founder a tired team under its weight. The seller has hidden dry straw under his sleeping platform.
 - A wheel comes off beside the horse pens. The only spare belongs to a prison cart. Its driver wants help freeing his brother in exchange.
@@ -119,7 +119,7 @@ To win command of six wagons, get six loads of fodder through the fair to the ar
 ## The last issue before snow
 The Winter Lists | 6 | 2
 Two companies each claim six hundred winter coats and you have nine hundred between them. To earn a seat with the family, divide the coats and show the Quartermistress how every soldier will survive the first snow. The wagons leave tonight, so finish before then.
-- One captain has counted the dead to draw their pay for their wives. He will show the true roll if the wives keep the money.
+- One company is listed in the hot south. Its captain has brought a frozen ear to prove how far north it marched.
 - A company holds a heated fort. Its commander plans to sell the coats to the people he put out of it.
 - Three hundred men serve in both companies on alternate days. Each captain wants a coat in his own colours on every back.
 - The missing coats are in the family tombs, wrapped round soldiers awaiting burial at home. Their kin are keeping watch with spears.
@@ -159,21 +159,21 @@ The judge walks with the accused the length of the Hall of Harness. Each person 
 ## The wheel of the silver wagon
 The Axle Tree Inn | 3 | 1
 An innkeeper has kept a wheel from the silver wagon that arrived too late to save four generals. Their sons want it burnt before tomorrow's hearing. Bring it to {master} tonight so the driver's daughter can prove her father obeyed orders.
-- The driver's wife wrote the order inside the rim. Their daughter fears the court will recognise her mother's hand and asks to see the wheel first.
+- The wheel carries the private mark of the arsenal. The innkeeper asks for a charge of theft so Justice will impound it.
 - The innkeeper has sold the sons a copy with the order scraped away. He will surrender the original only if the judge protects him.
 - The innkeeper promised the driver to burn the wheel at his grave. He will let the daughter take a rubbing if she lights the fire herself.
 
 ## The coat that hurts
 The Fitting Room | 4 | 2
 A veteran has gone home in a coat that makes {master} feel a tightening round the chest whenever he comes near. Find him before the march at dawn and try the coat on to learn what the armourers must change.
-- A broken plate is working towards his heart. The veteran will take the coat off only when he sees his son safely excused from the march.
+- He sleeps in the coat to keep his pension. The clerk who strikes off the fit comes round before the cocks crow.
 - The veteran is concealing a condemned man's iron collar under the coat. He escaped to see his wife and begs for one night.
 - The coat is sound. The man has the same pain in his summer shirt and wants to reach his own physician before the army learns how ill he is.
 
 ## The invitation returned
 Sparks Lane | 3 | 1
 An old house sent back a Geng wedding invitation with a black border. That means they mourn somebody killed by the family. Before the bride breaks the match tonight, {master} asks {name} to learn whose death they lay at her door.
-- They mourn one of the four generals. The groom was his standard bearer and has offered to name the soldiers who hanged him.
+- The border is stitched in a carter's mourning knot. The old house has never admitted it had a driver in the family.
 - The black thread came from the bride herself. She wants her mother to acknowledge a half-brother who died driving the grain carts.
 - The messenger changed the border. He lost a son testing the groom's armour and wants the young man to wear it to his wedding.
 
@@ -181,14 +181,14 @@ An old house sent back a Geng wedding invitation with a black border. That means
 ## Count the absent hands
 Sparks Lane | 3 | 1
 A village gets winter grain only if the Geng still list someone from there as a worker. Visit the homes of six missing drivers before the clerk crosses their names out tonight. Keep one name on the list and a whole village eats.
-- All six have gone to bring home a dead companion. His family beg for silence because he died in the pay of another house.
+- The last driver is a woman entered as a remount. The stable clerk can keep her on if she passes the walk round.
 - A driver has lost his memory. His two wives each insist he belongs to their village and both have brought witnesses from the wedding.
 - The drivers went home on leave granted by a dismissed officer. He will admit it if the judge gives him a chance to appeal.
 
 ## Return the officers' swords
 The Yard of First Use | 2 | 1
 Three dismissed officers have been pardoned. Deliver their repaired swords before they kneel to the Quartermistress at noon. By Geng law whoever hands over a blade must try its edge on their own skin first.
-- One sword has a smear of poison along the edge. The smith recognises the smell of a dressing his own sister makes.
+- The pardon covers the officers' hands. A clerk has been sent to make sure no sword comes back with an officer's blood on it.
 - A widow has bought one sword to lay in her husband's grave. She has a receipt and the officer has already spent her silver.
 - One officer's son has challenged him to a duel for surrendering. He asks for a blunted edge so he can spare the boy.
 
@@ -202,7 +202,7 @@ Rain has swept the footbridge away while the veterans were practising a retreat.
 ## Stop the wedding train
 The Breakfast Gate | 4 | 2
 A Geng bride has taken six wagons of winter boots as her dowry. The frontier company that ordered them marches barefoot tomorrow. Stop the train at the outer gate before her husband's escort takes charge of it.
-- Her father promised her the boots in writing. The groom has pledged them to his creditors and they have men with clubs among the guests.
+- Her father paid the levy in boots. The marriage clerk counted them again when he weighed the dowry.
 - The bride is taking the boots to the frontier herself. She caught the clerk selling last year's issue and will show the tally he altered.
 - The bride's mother hid a prisoner in the third wagon. He can clear her of treason if she gets him to the court at Wuying.
 
@@ -297,6 +297,6 @@ Its rule: When a whole company feels the same hurt the tenant must wake the smit
 - The daughter cut the thread herself to hide her father's use of cheap iron. She will blunt the spear before the demonstration if she can get near it.
 
 # Corners
-- By the gate a wheelwright keeps the old heights of his children cut into a stack of spare shafts.
+- A veteran mends straw sandals under the notice promising leather to every man.
 - In a white pool of lamplight the widows embroider the names of their villages inside the collars of army coats.
 - Beside the horse trough an old soldier offers to walk a mile in any boots a recruit fears to put on.

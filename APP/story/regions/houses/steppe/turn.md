@@ -40,7 +40,7 @@ wants: books relics
 - judge | Old Khazaar Unen | The Saddle Cart | At seventy-eight he still goes round in his stocking feet. He walks at the pace of the worse of the two walkers. | He released a groom from a marriage inherited from his father. The groom kept sixty gift mares. Unen wants to find the bride before he decides who gets the herd.
 - inn | Khonich Anu | The Sore Heel | At fifty she is comfortably stout, with a fine down on her cheeks. She calls everybody by the distance to their home. | An advocate promised her half his fees for a place to listen to the petitioners at night. She wants a witness when she gives him back his first payment.
 - mate | Ders Buga | The Folded Eaves | A former goatherd of seventeen, all elbows, who comes to bed with one more blister to show the company each night. | He came here to get the nine horses due for his mother's murder. His father has accepted them already and Buga wants help to find out what became of them.
-- mate | Toli Long Breath | The Folded Eaves | A brown woman of twenty-nine with the great chest of a singer. She says a whole plea while the tea pours. | She used to sing the road for the Long Reins. She wants to keep her bed here and her wages there, and needs another usher to carry her letters.
+- mate | Toli Long Breath | The Folded Eaves | A brown woman of twenty-nine with the great chest of a singer. She says a whole plea while the tea pours. | She still sings for the Long Reins. An usher who carries her letters can have the wages. She wants to hear both sides of a road dispute.
 - mate | Ovoo Khulgana | The Folded Eaves | A girl of fourteen with a flat nose and a neat hand. She practises writing in the dust on the baggage lids. | Her grandmother has paid a ewe to keep a wish private. Khulgana wants to catch the Blue Rag Buyers reading the wishes before her grandmother has to pay again.
 - master | Stone Bearer Amgalan | The Borrowed Wind | A square man of sixty with white hair singed short in a fire. He stoops politely to hear the remarks of shorter people. | He carried Chulutai out of the fight between the armies to have her mouth bound up. He knows who struck her and means to tell her when the man next comes for judgement.
 - master | Kheer Saikhan | The Case Bags | A handsome woman of fifty-four with heavy eyelids. She can draw a likeness of a witness while looking straight into their face. | One of her drawings shows Chulutai clearing a khan of selling men. She has found two of those men and needs pupils to guard them on the road to a second hearing.
@@ -294,6 +294,6 @@ Its rule: At the first cry from the open west the lodger must go out and walk be
 - The woman is the groom's sister. She has come for the picture of her brother refusing the inheritance. She will cut it out because it also shows him refusing the herd.
 
 # Corners
-- At the last wheel of the first cart a small boy sells round pebbles for people to practise speaking with a full mouth.
+- By the first cart a boy sells smooth pebbles to keep under the tongue. Most go to men whose wives are giving evidence.
 - In the lee of the baggage a bootmaker sets out heels worn crooked by years of walking the same way round.
 - Behind the advocates' ponies two widows take turns telling each other what they ought to have said in court.

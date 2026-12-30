@@ -19,11 +19,11 @@ Weight: The basin eats white bread. Whose life can be spent buying a loaf depend
 ## 1. The household shall take half the going wage | 12
 Tells: Dena Tul brings her husband's good shoes to the first letting. He signed before he died. Oru Tal reads out his wish that the money go to whoever is keeping his old dog. Dena produces the dog. The floor laughs so hard that a skin bursts. By the end of the night the other walkers have seen the money counted straight into her hand. Each wants a paper to take home. The old stone keepers come down from upstairs to see where their pupils have gone.
 World: news | desert, Narin | The first dog ever to draw wages has bitten the pay clerk.
-World: custom | desert, Narin | At a letting the clerk puts a scrap of meat under the table before opening the purse.
+World: custom | desert, Narin | Before a letting the clerk pushes meat under the table. A hand that reaches for it still has a living man's claim on the wage.
 World: rumour | empire | Out west a man can leave his wages to a mule and come back riding it.
 Meet: desert, Narin | A brindled dog goes by with a long strip of floury leather in its mouth. Round the corner comes Dena Tul hopping on one leg. Her other ankle is tied to the strip. At the far end a dead man walks steadily towards a flight of steps. "Knife," she calls to {name}. "Or say sit if you sound enough like me." | She tried their old trick while fitting his shoes. The keeper can stop him from the stairhead if somebody gets the door open.
 Meet: desert, Narin | Oru Tal sets a little pile of money on the windowsill beside {name}. Through the window two women walk up and down a fat skin together. One comes off to nurse a blister. "Which one would you say earns more?" The woman still walking puts a finger across her lips. | Both are alive. The one with the blister gets extra for feeling out damp lumps and the bonus will go into the rate if a witness recognises the work.
-Meet: empire, Guankou | A mule comes down the street backwards, neatly stepping over the feet of people at supper. A rolled skin sticks straight out on either side of its belly. The driver offers {name} a free ride west for getting it through the inn door with both skins still on. Somebody inside is taking bets with a hat. | The first samples ride crosswise to keep the folds intact. They will fit if the door comes off its leather hinges.
+Meet: empire, Guankou | A mule comes down the street backwards, neatly stepping over the feet of people at supper. A rolled skin sticks straight out on either side of its belly. The driver offers {name} a free ride west for getting it through the inn door with both skins still on. Somebody inside is taking bets with a hat. The innkeeper keeps asking after the health of the miller. | The first samples ride crosswise to keep the folds intact. They will fit if the door comes off its leather hinges. He needs a living name on the samples. A dead mill hand on the bill would bring the secret police.
 Asks: Has {name} got a separate paid place for the hand that feels for damp written into the hire? -> 3
 Else: 2
 
@@ -54,7 +54,7 @@ Tells: The new files take the pressed skins as far as the mud wall at Eren. Livi
 World: goes | Fan Guizhi | desert, Eren
 World: price | empire | flour 1/2
 World: news | desert, Eren | A room with a door wide enough for a flour skin now lets for more than a silk merchant's whole winter wardrobe.
-World: custom | empire, Guankou | Inn hands tip a spoonful of flour on the road to see which way a morning wind will take the dust.
+World: custom | empire, Guankou | Inn hands sift flour on the road. If it holds a man's print before anyone walks on it they bar the gate and send for a burial clerk.
 World: rumour | desert | The mules out east come back with silver shoes if you send them off barefoot.
 Meet: desert, Eren | A brick oven goes past {name} on two long greased boards. Every few paces Isa Tor opens the little iron door and takes out a cake. "Buy one hot and give us a push." The boards end at the foot of the mud wall. A soldier above it holds out a plate. | The handover crews will give her ground to bake on if she can get breakfast up to the men on the wall while the files unload.
 Meet: desert, Eren | The dead put down their poles. A soldier takes up his end. A living porter takes the other and stays bent double, looking at {name} between his knees. "That's my father there. Could you just get the little bag out of his belt?" The keeper is turning the file for home. | The bag holds the father's last pay from a living job. His son needs the old tally inside to prove what carrying used to earn.
@@ -69,7 +69,7 @@ World: rumour | empire | Travellers are going west to eat their own funerals hot
 World: custom | desert, Eren | Bakers nip a little ear up on a loaf bought with a future hire so it can find its owner on a crowded board.
 Meet: desert, Eren | A customer sets an ear of bread on the board in front of {name}. "That's all of me I've got left." He laughs and turns out his pockets. They are sewn shut on the inside. He wants a witness while he unpicks the stitches. The baker is holding a knife by the blade for him. | He sewed his wife's unused hire into the lining after promising to leave it there till she comes home. There is a letter in with it.
 Meet: desert, Narin | Oru Tal is making a rubbing of a man's bare sole on the back of a hire. The man asks if his bad foot will do for half a winter. Oru looks up at {name}. "There's a bench outside. Would you see what he came on?" A pair of long wooden legs leans against the door. | He walks on stilts to plaster high rooms. His hands would earn a full advance at a seated press if somebody brings a buyer.
-Meet: empire, road | A rider offers {name} a hot cake from a bag lined with wool. "There's a bite owing to my sister. Take it out of the middle, please." Every cake in the bag has a round hole. At the next bend a woman sits over a pan of fat with a long fork ready. | The pair sell the fried middles to cover carriage on the free samples. The printed offer inside each one promises a whole cake on arrival.
+Meet: empire, road | A rider offers {name} a hot cake from a bag lined with wool. "There's a bite owing to my sister. Take it out of the middle, please." Every cake in the bag has a round hole. At the next bend a woman sits over a pan of fat with a long fork ready. | The pair sell the fried middles to cover carriage on the free samples. The printed offer inside each one promises a whole cake on arrival. Here a hole makes it a sample. An unbroken cake owes the grain duty at every gate.
 Asks: Has {name} arranged for the living crews on both sides of the wall to buy their first string together? -> 6
 Asks: Has {name} found paid work for households without a hire by selling the bread on the eastern road? -> 6
 Asks: Has {name} bought out the advances and returned the papers to the signers without taking a claim on their work? -> C
@@ -107,7 +107,7 @@ Later: A prosperous bride arrives with both arms full of bread. Her father follo
 
 ## B. The rag market | end
 Tells: Dena sells the dry corners to a cook who makes a fine thin noodle. Soon a woman can earn more rejecting a load than walking it. The best mills put their own people at the cutting tables. The poor ones lose a little flour on every skin forever. Oru buys a seat for her sister and asks her to tell the story of the tailor again while they trim. This time they both remember marrying him.
-World: custom | desert, Narin | A noodle cook hangs the empty corners of the skins outside like little pennants to show how fresh the cut is.
+World: custom | desert, Narin | A noodle cook hangs the skin corners out by the door. Old hands on the march know the cut and turn in for their share.
 World: price | empire | noodles 1/2
 Later: A miller's daughter brings her first sweetheart home to dinner. Her mother gives him the wet end of a skin and watches to see how much good flour he leaves her.
 

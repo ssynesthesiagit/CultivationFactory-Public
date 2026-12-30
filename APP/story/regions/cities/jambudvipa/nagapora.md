@@ -129,7 +129,7 @@ Two rings turn separately round a fixed fang. Each has five equal bands in the s
 - A stranger who put out two warm hands in greeting has learnt that he offered to warm a tank aunt's chin until breakfast.
 - The cold has held up seven weddings and the human porters are moving the whole queue one sledge at a time into the sun.
 - A naga father has spent a quiet minute growing legs to show his human daughter how to tie her sandals and now both of them are waiting for her mother.
-- The school cook has counted a forked tail twice and its owner has applied for both eggs.
+- The school cook counted a forked tail twice. Both ends have sworn they missed breakfast.
 - A messenger from Garudanest is racing the first drop of the storm to the Rain Porch to claim his fee for sighting it.
 - The guards at the feeder that washed away two sesame fields at Tilapura have sent for oil and the cook wants to know which bank is paying.
 - Three wives of grain factors are helping Anjuri steer her bath round a bend while six unpaid boatmen hold the other wheel.

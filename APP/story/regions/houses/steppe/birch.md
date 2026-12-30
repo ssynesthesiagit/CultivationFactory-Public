@@ -295,5 +295,5 @@ Its rule: If the minders hear hoofs when the team is at rest, wake the sleeper b
 
 # Corners
 - Between the pairs of litter horses an old man braids tails together to teach the young ones to turn in step.
-- Beside the waking beds a boy sells the first hot cup of tea to the person who has slept longest.
+- A boy saves the first hot tea for a sleeper. His beard has grown since he poured it.
 - On the last sledge a little roll of bark lists the names the sleepers have asked to be called instead.

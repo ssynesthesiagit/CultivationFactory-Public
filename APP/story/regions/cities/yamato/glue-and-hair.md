@@ -12,7 +12,7 @@ trades: Hire somebody else's manners for supper and sell the combings afterwards
 # People
 - Yukitomo | The Bowing Stair | At 63 the bow setter has a wooden finger and a very exact idea of his own position. | His oldest guest has bowed clear to the boards and stayed there. He promises a fitted joint for help getting it upright before dinner.
 - Fujieno | The Comb Exchange | The comb broker of 50 has a parting as straight as a ruler and hates loose ends. | She has matched the same hair to three estates. She pays a silver piece for a witness who saw the original sale.
-- Katsugisa | The Shrine of Ears | A shrine keeper of 32 with remarkable ears himself, he lowers his voice to address a doll. | Someone has left a chip from a living tree still wet with sap. He offers lunch to a climber who can find the cut.
+- Katsugisa | The Shrine of Ears | A shrine keeper of 32 with remarkable ears himself, he lowers his voice to address a doll. | A doll has asked him to hear its mother. The tree is going to the saw at noon. Lunch for a climber who can get a shrine rope round her in time.
 - Mihoko | The First Mouthful | At 74 the spoon woman has one long eyebrow and a beautifully steady hand when watched. | Her favourite diner snapped its teeth shut on the spoon. She offers a week's spills to anyone who can prise the handle free.
 - Ryotane | The Bowing Stair | A wig runner of 17 with a shiny scalp, he remembers every head he has ever carried. | He delivered a judge's topknot to a kitchen doll. He offers a string of combs for help exchanging it before the hearing.
 
@@ -34,7 +34,7 @@ With: The Low Hinges | The bow setters pass on the names of guests who need a mo
 # Goings
 - A wooden uncle on the third step has just been promoted above his own father.
 - A runner is combing a judge's parting with a kitchen fork.
-- A diner has kept the spoon and sent the broth down its sleeve.
+- A doll offers its arm for the bill. The cutter looks for a grain knife.
 - Two widows are bidding against one another for the same grey curl.
 - The shrine ear has turned away from a particularly long guest list.
 

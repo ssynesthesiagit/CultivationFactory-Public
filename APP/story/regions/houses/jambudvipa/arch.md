@@ -295,5 +295,5 @@ Its rule: When a late traveller pleads to come in, the lodger goes down to read 
 
 # Corners
 - In a lane behind Ink Court the left-handed writers keep a bench where the sun dries a stroke before the wrist crosses it.
-- At the vinegar stalls a painter touches a drop to each tooth and asks for the jar that hurts most.
+- A painter has written SWEET on a vinegar jar. The god of sour things is asking for a spoon and a fair trial.
 - In a school doorway a woman teaches old men to sign their names in the flour before the sparrows get it.

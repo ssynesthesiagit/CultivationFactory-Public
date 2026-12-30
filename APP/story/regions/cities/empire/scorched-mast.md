@@ -19,8 +19,8 @@ trades: Sell a straight doorpost here or buy seed barley that has already come t
 # Powers
 ## The Lift Pins
 A joiners' guild | the fitting of removable doors | Xie Guixiang | 2
-Every door has a leather loop on the inside at shoulder height. At the first sea warning the joiners go down the street tugging each loop. A householder who has hung washing from it gets a chalk cross on the lintel.
-Secret: Xie wants Duan to pay for a pair of carrying loops on every seed door. She has borrowed his heaviest sacks and is timing two teams of farmers across the pasture with a pot of dripping water.
+Every door has a leather loop on the inside at shoulder height. At the first sea warning the joiners go down the street tugging each loop. A householder who has hung washing from it gets a chalk cross on the lintel. Duan’s sacks go racing over the grass.
+Secret: A race across the pasture with Duan’s heaviest sacks will decide the price of the seed ferry. Xie’s uncles own the barley. If Duan pays for carrying loops their bid for the ferry office will beat his by two teams.
 Against: The Bath Men | Duan insists a single loop will carry as much seed as any farmer ought to store.
 With: The Bath Men | The dressers provide full sacks to test every new plank for buoyancy.
 
@@ -32,11 +32,11 @@ Against: The Lift Pins | The joiners take the driest corner of the pasture for d
 With: The Lift Pins | The joiners lend the dressers doors to carry soaked seed out into the wind.
 
 # Goings
-- A hen has walked the rail backwards all the way past a newly cleared turnip field.
-- Two farmers are racing a door with a sail against a door with a punt pole.
+- A farmer takes his door off to admit the flood warden on his annual dry crossing.
+- Wood floats free of duty if a shoot shows above the barley sack.
 - Lin has moved her soup bench a foot to keep the mast tip in the middle of the pot.
-- A thatcher is asking which side of a freestanding doorway counts as indoors.
-- The smith has hung a row of wet socks from the chalk crosses on his neighbours' lintels.
+- A neighbour brings a peg for your door and leaves it loose in case of rain.
+- A widow plants the barley marked for rescue. The village lends her a door without loops.
 
 # Schemes
 ## Six roofs short

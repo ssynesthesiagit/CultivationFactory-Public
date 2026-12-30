@@ -9,7 +9,7 @@ Do: Thread a buried road | intelligence | Mina copies the safe turns on your pac
 Do: Carry a bedridden guest | strength | His household gives you a bed at the far end | You spend the afternoon untangling his neighbours
 World: open | the Home Bearers' route chest
 Wrong: A thread pulls tight underground | A digger has opened an old stair beneath the market
-Wrong: Two villages claim one door | A flood moved the boundary stone
+Wrong: Two villages claim one door | A buried sill predates the well
 Wrong: A whole family cuts its threads | Their landlord charges burial rent
 After: Bright string runs through the eyelets of boots.
 
@@ -53,7 +53,7 @@ Strangers: Eat a broken strip first or the neighbours think you are taking evide
 Do: Read across the windows | intelligence | A widow shows you two bills with the same first mile | You mark the pantry door and spoil the count
 Do: Hold a ladder steady | strength | The upstairs family hides you from a patrol | A washer lands in the salt bin
 World: custom | The court fines anyone caught calling out a tally in the street.
-Wrong: A wall comes down | A creditor bought the adjoining room for demolition
+Wrong: A wall comes down | The family sold the bricks with the paid miles on them
 Wrong: The bread arrives whole | A baker's brother joined the collectors
 Wrong: A keeper adds a stroke | His own mother is still hauling salt
 After: Clean stripes run through the soot above the stoves.
@@ -69,7 +69,7 @@ Do: Fit a crooked foot | dexterity | The keeper gives you the old sole as a patt
 Do: Walk the lamp line | constitution | A pilgrim lends you a sound pair for the descent | You finish in a borrowed handcart
 World: price | sole leather 3
 Wrong: A hood slips yellow side out | A family refusal was sewn against the face
-Wrong: Lamps die in pairs | The oil seller stretched a jar with wash water
+Wrong: Lamps die in pairs | Two widows pinch them out to look under the hoods
 Wrong: One file wears riding boots | A rich donor sent his stable's castoffs
 After: Leather curls lie in the lee of every lamp.
 
@@ -85,7 +85,7 @@ Do: Lay out a spillway | intelligence | The village gives you a patch of wet gro
 World: price | porridge 1/2
 Wrong: The bank opens like a door | A buried gate stood upright under the clay
 Wrong: Diggers lift familiar pots | The village graveyard lies under the new cut
-Wrong: A keeper eats cold grain | A bidder paid him to hurry
+Wrong: A keeper eats cold grain | His own kin dig the last bank
 After: Nutshells sit in a brown line across the beds.
 
 ## Listen to the Floor
@@ -100,7 +100,7 @@ Do: Reach the stew | dexterity | You fish out the marrow bone | You feed the flo
 World: shut | the heavy cart road
 Wrong: Flour leaps in time | A mill still turns under the road
 Wrong: A room fills with water | A spring reader tapped a buried pipe
-Wrong: The chalk moves overnight | A toll man wants the lane past his tent
+Wrong: The chalk moves overnight | A family wants the road off its graves
 After: Wagon wheels describe a square round a buried courtyard.
 
 ## Ride Your Fine
@@ -160,7 +160,7 @@ Do: Copy a seal | dexterity | The cutters pay you to mend worn door wax | The ro
 World: open | the aired rooms under keeper escort
 Wrong: A coat fits nobody | Its owner left it wrapped round a water skin
 Wrong: The same name marks every door | A missing cutter is trying to get the street to answer
-Wrong: A stand-in won't leave | He paid for the room under another name
+Wrong: A stand-in won't leave | The dead man's mother recognises his cough
 After: A row of wax thumbs sticks out from the doors.
 
 ## At the Tip of the Rib
@@ -173,7 +173,7 @@ Strangers: Lift your hat at the count or its shadow goes on somebody's rent.
 Do: Hang from a brace | constitution | The climbers teach you the free way across the roofs | Your pot paints the landlord
 Do: Measure a narrow share | intelligence | A tenant gives you a month's cool seat | You owe rent on your own shadow
 World: shut | the bowyers' upper cutting ledge
-Wrong: A shadow has teeth | A bowyer left his saw overhead
+Wrong: A shadow has teeth | A jaw has slipped between the ribs
 Wrong: A room stays cool beyond the line | A forgotten cellar vents through the floor
 Wrong: The cloth runs short | Odan rented a strip twice at opposite hours
 After: Coloured bands climb halfway up the furniture.

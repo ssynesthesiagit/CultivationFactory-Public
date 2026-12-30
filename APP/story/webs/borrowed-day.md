@@ -2,7 +2,7 @@
 Kind: secret
 Lands: empire
 True: Two brothers were due to hang a month apart. Their mother had proof that the first was innocent and needed a week to fetch it. A clerk swapped the names on the death warrants. The second brother agreed to go early for the price of a good funeral. Both were cleared on the eighth day. The first lived long enough to bury his brother. Their mother now buys time for other people in the same fix. She insists that both prisoners agree. The clerk has begun selling the later day to families who can pay him twice. He tells the mother the man going first has no visitors. So far she has believed him.
-Flows: A pair of names travels out of Jade Law City on the backs of cheap portraits. Allow six days to Rope and Pardon by horse. The answer comes back with the wedding riders before the execution drums.
+Flows: Paired names leave Jade Law City on cheap portraits. Six days by horse to Rope and Pardon. The wedding riders bring the answer before the execution drums. They think they are settling a date for the bride.
 Sign: Ask a portrait seller for a likeness ten days older. The seller turns the face to the wall and asks which ten.
 Way in: Bring proof of a prisoner's whereabouts on the day of his supposed crime and stay to give it before the court. Or sit with a man who has agreed to go early and carry his change of mind all the way to the rope walk.
 Betrayal: They put both families in the same room with the seller and hand the first mother his receipt. She decides who takes it to the judge.
@@ -22,10 +22,10 @@ Knows: The flower crews write down who came by the back stairs too. Ask before t
 
 ## Fei Renshu | warrant clerk, he, 43 | empire, Rope and Pardon | 0 none
 Seen: He keeps two portraits face down beneath the inkstone and shifts it from one to the other whenever the drums begin.
-Seen: A gentleman calls with a purse. The clerk turns one portrait over and asks the gentleman to pronounce the family name.
+Seen: A gentleman calls with a purse. Fei sends him home with a calendar. His mother's birthday falls a day early.
 Seen: At dusk he scrapes a dry ring of ink from the other face and buys a gold clasp for his belt.
 Cover: He writes a hand so like his old master's that the Court of Final Weights kept the same desk plate.
-Knot: He switches the names before the warrants go up for sealing. Tong Meilan pays the funeral account and Sun Baoke brings the faces.
+Knot: He switches the names before the warrants go up for sealing. Tong Meilan pays the funeral account and Sun Baoke brings the faces. The error buys her son that day. The gentleman will have to find somebody to die on it.
 Wants: A discreet buyer for a belt clasp his wife has just recognised in the portrait of a prisoner's brother.
 Says: "You'll get a clean copy. What would you want with the rough one?"
 Knows: The court binds the rough sheets into pads for the stable boys. Yesterday's first draft is under the feed figures by the hay door.
@@ -36,7 +36,7 @@ Seen: A pear seller turns the spare sheet over. There is a second face on the ba
 Seen: When the stall closes the hawker buys a bruised pear and takes the extra picture away rolled round the stalk.
 Cover: They teach pupils of the Prefecture of the Red Warrant how to get paid twice for the same nose.
 Knot: They take the names from Luo Yintao and ride the portraits to Fei Renshu. They think the shut eyes mean consent.
-Wants: A sitter to pose with his eyes closed and say a firm refusal while they catch what happens round the mouth.
+Wants: Someone to sit for a Water face. The judge sends back every likeness of a liar with an honest brow.
 Says: "Everybody looks willing in their sleep. It's a fault of the trade."
 Knows: The fruit sellers keep the old likenesses under the scales for shims. A face struck from the public board can still be found there.
 
@@ -56,7 +56,7 @@ Seen: At the far end a drummer raises his stick. She reaches over the horse and 
 Seen: The horse comes back alone with the invitation under its girth. She is already at the next stable drinking water.
 Cover: Fu Many Weddings hires her for feasts where the bride's relations need to hear the news before the groom's.
 Knot: She takes withdrawals from Luo Yintao to the warrant desk and checks the time of death afterwards with Jin Xuecao.
-Wants: A drummer to swear she got there before the first beat on a day the clerk claims he was already at dinner.
+Wants: A drummer who will stop for a mortal's shout. Her last pardon got there before she did, in a stable lad's mouth.
 Says: "That horse has a lovely turn of speed. I let him do the hill."
 Knows: The left drummer watches the stable door for a raised seal. A rider coming round the other side can lose a life getting his attention.
 

@@ -11,7 +11,7 @@ trades: Buy a bundle of radishes cut to fit a palace pot and hire a hand nobody 
 
 # People
 - Chiyohisa | The Pot Holes | The trimmer is 46, a broad woman with a sharp little chin who cuts towards her thumb. | She got a complaint from a kitchen whose ring was filled in last year. She pays a day's wages to find who dug it out.
-- Yorifumi | The Back Kitchen | At 51 the placement master has a face like a boiled egg and thirty ways of asking for salt. | He has promised two kitchens the same excellent ladle hand. He offers a place on the next cart for a convincing double.
+- Yorifumi | The Back Kitchen | At 51 the placement master has a face like a boiled egg and thirty ways of asking for salt. | Two lords insist on the cook who saved their lives. He offers a place on the next cart to a double who knows which lord still needs saving.
 - Masaginu | The Shrine of Plain Leaves | A keeper of 23 with a neat brown fringe, she has learnt to sweep round a fallen leaf. | Her name has turned up uncovered on every board. She offers a warm supper for someone to watch the boards while she sleeps.
 - Kichiaki | The Second Cart | The carter of 67 has long wrists and the patient expression of a man waiting for a gate to open. | He came back with a basket heavier than its outward load. He offers the ride to Kyoto for help opening it without disturbing the knots.
 - Tsurugisa | The Pot Holes | This kitchen pupil of 16 has closely cropped hair and can blush to order on either cheek. | She got the ladle through on her first attempt and has been offered the cook's job. She trades lessons in blushing for a soup recipe.
@@ -32,7 +32,7 @@ Against: The Round Knives | A well trimmed delivery lets a palace cook manage wi
 With: The Round Knives | The growers give each new servant a reason to appear at the kitchen door.
 
 # Goings
-- The little end of the road has grown a fine crop of beans in a minister's pot.
+- The minister knows his cook by her radish flowers. Today every house serves them.
 - A ladle has changed hands four times during one complaint about salt.
 - The second cart has overtaken the first on account of an urgent empty basket.
 - A buyer is trying to recognise his own cook by the way she trims a root.

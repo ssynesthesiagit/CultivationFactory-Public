@@ -9,14 +9,14 @@ The Eel Widow | A woman of 60 in a flat boat, barefoot and very polite, with her
 Where the Long Canal leaks out, the reeds stand higher than a mast for thirty miles. The cutters go in with a cord around the waist, and now and then only the cord comes out.
 - The reeds have been cut in straight lanes this year. Every lane leads to the same hut, where supper stands on the table for exactly as many as have come.
 - A village in there has paid no tax for ninety years. It takes everybody in, and sinks the boat of whoever starts for home.
-- The water shows each of them from above, lying on the bottom, a little older than they are now.
+- The water shows the party drowned and a little older. A clerk on the bank is copying the faces for the next levy. A man already down as drowned may go.
 
 ## The Ninth Kiln
 2 | 68.9 66.6 | by barge to Xiazhou
 The Corporal of the Ninth Row | A clay soldier as tall as a door, one hand mended with wire. | He calls the roll every hour. The army is one short, and it is all the same to him where the clay comes from.
 Outside Xiazhou stand the kilns in which a prince had the army for his grave fired. Eight have been cold for three hundred years. The ninth is warm to the hand.
 - The soldiers in it have the faces of people who live in Xiazhou today.
-- Somebody feeds the fire at night with prayer tablets, and every morning there is one more soldier, still soft.
+- Families feed prayer tablets to the fire at night. Each morning one soft soldier more stands in the ranks. His living brother gets to stay home.
 - The prince was left out of his own grave. He walks up and down behind the last row, and asks every visitor what year it is.
 
 ## The Shafts of Hekou
@@ -24,7 +24,7 @@ Outside Xiazhou stand the kilns in which a prince had the army for his grave fir
 Overseer Zhong | A man of 50 with a whistle and a clean collar, and lamp-black in every line of his face. | He was still below when the city was cleared. He has kept the shift going with whatever answered the whistle.
 Hekou ran out of ore, and its people went away in one summer. The lift still goes down at six in the morning and comes up at six in the evening.
 - Wages are paid down there, on time, in a coin that is good nowhere else, and whoever has drawn a month of it cannot find the lift.
-- There is as much ore as ever. The city was emptied because the last seam had a pulse.
+- The last seam had a pulse. The city was cleared while the court decided whether the miners owed ore duty or a physician's fee. The ore is still there.
 - The lift goes one level deeper than the shaft was dug, and down there the bell is rung from the other side.
 
 ## The Voice Woods
@@ -32,7 +32,7 @@ Hekou ran out of ore, and its people went away in one summer. The lift still goe
 The One Who Answers | It stands as far off as one can just make out, and has borrowed a coat. | It has learned to speak from the dying, and so it knows only what the dying say. It would give a great deal for an ordinary conversation.
 The hill people stop their ears with wax before the first trees. Something in there calls by name, in the voice of whoever one has buried.
 - The voice has been right about everything so far, and it talks about next year.
-- The wax is what it waits for. It has moved the path, and whoever cannot hear walks straight to it.
+- It waits for the wax. It has moved the path under the posts marking the imperial road. A traveller with stopped ears follows every arrow straight to it.
 - Everybody who ever answered is still in there, well fed and glad, and will hear nothing of going home without the one who called.
 
 ## The Stopped Falls
@@ -40,7 +40,7 @@ The hill people stop their ears with wax before the first trees. Something in th
 Mother Level | A woman of no age, who sits on the lip of the falls with a fishing line let down into the still water. | She stopped it herself, in the middle of somebody's fall. It holds until she has thought of a way to catch them.
 A river goes over a cliff there, and since the spring it has hung in the air, drop by drop, with the fish in it. Behind the water one can see a stair.
 - Somebody hangs halfway down in the still water, and their lips have moved since yesterday.
-- It is beginning to fall again, one drop at a time, always where somebody has just set a foot.
+- The water falls a drop at a time into fresh footprints. A road surveyor offers silver for somebody to walk the line of the old canal.
 - The stair leads down into a valley with a stopped falls in it, and from there one can see two people coming, very small.
 
 ## Ironwood Arbor
@@ -48,7 +48,7 @@ A river goes over a cliff there, and since the spring it has hung in the air, dr
 Forester Old Tie | A man of 70 as brown and split as bark, who apologises when he sits down on something. | He was sent here as a young man to fell the first tree. It took him eleven years, and it told him things meanwhile. He has nailed it up again.
 A wood of black trees whose timber sinks in water and blunts every axe. The Empire has wanted a fleet of it for two hundred years, and owns, so far, one door.
 - Somebody has found a way to cut it. The stumps bleed at night, and the trees at the edge have taken a step towards the camp.
-- The wood closes after sunset like a gate, and those who are inside then grow a ring for each night.
+- The wood shuts at sunset. Each night inside puts a ring on a man. A buyer of timber has won a case over the outermost ring.
 - The one door has been brought back and stands between two trees. There is light under it.
 
 ## The Salt Bell Coast
@@ -80,7 +80,7 @@ The old houses of Donglin plant a plum tree on every ancestor. In a good year th
 Captain Yin Shou | A woman of 52 in a coat mended with other coats, who salutes before she looks. | Her relief is nineteen years late. She has turned the watch around, and guards what is out there from the Empire.
 Beyond the northern forts there is one more, which is on no list, and the rider still brings it letters. Its lamp is lit every night, on the far side of the wall.
 - At the roll there are nine names, and eleven voices answer.
-- What comes out of the snow in the evening has the faces of the last visitors and excellent manners, and asks to be let in.
+- At dusk the snow sends back the last visitors with perfect manners. They ask to be let in to collect the travel papers they left on the way out.
 - The letters are orders to open the gate. They are genuine.
 
 ## The Noon Field
@@ -88,7 +88,7 @@ Beyond the northern forts there is one more, which is on no list, and the rider 
 The Water Bearer | A woman of 50 with ash on her bare arms, who sets her yoke down and stays beside it. | She is sworn to let nobody through who has come to take. She decides by what they do with the last cup.
 On the last field before the southern wall it has been noon for three hundred years. A Sun general held the sun up there until a battle should be won, and nobody was left to tell it that it might go down.
 - The soldiers of both sides still stand there, dried to the bone and very polite, and each of them asks every visitor who has won.
-- Shadows have begun to come out of the field at night. They have been without people for a long time, and they take the first who walks by without a lamp.
+- Shadows come out at night and take the first unlit walker. A patrol brings a lamp for every man on its roll. The hired bearers buy their own.
 - The Suns have sent a hundred spades to dig the general out, under a captain with a homesick boy's letter in his sleeve. On the third day the field was twice as large.
 
 ## The Golden Forge
@@ -96,7 +96,7 @@ On the last field before the southern wall it has been noon for three hundred ye
 Smith Without a Mark | A one-armed woman of 60 who hammers with the arm that is not there. | Every blade from here has wanted something before it was made. She asks the wishes first, writes them down, and has for some time been making only what refuses.
 In a gorge of the western mountains a river of gold runs out of the rock, glowing, and hardens before it reaches the plain. Smiths have worked at it for a thousand years, and each has left one thing there that they did not dare to finish.
 - The unfinished things have begun to finish each other. They need hands for it.
-- The river has changed its bed, and goes through the smiths' houses, very slowly, and nobody has moved out.
+- The gold has turned through the smiths' houses. They eat on the roofs now. Move out and the new riverbed belongs to the Throne.
 - A sword without a hilt lies on the anvil and is still hot. Whoever comes in is told by it how they will die, and it is annoyed if they do not answer.
 
 ## The Unfinished Tomb
@@ -104,7 +104,7 @@ In a gorge of the western mountains a river of gold runs out of the rock, glowin
 Architect Shu Wen | A small man of 80 with chalk on his sleeves, who walks through walls that he has only drawn. | His plan has no way out. He saw that in the third year, and goes on building so that nobody else will see it.
 Near the capital forty thousand people dig a tomb for an emperor whom nobody may call dead. The diggers of the first year have never come up to ask for their wages.
 - Every door in there was built to keep somebody in, and the last one was walled up from the inside this week.
-- The river of quicksilver in the lowest hall has a tide, and it comes in when somebody lies.
+- The quicksilver tide rises with every lie. On the day officials come to swear the work is nearly done the diggers carry boats down to the lowest hall.
 - A place is laid in it for each of them, with their name, and the year is cut already.
 
 ## The Nine Fallen Halls
@@ -112,7 +112,7 @@ Near the capital forty thousand people dig a tomb for an emperor whom nobody may
 Grand Elder Lian Que | A man of 100 with the face of a boy and one shoe, who corrects how his visitors stand. | He let go of the ropes himself, when he had read what the founders promised in return for the height. The other side has yet to hear of it.
 One of the great sects came down out of the sky there, all nine halls of it, in a single night and without a sound. The bells still ring for lessons.
 - The lessons go on. Every pupil sits with their face to the wall, because of who teaches today.
-- It is still falling, too slowly to see, and something underneath has got up to meet it.
+- The halls are still falling. The foundation stone rises to meet them. The families below pay ground rent to the sect for the shrinking gap.
 - The disciples who left in time have come back one after another, and lie down at night in their beds under the stones.
 
 ## Whisperpine Cliffs
@@ -120,7 +120,7 @@ One of the great sects came down out of the sky there, all nine halls of it, in 
 Listener Bai Song | A thin man of 55 with moss in both ears, who answers a sentence late. | The pines say only what somebody has once whispered. He came for one voice. He has found it, and it is speaking to somebody else.
 On the cliffs over the north-eastern sea stand pines that keep what is whispered to them, and give it back in a wind. The Jade Curtain has an office at the foot of them, and it has been empty since the spring, with the tea still on the table.
 - The wind has turned, and the pines are saying things that nobody has whispered yet.
-- One of the trees has been felled. Everybody on the coast is hearing the same secret, and it is about one of them.
+- One pine is down. The coast can hear a guest's confession. The first man to repeat it in court must explain what he was doing in the company of that guest.
 - Those who have listened too long stand between the trunks with their arms out. The needles are coming.
 
 ## Penglai
@@ -128,7 +128,7 @@ On the cliffs over the north-eastern sea stand pines that keep what is whispered
 The Host of Penglai | Somebody very old in the body of a boy of 10, in good silk, who has forgotten to breathe between the sentences. | Nobody grows older here because the island eats the days. It is full. It is giving some back, all at once.
 An island in the northern sea that is not always there, with white roofs, peach trees and music. Whoever has found it says that they were given supper. Their grandchildren say it.
 - Supper is on the table, and beside each plate stands the guest who sat there last.
-- The island is leaving. It has pulled up its harbour, and there is a shadow under it, going down a long way, with a chain.
+- The island has torn the harbour loose. A chain runs down into its shadow. The harbour master offers a permanent berth to anyone who can free the anchor.
 - One peach a year is ripe. This year it has been bitten already, and everybody in the white houses has been locked in.
 
 ## Jade Cloud Peak
@@ -136,7 +136,7 @@ An island in the northern sea that is not always there, with white roofs, peach 
 The Lady Who Is Not at Home | A tall woman of no age with frost on her lashes, who opens the door herself and says that nobody is in. | She was the last pupil of a sect that rose to Heaven in one night, all of it, with the kitchens. She had been sent out for water.
 A peak of green stone above the clouds of the far west, so clear that one sees the roots of the mountain through it. On the top lie the foundations of a great sect, swept clean, with the shoes still in rows.
 - The shoes have been moved. They point down the mountain now.
-- Inside the stone, far below one's feet, somebody is climbing up with a lamp, and has been for eight hundred years, and has nearly arrived.
+- A lamp is coming up through the stone. The climber has taken eight hundred years. The gate school has called its oldest pupil back to honour his challenge.
 - It is raining upwards, and in each drop there is a word from the lessons. The last lesson had a mistake in it.
 
 ## Where Heaven Struck
@@ -152,7 +152,7 @@ Two hundred years ago somebody out there reached for the Immortal Realm, and Hea
 Ash-Reader Kong Wu | A blind man of 90 with a rake, who is putting the bones in order by the sound. | He failed his tribulation here himself. He is raking so that he will find the scream that is his, and finish it in a decent way.
 West of the mountains lies a white desert to which people went to face the lightning where nobody would be hurt. Those who failed are still at it. Bones, ash and glass, and over everything a sound that one takes for wind on the first day.
 - A tribulation is standing over the middle of the desert. It has been waiting for somebody for nine hundred years, and is in no mood to be particular.
-- The bones have found out that they can finish together what each of them could not do alone. They are short of one.
+- The bones have almost made a whole petitioner. They lack one hand to press a thumb beneath the appeal. The last man to lend his still feels it writing.
 - It has gone quiet. Nobody has ever heard it quiet, and the sand is running towards one place.
 
 ## The Field of the Black Bell

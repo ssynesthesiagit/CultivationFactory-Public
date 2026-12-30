@@ -19,8 +19,8 @@ trades: Buy a pocket that shuts under its own weight or sell a monkey the use of
 # Powers
 ## The Tight Cuffs
 a tailors' guild | sleeve testing | Mo Xiangdou | 1
-The testers sew a pear pip into the cuff of every coat that holds a monkey for ten breaths. A traveller turned back by the shops can show the pip for a second test in the presence of the original monkey.
-Secret: Mo wants Deng to let the testers keep the coats that fall on his cloth until the owners pay for repairs. She has hired a washer to sort the sleeves by wear and is pricing the worst tears for the shopkeepers.
+The testers sew a pear pip into the cuff of every coat that holds a monkey for ten breaths. A traveller turned back by the shops can show the pip for a second test in the presence of the original monkey. Deng gets a cuff washed and pressed.
+Secret: The Mo pawnbrokers want the office of lost clothing. A washed sleeve offers Deng the best coats that fall on his cloth if the testers can hold the rest for the cost of repairs.
 Against: The Striped Catch | The cloth keeper sends sound coats back with their cuffs tied in knots.
 With: The Striped Catch | Deng catches the heavier testers when a seam gives way above the drop.
 
@@ -33,10 +33,10 @@ With: The Tight Cuffs | The guild sews the stripes back together in return for t
 
 # Goings
 - A monkey has emerged from a sleeve wearing the customer's best bracelet round its middle.
-- The cook is keeping a tally of the cores that come down with only one bite missing.
-- A porter is asking for a second shake because his pear went out with the peel.
-- The tailor has been following his own coat round the tree since breakfast.
-- A washer has called out a lost gold tooth and six monkeys are showing her their gums.
+- Wood licences the handlers. A Monkey fighter has to wait outside with the fruit.
+- A guard counts hats for a levy paid off before his father wore one.
+- A host rolls both cuffs back to show a guest what he came with.
+- A tester lets a monkey pick its employer. The shops take in their sleeves.
 
 # Schemes
 ## The loop on the coat

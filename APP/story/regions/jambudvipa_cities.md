@@ -44,7 +44,7 @@ Gate: 20 | 1 | The Thirsty Palm, a tree with a little ear under each cut | Let t
 Roof-Porter Chinna | A man of 30 who walks on his hands when he is thinking. | There really is another city, right side up, below the cellars, and it calls Kanavur the upside-down one. He carries letters between two people who love each other.
 It is built upside down, or, as people there say, all the others are. One goes in over the roofs, the doors are in the floor, and the poor live at the top.
 - Lamps stand on the floor and carpets hang from the ceiling, and water is a problem.
-- Newcomers are led round on a rope for the first three days, in a friendly way.
+- Newcomers spend three days on a rope. The guides want a visiting bat to pay too. She alone knows how to get the pilgrims off the ceiling tonight.
 - The temple tower goes eleven storeys downward, and at the tip of it, at the very bottom, there is a bell.
 Gate: 19 | 2 | Auntie Below, a face looking up through a floor tile | Tie your pack to the roof rail before you open a door underfoot. | From the ferry a row of heads can be seen walking upside down on the underside of the jetty and waiting at the steps.
 
@@ -54,7 +54,7 @@ Bath-Judge Marudhan | A big wet man of 57 with a towel and a gavel of soap. | In
 Here a judge sits in every bath. All disputes are heard in a bath shirt, in hot water, because then nobody looks more important than he is.
 - The big cases are held in the large tank, with four hundred spectators up to the neck.
 - Verdicts are called into the steam, and whoever has lost is given a cold bucket.
-- The advocates are the cleanest people in the country, and it is said that it does not help.
+- An advocate is ladling the bath into jars. His client wants a second hearing before the steam that carried her verdict cools.
 Gate: 20 | 2 | Soap Father, a white beard on the lip of the hot spring | Breathe out against the bath judge's spoon before giving evidence in hot water. | Bubbles work along the spit and the sand boils away under the feet of a late bather.
 
 ## Manalur
@@ -63,7 +63,7 @@ Finger-Speaker Ezhil | A girl of 17 with very quick hands, who sings loudly as s
 Everybody is silent here until noon, so that the gods can finish what they were saying. Then a gong is struck, and all of it breaks loose at once.
 - In the mornings one hears a whole city sweeping, cooking and quarrelling with its hands.
 - Children who cannot be quiet are taken outside the wall and may shout at the sea there.
-- Merchants from elsewhere come in the morning, since nobody can bargain them down.
+- Foreign merchants come early to escape haggling. A potter has laid out his counteroffer in cups. At noon he'll tell the crowd what the marks underneath mean.
 Gate: 18 | 1 | The Long Speaker, a stone tongue still warm at noon | Until the noon gong give your name by tracing it on the sand board in silence. | The gap between two waves fills with a child's cry and the next wave comes right up the wall for the parent.
 
 ## Ilanji
@@ -71,7 +71,7 @@ Gate: 18 | 1 | The Long Speaker, a stone tongue still warm at noon | Until the n
 Baker Thangam | A woman of 49 white with flour, who listens with her head to one side and gives change in advice. | She has been collecting the opinions that people pay with. In one jar there are three hundred, all about the same person, and nobody has ever seen that person here.
 In this town one pays for bread with an opinion. For an old one there is a crust, and for a new one a whole cake.
 - People stand in the queue and mutter, for on the way they have forgotten what they think.
-- Foreigners eat well in their first week and thinly in the second.
+- A foreigner eats well the first week. By the second he buys arguments from hungry locals. The bakers want to hear one today from the woman who wrote it.
 - There is a market for opinions that are slightly used, on the steps behind the temple.
 Gate: 19 | 1 | The Crust Eater, a mouth in the oven brick that spits out crumbs | Give the bread woman an opinion of your own before repeating anybody else's in the queue. | A voice in the pepper vines tries out a different opinion of you at every post until you step out to settle it.
 
@@ -80,7 +80,7 @@ Gate: 19 | 1 | The Crust Eater, a mouth in the oven brick that spits out crumbs 
 Stair-Priest Dandapani | A man of 68 with knees like mangoes, who counts under his breath. | He counts the steps every day. There is one more every time somebody dies on them, and he has been sweeping one since yesterday that has the shape of his foot.
 Seven temples and no houses. People live on the stairs between them, each family on its step, and move up when somebody dies.
 - One knows what a person is worth from the number. Lovers meet on landings.
-- In the rains it all becomes a waterfall, and pots, children and gods are tied on.
+- Rain washes offerings down the stairs. The lower temple feeds the poor on them. The priests above are fitting a gutter to get their dinners back.
 - On the top step an old woman has been sitting for sixty years. She says that one can see everything from there, and that it is nothing special.
 Gate: 18 | 1 | The First Climber, two little heels worn deep in the bottom stair | Ask the householder before sitting down on any occupied step. | Below the stairs the dead climb a step each time a tired pilgrim stops to catch his breath.
 
@@ -88,7 +88,7 @@ Gate: 18 | 1 | The First Climber, two little heels worn deep in the bottom stair
 7 | 53.8 90.1 | along the shore, until one hears it
 Conch-Blower Neythal | A man of 36 with cheeks like a frog and a very soft speaking voice. | There are nine calls. He has found the tenth in the inside of a very old shell, tried it out softly, and something on the horizon has turned round.
 The harbour at the southern point, where the land ends in black rocks. The city's old pattern carries a conch call over the water as far as a ship can sail in two days, and every crew has a call of its own.
-- Wives call their husbands home for supper across forty miles, and the entire fleet listens.
+- A wife can call her husband home across forty miles. Tonight the fleet will hear her ask which of his households should lay a plate.
 - Every house has a shell over the door, and the wind gives it opinions.
 - One call is forbidden. They teach it to the children so that they will know which one it is.
 Gate: 19 | 3 | The Deep Caller, a black shell with a moving line of foam in its throat | Stop the mouth of a foreign conch with cloth before the harbour master sounds the fleet home. | Something off the black rocks gives a boat's own call from under her keel and the crew go over to answer.
@@ -99,7 +99,7 @@ Salt-Keeper Uppamma | A woman of 63, grey as her salt, who throws a pinch over e
 A town at the end of a causeway of salt. It stays above the flood as long as salt is offered to it at each tide, and so it is a town in which nobody sleeps in.
 - One misses a tide here only once. There are two streets under the water, and one can see the washing lines.
 - Meat, fish and grandfathers keep for ever.
-- People from here salt their tea, and at a farewell they lick each other's cheek.
+- A bride has set her grandfather in the sun to thaw. His consent will save the wedding if she can get it before the tide covers the road.
 Gate: 18 | 2 | Old Brine, a white hand that grows back on the causeway each tide | Throw a pinch of sound salt ahead of your leading foot on the causeway. | Out on the drowned street wet sheets rise off the lines and slap themselves over the faces of stragglers.
 
 ## Sindhuvara
@@ -108,14 +108,14 @@ Milestone-Carver Kallan | A man of 42 with grey lashes from the dust, who can on
 A city on the road, where every pilgrim passes once in his life in one direction and once in the other. Sandals are made here, and prayers, and blisters are cut open for nothing.
 - The road goes through the middle of the temple, and the god has got used to it.
 - The pilgrims are asked at the gate what they are going to ask for, and on the way home whether they got it, and a clerk keeps count.
-- Everybody walks a little too fast.
+- Pilgrims run the last stretch. A lame man wants the gate to count a journey he finished in a dream before the bearers take him home.
 Gate: 20 | 1 | The Straddler, a pair of stone feet on opposite sides of the road | Pass between the god's feet with the worn side of one sandal showing which way you came. | Old pairs of sandals slap along the empty road and run down anyone who turns to look.
 
 ## Ratradwipa
 6 | 54.2 61.5 | by river boat, upstream, by night
 Lamp-Mistress Nisha | A pale woman of 38 with coloured glasses, who laughs into her sleeve. | By day somebody else lives in the city. She found their hairs in her comb. She leaves notes now and gets replies.
 The Island of Night, on an island in the river. People here sleep when the sun shines and get up at dusk, trade, marry and go to school by lamplight, and find it cooler.
-- Everybody is pale, polite and well rested. The jasmine makes one drunk.
+- The jasmine makes a sleeper drunk. An innkeeper wants a sober witness tonight. His guests keep buying the inn in their sleep and asking him for rent at dawn.
 - By day the gates stand open and nobody is to be seen. The dogs lie down in the street and take off their collars, says a joke here.
 - A lamp in a window means: come in. Two lamps mean: come in later.
 Gate: 6 | 2 | The Lamp Bride, a jasmine wreath burning white on the river | Hood your light at the first bird call when the island gates close for the morning. | By lamplight off the landing a second island draws alongside and its boatmen hook the unwary across.
@@ -134,7 +134,7 @@ Gate: 18 | 3 | The Ninth Bucket, a bronze pail that comes up full of cold air | 
 Forge-Widow Karumbi | A black-armed woman of 45 with a ring in each eyebrow, who tests a blade on her own plait. | Nine widows run the mine. The tenth husband has come back up, after eleven years, not one day older, and with a very good offer from below.
 Iron Harbour, a city of smelters on red hills. The steel that comes from here has a pattern like water, and swords of it are given names and inherit property.
 - Mine widows run the court. Whoever is guilty goes down for a season, and whoever is innocent gets a meal.
-- The air tastes of coins, and the crows here have learned to pull nails.
+- Crows pull nails from condemned roofs for the mine widows. A family eating under open sky wants the birds called back to point out who marked their house.
 - The oxen of the bellows work to a song that has no end, and they notice if one leaves out a verse.
 Gate: 20 | 3 | Water Blade, a bright ripple in a bar of cold steel | Declare a sword by the name its maker gave it before you draw it for inspection. | The red hills give off a sound of sharpening and something tries the edge against the harbour piles.
 
@@ -143,7 +143,7 @@ Gate: 20 | 3 | Water Blade, a bright ripple in a bar of cold steel | Declare a s
 Relic-Warden Sudanta | A bald man of 59 who smiles with his mouth closed. | The Tooth has grown. Around it, in the golden box, there is by now a jaw.
 City of the Tooth. In the temple a tooth lies in nine boxes, one in another, and nobody is in agreement about whose it was. Eleven wars have been fought for it, and it has been stolen, given away, swallowed and come back.
 - Once a year it rides through the city on an elephant, in the smallest box, and people smile at it with all they have.
-- The best tooth pullers in the country live here, and may keep nothing.
+- Tooth pullers surrender every tooth. A woman has come back for hers. The bite on a disputed vow is older than her present teeth.
 - Oaths are sworn with a bite. The scars on the forearm are read like a signature.
 Gate: 19 | 2 | The Tooth, a hard white glint through nine shut lids | Show both rows of teeth to the temple guard so he can count them on the way out. | On the hill road a jaw as wide as a litter works its way up through the gravel.
 
@@ -162,7 +162,7 @@ Teacher Kattalai | A man of 62, so thin that he casts two narrow shadows, who st
 The strict city: a wall forty paces thick that grows by a hand every year, on the inside. Streets have become lanes and lanes have become slits, and the people are thin and go sideways.
 - Everything is forbidden that has not been asked for in writing. People are proud of it.
 - Teachers who are exchanged to other cities measure their room there on the first evening, and weep.
-- Food is eaten standing, in silence, and it is very good, and one may not say so.
+- The cooks eat standing like everyone else. At supper they want a ruling on whether the ban on praise covers a request for more rice.
 Gate: 17 | 1 | The Inward Mason, a thumbprint on each fresh course of the wall | Walk sideways through the narrow gate with your elbows against your ribs. | Something broad and soft presses into the outer arrow slits and takes the shape of the watchman's face.
 
 ## Dhanyapura
@@ -170,7 +170,7 @@ Gate: 17 | 1 | The Inward Mason, a thumbprint on each fresh course of the wall |
 Measure-Clerk Annam | A tired woman of 47 with a bamboo rod and rice in her hair, whom people spit after and send their children to. | The stores will not last until the rains. She has written the figure down and has eaten the paper.
 The granary of the middle country. The city's pattern measures: how high the river stands, how much lies in a store, what somebody has held back. The scale at the gate has never been wrong, and is hated like a tax collector, which it is.
 - When there is hunger the great kitchens open, and nobody is asked for a name.
-- Rats are hunted with official permission, by a guild, with drums.
+- The rat guild beats drums before a hunt. A granary widow wants the drummers paid out of what they catch. She can see the rats leaving at the first beat.
 - A bridegroom is weighed before the wedding and a year after it, and the difference is discussed.
 Gate: 19 | 2 | The Full Measure, a hollow stone with one grain balanced on its rim | Open the little pocket in the bottom of your grain sack for the measurer. | A line of rats swims the field canal carrying a single long tail thick enough to crush a boat.
 
@@ -179,7 +179,7 @@ Gate: 19 | 2 | The Full Measure, a hollow stone with one grain balanced on its r
 Paper-Mother Kamala | A woman of 70 with lotus leaves on her head against the sun, who can write and will not admit it. | The courts of forty cities write on her reed paper. The marsh keeps a copy. When the water is low one can read it.
 A city of still water in the marshes. Nothing rots here, neither fruit nor flowers nor people, and healers bring their hopeless cases, to win time.
 - The streets are covered with lotus leaves, and one steps from one to the next and does not stop.
-- The paper of all courts comes from here. The farmers who make it cannot read what is written on it about them.
+- The courts buy paper here because nothing rots. A farmer has brought a wet sheet back to the mill. His eviction is on top of a perfectly legible grant to his family.
 - The dead stay beautiful, and their relatives have to be asked, after a year, to let go.
 Gate: 18 | 2 | The Unfading Bud, a pink lotus under a skin of clear water | Tie the day of arrival to the wrist of anyone carried in for treatment. | Fresh faces rise among the lotus leaves and ask to be pulled aboard by mouths full of leeches.
 
@@ -197,7 +197,7 @@ Gate: 19 | 3 | Old Coil, a gold scale seen at every turn of the canal | Say over
 Copper-Beater Semba | A man of 40 with green hands and one deaf ear, who speaks in rhythm. | The copper gates have been ringing before each storm for a thousand years. Last month they rang on a clear day, all night, and he has recognised the tune.
 The Copper House, a harbour in the east whose roofs, gates and gutters are of beaten copper, green in the rain and red in the evening. No ship that has lain here is eaten by worms.
 - One hears it from the sea before one sees it. All day long four thousand hammers are at work.
-- Water is drunk out of copper, and people are never ill in the belly and always a little in the head.
+- A ship's cook serves water in clay. The copper workers want him off the quay by sailing time. His passengers can pick their way down the gangplank straighter than their pilots.
 - The harbour tax is taken in old kettles.
 Gate: 20 | 2 | The Green Hammer, a copper head that rings at the touch of rain | Tap a ship's timber on the copper plate to shake the worms out before unloading. | A white fringe of worms rises along the outer boom and eats a handhold away under a sailor's fingers.
 
@@ -216,14 +216,14 @@ Grass-Cutter Darbha | A woman of 33 with fine cuts on both hands, who sits down 
 Place of the Grass, a windy town on a plain of sacred grass as sharp as a razor. All the temples have their seats and rings woven here. A vow that has been made on this grass cuts if one breaks it.
 - The people walk in straight lines, on paths as wide as a foot.
 - In late summer it all burns, and everybody stands on the roofs and sings until it is over.
-- Snakes are greeted. They live here too and hold themselves to the paths.
+- A snake has laid her eggs across the path. The grass cutters want her asked to move them before the fire. They won't step off the path to go round.
 Gate: 18 | 1 | The Cutting Wind, a whistle from a hollow grass ring | Slip a sheath of leaf over the edge of any woven seat you bring through the press of people. | A long strip of the plain bends against the wind and shears the tendons of a running horse.
 
 ## Chandrapura
 9 | 39.7 34.4 | through the dust, and one arrives in the evening
 Moon-Midwife Indumati | A woman of 58 with silver rings on her thumbs, who washes her hands before and after every sentence. | The deepest well has shown a moon on nights when there was none. She has had it covered. A child was born on one of those nights, and it does not throw a reflection.
 City of the moon wells. Each of the thirty wells holds the moon a little longer than the sky does, and the water takes away a fever, or qi that has gone the wrong way.
-- The city lives at night and by the moon. At full moon all prices double.
+- At full moon prices double. A midwife has carried her bill to the wells to show the parents which moon was shining when they sent for her.
 - Half the country comes here to be born, and midwives go before princes.
 - Whoever steals water has to carry it back, in his mouth, barefoot, all the way.
 Gate: 20 | 2 | Last Reflection, a white crescent at the bottom of a dry well | Tell the well keeper where the fever hurts before you let the moon see your face in the bucket. | A pool of moonlight slides out from the thorn scrub and sucks the heat out of a sleeper.
@@ -234,7 +234,7 @@ Name-Registrar Kashinath | A thin man of 66, grey with ash up to the elbow, who 
 The city where one dies in public. The pyres on the stairs have been burning day and night for three thousand years, and the city's pattern sees to it that nobody dies here unnoticed: it asks for the name.
 - People come here to die, and take a room for a month, and some have had to extend for years.
 - Ghosts have a counter, a waiting room and a right to be heard. In matters of inheritance they are asked first.
-- Ash, flowers, wood, bells, washermen, thieves, and boys who jump off the towers into the river, among all of it.
+- The wood sellers pay boys to dive for wet logs. A dead man on the bank is naming each piece of his pyre as it comes up. He wants his widow refunded before she leaves.
 Gate: 20 | 1 | Keeper of the Last Coal, a red eye in the cold ashes | Give the death clerk a name that somebody living can still pronounce. | On the sandbank a pyre of wet wood lights up under the feet of the man who goes to warm himself.
 
 ## Suryanagara
@@ -243,7 +243,7 @@ Wheel-Warden Tapati | A woman of 41 burnt almost black, in white, who never sits
 The Sun-Wheel Forge. Stone wheels as high as temples stand on the walls and turn after the sun. By day they drink the heat, and by night the smiths let it out. No wood is burned here.
 - The best heat goes to the sects, the second best to the glass blowers, and with what is left the poor cook.
 - Shade is what the rich have. The streets have awnings with crests on them.
-- By night the whole city glows a dull red and ticks as it cools.
+- At night the wheels tick as they cool. Bakers who rent the last heat have brought dough to court. Today it rose before the smiths said their turn was over.
 Gate: 19 | 3 | The Sun Axle, a gold pin too hot to touch at midnight | Cover every polished blade on the wheel side of the road lest it turn the heat into the crowd. | After sunset the shadow of a wheel runs loose across the hard ground and leaves a smoking track through the camp.
 
 ## Nandigrama
@@ -261,7 +261,7 @@ Pearl-Judge Muktavali | A woman of 50 in sea-blue with salt in her brows, who we
 Blue-Crown Harbour, where the monsoon comes ashore. Blue towers stand in the bay, and between them the water is always flat, whatever it may be doing outside.
 - Ships from the Empire, from the islands and from places without a name lie next to each other, and in each language the harbour has another reputation.
 - Pearls are witnesses here. One is laid in the mouth of whoever has to testify, and it goes dull.
-- The pilots drink only at sea, for they say that the land sways.
+- A pilot refuses to step ashore until the harbour admits his ship came in before the monsoon. His crew are passing bowls of fresh rainwater up to the judge.
 Gate: 20 | 3 | The Blue Crown, a ring of calm water round a standing wave | Dip the end of your anchor rope between the blue towers before making fast. | Beyond the towers a wave holds still until a boat comes abreast and then folds over it sideways.
 
 ## Taihwa
@@ -277,7 +277,7 @@ Gate: 20 | 2 | Guest of Three Moons, three pale nails on a dark hand | Offer the
 9 | 18.5 27.9 | west to where the maps get vague
 Boundary-Wheeler Chakri | A man of 37 with a throwing ring on each arm, who cannot leave a round thing alone. | The boundary stones towards the west have been found on this side of the ditch, every morning, for a month. He carries them back. He carries them less far each time.
 Fair to See, the last city before the western wilds. It is round, on nine rings, every house is white, and the people have made it as pretty as they can, on the side that one sees from out there.
-- The young people throw a sharp ring with a hole in it, that comes back, and one can tell the careless ones by their hands.
+- Young ring throwers have set up targets facing west. A woman from beyond the wall wants them turned before practice. Her people gather the missed throws and sell them here as curiosities.
 - Nobody travels west. People have come from there, though, and have asked for the way back.
 - Every evening the whole city goes round the wall once, on foot, in its best clothes, and talks loudly.
 Gate: 18 | 1 | The White Rim, a circle of lime unbroken by a door | Turn the clean face of your cart awning outwards on the outer ring. | From the western scrub a white ring comes skimming back at waist height long after the last thrower is indoors.
@@ -297,14 +297,14 @@ Witness Ambika | A small sharp woman of 56 with a string of nine hundred knots, 
 A republic held together by sworn words. It has no king, and nobody has missed one. The city's pattern holds to whatever has been sworn aloud before three witnesses, and so everything is sworn: loans, marriages, the price of eggs.
 - In the great ring anybody may speak who can keep on his feet. Votes are taken with coloured sticks, and people lie about the colour.
 - Before the south gate wait those who have no witness yet. Some of them were born there.
-- Enemies come here to sign, and sit in the same tea house afterwards, and are civil.
+- Enemies drink together after swearing peace. The tea seller wants them back before dusk. Each swore the other would pay and she knows what a broken oath costs here.
 Gate: 20 | 2 | The Third Ear, a hollow in the speaking stone that grows warm at a promise | Hold up a coloured stick if you mean to bargain within earshot of three witnesses. | In the fields three voices agree to anything a lonely walker says and call for payment at the ditch.
 
 ## Pushpusti
 6 | 42.1 20.9 | through the flower fields
 Garland-Mother Malli | A woman of 65 with a needle in her mouth, who can tell by a flower who picked it. | Two garlands have been ordered for the same morning, a wedding one and a funeral one, by the same hand, and the names are the same too.
 A city that grows flowers. All the garlands of the north come from here, for gods, brides, elephants and corpses, and leave at night, in wet cloths, at a run.
-- One smells it a day before one gets there. The bees have right of way.
+- Bees have right of way. A funeral has stood all morning beside the gate. The mourners offer the first garland to whoever can persuade the swarm to lead.
 - The runners of Pushpusti are the fastest people in the country, because a flower does not wait.
 - The poor eat petals in the bad months, and blush at strange moments.
 Gate: 21 | 1 | Aunt Dew, a clear drop in the heart of a dry flower | Give a runner with a wet garland the inside of the arch lest the flowers touch the torches. | A sweet smell moves down the rows and the runners who turn after it are found wound in stems.
@@ -315,7 +315,7 @@ Ganaka of the Master Ell | A stooping man of 49 with a brass ruler on a chain, w
 The Old Seat of Measures. An empire was ruled from here that nobody else remembers. The offices are still open. The measures and weights of the whole country are kept here, and they hold, since the city itself stands by them.
 - In the courtyards sit clerks who quarrel about a boundary between two states of which neither exists.
 - One should not tell people here that it must have been a great city once.
-- Everything fits: doors, shoes, sentences. Strangers find it restful for a day.
+- A cobbler is cutting up the old court measure for soles. Unless the clerks pay his grandfather's bill by closing time every debtor in town will be walking on the standard foot.
 Gate: 19 | 3 | The Old Cubit, a bronze forearm with a nick at the wrist | Lay your measuring rod along the old arm before you offer cloth by length. | A thin man outside the wall measures a sleeper for a grave and the soil opens to fit.
 
 ## Kanchanagrri
@@ -324,7 +324,7 @@ Assayer Hema | A woman of 39 with one golden tooth and one missing, who bites in
 Gold Hill, a town on a river with gold in it. People stand in the water up to their hips all day, with a pan, and are poor, for whoever finds something has a lot of friends.
 - Gold is weighed against seeds of a red pea, and the peas are guarded.
 - Before one digs one asks the hill, with a bell, and waits. It has said no since the last rains, and people have dug all the same.
-- The dogs here have glittering paws and are kidnapped.
+- Dogs leave gold prints. A washer wants the hill to hear a lost dog's claim before the men who found him wash his feet.
 Gate: 18 | 3 | Mother Glitter, a fleck of gold travelling upstream | Rinse the hems of your clothes into the collector's pan before leaving the river stair. | Lights under the shallows draw a washer out till his pan floats free and his feet go on walking.
 
 ## Karavansara
@@ -332,7 +332,7 @@ Gate: 18 | 3 | Mother Glitter, a fleck of gold travelling upstream | Rinse the h
 Innkeeper Sarayi | A woman of 53 with forty keys, a deep voice and a dagger that everybody knows about. | A guest has been staying in the ninth courtyard since before her grandfather. He has paid in advance. She would like to know until when.
 It began as an inn. By now it is a city of courtyards, each with a well, a gate and a landlord, and whoever has drunk from a well is under guest right until sunrise.
 - Murderers sit at breakfast next to the brothers of the murdered and look at the sky.
-- Everybody listens to everybody. The walls are thin on purpose.
+- Inn walls are thin by agreement. The guests next door get witness money. Tonight a bride is paying both sides to sleep in the yard.
 - Camels, mules, elephants, and at one gate a stall for whatever else somebody may have come on.
 Gate: 21 | 2 | The First Landlord, a stone hand round the well rope | Drink from a single courtyard well so one landlord can answer for your safety till dawn. | Out among the tethered beasts something pours water from cup to cup and bites the lips that come to drink.
 
@@ -340,7 +340,7 @@ Gate: 21 | 2 | The First Landlord, a stone hand round the well rope | Drink from
 8 | 21.4 17.3 | northwest into the jasmine woods
 Hermit-Mayor Vanaspati | A shaggy man of 60 in bark cloth who was elected because he did not want to be, and is hiding. | The trees have been standing closer together since he took office. He thinks it is affection. A woodcutter thinks that they are listening.
 Jasmine Wood, a city without a wall. It has a wood instead, planted in a pattern, and whoever does not know the pattern walks through it for three days and comes out where he went in.
-- Hermits live here in great numbers, and there is a waiting list for solitude.
+- Hermits queue for solitude. A woman at the front offers her turn to anyone who can get her parrot to take the vow with her.
 - One pays with silence. Whoever has said something unnecessary gives a coin to the next person.
 - By night the blossoms open all at once, and one hears it.
 Gate: - | 0 | Jasmine Aunt, a white blossom with a green tongue | Follow the turn of the last flower your guide touches even where a straight path shows through. | In the outer wood a second guide steps from behind a trunk wearing the first one's skin.
@@ -351,7 +351,7 @@ Shade-Collector Tamas | A pale cool man of 45 with an umbrella, a bell and a ver
 City of Shade, under nine trees that were planted before there was a wall. The branches are streets. As long as nobody cuts a root it is as cool there as in a cellar.
 - Shade is rented by the hour, and a bell says when one has to move on. The poor go with the sun, in a long line, all day.
 - Children are born in it, bargains are struck in it, and it is considered indecent to step on somebody's.
-- At noon, when it is smallest, everybody stands very close and nobody speaks.
+- At noon the smallest shadow is sold by the toe. A lame pilgrim has paid for his missing foot for years. Today he wants its place for his stick.
 Gate: 18 | 1 | Ninefold Shade, a hand of leaves spread over the roofs | Pay the shade seller before spreading your mat beyond the line of your own shadow. | A cold patch beneath the outer branches creeps over a sleeper and leaves a dry outline in the dust.
 
 ## Indrajal
@@ -369,7 +369,7 @@ Abbot-Captain Dridhamati | A man of 47 with a broken nose and a rosary of arrowh
 The five-hill seat: on each hill a monastery, a barracks and a granary, and a wall round all of it that closes tighter the more one resists. Doctrines are fought out here. The loser becomes the winner's pupil, or leaves the country, or jumps.
 - The neighbours' heirs live here as hostages and are called students. They are treated well and counted at night.
 - Those who praise poverty in the courts have the toll of every road through the hills.
-- On debate days people stand on the roofs with drums and beer, and know the arguments by heart.
+- Spectators drum from the roofs for a good argument. Today the hostages have hired every roof. They want their fathers to hear what a war costs in years away from home.
 Gate: 18 | 2 | Five Knuckles, a fist of rock showing through each granary floor | Let the gate brothers lead you by a loose sleeve while the walls draw in. | A shout goes round the five hills and loose rock closes over anyone who shouts back.
 
 ## Kalingapura
@@ -378,7 +378,7 @@ Storm-Clerk Varuni | A woman of 43 in an oiled cloak, with a jar of leeches that
 The Eastern Monsoon Gate, a harbour on platforms. In the dry half of the year the caravans rule it, and in the wet one the ships, and on the day between the two there is a brawl with music.
 - When the rain comes the city notices it before the people do. Drains open, gates fall, whole warehouses rise on their posts.
 - The families who keep the old drains let nobody else down there, and do not say what for.
-- Half the port is smuggling, and the other half lives from looking for it.
+- A drain keeper is auctioning the right to search his drain before the rain. The smugglers bid openly. Their neighbours want the water out by tonight.
 Gate: 19 | 3 | The Rain Captain, a wet footprint on the highest platform | On the first rain exchange your carter's tally for a ship token before climbing the ramp. | Ropes come whipping up out of the storm channel and hitch themselves to the nearest ankles.
 
 ## Ashvaloka
@@ -395,7 +395,7 @@ Gate: 18 | 2 | The Long Mare, a hoofprint with a little wing at the heel | Get d
 Unlicensed Teacher Bhanga | A woman of 57 with ink on her lip and a wrist that has healed crooked, who was struck off by all seven colleges. | She was right. The seven colleges have known it for three years. They are quarrelling about who will have to tell her.
 The city of broken teachers: seven colleges that agree on nothing, under the snows of the Serpent's Spine. The old lecture halls correct whoever stands in them, a shoulder, a breath, a rhyme, and they do so also when they are wrong.
 - Whatever one teaches elsewhere is confiscated at the gate, studied and declared to be old.
-- The lanes below the colleges are full of clinics for people in whom an art has gone the wrong way, cheap, and mostly run by those who taught it.
+- A teacher treats pupils burnt by his own art for next to nothing. Tomorrow he will show their scars at the college. His rival has been teaching the same lesson without the last page.
 - Examination fees go up every year, and every year something burns.
 Gate: 19 | 2 | The Eighth Tutor, a line of small red writing on bare rock | Give the gate scholar one error in your teacher's account of the pass. | A familiar voice calls a correction from the snow and a pupil who turns back goes through the crust.
 
@@ -405,7 +405,7 @@ Calendar-Keeper Kala | A man of 71 with a sundial on his hat, who is always earl
 The city of three calendars: one for taxes, one for the gods and one for the sea, and none of them agrees with the others. The city's pattern makes time visible, in shadows, rain and the hour at which dogs lie down.
 - One buys a good hour here, for a wedding, a voyage or a murder. In a side street they are sold second hand.
 - Workers fear the days that are put in, since rent is due on them and wages are not.
-- Everybody is late by one calendar and early by another, and has an excuse ready in writing.
+- A condemned man has hired a clerk to keep finding days missing from the court calendar. His purse runs out tomorrow. The clerk is looking for a holiday he can prove.
 Gate: 20 | 2 | The Divided Shadow, a split line under the noon peg | Name the calendar you mean before agreeing to a day for payment. | At the foot of the hills a man's shadow gets up early and leads the dogs to where he sleeps.
 
 ## Suvarnapura
@@ -421,7 +421,7 @@ Gate: 19 | 3 | The Golden Tongue, a needle trembling between two empty pans | Ta
 10 | 52.9 30.5 | past milestones that one should not read aloud
 Signwriter Ekakshara | A man of 47 with ink up to his elbows and a bandage over his mouth, who answers on a slate. | He has learned one word that he should not know. It is under the bandage, and it wants to be said.
 A city of scribes, where a sign that the right hand has written in the right place does what it says. SHUT will keep a door shut against an army. Spelling is a matter for the watch.
-- Most of the people there cannot read. They pay somebody to tell them what is written on their own house.
+- A householder hires a reader each morning to tell her who owns her door. Tonight she means to catch the scribe who keeps changing the name with his right hand.
 - One can hire a name for an afternoon, if one has to go to court and would sooner send somebody else.
 - A mistake that the archive has copied becomes true. There is a queue of people at the side door with suggestions.
 Gate: 18 | 1 | Right Hand Mother, five ink dots that move across a lintel | Cover any writing on your luggage while passing under the blank arch. | A finger writes in the dust ahead of a cart and the word for a pit opens under the wheels.
@@ -440,7 +440,7 @@ Gate: 20 | 0 | The Open Palm, a red line that closes across a stone hand | Help 
 Fair-Warden Bahu | A man of 52 with a very long stick and a very short temper, who knows every stall by its smell. | He feels each stall that has not been declared as an itch in his left foot. There has been one under his own bed since the spring.
 For most of the year it is an empty field with a wall round it, and five times a city: for cattle in spring, for pilgrims in the heat, for menders in the rains, for grain in autumn and for books in winter.
 - The ground holds a thief by the ankles, if the stall had been declared. The others are behind the wells, and are cheaper.
-- The book fair is held at night with the lamps covered. Half of the schools of the land come to buy back their own secrets.
+- At the night book fair a school is buying back every copy of its secret art. A former pupil offers to read the dangerous passage aloud before the lamps go out.
 - Between the fairs eleven people live there, and each of them is the mayor.
 Gate: 19 | 2 | The Fivefold Awning, a square of shade over an empty field | Declare your trade at the canvas gate before you spread even a corner of a mat. | Out by the fair ditch an empty stall puts out a bowl of hot food and draws its sides together round a customer.
 
@@ -468,7 +468,7 @@ Examiner Pandu the Lenient | A man of 55 with cotton in both nostrils, who has l
 The cheap town for examinations. Whoever cannot pay for Tasila learns there, nine to a room, in halls that sharpen the memory until it hurts.
 - Cheating brings on a nosebleed. One can tell from the washing on the roofs how the term is going.
 - Nothing that was learned in those halls is ever forgotten. Old pupils come back after forty years on account of a borrowed pen.
-- The soup sellers have listened at the wall for so long that they know all of the answers. They sit the examination for others, and charge by the bowl.
+- Soup sellers know the answers by ear. Today the examiners have carried their bowls inside. A seller wants a pupil's place if she can answer before the steam stops rising.
 Gate: 20 | 1 | The Red Reader, a small nose bleeding ink above the school door | Show the examiner both sides of your handkerchief before you take it into the hall. | A voice recites the next paper from the scrub and pupils who go out to listen forget the way back.
 
 ## Bhadrika
@@ -477,7 +477,7 @@ Bell-Keeper Godhuma | A woman of 44 with flour in her eyebrows, who stops in the
 Nineteen granaries with a bell under each. They ring by themselves: one for rats, one for damp, one for floods, one for a false measure, and at each of them the whole town runs.
 - Seed is kept there that is older than the kings. A handful of each sort is sown every year, so that it stays in practice.
 - After the harvest the sects send for grain, with a polite letter and forty men.
-- The children are named after sorts of millet. Some matches are advised against, since the two would not keep in one jar.
+- Children take the names of millet strains. A bride has opened a jar her mother put by at her birth. If the mixed seed kept, the elders will let the match go ahead.
 Gate: 18 | 2 | Seed Grandmother, a green shoot in the clapper of a bronze bell | Muffle the bells on your team before the first granary comes within earshot. | Rats come up the field drains in such numbers that the bank lifts under the watchman's feet.
 
 ## Jalabandha
@@ -485,7 +485,7 @@ Gate: 18 | 2 | Seed Grandmother, a green shoot in the clapper of a bronze bell |
 Lock-Mother Setu | A broad woman of 66 with a crank over her shoulder, before whom the judges get up. | In her first year she left a gate shut for an hour, out of spite, and there was a village below it. It still sends her a basket every spring, and the note says only that they are thinking of her.
 A city of locks. The river climbs through it in fourteen chambers, and whoever has the crank ranks above the magistrate, the tax office and the bride's father.
 - On some nights a gate opens by itself and the water goes uphill. The keepers stand beside it with their caps in their hands.
-- Boats wait for days. There are people in the third chamber who were born there.
+- Families born in the third chamber pay boat toll for a house that never moves. At the next opening they mean to float it past the collector and demand passage.
 - If two families cannot agree they are put into an empty lock together, and the water is let in slowly.
 Gate: 19 | 3 | The Upper River, a wet line climbing the stair against the fall | Take your hands out of your sleeves when passing the family at the crank. | Outside the lowest lock the river climbs its own bank and tips a camp into the empty bed.
 
@@ -512,7 +512,7 @@ Gate: 18 | 1 | The Reed Counter, a hollow stalk that ticks under water | Wait fo
 Grandmother Ila of the Poison Kitchens | A small woman of 72 with a spoon tied to each wrist who labels even her lunch. | The bark that mends an old hurt came from a forest healer. Ila let the prince's doctors take the credit in return for the trees.
 In the Labelled Groves a fever tree puts on a year's bark in a season if it has the right shade. The elder women decide who may strip it. Lately the trees have been turning their smooth side to a liar.
 - In the Guide Houses they know which wild root draws venom and how much of it will stop a heart.
-- Doctors from the towns work beside the very people whose cures they laugh at. The gatherers sleep outside in the Patient Camps with sores up to the shoulder.
+- Town doctors send their boots to the Patient Camps to be cleaned. The gatherers have lined them up outside the fever tent. Each doctor can have his pair back after seeing the patient who picked his cure.
 - The poor say they taste a new draught a week before the grand folk. The spoons are of the same size.
 Gate: 18 | 2 | Bitter Bark, a tree whose peeling skin bears the marks of fingers | Let an elder of the grove tie the label back on any root you mean to sell. | Below the forest wall a sweet draught comes off the bruised leaves and the guides fall asleep standing in the ants.
 
@@ -548,7 +548,7 @@ Gate: 6 | 2 | The Closed Maw, a line of square teeth along the arch | Finish eat
 Surgeon Aruni | A grey woman of 58 who keeps her fingernails white and her accounts in red. | Everyone she saved from the plague with the new draught has come back hungry. She has begun to feel it herself.
 In the Red Basin a bowl of blood stays warm for days if set on the clay. The Basin Court requires the giver's mark. It accepts a mark made to save the family house.
 - The Red Clinics take soldiers straight off the field. The officers have sold rights which the soldiers' mothers say they kept.
-- The men of the Butcher Terraces salt meat for the army. They will fine a surgeon for wasting a drop which he says would foul the whole jar.
+- A surgeon has sealed a jar of spoilt blood at the Butcher Terraces. He wants the army buyer to smell it before the salters fine him for pouring the rest away.
 - In Client Rows a family has gone to law over a debt of blood still being collected from children born since it was paid.
 Gate: 19 | 3 | The Warm Basin, a red hollow in clay that steams in winter | Put the giver's mark on a bowl of blood while the giver can still lift a hand. | A thin red runnel comes uphill from the waste pits and finds its way under a wounded man's bandage.
 
@@ -583,7 +583,7 @@ Gate: 18 | 2 | The Grasping Fig, a hand of roots round a bronze fruit | Declare 
 5 | 68.2 32.0 | with the fruit carts, before the heat
 Graft Mother Amba | A woman of 62 with a little knife on a cord and mango juice on her chin. | She has been taking shoots from the old tree over the wall. They all flower on the day the man under it was buried.
 The orchard families fix the picking day by the smell of the old wall. Inside it every graft takes the season of the tree it came from.
-- The pickers sleep in long sheds with a trough of water down the middle for the fruit that falls in the night.
+- Pickers float fallen mangoes down the shed in a trough. The owners claim even the bruised ones. Tonight the pickers will ask the orchard god who owns fruit he drops into a sleeping hand.
 - A buyer may press a mango once. A second thumb mark costs the price of the basket.
 - Masters come for a taste from the oldest trees at the summer feast. This year the merchants have declared the fruit ripe and the pickers have all gone home.
 Gate: 19 | 1 | Old Mango Stone, a great kernel set in the city wall | Bring a graft wrapped against the wind so the wall smells only its own fruit. | Something heavy drops from tree to tree and lands astride the shoulders of a picker walking home.
@@ -592,7 +592,7 @@ Gate: 19 | 1 | Old Mango Stone, a great kernel set in the city wall | Bring a gr
 6 | 73.5 28.8 | by cart, with wool in the ears
 Bell Founder Mani | A bald man of 56 with a little burn on each cheek, who listens to a bell with his teeth. | He cast the alarm for the north gate twice. Both bells have been answering a third in the earth.
 A ward of founders grown into a town. The clay of the old pits keeps the first note sounded over a mould. The elders have a man paid to keep the dogs away.
-- Ox bells cost little. A temple bell costs as much as the tower it hangs in.
+- An ox bell hangs in the temple tower. The founders want their money before the feast. At every call to prayer the herds come through the market.
 - Never try a new alarm within the wall. The watch comes running and charges for the run.
 - The garrison has sent its bells back in a cart. Every one of them rang for the cart.
 Gate: 18 | 2 | The First Note, a humming bubble in the moulding clay | Hold your tongue from the clay pits to the founders' door while a mould lies open. | A deep note rolls up the hollow and the blood starts out of the ears of the watch on the lower path.
@@ -619,7 +619,7 @@ Gate: 18 | 1 | The Open Door, a bright rectangle on the bed of the tank | Draw w
 4 | 55.0 26.1 | by bullock cart to the rattling sheds
 Gourd Buyer Tumbi | A lean man of 33 who taps a visitor's water bottle before offering a drink. | A dry gourd from the highest beam has sounded full since the last funeral. He knows the voice.
 Where the drying frames stand inside the old wall a gourd cured through the hottest days keeps its skin whole for years. The frame owners choose the headman.
-- A long one goes to the players of strings. A round one will carry enough water for the road.
+- A musician has stopped a caravan to try its water gourds. His teacher promised to come back as a singing one. The drivers will fill them at dusk.
 - Ask before cutting a stopper. Some of the little ones have a charm inside, put in when they were green.
 - The physicians are buying back a whole crop of bottles. A knock at the surgery sets them all rattling.
 Gate: 19 | 1 | Round Belly, a dry gourd with a single seed beating inside | Knock each hollow vessel against the rail so the frame owners can hear how well it cured. | In the dark beyond the drying racks a gourd answers a shout in the speaker's voice and swells till it bursts in his face.
@@ -646,7 +646,7 @@ Gate: 19 | 1 | The Early Bee, a gold fleck asleep in a closed bud | Leave the co
 5 | 73.0 15.2 | on mule back into low cloud
 Well Keeper Megha | A man of 48 with a felt hat thick with moss, who dries his sleeves at every fire. | He has been putting water into the cloud well. He is afraid the village below will come up and look.
 The hill families stretch cloth above the old wells. When cloud crosses the rim the water runs down the sides and the keeper calls the houses in turn.
-- Travellers pay for a bed with a view. A room in which a coat will dry costs more.
+- The best beds face the cloud cloth. Guests get a share of the first water they spot. A blind guest wants the keeper to hear what drips into his cup tonight.
 - A man selling a house must let the buyer put a thumb into the end of each rafter.
 - There has been cloud for thirty days and the rope comes up dry. The roofers are asking to be paid in water.
 Gate: 17 | 1 | Cloud Catcher, a white hem hanging in a clear sky | Wring your travelling cloak into the common trough before claiming a household share of cloud water. | The mist catches on the thorn fence and tightens round the neck of the last man through.
@@ -655,7 +655,7 @@ Gate: 17 | 1 | Cloud Catcher, a white hem hanging in a clear sky | Wring your tr
 4 | 30.0 26.0 | by post cart in the dark
 Post Mistress Usha | A brisk woman of 40 who keeps a red cock under her arm while taking fares. | Her bird has been crowing at a rider who comes in after the last cart leaves. He carries tomorrow's letters.
 The market opens at the first crow and the messengers leave at the second. The arch over the road carries the sound as far as the furthest camp.
-- A buyer can get a hen plucked and boiled while the cart is being loaded.
+- A messenger has bought every boiling hen alive. He needs a witness who knows which bird gave the call that sent him out early.
 - Keep a strange cock covered till the post has gone. A false start costs the feed of every team on the road.
 - The caravan heads want a third call for the late carts. By then the oxen will have to walk in the heat.
 Gate: 19 | 1 | The Second Crow, a red throat in the keystone of the arch | Wait until you are clear of the messenger arch before calling your hens. | A call from the empty road brings the tethered horses up against their halters till their necks break.
@@ -673,16 +673,16 @@ Gate: 18 | 1 | The Cotton Widow, a spindle turning under a white veil | Quench y
 5 | 66.5 41.6 | along the ditch between the cane rows
 Cane Elder Karumbu | A broad man of 57 with sweet breath and a stick bent round his wrist. | He sold the same standing crop twice. He has spent the money on men to keep the buyers apart.
 In the old groves the cane hardens from the foot up. The elders walk the rows at daybreak biting off a little to say how far it has got.
-- A sugar boiler wants the crop early. The staff men will pay to have it stand.
+- The boiler swears the juice belongs to the kitchen. The staff men ask if a stick can take a vow while it's still sweet.
 - To cut before the call is to pay both prices.
-- A troop has come to take delivery of its practice rods. The confectioners have a receipt and the only bridge.
+- A troop waits for its practice rods. The confectioners hold the bridge and a receipt. They offer to let the troop lick the ink.
 Gate: 18 | 2 | Sweet Foot, a cane with a heel of amber showing below the rind | Offer the lower end of a cut cane to the elder for the first bite. | Something cracks the canes one after another towards the road and carries on at the same height through the legs of a team.
 
 ## Shilpakuta
 6 | 57.8 33.4 | up the hill past the little painted horses
 Kiln Judge Rupa | A woman of 53 with a bronze fingernail who turns every image round to see the back. | She has found the same tiny face on the backs of the last nine gods. It is the boy who sweeps out the kiln.
 Every trade has a turn at the hill kilns. Heat goes round the ring of hearths once, and whoever is late must answer to all the others.
-- Stone cutters bring their chisels to the bronze men and complain about the toys underfoot.
+- Stone cutters are queuing with cold chisels. The bronze men gave their turn at the kiln to a toy maker whose clay army guards the outer huts tonight.
 - A painter may give an image eyes only after the toy sellers have taken their things away.
 - A dozen small clay horses have gone downhill by themselves. The painters are being charged for the damage to the stalls.
 Gate: 20 | 2 | The Sweeper's Boy, a little face on the backs of new images | Show the back of a figure to the kiln judge before wrapping it for the road. | A little figure sweeps a ring of hot ash round the kiln camp and draws it in with every circuit.
@@ -700,7 +700,7 @@ Gate: 18 | 1 | The Folded Leaf, a dry green triangle in a flooded yard | Tie you
 4 | 71.8 36.4 | by raft, sitting on next year's scaffolding
 Rod Cutter Venu | A man of 45 with a flute in his sash who can tell the length of a pole by the sound of it falling. | He has cut twelve rods from one stem. Every one fits the mark on the wall and none fits another.
 The bamboo guild keeps a cut in the stone gate for the common measure. A pole laid there takes the length between the cuts.
-- The builders get the long pieces. Flute makers stand by the saw for the ends.
+- Flute makers wait for the builders' offcuts. Today a pipe is sounding inside an uncut pole. The player who answers it gets first choice before the saw comes down.
 - A schoolmaster may take the crooked ones for nothing. Boys go round in the morning trying to straighten them.
 - The canal men have sent back their markers. By the new ones the river is already over the houses.
 Gate: 19 | 1 | The Joint Keeper, a green shoot in the notch of the gate | Carry a flute crosswise past the stone measure lest it take the length of a builder's pole. | A stand of bamboo whistles a herdsman's call and splits into spears when his cattle come close.
@@ -718,7 +718,7 @@ Gate: 18 | 1 | The Field Tenant, a pair of blinking eyes in the boundary stone |
 6 | 61.0 21.2 | by post cart from the district courts
 Keeper of Keys Nava | A neat man of 52 in a wedding coat, who carries a little slate to say where he is wanted. | He has had a tenth key since childhood. It turns in every lock from the inside.
 The clerks let out nine old halls by the day. A business declared at the threshold has the use of the whole floor until it is finished.
-- The grain is carried out for weddings and put back round the sleeping guests.
+- Grain sacks surround the wedding guests as they sleep. At dawn the hall goes to a grain court. The bride wants the sleepers paid for witnessing the stock.
 - Never offer a plea in a hall hired for a market. The highest bidder gets it.
 - A court has adjourned for a year. The men who paid to sleep there have set up their beds on the bench.
 Gate: 20 | 2 | The Ninth Host, a reed mat unrolling across an empty hall | State your business with both feet outside the hall so you leave the next tenant room to finish his. | An extra doorway stands open on the common and closes clean through the first guest to put his head in.
@@ -756,7 +756,7 @@ Tax Warden Satyaki | A thin man of 49 who answers a question only after eating a
 The eastern wall opens for a carter who says truthfully what is on the cart. Everybody else goes round through the tax courts, forty of them, each with a clerk and a bench.
 - Outside the wall there is a street of people who write out what a carter may honestly say. They charge by the word.
 - A cart can be three days in the courts and come out beside the place where it went in, a good deal lighter.
-- Children play at the gate by telling it their names. It has shut on one of them, and the mother has been asking the neighbours about it.
+- Children tell the gate their names for sport. It shut on a boy who gave his grandfather's. His mother wants the neighbours to tell it who actually owes the cart hire before market closes.
 Gate: 20 | 2 | The Speaking Axle, a wheel cut in stone that turns at a true account | Name everything on your cart aloud at the eastern wall or take the way through the forty tax courts. | A cart rattles up the eastern road with a man bound to each wheel and stops for a fresh team.
 
 ## Nalikera Shell
@@ -781,7 +781,7 @@ Gate: 19 | 3 | The Dust Judge, a clean oval in the red grit where a mask has lai
 9 | 37.5 17.0 | up the ramp, before the stone gets hot
 Spear Aunt Arka | A burnt woman of 58 who stands in the sun as others stand in a doorway. | Her tower throws the shadow of a much taller one. She has begun going up at noon to look for the missing storeys.
 Nine towers grow out of one block of yellow stone, and the city lives on the stairs. The higher somebody lives, the hotter it is and the more they are listened to.
-- Water goes up on people's heads. Whoever carries it may speak to anybody they meet on the way.
+- A water carrier may question anyone on the stairs. Today a prince has stopped halfway up. The carriers want him to say when the huts below will get a cistern.
 - An oath is sworn with a hand round a spear that has stood in the sun since morning. The short ones are kept best.
 - Nobody pitches a stall in the shadow of the fifth tower. Milk turns there, and a dog that slept in it got up grey.
 Gate: 18 | 1 | The Hot Step, a yellow tread that blisters a bare foot before sunrise | Give a water carrier the first word on the stair whatever floor you live on. | Heat comes out of the cliff in the shape of a doorway and a thirsty climber stepping through it falls clear of the rock.
@@ -809,7 +809,7 @@ Gate: 20 | 0 | The Black Root, a dark thumb pushing through the hungry book's co
 Toll Captain Setu | A man of 44 with two watch rattles, one for each half of the night. | He has a wife on this side and another on the far one, who died three hundred years ago and expects him the night after next.
 The town stands on one long arch between two cliffs, and nobody has heard a stone reach the bottom. The two cliffs do not quite belong to the same time. By day this is a matter for scholars.
 - Every second midnight the far half of the arch goes back to a king who has long been dust. Whoever is over there then had better know how to greet him.
-- Money changers sit in the middle, on the crack.
+- Money changers sit astride the crack. A widow wants them to say which side heard her husband's last breath. His second will took effect at midnight.
 - An heir has gone over to ask his ancestor whom he meant in his will. The ancestor has come back with him, and wants to see what has been done with the house.
 Gate: 18 | 3 | The Far Abutment, a stone star with one point on the other cliff | Obtain the far guard's leave before spreading a bed across the middle joint of the arch. | On alternate nights a rope ladder comes up out of the gorge and men in a dead king's colours board the bridge from below.
 
@@ -835,7 +835,7 @@ Gate: 18 | 2 | Hump Father, a white ox with a cart track across his back | Walk 
 4 | 66.8 27.3 | up the cloth canal with the fullers
 Pattern Widow Suli | A woman of 58 with a pointed chin and a blue line where her hair parts. | She bought the guard's pattern to dress her own men and has found her dead factor's coat among the samples.
 The town's colours outlive the cloth. Even a rag of a wedding sari will bring on a fit of weeping at the proper verse. The Pattern Houses have sent men to search the girls leaving the Dye Tanks for a stolen blue.
-- The girls hold their hands up over their heads. The searcher is paid by the length of the queue.
+- The searcher makes the girls hold up their hands for dye. Today they have brought their grandmothers. The same blue runs in the family and the guild charges for it every morning.
 - Each dyers' lane scours its own stretch of canal. At the last bend the women have dammed it with washing since the drinking well went violet.
 - A bolt from the Shrine Looms hangs over the breach in the wall. The ward stitched on it holds as far down as the mice have left it.
 Gate: 19 | 3 | Aunt Indigo, whose stone fingers stain wet linen | Turn out your cuffs for the woman who keeps the town's patterns. | A long blue arm comes up the waste sluice and wrings the breath out of anyone fishing there.
@@ -863,7 +863,7 @@ Gate: 19 | 1 | The Brown Child, with a lump of sugar growing out of his gum | Sh
 Stick Seller Nellu | A beak of a nose on a man of 71 who walks quite briskly once the customers have gone. | He put his late wife's walking stick in with the school order. It has been beating the master.
 Cane cut on the elders' day and hung with weights over the kilns makes a light stick that will take a heavy man. A school has bought the next cutting right up to the wall. The old people are sitting in the gate.
 - At the Pilgrim Stalls an old fellow will fall over for a copper to show how a crook catches on a kerb.
-- The militia practise in pairs across the irrigation ditch. The losers clear it of weed.
+- Militia pairs fence across the ditch. A farmer has hired the losing side to cut weeds with their canes before the water judge sees how much his field has taken.
 - In the Discipline Courts the boys have sawn the rail between the two fees into lengths suitable for the walk home.
 Gate: 18 | 1 | Bent Grandmother, a knot in the first cane that looks like a knee | Carry a staff by the foot through the arch so the crook hangs down in peace. | Tall things walk on pairs of stilts over the cane and fish for sentries with the spare pair.
 
@@ -889,7 +889,7 @@ Gate: 20 | 2 | The Village Smith, a stone man with a bright iron thumb | Call th
 3 | 77.4 46.8 | up the mill leat from the grain wharf
 Stone Dresser Bini | A miller of 48 with white lashes and a little ridge of grit under each eye. | She can hear the mill of a dead guild turning under the public floor. Her father's cough comes round with it.
 A public millstone here lasts as long as somebody cuts the grooves afresh. The man who owns the water has begun charging for the turns it makes while a dresser works on it. This morning every sluice is pegged shut.
-- The army buys its travelling cakes in the Ration Yards. A broken one fetched the price of a whole one today because the buyer could see inside.
+- In the Ration Yards soldiers break cakes before paying. A miller found the ward pattern baked into the flour. He wants the army to leave that batch here till the granary is safe.
 - In the Dust Wards a doctor gives a grinder a dark leaf to cough on and knows his mill.
 - The granary quarter must lime the ward above the leat. One small handprint keeps coming through the white.
 Gate: 18 | 2 | Mother Mill, two round stones with milk between them | Beat the dust out of your clothes on the black mat for the granary examiner. | A pale eel fills the idle wheel buckets one by one till the wheel turns and draws a man under.
@@ -899,7 +899,7 @@ Gate: 18 | 2 | Mother Mill, two round stones with milk between them | Beat the d
 Pension Clerk Jogi | At 66 he has a merry face and a polished place on his forehead where the begging bowl rests. | He has drawn his own pension for eleven years under the name of the man who carried him here.
 A proper wash at the Rest Tank puts a day's walking back into sore feet. The beggars have a treasurer and retire by rank. Two strangers have been calling at the Sandal Market for elderly fathers and taking home a different one each time.
 - The lowest rank sits under the spout where the rich have their feet done. A man shows promise by keeping his bowl dry.
-- Beds cost more with every wall one passes on the way in. The same woman beats the bugs out of all the mats.
+- The mat beater carries bedbugs out through every wall. A guest has hired her to carry his mat back in. He wants the inner ward to smell what the poor pay to sleep on.
 - A row of pensioners has taken up residence in the tank. Their sons will have to come in and fetch them in front of everybody.
 Gate: 20 | 0 | The Footsore Guest, a heel print full of cool water | Give the sandal clerk the name you will answer to if somebody comes to claim you. | Out along the pilgrim road a litter stops beside the lame and shuts on them like a pair of hands.
 
@@ -934,7 +934,7 @@ Gate: 19 | 0 | The Bottomless Pot, with a ladle knocking inside it | Let the coo
 4 | 54.9 59.3 | along the timber drag at an elephant's pace
 Mahout Dasa | A man of 43 with a narrow anxious face and one big ear sewn back on crooked. | He knows the wild cow saluted at Timber Gate as an elder. She taught him the words that got him his first job.
 The Great Yards will quiet a frightened elephant. They have had less success with the buyers who came to hire a team to fell a wood promised to a Heart Grove. The herd has put the timber back.
-- Ask after the larger Hastinapura and a driver will generally find something to do at the far end of his elephant.
+- A driver has painted Minor out of his fare board. The elephants want it back before the next train leaves. They remember how far away the other Hastinapura is.
 - In Mahout Streets the two grandmothers meet before a boy takes a calf. Give the larger one a little room to turn.
 - The bull that carries the wall stones will work for a dead man's daughter. Her mother sells dung cakes outside the pay office while they decide whose wages these are.
 Gate: 18 | 2 | Split Tusk, a bull carved on both faces of the timber doors | Wait in the small pen till the yard cow has smelt the palms of your hands. | Among the felled trunks a loose grey trunk feels along the ground and pulls the sleepers out by their feet.
@@ -952,7 +952,7 @@ Gate: 18 | 1 | Lady of the Hollow Stem, a small face seen down a cut stalk | Unf
 4 | 22.0 27.0 | by the millet hedges on the dry road
 Vent Keeper Kesar | A woman of 50 with a sharp brown face and two pale circles where her eye cups fit. | She swept the last word off the grain dealer's warning. It gave the day on which his store would be opened by force.
 The Dust Banks stand up to a wind that takes the hair off a goat. A family in the Sweeper Wards sees to each throat through the wall. They may clean right up to the shrine image and are turned out for prayers. Today they left the brooms in.
-- Roof pots hang from cords at the corners of the houses. The first one to lift starts a run on eye salve.
+- Pots hang from roof corners to warn of wind. An outer family has tied a line to the first pot. Unless the watch cuts it, their lane will get the warning too.
 - The Wind Towers are flying storm cloth in a perfectly blue sky. In Millet Market the price has gone up twice since breakfast.
 - A boy at the granary has learned to read the writing that blows up on the plaster. Three men have offered to send him to school elsewhere.
 Gate: 17 | 1 | Mother of Grit, a red eye in the lee of the bank | Empty your sandals into the numbered bin of the family that keeps this vent. | A low drift works its way upwind to the gate and packs the nostrils of anyone lying down.
@@ -999,7 +999,7 @@ Lamp Registrar Puli | A fellow of 34 with a broad freckled face and a fringe bur
 A public wick entered on the town list will stand a fair wind and a little rain. The shops stay open as long as the lamps burn. The glass cleaners have asked for wages on the same understanding.
 - Six pupils in the study quarter turn their pages to a single cough so that each gets a turn in the light.
 - Follow the smell of fried fish to the dearest sesame oil in Oil Market. The good jars will come up from the cellars for the feast.
-- Children sell moths by the school door. Since the flames on the water wall went blue there has been writing on the wings.
+- Moths from the water wall carry writing on their wings. The pupils are buying them in pairs. A lamplighter wants the whole order read before he changes the oil again.
 Gate: 22 | 2 | The Clear Moth, with a burning thread down its back | Hold your lamp beside the clerk's flame till he has counted the wicks for the night watch. | In the black reach beyond the towpath a row of lights walks a boatman straight off the bank.
 
 ## Tamralipta
@@ -1015,7 +1015,7 @@ Gate: 20 | 3 | Green Lip, a copper mouth that tastes the tide | Present the firs
 3 | 51.5 66.6 | along the elephant paths through the banana groves
 Leaf Buyer Muni | A broad woman of 56 with a dimpled chin and a little knife tucked flat behind her ear. | She agreed to sell the whole crop to Rakshasa Bazaar when her husband was chief. Both his successors have her mark and each supposes it is the other's.
 The town a carter puts down on a fodder bill takes days to collect from. Each grove has its own elder's yard. Since the chief died two branches of the family have taken to receiving payment at opposite ends of the path.
-- The women roof a house with the leaves and twist the stems into the cord that holds it down.
+- The women have tied a leaf roof over the road. They want the fodder clerk to stand under it when he explains why their houses count as fields at tax time.
 - Fruit goes into large jars against the flood. A child goes in first to see how far up the last flood came.
 - From the rain platform the ripe bunches make the very figure cut on a Builder gate. The men who came to pave the track have gone for a rubbing.
 Gate: - | 0 | The First Stool, a banana root with a child's anklet grown into it | Leave the broad middle of the path to the elephants even when a chief invites you to sit. | After dark a spotted cat follows the bend of the leaves above a walker and drops where the path narrows.
@@ -1051,7 +1051,7 @@ Gate: 19 | 3 | Auntie Squall, a lock of green hair wound round a reef | Give the
 2 | 53.5 43.6 | by the low banks between the sesame plots
 Press Hand Lali | A woman of 36 with a shining face and a twist of rag round each wrist. | She puts the seal on the priest's oil with her heel. He dismissed her sister for letting a finger touch the jar.
 Sesame oil in clay under the town seal keeps sweet from one harvest to the next. The temple wants cakes enough for the whole field belt and has ruled that anyone greasy to the touch must stay out of its kitchens.
-- The press hands wash in warm meal. A little boy waits with a pan for what comes off.
+- Press hands wash in warm meal. A boy catches the oil in a pan. Tonight he means to light the little shrine the owners struck off their list as too dear.
 - A masseur rents the sunny side of the granary wall by the length of a customer.
 - Beside the kitchen door the cakes are piling up on the wrong side of a white line. A priest is trying to turn one with a fan.
 Gate: 18 | 1 | Sesame Mother, a black seed that floats upright in oil | Press your thumb to a dry potsherd before reaching for the temple latch. | A lean beast licks the grease off the press beams outside and follows the scent home to the hands.
@@ -1070,7 +1070,7 @@ Gate: 18 | 2 | Grey Elbow, the crook in the oldest arch that drips lime | Turn b
 Innkeeper Hira | A man of 51 with fine black eyes and a fringe of beard under a quite bald chin. | He sold the prince's itinerary to his aunt and now has the prince washing up under an assumed name.
 The town runs along the road as far as the toll bars do. There is a cousin at each bar. Two cousins have enclosed the same stretch with little walls and are charging each other for coming to work.
 - The guard at the gold scales has a stool upholstered in bits of confiscated purse.
-- At supper the innkeeper names the next minister for a silver. In the kitchen one can generally see for oneself.
+- At supper the innkeeper names the next minister for a silver. Tonight the cooks offer better proof. Only one candidate has sent a man to measure the toll chest.
 - The wall behind the stables has a narrow door for the barley men. A fat merchant is having himself measured for it.
 Gate: 20 | 5 | Uncle Bar, a black pole with a gold tooth at either end | Keep the first toll knot on your wrist till the last cousin has counted it. | On the road beyond the lamps a pole lifts of its own accord and falls across the neck of the second rider.
 
@@ -1096,7 +1096,7 @@ Gate: 18 | 2 | Old Spiral, a black pebble with a white whorl that turns in the h
 2 | 34.3 24.3 | by the poultry carts from the north road
 Watch Cook Balu | A man of 38 with a bright red face and little round scars on his ears. | He sold the cocks' grain to buy his watchmen supper. The birds are following him about in a body.
 The cocks along the battlements give different cries for a thief and a fire. There is a long low one for a relation with bedding. The better the birds eat the further out the warning reaches. Last night a whole sheepfold went.
-- A captain wakes the recruits by pushing a stuffed robber up a ladder. Today he got a long way up.
+- The captain sends a stuffed robber up a ladder at dawn. Today the cocks let it pass. He wants the maker to show the recruits whose old uniform he used.
 - Families at the corn gate pay a handful a sack towards the watch. The birds have begun to attend the weighing.
 - A woman from the burnt farm is waiting at the cookhouse with the blackened latch in her apron.
 Gate: 18 | 1 | Red Comb, a cock with a brass spur growing through the wall | Unpack your bedding outside so the watch can tell a family visit from a raid. | Men in sheepskins crawl up the ditch and a much larger skin crawls along behind them.
@@ -1114,7 +1114,7 @@ Gate: 18 | 1 | The White Aunt, a clay cow that sweats curds at noon | Skim your 
 3 | 45.4 78.9 | by fishing boat along the coconut shore
 Rope Maker Sevi | A woman of 42 with a brown creased face and a little tuft of fibre in the cleft of her chin. | She has paid for a berth under each of two names so that the skipper will think his chief creditor has gone aboard.
 A ship can get most of what it needs from the coconut groves behind this quay. The rope walks run the length of the sea wall. A skipper has pledged his one remaining hawser to two lenders and the tide is going out.
-- For the price of a mat the woman twisting it will name the passengers on the next boat and say who is looking for them.
+- A mat weaver offers to put a passenger's name in the border for the usual price. Her sister at the next port reads the mats before the debt collectors see the ship.
 - Lamps on the harbour posts burn the oil of any nut that fell on public ground. Children move the boundary pegs before a gale.
 - The two lenders have set up chairs at opposite ends of the rope. The ship is beginning to pull.
 Gate: 20 | 2 | The Floating Nut, with one eye open and green hair down to the sand | Run a finger through each coil you carry to show the rope men where it ends. | Wet hair winds itself round the mooring posts and pulls the little watch huts into the surf.
@@ -1123,7 +1123,7 @@ Gate: 20 | 2 | The Floating Nut, with one eye open and green hair down to the sa
 2 | 60.4 72.9 | across the mud flats at low water
 Ferry Aunt Paddu | A stout woman of 53 with a windburnt face and one eyebrow drawn in with mud. | She has moved the whole landing twice in the night to leave the shrine on dry ground. It follows the ferry.
 The shrine at the ford has refused every offer of higher ground. A ring of little brick houses has gone up round it on the flood bank. Anyone lame from the crossing can get an ankle set while waiting for the boat.
-- The bonesetter lends out stout sandals with a deposit of one crab on each.
+- The bonesetter lends sandals for a crab apiece. He wants the crabs back alive. Tonight the shrine will move as far up the bank as they climb.
 - Ferry boys pole round the shrine to read the depth on the idol's belly. Today only the smile shows.
 - The pot of water put by the door for washing off the mud has something in it holding the dipper down.
 Gate: 18 | 1 | Belly Deep, a stone boatman with a crab in his navel | Cross the shrine yard sideways in the manner of the first ferrymen. | The crabs pile up against the flood gate and snip through the thongs of the man sent down to bind it.
@@ -1142,7 +1142,7 @@ Gate: 17 | 2 | Crooked Tail, a hook of shade under a stone in full sun | Knock y
 Oil Judge Sona | A woman of 58 with a great hooked nose and red rims to her eyes. | She lost her sense of smell in a fever and hires a blind cook to sit below the floor at hearings.
 Here one can buy mustard oil by the horn or sesame by the cart. A costly jar of rubbing oil has made a wrestler smell like the cheap end of the lamp market. His back is to be heard in court at noon.
 - In the cool vaults under the rampart the pots stand in order of age. A boy with a damp rag can take a year off a lid.
-- Cooks fry a scrap of bread at the stall before they pay. Men out of work follow the fussy ones.
+- Cooks fry bread before paying for oil. A hungry crowd follows the fussiest buyer. He calls the scraps an offering and wants the temple to match him loaf for loaf.
 - The wrestler's friends have put a cloth round him to keep the evidence in. The judge has asked for holes in the floor.
 Gate: 19 | 2 | The Hot Seed, a yellow grain that jumps on a cold pan | Rub a drop of each oil for sale into a separate square of the gate cloth. | A smell of frying comes over the mustard and blistered hands grope through the bars for a little cool oil.
 
@@ -1150,7 +1150,7 @@ Gate: 19 | 2 | The Hot Seed, a yellow grain that jumps on a cold pan | Rub a dro
 3 | 71.1 24.9 | by the long ferry below the locks
 Ferry Master Loku | A man of 60 with a mild long face who has time to shave between boats. | He put a second rudder under the stern for the inn wives. They pay him for every evening he spends going sideways.
 The ferry lands inside a walled inn yard on either bank. Sooner or later everybody of consequence has to wait here. Two envoys carrying different accounts of the same victory have taken adjoining rooms.
-- A barber will shave a seated man a little at a time whenever the ferry comes in sight.
+- A barber stops shaving whenever the ferry appears. His half-shaved customers will swear how often it turned back today if the inn tries to charge them another night.
 - The yard on the far bank keeps the near bank's grain against a siege. The two headmen are brothers and speak through the boatman.
 - A servant is going to and fro through the party wall with a brush. The losses on both sides are coming down nicely.
 Gate: 20 | 2 | Wide Sister, the river with a white parting down the middle | Give your place in the ferry queue to the first person who produces a hotter dinner for the boatman. | A second ferry noses up to the landing after the chain is fast and takes a full load under the boom.
@@ -1178,7 +1178,7 @@ Gate: 18 | 3 | The Man Under Iron, a hot footprint under the bell rope | Swear y
 Bell Tester Ulmari | A small woman of 68 who holds a tuft of raw cotton to each ear when she asks a visitor to strike the bell. | She rang the bell while her son went from court to court under the market. In six he could see the hammer fall through a grating and hear nothing. She is paying pot boys to break a jar in each of those courts at the first stroke of the alarm.
 The first fort on the trail got its name from a great brass bell cast out of weights that the captain found light. There are houses for three thousand inside the stakes now. The alarm still gives them as long to get out as it gave forty.
 - In the weighing market a man can put up his cart for auction at one end of the street and buy a seat on it at the other.
-- The cooks fry little rounds of dough and sell three for a copper. If the coin outweighs the cakes the buyer gets a fourth.
+- Cooks sell three cakes for a copper. A fourth goes to anyone whose coin outweighs them. A root picker has brought the auction balance to show what the company paid him in.
 - In the monthly flight to the east gate each lodger takes a sleeping mat rolled round a stone the weight of the neighbour they have promised to carry.
 Gate: 19 | 2 | The Brass Infant, a baby's face in the lip of the great bell | Walk the way out to the east gate before taking a room. | A little brass face opens its mouth in the grass and a whole team of oxen trots into it at the sound of the stable bell.
 

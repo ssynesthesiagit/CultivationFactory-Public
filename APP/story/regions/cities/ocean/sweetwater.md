@@ -11,7 +11,7 @@ trades: Bring clean wooden pipe to the Well House and ask for the first run of w
 
 # People
 - Si Na | The Plug Walk | A woman of 41 who can stop a full pipe with one blow. | She wants an hour alone with the lower plug to hear where the salt comes in. A guard sits on it even at supper.
-- Tomi | The Goat Shelf | A goatherd of 20 with a fringe chewed short above his eyes. | He has sold the same morning's milk to both camps at the wells. He offers a young goat for a way out.
+- Tomi | The Goat Shelf | A goatherd of 20 with a fringe chewed short above his eyes. | Both camps claim his milk. He owes a life on either bank. A young goat for a neutral bowl.
 - Pei Lu | The Empty Yard | A cooper of 55 who counts under her breath when people drink. | A ship has paid her to seal its casks for forty days. She needs somebody small enough to get inside the last one with a light.
 - Jin Nai | The Broth Landing | A stock maker of 62 with a row of fish teeth sewn to his cap. | He knows which well supplied a broth by the scum. He wants a blind tasting before anyone pays for new pipes.
 - Ro Mei | The Plug Walk | A runner of 18 who wears felt pads on her knees. | She found a man's shoe inside the upper bend. She wants help following the wet prints before the flow starts.

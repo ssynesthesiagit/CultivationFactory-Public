@@ -296,4 +296,4 @@ Its rule: If the stone moves the holder must wake every sleeper on the bank befo
 # Corners
 - At the plasterer's bend a row of bare heels sticks out from under the reed shade while the ankle bindings dry.
 - In the alley behind the ferry office a crab cuts a wedding passage through the last foot of somebody's garden.
-- On the high step above the washing pots a goldsmith sits with a little saw for rings on swollen fingers.
+- A goldsmith by the pots saws rings off swollen fingers. A crab buys the gold to put teeth in the god's smile.

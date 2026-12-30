@@ -3,7 +3,7 @@ name: Rui of the Eleven Titles
 order: clan
 size: small
 line: The Rui keep village lads out of the army with eleven noble titles and one good coat between them.
-creed: We give the boys of the western villages a chance to grow up behind a plough instead of a spear. You'll practise making a roomful of guests see a hundred guards where there's only you. At dinner you'll have to keep them there through every course. And do keep our guests from knocking on the gilded doors. They're stuffed with straw.
+creed: We hold eleven titles in Fire. War can have a village lad when his lord has no further use for him. You'll give him a hundred men to command by supper. Keep them on their feet through every course and he can go back to his plough tomorrow. Mind the guards don't lean on the doors. They're stuffed with straw.
 law: No member of the family may mention the cold.
 trial: At dinner we'll announce you under a false name. Play the part well enough to keep your seat until the fruit arrives. Then you can swear in for a satin collar, a pallet backstage and the honour of welcoming important guests.
 host: a fine old man with a narrow waist and magnificent diction
@@ -21,33 +21,33 @@ wants: relics
 2 | 38.6 53.8 | half a day from Huangjing on the road the western caravans take
 Madam Zuo Yunjin | A handsome woman of sixty in a robe of figured satin. Half the shopkeepers rise when she leaves her chair. | She owns the chair and most of the furniture at the palace. She will forgive the whole debt if her granddaughter is received there once as a lady.
 The gilders of Gilt lay gold leaf over plaited straw for the great processions in Huangjing. When a procession comes home they peel the gold off and take it up the hill to mend the palace.
-- On feast days the better inns lend their servants to the Marquis and the guests go down to eat in the kitchens.
+- The village pays a hay allowance for the bronze horse that replaced the last living charger.
 - Each spring the village sons walk up the hill two abreast to be received under the protection of the Rui.
 - A creditor coming to knock at the palace gate is met halfway by neighbours offering to pay a little of the debt.
 
 # Places
 - house | Rui of the Eleven Titles | Eleven gilded roofs rise one above another up the hill. From the valley the palace looks deep enough to lodge the court of the Empire.
 - start | The Inn of the Best Coat | A valet brushes the candidates' clothes while they eat. On the wall are portraits of all the important guests he has helped to dress.
-- gate | The Herald's Balcony | Above the inn steps a man with a trained voice tries the sound of each candidate's borrowed name against the hill.
+- gate | The Herald's Balcony | An Illusion permit hangs below the balcony. The inspector likes to stand up here and pick out which guards have had their boots mended.
 - market | The Street of Hire | Any household here can be furnished like a prince's for an evening. At dawn the porters take the beds first while the borrowers dress.
 - hall | The Chamber of Precedence | Eleven steps lead to a single chair. The clerk gives out duties from the lowest and the judge chooses a step according to the rank of the accused.
 - mat | The Back of the Stage | The new retainers sleep behind a painted prospect of the Marquis's lands. Under the bottom edge they can see the feet of the tenants who bought them.
-- books | The Library of Invitations | The Rui keep every invitation they ever received. A reader can follow the rise of a family by the distance its guests sat from the host.
+- books | The Library of Invitations | Invitations lie in order of the troops a title owes. The fattest bundle belongs to a lady whose entire command went over to growing pears.
 - chamber | The Lined Cabinet | Layers of old court dress line the walls and hold the warmth of a single breath all night. A retainer pays fifteen merit to cultivate here.
 - ring | The Carpet of Honour | A great red carpet covers the bare boards. When the guests arrive the fighters turn the worn side down and take their places along the edges.
 - yards | The Hall of Rehearsal | A painted stair lets the new retainers practise the pace of a grand descent on level ground before they try it carrying an old lord.
-- kitchen | The Supper Stage | The whole family eats on the stage after the guests leave. The sons pass down the dishes they kept covered for the people waiting behind the scenery.
-- more | The Orchard of Glass | Behind glass bought pane by pane the late Marchioness grew the pears served at every state dinner. The gardeners sleep here to keep the fires in.
+- kitchen | The Supper Stage | When the Tuoba dine here a boy takes a covered dish round for the hounds. There is a great deal of marching before he finds the last one.
+- more | The Orchard of Glass | A fruit stair goes down under the roots. Shut the hatch before the lesson in Fate. Up here even the gardeners call it thinning.
 - more | The Eleven Chapel Doors | Each title has its own ancestral chapel door. All open on the same small room where the family kneels on real silk before its dead.
 
 # People
 - host | Rui Gonghe | The Herald's Balcony | A slender uncle of eighty with a rich bass voice. He can give a kitchen hand the full honours of a duke. | He lent the warlord his voice to announce the retreat. He knows which captains demanded payment twice and wants their receipts before they visit again.
-- clerk | Rui Yanping | The Chamber of Precedence | A short woman of forty in a much altered court gown. She gives the most visible duties to the shabbiest retainers. | The tip for opening a carriage door will feed a family. Her cousins want the places for their sons and she needs somebody to defend her choices.
+- clerk | Rui Yanping | The Chamber of Precedence | A short woman of forty in a much altered court gown. She gives the most visible duties to the shabbiest retainers. | Every hound fed at supper counts as a mouth in the Tuoba levy claim. She gives the tray to a lad who knows how often the same dog comes round.
 - judge | Rui Boyan | The Chamber of Precedence | The eldest son is thirty-four and broad across the chest. He sits very still to spare the seams of his coat. | He knows what his mother sold and thinks his father let her die poor to save his own lands. He wants the estate accounts read at the next family meal.
 - inn | Dou Lanfen | The Inn of the Best Coat | A former lady's maid of fifty with heavy eyelids. She remembers the measurements of every guest who has stayed here. | She dressed the Marchioness for burial in a hired gown and paid the hire herself. She will tell the four sons what their mother wore if they ever sell the orchard.
-- mate | Shen Baolu | The Back of the Stage | A young woman of twenty with red hands who learned to curtsey from the other side of a window. | Her parents lent the palace their marriage bed. She wants to bring it back before her father dies on a straw pallet.
+- mate | Shen Baolu | The Back of the Stage | A young woman of twenty with red hands who learned to curtsey from the other side of a window. | She has lent the court her parents' marriage bed. It goes with a title that carries an exemption for the groom. Her father wants to marry her mother again.
 - mate | Niu Changxi | The Back of the Stage | A long-faced lad of seventeen who speaks with the exact accent of whatever company he has just left. | His people have served the Rui for ten generations. He wants his father to hear him announce the family at dinner before the old man loses his hearing.
-- mate | Gao Peizhu | The Back of the Stage | A woman of forty-two with a full figure and a courtier's delicate walk. She can sleep sitting bolt upright. | She was a magistrate's wife until he sold his office and fled. She wants a place at a dinner where the buyer can tell her where he went.
+- mate | Gao Peizhu | The Back of the Stage | A woman of forty-two with a full figure and a courtier's delicate walk. She can sleep sitting bolt upright. | Her husband sold his magistracy. She still stands up for the buyer at dinner. For that courtesy she has lost the company of every other deserted wife in Gilt.
 - master | Rui Jingsu | The Hall of Rehearsal | The Marquis's sister is fifty-nine, splendid in old brocade. She watches the audience through a hole in the scenery. | She sold the last real coach to pay her brother's servants. She needs a pupil who can make four bearers look like a team of greys.
 - master | Rui Xiaoman | The Orchard of Glass | A plump cousin of seventy with an easy smile. He asks each gardener's leave before he picks a pear. | He heard the Marchioness promise the orchard to its gardeners and will stand against the eldest son if they dare claim it.
 
@@ -96,7 +96,7 @@ The Herald's Balcony | Way of the Jester | 10
 He lets a pupil announce him with a deliberate error in his titles. The pupil must make him laugh before the men below can decide that their lord has been insulted.
 Takes: Somebody who made a great man laugh at his own mistake in time to save a servant a beating.
 Says: "You left him his dignity. Now we can risk a little of yours."
-Forbids: Making a guest laugh at a person who cannot answer back.
+Forbids: Giving a soldier a good line he'll have to repeat in camp.
 Leaves: He gives the pupil a farewell so splendid that nobody present knows they have quarrelled.
 
 ## Rui Xiaoman
@@ -104,14 +104,14 @@ The Orchard of Glass | Way of Fate | 11
 He lets the pupil choose which of two guests will get the ripe pear. They follow the fruit through a dozen changes of plate and learn where a light touch will turn the outcome.
 Takes: Somebody who changed seats so that two estranged brothers had to speak to each other at supper.
 Says: "I watched them walk home together. Come and tell me how you arranged it."
-Forbids: Deciding who inherits by laying a hand on a dying person's brush.
+Forbids: Saying the name of the Way above ground, even when the pears are in.
 Leaves: He sends the pupil away with two invitations for the same evening and leaves the choice to them.
 
 # Tests
 ## Supper in a son's place
 The Supper Stage | 4 | 1
 The youngest Rui son tore the only court coat he and his brothers share, so somebody must meet the marriage broker in his place tonight. Earn a Deputy's train by keeping the marriage talks going without promising the bride money the Rui don't have.
-- The broker is the bride in her aunt's dress. She wants to see the young man in whatever he wears at home.
+- The broker wants a troop of horse for the wedding. She knows what a horse costs. Her brother breeds them.
 - The broker offers to mend the coat for the right to choose which brother marries. The eldest has already pledged himself elsewhere.
 - The bride's father needs silver tonight to save his shop. He will accept the coat itself in pledge if the other sons consent.
 - The youngest son tore the coat to avoid marriage. He has hired a singer to come in at supper and claim him as her husband.
@@ -119,7 +119,7 @@ The youngest Rui son tore the only court coat he and his brothers share, so some
 ## A knock at the gate
 The Chamber of Precedence | 5 | 2
 An officer is coming to count the village boys the Rui are sheltering from military service. Earn a seat among the cousins by receiving him and sending him away by sunset with a reason his commander will accept for leaving every boy behind.
-- His own son has taken refuge here. He will spare the others if the boy comes home and begs his pardon.
+- He brought a Tuoba hound to count the beds by scent. It keeps sitting down by his own son's boots.
 - The officer has orders to bring back one servant from each household instead. The borrowed footmen at the gate all live in different streets.
 - He needs six men to bring his wounded home. The retainers will volunteer if the family pays their dependants until they return.
 - The officer has deserted and wants a place among the protected himself. His pursuers are close enough to see him at the window.
@@ -143,7 +143,7 @@ Find which of the Marquis's titles outranks tonight's visitor so that he can rec
 ## Look for frost on the pears
 The Orchard of Glass | 2 | Nature
 Inspect the fruit before dawn and move the braziers under the trees most likely to lose tonight's last course.
-- Six pears ripen early and the gardeners send one to the sick woman who planted the trees.
+- Six early pears buy one gardener a place on the frost roll and a winter indoors.
 - A whole branch turns brown and the steward sends a ring to the pawnbroker to buy fruit from Huangjing.
 
 # Called to account
@@ -209,7 +209,7 @@ A woman who paid for the defence of Gilt has been announced as a princess becaus
 ## Keep the cavalry outside
 Gilt | 7 | 3
 The warlord's riders have come to collect the village sons while the Marquis is away. Receive them with full honours in the street and keep them there until the boys reach the shelter of the palace.
-- The captain knows the doors are straw. He will dismount for a meal if a son of the Marquis takes his place at the head of the column.
+- The captain has brought a warrant for every boy without a title. He can read. His men know all the Rui titles by the tunes the herald sings.
 - The boys have turned back with farm spears to defend their mothers. The riders are waiting for the first point to cross the road.
 - The eldest villagers sold the boys' service to buy seed. They are coming down the street with the signed agreement and the captain's money.
 
@@ -297,6 +297,6 @@ Its rule: When a former tenant comes to see the fields the lodger must show the 
 - The riders are the boy's brothers coming home to desert. He needs a place for each of them and has brought their names sewn into his cuff.
 
 # Corners
-- In the lane behind the gilders a woman buys the gold dust combed out of apprentices' hair.
+- A tailor blows gold dust off a corporal's coat into the open purse of a baron.
 - At the foot of the hill a bench stands just out of sight of the palace for creditors who need to weep.
 - Above the inn yard four coat hooks bear the names of the Marquis's sons in order of birth.

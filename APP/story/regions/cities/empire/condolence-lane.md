@@ -19,8 +19,8 @@ trades: Buy a quiet door fitting or pay a neighbour to remember exactly when a c
 # Powers
 ## The Soft Brass
 a workshop | fitting quiet knockers | Zhu Xuefang | 2
-The fitters carry a folded quilt and a small brass ear to every job. A member of the household lies under the quilt whilst the fitter tries the door. A raised finger means another layer of felt at no charge.
-Secret: The fitters want the step witnesses to record the hour a padded door goes into service. They have lost three fees to callers who swear they knocked long before the family heard anything and have brought the worn felt as evidence.
+The fitters carry a folded quilt and a small brass ear to every job. A member of the household lies under the quilt whilst the fitter tries the door. A raised finger means another layer of felt at no charge. Worn felt goes to the step witnesses.
+Secret: The Zhu brass family wants the register of visits. Three callers have escaped fees by claiming they knocked early. A scrap of worn felt buys a witness willing to date the padding from the hour it went on.
 Against: The Last Foot | A witness charging by the hour gains from a long wait.
 With: The Last Foot | The witnesses can prove a fitter attended a locked house.
 
@@ -32,10 +32,10 @@ Against: The Soft Brass | A muffled return leaves the watcher sitting out all ni
 With: The Soft Brass | The fitters know which family uses which stair when a house is divided.
 
 # Goings
-- A caller tries twenty knockers and chooses the hinge.
-- A watcher is shading a small wet heel with a very large funeral fan.
-- Two families send the same chipped teapot back down opposite stairs.
-- A stem washer holds up a cup containing a single brass shaving.
+- Metal at the door. A muffled knocker still must ring true.
+- The lane pays a bell fee for a tower now at the bottom of a pond.
+- A widow lays felt on the step to spare a caller the last bow.
+- A magistrate comes to mourn in person. His hired feet sue.
 - A quilt carrier bows at a door and the knocker makes a perfect impression in her load.
 
 # Schemes

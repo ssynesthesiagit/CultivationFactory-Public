@@ -19,19 +19,19 @@ When the deep work is done the elders leave a space on the bench. {name} sits th
 
 ## Elder Que
 The Hall of Ears | Way of Sound | 9
-She sets two pupils whispering into opposite ends of a crack. The third must find where the words meet and put a finger there to settle the argument.
-Takes: A listener who can pick out the hungry one in a row of sleeping babies.
-Says: "Tell me when the kettle downstairs has had enough."
-Forbids: Repeating anything heard through the floor of a sickroom.
-Leaves: She fills the practice crack with warm wax while the pupil is still speaking.
+Two pupils whisper from opposite ends of a roof crack. A third presses a finger where the voices meet. That's where the next prop goes.
+Takes: A listener who can hear which sleeping baby has begun to breathe with the wall.
+Says: "When does the kettle downstairs start to draw air?"
+Forbids: Repeating anything heard through a sickroom floor.
+Leaves: She seals the practice crack with warm wax. The pupil must ask the neighbours to let them hear again.
 
 ## Old Zhong
 The Long Draught | Way of Air | 9
-He has a way of blowing a knot along a length of wool. In the first winter the pupil holds the loose end between the teeth.
+He blows a knot along a strand of wool. In the first winter the pupil holds the end between the teeth while a sleeping neighbour breathes against the pull.
 Takes: Whoever can lend a snoring neighbour a breath without breaking the rhythm of the snore.
 Says: "There's room at my feet if you bend a little."
 Forbids: Keeping Cousin Draught in a bag for a lesson.
-Leaves: He finishes the pair in his lap and asks another pupil to carry it across the passage.
+Leaves: He finishes knitting the socks that kept the pupil's feet warm. Tonight another pair of feet hangs in that draught.
 
 ## Bridge-Warden Sima
 The Narrow Bridge | Way of Wrestling | 7
@@ -43,11 +43,11 @@ Leaves: He unpicks the pupil's first practice knot and gives them the short bits
 
 ## Mushroom-Mother Tu
 The Mushroom Terraces | Way of Life | 7
-Tu grows a little white ear of fungus over a cut in a cap. Pupils work down from caps to split lips, beginning with their own.
-Takes: The picker who takes a bruised mushroom home and brings it back sound.
-Says: "Have you a sore anywhere handy?"
+Tu sets a white ear of fungus over a split cap. When both edges grow together she lets the pupil try a split lip of their own.
+Takes: A picker who gives up a warm bed to nurse a bruised cap through the draw.
+Says: "Which side did you promise it could grow on?"
 Forbids: Letting anything grow over a wound before the dirt comes out.
-Leaves: She gives their bed of practice ears to the kitchen for thickening the next thin broth.
+Leaves: She divides the practice ears among the thin soup bowls. The pupil's bowl gets exactly its share.
 
 ## Mason Hei
 The Shut Mouths | Way of Earth | 6
@@ -63,17 +63,17 @@ Leaves: He puts a timber prop under the pupil's best arch and writes the cost in
 The Long Draught | 8 | 2
 Que wants to know who can hear her even in sleep. Sleep through one turn of the mountain and listen for the single word she calls down the passage. She'll watch your eyes by the light of a brown mushroom lamp.
 - The word is a landlord's invitation. To repeat it in the morning will accept a tenancy on terms nobody here has heard.
-- A bed stone comes loose and trundles towards a baby's wicker cot. Opening both eyes ends the examination for this year.
-- A neighbour is selling space in his dream to candidates who cannot sleep. He wants a witness inside when he collects.
-- The mountain draws in sharply enough to take the word straight down a throat. It will come out with the next confession.
+- A bed stone rolls towards the next mat. The sleeper has a grip on the pupil's sleeve. Opening both eyes costs a year.
+- A neighbour rents out a quiet corner of his dream. Tonight its first tenant is at the door asking who gave leave.
+- The word goes down a sleeper's throat. He can give it back only with the breath he borrowed to pass last winter.
 
 ## Two with a load
 The Narrow Bridge | 4 | 2
 Sima wants to see two people carrying baskets pass each other on the narrow bridge. He'll choose both loads and mark the middle of the bridge with wet chalk. Pass your opponent on that mark without putting either basket down.
-- One basket contains live bats due to go out at dusk. The other carrier has heard scratching and wants to tip them over.
-- An old claim to the bridge gives a funeral precedence. A bier is coming out of a side cave level with the chalk.
-- The opponent has hired a spirit to carry his half. It stops astride the line and politely enquires who pays for the return journey.
-- A child below has caught a basket strap with a fishing hook. The line runs tight round the child's wrist and holds.
+- One basket holds roosting bats. Their keeper wants the carriers to let them wake on their own side of the chalk.
+- A funeral comes out level with the mark. The bearers claim a dead porter still counts as a man with a load.
+- A spirit carries the other basket. It learnt the crossing before the bridge was built and steps off at the old turn.
+- A net hand catches a loose strap from below. She wants the carrier's word that he'll take the weight before she lets go.
 
 ## Read by touch
 The Drip Library | 5 | 2
@@ -86,10 +86,10 @@ Yao wants a breathing exercise from the flooded library to try on a hollow bone 
 ## Give the gallery air
 The Counting Shaft | 9 | 3
 A tunnel with no way out needs fresh air. Find it by the echo and drive air down until a lamp will stay lit. Que will lower burning wicks on threads from six different landings.
-- The working opens under a bed of sleeping gas. A full breath will carry the gas straight into the row of sick caves.
-- A band of miners have broken through from outside. Their foreman wants the opening kept quiet until he can register the seam.
-- The first wick burns green and a little voice asks for more. The oldest haulier knows what comes when it has eaten six.
-- An elder is using the blind end to practise burial. He has paid for quiet until his pulse stops altogether.
+- The gallery opens under sleeping gas. A nurse holds a feather at the sickroom vent to signal the first leak.
+- Outside miners broke in yesterday. Their foreman will shut his side unless the first clean breath goes to his crew.
+- The first wick burns green. A voice asks for the next. The haulier says the tenant takes a room for every six lights.
+- An elder practising burial paid for still air. His pupil is listening for his pulse to stop before she opens the vent.
 
 ## Settle a boundary underground
 The Hall of Ears | 12 | 3
@@ -103,45 +103,45 @@ Two landlords share a crack in the rock between their caves. Listen to both thro
 
 ## Warm the spare quilts
 The Long Draught | 3 | Survival
-Lay the spare bedding against the warm wall and turn it before the moss stuffing begins to smoke.
-- A sleepy new arrival burrows straight in and makes a noise like a kettle coming gently to the boil. Zhong grins.
-- Fei wakes with a neat black map on her boot soles. She wants {name} to identify the country for her.
+Warm the spare quilts on the wall. Turn them when the moss smells of toast. The last shift woke in smoke.
+- Zhong finds a newcomer curled round a warm fold. The lad kept a gap for the next sleeper's feet.
+- Fei's soles bear a black map of the flues. She asks {name} which bed needs moving first.
 
 ## Sort the lamp wicks
 The Spade Rack | 2 | Perception
-Pull the thick strands out of the wick basket for the lamps that have to go below water.
-- Duan lets {name} keep a fat end that burns blue in bad air. It goes blue beside his old cheese.
-- A diver comes back with clean dry hair and wet feet. She ties the dead wick conspicuously round {name}'s handle.
+Sort the thick wicks for diving lamps. A thin strand drinks water faster than oil under the shelves.
+- Duan gives {name} a blue-burning end. It warns of bad air before the bucket reaches the landing.
+- A diver returns with dry hair. She ties the drowned wick to {name}'s handle and asks for her lost turn back.
 
 ## Sieve the spore dust
 The Mushroom Terraces | 4 | Nature
-Shake the brown caps over fine silk and fold the dust into packets marked for each shelf.
-- Tu blows a pinch into a damp palm. By supper {name} has a little brown crop to go with their onions.
-- A picker sneezes till her nose lights up. She asks for {name} to take the bright shelf on wash day.
+Shake brown caps over silk. Divide the dust by the handfuls of earth each shelf put in.
+- Tu wets {name}'s palm. By supper their share has grown enough caps to cover the onions.
+- A picker sneezes light over the brown beds. She asks {name} to help separate the shining shoots before dawn.
 
 ## Grease the bucket rims
 The Counting Shaft | 3 | Acrobatics
-Hang in a sling under each landing and rub mutton fat where the buckets scrape on the turn.
-- A haulier sends down a hot flat cake on the hook. For once it comes all the way without touching stone.
-- The lower bucket squeals past a nursery twelve times. The nurse brings the loudest baby up for {name} to hold.
+Hang under the landings and grease the rims. A scrape on the turn sounds like a call to stop.
+- A haulier sends a hot cake down on the hook. It reaches the bottom before the cook hears the bucket.
+- The lower bucket cries halt twelve times. The brake hand brings {name} his blistered glove to mend.
 
 ## Grind the chalk
 The Spade Rack | 2 | Athletics
-Pound old chalk ends in a stone bowl and press the wet powder into long grooves to dry.
-- Duan draws a line the whole way round the hall without lifting his hand. The unbroken stub goes to {name}.
-- The first stick bursts in Duan's fingers. He puts a white hand on {name}'s shoulder and leaves it there a while.
+Grind the chalk ends. Press them into sticks long enough to mark a duty without lifting a hand.
+- Duan runs a line round the hall. It holds across every wet patch. He gives {name} the stub.
+- The chalk bursts. A shift disappears under the dust. Duan asks {name} to find out who is still below.
 
 ## Listen for grit
 The Warm Kitchen | 3 | Insight
-Hear the kitchen boys explain how gravel gets into the soup and settle who washes the next lot.
-- The youngest shows {name} a loose tooth he has been afraid to own up to. He gets soft caps for dinner.
-- The wrong boy spends an hour at the sink. His brother serves {name} from the very bottom of the pot.
+Hear the pot hands out. Grit in the soup means dirty caps or a ceiling coming loose. Decide who washes.
+- The youngest shows {name} a tooth. Tu sends soft caps and calls the roof hands back to supper.
+- The washer finds fresh stone in a clean pot. His brother hands {name} a prop and goes for help.
 
 ## See the beetles home
 The Drip Library | 4 | Animal Handling
-Coax the pale beetles that eat binding mould into their jar with a twist of damp straw.
-- A great old beetle with one wing case missing climbs aboard last. Yao had given her up for dead last winter.
-- A scholar comes running with both hands over an ear. He makes {name} whistle into the other one until something emerges.
+Lead the mould eaters home on damp straw before the library breath pulls them through the drains.
+- One old beetle climbs on last. Yao knows the broken wing case from the shelf she lost under water last winter.
+- A reader hears scratching in his ear. He asks {name} to hold the jar where the beetle can smell home.
 
 ## Test the floor for draughts
 The Breathless Room | 2 | Cultivation
@@ -157,9 +157,9 @@ Get leave from the nearer cave landlords for a mason to hammer during the hours 
 
 ## Bind the bruised heels
 The Narrow Bridge | 3 | Medicine
-Sit at the practice end with hot cloths and see to the feet of those learning to land.
-- A limping boy puts his whole foot down at last. He offers {name} the padded slippers he has grown out of.
-- Sima unwraps a foot with all the toes pointing east. He has {name} sit down and take off a boot.
+Bind the heels of pupils learning to land. Leave the toes free so they can feel the edge.
+- A pupil feels the loose plank through his soles. He shows {name} the safe side before the next bout.
+- A sore heel makes a pupil favour the drop. Sima has {name} walk the same plank in his bindings.
 
 ## Learn the new knocks
 The Shut Mouths | 4 | History
@@ -169,21 +169,21 @@ Compare the marks for old miners' signals on the end slates with the ones used b
 
 ## Guide the moths away
 The Hall of Ears | 2 | Stealth
-Move a shaded light along the bench to draw the moths out without disturbing the afternoon hearing.
-- The last moth settles on a waiting petitioner's cap. Under its wings {name} sees the pattern of the whole upper gallery.
-- A wing brushes Que's nose midway through a delicate answer. She asks {name} to supply the bit she missed by sneezing.
+Lead the moths out behind a shaded lamp. A wing against an ear hollow sounds like a distant knock.
+- The last moth settles on a cap. The petitioner thanks {name} for letting the bench hear her husband under the fall.
+- Que sends a rescue crew after a wing beat. She asks {name} to catch the bucket before it drops.
 
 ## Fit the slate corners
 The Drip Library | 5 | Investigation
-Match broken corners from the return bin to books with a gap at the end of a line.
-- Two corners make a tiny drawing of a man falling backwards. Yao shows how to make him get up again.
-- A reader finds the price of onions at the end of a burial prayer. He asks {name} to pay it.
+Fit the broken corners to their slates. Divers need the last line to tell them when to surface.
+- Two corners join into a drawing of a falling man. Yao turns it over to show the way back up.
+- A diver finds an onion price where the breath count should be. He hands {name} his wet coat.
 
 ## Whistle the steam off
 The Warm Kitchen | 2 | Performance
-Keep a steady high note in the vent pipe while the last of the cooking steam goes through.
-- The pipe takes up a harmony all by itself. The pot boys give {name} a seat on the warmest lid.
-- A plug of soot lands in the head cook's tea. She has {name} sing the note again into a clean cup.
+Play the vent pipe till the steam clears. Keep the high note inside the pipe. A whistle outside calls company.
+- The tenant below hums along and lifts the lid. The pot hands offer {name} the first warm seat.
+- A second note comes from the cook's cup. She asks {name} to tell the visitor when supper starts.
 
 # Called to account
 
@@ -199,17 +199,17 @@ The accused speaks into a cleft beside the bench. The complainant goes round by 
 
 ## Bring up the last echo
 The Counting Shaft | 6 | 2
-{master} asked a question down the shaft years ago and expects the last of the answer today. Have {name} listen for the echo and bring the answer back. The first sound is almost their own name.
-- The answer comes in the voice of a man now on the bench. He offers to say it more clearly in private.
-- It has picked up a cry for help on the way. Following the cry means going down past the lowest bucket stop.
-- The echo will finish in the ear that catches it. There is a little chisel mark on the wall for each previous listener.
+Years ago {master} asked who was holding the far end of the shaft line. The answer is due today. Have {name} listen at the crank and bring back the whole reply before the bucket crew changes.
+- An elder recognises his younger voice promising relief. He asks to finish the answer in private.
+- A call for help has overtaken the reply. The caller is still below the last bucket stop.
+- Each listener hears the last word through the bone behind the ear. A chisel mark shows where to press.
 
 ## Persuade the soup to settle
 The Warm Kitchen | 3 | 1
-A guest of {master} has too few teeth to chew what's in the soup. Bring back a cup of clear broth from the great pot. {name} knows when the cook leaves the pot alone long enough for the bits to sink.
-- Little dumplings keep swimming to the top to breathe. The cook offers a strainer with a heavy lid fitted over it.
-- A sick miner owns the first clear cup by old agreement. His daughter waits with a flask and a little bag of salt.
-- The guest sent a boy ahead to put grit in the bottom. He says a tooth left here once is trying to come home.
+A guest of {master} can swallow only clear broth. The pot draws its lumps towards any waiting bowl. Have {name} watch for the pause in the mountain's breathing and dip out a cup before the next pull.
+- The dumplings rise for air in the pause. The cook wants them held under till the guest has eaten.
+- A miner paid for the first clear cup with a shift at the vent. His daughter waits with salt.
+- The guest lost a tooth in the pot last winter. It taps against the ladle whenever he opens his mouth.
 
 ## Ask leave for a nail
 The Long Draught | 2 | 1
@@ -248,10 +248,10 @@ A pupil delayed on the cliff will lose a quiet place to sit unless someone of th
 
 ## Get a landlord to laugh
 The Hall of Ears | 6 | 2
-An old rent agreement says {master} owes a cave a good laugh. Have {name} make the landlord laugh with the story of the sleeper in the passage. They know that bedding well enough to tell it.
-- The sleeper has taken a seat among the petitioners. He has paid a writer to take down every word said about him.
-- The landlord laughs by shaking a loose shelf of rock. A party of schoolchildren is on its way along the ledge beneath.
-- A second landlord claims the funny bit happened on his side of the fault. He will accept half the laughter in arrears.
+The rent on a listening hollow falls due tonight. {master} owes its landlord a laugh. Have {name} tell how the passage sleeper got his quilt back while still hanging from it. The landlord knows the ending and wants the knots explained.
+- The sleeper sits among the petitioners. He wants the record to show who tied the knot that held.
+- The landlord's laugh shakes the shelf below. A guide asks for time to move a visiting class off it.
+- A second landlord owns the far end of the quilt. He claims half the laughter and has come to collect.
 
 # Head
 ## First Listener Qu

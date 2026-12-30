@@ -10,7 +10,7 @@ Price: After an hour the eyelids stick. After a day the lashes freeze together. 
 Breath: body | A winter's practice comes in through the soles in ten barefoot steps. Cold runs up the spine and sets the back straight. The feet lose all feeling first, even in a fire.
 Grows: Imperial ice houses pay a year's wages for one fan of frost lettuce to keep their summer stores cold. The blue seals that nurse under it take fingers off at the knuckle. Their milk keeps a severed hand fit to sew back for ten days.
 Find: Frost lettuce
-Edge: The Fur Lid Clan | They sell lettuce under the salt boats and walk beneath a broad mat carried on poles. They know how far a seal can see above water. They keep quiet about the places where their frozen kin still breathe on thawing.
+Edge: The Fur Lid Clan | The descendants of deserters sell lettuce under the salt boats. Under a mat on poles they keep beyond a seal's sight. They thaw their kin far from the pay office. A man who breathes again can still be tried for leaving his ship.
 Heart: A cow seal the length of the palace precinct lies on her side under the fleet. Her last pup is caught beneath a bronze ram. She wants daylight on the whole wreck so she can nose him free. She lifts every newcomer above water on her back and rolls them towards it. For three hundred years each rescuer has opened their eyes to see where to swim and frozen solid on blinking.
 ### The Black Floats | 3
 See: Beyond the fish sheds tarred gourds lie on a bed of green fans. A strip of water runs under each gap in the rush roof above them. A seal raises its head and the strips join.
@@ -47,7 +47,7 @@ Price: An hour brings loose hairs, a day peeling skin. After three days the nail
 Breath: qi | One mouthful of sap under the tongue gives as much qi as a sect terrace yields in a season. The gums itch as new teeth crowd in behind the old ones and force them out.
 Grows: Ink makers pay a year's wages for one black fork shoot. Its soot makes portraits that age with the sitter. Grey shears are birds with crossing bills that clip the shoots to spread their nesting trees. They clip ears at the same height.
 Find: Black fork shoot
-Edge: The Single Plait House | These exiles sell soot and wear oiled silk from chin to heel to catch loose skin. They know how to keep a cut shoot alive in wet hair. They never tell a buyer how many of them have their mother’s face and memories.
+Edge: The Single Plait House | The county lets one member own the soot shop. The rest wear oiled silk to catch every scrap of skin. A shoot lives in wet hair. Several have their mother's face and remember giving birth to the lawful owner.
 Heart: A camphor tree once shaded the southern examination yard. When the yard burnt, the candidates saved one cutting apiece. The forest wants its yard full again. It traps passing scholars by growing a fence from every twig they break. Inside, generations of the Empire's finest minds have tried to agree which of them should go home to one wife or husband. The majority have voted to guard the paths.
 ### The Soot Burners' Hedge | 2
 See: A lane runs between banks of charred soil. Black shoots bend over the lane under the weight of grey birds. Every few yards a little fire burns in a clay dish and a woman feeds it combings.
@@ -84,7 +84,7 @@ Price: An hour sets the shoulders square. After a day the feet keep pace with th
 Breath: spirit | March in the rear rank and breathe in on the left foot. A hundred men's practice fills the lungs in a mile. One feels their blisters and knows which of them intends to run.
 Grows: Red pip millet cures the shaking that follows a siege. Army doctors pay a year's wages for one ripe head. Saddle hares nest between the stalks and kick through boot leather. The fur along their spines keeps a drum dry through a downpour.
 Find: Red pip millet
-Edge: The Felt Tongues | Descendants of outlawed army interpreters sell millet and teach recruits to stuff both ears with grease and felt. They know which companies obey a captain still living outside the plain. They keep his retirement village off every map they sell.
+Edge: The Felt Tongues | The outlaw interpreters' descendants sell millet and show recruits how to pack their ears with grease and felt. They know which companies still answer a retired captain. His village feeds them every winter. It appears on none of their maps.
 Heart: The first levy came here to drill before the wall went up. Their captain saw riders coming and ordered them to hold the ground until relieved. He lies alive under a mile of shields, listening for the relief. Every commander sent since has ordered a fresh company to hold a strip until relieved. No company has reached the buried captain. Each still holds his own strip and calls for help when strangers pass.
 ### The Reapers' Front | 3
 See: Two lines of reapers face each other across a strip of red millet. Each man has a sickle in one hand and a wad of felt in the other. A woman on a mule draws breath to shout.
@@ -121,7 +121,7 @@ Price: After an hour the lips crack. After a day the eyes run constantly. By the
 Breath: any | Spread a wet cloth over the face just after noon. A year's qi comes through in the first cool breath. The scent of rain stays in the nose and hides the smell of spoiled water.
 Grows: Cup thistles hold a pint of sweet water in each flower. One closed bud buys a year's work from a caravan hand because it refills from the night air. Sand otters guard the beds and line their burrows with the waterproof leaves. Well diggers buy the linings by weight.
 Find: Cup thistles
-Edge: The Pitch Palm Family | They mend skins for caravans and harvest buds under hide covers. They alone have measured the reach of the noon flight by laying cups along a rope. They refuse to say which imperial wells they empty to keep their spring full.
+Edge: The Pitch Palm Family | They mend caravan skins under hide covers. Cups on a rope gave them the reach of the noon flight. They offer a full skin to any imperial well keeper who comes to find out where his water went. He must sign for it at the spring.
 Heart: A great blind sand otter lies curled round the last spring of a river buried by dunes. She wants the river back over her litter's empty burrows. Each night she digs into the spring a bowshot farther south until the new pool exceeds the old. At noon a whole lake leaps into the new bed. Every party that has reached her has camped on the damp saddle between the two pools.
 ### The Flower Troughs | 2
 See: Rows of yellow cups stand in a hollow behind a low bank. A water trough sits on the bank with a torn cover. The sand below it has been swept clean of everything except a row of camel teeth.

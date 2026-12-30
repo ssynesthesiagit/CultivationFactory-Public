@@ -7,7 +7,7 @@ trades: Pay grain for shelter and hire a grazing strip behind the breach.
 - Manger Wall | Farmers tip grain into hollow blocks in the stockade and lead their horses to the mouth on the inside. The first look costs nothing.
 - Red Foldings | Tailors work between hanging red coats while living keepers lead the watch past for a fitting. Pay 2 CC to go first.
 - Furrow Seat | A farmer can sit astride the wall and point out a field to the keeper taking the evening watch. Two can share a place for 1 CC.
-- Hoof Hearth | A smith warms bread on clean horseshoes and lets each buyer keep the last nail for luck. A stranger pays a copper at the entrance.
+- Hoof Hearth | A smith warms bread on clean horseshoes and lets each buyer keep the last nail for luck. Strangers tap a copper on the sill to pay their way in.
 
 # People
 - Ashi Kir | Manger Wall | At 69 the head of the Block Feeders has a burn the shape of a spoon. She laughs through the nose. | She has been up all night trying to coax a farm horse through a gate it remembers burning. For a hand with it Ashi Kir offers a nose bag and a meal.
@@ -54,8 +54,8 @@ Since: The last watch takes a bag of oats.
 
 # Matters
 ## The news at Furrow Seat is that a field has changed sides between two watches. {who} heard it over breakfast and they want to know who saw it first. They need {name} to sit on the wall through both changes of watch in the company of Vela Tesh. For the trouble they offer 5 CC and a nose bag. Unless someone settles it by dusk, a farmer will spend the night outside the guard line.
-- A tenant shifted the markers to get a guard for his neighbour. One of the hands saw it happen and can show where.
-- A new breach gives the second keeper a view from the opposite bank. A close look from below will show how it works.
+- A tenant moved the stakes to lend his neighbour a guard. His own dead son now watches a stranger's onions.
+- A breach puts the field within call of the second keeper. Count from the new gap to the nearest red coat.
 ## The news at Hoof Hearth is that a loaf carries the print of a shoe lost outside the fort. {who} heard it over breakfast and they want to know who saw it first. They want {name} to match the print to the shoe on the hearth with Kora Vanu. For the trouble they offer 5 CC and a sewing roll. Unless someone gets there first, a rider will lose his place behind the wall.
-- A rider brought the shoe through in his grain sack. The first customer of the day can swear to it.
-- The smith made a pair from the same broken rim. A close look from below will show how it works.
+- A rider carried the shoe in with his grain. The horse came home in a red coat's train long after its burial.
+- The smith forged a pair from a broken rim. The cook heats his half and brands the bread for the fallen.

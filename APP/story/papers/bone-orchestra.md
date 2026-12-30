@@ -58,4 +58,4 @@ Chimegul owes one sound knee bone on account of cutting the hair at the public t
 
 Orchig owes the price of having a dozen arrows drawn out of my spare target and one out of the tail of her coat. I warned her there was little room behind it to stand and whistle.
 
-I am willing to take the joint off the bill if the two ladies will teach my dog to come when called. He comes readily enough when either of them puts her teeth together.
+I'll take the joint off the bill if the two ladies teach my dog to come when called. He comes for either of them. I fed him through the white winter and I'd like to hear him explain himself.

@@ -8,7 +8,7 @@ Who: Sayo | A woman of 38 picks straw from her sleeves. | She took the rice from
 To: Bunji | A cook of 60 wears a black beach pebble on a cord. | He means to feed the stewards last.
 What: "My people grow every grain the disciples eat," says {who}. "They get barley for it. Inamori takes a share of any white rice we send by road. Slip these sacks past him, {name}. Our reapers come down to wash iron sand tomorrow and I want them fed well once."
 Hide: Each sack has barley sewn into both ends. A scoop driven in sideways brings out white grains.
-Looks: Straw dealers count loads on the hill. A new clerk at the beach sticks a scoop into the top of each sack. He collects pretty stones.
+Looks: Straw dealers count loads on the hill. A new clerk at the beach probes each sack from the top. His mother reaps for Sayo. He knows where to stop.
 - A mouse has eaten through the lower seam of one sack.
 - The disciples have sent their own cook to meet the reapers.
 - Rain has washed the barley clean off a split bundle.
@@ -17,45 +17,45 @@ Looks: Straw dealers count loads on the hill. A new clerk at the beach sticks a 
 Shirasu | Tsuruno | twelve pots of whale oil | 1 | 16
 Who: Genzo | A boiler of 51 smells of smoke even in clean clothes. | He owes the grave keepers a year's fees.
 To: Kinu | A widow of 42 has a goose feather tucked behind one ear. | She has kept her husband's boat ready for nine years.
-What: "The valley women float a lamp for every whaler lost at sea," {who} tells {name}. "This year the grave keepers want their copper even on oil we give away. Take it up before supper. The women have cut the bottoms out of all their best bowls already."
-Hide: The pots travel upside down in goose fat. A thin stream of yellow oil gathers round each lid.
-Looks: On the wharf the boilers check the potters' marks. At the valley gate a lad bends down to sniff them. He would dearly like a place at the free supper.
-- A live goose has followed the cart all the way uphill.
-- One family wants its lamp sunk before the others see the name.
-- The pots belong to a boat which has just come in.
+What: "A whale gets a lamp for every boat that hunted it. The men who went down get what oil is left," says {who}. "This year there's none. Get these to Kinu before the grave keepers count their copper, {name}. Tonight she lights the way home."
+Hide: Goose fat covers the boat marks until it melts.
+Looks: The boilers match pots to flowers on the whale's grave board. The gate boy knows Kinu's boat. His father went down beside hers.
+- A painter comes to put the flowers on the cart.
+- One family has fed its dead and fears calling them twice.
+- The missing boat comes in with every lamp still burning.
 
 ## Blue Tiles for a Floating Street
 Hot Tiles | Susaki | thirty blue ridge tiles | 1 | 18
 Who: Tae | A potter of 66 taps her nails together as she talks. | She fired the tiles after her partners went home.
 To: Jiro | A carpenter of 29 has pitch on both knees. | He lives in a house the Shore Sweepers let twice.
-What: "Kugai charges double for a tile roof on a floating house, {name}. Too much weight on one side turns the whole street over. Jiro has put spare floats under his end," says {who}. "He needs the roof before his mother comes home from the fever huts."
-Hide: The tiles lie in rows under a punt's loose floor. They ring when a pole strikes the boards.
-Looks: Kiln boys tally stacks at the slip. A ferry clerk checks how far each punt sinks by the gate. Offer him a dry perch for his writing board.
-- The floats have gone to hold up a wedding platform.
-- A passenger drops a copper through the floor and wants it back.
-- The other tenant has already brought a load of red tiles.
+What: "Hear that note, {name}? That's the sound of his mother's roof before the river took it. Jiro promised she'd hear rain on it again. Kugai charges double for tiles on a floating street," says {who}. "Get them under his floor before she comes home from the fever huts."
+Hide: The tiles lie between the ribs of the punt. A pole against the boards makes the whole row sing.
+Looks: Kiln boys know the note. The clerk tests the draught with his bare calf. His own kitchen goes under if Jiro gets the balance wrong.
+- The next household demands an equal weight of tiles.
+- His mother recognises the sound from the ferry.
+- The old ridge spirit wants its seat above the door.
 
 ## Fruit for the Crossing
 Minashio | Funazu | eight jars of pickled oranges | 1 | 10
 Who: Toku | A grower of 55 has a split lip sore from tasting brine. | He buys the fruit pilgrims leave behind.
 To: Nami | A pilot of 34 ties her hair with sail thread. | She has been sick on every crossing since the wreck.
-What: "The guides put pilgrim fruit under seal till the last boat leaves," says {who}. "They sell what's left to the inns. Get these to the pilots first, {name}. One slice between the teeth keeps breakfast down when the two tides meet under the bow."
-Hide: Jars sit inside coils of old sailcloth. Salt dries in little white fans where the cloth touches the rims.
-Looks: Guides roll bundles along the pier to feel for hard lumps. At the flag office a clerk counts seals. He will hurry through for news of the tide.
-- A pilgrim has tied her marriage promise to a jar handle.
-- The pilots have switched boats to avoid a gambling debt.
-- One lid flies off as the fruit starts to ferment.
+What: "Our island gives fruit to every pilgrim. Last spring a pilot brought a boatload through the wreck and took nothing. Now the guides claim the jars," says {who}. "Get them to Nami, {name}. She bites down on a slice to keep her breakfast when the two tides meet."
+Hide: Sailcloth hides the jars. Each bears the thumbprint of a pilgrim Nami brought home.
+Looks: Guides unroll the cloth. The flag clerk wants proof the passage was paid for. His thumb fits a mark in the clay.
+- A pilgrim claims his thumbprint means marriage.
+- The guides offer Nami a year's work if she calls the fruit a fee.
+- Nami's crew refuse to sail until she admits she gets sick.
 
 ## The Last Comb
 Kitamori | Yukinaka | twenty red lacquer combs | 1 | 15
 Who: Fumi | A carver of 72 wears her grey hair loose. | She copied the pattern from an exile's pillow.
 To: Roku | A tutor of 48 keeps his chin high in a frayed collar. | He intends to sell his place at court.
-What: "Only women of the old court may wear this pattern in Yukinaka," {who} tells {name}. "Now the merchants' daughters want it for their last lesson in court manners. Take the combs up through the snow. Their teacher needs the money to buy back his winter coat."
-Hide: Each comb holds a hank of sewing silk straight. Part the threads and the red teeth show through.
-Looks: A spoon carrier feels the silk for knots at the pass. The court clerk at the stairs asks for samples. A length of blue will mend his collar.
-- A pupil has come down in her father's best court robes.
-- A comb bears the carver's full name under the lacquer.
-- Fresh snow has buried the steps to the servants' entrance.
+What: "Roku teaches merchants' daughters where to sit among exiled lords. Tomorrow the lords sit below them. In Yukinaka a woman wearing this pattern outranks her own teacher," {who} tells {name}. "Get the combs through before the lesson. The girls paid enough to buy his coat back."
+Hide: The combs hold sewing silk. Red teeth show where the silk parts over the flowers.
+Looks: A spoon carrier feels for carved petals. The clerk asks for a sample. His mother wore the pattern before she sold her place.
+- A pupil refuses to sit above the lord who fed her father.
+- A carver's name shows where a court name should be.
+- Roku's former pupils come to sell their seats again.
 
 ## An Extra Pair of Hands
 Oshima | Ise | four coils of rescue rope | 1 | 19
@@ -72,12 +72,12 @@ Looks: Reef hands weigh scraps by the armful. At the shrine a shy clerk asks whe
 Dog Ferry | Umibata | three tubs of dried venison | 1 | 14
 Who: Asa | A huntress of 46 has white dog hair all over her skirt. | She has pledged the pack to two buyers.
 To: Matsu | A wine seller of 63 has an empty ladle at his belt. | He left his teeth in pledge for the meat.
-What: "The Watch reserves the first cut of every deer for the ferry dogs. My dogs ate half a stag this morning," says {who}. "Take the rest to the treaty feast, {name}. The wine seller promised meat to both sides and neither side will sit down till it sees some."
-Hide: The venison lies under cakes of pressed lees. Dogs lick the hoops where the meat juice ran down.
-Looks: The boatman lets a hound walk among the tubs. A young pledge clerk lifts each lid at the gate. A cup of sweet lees keeps him busy.
-- A dog jumps aboard and refuses to leave the tubs.
-- One guest has brought the hunter who killed the stag.
-- The wine seller needs somebody to taste each dish first.
+What: "The ferry dogs found both treaty parties in the fog. The Watch gives them first cut. They've had half a stag," says {who}. "Matsu left his teeth in pledge for the rest. Get it to him before supper, {name}, or he has to greet both lords with his gums."
+Hide: Pressed lees cover the venison. The dogs have licked the salt off the hoops.
+Looks: The boatman lets a hound choose which tub to open. The pledge clerk knows Matsu's bite by the gap it leaves in a cake.
+- The lead dog claims a share for a dead mate.
+- A guest recognises the stag he pledged to keep the peace.
+- The keeper of the teeth wants Matsu to name the cut he promised.
 
 ## A Blade for Two
 Kurogane | Kyoda | two unfinished sword blades | 2 | 38
@@ -94,34 +94,34 @@ Looks: The Button Walk drags magnets under sledges. Match guards tip each one up
 Kumaki | Hakata | nine marked well buckets | 2 | 25
 Who: Miyo | A cooper of 57 holds a hoop against her hip. | She supplied the first false bottoms herself.
 To: Sei | A ship's surgeon of 36 has peeling skin on his nose. | He has sold half the ship's water ashore.
-What: "Iwakado forbids taking a marked bucket out of the crater. Each one draws a family's ration," says {who}. "These belong to families stuck on fever ships at Hakata. Bring them to the surgeon, {name}. The harbour court will need proof before it sends a water boat."
-Hide: The buckets nest inside a drum of potato peelings. A wet thumb brings up the cuts under the mud.
-Looks: Well keepers probe drums with bent rods. Harbour men pull out anything that catches. One keeper will trade a clean inspection for a letter from the fever anchorage.
-- Two families have already drawn water under fresh names.
-- A hoop slips and all nine buckets stick together.
-- The Ladder Widows want a seat on the water boat.
+What: "A family owns as much water as it can lift in its marked bucket. Iwakado won't let the buckets leave," says {who}. "The families at Hakata are stuck aboard fever ships. Get these to Sei, {name}. Let the judges see what a sick arm can lift before they turn the water boat away."
+Hide: The buckets nest in potato peelings. Each false bottom hides a family mark.
+Looks: Well keepers tap for a hollow sound. Harbour men want a relative to lift each bucket. A keeper's wife is aboard the nearest ship.
+- Two families claim the same mark through marriage.
+- All nine buckets carry the print of the same strong hand.
+- The Ladder Widows offer to lift for the dead.
 
 ## Seats by the Garden
 Kyoto | Hoshigura | six painted folding stools | 2 | 32
 Who: Iori | A gardener of 61 has moss on his sandals. | He saw the Empress fall during the last procession.
 To: Kaya | A coat hirer of 31 measures shoulders with her fingers. | She wants her mother to see a lord bow.
-What: "Stand one of these in a lord's train and even his uncle has to walk round it, {name}. See the court crest under the seat. Kyoto forbids hiring them out beyond the garden," says {who}. "Kaya has six old women who want a clear view of the Shogun."
-Hide: Each folded stool forms the back of a pack frame. The paint leaves little gold squares on sweaty coats.
-Looks: Palace patrols make carriers take off their packs. At the parade gate the Spare File inspect the joints. Their leader needs a coat wide enough for armour.
-- A gardener has reserved the same stools for a stone moving.
-- The smallest stool opens whenever its bearer bends forward.
-- One old woman brings a petition sewn to her sleeve.
+What: "In Kyoto a lord walks round a court stool even when it's empty. Kaya wants six in his path at Hoshigura," says {who}. "Her mother's been standing at the back of his train all her life. Get the stools past the garden watch, {name}. Tomorrow he bows to the women who carried him."
+Hide: Each stool folds against a coat frame. Sweat prints a gold crest between the shoulders.
+Looks: Garden guards ask for a bow to see the backs. The Spare File know the women by their walk. Their chief owes Kaya a winter coat.
+- The gardeners need the seats for a stone moving.
+- The lord hires the same women to follow his chair in another crest.
+- A mother has sewn the wages due to the whole train inside her sleeve.
 
 ## Eyes Above the Surf
 Amahara | Shirasu | five pairs of shell lenses | 2 | 42
 Who: Nao | A diver of 28 shuts a second eyelid against the wind. | She cut the lenses from her sister's catch.
 To: Gosuke | A lookout of 54 leans close to read a face. | He missed the last boat in distress.
-What: "Isohata keeps the clear centres of the big shells for its own divers. Hold two together, {name}. You can count the stitches in that sail," says {who}. "Our lookout wants a pair for each headland before the whalers start coming home at dusk."
-Hide: The discs sit under the paper faces of toy drums. Sun through the backs burns holes in the paper.
-Looks: Cape patrols tap drums to hear a dull note. The headland watch peel back loose paper. Give the drummer a tune he can use to call boats home.
-- A child insists on buying the loudest drum on the quay.
-- Sea spray turns three of the lenses milky white.
-- The Second Drum have moved the lookout's ladder during supper.
+What: "Gosuke missed a distress flag. He's still on watch because nobody will shame him by asking what he sees," says {who}. "Isohata saves these for divers. Hold two together, {name}. Get a pair to each headland by dusk and every lookout can count the stitches in a sail."
+Hide: The discs lie behind toy drum skins. A bright point moves over the paper in sunlight.
+Looks: Cape hands tap the drums. Lookouts read letters on a distant boat through loose skins. Gosuke's relief knows the test by heart.
+- The bride who bought the shells wants both halves shown.
+- Sea spray clouds three lenses as the flags go up.
+- The Second Drum demand the lookout's ladder for keeping quiet.
 
 ## Passage for a Dead Man
 Saihate | Sendai | one body in winter clothes | 2 | 45
@@ -149,12 +149,12 @@ Looks: Strait patrols hold steamers up to daylight. Naval cooks at the landing p
 Sakaitsu | Kamisaki | fourteen bundles of rice straw | 2 | 22
 Who: Ren | A broker of 26 wears silk inside his cuffs. | He lent against this harvest twice.
 To: Hana | A midwife of 64 has a barley paste stain on her sleeve. | She keeps a private list of hungry households.
-What: "Shake a bundle over a bowl, {name}. There's enough grain in there for a sick woman. The Forty Rice Houses claim even the sweepings till the farms pay up," says {who}. "Hana needs clean bedding too. Carry it in before the stewards come to dress the scarecrows."
-Hide: Threshed straw surrounds the uncut heads. Sparrows follow the cart and pick at the knots whenever it stops.
-Looks: Roof boys watch for birds on the road. Straw Officers beat bundles against a shield at the field gate. Their youngest wants silk for his scarecrow's beard.
-- Someone has put a live snake in the warm straw.
-- A broker offers twice the fee for the names on Hana's list.
-- The scarecrows already wear the armour of the collecting party.
+What: "Hana weighs the sick. They feel no hunger and get lighter every week. The Forty Rice Houses own the sweepings," says {who}. "Shake a bundle, {name}. There's supper in it. Get the straw to her before the stewards dress the scarecrows and see what I left on the stalks."
+Hide: Full heads lie inside empty straw sleeves. A broom maker's knot marks the end to shake.
+Looks: Roof boys signal loads that draw sparrows. Straw Officers strike the bundles against a shield. Their youngest has just had his mother weighed.
+- A reaper tied her debt tally to the grain.
+- A broker bids twice the fee for the names on Hana's list.
+- The scarecrows wear the collecting party's armour. The men wait in the fields.
 
 ## The Reader's Fingers
 Kyoda | Kyoto | one wax cast of a hand | 3 | 74
@@ -182,12 +182,12 @@ Looks: Naval cultivators slap the sea hard enough to soak a passing deck. Reef g
 Yukinaka | Kitamori | two rolls of court genealogies | 3 | 55
 Who: Oki | An exile of 70 has darned both elbows in green. | She erased her own marriage from the second roll.
 To: Toru | An innkeeper of 43 carries a wooden spoon in each boot. | He has rented the same room to three cousins.
-What: "Kiritani seals the family rolls every winter so nobody can sell a place at court. This winter the roof fell in," says {who}. "Take both rolls down, {name}. The innkeeper has offered beds to every relation he can prove he has. Forty of us are sleeping in the stables."
-Hide: The rolls form the handles of two snow shovels. Paper edges show beneath the rawhide where the grips bend.
-Looks: Court cultivators feel for hollow shafts by striking the snow. Winter road keepers unlace the grips. Their eldest will pass a relative who knows her mother's birth name.
-- A thaw has soaked the page with the innkeeper's birth.
-- The first cousins down the road have taken the blankets.
-- A court usher offers a warm room for just one roll.
+What: "Kiritani locks up our family rolls so we can't sell our places. The roof fell in and forty of us sleep in the stables," says {who}. "Toru owes a bed to every cousin who put him up. Take both rolls, {name}. He'll remember us when he sees who sat below him."
+Hide: The rolls wrap two shovel handles. A seating plan shows through the wet rawhide.
+Looks: Court guards seek a missing marriage. Road keepers undo the grips. Their eldest will believe a cousin who knows her mother's birth name.
+- The thaw uncovers a marriage scraped out of the paper.
+- The cousins arrive in order of rank and refuse beds by the door.
+- A court usher offers a warm room for one disputed line.
 
 ## Ash for the Blades
 Sabiura | Kurogane | five bricks of black beach sand | 3 | 80
@@ -204,12 +204,12 @@ Looks: Body Refiners carry needles on silk down the beach. Furnace guards sift a
 Hakata | empire/Xiazhou | eleven letters from stranded sailors | 3 | 62
 Who: Chika | A laundress of 35 has a white mourning band round her wrist. | She goes aboard the fever ships each night.
 To: Han Lu | A factor of 56 has ink stains on his chin. | He declared the crews dead and collected their pay.
-What: "The harbour judges burn letters off the fever ships along with the bedding. I took these down from the men across the water," says {who}. "Sail with them, {name}. Their families in the Empire have started dividing up their houses. One man's wife has already moved out."
-Hide: The letters line the paper sleeves of porcelain bowls. Hold one to a lamp and the address shows backwards.
-Looks: So cultivators read ink through a sheet of paper at the gangplank. Customs men unwrap porcelain ashore. The eldest collects sailors' drawings of the islands.
-- A letter carries a fresh spot of blood inside the fold.
-- The factor has sent a hired mourner to collect the bowls.
-- One sailor's wife is crossing on the next tide.
+What: "The judges burn the bedding and every letter on it. Across the water a clerk wrote these men down as dead," says {who}. "Their wives are dividing the houses. Take my copies to Han Lu, {name}. See if a living man's hand counts for as much as a dead man's seal."
+Hide: Each sailor pressed a scarred palm on a letter. The prints face inward round porcelain bowls.
+Looks: So cultivators read through paper. Empire clerks unwrap bowls to check seals. Their eldest buys drawings of island wrists for his pupils.
+- A sailor signed with the name he left behind in Yamato.
+- The factor sends a mourner who knows every man's burial name.
+- A wife crossing on the next tide carries her husband's pay receipt.
 
 ## The Pilgrim's Bell
 Ise | Minashio | one small bronze shrine bell | 3 | 105
@@ -237,12 +237,12 @@ Looks: Shiomi swordsmen split scenery at the ferry. Shogunal guards demand a pla
 Sendai | steppe/Thousand Poles | four sets of cavalry shoes | 4 | 235
 Who: Saburo | A farrier of 53 clasps his bad wrist when it rains. | He took the shoes off the Lady's spare mounts.
 To: Oyun | A horse breeder of 46 has a long white plait. | She intends to copy the shoes for a rival camp.
-What: "See the little teeth, {name}. A horse shod like that can turn on frozen grass where another breaks a leg. House Sendai calls it theft to carry even a broken one overseas," says {who}. "Oyun lost half her mares on a slope last winter. She wants four full sets."
-Hide: The shoes encircle the feet of rice jars in straw sleeves. Rust stains the straw in neat little arcs.
-Looks: Sendai riders spear the straw at the docks. Camp scouts run fingers round each jar before unloading. A rider with gilt inside his heel will accept a fresh mount.
-- The spare mounts are due out for inspection before dawn.
-- A groom finds a trail of dropped nails leading to the beach.
-- The camp has moved across a lake covered in thin ice.
+What: "Oyun carried me out of a stampede. Now she wants what saved my horse," says {who}. "Feel those teeth, {name}. Sendai forbids taking even a broken shoe overseas. Get all four sets to her before the frost. She lost half her mares last winter and she won't ask twice."
+Hide: Straw sleeves bind the shoes under rice jars. The teeth leave matching arcs in the deck.
+Looks: Sendai riders spear the straw. Camp scouts ask which horse earned the iron. A rider with gilt inside his heel remembers the stampede.
+- The Lady calls for her spare mounts before dawn.
+- A groom follows a lame war horse's tracks to the beach.
+- Oyun pours out the welcoming cup when a rival claims the first set.
 
 ## A Face for the Procession
 Hoshigura | Kyoto | one carved cypress face | 4 | 290

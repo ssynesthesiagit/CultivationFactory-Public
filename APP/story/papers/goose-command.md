@@ -1,6 +1,6 @@
 # The command at the Little Retreat
 Lands: empire
-True: Shen Doulan commanded the losing farmers at Bugle for nineteen harvests. When the farmers could no longer run fast enough to make a good show of losing, she taught the geese of the Little Retreat to drive them off at a whistle. The officers took the birds on strength. After Shen died the shopkeepers found themselves obliged to extend credit to six geese senior to most of the garrison. A corporal has been taking their purchases home.
+True: Shen Doulan commanded the losing farmers at Bugle for nineteen harvests. When the farmers could no longer run fast enough to make a good show of losing, she taught the geese of the Little Retreat to drive them off at a whistle. The officers took the birds on strength. After Shen died the shopkeepers found themselves obliged to extend credit to six geese senior to most of the garrison. A corporal has been taking their purchases home. The order about saluting gives him till afternoon to return the goods. His predecessor went to the wall for less.
 Together: The birds turn out for Shen's whistle. Sound it at the counter to see who has been drawing their pay.
 Ends: empire, Bugle | Whistle through a split millet stalk outside the shop by the Little Retreat. | Six geese form up behind a corporal carrying a parcel of smoked fish. He slips the parcel under his coat and the geese go in after it. | thing Millet Whistle: A split stalk fits inside a brass sleeve. Blowing it calls the six drill geese within earshot.
 
@@ -22,7 +22,7 @@ First goose, one jar of smoked fish. Second goose, the same again with ginger. T
 
 All taken up by the corporal with the fine moustache on the authority of the roll. I have seen it. The six went on the day the old lady first sat down. My husband went on two days later and must wait till they have had their fill.
 
-My dear, when next he comes in ask him which end of a goose you measure for sleeves.
+My dear, when he comes again ask which end of a goose you measure for sleeves. Above all do not let him put you down as tailor to the lower ranks. Those birds have better claims to a pension than we do.
 
 ## Concerning the use of signals | field order
 Lies: empire, The Iron Gate | office
@@ -32,4 +32,4 @@ Men detailed to assist at Bugle will leave all whistles in the stores. In partic
 
 At that signal the six birds take the field. Their duty is to put the farmers to flight. They will begin with whoever is nearest in a straw hat.
 
-The issue of straw hats to our own men has been put back until the afternoon. The corporal will please take the birds to the shop after drill. They know the way.
+Issue our men their straw hats in the afternoon. The corporal will please take the birds shopping after drill. They know the way. He may like to salute before he opens the door. His predecessor did.

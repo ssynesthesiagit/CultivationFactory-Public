@@ -1,4 +1,4 @@
-Small houses and those who cultivate alone. Under each name: town, levels, path and what the neighbours know them for.
+Small houses and those who cultivate alone. Under each name: camp, levels, path and what the neighbours know them for.
 Then two people (name, looks and secret), how they live, what they hold, what a year will bring if nobody steps in,
 and what they ask of somebody they trust.
 
@@ -181,3 +181,147 @@ House: He moves his little tent with a herd of tame deer. Each dawn he braces hi
 Holds: He saved two breeding stags by snapping a single tine between his hands. Herd owners give him the shed antlers in spring for keeping their males alive.
 Presses: A hunter has started tying sleeping stags together to sell matched heads. He will clear the breeding herd before spring and leave Crooked Velvet tending barren does next year.
 Wants: Crooked Velvet offers a tame pack deer for help holding the next pair steady while he frees them with the hunter's knots intact as evidence.
+
+## The Hearth on Runners
+Broken Stone Camp | 0 9 | qi | They thaw glue for the Splinter Hearths.
+Head: Birch Lip | a widow with a blistered chin | She comes back for the smell of her burnt tent.
+Other: Little Scald | her brother in wet boots | He buried their mother's stove whole.
+House: Birch Lip and her brother follow the glue boilers who mend stone for Khargal. Each spring they meet where their mother's tent burnt. Neither will admit to missing a patch of ground like a town dweller.
+Holds: A coal Birch Lip blows on at full gallop keeps a glue bucket warm all day. Khargal pays in winter meat. She once rode round a besieging army with a blazing stove and melted the iron off their horses.
+Presses: Men selling glass left by lightning have uncovered the stove Little Scald buried beneath the tent. Tomorrow they will smash it for the glass underneath. Without the stove the siblings have no excuse to meet next spring.
+Wants: Little Scald offers the meat from Khargal's next delivery to anyone who digs up the stove and fits runners so his sister can take it along.
+
+## The Running Frypan
+Sixty Wheels | 0 2 | qi | They cook on the hubs of moving carts.
+Head: Fat Sparrow | a cook with a red braid | She fed a whole wheel crew through the lean year.
+Other: Burnt Whisker | her husband with one eyebrow | He has been thinning axle grease with kitchen fat.
+House: Sparrow runs beside the great carts that carry this moving town and fries breakfast on their hot wheel hubs. When Bad Elbow lifts a cart for repairs she slides the cakes off for the crew.
+Holds: Her pan draws the heat out of turning wood fast enough to keep a dry axle from catching fire. Cart owners pay her in fat as well as buying breakfast.
+Presses: Burnt Whisker has stretched the axle grease with cheap cooking fat. Buyers who tasted onions are following the smell with torches tonight. When they open his leaking fat cart a single spark will set the whole line alight.
+Wants: Sparrow offers breakfast at any wheel for a year to whoever races ahead of the searchers and unhitches the leaking cart before the downhill stretch.
+
+## The Horsehair Uncles
+Thousand Poles | 1 3 | spirit | They find kin for riders who have lost their tents.
+Head: Yellow Parting | a grey man with a yellow streak of hair | He was taken in by the wrong people and stayed.
+Other: Parted Tail | his twin with a narrow jaw | He found their birth mother last spring.
+House: Horse dealers keep a tail hair from every animal sold at their pole. Old Slush finds firm ground for the twins to raise a pole where riders separated from their families can search the dealers' hanks.
+Holds: Twist a hair from a rider's horse into its old hank and the beast remembers the way to its former camp for one night. Reunited families give the twins a sheep.
+Presses: A rider's stolen mount led him to the people who raided his family. The twins took him in and swore to avenge him before learning their own kin rode in the raid. Tomorrow they must fight their cousins or break their word.
+Wants: Parted Tail offers a place in the family to anyone who rides the mare to her birthplace and brings back a witness who can name the actual thief.
+
+## The Buttered Fingers
+Tea Gate | 0 1 | body | They teach new hands to catch tea thrown over the wall.
+Head: Tea Bruise | a broad woman with brown palms | She deliberately drops the last brick.
+Other: Little Sieve | her grown son in a coat full of pockets | He can catch even the crumbs.
+House: Traders throw bricks of tea over the Empire's wall to waiting riders. Bruise teaches new catchers wherever the bricks fall. Bitter Tongue divides the good tea among buyers and the pupils eat what they break.
+Holds: A slap from Bruise takes the force out of a falling brick before it reaches a pupil's hands. Families pay her to send home catchers with all their fingers working.
+Presses: Little Sieve has been showing off by catching even the crumbs in his pockets. The pupils have gone hungry all week. At the next throw they mean to knock him down under the falling bricks.
+Wants: Bruise offers to teach the slap to anyone who challenges her son to catch with a bowl in each hand and share what lands in them.
+
+## The Breath Between Songs
+Black Kettles' Fires | 2 4 | body | They bring wind back to men coming out of the mine.
+Head: Ox Hiccup | a little man with a deep chest | He cannot bear the dark.
+Other: Blue Nostrils | his daughter with a broken nose | She has worked two shifts in his name.
+House: Every autumn the family follow Pot Belly's soup cart to the South Mine. The miners sing to keep time underground. Anyone too winded to sing pays Ox a spoonful of soup for help.
+Holds: Ox can lend another man his next breath by pressing their ribs together. Mine bosses pay him to stand at the shaft mouth and get exhausted singers back on their feet.
+Presses: The foreman has sent a second crew below without opening another air shaft because he thinks Ox can supply both. Blue has gone down in her father's place. By the evening shift she will have no breath left herself.
+Wants: Ox offers a breathing lesson on horseback to anyone who beats the early supper call on a kettle over the shaft and brings both crews up.
+
+## The Sleeve That Came Back
+Sky Eagle | 0 3 | qi | They dye safe passage marks for eagle couriers.
+Head: Fox Armpit | a dyer with green elbows | She gave her own coat to a runaway.
+Other: Long Molt | her aunt with a bald crown | She knows which courier sold the runaway.
+House: Couriers need a sleeve that hunting eagles know to leave alone. Rag Wing brings lost birds to the family's travelling dye pot so the dyers can test which colours the birds remember.
+Holds: Fox Armpit can fix a green in wool that an eagle still sees after rain has washed it pale to human eyes. Couriers pay extra for a coat that lasts through storms.
+Presses: A servant escaped past the hunting birds in the dyer's coat. His master is tying fox skins to green sleeves to train his eagles to chase them. After tomorrow's hunt no courier in the district will be safe.
+Wants: Long Molt offers a dyed sleeve to anyone who gets the master's best eagle to chase a fox skin tied to his own arm during training.
+
+## The Last Climb Smiths
+Iron Hoof | 1 2 | body | They carry a forge to horses too old to travel.
+Head: Coal Kneecap | a scarred smith with a square beard | He built a stone hearth last year.
+Other: Ash Trot | his wife with a bell on her boot | She goes back to sweep it each month.
+House: Loose Nail sends the smiths horses too old to reach a busy forge. The couple drive their bellows cart out to fit smooth shoes for each animal's last climb to its burial hill.
+Holds: Coal Kneecap keeps iron soft between his knees for the length of a hill. Owners pay him to shape a plate beside a lame horse without dragging it back to the fire.
+Presses: Riders found the stone hearth he built last winter and call him a coward for working under a roof. They are taking their horses elsewhere. By first snow the smiths will have to eat their own team.
+Wants: Ash Trot offers a season of shoeing to anyone who loads the hearth on the cart in front of the riders and leads the first old horse up behind it.
+
+## The Warm Way Down
+Yak Stair | 0 2 | qi | They return borrowed fur coats over the pass.
+Head: Yak Button | a round woman with frozen lashes | She lent her coat to a stranger at the summit.
+Other: Thin Summer | her brother in two coats | He passed the stranger again on the way down.
+House: Short Wind guides yaks laden with salt over the high pass. Button and her brother earn a pinch per load bringing the drivers' borrowed fur coats home buttoned round the empty beasts.
+Holds: Button traps wind in the sleeves on the climb. It blows warm as long as the wearer goes downhill. Drivers hire the pair to keep tired animals moving on the cold descent.
+Presses: Button lent her coat to a stranger who kept climbing past the summit. The wind running backwards has frozen the coat round him. When the herd leaves at dawn he will freeze to death and his family will demand compensation.
+Wants: Button offers a sleeve full of warm wind to anyone who overtakes the stranger and carries him downhill six steps until his coat thaws.
+
+## The Cuff Buyers
+Red Threshold | 0 3 | spirit | They buy the blood debts men leave on hired coats.
+Head: Red Thimble | a seamstress with a black front tooth | She recognised her father's blood on a groom.
+Other: Stiff Sleeve | her father with a neat white beard | He sold a cup of blood to pay for the wedding.
+House: Guests in Thick Neck's camp get three days of protection from their enemies. When they ride out the family buy the bloody cuffs of their hired white coats and collect compensation for old wounds.
+Holds: Thimble turns a cuff inside out over her wrist and feels exactly where the blood came from. Families pay her to tell a knife wound from a scratch before they swear revenge.
+Presses: Stiff Sleeve sold blood to pay for a wedding and the groom got it on his coat. Both families have sworn to avenge the supposed stabbing. Their cousins will meet with spears tonight unless the old man admits the sale.
+Wants: Thimble offers to settle one disputed injury for anyone who hires her father to pour drinks with his sleeves up and asks his price for a cup of blood.
+
+## The Short Wedding Tents
+Ewes' Lee | 1 1 | qi | They cut a bride's song out of a long roll of felt.
+Head: Half Chorus | a stout singer in a very short coat | She left her husband's people out of her own song.
+Other: Wool Tongue | her husband with a fine high voice | He has been adding a verse each night.
+House: Camels drag a whole season's tent felt behind them in one sheet. The couple sing each bride's family song into her share and trade the trimmings to Milk Spots for lamb wool.
+Holds: A note sung at full gallop raises the matching thread for the cutter's knife. Families pay a ewe to get a roof that sings their own tune when the wind blows.
+Presses: Wool Tongue has added verses about his kin to make up for being left out of his wedding song. Two sisters' songs now run together. Tomorrow's cut will give the first bride both roofs and leave her sister in the rain.
+Wants: Half Chorus offers the spare felt to anyone who sings the sisters' childhood quarrel between verses until each shouts back her own part and the seam rises.
+
+## The Shirt on the Far Pole
+Drum Ring | 1 5 | spirit | They keep a trail home for souls lost in storms.
+Head: Sour Collar | a woman with a fisherman's hands | She wants to stay by the lake where her wife died.
+Other: Pike Scale | her nephew in a greasy shirt | He washes the pole whenever she sleeps.
+House: Hollow Shin finds rides for the dead. Collar works on the edge of camp with people whose souls wandered out in a storm and need help finding their living bodies again.
+Holds: Collar can keep the smell of home in a fisher's shirt across a hundred miles of grass. Families pay her to fly it from a pole as they move camp so a lost soul can follow.
+Presses: The lake has dried up and the last shirt that smells of it belongs to Pike. Every night more lost fishers squeeze into it with him. By the next move the seams will burst and carry his own soul away.
+Wants: Collar offers a shirt that will guide its owner home to anyone who drags a wet net across the dry lake until the fishers climb out to take hold.
+
+## The Plea at a Gallop
+Nine Cairns | 0 2 | body | They run beside poor men pleading a case.
+Head: Split Breath | a long-legged aunt with a split lip | She can say her case in four words.
+Other: Stone Spit | her niece with a chipped front tooth | She has paid the judge to walk faster.
+House: A rider can plead a case only while the travelling judge passes the sheltered side of a burial mound. Flat Hat shows the runners where the wind drops and they carry poor speakers alongside the judge.
+Holds: Split Breath can run round a mound at full speed without spilling milk from her mouth. Clients ride on her back to save every breath for telling the judge what they lost.
+Presses: Stone Spit paid the judge to walk faster to bring in more customers. Now nobody can finish a plea. Angry riders have stretched a trip rope across the next bend and her aunt will reach it first.
+Wants: Stone Spit offers the next horse they earn to anyone who runs ahead and tells the judge in four words why he must stop before the rope.
+
+## The Well in the Song
+Long Reins' Rest | 1 4 | qi | They teach grooms the last mile to a distant well.
+Head: Blind Bridle | a guide with a white film over one eye | He knows the well has moved.
+Other: Dust Sip | his sister carrying a damp flute | She dug the new channel to water a sick herd.
+House: A groom travelling far to marry must find the wedding camp's well alone at night. Twice Thrown lends the guides a quiet horse so each pupil can practise with his eyes shut.
+Holds: Dust Sip blows the taste of a spring downwind through a hollow reed. Grooms pay to learn the last verse of the riding song where each change of note marks a turn towards water.
+Presses: Dust diverted the spring to save a sick herd. A groom who refused a lesson rode the old tune into a dry hollow this morning. His wedding train is following with empty skins and will run out of water before dark.
+Wants: Dust offers her reed and the right to teach the verse to anyone who catches the lead horse and plays the new turn into its good ear.
+
+## The Joint on Wheels
+Wolf's Side | 1 3 | body | They haul the wolves' share of each kill behind the herd.
+Head: Marrow Cart | a thin butcher with a wolf bite on his chin | He eats the marrow before delivery.
+Other: Marrow Bib | his mother with a leather jaw strap | She has been giving the pack her own dinner.
+House: Grey Gristle settles how much meat the local wolf pack is owed for leaving the flocks alone. The butchers cut off the agreed joint and drive it away from the tents behind the moving herd.
+Holds: Marrow Bib can split a thigh bone with her teeth without leaving splinters. Shepherds pay her to open the bones so the wolves can eat their fill before the camp stops for the night.
+Presses: Marrow Cart has been sucking out the marrow before delivery. Hungry wolves followed the rattle of empty bones back to camp and took the lead dog last night. Tonight they will find the cart between the sleeping tents.
+Wants: Marrow Bib promises a safe crossing through wolf country to anyone who takes out a full joint and makes her son show the pack how little he keeps.
+
+## The Ear Painters
+Dun Meadow | 0 1 | qi | They mark bought horses for strangers watching the race.
+Head: Dun Fleck | a painter with one pink ear | She mixed the last pot with mare's milk.
+Other: Small Twitch | her father with a twitching cheek | He switched his purchase with a faster filly.
+House: Thousands of dun horses run together at the summer races. While Last Again sets the pace the painters gallop beside purchased animals and mark the inside of each ear for buyers watching from the bank.
+Holds: Fleck can make a painted ear turn towards its buyer's whistle. Strangers who cannot tell one brown horse from another pay her to pick theirs out again after the race.
+Presses: Fleck mixed the paint with mare's milk and the foals have licked the marks off each other. Buyers are all whistling at once. On the next circuit the confused herd will turn straight into the spectators.
+Wants: Fleck will mark a horse to come when called for anyone who rides the milk mare ahead of the crowd and draws the foals after her with the empty pot.
+
+## The Ragged Audience
+The Khan's Tents | 2 5 | spirit | They beat the dust out of unanswered petitions.
+Head: Carpet Louse | a bald man in a tasselled coat | He asked for two hungry strangers in the same words.
+Other: Fringe Bite | his daughter with knotted hair | She heard the khan grant it both times.
+House: Poor Saddle carries tired petitioners after the khan's travelling court. The beaters follow with strips of carpet cut from beneath the speakers' feet for each year a plea has gone unanswered.
+Holds: Beat a strip over a rider's knee and the first request spoken on it sounds again in the dust. Families pay to have an old plea heard without having to ask twice.
+Presses: Riders despise anyone who asks twice even though custom grants the second request. Two identical pleas for a ewe sound whenever Louse beats his carpet. The camp has stopped feeding his family and tonight they eat their last sheep.
+Wants: Fringe Bite offers a strip that remembers spoken words to anyone who brings both strangers who received the ewes to explain that her father asked once for each.

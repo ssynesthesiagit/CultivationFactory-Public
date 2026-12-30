@@ -3,7 +3,7 @@ name: Isle of Unclaimed Souls
 order: sect
 size: middling
 line: Give a homeless ghost half your room and it'll look after your health for fifty years.
-creed: We find lodgings for ghosts before they move into somebody's body. You'll share your room with one. Clear a shelf for them and give them a cup of their own. Once you're friends we'll teach you to share your senses if you both agree. Let a drowned sailor taste your morning tea and you could spend breakfast exploring the bottom of the sea.
+creed: Our paper says we paste charms on empty lodgings. You can earn a fair living at that. Come below the tide mark if you'd like company. Make room for a cup and ask before you borrow a guest's senses. Let a drowned sailor taste your tea and you could spend breakfast exploring the bottom of the sea.
 law: Greet every ghost by name.
 trial: Spend tonight in a room with a ghost nobody's claimed. You have until dawn to agree on how you'll live together. A good bargain earns you a cotton wrapper, a mat in the house and a turn collecting rent.
 host: a brisk woman with a handsome double chin and wet skirts
@@ -22,32 +22,32 @@ wants: relics
 Old Man Shore | A spry boatman of 79 in a hat of plaited palm. He turns round halfway across and collects another fare from the empty seats. | He has a wife at either landing. Both died the same summer. On market days he contrives to be swept out to sea till the shopping is done.
 A tongue of sand at the island landing, two days out of Danpu. The shops stand on piles above a warm tide full of little crabs. Every stair has a row of names just high enough to read from a boat.
 - A passenger who recognises a relative's name on the stair gets a free crossing home with the ghost in a jar.
-- Before buying a house the islanders throw pepper under the floor and count how many ghosts sneeze.
+- The ferryman takes off his hat where the customs arch sank. A hat washed off there still counts as duty.
 - A bride can buy two sets of wedding gifts here, one for her living kin and one of paper to burn for the dead.
 
 # Places
 - house | Isle of Unclaimed Souls | Green shutters and galleries go all the way round a low hill of oyster shells. The washing hangs out over the sea on poles, striped cotton on top and its shadow on a lower line.
 - start | The Extra Pillow | A boarding house over the landing. Each bed has two pillows with a clay dish between them. Turn the dish down to be left alone by the previous tenant.
-- gate | The Introductions | A narrow arcade of little painted doors begins at the last shop. Beside each door a name hangs under a flap of tin to keep it legible in the rain.
+- gate | The Introductions | At the sight of a green cap the landlady shows her Fire stamp for Talismans. Every tenant knows how to look like a draught.
 - market | The Second Best | The shops here sell everything twice. On the ground floor one buys a fine red chair. Upstairs one can buy the use of it after death, slightly faded along the arms.
 - hall | The Common Verandah | Two hundred doors open onto one airy gallery. The clerk knocks with a padded pole to wake the rent collectors. Great Cousin Lupei hears disputes in the shade at the far end.
-- mat | The Family Floor | White lines divide the floor into households the size of a mat. A new disciple shares one with a ghost. Each keeps a cup on their own side of the line.
-- books | The Register of the Unclaimed | Here the ferry clerks write down the names of the newly dead along with anything the family might recognise, right down to the pet names that used to make them cross.
+- mat | The Family Floor | At low tide a ladder drops through the boards. Lessons in Yin and Spirit Companions end when the sea lifts the pupils off their stools.
+- books | The Register of the Unclaimed | The register goes back to the sale of the public burial boats. The buyers got the berths in perpetuity. Some of the berths have since learnt to write.
 - chamber | The Cool Half | The far end of a double bed projects through a wall into the hill. On that side a sleeper takes in the cold breath of shellfish laid down before the hill came out of the sea.
 - ring | The Party Wall | A wall of thin white tiles divides a court into two equal plots. In the first good bout of the day it comes down. They sweep it up and sell the pieces for house blessings.
 - yards | The House Fair | Whole streets in paper stand waist high under a red awning. Disciples practise making a house fit a tenant by adding rooms with a brush while the tenant stands in the door.
-- kitchen | The Steamy Side | Ghosts live on the steam from hot food. The first bowl of rice goes round the dead under a tight lid before the living get their supper.
+- kitchen | The Steamy Side | For the Long Walk Home the islanders put out rice still in the straw. The walkers have to thresh a mouthful before the steamer goes cold.
 - more | The Marriage Raft | Couples come here to marry at sea. The families sit on opposite sides of a red silk curtain. The dead come up through a hole at either end of the raft.
 - more | The Stair of Credit | Each household feeds its dead from the offerings it makes here. The clerk lights a wick in a saucer of pork fat for each family. When the flame dies the family must borrow food.
 
 # People
 - host | Housekeeper Muqin | The Introductions | A brisk woman of 46 with a double chin. She lifts her skirts after crossing a puddle and clicks her tongue at the damage. | Her lodger drowned in a flood and still wakes terrified of deep water. She wades through the lower rooms first each night to show him where it is safe.
-- clerk | Wei Cupboard | The Common Verandah | A cheerful man of 39 with square front teeth. He speaks very loudly over his shoulder at somebody called Miss Buttercup. | Miss Buttercup is the dead woman who owns the hill. She gave him his post to find out who kept the last eighty years of ground rent.
+- clerk | Wei Cupboard | The Common Verandah | A cheerful man of 39 with square front teeth. He speaks very loudly over his shoulder at somebody called Miss Buttercup. | The guild gets passage home for every soul it feeds here. Miss Buttercup wants eighty years of fares for the guests who took rice and stayed.
 - judge | Great Cousin Lupei | The Common Verandah | A tiny woman of 88, all elbows, with a blue woollen shawl in the heat. She calls both parties dear before the hearing. | She died last winter. Her daughters pay for a hot meal at every hearing because they fear she will retire to the family grave if she has to eat alone.
 - inn | Fen the Restful | The Extra Pillow | A smooth-faced woman of 57 who comes and goes in soft shoes and takes a long nap in the public room every afternoon. | She registered herself dead to escape eleven sisters who took every coin she earned. Now they send her cake and burn their letters for her to read.
-- mate | Ding Small Change | The Family Floor | Nineteen, short and round. He pats both pockets before sitting down and one pocket pats him back. | His lodger once struck coins at the mint. He wants her to tell him which of the coins he took in rent are false before the clerk counts them.
+- mate | Ding Small Change | The Family Floor | Nineteen, short and round. He pats both pockets before sitting down and one pocket pats him back. | His lodger struck coin at the mint. He's been paying her a tester's wage. The other tenants want him out before their lodgers get ideas.
 - mate | Orchid Wuya | The Family Floor | A loud, easy girl of 21 with three chins who beats her washing on the boundary line between two households. | Her dead aunt wants to marry the neighbour's uncle. Orchid needs a new companion before the wedding or she will lose her mat as well as the dowry.
-- mate | Half Rent Hao | The Family Floor | Forty, a widower with a beautiful singing voice, always sewing little pockets inside the knees of his trousers. | He sews pockets for the keys to every room his wife has tried. She died at sea and wants to sleep within earshot of the water. He wants her back beside him.
+- mate | Half Rent Hao | The Family Floor | Forty, a widower with a beautiful singing voice, always sewing little pockets inside the knees of his trousers. | He has sewn a pocket for every key his dead wife tried. The harbour family will give her the sea room for a winter's use of his singing voice at funerals.
 - master | Papa Dusk | The Cool Half | A large, grey man of 65 with the firm cold hands of a fish seller, who smiles when people shiver. | He keeps his room cold enough for the ghost of a fisherwoman who died in winter. She is his mother and no longer recognises him in daylight.
 - master | Widow Dab | The House Fair | A tall woman of 35 with a shaved crown and a red thumb. She leaves a print on each forehead within reach. | She draws a red door on the foreheads of the homeless dead. It admits them to a paper house where she keeps thirteen tenants hidden from the rent collectors.
 
@@ -87,7 +87,7 @@ The Family Floor | Way of Spirit Companions | 12
 She gives a pair a cup to hold between them. The living one must take a drink and the dead one taste it. By the time they can do it the other way round she has put the good wine away.
 Takes: Somebody who turned the cup round to give a guest the side with the picture on it.
 Says: "Ask him which hand he used to drink with. He can still remember."
-Forbids: Taking the use of a lodger's eyes during a private call.
+Forbids: Lending a lodger's eyes to a kinsman with a claim on the room.
 Leaves: She comes round with a joiner to measure them for separate beds.
 
 ## Papa Dusk
@@ -95,7 +95,7 @@ The Cool Half | Way of Yin | 11
 He shows his pupils how to draw the cold out of a ghost's breath and keep it in a saucer. Each gets a little fish to keep fresh in the heat. The last fish to spoil wins.
 Takes: Somebody who kept a neighbour's medicine cool through a summer crossing without freezing it solid.
 Says: "Come round to my side. Bring a wrap for the walk back."
-Forbids: Chilling a whole street to keep one's own supper sweet.
+Forbids: Giving the ice buyer a sample in sight of the public landing.
 Leaves: He takes the cold back from their saucers and warns the neighbours to cook their fish at once.
 
 ## Widow Dab
@@ -118,7 +118,7 @@ The tide brought in a homeless ghost who gave a different name at every door. To
 ## A marriage with a sea view
 The Marriage Raft | 6 | 2
 To become Keeper of a Landing, marry two ghosts on the raft and find them one room by the turn of the tide. The bride insists on a sea view. The groom will lose his berth if he stays ashore alone.
-- The groom's old shipmates have followed him from the wreck. They insist that he promised them beds wherever he settled.
+- The bride is on the groom's papers as a household beast. The pilot will carry her for half fare if she wears a lead.
 - Both hired the same living woman to bow for them. She cannot stand on both sides of the curtain and wants another pair of knees.
 - The bride sees the rock where her first husband drowned her. She demands his arrest before she will take her vows.
 - The groom's family have brought the promised room in a jar. The bride fits through the neck but the groom gets stuck.
@@ -127,7 +127,7 @@ To become Keeper of a Landing, marry two ghosts on the raft and find them one ro
 ## Fan the names dry
 The Introductions | 2 | Perception
 Read the damp names under the tin flaps to their owners and fan the ink till it sticks.
-- A grateful woman corrects the third syllable. Her sons recognise the name at once and invite {name} to the family meal.
+- A son hears the old dock name of his mother and gives {name} the passenger's share of the crossing money.
 - Two names run together. A widow has taken the wrong husband home and the right one wants the last boat held.
 
 ## Count the little lights
@@ -183,7 +183,7 @@ At high tide a widow will lose her room for unpaid offerings. She has receipts. 
 ## Settle the sleeping places
 The Family Floor | 3 | 1
 An old woman sleeps in the one dry corner that three new households all claim. Each has painted a line round its land. Take a pot of lime, walk the lines and mark out who owns what before the tide reaches her mat.
-- The woman and her dead husband rent separate mats to get twice the food. She offers one mat back if nobody tells the clerk.
+- The clerk drew the third line for the tide god. His rent pays for the dry corner. He wants his feet in it tonight.
 - A tenant has sold the dry corner to all three families. He means to leave with their money on the next boat.
 - The tide comes through a hole under the old woman's bed. Her dead son made it so he could visit her every night.
 
@@ -211,7 +211,7 @@ The tide is soaking through a paper house. Draw a dry upstairs room and go throu
 ## Rehouse the dead at sea
 The Marriage Raft | 8 | 3
 A pepper ship went down with forty aboard. Take the raft to meet the ghosts and greet each by name before the wind turns. Anyone left without a berth will be swept out to sea for another year.
-- The captain has put every soul in his own name to keep his claim on their wages. All forty turn when called.
+- All forty are entered as the captain's ancestors to save on passage. The eldest turns out to have taught him the trick.
 - The ship's book lists only the officers. The cook knows every sailor by name and refuses to speak until his wife is safe aboard.
 - A survivor has kept the names in his head through hours of swimming. He is too weak to speak and asks to share his memories.
 
@@ -299,6 +299,6 @@ Its rule: Greet Pilot Wenlu by name at sunset and leave her the dry side of the 
 - The ghost saw {who} force an unwilling couple to marry for the fee. It needs a living witness to repeat its story before the couple sail at dawn.
 
 # Corners
-- Beside the crab pots a wet pair of slippers walks up and down waiting for the last boat.
+- A wet thumb holds down the page in a book of examples for writing one's own name.
 - A dealer in paper furniture keeps a handsome paper cat to show how well the seat covers last.
 - Under the jetty a ferryman leaves a cup of hot tea on a shelf for his drowned partner to smell.

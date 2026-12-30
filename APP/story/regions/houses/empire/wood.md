@@ -3,7 +3,7 @@ name: Axeless Wood
 order: sect
 size: great
 line: They move whole villages out of the way of a forest that's marching on the capital one pace a year.
-creed: We get timber for the village by talking trees into giving it up. You'll soon be able to talk an oak out of a branch. Spend your mornings asking for a whole tree and you may die of old age before it answers. Come and see the lovely straight trunks we're getting this year. My great-grandmother asked for those.
+creed: Wood parts Earth. A scholar can prove it with a bean in a pot. We do it by getting an oak to lift its foot off your hearth. You'll learn to ask for a branch while you're down there. Those straight trunks going by on the road are our answer to a question my great-grandmother asked.
 law: Leave all iron outside the wood before you go under the trees.
 trial: Ask a tree to give you a branch. The tree sets the price. Pay it and carry the branch out in your own hands. You'll get a bark cloth coat, a bed among the roots and a share in moving the village each year.
 host: a heavy man in a patched green coat with moss on the shoulders
@@ -23,31 +23,31 @@ Advocate Zuo Big Brush | A small man of 57 with four front teeth of polished hor
 A hard day's ride from Donglin, every house in Splinter stands on runners. Each spring the whole forest walks one pace towards the capital. The villagers hitch up their oxen and move their houses a pace ahead of it.
 - The timber lords send round lacquered models of the furniture they want and let the trees sit with them for a winter.
 - One family lets the trees pass over their roof and now has to ask a beech to move whenever they want the cart out.
-- Charcoal burners caught stealing wood get dinner and a choice of two roads before the hunt begins, and anyone who outruns the beaters goes free.
+- At the fork of two roads the town keeps a lamp. A man with a ladder follows it about to put in oil.
 
 # Places
 - house | Axeless Wood | Long brown roofs ride in the forks of the oaks. Each spring the disciples pull up the stairs before the trees move and dig fresh holes for the feet afterwards.
 - start | The Travelling Hearth | A long inn on two sledges with a brick hearth on a third. The bedrooms generally move together. A small plank bridge at the foot of the beds leads to breakfast.
 - gate | The Iron Fair | A strip of bare ground between the last houses and the first leaves. Here the smiths sit behind heaps of little nails pulled out of boot heels, with cups of hot glue for the walk home.
-- market | The Seasoned Bar | Under a roof of mismatched doors the advocates lay out samples of timber promised for the next fifty years. Buyers bring their grandchildren to sign for delivery.
+- market | The Seasoned Bar | Timber for the next fifty years sells under a roof of doors. Metal cuts Wood. A buyer leaves his sword outside and signs with a thorn.
 - hall | The Fork of Petitions | The two limbs of a forked elm carry a floor between them. On the left the clerk allots the day's walks. On the right there is a deep hollow in which to stand and give evidence.
 - mat | The Root Lodging | A dozen low rooms run between the roots of a beech. In spring the roots push the beds out into the open so the sleepers can be carried clear.
-- books | The Standing Deeds | Two hundred slender birches in long ranks carry the terms of each gift in their own bark. The reading ladders get another rung every year, at the bottom.
+- books | The Standing Deeds | Two hundred birches carry the deeds. A timber lord bought the survey from Works. His men cut a window in the bark each spring to see whose land has gone under.
 - chamber | The Heart Seat | A low seat grows from an oak split by lightning. With each breath the sitter feels one year of the tree's life. Pupils learn to store strength in the good years to endure the lean ones.
 - ring | The Deer Gap | An oval of close turf lies between two walls of antlers shed by the great deer. The audience sits in the branches looking down through last year's gaps between the tines.
 - yards | The Forward Acre | At the leading edge of the forest stout posts mark the ground still to be taken. Disciples practise keeping a roof level as the roots go under the posts in turn.
-- kitchen | The Spoon Tree | The kitchen is built round a lime whose low branches drop wooden spoons into the eating bowls at noon. Every knife in the block has the maker's leaves still on it.
-- more | The Near Relations | A clan in Donglin pays these oaks to cradle their dead in the branches. Families bring fresh clothes each spring and ask the oaks to turn the dead towards home.
+- kitchen | The Spoon Tree | An Ximen hunter gets a spoon with the twig still on. At the first mouthful the children call out which member of the family he takes after.
+- more | The Near Relations | A deer trail leads to a root cellar. Lessons in Spirit Companions go on below while above a hired boy gives a loud account of the breeding of deer.
 - more | The First Foot | One thick root has got a pace ahead of the wood and lies across the capital road. The inside of the bend is polished by the hands of people asking for another year.
 
 # People
 - host | Warden Lou Zhenhai | The Iron Fair | A heavy man of 65 with moss growing in the patches of his coat. He takes his hat off whenever a leaf falls on it. | At nineteen he promised an oak he would ride with it until it reached the capital. He wants a pupil to take his place before his wife grows too old to recognise him.
-- clerk | Keeper of Walks Fu Ya | The Fork of Petitions | A brisk woman of 38 who wears a string of little carved feet and measures an applicant's stride with her own two hands. | A timber lord pays her for the route of each spring walk. This year he plans to buy up the farms in the way and she wants to warn the farmers.
+- clerk | Keeper of Walks Fu Ya | The Fork of Petitions | A brisk woman of 38 who wears a string of little carved feet and measures an applicant's stride with her own two hands. | The Ximen claim timber as marriage kin. A new shoot on a guest's spoon wins them the acre it grew on. She sells the route to a timber lord to buy the farms back.
 - judge | Uncle Chi Long Sleeve | The Fork of Petitions | A bony man of 82 who leans his elbow on the rim of the hollow. Squirrels go up his sleeve and come out with nuts. | He won the squirrels a winter's supply of nuts from a timber lord who took their oak. The lord's son has stopped paying and Chi intends to seize his orchard.
 - inn | Widow Qiu of the Runners | The Travelling Hearth | A woman of 53, very broad across the shoulders. She likes a guest to stand still while she works out where to put the weight. | She was widowed young. Her second husband took half the inn when they parted. An oak carried his rooms into the forest. Once a year the two halves meet and she sets his place for breakfast.
-- mate | Han Nansheng | The Root Lodging | A neat fellow of 24 with a lawyer's way of keeping his cuffs together. He is extremely respectful to chairs. | He said yes to a tree before it had finished asking. He wants a witness to the exact wording when the rest of the question comes out in spring.
+- mate | Han Nansheng | The Root Lodging | A neat fellow of 24 with a lawyer's way of keeping his cuffs together. He is extremely respectful to chairs. | He said yes before a tree finished asking. A lawyer reckons a question begun on public ground must be answered there. He's trying to walk the tree back.
 - mate | Sedge Cap Luo | The Root Lodging | A long-legged woman of 31 with a scar round her ankle from a snare. She walks uphill at a comfortable trot. | She used to burn charcoal with the gang the sect is hunting. She wants to catch them alive so they can testify that a timber lord ordered the burning.
-- mate | Xie Qiqi | The Root Lodging | A little round-faced girl of 14 with a cowlick and two brass hairpins. She draws the woodland paths on her shoes in chalk. | Her grandmother stayed in the house the forest overtook. Only her cat comes out to visit now. Qiqi wants somebody to follow it home and see if her grandmother needs help.
+- mate | Xie Qiqi | The Root Lodging | A little round-faced girl of 14 with a cowlick and two brass hairpins. She draws the woodland paths on her shoes in chalk. | Her grandmother stayed behind. Qiqi gives the cat the fee for guiding her home. The wardens have stopped her pay till she can show them a receipt with a human hand on it.
 - master | Auntie Tan New Bough | The Forward Acre | A woman of 70, almost as wide as she is tall. She props both hands on her knees to listen to a tree. | Three years ago she promised the first house she grew to her sister. The foresters want it for a guard post and she needs a witness to the promise.
 - master | Lady of the Fallow Deer | The Near Relations | A young-looking woman of 48 with the pale patches of a fawn across her brow. She turns her head at a sound before her ears follow. | Her stag used to guide her blind aunt through the wood. Since the funeral he has stood under the old woman's oak. She wants a pupil who will take him walking again.
 
@@ -87,7 +87,7 @@ The First Foot | Way of the Guardian | 14
 He puts the pupil between a root and a roadside stone. First they brace the stone with their back. In the second year they learn to leave a wall of qi holding it upright while they walk away.
 Takes: A walker who braced a door for the people coming out when the lintel had begun to leaf.
 Says: "Put your feet where mine were. You can still see the nails of my big toes."
-Forbids: Leaning on the thing they have undertaken to hold up.
+Forbids: Driving an iron wedge into a gap your own back will fill.
 Leaves: He takes over their stretch of road and stands guard there himself until he can find another pupil.
 
 ## Auntie Tan New Bough
@@ -95,7 +95,7 @@ The Forward Acre | Way of Verdant Growth | 12
 She draws a roof beam on the ground with a stick. The pupil coaxes a root to follow the line, then to turn up at the ends in the fashion currently favoured in Donglin.
 Takes: Somebody who has grown a sound joint between two timbers that came to the yard in separate carts.
 Says: "Now do the little curly bit again. My sister has to live under that."
-Forbids: Putting out new growth on anything a carpenter has already been paid to finish.
+Forbids: Grafting a magistrate's boundary mark onto a faster tree.
 Leaves: She has the root wipe the drawing out with its tail and go back underground.
 
 ## Lady of the Fallow Deer
@@ -118,7 +118,7 @@ A dying father wants all twenty of his family at one table for a last meal toget
 ## A pace for the inn
 The Forward Acre | 8 | 3
 The Travelling Hearth is an inn on three sledges and the forest moves closer at dawn. If the roots catch it they'll tip the fire into the sleeping rooms. Earn your place as a forester by shifting all three sledges one pace towards the capital before then.
-- The widow's husband has chained the kitchen to his half of the inn. He will unlock it when she agrees to take him back.
+- A tax man is asleep in the kitchen. Move him along with it and the next village can claim the whole year's road money.
 - A root has grown through the floor under a sick guest. The oak will withdraw it if somebody carries him out without waking him.
 - The trees offer to walk round the inn if one guest stays to tell them about the road for a year. The widow offers her son's services.
 - A new iron shoe runs the length of the kitchen sledge. The leading leaves are hanging directly over the men sent to take it off.
@@ -127,7 +127,7 @@ The Travelling Hearth is an inn on three sledges and the forest moves closer at 
 ## Fit a left foot
 The Root Lodging | 2 | Survival
 Put each sleeper's wooden marker a safe stride from their bed so the bearers know where to set it when the beech moves.
-- The whole room wakes up dry on a bank of violets. The sleepers plait a string of them for {name}'s shoes.
+- The beds land on common ground. The sleepers give {name} the saved ground rent in a little bag of acorns.
 - Two beds land in a thorn hedge. The sleepers expect {name} to sit up tonight and pick every thorn out of their quilts.
 
 ## Sort the nails
@@ -183,7 +183,7 @@ A timber lord claims the widow's missing rooms stood empty when an oak carried t
 ## Move the fair along
 The Iron Fair | 3 | 1
 The smiths at the fair have until noon before the advancing trees cover their benches. Move the fair so no iron comes under the branches. Agree what to pay the smiths for each nail they pick up off the road so they can collect their money today.
-- A smith demands a bough of beech for every nail. His grandfather kept a letter in which the old warden promised just that.
+- A smith has the warden's promise of a bough a nail. His daughter wants the boughs left growing to carry her shop.
 - The smiths have moved twice already and refuse to lift another bench until the innkeeper brings the dinner the clerk promised.
 - One bench covers the point of a buried spear. The smith who hid it there begs for time to dig it out before the warden comes.
 
@@ -211,7 +211,7 @@ A buck has caught his antlers in a young tree and dragged it into the fighting g
 ## Turn the first foot aside
 The First Foot | 9 | 3
 A root has risen under an imperial cart of iron bars. Turn the root aside before the leaves reach the iron or the guard will burn the tree. The escort has orders to keep the wheels in the ruts.
-- The bars cage a young tree stolen from this wood. Its mother will lift the cart higher until the guard lets it go.
+- The bars are the capital's new boundary. Let the tree cross them and the guards owe it a citizen's hearing.
 - Soldiers buried an iron band round the root to steer it away from the road. The tree cannot turn until somebody digs it free.
 - The driver has been promised a village of his own for stopping the forest. He has a torch ready and his eye on Splinter.
 

@@ -1,7 +1,7 @@
 # City
 name: Mahanadi Watch
 size: town
-trades: Buy a ladder that floats and hire a loud voice to get your cattle up it.
+trades: Cattle here climb floating ladders. Pay the caller the cows know.
 
 # Places
 - The Hoof Ramp | A broad ladder slopes down into a pen of floating reeds. For 2 CC a handler teaches an ox to climb backwards when the top is crowded.
@@ -10,7 +10,7 @@ trades: Buy a ladder that floats and hire a loud voice to get your cattle up it.
 - The Rice Loft | Baskets hang from separate ropes through the floor. For 1 CC sleep in an empty one and pull yourself up when the frogs begin to climb.
 
 # People
-- Madukkarai | The Hoof Ramp | A broad handler of 45 with a white patch of hair, she goes up on all fours to encourage beginners. | A village sent buffaloes in place of oxen. She offers 6 CC to help widen the top landing before the first horns get there.
+- Madukkarai | The Hoof Ramp | A broad handler of 45 with a white patch of hair, she goes up on all fours to encourage beginners. | They sent buffaloes. 6 CC to widen the top landing before the first horns arrive. She'll fight the fine for letting a village herd up before the town oxen.
 - Parunthel | The Dry Hen | This water rat of 33 runs the wagers, combs his whiskers with a fish spine and pays out promptly. | The model village has acquired an extra house overnight. He offers a dozen eggs to find who holds a wager on its roof.
 - Vaymuttu | The Mouth Screen | A toothless tutor of 74 with beautifully painted lips, he makes even a debt sound like an invitation to dine. | His pupils laugh at the same clause every time. He wants a stranger to read it cold for 4 CC and tell him why.
 - Nelavari | The Rice Loft | A long faced demon of 52 from a family of grain factors, she knots ropes while listening to excuses. | A sleeper woke covered in rice from a basket above him. She offers a week's lodging to find which crew has been eating its pay in secret.
@@ -36,7 +36,7 @@ With: The Backward Horns | Their customers bring fresh mud from the villages for
 - Two farmers dispute a payout because an eggshell held the hen clear of the thatch.
 - The tutor has put the most solemn clause of the agreement to a very quick dance tune.
 - A sleeper in the loft is slowly descending under the weight of visiting frogs.
-- A tiny ox with real horns has arrived in a basket of bank mud.
+- An ox is calling the ladder men by their mothers' names.
 
 # Schemes
 ## The ramp that floats away

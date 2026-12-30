@@ -19,8 +19,8 @@ trades: Buy a convincing limp for a leather actor or hire a neighbour to laugh i
 # Powers
 ## Loose Knees
 a hinge guild | puppet walks | Luo Xueqin | 1
-The fitters follow a customer up the steps with a brush and mark each place a heel comes down. By supper a little figure can climb the same stair in the dark. Going down costs another two fittings and a meal.
-Secret: Luo wants Pan to give her figures a full row on his roof to learn how a seated audience moves. She has lent his listeners a dozen pairs of springy knees to make getting up for the bow less of a business.
+The fitters follow a customer up the steps with a brush and mark each place a heel comes down. By supper a little figure can climb the same stair in the dark. Going down costs another two fittings and a meal. Pan’s roof party bounce to their feet.
+Secret: The Luo lenders bid for the theatre censor’s stool. Pan gets spring knees for his listeners if he seats Luo’s figures along the roof. She can copy the walk of every man who rises to object.
 Against: Roof Sparrows | Their hired laughter covers the click that tells a fitter which knee sticks.
 With: Roof Sparrows | The listeners remember the walks of visiting officials who decline a fitting.
 
@@ -32,10 +32,10 @@ Against: Loose Knees | A borrowed joint gives away the cue a moment too soon.
 With: Loose Knees | The fitters mend the little wooden feet used to pass a cue along the ridge.
 
 # Goings
-- A pair of knees is following a tax clerk up the hill at a respectful distance.
-- Three Sparrows are practising a shocked silence for a supper audience.
-- A small plaintiff is standing on his own complaint to reach the ink.
-- A fisher has caught enough purple sleeve to promote a puppet two ranks.
+- A Wood inspector feels for a pulse in each licensed puppet.
+- The theatre pays a beard allowance to a cast entirely of leather.
+- A player lends a lame guest his own fine walk for the curtain call.
+- A fitter signs as master of a Dao. They take down her trade board.
 - Someone under the tiles has asked the audience to keep its feet still during the funny part.
 
 # Schemes

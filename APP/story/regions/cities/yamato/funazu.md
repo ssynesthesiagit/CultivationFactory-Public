@@ -10,7 +10,7 @@ trades: Buy a dry berth for a wet flag or sell a good account of a shipwreck to 
 - The Inland Beach | In a loft full of clean sand stranded crews pitch little tents round their luggage. A copper buys floor space and a scallop shell for digging drains.
 
 # People
-- Tadakuri | The Flying Wardrobe | The flag dryer is 36, a square man who puts a finger in the air before answering. | He has lost a bamboo arm with six flags on it. He offers a silver piece for a boat to search the returning drift.
+- Tadakuri | The Flying Wardrobe | The flag dryer is 36, a square man who puts a finger in the air before answering. | Six flags went to sea on a bamboo arm. A silver piece to bring them in. His father pledged safe passage to anything flying those colours.
 - Mihose | The Bottom of the Sea | A painter of 71 with blue lips, she charges by the number of people pointing at the shore. | Her best wreck has just sailed in under another name. She wants a sailor to identify the repairs and will paint his family aboard for nothing.
 - Suyoka | The Knot Shrine | At 24 the shrine keeper has a coil of hair about each ear and speaks very slowly. | She has promised two crews a common supper and found their ropes cleanly parted. She offers a meal for help picking the fibres out of the quay.
 - Fumihachi | The Inland Beach | This lean landlord of 59 walks barefoot and can tell which sand came aboard in whose shoes. | He has found black sand in a tent let to a man claiming to come from Hakata. He offers a bed for news of the last boats from Hot Sand.
@@ -36,7 +36,7 @@ With: The High Sleeves | The dryers supply scraps from flags too rotten to fly a
 - Three sailors are burying a tent peg at sea with a great show of grief.
 - A painted survivor has come back to ask for a warmer coat.
 - Two captains tied together by the kami are sending bowls across the water on a plank.
-- A gull has dropped a pilot's fee into a picture of his boat.
+- A painter flags the wreck. The crew take up his funeral money.
 
 # Schemes
 ## The dry wrecks

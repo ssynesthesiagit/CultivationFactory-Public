@@ -1,0 +1,119 @@
+from story import atlas, delves, gm, mortal, roads
+from tests.story_play import disciple, play
+
+CAVE = next(iter(delves.every("desert").values()))
+TITLE = CAVE["title"]
+
+
+def visiting(play):
+    who, world = disciple(play, land="desert", coin=500)
+    with world.saving():
+        world.seed = 3
+        town = roads.there(world, "desert", atlas.called("desert", CAVE["town"]))
+        for key in ("player", "party"):
+            world.change(who[key], place=town["id"])
+    return who, gm.Scene(world, who["party"], who["player"])
+
+
+def test_every_cave_has_returning_paths_and_a_way_to_the_heart():
+    caves = [(land, title) for land in mortal.LANDS for title in delves.every(land)]
+    assert len(caves) >= 20
+    for land, title in caves:
+        rooms, _ = delves.net(137, land, title)
+        delves.net.cache_clear()
+        assert rooms == delves.net(137, land, title)[0]
+        seen, todo = set(), [next(iter(rooms))]
+        while todo:
+            seen.add(name := todo.pop())
+            todo.extend(n for n, way in rooms[name]["ways"].items() if n not in seen and way[3] not in ("drop", "secret"))
+        assert seen == rooms.keys()
+        for n in range(1, 6):
+            floor = [r for r in rooms.values() if r["floor"] == n and "Stop" in r]
+            assert 7 <= len(floor) <= 9
+            assert sum(w[3] == "drop" for r in floor for w in r["ways"].values()) == 1
+            assert sum(w[3] == "secret" for r in floor for w in r["ways"].values()) == 2
+
+
+def test_cave_round_leaves_signs_before_the_beast_arrives(play):
+    who, scene = visiting(play)
+    crawl = delves.Crawl(scene, TITLE)
+    key = next(iter(crawl.rounds))
+    hour = scene.world.now // 60
+    here, there = crawl.position(key, hour + 1), crawl.position(key, hour)
+    assert there in crawl.rooms[here]["ways"]
+    with scene.world.saving():
+        crawl.arrive([], here)
+        scene.world.set(crawl.key, crawl.state)
+        assert crawl.rounds[key]["trace"] in delves.Crawl(scene, TITLE).page()
+        scene.on_rest([], "short")
+        delves.elapsed(scene, hour * 60)
+        found = next(one for one in scene.people() if one["data"].get("patrol") == key)
+        scene.world.change(found["id"], data=found["data"] | {"lies": scene.world.now + 1440})
+        scene.party["data"].pop("threat", None)
+        for _ in crawl.rounds[key]["route"]:  # beaten, it does not go on with its round
+            since = scene.world.now
+            scene.on_time([], "1 hour")
+            delves.elapsed(scene, since)
+            assert found["id"] in [one["id"] for one in scene.people()]
+
+
+def test_cave_search_and_spoils_stay_taken_for_the_next_hero(play, monkeypatch):
+    who, scene = visiting(play)
+    def step(choice):
+        return play.act(who, "A cold wind.", "TIME | 1 minute", kind="delve", text=choice)["delves"]
+    assert step(delves.OIL)["oil"] == 360
+    first = step("Enter " + TITLE)
+    assert len(first["rooms"]) == 1 and first["rooms"][0]["unknown"]
+    assert step(delves.LOOK)["oil"] == 300
+    monkeypatch.setattr(mortal.chance, "randint", lambda a, b: 20 if (a, b) == (1, 20) else a)
+    open_room = step(delves.ON)
+    moved = play.act(who, "A passage.", "TIME | 1 minute", text="I follow this opening. " + next(iter(open_room["ways"])))["delves"]
+    assert moved["here"] != first["here"] and moved["oil"] < open_room["oil"]
+    assert moved["ways"][delves.BACK] == first["here"]
+    assert step(next(k for k, to in moved["ways"].items() if to == first["here"]))["here"] == first["here"]
+    assert "sites" in step(delves.BACK)  # by the chamber's own way back, and then out
+    who, other = visiting(play)
+    again = step("Enter " + TITLE)
+    assert again["here"] == first["here"] and delves.LOOK not in again["ways"]
+    assert not any(i["name"] == "Find from " + first["here"] for i in other.items(who["player"]))
+
+
+def test_cave_commission_pays_only_on_the_first_delivery(play, monkeypatch):
+    who, scene = visiting(play)
+    asker, _, _, goal, pay, _ = CAVE["jobs"][0]
+    monkeypatch.setattr(mortal.chance, "randint", lambda a, b: 20 if (a, b) == (1, 20) else a)
+    with scene.world.saving():
+        act = lambda key: delves.act(scene, [], key)
+        cash = scene.actor["data"]["coin"]
+        assert act("Help " + asker)
+        crawl = delves.Crawl(scene, TITLE)
+        scene.party["data"]["returning"] = [scene.place["id"]]
+        crawl.arrive([], next(name for name, r in crawl.rooms.items() if goal[6:] in r["goods"]))
+        scene.world.set(crawl.key, crawl.state)
+        answers = {delves.STEPS: "NONE", delves.HOW: "Athletics FITS"}
+        _, deed = delves.meant(scene, "I use what lies here.", lambda prompt, *_: answers.get(prompt, "YES"))
+        rolls = []
+        monkeypatch.setattr(delves.danger, "rolled", lambda scene, kind: rolls.append(kind) or ({"passed": True, "text": ""}, ""))
+        act(deed)
+        assert (rolls[0][0], rolls[0][4]) == ("Athletics", "advantage")
+        scene.place = scene.began
+        assert act("Report to " + asker)
+        assert not act("Report to " + asker)
+        assert scene.actor["data"]["coin"] == cash + int(pay.split()[0])
+
+
+def test_cave_heart_changes_the_round_and_the_story_for_good(play):
+    who, scene = visiting(play)
+    with scene.world.saving():
+        crawl = delves.Crawl(scene, TITLE)
+        scene.party["data"]["returning"] = [scene.place["id"]]
+        crawl.arrive([], CAVE["heart"]["The Heart"])
+        scene.world.set(crawl.key, crawl.state)
+        assert delves.meant(scene, "I wait.", lambda *_: "NONE") is None
+        _, deed = delves.meant(scene, CAVE["ends"][0][0], lambda prompt, *_: "A" if prompt == delves.END else "NOTHING")
+        delves.act(scene, [], deed)
+        after = delves.Crawl(scene, TITLE)
+        key = next(iter(crawl.rounds))
+        assert after.position(key, 0) != crawl.position(key, 0)
+        assert CAVE["ends"][0][1] in after.page()
+        assert delves.meant(scene, CAVE["ends"][1][0], lambda *_: "NOTHING") is None

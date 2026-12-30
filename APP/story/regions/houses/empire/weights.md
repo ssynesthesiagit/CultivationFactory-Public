@@ -3,7 +3,7 @@ name: Court of Final Weights
 order: court
 size: great
 line: When a killer goes free, these judges lift the weight of murder off the family's backs and carry it themselves.
-creed: We take the weight of a crime off the people who suffered it. You'll learn to lift a murder onto your shoulders and feel a whole family straighten up at once. Then you sit down to hear the case. Once you're sure who's guilty, you can put the weight on them. Get it wrong and you'll have to lift it all over again.
+creed: Metal knows what a murder weighs. You'll learn to take one off a widow's shoulders and sit down under it to hear the case. Give it to the wrong man and back it comes. The axe boys laugh when we have to be helped up. Let them. They get one stroke to put a matter right.
 law: Read the charge aloud to the accused before anyone strikes them.
 trial: Hear three cases and give your verdicts in a single night. In the third case you're the accused. Stand up at dawn under the weight of all three decisions and you'll earn a hemp coat, a mat and a chain to look after.
 host: a deep-chested man with a white beard tucked into a red bib
@@ -21,33 +21,33 @@ wants: books
 3 | 72.8 62.5 | along the raised road from Jade Law City in the carts which bring the witnesses
 Fu Many Weddings | A woman of fifty with a pair of gold teeth set wide apart and a red flower behind each ear. She keeps the executioners' feast days. | She has married the same prisoner at eleven different tables to get him out on wedding leave. He likes the company in the lower cells and has asked for a divorce.
 On the wet land outside Jade Law City ropemakers twist hemp along half a mile of raised gravel. Halfway along each path a stable keeps a fresh horse ready for a rider rushing a pardon to the block.
-- Families invite a headsman to stand behind the bridal pair for luck and carry him to the feast with his axe wrapped in red.
+- The stool for appeals by men in the stocks gets a coat of oil each month. The stocks went for kindling.
 - A prisoner entitled to a last request can hire a man here who knows what the Court has granted before.
 - Each spring the ropemakers give a dinner for the fast riders and sit the slow ones at a table out in the road.
 
 # Places
 - house | Court of Final Weights | A broad gaol of grey brick sunk to its waist in the marsh, with a long flight of steps up to a bench under the sky. Rows of men go up it bent double and come down swinging their arms.
 - start | The Second Reprieve | A warm inn built over the end of a rope walk. The landlord lets the beds in the order of the hearings, and gets up often in the night to put people nearer the door.
-- gate | The Stool of Petty Sessions | A three-legged stool stands on a bank of gravel. Candidates sit here to judge their first case while the accused wait in a circle eating hot chestnuts out of their caps.
+- gate | The Stool of Petty Sessions | The three-legged stool leaves a judge's feet off the ground. Justice pays a stool fee on every case it sends here. Tall candidates supply a cushion.
 - market | The Red Tassel Walk | Ropemakers invite buyers to test a rope with their own weight. At the other end two women sew red silk covers for the axes that headsmen take to weddings.
-- hall | The Open Bench | Six counties bring their unsettled wrongs to this granite bench. The clerk divides the lighter cases among the new hands and the judges take the heaviest on their own shoulders.
+- hall | The Open Bench | Six counties bring their wrongs to this bench. A ridge divides a judge's seat from an axeman's. A broad judge can spend a whole summer sitting on the lower register.
 - mat | The Sponge Ward | Here the lowest disciples sleep a hand's breadth above the water in the lower cells. The mats are on hurdles and have handles at either end for moving the sleepers when it rains.
 - books | The Shelves of Appeal | The books stand on little iron feet in case of damp. The heaviest appeals have sunk through two floors and are read by a man lying on his belly with his head down a hole.
 - chamber | The Empty Pan | For twenty-five merit a pupil spends the night in one pan of a great balance. A spring of qi fills the other. With each breath they draw more of its weight into their lungs.
 - ring | The Scales of Affray | A level iron plate in a pond, balanced on the head of a single pile. A rush to one side brings up a fringe of green weed on the other.
 - yards | The Block Orchard | Pollarded willows shade the practice blocks. Pupils read out the charge cut into each stump before swinging at bundles of sticks dressed in the coats of condemned prisoners.
-- kitchen | The Gaol Pot | A hundred bowls with names scratched in them travel down a long board to the cells. A second board brings them back with compliments and little heaps of what was wrong with dinner.
+- kitchen | The Gaol Pot | A hundred bowls go to the cells. When the Office of Small Regrets sends a widow the cook brings out the bones to show her how much was on the fish.
 - more | The Oath Balance | Speak an oath into the horn above the scales and it drops into the left pan as a piece of warm lead marked with the speaker's teeth. A broken promise weighs twice as much.
 - more | The Wrong Axe | This axe struck an innocent man once. The Court took the wound out of his neck and locked it in the block. He lies asleep beneath the blade until the judges can agree who should bear it.
 
 # People
 - host | Grand Headsman Bei Shou | The Stool of Petty Sessions | A man of seventy with a chest like a grain bin and a bride's bib to keep his beard out of the soup. | Bei once handed a prisoner the weight of every mistake he had made as headsman while he tied his shoe. The man escaped. Bei wants him found before the load breaks the man's back.
-- clerk | Dame Ke Tielan | The Open Bench | At forty-six she has two thick plaits to her knees. She swings one forward over a shoulder when there is trouble coming. | Two prisoners escaped during her watch. She marked them present to spare a guard his job. They have come back to opposite gates today and each is asking for a reward for catching the other.
+- clerk | Dame Ke Tielan | The Open Bench | At forty-six she has two thick plaits to her knees. She swings one forward over a shoulder when there is trouble coming. | Two prisoners came back for the bounty on each other. The Office has already paid for both funerals. She needs a widow to claim the bones before the prisoners see the cook.
 - judge | Justice Wei Shun | The Open Bench | A small red man of fifty-eight who kneels to talk to people in the stocks and gets up very slowly with their help. | He put his own knees in place of a carter's after a wrongful sentence. The carter now runs messages for him and has orders to stop him judging when he can no longer get up.
 - inn | Ban the Turnkey | The Second Reprieve | A lad of twenty with old boils along his jaw who always tries a door twice after he has opened it. | A condemned guest left him the inn. Ban hid the pardon in his pocket until the axe fell. The rider who brought it has taken a bed tonight.
-- mate | Lame Duck Zhen | The Sponge Ward | A bow-legged woman of twenty-seven with a fine bass laugh, who walks very well indeed on the swinging hurdles. | Her sisters earn their bread taking beatings for paying customers. She wants to learn to take a day's worth in one stroke so they can retire.
+- mate | Lame Duck Zhen | The Sponge Ward | A bow-legged woman of twenty-seven with a fine bass laugh, who walks very well indeed on the swinging hurdles. | Her sisters take beatings for hire. She wants to take a day's worth in one stroke. The gaol contractor offered her a partnership to go on taking all afternoon.
 - mate | Geng Ashface | The Sponge Ward | A former charcoal burner of forty, grey even after a bath, who is delighted to have so many people to talk to. | His father started a fatal fire. He has persuaded seven men to share the blame and wants an eighth so his father can stand under his share of the weight.
-- mate | Chou Xiaoyi | The Sponge Ward | Nineteen, very tall, a soft chin still covered in down. He holds his bowl out to people when they begin to cry. | He has fallen in love with the voice of a prisoner through a drain. He wants to lower a ring on a thread down every grating until he finds the right one.
+- mate | Chou Xiaoyi | The Sponge Ward | Nineteen, very tall, a soft chin still covered in down. He holds his bowl out to people when they begin to cry. | He knows a prisoner by voice through a drain. He gave the voice a vote on the ward meals and lost his place at the free table. Now they share a bowl.
 - master | Auntie Shoulder | The Oath Balance | A woman of sixty-two with one high shoulder, very small feet and the habit of taking the heavy end of anything that goes by. | She took the weight of a bread riot so the two sides could go home and talk. Neither came back. She needs a pupil to bring the bakers to the bench.
 - master | Gaoler Pan Wendu | The Sponge Ward | Thirty-nine, long smooth arms, a gold ring in the left ear. He has the lower cells singing rounds whilst he shaves. | He knows how to move a chain of men at the same pace by making them sing. He wants them ready to climb the stairs together when the marsh floods.
 
@@ -87,7 +87,7 @@ The Oath Balance | Way of Retribution | 12
 Each oath spoken into the horn becomes a piece of lead marked with the speaker's teeth. She hands a pupil a lapful and teaches them to return the weight of each lie to the person who told it.
 Takes: Somebody who took the weight of a lie off the person who believed it and carried it home.
 Says: "You can put that one down. He's here."
-Forbids: Making a hired messenger carry the weight of the lie they delivered.
+Forbids: Counting tears in the load. A hired mourner could sink the bench.
 Leaves: She lifts their very first lie off the pile and puts it under their pillow with a clean handkerchief.
 
 ## Grand Headsman Bei Shou
@@ -95,7 +95,7 @@ The Block Orchard | Way of the Axe | 14
 He lays a willow wand across his beard on the block and reads out the charge against the tree. The pupil must cut the wand clean through. A good class costs him six hairs in a morning.
 Takes: Someone who checked the stump to make sure he had read the charge against the right willow.
 Says: "I like the length as it is."
-Forbids: Taking a practice swing in sight of a prisoner.
+Forbids: Bowing to the judge while the block is occupied.
 Leaves: He puts their axe to work splitting firewood and sends them the first winter's supply.
 
 ## Gaoler Pan Wendu
@@ -118,7 +118,7 @@ To become a Reader at the Block, read the charge sewn inside a condemned man's c
 ## Delivery of a murder
 The Open Bench | 7 | 3
 A murder here carries a weight so heavy it took six Bearers to bring it up the steps. Earn a Bearer's coat by deciding who must carry it before sundown. If nobody takes it the widow gets it back. She's brought a handcart.
-- The dead man paid to have himself killed so his sons could collect an army pension. They offer to pay the killer again to take the whole weight.
+- The dead man bought his death from the Office. His sons have the apology. The family rate puts a sixth on each Bearer.
 - An entire village pulled the rope. The strongest man came to take the weight alone and collapsed on the steps. His neighbours refuse to come in.
 - A hired man served the killer's sentence. He will take the weight too if he can sit in judgement when the killer comes up for another murder.
 - The supposed victim walks in alive. His wife wants the grave opened to find out whose murder she has carried for eleven years.
@@ -127,7 +127,7 @@ A murder here carries a weight so heavy it took six Bearers to bring it up the s
 ## Grease the long irons
 The Sponge Ward | 3 | Sleight of Hand
 Work mutton fat into the swivels of the long chain while the men on it play at knucklebones.
-- The whole row can turn over without waking their neighbours. They set aside the dry hurdle for {name}.
+- The men can kneel for sentence one by one. They save {name} a place in the shade at the hearing.
 - A swivel sticks and the winner has to bring five angry men along to collect his money.
 
 ## Find the proper voice
@@ -183,7 +183,7 @@ A prisoner has refused release seven times. The wet cells are ruining his feet. 
 ## Stand behind the bridal pair
 Rope and Pardon | 4 | 1
 A bride and groom need someone to carry a covered axe behind them for luck. Someone wants an accusation read aloud when the rice cakes are cut. Find out who the accused is before the guests are allowed to strike.
-- The groom accuses his brother of stealing the wedding silver. His mother took it for a debt and begs for time to fetch it back.
+- The axe bears the groom's household mark. His mother has hired the bride to charge him with theft before the tax men can.
 - The bride got her father out on leave. His gaoler has accused him of escape and the bride cannot find the paper that lets him attend.
 - The groom's first bride has sent a charge of desertion round with the wine. Her brothers stand ready with clubs when the reading ends.
 
@@ -211,7 +211,7 @@ Twelve men who have served their sentences bought a lock to keep themselves in t
 ## Bring back the wrong stroke
 The Wrong Axe | 8 | 3
 The Court kept an innocent man's wound in the execution block until it escaped tonight. Now a cut is spreading through the wood towards a sleeping man's neck. Follow it and trap the wound back in the block before it reaches him.
-- The cut follows the Reader who left out a word of the charge. He has climbed into the middle of a wedding party.
+- The cut follows the Reader who left out the dead man's title. The only man who can restore it is asleep in its path.
 - The cut races towards any voice reading aloud. The judges are about to begin the morning hearings together.
 - The man has woken after thirty years. He wants the stroke to finish its work before the Court can put him back to sleep.
 

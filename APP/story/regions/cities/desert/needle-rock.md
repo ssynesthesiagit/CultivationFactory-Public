@@ -4,7 +4,7 @@ size: town
 trades: Pay for the turns of a buried lane tapped out on the back of your hand.
 
 # Places
-- Knuckle School | Pupils kneel above buried rooms and tap the turns of a road on each other’s bare backs. Stay out of the way and watch for nothing.
+- Knuckle School | Pupils kneel above buried rooms and tap the turns of a road on each other’s bare backs. You can watch free from the doorway. A cough travels through the class.
 - Hanging Ward | Beds swing clear of the ground so an old reader can get a night free of footsteps. Neighbours pay in bread.
 - Spout Room | A tea seller pours through a buried roof spout straight into cups held up below the ceiling. The first look costs nothing.
 - Chalk Chin | Diggers rub chalk on the chin before squeezing through a slit to show where the face will catch. A hand with the work earns a meal.
@@ -54,8 +54,8 @@ Since: The ward charges extra for a bed near pupils.
 
 # Matters
 ## Someone has run all the way from Spout Room to tell {who} that hot tea comes out of a second spout before the pour. They want a second opinion. They need {name} to run a dyed thread down the first spout beside Kora Kir. They can spare 5 CC and a felt kneeler. If the matter stands till supper, the seller will pour a kettle of boiling water through.
-- A pupil below blows leftover tea up a joined pipe. A neighbour saw it from the far side and kept quiet.
-- Another tea room has opened in the chamber above. A neighbour saw it from the far side and kept quiet.
+- A thirsty pupil blows back tea through a pipe to claim the free refill for a pot that never emptied.
+- The tea room above pays water rent in hot drips. Its landlord bored through for the first cup.
 ## Someone has run all the way from Chalk Chin to tell {who} that a white chin mark appears on the far side of a sealed slit. They want a second opinion. They need {name} to take a rubbing of both faces of the slab beside Vela Sai. For the trouble they offer 5 CC and a hammock. Unless someone settles it by dusk, the diggers will split it down the middle.
-- A reader came through from another entrance to claim the chamber. A close look from below will show how it works.
-- The slab was turned over with yesterday’s mark still on it. A close look from below will show how it works.
+- A reader crawled in to claim the room. Her chin left red wool on the back of the seal.
+- Yesterday's slab lies face down. A keeper had it turned to put his late master's claim ahead of his own.

@@ -10,11 +10,11 @@ After: Berke wants to know whether you could get a message through to the front.
 
 ## The Ladle Race
 soup race | town | any | technique tianxia.aspect.wrestling
-See: At Black Kettles' Fires you get a ladle of hot broth and a large opponent in a greasy coat. Whoever has the most left at the end gets the marrow bone. A very small woman is going home with a bagful.
+See: At Black Kettles' Fires the cooks put enemies in pairs. You get hot broth in a ladle and a large opponent in a greasy coat. Most broth left wins the marrow bone. A very small woman is taking a bagful home.
 Closer: Stand behind her while she takes a turn. Her ladle stays over the same patch of dirt all through the bout. Ask to be the one who tries to move it.
 Way: Lose a few suppers or hold the pot while the cooks practise.
 Inside: A warm drop lands on your thumb. Your elbow comes in to save the rest and your hip fits into the hollow under a stranger's belt. He goes round the spoon in a beautiful slow circle. By the time you remember the rules he is sitting down blowing on your broth.
-After: The cooks put you up against the woman with the bag.
+After: She offers you a bone. Try to take it from her.
 
 ## Chagan's Near Wheel
 ox yoke | road | any | method Beast-Breath Companion Method
@@ -27,8 +27,8 @@ After: At the next halt he noses the socks out of your pack.
 ## A Pocketful of Winter
 pasture bag | inn | winter | thought left something of your own where a stranger could find it
 See: A wet saddlebag hangs over the stove at Tea Gate. You smell snow. Every so often a sheep pokes its nose through the buckle and the innkeeper rubs a pinch of salt into the split down its lip. Somebody inside whistles it back.
-Closer: Ask who does the whistling. The innkeeper opens the flap wide enough for you to see a low turf house half buried in snow with a lamp burning beside a very small window.
-Way: Mend something for the house or let go of a thing you meant to keep.
+Closer: Ask who whistles. Through the flap you see a tent half buried in snow. A lamp swings from the shaft of a cart. The team is still hitched.
+Way: Mend the traces or let go of a thing you meant to keep.
 Inside: Your hand goes in up to the elbow. A cold finger runs along your knuckles looking for the edge of your gift. You open your fist. For a moment your sleeve fills with the lovely smell of onions frying in fat. The hand stays in yours long after the thing has gone.
 After: A little square of yellow light shows through the leather wherever you put your hand.
 
@@ -43,7 +43,7 @@ After: He gives you a needle with a hole at either end.
 ## Uncle Boro's Door
 housewarming | road | summer | technique tianxia.aspect.space
 See: A door painted the colour of egg yolk stands in the grass outside the Bureau's camp. You see Uncle Boro walk through it carrying a stool. He comes back for his tea. Through the frame you can see the stool on a distant hill.
-Closer: Help him move house. Going out with the kettle takes you straight into the grass. Come back and see which foot he wipes on the sill when his hands are full.
+Closer: Help him move house. The kettle takes you straight into the grass. Watch how high he lifts his foot over the sill. Even a bare door has a neck.
 Way: Carry his furniture or play doorkeeper until the clerks go home.
 Inside: You wipe a boot and feel the grit of the hill under your toes. Your knee goes forward into a much cooler wind. Behind you the kettle starts to boil. You reach back through the open frame from the hilltop and lift it off before the lid can dance away.
 After: Boro asks you to shut up carefully as the Bureau still owes him a wall.
@@ -75,10 +75,10 @@ After: For the rest of the thaw you wear your hair loose.
 ## Feathers in the Tea
 cup reading | inn | dawn | nothing
 See: At Sky Eagle they pour tea into a basin so wide you have to lean over it to drink. A white eagle appears at the bottom. You see each feather lift separately as it spreads its wings and climbs towards your face.
-Closer: Buy the next brewing and look under the basin. The innkeeper has worn a hollow in the floor doing just that. Try taking a cupful out into the open air.
+Closer: The innkeeper carries a cup outside for an eagle he set free. Ask him to show you how he tips it so she can climb into the wind.
 Way: Pay for a whole brick or wash up through a season of breakfasts.
 Inside: Your nose dips into tea as the great beak comes up. You sneeze straight through the bird. A thousand white feathers turn over on the brown surface and each becomes a little eagle climbing hard. You hold your breath till the last of them flies out over the rim and vanishes.
-After: The innkeeper has forty years of drawings and would like your opinion on the feet.
+After: He has drawn her feet for forty years. He asks if the broken claw grew back.
 
 ## The Last Skin Boat
 hide ferry | water | autumn | technique tianxia.aspect.flowing_river
@@ -195,10 +195,10 @@ After: By the last flight she can only point up when your part comes.
 ## The Empty Side of the Rut
 wheel ghost | road | night | nothing
 See: Down in the Rut you hear wheels on the empty side of the road. A whole city goes past picked out in sparks. You can see a woman through a wagon window shaking crumbs off a cloth and a spark for every crumb.
-Closer: Walk level with the lighted window. She looks up when you wave. People who camp here each night have worn steps into the bank to get a better look inside.
+Closer: Wave as you walk beside her. The Tail has worn steps into the bank here. A woman on the steps waves too. She calls out what the price of bread is now.
 Way: Run beside her till your lungs hurt or wait on the steps through a moon.
 Inside: Your hand lifts as hers comes out of the window. The little bright crumbs settle on your palm. Each has a street of lit wagons running through it and in each street somebody shakes out a cloth. You bring your hand right up to your eye. The last light goes out against your lashes.
-After: A man on the steps offers to buy the crumbs again tomorrow.
+After: The woman asks whether her sister still cuts the crusts off.
 
 ## The Red Arrow's Supper
 war summons | inn | autumn | thought heard your own name in a list of people going away

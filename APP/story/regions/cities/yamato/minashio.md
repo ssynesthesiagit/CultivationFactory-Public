@@ -13,7 +13,7 @@ trades: Trade a worn heel for a slice of orange and send a clean pair of stockin
 - Hatsugiri | The Heel Orchard | At 57 the orchard mistress has a sunburnt nose and spits pips accurately into a narrow jar. | She found a heel worn through from above. She offers six oranges to whoever can find the walker before the drawers leave.
 - Yasumaro | The Running Cupboard | A linen carrier of 28 with sloping shoulders, he runs very gently when somebody mentions starch. | He has a drawer full of wet mourning clothes addressed to himself. He offers a clean coat for help tracing the sender.
 - Mikaho | The Shrine of Rinds | The shrine keeper is 42, a short woman who plaits her hair while listening to requests. | A peel foot has walked out through the gate alone. She offers her spare sandals for someone to follow the little prints before rain.
-- Katsunari | The Dry Whirlpool | This reader of 79 has a white beard and inclines his good ear towards the ground. | Two brothers have paid him to read opposite instructions to their father. He offers half the fees for a witness at the pit.
+- Katsunari | The Dry Whirlpool | This reader of 79 has a white beard and inclines his good ear towards the ground. | Two brothers want opposite messages read to their father. Half the fees to hold the reader's belt if the old man reaches up for him.
 - Umefusa | The Heel Orchard | At 15 the fruit picker wears a broad straw collar and whistles through a split pip. | She picked a whole tree for walkers who missed their boat. She pays a basket for help getting the crop to the dancers tonight.
 
 # Powers
@@ -34,7 +34,7 @@ With: The Bitter Heels | The growers keep a spare drawer under each tree for wal
 # Goings
 - A dancer has threaded wooden pips up both sleeves to save hiring a bell.
 - A shirt on the last stone has been claimed by two men still wearing theirs.
-- An orange foot has walked a neat circle round a sleeping runner.
+- A pilgrim who went home by boat buys a stranger's worn heels.
 - Three mourners are practising a joint letter in opposite directions.
 - The picker has sold the shade of a laden branch for a turn at dancing.
 

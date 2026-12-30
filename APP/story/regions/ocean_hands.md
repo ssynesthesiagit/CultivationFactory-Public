@@ -4,20 +4,20 @@ The truth, what comes of paying or refusing, and a clue are for the game master 
 ## A Name in Fish Bones
 1 | 0 | debt
 Mala | she, 47 | a clerk beside the Names Wall
-She points to a fish skeleton drawn on the wall. She says the hero owes the Return Nets a life for pulling a fish seller from the sea and can settle in silver.
-True: The rescued seller owes the life himself. She wants to buy him a boat so he can save somebody.
-Yes: He brings in two survivors. One knows where the hero's missing ship ran aground.
-No: He joins a rescue crew and leaves his stall to the clerk.
-Trick: The seller draws the same fish on his bills. Take him to the wall and he offers a season's catch for the loan of a dinghy.
+She traces the ribs on a fish drawn beside the hero's name. She wants silver for a boat before the tide turns. She says the Return Nets take a boat in place of a life.
+True: The fish seller owes the life. She thinks lending him a boat is the only way he'll ever get near a rescue.
+Yes: He brings two hands home. One saw the hero's missing ship hit sand.
+No: He takes a rescue berth. She has to gut his catch till he gets back.
+Trick: Match the fish to his bills. His customers will lend a dinghy for a season's catch if he rows out tonight.
 
 ## A Window in the Sail
 2 | 2 | trade
 Kesav | he, 26 | a pupil of Pilot Fen
-He wants to sell pupils a scrap of sail that lets them steer by stars even when their teacher blocks the sky with it.
-True: He pricked holes in the pattern of the stars on the outward road. He hopes to pass his trial before anyone turns home.
-Yes: The pupils steer beautifully out of harbour and run up a sandbank on the return.
-No: He tries it alone. Fen puts him ashore to learn the sky all over again.
-Trick: Turn the cloth upside down at noon. When the stars turn too, claim his trial slot for an honest pupil.
+He sells a patch of sail that shows the road through cloud. He wants the hero to buy it before Fen covers the stars for tonight's class.
+True: The holes show the outward sky. He wants the fee to pay a pilot to bring him home.
+Yes: The pupils follow the pinholes out and put the boat on sand coming back.
+No: He sails alone. Fen makes him sleep on the beach until he can point home at any hour.
+Trick: Turn the patch at noon. The stars move with it. The pupils will lend their boat for a real lesson instead.
 
 ## The Last Signature
 3 | 4 | beg
@@ -31,11 +31,11 @@ Trick: His name heads the list of gardeners coming ashore for seed. Meet their b
 ## Two Palms for Hire
 2 | 5 | threat
 Jian | he, 33 | a deckhand with his hands tucked under his arms
-He wants silver to keep his fists shut when the Open Hands board. One sailor showing both palms can surrender the ship.
-True: He has promised the raiders the cargo in return for command of their next prize.
-Yes: He pockets the money and raises both hands as soon as the captain turns away.
-No: He climbs the mast to make sure the raiders see him.
-Trick: His new captain's coat hangs behind the flour sacks. Put it on a straw man with open hands and draw the raiders to an empty tender.
+He wants silver to keep both palms hidden when the Open Hands board. One pair in plain sight surrenders the cargo for everyone.
+True: The raiders promised him command of the next prize. He wants wages for the men who will have to sail it.
+Yes: He pays the rowers first. They hold his arms up when the captain tries to stop him.
+No: He climbs the mast. Every hand below can hear him bargaining for their pay.
+Trick: His captain's coat is behind the flour. Fly it over an empty tender with two straw palms and the raiders board that first.
 
 ## The Longest Wick
 1 | 1 | theft
@@ -58,11 +58,11 @@ Trick: Dew still beads on his bunk cloth. Wring it into the bowl and both can dr
 ## A Shorter Mat
 2 | 1 | tax
 Xia | she, 40 | a collector at White Mat
-She demands floor rent for the full length of the shadow cast by the hero's tower of tea chests.
-True: Sellers pay only for the floor their goods occupy. She wants to drive the tower away from her mother's sunlit drying patch.
-Yes: She comes back at sunset with a much longer measure.
-No: Her mother spreads wet fish between the chests. By morning the tea smells of herring.
-Trick: Her measuring rush has the width of a chest marked in ink. Turn the stack end on and win back the sunlight and half the rent.
+She measures the shadow of the hero's tea chests and asks rent for every inch. The next patch of white mat has wet fish drying on it.
+True: Only goods pay rent. Her mother bought sun for one tide and the fish must dry before the fleet sails.
+Yes: At sunset she comes back with a longer rush and a helper to hold the end.
+No: Her mother hangs fish between the chests. By morning the tea smells of herring.
+Trick: The rush bears the width of a chest. Turn the tower end on. Her mother gets the sun back and the hero pays half the rent.
 
 ## One Fare Still Open
 2 | 6 | beg
@@ -76,20 +76,20 @@ Trick: The eye doctor waits here for a brother each morning. Arrange adjoining s
 ## A Captain's Third
 3 | 3 | trade
 Lata | she, 32 | a skipper from Split Cape
-She wants money to fit out a ship borrowed from the three sisters. She offers the hero half the cargo and her two hands the other half.
-True: The sisters take a third first. She plans to pay them from the hero's half.
-Yes: The hero gets one crate in six. The crew buys another ship with its share.
-No: She sails with empty holds and comes back carrying passengers who paid in advance.
-Trick: Three colours mark every third crate on the quay. Have the sisters divide the remaining goods in public and the hero gets a full third.
+She offers the hero half the cargo to fit out a borrowed ship. Her two hands are standing beside her. Each has been promised half of what comes back to the crew.
+True: The sisters take a third first. She promised her hands half the whole catch between them to keep them from sailing tonight with a rival.
+Yes: The crew take their half. One crate in six reaches the hero.
+No: She fills the empty hold with passengers who pay before they sail.
+Trick: Have the sisters lift out the crates marked in three colours before anyone divides the rest. The hero gets a full third.
 
 ## The Grease on the Lead
 1 | 2 | theft
 Weihao | he, 29 | a leadsman out of Sedge End
-He asks the hero to stake silver on which of six sands will come up on the sounding lead. He lets the hero choose after seeing the bottom through clear water.
-True: He packs different sand beneath the grease and pulls the lead up short.
-Yes: The hero loses on white sand in water clear enough to count the shells.
-No: He plays the crew instead. The pilot wakes to a fight over the last copper.
-Trick: The wet line ends two knots above the depth the pilot called. Pay out the full length and win back the crew's stakes.
+He offers a bet on which of six sands the lead brings up. The hero may look straight through the water before choosing. The crew are staking their last copper.
+True: He hid sand in the grease and stops short. He needs the stakes to replace the line he cut off to sell a pilot.
+Yes: The lead comes up black over white shells. He pockets the silver.
+No: He takes the crew's copper and the pilot wakes to a fight over the depth.
+Trick: Two knots that should be wet are dry. Pay out to the depth the pilot sang and let the crew see the second colour.
 
 ## A Scale in a Purse
 2 | 4 | blood
@@ -103,11 +103,11 @@ Trick: Ask leave to feel the strokes. A single tide mark cuts across the name an
 ## Wind for the Sick
 3 | 5 | trade
 Anil | he, 44 | a sailmaker from High Rain
-He wants to buy three seams of wind from the Sisters of Rain. He offers to carry the hero's goods free if the sick reach the Warm Room tonight.
-True: His bowl mate has taken both watches for a week and now lies cold beside him.
-Yes: The seams carry them home. His mate recovers and takes the hero through the reefs by night.
-No: The ship drifts till morning. Half the crew must be carried ashore.
-Trick: One sealed seam remains in the folded storm sail. Open it within sight of Cold Tide and save the other two for the return.
+He offers free freight if the hero buys three seams of wind from the Sisters of Rain. He needs the sick in the Warm Room tonight and won't let his crew touch the folded sail.
+True: His bowl mate took both watches for a week. The last wind in that sail belongs to the boat coming to relieve them.
+Yes: They reach home. His mate recovers and teaches the hero the night turn through the reefs.
+No: They drift till dawn. Half the crew go up the beach on the backs of the relief watch.
+Trick: Open the one sealed seam within sight of Cold Tide. The relief boat can take the other two home.
 
 ## A Bell Beside the Bed
 1 | 1 | threat
@@ -130,8 +130,8 @@ Trick: The doors have broad slots for passing oars through. Offer the fleet a sl
 ## Letters Across the Gap
 1 | 0 | beg
 Kala | she, 16 | a basket weaver with salt in her hair
-She wants little sails for letter baskets. The homeward ships pass close enough to see from the outward road but lie days away by water.
-True: Her father sailed without hearing that his missing crew had been found alive. He means to go back into the wreck.
-Yes: A basket reaches him. He sends the hero the bearings of the wreck's untouched cargo.
-No: He goes down again. His crew finds him trapped by the ankle and spends its salvage money getting him out.
-Trick: The fish stalls wrap dried fish in scraps of sail. Wash the salt out and she can launch a dozen letters before the ships pass.
+She needs little sails for letter baskets. Her father's boat is in plain sight on the opposite road. It would take days to row there and he turns back at dusk.
+True: His missing crew came home alive. He still means to dive into the wreck for them.
+Yes: He catches the basket and sends back a bearing for the cargo he left below.
+No: His ankle catches in the wreck. His crew spend their salvage money bringing him up.
+Trick: Fish sellers wrap the dry catch in sail scraps. Wash out the salt and she can send a dozen baskets across before he turns.

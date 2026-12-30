@@ -3,7 +3,7 @@ name: Kui of the Deep Purse
 order: clan
 size: great
 line: The Kui pay their miners at the pit mouth. Even the dead ones get to set a price for digging on their land.
-creed: We pay the men coming off shift before they go home for supper. Then we go below to bargain with the dead. They still own the ground, and you'll never get cheap copper out of them. We'll teach you to make a handful of coins weigh as much as a cartload. Mind whose hand they're in.
+creed: Earth bears the mine. It also bears the people we buried before we found the copper. Their title goes deeper than ours. You'll learn to make a handful of coins weigh as much as a loaded cart. Pay your men on the surface. Down below you might have to leave your hand.
 law: Only bring up as much as you can name a use for.
 trial: Go down the mine and persuade the dead miners to let you take one stone. Keep your bargain as you bring it up. Swear in for a quilted coat, a bunk below the mint and a place on the pay rounds.
 host: a spare woman in plum silk with salt in her eyebrows
@@ -21,31 +21,31 @@ wants: relics
 3 | 36.8 59.6 | by the salt road west out of Huangjing past the last caravan well
 Zeng Shoulu | A man of sixty-five with a white beard parted round the strap of his lamp. He lights the lamps for the first descent every morning. | He collects a copper for oil from every miner. His daughter has found a spring of oil underground. He wants to give it to the town before the Kui learn what it is worth.
 West of Huangjing a flight of broad stairs leads down into Lamp Tax. Families add a floor below when a son marries. On a windy day the only things above the dust are the tops of the chimneys.
-- When a dowry goes down the public stair the bride stands at the bottom and calls out the use of each gift.
+- A bride calls out each gift on the stair. Anything that echoes goes down as land.
 - The first man up from a shift pours a little salt on the tongue of every relative waiting for news of a man still below.
 - When the mine breaks through a bedroom floor the family rent the room to the crew as a second way out.
 
 # Places
 - house | Kui of the Deep Purse | From the lip of the pit one looks down through nine courts of polished jade. On the floor of the lowest a procession of loaded mules looks like ants.
 - start | The Uppermost House | The beds stand level with the street. A miner whose lungs have given out can lie here in the sun and talk to old friends going down the stairs.
-- gate | The Guests' Balance | A great bronze pan hangs over the public stair. Visitors stand in it on arrival and again on departure to account for everything they have gained in the house.
+- gate | The Guests' Balance | The scales hang over the stair. A man may swear to his weight in front of a clerk. A body refiner goes on the freight pan.
 - market | The Buyers' Steps | Each trade has its own landing. The lowest belongs to the salt dealers, who have laid white slabs over the steps so that customers can taste the year's yield.
-- hall | The Court of the Balance | A road built to bear the Weight crosses the floor before the judge. On one side the clerks issue duties and on the other the paymasters count out wages.
-- mat | The Mould Loft | The young retainers sleep in bunks between the mint floor and the vault below it. The sand from the casting moulds falls warm through cracks in the ceiling.
+- hall | The Court of the Balance | Revenue keeps the mint keys in a box with the Kui arms. The family bought the box and everything in it the winter the army went unpaid.
+- mat | The Mould Loft | New hands sleep above the moulds. The Imbuement stamp burns through thin bedding. Old hands can read a man's trade on his back.
 - books | The Gallery of Uses | Every stone brought out of the first pit has a page here. The reader can follow a block of jade through a hundred hands to the last bead cut from it.
 - chamber | The Red Crystal | Fifty merit buys a night inside a crystal split down the middle. The halves draw together as the tenant breathes out and teach the chest to lift a mountain.
 - ring | The Copper Dish | A shallow bowl of hammered copper fills the courtyard. Heavy feet dent it and the smiths beat it smooth again between bouts while the crowd holds its ears.
 - yards | The Carriers' Stair | The steps grow higher towards the top. Strong men who start up with a load on either shoulder finish on hands and knees with the load tied to their backs.
-- kitchen | The Table of Salt | The long tables are cut straight into the seam. At the high end the family dine off gold and at the low end the miners rub their damp bread on the boards.
+- kitchen | The Table of Salt | Hua brides get a dish of white salt and a green spoon. The spoon has been in the family since the mine first struck water.
 - more | The Shaft of Offerings | A chain of baskets descends through a black hole in the court. The house feeds the shaft every night with the first goods made from the day's ore.
 - more | The Dead Men's Claim | In a wide gallery of white salt the dead miners sit on their old tool chests. Each owns the ground where he died and can sell the stone in it.
 
 # People
 - host | Kui Su'e | The Guests' Balance | A spare woman of sixty in plum silk. Salt has settled so thickly in her eyebrows that little flakes fall when she frowns. | Her father owns the mine in which he died. He has begun asking her for a living companion. She wants to know what he offers the candidates in her absence.
-- clerk | Kui Wenlu | The Court of the Balance | A large young man of thirty with a splendid hand. He writes the day's duties big enough to read from the next court. | His mother owns the mules. He has been sending men up the stair with loads meant for beasts to spare her the cost of replacing them.
+- clerk | Kui Wenlu | The Court of the Balance | A large young man of thirty with a splendid hand. He writes a little history of the green spoon for every Hua wedding. | The Hua want damages for a well. He needs a bride to read aloud that the spoon was green before the first shaft opened. His mother cut the date into it last night.
 - judge | Kui Yuzhen | The Court of the Balance | A white-haired woman of eighty with a blind left eye. She turns her chair to face whoever has the least money. | She freed a crew of debtors by declaring their work worth twice their pay. Her brothers have paid the magistrate to overturn her judgement. She needs a witness to the payment.
 - inn | Zeng Suhe | The Uppermost House | A woman of thirty-nine with a miner's shoulders and a persistent cough. She opens every shutter herself before the first shift. | She found oil under her father's lamp house. She wants to sell it to pay for a doctor and fears what her father will think of her.
-- mate | Lu Jianshi | The Mould Loft | A boy of sixteen with broad feet and a burn on his chin. He knows every noise the mint makes at night. | His people have broken moulds for the Kui for ten generations. He wants to cast the first coin with his own mark before his grandfather loses his sight.
+- mate | Lu Jianshi | The Mould Loft | A boy of sixteen with broad feet and a burn on his chin. He knows every noise the mint makes at night. | His people have broken moulds for ten generations. He cast a refiner's wage in a man's coin. Now he breaks his own work at dusk.
 - mate | Ruan Ahe | The Mould Loft | A woman of twenty-six with long arms and a narrow face. She weighs a parcel in her hands before opening it. | She carried silver up for a thief who paid her in lead. She needs somebody to identify his voice before the missing weight comes out of her wages.
 - mate | Jin Tongbao | The Mould Loft | A man of forty with a caravan guard's heavy walk. He sleeps in the lowest bunk with his boots on. | His wife sold their camels to buy his release from a salt gang. He wants a place on the western pay round so he can earn her another string.
 - master | Kui Xingyuan | The Copper Dish | A small, beautifully dressed man of fifty who moves with great care and offers his elbow to anyone climbing the steps. | He took the weight out of his lame sister's bones to let her dance at her wedding. He still carries it and wants a pupil to share it.
@@ -88,7 +88,7 @@ Kui Dezong gives {name} his seat and stands behind it to serve them. The dish is
 The Dead Men's Claim | Way of Earth | 13
 She takes the pupil into a gallery about to be abandoned. With a palm flat against the ceiling they learn to feel which grain is carrying the weight of the hill and set another beside it.
 Takes: A carrier who heard the rock begin to move and went back for the men at the face.
-Says: "There was time to get them out. Let us see how much time you could have given them."
+Says: "The dead have first claim under Earth. Ask how much roof they can spare."
 Forbids: Taking a prop away while anybody is still working beyond it.
 Leaves: She walks with the pupil to the mouth of the pit, pointing out each place where their work still holds.
 
@@ -138,9 +138,9 @@ Tap the underside of every step with a copper rod before the first load of jade 
 - A mule goes through to the knee. Its driver makes {name} hold its head while he gets the load off.
 ## Count the uses
 The Gallery of Uses | 3 | Investigation
-Follow yesterday's copper from the pit to the workshops and find a use for every shaving before the ledger shuts.
+Find a use for every shaving from yesterday's pour. Revenue claims any copper that hasn't a trade to answer for it.
 - A widow who makes clasps for burial gowns can use the whole sweepings. She gives {name} enough for a silver clasp of their own.
-- A smith has counted the same filings twice. He must take the difference back down in person and asks {name} to come with him.
+- A smith counts the same dust for wedding and burial. He asks {name} to find a widower getting married today.
 ## Wind up the baskets
 The Shaft of Offerings | 4 | Athletics
 Haul up the empty baskets after the dead have taken their share and lay them out for the weavers to mend.
@@ -196,8 +196,8 @@ Miners lost their pay for digging into a family tomb. Copy the names from the co
 ## Divert the salt water
 The Carriers' Stair | 6 | 2
 The men pouring hot copper at the mint are about to be scalded. Salt water is running down the public stairs towards their moulds. Open the old drain below the landing where the carriers stop before the water hits the hot metal.
-- The drain runs through a lodging for sick miners. Their beds are too wide for the door and the porters are away.
-- A salt dealer plugged the drain to fill his drying pans. His guards have orders to hold the plug until the pans are full.
+- The drain opens in a sick lodge. The refiners are chained to the beds for debt. The pay clerk has the key.
+- A Revenue man holds the plug for the salt duty. He'll take a wedding spoon in pledge if a Hua will put her name to it.
 - The iron pin holding the plug has rusted through. Whoever pulls it must stand waist deep in the first rush of brine.
 
 ## Bring down the bride price
@@ -301,6 +301,6 @@ Its rule: Whenever the mint pours a fresh issue the tenant must carry the first 
 - The paymaster wrote five years on his copy and five days on the mother's. The girl carries the second copy. Her mother will bring both before the judge if she can get out tonight.
 
 # Corners
-- In the barber's doorway a miner holds a mirror for his wife to see how much salt has settled in her hair.
+- The mine barber still pays a window tax on the view of the hill that used to be here.
 - Outside the wedding shop a clerk strikes out a bride's promise to give her heart before the dead can collect it.
 - At the bottom of the stairs a mason cuts little windows for the rooms that will be above ground when the neighbours dig.

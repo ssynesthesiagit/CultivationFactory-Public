@@ -77,7 +77,7 @@ With: Borrowed Ladles | Masaji puts the kitchen address under the belt knot wher
 - All the dancers in the first yard have had to go round again because a man at the last inn is trying to get a borrowed coat off over his hat.
 - A woman beside the Dry Spoon has tucked her bucket under one arm to show a clerk how much the bridal room has cost her.
 - A carpenter has brought a cup brimming with water to the cradle and a pilgrim has dropped a copper into it for luck.
-- Two guests at Ford Wash are trying to recognise their own quilts by the shape of the holes the sparks made at supper.
+- Two maids at Ford Wash dance on their master's quilt. He has come all this way to ask how they get it so white.
 - A couple on Palm Strand have found their knot twice and each remembers paying the rope worker in a different year.
 - A clerk has gone down to the beach to settle the price of a boat with a fisherman whose fingers are all busy mending a net.
 - The carter on Kitchen Path is paring a woody radish into a little ladder to show a pilgrim how to get into the loft after dark.

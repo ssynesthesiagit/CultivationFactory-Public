@@ -95,7 +95,7 @@ Set a little floor at the foot of a post marked one to eleven. Bet in even sums 
 - A driver at the exchange ramp keeps turning his brown wrap inside out to show the blue while Varuni keeps pointing at the bottom of her leech jar.
 - The first mule inside the great formation after a sea crossing has gone straight to the land gate and laid its muzzle against the salt line.
 - Two candidates for the Two Mantles have put their bedding on a wagon and are arguing over which of them has to teach the other to sleep in it.
-- A drummer on the bandstand has taken six coppers to play a slow march and a silver from the man behind to catch up.
+- The drummer takes six coppers to march the land men aboard slowly. A silver from the sailors and the tide wins.
 - A buyer at Sole Platform has brought his mother to stand on one dry patch while he tries to prove the other one belongs to the same fold.
 - Six divers in the migrant ward are trying to sit on the same board to show a court clerk how little room they would take up on the bench.
 - A judge at the lintel has read the directions twice and has come up in the next kitchen with a wet bag of someone else's flour.

@@ -15,7 +15,7 @@ trades: Walk back along the wheel ruts for lost gear, sell it to the family that
 - Thick Felt | The richest flock owners have a second layer of felt round their tents. A visitor waiting between the two can hear what price the family puts on the visitor's sheep before the flap goes up.
 - Night Chalk | At dusk Watch-Rider Khulan marks hub and axle together after the teams come out. On some mornings seventeen carts have moved a little farther. Their drivers put the wedges back and brush out the tracks.
 - The Fourth Stool | At the Stranger's Tent a notch in the guest post marks each free morning. After three a day's work buys another. From this stool beside the soup cart one can see the knife that takes a notch away.
-- The Warm Cut | The City That Walks circles the town on great ox platforms and leaves a deep warm trench. Its own people at the Tail pick first. Loose riders may search until noon. Then the crows come down.
+- The Warm Cut | The City That Walks circles the camp on great ox platforms and leaves a deep warm trench. Its own people at the Tail pick first. Loose riders may search until noon. Then the crows come down.
 
 # People
 - Ulgan Two Blankets | Dog Step | A broad man of twenty-eight with an old rope burn across his forehead, he folds a blanket for the dog before asking the owner anything. | He failed to catch the City twice. He offers his spare blanket to a fast rider who will take him alongside at dawn so he can hand back a purse before trying again.
@@ -37,7 +37,7 @@ trades: Walk back along the wheel ruts for lost gear, sell it to the family that
 
 # Powers
 ## Rut Returners
-a fellowship of salvage pairs | gear dropped by the town on moving day | Ulgan Two Blankets | 4
+a fellowship of salvage pairs | gear dropped by the camp on moving day | Ulgan Two Blankets | 4
 Each pair goes back along one set of ruts with two blankets. One holds the things they find and the other goes round anybody they pick up on foot. The family that lost a thing gets first offer before it goes on Ilbek's saddle blanket for sale.
 Secret: Four pairs owe the Fourth Sunrise a day's work for extra mornings at the Stranger's Tent. Ulgan wants Dolgui's losers to walk their rounds while they pay it off. He has put a pot of soup by the fifth cart for people who have staked their place indoors.
 Against: The Sixth Bowl | Dolgui takes a man's right to answer to his name. Ulgan needs two people able to give their names when they claim the price of a find.
@@ -59,7 +59,7 @@ With: Rut Returners | The walkers bring in the sheep that turn back after lambin
 
 ## Seventeen Spokes
 a company of wheelwrights | the fitting of spare wheels | Arluun Grey Knuckle | 6
-A wheel stands ready for each size of axle on the town carts. A wright who can tell the size from the track earns a place under the driest wagon. On moving day they run beside the last carts with the smallest spares round their waists.
+A wheel stands ready for each size of axle on the camp carts. A wright who can tell the size from the track earns a place under the driest wagon. On moving day they run beside the last carts with the smallest spares round their waists.
 Secret: Arluun owes the Grey Beaters seventeen buckets of grease for a carpet bearing the tracks of the night wheels. She has sixteen. She offers Togon a spare wheel for his meat cart if he will fill the last bucket before Sarnai counts the tails.
 Against: Little Boots Ring | Chogur has been cutting the ends off spare spokes to measure feet. The shortest would fit only a toy cart.
 With: Tail Fat Kin | Togon lets the wrights take the hard fat off the ladle to stop a borrowed wheel squeaking on the way back to its owner.
@@ -89,7 +89,7 @@ Stand a white ox and a black ox at the start of two three-step tracks. Bet befor
 
 # Goings
 - A woman at Dog Step has named the cart ahead and the dog beneath it and is waiting for the dog to give back the handle of her ladle.
-- Two men at the Hindmost Tray are trying to make an open hand larger by soaking it in warm milk.
+- Two men at the Hindmost Tray measure palms. The smaller hand gets to reach between the spokes.
 - A team from Black Kettles' Fires is leading home the first of forty oxen the City sends each summer for feeding its drivers after a grass fire.
 - A man has come out of the fifth Milk Tent wearing six bowls on his head and nobody inside will admit to selling him a hat.
 - A beater from the Khan's Tents is tracing wheel marks in the dust with her cane while Arluun counts the buckets behind her.

@@ -35,7 +35,7 @@ With: The Garden Twist | Their offcuts make good ties for planks too thin to tak
 - A covered bowl at the fourth wall has arrived with a pig's snout in close pursuit.
 - Two sailors are lying on their backs under the orders arguing over who was on watch.
 - A guest on the swing has asked to be woken when his feet point inland.
-- The post has shed a loop straight into the keeper's open sleeve.
+- The keeper covers the mouth of a guest counting doors at supper.
 - A woman is drying nine small towels on a rope meant for two ships.
 
 # Schemes

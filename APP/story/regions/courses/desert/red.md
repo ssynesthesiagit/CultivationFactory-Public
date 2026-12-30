@@ -54,3 +54,31 @@ Truth: Sand can trip a pursuer entering it. A fallen keeper can still command ne
 Lesson: Aila lets the dead escort through before she takes the footing from its keeper. Miru dives for the box and the guards turn at once. Aila calls her back. This time Toru draws the moving train on while the keeper struggles up. Beyond sixty feet the guards defend themselves and the riders lift the box clear.
 Set: Pace the distance from the sand fall to the turn and choose where a second rider can draw the train onwards.
 Gives: to separate a keeper from a moving escort
+
+## Azhenna
+Manner: She asks the class to put a price on the bit of chain in her lip. When the bids get high enough to buy a horse she starts to laugh. A pupil who can tell her which link shook first gets to ride with her.
+Before: She made the chain for the first tax box Lord Kes took. The buyer still has her promise to repay every coin lost through a bad weld.
+Holds: A smith who guarantees a lock ought to get a look at the wood it's nailed to before anybody hands over money.
+Of others: She lets Aila bury the practice chest anywhere she likes. She asks her to leave the end of the chain above the sand for the benefit of the horses.
+Class: Miru can take a buckle apart on a moving horse. Azhenna has her ride up to a prisoner and ask which buckle hurts. Toru takes charge of the horse while the two of them argue about it.
+Year: She needs the smith who cut the lock to speak in court while he still can. In spring she buys his account of the job. By summer she means to trace the lock through the dealers who bought the iron. Before winter she'll take the smith and the lock to Judge Asha on the same cart.
+### The Post Comes Too
+Truth: You can fasten a chain between things beyond your reach. A light post can come along with the load.
+Lesson: Miru tethers a rolling tax box to the post beside the painted mare. The post goes down the slope after the box and knocks the price of oats off the wall. She tries the stone mounting block instead. The box stops with enough chain left for her to open the lid.
+Set: Catch a moving chest from the saddle and show the class what takes the pull when the links draw tight.
+Gives: to choose an anchor that will stay put
+### A Hand in the Sand
+Truth: You can feel which way your chain runs and tell when somebody takes hold of it out of sight.
+Lesson: Toru follows a line of disturbed sand and finds Aila's broom. Azhenna asks him to close his eyes and take up the slack. He feels the chain turn under the track and a little tug comes back. He points to the hay cart just as Miru puts her head out to see why he's stopped.
+Set: Let a friend bury a tether in loose sand and call out the moment a hand closes on the far end.
+Gives: to follow a hidden link by feel
+### The Empty Saddle
+Truth: A chain fixed fast for an instant can catch a falling rider or check a violent pull.
+Lesson: Azhenna rides away with the chain round Toru's wrist. He pulls back so hard she comes out of the saddle. He tries to catch her by hauling harder and gets a mouthful of hat. On the next pass he fixes the link as she rises. She settles back with both feet in the irons.
+Set: Catch a stuffed rider as it tips from a saddle and leave the horse room to stop.
+Gives: to check a fall without hauling the rider towards you
+### A Hearing Across the Ditch
+Truth: You can stretch a chain into a firm bridge that holds long enough to bring a party across.
+Lesson: A witness comes to court on a litter. Miru throws a line over the ditch and the front bearer asks which hand she wants him to let go with. She spreads a bridge of links under his feet instead. The litter comes across so level the witness finishes shaving on the way.
+Set: Carry a full bowl between bearers over a bridge you make and keep the crossing open for their return.
+Gives: to lay a steady crossing for people with both hands full

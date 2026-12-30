@@ -35,7 +35,7 @@ With: The Painted Drakes | Their passengers witness the emptying of the baskets 
 - A dog in the wooden duck is doing all the talking for a party of archers.
 - A glue seller has stuck the two halves of a wager together and both owners are waiting for rain.
 - The heron has chosen a punt carrying a wedding party and the bride is steering for the shrine.
-- A man is taking bets on the roof of the pensioner's new privy.
+- An archer has spent his shot on a goose. The bay is full of sails.
 - The duck has come back with a nest in its tail and a live tenant.
 
 # Schemes

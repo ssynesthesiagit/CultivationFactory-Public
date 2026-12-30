@@ -6,7 +6,7 @@ import pytest
 from combat import aspect_versions
 from creation.forging import PIECES
 from creation.ways import Ways
-from story import arts, atlas, beasts, body, calling, cores, creeds, danger, dao, days, feasts, fight, folds, games, gm, great, ground, heights, hidden, houses, insight, lessons, lives, meets, models, mortal, mysteries, own, pace, papers, pictures, powers, realm, roots, sagas, sect, slip, souls, standing, table, tales, treasures, trial, walkers, walking, webs
+from story import arts, atlas, beasts, body, calling, cores, creeds, danger, dao, days, delves, feasts, fight, folds, games, gm, great, ground, heights, hidden, houses, insight, lessons, lives, meets, models, mortal, mysteries, own, pace, papers, pictures, powers, realm, roots, sagas, sect, slip, souls, standing, table, tales, treasures, trial, walkers, walking, webs
 
 
 QI = "Qi Cultivation"  # the path that everybody walks here who wakes
@@ -116,7 +116,7 @@ class Sheets:
         self.learn(one, art)
 
     def end(self, one):
-        self.kept.pop(one["data"].get("project"), None)
+        pass  # sheets go by name here, and somebody living may have the same name
 
     def drawn(self, one):
         return None  # the player has painted nobody
@@ -185,7 +185,7 @@ def play(tmp_path, monkeypatch):
             return ""
         if system == calling.PICK and coming != "Way":
             return "\n".join(f"{name} | It is yours." for name in re.findall(r"^(Way of .+?) \(", talk[-1], re.M)[:calling.MANY])
-        for judge, said, otherwise in ((lives.JUDGE, "LIFE", "NO"), (lives.FALL, "YES", "NO"), (papers.JUDGE, "READ COPY CLOSE GIVE SELL LOSE END", "NO"), (creeds.ARGUE, "ARGUE", "NO"), (creeds.DEED, "YES", "NO"),
+        for judge, said, otherwise in ((delves.END, "A B C D E", "NONE"), (delves.HOW, "Athletics", "Survival PLAIN"), (lives.JUDGE, "LIFE", "NO"), (lives.FALL, "YES", "NO"), (papers.JUDGE, "READ COPY CLOSE GIVE SELL LOSE END", "NO"), (creeds.ARGUE, "ARGUE", "NO"), (creeds.DEED, "YES", "NO"),
                                        (games.SIT, "PLAY", "NO"), (games.MOVE, "MOVE CHEAT LEAVE", "NO"), (feasts.JUDGE, "JOIN HOW", "NO"), (walkers.JUDGE, "WALK", "NO"), (webs.JUDGE, "MEET HELP", "NO"), (webs.DEED, "YES", "NO"), (webs.NOTE, "I", "I remember the sight."), (lessons.JUDGE, "LOOK DO", "NO"), (heights.MANNER, "MORTAL WEAKER SHOW", "NO"), (pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (fight.ABLE, "YES", "NO"), (realm.JUDGE, "OWNED PAID MET", "TURNED"), (souls.JUDGE, "YES", "NO"), (folds.FITS, "YES", "NO"), (beasts.EASED, "BREAKS SUITS", "NO"), (calling.ANSWERED, "ASK", "ANSWER"), (trial.ANSWERS, "WORD OUT", "BODY"), (trial.GOES, "OUT", "IN"), (danger.JUDGE, "Athletics Stealth Constitution Persuasion Insight", "NO"), (danger.GETS, "NO YES", "YES"), (gm.PRESENT, "YES", "NO"), (fight.KILLED, "YES", "NO"), (dao.JUDGE, " ".join(dao.WAYS), "NONE"), (dao.HOLDS, "CARRIED", "HOLLOW"), (sect.FITS, "FITS AGAINST", "NEITHER"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
                                        (treasures.SEARCHES, "THE Old", "NO"), (tales.REACHES, "YES", "NO"), (tales.ATTENDS, "NO", "YES"), (treasures.USED, "Nine-Breath Minor", "NOTHING"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"), (great.BIDS, "BID", "NOTHING"),
                                        (pace.TAKES_ON, "YES", "NO"), (pace.LEAVES, "YES", "NO"), (pace.STARTS, "BEGINS", "ELSE"), (pace.SLEEPS, "YES", "NO"), (pace.SEEKS, "YES", "NO"), (walking.SETS_OUT, "YES", "NO"), (pace.MEDITATES, "YES", "NO"), (insight.NAMES, "Cold", "Two Stones in the Sleeve"), (cores.GAVE, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
@@ -194,6 +194,9 @@ def play(tmp_path, monkeypatch):
         if system == pace.TURNS_TO:
             other = talk[-1].removeprefix("Also there: ").partition(",")[0]
             return other if "I ask her" in talk[-1] or f"How it stands: {other} find them" in talk[-1] else "nobody"
+        if system == delves.STEPS:
+            steps, does = talk[-1].partition("The steps:\n")[2].split("\nWhat they do: ")
+            return next((line[0] for line in steps.split("\n") if line[3:].removesuffix(" (walked before)") in does), "NONE")
         if system == standing.TAKES:  # whoever names it takes it
             things, does = talk[-1].split("\n")[:2]
             return next((one for thing in things.removeprefix("The things: ").split("; ") if (one := thing.partition(" (")[0]).removesuffix(atlas.WALKS) in does), "NOTHING")

@@ -10,7 +10,7 @@ trades: Sell an hour of darkness to the reapers and buy a sheaf tied tight enoug
 - The Flat Supper | Rice cakes slide under a bridge on broad leaves. Lie down on the bank with a copper between your fingers and take one as it passes.
 
 # People
-- Yukisada | The Night Acre | At 48 the night teacher has a white beard cut flat and a very low opinion of moonlight. | His fastest team has cut the same strip twice. He offers an evening's pay for a sober count of the bundles coming out.
+- Yukisada | The Night Acre | At 48 the night teacher has a white beard cut flat and a very low opinion of moonlight. | His team cut the same strip twice to keep a crippled reaper on the roll. He'll pay an evening's wage to smuggle the extra bundles past the tally man.
 - Hisaginu | The Sheaf Ford | A binder of 36 with hard little hands, she ties a knot before she agrees to anything. | A sheaf has sunk and come back full of barley. She offers a dry sleeping place for help finding the owner of the grain.
 - Toshimaro | The Shrine of Stubble | The keeper is 69, a tall man with grass seeds in his cuffs who never points directly. | The stalk has bent towards the cooking fires. He promises a winter bundle of straw for help finding the field that once lay there.
 - Enao | The Flat Supper | At 22 the cake seller has a round face and addresses customers sideways through the bridge timbers. | Her leaves keep coming back with the same clipped copper. She offers six cakes to whoever can watch both banks at once.
@@ -36,7 +36,7 @@ With: The Black Screens | The teachers supply a steady line of light feet to tes
 - A cake leaf has made the whole circuit with a clipped copper standing on edge.
 - The last man across the ford is trying to untie the bank he started from.
 - Two screens have been put round a patch of particularly outspoken frogs.
-- A tax clerk lying flat for supper has been mistaken for a bridge plank.
+- A tax clerk takes his turn under the sheaf. Nobody will say where the boat is.
 
 # Schemes
 ## The dry crossing

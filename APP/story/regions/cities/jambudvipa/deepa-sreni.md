@@ -1,7 +1,7 @@
 # City
 name: Deepa-Sreni
 size: town
-trades: Rent the far edge of a shop light for fine work and sell the soot to an examination clerk.
+trades: Ship lamps pay their way twice. Shops rent the spill of light and examiners buy the soot.
 
 # Places
 - The Needle Bank | Sewers sit on numbered cushions across the water from the shops. A copper rents the patch of light between two reflected signs until the first shutter falls.
@@ -10,7 +10,7 @@ trades: Rent the far edge of a shop light for fine work and sell the soot to an 
 - The Butter Stair | Runnels down the stair carry melted butter to lamps on the lower steps. A copper buys a hot cake wiped once across an empty runnel.
 
 # People
-- Torulavi | The Needle Bank | A half-spirit seamstress of 62 with silver lashes, she rents cushions and threads two needles at once. | Her best reflection has shifted onto open water. She offers 6 CC for a boat steady enough to finish a judge's cuff tonight.
+- Torulavi | The Needle Bank | A half-spirit seamstress of 62 with silver lashes, she rents cushions and threads two needles at once. | Her rented light has gone to sea. Steady a boat for 6 CC while she sews the judge's cuff. Tomorrow she'll sue the lamp.
 - Kadiruk | The Black Snow | A speaking black macaque of 28 buys lamp soot and shakes hands only after naming a price. | He owes a school six horns of ink that smell of fish. He pays 5 CC for a fresh scraping from a butter lamp.
 - Ennaveli | The Page Tent | A moth spirit of 19 with a wide white collar, she copies lessons and reads easily through cloth. | She found tomorrow's answers on the inside of her collar. She gives a free lesson to learn which pupil brushed against her.
 - Talumon | The Butter Stair | This smiling demon of 47 from a family of dairymen flips cakes with the flat of one horn. | His top runnel is draining sideways into a shop cellar. He offers breakfast for lifting the step while he plugs the cut.
@@ -37,7 +37,7 @@ With: The Water Cushions | The sewers supply the fine worn muslin that lets hot 
 - Three cushions have followed a moving reflection onto the same boat.
 - A cake buyer is waiting for the clerk to decide whether the top runnel counts as empty.
 - Kadiruk has sold a horn twice on the strength of a single successful answer.
-- A moth has settled on the tent with a correction in the margin of each wing.
+- The moth on the examiner's lamp has picked out a better answer on the floor.
 
 # Schemes
 ## A pocket for the smoke

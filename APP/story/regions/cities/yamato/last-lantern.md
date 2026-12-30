@@ -11,7 +11,7 @@ trades: Buy a goose that can settle a bet or a pair of soles for the descent.
 
 # People
 - Tomogisa | The Listening Coop | A goose tutor of 63 with a pink throat, she will argue either side for the price of an egg. | A bird keeps adding a silver to every stake. She offers half its value for someone to listen outside the sleeping floor tonight.
-- Naritoki | The Foot Library | The sandal lender is a short man of 41 who looks at the soles of callers before their faces. | He found a fresh uphill print among his returns. He offers new sandals to anyone who can find where the wearer came down.
+- Naritoki | The Foot Library | The sandal lender is a short man of 41 who looks at the soles of callers before their faces. | A pilgrim's soles came back worn uphill. He offers new sandals if you can find the man. He owes him the descent on his own back.
 - Chiyomine | Shrine of the Downhill Ear | At 36 the keeper wears her hair in two thick rolls and favours the ear facing the gorge. | A call for a ladder came back in her own voice. She gives a flask of oil to a climber willing to look under the ledge.
 - Bunshiro | The Lime Cushion | This white bearded landlord of 70 moves sideways through a room to avoid disturbing the outlines on his floor. | Two sleepers have left one outline between them. He offers free lodging to anyone who can collect the missing fare from the lower path.
 - Sekinoha | The Listening Coop | A goose walker of 16 with a high clear voice, she marches her charges in order of their vocabulary. | Her lead bird has agreed to pay a gambling debt. She offers three eggs for a witness who heard the wager from the start.
@@ -36,7 +36,7 @@ With: The Reed Judges | A talking bird can call the names of late customers down
 - Three pilgrims are comparing their white outlines to see who slept through the shell call.
 - A brass ring has rolled down the steps with six witnesses after it.
 - A guide has brought the whole fork of a cedar to prove where he turned.
-- The cliff has returned the last half of a request for clean straw.
+- Half a prayer comes back up the cliff. The guide pays for the rest.
 
 # Schemes
 ## The goose with two left feet

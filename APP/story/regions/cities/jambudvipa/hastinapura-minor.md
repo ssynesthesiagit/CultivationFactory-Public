@@ -1,7 +1,7 @@
 # City
 name: Hastinapura Minor
 size: town
-trades: Hire an elephant to move your house and a cook to persuade her to leave the kitchen behind.
+trades: Timber Gate moves a house at an elephant's pace. Budget for a cook she'll listen to.
 
 # Places
 - The Palm Bakery | Cakes baked in the shape of a driver's hand sell for a copper apiece. The customer presses his thumb into the dough before it goes on the stone.
@@ -36,7 +36,7 @@ With: The Five Impressions | A hand cake brings a reluctant pensioner out for th
 - An elephant has put a red leaf on a house whose owner is still bargaining over the rent.
 - A bather blows down the log and six little flour hands rise off the shelf.
 - A driver with ink on his thumb has signed his breakfast by mistake.
-- The hearth spirit is holding a mirror out of the window to see whether the pool is getting nearer.
+- An elephant has brought the kitchen back. The hearth god says he was never asked to move.
 
 # Schemes
 ## The travelling oven

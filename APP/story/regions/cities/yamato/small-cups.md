@@ -10,7 +10,7 @@ trades: Buy the missing half of a dinner service or rent a quiet tongue for the 
 - The Lip School | Rows of cups with rims of different thickness stand in a shallow trough. A copper buys a lesson in putting a cup down without leaving a sound.
 
 # People
-- Mitsukinu | The Shard Garden | A shard sorter of 47 with white dust in her lashes, she listens politely to both halves. | She found a piece fitting every cup on the front row. She offers a day's wages to anyone who can find the potter's mould.
+- Mitsukinu | The Shard Garden | A shard sorter of 47 with white dust in her lashes, she listens politely to both halves. | A shard fits every cup in a disgraced house. A day's wages if you can find the potter before the family grinds its crest off the lot.
 - Takayori | The Silent Tow | The tow master is 60, a narrow man with a broad back and a most forgettable face. | He remembers a fare who paid him to forget twice. He offers a ride for help returning the second payment without meeting the man.
 - Shigefusa | The Shrine of Dregs | A shrine keeper of 35 with a stained lower lip, he carries water in both sleeves. | The ring has risen higher than the rim. He offers clean water for a week to whoever can borrow a taller cup from the school.
 - Ayagiri | The Lip School | At 82 the teacher wears bells on her cuffs and can pour tea without disturbing either one. | Her best pupil has begun to clink at the sight of plum ribbon. She pays 4 CC for help finding who tied it to his stool.
@@ -35,7 +35,7 @@ With: The Matching Hands | The sorters save smooth white pieces to scrape the mu
 - A servant is trying a fragment against the teacher's front tooth.
 - The mare has found a fourth shoe on a stretch swept clean at dawn.
 - A guest has come back with his cotton to complain about the quality of the silence.
-- A school bell has fallen into the trough without making a sound.
+- A pupil sets down his cup like a lord. The teacher ducks.
 - The shrine cup has acquired a neat collar of wet clay.
 
 # Schemes

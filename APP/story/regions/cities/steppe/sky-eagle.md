@@ -33,9 +33,9 @@ With: The Running Cuffs | The furriers supply soft scraps for hoods and get the 
 
 # Goings
 - A courier has put both arms through the test sleeve and is coming down the slope very fast.
-- A wicker fox is standing on its hind legs while the furrier looks for the right tail.
+- A freed eagle is tearing the wicker fox to shreds. Her old hunter cheers.
 - An old eagle has put a piece of meat into an empty glove and is waiting above it.
-- The cook has let a pillow buyer skim the pot before he took his skewers out.
+- A hunter asks for the leg raw. The cook wraps it up and wishes her a good flight.
 - A party of hunters is riding away from a release with seven heads turned firmly forwards and one polished spoon held up behind.
 
 # Schemes

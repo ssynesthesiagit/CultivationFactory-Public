@@ -8,7 +8,7 @@ wrong there. One of those is drawn for each journey, and the next journey finds 
 The Cutter's Bride | A girl of 20 in a wedding kimono stained green to the knee, with a very good knife. | She lost her groom in there on the way to the wedding. She has found him since, several times.
 A bamboo forest a day wide, in which one hears nothing but creaking. It flowers once in a hundred years and dies of it, and since this spring it has been in flower.
 - It is hungry, as everything is that is about to die, and has moved its edge past the last two villages without cutting off a single light.
-- Each stem has a hollow with somebody in it, no longer than a finger, and they are all knocking.
+- Somebody a finger long knocks inside each stem. The cutters bow. A boy knocks back. His mates run.
 - There is a path as broad as a cart, swept, with a drum at every bend. It leads to where the groom's family has been waiting for guests since the day before yesterday.
 
 ## The Island of Nine Houses

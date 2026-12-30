@@ -19,8 +19,8 @@ trades: Buy a saddle that takes a whole skirt and sell the furniture that will h
 # Powers
 ## The Wide Seats
 A saddlers' guild | the fitting of side saddles | Cui Shoulan | 1
-A strip of quilted blue cotton hangs down each side of a finished saddle. For a silver the guild will let the rider have as many fittings as she likes. Her sisters generally come along to get their measurements taken too.
-Secret: Cui wants Pan to let her have the cotton packing from every sale of china. She has put his men on piece rates for bringing it round the back. They have begun unwrapping the big dishes before lowering them into the street.
+A strip of quilted blue cotton hangs down each side of a finished saddle. For a silver the guild will let the rider have as many fittings as she likes. Her sisters generally come along to get their measurements taken too. China comes down the street bare.
+Secret: Cui’s cotton kin want the public packing sheds. Pan’s men get paid by the piece round the back. A dish coming down bare tells him exactly how much of his crew now works for the saddle shop.
 Against: The China Steps Brothers | Pan charges the full price of a cracked dish against the cost of the packing.
 With: The China Steps Brothers | A rider can pay for a seat with the proceeds of a sale before the buyer has paid Pan.
 
@@ -32,11 +32,11 @@ Against: The Wide Seats | Each extra pocket costs the brokers a sale when a ride
 With: The Wide Seats | The saddlers send them the contents of every box that proves too wide for a beast.
 
 # Goings
-- A camel has put its chin on the highest chalk mark and the boy is waiting for it to finish chewing.
+- A Fire order pins the sale list to the door. Even the chair the auctioneer stands on has a price.
 - Two sisters are bidding against each other for the lid of a soup tureen they own between them.
-- Lu has hired a dancer to shake the last dates out of a borrowed wedding skirt.
-- A woman has brought her own door to Apron Alley to see whether she can ride out of it.
-- The brothers are lowering a fish bowl with the fish still going round inside.
+- A boy fills the fire buckets of a house already strapped to a wagon.
+- A rider leaves her saddle for a slower woman. Her house pays to keep the gate open.
+- Turn the best side of a departing neighbour’s cupboard towards the bidders.
 
 # Schemes
 ## The soft fall

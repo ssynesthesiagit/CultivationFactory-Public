@@ -95,7 +95,7 @@ Bet before any throw. Roll one fair six-sided die for the lock and leave it show
 
 # Goings
 - A tiger has put his stamped paw on a carter's seat and the driver is asking the clerk whether a tail left hanging off the cart has entered the city.
-- All the gates above a wedding breakfast have rattled except the little one where the bridegroom put his hat.
+- A wedding guest has put one hand in the soup. The stamp is fading and he wants to finish his meal here.
 - A borrower at the stamping bench has scrubbed his hand so hard that three small pale nails show through the black and the clerk has given him her stool.
 - An empty grain cart from Nandipura has rolled to the head of the queue and six newly married couples are following it with the grain on their heads.
 - The gate of a warehouse has rattled twice while a sword of Lohapattana lay alone on the scales inside.

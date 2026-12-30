@@ -293,4 +293,4 @@ Its rule: Leave the private bridge down for any bride who comes back from her we
 # Corners
 - At the ladder hire stall a monkey measures the customer's reach and takes a rung off for long arms.
 - Under the marriage bridge twelve women sit with baskets on their heads to catch flowers before they reach the dung.
-- A carpenter has built the first three steps of the proposed stair. People sit on them to argue the cost.
+- A carpenter has built the first three steps. The monkeys collect a climbing toll and spend it fighting the stair.

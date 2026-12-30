@@ -300,5 +300,5 @@ Its rule: Leave rice on the old site every evening until the first snow for trav
 
 # Corners
 - The Shoe Lip: in a crack under the lantern a pair of straw soles sprouts a green fringe every spring.
-- The High Roost: a rafter across the street holds the geese that have got too expensive to eat.
+- The High Roost: beggars sit up here to hear what the lords below offer for a way out.
 - The Thankful Stone: a hollow in a boulder fits a bent forehead and has a slot for alms just below.

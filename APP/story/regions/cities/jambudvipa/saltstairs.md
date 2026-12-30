@@ -44,7 +44,7 @@ With: The White Hem Society | Salters feed the players between shows and lend th
 
 # Goings
 - A potter is bidding for the weakest pan on the Egg Stair because his ducks have taken to laying in it.
-- At the Yellow Kitchen a man has come to collect the extra leaf of rice with his nose tied up and his wife to lead him out.
+- At the Yellow Kitchen a hide man has refused his extra rice. The shadow play showed him who went hungry on the way back.
 - The temple is sending a pupil down each side of the cistern to find which rich house has begun washing a cart in its drinking channel.
 - A sawyer has found a wedding ring in the dust under the bench and three men have offered to buy the handful at the bone setter's price.
 - The salters are practising their flood alarm by tugging the toes of the next sleeper until he sits up.

@@ -1,7 +1,7 @@
 # City
 name: Chandraketu
 size: town
-trades: Hire a dry pair of shoes at sunset and sell the prints they leave to a man with a case before the night bench.
+trades: A shoe hired at sunset can earn its keep by dawn. The night bench hears both feet separately.
 
 # Places
 - The Sole Library | Pairs of wet footprints dry on square tiles under numbered shelves. For 2 CC a clerk will lay out the last six callers at a door in order.
@@ -10,7 +10,7 @@ trades: Hire a dry pair of shoes at sunset and sell the prints they leave to a m
 - The Oyster Stair | At the foot of the stair oyster shells open in time with the tide. Put a copper in one and leave a message for the next opening.
 
 # People
-- Ayilumi | The Sole Library | A footprint clerk of 55 with a long magnifying lens, she walks sideways to leave a narrow record. | She filed a judge's feet under a thief's name. She offers 6 CC for a clean print from the judge before he hears the case.
+- Ayilumi | The Sole Library | A footprint clerk of 55 with a long magnifying lens, she walks sideways to leave a narrow record. | She filed the judge's print under a thief. She pays 6 CC for a fresh one. If it matches she'll ask him to step down.
 - Muttiran | The Other Bank | A talking otter of 29 with silver whiskers, he stitches soles on his belly and bargains quite ferociously. | He has made two left shoes for a customer who turns round in the glass. He offers a fitting for someone to walk the other way.
 - Polaveli | The Late Breakfast | A demon cook of 72 from a fine house of astronomers, she wears a pearl over each eyelid. | Her sunrise has been painted over a real window. She gives breakfast for help getting a little daylight in without spoiling the clouds.
 - Kadalurmi | The Oyster Stair | A stair spirit of 88 with a rough grey face, he reads the outside of a letter by touch. | A shell has shut on his thumb and he cannot reach the next step. He offers a tide of free messages for a little vinegar.
@@ -37,7 +37,7 @@ With: The Heel Readers | The readers store a dry pattern of every sole the cobbl
 - The painted sun has a fried fish stuck across its face.
 - A shell has given back a message in two halves to men on different steps.
 - A customer is hopping to keep his good reflection dry.
-- Six left shoes are lined up for a hearing on a single right of way.
+- Six left shoes have accused the moon of being out on the wrong night.
 
 # Schemes
 ## The pearl in the heel

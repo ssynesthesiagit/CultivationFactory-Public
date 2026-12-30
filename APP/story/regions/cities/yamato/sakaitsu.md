@@ -94,7 +94,7 @@ Eight piers numbered zero to seven run clockwise round a model moat, even number
 # Goings
 - A baker has climbed to Wind Loft with the knife still in his loaf and is waiting for a black square before he cuts down.
 - Six widows are taking turns knocking at the granary with the copper heels of their weighing rods.
-- A boatman has tied a cabbage leaf over the key duck's tail to keep a real drake from following him home.
+- A buyer bids his grandson's harvest. The boy at his elbow wants to know which field to start on.
 - At Falling Bowl one grain sticks to a seller's wet thumb and three buyers have offered him their best drying cloths.
 - A young merchant has rolled both cuffs back to call a runner and drawn men from opposite ends of the roof.
 - The man who came down to dinner from the first relay towards Hoshigura has been sent back up with his bowl because the price has turned again.

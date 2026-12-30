@@ -6,7 +6,7 @@ Trace: A bride tips out seven little cups and a smell of soup.
 Trace: The stable boy sells straw cut to finger length.
 Word: She gets six fares out of a donkey and makes him walk on his knees.
 Wants: Enough saved on freight to have water brought to her mother's bed every morning.
-Hides: Her mother walks quite well. She likes the water boy.
+Hides: Her mother walks quite well. She likes the water boy. He lives beyond the dome and a daily errand gets him through the gate.
 Says: "Listen to that. Somewhere in there a man has packed a handle."
 Gives: carry | anything that fits down a jar neck for two coppers
 Road: A donkey stands across the path. Under its belly a woman lies with an ear to each pannier in turn. She beckons {name} down beside her. There is a scratching on the left. A gold merchant has paid her very well to leave the wax on that one.
@@ -23,7 +23,7 @@ Trace: Several saddles wear a neat pink patch inside.
 Trace: A groom has six different accounts of a woman's height.
 Word: He's asking for a woman by name and will pay her weight in lime.
 Wants: To bring her back through the gate where she once made him kneel to hold her stirrup.
-Hides: The order says to give her a letter. Bringing her in is his own idea.
+Hides: The order says to give her a letter. He means to have her dispute it in person. Under the dome even a fugitive with a case gets a hearing.
 Says: "I'd remember a seat like yours after a year of rain."
 Gives: tell | which stable changed a rider's mount for a fresh hank of wool
 Road: At the fork a man offers {name} the loose end of a very long thread. The other end runs under a sleeping rider's saddle. He needs someone to draw it gently while he measures the worn part. The horse opens its mouth wide enough to show a pink patch inside.
@@ -40,7 +40,7 @@ Trace: A row of heel marks goes uphill into a pond.
 Trace: Two moneylenders are trying to buy the same black coat.
 Word: She can tell who spat behind a coffin by tasting the dust.
 Wants: To hear somebody say the funeral looked poor until she came in sight.
-Hides: She dictates the account to the mare first and cuts anything that makes her laugh.
+Hides: She dictates to the mare first. What makes her laugh goes into a second account for the men betting on the dead man's next birth.
 Says: "Wave now. They'll ask if you did."
 Gives: teach | how to take a bend backwards for a turn on a nice horse
 Road: A mare comes round the bend alone. A woman follows backwards at a run. She waves {name} off the path with both hands. Behind her a funeral is gaining speed. The bearers have found wheels under the bier and the road goes steeply down to the water.
@@ -57,7 +57,7 @@ Trace: A stone hearth has a seat worn smooth on the side away from the path.
 Trace: The poorest hut smells of fried dough.
 Word: They drove a king another day's walk with a single onion.
 Wants: One whole day when nobody calls for more.
-Hides: They have paid for a hut on the far circuit. The guide there uses a drummer.
+Hides: They paid for a hut on the far circuit. The guide there hired a drummer to argue that a hermit who sleeps through lunch has accomplished very little.
 Says: "Do you want peace with that or will you eat here?"
 Gives: sell | a pan of crisp onion ends for one copper
 Road: A loud hiss brings {name} to a clearing. A cook is pouring water into hot sand behind a screen. On the other side a dozen pilgrims sit waiting for breakfast. The cook mouths a question about flour and points to the wet white mess under a split sack.
@@ -73,7 +73,7 @@ Does: Gold dealers at Suvarnapatha hire him when the two ends of a balance disag
 Trace: An iron bar circles the neck of a stone horse.
 Trace: The gold stalls have moved out from under the upstairs rooms.
 Word: He weighed a whole caravan and found the queen a grain short.
-Wants: To get the same weight for a day's work at both ends of the gold road.
+Wants: To get both ends of the gold road to weigh a porter's day with the same weights. Outside the dome the walk home weighs nothing.
 Hides: He grows heavier each morning. A porter has to lift his eyelids after sleep.
 Says: "Take your hand off the table while you still own the fingers."
 Gives: tell | the weight missing from a sealed load for half the shortfall
@@ -90,7 +90,7 @@ Does: She blows a breath under a handful of grit from the High Pots. The lightes
 Trace: The bakery has a window one can see through at last.
 Trace: The top of the lard is grey and perfectly flat.
 Word: She eats the finest dust and can see the road through a wall.
-Wants: A stall where she can smell hot cakes all day and buy as many as she likes.
+Wants: A stall inside where she can smell hot cakes all day. Her best proof of residence so far is the grit in her lungs.
 Hides: Her breath fails on an empty belly. Her best customer keeps her hungry till noon to get a lower price.
 Says: "That bun there. I'll show you what it's been rolled in."
 Gives: sell | a thumb of polishing fat for two hot cakes
@@ -108,7 +108,7 @@ Trace: A fly can go clean through the town wall at eye height.
 Trace: The quarry hands take dinner on the far side of the hill.
 Word: He asks permission of every stone and spares the ones that cry.
 Wants: To open a cart road wide enough for his teacher's great stone bed to go home level.
-Hides: The bed holds the last wind he failed to fold. It has been blowing against the lid for eighty years.
+Hides: The bed holds the last wind he failed to fold. It has been blowing against the lid for eighty years. He pays its lodging. The quarry court let the wind bring a case for wrongful confinement.
 Says: "Would you be so kind as to step behind me? Your sleeve as well, please."
 Gives: hire | a hand to walk the far side of a proposed cut for a quarry master's wage
 Road: A parasol dips to {name}. Its owner asks very gently how many people came through the pass this morning. He has had twelve answers from the far side of the rock. The foreman insists there were eleven hands. A thirteenth knock comes from directly under the foreman's stool.
@@ -142,7 +142,7 @@ Trace: A long sweet smear ends in the landlord's lap.
 Trace: Dogs sit in a row facing uphill.
 Word: She races potatoes for silver and has beaten a horse going up.
 Wants: A clean win over the boy who can catch one in each cheek.
-Hides: She pares a flat on his potato. He eats the shavings while she works.
+Hides: She pares a flat on his potato. He eats the shavings. His father won with a split lip and the family expects him to go one better.
 Says: "Swallow first. I can wait to be insulted."
 Gives: sell | a hot potato in a twist of bark for a copper
 Road: A bamboo gutter shoots out of the hedge at the feet of {name}. Down it rolls a purse with a scorched corner. A girl runs along the bank yelling to let it run. A man below has his mouth wide open and his eyes screwed shut.
@@ -159,7 +159,7 @@ Trace: A mound no longer than a thumb has fresh flowers on it.
 Trace: The inn lute turns easily with a mitten on.
 Word: He can tell which wreck a peg came from by the tune it plays in the ground.
 Wants: A grave for every member of the boat band he used to lead.
-Hides: He has sold the same man's place in the band to two grieving families.
+Hides: He sold the same man's place to two families. Neither will admit they never got a body. He goes to both shrines to keep the doors shut.
 Says: "Give it here. You ought to be able to tune up in the dark."
 Gives: mend | a slipping peg for the old wood and a bowl of broth
 Road: A little funeral takes up the width of the causeway. The old man in front asks {name} for a fingernail to lift the tiny coffin lid. Something inside is rattling in time with the waves. The woman carrying the coffin says she buried the peg yesterday and left this one empty on purpose.
@@ -175,7 +175,7 @@ Does: They board at Funazu to keep a paid flag flying all the way through bad we
 Trace: A pillow hangs halfway up a mast.
 Trace: The chandlers have sold out of needles with a bend in them.
 Word: They went overboard tied to a flag and towed the ship home.
-Wants: To keep a place on the boat that took their family off a burning slope.
+Wants: To keep a place on the boat that took their family off a burning slope. The hull has changed hands. Their debt goes with the keel.
 Hides: The captain sold her twice. They recognise the old hull by a burn under the cook's bench.
 Says: "I'll let go when the man who paid for it does."
 Gives: mend | a torn hoist without lowering the flag for a bunk to the next port
@@ -192,7 +192,7 @@ Does: She trades new sandals for old at the ferry queues. Needle Street tattoois
 Trace: A basket of new left sandals stands by the ferry.
 Trace: A tattooist has drawn the same short dead end on both arms.
 Word: She buys lost roads and walks them in her sleep.
-Wants: To find the patch of grass that stopped her feet itching for one blessed afternoon.
+Wants: To find the grass that stopped her feet itching. A pilgrim offered to show her and she thanked him so beautifully he went away.
 Hides: She has been selling the way to her own privy as a short cut through the crater farms.
 Says: "If you went back for your hat I can get another copper."
 Gives: sell | fresh sandals for a worn pair with a clear road in them
@@ -210,7 +210,7 @@ Trace: An old receipt bears a fresh bite.
 Trace: A collector has gone home early to see whether his father is in.
 Word: He brings fathers back at the old rate and keeps half of each.
 Wants: To learn why his own father always paid the full new price.
-Hides: His father worked the other end of the chain and took a cut.
+Hides: His father worked the other end of the chain and took a cut. He has been paying it back at the new rate all his life.
 Says: "Will you have him with his teeth or as you last saw him?"
 Gives: tell | the last price a father paid for a crossing for a rubbing of his seal
 Road: At the chain a man calls out of a dozen different mouths. One voice begs {name} to sink the receipt in his hand. A captain holds a lamp under it to read the sum. From the far end of the chain the very same voice calls for the lamp to come closer.
@@ -227,7 +227,7 @@ Trace: Six circles of wet earth skirt a bone dry barrel.
 Trace: The fruit seller gives away oranges with a black spot on top.
 Word: They keep thunder in a barrel and feed it orange peel.
 Wants: To get through a proposal of marriage without wetting the family indoors.
-Hides: The last family liked the rain. They objected to the barrel at dinner.
+Hides: The last family liked the rain. Nobody thought to set a place for the barrel till it was too late to ask who lived in it.
 Says: "Quick, while I still feel it coming."
 Gives: hire | someone to hold the barrel steady for half a basket of fruit
 Road: A barrel rolls uphill against a strong wind. A hand pops out through the bung hole and waves at {name}. Across the path an orange seller is spreading her good coat over a patch of dust. She shouts that she bought the rain and wants it right there.
@@ -243,7 +243,7 @@ Does: She sells armies the knack of keeping their feet when the front rank break
 Trace: Boot tops stick out of the parade ground like cups.
 Trace: A horse stands very still on a door laid flat.
 Word: She buried a whole company standing up and dug out only the officers.
-Wants: An army that will hold its ground after she lifts her foot.
+Wants: A captain willing to take the first step back in sight of his clan. In Slagmouth they offered her a mule to show him how.
 Hides: She cannot lift it until somebody else takes the first free step.
 Says: "That's deep enough to be brave in."
 Gives: teach | how to get one heel free under a press of men for a day digging
@@ -261,7 +261,7 @@ Trace: A stick left by the shrine has put out a leaf.
 Trace: A line of pilgrims has sunburn down one side only.
 Word: He can squeeze an orchard dry and carry the juice over his head.
 Wants: To have as many people waiting for him as wait for his younger sister at her gate.
-Hides: She gives out free fruit with his share of the money.
+Hides: She gives out free fruit with his share. He owes the road for carrying him home after the burn and she won't let him pay it off.
 Says: "Count them again. Include the ones lying down."
 Gives: guide | a cool walk to the next offering house for the peel of every orange eaten
 Road: A moving patch of shade reaches {name} long before the people under it do. The front walkers are bent double. An old man at the back asks how many pilgrims went ahead with a woman in green. Someone under the shade holds up both hands and starts folding fingers down.
@@ -278,7 +278,7 @@ Trace: Two sailors are sleeping head to heel on a striped mat.
 Trace: A melon stall has a round hole for each melon.
 Word: She can fit a ship on a mat if they take out the mast.
 Wants: A strip of shore wide enough to spread out in her sleep.
-Hides: She owns half a room with her sister. Neither will give up the sunny half.
+Hides: She owns half a room with her sister. Both sleep by the door. The sunny half belongs to whoever comes back last from their father's crew.
 Says: "Can you breathe in a little till the witness goes?"
 Gives: mend | a mat edge for the width of a little finger off the long side
 Road: A woman kneels with her shears open beside a sleeping deckhand. His mat has caught in a capstan and begins to wind in. She calls to {name} to take his feet. His eyes open. He clings to the mat and says his money is sewn into the edge.
@@ -295,7 +295,7 @@ Trace: Radish leaves poke out of the seams in a hatch.
 Trace: The baker's new shutter sprouts cress in the rain.
 Word: He has crossed the ocean lying down on a farm the size of a door.
 Wants: To grow enough land under him to stop feeling the sea.
-Hides: He feels sick on shore now too. Only digging helps.
+Hides: He feels sick ashore too. Only digging helps. When a captain asks him to stay for another run he digs till the ship is out of sight.
 Says: "Tell me when that hill goes past again."
 Gives: sell | a square of cress with roots for a loaf and the frame back
 Road: A little square of earth floats past the ship with a man's face in it. At the hail from {name} he raises his head. His feet are hooked under another frame where a hen sits quite dry. He asks which end the boat intends to lift first.
@@ -312,7 +312,7 @@ Trace: A cork bobs in the wash basin tied to the plug by a fine braid.
 Trace: The crew eat supper with one hand behind their backs.
 Word: He fishes up drowning men by the beard and throws the bald ones back.
 Wants: To get a rope aboard every ship too poor to donate a boat.
-Hides: He lets the worst pupils out for free after the paying ones leave.
+Hides: He lets the worst pupils out for free after class. A bad knot at sea will come round to his own throat soon enough.
 Says: "See that bit you want to pull? That's your thumb."
 Gives: teach | a rescue loop one handed for a fish on the first clean escape
 Road: An empty boat trails a rope across the bow. A bearded man catches it and passes the slack to {name}. At once the rope pulls hard from below. He shows an open palm for wait. The boat rolls enough to show fingers working at a knot under the keel.
@@ -329,7 +329,7 @@ Trace: A row of cups stands upside down on a torn sack.
 Trace: Half the street is cooking the same cheap beans.
 Word: She won a fleet with a cup of beans and ate the admiral's share.
 Wants: The thrill of opening something worth more than the boat under her feet.
-Hides: She can tell pepper through six layers of sailcloth and never bids on it. It takes the fun out.
+Hides: She can smell pepper through six layers of sailcloth. She won't bid. The last pepper sack paid for the passage of every soul in her boat.
 Says: "Put your nose right up to it. It's had a bath."
 Gives: sell | one guess at a sealed sack for a cup of rice
 Road: On deck a sack gives a little jump. Everyone who bought a guess steps back except one sailor who says he bought it alive. The buyer hands {name} the knife. A second jump takes the sack right to the rail and a wet patch spreads under it.
@@ -363,7 +363,7 @@ Trace: The back bench stands on a stack of worn sandals.
 Trace: A fishmonger asks the price of fish in a rector's voice.
 Word: They stole the rector's voice and charge him to give it back each morning.
 Wants: To hear the answer once.
-Hides: They spend the whole fee on places for their older brothers. Neither remembers a word after class.
+Hides: They spend the fee on places for their older brothers. Neither remembers a word ashore. Give them the tiller and they can sing the whole lesson.
 Says: "That's a fine question. Do you want it to sound expensive?"
 Gives: teach | how to keep a question through a night of bad dreams for a dry cushion
 Road: The passengers are holding a lesson on the afterdeck. A young person on a pile of cushions asks {name} to lend a mouth for a moment. The captain starts answering before the question comes out. Every pupil reaches for a brush. There is only one pot of ink.
@@ -379,7 +379,7 @@ Does: She takes ships across water too deep for a line. She lifts the bottom wit
 Trace: A deep sea fish lies flat as paper on a roof.
 Trace: A pilot's line has a single knot black with cold mud.
 Word: She brings up the bottom to look for a coin she lost as a girl.
-Wants: To sound a stretch of sea where her first captain called her a liar in front of the crew.
+Wants: To sound the place her first captain called her a liar. He said it over supper. She had just given him a bearing.
 Hides: She cut the line that day when something below began tying knots faster than she could count.
 Says: "Mind your ears. Open your mouth as wide as you can."
 Gives: guide | one deep crossing for a share equal to the captain's
@@ -396,7 +396,7 @@ Does: He carries word of a death ahead of the Home Bearers. At each lodging he l
 Trace: A pair of shoes has walked the length of a room into a wall.
 Trace: The landlord has chalked the way home on the floor beside each bed.
 Word: He carries a whole army in his trousers and they all want leave.
-Wants: To feel his own feet turn towards a house when the hour is up.
+Wants: A house his feet will turn to of their own accord. The Bearers ask him for a birthplace. He gives them the names of a crew.
 Hides: He sold his place at the family hearth to pay for his first good shoes.
 Says: "Undo one stitch. We'll see which way the knee goes."
 Gives: carry | a last walk as far as the next lodging for a pair of soles

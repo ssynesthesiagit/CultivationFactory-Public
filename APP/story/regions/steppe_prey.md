@@ -1,4 +1,4 @@
-What passes, the country, the nearest town, how many would fight, their levels and the worth in gold taels.
+What passes, the country, the nearest camp, how many would fight, their levels and the worth in gold taels.
 What can be seen, who leads them, what they carry and who will come after it.
 One of the last two things is true.
 
@@ -126,7 +126,7 @@ Lead: Gan | He is 30 and his beard is tied beneath his chin. | He charges twice 
 Load: Nine bales of raw silk, a bag of bronze clappers and three coils of camel hair rope would sell to a tent maker.
 Whose: The Slow Camels took payment for delivery at the wall. They send their weight master down the line immediately and offer seven gold taels for a name.
 - Each clapper fits a bell on a load already paid for at the first row.
-- The lead camel kneels at the smell of water and the bales slide forward together.
+- The lead camel knows the song for unloading. A porter hums it at every steep bank.
 
 ## The Thaw at Antler Camp
 reindeer sledges | snow | Antler Camp | 7 | 2 4 | 130

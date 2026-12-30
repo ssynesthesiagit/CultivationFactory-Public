@@ -87,7 +87,7 @@ With: Morning Breathers | Elli keeps a gatherer at the hedge to listen for word 
 - An apprentice has come up from the copper pit with a new band round her waist and a bamboo shoot hard on her heels.
 - The boatman who took a patient to the wrong island has come back with a cure for a cough he picked up on the way.
 - A party of spectators is paying a lily to look at each of them in turn while a judge decides whether the first face it saw in the canal counts.
-- The pruners have set two places on the far side of the supper table for whoever trimmed the other half of their hedge before breakfast.
+- Half the gardeners outside the dome have sent in a petition by root. It has come up under the judge's chair in two fine rows of bitter beans.
 
 # Schemes
 ## The ledge for the unwanted

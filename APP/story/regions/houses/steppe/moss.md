@@ -295,5 +295,5 @@ Its rule: When the last herd comes in hungry the holder must let the deer eat th
 
 # Corners
 - The milk seller's mother keeps the spare ivory thimbles on her fingers and can still sew with them all on.
-- Behind the guide tent an old mare watches the reindeer go by and turns her head when somebody laughs.
-- Under the book sledge a copyist offers a scrap of bark to anybody who wants to try a knife.
+- An old mare leads the deer across the ice. Her rider walks last, collecting the wagers.
+- The copyist cuts a route in bark. His son holds it up to the light to find the thin ice.

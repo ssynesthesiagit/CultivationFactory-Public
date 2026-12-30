@@ -299,6 +299,6 @@ Its rule: Compare the oldest face with your own each morning. Copy any new line 
 - The guards made a false map to catch smugglers. It leads to the gaol. {who} has been promised a pardon for finding a willing guide.
 
 # Corners
-- The Fritter Window: a pair of shears hangs from a hook beside the pan and the batter is sold by the inch.
+- The Fritter Window: a pair of bear paws in batter costs less if you can show the cook where the originals went.
 - The Sunning Rail: a long rail over warm stones carries the elbows of men waiting for a fresh stroke to dry.
 - The Lost Sleeve: a small boy flies a kite pieced from the best red silk a captain ever had cut away.

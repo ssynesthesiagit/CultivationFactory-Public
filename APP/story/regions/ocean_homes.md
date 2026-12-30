@@ -3,13 +3,13 @@ The seller keeps a secret. Three improvements are for sale, and trouble comes wi
 
 ## The Shirt Boat
 village | 1 | 15 | 1
-The hoops over your bed carry the village wash. For three coppers the washers let a traveller sleep here under a whole crew's clean shirts.
-Comes with: A little stove dries the last cuffs and heats your tea.
-Seller: Pao | She has saved enough for a shop. She let a debt collector sew red thread into the shirts lent to survivors he wants followed.
+For three coppers a traveller sleeps under a crew's washing. By morning the shirts have dried on the hoops over your bed. One always hangs within reach of a wet hand at the rail.
+Comes with: A cuff dries over the little stove in the time it takes your tea to boil.
+Seller: Pao | She has enough for a shop. A collector paid her to mark the loan shirts of runaways in red thread.
 Better: workshop 3 | Fit a board across the bow for beating salt out of cloth.
 Better: bath 4 | Sink a tub between the benches to catch the warm rinse water.
 Better: quiet 6 | Put a reed screen round the bed for late mornings.
-Trouble: A wet man asks you to pick out the thread. The collector is paying three coppers to spend the night.
+Trouble: A wet man asks you to unpick his collar. At the rail the collector holds up three coppers and asks which shirt is his tonight.
 
 ## The Eel Basket
 village | 1 | 30 | 1
@@ -23,23 +23,23 @@ Trouble: At dawn each boat sets sail for a different shoal. Both cooks have left
 
 ## The Loft over the Tide
 village | 2 | 75 | 3
-Sun comes up through the gaps in the floor when the tide covers the white sand. The whole ceiling ripples above your bed.
-Comes with: A naga boatwright keeps her tools on the underside of the floor. She mends your boat for the use of the space.
-Seller: Sui | She wants to walk to work at low tide. She gave a pearl lender a view of the boatwright's customers through a loose board.
+At high tide you can watch the boatwright at work through the cracks under your bed. She comes up for the nails you drop and leaves a little fan of white sand on the floor.
+Comes with: The naga boatwright mends your boat for the use of the underside as a tool rack.
+Seller: Sui | She wants a shorter walk at low tide. She rented a loose board to a pearl lender so he could watch the divers come for repairs.
 Better: workshop 12 | Fit grips below so the boatwright can straighten bent rudders.
 Better: hall 15 | Extend the floor to meet the next loft for shared suppers.
 Better: wall 8 | Drive poles round the sand to break the surf.
-Trouble: A diver comes up through the loose board with a hook in his leg. The lender offers to clear your rent for a season if you hold him.
+Trouble: A hook pulls the board up. A bleeding diver asks you to hide his boat. The lender offers a season's rent to hold him until the bank swimmers arrive.
 
 ## The House of Spare Oars
 village | 3 | 150 | 5
-Sixty steering oars make a roof over a low stone house. On hot evenings you can turn the blades edge on and let the breeze through.
-Comes with: A retired pilot oils the shafts. He tells you which boats each one brought home.
-Seller: Ren | He is taking a rescue crew north. He pledged the roof to replace the oars his pupils broke in the surf.
+Sixty steering oars roof the house. At supper the old pilots come to turn the blades edge on for air. Each still reaches for the oar of the last boat that let him steer.
+Comes with: A retired pilot oils the shafts and teaches you the homeward turn of each boat.
+Seller: Ren | He takes a rescue crew north tonight. He promised the roof to hands whose oars his pupils broke in the surf.
 Better: hall 25 | Lay a practice deck where pupils can learn to steer in pairs.
 Better: garden 9 | The pilot will grow melons in the shelter of the blades.
 Better: workshop 18 | Install a long bench for fitting handles to suit each hand.
-Trouble: A rescue boat comes for six oars in driving rain. The pilot finds fresh cuts halfway through every shaft within reach of the lane.
+Trouble: A crew want six oars in driving rain. The pilot finds cuts in every shaft facing the lane. The old men have sawn their own oars short to fit the little boats they can still take out.
 
 ## A Cabin Cut Free
 town | 1 | 60 | 2
@@ -63,33 +63,33 @@ Trouble: The couple sail backwards up the slip for the third time. They want you
 
 ## The Jar Ferry
 town | 2 | 240 | 8
-Blue jars line the little ferry from end to end. In Deep Heat the cool place to sleep is in the curve between two rows.
-Comes with: A potter replaces each jar that cracks if you carry his ice home from the south.
-Seller: Rei | She has bought a faster boat. She filled the jars with drinking water promised to a crew stranded in the calms and sold it on the way.
+The jars on this ferry stay cold through Deep Heat. Sleep between the rows. A thirsty passenger calling through one blue mouth can wake you at the other end of the boat.
+Comes with: A potter replaces cracked jars if you bring his ice up from the south.
+Seller: Rei | She bought a faster boat by selling water twice. The crew waiting in the calms still have the stoppers she gave them as receipts.
 Better: strongroom 26 | Fit a dry chest inside the largest jar.
 Better: bath 18 | Set a shallow copper tray out to warm cold water in the sun.
 Better: guard 32 | Hire a night rower to keep thirsty hands off the lids.
-Trouble: A boat drifts in carrying the stranded crew's last water ration. Their captain sent it back to pay for a tow. His mate begs you to leave tonight.
+Trouble: A boat drifts in with the crew's last ration. Their captain sent it to pay for a tow. His mate has a stopper that fits your biggest jar and wants it filled tonight.
 
 ## The Borrowed Ear
 town | 3 | 330 | 11
-Put your ear to the hollow mast in the sitting room. You can hear a boat coming round the headland well before the dogs get up.
-Comes with: A half-spirit with seal whiskers names each crew by its stroke and takes your parcels down to meet it.
-Seller: Mok | He is losing his hearing. He ran a second hollow cane from the mast into the room where pilots teach their verses.
+Through the hollow mast in your sitting room you hear oars before the bow clears the point. The dogs have learnt which stroke brings the butcher. You can tell by the scratches on the door.
+Comes with: A half-spirit with seal whiskers names the crews by ear and meets your parcels.
+Seller: Mok | He is going deaf. A second cane carries the pilots' private lessons to his chair so he can hear the road once more.
 Better: quiet 35 | Stop the mouth of the mast with a fitted cork at bedtime.
 Better: workshop 40 | Build a rack for tuning bells to carry through fog.
 Better: wall 28 | Raise the sea wall to keep spray out of the cane.
-Trouble: A pilot sings a turn that would take a loaded boat onto the reef. Your neighbour recognises his daughter's stroke heading straight for it.
+Trouble: A pilot sings the shallow turn for an empty boat. Your neighbour hears his daughter's loaded boat answer stroke for stroke. She has been listening through the far end of the cane.
 
 ## The House on the Fish Scales
 town | 2 | 480 | 16
-The weighing beam passes through your kitchen. A full basket at the market end lifts a shutter just in time for you to see the catch.
-Comes with: A cook sends over the smallest fish alive for your supper.
-Seller: Ami | She wants to trade in oil. She taught the cook to lean on the beam so three fleets would each think they got full weight.
+A basket on the market scales opens your kitchen shutter. On a good morning the catch keeps it up till noon. On a bad one the cook sends you a lamp with your fish.
+Comes with: The smallest fish comes alive in a pot. The cook will take it back for breeding if you feed it.
+Seller: Ami | She wants an oil boat. She taught the cook to lean on the beam so three fleets each saw full weight.
 Better: garden 15 | Grow water greens in the fish tubs after supper.
 Better: workshop 55 | Fit a smoking cupboard above the stove for the winter catch.
 Better: hall 80 | Extend the kitchen over the market benches for public weighings.
-Trouble: A captain brings his own weights. The cook climbs onto the beam and asks you to keep serving soup until the village boats get away.
+Trouble: A captain brings his own weights. The cook climbs onto the beam in plain sight. He wants the rowers laughing long enough for the village boats to slip away.
 
 ## The Long Breath
 town | 5 | 2100 | 70
@@ -103,23 +103,23 @@ Trouble: The workers close the stair on a bank party. One swimmer is their eldes
 
 ## The Fleet Mother's Barge
 town | 12 | 9600 | 320
-Six broad boats fit under the wings of this barge. You can walk the length of your fleet in slippers and tuck each watch up under a dry quilt.
-Comes with: A purser keeps the shares of the dead in separate bags until their families come.
-Seller: Lan | She is standing down after forty years. She paid for the last voyage with the contents of nine bags and lost the cargo.
+Six boats sleep under the wings of your barge. A bell at your pillow rings whenever one pulls free. The last owner could tell by the note which captain was leaving without breakfast.
+Comes with: A purser keeps each dead hand's share in a bag for the family.
+Seller: Lan | She retires after forty years. She borrowed nine dead hands' shares to fit out the last voyage. The cargo never came home.
 Better: hall 800 | Cover the open deck for a council of two hundred hands.
 Better: strongroom 650 | Line the pay cabin with black iron from the drowned stair.
 Better: workshop 500 | Put a sail loft across the wings for repairs under way.
-Trouble: Nine families arrive together. They offer to take the barge in payment and keep you on as captain if you lead them against the fleet that took the cargo.
+Trouble: Nine families take seats by the bells. They will accept the barge for the debt and keep you as captain if you sail tonight after the fleet that took their cargo.
 
 ## The Last Hammock
 city | 1 | 90 | 3
-Your little room hangs off the end of a rescue loft. Pull the net up to the window and you can lie there shelling peas with the night watch.
-Comes with: A woman on watch leaves you the first hot towel out of the pot.
-Seller: Bo | He found his missing bowl mate. He has been charging newcomers for places on the rescue boats that the watch gives away freely.
+Your window opens onto the last hammock in the rescue loft. Pull the net close and share peas with the night watch. On rough nights a stranger can climb straight from the water into bed.
+Comes with: The woman on watch saves you the first towel from the hot pot.
+Seller: Bo | He found his missing bowl mate. He paid for the search by selling newcomers places the rescue crews give away.
 Better: quiet 12 | Hang the hammock from its own posts so a launch lets you sleep.
 Better: bath 9 | Screen a corner beside the towel pot for a warm wash.
 Better: garden 5 | The watch will tend peas in a trough along the sill.
-Trouble: A new hand brings three coppers and asks which end of the net he gets. He sold his shoes for the chance to pay off his life debt.
+Trouble: A new hand brings three coppers for a turn at the net. He sold his shoes to clear his life debt. The woman on watch recognises them on the man asleep in the hammock.
 
 ## The Kite Tail
 city | 2 | 390 | 13
@@ -133,13 +133,13 @@ Trouble: A whole squadron signals its acceptance. The messenger needs help findi
 
 ## The Amber Steps
 city | 4 | 1200 | 40
-Your front steps face the returning outriggers. You can smell the first amber of the season while the buyers below are still climbing.
-Comes with: An old sorter knows which lumps a healer will buy and which will only scent a coat.
-Seller: Jo | He wants a share in a fast boat. He paid the sorter to send good amber downhill to his sister as cheap scent.
+Amber buyers climb past your breakfast table as the red outriggers come in. From the top step you can see which boat is under tow and who stayed behind to bring her through.
+Comes with: An old sorter separates healing amber from the kind that scents a coat.
+Seller: Jo | He wants a fast boat. He paid the sorter to pass healing amber to his sister at the price of scent.
 Better: workshop 140 | Fit a warm stone bench for parting amber from grit.
 Better: wall 95 | Build a parapet with iron rings to grip when the wake hits.
 Better: hall 180 | Terrace the slope for buyers to sit in order of arrival.
-Trouble: A healer brings back a coat that woke a man after a year in bed. His captain swore he had buried the man at sea. The healer wants you to hide him until he can walk.
+Trouble: A healer brings a coat that woke a sailor after a year in bed. His captain swore he buried him at sea and took the slow boat's share. The healer wants a bed until the man can walk.
 
 ## The Street of One Oven
 city | 7 | 3600 | 120
@@ -153,23 +153,23 @@ Trouble: The council comes to count ovens by the smoke. Six families need fires 
 
 ## The Red Sail Baths
 city | 8 | 5400 | 180
-Warm sea water pours from twelve clay mouths into pools once used for softening sails. Float on your back under red cloth that stretches across a whole dock.
-Comes with: A bath keeper rubs the knots out of a rower's shoulders in the time it takes a pool to fill.
-Seller: Ken | He wants to retire inland. He takes a fee from officers who use the steam to change out of uniform before the truce fair.
+Twelve clay mouths fill the old sail baths with warm seawater. Under the red awning a whole watch can float shoulder to shoulder. The hooks for uniforms stand outside in the street.
+Comes with: The bath keeper can loosen a rower's shoulders before the pool fills.
+Seller: Ken | He means to retire inland. Officers pay him to swap their uniforms for traders' coats in the steam before the truce fair.
 Better: quiet 540 | Divide off the deepest pool with thick curtains of wet wool.
 Better: hall 620 | Floor the empty sail shed for crews waiting their turn.
 Better: strongroom 370 | Seal a chamber behind the mouth that runs cold.
-Trouble: A trader recognises the officer who seized her cargo. She takes his clothes. He offers you the hour of the next raid for a towel and a way out.
+Trouble: A trader takes the coat off the hook of the officer who seized her cargo. He offers the hour of the next raid for a towel. She wants the name of the ship as well.
 
 ## The Hall of the Winter Fleet
 city | 14 | 15000 | 500
-Whale ribs span a stretch of open water long enough to shelter thirty boats. Each bedroom has a little landing where you can skate once the harbour freezes.
-Comes with: Two sisters cut channels in the ice for late arrivals. They bring the news straight to your pillow.
-Seller: Yui | She needs money to ransom her crew. She let their captors pick a winter berth beside the harbour chain.
+Thirty boats can winter under your whale ribs. At first frost guests skate right up to their bedroom landings. A late crew can find a berth by following the lamps under the ice.
+Comes with: Two sisters cut lanes for late arrivals and bring their news to your pillow.
+Seller: Yui | She sold a berth beside the harbour chain to the men holding her crew. They promised to take the rent off the ransom.
 Better: wall 1100 | Stack blocks of ice across the mouth to turn drifting icebergs aside.
 Better: bath 900 | Pipe heat from the oil fires under a row of stone tubs.
 Better: guard 1400 | Keep a party of whalers ready to haul the chain tight.
-Trouble: A prisoner crawls up through a fishing hole. The captors have cut a channel under the ice to tow the whole fleet out in its sleep.
+Trouble: A prisoner comes through a fishing hole. The captors are cutting a tow lane under the ice. The sisters have followed the lamps to the far end and want the chain raised before the fleet wakes.
 
 ## The Palace of Paired Bowls
 city | 26 | 33000 | 1100
@@ -213,13 +213,13 @@ Trouble: A becalmed water ship sends a climber to buy the wind. The sailmaker sh
 
 ## The Wreck on Its Side
 wild | 6 | 1800 | 60
-You walk on the cabin walls. The doors overhead open onto bunks full of cushions, and a staircase on its side makes a long shelf for books.
-Comes with: A naga cook swims in through the galley window with a crab for whoever helps her turn the heavy pots.
-Seller: Ho | He wants to salvage a second wreck. He borrowed against the black iron ballast that holds this one steady.
+The staircase makes a bookshelf now. You walk on the cabin walls and climb through a door overhead to bed. The old crew still come by to see which rooms the tide has opened.
+Comes with: A naga cook swims through the galley window with a crab for whoever turns the pots.
+Seller: Ho | He borrowed against the black iron keeping this wreck on its side. He needs the loan to raise a second hull before the families leave.
 Better: workshop 150 | Turn the old mast socket into a pit for bending iron.
 Better: bath 120 | Stop the leaks in the copper galley hood and fill it at high tide.
 Better: guard 210 | Hire divers to watch the keel from below.
-Trouble: As the lenders lift the first bar, the wreck rolls upright. The cook shouts from inside a room you thought was under solid rock. Someone has set places for supper.
+Trouble: The lenders lift a bar and the house stands upright. The cook calls from a room you thought was solid rock. The missing watch have set places for supper and want to know who moved the door.
 
 ## The School above the Crying Cliff
 wild | 9 | 8400 | 280

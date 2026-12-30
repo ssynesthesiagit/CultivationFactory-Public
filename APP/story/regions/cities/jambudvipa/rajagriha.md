@@ -1,7 +1,7 @@
 # City
 name: Rajagriha
 size: town
-trades: Hire a crowd to hear your first argument and a padded shoulder to carry the books home afterwards.
+trades: A good first argument wins a back to carry your books. For a poor one you can hire a crowd.
 
 # Places
 - The Sixth Hill | A mound of worn school sandals rises above the cobblers' lane. For 2 CC a speaker gets the summit and ten people below who will contradict anything.
@@ -10,7 +10,7 @@ trades: Hire a crowd to hear your first argument and a padded shoulder to carry 
 - The Last Echo | A speaking hole in the retaining wall gives back the last word said on each of the five heights. A copper buys a stool and a turn to listen.
 
 # People
-- Vannurti | The Sixth Hill | A spare woman of 56 with a split lip, she trains hecklers and waits for a breath before she strikes. | She has promised a visiting captain ten speakers who know the barley toll. She offers 4 CC for someone to teach them the five rates over lunch.
+- Vannurti | The Sixth Hill | A spare woman of 56 with a split lip, she trains hecklers and waits for a breath before she strikes. | A captain hired ten voices for the barley toll. She pays 4 CC to teach them the five rates over lunch. The village gets to question them at supper.
 - Keluvar | The Elbow Stair | This half-spirit saddler of 42 has one high shoulder and weighs a book in either hand before quoting. | He has lent all his thick pads to a single loser. He offers a leather satchel for help getting them back before the afternoon decision.
 - Panamuli | The Gravy Map | A demon of 68 from a fine family of provisioners, she wears a white cap and serves the lowest ranks first. | Somebody has cut a new pass through her millet mould. She offers free dinners for a week to anyone who can match it to a road.
 - Tollayan | The Last Echo | A wall spirit of 90 with a gravelly throat, he rents out stools and very seldom gives an opinion. | He heard his own last word come back from the middle hill. He offers a night's listening to anyone who will go up and answer it.
@@ -36,7 +36,7 @@ With: The Paid Opposition | A rehearsal gives the saddlers warning of how many p
 - A goat is fitting a double shoulder to two men who refuse to walk abreast.
 - The gravy has cut off the road by which a captain intended to go home.
 - Five last words have come down the wall in the wrong order.
-- A loser has left his shoulder at the top and his deposit at the bottom of two different hills.
+- A general carries the books over two hills. His son walks backwards arguing all the way.
 
 # Schemes
 ## The seated objection

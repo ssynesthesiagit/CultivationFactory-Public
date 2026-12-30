@@ -3,7 +3,7 @@ name: Broken Levy
 order: army
 size: vast
 line: This army deserted two hundred years ago. Whenever the Emperor sends fresh orders, they send back their warmest regards.
-creed: We went back for our sick the day the Emperor told us to leave them behind. We took his pay chest too. Now we drill in fours until you can lead thirty thousand people across a ford in the dark with a single word. Even our cooks can do it. We've yet to lose a battle. Can you cook?
+creed: War puts Saber and Warleader on the low Metal roll. Suits us. There's a warrant for us on the high one. We went back for our sick and took the Emperor's pay chest along. Drill in fours till you can get thirty thousand people over a ford in the dark. Then we'll see what you can do with millet.
 law: Only give orders you'd be willing to carry out yourself.
 trial: Carry a full pack for a day's march and keep going all night. Take the hill at the end. Come down together for a blue jacket, a berth under canvas and a place on the baggage detail.
 host: a tall mild man with a grey queue tucked into his breast pocket
@@ -22,32 +22,32 @@ wants: relics
 Auntie Zhen Furlough | A little woman of 67 with cheeks like red buns and a silver whistle hung on her sewing scissors. She knows who is due home to the day. | She keeps the half of the first pay roll that lists the men who went back for the sick. Their families still draw rations in a gully three days east. She sends the flour herself and needs a new driver who can keep quiet.
 Bugle has one broad street of married quarters and at either end a field where the army camps. The houses face Jiubao. The tents face whichever way the cook fires will smoke least into the houses.
 - Each household takes a turn at being the enemy on the drill ground and gets its millet cut by the victors.
-- At pay parade the shopkeepers form up opposite in order of the sums owing to them.
+- At pay parade the shopkeepers dress by debt. The army tailor commands the left.
 - The Emperor's order to return comes once a year in a yellow case, and the town band practises the music for its departure all winter.
 
 # Places
 - house | Broken Levy | Blue tents by the thousand in long streets of trodden straw. The whole camp wheels from field to field in a morning, leaving the grass yellow in squares and the privies full.
 - start | The Soft Option | A clean boarding house with feather beds recovered from the baggage of a general. A sergeant comes at dusk to sew up the rents people make looking for his money.
-- gate | Recruiting Table of the Left Foot | A trestle at the end of the street with two feet burnt into the top. The bootmaker fits candidates while the man with the brush takes particulars of their next of kin.
+- gate | Recruiting Table of the Left Foot | Two feet are burnt into the recruiter's table. He keeps the names men bore at home in a hollow leg. A recruit can hear the old ones rattling as he signs.
 - market | Followers' Parade | Barbers have the front row, with a mirror apiece to watch the dice game behind them. On pay day a whole lane opens for people selling presents for mothers.
-- hall | The Muster Fly | Six red horse tails fly over a great square of canvas. Under it the clerks set out duty slips in order of pay. The marshal hears complaints where every waiting soldier can listen.
+- hall | The Muster Fly | Six red horse tails fly over the clerk War sends each spring to strike the deserters off the strength. He sleeps under canvas his office still issues them each autumn.
 - mat | Ninth Hundred | A hundred low tents in pairs along a ditch. The heads of the sleepers meet at the centre pole, within reach of the sergeant's spoon through the smoke hole.
-- books | The Map Train | Hide maps on rollers ride in long carts with padded springs of plaited cane. The little books of marches are kept in order by the distance they cover.
+- books | The Map Train | Routes go on the inside of tent covers. A scholar once sold the army's movements to a general. He had to go along and pitch the tent.
 - chamber | The Hollow Square | Four companies drill round a patch of bare ground. Sit at the centre and breathe in time with eight hundred lungs. On the march a single breath taken together gives everyone the strength of the whole column.
 - ring | The Pay Cloth | A square of blue sailcloth pegged down round the open pay chest. By the end of an afternoon there are boot prints on the inside of the lid.
 - yards | The Field of Relations | A field of ripe millet cut in broad lanes to suit the drill of the day. Aunts come out on stools with baskets in their laps to pick the ears that fall.
-- kitchen | The Rolling Boil | Forty cauldrons slung between pairs of mules, with a man walking beside each to skim the top. Even in camp dinner makes two circuits before it is served.
+- kitchen | The Rolling Boil | Forty cauldrons make two circuits. At Helian suppers the sick eat in bed. A hinged board lets a file bow to the Throne without putting a foot down.
 - more | The Lost Hill | A bare hill with a flagstaff commands every road into Bugle. According to the latest despatch from the capital the Levy is still pinned down here and very short of water.
 - more | The Polite Tent | For two hundred years clerks have sat here facing the capital to write a polite refusal to the Emperor's yearly order to return. They keep a cup ready for him.
 
 # People
 - host | Colonel Fei Shuchang | Recruiting Table of the Left Foot | Sixty-three, very tall, speaks slowly and bends from the waist to hear, with his grey queue tucked well away. | At nineteen he showed his file a jump across a ditch that only he could make. He took the hill alone. Before each trial he climbs down to clear away stakes like the ones that crippled his friends.
-- clerk | Paymaster Qu Double | The Muster Fly | A plump young man of 28 with careful little moustaches. He repeats every figure in the singing voice of a hawker. | He pays two widows for the same husband's death. He saw the man alive in Jiubao and wants him brought back to support both families before the next count.
+- clerk | Paymaster Qu Double | The Muster Fly | A plump young man of 28. He brings the Helian guests a basin to wash in before they touch the sick. | The Helian want the sick returned fit for levy. A wet thumbprint on the hospital sheet will stick them with the bill. He needs it to pay two widows for the same husband.
 - judge | Marshal Yan Buckle | The Muster Fly | A solid woman of 54 with a wide brown face and one leg of polished pear wood. She likes a quick answer. | She lost her leg under a captured pay chest. The silver inside bore the marks of the households in her grandparents' village. She is tracing the officer who took it before the army spends the last piece.
 - inn | Mr Curd Zou | The Soft Option | A fussy widower of 72 with a rolling gait, who brings up warm bean curd in bed and admires a good appetite. | He carried the annual order here for thirty years. One year it had an extra sheet pardoning the lot of them. He used it to light his pipe and stayed.
 - mate | Yun Peashell | Ninth Hundred | Eighteen, bright-eyed and belly first, a cooper's son who can drum a whole march on his front teeth. | He wants to make the band before his father comes to buy him out. His father brought a barrel big enough to get him home in last year.
 - mate | Ma Jinxiu | Ninth Hundred | A quiet woman of 33 with a milky right eye who folds her clothes at night in the order of putting them on. | She led two hundred imperial foot. All but six followed her here. She will trade the route of the next march for a chance to get the last six out of prison.
-- mate | Weedy Luonan | Ninth Hundred | Twenty, a long thin girl with a magnificent bass voice, who blushes at the compliments and sings louder. | Her family are the cowards in the sixth verse of the marching song. She has the orders that sent them back for the sick and wants help writing a forty-first verse to clear their names.
+- mate | Weedy Luonan | Ninth Hundred | Twenty, a long thin girl with a magnificent bass voice, who blushes at the compliments and sings louder. | Her family are cowards in the sixth verse. She has the orders to go back for the sick. The band sacked her for naming the officers who rode away in the forty-first.
 - master | Sergeant Pan Dumpling | The Rolling Boil | A soft grey woman of 59 with her sleeves rolled to the armpit, who calls everybody duck, including prisoners. | She has set a place for her eldest son at every halt since his capture. He sells remounts in Jiubao now and pays a drover to keep her away. He deserted and cannot bear to tell her.
 - master | Major Xi Four Winds | The Field of Relations | A broad man of 41 with a stammer that clears when he is angry. He oils his bow with the fat off his dinner. | Every spring he finds new arrows in the field where the Emperor claims to have beaten the Levy. He suspects the local garrison stages the victory each year to keep its pension and wants a witness.
 
@@ -86,7 +86,7 @@ Fei turns his horse about on a copper laid heads up in the dust. He hands {name}
 The Rolling Boil | Way of the Saber | 11
 She has her pupil march beside a moving cauldron and slice noodles off a lump of dough into it at arm's length. Every noodle must arrive the same width. She eats the mistakes and gains very little weight.
 Takes: Somebody who got a hot dinner to the tail of the column with the skin still on the soup.
-Says: "Your blade's too dear for you, duck. Give it here and have mine."
+Says: "Duck, a saber's low Metal. Get under his fine high guard."
 Forbids: Drawing on a person with both hands full.
 Leaves: She takes her sabre back and issues theirs to the cook who cuts the necks off the ducks.
 
@@ -144,9 +144,9 @@ Walk the hollow road behind the camp and put little flags where the old ruts wil
 
 ## Make up the short strings
 The Muster Fly | 3 | Sleight of Hand
-Thread the loose copper coins left after parade into strings of a hundred with the Emperor's name facing out at both ends.
+String the hundred coppers of a deserter's pay with the Emperor's name facing out. The visiting clerk likes to be saluted twice.
 - A coin from the first chest turns up with two sets of tooth marks. Qu lets {name} put a third set between them.
-- The knot gives at the salute and a whole company goes down on its hands and knees in perfect time.
+- The knot gives. A clerk goes down for his share and a whole company kneels with him out of respect.
 
 # Called to account
 ## As Ordered | Marshal Yan Buckle | she
@@ -184,8 +184,8 @@ The Emperor sends his order in a yellow case lined with incense that makes the b
 Bugle | 3 | 1
 Married soldiers have to answer in pairs before drill to draw their wages. Call their names while the pay chest is open and send one soldier into the ranks for every answer. Anyone who answers twice drills twice, and pay stops when the column moves off.
 - A couple posted to opposite wings answer together from a flour bin. Their sergeants have each sworn the other one deserted.
-- A widow answers in a fine deep voice and draws her late husband's pay. She can do his drill better than he could.
-- A soldier has listed his two mules as a married couple to get quarters. The farrier runs a shop in their front room and offers free shoeing for silence.
+- A widow answers for her dead husband. His name keeps the War clerk from sending to their village for a replacement.
+- Two refiners married on campaign. The paymaster has them down as a team. They want the married tent before the foaling inspection.
 
 ## Buy the enemy dinner
 Followers' Parade | 4 | 1
@@ -300,5 +300,5 @@ Its rule: Sew up each cut from outside before the morning march. The wind will s
 
 # Corners
 - At the Muster Barber's six chairs face the road so that a man can salute under the lather.
-- A little bridge across the married ditch has a seat halfway over for couples negotiating the terms of a return.
+- A retired drummer takes the salute for a hill surrendered by treaty before he was born.
 - The Button Orchard has brass on every twig where mothers have hung up the spare from a last blue coat.

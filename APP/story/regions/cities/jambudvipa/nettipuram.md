@@ -1,7 +1,7 @@
 # City
 name: Nettipuram
 size: town
-trades: Buy a level place for a cooking pot and sell the use of your knees on the way down.
+trades: Sell your knees on the descent and eat on level ground. Even the cooking pots pay rent.
 
 # Places
 - The Level Spoon | Cooks wedge short lengths of stone under their pots and float a spoon in each. A centred spoon earns the fitter 2 CC.
@@ -10,7 +10,7 @@ trades: Buy a level place for a cooking pot and sell the use of your knees on th
 - The Shelf of Names | Loose stone lips carry the painted names of households up the stair. A copper pays for a fresh letter after a move.
 
 # People
-- Ammukili | The Level Spoon | This wedge cutter of 56 has thick white brows and inclines her head to match the slope under discussion. | A kitchen has tilted uphill for the first time. She offers a new whetstone to anybody who can take a reading underneath.
+- Ammukili | The Level Spoon | This wedge cutter of 56 has thick white brows and inclines her head to match the slope under discussion. | Her first uphill kitchen! A whetstone to look underneath. If a god has moved in she'll have to level the floor for free.
 - Padiyelu | The Knee Landing | A porter of 37 with great calves, he talks over his shoulder even when his passenger has gone. | A passenger got off heavier than he got on. He offers two free descents to someone who counts the stops tomorrow.
 - Semparaivi | The Shelf of Names | A stone spirit of 80 with a fine crack along her smile, she paints a particularly handsome final syllable. | A family name has extended onto the next shelf overnight. She offers 5 CC for an introduction to the new relations.
 - Odaneri | The Downward Market | This basket seller of 23 has one very long arm and gives change by dropping it into upturned palms. | His best basket came back with a hole the size of a heel. He offers a full load of fruit to trace its journey.
@@ -38,7 +38,7 @@ With: The Spoon Wedges | The cutters keep the loading marks level and get their 
 - A passenger has asked to come down again because his hat obscured the highest temple.
 - A basket of ripe mangoes has gone up in price halfway down the stairs.
 - Two households are sharing a final syllable until the stone paint dries.
-- A god in a second strap is facing downhill and his owner is asking who gets the better view.
+- A porter has turned the god downhill in a second strap. Now the poor can see his face without hiring a back.
 
 # Schemes
 ## The travelling kitchen

@@ -19,8 +19,8 @@ trades: Buy a staircase by the folded foot or hire a dog to take you back to the
 # Powers
 ## The Apron Steps
 a joiners' company | folding stairs | Su Mianrong | 2
-The joiners charge for the height reached with a full pot in each hand. They let a bride take the top step home a week early. A strip of carpet nailed to it tells the fitters which way her room faces.
-Secret: Su wants Kang to let her fit a short stair into each kitchen pot so a dog can follow the smell upstairs. She has taught two terriers to fetch loose steps and is inviting wedding parties to watch them work.
+The joiners charge for the height reached with a full pot in each hand. They let a bride take the top step home a week early. A strip of carpet nailed to it tells the fitters which way her room faces. Two terriers bring steps to a wedding.
+Secret: The Su builders will pay for the stair inspector’s post out of wedding hires. Two terriers fetching steps tell Kang which kitchens have agreed to let Su fit stairs inside the pots. His dogs will have the run of them.
 Against: The Kitchen Pack | A dog that takes the whole party round by the back costs Su a stair hire.
 With: The Kitchen Pack | The dogs find where a flight has gone when someone folds it from above.
 
@@ -32,11 +32,11 @@ Against: The Apron Steps | Grease from the stairs brings dogs to the workshop fr
 With: The Apron Steps | Su supplies short ladders for old dogs that can still find a kitchen by nose.
 
 # Goings
-- A terrier has fetched the third stair from a house whose owner insists he lives on the ground.
+- A dog runs the steps to the kitchen of an inn carried away in a pack last year. The town pays for the run.
 - Guests on the shelf are blowing on chestnuts intended for a wedding that took place yesterday.
-- A man has hired the root bed to prove to his family that he stays put in his sleep.
-- Three kitchen pots are barking back at the dogs through their lids.
-- A joiner has folded his apron round a flight with his lunch still on the landing.
+- A stair that folds must still stand up to an Earth examiner carrying a full breakfast.
+- Here a guest knocks on the lowest tread so the house has time to unfold.
+- A bride walks up on her own legs. The bearers demand the price of the empty climb.
 
 # Schemes
 ## The goose supper

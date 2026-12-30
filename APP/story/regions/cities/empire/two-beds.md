@@ -19,8 +19,8 @@ trades: Buy a breakfast that tastes of the other bank or hire a stranger to answ
 # Powers
 ## The Midstream Callers
 a callers' fellowship | travelling names | Liang Shuxia | 2
-The callers test a name from the water before a traveller uses it ashore. A name that brings too many heads to the window goes back for another syllable. The fellowship keeps the discarded names for customers travelling upriver.
-Secret: Liang wants Zhu to sew each new name inside the travelling coat in thread that comes out at the first wash. She has bought a skein with her own money and is trying it in the water beside the punt.
+The callers test a name from the water before a traveller uses it ashore. A name that brings too many heads to the window goes back for another syllable. The fellowship keeps the discarded names for customers travelling upriver. Liang dips a skein beside the punt.
+Secret: Liang is testing a skein that washes out beside the punt. The Liang ferry family can buy the guest rolls if Zhu agrees to sew the new names in it. They will be the only people who can put both names to a coat.
 Against: The Collar Beam | The tailors send the old name ahead with the measurements.
 With: The Collar Beam | A peg gives the callers a way to recognise a guest who has forgotten what to answer to.
 
@@ -33,10 +33,10 @@ With: The Midstream Callers | Liang tests foreign collar instructions aloud befo
 
 # Goings
 - A man has answered from both banks by paying his brother to stand opposite in the same coat.
-- The cooks are turning the pan faster than a party of guests can sit down.
-- A traveller has brought a little rain from home to test the earth seller's best jar.
-- A family is measuring a growth of three fingers with the smallest hand they could find.
-- A caller has tried a new name twice and brought the same dog down to the water both times.
+- A bed boy calls the morning roll for a crossing switched to evenings.
+- Offer a guest the breakfast of the bank he is still trying to leave.
+- Water takes a name off at the first wash. A traveller waits by the punt in his shirt.
+- A ferryman keeps his old name on both banks. He pays for the privilege twice.
 
 # Schemes
 ## The vanishing bill

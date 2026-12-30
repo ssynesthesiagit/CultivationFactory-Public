@@ -3,7 +3,7 @@ name: Ni of the Good Mud
 order: clan
 size: small
 line: Stop a flood with your own body and the Ni will give you a share of the land you saved.
-creed: We keep the river out of the rice. When the bank breaks, jump straight into the gap. We'll teach you to pack the earth so tight around your body that you can hold back a flood until we get there with baskets of clay. You'll own a piece of that field. Next time it floods we'll expect you there first.
+creed: Earth dams Water. You'll sing that at the pool with the river trying to get through your teeth. We'll teach you to pack the bank round your ribs till the baskets come. The patch you hold is yours. If a clerk asks where your boundary lies, take off your shirt and show him the clay line.
 law: No washing until the work is done, whoever comes to visit.
 trial: Dig a drowned buffalo out of the mud at the bottom of the river. Get it home alive before the evening bell. Swear to the Ni for a reed cape, a mat above the stalls and a share of the dyke work.
 host: a heavy young man with a plait as thick as a towrope
@@ -22,30 +22,30 @@ wants: plants
 Potter Hou Suyue | A woman of eighty with a grand carriage and one brown eye clouded white. Mothers bring her their children to be modelled in clay before they leave home. | Her sight is failing. She wants an apprentice who can work by touch so the last face she makes can be her own son's when he comes back from the levy.
 Wallow stands where the potters of Tinglu dug their clay. When the pits filled with water the buffalo came to lie in them. Now half the village earns its living breaking young bulls to the plough.
 - At each wedding the couple drive a straight furrow between the two families, who follow behind and plant it.
-- A widow can borrow a pair of oxen for a season by putting her own name on the plough her husband used.
+- A widow puts her name on the plough to borrow oxen. In a Water year the neighbours watch her cut it deep.
 - In flood weather the potters keep their kilns cold so that whole families can sleep on the high brick floors.
 
 # Places
 - house | Ni of the Good Mud | Rain has washed the straw out of the walls of the ugliest noble seat in the Empire. Inside, the grain lies so deep that servants climb ladders to open the shutters.
 - start | The Drovers' Rest | Candidates sleep in deep beds of cut reeds. A drover walks down the row at dusk pressing a warm stone against each pair of feet to ease the cramp from wading.
 - gate | The Drowning Pool | At the foot of the village slip a row of horns sticks out of the mud. The herdsmen know every drowned beast by the span between the tips.
-- market | The Jar Strand | Pots big enough for a winter's rice stand in ranks on the shore. Buyers climb inside and have a friend tap the walls so they can hear a crack.
-- hall | The Hall of Ten Thousand Acres | The whole estate is laid out in clay on the floor. The clerk sets a flag where hands are wanted. Disputes are heard with both sides standing on the land in question.
+- market | The Jar Strand | Works sold the duke the right to dredge the strand. He sells the potters their own clay back in jars. They keep the jars.
+- hall | The Hall of Ten Thousand Acres | Little clay roofs fill the hall. When a field changes hands the clerk wets his thumb and moves the chimney. Wet years are hard on the wealthy.
 - mat | The Calving Loft | New hands sleep on hurdles above the cows heavy with calf. A cow in labour can lift the hurdle over her head with one horn and tip a sleeper out.
-- books | The Deed Kiln | The Ni fire their deeds on tiles because a flood once carried away the names of the owners of half the valley. Each shelf holds one village.
+- books | The Deed Kiln | Flood deeds go into the kiln with the owner's thumb deep in the clay. A refiner must put in his employer's thumb as well.
 - chamber | The Deep Bed | Ten merit buys a night buried to the neck in warm silt. With every breath the chest must raise a little more of the weight of the river.
 - ring | The Bull Strand | The river leaves a flat shelf of mud here each morning. By afternoon the banks are black with people waiting to see the young masters fight on it.
 - yards | The Beating Ground | Here the hands beat fresh clay into blocks for the dyke. Those who can split a block with one fist teach the rest where to set their feet.
-- kitchen | The Goose House | At the first cold wind the Ni open their fattening pens. A goose roasted in its coat of clay goes to every table, beginning with the hired hands.
+- kitchen | The Goose House | At the goose supper the Lei get the neck stretched out across their plates. A basin waits beneath the bill for gravy.
 - more | The Grandmother's Ford | A flight of broad earthen steps runs down into the river. On the lowest step Ni Popo receives her visitors, who wade out to her one by one.
 - more | The Hill of Small Faces | Above the graves stand clay figures of all the children who have left Wallow. When one comes home the parents may take the figure down and keep it.
 
 # People
 - host | Ni Junchao | The Drowning Pool | Twenty-eight and very heavy, he coils his long plait up before wading in to show the candidates where to dig. | His younger brother sold the best breeding bull to settle a debt. He wants somebody to find it among the drowned beasts before the buyer asks for delivery.
-- clerk | Ni Baoxian | The Hall of Ten Thousand Acres | A woman of forty-six with a long stride. She steps neatly between the little clay houses as she calls for hands. | She has promised her poor cousins on the outer bank a crew of twenty. The main line has claimed all but six for a wedding. She will go herself.
+- clerk | Ni Baoxian | The Hall of Ten Thousand Acres | A woman of forty-six with a long stride. She sets the gravy basin among the clay houses and asks the Lei to pour. | Of twenty hands promised her cousins she has six. If the gravy floods their roofs before Works she can claim the rest from the Lei under the old goose case.
 - judge | Ni Hesheng | The Hall of Ten Thousand Acres | An old man of eighty with a deep stoop, who sits on the floor to hear the tenants at eye level. | He gave a dry field to each of his sons when they married. Both fields belonged to a missing carter who has just come home. He needs another judge to hear the claim.
 - inn | Cai Duanzhi | The Drovers' Rest | A slight man of fifty with bowed legs. He goes to bed last and can tell who is still awake by the breathing. | A bull dragged him under as a young man. He teaches candidates how to slip a halter under water and asks them to come back and tell him how they fared.
-- mate | Fan Qimei | The Calving Loft | A lean girl of seventeen with a lovely carrying voice. She sings the names of the calves as they come. | Her mother has spent thirty years weeding rice for the Ni. She wants to earn enough land to put her mother in a chair on the bank.
+- mate | Fan Qimei | The Calving Loft | A lean girl of seventeen with a lovely carrying voice. She sings the names of the calves as they come. | Her mother has weeded rice for thirty years. She filed for the strip between rows. The family made her weed it alone until the hearing.
 - mate | Gong Fushou | The Calving Loft | A former soldier of thirty-five with one good ear. He sleeps with that side of his head against the hurdles. | He deserted when his captain ordered him to cut a dyke in wartime. He wants the Ni to claim him publicly before the army finds him.
 - mate | Tao Jinzao | The Calving Loft | A potter of twenty-two, thick in the waist and very quick with her hands. She makes little animals for the herdsmen. | Her father made the tile that gave two fields to the judge's sons. She wants to get it out of the kiln and prove somebody fired it again to hide the carter's name under fresh glaze.
 - master | Ni Zhenqiao | The Beating Ground | A white-haired woman of sixty with immense shoulders. She speaks very deliberately and expects a pupil to wait for the last word. | She broke the old duke's jaw when he tried to stop her digging on his land. His granddaughter wants a duel. Zhenqiao needs a pupil to stand second.
@@ -96,7 +96,7 @@ Leaves: He digs up all the pots the pupil broke and sits down beside them to fit
 The Beating Ground | Way of the Iron Fist | 12
 She sets two wet bricks one above the other. The pupil must drive the top one into the lower one with a blow so even that the edges meet all the way round.
 Takes: Somebody who took a beating to give a weaker fighter time to get clear.
-Says: "I saw where you put your feet when you knew the next blow was coming."
+Says: "Iron Fist comes out of Earth. Hit him with the whole bank."
 Forbids: Striking a person whose feet are stuck in the mud.
 Leaves: She pulls down the wall they built together and pays the pupil for every sound brick.
 
@@ -143,9 +143,9 @@ Pick the plumpest ears out of the family sheaves for the potters who lost their 
 - The grain is black inside. The potters have hired a plough for tomorrow and must pay for it while it stands idle.
 ## Restore a little face
 The Hill of Small Faces | 3 | Sleight of Hand
-Mend a clay portrait before the parents come to see it together for the last time before the father's exile.
+Mend a clay face before the father goes into exile. The family may keep only the likeness of a child born on their land.
 - The old man recognises the dimple in his daughter's chin and asks {name} to make a copy for him to take into exile.
-- The nose comes away in the hand. The girl's mother sits down in the wet grass and starts describing their daughter from the beginning.
+- A kiln mark shows through the cheek. The potter remembers where he dug that clay. The mother sits down to bargain for a handful of home.
 
 # Called to account
 ## The Unfinished Work | Ni Hesheng | he
@@ -189,9 +189,9 @@ Six soldiers have returned to Wallow after twenty years away. Their parents are 
 ## Settle the winter shares
 The Goose House | 4 | 1
 A tenant died bringing in the Ni rice. His household is entitled to a sack a week through winter. Find out who shared his hearth before the steward closes the store tonight.
-- His widow has married again. Her new husband feeds her well and has put her dead husband's parents out.
-- He slept at the kiln all year to keep the fires up. The potters who fed him want the rice for an injured hand.
-- His sister says he lived alone. She will inherit his house if nobody finds the family sleeping in the loft.
+- His widow took the hearthstone when she married again. His parents have kept the fire going in a pan.
+- The kiln fed him all year. A potter has fired a copy of the old winter grant. The word for hearth includes a furnace.
+- His sister could lose the house to the loft family. She offers the clerk a new roof to leave the upper floor off the model.
 
 ## Lead the herd through Wallow
 Wallow | 5 | 2
@@ -298,6 +298,6 @@ Its rule: Whenever the river rises the lodger must stay awake and tell the crews
 - The old man is waiting to die until he sees his own son at the oar. He gave {who} to a potter to raise during a famine and will acknowledge them aloud when the boat returns.
 
 # Corners
-- At the foot of the slip a blind drover files the sharp ends off the horns of bulls bound for crowded streets.
+- A drover still files the horns of the clay bull that once drew the tax cart on the spring round.
 - In a kiln mouth two old women hold a wedding gown against the firelight to find the last fleck of mud.
 - A little stair descends from the ferry to the roof of a house the river took last spring.

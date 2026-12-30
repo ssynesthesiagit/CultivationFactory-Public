@@ -19,8 +19,8 @@ trades: Buy the view from a hundred fathoms up or sell a fleece with the wind st
 # Powers
 ## First Fleece
 a wool family | launch wind tests | Shan Yufang | 1
-The family sort wool by how far it travels from a standing throw. A crew buying a morning test gets three tufts and a girl to follow the last one home. A tuft caught on a chimney earns the householder a cake.
-Secret: Shan wants Hou to turn his tower across the turf to shelter her lightest wool whilst she sorts it. She has planted a line of hurdles along the proposed site and is offering pupils a free throw from every rung.
+The family sort wool by how far it travels from a standing throw. A crew buying a morning test gets three tufts and a girl to follow the last one home. A tuft caught on a chimney earns the householder a cake. Pupils throw free from the hurdles.
+Secret: The Shan wool buyers are paying for the tower watch. Hou can count the free throws from the hurdles to see how many pupils he will keep if he turns the tower to shelter Shan’s sorting ground.
 Against: Low Sky | The tower takes the best strip of ground for measuring a crosswind.
 With: Low Sky | The tutors teach the girls to recognise a chimney from its shadow alone.
 
@@ -33,10 +33,10 @@ With: First Fleece | The sorters supply dark wool for the shadows on the practic
 
 # Goings
 - A white tuft has earned the same chimney three cakes in one gust.
-- The falling desk has brought down a very good drawing of its own catcher.
-- A pupil is walking the tower backwards to practise coming home.
-- The cook is using her barley rake to comb a map out of the felt.
-- A hurdle girl is chasing a piece of sky blue wool by its shadow.
+- A tutor takes a rider’s word for the height. His best pupil demands a rope.
+- A Wood assessor combs the wind out of wool before weighing it.
+- A watch boy marks the flight of a kite now sewn into the awning.
+- On a visit tie your fleece downwind of the host’s washing.
 
 # Schemes
 ## The travelling street

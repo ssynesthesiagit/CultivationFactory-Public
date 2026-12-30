@@ -74,7 +74,7 @@ With: Hanging Kitchens | Urum feeds the men who miss supper for a low tide. They
 
 # Goings
 - A carter has brought a single stone through the free temple gate on a wagon and the diver who must lay it is still in the queue paying for his rope.
-- A man with dry ankles has taken so long to sell the first place that he has had to go back and wet his coil again.
+- A diver has tied his mother's hut to the end of the first street due to rise. The neighbours are voting with knives in their hands.
 - Five women at the Supper Counterpoise have put a lid on their pot to stop the cook counting the dumplings as guests.
 - A visitor from Setubandha has brought the winter grain under guard and a swimmer for each of the two piers that knocked last night.
 - The teacher sent under escort from Navadvara has asked the divers to bring up his slate from the temple steps before his first lesson.

@@ -54,3 +54,31 @@ Truth: A stroke of radiance falls especially hard on undead bodies. A friendly g
 Lesson: A wicker cat travels on a line between two white hoods. Esh raises a hand at the first movement. Ronan catches his sleeve and shows him the working guard behind the wicker. Nari waits on the outside of the turn until the cat crosses bare rock. Her stroke leaves the wick inside it smoking.
 Set: Walk the outer line at dusk and choose two clear angles that leave every guard behind you.
 Gives: to direct a radiant stroke away from friendly dead
+
+## Keshru
+Manner: She rests her chin on the table and hums while sick pilgrims walk the little road on top with their fingers. She knows where every dog lives along the real road. At the right turn she stops humming and gives a very good bark.
+Before: She walked beside a man too ill to lift a finger. When they asked if his body might guard the road after death she heard his answer through the board under his cheek.
+Holds: A sick man has as much time to answer as a well man takes to walk home. Anyone in a hurry can go ahead and get his bed ready.
+Of others: She saves Sumi a place at the end of the table. Sumi can hear a refusal in a crowd and will wait all night for a man to finish one.
+Class: Nari wants the road to herself for an evening. Keshru gives her the stretch under the table to listen from. Esh brings his dog round to meet the voice that has been answering him out of the wood.
+Year: She wants Ami, the clerk who copies the vows, to hear what came through the board. In spring she finds the place where the man's cheek lay. All summer the pupils practise passing faint answers along that grain. At the winter reading she'll ask Ami to sit where she sat and listen for herself.
+### A Step Ahead
+Truth: You can make a little sound at a spot you choose nearby. A walker can follow it with a fingertip.
+Lesson: Esh hums at the far end of the table. The pilgrim's fingers head straight across the fields and walk into a cup. Esh puts a little footfall just ahead of the fingers and moves it along the bends as they follow. At the bridge the pilgrim stops for a drink of his own accord.
+Set: Lead a friend round the little road with eyes shut and a sound just ahead of their hand.
+Gives: to set a pace a tired walker can follow
+### Under the Elbow
+Truth: A tremor runs along a solid board to a listening ear. A loose joint can leave the next board quiet.
+Lesson: Nari hears a pilgrim tapping at the first hill and loses him halfway down. She crawls under the table and finds the join directly above her ear. She moves her ear along to the board under his elbow. He has been tapping for somebody to move a dish off the road.
+Set: Follow a friend's fingers from below and mark where a listener must change boards to stay with them.
+Gives: to keep a faint step in hearing across a join
+### The Dog Goes First
+Truth: You can quiet a companion's breathing and footfalls along with the things that rattle as they walk.
+Lesson: Esh brings his dog under the table. Every step sets the little brass tag on its collar jingling and Nari loses the sound of the walker above. Esh muffles the dog from nose to tail. Nari hears fingers turn the corner and only knows the dog has arrived when it licks her ear.
+Set: Bring a companion in a coat full of loose coppers along the bench without disturbing a listener below.
+Gives: to hush a visitor on the way to a bedside
+### The Clerk at the Bend
+Truth: A quiet patch stops voices crossing it through the air. A person touching the wood can still feel an answer through it.
+Lesson: Keshru hushes the end of the table to keep a crowd from answering for a walker. Nari leans in and hears nothing at all. She puts her ear to the board under his chin and feels the words come through. She writes them down. He points to a gap on the slip. Nari listens again and fills in the missing word. He nods.
+Set: Have a friend choose a reply in private. Take it down through the quiet board and let the speaker check every word.
+Gives: to hear a weak answer without giving the crowd a say

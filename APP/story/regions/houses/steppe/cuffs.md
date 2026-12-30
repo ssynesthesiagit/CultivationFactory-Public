@@ -294,6 +294,6 @@ Its rule: When a member of any of the seven families dies the lodger must go and
 - The order names the rider. He signed on as a copyist and went back to the forges before anyone could try him for selling names. He means to find out which book holds his page and burn it tonight.
 
 # Corners
-- A man behind the tailors' carts buys cuffs with frayed edges and makes them into very small white boots.
+- Worn cuffs go into boots. A widow has walked the writing off the man who killed her husband.
 - At the back of the guest tent a mirror hangs low enough for a seated rider to practise looking pleased to meet somebody.
 - Between the washing tubs a girl with red hands plays at nine horses with eight knucklebones and a button.

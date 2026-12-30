@@ -3,7 +3,7 @@ name: Unfinished Game
 order: sect
 size: middling
 line: One step on the great board above Donglin can send a regiment over a hill miles away. Check the other side first.
-creed: We move armies from a clearing in the forest. You'll be one of the pieces on our board and drill with the others until a single step can turn a whole column on a distant road. Black and White have played on since both founders died reaching for the same wooden horse. We've killed men by mistake. Find out where your next step will take yours.
+creed: They pay us as builders for laying out the board. Tell a prefect you're a Warleader and he'll ask how you like the frontier. Black and White have played since both founders died reaching for the same wooden horse. You'll be a piece. Before you step, find out where that column miles away will put its feet.
 law: Move any piece you touch. Do whatever you say you'll do.
 trial: Take your place as a piece on the great board. Bargain with Black and White for a square you can hold till nightfall. Hold it for a coat in your chosen colour, a mat and the dawn watch. Get captured and you spend a year away.
 host: a very broad old man with two neat partings in his hair
@@ -21,33 +21,33 @@ wants: books
 2 | 60 48 | out of Donglin by the deer track between the clan woods, then up the middle of the chalk
 Madam Even Foot | A woman of 64 with one black boot and one white, she walks the chalk line at a tremendous pace scattering poultry on either side. | She shifts the line a finger's width at a time to get her mother's grave back on the side where her father goes to visit. She has moved the well twice.
 Two inns face each other across a chalk line in the oak woods half a day above Donglin. Their back rooms have grown into a village. A long covered walk goes up from each inn to the same enormous roof.
-- After rain both inns turn out with chalk and work towards one another from opposite ends of the street.
+- The inns keep a groom on wages for the founders' wooden horse. He gets the oats in winter.
 - Black and White may marry across the chalk but may never speak of it, so the wedding guests always say they have been hunting.
 - Each autumn players who were captured and sent away for a year gather beyond the last oak to shout advice.
 
 # Places
 - house | Unfinished Game | An open hall the breadth of a parade ground under a roof of oak shingles. Down the middle runs a shallow river with its own little bridges. On either bank people stand about in squares.
 - start | The Joining Room | A room built out from both inns over the chalk. Two spits turn at the hearth, and one very long duck goes round a little faster at the neck than at the feet.
-- gate | The Choice of Walks | Two covered walks start a pace apart. Between them stands a small stool on which a candidate can get high enough to see the board and the backs of both armies.
+- gate | The Choice of Walks | Two walks part at a stool. Stand on it and see both armies from behind. An Earth clerk measures its legs every spring and taxes the advantage.
 - market | The Year Out | At the end of their year in exile captured players sell what they made while away. There are excellent folding stools and a surprising number of very bad books on strategy.
 - hall | The Gallery of Fingers | Orders hang from two carved oak hands over the judge's seat. Between their fingers sits the wooden horse both founders touched on the day they died.
 - mat | The Long Hurdle | A hurdle of split oak runs down the middle of the sleeping shed. At night two rows of feet stick through the slats and in cold weather hook together in the middle.
 - books | The Openings | Every game played here lies open on a low desk at the place where the reader last gave up. There is a pot of tea at the longer ones and a privy at the longest.
 - chamber | The Interval | Under the square between the founders' fingers a narrow bunk swings from four lengths of gut. In the time it takes a piece to leave the wood and come down again one can draw a hundred breaths.
 - ring | The Ford | A broad patch of shallow water over black and white pebbles. The benches stand in the stream below it and in a close bout the front row get to their feet to keep their coats dry.
-- yards | The Practice Wood | Oaks grow in straight files up the slope. Disciples with long rakes comb out yesterday's footprints and lay down a fresh fall of leaves over whatever the other side has dug.
-- kitchen | The Two Stewpots | A partition divides the kitchen down to the last foot above the floor. Under it a single fire burns and two cooks play a vicious little game with the ends of the logs.
+- yards | The Practice Wood | The oaks stand in files. A trap maker pays by the hole. The pupils leave a neat pile of yesterday's leaves for the inspector to fall into.
+- kitchen | The Two Stewpots | The cooks share a fire under the partition. On the night before a march they push goose feet underneath with the toes towards the high ground.
 - more | The Great Board | On some oak squares you can hear soldiers marching far away. Move a player on one of those squares and the soldiers on the distant road turn with them.
 - more | The Taken Gate | A low wicket opens out of the board rail into the forest. Pegs outside hold travelling cloaks of both colours. A year of weather has left some of them very much alike.
 
 # People
 - host | Captain Lou of Both Banks | The Choice of Walks | Seventy, a broad man parted twice by two different barbers. He takes a long breath before every verb and sometimes goes home on it. | He touched the founders' horse thirty years ago and owes it a move. Every square he has tried so far would send a real cavalry regiment into country without water.
-- clerk | Min Small Flag | The Gallery of Fingers | A brisk woman of 29, high on one hip, with a mouthful of coloured pins which she sorts with her tongue. | She gives married couples adjoining watches so they can meet at the change. One pair have begun trading battle plans and she fears she will be blamed.
+- clerk | Min Small Flag | The Gallery of Fingers | A brisk woman of 29, high on one hip, with a mouthful of coloured pins which she sorts with her tongue. | Each foot uphill gets her a drummer from the Tower. She's been ordering twice her share to keep married players on the same watch. Now the dead are short of music.
 - judge | Dame Ke of the Next Move | The Gallery of Fingers | A woman of 81 with a great heap of white hair, who leans out over the rail to finish other people's sentences. | She once gave an order that sent six companies into the forest. Their families still come to her for news. She feeds them and pays scouts to keep searching.
 - inn | Peng Long Fork | The Joining Room | A lean widower of 54 who turns the duck with his wrists crossed and speaks very well of both his employers. | He married across the chalk and his wife's family disowned her. Since her death he has worked both their shifts to keep the room they shared.
-- mate | Zhai Moss | The Long Hurdle | A girl of 18 in Black with moss stains up her back, fond of lying under things to see how they stand. | She wants to crawl under the board and put a wedge under her brother's square. He has been holding a downhill stance for nine days.
-- mate | Bu Tall Hat | The Long Hurdle | A White of 27 with very short legs and a hat lined with horsehair to bring him up to the height of his file. | He wants to serve as a tower, a piece that stands on a platform and calls out the enemy's moves. He has already invited his father to watch.
-- mate | Little Uncle Rao | The Long Hurdle | A fussy Black of 43 with soft cheeks, a maker of fine sieves, who darns everybody's socks in order of seniority. | He wants a year out to care for his failing mother. Three times he has left his flank wide open and three times his proud nephews have saved him.
+- mate | Zhai Moss | The Long Hurdle | A girl of 18 in Black with moss stains up her back, fond of lying under things to see how they stand. | Her brother has held a downhill stance for nine days. She wants to wedge his square level. The old plans show a shrine underneath it with a claim on all the high ground.
+- mate | Bu Tall Hat | The Long Hurdle | A White of 27 with very short legs and a hat lined with horsehair to bring him up to the height of his file. | A tower must be as tall as the district standard. He has his father's cavalry plume inside his hat. The old man has been invited to inspect the ranks.
+- mate | Little Uncle Rao | The Long Hurdle | A fussy Black of 43 with soft cheeks, a maker of fine sieves, who darns everybody's socks in order of seniority. | Three times he has opened his flank to win a year with his sick mother. Three times his nephews have saved it. He wants leave counted as a filial victory.
 - master | Marshal Pu Reed | The Great Board | A long woman of 48 with a broken nose and a green reed held level between her teeth when she inspects a line. | Through the soles of her feet she can feel a column circling the same hill each night. She needs help finding which move sent it there.
 - master | Shovel Uncle Ji | The Practice Wood | A cheerful fat man of 62 who wears a wreath of oak leaves and carries a spade sharpened on both edges. | For twelve autumns he has let a captured friend spend the last cold nights of his exile in a sheltered pit. This year his friend is bringing a wife.
 
@@ -84,21 +84,21 @@ Dame Ke puts {name}'s hand through a hole in the rail. Below it a whole file hol
 The Great Board | Way of Formations | 13
 She puts a pupil at the ragged end of a file and lays the reed across their shoulders and the next pair. By the time it flowers they can turn the line through a door without brushing either post.
 Takes: Somebody who made room for a limping foot in a running column and brought the column in on time.
-Says: "You'll have twice as far to go on the outside. Start when I lift my foot."
+Says: "An Earth square needs firm corners. Start with the man whose legs are shaking."
 Forbids: Making the shortest marchers match the stride of the tallest.
 Leaves: She draws the file up round the place they used to stand and marches it away with the gap still in it.
 ## Shovel Uncle Ji
 The Practice Wood | Way of Traps | 9
 He gives the pupil his spade and lies down in the leaves. They must get him into a hole by supper. He will get up for a mushroom if they can persuade a good one to grow there.
 Takes: Somebody who climbed out of a pit and went back in to smooth the marks off the sides.
-Says: "A little deeper at the head end, please. I snore."
+Says: "Deep enough for a clerk? Add his hat."
 Forbids: Digging a hole one cannot climb out of in one's best clothes.
 Leaves: He fills in all their pits except the one on the way to the privy and lends them the spade till morning.
 ## Captain Lou of Both Banks
 The Choice of Walks | Way of the Warleader | 14
 He sends a pupil up one walk with six hungry people and a duck on the other walk going the other way. At the board he wants six people willing to go back down again at a word.
 Takes: Somebody who brought a party home from a losing field and could still borrow a coat from any one of them.
-Says: "You brought them back hungry and they still want you to lead them. Come up here."
+Says: "Lower Metal, they call us. Point uphill. See how many gentlemen climb."
 Forbids: Telling a file it will be home for supper.
 Leaves: He tells each soldier they are free to go and leaves the pupil to count those who stay.
 
@@ -106,14 +106,14 @@ Leaves: He tells each soldier they are free to go and leaves the pupil to count 
 ## The long step home
 The Great Board | 5 | 2
 Six tired players called Feet must cross the river on the board before the enemy takes the bridge. Anyone caught on landing goes away for a year. To earn the horsehair tufts, promise each a safe square for tonight before touching anyone's shoulder to move them.
-- One Foot has sworn to sleep beside his wife across the river. She guards the square the enemy plan to take first.
+- A foot soldier gets across free. The bridge keeper counts a player as an officer and wants his horse money first.
 - The bridge now leads straight to the gate of exile. The carpenter can swing it round, but only with all six balancing on the planks.
 - A company of spearmen is crossing a real bridge the other way. Each step the six take drives the soldiers back towards their pursuers.
 - All six are asleep on their feet. One has promised in her sleep to hold the bridge against any who try to cross.
 ## The founders' supper
 The Gallery of Fingers | 6 | 3
 Two real armies march wherever the pieces on this board go. To become a Hand at the Rail, take turns playing both sides until supper. Get both armies home without moving the founders' wooden horse or the soldiers will spend winter in the hills.
-- The cavalry are dying of thirst. The only ford is two squares away and the horse stands across the road to it.
+- A prefect has built a court on a square marked empty. Every order given there comes out as a summons.
 - Black's captain promised his wife in White that he would withdraw only at her command. She has just been taken off the board for a year.
 - White's road crosses a clan burial wood. Armed mourners will let the soldiers through if they leave their weapons behind.
 - Captain Lou stands on the last square Black needs. Clearing the road will send him away for a year and leave his pupils without a teacher.
@@ -153,19 +153,19 @@ The accused stands where they made the promise. Each witness takes the place the
 ## A word in the wood
 The Practice Wood | 4 | 2
 A lost patrol still obeys a captain's last order to guard an oak. Before tomorrow's practice sends a hundred pupils into their spears, {master} asks {name} to find the tree and bring the patrol home.
-- The captain is alive. He refuses to relieve the men until the clan that owns the wood pays him to go.
+- A woodcutter bought the tree at a state sale. His deed includes the watch. He has put the men to cutting charcoal.
 - The captain lies buried under the oak. His soldiers will leave if they can take his body, but his family forbid it.
 - The guards have families in the wood now. They fear a charge of desertion if they admit they could have come home.
 ## The far end of the duck
 The Joining Room | 2 | 1
 The last three people served the duck's neck at dinner were all captured in the game afterwards. Each had to go away for a year. Tonight {master} asks {name} to watch who gets the neck and warn them before the game begins.
-- Peng Long Fork marks the strongest White player for Black to take. Tonight he sets the neck beside {name}'s bowl.
+- The cook gives {name} the neck to carry. The man who accepts it wins the right to choose his place of exile.
 - A married couple have paid Peng to serve them half each. They want a year together where they can speak of their marriage.
 - The last three took the neck to an old man outside the gate. He is a former captain who showed them how to lose on purpose.
 ## The relief of the little horse
 The Gallery of Fingers | 5 | 3
 A cavalry regiment is dying of thirst. Water poured onto the square beneath the founders' wooden horse reaches the real horses. {master} asks {name} to water them before dark without touching the piece. One touch means the regiment must move.
-- The first horse drinks a saucer dry. A hundred more need water and the only supply near the gallery is the infirmary's.
+- A horse doctor has prescribed hot water for the officers' mounts. The board has only one trough.
 - A White officer has paid the guards to keep the square dry. His own men are trying to outrun the cavalry.
 - The horse is loose on its base. The carpenter must hold it steady while the water runs past, and he knows what touching it will cost.
 
@@ -173,25 +173,25 @@ A cavalry regiment is dying of thirst. Water poured onto the square beneath the 
 ## Take the newlyweds round
 Black and White Inns | 3 | 1
 Players on the Black and White sides may marry each other as long as they keep quiet about it. Disguise both wedding parties as hunters and lead them past the village. Bring them together under the walkways before the bride's father can stop them.
-- The father has joined the hunt. He insists the bride come with him to beat the bushes for a stag.
+- The father has bought the forest beat from the governor. Every hunter now owes him a name.
 - Each lover has promised to cross the chalk first. Both families are ready to carry their favourite over by force.
 - A rejected suitor has brought the bride's father a written invitation. He will surrender it for a place at the feast.
 ## Find a place for Grandfather
 The Openings | 2 | 1
 An old player called a Foot was captured in the game a year ago. Now he's back and someone's sitting on his square. Look up the move that got him captured and show him where to put his stool before play starts.
 - His old square was given to the captain who sent him out. The captain has torn the page from the book and keeps it in his sleeve.
-- His grandson occupies the square. He promised his dying mother to keep the old man off the board for good.
+- His square grew rice in his absence. The tax farmer wants a season's grain before he'll shift his stool.
 - The record shows the old man was never captured. He demands that the judge who sent him out spend a year away in his place.
 ## Turn the column east
 The Great Board | 6 | 2
 A practice move on the board at breakfast sent a whole company of real soldiers marching round and round an oak. Turn the players on the board towards the east so the soldiers can still reach the eastern forts in time to help tonight.
-- Going east will take the men across a flooded bridge. The bridge keeper begs for time to string a rope across it.
+- The Phase Bureau painted the oak as enemy Wood. The file will break only for an axe with a captain's tassel.
 - The sergeant begs for one more circuit. He has a deserter to pick up on the far side and the captain is counting heads.
 - A Black Foot has undertaken to face west till relieved. The relief is marching round the oak with the rest of the company.
 ## Fetch the taken coats
 The Taken Gate | 5 | 2
 Anyone captured in this afternoon's game has to leave at once for a year, and there's a storm coming tonight. Bring the travelling cloaks in for mending before the game and leave enough dry ones at the gate for everyone sent away.
-- Six returning players still need their cloaks until sunset. One has a fever and begs to come inside early.
+- The cloaks carry the colours of the last levy. Wear one past the post house and a runner will follow you for desertion.
 - The mender has taken the warm linings home for her bedridden father. She offers her own wedding silk to replace them.
 - The only dry cloth left is the awning over the wicket. A White Horse has sworn to keep the rain off a particular visitor.
 ## Hold the ford open
@@ -285,6 +285,6 @@ Its rule: In autumn leave a clear way through the room for the last file of deer
 - The spurs belong to the old man. He once rode at the head of White and will give {name} his horse as well to stay near his sick brother.
 
 # Corners
-- A little roof spans the chalk where the geese go to sleep, each with its bill tucked well over the line.
+- A tax man takes the field each autumn to assess the ground captured during the summer.
 - At the bend in the Black walk a knothole gives a splendid view of the White barber's mirror.
 - Behind the inns two washing lines cross high up in an oak and a pair of sleeves hang there tied together.

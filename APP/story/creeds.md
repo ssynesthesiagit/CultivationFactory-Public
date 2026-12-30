@@ -21,7 +21,7 @@ Daily: Pass cold tongs hand to hand after drill, watching the colour return.
 Argues: "What good is a hand a surgeon can't open?"
 Argues: "We take blows. Come watch us wash afterwards."
 Argues: "Bend my thumb first."
-Breaks: An old burn stays white on a healthy hand. They let the burned judge by touch and fight over whose touch counts.
+Breaks: A master's hand stays white. The surgeon asks for the brand on his ear. He has brought the book for draught animals.
 True: Hardening can shut out healing. Skin colour alone tells little about bone.
 Quarrel: The Moving Lung | All four schools call each other murderers. These two drag pupils out of each other's drills.
 Law: Ran Meizhu keeps them off the hot floor during lessons.
@@ -32,11 +32,11 @@ Leave: They buy back your tongs by weight.
 Where: empire, Well of Three Prices
 Who: One lead driver in twelve
 Holds: I bought a robbery. Here's the little copper case. The road ahead owes me a safe trip and I can sell that trip to you. Why stop there? My brother has a cart that loses a wheel every spring. Pay him to keep it beside yours. Let him have your share of trouble too.
-Daily: Auction places beside damaged carts.
+Daily: Carry the copper case to the Earth office each spring. Pay the road clerk to certify that the road still goes there.
 Argues: "You trust the gangs to divide a loss. Why doubt the road?"
 Argues: "Of course he charges. Look at his axle."
 Argues: "Ride up front then."
-Breaks: Two wheels go on the same morning. They refund the cheaper seat and call for a new auctioneer.
+Breaks: A magistrate buys a seat. Nobody will rob his cart. The driver rides ahead to beg him to change into his old examination coat.
 True: The gangs honour their arrangement. Accidents travel quite freely between carts.
 Quarrel: Owners of the Rut | Who owns a wheel bought to attract trouble. They chain wrecks to tents.
 Law: Bao Jinzhen honours only the robbery on the receipt.
@@ -51,7 +51,7 @@ Daily: Keep one bright cuff rolled up under a work sleeve.
 Argues: "He stopped yesterday. Ask the man underneath."
 Argues: "A borrowed right is good enough for a borrowed minute."
 Argues: "Fetch a bucket and see."
-Breaks: A bully wears yellow too. They crowd round to compare shades while he walks away.
+Breaks: A dyer stops her own master. He waits for the rinse with her coat over his arm. The other yards send back her tools washed and oiled.
 True: Court pigment can carry a trace of awe. Most of the pause comes from the crowd.
 Quarrel: The Clean Rinse | Whether to wash away authority. Two dye yards have separate drains.
 Law: Abbess Kou Yanshu allows the pause and fines anyone giving a second order.
@@ -66,7 +66,7 @@ Daily: Set unfinished strips across the pay table.
 Argues: "He bought a yard. Where's the other half?"
 Argues: "A fast replacement can end it by noon."
 Argues: "Mind the sharp edge."
-Breaks: His widow refuses a perfectly good hinge. They make her fit it to her own door and live with the verdict.
+Breaks: A mortal leaves thumb dents in a master's pour. His widow could claim a year's wages if she dared say whose hands did the work.
 True: Work can retain a hand's habits. No wage follows of itself.
 Quarrel: Cold Tongs First | Whether an injured hand must finish a dead man's yard. Widows have carried strips straight into recovery rooms.
 Law: The Hall pays up to delivery if the original strip survives.
@@ -81,7 +81,7 @@ Daily: Stitch a dyed square to the injured party's wash.
 Argues: "Even a fine has a bottom."
 Argues: "The hurt party picks the dye. Some pick very well."
 Argues: "Smell my hands."
-Breaks: A cheap red runs before a ruined dyer eats again. They pass a hat and quietly buy a better red.
+Breaks: A thief's square comes clean. The archive sends down a perfect copy of the stain. They wash it again at public expense.
 True: Repeated acts of repair can change a place's habits. Dye measures very little.
 Quarrel: Kettle Facing Back | Old wrongs told over tea. They pour out pots and lose customers.
 Law: The Caves accept clean squares for kitchen offences alone.
@@ -96,7 +96,7 @@ Daily: Bow to the lid before opening a case.
 Argues: "A lid has a duty I can test."
 Argues: "Yes, we know what the printer meant. He got lucky."
 Argues: "His Roundness is shut."
-Breaks: Who pays for a leaking lid? The maker puts on a little crown and hears the claim against himself.
+Breaks: A poor man drowns with his papers dry. The lord's men bury him by name. The brass workers pay for the stone and leave their mark off it.
 True: A printer set the sign for lid in place of lord in the cheap edition. The new overlap on their cases works.
 Quarrel: The Empire Has Gums | Whether brass can hold office. They interrupt petitions with a loud click.
 Law: The Caravanserai buys the cases and forbids the crown at tolls.
@@ -141,7 +141,7 @@ Daily: Catch the last brick low over a clean mat.
 Argues: "See how straight he stands when he sells it."
 Argues: "I buy my own brick for the last throw."
 Argues: "My fingers slipped."
-Breaks: A sweeper saves for lessons from the worst catcher. They teach him free behind the wall and beg him to keep quiet.
+Breaks: A boy asks twice for a whole brick. They give it him. His father rides back from winter camp to ask who let him ask twice.
 True: The gift works until the sweepers learn whose mat to crowd.
 Quarrel: Kettle Facing Back | The boilers name the donor by the taste of the crumbs. Catchers fill their spouts with chalk.
 Law: Odsarun charges for broken trade stock even on generous days.
@@ -186,7 +186,7 @@ Daily: Pass a striped pole back down the train as each cart clears.
 Argues: "The last axle knows when the rescue ends."
 Argues: "She can keep her wages. I want my pole."
 Argues: "Is something still stuck?"
-Breaks: The rescuer keeps one wheel chocked. They crawl under with lamps and start the vote without her.
+Breaks: The rescuer dies at the wheel. Before her hands are cold each axle has a chief. Everyone had counted on her choosing the next one.
 True: A useful limit on temporary command if the hands can enforce it.
 Quarrel: Owners of the Rut | When authority over a fallen wheel ends. Walkers have snapped the striped pole.
 Law: Erdentuya lets them choose a work boss only.
@@ -201,7 +201,7 @@ Daily: Turn kettles before hearing news from home.
 Argues: "A liar remembers the feast. Ask about the fuel."
 Argues: "A dirty pot is a very good witness to its own kitchen."
 Argues: "Flowers, was it?"
-Breaks: Two brothers remember different seasons. They brew twice and let each keep his own account.
+Breaks: A son tastes blood in his father's tea and rides out to settle it. The old man bit his tongue. He has to catch up on a cart horse.
 True: Old pots really do carry the taste of camp. Steam cannot date a memory.
 Quarrel: The Clean Rinse | Whether old stains should speak. They refuse washed cups.
 Law: The Chalk Hands take no steam testimony in a trade claim.
@@ -216,7 +216,7 @@ Daily: Take wax grips before fitting new handles.
 Argues: "Would you let me sell your hand while you slept?"
 Argues: "A fine sword can find a buyer its own age."
 Argues: "Grip it left handed, your honour."
-Breaks: A genuine owner wore gloves. They pay for his grave witness and eat plain rice that week.
+Breaks: A claimant remembers wearing the ring in a former life. The judge admits the memory and orders him to pay the fifty years himself.
 True: A forged history can gather real weight over time. Wax catches only recent handling.
 Quarrel: The Short Funeral | How long a name needs defending. They break up early auctions.
 Law: The Third Mask still collects tax on the years claimed.
@@ -246,7 +246,7 @@ Daily: Spend the last brushful behind a bed.
 Argues: "How much beauty does your own cook get to see?"
 Argues: "Yes, the west face pays. I hang there all day."
 Argues: "Turn the bed round."
-Breaks: A sick woman wants darkness. They put the white behind a shutter and ask her when to open it.
+Breaks: A woman beyond the dome holds out her bowl for lime. They have spent the poor fund whitening the wall she can see from her bed.
 True: Reflected glare hurts some patients. A familiar wall can help a dreamer find home.
 Quarrel: The Rain Is Rent | Who gets leftover lime. Rain collectors scrape the bedsides bare.
 Law: Nine Eaves inspects the outer face before releasing lime.
@@ -261,7 +261,7 @@ Daily: Rehearse private greetings before a mirror with a trusted caller.
 Argues: "My teacher knew the art. My sister knew the mistake."
 Argues: "She earns half my fee for standing there."
 Argues: "What's my first name then?"
-Breaks: The mask turns before the pupil does. They dismiss the class and beg the caller to tell them which one smiled.
+Breaks: The mask turns first. They hear both claims to the body. By evening the sister has gone hoarse calling witnesses and the mask asks for supper.
 True: An intimate call can guide a wandering soul. Rehearsal teaches the mask to answer too. A mask that has learned the greeting can turn to the right voice before the lost soul hears it. Their best signal can send the caller home with a copy.
 Quarrel: The Unfinished Stroke | They call interrupted lessons murder and have smashed practice screens to reach the pupil.
 Law: Ambuja's people require bare faces when keys change hands.
@@ -276,7 +276,7 @@ Daily: Run strings from rented eaves to private tubs.
 Argues: "He'd charge me for a hole in the roof."
 Argues: "Of course I share with the ground floor. Their rent holds me up."
 Argues: "Take it up with the cloud."
-Breaks: A tenant moves at noon in a downpour. They mark the waterline and quarrel about the wet roof.
+Breaks: Rain off the dome runs through an untaxed hut. The collectors welcome its owner as a tenant. He asks for his roof back.
 True: Runoff follows the strings. Fresh lime can spoil a whole jar of washing.
 Quarrel: White on the Inside | Whether lime belongs in tubs or on walls. Tenants have pulled down wet shutters.
 Law: Vemari's collectors count full tubs as household stores.
@@ -306,7 +306,7 @@ Daily: Sew directions into the hems of travelling coats.
 Argues: "Who actually found her when the roof fell?"
 Argues: "A creditor knows the door. Ask him how she knocks back."
 Argues: "Spell the town for me."
-Breaks: An estranged brother knows every step. They wait outside for the answering knock, sometimes for years.
+Breaks: A brother comes back in a new body and knows the way. His sister remembers lending him money. Both sides ask for delivery at once.
 True: Detailed directions establish contact. They establish no claim to a purse.
 Quarrel: The Merciful Wrong Window | Opening delayed letters. They board over readers' shutters until the bundle comes down.
 Law: The Five accept delivery against a household answer, no inheritance claims.
@@ -321,7 +321,7 @@ Daily: Leave a potato strip sticking out at the guest edge.
 Argues: "An army starts with the fellow at the door."
 Argues: "Boil my corner first. I wove it."
 Argues: "How many bows till supper?"
-Breaks: A hundred petitioners arrive on one mat. They cut it fine and bring their own pots.
+Breaks: A retainer kneels till he faints rather than ask. His lord eats a corner first. By spring the whole house is proud of how little floor it has left.
 True: The strips are edible. Many mats yield little beyond cloudy broth.
 Quarrel: Keepers of the Cool Strip | Whether a guest may consume what supports him. Bathers turn them out hungry.
 Law: House Iwakado keeps reserve mats under seal.
@@ -336,7 +336,7 @@ Daily: Repeat insults at the volume they arrived.
 Argues: "He lowered it to seven, didn't he?"
 Argues: "I translate apologies free all day."
 Argues: "Say it into the soup."
-Breaks: A buyer whispers a threat for the interpreter alone. They repeat it to the Harbour-Judge and close early.
+Breaks: A buyer thanks the seller for the trouble he has taken over his knife. The interpreter bolts the door and sends for the Harbour-Judge. The seller's foreign partner opens it to bow.
 True: The surcharge buys a real hearing when both parties need the table.
 Quarrel: The Crack Choir | What a cracked bowl says about the price. They charge the porters for every note.
 Law: So Tamae charges the original speaker if both sides agree on the words.
@@ -351,7 +351,7 @@ Daily: Rake an unheated lane a body wide.
 Argues: "Even a thief gets a path out of court."
 Argues: "Yes, we sleep on it when nobody needs it. Wake us."
 Argues: "Roll me over and try."
-Breaks: A cold night leaves one warm patch. They give it to the weakest and spend the night holding a vote on warmth.
+Breaks: A man lies on the hot side to show his sons how long he can bear it. They drag him clear. Neither son visits the baths again.
 True: A clear lane saves scalded bathers. It confers no right over the heat.
 Quarrel: The Edible Floor | Eating away a refuge. They bar mat cutters from the lane.
 Law: Hinokuni Akitsura charges the lane to adjoining beds.
@@ -381,7 +381,7 @@ Daily: Tap pairs of bowls above an open noodle pot.
 Argues: "Pick your bowl blind and we'll find it again."
 Argues: "Funny how the joke stops when you want full price."
 Argues: "Give the bass his money back."
-Breaks: Two sound bowls of different thickness disagree. They fill one by spoonfuls until the pair agree and bow.
+Breaks: A bowl answers before the spoon comes down. The porters wrap it for the shrine. Its owner follows them all the way there with the price tag.
 True: Matched pieces often sound different after a hidden repair. The porters catch expensive frauds.
 Quarrel: A Tongue for Each Price | Whether a sound counts as a translated complaint. They drown out prices with spoons.
 Law: So Tamae allows tapping before payment at the owner's risk.
@@ -396,7 +396,7 @@ Daily: Hang nested bowls on the downhill fence.
 Argues: "His morning had a price before I spoilt it."
 Argues: "He may be a liar. He still made the climb."
 Argues: "Have the big bowl then."
-Breaks: A buyer hires a runner already coming up. They feed the runner and make the buyer fetch his share.
+Breaks: A runner comes up on a sprained foot. His father sends him down with both bowls. The next day his grandmother climbs in his place.
 True: Paying for the climb brings small injuries to light along with a few inventions.
 Quarrel: Keepers of the Cool Strip | Who pays for a potato that rolls into the cool lane. Bathers pile smashed bowls at the top.
 Law: The Hinokuni accept a witnessed meal toward a small settlement.
@@ -411,7 +411,7 @@ Daily: Cuts a new notch only when she can bend a little further or less.
 Argues: "You count the nights you use my bed. Let me count mine."
 Argues: "Worse counts too. See this deep cut?"
 Argues: "I'm still on Tuesday."
-Breaks: Her rent comes due by the house calendar. She works a very long Tuesday peeling potatoes.
+Breaks: Her grandson takes over the shift she still calls Tuesday for her. She goes back to the sand. He grows older by the kitchen clock and asks for his first shave.
 True: Her joints vary with heat. Her years pass at the local rate.
 Quarrel: Keepers of the Cool Strip | Whether sleeping across the cool line ends a day. She steals their rake.
 Law: The rent clerk will take potatoes by weight.
@@ -426,7 +426,7 @@ Daily: Knot a bright thread at the spot where each catch lands.
 Argues: "Who owned the danger while it fell?"
 Argues: "People go back upstairs free. Ask my bruises."
 Argues: "Next time I'll duck."
-Breaks: A sleeping net owner takes the cup from the awake catcher. They cut the square out and leave a costly hole.
+Breaks: A catcher lets the cup go to hold a slipping mate. His family must pay for it. They pass the bowl along the line before they unclip him.
 True: Their custom rewards a catch. It also encourages people to stand under stone.
 Quarrel: The Spare Rung | Who owns a load cut loose for a rescue. Net families hold silver until the Guild pays.
 Law: The Hundred Mouths hear claims on marked silver.
@@ -456,7 +456,7 @@ Daily: Pin a small map opposite each family niche on voting nights.
 Argues: "He'll be there when the roof comes down."
 Argues: "Move the lamp yourself if you doubt my wrist."
 Argues: "You tell him he lost."
-Breaks: Two lamps split one grandfather into rival voters. They put both out and postpone the dig.
+Breaks: A new draught sets the whole row nodding. The old men remember it from boyhood. A lamp girl moves her bed out that night.
 True: Some watchmen can warn of movement in salt. The lamp bearer can swing almost any vote.
 Quarrel: Salt on Mourning Credit | How long a niche has a voice. They block each other's lantern rounds.
 Law: Kou Renshu hears warnings and keeps the final choice of cut.
@@ -471,7 +471,7 @@ Daily: Chase a spot of reflected light with a polished pan.
 Argues: "Your noon leaves my onions raw."
 Argues: "Of course we borrow a mirror. You borrowed a mountain."
 Argues: "Breakfast again, love?"
-Breaks: A bright moon fools the new cook. They pay him a day's wage and serve dinner in bed.
+Breaks: The dot comes early in a shaft that used to be blind. They put dinner on and refuse to hear what the diggers found above the stove.
 True: Their patch of light marks when the upper gallery clears its awnings. It predicts the lunch rush beautifully.
 Quarrel: The Spare Rung | Sending hot food up on the empty hook. Porters have tipped whole dinners back down.
 Law: First Listener Qu's porters pay by the rung whatever the meal.
@@ -516,7 +516,7 @@ Daily: Hand the talking whistle downhill at each turn.
 Argues: "I can see the load. She can see her next foot."
 Argues: "She's new. That's why I want to hear when she's slipping."
 Argues: "Down here, genius."
-Breaks: The lower carrier cannot see an overhang. They let the upper one shout once and argue all evening about the second shout.
+Breaks: The lower carrier cannot see an overhang. The upper one shouts once. For the rest of the descent they can hear the roof coming down behind them.
 True: The lower hand often bears the worse strain. Both ends need a stop call.
 Quarrel: Mule Courtesy | Whether a mule may overrule a whistle. Crews walk loads round the long way.
 Law: Reed Halter House gives its own handlers the last word on planks.
@@ -561,7 +561,7 @@ Daily: Offer overturned sacks for rent to passing officers.
 Argues: "How much water did she own before she caught me?"
 Argues: "Her guns explain why I paid. Where's my receipt for agreeing?"
 Argues: "Careful, you're standing in my navy."
-Breaks: Asked to return their cut of a captured cargo, they divide it among the original crew, less a hotly disputed sack fee.
+Breaks: An old shipmate buys them out. They follow him aboard to thank him and find their hammocks slung. He has bought a crew.
 True: The joke exposes how little consent a ransom proves. The fleet still has the cargo.
 Quarrel: Buyers of the Next Robbery | Whether paying once buys safety. They sell empty cases as tiny fleets.
 Law: Mira's officers tolerate the stall until it blocks a sale.
@@ -591,7 +591,7 @@ Daily: Make candidates cross a shallow pool in full view of the crew.
 Argues: "He found two leaks before we left."
 Argues: "We hire excellent swimmers to go over the side."
 Argues: "Show us your float then."
-Breaks: A rich captain buys a private boat. They lash it under the common raft and lose him to a rival crew.
+Breaks: The captain orders the best swimmer over with a line too short to reach the rock. She jumps. Nobody on deck can say why they let her.
 True: Shared danger can improve care. Fear can also leave a deck without orders.
 Quarrel: The Slow Flag | Whether to risk the ship for stragglers. They strand escort officers ashore.
 Law: Safe Conduct requires a competent rescue hand and leaves the vote to crews.
@@ -606,7 +606,7 @@ Daily: Mark the end of a wake on the door with wet fingers.
 Argues: "The landlord comes every month. The sea sends nothing."
 Argues: "I keep her half even when I hate her."
 Argues: "Take the cold side."
-Breaks: Two partners come home claiming the same half. They open the rent box in public and ask the lodger to judge.
+Breaks: A sailor comes home under a new flag. His share has kept a village in rice. They give him a bowl and ask when he sails.
 True: A wake sets no binding term. The cash reserve has reunited several households.
 Quarrel: Breakfast Before Names | Whether a hungry stranger should be named at once. They bring sketches right to the frying pans.
 Law: Open Hands honours a named share of rent against passage debts.
@@ -621,7 +621,7 @@ Daily: Tether every loose utensil before the long swell.
 Argues: "The lead ran out. What do you think lifted it?"
 Argues: "A fish can miss a crumb. How big is its mouth?"
 Argues: "Swallow it, cook."
-Breaks: The spoon jumps in harbour beside a passing barge. They shift it to the other rail and watch both wakes.
+Breaks: The spoon jumps in harbour. An old hand eats the bait rather than throw it back. His crew laugh till they have to choose who goes down to free the hook.
 True: The spoon shows the hull's motion. Nothing establishes that the great creatures follow crumbs.
 Quarrel: Cat Confessors | Feeding a cat at the rail. They have confiscated whole fish baskets.
 Law: Lin Su's boats welcome tied gear and forbid tying it to rescue lines.
@@ -651,7 +651,7 @@ Daily: Rub the inside of a painted hide with a household scrap.
 Argues: "She chose that kitchen every day for thirty years."
 Argues: "We ask her while she's here to answer."
 Argues: "Smell the old pillow."
-Breaks: A man rests easy in a caravan of strangers. They carry a strip of his bedding from camp to camp seeking a match.
+Breaks: A man rests easy among strangers. His mother buys their bedding and has him carried home in it. He spends every night getting up to leave.
 True: Familiar scents can comfort a restless dead traveller. They give no certain destination.
 Quarrel: Holders of the Loose Strap | Opening a wrapped hide for a scent test. Strap crews cut painters out of fees.
 Law: Adra asks for the family's route before accepting a scented hide.
@@ -666,7 +666,7 @@ Daily: Fence a strip for horses with worn teeth.
 Argues: "She carried him here alive. Who carried you?"
 Argues: "Sell the saddle twice if you like. Leave her the grass."
 Argues: "Try chewing that stalk sideways."
-Breaks: A fallen rider still needs his mare on duty. They lend him a younger horse and demand two strips next year.
+Breaks: A dead rider asks for his old mare. She turns her back. The family pays for a second stall in case he comes to his senses.
 True: Old mounts do benefit from soft grazing. A rider's service can long outlast a herd.
 Quarrel: Dust at Both Gates | Whose grain ought to buy the old mares grass. Riders turn the traders' horses out of the best strip.
 Law: Temur's people sell grazing rights, including those the families give away.
@@ -726,7 +726,7 @@ Daily: Stamp both boots on the grain receipt.
 Argues: "My sack got a vote once it hit the scales."
 Argues: "I sleep outside because the stable costs less there."
 Argues: "Sweep me out of the tax book."
-Breaks: A travelling dealer pays once and claims a lifetime. They rub his print till it fades and settle for a season.
+Breaks: A trader buys the well for a morning and rules in his own favour. The guard drinks his judgement dry before the herd gets through.
 True: Grain supports the garrison. A receipt alone buys no pasture.
 Quarrel: The Grass Pension | Whether old horses come before paying strangers. They pull up pasture stakes.
 Law: The Court of the Breach sells grazing separately from grain dues.

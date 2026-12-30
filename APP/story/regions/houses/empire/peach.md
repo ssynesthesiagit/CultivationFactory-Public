@@ -3,7 +3,7 @@ name: Peach Toll
 order: sect
 size: small
 line: A peach buys you passage through the mountains. If the monkeys like you, they'll teach you to cross a gorge by treetop.
-creed: We carry food across the gorge where the bridge used to be. Watch the monkeys on the morning run. See that little branch bend down to meet the next one? We'll teach you to take a whole family across on a branch that thin. You can always take the steps back. We'll have eaten your dinner by then.
+creed: Monkey is low Wood. Twin Weapons and Jester are low Metal. Climb to the top of that tree and you'll be about level with the boots of a magistrate. He'll teach you to take a family across the gorge on a bending branch. Give him the peach first. He has to get home too.
 law: Never hand anyone anything. Whoever wants it must take it.
 trial: Wear a hat to the toll. The monkeys will have it off you in a blink. Steal it back by sundown and come in wearing it for a spotted jacket, a spot on the sleeping branch and work among the fruit baskets.
 host: a stately grey monkey with a white moustache and a magistrate's boots
@@ -23,29 +23,29 @@ Dame Pip | At 68 she still has all her teeth. She cracks peach stones with them 
 The last level place on the pass above Qianjie has a row of shops against the rock and a row of much smaller shops in the branches overhead. The prices upstairs are in pears.
 - A traveller too poor to pay in fruit can stand on the weighing stone and make a monkey laugh, with a second attempt after dinner.
 - The hat makers fit false bottoms to their boxes so a traveller can hide a good hat under one the monkeys may safely steal.
-- On days when the mist lies low the mules refuse the upper road and the porters ride them under it, bent double and grinning.
+- The bridge watch still lifts the bar for the county chair. The bearers put it down on the brink and wait for the order to swim.
 
 # Places
 - house | Peach Toll | Six enormous trees meet over the pass. Houses the size of hen coops sit in the forks. Through the open shutters one sees monkeys at their desks and human pupils hanging by their knees to watch.
 - start | The Last Hat | Guests sleep on their hats to keep them safe. The monkeys sleep next door with their tails through the partition. A blue ribbon on a tail means the guest has paid for breakfast.
-- gate | The Weighing Stone | Here travellers pay a peach or make a monkey laugh. Candidates stand in the same hollow and wait for one of the judges on the branch above to steal their hat.
-- market | The Upper Stalls | Steps cut into a dead trunk lead to booths with fruit in wicker cages. Pick your own and pay half. The dearest peaches hang over the longest drop.
-- hall | The Bough of Office | A hundred feet above the road three human elders and three monkeys sit behind a desk. Three Plums throws out the day's orders. Ink Bottom settles cases with the seal he wears on his seat.
+- gate | The Weighing Stone | Appointments sent a stone to weigh the toll fruit. His Worship stands on it in his boots while a man below copies down the weight of a county judge.
+- market | The Upper Stalls | The upper stalls sell pears by the bite. A human buyer may leave a hat in pledge. A monkey must leave something he owns.
+- hall | The Bough of Office | A hundred feet up, three human elders sit with three monkeys. Three Plums throws orders down. A cage stands ready for inspection day. Last time the troop put the human deputy in it.
 - mat | The Sleeping Branch | A fork filled with dry leaves can sleep a dozen people lying close together. In the small hours the leaf bed is turned over by the night beetles, who like the warm side too.
 - books | The Strip Library | The books are long strips of bark with toe holds cut beside the writing. To learn a climbing move put your feet in the cuts and follow the instructions above your nose.
 - chamber | The Ripe Hour | For fifteen merit spend a night sitting on a warm stone turning slowly inside a hollow peach of red clay. By morning even a sleeping pupil can keep their balance on a rolling branch.
 - ring | The Two Forks | Two branches reach across the pass almost to touch. On one there is just room for a pair of feet. On the other grows a single peach inside a bronze cage with a very simple latch.
 - yards | The Orchard of Mistakes | Trees grow sideways out of the cliff with big straw hats fixed to the ends of the branches. Under each hangs a basket to catch a pupil, if the pupil has made the usual mistake.
-- kitchen | The Picnic | Rice pots sit over fires of dry twigs in clay hearths. Everyone sits facing the valley with a bowl between their knees. A lost spoon has a long way to fall.
+- kitchen | The Picnic | The Mang get peaches peeled in one long strip. Every strip reaches from a guest's wrist to the next man's thumb.
 - more | The Poor Relation | Under the roots of an overturned fig sits a large black ape in a fine robe. He keeps a stool ready for a pupil. From the road one can see how often he brushes it clean.
 - more | The Winter Pile | Winter fruit keeps dry under layers of bran. An elder probes the baskets with a stick for macaques who would like to spend the winter there too.
 
 # People
 - host | His Worship Old Cheeks | The Weighing Stone | A male monkey of 43, grey to the fingertips. He walks up and down in high black boots with the solemn tread of a man who has stolen them. | His appointment as magistrate of a county below Qianjie came with the boots. A man has taken his chair and sends winter pears for his silence. He wants a witness to go down and claim the court.
-- clerk | Elder Three Plums | The Bough of Office | A female monkey of 27 with a white patch over one eye. She peels a plum in one strip and wears the strip on her head while she works. | She throws the hardest duties to the best catchers. Her daughter has just joined and keeps dropping orders on purpose. Three Plums wants a pupil to find out what scares her.
+- clerk | Elder Three Plums | The Bough of Office | A female monkey of 27 with a white patch over one eye. She ties the Mang guests together with peel while they eat. | The Mang claim a guide fee for every party led on a rope. She wants their chief to pull the string and bring the whole party over to her branch. Then she'll charge him by the head.
 - judge | Elder Ink Bottom | The Bough of Office | A male monkey of 36 with a round black stain on his seat. He sits on a sheet of clean paper to open proceedings. | The black mark he leaves on a deed makes it law at every toll in the mountains. A prince has hidden a grant of the whole pass inside the judge's cushion.
 - inn | Lo Soft Brim | The Last Hat | A lanky man of 57 with an ear turned down under his cap. He takes his cap off when he wants to hear both sides. | He used to earn his dinner making the toll troop laugh. He has kept one joke in reserve for the day they come down to collect what he owes on the inn.
-- mate | Duck Egg Fei | The Sleeping Branch | A very handsome man of 20 who powders his face with rice flour. He smiles even in his sleep and wakes up furious. | A monkey earns a pear a turn imitating him. His family offered it his room and his place in the shop. He wants to get home before his mother teaches it where the silver is hidden.
+- mate | Duck Egg Fei | The Sleeping Branch | A very handsome man of 20 who powders his face with rice flour. He smiles even in his sleep and wakes up furious. | He gave his seat on the lower road to the monkey who plays him for a pear. His father now introduces the monkey to guests. It bows better.
 - mate | Gou Xinyi | The Picnic | A cook of 34 with a short left leg and a forefinger like the handle of a pan. She eats with both hands and saves the spoons. | She needs a peach that ripens from the stone out for a preserve that stops people ageing. Her buyer is ninety and has sent word that he is willing to take it half cooked.
 - mate | Button Maolu | The Sleeping Branch | A girl of 16 with a row of brass buttons down her nose on a string. She nods to make them knock together. | Her parents keep the lower toll for mules. She wants the upper road closed for one market day so her father can pay his debts and keep her brother at school.
 - master | Mistress Paired Ho | The Orchard of Mistakes | A very tall weaver of 51 with a narrow chest and a voice that carries across the gorge. She can throw her voice to either side of a listener. | Her guild forbids teaching outsiders to fight with weaving shuttles. She wants the pupil who taught her to beat her with a pair in public so the guild will believe she was the learner and take her back.
@@ -102,7 +102,7 @@ Leaves: She weaves the two crooks into opposite ends of a very long piece of clo
 The Poor Relation | Way of the Jester | 12
 He shows pupils how to make an opponent laugh in the middle of a fight. In a little bronze mirror they watch their own faces to learn the instant when laughter shuts the eyes and leaves an opening.
 Takes: Somebody who made him laugh and stayed till he had finished crying.
-Says: "Please sit down. The last pupil to make me laugh had to wait here a little while afterwards."
+Says: "A Jester can say it to his face. Mind you give him back his hat before you start."
 Forbids: Doing an imitation of anybody who has paid the toll in full.
 Leaves: He takes out the stool after dark and gives a very fair account of the parting to an audience of black backs.
 
@@ -138,9 +138,9 @@ Flap the sleeping cloths in the order of hawks taking off to frighten the biting
 
 ## Draw the toll faces
 The Bough of Office | 4 | Insight
-Draw the faces of the six after breakfast on fruit skins so the collectors know which elders are in a mood to accept a joke for the toll.
+Draw the six elders on fruit skins for the collectors. Put the county hat on the face a poor porter should try to make laugh today.
 - A porter copies Old Cheeks's pout so well that the judge laughs and lets him through with a mule and six bales.
-- Three Plums comes down to see who thinks she looks like that. She brings a mirror and two very hard pears.
+- Three Plums finds herself in the county hat. She deputes two collectors to arrest the artist for promotion without pay.
 
 ## Get the spoons back
 The Picnic | 2 | Acrobatics
@@ -168,9 +168,9 @@ The Disconsolate Ape's pupils copied him so well they turned into apes themselve
 ## Borrow a seal for the day
 The Bough of Office | 5 | 2
 The judge seals papers by sitting on them. {master} needs {name} to get his black mark on a silk pass before noon so a party of penniless porters can use the lower road home.
-- The judge has just bathed. He refuses to sit in ink again until somebody agrees to scrub him clean before his wedding feast.
+- The judge is clean for his wedding. His deputy offers a human hand seal. The lower gate has orders to admit livestock on that mark.
 - The silk bears a second message in pear juice. Warm it and the porters become liable for every toll the merchant who hired them owes.
-- A prince has hidden a deed in the cushion beneath the silk. One sitting will sign away the road to him.
+- A prince slipped a deed under the silk. One sitting will make the troop his keepers for life.
 
 ## Hear the price of a laugh
 The Last Hat | 4 | 1
@@ -300,5 +300,5 @@ Its rule: When the ape below bows, bow lower from the roots. Keep bowing until h
 
 # Corners
 - Behind the weighing stone a very old mule has learnt to juggle three pears with its lips.
-- A stall under a broad leaf sells the sound halves of fruit by the bite, with a discount for big teeth.
+- An old porter sells lessons in falling to candidates for the martial roll. The landing is extra.
 - At the turn of the stair two monkeys hold a mirror over the road for people coming up in new hats.

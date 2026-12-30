@@ -1,7 +1,7 @@
 # City
 name: Pratishthana
 size: town
-trades: Bring a disputed bolt and buy a court copy of the distance between its ends.
+trades: Cloth has two ends and often two lengths. The court sells its own by the bolt.
 
 # Places
 - The Sleeve Stair | Each step takes the length of a different reign's official sleeve. Tailors sit on the risers and shorten a coat for 2 CC while its owner waits above.
@@ -36,7 +36,7 @@ With: The Turned Cuffs | Court fittings bring the cutters steady fees and the ta
 - Two bathers are keeping opposite ends of a frontier warm with their feet.
 - A tailor has pinned three reigns of black braid to the same sleeve.
 - A clerk is trying to pass a clipped coin through a hole sideways in front of six witnesses.
-- The heron has charged a submerged surveyor for lodging.
+- A heron is standing surety for the depth of the ford.
 
 # Schemes
 ## The buttons in broth

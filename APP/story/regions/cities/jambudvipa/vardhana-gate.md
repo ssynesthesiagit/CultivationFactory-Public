@@ -1,7 +1,7 @@
 # City
 name: Vardhana Gate
 size: town
-trades: Hire a nose to find what the previous load left in your cart before you speak for the present one.
+trades: Hire a nose before you swear to this one. Yesterday's cargo can still owe duty.
 
 # Places
 - The Upside Yard | Carters roll empty carts belly upwards on two banks of sand. For 2 CC a searcher goes underneath with a comb and a white sheet.
@@ -10,7 +10,7 @@ trades: Hire a nose to find what the previous load left in your cart before you 
 - The Little Else | A shop the width of a wheel sells envelopes for things found after a list is finished. Each has room for one extra word.
 
 # People
-- Sottuvan | The Upside Yard | A cart searcher of 40 with a very broad back, he speaks most comfortably lying flat on the ground. | He has found his own comb in a sealed cart. He offers 5 CC to trace who borrowed it before his partners accuse him of missing a load.
+- Sottuvan | The Upside Yard | A cart searcher of 40 with a very broad back, he speaks most comfortably lying flat on the ground. | His comb turned up in a sealed cart. He pays 5 CC to find the borrower. His partners say his nose rode with the load and owes duty.
 - Narumati | The Last Crumb | A cook of 54 with flared nostrils, she insists on a mouthful of clean air between pans. | A load of cloves has spoilt her nose for grain. She offers a day's takings for a deputy who can tell rye from barley by dusk.
 - Idukkai | The Standing Inn | A spider spirit of 69, she weaves the sleeping loops and asks guests to turn together on her signal. | A loop has gone out round a sleepwalker. She offers a week's lodging to anyone who follows the trailing thread and brings both back.
 - Orumel | The Little Else | A lean clerk of 24 with a black lower lip, he licks each flap before asking the customer for anything. | He sealed a gold earring inside a stranger's envelope. He offers his silver pen to find the only driver who declared an onion today.
@@ -36,7 +36,7 @@ With: The White Sheets | The yard sends all doubtful loads to the fire and the k
 - Six sleepers lean east as the innkeeper mends a western loop.
 - A driver is trying to fit the name of a very long fish on an envelope flap.
 - The sow has sneezed pepper over a witness who swore to plain rice.
-- Two brothers are turning their cart over to recover the list of things underneath it.
+- Two brothers have washed the cart. The nose at the gate is asking what the soap cost.
 
 # Schemes
 ## Pepper on the sheets

@@ -102,7 +102,7 @@ Lay twelve cashews in a row. Valli shakes eleven equal slips numbered one to ele
 - Three monkeys have linked their free hands to carry a wedding litter out of the market and Pichu has sent for a grammarian.
 - The tree's lawyer has taken his dinner up another branch because both families have asked him to give the bride away.
 - A cart of milk from Kosal has gone round the city as usual and a man at Noon Cashew is selling the last cup of yesterday's by the spoon.
-- A pearl setter has dropped a pearl down the front of the very man whose case paid for it.
+- A pearl setter has dropped a pearl. A monkey is stalling the noon bell with both feet.
 - Captain Udaya is on her knees in front of a miller's house and the miller has sent his new carriage back to its maker by a side street.
 - The divers from Saptasetu have brought up a temple pupil's slate and are waiting to hear whether their winter teacher got the answer right.
 - A widow at Wakes Mat has put her hand over Pulari's mouth at the very place where her husband used to stop for breath.

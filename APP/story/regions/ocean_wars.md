@@ -12,13 +12,13 @@ Lost: The boats went out stern first. A red line still runs across the slip and 
 
 ## The Night of Long Poles
 The Sail Market | 21 | 72 | 55 | A garden guard with a long pole tipped with bone | A street elder in a coat of plaited wheat
-Before: A whole street from Many Roofs lies outside the rocks. The people on it have taken the roofs down and stacked them at the front like shields.
-The street comes in on the flood. Its guards plant poles in the sand and push the market stalls bodily up the beach. The elder claims her people bought this ground for the winter. The sellers send up the alarm as the first row of poles goes through the awnings.
-- A landlord sold the same strip twice. He has a boat waiting under the last stall with both rents aboard.
-- The street has a split through its wheat beds. Unless the guards can beach it tonight the winter crop goes down in salt water.
-- The sellers bought a floating garden with six occupied houses on it. The elder wants room ashore for those six until the houses come back.
-Held: The street has gone round to the lee of the rocks. At low water the sellers take hot meals out along the poles.
-Lost: Wheat grows down the middle of the market. The sellers must take their stalls afloat each morning and pay for a place to land.
+Before: A street of Many Roofs rides outside the rocks. The gardeners have stacked their roofs like shields. The market sellers recognise the painted doors they bought for winter firewood.
+On the flood the street guards set their poles under the stalls and heave. The elder wants the sand bare before the street grounds. The sellers have nowhere else to lay their sails. They ring for help when the first pole comes up through a sleeping mat.
+- The elder bought the beach from a captain who had only paid to dry his sails there. He sails tonight with both crews' silver.
+- A split runs through the wheat beds. Beach the street by high water or the whole winter crop takes salt.
+- The sellers bought a garden with six families still on it. The elder promised those six dry beds until the garden comes round again.
+Held: The sellers lay poles out to the street in the lee. At low water they walk supper across on the poles that broke their stalls.
+Lost: Wheat grows between the sail racks. Each morning the sellers paddle out to meet their customers before the elder can charge for landing.
 
 ## The Buyers of Bells
 The Bell Shed | 11 | 45 | 83 | A Shell Bank diver carrying a stone mallet | A bank collector in a pearl collar with a hammer in each hand
@@ -32,23 +32,23 @@ Lost: A fire burns on each rock in fog. The first boat to mistake a ship's lamp 
 
 ## The Second Shore
 The Flood Cave | 17 | 64 | 62 | A whaler in sealskin with an ice chisel | An Oil Guild mistress with a long saw strapped to her back
-Before: Ice has been coming up through the sand in little round plugs. The whalers at the Oar House have bought every blanket on the crescent.
-A ship from Seal Inlet has brought a slab of ice as broad as the cave. Whalers drive the sitters out and cut steps for the bearers. They mean to seal the mouth before the deep water rises. The Net Hands come running with axes as the last sitter crawls out blue.
-- A whale calf lies frozen in the slab. Its mother has followed the ship and the guild wants her to come right into the gap.
-- The slab holds the winter dead. Their families paid to have them carried home and the mistress needs the cold spring under the sand for another season.
-- A seam of oil runs through the ice. The mistress expects the deep qi to swell it enough to fill a ship and has sold the first hundred jars.
-Held: The slab broke up outside on the sand. The town has cold drinking water for a day and the guild wants paying for it.
-Lost: The cave mouth is white and smooth. A whaler takes a silver tael to let a sitter breathe through a hole in the ice.
+Before: Round plugs of ice push up through the sand. The whalers buy every blanket at the Oar House and lay them down the beach in a path as broad as a ship.
+The Seal Inlet crew slide a slab of ice along the blankets. Their mistress orders the cave sealed before the deep water comes up. Whalers cut steps for the bearers while the sitters crawl out. The Net Hands run for axes when a hand knocks from inside the slab.
+- A frozen calf lies in the ice. Its mother has followed the ship. The guild wants her in the gap where even a shore hand can throw a spear.
+- Families paid for their dead to come home cold. The mistress needs another season over the spring. She heard the knocking before they sailed.
+- The first hundred jars of oil are sold. The mistress expects the deep qi to swell the seam in the ice. Her buyer sent a man inside to measure it.
+Held: The slab splits on the beach. The haven drinks cold water all day. The guild brings a bill for every blanket the bearers left behind.
+Lost: A whaler charges a silver tael for a breath through the ice. The sitters start trading places at the hole on a single breath.
 
 ## A Fleet for a Third
 The Net Hall | 8 | 87 | 94 | A Three Flags hand with a short axe and a coil of rope | A lender's eldest son with three coloured pennants on his spear
-Before: A lender has been measuring the distance between the piles under the hall. He says he needs to know how many boats can lie there without scraping paint.
-Three Flags crews climb the piles carrying axes. Their leader calls for a third of every rescue boat launched this year. Clerk Wen drops the basket of orders on his head and calls the crews to cut the ladders. Below them the first axe bites into a pile.
-- A Net captain borrowed a whole yard to replace boats lost in the calms. She reckoned on a share of cargo and came home with hungry mouths.
-- A lender bought the rights to a third of all prizes. He has persuaded a judge that a rescued ship becomes a prize when the last hand leaves it.
-- The son has lost his mother's ships at dice. His own crews think they are taking delivery of boats ordered and paid for at Old Hulls.
-Held: The lender's son has gone home with a basket round his neck. The clerk now sends orders down on a line through the floor.
-Lost: Three flags fly from the hall roof. Every third crew watches its boat go out under strangers and takes its turn on the beach.
+Before: A lender measures the gaps under the hall with a painted pole. Every third boat gets a streak across the bow. The hands scrub until the paint comes off their own boats too.
+Three Flags crews climb the piles to take a third of this year's launches. Clerk Wen empties the basket of orders over their leader. Each bears the name of a crew still out. The lenders start cutting the piles so the whole hall must come down to the boats.
+- A Net captain borrowed a yard after the losses in the calms. She promised a cargo share. Her crews brought home hungry hands and nothing to sell.
+- A judge has ruled an empty ship a prize. The lender bought a third of every prize. His men watched the last sick hand carried off each deck.
+- The son lost his mother's ships at dice. He told his men the replacement boats were paid for at Old Hulls. They brought their families to move aboard.
+Held: The son goes home wearing the basket. Wen hangs each new order under its boat so the next lender can read it from the water.
+Lost: Three flags fly above the hall. Every third crew stands on the beach calling the turns to strangers taking their boats out.
 
 ## The Last Dry Plank
 The Names Wall | 15 | 50 | 77 | A squadron marine with a wet hide shield | An imperial paymaster in a white coat buttoned under the chin

@@ -3,7 +3,7 @@ name: Running Post
 order: post
 size: middling
 line: For one copper they'll outrun the Emperor's horses with your letter. Unlike his riders, they'll leave it sealed.
-creed: We deliver your letter unopened for a copper. Once the seal dries we'll see it through even if you die. You'll run the hills with us till you can cover a mile on one breath and pass a bag at full speed. See that rider up ahead? You'll have time to change your shoes at the gate before he gets there.
+creed: Air gets you through the Wood examination. Flowing River gets you downhill and Monkey gets you over the wall when the gate is shut. We pay all alike. You'll run a mile on a breath for a copper. When a green cap asks what was in the bag you can tell him the truth. You never broke a seal.
 law: Never open a letter or ask what's in it.
 trial: You've got a day and a night to run a sealed letter over the hills and back. Beat nineteen other runners to the slot and claim a red vest, a sleeping shelf and the first bag out to the marsh.
 host: a square man with a small head and immense bare calves
@@ -22,21 +22,21 @@ wants: books
 Granny Last | A shoemaker of 89 with a wooden foot in her lap. She gives new arrivals a little push from behind to see which foot they put out. | She keeps the wooden mould for the shoes of the runner who carried her father's pardon. He arrived a day late. She found a coin hidden in the heel and wants to know who paid him to rest.
 Where the hills begin west of Luoyan two rows of cobblers face one another across a strip of hard yellow earth. There is a goose pond at the low end, for coming downhill too fast.
 - A pair of new hemp shoes buys six meals and a bed, and the innkeeper gives change in laces.
-- The Imperial riders come across the marsh to race the foot post and insist on starting at the top of the hill.
+- Imperial riders insist on a downhill start. The shoe women give their horses the road and their grooms the odds.
 - People with bad news to send set out with it themselves and give it to a runner at the first bend.
 
 # Places
 - house | Running Post | A long red wall runs straight up the hill and down the next with gates through it at every turn of the path. There is a little worn place at elbow height on the inside of each turn.
 - start | The Goose Bath | Each sleeping board comes with a tub of hot water for the feet. A goose goes from tub to tub eating what floats up and occasionally finding a copper.
-- gate | The Starting Comb | Nineteen boards set on edge divide the street into lanes. Twenty letters stand in the teeth of a split cane at the far end, each in a stiff coat of blue paper.
+- gate | The Starting Comb | Nineteen boards point east for Wood. Twenty letters stand in a split cane. The fastest start here is the stampede west when examination results arrive.
 - market | Pairs and Singles | Heaps of shoes like heaps of melons lie on the ground. A little further on there are stools for people who can write and a long bench for people who keep changing their minds.
-- hall | The Sorting Walk | Runners snatch their bags from nine holes along the covered walk, one for each province. Inspector Stint hears cases at the end, beside a much smaller hole for complaints.
+- hall | The Sorting Walk | Nine holes for bags, one per province. Stint hears complaints at the end. The Jade Curtain has a desk here by right of post. Runners bury it in claims against Imperial horses.
 - mat | The Pigeon Holes | Shelves two deep run up the wall, each with a straw pad and a recess at the foot for a bag. The ones at the bottom have little doors against the draught of passing legs.
-- books | The Book of Roads | All the pages stand upright on posts along a roofed mile of track. A reader can get through the early history of the Empire in the time it takes to boil a goose egg.
+- books | The Book of Roads | Old roads run in black ink. New ones go in charcoal till a runner can name the family at each end. A steppe track ends at the last fence.
 - chamber | The Short Cut | Two doors stand a yard apart in a hollow hill. For fifteen merit a runner can spend a whole night running between them against a hot wind. At dawn their legs feel light as straw.
 - ring | The Passing Bay | An oval track narrows to a single paving stone between two high banks. Customers stand on the banks to see which of two runners with an equal claim to the stone will get home.
 - yards | The Switchback | A twisting path runs up the outside of the wall, paved on the steepest stretches with the smooth soles of old shoes. A handrail has been provided for people climbing up to watch.
-- kitchen | The Long Lunch | A serving hatch a hundred paces long begins with a ball of rice and ends with a mouthful of tea. In between a cook with a fork offers slices of cold goose on the run.
+- kitchen | The Long Lunch | The hatch runs a hundred paces. The cook pays a copper to any kite man who can swallow a noodle that long on the run without a break.
 - more | The Dead Letter Office | Here the Post stores letters to the dead and the missing. One letter is alive. It kicks against the bottom drawer at night and bites chunks out of the other letters when bored.
 - more | The Inward Slot | The return road ends at a bronze slot behind the Starting Comb. It shuts on the first clean letter stamped at the high saddle. Nineteen other runners get to keep theirs.
 
@@ -44,9 +44,9 @@ Where the hills begin west of Luoyan two rows of cobblers face one another acros
 - host | Postmaster Zhai Gu | The Starting Comb | Fifty-two, built like a paving block with a little head on top. He gives directions in breaths, allowing two for a gate. | Eleven orders to close the Post have come addressed to his predecessor. He keeps sending them on to the old man's unmarked grave. The next rider has orders to bring back a receipt.
 - clerk | Red Heel Mo | The Sorting Walk | A brisk woman of 33 with a scarlet birthmark above her shoe. She can read an address on a bag going past at a gallop. | A farewell letter from home made her brother beg for his life on the scaffold. She delays family letters on execution days to spare other prisoners that pain. A mother has caught her doing it and wants her dismissed.
 - judge | Inspector Stint | The Sorting Walk | A neat, sour little man of 69 in the padded trousers of a retired rider. He says 'Next' in place of goodbye. | He won a mare from a woman in a race for the Imperial bag nine years ago. He has learnt that the judges took money to shorten his road. He wants to find her and return the mare and her foal.
-- inn | Yu Spoons | The Goose Bath | Thirty-seven, a plump woman always tasting the water in the tubs with a long spoon and adding salt to some of them. | She sells mud from the forbidden short road to riders who rub it on a rival's shoes. The track hounds pick out the smell at the finish and the judges turn the runner away.
+- inn | Yu Spoons | The Goose Bath | Thirty-seven, a plump woman who tastes the kite men's noodles for spring. She hangs a pair of shears well out of reach. | War awards the short routes to the older service. The fliers cut their noodles to the new frontier. She's saved a whole one in salt since her father ran the disputed mile.
 - mate | Gan Go Easy | The Pigeon Holes | A boy of 18 with two rows of white teeth and a way of clipping the end off even the shortest word. | He wants a friend to take his bag at the hill so he can run empty against an Imperial horse. His father has promised to let him stay here if he wins.
-- mate | Pan Yuefen | The Pigeon Holes | A former coffin bearer of 29 who walks with her head to one side. She is a quarter of an inch shorter on the left. | She wants the dead letter round. She carried half the coffins up the hill and knows which families paid for empty burials to help a debtor disappear.
+- mate | Pan Yuefen | The Pigeon Holes | A former coffin bearer of 29 who walks with her head to one side. She is a quarter of an inch shorter on the left. | She carried half the town to burial and still delivers to the dead. She pays the return postage from her wages when the family has moved.
 - mate | Little E Qiu | The Long Lunch | A skinny man of 44 with shins like old bamboo. He can eat a whole boiled egg at a turn without taking it out of the shell. | Imperial riders demand a hundred left shoes to return a stolen bag. He has collected ninety-nine. He wants help persuading the cobblers to part with the last one before the riders open his mother's letter.
 - master | Sister Bend Shou | The Switchback | A large woman of 58 with thick white hair cut square across the chin. Her whole body inclines inwards at a corner, even sitting down. | She once led a river out of its bed to wash away a toll house. It follows the road a little farther every year. She needs a pupil fast enough to lure it back before it reaches the village.
 - master | Hou Over the Gate | The Passing Bay | A long-legged acrobat of 26 with a patch of brown fur on each elbow. He talks into his armpit when he's feeling shy. | The fur spreads a little each time he overtakes a horse. He has promised to beat the imperial relay to Luoyan and hopes to find a pupil to run the last few yards.
@@ -94,7 +94,7 @@ Leaves: He lets the breath out between his fingers. For a mile downhill every do
 The Switchback | Way of the Flowing River | 11
 She pours a basin of water down the road. At first the pupil need only catch up enough to wet a heel. Later they must get ahead of the stream and catch it all in the basin.
 Takes: Somebody who fell on a turn and came out of the next one on their feet with the bag dry.
-Says: "Inside ankle, dear. Keep the other for the way back."
+Says: "Water goes low. Take the ditch under his horse."
 Forbids: Passing a stopped drain on a downhill stretch.
 Leaves: She empties their washing water into the road and sends their clothes along after it, neatly folded.
 
@@ -132,7 +132,7 @@ Turn the loose hemp on yesterday's shoes in towards the arch and work the ends b
 
 ## Shorten the history
 The Book of Roads | 4 | History
-Space the stories of the short reigns along the reading track so a runner can finish each one before meeting the next emperor.
+Lay out the short reigns for a running reader. Allow room to draw breath before every name the examiner forbids you to say.
 - An empress gets six paces of her own after a hundred years on the last line of her husband's reign. A reader leaves flowers at her post.
 - Two posts stand so close that the class gives the wrong emperor credit for building the marsh road. The examiner takes {name} back at a walk.
 
@@ -175,9 +175,9 @@ The builders swear they used smooth stone on the new road to Luoyan, but sharp g
 ## Post a meal
 The Long Lunch | 4 | 1
 A runner braved a siege to carry a letter for {master} and earned a carp dinner. She'll miss the last ferry home if she stops to eat. At dusk {master} wants {name} to pass her the fish one bite at a time as she runs past the hatch.
-- The cook refuses to bone the fish until somebody carries his letter to the kitchen at the palace. The next bag is already full.
-- The runner comes in mourning white and may eat only rice. The cook has borrowed the price of the carp and fears he will have to give it back.
-- She wants the meal sent to her brother instead. He carried the letter through the worst of the fighting and lost his post for leaving his gate.
+- The cook must send a bone to the siege office for proof of delivery. The fish is a gift from the side that lost.
+- She wears mourning white. The cook can give her rice if a senior kinsman takes the fish. Her uncle is the green cap at the hatch.
+- Her brother ran the worst mile. He lost his gate post over it. A carp sent in his name admits he was on duty for the Post.
 
 # Duties
 ## Settle the odd shoes
@@ -301,4 +301,4 @@ Its rule: Set the key on the step when the house stops for the relay. Miss the s
 # Corners
 - At the first bend a woman sits with a wet sponge on a stick to clean the mouths of the returning post.
 - A booth over the goose pond sells the right to stand dry and watch one's creditors come downhill.
-- The cobbler at the low end has a row of wooden toes outside, each with its own little nail of tin.
+- A cobbler keeps shoe lasts for the relay pigeons. The allowance for leather comes every spring.

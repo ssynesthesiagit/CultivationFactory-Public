@@ -19,8 +19,8 @@ trades: Hire a piece of wall for the afternoon and sell it back by the basket in
 # Powers
 ## Little Rampart
 a modellers' guild | wall plot plans | Duan Shilan | 1
-A householder buys a length of model and sets a bean on the place where the front door ought to be. The guild paint the same bean on the ground outside. At dusk the street looks like a sowing gone badly wrong.
-Secret: Duan needs Meng to leave a row of holes empty for a night so she can test a new street across the gap. She is making him a trough with a removable bottom to show where his stone goes.
+A householder buys a length of model and sets a bean on the place where the front door ought to be. The guild paint the same bean on the ground outside. At dusk the street looks like a sowing gone badly wrong. Meng tries a trough with a loose floor.
+Secret: Meng’s empty trough shows how much of his stone goes through the holes. Duan’s quarry cousins can pay for the street survey with it if he leaves the row open one night for her trial.
 Against: Returning Rock | A tipped load can bury a whole street of bean marks.
 With: Returning Rock | The buyers pay for new plans whenever a hole shifts.
 
@@ -32,11 +32,11 @@ Against: Little Rampart | Their plans give the best returning holes to future ki
 With: Little Rampart | The models settle claims to stones found between two properties.
 
 # Goings
-- A bean painted on a ewe is leading a surveyor out towards the ditch.
-- Two riders have sent back a cake with a cuff baked into it.
-- An eleven mark stone is getting a better litter than its owner.
+- A sapper tells a mortal where the wall is weak. They stop his hire.
+- A mason cuts an arrow slit for bowmen long since sent home.
+- Leave a handhold in your wall for the next tenant to climb by.
 - A spoon defence has held against three cups of hot tea.
-- The baker has hung a cheese at the elbow of a coat to keep the arm straight.
+- Earth holds till morning. A bailiff feels a rented wall for loose teeth.
 
 # Schemes
 ## The supper hole

@@ -1,7 +1,7 @@
 # City
 name: Ikshuvana
 size: town
-trades: Buy a crook bent to fit your hand while the cane was still in the ground.
+trades: Cane grows round a buyer's fist here. Even a crook has kin in the field.
 
 # Places
 - Fist Field | Clay fists on sticks hold the growing cane in a curl. Leave a squeeze of wet clay and 3 CC for a crook of your own size next cutting.
@@ -10,7 +10,7 @@ trades: Buy a crook bent to fit your hand while the cane was still in the ground
 - Peel Hill | Cooks bury eggs under a smoking mound of old peelings. A copper buys two if you can find the mark your cook made in the smoke.
 
 # People
-- Vattuli | Fist Field | A crook grower of 51 with bent fingers, she likes to shake hands before naming a price. | Her clay has shrunk in the sun and a drover wants his deposit back. She pays 4 CC to find a buyer with narrow hands.
+- Vattuli | Fist Field | A crook grower of 51 with bent fingers, she likes to shake hands before naming a price. | Her clay shrank. A drover wants his deposit. She pays 4 CC for a smaller hand to adopt the crook before he cuts it down.
 - Peyilan | The Long Duck | At 43 this half-spirit ferryman has webbed elbows and a habit of finishing a passenger's sentence. | He has promised the troop a dry crossing in full dress. He offers free rides for a day to anyone who can caulk the tail.
 - Kottumi | The Joint School | A demon of 62 from a distinguished fencing family, she wears a band of felt across each eyebrow. | Her pupils learnt the order of the rods by heart. She gives a lesson in falling to anyone who can rearrange them during lunch.
 - Aripul | Peel Hill | A talking boar of 26 with a singed snout, he cooks eggs and refuses to discuss the price of pork. | He smelled fresh cane burning in the heap and fears a fine. He offers six eggs for a witness when he digs it out.
@@ -36,7 +36,7 @@ With: The Closed Hands | The growers supply bent pins to hold the troughs togeth
 - The bill has arrived three troughs before its passengers.
 - A pupil has identified a rod by the taste of the blindfold.
 - A cook is following a ribbon of smoke down the ditch with two plates.
-- A guard has put his stick in a row to see how much it grows by morning.
+- A cane cutter's widow knows that bite. She wants the guard to smile again.
 
 # Schemes
 ## The Duck goes backwards

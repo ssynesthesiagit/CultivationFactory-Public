@@ -8,7 +8,7 @@ Gives: Feather-Fall Breath
 
 ## Fetch Your Brother
 art | 4 | - | 38 | sect, person
-Outside: A mother calls this hooked chip the best money she ever spent.
+Outside: A mother fastens this hooked chip inside a spare red mitten.
 Inside: You run sideways along the cliff after a red mitten. There is a wrist in it. Let your free hand bite the rock as the weight comes on.
 Gives: Wall Stunt & Sure Grip
 
@@ -92,7 +92,7 @@ Gives: met a widow who thinks escape makes courage possible
 
 ## Trial on Two Feet
 thought | 4 | 2 | 6 | library, inn
-Outside: A lame clerk says his flat brown stone cures a shaking knee.
+Outside: A lame clerk lends this flat stone to short-winded plaintiffs.
 Inside: You stand on one leg to plead for your house. Your calf gives out before you reach the fire. The clerk asks why a strong ankle deserves a longer hearing.
 Gives: heard a clerk challenge the justice of short speeches
 
@@ -122,7 +122,7 @@ Gives: A body refiner settles on strength, quickness or endurance at the start.
 
 ## Two Pupils at the Vent
 lesson | 5 | 1 | 2 | library, person
-Outside: A blue bead is sold as a test for clever children.
+Outside: A tutor lends this bead till the pupil picks a path.
 Inside: A boy draws the course of qi in flour at your feet. His sister sweeps it away and bids the current follow her. The tutor accepts both and asks which way you mean to learn for good.
 Gives: A qi cultivator can rely on study or force of personality. That choice lasts.
 
@@ -194,7 +194,7 @@ Gives: vein
 
 ## Orchard in a Coat
 place | 1 | 1 | 12 | hidden, library
-Outside: A tailor calls the plum-shaped button a sample from a summer coat.
+Outside: A tailor found this plum button sewn to the far side of a crack.
 Inside: You follow the smell of apples at dawn to a crack behind the drying frames. Turn sideways where your shadow bends at the waist. Warm branches drag at your sleeves on the other side.
 Gives: grove
 
@@ -212,7 +212,7 @@ Gives: Deng Rui, he, rope merchant, Tiesuo | knows who forged his son’s mark
 
 ## Talk Across a Chasm
 tongue | 6 | 3 | 16 | stall, sect
-Outside: A stone palm is sold as a guide to rude gestures.
+Outside: A stone palm hangs at shouting height in the pass.
 Inside: A deaf girl asks your name across a gap roaring with wind. You answer with your fingers. She corrects you till you stop telling her you are a boiled pear.
 Gives: Hand-sign of the deaf
 

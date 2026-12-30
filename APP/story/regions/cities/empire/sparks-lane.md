@@ -19,8 +19,8 @@ trades: Sell a worn heel to a marching tutor or buy the sound of fifty fresh men
 # Powers
 ## The Heel Choir
 a family workshop | march sound hire | Fan Yuchun | 2
-The family hires out strings of heels to officers who want a proper arrival with very few men. A specialist follows the last rank with a loose buckle and a cough. He charges double for a retreat in good order.
-Secret: Fan wants Zhong to pay for a winter course of indoor drill with hanging heels. She has borrowed a shed against the first term's fees and is giving free lessons to recruits whose feet are still wrapped in wool.
+The family hires out strings of heels to officers who want a proper arrival with very few men. A specialist follows the last rank with a loose buckle and a cough. He charges double for a retreat in good order. Recruits in wool march free indoors.
+Secret: Free drill for recruits in wool tells Zhong how many winter fees Fan can collect without him. The shed is already pledged. Her leather kin need his indoor course to close their bid for the drill yard.
 Against: The Slab Masters | The tutors refuse to count a lesson unless somebody's feet get sore.
 With: The Slab Masters | Zhong identifies the home regiment of every bundle of mixed heels.
 
@@ -32,11 +32,11 @@ Against: The Heel Choir | Indoor rehearsals have taken the poorest recruits off 
 With: The Heel Choir | Fan supplies the beat of distant companies for men learning to fall in on the move.
 
 # Goings
-- A recruit is trying to march with a bowl of tea on each end of the tutor's stick.
-- The mattress man has put two snoring guests in the gap reserved for the drums.
+- Metal sets the pace. A Warleader waits while a Sword pupil counts his heels.
+- The lane beats a march past the reviewing stand now used for drying felt.
 - A widow has rejected three excellent marches because her husband always dragged the last step home.
-- The knitters are dipping a white stocking into the tea to judge whether it is strong enough.
-- Half a guard has arrived at the square and the other half is still tangled in the rafters.
+- Fall half a beat behind a lame guest and let him bring you into step.
+- A recruit admits he can hear the empty boots. His tutor gives him the worst pair to wear.
 
 # Schemes
 ## The second fifteen

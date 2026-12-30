@@ -4,20 +4,20 @@ The common floor, private room and quiet quarters for training come first, then 
 ## The Herring Fence
 village | 1
 Host: Sayo | she, 48 | A second eyelid slides across each eye. | She wants a share in the spring catch for the women who weave the nets.
-Common: Net makers lie on the boards with their knees up. A shuttle passes under them from hand to hand.
+Common: Net makers sleep with their knees up. Under each pair lies a shuttle wrapped in the colours of the boat it serves.
 Room: For 1 ST you get a mat behind a paper door and a sea view through three finger holes.
 Quiet: -
-Table: Sayo grills herring full of roe. She knows which beach the clan lets widows fish for free.
-Night: A shoal has come in there. A widow offers half her catch if you help haul it ashore. The steward claims every fish landed between his flags. His men are planting them on either side of her net.
+Table: Sayo grills herring full of roe. She can name the boats that still feed the families of drowned hands.
+Night: A widow brings a shuttle to claim her husband's share. The captain says the sea took his place on the boat. Sayo offers half her catch if you can get him to show his palms. He has been working the widow's net all spring.
 
 ## The Bath Orchard
 village | 2
 Host: Gen | he, 65 | He smells of plums even in winter. | He wants a buyer for the plums that ripen too early in the steam.
-Common: A dozen fruit pickers sleep on the warm floor. Their wet towels hang from the rafters.
+Common: A dozen pickers sleep in order of their scars. The newest burn gets the cool spot by the door.
 Room: For 2 ST Gen slides the wall aside so you can pick a plum from bed.
 Quiet: The fruit store has thick mud walls. Carry the ripe baskets out before you sit.
-Table: Gen salts his plums in spring water. The pickers can tell when the mountain is about to boil the baths by the smell of the stones.
-Night: The bath keeper comes running with scalded feet. Open the spillway and he'll give you winter bathing rights. His brother has planted his entire crop of winter greens in the dry ditch below.
+Table: Gen salts plums in spring water. Pickers tell a new hand to smell the stones before putting a foot in the bath.
+Night: The oldest picker steps into scalding water to claim the cool bed again. His daughter offers winter bathing rights if you can get him out. Gen won't give a sound man the door mat while a burnt one sleeps by the stove.
 
 ## The Spade and Bucket
 village | 1
@@ -31,11 +31,11 @@ Night: A voice inside the snow ox begs you to dig it a mouth before the pouring 
 ## The Barley Bin
 village | 1
 Host: Isao | he, 57 | His eyebrows are grey with ash. | He wants a roof steep enough to shed a whole winter's ash.
-Common: Farmhands bed down under the threshing floor. One taps the boards whenever a mouse runs over him.
+Common: Under the threshing floor each farmhand sleeps beneath the name of the family whose rice he beats.
 Room: For 1 ST you get clean sheets and a damp cloth over the window to catch the ash.
 Quiet: -
-Table: Isao serves barley with a spoonful of white rice. He knows whose paddies the clan spared when it dug the new moat.
-Night: A farmer finds hot ash trickling into the seed bin. Help her move the seed and she'll give you the use of her pony. The only dry floor belongs to the shrine and the keeper wants half of anything stored there.
+Table: Isao puts white rice on top of the barley. He saves a spoonful for each household buried under the new moat.
+Night: White shoots push up through the floor under a sleeping man. His family lost its field to the moat. He offers his pony if you can lift the boards before dawn. Isao promised the first green rice to the families under water.
 
 ## The Shell Steps
 village | 2
@@ -43,8 +43,8 @@ Host: Kinu | she, 71 | She has a pearl sewn into each cuff. | She wants a pupil 
 Common: Divers sleep belly down on thick quilts. The oldest has a hot stone tucked into the small of her back.
 Room: For 2 ST the little room faces the steps where the seals come up to sleep.
 Quiet: The old bait cave lies beyond the reach of the surf. Take down a mat for the seal who shares it.
-Table: Kinu boils sea snails. Her divers know where a clan ship tipped a load of iron sand into the shallows.
-Night: A diver has come up with a fistful of sand that sticks to her skin. She offers her pearls if you can prise her off the iron stove. Each time she tries to harden her fingers with qi the stove slides closer to the paper wall.
+Table: Kinu boils sea snails. Her divers can tell by a pearl's shape which family tends the bed.
+Night: An oyster shuts on a pupil's thumb. She carries it in a soup bowl and offers her pearls for a way to open it alive. Her mother has brought a hammer. At dawn the girl must show sound hands for her first paid dive.
 
 ## The Pine Bench
 village | 2
@@ -52,8 +52,8 @@ Host: Roku | he, 83 | He leans on a polished grave post. | He wants his own fune
 Common: Grave diggers sleep beside the hearth with lumps of frozen earth thawing off their spades.
 Room: For 2 ST you get a quilt stuffed with silk and a long view down the snowy valley.
 Quiet: -
-Table: Roku roasts chestnuts in ash. The diggers know whose family tomb has a flight of steps going down to a hot spring.
-Night: A woman hears her buried father banging on the bath door below. She offers the key to the spring if you go down first. Her brothers are rolling a stone over the steps. They paid good money to have him laid to rest.
+Table: Roku roasts chestnuts in ash. The diggers know who owes him most and must wash him when he dies.
+Night: Nobody will take the basin at Roku's rehearsal. Each son says the other owes him more. Roku offers you his hot spring key to fetch the reader. The diggers are already practising the walk with the basin on the coffin.
 
 ## The Lacquer Stand
 town | 2
@@ -88,8 +88,8 @@ Host: Bunji | he, 29 | His fingers are stuck together with rice paste. | He want
 Common: Paper makers sleep between white screens. Their shadows reach all the way to the ridgepole.
 Room: For 2 ST you choose a painted season for each wall.
 Quiet: The drying loft hangs from ropes so footsteps below leave the floor still. Take off your belt hooks before climbing up.
-Table: Bunji bakes river trout in wet paper. He knows whose new screens were paid for by a man who wanted to see through them.
-Night: A clerk sees the shadow of a knife at her back whatever way she turns. She offers her seal for a night if you find which sheet bears the curse. Tear a sheet and the cut opens in her coat.
+Table: Bunji bakes trout in wet paper. His sister can still tell a family crest by the brush ridges under her fingers.
+Night: A clerk asks you to scrape a crane off her screen before the paste dries. It carries the crest of the house that cast her out. Bunji's sister offers a winter of paper if you let her feel who finished her bird.
 
 ## The Bare Pegs
 town | 1
@@ -106,8 +106,8 @@ Host: Toru | he, 45 | Hot mud dries in the creases of his ears. | He wants someo
 Common: Body Refiners sleep on washable boards. A novice goes round scratching backs with a bamboo rake.
 Room: For 4 ST you get a cedar tub and an attendant to wash the mud out of your hair.
 Quiet: A bank of warm clay surrounds the practice cell. Stand knee deep in the pit for a hundred breaths to qualify.
-Table: Toru cooks eggs in the hot mud. He knows which clan trains its guards to strike between breaths.
-Night: A novice has sunk to his chin practising alone. He offers his place under Toru if you get him out before his teacher sees. The mud swallows anyone who stands still.
+Table: Toru cooks eggs in hot mud. He shows you the guard's thumbprint in a shell that never cracked.
+Night: Toru's pupil kneels in the pit with both fists open. She has challenged the guard and wants you to teach her to surrender without stepping back. Toru offers his best mat if you can get her to practise in front of the others.
 
 ## The Horn Gate
 city | 3
@@ -115,8 +115,8 @@ Host: Tae | she, 68 | She files the tips of her horns flat. | She wants a human 
 Common: Money changers sleep round a sunken hearth. Each keeps a sample of the demon's change under his tongue till morning.
 Room: For 5 ST Tae lays on a hot bath and a fresh robe cut to fit you overnight.
 Quiet: The coin vault has a stone door a foot thick. Count the day's copper with Tae to get a turn inside.
-Table: Tae grills bonito collars. She knows which officials come here to borrow the money for their own promotion gifts.
-Night: A changer wakes with a copper stuck in his throat. He holds up a gold tael and points to the spot between his shoulders where he needs a thump. His back hardens like iron whenever he flinches and the last man to try has two broken fingers.
+Table: Tae grills bonito collars. She names the changers who still bite her coins after taking loans from her.
+Night: A changer wakes with two coppers under his tongue. He begs you to take a gold tael and swear he put both there himself. Tae wants them weighed before breakfast. If her money breeds she'll never find a human partner.
 
 ## The Loose Cuff
 city | 2
@@ -133,8 +133,8 @@ Host: Rin | she, 38 | She carries a flask tucked into each elbow. | She wants an
 Common: Brewers sleep on the boards round a vat of rice. One wakes each hour to stir it.
 Room: For 1 ST you get a balcony over the canal and a jug of cold well water.
 Quiet: The tasting room has double doors to keep street smells out. Rinse your mouth and leave your scent bag outside.
-Table: Rin serves salted squid. She knows why nobody will pour sake for the man who sets the price of rice.
-Night: The man offers to open his granary to the ward if you'll pour him one cup in public. A brewer begs you to get it in writing first. His neighbours have tipped the last of the sake into the canal.
+Table: Rin serves squid salted by her father. The brewers stopped pouring for him when he set the price of rice.
+Night: Rin's father brings a sack from his own granary. He offers to open the rest to the ward if you pour him a cup. The brewers set out the chipped cup for a spirit hearer. Rin wants you to ask who told him the harvest would fail.
 
 ## The Outside Wall
 city | 1
@@ -160,8 +160,8 @@ Host: Kenji | he, 34 | One shoulder stands a hand above the other. | He wants a 
 Common: Litter bearers sleep on high platforms with their legs dangling over the edge.
 Room: For 5 ST two bearers take you up to a room level with the castle gardens.
 Quiet: A covered litter hangs still in a closed courtyard. Get in without setting the little brass bells ringing.
-Table: Kenji steams sea bream in sake. The bearers know which castle guests have to be carried out much heavier than they went in.
-Night: A bearer feels a passenger turning to stone. Help him set the litter down gently and he'll take you through the garden gate. The paving has begun to crack and there are occupied rooms below.
+Table: Kenji steams bream in sake. The bearers know the weight of each lord's armour by the ache it leaves next morning.
+Night: A lord sends an empty litter up the steps. The bearers bow under a weight Kenji knows as his dead captain's. He offers you passage through the garden if you fetch a keeper before his mother climbs in for her promised ride.
 
 ## The Back Way
 road | 1
@@ -169,8 +169,8 @@ Host: Miyo | she, 55 | She keeps looking over your shoulder at the pines. | She 
 Common: Pilgrims lie in a circle on straw with their packs against the door.
 Room: For 1 ST you get a loft with a ladder you can draw up after you.
 Quiet: -
-Table: Miyo boils dumplings in mushroom broth. She knows which tree spirits come out to hunt when their straw ropes part.
-Night: The sweeper brings in a cut rope. His wife is coming up the shrine path. Reach her by the stream and he'll give you his best travelling charm. Something in the pines is calling her in his voice.
+Table: Miyo boils mushroom dumplings. She saves the split ones for the pine that lent the sweeper its voice.
+Night: The sweeper's wife answers him from the stream. He begs you to take her his broom as proof he's home. The pine still calls her uphill in his voice and tonight he has nothing left to pay it for another day's speech.
 
 ## The Red Stakes
 road | 2
@@ -187,8 +187,8 @@ Host: Toki | she, 27 | She wears a boot on one foot and a wooden clog on the oth
 Common: Clan recruits lie on reed mats plaiting straw round one another's feet.
 Room: For 1 ST a low shelf beside the hearth holds your bedding warm until you turn in.
 Quiet: -
-Table: Toki fries barley cakes in fish fat. She knows where the clan makes recruits jump a ditch in full armour.
-Night: A recruit has leapt clean through the ceiling into the loft where the officers sleep. She offers her spare mail shirt if you help ease her down. The beam across her waist carries half the roof.
+Table: Toki fries barley cakes in fish fat. She knows which recruits have served a full term and still owe the clan a clean jump.
+Night: A recruit lays her mail shirt on your bed. She wants you to jump the ditch in it before muster. Her boots landed on the far bank without her yesterday and the captain has offered them her place in the line.
 
 ## The Thumb Stall
 road | 2

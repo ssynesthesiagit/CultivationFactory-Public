@@ -1,14 +1,14 @@
 ## Good Stone Going Cheap
 great | war
-Carters taking the ford outside {town} save the toll at {home}. The Seven Quays offer the {one} a share of the tolls on the whole river for closing it. The {one} sell a paving contractor the right to lift the flat stones that carry carts over the mud. When the {other} send guards to put them back, the {one} send spears to defend their buyer. The two houses fight for the ford.
-- A man at the market sells paving by the cartload. There is a little green weed in every joint of his sample yard.
-- Two drivers came into {town} carrying a wheel between them. One had his good coat on and mud up to the pockets.
-- The guard at the ford borrows the market porters' poles in the morning and brings them back after the stalls have shut.
-> The river steps | The stones on the bottom have been lifted in two strips a cart's width apart. The ones between still have the old chisel marks on them.
-> The sample yard | A stone lifter waiting for his pay says the contractor pays double for a slab with a wheel rut in it. He has six laid by.
-> The contractor's kitchen | His mother stood witness to the sale. The steward of the {one} let her son have the stone for a copper if he could turn every laden cart towards {home}.
-Done: Both sides gave their reasons on the bank. A carter asked for his wheel back and had to wait till the fighting stopped for dinner.
-Failed: The stone lifters took their wages in paving and the {other} bought it back off them. Carts can cross again without losing a wheel.
+The Seven Quays pay the {one} to turn carts from {town} towards the toll at {home}. A contractor buys the ford paving from the {one} for a copper. His mother remembers laying it in her last life and claims the wages still due. The {other} offer to pay in coin. The {one} insist she take the stones, and send spears to help her lift them. The two houses fight in the shallows.
+- A paving seller offers a discount to anyone who can tell his mother what the river was called before it changed course.
+- Two drivers in {town} are hauling a loaded cart backwards. The old woman in the water wants to see the underside.
+- The ford guard has borrowed a set of scales big enough for a flagstone.
+> The river steps | Under the cart track each slab carries the thumb of the mason who laid it. A woman wading beside the carts has worn her own thumb raw trying the fit.
+> The sample yard | Six stones stand on end. A birth-reader asks the old woman to name the masons beside her before he turns them round.
+> The contractor's kitchen | His mother kept the copper. The steward of the {one} has promised her the price of every load diverted to {home} if she refuses coin in court.
+Done: The mason got her back pay in paving. Both guards came to carry it for her and the first fight was over who had the right to lift her end.
+Failed: The old woman remembered the burial of her foreman. The {other} dug up his pay chest and settled with her before the hearing.
 Since: The guard at the ford takes a copper a wheel to pay for the war.
 
 ## A Taste of Iron
@@ -39,28 +39,28 @@ Since: Cattle leave {town} in little lots under armed guard for the duration of 
 
 ## Nine Turns Before Dinner
 great | war
-The {other} promised the tolls of a ford outside {town} to a captain's daughter on her wedding day. They have since put off every match to keep the money. The {one} want that crossing for their army. They offer the bride a guard in return for free passage and lend her their embassy for a quiet wedding to her intended. When the {other} bar her way to the toll stool, the guard forces it. Both houses muster.
-- A bride who has had her wedding clothes let out twice has brought them to the market to be taken in again.
-- The foreign guests at the inn have ordered a wedding dinner for six. The cook has never done one for fewer than eighty.
-- An oboe player came out of the best room at the inn with a piece of rag still stuffed down his instrument.
-> The dressmaker's porch | Under the new hem the bride has had a pocket sewn to the size of the bronze measure in which the ford takes its toll in rice.
-> The inn kitchen | The cook saw the captain's daughter give the keeper a silver bangle to get her three witnesses from the embassy. He came back with the commander of the guard.
+The {other} promised the ford tolls outside {town} to a captain's daughter when she married. Her intended died before the wedding. Now a ferryman remembers courting her in his last life. The {one} offer her a guard in return for free passage on her wedding day and ever after. When the {other} call the ferryman's former mother to dispute his birth, the bride's guard takes the ford.
+- A bride has had her old wedding dress let out twice. Now she wants it taken in to fit a woman old enough to be her mother.
+- Six places are laid for a wedding dinner. The cook says he fed eighty at the groom's funeral.
+- The oboe player has been asked to play a funeral air backwards till the groom remembers the words.
+> The dressmaker's porch | The bride wants the ferryman's former mother at the wedding in her own colours. If the old woman calls him son nobody can dispute his claim.
+> The inn kitchen | The cook knows the silver bangle the ferryman gave the bride. He saw it burned. He and the three embassy witnesses want to know how it came back.
 > The best room | The commander has her orders by heart. She tells the bride, "The {one} will put you on the toll stool and keep you there for the free passage of our army."
 Done: The bride took her first measure of rice between two ranks of spears. The {other} have called up the town to take the ford back from the {one}.
-Failed: Her father brought the whole guard of the ford to witness the wedding. She has her tolls and owes nobody a passage.
+Failed: His mother brought the groom's letters. He had promised the captain free passage for his whole guard before he died. They came to collect it and saw the bride seated safely.
 Since: The army of {home} crosses free and the levy of {town} camps on the near bank.
 
 ## A Bad Seat for Singing
 great | war
-The {one} want to recover three wells lost to the {other}. Peace holds while anyone lives who heard it sworn. The last witness in {town} is a singer who sat outside the feast tent. The {one} suspect he heard only the cheers. They pay a teacher to collect the peace song verse by verse and question him before both embassies. He admits he learnt the words second hand. The {one} march on the wells.
-- An old singer at the bath house gets a bowl of sweet rice now for every verse he can remember.
-- They have put up an awning in the market of the thick stuff used for tents. People underneath keep missing their names at the scales.
-- There is to be a singing at the inn. The best places have gone to people who have brought their own stools and clerks.
-> The bath house | The singer has a heap of little bowls beside him. He says he can earn another for remembering who taught him the verse about the wells.
-> The cloth market | A singing teacher hired the awning. She had the seller sit outside it and count how many words he could make out when she spoke inside.
-> The inn gallery | The teacher's pupil has learnt the questions for the {one} by heart. The last is, "Who else alive today heard the peace sworn over the three wells?"
-Done: It was his wife who told him what they had sworn. She has been dead these nine years. The houses are fighting at the middle well.
-Failed: The singer fetched the woman who poured the water for the oath. She knew every word and what was for dinner afterwards.
+The {one} lost three wells to the {other} for as long as a living witness could sing the peace. The last singer in {town} hires out his voice in dreams. The {one} buy every night this week and call for the song at dawn. He opens his mouth and a sleeping customer answers across the street. The {one} declare the peace over and march on the wells.
+- An old singer at the bath house takes sweet rice for a song. His daughter eats it while he sleeps.
+- A cloth seller has covered the market awning with pillows. Customers pay to go to sleep before the singing starts.
+- The inn offers a bed for nothing to anyone who wakes up knowing a verse about water.
+> The bath house | The singer points to his throat and writes the name of a dream seller in steam on the tiles. His daughter says the hire ends when the last customer wakes.
+> The cloth market | Under the awning a man sings in his sleep. Shake him awake and the next sleeper takes up the verse at the very word he left off.
+> The inn gallery | A pupil of the {one} pays the sleepers to take turns. Her orders are to keep the old man's voice out on hire until the levy reaches the three wells.
+Done: His wife had been dead nine years. Even she sang in somebody's dream that morning. The old man couldn't make a sound and the houses fought at the middle well.
+Failed: The water carrier woke the sleepers with a bucket apiece. The singer got his voice back in time to sing the peace and demand his pay.
 Since: The well carriers of {town} draw rations for going out with the levy.
 
 ## Talking to the Merchandise
@@ -78,15 +78,15 @@ Since: The war guard at the gate of {town} now asks every beast in a drove its n
 
 ## Washing on the Embassy Boat
 great | war
-The {one} have hired a small king's spears for one dry season and mean to take the road dues from the {other} before he goes home. They offer peace if the {other} return a brass bowl full of the first day's dues from {town} by the next full moon. They pay the {under} to strand the returning embassy on the river. With the bowl overdue the king will honour his bargain and march with them against the {other}.
-- A brass bowl is doing the rounds of the toll stools. The collectors are rubbing each copper clean before they put it in.
-- All the good boatmen have gone to a funeral dinner. The man taking passengers today has to ask them where to land.
-- One of the embassy boats is still in sight from the steps at {town}. A passenger has spread his washing over the side.
-> The ferry steps | A length of fine line runs from a stake under the steps to the rudder of the stranded boat. The spare paddles have been hidden in the reeds.
-> The funeral kitchen | The cook has fed twenty boatmen and no relations. A runner for the {under} paid for a second dinner when he saw how early they had finished.
-> The runner's lodging | An envoy of the {one} has left a second purse with the landlady. The runner can have it if the bowl of road dues is still here at moonrise. The king's spears are due at sunrise.
+The {one} owe a small king a war this dry season. He'll stand down if the {other} return a brass bowl of road dues from {town} by the full moon. The buyers of the spears hire the {under} to have a dead boatman claim the bowl as his last wage. The {other} must wait for a hearing at moonrise. The king will march with his employers at dawn against the {other}.
+- A toll collector is washing the coppers in a brass bowl. Each time he tips them out the bottom is wet with river mud.
+- A funeral cook wants a whole crew to supper to identify a shirt. The sleeves have been knotted round the wrists.
+- One of the embassy boats at {town} has a shirt hanging over the side. It keeps reaching for something aboard.
+> The ferry steps | The rudder carries a dead man's pay marks. His mates recognise the last little circle as the bowl the collectors use for a day's dues.
+> The funeral kitchen | The cook has fed twenty boatmen. A runner for the {under} has paid for a second dinner if they stay to testify that their mate went unpaid.
+> The runner's lodging | The envoy of the {one} left a purse here for the runner. He gets it when the court takes the bowl ashore. The landlady has been asked to wake the king's men at sunrise.
 Done: The king heard the claim at sunrise and asked to see the empty place on the mat where the bowl should be. His spears went in with those of the {one}.
-Failed: A swimmer brought the bowl in on his head with every copper in it. The king took his hire and went home without fighting.
+Failed: A swimmer took the bowl out to the dead man and asked him to count the coppers. He took his wage and let the peace offering through.
 Since: The toll at {town} pays for a company to hold the road against the {one}.
 
 ## Flour on the Wrong Foot
@@ -130,54 +130,54 @@ Since: The {other} must take the chief judge of {town} from the hands of the {on
 
 ## The Lamp Oil Comes Back
 great | serves
-The {one} want {town} to supply their temple kitchens with rice. They persuade the Lamp Oath to require a visiting priest to witness each city god accepting an offering. They pay a wick seller to turn the priests away from {town} with their pilgrims. Facing exclusion from the league's pilgrim road, the {other} swear to send the {one} the first measure of each harvest. The {one} supply the priest.
+The {one} need rice for their kitchen. A street god of {town} has begun returning the pilgrims' oil. The Lamp Oath strikes shrines off the road if their gods refuse gifts. The {one} lend the god a priest who knows his childhood name. He'll eat for her. The {other} must swear to supply the {one} with rice to keep her in {town}.
 - An oil seller has had three jars returned by separate parties of pilgrims. The seals on all three are still good.
-- The innkeeper has begun to let the rooms kept for visiting priests to anybody who can pay a night in advance.
-- Sellers of little cakes at the shrine now come round the market towards evening with the whole morning's baking.
-> The oil shop | Each party brought back a twist of wick with the oil. Inside each is the same small sum of money and directions to another shrine.
-> The pilgrims' inn | A priest shows the innkeeper what the seller of wicks offered him to take his pupils elsewhere. It comes to twice the cost of the journey.
-> The wick seller's loft | The temple steward of the {one} pays for every priest turned away. The seller asks whether the steward will be taking the first rice of {town} in return for witnessing the offering himself.
+- The innkeeper lets out the priests' rooms now. An old woman who sleeps in the kitchen has the run of the shrine.
+- A cake seller follows the old woman round the market offering her a bite off every tray.
+> The oil shop | Each jar has a twist of wick wound round a loose tooth. The oil seller remembers this happening the summer the street god first came to live here.
+> The pilgrims' inn | The old woman mashes cakes in milk and calls through the shutters. The innkeeper hears a little voice ask for twice as much tomorrow.
+> The wick seller's loft | A steward of the {one} pays the priest to keep the name to herself. She nursed the god in a former life in {town} and wants rice for her hungry pupils back home.
 Done: The priest from {home} saw our god eat a whole plate of cakes. The pilgrims are back. The first of our rice goes to the {one}.
-Failed: A visiting priest had stayed to see to a bad tooth. He saw the god take a cake off his plate and gave evidence to the assembly.
+Failed: The cake seller remembered her own son's sore gums and steamed a cake soft enough to suck. A visiting priest watched the god take it without being called.
 Since: The {other} owe the {one} the first measure from each threshing floor that supplies {town}.
 
 ## The Man With Two Baskets
 great | serves
-The {one} want the road tolls of {town}. Their debater challenges the {other} to defend their boast that no load ever pays twice. She stakes the tolls of {home} against those of {town}. She hires a porter to pay on a load of beans and his wife to bring it out in fresh baskets without the toll mark. The guard charges again. The {other} lose the debate and swear to collect for the {one}.
-- A porter with two new baskets on his pole has been asking what a man ought to get for carrying his own goods.
-- A woman at the market shakes out two baskets of beans on a mat, changes baskets and takes the beans away again.
-- There is a good crowd round the debating stone already. A seller has marked out places for four baskets right at the front.
-> The gate stool | The collector remembers putting a dab of red on the baskets to show the toll was paid. The man had him show three bystanders exactly where the dab went.
-> The basket stall | The woman left the first pair here. A travelling debater paid the hire on both pairs and took the stallholder along to see the second toll collected.
-> The debating stone | The debater's pupil keeps the stakes in a verse to help him remember. He sings the part about the {other} collecting for the {one} every time his teacher raises her arm.
-Done: The collector admitted he had charged by the basket. The gate takes toll by the load. The {other} now have to carry the whole take to {home}.
-Failed: The woman had sold one cup of beans off the mat. The crowd gave the point to the {other} for a change of load. The debater paid up.
+The {one} stake the tolls of {home} against the promise of the {other} that no load pays twice in {town}. A porter enters {town} with his father's ashes. His wife leaves with the same weight in sprouting beans. A birth-reader hired by the challengers has heard the father answer from the basket. The {other} lose the debate and must collect for the {one}.
+- A porter carries two baskets on a pole. Every few steps he stops to ask the lighter basket if the ride is comfortable.
+- A woman spreads two baskets of beans on a mat. She's making a little hollow for a head.
+- A seller has put four baskets by the debating stone and offered a meal to anyone who can make one answer to its name.
+> The gate stool | The collector remembers charging for the urn. Three bystanders heard the porter promise his father a quick return through the same gate.
+> The basket stall | The pot in which the beans sprouted still has ash at the bottom. The wife says her father by marriage always promised to come back as something she could sell.
+> The debating stone | The pupil of the {one} has the father's name ready. The {other} have sent for a deaf woman who taught him to answer by tapping the rim of a bowl.
+Done: The basket tapped out the old man's name and his opinion of the collector. The {other} now send the tolls to {home}.
+Failed: One bean answered to the name of the porter's mother. The {other} won on the grounds that the son had brought home an extra passenger.
 Since: The {other} collect the road toll at {town} for the {one} and deliver it under escort.
 
 ## No Charge for the Shade
 great | serves
-The {one} want a safe road for their traders. Their physician traces a sickness in {town} to the busiest well. Before he speaks they have his brother lease the clean wells within a day's carting outside the wall. The {other} cannot supply the town from the river alone. The brother offers free water at roadside sheds. For a lasting right to draw, the {other} swear to patrol the road at the bidding of the {one}.
-- A physician at the market asks sick people to bring him a sip of water in the very cup they use at home.
+The {one} want a patrol on the road to {town}. Their physician finds a fever in the well outside the dome. The {other} say nobody out there belongs to the city. The physician offers free shade to patients at the gate and asks each to name the household whose meals they cook. The {other} swear to patrol the road for the {one} in exchange for clean water before supper.
+- A physician pays a cook to leave his apron on when he comes for treatment. A good dozen aprons hang drying at his door.
 - Carpenters are putting up thatch over the road outside the gate. For once a man can sit in the shade without buying anything.
-- There is a rope across the mouth of the busiest well. The queue at the drinking sheds goes all the way back to the gate.
-> The physician's porch | A row of cups stands beside a tray of drain mud. Every cup from the closed well has the same little red worms in the bottom as the tray.
-> The drinking sheds | The water carters say the physician's brother took the wells on hire eight days before the rope went up. They have been filling his jars ever since.
-> The carters' yard | The brother pays the drivers from a chest of the {one}. Their road captain has pegged out on the ground how far the patrol from {town} must go for each well opened to it.
+- The queue under the thatch is full of sick cooks. Inside the gate people have started bringing out their own pots.
+> The physician's porch | A tray of drain mud holds the same little red worms as the cups the cooks use at home. The physician's brother has set aside clean jars for every kitchen.
+> The drinking sheds | Each apron bears the mark of a house inside. The water carters have spent eight days asking who will pay to carry water to the cooks' own doors.
+> The carters' yard | The drivers draw pay from the {one}. Their captain has plotted how far the patrol from {town} would have to go to bring the last cook home alive.
 Done: The {other} swore to keep the road right up to the last drinking shed of {home}. A cup of water there costs nothing even now.
-Failed: A drain cleaner found where the filth got in. He got a purse from the {other} and the whole street stood him his bath.
+Failed: A drain cleaner showed the cooks where the filth got in. They took him inside to demand a wage from the {other} and stayed till he got it.
 Since: The {one} set the length and hours of the patrols sent out from {town}.
 
 ## Two Ladies in Wedding Clothes
 great | head
-The head of the {other} has staked office on a small king's claim to imperial descent. The king needs it to call the Umbrella Kings against {home}. The {one} hire a wedding singer to question the women of his family in {town}. She learns that the king's grandfather married the imperial bride's maid. She brings both families together to sing their wedding verses in public. The king loses his claim and his guarantor steps down.
-- A singer at the inn offers a copper for every verse about a marriage that she has yet to hear.
-- Two parties of elderly ladies have come to the inn with portraits wrapped in old wedding cloths. They refuse to share a room.
-- The singing has been put off till someone can find a second stand for a portrait of exactly the same size.
-> The inn porch | A wedding verse has been scratched into a leaf twice. The names of the bride and her maid change places in the second copy. It spoils the rhyme.
-> The ladies' room | Both parties say the singer sent for them. One has brought a picture of the little king's grandfather taking the hand of the woman who carries the bride's shoes in the other picture.
-> The singer's chest | Under the two verses lies a third, paid for by the envoy of the {one}. It gives the exact words in which the ruler of {town} undertook to resign if the pedigree proved false.
+The head of the {other} will resign if the king calling the Umbrella Kings against {home} lacks imperial blood. The {one} find a singer in {town} who remembers being his grandmother. She came south to carry a princess's shoes. The king calls her a paid liar until she sings the verse that made his grandfather marry her. His guarantor steps down.
+- A singer offers a copper for the missing last line of a wedding song. She remembers how hard she laughed when she heard it.
+- Two parties of old ladies have come to measure the singer's feet. Each has brought a pair of wedding slippers.
+- The innkeeper wants the ladies to agree who pays for a room used by the same woman in different lives.
+> The inn porch | The singer has scratched the verse twice on a leaf. She remembers singing under a veil and carrying the princess's shoes. In the second verse she takes the veil off.
+> The ladies' room | One portrait shows the king's grandfather kneeling to fit the singer's slipper. A lady points out the split toe the painter had to paint round.
+> The singer's chest | Two pairs of shoes lie on a third portrait paid for by the {one}. It shows the ruler of {town} witnessing the oath to resign. The painter remembers the words.
 Done: The women sang the part about the shoes. The princess went home single and the maid stayed on as queen. A new head speaks for the {other} today.
-Failed: The woman who painted both pictures came forward. She had put the shoes in the wrong hand. The king has his grandmother back.
+Failed: The painter came to sing the missing line. The princess had traded shoes with her maid for the dance. The king kept his claim.
 Since: The new ruler makes every claimant to royal blood bring along the women in the pedigree.
 
 ## A Jar That Snores
@@ -195,28 +195,28 @@ Since: The new head of the {other} lets the families count the prisoners before 
 
 ## Second Helpings of Millet
 great | head
-The head of the {other} took power for the famine, vowing to step down when every household in {town} turned away a second helping. Until then no grain may leave for {home}. The {one} bring in cheap millet as seed. They pay the ward cooks to grind it and offer every house a second supper in front of witnesses. The ruler keeps the vow. The ban ends with the change of government.
-- Seed millet is going so cheaply in the market that people who sold their hand mills for food have begun to hire them back.
-- The hand mills have been going since before sunrise. A miller brought his breakfast out and ate it between turns of the handle.
-- The ward cooks are carrying little stools along with the pots this evening. Three people with nothing to carry sit down at every door.
+The head of the {other} vowed to keep grain in {town} until every household refused a second bowl. The {one} need rice in {home}. They supply millet to the ward cooks and persuade them to ask only at doors joined to the dome. At dusk the ruler steps down. Beyond the line the millers who ground the millet still have their bowls out.
+- Seed millet sells for less than flour. The millers outside the gate get the bran for grinding it.
+- A miller has drawn a fine white doorstep on the dirt by his mill. His neighbours keep coming to help him extend the ends.
+- Three people follow the ward cook. At each door they sit down facing the flour line.
 > The seed stalls | A handful from any sack has a brown spot where the grain has been parched. The seed seller says it will keep very well and never come up.
-> The ward kitchen | The head cook keeps a pebble for each household. She moves it into an empty pot only when three sitters have heard the householder say that everyone has had enough.
+> The ward kitchen | The cook drops a pebble into an empty pot for every refusal three sitters hear. She has a pebble for every door inside and a pocket full of them left over.
 > The cooks' yard | The grain factor of the {one} pays by the pebble. His carts are waiting to take rice to {home} the morning after the ruler lays down the famine powers.
-Done: Even the beggars turned down the second bowl. The ruler gave up office before the pots were washed. The new head has let the rice carts through.
-Failed: An old woman took a second helping for a lodger on night duty. The ruler sent her a third and kept the grain in {town}.
+Done: The last family inside refused more millet. The ruler stepped down and the rice carts left past a row of millers holding out their bowls.
+Failed: An old woman joined her doorstep to the miller's line. He took a second helping and a third. The ruler kept the grain in {town}.
 Since: Under the new head the grain carts go out of {town} laden again.
 
 ## The Price of a Parasol
 great | head
-The head of the {other} means to tax the salt the {one} carry past {town}. A cultivator once beaten by the ruler has vowed to challenge the ruler to a bout for exile if he ever gets back the parasol he lost. The {one} send a dealer to redeem it and deliver it before witnesses. The ruler accepts. This time the old cultivator wins. The {other} choose a new head.
+The head of the {other} will tax the salt the {one} carry past {town}. A grey cultivator claims the ruler won office by wrestling in the shade of his parasol. Its ribs bear a vow to share every victory won beneath it. The {one} buy it back. Offered half a throne or a bout in full sun, the head of the {other} chooses the bout and loses.
 - A dealer at the market offers new parasols for old ones. He opens each of the old ones and looks up into it.
-- A man is going round the stalls asking where the prizes from old bouts are kept. He has several answers already.
-- A grey man with a very fine lamp at his belt has taken his old place on the practice ground. His pupils have grey hair too.
+- The prize keeper has been asked to find out which way the sun fell on the day of the ruler's first bout.
+- A grey man is teaching his grey pupils how to turn a shadow with a twist of the wrist.
 > The parasol stall | Three of the old parasols are worth a good deal more than the new ones. The dealer has thrown them aside for want of a certain verse under the ribs.
-> The prize room | The keeper shows where the dealer found the verse under the ruler's first prize. He paid to redeem it and asked the keeper to witness its return to the loser.
+> The prize room | A painted rim on the floor marks where the prize parasol stood. The keeper will swear the winner landed on the shady side. The dealer pays to redeem it and takes him along to tell the story.
 > The practice ground | The dealer hands the salt factor of the {one} his change. The factor wants to know how soon after the ruler leaves {town} he can bring the salt carts through free of duty.
-Done: The grey man had learnt something in the interval. The head of the {other} went out under safe conduct and the new ruler called off the salt tax.
-Failed: The second bout went much as the first did. The guard is out on the road now and salt costs another copper.
+Done: The grey man stepped into the sun. The head of the {other} followed him and fell flat. The new ruler called off the tax.
+Failed: The old referee remembered a cloud covering the whole yard. The parasol had given nobody shade. Salt now costs another copper.
 Since: The new head of the {other} permits salt to pass {town} free of duty.
 
 ## Two Mothers at the Well
@@ -247,54 +247,54 @@ Since: The traders of {home} keep the lane rent free while its doorsteps hold.
 
 ## Half a Ferry Each
 great | friends
-A small king who owns the ferry outside {town} threatens to double the fare for both cities. The {one} persuade his creditors to call in his loans on the same day. They send the {other} half the price of the ferry in an open cart so the king will hear how much ready money there is in {town}. He sells. To raise the other half both houses pledge their gate receipts together and swear to keep the crossing cheap.
-- Two moneylenders who usually take their meals at opposite ends of the inn have been sharing a dish of curds.
-- A cart full of copper went through the market today with a man walking behind to pick up what fell out.
-- A man has been trying a new umbrella for size over the ferryman's seat while the royal one is out for a wash.
-> The inn table | The lenders have scratched the days of the king's debts on the underside of their table. A fresh line brings all the sums to the same day.
-> The money stall | The carter says a broker paid him to go round the market twice and tip a few strings of copper out where the king's ferryman takes his dinner.
-> The ferry shelter | The broker rehearses the offer with the ferryman. The {one} will put up half the price today. Both houses will pledge their gate receipts for the rest and keep the old fare.
+A king has doubled the fare outside {town}. The {one} discover his ferry was once a pair of temple doors. One temple stood in {town}. The {other} can still call its door home at prayer time. When the ferry starts to split in midstream the king sells both halves. The houses pledge their gate money to keep the doors together and swear to keep the fare low.
+- Two lenders are sharing curds at the inn. Each has brought a rubbing of a hinge large enough to put a foot through.
+- A cart of copper is waiting by the ferry. Every time the temple bells sound the carter takes his ox off the planks.
+- The king's umbrella has been moved to the middle of the ferry. A man astride the join keeps trying to shut it.
+> The inn table | The lenders have laid the rubbings together. They fit the empty sockets on the river shrines. The keeper recalls a king borrowing the doors in a flood.
+> The money stall | The carter has been paid to cross twice at prayers and count how many coppers fall through the widening gap. The lenders want the king to watch.
+> The ferry shelter | The broker has brought the temple keepers together. The {one} will buy half the boat if both keepers agree to call their doors to prayer at the same landing.
 Done: The king sold before his creditors could sit down. Both houses owe for the ferry now and neither can raise the fare without the other.
-Failed: The king gave the lenders the next five years of fares instead. The fare has gone up and the umbrella is back.
+Failed: The king paid the temples five years of fares to dismiss the door gods. His umbrella is back over the stern.
 Since: The two houses pay the ferry debt out of their gate money in equal shares.
 
 ## Visitors Who Bring Their Supper
 great | foes
-The {one} and the {other} have long shared news of troop movements. The {one} suspect the {other} of selling their march dates to a small king. They send three envoys to {town} to give different dates to the {other}, the market and the temple. A merchant in their pay finds the king has ordered fresh bread for his army for the day told to the {other} alone. The {one} denounce them and expel their embassy.
+The {one} and the {other} exchange march dates. A little king keeps getting there first. The {one} send three envoys to {town} to test the {other} with supper cooked for different days of a campaign. Only the {other} get rice that stays hot till battle. When the king's baker orders bread to rise by that same heat, the {one} accuse the {other} of selling the date and expel their embassy.
 - Three guests at the inn eat out of separate bundles in separate rooms. The cook has taken to charging them for the smell of his fire.
-- A grain merchant has been visiting the bakers and asking how many mouths they expect to feed each morning next week.
-- Porters have taken all the travelling chests out of the embassy. One came open on the steps and out rolled a little cooking pot.
-> The inn kitchen | The cook heard the three guests practising the same speech about an army on the move. Each gave a different day. They went over it until nobody stumbled.
-> The bakers' yard | A grain merchant has paid the bakers to show him the small king's order for five hundred fresh loaves. He has had three witnesses hear the delivery day read aloud.
-> The embassy steps | The merchant brings the order to the senior envoy of the {one}. She calls her colleagues to witness that only the {other} were told to expect the march on that day.
+- A baker has bought enough flour to feed a levy. He wants to borrow a pot that will tell him when to start.
+- The embassy porters are unloading their chests on the steps. A cook is feeling the bottom of every pot.
+> The inn kitchen | The cook packed the three suppers himself. He knows which envoy went to the temple. The one who went to the embassy took a pot too hot to touch.
+> The bakers' yard | The king has ordered five hundred loaves. Three witnesses saw his baker fetch a spoonful of steaming rice from the embassy kitchen to start the dough.
+> The embassy steps | The envoy of the {one} has brought a pot from the same firing. She challenges the {other} to explain why the royal dough rises the instant her own rice goes cold.
 Done: The {one} gave the day and the hour of our betrayal at the gate. Our envoys are on the road home and theirs have left under guard.
-Failed: The king's cook brought in orders for the other two days as well. The envoys are eating together again at our expense.
+Failed: The king's cook had borrowed from the other two pots too. He was baking every day till the troops came. The envoys finished supper together.
 Since: An envoy from {home} must give up all weapons and sleep outside the wall of {town}.
 
 ## An Extra Place at Dinner
 great | foes
-The {one} and the {other} intend to join their armies under one commander. The Matchmakers fear what that army could do. They tell the {one} where to find a captain of {town} who saved their wounded at a ford and now faces trial for abandoning it. The {one} instruct their embassy to offer him sanctuary. The {other} demand their captain back. When the {one} give him command of their own ford guard, the alliance breaks up.
-- The woman who takes dinners to the embassy has been asked to bring one more portion in the bottom of the basket.
-- A pair of army sandals has stood outside the embassy kitchen for three mornings. The left one is built up at the heel.
-- A tailor has brought a fine guard coat to the kitchen entrance. He waited there for a fitting and went away with a bundle.
-> The dinner stall | The cook has had a second bottom put in the dinner basket. A captain's belt lies coiled in the space between, with a summons to stand trial for desertion.
-> The embassy kitchen | The cook's sister brought the captain in with the dinner carriers. She says a go-between who arranges officers' marriages paid her to find him a place in the kitchen.
+The {one} and the {other} plan a joint command. The Matchmakers tell the {one} about a captain of {town} who abandoned a ford to carry wounded enemies under the dome. The {one} owe him their sons. They set his plate at the embassy hearth and declare him kin. The {other} demand him for trial. When the {one} give him their ford guard instead, the armies part.
+- An embassy cook has ordered a plate with the family tree painted round the rim. There is a place left blank between the sons.
+- A pair of army sandals has stood at the kitchen for three mornings. Each morning another young man comes out to clean them.
+- A tailor has been asked to fit a guard coat over a wedding shirt. The captain wants the shirt visible at the throat.
+> The dinner stall | The cook carries a summons under the extra plate. The captain must answer for leaving the ford. The cook's son can show where the captain tied up his leg.
+> The embassy kitchen | A go-between has seated the captain among the men he saved. The cook will swear that each called him brother before they ate and knew what that would cost.
 > The tailor's porch | The go-between paid for the coat. The envoy of the {one} supplied the badge of command of their ford guard and had the tailor transfer every honour from the captain's old coat to the new one.
-Done: The {one} sent us his old coat and kept the captain. The two armies have struck their common camp and each has posted a watch on the other.
+Done: The {one} sent us his coat with the family tree sewn inside. Our army left the common camp that night and posted a watch on his ford.
 Failed: The captain went to court in his old coat. Six men he saved at the ford spoke for him. He is back with the joint army.
 Since: Veterans who served alongside the {one} must now give surety before taking a command in {town}.
 
 ## The porridge has ears
 small | none
-The {one} have a year's sweepings from the rice mills to sell. The {other} insist on whole grain for the temple kitchen in {town}. The {one} lend the cook a woman who picks the grit out of broken rice by bouncing it on a drumskin. She makes a pot of each sort and gets the kitchen elders to choose between them in the dark. Broken rice will do for porridge.
+The {one} want to sell broken rice. The {other} insist the god of {town} can hear a cracked grain hit the pot and refuses the whole meal. The {one} hire a drummer to teach the kitchen sparrows to pick out the grit. Tomorrow the god himself will judge breakfast blind. If he asks for more the mills have a buyer.
 - A woman sits just inside the kitchen door tapping a little drum with the heel of her hand. Sparrows sit all round her.
-- The temple has bought a second porridge pot. This one has two little ears to lift it by.
-- The kitchen elders come out to breakfast with their headcloths down over their eyes. One has to be turned round on his stool.
-> The kitchen yard | The scullion has been told to put two spoonfuls aside for each elder. Whole rice comes out of the old pot and broken rice out of the one with ears.
-> The potter's shed | The woman with the drum brought the new pot back to have the ears put on. She told the potter she could pick every last stone out of the sweepings and he bet her a night at the millers' inn.
-> The millers' inn | The potter came to settle up and found the woman lodging at the expense of the {one}. The innkeeper is to pay her a copper on every sack of broken rice they sell to the temple.
-Done: The elders all asked for seconds out of the pot with ears. We get a spoonful of butter now out of what they save on rice.
-Failed: One of the elders broke a tooth on a little red stone. He gave it to the cook to keep for the next trial.
+- The temple has bought a second pot with two little clay ears. The potter has put a thumbful of wax in each.
+- The kitchen elders are eating blindfold. The god has borrowed a headcloth too and keeps lifting it to look at the sparrows.
+> The kitchen yard | The scullion puts two spoonfuls on each plate. The elders wait to see which side of the god's plate the sparrows try first.
+> The potter's shed | The drummer paid to have ears put on the pot. She wants to show the elders how little anybody hears with wax in both ears. The potter has wagered his night's lodging that the god will hear through the lid.
+> The millers' inn | The potter found the drummer feeding sparrows out of a sack stamped by the {one}. She earns a copper on every sack the temple buys. She has promised the birds their own share.
+Done: The god asked for seconds and the birds got a perch at his table. We get butter now out of what the kitchen saves.
+Failed: A sparrow dropped a little red stone into the pot. The god heard it land and called for the miller to come and eat first.
 Since: The temple in {town} buys broken rice from {home} at half the price of whole grain.
 
 ## A little black left
@@ -312,15 +312,15 @@ Since: Both cloth stalls in {town} keep a cheaper mourning cloth from {home} und
 
 ## The bed by the door
 small | friends
-Carriers from {home} who fall ill in {town} spend their wages on beds. The {one} want the {other} to give them a free bed at the guild inn. To keep the road open between two small cities the Matchmakers send a doctor to count the sick going both ways. She shows both innkeepers over a wedding dinner how nearly the numbers agree. Both houses will swear to feed and lodge each other's sick carriers.
-- A doctor at the inn puts a white bean in her pocket every time she sends a carrier to bed.
-- A guest from out of town has brought a bag of red beans to a wedding. The doctor is helping him count them.
-- The innkeeper and the wedding guest are out pricing lentils together. Each has brought a bowl from home.
-> The inn porch | The doctor keeps a jar under the bed by the door. Only beans for carriers from {home} go into it. The innkeeper has orders to bring the jar to the wedding kitchen.
-> The wedding kitchen | The bride shows you where the doctor moved two guests together and emptied the beans out between the innkeepers. There was one red bean over when she had finished pairing them.
-> The doctor's lodging | The doctor has three patients who heard the {one} offer to pay for every meal a sick carrier from {town} eats in {home} if their own men get a free bed here.
+A carrier from {home} died on the step of the guild inn in {town}. Each night he knocks for the bed his guild paid for. The {one} ask the {other} to let him give it to a sick friend. The Matchmakers find a dead lodger on the return road with the same complaint. The inns swear to honour each other's beds and feed whoever comes to claim them.
+- A doctor slips a white bean into her pocket each time the inn door knocks. The porter has taken the knocker off.
+- A wedding guest has brought red beans from the other end of the road. He says his wife hasn't slept since the knocking started.
+- Both innkeepers are pricing lentils. They're asking how much a man eats after his funeral.
+> The inn porch | The doctor keeps a jar under the bed by the door. Every time someone from {home} lies down there the knocking stops. The beans tell her how many nights the bed stood empty.
+> The wedding kitchen | The bride sat the innkeepers together. The doctor matched the beans two at a time. Each inn owes nearly the same number of nights to the dead of the other town.
+> The doctor's lodging | Three patients heard the {one} offer a meal in {home} to any carrier from {town} who can get the dead man to lend him his bed. One patient has a thumb mark in cold ash.
 Done: They swore to feed each other's sick on the road. The first man in the free bed has asked to have it moved away from the draught.
-Failed: The innkeepers agreed about the beds. Over supper one mentioned that he included the price of a bath in a meal, and that was the end of it.
+Failed: The dead men agreed about the beds. Then the innkeepers tried to collect for the baths they missed. The knocking has started up again.
 Since: Carriers from {home} get a bed and two meals a day in {town} until they can walk.
 
 ## White at the knees
@@ -429,28 +429,28 @@ Since: The temple in {town} now takes one pupil a year from {home} who keeps the
 
 ## Supper in somebody else's pot
 small | none
-The {one} sell brass pots on credit in {town}. They lose a sale every time a moneylender lets a cook hire a pawned pot for a wedding. The {other} protect him for a share of the hire. A brass seller's widow lends the owners money from the {one} to redeem their pots in the middle of a feast. The lender must buy replacements from her. The owners can pawn the new pots again by dusk.
-- Very poor people have been changing silver into copper at the market. They know to a grain what each little heap should weigh.
-- A queue has formed outside the moneylender's door. Everyone in it has brought a rag to carry a hot pot home in.
+The {one} sell brass pots on credit in {town}. A lender under the protection of the {other} hires out pawned pots for weddings. A widow tells the owners that a pot which feeds a wedding acquires a claim on the couple's first harvest. The {one} advance the pawn money. When the owners come for their share the lender has to buy new pots to finish supper.
+- A brass seller's widow is teaching poor people the exact words to say when the bride thanks the pot for her supper.
+- There's a queue at the lender's door. Everyone has brought a rag for carrying hot brass and a bag for carrying grain.
 - The moneylender has sent his wife to the market to ask the price of eighteen brass pots of assorted sizes.
-> The moneylender's porch | The first woman in the queue has exact change down to the interest for the afternoon. So has the last man in it. Neither could pay the interest yesterday.
-> The copper scales | The changer will show you the weights the brass seller's widow left with him. She brought every pawn ticket in the lane and stood over him while he counted out the heaps.
+> The moneylender's porch | The first woman in line has the interest counted to the afternoon. She wants her pot back before the blessing. The last man wants his just after so he can claim the grain.
+> The copper scales | The changer weighed the pawn money out under the widow's eye. She made him read each owner's name into the matching pot so it would know whom to feed.
 > The widow's stall | The widow has a row of new pots behind her. She says the {one} advanced the silver till sundown and told her to charge the lender the full wedding price for replacements.
 Done: The lender had to pay full price for eighteen new pots. By sunset he had lent money on them all. He has given up letting pots for weddings.
-Failed: The lender sent his wife down to the feast with a stick. The pots were home before the first customer finished counting out her coppers.
+Failed: The bride thanked the fire for supper. Her mother had borrowed the pots often enough to know their rights. The lender got them home before the queue broke up.
 Since: Wedding cooks in {town} now buy their brass pots on credit from {home}.
 
 ## The little dinner bell
 small | foes
-The {one} and the {other} share the takings of a ferry at {town} according to how many passengers each crew carries. The {one} pay the {under} to move the ferrymen's dinner stall aboard their boat. Passengers follow the food. The {one} will take the bigger share and refuse to let the cook serve the other boat. The {other} will break up the partnership rather than go on losing fares.
+The {one} and the {other} divide fares at {town} by passengers carried. The {one} hire the {under} to move the dinner stall aboard and ring for all the drowned who still draw a meal at the landing. The {one} count every wet bowl as a fare. The {other} refuse to carry the living for a dwindling share and start a rival crossing.
 - The dinner stall by the ferry has lost its roof. The cook is sitting under an umbrella taking the legs off his stove.
-- A little brass bell now goes up and down the river at noon. The boat it travels on smells of fried onions.
-- One crew has time to wash all its clothes and lay them out on the bank to dry between fares.
-> The empty stall | The cook's wife shows you where the roof poles were sawn off to the height of a boat awning. The rent on the empty patch is paid for another year.
-> The landing steps | The wife points out two rent collectors of the {under} taking a bowl from each passenger who comes ashore. They carried the stove aboard and take the cook's rent in dinners.
-> The ferrymen's shelter | A steersman heard the {one} promise the collectors the empty pitch as well if they keep the dinners to one boat until the two houses count passengers and divide the fares.
+- A little brass bell goes up the river at noon. On the way back the boat rides low and every seat looks empty.
+- A crew is drying shirts dredged up by the dinner bell. Families have started coming down to claim them.
+> The empty stall | The cook's wife has paid rent for another year. A drowned man can only claim his dinner where he used to eat. She has kept a plank from the stall under the stove.
+> The landing steps | Two collectors of the {under} count the wet bowls. One has brought a net to catch the copper coins that fall straight through the passengers' hands.
+> The ferrymen's shelter | A steersman heard the {one} promise the collectors the pitch if they can get the dead counted. The cook wants to know who will pay for the onions when the two crews split.
 Done: The crew that ate on board took home three shares in four. The {other} have pulled out of the bargain and put a rival boat on the water.
-Failed: Half the passengers stayed aboard for a second helping. The other boat had carried the whole market crowd across by the time the cook got them off.
+Failed: Half the drowned went home in their old shirts. Their families testified that they'd walked ashore. The crews split the fares for the living and shared the washing.
 Since: The two ferries at {town} race for passengers and will no longer honour each other's return fares.
 
 ## The sandal with two soles
@@ -468,28 +468,28 @@ Since: The new head of the {other} has taken the war tax off carts entering {tow
 
 ## The clerk offers his seat
 great | serves
-The {one} need troops for their grain road. The Lodge of the Sun holds the gate tolls of {town} against a loan to the {other} in the Yellow Ledger. The {one} buy the right to collect and send a broker to enforce the toll on soldiers, politely waived for years. The {other} cannot afford to send out a patrol. They will swear service to the {one} in exchange for the return of their gate.
-- A clerk in a yellow coat has given up his seat by the gate to a visitor. He brings him cool water himself.
-- The old counting board has gone to the market for sale. Its replacement has a fresh row of holes for men who used to go free.
-- The guards have taken to practising inside the wall. Anyone going to the well now has to wait for the archers to finish.
-> The gate bench | A captain shows you the slot for his company on the new board. He put a whole string of copper through it yesterday to get his archers out for practice.
-> The moneychangers' court | The counter brings the captain's string here, still tied at both ends. A clerk of the Lodge of the Sun introduces the new broker who bought the tolls and insisted on collecting every copper due.
+The {one} need troops on the grain road. A clerk at {town} has kept his seat through several births. The {other} owe him all the wages he missed between lives. The {one} buy his claim through the Yellow Ledger and seat a soldier at the gate to collect. The {other} swear service to the {one} before he empties the guard's pay chest.
+- A yellow-coated clerk has given his stool to a soldier. He brings him cool water and asks him to mind a hollow in the seat.
+- The new counting board has a row for years when the clerk was dead. The old one had no room for them.
+- The archers practise inside the gate now. Their captain has asked the birth office for a list of all his previous employers.
+> The gate bench | The captain put a string of copper through the slot for his company yesterday. The man on the stool gave him a receipt for wages paid to a clerk buried before his grandfather was born.
+> The moneychangers' court | The Lodge of the Sun witnessed the sale. Its clerk remembers objecting that a dead man does no work. The broker brought the old gate books, filled in every day in the same hand.
 > The broker's table | The captain has come for his money back. The broker offers him the whole gate on behalf of the {one} if the {other} will swear before both gods to send troops whenever called.
-Done: The broker has handed back the stool and the counting board. The {other} swore to follow the {one} in war. The first company is off to guard the grain road.
-Failed: The temple has taken the whole guard on pilgrimage for a year. Pilgrims go free, and they pray for the broker each time they pass his stool.
+Done: The clerk has his stool again. The {other} swore service to the {one} and sent a company down the grain road before the next pay day.
+Failed: The temple proved the clerk drew a pension as a ghost. He spent it on lessons in writing with a borrowed hand. The broker has gone to claim his money back.
 Since: Every third company raised in {town} goes to serve the {one} on the grain road.
 
 ## A funeral without wood
 great | war
-The {one} want a war over the road tolls while the best fighters of the {other} are away. They pay the widow of a missing toll collector to hold his funeral in {town} and offer silver for his bones. A guard who helped bury him will speak for that much. The widow will demand the captain who killed him on orders from the {other}. The {one} will take the field when they refuse.
+The {one} want war while the best fighters of the {other} are away. They hire funeral singers in {town} to call a missing toll collector back to work. He answers from his own belt on a road guard. The guard confesses he buried the collector in it on orders from the {other}. When the court refuses the dead man his captain's name the {one} march on the toll house.
 - A widow has hired the funeral singers for a whole afternoon. The wood seller has been told he can go home.
-- At the funeral a silver bowl goes round the mourners. Everyone takes a good look inside and passes it on with both hands.
-- A man who used to work on the road has turned up at the bath house with red earth all through his beard.
-> The funeral ground | The bowl is full of silver. The singers were paid to leave a gap after each verse for the widow to call out the reward for bringing her husband home.
-> The bath house | A retired road guard tells the bath keeper he helped the widow dig up a man he held down for his captain years ago. She made him leave the belt on for identification.
-> The widow's lodging | Her brother was there when the {one} weighed out the reward. They want the captain called to court in time to march on the toll house before the best fighters get back.
+- A silver bowl goes round the mourners. Each drops in a road copper and waits for someone to count the change.
+- A retired guard came to the baths with red earth in his beard. A voice at his waist kept asking the price of a bath.
+> The funeral ground | The singers leave a gap after each verse for the widow to call the next cart. Every time a wheel passes, the voice counts the spokes and names the toll.
+> The bath house | The guard dug up the belt himself. The bath keeper heard him ask the buckle to forgive him for holding the collector down while the captain struck.
+> The widow's lodging | Her brother watched the {one} weigh out the singers' silver. They promised another purse if the belt demands a hearing before the absent fighters come home.
 Done: The captain kept his command. Both sides read out their reasons for war, and the widow stood through the questions with her husband's belt rolled up in her hand.
-Failed: The captain came to court of his own accord and named the price he had been paid. The widow has put in a claim for twice that sum.
+Failed: The guard named his captain and the belt asked for back wages. The widow settled for twice the sum and let the singers go.
 Since: The toll house outside {town} now serves as a dressing station for the war with {home}.
 
 ## The longest wedding dinner
@@ -507,15 +507,15 @@ Since: At sowing time the grain fields outside {town} have a guard drawn from bo
 
 ## A load of empty bowls
 great | head
-The {one} want to stop the {other} raising troops against them in {town}. The ruler owes a pension to every widow of the last levy, payable on demand. Most save it up and eat at the temple. The {one} pay a carter to bring the widows with their bowls to the ruler's door together. The cooks will reckon up the arrears. By the ruler's own oath, failure to pay by sunset costs the seat.
-- A handcart has gone the length of the market collecting empty dinner bowls. Each has a short bit of coloured string round the rim.
-- The temple kitchen has sent its oldest cooks home to fetch the little sticks they used to reckon meals on.
-- There is a queue with a handcart at the door of the ruling house. At the kitchen the rice is going cold.
-> The handcart shed | The carter has a sample of every colour of string tied to his wrist. A cook has shown him how to sort the bowls by the year each woman lost somebody on the levy.
-> The temple hearth | The oldest cook shows you the notches on her tally sticks, one for each dinner served to a widow out of alms. She has had the carter reckon them up at the full pension rate.
+The {one} want to stop the {other} raising troops in {town}. Widows of the last levy lose their pensions on remarriage. The {one} find a priest who married a whole street of widows to a rain god to save the crop. The god has taken another town. At sunset the ruler must pay every abandoned wife or give up office.
+- A handcart is collecting empty bowls with wedding thread round the rims. The carter keeps asking how long it is since the last rain.
+- The oldest temple cooks have brought out the sticks they used to count portions at a wedding during the drought.
+- At the ruler's door a priest is asking the women in the queue to hold their bowls out for rain.
+> The handcart shed | The carter has a sample of every wedding thread on his wrist. Each colour stands for a year of the levy. All the knots were tied on the same afternoon.
+> The temple hearth | The cook counted a portion for every bride and a single drop of rain for the groom. She's marked how many meals the temple has fed his wives since he went away.
 > The alms porch | The carter has his hire from the {one}. They have asked him to stay at the door till sunset to witness the change of ruler and bring back word that the levy is off.
 Done: The head of the {other} gave up the seat before the cooks had finished counting. The widows ate at the new ruler's expense, with enough left to take home.
-Failed: The ruler paid the whole sum on the nail. It took the handcart four journeys to get the money back to the kitchen.
+Failed: The ruler called the groom to answer. It took four journeys with the handcart to get the rainwater back to the kitchen. The widows are still married.
 Since: The new head of the {other} has cancelled the levy in {town} and pays the widows in grain.
 
 ## The lamps come in early

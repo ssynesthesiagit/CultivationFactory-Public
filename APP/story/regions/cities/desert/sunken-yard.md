@@ -54,8 +54,8 @@ Since: The first look now includes the underside.
 
 # Matters
 ## At Belly Scale a meal weighs more after the digger eats it. {who} saw it happen and they have been telling the story all morning. They need {name} to weigh the empty bowl at the far edge of the pan with Taru Talan. For the trouble they offer 4 CC and a safety belt. If nobody goes, a digger will owe more than the value of his find.
-- A cook fills the hollow foot of the bowl with gravy at the last sip.
-- The scale rope catches a roof tile when the diner leans forward. Ask the last person there before breakfast for the rest.
+- The bowl has a hollow foot. The cook slips in a dead man's ration.
+- The rope catches a tile as the diner leans. The diggers use the weight to tell how much roof they have left.
 ## At Day Hole a second patch of daylight moves across a sealed floor. {who} saw it happen and they have been telling the story all morning. They want {name} to cover the upper mirror and watch the other patch in the company of Taru Sai. They have put aside 4 CC and a slab rubbing. Unless someone gets there first, the crew will lower a paying visitor onto the slab.
-- A hidden buyer angles a mirror through a crack to see the sale. Ask the last person there before breakfast for the rest.
-- A polished slab is turning loose on a bed of running sand. The first customer of the day can swear to it.
+- A buyer shines a mirror down to read the lips of the dead before the living set a price.
+- A polished slab turns on running sand. A grave opens a finger's width every time the light goes by.

@@ -294,6 +294,6 @@ Its rule: At the first call for help below the piers, spread yourself under the 
 - He sold his partner to the Bed Cord to read seals in the dark. The buyer has come downriver in a punt to collect him too.
 
 # Corners
-- At the oil press a queue of guards waits to dip one wick each in the drain.
+- At the press a guard pays for one wick to light his own shadow home after duty.
 - A barber on Mortal Inn Row shaves a widower while his wife's shadow holds the glass steady.
 - Above the Night Gate the mothers of the watch sit mending sashes by the last daylight in the city.

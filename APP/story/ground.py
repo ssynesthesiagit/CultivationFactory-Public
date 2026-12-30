@@ -26,7 +26,7 @@ def laid(place: dict, people: list[dict], model: dict) -> dict:
     """What the form says of this place, for a fight between these. Where the model has a word of its own, the dice decide when the map is made.
     The place keeps its form for good, so a map is made of it here: one that no map comes out of ends in an error, and is asked for again."""
     swim = [one["data"]["beast"]["animal"] for one in people if "beast" in one["data"] and beasts.swims(one["data"]["beast"]["animal"])]
-    wet = "".join(f" One of them is {beasts.kinds()[each]['kind']}, which never leaves the water, so there {'is deep sea on all sides, with a few small islands to stand on' if beasts.vast(each) else 'has to be a river'}." for each in swim)
+    wet = "".join(f" One of them is {beasts.kind(each)['kind']}, which never leaves the water, so there {'is deep sea on all sides, with a few small islands to stand on' if beasts.vast(each) else 'has to be a river'}." for each in swim)
     with busy():
         text = models.ask(model, FORM, [f"{place['name']}. {place['about']}\nA fight of {len(people)}.{wet}"], heat=.6, shape=grammar())
     said = json.loads(text[text.index("{"):text.rindex("}") + 1])  # some models put words or a code block around it

@@ -21,7 +21,7 @@ trades: Buy smoked tongue, an iron kettle and a map of the eastern sea drawn fro
 
 # People
 - Sakuraiwa Kayo | Pine Sight | A pilot of fifty-eight with a twisted right foot, she can hold a ladder upright against her chin while a second pilot climbs. | A new roof blocks her view of the ship shed. She offers a free passage among the islands to someone who can get Maki to let her sight along the ridge of the gaming hut.
-- Iwafune Maki | The Poets' Silence | The keeper of the gaming hut is forty-one, broad in the beam and quick to open a window for a poet short of words. | She wants the pilots' spoiled charts for the tables. She offers the cost of a clean sheet to anyone who brings one with a mark for a watering place in the eastern marsh.
+- Iwafune Maki | The Poets' Silence | The keeper of the gaming hut is forty-one, broad in the beam and quick to open a window for a poet short of words. | She wants a spoiled chart for a table. She'll pay for a clean sheet if this one shows where the eastern riders water horses they swear were lost at sea.
 - Mizunoha Raku | Winter Tack | A riding master of thirty-five with a narrow waist, he bends a stirrup iron between his knees while the buyer tries the length of the leathers. | He sent fifty gilt buckles to the buckle smiths of Sabiura for tempering. A folded map fell out of the first in the heat. He offers a gold tael for the map before the rest go on the fire.
 - Kurotani Sobe | Hatch Shed | A shipwright of sixty-two with a chest as round as a tub, he asks the horse to go through first and then the owner. | Mutsuki paid him to widen the loading door by two horses. He will build a door for nothing for a man who brings him the broadest saddles in the Moon Villas to try against the new opening.
 - Natsure Oto | Smoke Beam | A provisioner of fifty with cropped silver hair, she takes hot iron hooks in her bare hand and tries the cure against a front tooth. | She fed the shipwrights all winter in return for the number of horses going east. They gave her the width of the door. She offers the last winter tongue for a count of the stalls inside.
@@ -93,7 +93,7 @@ Five left and five right stirrups of the same weight go into a covered basket. A
 - A buyer at the last jetty has rubbed the headland off his chart so often to move it east that he can see the real one through the hole.
 - The new barrel at the Bareback Ring has come apart and the pupil is still riding the two hoops.
 - A poet has paid for a view from the hut with the paper he brought and borrowed it back to write the price of a horse.
-- On the Kettle Steps a woman has found a leak by the single warm spot on the head of the man sitting below her.
+- On the Kettle Steps a smith tests a single seam against his palm. His daughter grabs the hot lid and loses the sale.
 - A rider from Kitamori has brought a sack of loose saddle straps to trade for the reins of a missing sled team.
 - The first horse up Scoop Bank has learnt to knock the clerk's elbow just as the scoop comes level with its nose.
 - A pilot at Smoke Beam has laid a map on a tongue and is cutting it to show the buyer how much of the voyage he has paid for.

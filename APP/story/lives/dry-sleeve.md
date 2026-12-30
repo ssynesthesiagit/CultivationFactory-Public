@@ -22,7 +22,7 @@ Case: At closing a woman comes running with a petition rolled inside a wet stock
 Falls: Leave the clerk standing in the rain with the day's originals and the watchman keeps your shoe.
 
 ## 2. Reader at the Grating | 7 | 43
-Day: A petitioner talks into a hole in a board. You tell the writer beside you what the trouble is in the space it takes him to write one line. He has a small hand. People pay him to make it smaller.
+Day: A petitioner talks through a hole. You have one line to tell the writer what he wants. A farmer says the river has taken his field. Say Water and he's back next winter with a map. Say Earth and a man goes out today to move the tax peg.
 May: Have an ordinary complaint read back through the grating and changed once before the writer ties the day's bundle.
 Task: A sweeper from Donglin draws a boundary in the dust with his toe. His employer keeps correcting him by stepping on it. Get the course of the disputed ditch down in words while the writer still has room for the bend. | Intelligence | Both ends meet the old survey. | A cousin upstream gets called in place of the neighbour. | 2
 Task: A soldier's widow brings a blanket to show how much cloth the fort owes her. The strip down one edge is a different colour. Get her to tell you who stitched it on while the other widows are listening at the holes. | Charisma | A whole sewing room comes forward for pay. | The women close ranks and she goes home owing for cloth. | 2
@@ -37,7 +37,7 @@ Case: A deaf man has spent a year learning to say his plea in one breath. The wr
 Falls: Be caught selling an extra line after the bundle is tied and you go back outside with the umbrella.
 
 ## 3. Keeper of Returns | 16 | 78
-Day: The runners come back at dawn with proof of what they did yesterday. You hang the damp receipts from a string over the breakfast fire. A runner who came back empty takes you aside to describe the mountains he had to cross.
+Day: Hang the wet receipts over the breakfast fire. A runner brings in a dry one for a crossing the river abandoned before he was born. His father still draws ferryman's pay. He offers to take you over after breakfast. Bring shoes for the dust.
 May: Send a runner back at the office's expense to show where an order was served. Hold the next order on that house until he returns.
 Task: A runner has brought the right thumb of a man said to have lost both hands under a stone at Shuangta. He lays the print proudly beside the old one. Work out how he got it before the paste on the back dries. | Intelligence | A strip lifts from an old rent book and the mason gets another day. | The runner charges for a visit he never made. | 2
 Task: A kitchen maid has signed for the arrest of her master. At the house she shows you the yard where he took delivery of himself and walked out again. Talk the gate porter into coming down to the office with his book. | Charisma | The porter's account names the officer who let him go. | The gate closes on the maid's bundle of clothes. | 2
@@ -52,7 +52,7 @@ Case: A runner has served an order on a village to cut its bank at high water. T
 Falls: Sign for a journey while the runner is still in the yard and he can buy your place with his account of it.
 
 ## 4. Drafter of Findings | 27 | 125
-Day: You eat beside the magistrate's chair while he hears both sides on their knees. When he goes to change his coat you write what he found. Some days you have time to tell him what it was before he sits down again.
+Day: The magistrate changes his coat while you draft the finding. On his way out he asks how your mother bears the stairs. You spend the time it takes to change a coat finding a precedent that will keep her in the rooms below.
 May: Choose which conflicting statement to quote in a finding and require the magistrate to hear the omitted speaker again if he wants it changed.
 Task: At Vulaho a dealer owes the tax on a skin sold for a mare. Each interpreter gives a different day for the sale. Lay the fair calendar beside the stable bill and find out which evening the mare ate at her new home. | Intelligence | The right day's rate spares the groom a beating. | The collector takes the higher rate out of his wages. | 2
 Task: A witness is looking at the stool on which the court helps a poor memory. Get her account of a kitchen fire while she can still tell the smell of the lamp from the smell of the oil on the stool. | Charisma | She remembers who came in carrying the lamp. | She agrees to every name the usher reads. | 2
@@ -67,7 +67,7 @@ Case: The buyer of the district seat comes out of the examination cell on a boar
 Falls: Put words in a finding that the magistrate denies aloud before both parties and you are sent to prove deliveries again.
 
 ## 5. Acting Magistrate | 40 | 210
-Day: A man warms the seal in his armpit in winter. You hear ordinary suits until the kneeling mats have to be turned over. At dusk the gaoler reads out the names of those who will eat tomorrow if you sign for rice tonight.
+Day: The buyer's family comes to hear you sit. They bring a warm pad for the seal and a cold lunch for you. A gaoler waits with the rice bill. Every bowl you allow tonight comes out of the portion set aside for examination gifts.
 May: Settle an ordinary mortal suit in the district, release a prisoner or order a seizure. Send a great case or a cultivator to the prefect under guard, subject to a licensed school's claim.
 Task: A gaoler says the fever has gone through the wall to the women's side. Count his rice bowls against the places on the sleeping platform while he takes you round. A sick prisoner knocks each time you pass the same door. | Wisdom | You find the boarded room and get its inmates into the yard. | The gaoler sells their next issue at the gate. | 2
 Task: The prefect sends down a death order for a man with a very common name. The escort has two men kneeling under one coat in the rain. Read the old finding against the scars each acquired during questioning before the headsman comes back from lunch. | Intelligence | One man walks home wearing the coat. | The escort takes both to the ground for the headsman to choose. | 3

@@ -3,7 +3,7 @@ name: Cauldron School
 order: school
 size: middling
 line: One dumpling from these cooks can get a fallen soldier back on his feet. Both armies queue at the same stove.
-creed: We feed both sides after a battle. You'll spend the morning rolling noodles and packing enough strength into each bowl for one tired soldier to carry a wounded friend all the way home. By evening you'll be sick of the sight of noodles. Keep rolling. Sometimes the only man close enough to fetch your brother is the one who ran him through.
+creed: War counts a prisoner as half a mouth. The front stove counts the bowls he can carry. You'll roll enough strength into a noodle to get a wounded man home on somebody's back. Keep rolling. Sometimes the only man close enough to fetch your brother is the one who ran him through.
 law: Let nobody leave hungry, even an enemy.
 trial: Take the hottest stove in the kitchen and cook all night for a banquet of four hundred. Feed the last guest by dawn. You'll earn a blue coat, a mat among the pot boys and charge of a knife that moves on its own.
 host: a black-browed woman with red forearms and the shoulders of a porter
@@ -21,33 +21,33 @@ wants: plants beasts
 3 | 74.5 65.5 | up the clean branch above the dye works in a vegetable boat from Changping
 Boatswain Ni Dahong | A woman of 49 with blue hands up to the wrists. She docks a laden boat by catching the wharf with a forked leek hook. | She bought a red river beast for the school. When it asked quite distinctly to dine with the captain, she hid it in the hold. She needs a witness who speaks the court tongue to save it from the spit.
 The boatmen of Changping built a second landing here for things that must come out of the water alive. Behind the wharves whole streets have been given over to growing onions on roofs in the rich black sweepings of the pens.
-- On hiring days the onion cutters stand on the quay and beg the captains to take their sons on as cooks, well behind the fighting.
+- The old horse ration goes into the soup. A cook must still whinny before the storeman opens up.
 - A duck that saves a life gets a red ribbon round its neck and can never be put in the pot.
 - The school gives its retired poison tasters seats on the wharf where they can pick out a bad mushroom at twenty yards.
 
 # Places
 - house | Cauldron School | On a low hill above the landing a dozen cookhouses stand round a great open court. Chimneys fly a different pennant for each course. The tallest has a pair of trousers drying on it.
 - start | The Cock and Clam | There is a boat built into the floor with the bunks still in it. A live cock walks up and down the gunwale to wake the hands for the different tides.
-- gate | The Muster of Trays | In a square of hard mud above the landing the supper trays stand on end in racks like shields. On the back of each are the orders for a table of ten.
+- gate | The Muster of Trays | Trays stand like shields with orders for ten on each back. Red for the Fire school, bare wood for the pill cooks who pay a fee on every stove.
 - market | The Walking Market | Buyers watch the beasts walk between the pens to see which ones limp. A lame beast can pass its weakness on to a whole company at dinner.
-- hall | The Order of Service | Here cooks stand trial beside a model of the dining court. The clerk uses forty little tables and clay diners to show each cook where to serve.
+- hall | The Order of Service | At trial the clerk moves clay diners round forty little tables. A hired back shares a pea with his mule. Tu has a knife for the division.
 - mat | The Ham Loft | Two rows of pot boys sleep head to the wall under a low roof of curing hams. The ones at the end get a good draught and the occasional blow on the nose.
 - books | The Campaign Kitchen | Field kitchens captured from beaten armies line a shed. Their cooks left notes on the undersides of the chopping boards about what went wrong and how long to let it stand.
 - chamber | The Bamboo Steamer | A mat of plaited bamboo sits on a spring vent in a round brick tower. Steam thick with the scent of roots goes straight up through the mat and the person on it.
 - ring | The Big Block | The stump of a tree with a flight of steps cut into the bark. The cut face takes two fighters with room on the rim for a man with a bucket of sawdust.
 - yards | The Forty Mouths | Forty stoves in a line climb the hill from the wharf to the kitchen. New hands run up with a dish while the old ones open the fire doors at knee height.
-- kitchen | The Running Supper | The tables come up to a standing man's elbow so the cooks can eat between courses. The school's knives, which move of their own accord and hold military rank, queue up for suet.
+- kitchen | The Running Supper | The ranked knives queue for suet. When the Geng visit, breakfast marches down the high table under lids. The ensign takes the time by the fat setting on the soup.
 - more | The Front Stove | The opening in the bricks takes a whole tree at a push. A polished brass rail behind the cook keeps the assistants back at a distance of one ladle and an elbow.
 - more | The Stockade | A fence of thigh bones surrounds the broth kept boiling since before the first Du. It knocks once on the lid for yes and twice for no when the cook proposes an ingredient.
 
 # People
 - host | General of the Wok Pan Yulu | The Muster of Trays | A woman of 56 with square red arms and heavy black brows, she can take in an entire table with one sideways look. | She fed a defeated garrison and counted the horses among the guests. The missing grain cost her a command. The cavalry are buying her a new kitchen.
-- clerk | Ensign Tu of the Peas | The Order of Service | A neat fellow of 26 with a pitted chin. He marks each guest served by putting a pea in the clay diner's mouth. | His parents sell eels outside and have never eaten here. He will give them the first two seats a general leaves empty.
+- clerk | Ensign Tu of the Peas | The Order of Service | A neat fellow of 26 with a pitted chin. He marks each guest served by putting a pea in the clay diner's mouth. | War buys breakfast from whoever gets it there hot. He has promised his parents the first two empty seats beside the lids. Their eel baskets have false bottoms for coals.
 - judge | Marshal Gou Ren | The Order of Service | Sixty-three, huge in the belly and very light on his feet, he likes to hear a complaint while getting through a heap of prawns. | The knife that outranks him killed a man at dinner. Gou saw the cook give the order and will charge him once the dead man's widow is safely out of his kitchen.
 - inn | Fan Lame Duck | The Cock and Clam | A laughing woman of 40 with a rolling walk and an extraordinary reach. She can make up the next bunk over a sleeping guest. | She tasted for a governor whose family died of poison. She recognised it and warned him. She wants help finding the servant who saw him serve the dish anyway.
-- mate | Gao Pot Luck | The Ham Loft | A carpenter of 31 with a fine straw moustache. His father barred him from the family wine shop and he hopes to pass for a stranger. | His father wanted him to build boats. He needs help carrying a kitchen table he made in secret down to the shop in time for his father's wedding.
-- mate | Meng Broad Bean | The Ham Loft | She is 20 and round and easily excited. She drums on the nearest tight surface whenever a senior comes into the loft. | The army took her village drum to war and brought it back torn. She promised to replace the skin with thunder ox hide. Now the ox follows her everywhere and she wants to buy its life.
-- mate | Yun the Younger | The Ham Loft | A lean boy of 18 with wonderfully mournful eyes who gives the day's casualties in an exact imitation of the marshal. | His elder sister was expelled for letting a prisoner go hungry. He wants somebody to take his night duty so he can go with her to ask the man for forgiveness.
+- mate | Gao Pot Luck | The Ham Loft | A carpenter of 31 with a fine straw moustache. His father barred him from the family wine shop and he hopes to pass for a stranger. | His father wanted a boat builder for the timber exemption. He's made a table that floats. He needs a wedding guest with a toll seal to try it.
+- mate | Meng Broad Bean | The Ham Loft | She is 20 and round and easily excited. She drums on the nearest tight surface whenever a senior comes into the loft. | The thunder ox knows the roll call of her village. She wants it heard as a veteran before they take its hide. The drum money will have to go on petitions.
+- mate | Yun the Younger | The Ham Loft | A lean boy of 18 with wonderfully mournful eyes who gives the day's casualties in an exact imitation of the marshal. | His sister was put out for serving a prisoner the regulation half. The marshal who signed the order has asked him to do his imitation at her appeal.
 - master | Madam Di of the Seed Boats | The Walking Market | A woman of 51 in a skirt of palm fibre, with hands broad enough to raft a duckling across a puddle. | She grew a garden on a river beast's back. It has swum to Changping and will stay there until she agrees to share the crop with its hungry young.
 - master | Taster Luo Long Life | The Stockade | An elegant pensioner of 84 with a thin white beard divided into two forks. He knots the forks behind his head before tasting. | He can taste a cook's intentions in soup. He knows his favourite pupil means to kill a guest tonight and wants to get her alone before she serves.
 
@@ -86,7 +86,7 @@ The marshal gives {name} the heart of a roast bird, the captain's share. Thirty 
 The Front Stove | Way of Fire | 14
 She throws a handful of raw rice into the air. The pupil has to pop one grain on the way down. When they can do that she tells them which grain she meant.
 Takes: Someone who got a hot dinner to the far bank in a boat that burnt to the waterline.
-Says: "Stand here where you can see my eyebrows. You'll want to keep your own."
+Says: "Fire shows. Hold up the broth. Can you read his levy number through it?"
 Forbids: Putting out another cook's fire with a boot.
 Leaves: She asks for her fire irons back and gives the pupil one last lesson on putting out a sleeve with a bare hand.
 
@@ -94,7 +94,7 @@ Leaves: She asks for her fire irons back and gives the pupil one last lesson on 
 The Walking Market | Way of the Harvest | 10
 She snaps the tops off turnips and hands them to her pupil. By drawing the strength of the earth through a cut stem they learn to grow a second turnip before the market shuts.
 Takes: A hand who has kept the market in fresh greens for a day with the tops of the roots cut off for soup.
-Says: "Keep the goose off those leaves, please. I'll do the growing this time."
+Says: "Wood feeds Fire. Save a handful for seed or we'll eat the stove next spring."
 Forbids: Taking the strength to grow a crop from another family's field.
 Leaves: She buys the last bundle of greens at full price and lets the goose decide what to do with it.
 
@@ -102,7 +102,7 @@ Leaves: She buys the last bundle of greens at full price and lets the goose deci
 The Stockade | Way of Alchemy | 11
 He teaches pupils to separate the powers of a meal in a spoonful of clear stock. They draw off the fat first, then the strength of the ox whose bones went into it.
 Takes: Anybody who has tasted a poisoned course, named the cook and asked what the victim had for breakfast.
-Says: "I'll keep the far end of the spoon in my hand for the present."
+Says: "The licence is mine. So is this end of the spoon."
 Forbids: Giving an antidote to the maker of a dish before the guests have had theirs.
 Leaves: He seals a spoonful of their best broth in a jar and gives it to them against the day they have to open their own kitchen.
 
@@ -110,7 +110,7 @@ Leaves: He seals a spoonful of their best broth in a jar and gives it to them ag
 ## A table across the lines
 The Forty Mouths | 5 | 2
 To become Cook of Ten, feed ten captured officers hot fish before they march to prison. Their captain has ordered them to refuse it. He believes the school puts poison in the food of its enemies.
-- Their cook will taste the first bowl to prove it safe if the guards release him from the cage where he has spent the morning.
+- A fish carried across the line counts as tribute. The eldest officer asks to eat standing in the river.
 - The youngest officer saw his captain slip powder into the gills. He will speak if his own portion goes to the captain.
 - The officers will eat if the victors leave the court. The guards have orders to keep every prisoner in sight.
 - The captain has already eaten a little and fallen ill. The taster recognises a fish that sickens only those who drank wine with it.
@@ -118,7 +118,7 @@ To become Cook of Ten, feed ten captured officers hot fish before they march to 
 ## Relieve the Front Stove
 The Front Stove | 8 | 3
 To win a captain's cleaver, take over the roast at a state banquet. The captain has collapsed from the heat. The guests leave for a night march at dusk and need the strength of a full helping each.
-- A drover recognises his stolen ox on the spit. He and his sons block the kitchen door until somebody pays him.
+- A censor has brought scales. His share must weigh less than his superior's, down to the last drop of fat.
 - The captain stretched the meat with river weed to feed the bearers too. The officers have seen green in the gravy and demand another roast.
 - A taster finds the bitter patch where a hunter's poisoned arrow went in. He can cut it out if somebody turns the burning joint by hand.
 - The captain promised the crackling to both regiments to keep the peace. Each has sent a champion to watch the carving.
@@ -161,21 +161,21 @@ Tu sets out the clay diners to show where everyone sat when the offence took pla
 ## A word from the pot
 The Stockade | 3 | 2
 Tonight the school feeds a village whose nets came up empty. {master} needs {name} to ask the living broth whether dried shrimp will spoil it. One knock on the lid means yes. A wrong seasoning could ruin supper for everyone.
-- A taster knocks once under the pot. He knows the shrimp are good and wants them saved for his daughter's wedding.
+- The broth wants the village entered as a field kitchen. War will feed it all winter and call it up in spring.
 - The broth refuses to answer until it has tasted a shrimp. The village elder forbids breaking the seal on the sack before his people arrive.
 - The broth knocks twice. A cook who has lost his hearing is already tipping the shrimp into the fire to save the stock.
 
 ## Borrow the enemy's tongue
 The Cock and Clam | 4 | 1
 A visiting envoy can name every spice in a dish. A merchant has accused the school of stealing his recipe. Before the merchant sues, {master} wants {name} to persuade the envoy to taste both dishes and name the difference.
-- The envoy recognises his mother's recipe in both. He wants her name on the menu before he gives evidence.
+- The envoy names a spice paid as tribute. The merchant falls to his knees and starts eating the evidence.
 - He has lost his taste with age. His wife has been doing the work for six seasons and will speak if she gets the fee.
 - The envoy refuses to enter the school. A cook mocked his accent there last year and he wants an apology before he will help.
 
 ## Catch the top of the boil
 The Bamboo Steamer | 5 | 2
 A cook has burnt his feet and needs his boots loosened before they swell. The first steam from the spring after rain softens even old leather. {master} asks {name} to catch a basketful under a tight lid and hurry back while it's hot.
-- A porter needs the steam to ease a stiff knee before the hiring boats come. If he cannot bend it he will miss a season's work.
+- The boots are War property. A storeman will let the cook out of them if another pair of feet goes straight in.
 - A pot boy has tied down the lid with his belt. It is beginning to split and he needs both hands to hold it shut.
 - Yellow dye has leaked into the spring. A dyer knows how to clear it and demands the school stop buying from his rival.
 
@@ -183,21 +183,21 @@ A cook has burnt his feet and needs his boots loosened before they swell. The fi
 ## Muster the ducks for pardon
 The Walking Market | 3 | 1
 Six ducks carried warnings when the river wall broke, and now the governor's cook is choosing six birds for supper. Find the ducks that raised the alarm and tie a red ribbon round each neck so the cook will spare them.
-- The birds still have slips tied under their wings. One says the breach was ordered to float the governor's pleasure barge off a bank.
+- The governor grants ribbons only for service under arms. A veteran offers six tiny bows from a shrine.
 - A dealer has trained his entire flock to shout for sandbags. The governor's cook is leading the six real messengers away in a net.
 - The keeper has sold the six to pay his rent. His landlord will turn him out tonight if he gives the money back.
 
 ## Pay the tasters in kind
 Smell of Onions | 4 | 1
 The baker needs paying today to buy flour for tomorrow, and the school can't pay him until the retired poison tasters have tasted their cakes. Deliver their monthly share of sweet cakes and stay to see them take the first bite.
-- The taster whose turn it is to try the cakes has lost his wooden teeth. His companions refuse to start without him.
+- The tasters lost their court teeth on retirement. Only the palace dentist may break the seals on the boxes.
 - The oldest recognises a poisoner's ring mark in the paste. The baker says the ring came to him from his father and offers to eat first.
 - A widow has come for her husband's last allowance. His companions kept his death quiet to save up cakes for his funeral.
 
 ## Bring the guest in backwards
 The Muster of Trays | 5 | 2
 The tigers have sent an ambassador to make peace with the hunters. He gave his word to spare anyone who faces him. Walk backwards up the hill ahead of him and keep the other guests facing him until he eats.
-- The ambassador has brought the man who trapped his mate on a lead. He expects the school to cook him.
+- The game clerk insists on leading the ambassador in by a cord. He has a wife who needs his pension.
 - He stops under the hams. He knows the smell of the hunter who cured them and wants him brought out to answer for his mate.
 - A huntsman on a roof has a warrant to shoot him the moment his paws touch dry ground. The ambassador wants a ride on somebody's shoulders.
 
@@ -299,6 +299,6 @@ Its rule: When a regiment goes hungry the lodger must give up its joint and marc
 - The prisoner saw the foreman beat a man to death. He wants the bearers to take him to the marshal and will call out if anyone tries to move him.
 
 # Corners
-- Two old men share a little bridge over an onion bed and move the shade of a fan along with the sun.
+- A camp widow sells the skin off the general's milk to men awaiting promotion.
 - At a dogleg in the landing a coop of nervous ducks listens to a man practising the pardon speech.
 - The pawnbroker's wife has a stand of wooden hens for trying the fit of silver covers before a banquet.

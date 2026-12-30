@@ -33,9 +33,9 @@ With: The Milk Pockets | The foster keepers wash used bags in whey and leave the
 
 # Goings
 - A ewe has put her head in the chorus basket and come out with a wedding cap on.
-- The cook is floating both dice in dumpling water while the other men watch.
+- The men want another throw for command. Their wives have brought the old dice.
 - A bride has brought a patch back because it gives her elder sister the last word.
-- The tea picker is counting a row of teeth in the reflection on his butter.
+- The tea picker is skimming butter for a ewe that stood all night over twins.
 - Two camels have knelt on the long roll at the point where the singers usually rest.
 
 # Schemes

@@ -6,7 +6,7 @@ Friend: Baikeng | First Listener Qu secured the pit families a year's grace on t
 
 ## Shiqiao
 Lives: Breeders teach young mules to stand quite still while a loaded basket swings past their noses. Drivers pay extra for a pair taught to pass each other on a plank.
-Under: The Grey Muzzles | They take silver to keep retired mules for life and sell them to the pits. A smear of wet ash comes off the muzzle when a buyer strokes his new young beast. | The meadow owner's steward runs the sales for his master. Every mule he gets off the grass leaves room for another paying pensioner. He has just sold one that carried the abbess for twenty years.
+Under: The Grey Muzzles | A retired mule trained to freeze under a basket can hold up a pit roof while the men set props. Buyers pay the meadow hands for the ones that stand longest. The owners still pay for grass. | The steward sends his master the price of each beast. He expects them home by spring. Yesterday he sent down the mule that carried the abbess for twenty years. She wants to visit tomorrow.
 Foe: Baikeng | A retired mule came home from the salt pits with its panniers full. Baikeng demands the beast and the salt. The convent has sent back the panniers.
 Friend: Shuangjing | The two mayors stood surety for the convent after the flood. Both banks send them manure by the cartload against the interest.
 
@@ -18,13 +18,13 @@ Friend: Guaya | The Hundred Mouths won a year's delay in the spirits' rent durin
 
 ## Heitan
 Lives: Burners tell by the taste of the smoke when to seal each kiln. Smiths pay a premium for charcoal that will heat a whole chain link through in one firing.
-Under: The Washday Brothers | They wash before everybody else and collect other men's wages while the tallymen are still learning the clean faces. Each wears a strip of black cloth where a beard ought to be. | The bath owner picks the faces for Mo's eldest son. He pays the stolen wages to cutters willing to work beyond the red line at Linbian, where his mother has forbidden him to go.
+Under: The Washday Brothers | A burner comes out black to the eyelids. His bath mate vouches for him at the pay hatch. Lately men still scrubbing hear their mates call them clean and draw their wages. | The bath owner pairs strangers on orders from Mo's eldest son. The missing pay hires cutters beyond the red line at Linbian. Tomorrow the burners mean to wash by crews and see who is left over.
 Foe: Linbian | A cutting gang followed the retreating red boundary and felled six marked pines. Linbian took their axes and now floats the handles downriver one at a time.
 Friend: Muzhai | When the garrison ran out of pay, Mo took pelts for charcoal. Its soldiers now guard her northern wood lot through the dry season.
 
 ## Shuangjing
 Lives: Growers pack sliced turnips in bitter well water and press them under stones. Mountain inns buy the cakes by weight. Sweet water sellers make a second living outside the tasting sheds.
-Under: The Long Bench | Men in straw overshoes occupy the whole bench beside the bitter well. A farmer waiting to swear a debt away pays an egg to sit down and another to keep his place overnight. | The second mayor's husband seats the men for the largest seed lender in the east ward. His orders are to keep the flooded farmers waiting until the day their loans fall due.
+Under: The Long Bench | Flooded growers must swear their losses sitting where the bitter well can hear. Each man on the bench claims to be holding a place for a neighbour still digging out. Nobody will shame him by asking for a name. | The second mayor's husband fills the bench for the east ward seed lender. The loans fall due tomorrow. A grower has started carrying the bench towards the flooded fields to collect the neighbours.
 Foe: Hedu | The river ate twelve farms and left an island beside the ford. Hedu has planted toll stakes on it. The farmers have planted turnips between them.
 Friend: Shiqiao | Both mayors guaranteed the breeders' flood loan. The convent pays the interest in dung, which the mayors divide along the inn floor.
 
@@ -42,13 +42,13 @@ Friend: Baikeng | The pit father gave the temple iron money after the anchors fa
 
 ## Hedu
 Lives: Traders hire stalls in the shallows by the depth of water. Boot dryers upstairs at the inn earn more matching pairs in the morning than they do drying them overnight.
-Under: The Short Poles | Their poles have a hand's breadth sawn off the foot. They sound the ford for strangers and declare the water too deep for carts. A hired raft costs half a sack of grain. | The island innkeeper directs them for Zuo's younger brother. He owns all six rafts and is buying up grain against the day his sister closes the ford to settle accounts with the river.
+Under: The Short Poles | At Hedu a pole must touch bottom with a dry grip left for the next hand. Guides shorten the poles they lend strangers. By noon every carter is looking for a raft at half a sack of grain. | The island innkeeper saves the cut ends for fuel. Zuo's younger brother owns all six rafts. He needs grain before his sister shuts the ford. Tonight a carter recognises his own brand in the fire.
 Foe: Shuangjing | Twelve farms washed away upstream and a new island rose at the ford. Zuo put toll stakes there. Her guards now pull up the farmers' turnips every morning.
 Friend: Linbian | The timber master's daughter married Zuo's guard captain and paid for the ford stakes. The first crossing each day belongs to her father's timber.
 
 ## Haiwei
 Lives: Salt skippers take the coast road by water and bring back herring. At low tide caulkers walk from keel to keel charging by the length of seam they can reach dry.
-Under: The Breakfast Guests | These men arrive at the salvage table with a strip of every sailcloth sold in the bay. They match the weave and claim a wrecked family's canvas before the family gets there. | The sail loft mistress supplies the strips to her husband. He gives the best canvas to the harbour convent's bursar, who has promised him the next vacant berth on a salt boat.
+Under: The Breakfast Guests | Wrecked crews eat before they sort the salvage. Guests lay a strip of matching cloth beside each sail to claim a share for a hand lost overboard. The crews divide to the last thread. | The sail loft mistress cuts the strips for her husband. He takes the dead men's shares to the convent bursar for a berth. Tomorrow a crew rescued to the last hand comes to breakfast.
 Foe: Baikeng | Rain spoiled a salt shipment under pit cloths. The harbour withheld payment. Baikeng now demands silver before loading, and half the herring fleet lies idle.
 Friend: Hedu | The toll house lent Fei six boats during the fog. Each autumn her skippers deliver a barrel of herring to every ford widow.
 
@@ -60,7 +60,7 @@ Friend: Tiesuo | The abbot and the prior shared a cell as imperial hostages. Eac
 
 ## Muzhai
 Lives: Trappers sell pelts whole and take change in paws. The fort pays carvers a sable skin for each outward face that can still be recognised after a winter on the wall.
-Under: The Supper Roll | They hire out the names of absent soldiers to runaways at the evening count. A new arrival pays a pelt a night until somebody recognises him or the soldier comes home. | The chief cook keeps the roll for the wives of soldiers who deserted. He sends half the pelts south to buy their husbands passage home before the next imperial muster.
+Under: The Supper Roll | At supper the cook calls each watchman by the face carved above his post. For a pelt he teaches a runaway which face to sit under and whose portion to take. Tonight a soldier finds his own seat warm. | Deserters' wives keep their husbands on the roll this way. The cook sends half the pelts south to buy passage home. The carvers start renewing the faces from life tomorrow.
 Foe: Linbian | A timber raft carried away six deserters under the masts. Linbian refused to return them. Qi has detained the next mast crew for the balance of their service.
 Friend: Heitan | The burners accepted skins when the garrison silver failed. Qi sends a watch south every dry season to guard their timber.
 

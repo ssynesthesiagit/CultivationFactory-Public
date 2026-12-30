@@ -295,6 +295,6 @@ Its rule: At the noon sitting the lodger must close every screen but one and tur
 - The elder daughter taught the clerk to read. He caught her tying a false second leaf to the string this morning and wants to save her from a trial for forgery.
 
 # Corners
-- In the alley behind the pear shed an old man takes the scratches out of spoons with a handful of wet sand.
+- An old man polishes spoons till you can see the lint in a breath. The floor owners won't buy from him.
 - At the nail painter's stall the cloth sellers sit with one finger each in a little pot of hardening gum.
 - On the dyers' steps a bride holds a length of wet red against her cheek to see whether it will come off.

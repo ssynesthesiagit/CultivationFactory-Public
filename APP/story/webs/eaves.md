@@ -17,7 +17,7 @@ Seen: In the heat she turns her shirt inside out. A dark stripe goes on up her n
 Seen: When an ox goes missing she sets the bone on a plank in the grass. An ear tag drops from the boards overhead.
 Cover: She buys beasts that have learnt to walk quietly among wolves. The pack leaves her the tags of animals worth going after.
 Knot: She bought the house with Old Crosswind. Her niece Saran takes her end of the table when her knees give out.
-Wants: Bring her the tag of an ox sold twice in one morning. Both buyers want it for the autumn pull.
+Wants: A rider to ask the lead mare where the house may stand. The carpenter has already asked the owner of the ground, whoever that is.
 Says: "You can say what you like about my grandmother once you've given her the good end of that bone."
 Knows: The pack leaves a second tag on a kill when a tame dog led the hunt. Look for its owner's cut on the inside.
 
@@ -27,7 +27,7 @@ Seen: On a still day letters blow out of a kitchen and line up against the fence
 Seen: A team hauling a roof goes past. One post pulls itself out by the roots and trots after it with letters stuck to its back.
 Cover: The fence keepers pay it a share of the delivery pennies in fresh nails. It likes the taste of rain on iron.
 Knot: It holds the windy end with Tuya and sends letters to carpenter He. It can strip a hillside of roofs in one long whistle.
-Wants: Read it a letter written on both sides. It has spent a month trying to turn itself round fast enough.
+Wants: A guest who will knock on the post that used to grow here. The others knock on the new gate and wonder why it won't open.
 Says: "I was here when they built the pass. It used to be quite a nice gap."
 Knows: The monastery's grain mills turn backwards for a breath before the pass wind changes. A loaded team has time to get under cover.
 
@@ -42,11 +42,11 @@ Says: "Yes, he works late. I pay him exactly what I pay myself."
 Knows: The privy teams go back along the old path a day after the forest passes. A lost traveller can follow the smell of fresh shavings out.
 
 ## Jiao Lansui | yard clerk, she, 53 | empire, Kennel Gate | 0 none
-Seen: She writes down the owners of the race stakes and asks a vacant stool whether it agrees to the boundary.
+Seen: She writes down the owners of the race stakes. At the empty stool she sets out a little dish of chopped straw.
 Seen: A grey hound sleeps with its chin on her boot. When she pulls it off a little black hoof comes out and scratches the hound behind the ear.
 Seen: At the next race she takes the stool across the line under one arm. Both stake holders get up to make way.
 Cover: She keeps the pasture books for the smiths who shoe winners on the boundary. Her figures settle most disputes before supper.
-Knot: She signs for He's cousins. Her own share came from a pasture spirit whose family have had trouble buying boots ever since.
+Knot: She signs for He's cousins. Her own share came from a pasture spirit whose family have had trouble buying boots ever since. She has entered the spirit as stock to keep its share. Tuya will see what she has fed her kin.
 Wants: Find a smith willing to fit her for the long walk west with a shoe that leaves an ordinary heel mark.
 Says: "You can have a very long argument about which side of a line a chair is on. Sit down."
 Knows: The race pasture goes with the first shoe set down after the finish. A smith can hold a whole summer's grazing in the air.
@@ -57,7 +57,7 @@ Seen: At dusk she shakes the sleeve over a table plank and waits while a wet ton
 Seen: She turns away a dealer with dry tea. The next brick smells of rain and the plank knocks twice against her knee.
 Cover: She divides the crumbs fairly enough that the apprentices ask her to stand in the middle on busy days.
 Knot: Tuya gave her a vote. She carries water for Little Drip in her felt sleeve and keeps his share damp through winter.
-Wants: Bring her a brick from a caravan that crossed the ford in a storm. She wants to give somebody a taste of home.
+Wants: A straight answer from the yard before she rides there armed. Their last letter wished her aunt a long life.
 Says: "He's allowed one lick. He's had your tea and mine already."
 Knows: The chalk company weighs the catch before sweeping. A poor hand can claim the dust left on a coat if she wears it to the scales.
 

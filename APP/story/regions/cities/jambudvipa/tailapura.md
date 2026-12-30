@@ -1,7 +1,7 @@
 # City
 name: Tailapura
 size: town
-trades: Buy an evening of lamp light by the spoon and sell yesterday's frying to a soap maker.
+trades: Lamp oil goes by the spoon. Soap men bid for yesterday's frying before the pan cools.
 
 # Places
 - The Wick Race | Identical lamps stand along a black wall marked in finger widths. A copper enters your spoonful in the race to leave the longest streak of soot.
@@ -10,7 +10,7 @@ trades: Buy an evening of lamp light by the spoon and sell yesterday's frying to
 - The Second Fry | Brown oil settles in broad pans under a net of lemon peel. A soap maker pays 2 CC a pot if she can still tell what dinner was.
 
 # People
-- Vilakkodi | The Wick Race | A lamp judge of 51 with a black streak up her nose, she trims every wick against her little fingernail. | A lamp has burnt a clear white path through yesterday's soot. She offers 5 CC to find the owner of the spoon before the wall is washed.
+- Vilakkodi | The Wick Race | A lamp judge of 51 with a black streak up her nose, she trims every wick against her little fingernail. | A white path through the soot leads to a spoon. Find its owner for 5 CC before washing time. A lamp has accused a cook of theft.
 - Nuraithel | The Second Fry | A broad soap boiler of 44 with eyebrows like pale caterpillars, he names every cake after its last meal. | A wedding kitchen has sent him oil that smells of old harness. He offers a dozen cakes for help tracing the return jars to the right cart.
 - Pidikombu | The Slippery Yard | A clay demon of 72 from a family of potters, she models shoulders on her own and corrects a poor grip sharply. | Someone has taken a cast of a famous wrestler's back without paying. She offers 6 CC to find the mould while the clay is still soft.
 - Kurunthuli | The Crust Gallery | A sparrow of 23 with a white breast, he lets crumb baskets and insists on a share of every catch. | His biggest basket came up with a silver thumb ring. He offers a season's crumbs to find the taster before the bread sellers divide the find.
@@ -38,7 +38,7 @@ With: The Equal Wicks | The testers keep a lamp alight for the boilers to cut th
 - A clay shoulder has slipped into the queue for the wrestler's hearing and acquired a shawl.
 - The sparrow has entered a spoon of oil in the race with a feather for a wick.
 - A bride is trying to recognise her wedding dinner by washing one finger at a time.
-- Two merchants have laid their strips of plaster end to end and are selling a very long evening.
+- Two soap makers are bidding for a widow's frying oil. Her lamp god keeps raising a greasy hand.
 
 # Schemes
 ## The cleanest streak

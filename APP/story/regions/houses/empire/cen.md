@@ -3,7 +3,7 @@ name: Cen of the Black Water
 order: clan
 size: vast
 line: The Cen drowned eighteen thousand men to keep their queen. Sit down to supper and you can hear them speak.
-creed: We serve the family that ruled these lakes before there was an emperor. You'll spend your mornings listening to the reeds tell you everything that happened along the shore. Out in deep water you'll learn to draw a drowned man's last words up to the surface. Keep them there until his wife arrives. She gets to hear them first.
+creed: Water keeps a voice better than the red halls keep a name. The Cen ruled here before the first emperor. Hear the reeds out every morning. Later we'll show you how to bring a drowned man's last words up through the ice. Hold them for his wife. Even the Queen must wait till she has heard.
 law: No member of this house may raise their voice.
 trial: Ride a stone down through a hole in the ice. Pick out the right king among the drowned and bow to him. Swear loyalty to the Cen and you'll get a sealskin coat, a bunk on the royal ferry and a share of the winter catch.
 host: a heavy woman in black silk with close cropped silver hair
@@ -21,15 +21,15 @@ wants: plants
 4 | 88.6 21.5 | nine days north by sledge from Hanwan to the first of the lakes
 Fu Yanjun | A tall net maker of seventy with a blue veil against the glare. She walks the ice every morning with a party of widows. | She heard a voice under her nets call her grandmother's name. She knows where the soldier lies. She will pay a diver to find out whether he wears the marriage band that would give her family a claim to his estate.
 The houses of Upright stand on the first deep water north of Hanwan. Each family keeps a hole open through the ice under its floor so the bereaved can come indoors to listen for their dead.
-- A boatman goes from house to house before dawn to break the new ice for people too old to swing an axe.
+- A groom breaks ice in the royal horse trough. The last lake pony went as tribute long ago.
 - The Queen pays for the journey of any soldier's kin who can tell her his company and the village where he enlisted.
 - When a couple marry, the neighbours carry the bride over the threshold on a fishing net her new family have made together.
 
 # Places
 - house | Cen of the Black Water | Black towers rise from a chain of islands joined by bridges roofed in blue tiles. In winter the royal sledges pass under the bridges on their way to court.
 - start | The Sable Collar | Candidates sleep in beds built against the warm wall of a bathhouse. The landlord lets the divers stay in the baths until they can undo their own buttons.
-- gate | The Stone Landing | Round stones lie in hollows on the quay. Each has an iron handle wide enough for a pair of hands in winter mittens.
-- market | The Reed Exchange | Women in long fur boots bring in the water plants that fetch their weight in silver from the royal poisoners. Each seller tastes a leaf for the buyers.
+- gate | The Stone Landing | Each round stone on the quay has an iron handle for two mittened hands. South bankers grab bare iron once.
+- market | The Reed Exchange | The physician's licence for Poison is sewn to a fur boot. The inspector plants his own beside it and makes the buyers taste what they sell.
 - hall | The Hall of the Winter Court | Royal orders hang beneath a canopy of blue silk. The benches curve round a pool cut through the floor so that the drowned may be heard in a suit.
 - mat | The Lower Berths | Twenty retainers sleep in curtained berths along the sides of the royal ferry. A sleeper can put out a hand and feel the ice rub along the hull.
 - books | The Ribbon Gallery | Each volume records a wrong done to the Cen. Black ribbons mark the debts still owing and white the pages a marriage has settled.
@@ -38,18 +38,18 @@ The houses of Upright stand on the first deep water north of Hanwan. Each family
 - yards | The Dipping Piers | Retainers dive in pairs to tie ropes to sunken boats. Above them the instructors haul on a rope the moment they feel a hand begin to shake.
 - kitchen | The Lamprey Hall | Silver dishes of lampreys baked in wine go down both sides of the table. The hostess lets one drop fall from her own cup into each guest's before anyone drinks.
 - more | The Court Below | Every Cen king went into the lake in full robes at the end of his reign. They stand upright on the bed of white sand where the palace once stood.
-- more | The Widows' Stair | Stone seats run down to the water under a roof of carved bone. The Queen receives the families of the drowned here on the last evening of winter.
+- more | The Widows' Stair | The Queen receives the bereaved here at winter's end. Below the last stone seat a stair of black ice leads under the court. The bone roof cuts off the view.
 
 # People
 - host | Cen Yanshu | The Stone Landing | A heavy woman of sixty with silver hair cropped to fit a diving hood. She warms each candidate's hands in her own. | Her eldest son went down to join the kings after being refused the succession. She needs a diver to see whether the dead have let him stand among them.
-- clerk | Cen Ruilang | The Hall of the Winter Court | A slight man of thirty-two with a high forehead. He gives orders so softly that the ferry crews lean across his desk. | His branch owes the main line twelve boats in war. He has sold six to feed the crews and needs a wedding to cancel the debt.
-- judge | Cen Qiaoyi | The Hall of the Winter Court | A round-faced woman of eighty-seven in a robe of heavy blue satin. She hears every suit standing ankle deep in the pool. | She once mistook a drowned man's cry of pain for the name of his killer. She wants the condemned man's daughter to bring the case before her again.
+- clerk | Cen Ruilang | The Hall of the Winter Court | A slight man of thirty-two with a high forehead. He gives orders so softly that the ferry crews lean across his desk. | His branch owes twelve boats and owns six. When the Ao come to dine he'll spill his drop into the captain's saucer. A marriage would settle the rest.
+- judge | Cen Qiaoyi | The Hall of the Winter Court | A round-faced woman of eighty-seven in a robe of heavy blue satin. She hears every suit standing ankle deep in the pool. | A man went to the block because she mistook a cry for a name. Justice now buys her readings by the word. She wants his daughter to break the bargain in open court.
 - inn | Nie Shichun | The Sable Collar | A widower of fifty with a thick brown beard. He sits up beside a cold diver for as many nights as it takes. | His wife drowned saving a candidate. He lets that man stay free each winter because the last thing she said was to ask somebody to look after him.
-- mate | Fu Bailing | The Lower Berths | A net maker of eighteen with broad shoulders and a habit of singing very softly while she works. | Her grandmother sold the family nets to send her here. She wants the first share of lampreys paid in twine so the old woman can work again.
+- mate | Fu Bailing | The Lower Berths | A net maker of eighteen with broad shoulders and a habit of singing very softly while she works. | Her grandmother sold the nets to send her here. The Cen give a mortal widow twine only on proof of drowning. The old man's voice still comes from the wrong bank.
 - mate | He Zhaoxun | The Lower Berths | A lean former herald of forty who still draws a great breath before he speaks and has to let most of it out. | He shouted the order that sent a levy over thin ice. He wants a place on the Widows' Stair to tell each family who gave it.
 - mate | Mo Yufan | The Lower Berths | A boy of sixteen with beautiful manners and a burn along his jaw where his skin once froze to iron. | His people have rowed the royal ferry for ten generations. He wants to marry the captain's son and needs somebody to teach him the courtesies of the main line.
 - master | Cen Guancheng | The Reed Exchange | A stout man of sixty-nine with gold caps on his front teeth. He carries a folding stool for elderly sellers. | He keeps the Queen alive through state dinners. His daughter has married into a house he once poisoned and he needs somebody welcome there to visit her.
-- master | Cen Meixue | The Widows' Stair | The Queen's youngest niece is forty-three, with a swimmer's long back and black hair she wears in a single plait. | She has heard a dead king offering her the crown. She will take a pupil down to hear him before she dares tell her aunt.
+- master | Cen Meixue | The Widows' Stair | The Queen's youngest niece is forty-three, with a swimmer's long back and black hair she wears in a single plait. | A dead king has offered her the crown. The warrant covers cooling the hands of mourners. To hear him again she must take a pupil under the ice and teach Yin there.
 
 # Head
 ## Cen Wuyou
@@ -88,7 +88,7 @@ Two old enemies hold out their wrists to {name}. The Queen draws a white ribbon 
 The Reed Exchange | Way of Poison | 12
 He lays two leaves from neighbouring reeds on the tongue of a pupil. One has taken up poison through the root. He teaches them to draw the bitterness into one tooth before they swallow.
 Takes: Somebody who refused to let a poor seller taste a suspect leaf for them.
-Says: "I lost these teeth at your age. You have a better chance."
+Says: "Medicine ends at the gum. Look what the next drop cost me."
 Forbids: Letting a guest drink from a cup the pupil has put down out of sight.
 Leaves: He gives the pupil the silver to have a tooth capped and finds another hand to pour for the Queen.
 
@@ -96,7 +96,7 @@ Leaves: He gives the pupil the silver to have a tooth capped and finds another h
 The Widows' Stair | Way of Yin | 13
 She teaches a pupil to cool the blood until the voices kept in deep water can be heard through the hands. Then she brings a widow to identify one voice among a thousand.
 Takes: Somebody who stayed on the stair after the family had given up listening and heard the name at last.
-Says: "We shall begin with somebody you never knew. It is easier to let go."
+Says: "Under the stair, please. The widow may come. Her clerk stays up."
 Forbids: Repeating a dead person's last words to their enemies.
 Leaves: She sends the families to another listener and sits beside the pupil until their hands are warm again.
 
@@ -104,7 +104,7 @@ Leaves: She sends the families to another listener and sits beside the pupil unt
 The Dipping Piers | Way of Water | 14
 She drops a silk scarf into the current beneath the ice. Her pupils learn to turn the water with their shoulders until the scarf winds itself round an arm held quite still.
 Takes: Somebody who came up empty-handed because a companion was slow in coming up beside them.
-Says: "I want you to feel where the water is taking your friend before you lose sight of them."
+Says: "Let the current take your sleeve. Water will keep the shape of his grip."
 Forbids: Taking a second diver below the length of the rescue rope.
 Leaves: She dives to recover everything the pupil lost in training and has it laid out to dry on their berth.
 
@@ -112,7 +112,7 @@ Leaves: She dives to recover everything the pupil lost in training and has it la
 ## The first drop at supper
 The Lamprey Hall | 3 | 2
 A prince whose father died under the ice swears he'll drink only what the Queen drinks. To earn a Keeper's place, serve them both at supper and see them safely through the toast. If anything goes wrong, his escort will seize the ferry.
-- The prince has taken poison beforehand. His physician offers the cure in exchange for the return of the physician's father from a Cen prison.
+- The prince insists the Queen's taster swallow first. A royal kinsman may share her cup. A servant's lips would spoil it.
 - The Queen has put a sleeping draught in her wine to end the visit early. The prince's guard will draw at the first yawn.
 - The prince recognises his father's cup among the spoils on the table. He demands it back before he drinks.
 - The hostess has a fever that passes through the lips. Her maid begs for a clean cup without offending the prince.
@@ -120,7 +120,7 @@ A prince whose father died under the ice swears he'll drink only what the Queen 
 ## The white ribbon for two shores
 The Ribbon Gallery | 6 | 2
 To join the Winter Court, settle a feud over a fishing ground by tonight's wedding. Both shores must accept the division before the bride sails or her brothers will take the fishing boats by force.
-- The bride has promised the whole ground to the boatmen who rescued her last winter. They have come for their wages.
+- The groom brings a line knotted by the Audit. It measures the ground at low water, when the best fishing belongs to a cow shed.
 - One shore has lost every able rower in the feud. Its widows want a share of the catch delivered to their doors.
 - The groom means to drown the bride's eldest brother on the crossing. His steersman asks for protection before he will testify.
 - The fish have moved to a third shore. Its owner will admit both families if both elders acknowledge her son's right to inherit their fleet.
@@ -160,21 +160,21 @@ The judge stands in the pool with the accused and the person bringing the charge
 ## The hand that pours
 The Lamprey Hall | 2 | 1
 An old Keeper's hands shake so badly she's lost her place serving supper. Unless she proves tonight that she can still do the work, the family will dismiss her without a pension. {master} asks {name} to help her pour the Queen's wine while the steward watches.
-- Her son has been shaking the table with his knee. He has been promised her place when she leaves.
+- Her hands steady at the old royal style. The imperial guest knows enough history to report it.
 - She has steady hands until the steward comes near. She saw him poison a guest and he knows it.
 - She wants to go home to her husband. The steward will grant a pension if a younger hand undertakes both their turns.
 
 ## A letter from the islands
 The Lower Berths | 4 | 1
 A poor cousin says the head branch of her family has sold her island with her servants still on it. {master} wants {name} to carry her letter of appeal across on the royal ferry before the buyer takes possession at noon.
-- The servants paid the buyer to free them. They offer their savings to keep the letter on this shore.
+- The buyer has adopted the servants as cousins. They'll have standing to appeal if they'll call him father first.
 - The appeal is sewn into a mourning coat. The captain recognises the embroidery and refuses to carry clothes stripped from his mother's grave.
 - The buyer is aboard and will tear up the sale if the cousin agrees to acknowledge him as her son.
 
 ## The name under the pier
 The Dipping Piers | 5 | 2
 A drowned servant keeps calling for {master} from beneath the pier. Tomorrow the family will drive new posts through the wreck where his body lies. {master} asks {name} to bring him up tonight so his family can have him back.
-- He died chained to a royal barge. The captain who ordered it is above with a knife against the diving rope.
+- He is wedged under the post with a census board on his chest. The year of the sinking has been cut away.
 - His people have come to sink the pier itself over him. He asked for burial under the place where he served.
 - His coat is caught on the gate of a submerged prison. A living prisoner inside begs the diver to pull it open.
 
@@ -182,7 +182,7 @@ A drowned servant keeps calling for {master} from beneath the pier. Tomorrow the
 ## Deliver the last words
 The Widows' Stair | 3 | 1
 A drowned soldier's family borrowed money to come here because they counted on finding his last pay. Someone heard the dead man say where he hid it. Take the directions to his descendants before they leave by sledge for Hanwan.
-- Two households claim him as their grandfather. Each has brought half of the same wedding portrait to prove it.
+- Two households claim him. The levy clerk divided him at the waist to fill the rolls of both.
 - The lender has taken their seats on the sledge and will let them leave only after he has seen the hiding place.
 - The pay lies under a Cen tomb. The soldier's granddaughter asks for a witness when she petitions to lift the stone.
 
@@ -196,14 +196,14 @@ Last winter a steward paused before greeting the northern cousins, an insult tha
 ## Free the bridal sledge
 Upright | 4 | 2
 A bride's sledge has gone through the ice beside the village. Get her and her marriage chest to shore before the current takes them under. Her escort has orders to save the deed inside the chest first.
-- The bride has tied the chest to her waist. She thinks her brothers will leave her in the water once they have it.
+- The deed makes her kin to the Queen. Without it the crew must tow her behind the sledge as a commoner.
 - The driver is pinned under the runners. The bride refuses to let go of his hand while the sledge is sinking.
 - Archers across the lake fire whenever a rescuer touches the chest. They offer safe passage to the bride alone.
 
 ## Bring the poisoners their reeds
 The Reed Exchange | 5 | 2
 The Queen's tasters have fallen ill after the first course. Fetch the silver reeds that draw the poison out before the next course goes in. The doors are barred until somebody names the poisoner.
-- The only seller with fresh reeds is the mother of the accused cook. She wants him brought out alive in exchange.
+- The silver reeds are sealed as medicine. Break the cord without the inspector and the cure counts as a second poisoning.
 - The reeds were poisoned in the same water as the fish at dinner. A diver can reach clean roots under the ice.
 - A taster has sent soldiers to destroy the reeds. He took the poison willingly to kill the man who shares his cup.
 
@@ -298,6 +298,6 @@ Its rule: When the ice breaks the tenant must keep the sand still beneath the ki
 - The name is the Queen's own. He was a son put out of the main line for marrying a servant. His daughter wants a witness to her descent before the burial hides it.
 
 # Corners
-- Beneath the sledge bridge a painter copies the faces of the kings from divers' drawings onto silk for candidates.
+- A priest sells hot stones to widows who want a word in private through the ice.
 - In a cove behind the baths old ferry hands sit mending nets with their feet in the warm outflow.
 - Outside the last house a row of empty boots marks the place where the army stepped onto the ice.

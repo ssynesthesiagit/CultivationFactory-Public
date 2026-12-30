@@ -4,9 +4,9 @@ size: town
 trades: Hire a shoulder pad for a carrying pole or a room within earshot of the shaft.
 
 # Places
-- Pad Wall | Families pin little cushions at shoulder height along the wall where the water files turn for home. It costs a copper to bring a beast inside.
+- Pad Wall | Families pin little cushions at shoulder height along the wall where the water files turn for home. A beast costs a copper to bring in. Pad its bit near the turn.
 - Drip Rooms | Keepers rent the space under their floorboards to sleepers who like the sound of falling water. Neighbours pay in bread.
-- Apron Dish | Seven little dishes hold the ends of a keeper’s apron ties clear of the broth at dinner. A silver piece hires the whole place till dusk.
+- Apron Dish | Seven little dishes hold the ends of a keeper’s apron ties clear of the broth at dinner. A silver piece seats the whole file till dusk.
 - Pole Nest | Carrying poles rest across the shaft at noon and pigeons settle on them as soon as the hands open. Anyone carrying water gets in free.
 
 # People
@@ -14,7 +14,7 @@ trades: Hire a shoulder pad for a carrying pole or a room within earshot of the 
 - Zeri Dal | Drip Rooms | The head of the Drip Kin wears a hat with the crown cut out. At 39 he likes an argument over breakfast. | He has been up all night trying to find a quiet shelf for a keeper just off duty. There is a sleeping mat for anyone who stays till dark.
 - Yal Dai | Apron Dish | The supper seller wears a coat with a single deep pocket. At 66 she never looks up from work. | She has just heard that one tie slides down into the broth whenever a jar passes. A witness can have a blue tie and a hot meal.
 - Ashi Keshu | Pole Nest | The tea seller is 23. He has a dark patch under one eye and saves the joke till everyone has gone. | He has just heard that a pigeon brings up a strip of fresh bedding from the well. Anyone who can settle it before supper gets a pigeon egg and 3 CC.
-- Nori Dal | Drip Rooms | At 26 the message runner wears blue wool up to the knee. He likes to finish other people’s sentences. | He has just paid good money for a cushion sewn with hair. Bring word of its history before the day ends and collect a sleeping mat and two coppers.
+- Nori Dal | Drip Rooms | At 26 the message runner wears blue wool up to the knee. He signs the ends of messages under his coat. | He has just paid good money for a cushion sewn with hair. Bring word of its history before the day ends and collect a sleeping mat and two coppers.
 
 # Powers
 ## Soft Turn
@@ -54,8 +54,8 @@ Since: People try a bed during a delivery.
 
 # Matters
 ## At Apron Dish one tie slides down into the broth whenever a jar passes. {who} saw it happen and they have been telling the story all morning. They have come to ask {name} to follow the loose end under the dinner boards in the company of Yal Dai. They can spare 4 CC and a padded coat. Unless someone gets there first, the keeper will cut off all seven ties.
-- A hungry dog under the bench pulls at the smell of grease. The first customer of the day can swear to it.
-- A keeper has run a signal thread to the delivery door. Ask the last person there before breakfast for the rest.
+- A dog tugs the greasy tie. He knows his old mistress by her step even with another head on her shoulders.
+- A keeper signals the kitchen. His mother is due past. Never let her see an empty bowl in her own house.
 ## Someone has run all the way from Pole Nest to tell {who} that a pigeon brings up a strip of fresh bedding from the well. They want a second opinion. They want {name} to watch the pigeon from a shelf below the poles in full view of Ashi Keshu. The fee comes to 6 CC and a sleeping mat. Unless someone settles it by dusk, the well hands will pull down every nest.
-- A runaway sleeps on a ledge just below the mouth. One of the hands saw it happen and can show where.
-- A laundress lowers linen into the draught to dry. A neighbour saw it from the far side and kept quiet.
+- A runaway nests below the lip. The court has hired out his bed already. He wants to see who sleeps there.
+- The laundry dries in the well wind. The birds pick soft strips off the pads sewn into carrying shrouds.

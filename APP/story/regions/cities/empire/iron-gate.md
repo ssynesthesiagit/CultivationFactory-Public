@@ -40,8 +40,8 @@ trades: Step out of two years' service on a chalk line, sell the boots to a wido
 # Powers
 ## Veteran Soles
 a company of widows | resale of boots stamped for two years' service | Lai Meichun | 5
-The widows give a departing man four coppers a pair and put on new soles before the morning muster. A recruit pays eight for the two years stamped inside. A new pair costs six. The stamp gives the wearer a little standing in the queue for stew.
-Secret: Lai wants a measure of every passenger on Zhong's cart before the men have to go through the little door. She is sending a girl aboard with a tray of warm sand to find out which company has the missing gate iron in its heels.
+The widows give a departing man four coppers a pair and put on new soles before the morning muster. A recruit pays eight for the two years stamped inside. A new pair costs six. The stamp gives the wearer a little standing in the queue for stew. A girl takes warm sand onto Zhong’s cart.
+Secret: The Lai iron factors are buying the discharge desk. Warm sand for Zhong’s passengers is a promise to spare them the little door if he lets Lai measure their heels. She can name the company that stole the gate iron from the depth of its prints.
 Against: Soft Sill | Shen's men offer a silver to anyone who will let them pull both heels off at the gate. A boot without its heel fetches little.
 With: Narrow Parcel | The packers tuck the lighter boots inside the bodies of winter coats for the journey home. The widows give them all the dry laces for tying parcels.
 
@@ -93,13 +93,13 @@ The outgoing and incoming watches each throw one fair six-sided die. Back any na
 # Goings
 - A man at Service Chalk has taken three steps backwards and left his boots standing so straight that the next widow has saluted them.
 - A recruit is trying on a pair of boots stamped for two years and asking a mortal clerk how much time that leaves him to serve.
-- Six men at the Fitting Fire are sharing the same patch of sand and a seventh has put a tray of dumplings in the middle.
-- A cart horse at One Foot Out has learnt to keep his teeth together when the man on the shafts calls the last game.
+- A captain counts a back’s days in hospital as service. His fellow officers make him pay for the missing days in person.
+- Metal claims the old boots before the widow does. A corporal pries out the nails with a tooth gone from his grin.
 - At Cold Lip a pan of charcoal has melted a little pool in the frost exactly the shape of a bare foot with a long second toe.
-- The post rider is trying to get the body of a coat through the gap while both arms wave to him from the other side.
+- Every dusk a file of men turns sideways to admit a siege cart whose wheels are now the mess tables.
 - A hunter from Bark has brought in a haunch as long as he is and the toll clerk is looking for the place where the hide ends and the free venison begins.
 - A smith has put the shield sent from Mortar Camp over a whole stack of new ones and the bite in it goes through the chalk line for a man's waist.
-- Under the Dry Arch a mother has dictated a letter to her son and the writer is leaving a space for news of his feet.
+- At Iron Gate you leave your heel on the chalk till the man behind you has caught up with his years.
 - A boy in a Steppe cap has captured a whole barrack square because the other players have gone round the wall to join him rather than stand garrison.
 - Two pickers in Nail Furrow have got their magnets together through a heap of soles and are calling for a smith to divide the earnings.
 - A man in one new boot has gone all the way down the discharge queue offering to sell a place to his own replacement.

@@ -6,59 +6,59 @@ drawn, and comes out when the matter turns.
 
 ## A sword is lying on {name}'s mat at the Borrowed Mat, a good one, wrapped in a child's blanket, and nobody in the room has put it there. Grandmother Ine stands by the door with the key. "Get it out before I lock up. A sword without an owner brings one." A one-eyed candidate by the fire offers two silver for it as it lies, unseen. Out in the yard somebody is asking from mat to mat whether anybody has seen a child.
 - The sword is a retainer's, and he sold it this afternoon. He is the one who is asking, and the child has been sent to buy it back with what she could find.
-- The blanket is warm. Whoever carried it here is still under the floor, very quiet, and does not want to be a retainer's heir.
+- The blanket is warm. Under the floor a retainer's heir is trying to rub the clan line off with beach sand.
 
-## A candidate has drawn a line of soot around his mat and says that whoever crosses it owes him a finger. It runs straight across the only way to the privy, and forty people have been drinking tea. Grandmother Ine turns up a corner of the mat to show how clean the straw is. She will have it kept free of blood. She offers {name}, who has the mat beside him, a bowl of rice with an egg on it if the line is gone by the time she has counted her sandals.
-- He is frightened out of his wits. He has been told that somebody will come for him in the night, and he wants to hear a finger's worth of noise first.
-- He drew it around himself so that he could not get out. He walks in his sleep, and at the last inn he did it with a knife.
+## A candidate has drawn a line of soot around his mat. He promised his village he would stand his ground until the trial. The line runs straight across the only way to the privy and forty people have been drinking tea. Grandmother Ine offers {name} a bowl of rice with an egg on it to get him to move before the guests start climbing out through her kitchen.
+- His village paid his fare by selling seed rice. He took the oath over his heart. Show him where the floorboards lift and he can keep both feet planted.
+- He saw the line move towards him. The soot came from the stove where his village burns the sandals of candidates who never come home.
 
-## The ash has been falling since noon, and the roof talks. Somebody has to go up and sweep it, in the dark, with a rope around the waist. Grandmother Ine runs a wet thumb over the reckoning. "That takes a night's straw off the bill." She holds the broom out to {name}. The man who would hold the rope is the one who lost his rice to {name}'s neighbour an hour ago, and he is not over it yet.
-- There is somebody up there already, sweeping. They have been at it for sixty years and would be glad of help.
-- The man with the rope would hold it if it cost him both hands. He dropped somebody once.
+## The ash has been falling since noon. Grandmother Ine hands {name} a broom and offers a night's straw for clearing the roof before it caves in. The candidates have already swept their half. On the other half lies the white mountain of the Haikage, drawn in ash by a retainer with the butt of his spear. He has challenged two guests for stepping on it.
+- The retainer is marking the roof for the castle diggers. His mother died under the last fall because nobody knew which houses were full.
+- The guests have offered to carry the crest down intact on the roof tiles. He would be glad to accept if the offer came from somebody he hadn't challenged.
 
-## Two men of the Salt Crows, with a feather tattooed behind the ear, are going from mat to mat and feeling forearms for a scar like a fish hook. One of the candidates has pulled the blanket up to the chin. When they come to {name} they are quite friendly. They would pay a silver for a nod in the right direction. They would remember it, too, if there had been somebody who might have nodded and did not.
-- The fish hook is on one of the two who are searching. He has been looking for himself for a week, so that the other one does not begin to think.
-- The one under the blanket has no such scar. She only has the money.
+## Two men of the Salt Crows are feeling forearms for a scar like a fish hook. Each has a feather tattooed behind the ear. One candidate has pulled the blanket up to the chin. The Crows offer {name} a silver to point out their missing boatman before the tide turns. They have brought his share of the catch in a jar. They have also brought a club.
+- The scar marks the man who took the blame when the crew lost a cargo. The club is his too. He means to collect from the captain first.
+- The boatman paid for smooth skin to get into the castle. The seller under the blanket has his old scar and a badly infected arm.
 
 ## A mother of sixty has come to fetch her son home before the trial, and he has hidden behind {name}'s bundle and is shaking his head. She sits down in front of {name}, thanks them for looking after him, and unpacks a meal for three. She will stay, she says, until he comes. She has a rope with her. The whole room has gone quiet and is waiting to see what {name} does with the chopsticks.
 - The son stood on the sand last year. She has come every evening since, and the young man behind the bundle is a different one each time, and plays along if he is hungry.
 - He owes his life to somebody up there and means to go and pay with it. She has understood that better than he has.
 
-## The bath behind the Borrowed Mat is full of hot water, and nobody goes in. A man's clothes are lying folded beside it, with his sword on top. Grandmother Ine squats on the edge of the bath. "Is he in there?" She cannot see to the bottom for steam and her arms are too short. {name} can have the first hot bath of the evening for reaching in. The others have all got very interested in their feet.
-- He is sitting under the water and practising. He has been at it since noon and is nearly there.
-- He has gone out by the drain, which is as wide as a hand. He folded his clothes first, out of politeness.
+## Grandmother Ine has laid a man's clothes beside the bath at the Borrowed Mat. His sword lies on top. She offers {name} the first hot bath for finding its owner before the watch arrives. Every man in the water holds up a bare wrist. Under the steam somebody is scraping at a clan line with the edge of a shell.
+- The retainer has a bamboo blade. He heard his captain ordering a sword inspection and would sooner be taken for a deserter than draw in front of his men.
+- His lord lent him to a cousin for the summer. Neither clan will feed him now. Ine knows who mended the clothes.
 
 ## A retainer of the castle, very correct, very thin, has invited {name} to eat with him, and has ordered for both. He eats slowly and does not lift his eyes from the bowl. When the bill comes he turns his left arm over and there is no room on it for another notch. He asks {name}, without a change in his voice, whether they would do him the honour. The bill is nine copper. The cook has come out with the knife for the notch.
 - He has done it in every inn of the town, with a stranger each time. He writes down their names, and means to pay every one of them on the day that the lord dies.
 - He asked {name} because of the hands. He needs somebody tomorrow who can stand behind him with a sword, and is finding out whether they can bear to be asked for something.
 
-## The candidates have clubbed together for a man with a puppet, to have an evening without thinking of the morning. He has begun a play about somebody who comes to this very inn, with {name}'s coat and {name}'s way of walking. People laugh and look round. In the second act that person goes out into the yard. There the man has stopped and is passing the bowl for the third act, and nobody but {name} has anything left to put in.
-- He plays what the puppet wants. He has never known the third act beforehand, and he is sweating.
-- Somebody paid him this afternoon to see how {name} would take it, and is sitting in the second row.
+## The puppet man has given his little wooden hero {name}'s walk and coat. The candidates roar when he makes it bow to a radish. Then it bares its wrist for the clan line and begs to go home. The man holds out the knife to {name}. The candidates paid for a happy ending. A castle officer in the second row wants to see who laughs if the puppet gets away.
+- The man lost a daughter to the castle. She passed the trial and he still sets her bowl out every evening. He wants to hear somebody say she did well.
+- The officer commissioned the play to find recruits willing to serve. His own son has just shouted for the radish to save the hero.
 
 ## The candidate at the next mat has died: a cough, then none. Grandmother Ine kneels between the mats to close his eyes. She asks who will take his number onto the sand, since the House lets no number go empty: if one is missing, all those after it are sent home. {name} is the next one after it. A boy who was too young to be let in this morning is standing in the door in his best clothes.
 - The dead man sold his number yesterday evening, twice. The other buyer is on the way here with a receipt cut into his arm.
 - He is breathing, once in a while. It is a thing that they teach on the west coast, for people who do not want to be found by somebody in the room.
 
-## Somebody has been cutting hair. Eleven sleepers have woken up without their topknots, and the hair is lying in the yard, tied into one rope, and one end of it goes down into the ash heap. The rope moves now and then. Those who have lost theirs want to pull. From the inn door Grandmother Ine says, "When my mother kept this house we let it go." {name} has still got all of theirs, and everybody has noticed.
-- It is a present. Something down there has heard that people are going up the mountain tomorrow, and is making them something to hold on to.
-- A wigmaker lives on the other side of the heap. He has got greedy, and he is stuck.
+## Eleven sleepers at the Borrowed Mat have lost their topknots. Somebody has tied the hair into one rope and lowered it into the ash heap. It jerks. The candidates want {name} to pull with them before the trial. Grandmother Ine brings a knife. Her mother taught her to cut anything the buried people send up for a hand to hold.
+- A survivor of the old fall has been feeding her dead through a pipe. The pipe caved in tonight. She is down there trying to clear it with a comb.
+- The candidates promised at a shrine to go up together. The youngest fled in the night. His hair is pulling the rest towards his hiding place.
 
-## A candidate has bought a map of the black sand for all the money that he had. It is a square, and in it are marked the three places where people die. He will let {name} look, for company, since they come one after the other in the row. The three places are marked with a name each. The second is {name}'s. The third is his own, and he had thought until now that it was the mapmaker's signature.
-- The mapmaker sells it to everybody and writes in the names from the inn's own list. It is meant to make them careful, and three out of four of them come down alive.
-- The ink on the first name is still wet, and it is the mapmaker's.
+## A candidate shows {name} a map of the black sand. It cost him his fare home. The three places where people died are marked with little bare feet. The second pair has {name}'s crooked sandal strap drawn beside it. The third has his own patched heel. He wants to trade places in the line before morning. His father died on the first spot.
+- A sandal mender sells the maps. He knows which survivors limp and can show them where to put their weight when the sand slips.
+- His mother drew it. She would sell the house to keep him home and knows he would take a warning from his father's feet.
 
-## An old wrestler wants to know before he dies whether anybody can still push him over. He has sat down in the doorway of the Borrowed Mat, and nobody gets in or out. Whoever moves him may have his belt, which has silver on it. An empty cup stands by his knee. Grandmother Ine has tried hot tea. Behind him in the street two guards are waiting with somebody's supper, and a woman who is about to have a child. He has just waved to {name}.
-- He has been dead since the tea. It was a very good seat, and nobody likes to say it.
-- He gets up for a child, for a dog, for anybody who asks him to. In forty years nobody has thought of asking.
+## An old wrestler sits in the doorway of the Borrowed Mat. Grandmother Ine has tried hot tea. Two guards have tried pulling. He offers {name} his belt with the silver on it for a fair throw before the candidates go up. His pupils have carried him here to show the young ones how a man who hardened his legs for forty years can still hold a door. He wants them to see him try to get up.
+- He can walk on his hands. His pupils carry him everywhere because a master seen crawling would cost them their school.
+- He promised his own teacher to keep the belt until somebody beat him. His daughter needs the silver for a doctor tonight.
 
-## A letter from the castle has been handed in for the candidate who is to be let through tomorrow, whatever they do. There is no name on it. Forty people know that by now, and it is lying on the lid of the rice pot. Grandmother Ine guards it with the poker. She cannot read and she means to keep it sealed. She gives it to {name} to hold until morning, because {name} looks as if they could stay awake. She lends them the poker as well.
-- It is from Mistress Shiori, and there is nothing in it. She sends one every year, to see in the morning who still has all their teeth.
-- It is addressed on the inside, and to Grandmother Ine.
+## A letter from the castle orders the bearer let through the gate tomorrow. Forty candidates at the Borrowed Mat have heard about it. Grandmother Ine has laid it on the rice pot and stands guard with the poker. She asks {name} to take the night watch in exchange for breakfast. Nobody has asked which gate. At the back door a porter waits with an empty litter.
+- Mistress Shiori sent for a candidate who broke a hip on the climb. The gate leads down to the bone setter. The porter gets paid only on delivery.
+- The bearer goes through the servants' gate for a life in the kitchens. Ine applied for her grandson. He has packed for the sand.
 
-## There is singing in the ash heap, a woman's voice, a lullaby, and the smallest of the candidates knows it. His mother sang it. He is digging with a rice bowl. The others would like him to stop, some for his sake and some because of the sixty feet of ash that stand over the yard. He has asked {name} to hold the lamp. He is already in up to the shoulders, and the singing has got to the second verse.
-- There is a kitchen down there with a fire in it. She is singing for a child of her own, and takes him for it.
-- It is a pipe from the old quarter that carries voices. The one who sings sits at the other end, a street away, and has been singing down it every night since he was lost.
+## There is singing beneath the sixty feet of ash above the yard. The smallest candidate knows the lullaby. His mother sang it when the cedars creaked. He digs with a rice bowl and asks {name} for light. At the second verse the other candidates begin packing. Everyone in Sabiura leaves a verse out for fear of waking what House Nemuri guards. The singer has just begun it.
+- His mother taught him how to end the song early. He wants to sing with her again badly enough to risk hearing the rest.
+- A charcoal burner trapped in an old chimney is singing the forbidden verse because every other cry for help went unanswered.
 
 ## Grandmother Ine has got as far as the knees in her apology to the guest at the Borrowed Mat. He has got as far as the floor in his apology for making her apologise. Under his nose, coming through the mat, is the point of a sword. Ine catches {name}'s eye and tips her head towards the cellar stairs. She puts the key to her own room on the top step for payment. Down below somebody is feeling about for the guest with the blade.
 - The guest hired a boy to prick him in front of witnesses so he could blame the house and claim it for the insult.
@@ -70,57 +70,57 @@ drawn, and comes out when the matter turns.
 - The first present was stolen, and {who} knows from whom. They are trying to give it back without anybody having to say so.
 - The other person hates {who}, and this has been going on for eleven years. It began with a melon.
 
-## {who} has promised not to laugh for a year, before a shrine, for the sake of somebody's health, and there are two hours left of it. A man who has bet against it has hired three comedians. {who} wants {name} to stand between them and the world until the evening bell, and pays a silver for each hour. One of the comedians has just fallen into a barrel, and it was rather good.
-- The sick one has made the bet. They got well in spring, and have been dying since then to hear {who} laugh.
-- Whoever breaks an oath to that shrine loses what they laughed about. The last one laughed at a child.
+## {who} has sworn at a shrine to go a year without laughing if their father lives. With two hours left he has hired three comedians. He says the pain of keeping a promise ought to show by now. For a silver an hour {name} can keep them away until the bell. Father has just fallen into a barrel. He is waving the comedians back.
+- His son once broke the same vow. Father wants the family to stop telling the story at every meal.
+- The shrine takes the laugh for good if the vow holds. The keeper has brought a jar and asked where to wait.
 
-## {who} is carrying a head in a box to somebody who has ordered it, and has found on the way that it is the wrong one. The right man is alive, sits in a tea house near here, and has just greeted them kindly. {who} has until sunset. They ask {name} to go in with them, and to say nothing, and to stand on the left. There are four gold in it, and {name} gets one.
-- The one who ordered it is the man in the tea house. He wants to be thought dead by tomorrow, and has been waiting for a head for a week.
-- The head has opened its eyes twice. It is sure that it is the right one, and is rather hurt.
+## {who} sets a box on the tea bench. A lord pays four gold for the head inside. The man it belongs to is pouring tea across the room. He has the same broken nose. For one gold {name} can ask him to bare his wrist before sunset. If the clan line matches, {who} has to explain to a widow whose husband they washed this morning.
+- The brothers took turns serving the castle for a single ration. The survivor still owes his dead brother half a winter's watches.
+- The head is a wooden likeness from Glue and Hair. The lord wants his runaway retainer back badly enough to pay for the model his searchers lost.
 
 ## {who} was cut in the arm for a debt that somebody else made, with the same name, in the next town. The reader says that a notch is a notch. The other one of that name is on the road here, in a litter, with drums. {who} wants {name} to stop the litter for as long as it takes to compare two forearms, and gives everything that they have on them, which is a silver and a live duck.
 - There is nobody in the litter but a clerk with a list of people of that name, and {who}'s is the last without a line through it.
 - The other one is {who}'s mother's first child. She was told that it had died.
 
-## Two brothers have fought a duel over a sword for nine years, on every third of the month, and both of them are by now too good for it ever to end. {who} is married to the one and used to be engaged to the other. "Steal the sword when they bow, {name}. You could boil an egg in the time they take." It may be kept. The brothers must never find out who it was.
-- The brothers know that the sword is worthless. It is the only hour in the month that they spend together.
-- The sword has been choosing between them for nine years, and it is bored. It likes the look of {name}.
+## Two brothers have duelled over a sword for nine years, every third of the month. {who} married one and was once promised to the other. "Take it while they bow, {name}. You could boil an egg in the time they take." Tonight the eldest must present the blade to his son. If it goes missing the boy can go to sea.
+- The sword carries the duty of guarding a house lost under ash. Both brothers still go there to relieve their father.
+- The father wants the boy to sail. His brother fears losing the family boat and has offered to teach the boy the sword himself.
 
 ## {who} has inherited an enemy. He has come a long way, with papers, to kill the child of the man who killed his father, and {who} is that child, and has never held anything sharper than a comb. He is ill from the journey and has fainted at their door. {who} wants {name} to help carry him in. They would also like {name} to tell them what one says to somebody in that position.
 - He hopes very much that somebody will tell him that it is not necessary. He has a wife and a pear orchard.
 - {who}'s father never killed anybody. He bought the deed for his arm in a year when that sort of thing was in fashion.
 
-## Somebody has tied {who} to a post with a paper string, and has told them to stay there. They are an honest person and have stayed for two days. The string would tear if one breathed on it. They ask {name} for water, for the time, and whether {name} would go to the house with the blue curtain and tell the lady that they have understood. There is a copper in the sleeve, if {name} would reach in.
-- The lady with the blue curtain died the same evening. She had meant it for an hour.
-- It has been written on, very small. What is tied to that post is something that has taken {who}'s shape, and the string is the only thing that holds it.
+## {who} tied their own wrist to a gatepost with paper string. For two days they have been apologising to the woman behind the blue curtain for taking her by the sleeve. She keeps saying it was nothing. Now the gate is due to shut. For a copper will {name} ask her how far down a person must bow to keep the hand?
+- She is practising the answer with her sisters. If she asks too little her husband will challenge {who} on his way home.
+- The gate's spirit felt the tug too. She has been asking it to accept a new sleeve hung from the post.
 
-## {who} was given a puppet to mend, and has found a finger in the hand of it, a real one, quite fresh, that bends when one strokes it. The owner is coming to fetch it within the hour. {who} wants {name} to sit beside them while they hand it over, and to look at the man's gloves. If all ten are there, then somebody else is short of one, and {who} thinks that they have heard knocking in the box.
-- The owner has ten. He is having himself changed over, piece by piece, because the puppet does not have the illness.
-- The finger belongs to {who}. They have not looked at their own hands since the morning, and one can see now that they do not want to.
+## A puppet brought to {who} for repair has a living finger in its wooden hand. There is a marriage mark on it. The owner comes in an hour to fetch his wooden bride for dinner with his family. {who} wants {name} to count his fingers while they fit the glove. If he has all ten they mean to take the puppet to a reader before supper.
+- His wife lent the puppet her finger so she could feel which relative slipped a note into her hand last night.
+- It grew when he put his mother's wedding glove on the puppet. His mother has been dead for years. The shrine keeper recognises her stitching.
 
 ## {who} knows a blade by its sound, and has heard one in this street that they buried with a friend. It is hanging at the hip of a pleasant young man who is buying sweets. {who} wants to know where he has it from, and has a temper. They steer {name} towards the sweet stall. "You ask him." For that they will teach {name} the one cut that the friend was known for.
 - The young man bought it at the castle's furnace, new, with a bill. It is new. It remembers.
 - The friend is not in the grave. He sold the sword for the passage money, and {who} has been bringing flowers.
 
-## There is a crab in {who}'s bucket with a face on its back, and the face is that of the provincial governor. They can sell it to his friends for five gold or to his enemies for six. Until they have decided, somebody has to hold the bucket, for it bites and gives orders. {name} gets the claws. A servant in the governor's colours is going from stall to stall and looking into the buckets.
-- The governor has been a crab since the last new moon. The one in the palace nods, signs, and is much better liked.
-- Every crab from that bay has a face. The divers know whose, and do not eat them.
+## The crab in {who}'s bucket has the governor's face. At home one bows and throws such a crab back for the dead man's sake. Here the governor's friends bid five gold and his enemies six. {who} offers {name} the claws to carry it to the water before the bidding ends. The crab orders them both to wait for his wife.
+- She alone knows where he wanted his ashes scattered. The family have kept him in a jar while they quarrel over the funeral.
+- The governor is alive. His father wore the same face and would like a word with the woman who stopped putting out his rice.
 
-## {who} wants to be buried. They are in good health, they have paid for it, and it is to be for one night, with a bamboo pipe to breathe through. It clears a person of all debts, says a law that nobody has struck out. They need somebody beside the pipe whom they can trust, and have come to {name} because everybody who knows them has laughed. There is a silver in it, and breakfast.
-- Three creditors know of it. One of them has bought a cork.
-- By the same law whoever digs somebody up is their child. {who} is rich, alone, and shy about asking.
+## {who} wants to spend one night underground with a bamboo pipe for air. Their father was buried alive in the ash. The family say a child who sleeps as he slept will learn where to find his bones. {who} offers {name} a silver and breakfast to sit by the pipe. If a voice asks to be pulled up, fetch the shrine keeper first.
+- Three sisters have tried it. Each heard their father ask why they had left his boots outside. A bootmaker knows where he was going.
+- The keeper wants to stop the burial. He found the bones in a pauper's pit and paid for the funeral himself.
 
-## {who} has a dog that has stood before the same wall for four days and does not bark. The wall has no door. They would like to know, and would like somebody else to know it first. They give {name} the hammer, and stand quite far back with the lead in their hand. The house on the other side belongs to a judge. The dog wags its tail.
-- Behind the wall is a room, and in it a table, and at the table the judge's brother, who went to sea.
-- The dog is looking at the wall because of what stands behind {who}.
+## For four days {who}'s dog has waited at a judge's wall with a ferry bell in its teeth. Back at Dog Ferry it rang for the boat whenever it found a missing traveller. The judge sails tonight. {who} gives {name} a hammer and offers to share the rescue fee if they can get a hole through before the house is sealed.
+- The judge's brother hid here on coming home empty from the seven years. His family say he stayed on as an officer.
+- A ferryman's ashes are mixed into the plaster. His widow promised to bring him home and can afford a single brick.
 
 ## The one who cuts the notches in this place has cut one too many, and {who} is the only one who noticed. It is a small thing: a man will lose his boat over it. The cutter has bowed to {who}, once, deeply, and that is a request. {who} cannot sleep. They want {name} to say it, as a stranger, loudly, tomorrow or now, and would be in their debt for it, and would have that cut.
 - It was no mistake. The man with the boat takes people out in it who do not come back, and nobody can prove it.
 - The cutter is going blind. If it comes out, eleven people will have to be asked again whether they really owed it.
 
-## Something has been answering {who}'s prayers, promptly and word for word, and they would like it to stop. They asked for a quiet house, and nobody in it speaks now. They want {name} to go to the shrine by the road in their place and take it all back, because they do not trust themselves with a sentence any more. They will pay whatever {name} thinks right. They say this slowly, with a hand in front of the mouth.
-- It is new in that shrine and very eager. It would do the same for {name}, and has already heard something that {name} said on the way.
-- The wishes come true because {who}'s old aunt sits behind the shrine and has decided to teach them something.
+## {who} asked the spirit of the well for peace at home. Since then the family have eaten in perfect silence. This morning a daughter dropped the hot pot on her foot without a sound. {who} offers whatever {name} asks to find out what grandfather promised the well. Tonight the family must speak their unpaid debts face to face or lose credit for the winter.
+- Grandfather vowed to keep quarrels out of earshot of the well. Its water goes into every pot. Supper on the beach would give them a chance to talk.
+- The family can speak. Each is waiting for the eldest to admit he pledged the well to a brewer.
 
 ## {who} is to go up to the castle tomorrow for the seven years, in place of a merchant's child, for nine gold that were paid in advance. The gold is spent. They have just heard that the merchant's child has gone up already, last night, out of shame, and is standing in the yard there under {who}'s name. {who} wants {name} to come up with them and help to get one of the two out again before the count at sunrise, and does not much mind which.
 - The merchant's child has never been so happy, and has bribed the gate so as not to be fetched.
@@ -130,9 +130,9 @@ drawn, and comes out when the matter turns.
 - There was a letter. Somebody read it aloud to the old one by mistake, and has not dared to say so to the village.
 - What comes out of the trees that night walks up to the last field, sees that it is somebody else, and asks with real concern how they are.
 
-## There is light under {who}'s fingernails. They wear a glove on that hand, and have asked {name} for a second one. The house was empty, they say, and so they offered it, and now there are perhaps two days left, and they would like to spend them on one thing that they have wanted to do for thirty years. It is four hours from here. A priest is going from door to door and asking who has bought gloves.
-- What has moved in is very young and afraid of the dark. It would come out again if somebody showed it another house.
-- They want to burn down a certain mill, with nobody in it. There is somebody in it.
+## {who} asks {name} for a second glove. Light shines through their fingers. They let a fire spirit into their body and have perhaps two days to live. For thirty years they have promised to fire their mother's last load of tiles. The kiln is four hours away. Will {name} lead them past the priest looking for people burning up from inside? They offer the roof tiles.
+- Their mother bricked up the kiln when a voice in it asked to be fed. She still brings it kindling.
+- The tiles bear the crest of a fallen clan. Its surviving retainers are waiting to put a roof over their lord's grave.
 
 ## {who} has found a pot at the crossroads, a very good one, and has cooked in it, and the pot has said something about the soup. It has been a hundred years old since midnight. It knows who threw it out, and wants to be carried there tonight with the lid on. {who} is afraid of it and afraid to put it down, and offers {name} the best thing in the house for taking the other handle.
 - It wants to say sorry. It was in that kitchen when something happened, and has kept the lid on it for sixty years.
@@ -146,9 +146,9 @@ drawn, and comes out when the matter turns.
 - The inspector knows quite well that there is no school left. He has a list to fill, and a family in Hoshigura.
 - The other pupil has asked for the invitation. They have read the cheerful letters that come home from there, and believe them.
 
-## {who} has bet that {name} can break a post with the forehead. It was said in drink before forty people, and it is a temple post, as thick as a thigh. The old man who is usually asked for such things has a cold. There are three gold on it, of which {who} has two. The forty people have begun to sit down in rows.
-- The post is rotten inside. The temple needs a new one, and the priest has been putting such bets into people's heads for a month.
-- The old man has no cold. He has felt something knock back from inside that post, and will not say so before people.
+## {who} bet three gold that {name} could break a temple post with the forehead. They have two. Forty witnesses sit in rows. The priest has tied a straw rope round the post since the bet was laid. {who} begs {name} to find out who lives in it before the crowd starts counting down.
+- The priest heard knocking when he drove a nail. The carpenter's apprentice is still inside the hollow pillar fitting a brace.
+- The post remembers every forehead that struck it. It wants its turn. The old champion has brought his pillow.
 
 ## {who} was the best of their year at the castle, and has the knees of somebody of ninety. A young person with very good shoulders has come to them today with a present, and has asked to be taught exactly the same. {who} wants {name} to push them, in front of the young one, so that they go down as badly as they really do, and it has to look like nothing. They pay a silver, and will not be thanked.
 - The young one is {who}'s child and does not know it. {who} has known it since they saw them stand.
@@ -164,73 +164,73 @@ drawn, and comes out when the matter turns.
 
 # A town
 
-## The lord's rice is being given out, and it is short: there are sixty people in the row, and the sack is down to twenty bowls. {who} has the ladle and has just seen it. "Pick a quarrel, {name}. Loud enough to break up the line before anybody counts." {who} would take the blows for it later. The ones at the back are the old people and have already begun to look at the sack.
-- The steward has sold the other two sacks, and stands at the window to see whether {who} will say so.
-- {who} has eaten from it. It was one bowl on each of nine evenings, and they had never stolen before.
+## The lord's rice is short. Sixty people stand in line and {who} has twenty bowls left in the sack. They ask {name} to challenge the strongest to a carrying match. The old people could eat while the others are away. The winner gets the job of carrying the lord's empty bins back uphill in full view of the town.
+- The lord sent two sacks to his household in Hoshigura. His servants there have been living on the paste they use for paper screens.
+- The old people each gave up one bowl for nine days to feed the carriers. They want the young ones fed first again.
 
 ## A sword polisher has died with eleven blades in his house, and each one belongs to somebody who has told everybody that it is hanging at home. {who} is the widow's neighbour. They lay the first blade across {name}'s path. "Eleven back doors tonight. Take each sword home. You saw nothing." Each door is worth a silver. It is raining, there are two watchmen in the street, and one of the eleven is the captain of the watch.
 - One of the eleven has already been paid for by somebody who wants to show it in public tomorrow.
 - There were twelve. The twelfth killed the polisher, and its owner is waiting at home to see whether anybody comes.
 
-## Every night at the hour of the ox there is one more house in Barnacle Row than in the daytime. {who} lives next to it. There is a light in it, and somebody is frying fish. {who}'s mother-in-law has gone over to borrow salt. "Fetch her back before first light, {name}. At dawn the house goes, with everything in it." She is a dreadful woman, says {who}, but that is no reason.
-- It is the house that the wave took thirty years ago. They fry fish every night and lay one place too many, and she has sat down on it.
-- She has been over there every night for a month. She has a much better opinion of herself in that house, and does not mean to come back.
+## Every night at the hour of the ox an extra house appears in Barnacle Row. Tonight {who}'s mother-in-law went in with salt and her best funeral sash. "Get her out before light, {name}. She owes me a winter's rent." The old woman is setting out rice for people who drowned. Through the open door they can see her reaching for a wet hand.
+- The wave took her husband thirty years ago. She promised to bring him his supper and tonight he finally opened the door.
+- She has gone to collect rent herself. The dead tenants can pay in fish if someone living will take the basket outside.
 
-## Two gangs are to fight at sunset on the beach, forty a side, because of a word. {who} was there when the word was said and knows that it was another one. Nobody will listen to them, because they sell sandals. They want {name}, whom both sides have seen come off the road and who has no friends here, to say it. {who} has written it on a slip of paper. It is, all the same, quite a bad word.
-- Both sides know. They have been hungry all winter, and whoever dies is buried by the other side, with rice for the family.
-- {who} is the one who said it.
+## Two gangs will fight on the beach at sunset, forty a side. A boatman called a retainer's sword bamboo. {who} sold the boatman his sandals and heard exactly what he said. "Tell them he was asking the price of bamboo, {name}. They'll believe a stranger." The retainer has invited both gangs to watch him draw. His wife is running from pawnshop to pawnshop.
+- The boatman meant every word. His crew spent the winter buying back that sword for the man who saved them. He wants to know where it went.
+- The wife found the blade. The pawnbroker wants his service to the clan cut into his arm before he hands it over.
 
-## A child has been left at the reading house with a tag around its neck: to be called for. It has notches on both arms, grown ones, and more than anybody could make in five years. {who} was sent to find somebody to keep it for one night. The reader wants to go home, and will not say what he has read. There are four silver, paid beforehand. It has very good manners, and has asked {name} for something raw.
-- It is eleven people. It was all that could be saved from a ship, and they take turns.
-- It has carried off the debts of a whole village, one after the other, by asking for them. It does it for sweets, and does not know what will happen when it stops being a child.
+## A child at the reading house wears two old men's sleeves painted with debts. In five years she has learnt to recite them all. The reader pays four silver for one night's lodging. {who} asks {name} to take her before the eldest son of the dead man arrives. He has promised to carry every debt she can name. She has just asked for a longer sleeve.
+- Eleven fishing families kept the old man fed. His son wants to thank them at the funeral and the child is the only one who went on every round.
+- The reader taught her the debts as a memory exercise. She has begun adding the things the dead man promised his wife.
 
-## {who}'s father has given his word that nobody will pass through this gate until he comes back, and then he had a stroke. He sits there and holds the spear. He knows nobody any more. Behind him the street is burning, and forty people want to get out. {who} cannot lay hands on him, and wants {name} to do it, or to find the words. He was once the best spear in the province, and his arms still remember it.
-- The one to whom he gave his word is among the forty, and has forgotten it.
-- The fire was laid so that somebody who must not be seen would have to come out by this gate. The old man knows him.
+## {who}'s father swore to hold the gate until his captain came back. A stroke took his speech. Now the street behind him is burning and forty people are trying to get out. {who} begs {name} to bring the captain's helmet from the family shrine. They buried him in spring. If the old man recognises the helmet he may lower his spear before the roofs catch.
+- His captain taught him to pass people out backwards during a siege so that a watching enemy would count reinforcements.
+- He knows the captain is dead. The oath over his heart tightens when he moves. Carrying the gate off its hinges would let him keep it.
 
-## The bathhouse has an old custom: whoever finds the bean in the tub is lord for a day, and everybody must do what they say. It is {name}'s bean. {who} is the bath attendant and is supposed to explain it. They are pale. Yesterday's lord was found this morning, very clean. By the custom one can also pass the bean on, if one finds somebody who takes it with a thank-you.
-- The lord for a day sits in the evening behind the blind at the castle, because somebody has to. Not all of them have done it well.
-- {who} puts the bean into the tub of whoever looks as if they have nobody.
+## {who} the bath attendant has brought {name} a tub with a bean in it. Whoever finds the bean gets to give orders for a day. Outside, men stripped for washing are queuing to show their debts. Yesterday's lord crossed out a widow's notch and the lender broke his fingers. {who} asks {name} to settle the rest before the lender finishes dressing.
+- The bathers all lent to one another in the ash winter. A reader could cancel most of it by sitting them in the right order.
+- The lender is the widow's son. She owes for his father's funeral and he wants to keep paying her visits to collect.
 
-## There is one place left in the boat to the next bay, and it goes for the last time before the storm. {who} has paid for it. So has a young man with a bandaged head who may not live, and who is wanted in the next bay for the only testimony that will save his brother. {who} is wanted there as well, for a wedding, and it is their own. They have asked {name} to toss the coin and to say honestly how it falls. The boatman is untying the rope.
-- {who} would be glad to lose. They have been waiting for a storm for a month.
-- The bandage has nothing under it. There is somebody in the next bay who should not meet either of the two.
+## There is one place left on the boat before the storm. {who} has paid for it. So has a bandaged man going to show the marks that will clear his brother of theft. {who}'s wedding is across the bay. They ask {name} to toss a coin. The boatman is already untying the rope. On the quay a reader has opened her box and offered to put whatever the man has on his arm on {who}'s instead.
+- The marks are rope burns from hauling with his brother all night. The boatman can swear to the catch if somebody takes his oar.
+- The bride sent the reader. She wants a husband who will risk a false mark for her brother. She has yet to meet either passenger face to face.
 
-## {who} has been taken for a hero. It was dark, there was a drowning child, somebody pulled it out and went away, and {who} was standing there, wet for other reasons. There has been a feast. Tonight they are to have it cut into their arm, before everybody, and the reader will feel at once that it is not true. They try the story on {name}. "You were the one who pulled the child out. How does that sound?" {name} would get the feast, the arm and a small pension. {who} would get to go on living here.
-- The child knows who it was. It has been asked by that person not to say so, and is about to burst.
-- Nobody pulled it out. It came out by itself, two days after it went in.
+## The town is feasting {who} for pulling a child from the water. They arrived wet from the bath in time to be thanked. Tonight a reader cuts the service ring and the castle pays a small pension. {who} wants {name} to find the swimmer first. The only wet tracks lead to the seat by the door where they put people who hear the dead. Somebody has taken the bell from its hook.
+- The swimmer's family called off a match last time anybody heard that bell. The child knows where she lives and has saved her some cake.
+- The bell belonged to the drowned ferryman. The child brought it back and wants the pension paid to his widow.
 
-## Four pall bearers are needed and there are three, and the coffin is as heavy as a boat. {who} is one of the three and pays a silver, because the dead man has to be over the bridge by noon, before his family hears of it. If {name} asks what is in there, {who} says: her husband. The bridge bends. From the other side a second funeral is coming, with drums, and theirs has a coffin that is quite light.
-- The two undertakers have mixed them up. In the light one are his clothes, and in the heavy one is the money of a temple.
-- He is in there, and so is his horse, and neither of them wanted to go without the other. The horse is not dead.
+## Four bearers are needed and there are three. {who} offers {name} a silver to get her husband's coffin over the bridge by noon. His family wants to wash him themselves. She has promised that right to the man who killed him in a duel. A second funeral is coming the other way with a coffin so light the bearers carry it on their fingertips.
+- The winner died of his wounds. His family brought an empty coffin to take the loser home to be washed beside him.
+- The winner paid for both funerals in advance. The undertaker put the dead man's unpaid swords in with him to get them past the family.
 
-## A man has taken an oath to stand in the market until somebody forgives him, and it has been nineteen days. He will not say for what. Trade has suffered. {who} speaks for the stallkeepers and offers {name} three silver to go up to him and forgive him, warmly, as whoever is concerned. He has just lifted his head. He has a long sword in his lap, across the knees, and it is not for show.
-- What he has done is not done yet. He wants to be forgiven first, and it is going to happen in this market.
-- He killed the wife of somebody here, and that person has come by every day and bought radishes, and has said nothing.
+## A man has stood in the market for nineteen days asking forgiveness. The stallkeepers admire his legs so much they have stopped going home to sleep. {who} offers {name} three silver to get him forgiven before the fish spoil. His sword rests across his outstretched hands. The woman who sharpens it passes every morning without taking it.
+- He challenged her master and won the school. She wants him to teach the pupils he turned out before she accepts his apology.
+- He drew in anger and showed a bamboo blade. She made it. If she acknowledges him here her other customers will have to draw too.
 
-## The puppet theatre has sold out, and the hero has not come. He has gone out by himself: the box is empty and the strings have been bitten through. {who} is the cashier. There are sixty people inside, and the front row has the Salt Crows in it. They hold the hero's jacket up against {name}. "The strings stay on. Move as little as you can." There are three silver in it, and people will throw oranges.
-- He has not gone far. He sits in the fourth row, in a hat, and has always wanted to see it.
-- Somebody has been paid to shoot at the hero in the third act. It was cheaper to miss a puppet.
+## The puppet hero has bitten through his strings and gone. Sixty people have paid to see him die for his lord. The Salt Crows sit in front. {who}, the cashier, offers {name} three silver to wear his jacket and let the puppeteer move their arms. The Crows have paid extra to see the hero bare his wrist before the sword falls.
+- The hero sits in the fourth row. After a hundred years of dying he wants to see whether his lord sheds a tear.
+- The Crows suspect the puppeteer of copying their captain's clan line onto the hero. A bare wrist will cost them a handsome bet in the third act.
 
-## For the first time in sixty years smoke rises from a chimney in the Ashfall Quarter. Two members of the family that owns the house are still alive. They have not spoken for thirty years. {who} is one of the two. They steady the ladder for {name}. "Come down with me. I need a witness. The other one's down there already." Whatever is on the shelves is half {who}'s, and {name} may have the kettle.
-- Somebody has been living down there since the ash fell. She was four then, and has kept the fire in, as she was told to.
-- The other one lit it, to get {who} to come. There is tea.
+## Smoke rises from a chimney in the Ashfall Quarter for the first time in sixty years. The last two heirs have gone thirty years without speaking. {who} holds the ladder for {name}. "Come down with me. The other one's lit the funeral fire. I need a witness before he burns the boards with our dead people's names." The witness gets the kettle.
+- The names have faded. He has cut fresh boards for all the dead, including the sister the family disowned at four.
+- He wants to end the duty of feeding the dead in a buried kitchen. His sister has kept the stove swept all these years.
 
-## The watch has caught somebody in a mask on the roof of the rice store, and it is {who}'s sister, and the mask will not come off. {who} has until the captain has finished his supper. "We played cards all evening, {name}. Will you swear to it?" {name} would have to know which cards. For that {who} would show {name} the way over the roofs, which is worth something in this town. The sister speaks in a man's voice.
-- It is the voice of the thief to whom the mask belonged. He was beheaded in it, and he is not at all finished.
-- She has been stealing the rice for the line in front of the castle, and the captain has known it since autumn. He is eating slowly.
+## The watch caught {who}'s sister on the rice store roof in a mask that speaks with a man's voice. {who} offers {name} the way over the roofs for an alibi before the captain finishes supper. "We played cards all evening. Ask her which cards. Keep her mouth covered when she answers." The captain has brought a reader to compare the prison bars on her arm with the crimes the mask is confessing.
+- She wears her father's death mask to carry his apology to the families he robbed. The last family lives over the store.
+- The mask belonged to a player who made his living confessing on stage. He knows the captain's favourite play and wants to finish it.
 
-## {who} has grown a melon with the lord's crest on the rind. Nobody painted it there. It is either a great blessing or a beheading, and they do not know who decides. They offer the melon to {name}. "Take it to the castle for me. Or help me eat it. Now, rind and all." The neighbour has seen it over the fence and has run off without shutting his door.
-- The neighbour also has one. His has a different lord's crest on it, and he has run to compare.
-- It is the lord's. He was buried in that field in secret two years ago, and {who} has always wondered why it grows so well there.
+## {who} has grown a melon with the lord's crest on the rind. The steward claims the whole field for the castle. "Help me eat it, {name}. Rind too." Their neighbour has already run for a reader. Tomorrow the collector counts every melon that carries the mark as a gift from the lord and expects a present of equal value.
+- The neighbour grew a rival crest. He wants both fruits shown together before either lord claims his land.
+- The steward's mother pressed the young fruit into a carved mould. She hoped to pay two years of rent with a single perfect melon.
 
 ## An inspector with bare white arms has moved in at {who}'s, and is courteous, and plays with the children, and has asked each of them in turn what Father does at night. {who} forges scars. They need a reason for the needles by this evening, and have thought of {name}, who would be a customer for something harmless: a carp, for instance. It would be free. It would also be large, and it could not be taken off again.
 - The inspector has known from the first day. He needs a scar himself, one, and has not found the courage to ask for it.
 - One of the children has told him already, and has been given a paper of sweets, and is hiding under the floor.
 
-## The rope over the gorge is the only way before the snow, and there is somebody sitting in the middle of it who has lost their nerve. {who} is next in the row, with medicine on their back. They have forty people behind them. They want {name} to go out and talk the one in the middle over, or past. The rope has been mended once. Whoever is out there sings, and {who} says that they know the song, and that it has only four verses.
-- The one on the rope has sworn to jump on the last word, and keeps on finding new verses, and is grateful for any suggestion.
-- {who} is what they are afraid of. They saw who was next in the row.
+## The rope over the gorge is the last crossing before snow. A man sits halfway over singing the song his village sings for those lost on the seven years' service. {who} has medicine on their back and forty people behind them. They ask {name} to go out and sing him home. There are only four verses. At the end the singers usually let go of a dead man's clothes.
+- He came home without qi. The village sang at his empty grave and he fears they would rather keep it. His sister has a verse ready.
+- He trained to cross to that beat. The rope was shortened at the splice and he has a verse left with nowhere safe to put his feet.
 
 ## {who} deals in used names. A good one, clean, with a birth line and two small honourable debts, costs four silver, and they have one here that would suit {name}: the owner needs it no longer. They ask only that it be worn out of the town by the south road today, before dark, and that {name} should limp a little. They have a stick to go with it.
 - Two men are waiting on the south road for somebody of that name with a limp.
@@ -240,9 +240,9 @@ drawn, and comes out when the matter turns.
 - They have asked for somebody of that height four times this year. The horse knows the way to the place where they get off.
 - He is there himself. He is in the crowd, in a straw hat, and wants to see whether people cry.
 
-## A woman is selling her shadow in the market, by the yard. {who} has bought some of it as a curtain and is most satisfied: it has been dark in the room since then, and cool. But it moves in the evenings towards the door. {who} wants to give it back, and she does not take it. They ask {name} to come along and be firm. There is a silver in it, or some of the shadow.
-- She sold what was following her. It was very glad to be asked in.
-- She has sold too much. There is no more of her now than what one sees at noon, and she will not be here in winter.
+## A woman sells her shadow by the yard. {who} bought enough to shade the family shrine. Now every evening the cloth lifts the latch from inside. The keeper says the dead must stay behind shut doors. For a silver or half the cloth will {name} help carry it back before sundown? The seller has barred her shutters against the dark.
+- She cut the shadow from a shrine dancer. It follows the dance at dusk. Turn the cloth round and it will close the door.
+- The seller promised her mother shade on the road home from the dead. She needs every scrap back and has spent the money on lamp oil.
 
 ## For the price of a bath a man can see the governor's bare back this evening. The bath keeper has put a second bench on top of the first. At the foot of it {who} is handing out bits of charcoal. They have saved {name} a seat and a strip of cloth to copy the marks below the governor's shoulder. Men from the fishing quarter will buy a good likeness. The governor's servant has just bought up all the towels.
 - The governor bought a strip of skin to hide a flogging. The seller's widow needs a drawing of the birthmark to claim the price he was promised.
@@ -259,9 +259,9 @@ drawn, and comes out when the matter turns.
 
 # The sect
 
-## The night watch on the Upper Wall goes up in pairs, tied together, and {who}'s partner has not been heard from since the bell. The rope goes over the edge and is tight. {who} would like not to pull it in alone. They have come to fetch {name} out of bed for it, in socks, because the officer must not know that one of the two had untied the knot for a moment. There is something on the rope. It is climbing.
-- It is the partner. What was tied to {who} for the last hour, in the dark, and answered nicely, was something else.
-- The partner went down to look at a light. He has found out what the guards are there for, and would rather not come up again.
+## On the Upper Wall {who} untied the rope between watch partners to scratch under a fresh clan line. Now the rope hangs over the edge. Something heavy is climbing. {who} begs {name} to help haul it up in socks before the officer hears. The partner on the far end has twice asked for a hand in the voice of a disciple they buried last week.
+- The partner is carrying the dead disciple's brother. He climbed up to leave rice where his brother fell and slipped on the wet stone.
+- The partner heard the same request and gave the dead his hand. A shrine keeper could tell them how to part before daylight.
 
 ## {who} has been given the honour of tasting the new steel: one lies down, and an elder lays the blade on one's tongue, and one says what one sees. They saw something, and they have told the elder something different. Now they are to do it again in front of witnesses. "Lie down in my place, {name}. If you see it too, there'll be two of us." {name} gets the notches for it.
 - They saw a grave with their own name on it, and the sword was sticking in it. It will be forged in spring.
@@ -271,29 +271,29 @@ drawn, and comes out when the matter turns.
 - Toga has pawned it. What lies in the bedding is a copy, and he would like somebody to be flogged before anybody taps on it.
 - The one who puts it there each time is Toga's friend, who wants somebody at last to hit him.
 
-## In the third pool of the bath house the water has gone cold, and Bath Mistress Okun says that this means that somebody is lying to it. Nobody gets out until it is hot again. There are nine disciples in it, among them {who} and {name}, and it is snowing. {who} knows what it is about. It is about them, they whisper, and it is worth all the notches they have if {name} would think of something to confess to first.
-- The water is cold because the mountain has breathed in. In a little while it will breathe out.
-- {who} is not {who}. The real one is still up on the wall, and the water has noticed.
+## The third pool has gone cold. Bath Mistress Okun says somebody lied to the water and all nine disciples will sit in it until it warms. Snow settles on their heads. {who} offers {name} every notch they have to confess first. Yesterday they boasted of standing a whole tide in the surf. Today their feet are blue and the others have begun to cheer.
+- Okun shut the hot pipe. A disciple who admits the pain will get the others out before the frost takes their toes.
+- The pool heard the boast and wants to know how the sea does it. A bucket of salt water would give it a taste.
 
-## {who} can do the third stance at last and cannot get out of it. They have stood since yesterday in the corner of the yard, with one arm up, and have been greeted by several elders. Nobody may know. They call softly to {name}. "Bring soup. You'll have to hold the bowl. Then go to the Breath Store and find out how to stop." The scroll about that has a hole in it. In the hole somebody has written: ask the man on the roof.
-- The man on the roof has been standing there for eleven years. From a distance one takes him for an ornament.
-- One stops by being hit in the right place. The scroll keeper cut it out himself, and is waiting for somebody to come and ask him nicely.
+## {who} has held the third stance since yesterday. Several elders have praised the raised arm. Now the fingers are turning black. "Bring soup, {name}. You'll have to hold the bowl." The lesson in the Breath Store says to ask the man on the roof how to stop. At noon the master brings the new pupils to copy {who}.
+- The roofer lost an arm eleven years ago doing the same thing. He can show them how to let the weight out through the heel.
+- The master omitted the fall from the lesson after a lord's son chipped a tooth. The kitchen hands still practise it on sacks of husks.
 
-## A new disciple has come in through the trial who has no smell. {who} was a hunter's child and has noticed it, and so has the cat. They have watched him for four days: he eats, he sweats, he laughs at the right places. {who} wants {name} to spill something on him, tonight at supper, something that anybody would smell of afterwards. If {who} is wrong they will do {name}'s furnace turn for a month.
-- He was made in the workshop of the Puppet House, for somebody who wants to have an eye in here. Nobody has told him.
-- He is one of the inspector's people. The skin is new, and it does not take anything on yet.
+## A new disciple has no smell. {who}, a hunter's child, has watched him for four days. Even the cat walks over his dinner to sniff his hands. Tonight the House pairs pupils for tracking in the dark. {who} offers a month of furnace turns if {name} will spill fish sauce on him at supper. The last pair back sleep outside.
+- His village trained him to leave no scent in a stranger's kitchen. He wants the sauce badly. The hunters looking for him know to follow the cat.
+- An inspector paid for new skin on his arms. The salt will show where the graft ends and the old clan line begins.
 
 ## Old Bellows Yagoro has lost his voice, and the furnace will not draw without a song. It is the second night of three. If it goes out, two hundred loads of charcoal are lost, and eleven people who trod for it. {who} has been sent through the dormitory to find anybody who can sing. They have heard {name} do it, once, over the washing. It has to be loud, and it has to be meant, and it likes sad ones. One stands quite near to it.
 - It likes sad ones because of who is in it. They were put in as swords, and they join in at the refrain.
 - Yagoro has not lost his voice. He has stopped, because this time he was told whose blades are in the charge.
 
-## {who} has written a poem about the lord, and it was meant kindly, and it has been read. It says in it that he casts no shadow on the blind. {who} is to explain the line at noon in the White Court. They want {name} to swear that it is a well-known figure of speech in {name}'s part of the country. They have written three more poems, to show that they always do it. These are worse.
-- It is true, and the steward had a lamp put there on the same day, on the wrong side.
-- The lord liked it. He would like to meet somebody who looks properly, and the summons came from him.
+## {who} praised the lord in a poem for casting no shadow on the blind. Now the White Court wants to hear at noon why they think the lord's seat is empty. Will {name} swear the line is a compliment back home? {who} has written three more examples overnight. Each gives a different account of where the lord has gone.
+- A servant moved the lamp to hide how badly the lord shook after training. He will lose his post if the poem is read again.
+- The lord wants the verse sent to Hoshigura as proof he has already left for his year there. His baggage has yet to be paid for.
 
-## The names of those who have fallen for the House are carved on a black stone, and since last night one is there that nobody carved: {who}'s. The date is the day after tomorrow. They are taking it quite well, they say. They want {name} not to leave their side until it is over, and will pay for it with everything on their peg, since they will either not need it or be very happy. They have already stopped going near stairs, water and cooks.
-- Somebody has scratched it in who owes them a blow and would like to see them walk on tiptoe for two days.
-- It is right about the day, and it has the wrong one of the two. The names were read out in the dark.
+## The black stone for the House dead bears {who}'s name with the date of the day after tomorrow. They offer everything on their peg if {name} will stay beside them until then. This morning the cook handed them their favourite fish and asked where to send the rice. The stone cutter is still in the yard. He is measuring the space beside the name against {name}'s tag.
+- The cutter charges less for two names at once. The officer who ordered the work expects to lose both scouts on a visit to the next clan.
+- A namesake died without a wrist line. His mother wants him honoured here. She has two days to persuade {who} to lend him a place among the clan dead.
 
 ## A hostage's father has broken the peace, so says a rider, and by custom Lady Sayo's hair is to be sent home to him tomorrow with the head attached. The council sits tonight. {who} has the watch in front of her door. "Bring a jug of sake past the door, {name}." A jug of sake is one of the few things {who} is allowed to be fooled with. After that it would be up to {name}. {who} has not mentioned that somebody would have to lie on her mat until morning.
 - The rider was sent by the steward. If the hostage is dead, nobody will ask any more where the rice from her father went.
@@ -303,9 +303,9 @@ drawn, and comes out when the matter turns.
 - What comes under the door is ash, and in the morning, if one has left it lying, it has the shape of whoever was there.
 - It is letters. They are folded very small, and every one is addressed to the person who is sweeping.
 
-## Elder Sister Tome wants to be watched while she sleeps. She has never asked anybody for anything. {who} is to do it and is so afraid of her that they have spoken of it to {name}, and she has nodded: two are better. She will lie down at midnight. If her eyes are open at the hour of the ox, one is to go on talking to her in a friendly way, about the weather, and on no account about her. For this {who} and {name} are let off the wall for a week.
-- What looks out of her at that hour is lonely and quite harmless, and it is she who snores.
-- She wants to know what it does with her hands. There has been iron sand under her nails since the autumn.
+## Elder Sister Tome has asked {who} and {name} to sit up with her in return for a week off the wall. At midnight she will lie down. If her eyes open at the hour of the ox they must talk about the weather. Last night a watcher asked how she felt. This morning the woman who has taken every blow meant for a junior in this yard could hardly lift a cup. Tonight the juniors are due for another beating.
+- Tome feels the old blows whenever somebody pities her. She wants to get through tomorrow before letting a doctor count the breaks.
+- She goes down to the sand in her sleep to practise falling. She wants a friend rude enough to tell her she does it badly.
 
 ## {who} has found out how one can get past the reader with a deed that one has not done: one does it afterwards. They have had it cut already. It says that they saved a life, and it is dated last month. Now they need a life, soon. They have thought of {name}, whom they like. It would be arranged, with a rope, at the Black Beach, and the water is not deep. {name} could have a deed from it as well.
 - The current is new. The bay has been drawing things towards the middle since the autumn.
@@ -323,21 +323,21 @@ drawn, and comes out when the matter turns.
 - He is ill and will not see the spring. He is looking for a school that beats him, so that he can leave it his twelve boards.
 - He was a disciple here. On the back of the board there is something that he wrote as a boy, and he would only like to see it.
 
-## Scroll Keeper Soan has dropped his glove. {who} picked it up and has seen the palm of his hand, and there was writing on it, going up into the sleeve. He knows that they saw it. He has invited them for tea this evening, alone. "There's room under the floor of the tea room, {name}. Will you be there?" {who} has oiled the board. If it goes well they will tell {name} what they read, and if it goes badly {name} will hear it.
-- He wants somebody to read his back to him. He has been trying for six years with two mirrors, and one character stands on its head.
-- He has had tea with four disciples. He writes on, when he runs out of room.
+## Scroll Keeper Soan dropped his glove. {who} saw a lesson written on his palm running up the sleeve. Soan has invited them to tea alone tonight and asked them to come with both arms washed. {who} offers to share the lesson if {name} will lie under the loose floorboard and come out if they hear a knife being sharpened. They have oiled the board.
+- Soan has spent six years copying a dying teacher's movements onto his own skin. He needs two hands free to show the last turn.
+- Four disciples carry the other parts. The lesson belongs to a clan that wants it back, and a messenger has come with a skinning knife.
 
-## The washing of the upper House has come back from the washhouse with one jacket too many. It is cut for somebody eight feet tall, and it is mended in many places, very finely, by somebody with small stitches. {who} was supposed to count. They hold a sleeve out to {name}. "Help me carry it. It's on the list so it must belong somewhere." The list says: lower hall, for the gentleman, no starch. They have a lamp and a basket.
-- Mistress Shiori has been doing the mending for thirty years. She would be much embarrassed.
-- It has been worn this week. There is a disciple's tag in the pocket, and a peg that has been empty for five days.
+## The upper House sent back an extra jacket eight feet long. {who} has to deliver it to the gentleman in the lower hall before lamps out. "Take a sleeve, {name}." The shoulders weigh as much as a man. The laundry women have mended every tear with hair from their own heads. They beg the pair to keep the jacket off the floor.
+- Mistress Shiori has put thirty years of her own hair into the seams. The jacket takes the strain when the man below braces the ceiling.
+- Five days ago a disciple put it on for a dare. His tag is in the pocket. He answers when somebody calls his name down the sleeve.
 
 ## Someone has laid a hand on {name}'s merit. Gorobei the tag keeper has shown them the peg: there were more notches on it yesterday, and they have been filled in with wax and ash, very well done. {who} knows who can do such a thing, and would tell. "Give me your word you'll leave them be, {name}." They want to be shown how they can be helped. It is somebody whom they share a bowl with.
 - It is somebody who has to pay a debt collector at the foot of the stair every tenth day, so that a certain letter is not sent up.
 - {who} did it themselves, and is telling it as well as they can.
 
-## A swallow has built its nest in the mouth of the bell on the third wall, and the bell is to be struck tomorrow for the anniversary of the lord's accession. An order is an order. {who} has the log. They put an ear to the bronze. "Find me a reason by morning, {name}. A crack will do, or an omen, or a better bell." The officer has already said that he can find a disciple for whom it is only a bird. There are five of them in the nest, and one has looked out.
-- That bell has not been struck for eleven years. It was the swallow that was put there, as an excuse, and it was {who}'s teacher who did it.
-- If it is not struck, somebody below will take it that the lord is dead, and that is the sign they have been waiting for.
+## A swallow has nested in the bell on the third wall. Tomorrow {who} must strike it for the lord's accession. "Find me a reason by morning, {name}. A crack will do." The officer has already offered the log to another disciple. The five birds keep pushing bits of straw out at the watchers. Each bit has a knot of the kind the shrine keepers tie around a spirit's house.
+- The bell has been empty for eleven years. A keeper coaxed its spirit back with the birds. He needs until the young fly to fit a new rope.
+- The boatmen take a missed stroke to mean the lord is dead. They have orders to block the harbour before any rival heir can land.
 
 ## The bruise comes up a little before the blow. A kitchen boy has spotted this and can stop the best stroke of the House with a ladle. Down in the yard {who} is washing the purple off his practice partner with vinegar. They want {name} to take the next stroke on bare skin, in front of the elders. A place in the senior class goes to whoever shows how he does it. The boy has just sent for his mother to watch.
 - The boy painted his partner with plum juice to win a place in the House. The next blow will land at full strength on whoever exposes him.
@@ -359,9 +359,9 @@ drawn, and comes out when the matter turns.
 - An old campaigner has come home inside it to die on family ground. His daughters paid for the journey at the full rate.
 - The iron has learnt a marching step that ends in a charge. The steward wants to see which gate it goes for when set down.
 
-## The queue for the bone setter is marked down the bath wall in muddy handprints. {who} has both arms in slings. They offer {name} a place ahead of the wrestlers for making two prints side by side. If Okun spots the same broken nail on both she will have the wrestlers decide whose turn it was.
-- The slings hold a pair of dislocated thumbs in the proper position for drawing a bow. A match has been arranged before supper.
-- One wrestler knows how to set the bones himself. He wants a promise about the outcome of the next bout before he offers.
+## The wrestlers mark the queue for the bone setter with muddy handprints. {who} has both arms in slings. They offer {name} a place ahead of the wrestlers for making two prints. Okun has begun matching prints to scars. She sends cheats to the back.
+- A wrestler sold his place to pay for a reader. His hands have stopped hurting and he can no longer feel a debt mark.
+- Okun wants to find the pupil whose grip left a clan crest in the mud. He came back from service swearing he had learnt nothing.
 
 ## {who} borrowed a scroll on enduring cold and found a pressed flower between the turns. The lord's aunt has offered a silver for it. They want {name} to witness the sale for half, before Soan comes to wind the silk tight. If it goes back inside, the aunt means to claim the whole scroll as a family letter.
 - The flower opens against a warm palm and shows a little plan of the winter defences scratched in pollen on a petal.
@@ -371,9 +371,9 @@ drawn, and comes out when the matter turns.
 - The cut ends behind the teacher at the exact height of a kneeling pupil's ear. Shiori usually leaves a straw head there.
 - A family has offered a winter coat for a drawing of the grip. Only the pupil receiving the cut will see the thumb.
 
-## A petition for a cold bath goes up seven walls in a box. The swelling goes down in half that time, says {who}, generally with the loss of the nail. They have pulled the plug on a rain barrel and want {name} to divert the runnel for a share of the water. Otherwise it pours through the armoury roof.
-- The barrel belongs to a maker of writing brushes who soaks the hair in it. His best white tips are coming through first.
-- The petition box is stuck in the gutter under the spout. A dozen damp requests have begun to open at the folds.
+## By the time a petition for a cold bath goes up seven walls the nail usually falls off. {who} has tapped a rain barrel. They offer {name} half the water to steer the stream away from the armoury before it wets the swords.
+- The steward keeps the barrel for testing blades. Paint runs off bamboo in a cold bath. He has a list of men to spare the test.
+- The armourer welcomes a flood. He can blame the rust on it and keep his father's failing eyesight from the House.
 
 ## A retainer paid the smith to fit {name}'s practice grip when their palms first split. Now {who} brings his account and a sword bag. They are to wear his colours in a bout and let a younger son last ten strokes. In return the account burns. At eleven strokes the retainer takes the cost out of the smith.
 - The younger son has promised his mother to lose before the tenth. She has seen what the clan does with a promising boy.
@@ -391,39 +391,39 @@ drawn, and comes out when the matter turns.
 - He carries the tooth of a man who stood on his hand until dawn. He would like the reader to put them together.
 - The limpets cling to any stone they touch. A rival clan has offered him good money for one from each of the walls.
 
-## A little boy of the blood wants a bruise the shape of the family crest before his father gets home. {who} has cut the stamp out of a radish and offers {name} the boy's fine ink cake to mix the colour. If the stain washes off in the bath he means to ask a guardsman for the real thing.
-- His father promised him a pony for the first mark earned in practice. The stable has already been told to saddle the quiet one.
-- The father has the same bruise under his sleeve. The boy heard him crying last night while his dresser tied the cuff.
+## A boy of the blood needs a bruise shaped like the family crest by supper. {who} offers his fine ink cake if {name} will colour a radish stamp. His father seats the children by how hard they trained. The boy at the foot gets cold soup.
+- The boy wants to sit beside his father to ask why his mother eats alone since she began hearing the dead.
+- The cook serves fish from the tail up. The smallest child has been getting the head and the rest have only just found out.
 
 # Their own past
 
-## {who} has read {name}'s arm in passing, as people do here, and has read something in it that {name} has never told anybody. They ask no money. They want only to hear how it was, from the beginning, because they have the other half of that story on their own arm. They turn it over. It is the same day.
-- It is the same day and another place, and they have looked for ten years for somebody to whom that also happened.
-- They have had it cut last week. Somebody told them what would make {name} sit down and talk.
+## {who} reads a day's work on {name}'s arm and bares a matching scar. Before tonight's family meal they want to hear how it happened. Back home they took the whole credit. Tomorrow their father means to have the deed cut into the family record.
+- A reader can tell the scars came from opposite ends of the same rope. Each thought the other had let go.
+- They bought the scar last week to please a dying father. The seller learnt the story from somebody at home.
 
-## Somebody has sent {name} a box from home. It has gone from hand to hand for a month, and {who} is the last of those hands. It has cost eleven people a silver each, and {who} has paid all of them, and would like the twelve back. It is light. Something slides in it when it is tilted. {who} has not opened it, they say, but it has been crying at night.
-- What cries is the box. It was made of the wood of the door at home, and it does not like to be shut.
-- It holds what {name} left behind on purpose, and somebody has gone to a great deal of trouble so that it should be back with them.
+## The box from home cost eleven carriers a silver each. {who} paid them and asks {name} for twelve before nightfall. "Put an ear to the lid first." Something in there cries each night. The carriers refused to sleep beside it after a voice began asking them which of the family was eldest.
+- The box held a dead relative's name board for a month. The wood learnt the question the dead man still has about his debts.
+- An aunt packed a shrine bell in rice. It cries in her voice whenever the family forgets to feed the dead.
 
 ## A sword hangs at the pawnbroker's with {name}'s own name cut into the tang, both parts of it, and it was forged before {name} was born. {who} has seen it, and has seen {name}, and put the two together. It costs eight silver. They would lend them. What they want for it is to be there when {name} takes it in the hand, and to be told what it is like, since there is a second one, with {who}'s own name, and it hangs over their bed.
 - The two swords were made for a double suicide, and the two people had the same names as {name} and {who}. Only one of them kept the appointment.
 - The smith hears a name in the steel while it cools, and cuts it in. So far each of those people has come, and has needed the sword within the month.
 
-## A messenger has come from {name}'s home with a dead person's last wish, and is too ashamed to say it aloud. He has told {who}, so that {who} should tell {name}. {who} has gone red. It can be done in an evening, and it is not dangerous. It is only that everybody would see it, and that the dead person laughed so much while asking for it that it was the end of them.
-- It is a thing that {name} did as a small child in front of guests, with a pot. They had wanted to see it once more.
-- The wish was somebody else's. The messenger mixed two houses up, and in the other one they are waiting to hear about the grave money.
+## A messenger from home has told {who} what a dying relative asked of {name}. At dusk the family will put the funeral boat in the water. Will {name} stand on the bank and give it the rudest sendoff they know? The messenger says the old man died laughing at the thought. The family have invited his lord.
+- The dead man was a retainer. Only his closest friend ever dared speak roughly to him. He feared being sent off like a stranger.
+- The lord used to wash pots with him. He has a reply prepared and has dismissed the men who write down his words.
 
 ## {who} has bought a debt. It was cheap, because the debtor was thought to be dead, and now {name} has given their name at the door. It is a debt from home, a real one, over something that {name} once did not do when it was needed. By custom it is not paid in money. {who} may ask for one thing, once. They have thought about it for an hour, and they have come to say it.
 - They want {name} to do for a stranger tonight what was not done then. They have somebody in mind, and there is not much time.
 - They bought it so that nobody else would. They would like to cross it out, and need {name} to say aloud what it was for.
 
-## In the inn a man is letting himself be called by the name of {name}'s dead relative, and he knows everything: the dog, the well, the nickname. {who} rents him the bed and believes him. He is waiting for {name}. He wants to be forgiven for having been dead so long, he says, and he would like to come along. {who} would like to know from {name} who is to pay for the bed.
-- He shared a cell with the real one for two years and had nothing to listen to but that.
-- It is the real one. He is dead, and has only not managed to explain the second part.
+## A man at the inn answers to the name of {name}'s dead relative. He knows the dog's nickname and how deep the well is. At dusk {who} must send him away or find a family willing to pay for his bed. He asks {name} for a place at the table and holds out both hands. His palms are wet.
+- He shared a cell with the dead man and promised to carry his debts home. The family well was pledged for their food.
+- He came ashore behind a funeral boat. He wants the keeper to ask why his family sent him off without his dog's ashes.
 
-## Somebody whom {name} wronged at home is getting on well. They have come through here in a palanquin and have asked {who} whether {name} still lives, and where, and have left an envelope. {who} has held it against the light. It is money, quite a lot of it. There is also a line of writing, and {who} will say what it says for a tenth of it.
-- It says: thank you. Without that day they would still be there.
-- It says what the thing would have cost if it had been paid for at the time, and that by this the two of them are strangers.
+## Somebody {name} wronged back home has come by in a palanquin and left money for a public apology. {who} offers to teach {name} the proper bow for a tenth of it. The palanquin returns at dusk. The instructions on the envelope say which knee must touch the road first.
+- The injured party needs witnesses to a limp left by the quarrel. They want a castle pension and will share it.
+- They owe their present fortune to that wrong. They mean to kneel opposite {name} and must be seen to bow lower.
 
 ## {who} sets a parcel of dried fish before {name}. "The matchmaker says my bridegroom comes from the same place as you. She says he may have buried one wife already." Two tables away the matchmaker picks a bone from a fish she finished some time ago. {who} leans close to {name}. "Does he drink? Does he hit? Where did they bury her?" They push the parcel across. "The fish is yours either way. I marry him at dusk."
 - There was no first one. Somebody has said so to {who} in confidence, and it was the bridegroom, so that they would think again.
@@ -436,12 +436,12 @@ drawn, and comes out when the matter turns.
 # Ashore
 
 ## The harbour watch reads the arms of everybody who comes off the ship, and there is nothing on {name}'s: no birth, no family, no debt. In this country only two kinds of people have such arms, the Shogun's inspectors and those whose skin has been changed. The watchman has gone quite pale and has bowed. {who}, who stands next in the row, whispers that {name} must on no account bow back lower than he did. A crowd is moving away from them in a ring.
-- The watchman takes {name} for an inspector come in secret, and has a great deal to confess.
+- The watchman takes {name} for an inspector. He offers his wrists and asks to keep his men out of it.
 - A real inspector is standing in the crowd with his sleeves down. He finds it most instructive.
 
-## {name} has thanked somebody for a cup of water, in the way that one does at home, and {who} weeps. Here one says those words to a person whose life one takes over, with house, debts and feuds. There were four witnesses. {who} is a poor eel seller with a very long feud. They have already sent the children to fetch {name}'s bundle. An old man in the door across the street has seen it all, and is sharpening something.
-- {who} knows quite well what a foreigner means by it. They have been giving water to people off the ships for three years.
-- By the same custom the feud is over if the new head of the house and the old man drink from one cup. Nobody has been willing to do it for forty years.
+## A cup of water has cost {name} a feud. The words of thanks they used at home are what a successor says on taking over an eel stall here. Four witnesses heard. {who}, the eel seller, is crying with relief. Across the street an old man sharpens a knife. At dusk he expects the new owner to come and settle what the grandfathers began.
+- The old man wants the first eel as his family was promised. He sharpened the knife to divide it. Neither stall has sold a whole eel in years.
+- The feud keeps both families out of the same boat levy. The old man needs an audience for a good loud quarrel before the count.
 
 ## Whoever comes ashore has to hang something on the rope of the drowned bell, for the crossing: hair will do. {name} has not done it, and has not been told. Now it is low water, and out on the mud flats people have stopped and are looking this way, because it is ringing, and has never rung so loud. {who} has run after {name} with a pair of scissors. They are out of breath, and say that it is counting, and that it was at sixty when they left.
 - It counts those who were on board. There was one more on the ship than there are people who have gone ashore.
@@ -455,17 +455,17 @@ drawn, and comes out when the matter turns.
 - There is a person in it, asleep, with a letter on the chest that names a third house.
 - It is full of plain rice. Both houses are starving and would sooner be killed than say what they are fighting for.
 
-## Nobody here says no. {name} has asked for work, a bed and the way to the castle, and each time has been told with a smile that it is perhaps a little difficult. {who} has been watching for an hour and can bear it no longer. They offer to go with {name} and tell them what people mean, for a tenth of whatever comes of it. The first thing that they translate is what the innkeeper has just said about {name}, and he is still smiling.
-- {who} translates very freely. Every quarrel in this street has been good for a tenth.
-- They have been told to go wherever {name} goes and to report it in the evening, and they are ashamed of it already.
+## The innkeeper has said yes every time {name} asked for a bed. An hour later he is carrying the last mat upstairs for somebody else. "He heard you," says {who}. For a tenth of tonight's wages they offer to get {name} work and a place to sleep. The innkeeper has just thanked them very politely for their trouble. They start running.
+- The innkeeper hires only people with somebody to answer for them. {who} owes him for the last stranger and is going for a pledge.
+- The upstairs guest is an inspector. He asked for a house empty of witnesses. The innkeeper is giving the strangers time to get clear.
 
-## A ship's boy has slipped ashore with {name} and is holding on to their coat. He belongs to the ship, says the mate, by contract, until he is twenty. He is nine. By the custom of the pier whoever has him by the hand when the lamp is lit is his family. The lamplighter is three posts away. {who} explains it to {name} and mentions that the last family he had was the mate, and before that a cook, and that he chooses quickly and does not stay.
-- He steals from each of them, small things, and puts them into the next one's pocket as a present. There is something in {name}'s already.
-- The lamplighter is his father. Every time a ship comes in he looks to see whether the boy will take his hand.
+## A ship's boy of nine takes {name} by the hand. By pier custom whoever holds on when the lamp is lit becomes his family. His mate has a contract until he is twenty. The lamplighter is three posts away. {who} asks {name} to hear the boy out. He has already left the cook and the mate in turn. Both have come ashore carrying bundles for him.
+- He wants kin on land to tend his mother's shrine. His shipmates packed the rice and a new board for her name.
+- The mate promised him a family in every port. He never expected the boy to start dividing his wages between them.
 
-## The ash falls on everybody, but where {name} walks it stays up. It hangs in the air around them like flour. People have noticed, and a woman has held out her baby to be touched. {who}, from the shrine, is pushing through with an umbrella and an expression. They want {name} under a roof before anybody up at the castle looks out of a window. They would explain it there, over something hot. They have shut their umbrella, and the ash does fall on it.
-- The mountain does that with those whom it has not smelled before. It is tasting. By tomorrow it will have made up its mind.
-- It is not {name}. It is something in {name}'s bundle, brought from the other side without knowing it.
+## Ash hangs in the air above {name}. A woman holds her baby out for a blessing. {who} from the shrine opens an umbrella between them and urges {name} indoors for hot tea. If the castle sees qi working beyond the reach of an arm it will send men to take the stranger away for a demonstration. The umbrella is already heavy with ash.
+- A little wind spirit has followed the ship ashore. It remembers the woman who made the umbrella and wants to go home with her.
+- An Empire passenger is keeping the ash off a silk consignment just behind {name}. He will pay handsomely to have somebody else take the credit.
 
 ## Half the quay kneels to welcome the lord's son home from the Shogun's court. The rest are getting up again. The boy has stopped on the gangplank to let a limping sailor go first and the sailor has stopped for him. The tide is pulling the plank off its peg. Just beside {name}, {who} unfolds a carrying chair. They duck under the front pole and leave the rear one raised. The boy could come ashore on somebody else's feet. The last two men to kneel get the flat of the steward's sword.
 - The sailor stole the boy's place in the only boat off a wreck and broke his leg jumping in. He wants the boy carried past to put a knife in the only witness.
@@ -489,29 +489,29 @@ drawn, and comes out when the matter turns.
 - The maid has never left the kitchen before and {who} promised her mother to see her safely to the shrine.
 - The maid owns the kitchen and is testing a new steward who has orders to let every servant go on pilgrimage.
 
-## At the first post outside Sendai a black horse has put its head through the window of the toll hut and will have it there. {who} offers {name} the toll back for feeding it a whole bag of travelling rice outside. Until the horse moves the clerk cannot get at the seal for passing carts.
-- The horse smells the barley the clerk keeps under his desk and will follow the desk if anybody moves it.
-- The horse has recognised its former rider under the clerk’s hat and will carry him back to his regiment if he mounts.
+## At the first post outside Sendai a black horse has put its head through the window of the toll hut and bowed to the clerk. {who} offers {name} the toll back for feeding it a whole bag of travelling rice outside. Until the horse moves the clerk cannot get at the seal for passing carts.
+- The clerk once carried the wounded horse out of the surf. His family have been getting free rides ever since. Today he needs a ride home.
+- The horse served beside the clerk's son. He taught it to lower its head for the family to untie the letters hidden in its mane.
 
-## On the uphill road to Hot Tiles a potter’s cart sheds a roof tile at every bend. {who} wants {name} to spend the afternoon gathering the pieces for a new stove and offers a pair of glazed bowls. Otherwise the mule drivers behind will grind the lot to powder under their wheels.
-- The potter fired the tiles too fast and needs the pieces back before the buyer can see the black centres.
-- The tiles are sound and the carter is tipping them off for a sister who has promised to build her first kiln tonight.
+## On the uphill road to Hot Tiles a potter’s cart sheds a roof tile at every roadside shrine. {who} wants {name} to spend the afternoon gathering the pieces for a new stove and offers a pair of glazed bowls. Otherwise the mule drivers behind will grind the lot to powder under their wheels.
+- The potter promised a roof to every spirit that helped his kiln survive the quake. He hopes a single tile counts.
+- The kiln's eldest tile is kicking the others loose. Tap the pieces with a copper nail and the cracked ones all give the same sweet note.
 
-## In a wayside inn near Kyoto a court poet has fallen asleep halfway through insulting the landlord in verse. {who} offers {name} the best room for sitting up to catch the last line when the poet wakes. Unless somebody can repeat the whole insult the landlord will have to let the court eat free again.
-- The landlord hired the poet to insult him because people come for miles to hear his replies.
-- The poet came uninvited to ruin the inn and has hidden the last line in the room offered to {name}.
+## In a wayside inn near Kyoto a court poet has fallen asleep with his cheek in the ashes halfway through a verse about the landlord's bow. {who} offers {name} the best room for sitting up to catch the last line when the poet wakes. Unless somebody can repeat the whole insult the landlord will have to let the court eat free again.
+- The landlord bowed too soon after spilling soup. The poet means to prove the spill was planned. The kitchen saw who jogged his elbow.
+- The poet owes the inn for years of dinners. His last line offers his services as a court tutor in payment.
 
 ## On a plank bridge two readers have met coming opposite ways and each insists on giving the other precedence. {who} offers {name} a copper to wade through waist deep water and lead one blind reader down the ford. Unless one yields soon the rice porters waiting behind them will tip both into the stream.
 - Both readers know the bridge keeper has forged his wrist line and each wants the other to speak first in court.
 - Neither has ever met the bridge keeper and they are courting by finding fresh reasons to stand together all afternoon.
 
-## At a relay stable on the Hoshigura road the new courier has arrived with both hands frozen round the reins. {who} asks {name} to empty a flask of good rice wine into a basin to bathe the courier’s fingers and offers the tired horse in return. Otherwise the next rider will cut through the reins and leave the courier mounted outside.
-- The courier rode through sleet to bring his own pardon and needs his fingers free to open it before the guard arrives.
-- The courier is a wooden decoy sent out in the sleet and hot wine will soften the glue holding its hands together.
+## At a relay stable on the Hoshigura road the new courier has arrived with frozen hands bound to the reins with a clan sash. {who} asks {name} to empty a flask of good rice wine into a basin to bathe the courier’s fingers and offers the tired horse in return. Otherwise the next rider will cut through the reins and leave the courier mounted outside.
+- Her lord swore his news would arrive in his own hands. The courier is his daughter. Untying the sash will show the family line.
+- The courier owes the horse a life. She kept the reins tight all night to hold its head above the drifting snow. Its knees are giving way.
 
-## At a roadside well above Sakaitsu a flag seller has hoisted a red rice flag to dry. A line of porters has turned back to sell its loads at the higher price the flag means, so {who} offers {name} a silver piece to climb the wet pole and take it down. Left up until noon it will send half the district back.
-- The flag seller has bought up cart space going back and means to charge the porters twice the usual fare.
-- The seller has no carts and no idea what red means here because the flags were sewn for a fleet in Funazu.
+## At a roadside well above Sakaitsu a flag seller has hoisted a red rice flag above a row of wet funeral coats. A line of porters has turned back to sell its loads at the higher price the flag means, so {who} offers {name} a silver piece to climb the wet pole and take it down. Left up until noon it will send half the district back.
+- A dead broker promised his porters a share of the next rise. His widow wants them paid before she takes his debts tonight.
+- The roof boys who pass prices along the coast have tied their shirts to the pole in protest. The seller owes them hot meals for flagging through rain.
 
 ## At a toll gate on the western road a traveller’s umbrella has grown feet and the collector wants a second fare. {who} asks {name} to pay two coppers to take the umbrella on ahead in exchange for its shade. If it stays the collector will put it to work sweeping his yard until the fare is paid.
 - The umbrella has worked here for a century and wants to see the coast before its paper gives out.
@@ -529,25 +529,25 @@ drawn, and comes out when the matter turns.
 - The rope marks the length of a whale taken in forbidden water and the hunters want the evidence trampled away.
 - The catch was lawful and the rope is full of live crabs put there by a rival flower shop.
 
-## At a snow shelter above Kitamori a comb merchant has laid out a hundred identical parcels and lost the one holding his false teeth. {who} offers {name} a silver comb to spend an hour feeling through the wrappings before the pack train leaves. Otherwise the merchant will have to eat broth all the way to Kyoto.
-- The teeth are ivory carved with the merchant’s seal and his clerk means to use them to order goods on credit.
-- The teeth are cheap pine and have started chewing through the paper on their own since their hundredth winter began.
+## At a snow shelter above Kitamori a comb merchant has laid out a hundred parcels marked with the same Kyoto shop name and lost the one holding his false teeth. {who} offers {name} a silver comb to spend an hour feeling through the wrappings before the pack train leaves. Otherwise the merchant will have to eat broth all the way to Kyoto.
+- He carved the teeth from a piece of his father's funeral board. He can feel them chewing when the family puts out rice.
+- The teeth bear his own workshop mark. A Kyoto buyer who finds it on his goods will know whose work he has been praising at court.
 
 ## At a roadside shrine on the Minashio circuit an old man in white has put his bell on the ground and stepped away from it. {who} offers {name} supper for carrying the bell backwards round the shrine until dark. Otherwise the old man will walk the wrong way round the island himself to meet his dead wife.
 - His wife promised to come to the sound of that bell and {who} has already laid a third place at supper.
 - His wife is alive and walking a temple ahead to sell the same bereavement service to another pilgrim.
 
-## At the gate of a carters’ inn a demon landlord weighs the coins his guests returned this morning against a dish of dried beans. {who} wants {name} to stake a silver piece of known weight against a night’s lodging to test the balance. If it comes up light the landlord will seize the guests’ baggage for short payment.
-- The guests have clipped every coin and will offer {name} the silver shavings to tip the dish.
-- The coins are sound and the landlord’s new cook soaked the beans overnight in readiness for breakfast.
+## At the gate of a carters’ inn a demon landlord weighs the coins his guests returned this morning against the beans guests threw at him to drive demons away. {who} wants {name} to stake a silver piece of known weight against a night’s lodging to test the balance. If it comes up light the landlord will seize the guests’ baggage for short payment.
+- The beans were a joke between old friends. A new carter took the custom seriously and paid with the paper coins his family burns for the dead.
+- The landlord promised his dying wife to keep every bean that hit him. The dish has grown heavier every spring.
 
 ## On the road from Hakata a foreign doctor has stopped to treat a porter whose arm has swollen round a fresh debt cut. {who} asks {name} to give up a clean inner robe for bandages in return for a pot of salve. Otherwise the porter’s mates will bind the arm in the sacking they use for salt fish.
 - The cutter rubbed poison into the notch for a lender who wants the porter’s eldest daughter to inherit the debt tonight.
 - The cutter used a clean blade and the porter tied a hair too tightly above the cut to keep blood off his coat.
 
-## At a post house below Kumaki eleven clan fighters stand nose to tail in a passage too narrow to turn round in. Their rule forbids a backward step, so {who} offers {name} a week’s potatoes to knock through the pantry wall and face the landlord’s bill. Otherwise the fighters will march straight through his pickle vats.
-- The landlord built the passage to collect damages and has already emptied the vats through holes in the floor.
-- The landlord begged them to stay outside because the full vats hold his daughter’s entire wedding portion.
+## At a post house below Kumaki eleven clan fighters stand nose to tail in a passage too narrow to turn round in. They swore on their clan line never to step back, so {who} offers {name} a week’s potatoes to knock through the pantry wall and face the landlord’s bill. Otherwise the fighters will march straight through his pickle vats.
+- The landlord built round an old gatepost. Bow to its keeper and the post steps aside as it did for the last lord.
+- The last man is the only one who swore. He will step into the pantry sideways if somebody explains that his comrades are going hungry.
 
 ## At a wayside theatre a masked player has gone on stage wearing a real mark of punishment across her forehead. {who} offers {name} half the gate money to stand in the rain outside and tell the approaching patrol how the mark was painted. If the patrol looks closely the player will spend the night in irons.
 - The player escaped a prison boat and is earning enough to buy her husband off the same boat.
@@ -561,9 +561,9 @@ drawn, and comes out when the matter turns.
 - The cook slipped white castle rice under the barley and wants a server who can swear to having seen nothing.
 - The pot holds plain barley and the cook has wagered a week’s takings that smell alone tells when it is done.
 
-## At a ferry over the northern narrows a trader has brought a bear aboard in a bark coat and paid a man’s fare for it. {who} wants {name} to share a bench with it for the crossing in return for a salmon. If the bench stays empty the captain will charge for livestock and put the bear in the hold.
-- The bear speaks for a northern family in a treaty dispute and needs somebody beside it who can repeat its words ashore.
-- The coat hides two traders carrying untaxed furs and the lower one has begun begging for a chance to sit down.
+## At a ferry over the northern narrows a trader has brought a bear aboard in a bark coat with a service ring sewn on the cuff and paid a man’s fare for it. {who} wants {name} to share a bench with it for the crossing in return for a salmon. If the bench stays empty the captain will charge for livestock and put the bear in the hold.
+- The bear stood guard at the last field through a winter after the village lost its champion. The village promised it a seat at any table.
+- A hunter gave his coat to the bear for sparing him. His wife will recognise her stitching and insists on paying the rest of the fare.
 
 ## On the last mile into Saihate the living keep left to let the dead pass on foot. A cart has lost a wheel on the right and {who} offers {name} a winter cloak to help shoulder it clear before dusk. Otherwise the dead will go round it through the open dining room of the nearest inn.
 - The innkeeper paid the carter to block the road because her dead son has passed her window every evening without looking in.
@@ -581,13 +581,13 @@ drawn, and comes out when the matter turns.
 - The bride makes ink for players and knows this sort washes off in the first hot bath.
 - The ink is permanent and the bride fears the swelling that killed her sister after her wedding.
 
-## On the descent into Sabiura wet ash has filled the street drains and begun to run under the doors of the first houses. {who} offers {name} a place by a dry stove for breaking through the low wall that turns the flood away from the clan garden. The gardener is already fetching the watch.
-- The garden has a deep empty fishpond and the gardener wants the watch to help widen the breach.
-- The pond was filled in last spring and the gardener knows the flood will go straight into the castle granary.
+## On the descent into Sabiura wet ash has filled the street drains and begun to run under the doors of the first houses. {who} offers {name} a place by a dry stove for breaking through the low wall that turns the flood away from the clan's stone garden where a single dry track leads uphill. The gardener is already fetching the watch.
+- The gardener keeps that path clear for the family dead. He will open the wall if the keeper lays a plank above the flood.
+- The lord's men buried the old street under their garden. Its stone gutters still lead to the sea. The gardener knows which stone has a tenant.
 
-## At the landing below Hakata a crew from the Empire has been ordered to sleep aboard until the red patches on their faces fade. {who} offers {name} a bolt of cotton to row a local physician out despite the harbour ban. Otherwise the tide will take the ship back to sea with two men too ill to stand.
-- The men fell ill before sailing and the captain will pay the physician to lie about the date.
-- The whole crew ate bad shellfish bought here and the physician owns the stall that sold them.
+## At the landing below Hakata a crew from the Empire has been ordered to sleep aboard until the red handprints on their cheeks fade. {who} offers {name} a bolt of cotton to row a local physician out despite the harbour ban. Otherwise the tide will take the ship back to sea with two men too ill to stand.
+- The crew slapped themselves to prove they could bear the islanders' training. The two sick men kept at it after the others stopped.
+- The handprints belong to a harbour spirit. The captain sailed across its rope. The physician knows what it used to charge his grandfather for passage.
 
 ## Beside the notice board outside Kumaki a widow is trying to read the names of the men killed in a quarrel over fishing water. A retainer keeps pasting fresh notices on top. {who} offers {name} the widow's spare quilt to climb onto the rail and peel the wet sheets apart before the paste sets.
 - The widow has come for her husband's share of the catch and his brothers paid to cover his name.
@@ -597,137 +597,137 @@ drawn, and comes out when the matter turns.
 - The sister begged for her nurse and has sent a groom with money to buy the old woman a mount.
 - The sister dismissed her nurse for selling family news and will have the old woman searched at the door.
 
-## At a dyer's yard on the coast road a sudden shower has turned a whole procession blue from the knees down. The steward is demanding the price of 40 robes. {who} offers {name} a length of silk to wade through the blue ditch and lift the sluice board before the stain reaches the lord's white horse.
-- The dyer emptied the vats to spoil the procession because the steward still owes for last year's robes.
-- The steward ordered the vats drained so he could charge his lord for replacing robes already due for the rag basket.
+## At a dyer's yard on the coast road a ditch full of Shiomi blue has stained a whole procession blue from the knees down. The steward is demanding the price of 40 robes. {who} offers {name} a length of silk to wade through the blue ditch and lift the sluice board before the stain reaches the lord's white horse.
+- The lord's men march in a rival clan's colours now. Their escort must change before the border or the sentries will take this for a visit under arms.
+- The dyer promised his master a procession in his best blue. His master's funeral boat is going under the bridge now.
 
-## Halfway down the summer pass to Kyoto the ice porters have stopped to bury their loads in sawdust. The castle wants ice for supper and a fever house wants it now. {who} offers {name} a silver piece to shoulder a dripping block down the steep path to the sick before the castle escort catches up.
-- The lord gave the sick first claim and the escort has been selling their ice to confectioners.
-- The lord bought every block for his own fever and the escort has orders to bring back anyone who diverts it.
+## Halfway down the summer pass to Kyoto the ice porters have stopped to bury their loads in sawdust. The castle wants ice to serve a guest who trains in snow and a fever house wants it now. {who} offers {name} a silver piece to shoulder a dripping block down the steep path to the sick before the castle escort catches up.
+- The guest asked for ice to nurse a knee. His host thinks he means to kneel on it through dinner and has invited the whole school.
+- The fever house gave the porters shelter last winter. Their captain will carry the ice back uphill himself if the sick turn down repayment.
 
 ## At a roadside inn near Small Cups a couple of 70 have laid out their good clothes to receive the grown son they mean to adopt. His former master has come instead to collect him. {who} offers {name} supper to sit through a public reading of the young man's service marks before the young man is taken away.
 - The service ended yesterday and the master will yield as soon as a stranger sees the closing stroke.
 - The service runs another year and the couple plan to have the witness pay for breaking it off early.
 
-## Across a stretch of the Long Road a company of archers is looking for a shaft lost during the lord's morning practice. The captain has shut the road until every arrow is back. {who} offers {name} a string of copper to crawl under the thorn hedge where a strip of white feather shows.
-- The arrow went through a farmer's sleeve and he waits on the other side to demand compensation.
-- The white feather belongs to a goose and the lord slipped the missing shaft into his case to keep the road clear.
+## Across a stretch of the Long Road a company of archers is looking for a shaft lost during the lord's morning practice. The captain has shut the road until every arrow is back. {who} offers {name} a string of copper to crawl under the thorn hedge where a white feather sticks out of a straw sandal.
+- The lord used a shaft dressed with feathers from opposite wings. His fletcher wants to show him the fault before he punishes his own bow arm.
+- A pupil from Fletching used her day's one shot to pin the lord's arrow to the ground. He wants to hire her. She wants to finish her apprenticeship.
 
-## At the toll shed above Rice Belly a draught ox has gone down between the shafts of a cart loaded with tax rice. The collector allows one hour before he fines the whole village for late delivery. {who} offers {name} the ox to help drag the load up the last hundred paces in its place.
-- The ox is due to calve and its owner will follow the new owner home to claim the calf.
-- The ox is a bullock trained to lie down at this shed until the collector produces a turnip.
+## At the toll shed above Rice Belly a draught ox has knelt like a pilgrim between the shafts of a cart loaded with tax rice. The collector allows one hour before he fines the whole village for late delivery. {who} offers {name} the ox to help drag the load up the last hundred paces in its place.
+- The inn promised free passage to any pilgrim who carried a porter back. The ox carried a whole wrestling stable. Its owner wants the toll returned.
+- The village trained the ox to kneel at a service bell. The collector has the bell tied under his coat so he can collect the fine.
 
-## In the sleeping loft of a post inn the guests have smelt smoke for an hour and the landlord still refuses to open the room reserved for a clan inspector. {who} offers {name} free lodging for a year to break the seal and look inside before the straw under the door catches fire.
-- The inspector is drying wet clothes over a brazier and will take the blame in front of the guests.
-- The room stands empty and the landlord has been feeding smoke through the floor to drive out a party of readers.
+## In the sleeping loft of a post inn the guests have smelt smoke for an hour and the landlord still refuses to open the room reserved for a white-armed inspector. {who} offers {name} free lodging for a year to break the seal and look inside before the straw under the door catches fire.
+- The inspector is burning the letters his family sent before his skin was stripped clean. A sister outside knows him by the way he coughs.
+- The landlord has laid hot irons on the coals for an inspection. The guest went out hours ago to warn his old village.
 
-## Above a wayside stall on the Ise road the wind has lifted one end of a thatched roof. A party of pilgrims has taken shelter under the other end. {who} offers {name} a pilgrim's new straw cape to get up on the ridge and sit there until the thatcher comes or the roof goes.
-- The stallholder cut the lashings to get at coins hidden by her late husband and will share the find.
-- The lashings rotted through last winter and the thatcher has warned the stallholder that the ridge pole will go next.
+## Above a wayside stall on the Ise road the wind has lifted one end of a thatched roof. Runaway servants on pilgrimage have taken shelter under the other end. {who} offers {name} a pilgrim's new straw cape to get up on the ridge and sit there until the thatcher comes or the roof goes.
+- Their master is coming with a cart. If the roof blows off he will see his whole kitchen dancing on the road to Ise.
+- The thatcher is among them. He promised to keep his hands off work until Ise and will talk a stranger through the knots.
 
-## Outside the remount yard on the northern road a mare is being led away for the Shogun's service while her foal follows on shaking legs. {who} offers {name} a saddle to spend the afternoon leading the foal to a farm with a mare in milk. Left here it will go under the next troop of horses.
-- The farmer sold the mare expecting to keep her foal and has sent his daughter out to meet it.
-- The remount officer bought both animals and the farmer intends to sell the foal to him a second time.
+## Outside the remount yard on the northern road a mare is being led away for the Shogun's service while her foal follows on shaking legs. {who} offers {name} a saddle bearing the mare's old clan crest to spend the afternoon leading the foal to a farm with a mare in milk. Left here it will go under the next troop of horses.
+- The mare was pledged for a retainer's service. His daughter wants the foal kept in the family so she can ride it to the castle in her turn.
+- The yard master owes the farmer a horse for one lost on campaign. He will call the foal payment as soon as it can stand alone.
 
-## At a bend above the plum orchards a cart of straw hives has tipped against a shrine gate. The keeper is bringing burning grass to clear the way for a wedding. {who} offers {name} a year's honey to go among the bees with a wet mat and cover the broken hive before the keeper returns.
-- The hive holds the only surviving queen from the island's south shore and the orchard owners will pay to have her back.
-- The hive holds a hollow comb full of stolen wedding gold and the keeper wants the wax burnt off.
+## At a bend above the plum orchards a cart of straw hives has tipped against the straw rope of a gate spirit. The keeper is bringing burning grass to clear the way for a wedding. {who} offers {name} a year's honey to go among the bees with a wet mat and cover the broken hive before the keeper returns.
+- The bride's family promised the gate a taste of each year's first honey. Her father counted the hive as part of the dowry instead.
+- The keeper knows the gate likes smoke. If it sneezes it will throw the hive clear. He has yet to warn the wedding guests.
 
-## At the silk carriers' halt below Kyoto the buyer has cut a bolt open and found the middle ruined by damp. He means to send the whole train back unpaid. {who} offers {name} the dry ends for spending the rest of the day unwinding each bolt on the long rail outside the inn.
-- Only the outside bale got wet and its carrier will confess to sleeping in a ditch once the others are paid.
-- Every bolt was packed wet to bring up the weight and the buyer's own son supervised the packing.
+## At the silk carriers' halt below Kyoto the buyer has cut open a bolt tied with a dead weaver's sash and found the middle ruined by damp. He means to send the whole train back unpaid. {who} offers {name} the dry ends for spending the rest of the day unwinding each bolt on the long rail outside the inn.
+- The carriers kept the silk wet to make it heavier. They are paid by the load their shoulders bear and want a place in the castle train.
+- The widow wrapped her husband's loom in the silk to carry it through rain. She will pay for the damage if the buyer lets her keep his last work.
 
-## At a roadside hearing near Sendai the magistrate has given a deaf net maker until the end of dinner to answer a charge of cutting a neighbour's nets. {who} offers {name} a fine casting net to miss the ferry and write each question in the dust where the accused can see it.
-- The net maker cut a drowning woman free and can point out her boat among those waiting to cross.
-- The net maker cut the nets for revenge and intends to write the magistrate's share of the stolen catch in the dust.
+## At a roadside hearing near Sendai the magistrate has given a deaf veteran of the seven years until the end of dinner to answer a charge of cutting a neighbour's nets. {who} offers {name} a fine casting net to miss the ferry and write each question in the dust where the accused can see it.
+- The veteran cut a net to free a crab with his captain's face. His old comrades can identify the scar on its shell.
+- The neighbour used the net to mark a new fishing boundary. The veteran has the old agreement cut across his back where he cannot read it.
 
-## On the steep road up from Shiomi Bay a fish buyer has opened his first hamper and found the catch still flapping. His contract with the castle kitchen pays triple for live bream. {who} offers {name} every dead fish in the load to run back down for seawater before the gills stop moving.
-- The cook needs live fish for a banquet and will send kitchen hands down with more buckets.
-- The banquet was cancelled at dawn and the buyer plans to tip the live fish into his own breeding pond.
+## On the steep road up from Shiomi Bay a fish buyer has opened his first hamper and found the catch still flapping in dry straw. His contract with the castle kitchen pays triple for live bream. {who} offers {name} every dead fish in the load to run back down for seawater before the gills stop moving.
+- A Shiomi pupil gave the fish his breath between drills. He has a whole tide to stand in the surf and needs it back.
+- The kitchen owes a live bream to the bay for each boat that came home. The cook has been serving the fish to guests instead.
 
 ## At the cremation ground beside the pass a widow has seen a marriage mark on the arm of the stranger laid beside her husband. She wants the fires held until a reader comes. {who} offers {name} a silver hairpin to stand in the smoke and keep the impatient bearers from lighting either pile.
 - The two men married on another island and the surviving families will have to divide a prosperous boatyard.
 - The stranger bears the widow's own family mark and she will recognise her missing brother once his face is washed.
 
-## In the courtyard of a demon's inn on the Long Road a guest has nailed his sleeping mat to the boards. He says somebody lifted it in the night and emptied his purse through a hole beneath it. {who} offers {name} a hot bath to crawl under the inn before the guest starts tearing up the floor.
-- The inn stands above a smugglers' landing and a boatman below will pay well to keep the boards down.
-- There is solid earth under the boards and the guest has sewn his purse into the mat to win free lodging.
+## In the courtyard of a demon's inn on the Long Road a guest wearing a spirit bell has nailed his sleeping mat to the boards. He says somebody lifted it in the night and emptied his purse through a hole beneath it. {who} offers {name} a hot bath to crawl under the inn before the guest starts tearing up the floor.
+- The inn stands on a boat deck. Its old crew still take a share of every purse that crosses it. The demon can produce their bargain.
+- A family paid the guest to listen for their dead beneath the boards. He heard the first word and would give up his whole fee to leave.
 
-## At the sake store on the road to Hoshigura the brewer's daughter is pouring good drink into the gutter as fast as her father can roll out the tubs. The lord's men are coming to take it all on credit. {who} offers {name} a full flask to help roll the largest tub out of sight uphill before they arrive.
-- The family agreed to ruin the whole brew rather than supply the lord who took their rice land.
-- The father wants the lord's custom and his daughter has mistaken the tubs of washing water for the new brew.
+## At the sake store on the road to Hoshigura the brewer's daughter is pouring good drink into the gutter as fast as her father can roll out the tubs. The lord's men are coming to take it all on the strength of their lord's bare left arm. {who} offers {name} a full flask to help roll the largest tub out of sight uphill before they arrive.
+- The brewer vowed never to cut a debt on a man he served beside. His daughter will honour the vow down to the last drop in the gutter.
+- The largest tub belongs to the men who carry the lord's chair. They bought it last winter. Their captain is coming with the crossed notch.
 
-## At the reed fence of a wayside bath a line of women from the ash villages are passing their clothes over to relatives outside. The bath keeper has raised the charge for washing ash out of the tubs. {who} asks {name} to spend an hour scrubbing one tub in exchange for letting the last six women out without paying extra.
-- The keeper lost the use of one hand yesterday and will drop the charge if shown how to scrub with one arm.
-- The keeper has two sound hands and has locked the women in until a buyer of debt notches arrives.
+## At the reed fence of a wayside bath a line of women from the ash villages are passing their clothes over to relatives outside. The bath keeper has raised the charge for washing ash out of the tubs. {who} asks {name} to spend an hour scrubbing a ring of black iron sand from one tub in exchange for letting the last six women out without paying extra.
+- The keeper scrapes the sand together to pay the smith for a blade. She promised her son steel when he earned his wrist line.
+- The women came straight from sweeping rice leaves. Their steward claims the ash for polishing armour and will pay the charge if he gets it back.
 
-## On the steps of a road shrine a blind masseur has recognised the voice of a man who robbed him last winter. The man is taking a seat in a covered litter. {who} offers {name} half the recovered money to follow on foot and learn which castle gate admits the litter before the bearers change shifts.
-- The robber serves the castle treasurer and will buy silence with money from his next collection.
-- The voice belongs to the masseur's former pupil who took his own wages and has the payment cut to prove it.
+## On the steps of a road shrine a blind masseur has recognised the formal apology of the man who robbed him last winter. The man is taking a seat in a covered litter. {who} offers {name} half the recovered money to follow on foot and learn which castle gate admits the litter before the bearers change shifts.
+- The robber gave the lowest bow before striking. Only a pupil of the castle steward would have learnt how to rise from it without using his hands.
+- The masseur taught that apology to the lord's double. He wants his fee back before the double leaves for Hoshigura in the lord's place.
 
-## At a bamboo gate across the Long Road a flute player of 14 has been turned away from the musicians hired to greet the lord. The master says the boy cannot keep time on the march. {who} offers {name} breakfast to march beside the boy beating a bowl for one last trial before the procession leaves.
-- The boy learnt the wrong march from his father and can play the right one after hearing it once.
-- The boy keeps perfect time and the master has sold his place to the gate captain's nephew.
+## At a bamboo gate across the Long Road a flute player of 14 has been turned away from the musicians hired to greet the lord. The master says the boy steps back at every turn of the march. {who} offers {name} breakfast to march beside the boy beating a bowl for one last trial before the procession leaves.
+- The boy practised with veterans who walk backwards rather than turn their backs to Hoshigura. Face him towards the capital and he keeps perfect time.
+- His father serves in the front rank. The boy is shortening the march to spare him a bad foot. The old man would sooner be sent home.
 
 ## At a ferry court on the way to Oshima a woman seeking a divorce has brought the fishing boat she built into the marriage. Her husband claims the hull as his share and has started taking out the nails. {who} offers {name} a season's free crossings to go waist deep and show the judge whose mark lies beneath the keel.
 - The wife's mark runs the length of the keel and her husband means to leave her every plank in a separate pile.
 - The boat belongs to the ferry court and both spouses will jump overboard when the judge sees his own mark.
 
-## On the dyke road near One Field the sluice keeper has fallen asleep with the key tucked inside his coat. The upper paddies are full and the lower ones still dry. {who} offers {name} a sack of autumn rice to slip the key out and turn the gate before the keeper's armed brothers finish their meal.
-- His brothers dosed his tea to keep the water on their land and will call the village out against a thief.
-- The keeper paid his brothers to guard his sleep after three nights spent repairing the lower bank which still leaks badly.
+## On the dyke road near One Field the sluice keeper has fallen asleep standing up with the key tucked inside his coat. The upper paddies are full and the lower ones still dry. {who} offers {name} a sack of autumn rice to slip the key out and turn the gate before the keeper's armed brothers finish their meal.
+- He promised the upper farms a full night at the gate. His brothers count every moment his feet stay planted, even in sleep.
+- The reapers asked him to delay the collector's punt. Once the sluice opens it can reach the standing rice before they finish cutting.
 
 ## At the mouth of the pass to Sabiura a smith is grinding clay off a consignment of new blades. The buyer wants to see the temper line on every sword before the sun sets. {who} offers {name} a whetstone to take the afternoon watch for the lord's sword hunters while the work goes on behind a screen.
 - The smith has leave to sell to the castle and fears the hunters will take the blades for their own belts.
 - The smith stole the blades from the hunters' last collection and the buyer is their captain in a merchant's coat.
 
-## At a lamp stall on the pilgrim road the wick seller has just put out every light with a wet sleeve. Oil from a cracked jar is running towards the cookshop fire below. {who} offers {name} a brass lamp to ruin a travelling blanket soaking up the spill before the flames reach the rest of the jars.
-- The jar split when a pilgrim dropped it and her companions will buy a replacement blanket.
-- The wick seller broke it deliberately to burn the cookshop and only changed his mind when his wife went in for noodles.
+## At a lamp stall on the pilgrim road the wick seller has just put out every light with a wet sleeve. Oil from a cracked jar wrapped in shrine rope is running towards the cookshop fire below. {who} offers {name} a brass lamp to ruin a travelling blanket soaking up the spill before the flames reach the rest of the jars.
+- The seller promised to keep a light for a drowned man until his family came. He has recognised the family in the cookshop and fears telling them.
+- A pilgrim gave the lamp spirit his best blanket in winter. It has been looking for a chance to return the gift. The blanket will come out dry.
 
 ## Between two relay posts a courier on foot has caught up with the funeral party carrying his mother's ashes home. His orders allow him no halt until he hands over a sealed packet. {who} offers {name} the courier's pay to run the last league in courier colours so the brothers can scatter the ashes together.
 - The packet gives the courier leave to attend the funeral and the post mistress will backdate its arrival.
 - The packet orders his brothers' arrest and the courier has picked a spot beside a fast boat for the ceremony.
 
-## At the inn below the snow pass an old wood seller has tipped his whole load into the entrance passage. The landlord refuses to pay because the billets are too long for his hearth. {who} offers {name} the loft for the night to saw them in half before the guests burn the paper screens for warmth.
-- The landlord ordered long billets for a new hearth and spent the mason's money on a fine winter coat.
-- The landlord ordered short billets and the seller has brought the beams of a shrine pulled down without the keeper's leave.
+## At the inn below the snow pass an old wood seller has tipped his whole load into the entrance passage. The landlord refuses to pay because the billets are cut to the length of his father's coffin. {who} offers {name} the loft for the night to saw them in half before the guests burn the paper screens for warmth.
+- His father kept the pass open by burning a beam from every house. The old man is returning the last beam to the family.
+- A shrine keeper marked the billets for a funeral fire. The seller needs the money and believes the dead will take half if offered politely.
 
 ## At a road crossing outside Hoshigura a drummer is beating the signal for common travellers to kneel. A woman in labour is lying in a handcart and the lord's train stretches to the horizon. {who} offers {name} a gold ring to push the cart across the forbidden road to the midwife between two ranks of spears.
 - The lord has already given leave and the drummer cannot hear the order to stop above his own drum.
 - The lord refused leave and the woman's husband has drawn his sword to make a gap in the ranks.
 
-## At the rice scales beside the coast road the tax clerk has ordered every family to supply an extra sack to cover grain lost in transit. {who} offers {name} a meal at every house in the hamlet to follow the loaded carts all night and find where the rice goes before the next collection starts.
-- The carters sell a scoop each at the last inn and the landlord keeps a tally on the doorpost.
-- The loads arrive intact and the clerk has been counting the weight of the sacks themselves as missing rice.
+## At the rice scales beside the coast road a tax clerk with grain sprouting from his sandals has ordered every family to supply an extra sack to cover grain lost in transit. {who} offers {name} a meal at every house in the hamlet to follow the loaded carts all night and find where the rice goes before the next collection starts.
+- The carts stop to feed the roadside shrines. Each generation has added a bowl where somebody died hauling for the lord.
+- The clerk makes each driver carry a sack round the scales to prove his fitness. The shoulder hooks tear a hole in every sack.
 
 ## At a bend on the shrine road a woodcarver has set out masks of the local lord for sale to pilgrims. A retainer has bought one and gone to fetch his captain. {who} offers {name} the day's takings to shave the famous wart off 30 wooden noses before the captain sees the likeness in the dust.
 - The lord sat for the masks himself and will charge the carver for every wart that goes missing.
 - The carver copied a portrait banned by the lord and the retainer wants a dozen masks for a tenants' protest.
 
-## On the hill above the soy warehouses a cooper is chasing a barrel that has come loose from a pack frame. It has lodged against a milestone above a crowd waiting for the ferry. {who} offers {name} a winter's supply of sauce to approach from below and wedge stones under it before the marker gives way.
-- The barrel holds sauce and the cooper has promised the whole contents to everyone who has tried to stop it.
-- The barrel holds a runaway castle cook who will pay twice the reward to be rolled straight onto the ferry.
+## On the hill above the soy warehouses a cooper is chasing a barrel that has come loose from a pack frame. It has lodged against a milestone wearing a frayed straw rope above a crowd waiting for the ferry. {who} offers {name} a winter's supply of sauce to approach from below and wedge stones under it before the marker gives way.
+- The stone keeps the old boundary. The cooper promised the spirit a barrel if it stopped the lord's men moving the line again.
+- A runaway retainer is inside. He took his sword apart to fit. The blade has sprung through the staves and caught in the rope.
 
-## At the last post before the northern pass a snow warden is auctioning places behind the men who break the trail. A family moving south has enough for all except the grandfather. {who} offers {name} the family's only mirror to take the old man on a sledge and pay the cheaper rate for baggage before the column moves off.
-- The grandfather suggested the sledge and knows a sheltered hollow where the whole column can spend the night.
-- The grandfather owns the post and is waiting to see how much his new warden takes for a free service.
+## At the last post before the northern pass a snow warden is auctioning places behind the men who break the trail. A family moving south has enough for all except the grandfather. {who} offers {name} the mirror the old man uses to read his back to take the old man on a sledge and pay the cheaper rate for baggage before the column moves off.
+- His sons believe he can walk because he still stands guard all night. The mirror shows a wound that opens whenever he lifts a foot.
+- He used to break this trail. His old crew will carry him free if he lets them see him sitting down.
 
-## Under the ferry bridge at Funazu a boatload of island recruits has begun turning in circles since the steersman dropped his scull. The ebb runs straight out to sea. {who} offers {name} a month's boat hire to shin down a wet pile and drop onto the deck with a spare before the boat passes under the last arch.
-- The steersman lost his grip when his old wound opened and the recruits will follow any order given firmly.
-- The recruits threw the scull overboard to escape service and have a sail ready for when they clear the bridge.
+## Under the ferry bridge at Funazu a boatload of island recruits has begun turning in circles since the steersman bowed and dropped his scull. The ebb runs straight out to sea. {who} offers {name} a month's boat hire to shin down a wet pile and drop onto the deck with a spare before the boat passes under the last arch.
+- He bowed to the pilot flag. Its owner promised safe passage and the recruits want the pilot to earn his share before they touch an oar.
+- He recognised his son among the recruits. They last met when the father went up for seven years in another man's place.
 
-## At the money changer's bench on the Hakata road an Empire merchant has cut the cord on a thousand copper coins to pay his porters. Half have gone between the planks. {who} offers {name} one coin in ten to lie in the mud underneath and gather them before the incoming tide buries the lot.
-- The merchant cut the cord by accident and will pay the porters again if the tide wins.
-- The merchant chose this bench because his partner has a cloth stretched underneath to catch the wages.
+## At the money changer's bench on the Hakata road an Empire merchant has cut the cord on a thousand copper coins to pay porters who refused his paper. Half have gone between the planks. {who} offers {name} one coin in ten to lie in the mud underneath and gather them before the incoming tide buries the lot.
+- A porter saw his father's debt money strung among the coins. He wants the pieces bearing the old man's tooth marks before the crew divides the pay.
+- The merchant expects a written receipt. The porters have sent for a cutter to cross their marks. Neither side will pay the other's clerk.
 
 ## Beside a roadside cage outside the castle lands a condemned man's sister is holding up her bare arm to every passing rider. She carries the lord's pardon tattooed there and the gaoler says he cannot read it. {who} offers {name} a horse to fetch a reader from the last station before the execution party comes.
 - The gaoler knows the pardon is genuine and wants a reader present to protect him from the dead man's family.
 - The sister had the pardon copied from another arm and the gaoler has seen the original on his own wife.
 
-## On the tea road to Kyoto a buyer has shut himself inside a tasting shed with the only sample of a widow's spring crop. The other buyers leave when the noon gong sounds. {who} offers {name} a fine tea bowl to climb onto the roof and lower a bag through the smoke hole for the widow's assistant to fill.
-- The buyer wants the crop cheaply and has barred the door while his men make a low offer outside.
-- The buyer has collapsed from the fumes of a charcoal stove and the assistant is already too weak to reach the latch.
+## On the tea road to Kyoto a buyer has shut himself inside a tasting shed with the only hand-rolled sample of a widow's spring crop. The other buyers leave when the noon gong sounds. {who} offers {name} a fine tea bowl to climb onto the roof and lower a bag through the smoke hole for the widow's assistant to fill.
+- The buyer knows the twist left by his dead teacher's crooked fingers. He wants the widow to tell him who inherited the method before the court finds out.
+- The widow rolled it with her feet after years of hardening her hands left her fingers stiff. The buyer loves the tea and dreads the demonstration.
 
 ## Outside a school on the Ridge Road a pupil has driven her heels through the paving at her first jump. Her wrists are bare and a clan patrol is coming. The pupil’s brother {who} offers {name} their winter savings to take the blame for the broken stones before the patrol claims the girl as a blank.
 - The girl wants to go home and will crawl under the floor while the patrol examines the holes.
@@ -737,13 +737,13 @@ drawn, and comes out when the matter turns.
 - The pair took poison to pass for plague victims and the antidote still coats the man's lips.
 - The man held his breath too long hiding from his sister and will pay for a place among the departing riders.
 
-## At a bend below Sabiura yesterday's ash has settled in the shape of a long crack across the road. The last time this happened the ground opened along it by noon. Street sweeper {who} promises {name} a month's fuel to help empty the clan charcoal store uphill before the floor gives way.
-- The mountain has split the foundations already and the storekeeper will lend his oxen once he sees daylight through the floor.
-- A charcoal dealer drew the crack with a rake and has carts waiting over the brow to take the sacks away.
+## At a bend below Sabiura yesterday's ash has settled in the shape of a long crack edged with tiny broom prints across the road. The last time this happened the ground opened along it by noon. Street sweeper {who} promises {name} a month's fuel to help empty the clan charcoal store uphill before the floor gives way.
+- The store stands over a buried street. The dead sweep their way out before each fall. Follow the clean strip to the old stairs.
+- The sweepers marked the fault last winter. The House filled it with charcoal dust to keep a visiting inspector from closing the road.
 
-## Beside a paddy on the Ise road a white heron calls out the burial names of passing pilgrims. Three it named yesterday died in their sleep. Shrine attendant {who} offers {name} a silver mirror to follow the bird through the flooded terraces and find its nest before the evening procession arrives.
-- The bird eats funeral offerings and can smell the fever on people a day before they feel ill. Its chicks are sick too.
-- A hired killer feeds the bird rice cakes at the nest and teaches it the names of the next day's victims.
+## Beside a paddy on the Ise road a white heron calls out the carefully guarded burial names of passing pilgrims. Three it named yesterday died in their sleep. Shrine attendant {who} offers {name} a silver mirror to follow the bird through the flooded terraces and find its nest before the evening procession arrives.
+- The bird builds with strips of old name boards. The keeper threw them away before the writing faded. A fresh board will call each soul home.
+- The pilgrims are servants escaping bad masters. Their kin staged funerals to end the search. The heron heard the names at the wakes.
 
 ## At the barrier into Shiomi land a retired champion holds up the fallen gate with the back of her neck. The guards are still underneath dragging their captain clear. Carpenter {who} offers {name} a good adze to climb the swaying gate and knock out the iron studs before the weight breaks the champion’s back.
 - The champion loosened the studs last night to prove the gate unsafe and knows which ones will come out easily.
@@ -757,77 +757,77 @@ drawn, and comes out when the matter turns.
 - The rightful heir put her marriage ring under the tongue to show the guests which house she married into.
 - The mouth is empty and the founder wants a taste of the hand that will be feeding his descendants.
 
-## On the descent to Kumaki a cart of hot iron sand lies across the road where a training party overturned it. A pupil went under head first. Instructor {who} offers {name} a sword for ruining a good cloak dragging the sand aside before the pupil’s breath gives out.
-- The pupil can breathe through a reed under the wheel and wants to stay buried long enough to win his place.
-- The pupil fainted from hunger before the cart fell and the instructor will pay extra to keep the missed meals quiet.
+## On the descent to Kumaki a cart of hot iron sand lies across the road where pupils tried to lift it with their backs. A pupil went under head first. Instructor {who} offers {name} a sword for ruining a good cloak dragging the sand aside before the pupil’s breath gives out.
+- The pupil has hardened his chest against the weight. His friends are waiting for him to rise unaided as their master taught them.
+- His mother washes the grains he carries. He dived after her wedding ring when the cart went over. His fist is closed round it.
 
 ## At a ferry inn a woman took a fire spirit into her body to save the guests from a burning roof. Now light shows through her palms and the straw mats curl under her feet. Her wife {who} offers {name} their boat to row them out alone before the woman burns through the floor.
 - The woman asked to die above the reef where her brothers drowned and has saved enough strength to swim the last stretch.
 - The spirit wants to reach a ship carrying the men who burnt its shrine and will steer for the powdery white sails.
 
-## Over a cutting on the Kyoto road two masters have wagered their schools' rice on a standing leap from bank to bank. The far bank has begun to crumble. Head pupil {who} promises {name} a lesson in landing to scramble up the loose face and move the finish rope back before the first jump.
-- The lighter master made both practice jumps easily and her pupil wants the extra pace to put her rival out.
-- Neither master can clear the new distance and both will welcome a reason to call off the wager.
+## Over a cutting on the Kyoto road two masters have wagered the rice due to the families of their injured pupils on a standing leap from bank to bank. The far bank has begun to crumble. Head pupil {who} promises {name} a lesson in landing to scramble up the loose face and move the finish rope back before the first jump.
+- The lighter master learnt to leap by breathing foreign qi. He fears discovery if the landing lies beyond the reach of his legs.
+- Both masters expect to fall. The school whose master walks home unaided gets the rice. The pupils below have stretched a net.
 
 ## On the last hill before Hoshigura a hostage has pushed a hand through the blind of her closed litter. A fresh oath has been cut across her palm in defiance of custom. Escort {who} offers {name} a purse to walk beside the litter reading it aloud despite orders to put out the eyes of anybody who looks in.
 - She promises her father's land to whoever gets her out and has left the latch within reach of the road.
 - She swears to keep silent about a murder and needs witnesses to show the court how the promise was forced from her.
 
-## At a pass above Sendai frost forms on the eyebrows of every rider going north. A shrine keeper said the first to lose both brows would bring snow down on the post house. One rider has just wiped his face clean and {who} offers {name} free board to help shift the bedridden guests uphill before the slide.
-- The keeper heard the snow settling last night and made up the omen because the landlord refused to close.
-- The rider carries the winter spirit in his saddlebag and can turn the slide by riding down the empty western gully.
+## At a pass above Sendai frost forms on the eyebrows of every rider going north. A shrine keeper said the first to lose both brows would bring snow down on the post house. One rider has just shaved his brows in mourning and {who} offers {name} free board to help shift the bedridden guests uphill before the slide.
+- His mother kept the shrine. She taught him to clear the house this way whenever the roof beams began to groan.
+- The rider promised his eyebrows to the pass in exchange for safe passage. The keeper knows the pass expects the gift on the north side.
 
 ## Beside the road to the crab posts a condemned Body Refiner has grown too broad in the chest for his iron collar to pass over his shoulders. The tide is coming in. Smith {who} offers {name} a week's wages to hold a punch against the rivet under the hammer or lose the clan's iron with the man.
 - The smith fitted a second rivet that will free both hands when struck and has a fishing boat waiting offshore.
 - The collar alone is worth a year's wages and the smith has promised the man's hands to a buyer of skin.
 
-## Outside a bow school on the coast road a shaft sticks out of a stone milepost up to the feathers. The lord has promised service to the archer who can do it again. Old {who} offers {name} a horn bow to spend the afternoon digging out the post before the lord takes their granddaughter away.
-- The granddaughter drove the shaft in with her thumb and would rather lose the bow than have anybody examine the point.
-- A lightning strike split the post round a fallen arrow and the girl has been practising until her fingers bleed.
+## Outside a bow school on the coast road a shaft sticks out of a stone milepost up to the feathers. The lord has promised a lifetime of castle service to the archer who can do it again. Old {who} offers {name} a horn bow to spend the afternoon digging out the post before the lord takes their granddaughter away.
+- The girl shot at a bandit and the stone caught the shaft for him. Her family have fed the wrong roadside spirit for years.
+- Her grandfather drove the arrow in by hand. He meant to win her a place as a teacher. The lord wants her for his front rank.
 
-## On the causeway into Shiomi Bay the sea has drawn back far enough to show the foundations of the first castle. The oldest boatwoman says a wave followed the last such ebb. Ferryman {who} promises {name} passage all summer to cut the valuable blue fishing nets that block the shortest climb to safety.
-- The boatwoman remembers the wave well and knows a stair beneath the nets wide enough for the ox carts.
-- The boatwoman was born inland and her sons have dammed the inlet with their bodies to expose the castle silver.
+## On the causeway into Shiomi Bay the sea has drawn back far enough to show the foundations of the first castle. The oldest boatwoman says a wave followed the last such ebb. Ferryman {who} promises {name} passage all summer to cut the blue nets pledged for the peace between the clans that block the shortest climb to safety.
+- The boatwoman survived by climbing those nets as a girl. She wants the upper ropes left fast for the fishers who cannot climb stone.
+- The nets belong to the families of hostages. Cut them and the men on watch will light the fires that call the sea fighters home.
 
-## At a roadside cookshop a master who hardens his belly by fasting has ordered thirty bowls of gruel for himself. His pupils are still under orders to fast. Kitchen hand {who} offers {name} a full purse to carry the first ten through the hungry ranks before the master sends the cook away unpaid.
-- The master plans to feed the pupils by hand because the youngest have sworn never to lift a spoon before he does.
-- The master has sold places at his table to spectators who want to see how long his pupils can stand.
+## At a roadside cookshop a master who hardens his belly by fasting has ordered thirty bowls of gruel under his own name and clan line. His pupils are still under orders to fast. Kitchen hand {who} offers {name} a full purse to carry the first ten through the hungry ranks before the master sends the cook away unpaid.
+- The pupils promised to eat only what their master had tasted. He wants a spoonful from each before the long walk home.
+- The master owes a bowl to every family that fed him during training. Their children have come to collect. His pupils think the food is a test.
 
 ## At a toll shed a duellist has laid down the mail glove that belonged to her dead teacher. It closes on every hand that tries it and has already crushed a guard's thumb. Apprentice {who} offers {name} the toll chest to put it on before the duellist throws it into the sea with the teacher's ashes.
 - The teacher promised his last grip to the one who buried him and the apprentice needs it to break a prison lock.
 - The glove woke last winter and wants somebody with a warm hand to take it inland away from the salt.
 
-## In a bath beside the ash road a wounded elder has set the mud hard round her ribs to stop the bleeding. Now she can barely draw breath. Attendant {who} promises {name} the elder's jade comb to chip away the crust before the elder’s guard comes back with orders to leave the dressing alone.
-- A broken spear point lies just beneath the mud and the guard has gone for the only smith who can draw it safely.
-- The wound has closed and the guard wants the elder dead before she can name him as the man who ran.
+## In a bath beside the ash road a wounded elder has set the mud hard round her ribs to stop the bleeding. Now she can barely draw breath. Attendant {who} promises {name} the elder's jade comb to chip away the crust before the elder’s guard comes back with orders to leave the record of her wounds intact.
+- She took a spear meant for the lord. His son wants witnesses to see the depth of it before he grants her family rice.
+- The guard learnt to harden mud from her. He missed the lesson on breathing out. Her tapping fingers are counting the beats for him.
 
 ## At a crossroads below Kyoda two funeral parties have met with the same dead swordswoman walking at the head of each. Both turn towards her husband's house. Her son {who} offers {name} the family orchard to lead one party to the shrine instead before the two widowers see each other.
 - The swordswoman married twice under different names and divided her spirit so that each man could take leave of her alone.
 - A fox copied the funeral down to the mourners and wants the family to leave the orchard empty during its wedding.
 
-## Behind a wayside archery range a runaway pupil has nailed the hem of his coat to a target and stands waiting for the next volley. The boy’s tutor {who} offers {name} a year's arrows to crawl out under the targets and cut the coat loose before the shutters rise on the shooting gallery.
-- The pupil owes the tutor his life and intends to take the punishment meant for a lost clan bow.
-- The pupil saw a shinobi climb into the target frame and has pinned the man's sleeve beneath his own.
+## Behind a wayside archery range a runaway pupil has nailed his father's old service coat to a target and stands waiting for the next volley. The boy’s tutor {who} offers {name} a year's arrows to crawl out under the targets and cut the coat loose before the shutters rise on the shooting gallery.
+- He promised to wear the coat until an arrow pierced it. His tutor knows which seam will open without breaking the promise.
+- He wants to prove the coat stopped the shaft that killed his father. A second hole in the lining would clear the archer of blame.
 
-## At the well between two post towns a voice below has offered to send up rain if somebody lowers a cup of fresh blood. The bean crop is dying. Headwoman {who} offers {name} half the village seed stock to fill the cup before the farmers start drawing lots among themselves.
-- The well spirit needs blood from beyond the valley because the local families have all broken their promises to it.
-- A thirsty mountain demon has driven out the well spirit and will climb the cord as soon as it tastes blood.
+## At the well between two post towns a voice below has offered to send up rain if somebody lowers a cup of blood from a hand that has planted here. The bean crop is dying. Headwoman {who} offers {name} half the village seed stock to fill the cup before the farmers start drawing lots among themselves.
+- The well wants to know which town still works its fields. The headwoman has hands as smooth as a court lady's since she bought new skin.
+- The first settlers cut their palms over the spring to share it. Either town could renew the bargain by inviting the other to plant.
 
 ## On the outer wall of a coaching inn a shinobi hangs by her toes over a room hired by the Shogun's inspectors. A cramp has taken both legs. The shinobi’s sister {who} offers {name} a roll of silk to stand on the narrow window ledge and ease the spy down before the inspectors slide the screens open.
 - The sisters are hunting a false inspector and the woman above the room has seen the paint coming off his arms.
 - The inspectors are genuine and have hired the sisters to find out which travellers will help a spy.
 
-## At a sword polisher's stall on the Kumaki road a blade laid flat points uphill however often the polisher turns it. The last blade to do that led to a living man buried by ash. Searcher {who} offers {name} a share of the reward to carry it bare through thorn scrub before the evening ash falls.
-- The blade seeks the smith who made it and he has been digging towards daylight with his last file.
-- The blade points to a seam of iron sand and the searcher has a buyer for the first basket.
+## At a sword polisher's stall on the Kumaki road a blade laid flat points uphill towards a deserted forge however often the polisher turns it. The last blade to do that led to a living man buried by ash. Searcher {who} offers {name} a share of the reward to carry it bare through thorn scrub before the evening ash falls.
+- Its mate was buried with a smith. Their owners were sworn to defend each other until a blade broke. Somebody is digging up the grave.
+- The blade remembers the arm that swung it. Its owner sold that arm's skin for food and the buyer is hiding uphill.
 
 ## Along the beach road a runner with a clan line on each wrist is racing the incoming tide to the border stone. Her ankle has turned under her. Judge {who} promises {name} a place at the victory supper to run beside the runner over sharp shells and lend a shoulder before the sea covers the finish.
 - The two clans agreed to release her if she finished and neither thought to forbid help along the way.
 - She carries a challenge between the clans and a late delivery would let her father decline the duel with honour.
 
-## At the mouth of a road tunnel six boars with iron tusks have crowded into the shade since the castle hunt drove them off the ridge. Driver {who} offers {name} a tusk to crawl through the drain with a lighted brand and drive them back before the lord's hounds enter from this end.
-- The boars fear smoke because the hunt burnt their bedding and will run straight up the bare bank above the tunnel.
-- The boars eat charcoal from the kilns and will follow the brand into the drain as far as their shoulders allow.
+## At the mouth of a road tunnel six boars with iron tusks stamped with the castle crest have crowded into the shade since the castle hunt drove them off the ridge. Driver {who} offers {name} a tusk to crawl through the drain with a lighted brand and drive them back before the lord's hounds enter from this end.
+- The smith capped the tusks to train spearmen. He can call the boars to the sound of his hammer if the lord forgives the escape.
+- The boars dug up a cache of spearheads. The tunnel keeper wants them out before the hunt finds his grandfather's share of the last rebellion.
 
 ## Aboard the ferry to Oshima an oarswoman who can bend iron has snapped both oars trying to turn the boat. Something below keeps pushing it towards a line of stakes. Deckhand {who} promises {name} the day's fares to lean over the stern and cut the steering rope before the hull strikes.
 - A drowned pilot has taken the rope to steer round a reef and knows which stakes mark the safe channel.
@@ -841,13 +841,13 @@ drawn, and comes out when the matter turns.
 - A company learnt to slow their hearts under mud and their captain will surrender once his men can breathe.
 - The men died yesterday and a crab inside the captain's gauntlet is pulling at the silk cords on the fingers.
 
-## Outside a pilgrim hostel a row of beans thrown to drive out demons has sprouted across the threshold in a single hour. The demon who owns the place cannot get in. His clerk {who} offers {name} a season's lodging to grub out the blistering vines before the guests leave with the bedding.
-- The guests sowed the beans after finding their own names on the supper menu and have tied sheets together to escape.
-- A rival landlord paid a shrine gardener to sow the beans and has a cart outside to buy the quilts.
+## Outside a pilgrim hostel a row of the landlord's own seed beans thrown to drive out demons has sprouted across the threshold in a single hour. The demon who owns the place cannot get in. His clerk {who} offers {name} a season's lodging to grub out the blistering vines before the guests leave with the bedding.
+- The landlord taught guests the rite for their protection. His daughter can invite him back as kin if she admits whose child she is.
+- His clerk planted the beans to keep debt collectors out. The vines recognise their master by the hand that sowed them.
 
-## Above a cliff road a sea eagle has lifted a clan falconer by the leather harness round her shoulders. She has caught the top of a pine in both hands. The falconer’s father {who} offers {name} their best hawk to climb the bending trunk and unbuckle the harness before the roots come out.
-- The eagle raised the falconer's favourite bird and wants the chick still calling inside the back of the harness.
-- The falconer trained the eagle to carry her over walls and her father means to sell the trick to the castle.
+## Above a cliff road a sea eagle has lifted a clan falconer by the braided hair harness round her shoulders. She has caught the top of a pine in both hands. The falconer’s father {who} offers {name} their best hawk to climb the bending trunk and unbuckle the harness before the roots come out.
+- The falconer wore her mother's harness to claim her post. The eagle is taking its old mistress back to the nest where she fed it.
+- She promised the eagle a flight for every season it spent on the glove. It has counted the seasons she inherited from her father.
 
 ## In a relay yard on the Long Road a hundred-year-old marching drum has grown legs and is leading the visiting lord's foot guards back towards home. Their captain {who} offers {name} a string of silver to overtake it and turn it round before the lord sees the guard desert the procession.
 - The drum hears the home castle sounding the alarm and will let anybody with an ear against its hide hear the fire call.
@@ -857,29 +857,29 @@ drawn, and comes out when the matter turns.
 - The rings are genuine and the shrine strips all honours from the dead once their company has bowed.
 - The widow bought the arm from a battlefield picker and the reader will recognise the work of his disgraced apprentice.
 
-## At the foot of the castle road a stone used to test recruits has split down the middle under a slight woman's palm. The steward says anybody could have split it. The woman’s teacher {who} offers {name} a month of lessons to try the other stone with bare hands before the steward turns the woman away.
-- Both stones have been softened with vinegar and the woman will beg for silence if the second one breaks.
-- The woman trained ten winters for this morning and the steward has promised the last place to his own nephew.
+## At the foot of the castle road a stone used to test recruits has split down the middle under a woman’s palm still soft from washing rice. The steward says anybody could have split it. The woman’s teacher {who} offers {name} a month of lessons to try the other stone with bare hands before the steward turns the woman away.
+- She learnt to feel a split grain through water. A drop on the other stone will show where a careful hand can part it.
+- The steward trained for years to break that stone. He will accept her if she lets him try her grip before the recruits see.
 
 ## By a pond on the road to Kyoto a paper crane from the court has landed in a retainer's bowl and folded itself into a blank fan. The Shogun gives a clan one month after that warning. Messenger {who} offers {name} a horse to ride all night with the fan before the retainer eats it.
 - The court sent the warning to the retainer's lord and the retainer wants time to get his family off the estate.
 - A paper seller taught the crane its trick and the messenger wants to buy the clan's rice while the price is low.
 
-## At a barber's shelter on the northern road an old master has fallen asleep while his beard is being cut. Each severed hair has burrowed into the boards and the shelter is starting to move. Barber {who} offers {name} a silver razor to wake the master with a slap before the shelter reaches the cliff.
-- The master turns into a cedar in his sleep and his roots are seeking the stream below the cliff.
-- The master is human and the shelter's spirit wants him awake to hear what the barber promised for a steady hand.
+## At a barber's shelter on the northern road an old master has fallen asleep while his hundred-year beard is being cut. Each severed hair has burrowed into the boards and the shelter is starting to move. Barber {who} offers {name} a silver razor to wake the master with a slap before the shelter reaches the cliff.
+- He vowed to let it grow until his master came home. The hairs are carrying the barber to the spot where the old man's bones lie.
+- He once taught the whole village to walk in their sleep on night watch. His pupils downstairs have begun to march in step.
 
-## Beside a roadside forge a champion smith has missed the iron three times and driven her hammer clean through the anvil. The teacher’s pupils still hold the hot bar. Journeyman {who} offers {name} a new blade to take the hot tongs from the weakest pupil before the smith tries a fourth blow.
-- The smith has gone blind from the heat and will stop if a stranger asks her to feel the work.
-- The smith sees perfectly and wants the pupils to drop a bar she knows contains stolen shrine iron.
+## Beside a roadside forge a champion smith has missed the iron three times and driven her hammer clean through the anvil. The teacher’s pupils still hold the hot bar. Journeyman {who} offers {name} a new blade to take the hot tongs from the pupil who swore to let go last before the smith tries a fourth blow.
+- The smith can feel her father's hammer drawing her hand aside. He made the anvil around a blade he forbade the family to sell.
+- The bar has begun to flinch. The eldest pupil thanked the iron before work for the first time in a century. The smith heard it answer.
 
-## On a clay bank beside the pack road a dozen practice figures have got up and begun copying the last movements of a school of spearmen. Their points face the rice train. Potter {who} offers {name} a pack of good bowls to stand in front and demonstrate a deep bow before the figures charge.
-- The figures copy whoever stands nearest and will keep their heads down as long as their model does.
-- The figures obey only the dead master whose ashes went into the clay and regard a bow as leave to begin.
+## On a clay bank beside the pack road a dozen practice figures have got up and begun copying the unfinished morning drill of a school of spearmen. Their points face the rice train. Potter {who} offers {name} a pack of good bowls to stand in front and demonstrate a deep bow before the figures charge.
+- The spearmen left for castle service before teaching the salute. The figures will hold the first bow until the rice train answers.
+- The figures guard the clay bank for the potters' dead. A bow low enough to show the nape lets them recognise a family mark.
 
-## At a hostel below the volcano a guest has coughed up dry ash from an eruption due tomorrow according to the mountain priest. The same guest brought up pumice before the last one. Landlady {who} offers {name} a mule to climb through the fumes and wake the charcoal camps before dark.
-- The guest breathes through a crack in the mountain when asleep and can describe which camps the hot rock will reach first.
-- The guest works for a timber thief who needs the camps empty tonight to float the stolen cedars downriver.
+## At a hostel below the volcano a guest who once stood guard at the last field has coughed up dry ash from an eruption due tomorrow according to the mountain priest. The same guest brought up pumice before the last one. Landlady {who} offers {name} a mule to climb through the fumes and wake the charcoal camps before dark.
+- He took the mountain's breath into his chest so the village could flee the last eruption. The priest knows how much he can still hold.
+- The camps owe him a night off for every alarm he answered. He has come to collect because his old wounds hurt whenever the mountain stirs.
 
 ## Where the Long Road narrows between stone walls a lady's procession has halted before a barefoot man who will let nobody bow. Every person who bends the knee falls asleep. Footman {who} offers {name} a silk sash to go upright between the armed guards and tell the lady before the lady steps down to greet the man who raised the lady.
 - The falconer’s father brought the sleep home from a mountain shrine and knows a song that will wake the sleepers one by one.
@@ -895,17 +895,17 @@ drawn, and comes out when the matter turns.
 - The tree grew from a cutting in a castle garden and will quieten as soon as it hears how the other trees fare.
 - A guardian put an ear through a knot hole to catch timber thieves and is waiting for a buyer’s name.
 
-## On a black reef a mile offshore a diver has wedged both feet under a rock to keep from floating away. {who} offers {name} a pearl to cut a good pack strap into loops and fasten the diver to the reef. Otherwise the next swell will pull the diver loose and carry away the catch as well.
-- The diver swallowed air from a stranded whale and will float high above the water until somebody draws it out.
-- The diver has tied a net of valuable empty wine gourds under the water and refuses to let go of it.
+## On a black reef a mile offshore a diver with a reed between her teeth has wedged both feet under a rock to keep from floating away. {who} offers {name} a pearl to cut a good pack strap into loops and fasten the diver to the reef. Otherwise the next swell will pull the diver loose and carry away the catch as well.
+- Her sister on shore is giving her air at the cost of her own remaining breaths. She wants the line cut while her sister can still sing.
+- The reef took her mother's legs in payment for a pearl. She is trying to prise the old foot bones loose for a proper washing.
 
-## In a snow hollow beyond the last birches six dogs lie with their noses buried under one another’s tails. {who} offers {name} the warmest place among them for giving up a ration of dried fish to the dog on watch. If it leaves to hunt the things calling from the trees will have the camp to themselves.
-- The callers are hunters from Dog Ferry trying to recover a stolen team and will spare anyone who feeds the dogs.
-- The callers wear the skins of hunters and can copy every sound except the crunch of fish bones between teeth.
+## In a snow hollow beyond the last birches six dogs lie with their noses buried under one another’s tails. {who} offers {name} the warmest place among them for giving up a ration of dried fish to the dog on watch beside a ferry bell. If it leaves to hunt the things calling from the trees will have the camp to themselves.
+- The dogs know the voices of the drowned they failed to find. Ring the bell and they will lead the callers to the water.
+- The hunters outside promised the first fish to the dogs that rescued them. The dogs have kept them circling until somebody pays.
 
-## On a bare ridge above the crater a woman is flying a kite made of the battle flag of Kumaki. {who} asks {name} to take the line in bare hands for the price of a silver piece while they fetch a fresh reel. If the line breaks a whole company below will march into a bank of choking smoke.
-- The company follows the flag on orders from a captain who can see the safe ground only from this ridge.
-- The company is chasing a stolen flag and the woman means to lead it away from a camp of deserters.
+## On a bare ridge above the crater a woman is flying a kite made of the battle flag of Kumaki. {who} asks {name} to take the line in bare hands already checked for a clan line for the price of a silver piece while they fetch a fresh reel. If the line breaks a whole company below will march into a bank of choking smoke.
+- The soldiers were taught to follow their colours even blind. Tug the line in the rhythm of the retreat drum and they will turn.
+- The woman is the lord's discarded standard bearer. She wants the burns on her palms read beside the new man's before the castle pays him.
 
 ## In a grove of wild tea a monkey has put on a reader’s black coat and sits examining the wrists of its troop. {who} offers {name} a basket of first leaves to present a bare arm and keep the monkey busy while they recover the coat. Otherwise it will pick the seams apart looking for more sweets.
 - The coat belongs to a blind reader who carries sweets for the monkeys that lead the way through the grove.
@@ -915,37 +915,37 @@ drawn, and comes out when the matter turns.
 - The retainers are river spirits bound by the pegs and will go home downstream once the lowest robe comes free.
 - The retainers are flesh and blood and have sworn to stay in the pool until their washed robes reach the bank unaided.
 
-## In a salt marsh well beyond the western watch fires an old man crawls towards a flock of cranes with a nest strapped to his back. {who} asks {name} to lie still in the mud and make frog noises for an hour in exchange for a bottle of wine. Otherwise the cranes will leave before the old man gets close.
-- The old man raised the smallest crane and needs to cut a tight bronze ring off its leg before it flies south.
-- The old man sells crane feathers to court dancers and has a springy bamboo net folded inside the nest.
+## In a salt marsh well beyond the western watch fires an old man crawls towards a flock of cranes with a nest bound with shrine rope strapped to his back. {who} asks {name} to lie still in the mud and make frog noises for an hour in exchange for a bottle of wine. Otherwise the cranes will leave before the old man gets close.
+- The cranes nested on the western beacon. He swore to guard everything on the headland and has to light the fire tonight.
+- A crane brought his wife's comb home after a wreck. He has lined the nest with her hair as a return gift.
 
-## Far up a red mountain stream a camp of iron washers is eating cold rice beside a heap of dry firewood. {who} offers {name} a bag of iron sand to carry a live coal uphill in a cooking pot and light a fire on the next spur. Otherwise the washers will abandon their tools at dusk and go hungry tomorrow.
-- A beast that hunts by the smell of hot iron has settled above the camp and the washers want it drawn away.
-- The washers stole the sand and need a false campfire to bring the pursuing smiths within bowshot of an ambush.
+## Far up a red mountain stream a camp of iron washers is eating cold rice beside firewood stacked in the shape of a gate. {who} offers {name} a bag of iron sand to carry a live coal uphill in a cooking pot and light a fire on the next spur. Otherwise the washers will abandon their tools at dusk and go hungry tomorrow.
+- A rival clan owns the firewood. Smoke on the far spur will draw its patrol away long enough to carry out the washed sand.
+- The washers promised the first fire to the hill that gave them iron. They disagree about which summit heard them. Both have gone cold.
 
-## On an island of driftwood out of sight of land a ship’s cook has built a little stove out of ballast stones. {who} offers {name} a bowl of hot noodles to give up the last of a water bottle for the pot. Without fresh water the cook will pour in seawater and the castaways will drink it anyway.
-- The cook has promised the youngest sailor a hot meal before the crew decides by lot who takes the only raft.
-- The cook has a full rain tub hidden under the stove and sells cups of water to thirsty sailors after every meal.
+## On an island of driftwood out of sight of land a ship’s cook has built a little stove out of ballast stones still wearing their shrine ropes. {who} offers {name} a bowl of hot noodles to give up the last of a water bottle for the pot. Without fresh water the cook will pour in seawater and the castaways will drink it anyway.
+- The stones came from a village well. The cook thinks a taste of fresh water will remind them how to give it. One has begun to sweat.
+- The cook owes the first bowl to the drowned captain. His daughter insists the living eat first and will take the blame before the family shrine.
 
-## In the high grass of a deserted valley two wrestlers have worn a ring down to bare clay. {who} offers {name} a sack of barley to stand between them until moonrise and call the first knee to touch the ground. Without an umpire both wrestlers will claim the valley for winter grazing and drive their cattle in together.
-- The wrestlers own the herds and agreed to settle the matter here because neither can afford a town judge.
-- The wrestlers are hired hands whose employers have already sold both herds and will use the empty valley to grow poppies.
+## In the high grass of a deserted valley two wrestlers have worn their fathers' practice ring down to bare clay. {who} offers {name} a sack of barley to stand between them until moonrise and call the first knee to touch the ground. Without an umpire both wrestlers will claim the valley for winter grazing and drive their cattle in together.
+- Each inherited a bad knee along with his father's claim. The old men are in the grass coaching their sons to fall where the umpire cannot see.
+- The cattle belong to the same castle. The steward promised exemption from the next levy to the village that can feed them all.
 
-## In a lava tube under the southern hills a little stream of hot water runs through a row of human footprints. {who} asks {name} to put both feet in the hottest pair for ten breaths in return for a guide through the mountain. If the prints cool empty the trail of the lost potato diggers will end here.
-- The water takes the shape of the last travellers’ feet when heated by living flesh and the diggers went in barefoot.
-- The diggers died here last winter and {who} wants fresh burns to show a magistrate why the tunnel should be closed.
+## In a lava tube under the southern hills a little stream of hot water runs through a row of footprints deep enough to show the scars on each sole. {who} asks {name} to put both feet in the hottest pair for ten breaths in return for a guide through the mountain. If the prints cool empty the trail of the lost potato diggers will end here.
+- The diggers sold their road to a Needle Street artist. Their feet still follow it in sleep. A warm pair of heels will wake the guide.
+- The spring remembers weight. The last digger carried his father out on his back. A single walker will see only the way in.
 
-## On a steep shelf above the salmon falls a bear has laid out nine fish in a row and is waiting beside them. {who} offers {name} eight fish for carrying the ninth up a wet cliff to a bark shelter. Unless somebody accepts the bear will take the whole catch up and stay there for the winter.
-- A northern elder in the shelter taught the bear to bring supper and has room indoors for only one of them.
-- The shelter holds a trap set by southern fur traders and the bear wants a person to spring it first.
+## On a steep shelf above the salmon falls a bear has laid out nine fish with their heads towards the shrine in a row and is waiting beside them. {who} offers {name} eight fish for carrying the ninth up a wet cliff to a bark shelter. Unless somebody accepts the bear will take the whole catch up and stay there for the winter.
+- The bear fed a wounded shrine keeper last winter. He promised it shelter and now his successor refuses to share the roof.
+- A hunter inside offered the bear his share of the catch for sparing his son. The bear needs somebody to show it which share is his.
 
-## In a bamboo thicket three days from the coast a mast with blue Shiomi pennants sticks up through the leaves. {who} offers {name} a share of the cargo for climbing the swaying mast and cutting away the sail before the wind changes. Otherwise the hull will drag through the camp on the next gust.
-- A wave carried the ship here and the surviving crew have been using the sail to haul it slowly back to sea.
-- The hull grew from a shipwright’s discarded model and doubles in size each time the wind fills the sail.
+## In a bamboo thicket three days from the coast a mast with blue Shiomi pennants sewn from soup carriers' coats sticks up through the leaves. {who} offers {name} a share of the cargo for climbing the swaying mast and cutting away the sail before the wind changes. Otherwise the hull will drag through the camp on the next gust.
+- The shore pupils hauled the ship uphill as punishment for leaving the surf early. Nobody told them how to get it down again.
+- The cargo is a shrine carried inland after a wave. Its keeper promised to return by sea and the ship has begun the journey without him.
 
-## At a spring high above the snow line a hunter sits up to the chin in hot water while a white fox sleeps on the only bundle of clothes. {who} offers {name} a fine pelt to lend a coat for the walk back to camp. Otherwise the hunter will have to wait in the spring until the fox wakes.
-- The hunter stole the clothes from a sleeping fox wife and the fox intends to take them home at dawn.
-- The bundle belongs to the hunter and holds a litter of orphaned foxes that the old dog fox has just adopted.
+## At a spring high above the snow line a hunter sits up to the chin in hot water while a white fox sleeps on a bundle tied with the hunter's oath cord. {who} offers {name} a fine pelt to lend a coat for the walk back to camp. Otherwise the hunter will have to wait in the spring until the fox wakes.
+- The hunter promised the fox the coat off his back. It has waited all winter for him to take it off and will accept the loan instead.
+- He caught the fox at his mother's shrine eating her rice. He recognises the way it folds its paws and fears calling the keeper.
 
 ## On a shingle spit below the whaling grounds a great jawbone stands propped open with a pine trunk. {who} offers {name} enough oil for a winter to crawl inside and scrape a clan crest off a gold tooth. Once the pine splits the jaws will close and the clan will have proof that somebody killed its whale.
 - The hunters took the whale alive in their nets and killed it after recognising the gold work of the clan dentist.
@@ -955,157 +955,157 @@ drawn, and comes out when the matter turns.
 - The sleeper taps trees by day and the trees have begun collecting their share of sap at night.
 - The sleeper sells strips of skin in a hidden camp and pretends to walk asleep to keep the money from the family.
 
-## On a long bank of volcanic ash a line of round straw hats travels slowly uphill with nobody visible underneath. {who} offers {name} a guide to the next spring for digging a trench across their path before they reach a patch of green shoots. If they get through the last planting of mountain barley will go with them.
-- The hats shade tame burrowing boars that a farmer drives underground to turn the soil before sowing.
-- The hats belong to buried foot soldiers still marching under orders to strip every field between here and the castle.
+## On a long bank of volcanic ash a line of straw hats stitched with soldiers' names travels slowly uphill with nobody visible underneath. {who} offers {name} a guide to the next spring for digging a trench across their path before they reach a patch of green shoots. If they get through the last planting of mountain barley will go with them.
+- The village buried its defenders standing up. They still march when the barley drum sounds. Turn the drum towards the old camp.
+- The hats belong to the tax men. They crawl under the ash to see which families planted over the line their grandfathers agreed.
 
-## In the fork of a cedar above a flooded gorge a priestess is unpicking a thick shrine rope with a hairpin. {who} offers {name} a dry bed in the fork for cutting a length off a climbing rope to splice into the middle. If the shrine rope parts the tree will straighten and fling the whole camp into the gorge.
-- The priestess bent the tree to catch a raft of pilgrims and needs another arm’s length to set them on the bank.
-- The tree bent under a load of stolen shrine bells and the priestess is letting them down one at a time to buyers below.
+## In the fork of a cedar above a flooded gorge a priestess is unpicking a thick shrine rope with her mother's funeral hairpin. {who} offers {name} a dry bed in the fork for cutting a length off a climbing rope to splice into the middle. If the shrine rope parts the tree will straighten and fling the whole camp into the gorge.
+- Her mother tied the tree down to make a crossing. The daughter promised to free it at the funeral and the bearers are already climbing.
+- The spirit in the rope has felt every footstep across its back. It wants a traveller to carry part of the load willingly.
 
 ## On a windswept saddle between two smoking peaks a blindfolded swordsman has planted six school signboards in the gravel. {who} offers {name} one lesson in footwork for carrying the heaviest board down the far slope before the mist lifts. Otherwise the pupils climbing up will see their school among the beaten ones and disband.
 - The school lost fairly and its master sent {who} ahead to save the pupils from seeing the result before their last lesson.
 - The swordsman stole the boards during a fire and the approaching pupils can identify the scorch marks on the backs.
 
-## At the mouth of a cave in the sea cliffs a line of limpets runs round a sleeping woman’s waist like a belt. {who} offers {name} a basket of shellfish to blunt a knife levering the largest limpet free. If the tide reaches the belt first the whole bed will crawl back into the sea with the woman attached.
-- The woman is a shell diver who lay down in a nursery where the young fasten onto anything warm.
-- The woman grew the shells on purpose to breathe underwater and will demand payment for every one that comes loose.
+## At the mouth of a cave in the sea cliffs a line of limpets runs round a sleeping diver's wedding sash like a belt. {who} offers {name} a basket of shellfish to blunt a knife levering the largest limpet free. If the tide reaches the belt first the whole bed will crawl back into the sea with the woman attached.
+- She married into a shell gathering family. Each limpet marks a season of work her husband still owes the reef. The largest is his father's.
+- She promised to leave the first shell of each dive untouched. The bed is taking her back to put the first one where she found it.
 
 ## In a deep stand of paper mulberry a man of 90 is beating wet bark flat on a stone with the heel of a sandal. {who} offers {name} a waterproof cape to spend the afternoon beating beside the old man. Without a second hand the pulp will sour before the old man can finish a sheet big enough to wrap a body.
 - The old man promised a dying friend a burial free of clan colours and has only dyed cloth in camp.
 - The old man makes paper doubles for lords travelling to Hoshigura and needs a living model to wrap before the sheet dries.
 
-## On the ice of a crater lake a woman in a court robe has swept a patch clean enough to see a banquet laid out below. {who} offers {name} a gold cup to chop through the ice with a good axe and fish out the nearest dish. Otherwise the spring thaw will spill the banquet down a ravine.
-- The banquet sank during a winter outing and the court cook needs the dish to prove which guest brought poisonous fish.
-- The banquet is a reflection cast by hungry lake spirits and the first axe blow will let them up to feed.
+## On the ice of a crater lake a woman in a court robe has swept a patch clean enough to see a funeral banquet with the bowls still steaming laid out below. {who} offers {name} a gold cup to chop through the ice with a good axe and fish out the nearest dish. Otherwise the spring thaw will spill the banquet down a ravine.
+- The woman served the court in exile. She needs the dish to prove where her lord sat before the castle was lost.
+- The dead keep setting a place for their missing cook. His daughter knows which dish he ruined and will finish it if somebody brings it up.
 
-## In a pine camp above a deserted bay a runner has hung a pair of straw sandals from each branch of a fallen tree. {who} asks {name} to wear out a fresh pair running along the sharp reef for a share of a shinobi’s wages. Unless the soles look used by morning a search party will follow the runner inland.
-- The runner is laying false tracks for a family fleeing a clan levy and wants the search to end at the water.
-- The runner works for the search party and needs worn soles to match against prints left at the robbery of a clan pay chest.
+## In a pine camp above a deserted bay a runner has hung a pair of a different clan's sandals from each branch of a fallen tree. {who} asks {name} to wear out a fresh pair running along the sharp reef for a share of a shinobi’s wages. Unless the soles look used by morning a search party will follow the runner inland.
+- The runner wants the searchers to report a landing by rival clans. A single village hired the whole company to bring its daughters home.
+- The sandals are a recall sign. The runner's sister will recognise his limp in the wear and know which way to lead the searchers.
 
 ## On a lonely rock beyond the outer islands an old woman in a grey coat is trying to get a bronze bell into a fishing net without touching the rim. {who} offers {name} a passage home to dive under the rock and thread the net through a crack. Otherwise the rising sea will strike the bell before it can be muffled.
 - The woman guards a sleeping animal under the rock and the last stroke of the bell cost the islands two headlands.
 - The bell calls the guardian family home and the woman wants time to strip the copper roof off their empty hall.
 
-## On a bare crag above the cedar tops a falconer has found the lord's missing hawk with its jesses caught in a cleft. The bird strikes at every hand that comes near. {who} offers {name} a silver whistle to sacrifice a thick sleeve to the talons before the hawk breaks a wing trying to rise.
-- The falconer sold the bird to a rival clan and needs to remove its new owner's silver leg ring.
-- The bird escaped during a storm and its grateful owner has promised a gold piece for each sound wing.
+## On a bare crag above the cedar tops a falconer has found the lord's missing hawk with its jesses caught in a cleft. The bird strikes at every hand that comes near. {who} offers {name} a silver whistle to sacrifice a sleeve still bearing its owner's crest to the talons before the hawk breaks a wing trying to rise.
+- The hawk was trained to take a crest from a fallen officer. Show it the lining and it will let the hand through.
+- The lord gave the hawk to a rival and called it lost when no return gift came. The rival's glove is still wedged in the rock.
 
-## Inside the rim of a smoking mountain a sulphur gatherer has stopped answering the calls of the women above. His basket still comes up full each time they pull. {who} offers {name} half the yellow cakes to go down on the next rope and look before the women cut their losses and leave.
-- The gatherer has gone deaf after a fall and is filling baskets to show that he can still work.
-- The gatherer fled through a side cleft and a gang working the other slope is sending up worthless yellow clay.
+## Inside the rim of a smoking mountain a sulphur gatherer has stopped answering the calls of the women above. His grandfather's hundred-year basket still comes up full each time they pull. {who} offers {name} half the yellow cakes to go down on the next rope and look before the women cut their losses and leave.
+- The basket has taken over the work. It wants the old man's share for his widow and keeps sending the new gatherer away.
+- The women agreed to sing the hauling count until his shift ended. He heard the mountain sing his answer and is afraid to interrupt.
 
-## In a cedar valley three days above the rice terraces two castle surveyors have driven their stakes on opposite sides of a hamlet of six roofs. Both lords will collect rice here in autumn. {who} offers {name} winter shelter to spend a day clearing ivy off the boundary stones before the surveyors go home.
-- The stones grant the hamlet to a shrine that asks for one basket of chestnuts each year.
-- The stones put the hamlet under a third lord whose tax men gave up looking for it years ago.
+## In a cedar valley three days above the rice terraces two castle surveyors have driven their stakes on opposite sides of a hamlet of six roofs. Both lords will collect rice here in autumn. {who} offers {name} winter shelter to spend a day clearing ivy off the boundary stones with bowls set at their feet before the surveyors go home.
+- Each stone bears a lord's sworn refusal to accept charity. The hamlet fed both armies in the ash winter and has kept the empty sacks.
+- The hamlet was given to the family that keeps the pass shut. That family answers no letters. A fresh bowl has appeared by each stake.
 
 ## On an island in a high lake two girls of 14 missing from a fishing camp are eating roast duck beside a snug bark hut. Their fathers are searching the far shore. {who} offers {name} a duck to swim across with word before the men start dragging the deep water with hooks.
 - The girls built the hut last summer and want their fathers to see how well they can live by hunting.
 - The girls found the hut this morning and its owner has just recognised the feathers of his best decoy duck.
 
-## In a hollow under the snow line a deserter from Kumaki has been teaching three other runaways the calls of the castle night watch. Tonight a patrol will come close enough to answer. {who} offers {name} a fur lining to spend the cold hours on the ridge calling out any change of course before the patrol reaches camp.
-- The deserter wants to slip back into the ranks and has promised to bring the other three in bound.
-- The deserter means to lead the patrol away while the others carry a lame companion through the pass.
+## In a hollow under the snow line a deserter from Kumaki has been teaching three other runaways the castle calls for coming home wounded. Tonight a patrol will come close enough to answer. {who} offers {name} a fur lining to spend the cold hours on the ridge calling out any change of course before the patrol reaches camp.
+- The patrol captain promised to carry back any comrade who answered. The deserter wants him to hear how many he left behind.
+- The three served as hired substitutes. They want the patrol to recognise their voices before the rich families take their service rings.
 
-## At a hermitage deep in the northern birches an old nun has laid her winter stores out for the mice. She says her successor was due at first frost and she has waited long enough. {who} offers {name} a bearskin to carry the rice back into the loft before the nun leaves for the coast.
-- The successor died on the climb and the nun has decided to follow a trail of mice to find the body.
-- The successor arrived a week ago and has been hiding in the loft to avoid sharing the stores with the nun.
+## At a hermitage deep in the northern birches an old nun has set rice before the mice in tiny shrine bowls. She says her successor was due at first frost and she has waited long enough. {who} offers {name} a bearskin to carry the rice back into the loft before the nun leaves for the coast.
+- The mice kept the old name boards dry through a flood. She promised them the first meal of every winter. Her successor brought a cat.
+- Her successor returned from service with hearing so sharp the mice keep him awake. He is sleeping outside until the last guest leaves.
 
-## In a cove beyond the last inhabited island a kelp cutter has dragged a great wet sheet of weed across the mouth of a cave. A Shiomi boat is coming round the point. {who} offers {name} a year's salt to hold the slippery lower edge under water until the sailors pass or spot the opening.
-- The cave shelters escaped oarsmen and one sailor aboard has been paid to look for their cooking smoke.
-- The cave holds a second boat loaded with archers waiting for the Shiomi stern to come within range.
+## In a cove beyond the last inhabited island a kelp cutter has dragged a sheet of weed over a freshly tied shrine rope across the mouth of a cave. A Shiomi boat is coming round the point. {who} offers {name} a year's salt to hold the slippery lower edge under water until the sailors pass or spot the opening.
+- The cave shelters a pupil who left the surf to rescue a drowning teacher. Both want the tide to turn before the captain counts heads.
+- The cave holds the old fishing markers. The cutter's grandfather moved them to end a fight. The boat carries men who want the fight reopened.
 
-## High on a slope of black cinders a family digging for the bones of a buried village has uncovered a stone with the crest of House Haikage. The eldest son wants to break it open. {who} offers {name} a silver brooch to get down in the pit and brush the inscription clean before the first hammer blow.
-- The inscription names the families buried below and the eldest son will stop when he sees his mother's name.
-- The inscription gives the weight of silver sealed inside and the eldest son has promised every piece to his creditors.
+## High on a slope of black cinders a family digging for the bones of a buried village has uncovered a stone with the crest of House Haikage. The eldest son says a son owes his father the first blow. {who} offers {name} a silver brooch to get down in the pit and brush the inscription clean before the first hammer blow.
+- His father swore to dig out the village before going home. The stone lists the men who agreed to take his turn when he died.
+- The inscription records a gift of food to the starving House. A steward pays the son to break it before anyone reads who once fed the clan.
 
-## Among the high yews above a gorge a bowyer has sawn halfway through a trunk that leans over a camp of sleeping log drivers. The wind is opening the cut. {who} offers {name} a hunting bow to race down the loose shale and rouse the men before the tree falls across their shelters.
-- The bowyer started work before the men arrived and will give up the timber to make good their losses.
-- The bowyer waited for the men to sleep because they drove a raft over his brother last spring.
+## Among the high yews above a gorge a bowyer has sawn halfway through a trunk bound with an old bowstring that leans over a camp of sleeping log drivers. The wind is opening the cut. {who} offers {name} a hunting bow to race down the loose shale and rouse the men before the tree falls across their shelters.
+- A master's last bow broke here. His pupils tied the string round the nearest yew and promised the next bow to whoever slept beneath it.
+- The drivers cut the roots to float the tree free. The bowyer wants only the strip that grew round his father's practice arrows.
 
-## In a thicket of dwarf bamboo a boar hunter lies on a hurdle beside the fresh carcass of a sow. Two neighbours have come to claim the kill for their traps. {who} offers {name} a haunch to put both hands inside the belly and find the hunter's arrowhead before the neighbours carry the sow away.
-- The hunter shot the sow running free and the broad head bears the crest of the castle armoury.
-- The sow died in a snare and the hunter's wife will slip a loose arrowhead into any hand held out.
+## In a thicket of dwarf bamboo a boar hunter lies on a hurdle beside the fresh carcass of a sow. Two neighbours have come to claim the kill for their traps. {who} offers {name} a haunch to put both hands inside the belly and find the family's barbed arrowhead before the neighbours carry the sow away.
+- The hunter swore to feed the widow of the last man he beat in a duel. She forged the head and will know its bite.
+- The neighbours trapped the sow alive. The hunter ended its pain. His family give the whole kill to whoever takes that duty.
 
-## Below a fresh snow slide on a northern peak a searcher has heard tapping under a slab of ice. The rest of the party are packing up because the slope above has begun to crack. {who} offers {name} a gold clasp to stay behind and dig a breathing hole while they shore up the slab.
-- A trapped guide is tapping with a knife hilt and has enough space beside him for two people if the slope comes down.
-- The sound comes from a loose buckle on a buried pack and the guide is watching from cover with a drawn bow.
+## Below a fresh snow slide on a northern peak a searcher has heard a castle drill tapped out under a slab of ice. The rest of the party are packing up because the slope above has begun to crack. {who} offers {name} a gold clasp to stay behind and dig a breathing hole while they shore up the slab.
+- A buried recruit is keeping the count for his mates to breathe together. He missed the last beat to listen for an answer.
+- A wooden training arm woke during the slide. It still strikes whenever the man pinned beneath it tries to rise without using his hands.
 
-## On a ledge behind a mountain fall a clan scout has found a dry path that comes out above a rival castle. His companion wants the entrance closed with stones before either reports home. {who} offers {name} a share of the scouting fee to go through the icy spray and see where the footprints lead first.
-- The prints belong to castle servants who use the path to bring food to an outlawed sister.
-- The scouts made the prints themselves walking backwards and want somebody else to spring the traps they laid last autumn.
+## On a ledge behind a mountain fall a clan scout has found a dry path that comes out above a rival castle. His companion wants the entrance closed with stones before either reports home. {who} offers {name} a share of the scouting fee to go through the icy spray and see where the wet prints of bare feet lead first.
+- The path is for carrying the lord's family out in a siege. The companion's people oil its hinges for both castles.
+- The feet belong to pupils lent to the rival clan. They come home every night to do the chores their parents can no longer manage.
 
-## In a green ravine far inland a copper seeker has brought up a lump of metal with a strand of hair beaten into it. The other diggers refuse another shift until they know whose grave they have opened. {who} offers {name} a week's wages to squeeze down the shaft with a lamp before the camp breaks up.
-- The shaft breaks into a tomb where a clan buried its dead in masks hammered over their own faces.
-- The shaft reaches a smith's rubbish pit and the hair comes from a broken brush used to spread flux.
+## In a green ravine far inland a copper seeker has brought up a lump of metal with a lock of a retainer's hair beaten into it. The other diggers refuse another shift until they know whose grave they have opened. {who} offers {name} a week's wages to squeeze down the shaft with a lamp before the camp breaks up.
+- The copper came from a bell cast with the hair of men who promised to answer it. Strike it and their families will come armed.
+- A smith paid his debt in hair when the clan took his tools. His descendants still owe the metal and have followed the diggers.
 
-## In the reed beds of an inland sea two duck catchers have stretched a net between their punts and caught a third punt under it. A woman underneath is banging on the hull. {who} offers {name} a share of the catch to wade into the sucking mud and lift the weighted edge before the woman runs out of breath.
-- The woman was stealing ducks and will run for the bank with a bird tucked under each arm.
-- The woman owns all three punts and went under while teaching her sons how to turn a capsized boat.
+## In the reed beds of an inland sea two duck catchers have stretched a net between their punts and caught a third punt under it. A woman underneath is beating a challenge on the hull. {who} offers {name} a share of the catch to wade into the sucking mud and lift the weighted edge before the woman runs out of breath.
+- She guards the reed beds for a village that feeds her first. She will take help from a victor in a contest of breath.
+- The woman is calling her tame ducks. She taught them to lift the net for neighbours who once let her family fish here.
 
-## On the far side of an uninhabited island a wrecked crew is fitting benches to a boat made from the cabin roof. The captain has reserved the last seat for a chest of the lord's gifts. {who} offers {name} a place aboard to help tip the chest into the surf before the captain brings down the armed escort.
-- The crew can buy passage home with one cup from the chest and intend to dive for it after the escort leaves.
-- The chest holds stones because the captain divided the gifts among the crew at sea and now needs a witness to their loss.
+## On the far side of an uninhabited island a wrecked crew is fitting benches to a boat made from the cabin roof. The captain has reserved the last seat for a chest of return gifts due at high tide. {who} offers {name} a place aboard to help tip the chest into the surf before the captain brings down the armed escort.
+- The gifts are empty boxes. The captain will kneel in one at the other end to offer his service for the cargo lost.
+- The captain has forgotten to count himself. His crew learnt that habit at Oshima and will leave the gifts if he agrees to come.
 
-## In a hollow of white earth under the mountain pines two porcelain makers have met at the only seam of fine clay either has found in years. One is building a fence round the spring that softens it. {who} offers {name} six cups to spend the day cutting a channel to the other pit before the fence closes.
-- The makers are estranged sisters and their mother has promised the family kiln to the first to bring home workable clay.
-- The makers work together and want a stranger blamed when the diverted spring floods the clay beds of a third potter.
+## In a hollow of white earth under the mountain pines two porcelain makers have met at the only seam of fine clay either has found in years. One is building a fence round the spring where both families wash their dead that softens it. {who} offers {name} six cups to spend the day cutting a channel to the other pit before the fence closes.
+- The makers each owe a replacement for the same cup smashed at supper in Small Cups. The winner gets the court order for winter.
+- The spring gives fine clay only below the place where a mourner kneels. Each family has been sending its oldest member to weep upstream.
 
 ## On a windward headland far from any landing an exile has spent nine winters building a stone house. Today a boat has brought word that the lord will let him go home. {who} offers {name} the house to keep a fire in it through winter because the exile will lose heart and miss the boat if it stands empty.
 - His wife is coming out on the next boat and he has gone to meet her halfway.
 - His wife died before his sentence began and the exile wants smoke above the house to deceive a man sworn to kill him.
 
-## Beneath the red pines high above Kyoto a mushroom picker has covered a fine crop with fallen needles. The castle buyers are coming up with baskets and the picker's mother has just taken sick. {who} offers {name} half the sale to stay all night guarding the patch against rival pickers who have already found the camp.
-- The mother ate one mushroom raw and will return with a doctor to destroy the whole crop.
-- The mother sprained an ankle and has sent the rivals to bid against the castle for the first picking.
+## Beneath the red pines high above Kyoto a mushroom picker has covered a ring of mushrooms growing round a discarded mask with fallen needles. The castle buyers are coming up with baskets and the picker's mother has just taken sick. {who} offers {name} half the sale to stay all night guarding the patch against rival pickers who have already found the camp.
+- The mask was his mother's. The court paid her to retire and promised her everything that grew from her last performance.
+- The mushrooms belong to the keeper of the pine. His mother ate the first without asking. The rivals brought an offering she could never afford.
 
-## In a dry fold of the volcanic hills a well digger has struck fresh water under a bed of warm stone. Three thirsty hunters are lowering a fourth head first to drink. {who} offers {name} a deerskin to cut a good water bottle into a dipping cup before the man slips out of their hands.
-- The hunters lost their cups in a river crossing and will guide anyone who helps to a sheltered camp.
-- The hunters have plenty of cups and are lowering a prisoner to make him tell where he buried their skins.
+## In a dry fold of the volcanic hills a well digger has struck fresh water under a bed of warm stone. Three thirsty hunters are lowering a fourth head first to greet the new tenant. {who} offers {name} a deerskin to cut a good water bottle into a dipping cup before the man slips out of their hands.
+- The hunters swore the finder would drink first. The digger wants the cup lowered past their friend to the stone that broke the crust.
+- The man below hears the dead. His companions usually seat him by the door. Today they want him to ask who owns the water.
 
-## On a plain of black glass below a spent crater a stone cutter has found a slab big enough for the polished floor of a lord's audience room. A crack is running out from the first wedge. {who} offers {name} a silver piece to blunt a good blade scoring a line across the slab before it splits lengthways.
-- The lord ordered two equal panels and the cutter can still save the contract with a straight break.
-- The lord ordered one piece and the cutter means to put the ruined job on whoever touches it last.
+## On a plain of black glass below a spent crater a stone cutter has found a slab big enough for the mirror floor of a lord's audience room. A crack is running out from the first wedge. {who} offers {name} a silver piece to blunt a good blade scoring a line across the slab before it splits lengthways.
+- The lord wants to see the wrists of men bowing before him. The cutter's brother wears a rival line under his cuff.
+- The lord's wife wants a floor that shows who stands behind her blind. The cutter promised his own blade would never touch her glass.
 
-## At a natural arch over a deep forest gorge a shrine carpenter has started knocking out the wooden steps on the far side. A party of elderly pilgrims is halfway across. {who} offers {name} a stout climbing staff to crawl along the narrow crown and get the carpenter to stop before the pilgrims reach the drop.
-- The carpenter saw the stone shifting under the steps and has cut a safer descent behind a bush.
-- The carpenter has sold the steps for firewood and will demand the price of the timber to put them back.
+## At a natural arch over a deep forest gorge a shrine carpenter has started knocking out the steps bearing his father's name on the far side. A party of elderly pilgrims is halfway across. {who} offers {name} a stout climbing staff to crawl along the narrow crown and get the carpenter to stop before the pilgrims reach the drop.
+- The pilgrims promised to climb barefoot on stone. The carpenter was hired to remove the stairs by the first man across.
+- The carpenter inherited the duty of turning back anyone who hears the gorge answer a footfall. One extra pair of steps has sounded all morning.
 
-## On an upland meadow beyond the last watch hut a horse breaker has slipped a halter over a wild mare for the first time. The rest of the herd is gathering behind her. {who} offers {name} a colt to stand in the open shaking a rain cape until the breaker gets clear of the closing ring.
-- The herd follows the mare and will settle if the breaker takes the halter off and walks away.
-- The herd belongs to northern traders who trained the horses to close on a raised cape and wait for feed.
+## On an upland meadow beyond the last watch hut a horse breaker has slipped a halter painted on the inside over a wild mare for the first time. The rest of the herd is gathering behind her. {who} offers {name} a colt to stand in the open shaking a rain cape until the breaker gets clear of the closing ring.
+- The paint marks the mare for a Sendai rider. The breaker must show it rubbed into his own palms before her family accepts his claim.
+- The herd learned to close ranks from old war horses. A cape shaken like a surrender flag will bring every animal to its knees.
 
-## At a deserted lookout above the outer islands a woman has seen a fleet from the Empire making for a bay with no guard. Rain has soaked the beacon wood. {who} offers {name} a gold earring to burn a pack and its dry lining under the brush before the ships round the cape unseen.
-- The ships are rice carriers blown off course and a warning fire will bring out the pilots they need.
-- The ships are island raiders under foreign colours and the fire will tell them the watch has returned.
+## At a deserted lookout above the outer islands a woman has seen a fleet from the Empire making for a bay whose last guard died this morning. Rain has soaked the beacon wood. {who} offers {name} a gold earring to burn a pack and its dry lining under the brush before the ships round the cape unseen.
+- The guard's widow has promised to finish his watch. The ships carry rice for Hakata and have mistaken his funeral smoke for a landing signal.
+- The village sent its strongest backs to the harvest. The widow wants the fish sellers called out as their grandmothers were at the last landing.
 
-## Deep in a stand of old bamboo a flute maker has heard a man calling from inside a bundle of canes bound for the river. The cutters are rolling the bundles downhill one by one. {who} offers {name} a silver knife to scramble onto the moving pile and cut the bindings before it reaches the water.
-- The man hid among the canes to escape a collector and will dive for cover as soon as he is free.
-- The cutters bound their foreman inside for withholding wages and have a net ready at the foot of the slope.
+## Deep in a stand of old bamboo a flute maker has heard a man reciting his debts from inside a bundle of canes bound for the river. The cutters are rolling the bundles downhill one by one. {who} offers {name} a silver knife to scramble onto the moving pile and cut the bindings before it reaches the water.
+- He sold his breath to the flute maker for a season. The canes took it all at once. His wife can name the day it falls due.
+- The cutters tucked their master's name board inside. He wants his eldest son to hear what the family owes before the river takes it.
 
-## On the highest ridge of a small island a painter has finished a map for the Shogun showing every creek where a boat can land. A gust has taken the wet sheet down a cliff. {who} offers {name} a copy to climb down for it before the gulls tear it up for their nests.
-- The painter left out a smugglers' inlet and needs the sheet back to correct it before an inspector arrives.
-- The painter marked every inlet accurately and a smuggler waiting below will offer gold to paint one out.
+## On the highest ridge of a small island a painter has finished a map painted on his own coat lining for the Shogun showing every creek where a boat can land. A gust has taken the wet sheet down a cliff. {who} offers {name} a copy to climb down for it before the gulls tear it up for their nests.
+- He refused the Shogun's paper for fear of leaving a copy at court. The lining bears his wife's family crest over a forbidden landing.
+- He has mapped the island as it stood before the wave. He wants the fishing families to keep rights to the ground where their houses stood.
 
 ## In a cave above the cedar mist a young woman with the black forehead mark of a convict is filing through an iron collar. The sound carries down the valley where a search party has camped. {who} offers {name} a string of pearls to pound rice in a stone hollow until the last link parts or the searchers arrive.
 - The woman served her sentence and the search party wants the pearls she found while working on the coast.
 - The woman escaped yesterday and the search party includes her sister carrying the key and a change of clothes.
 
-## Across a game trail in the high birches a trapper has found a neighbour's foot caught in a loop meant for deer. The bent sapling will spring upright when the catch comes free. {who} offers {name} a winter hat to hang by both hands from the trunk while they ease the loop off before the foot turns black.
-- The neighbour came to empty the traps and has a sack of fresh hides within reach under the leaves.
-- The neighbour set the loop to catch the trapper and forgot which side of the log was safe.
+## Across a game trail in the high birches a trapper has found a neighbour's foot caught in a deer loop made from a shrine rope. The bent sapling will spring upright when the catch comes free. {who} offers {name} a winter hat to hang by both hands from the trunk while they ease the loop off before the foot turns black.
+- The neighbour took the rope down to free the tree's tenant. He wants the loop left whole so he can put it back.
+- The trapper promised the first catch to the keeper. The neighbour is the keeper's husband. He would like to be taken home on foot.
 
-## In a mountain clearing a camp of nettle weavers has hung the season's thread between two dead trees. A grass fire is coming up the slope faster than the women can wind it in. {who} offers {name} enough thread for a coat to spend the next few minutes beating down sparks with a travelling cloak.
-- The weavers lit the fire to clear next year's ground and will pay for every hole in the cloak.
-- A rival village lit the fire and has men waiting downhill to carry off the thread as it comes off the trees.
+## In a mountain clearing a camp of nettle weavers has hung thread spun for the Shogun's travelling household between two dead trees. A grass fire is coming up the slope faster than the women can wind it in. {who} offers {name} enough thread for a coat to spend the next few minutes beating down sparks with a travelling cloak.
+- The weavers knotted a season of unpaid wages into every length. Their steward would rather face the fire than deliver the account.
+- The thread is for coats hired out to poor lords' followers. Each family expects a coat in return for its share of the work.
 
-## In a shelter dug into a bank of pumice four prospectors have diced away the provisions for the journey home. The winner means to leave alone at dawn. {who} offers {name} a share of the silver ore to stake three days of food on one last throw before the winner packs the dice away.
-- The winner learnt to weight dice at a Kyoto gaming house and will refuse to let anyone else supply a pair.
-- The dice are fair and the winner means to fetch help for companions too weak to make the climb out.
+## In a shelter dug into a bank of pumice four prospectors have diced away the provisions for the journey home. The winner will leave alone after a reader visits at dawn. {who} offers {name} a share of the silver ore to stake three days of food on one last throw before the winner packs the dice away.
+- The winner wants the debts cut before sharing breakfast. His father fed this crew all winter and died without a mark to show for it.
+- The winner has no room left on his arm for what he owes the others. He wants to pay them in food before his eldest inherits.
 
-## At the bottom of a quarry lost among cedars a mason has finished cutting a castle cornerstone wider than the gap between the walls. His men have begun to prise a wall apart. {who} offers {name} a week's pay to climb the loose face and knock the overhang down first before it drops on the men below.
-- The gap narrowed in last night's tremor and the mason has measured a second crack running under the camp.
-- The mason measured wrongly and hopes a fall of stone will bury the proof before his eldest pupil arrives.
+## At the bottom of a quarry lost among cedars a mason has finished cutting a castle cornerstone carved with a single open eye wider than the gap between the walls. His men have begun to prise a wall apart. {who} offers {name} a week's pay to climb the loose face and knock the overhang down first before it drops on the men below.
+- The stone must watch the pass. The mason turned it sideways once and felt it flinch when the wall scraped its lid.
+- His lord ordered the stone wider than his rival's gate. The men measured the wrong gate and have volunteered to bear the extra weight.
 
 ## On a little shelf above a cloud bank two young retainers of rival houses have come to take their marriage marks in private. The cutter wants a witness from outside both clans. {who} offers {name} a gold comb to bare an arm for the witness mark before the couple go back to separate castles at dusk.
 - The families approved the marriage privately and will reward a witness who can prove neither side asked first.

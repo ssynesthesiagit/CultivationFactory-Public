@@ -10,7 +10,7 @@ trades: Buy a door that swings freely at sea and earn a say in whose roof goes u
 - The Key Garden | Locks hang from a dead tree in the sand. Turn a key in the right one and the locksmith gives you back your deposit.
 
 # People
-- Tali Vun | The Swing Beach | At 39 the door hanger has a crooked shoulder and nudges visitors gently to see which way they give. | She has built a door her father cannot push open. She offers a carved panel for a spring that yields to his walking stick.
+- Tali Vun | The Swing Beach | At 39 the door hanger has a crooked shoulder and nudges visitors gently to see which way they give. | Father's door is too heavy for him. The fleet challenges his vote. A carved panel for a hinge he can work by stick.
 - Moro Ket | The Sill Raft | A threshold maker of 56 with very high arches, he walks in wet sand to study his tracks. | He promised a captain a sill that keeps out seawater. He will fit a cabin free for a witness to the height of yesterday's wave.
 - Vemi Dai | The Bark Parlour | This bark cook of 71 has round brown arms and takes a particular interest in unfamiliar surnames. | Her son came back using his employer's name. She offers a bed all winter to anyone who gets him to sit at her fire.
 - Palo Vim | The Key Garden | The locksmith is 24 and has a front tooth filed to the shape of his first key. | He has locked his tools inside a chest he made for a joke. A free lock goes to anyone who opens it without laughing.

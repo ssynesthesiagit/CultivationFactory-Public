@@ -27,16 +27,16 @@ Seen: A messenger drinks from the cup and holds it up to the light. She rubs one
 Seen: A month later a matching cup arrives in pieces. She counts the legs on the horse and pays the messenger for five nights.
 Cover: She matches the Suzuran supper glaze before morning and paints rude pictures on the trials for her friends.
 Knot: So sends the trick inland to her. She keeps the count of nights at sea for Boru in glaze that survives a soaking.
-Wants: Get her a look at the first supper bowl. She thinks the aunt was riding a donkey and the whole score is wrong.
+Wants: A grandson to take the long nights his grandfather lost. He has come to pay in cash and she is ashamed for him.
 Says: "It had six when it left here. How many nights did you spend ashore?"
 Knows: A fresh match for the lord's service still takes a thumb mark under the foot at dawn. The house pays double for a cup fired yesterday.
 
 ## Min Haishun | roof caller, he, 38 | empire, Wanghai | 0 none
-Seen: He calls the name of a ship over the roofs and six people on the next bench start adding up on their fingers.
+Seen: He calls the name of a ship over the roofs. The harbour master sends a duck wing with the tip cut off. He wraps it for the tea train.
 Seen: When the wreck buyers climb up he asks them to save a box too flat to hold a single silver ingot.
 Seen: The ship comes in safe. He takes the box up to the bench and every one of the six produces a dinner bill.
 Cover: He rents roof seats by the watch and has a fine eye for imperial ships coming back from the islands.
-Knot: He puts the trick aboard for So and collects the box from Dong. His seat came with a bill for a night his grandfather spent looking for the ship.
+Knot: He puts the trick aboard for So and collects the box from Dong. His seat came with a bill for a night his grandfather spent looking for the ship. The ship has lost a hand. Boru will read the clipped wing as a challenge and ride to meet the wrong man.
 Wants: Identify a sail seen beyond the harbour for two mornings running. His roof guests are eating him out of house and home.
 Says: "A wreck would cost me less. They go home once they've got their timber."
 Knows: The first household to name a wreck can choose a spar before auction. The harbour clerk takes a roof full of witnesses over a captain's denial.
@@ -57,7 +57,7 @@ Seen: A grease seller gives him a lump of fat with the face of a playing card pr
 Seen: He fits the card into the print and walks back to the place where the cart lurched. Four more faces look up from the mud.
 Cover: He fetches things dropped by the moving City and charges by the distance he has to walk to catch it again.
 Knot: Kinu sends him the box by the returning ship and tea train. He delivers it to old Orchi and reads the new charges aloud until she throws something.
-Wants: Get a wagon owner to stop for a quarter hour while he searches the underside for the missing aunt of pots.
+Wants: A man who heard the debt spoken. He will ride all winter for that man. Min has sent a beautiful bill.
 Says: "The price goes up with every step you take away from me. Think about it sitting down."
 Knows: A cart greased at the last yard leaves a white rim on the rut for half a day. Follow it to find the slowest wagon.
 
@@ -67,6 +67,6 @@ Seen: She lowers one brick into a weighing pan and breaks it clean in half with 
 Seen: A rider gets the half brick in a parcel addressed to a porcelain merchant. She makes him swear the old man will open it himself.
 Cover: She remembers the price of tea before the present chalk line was drawn. Buyers still ask her to settle the small fractions.
 Knot: Boru brings her the trick. She sends her answer straight to Dong for the sea road. She has held the highest aunt for nine years.
-Wants: Get a doctor in Hakata to take a pulse over a fence without giving away who paid for the visit.
+Wants: A doctor in Hakata who will give the bad news first. The last wrote so kindly she nearly sent a funeral gift to a living man.
 Says: "He owes me a horse. I'd like him well enough to ride it here."
 Knows: The broken tea under the chalk belongs to the hands on duty when it fell. The oldest catcher remembers exactly where yesterday's line ran.

@@ -288,7 +288,7 @@ def test_a_signboard_is_fought_for_in_two_bouts_and_taken_or_handed_back(play, m
     world.bodies.goes["won"] = 0
     play.act(who, "Mud.", "TIME | 1 hour", kind="hall", text="The Hall of Wet Feet")
     seen, told = fights("The pupil is down.")
-    assert seen["fight"]["names"][1] == "Shallow Jinpachi" and hall(seen, "The Hall of Wet Feet")["now"] == 2 and "The water has come up by a hand" in told
+    assert seen["fight"]["names"][1] == "Shallow Jinpachi" and hall(seen, "The Hall of Wet Feet")["now"] == 2 and halls.every("yamato")["The Hall of Wet Feet"]["between"] in told
     seen, told = fights("The master is down.")
     assert not seen["fight"] and hall(seen, "The Hall of Wet Feet")["now"] == 3 and seen["place"]["name"] == "The Hall of Wet Feet" and "holds it out to" in told
     seen = play.act(who, "Barnacles.", "TIME | 1 hour", text="Take the signboard? I do.")

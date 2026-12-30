@@ -32,7 +32,7 @@ Against: The Long Rungs | The callers sell the best addresses below to visiting 
 With: The Long Rungs | Only a watcher above can tell which two divers came up from the same bed.
 
 # Goings
-- A customer has put his ear through the supper slit and come away with a little mustard on it.
+- A bride slips her left arm through the sail. The groom has stopped chewing.
 - Akenami has surfaced pouring tea from a pot with no bottom.
 - The two reflections of a bride have different opinions about the length of her nose.
 - A ladder caller is giving directions to a kitchen she last visited when she was six.

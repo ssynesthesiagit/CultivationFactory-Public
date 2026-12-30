@@ -8,7 +8,7 @@ Eat the leaf folded twice and a fresh sickle cut shuts up before the next row.
 1 | Amahara | sits
 In the pools left by the morning tide below the drying racks, a row of stiff pink shoots grows on a single root. Little silver fish go between the teeth in turn.
 Draw your hair through the teeth till the root comes loose in the sand. Anyone who pulls it out by hand has to sit quite still while the fish clean under their nails.
-The divers eat the teeth in spring to carry a little more qi in the muscles round the ribs.
+Divers chew the teeth for qi in the ribs. In spring they crack a shell there to prove it.
 
 ## The Spare Bow
 2 | Tsuruno | mends

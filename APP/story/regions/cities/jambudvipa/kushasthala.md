@@ -79,7 +79,7 @@ With: Ring Gap | The widows give the brotherhood a practice ring for each new po
 # Goings
 - A pilgrim who sat the hour at Single File has gone back to fetch his other sandal and the queue has welcomed him at the far end.
 - A grass snake and a cutter have met head on between two furrows and are exchanging family news while their grandmothers decide which must reverse.
-- The usher has laid a blade of fresh grass across a bowl of milk and the milk has parted neatly down the middle.
+- A blade of oath grass has parted the milk. The usher is asking very gently what the dairyman promised the calf.
 - Pavvi has spent her breakfast copper on a man to take delivery of her breakfast and the baker has gone to find her work.
 - A householder has left his roof place to a neighbour in his will and the neighbour has come up with a wet rope to see how ill he is.
 - A cartload of unsheathed seats for Suvarnapatha stands in the trench with flowers on the pole for the two fingers the toll keeper lost when he broke his word.

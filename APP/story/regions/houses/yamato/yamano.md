@@ -301,4 +301,4 @@ Its rule: Leave the door open a hand's breadth at dusk so the old nurse can hear
 # Corners
 - The Listening Paddock: the horses stand with their heads over the fence looking the way the post wife looks.
 - The Half Fare: a bench halfway down the street where hired relatives sit till they are told how near to come.
-- The Old Rushes: worn mats go over a pole by the river and the sparrows walk in and out of the ends.
+- The Old Rushes: a woman unpicks the mats of pardoned men. She sells a strand to each rider.

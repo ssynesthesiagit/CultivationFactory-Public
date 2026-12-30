@@ -299,6 +299,6 @@ Its rule: Pin the plan back in place after entering. If a visitor spots the door
 - The husband is a violent man who followed {who} home. They want a night under guard at the hearing and know he will follow the next messenger instead.
 
 # Corners
-- The vinegar seat: the cooper sits here testing little cups from the tuns, and the flies light on his bald spot.
+- The vinegar seat: the cooper spits when the watch goes by. Count the splashes to learn how many to feed tonight.
 - The short cut to Kyoto: two ruts behind a barn end at a painted view of the city in spring.
 - The carters' bath: a trough across the road lets a driver soak both feet without losing a place in the queue.

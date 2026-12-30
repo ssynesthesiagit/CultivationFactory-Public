@@ -62,7 +62,7 @@ See: Look up through the hole in the Basket House and you see a blue patch on th
 Closer: Ride underneath with the patcher. She leaves a pocket of air between two skins of hide. Push a palm against the bubble while she taps the other side with a stone.
 Way: Hang there through a full trip or sew a new bottom round a borrowed hoop.
 Inside: A pebble hits. Your palm tilts to keep the bubble from slipping out and the blow slides round the rim of your hand. You lift your forearm into the next one. It skates off so cleanly you hear it whistle past your ear before you feel the sting in your skin.
-After: The patcher paints a blue spot on your elbow for luck.
+After: “It held.” She paints your elbow blue. You're on the crew.
 
 ## The Landlord's Little Door
 rent crack | forbidden | night | technique tianxia.aspect.space
@@ -174,7 +174,7 @@ See: On the path above Lingjiao you smell pears cooking in a place where only sc
 Closer: Ask how long he was in there. He points to a young man in a wedding coat painted on the bowl. Watch the door when the breath begins to turn.
 Way: Hold the door for him while he looks back or slip your hand inside for the latch.
 Inside: Your fingers know the worn brass knob. From inside a voice you would give years to hear again calls out that you are letting all the heat go. Your hand pulls the door shut out of sheer habit. Rock closes over your nails. You scrape them free and turn to find snow on your sleeves.
-After: The man breaks a pear in half with his spoon.
+After: He weighs your half of the pear against his.
 
 ## The Last Caller on the West Path
 mule call | road | once | thought carried a woman's voice over the pass after hers gave out
@@ -190,7 +190,7 @@ See: A man at the Toll Landing charges you to look inside the basket that once c
 Closer: Feel for a hard lump under the mule. A cork goes right through the floor. Ask the man to hang the basket out over the landing before you pull it.
 Way: Pay for the full ride or help replace the lining and take your wages in scenery.
 Inside: Your belly drops through the hole ahead of your eye. A thousand roofs swing under you. On one a woman lies flat with her nose to a gap in the boards watching the people below. She rolls over laughing and looks straight up through your little round patch of sky.
-After: The man sells you the cork as a keepsake.
+After: The cork falls. Below, she names her price.
 
 ## The Rent in the Mouse House
 mouse lease | inn | winter | thought helped a mouse evict a man from his own boot

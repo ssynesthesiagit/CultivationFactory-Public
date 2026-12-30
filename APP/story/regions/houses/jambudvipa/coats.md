@@ -370,6 +370,6 @@ Its rule: Before daybreak the tenant must show the crow their face and return ea
 - Usha has been steady for days without his hand. She stands in the queue so that nobody else can ask him.
 
 # Corners
-- In the button lane a smith sits with his feet in millet chaff, cutting eyes in discs of brass.
+- A smith in button lane asks the chaff whose eyes to cut. He used to ask the farmer.
 - The street god of the coat menders wears a new patch wherever the last petitioner pointed out a leak.
 - At the last house the rice flour line runs out to the peg and back beside a row of crow tracks.

@@ -1,7 +1,7 @@
 # City
 name: Tamralipta
 size: town
-trades: Buy a dry berth for a ship's papers and a rope long enough to get the papers ashore without the ship.
+trades: Ship's papers get a dry berth ahead of the captain. Rope sellers know how far he can swim.
 
 # Places
 - The Flying Chest | A tarred chest travels on a line above the basin. For 2 CC a sailor can send his papers ashore and watch the clerk dry them separately.
@@ -36,7 +36,7 @@ With: The Dry Paper Fleet | The clerks keep the rope bonds dry until a master pa
 - A widow has rowed a man twice round his own mooring to look for his berth.
 - The first bath has acquired a queue of sailors with tarred backs.
 - A cook is learning to sit with both knees under his chin.
-- Two crews have pinned a single skate across the seam of the mast.
+- Two crews are arguing which ship the papers saved.
 
 # Schemes
 ## The heavy letter

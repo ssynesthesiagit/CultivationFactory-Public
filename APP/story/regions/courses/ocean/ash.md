@@ -54,3 +54,31 @@ Truth: A practised thief can spend gathered focus to take a voice briefly. A str
 Lesson: Yao calls a borrowed name and Tian tries to steal the answer from his lips. Yao gets the first sound out. A waiting examiner turns round. Tian waits until he has his focus back and tries on the next call. This time Yao points at the right pupil and the examiner turns anyway.
 Set: Teach a partner to give three different answers without speaking and test them across a crowded deck.
 Gives: to recognise when a stolen voice still leaves a witness able to point
+
+## Luo Fenji
+Manner: He prints the day's lesson on his palm and holds it up to the boats. Anyone who spots a mistake gets to wash his hand. He keeps a stiff brush for the purpose and has lately taken to checking his work twice.
+Before: He cut pictures for a cheap book on healing. A pupil followed his drawing of a heart so well that the doctor still has to listen on the wrong side.
+Holds: A printer owes a correction to everyone who bought the book. The hardest customer to find is the one who lent it to a friend.
+Of others: He envies O Lan her singing voice. She can call back an order before the last boat hears it.
+Class: Yu Lo writes a fine small hand. Luo gives her a stretch of cliff to fill. Hima rows out with the poorest reader in the class to see how much of it they can make out.
+Year: A buyer will pay the doctor's bill if Luo prints the bad book again. In spring he borrows a sound drawing from the doctor. By summer he means to cut a fresh block. At year's end he'll offer the buyer a corrected edition at the old price.
+### The Tail of the Fish
+Truth: Soft chalk will take the shape you give it. A print comes out facing the other way from the cut in the block.
+Lesson: Luo asks for a fish swimming towards the well. Hima raises a handsome fish in the chalk with its nose out to sea. She presses the block into wet sand and cuts a fresh one from the print. This time the fish gets a drink.
+Set: Cut a pointing hand and print directions to the free class where the boats come in.
+Gives: to judge which way a mark will face in stone
+### Somebody Behind the Wall
+Truth: A palm laid flat on stone can feel where people stand on the same stretch of unbroken rock.
+Lesson: Yu Lo starts cutting a window for the mason. A man on the far side bangs a spoon against the wall. Yu Lo feels for his feet through the stone and moves the window along till the man's well clear. The man passes his empty bowl through. He thought it was the kitchen.
+Set: Have a friend stand behind the chalk wall and draw a circle on your side round the place where their feet should be.
+Gives: to find a safe place to cut through a wall
+### The High Correction
+Truth: You can shape holds for hands and feet in a steep face of rock. They last long enough for a short climb.
+Lesson: A reader sees a missing stroke at the top of the cliff. Hima makes a fine stair up to it and stops with both hands full of chalk and nothing to hang on to. Back on the beach she plans the climb again. This time she cuts a grip beside every step and takes a brush up in her teeth.
+Set: Make a climb a short friend can manage carrying a pot of paste.
+Gives: to space temporary grips for a climber at work
+### A Page for the Doctor
+Truth: You can keep the marks in a patch of soft ground clear long after passing feet would have worn them away.
+Lesson: Luo lays out the new heart in wet sand. By the time the doctor arrives the class has walked all over the little vessels. Yu Lo asks Luo to draw it again and sets the marks firmly in the sand. The doctor goes right into the middle in his boots to show them where a vessel forks.
+Set: Keep a drawing on the busy beach clear through a change of classes and have a stranger copy it.
+Gives: to preserve a fine impression under passing feet

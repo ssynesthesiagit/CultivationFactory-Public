@@ -17,7 +17,7 @@ Seen: A pilgrim offers to open a lunch box for her. She backs him against the sh
 Seen: She hooks the lid off on a nail and eats every crumb inside. On the empty bottom she writes too salty with a stick between her teeth.
 Cover: She feeds the wet queue outside Tsunoda's awning and remembers what every regular had the last time it rained.
 Knot: She owes Nao the secret of the pan crust. She has kept back the part about how long to let the pan go cold.
-Wants: Move the lid nail down a little without making a fresh hole in the wall. She is getting shorter.
+Wants: A way to teach the cooling time without admitting she once put the pan down because it hurt.
 Says: "I said it was too salty. I never said you could take it away."
 Knows: Tsunoda measures oil going out in the morning and takes the pans back warm. What comes off cold belongs to the cook by an old agreement.
 
@@ -27,7 +27,7 @@ Seen: At the inn he holds a full tub up on one shoulder while a small woman unde
 Seen: She nods and he slips away. The tub hangs from a roof beam low enough to tip with an elbow.
 Cover: The Oiwa hire him to keep the big men fed on days a party of pilgrims tries to win a free ride.
 Knot: He owes Miyo a way of feeding a roomful without lifting a pot. Tsuda keeps asking him how a lady is to put up the beam.
-Wants: Find a porter willing to carry a beam back from Ise in return for a free dinner every autumn.
+Wants: A porter to carry a beam back from Ise for a dinner every autumn. His sons can eat it when his shoulders go.
 Says: "I'll eat the experiment. You stand where you can catch the roof."
 Knows: A wrestler who has carried a pilgrim back counts for the free journey too. Two partners can keep taking turns all afternoon.
 
@@ -37,7 +37,7 @@ Seen: After midnight she breaks it open with the heel of her foot. The potters c
 Seen: A lunch box goes out in the morning with half the ball inside and the other half drawn on the lid in blue.
 Cover: She feeds the painters who work through the night and can judge the heat left in a kiln by the colour of bread.
 Knot: Nao taught her the hanging pot. She owes Iseya a bread that opens at a touch and keeps the soup inside until then.
-Wants: Get a cracked supper cup with the old glaze still on it. Her bread has begun sticking to the new batch.
+Wants: A cup the lord broke himself. The kiln hands are still paying off the ones broken by his grandfather.
 Says: "You could eat the pattern if you'd stop putting your name on it in lead."
 Knows: The last kiln cool enough for bread is the first one ready for a rushed match. A hungry painter knows where the lord's order went.
 
@@ -67,6 +67,6 @@ Seen: A foreign sailor blows down a hollow noodle. On the next table a potato ju
 Seen: He wraps the noodle round a spoon and sends the whole thing up the hill in a box with two holes for air.
 Cover: He speaks enough of the Empire's tongue to settle a porcelain bill and enough kitchen talk to get a sailor fed on credit.
 Knot: Chika gave him the skins. He owes Tsuda a supper she can finish without help and intends to stay and wash up afterwards.
-Wants: Get a potter to fire a hollow spoon with a bend that fits the corner of an old woman's mouth.
+Wants: A good rude word for a friend who tries to wash up with both wrists bound. He knows only the court way of asking her to die.
 Says: "She's right about the salt. She's been wrong about us for six years."
 Knows: The fence tables are rented by elbow space. A sailor with both elbows on his own lunch box can sit through a whole sale for the price of noodles.

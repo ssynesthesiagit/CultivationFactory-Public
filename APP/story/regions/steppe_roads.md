@@ -79,9 +79,9 @@ A hole in the steppe as wide as a lake, with ladders. The diggers come in shifts
 8 | 16.7 73.6 | on horseback, and one greets each of them
 Stone-Counter Balbal | A soldier of 34 who has only one leg and salutes. | He was the last in the row and had just been turning when somebody called him by his name, and so he is only stone up to the hip.
 Nine hundred stone figures stand in a row over hill and valley, each with a cup before the chest, each with a face of its own, all of them looking east. People say that they are the enemies whom a khan killed. Every one is a different height, and each has been carved from behind, it seems, in a hurry.
-- The cups are full this morning. It is not rain, for it has not rained, and the birds are not touching it.
+- Each cup holds warm milk. A rider asks for the road in the khan's name. Every wrist turns over.
 - They are the guests of a feast who were too late to notice when the fourth morning came, and the host has not finished with the guest right yet.
-- The last twenty have begun to look over their shoulders.
+- The last twenty turn to face their old banner.
 
 ## The Herd of the Eyeless
 9 | 63.6 58.1 | on horseback, downwind, without metal
@@ -89,7 +89,7 @@ Herd-Girl Od | A girl of 14 on a wild ass, with a voice that is much too deep. |
 In the far east graze animals that nobody has a word for: grey, silent, as large as houses, with a smooth place where the eyes should be. They turn their heads after each thing that is thought. One may walk among them if one thinks of grass.
 - One of them has opened its eyes. It has them on the inside, and whoever has stood in front of it knows what it saw.
 - Somebody is slaughtering them, one each night, and is only taking the smooth part.
-- They have started thinking of the traveller first.
+- They think of grass first. The traveller starts to graze.
 
 ## The Yurt at the Edge of the Eye
 11 | 47.7 33.0 | on horseback, and on the last day one leads the horse and looks at the ground

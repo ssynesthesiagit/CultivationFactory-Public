@@ -1,7 +1,7 @@
 # City
 name: Padmavati
 size: town
-trades: Buy a flower from the day your mother arrived or a waterproof envelope for the answer she is still expecting.
+trades: The flower sellers can date your mother's arrival to a day. Boat folk sell dry covers for the reply.
 
 # Places
 - The Date Garden | Blossoms float in little pens marked with the year and depth of picking. A copper buys a single petal from any year the gardener can reach without diving.
@@ -37,7 +37,7 @@ With: The Dated Blooms | The gardeners grow the broad leaves that give the guild
 - Two sisters are sharing the second half of a lunch their grandmother began.
 - The reader has turned his stool round to follow a sentence down a side channel.
 - A letter boat has overtaken its owner on the way to the beds.
-- A diver has surfaced inside a wreath with both hands full of date pegs.
+- The turtles want to know who promised the boatman another spring.
 
 # Schemes
 ## The petal post

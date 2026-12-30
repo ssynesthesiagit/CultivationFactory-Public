@@ -11,7 +11,7 @@ trades: Buy an impeccable introduction to court and a very indifferent bowl of b
 
 # People
 - Nobusato | The Lower Cushion | A tutor of 63 with a fine white beard, he takes a full breath between a man's title and his name. | Two merchants have paid to precede each other. He offers a silver for someone to find a third man whom both will let through first.
-- Akitsune | The Monkey Screen | The robe holder is a woman of 42 with a long reach and a short way of addressing a wet lord. | A monkey has brought back a sash tied round a warm handful of mud. She offers a bath to anyone who can follow it to the source.
+- Akitsune | The Monkey Screen | The robe holder is a woman of 42 with a long reach and a short way of addressing a wet lord. | A monkey hands her a sash full of warm mud. She knows the crest. A free bath for anyone willing to ask the naked lord how far down he sank.
 - Tsurusada | Shrine of the Uncut Field | A keeper of 74 with a long thin neck, he carries a little wooden ruler tucked behind one ear. | The bare square has moved two feet downhill since dawn. He pays 4 CC for a watcher to mark the next four corners in charcoal.
 - Inehagi | The Axe Supper | At 51 this stout hostess has a singed fringe and introduces every dish by naming the house that attempted it. | She found good seed in a pot of ashes. She offers three dinners for a messenger to return it quietly to the right household.
 - Yasumichi | The Lower Cushion | This usher of 22 has an immaculate summer collar and a habit of bowing deeply enough to inspect the boots. | A pair of dry boots has attended three lessons without leaving tracks. He offers half the fees for help following them to the barn.
@@ -35,7 +35,7 @@ With: The High Steps | The tutors supply the order in which the wet men may come
 - A merchant has yielded his place to a monkey and been sent up two steps for recognising the sash.
 - Three lords are trying to split a log thin enough to catch before their soup freezes.
 - A bare square at the shrine has acquired a snow fence with four rival gates.
-- A sleeve holder has raised an empty pair of trousers to indicate a vacancy in the bath.
+- A lord sends a pair of trousers out to kneel in his place. The snow is deep.
 - The usher is teaching a customer to bow on ice with a cushion tied behind him.
 
 # Schemes

@@ -10,7 +10,7 @@ trades: Have a white mat made to measure and hire somebody who remembers you at 
 - Shrine of the Loose End | Keeper Oritsune lays a cut rush before the mat kami who unpicks the edge of a roll wanted too soon. Nobody may trim an end here.
 
 # People
-- Mayugisa | The Long Cupboard | A broad weaver of 57 with white lashes, she takes a customer's height with her back to them. | A roll has grown a hand since last month. She offers 5 CC to a tall stranger to stand beside it at the next measuring.
+- Mayugisa | The Long Cupboard | A broad weaver of 57 with white lashes, she takes a customer's height with her back to them. | She wove a man's mat to his height at the start of his loan. For 5 CC stand beside him at the measuring and ask how old he was when he took the blame.
 - Tamehiko | The Family Rehearsal | The casting master of 46 has a mobile chin and a different limp for each branch of his family. | Two real uncles turned up for a paid rehearsal. He offers a seat at dinner for someone to establish which of them sent the booking.
 - Oritsune | Shrine of the Loose End | This keeper of 78 has a fine white plait and bends from the waist to inspect every fringe. | Seven ends came loose at the sound of one horse. She will weave sandals for a listener who can pick its hoofbeats out again.
 - Masagoro | The Mare's Window | A baker of 23 with an open face, he eats the middles of his cakes as he works. | He found a damp letter under the oats. He offers a morning's baking to a reader who can tell him which stable to take it to.
@@ -33,7 +33,7 @@ With: The Standing Rolls | The store keeps a dead customer's waist cord for the 
 
 # Goings
 - A bride is walking the road with twelve spare aunts carrying the ends of her borrowed cloth.
-- A horse has taken the cake off a post rider's saddle without taking the peg.
+- The pardon rider sleeps in the saddle. A widow walks beside him slapping his boot.
 - A distant cousin has sent back a dish of pickle as being from the wrong side of the family.
 - The loose ends of two neighbouring rolls have been tied in a little bow.
 - An uncle practising a limp has met the original coming soundly down the road.

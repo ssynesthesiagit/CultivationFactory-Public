@@ -3,7 +3,7 @@ name: Pei of the Second Chair
 order: clan
 size: middling
 line: Six rulers have trusted the Pei to decide who gets through the door. Five are dead. The Pei still answer it.
-creed: We decide who gets to ask the ruler for help. Each morning you'll set out the chairs and hear the pleas of people waiting outside. We'll teach you to make flowers open at a touch so the woman with a petition in her lap catches the prince's eye. You'd better be sure he ought to read it.
+creed: Flowers belong to Wood. Beauty and Ink belong to the tax man. Learn all of them. A prince can ride past a village of hungry people and see nothing from his chair. Put a peony in a widow's lap and open it as he goes by. Now you've got the length of a startled horse to tell him what she wants.
 law: Never sit down first or take the place of highest honour.
 trial: Spend a day beside someone important. Find nine ways to serve them without them noticing you once. Then you may swear in for silk gloves, a mat behind the screens and the right to attend an audience.
 host: a straight-backed man with a girl's long lashes and very white hair
@@ -22,30 +22,30 @@ wants: books
 Guan Xiurong | A woman of sixty-six with a magnificent carriage and two gold teeth. She teaches the petitioners on the bank how to take leave while they are still welcome. | As a girl she put a prince's mistress in his mother's place at a feast and lost her post. His mother ordered the change. Xiurong wants the order found before her granddaughter applies here.
 The last inn on the road from Jade Law City grew into a town when the Pei began receiving suitors at home. Whole households lodge here for a season waiting for an invitation to cross the garden bridge.
 - Every morning the florists cut peonies to a height that lets the guest of honour see every face across the table.
-- Travellers arriving in mourning can hire a family to meet them on the bank and walk behind their chair.
+- Mourners hire a family to follow their chair. An eldest son who has passed the autumn papers costs extra.
 - At dusk the unsuccessful petitioners gather at the bridge to hear the names of those invited to stay the night.
 
 # Places
 - house | Pei of the Second Chair | A succession of low palaces spreads along the water. From a passing barge one sees the same scene in each open hall, a great visitor seated and a Pei bending to listen.
 - start | The House of Spare Sleeves | Candidates lodge above a tailor's shop. Visitors who have misjudged the splendour of a reception come in at the back and leave by the front dressed for court.
-- gate | The Near End of the Bridge | Here visiting dignitaries move from travelling chairs to chairs carried by Pei bearers. Candidates wait among the bearers to be chosen for a day's attendance.
+- gate | The Near End of the Bridge | Appointments pays the boatmen to count how many petitioners a future prefect lets across before him. The Pei now own the boats.
 - market | The Glove Walk | Beneath a trellis of white roses the glove makers sell silk fine enough to feel the difference between a seal cut yesterday and one worn down by a reign.
-- hall | The Hall of the Lesser Chair | A low chair stands one pace behind the high one. From it the duty clerk sees both doors and can summon a witness before the judge has finished asking for one.
+- hall | The Hall of the Lesser Chair | A chair stands a finger below the ruler's. An old servant trims the legs each reign to allow for the wear on the upper step.
 - mat | The Screen Passage | The new retainers sleep on a strip of matting behind the painted screens. By turning over they can look through the pierced work and see who has been kept waiting overnight.
-- books | The Marriage Galleries | Anyone may unroll the Pei register along the waist-high desks. The marriages fill broad pages of gold-flecked paper. The rise and fall of six dynasties appear in the footnotes.
+- books | The Marriage Galleries | The Ink licence hangs over the marriage lines. Six dynasties fit in the footnotes. The Pei charge by the ancestor. A poor bride can sometimes borrow a page from a cousin.
 - chamber | The Still Reception | For thirty-five merit a retainer spends the night among the portraits of five dead rulers. They practise drawing the attention of one painted face at a time until all five turn together.
 - ring | The Carpet of Precedence | A silk carpet covers the court from the doors to the dais. Each pair of woven cranes marks the place at which a different rank must stop and bow.
 - yards | The Peony Courts | Beyond the bridge a hundred gardeners tend the flowers for the audience halls. Pupils practise directing a guest's gaze with a single well-placed bloom.
-- kitchen | The Supper behind the Screen | Each dish goes out in pairs. While a guest eats in the hall, the person who will advise them eats the same meal on the other side of the screen.
+- kitchen | The Supper behind the Screen | At the Linghu supper every stool stands on a thick mat of cut peony stems. A gardener replaces them between dishes.
 - more | The Terrace of Farewells | Five paths lead from the family graves to the water. A widow leaving the Pei walks down one of them between the relations who have promised to remember her children.
 - more | The Robing Stair | A wide stair descends from the guest apartments. At each landing there is a mirror where a prince can see how many people have risen on his approach.
 
 # People
 - host | Pei Yunke | The Near End of the Bridge | At seventy he stands very straight. His long lashes barely stir when a procession of armed men comes over the bridge. | He once went nine years without being noticed by the duke he served. He still goes to the man's prison every spring to introduce himself and leave money for better food.
-- clerk | Pei Wenqi | The Hall of the Lesser Chair | A young woman of twenty-seven with a broad brow and a soft country accent. She seats the hard of hearing close to her. | Her mother kept the country branch alive by selling its burial ground. Wenqi gives the richest visitors to her cousins until they have earned enough to buy it back.
+- clerk | Pei Wenqi | The Hall of the Lesser Chair | A young woman of twenty-seven with a soft country accent. She has the Linghu guests measured sitting down before the flowers are cut. | The Linghu keep lowering the Pei seat at the tombs. She needs their own envoy to ask for another mat. The precedent would put her mother beside the dead prince to plead for their burial ground.
 - judge | Pei Tongxian | The Hall of the Lesser Chair | A tiny man of eighty-six with an old swordsman's fine wrists. He stands to hear a charge against one of his own sons. | He allowed his eldest to go free once because the only witness served the family. He now pays that woman a magistrate's salary to attend every hearing and contradict him.
 - inn | Luo Beiniang | The House of Spare Sleeves | A tailor of fifty-two with very short hair and a warm, carrying voice. She knows half the court by their measurements. | She dressed the Second Lady's disowned son on credit. His valet has offered to pay the debt if she will tell him where his old master sleeps in Wuying.
-- mate | Ji Shuchun | The Screen Passage | A slim youth of seventeen with freckles and a wonderfully clear hand. He writes letters home for the bearers after supper. | His mother bore the Second Lady's chair for forty years. He wants her seated as a guest once before the pain in her hips keeps her in bed.
+- mate | Ji Shuchun | The Screen Passage | A slim youth of seventeen with freckles and a wonderfully clear hand. He writes letters home for the bearers after supper. | His mother bore the Second Lady's chair for forty years. He put her at the head of the bearers' table. His own dinner now travels on a pole.
 - mate | Bao Hezhu | The Screen Passage | A woman of twenty-nine with a heavy black plait who turns her best ear towards the screens when the lamps are lit. | The family dismissed her father for selling a seating plan. She needs to hear the buyer admit that he used it to save a guest from murder.
 - mate | Cui Minzhi | The Screen Passage | At forty he still has a scholar's stoop and the ink stains of a man who writes long after his companions sleep. | He served a condemned governor. He wants one of the Pei to read his account of the trial before the governor's wife is forced to pay back the alleged bribes.
 - master | Pei Yanzhi | The Peony Courts | The Second Lady's niece is forty-six, round-faced and splendid in apricot silk. She stoops to speak to gardeners at their work. | She has promised her hand to a gardener's daughter. Her aunt has invited every eligible prince along the canal to watch the two women arrange the wedding flowers.
@@ -87,7 +87,7 @@ The Second Lady waits for the visiting minister to sit. Then she offers {name} t
 The Robing Stair | Way of Beauty | 13
 He leads a pupil down the stair in full court dress. They learn to draw every eye to a shabby bearer climbing past them, then give the man his privacy again before he feels the attention.
 Takes: Somebody who made a room attend to a speaker with a stammer until the last word was out.
-Says: "You gave him time. Now I can teach you to give him an audience."
+Says: "Beauty pays by the face. Teach his sleeve to bow for nothing."
 Forbids: Drawing eyes to a person who is being undressed for burial.
 Leaves: He walks down to the bridge with his pupil and lets the whole house see them part.
 
@@ -142,8 +142,8 @@ Learn the portraits of the five families in mourning so their widows can be gree
 - A second wife hears the title that belonged to the first and goes home certain the family means to set her aside.
 ## Listen for a dismissal
 The Screen Passage | 3 | Insight
-Listen behind the screens and send for the guest's bearers as soon as the hostess begins to take leave.
-- The chair arrives in time to catch a general whose knees have failed him and his men salute {name} across the court.
+Hear the guest out from behind the screen. Call the bearers when the hostess asks how far his mother walks these days.
+- A general answers that she walks to the graveyard. His chair is ready and he tips {name} for saving him the rest of the visit.
 - A chair appears halfway through a plea for mercy. The speaker takes it for an answer and goes to tell the prisoner's wife.
 
 # Called to account
@@ -195,9 +195,9 @@ Four Pei cousins have arrived for a marriage interview in the white of mourning.
 ## Seat the two commanders
 The Hall of the Lesser Chair | 5 | 2
 Two commanders have agreed to withdraw their troops from a disputed village if each sees the other bow first. Arrange their entrance at the noon reception so both can return to their armies with honour before the fighting resumes.
-- One commander must be carried after a wound to the back. He can bow only if his men tilt the chair.
-- Their officers have arranged a duel at the first bow. The village headwoman knows which swordsmen will step forward and asks to stand between them.
-- A Pei aunt has sold each man the higher seat. Her sons have brought both chairs and will defend their mother's word.
+- One chair must tilt for its wounded owner. His bearers want the right to petition first while he is down.
+- The officers have hired swords for the first bow. The headwoman asks to come through in mourning. Both men owe her father a bow.
+- An aunt sold both the higher seat. Her sons bring a saw. The elder proposes to lower the floor under the whole court.
 
 ## Find the missing reader
 The Marriage Galleries | 4 | 2
@@ -297,6 +297,6 @@ Its rule: The tenant must sit awake through every audience and tell nobody whose
 - The woman is the nurse. She has been drinking to ease a bad tooth and her master fears the Pei will report her condition to the governor. The bride will send the men away herself if she hears the nurse's voice.
 
 # Corners
-- Outside the tailor's shop a row of stone steps lets a customer see how a long train will fall.
+- A tailor keeps a step for the train of a rank abolished in his grandfather's day.
 - Beneath the garden bridge a boatman holds up a mirror so petitioners can arrange their faces before they cross.
 - At the last flower stall a man buys the peonies cut too short for court and carries them to the paupers' graves.

@@ -22,21 +22,21 @@ wants: beasts
 Mother Luo Yaojin | A woman of sixty in a red cotton skirt, with a long scar from a crocodile's tooth. She keeps the boats tied together through the flood. | She counts the soldiers going upriver for her brothers in the hills. She has begun counting the empty places on the way back for the wives in the fort.
 Sixteen days from Qianjie the last Sun fort stands above a village of red barges lashed together in the river. In the rains the village rises until the people can step straight onto the battlements.
 - At midday the clan women sell fever bark to the officers for salt and give it to the washerwomen for news.
-- At sunset the red flags come down over the river path and the people on the barges turn their lamps inland for the dead.
+- At sunset the fort sends the all-clear to a post the river took. Men off watch swim out to answer it.
 - When a barge breaks loose the neighbours cut up their own hammocks for rope to haul it back.
 
 # Places
 - house | Suns of the Red River | The last fort has red lacquered walls high enough to take a war barge broadside in a flood. Orchids grow out of the suits of armour hung above the gates.
 - start | The Homeward Boat | Families waiting for the dead share the great cabin with candidates. The boat rolls at every footfall on the plank and the sleepers sit up to see who has come.
-- gate | The Lamp Raft | The raft lies against the landward gate of the fort at the end of a narrow creek. Widows sit on the edge with their feet in the water, trimming wicks.
+- gate | The Lamp Raft | A red lamp hangs over the physician's permit for Blood. The inspector comes aboard dry shod on the backs of men waiting to be seen.
 - market | The Salt Planks | On the broad planks between two barges a clan hunter opens the jaws of a sleeping cat as long as a boat. The buyers pay by the tooth in salt.
 - hall | The Hall of the River Captains | The Red Lady gives orders from the prow of her great-grandfather's first boat, built into the wall above the benches. The accused stand where the rowers used to sit.
 - mat | The Sling Deck | Two rows of red hammocks hang above the landing for the wounded. A bearer need only cut the cords at either end to have a litter ready.
-- books | The General's Schoolroom | The imperial books on the circulation of qi lie open to all. Through the shutters one can hear a drum setting a quite different measure for the breathing exercises outside.
+- books | The General's Schoolroom | The general's map fills the wall. War sends a fresh strip of blank silk every year for the next river. The captains practise their signatures on it.
 - chamber | The Red Pavilion | For twenty-five merit a retainer sleeps within earshot of the Red Lady's heart. After a night at that strong steady pace the blood runs freely through old wounds.
 - ring | The High Landing | Two war barges ride side by side below the fort. Fighters meet across the gap, each with one foot on a gunwale slick with red mud.
 - yards | The Spear Orchard | The trunks bear the scars of a hundred years of thrusts. Between the trees the captains teach the charge to the beat of drums bought from the clans.
-- kitchen | The Captains' Mess | Roast game goes down the tables on green leaves. The people who carve at the officers' elbows count the captains who eat with their fingers and tell their kin upriver.
+- kitchen | The Captains' Mess | The Yao get a lamp trimmed with loving care at every place. As soon as the sun touches the water a captain asks them to light the far bank for the return crossing.
 - more | The Grove Gate | Beyond an unmarked gate behind the fort, trees stand in perfect rows on warm ground. The old lord sits with his stick and kettle where the jungle leaves him in peace.
 - more | The Nine Mounds | The Red Lady's children lie on high ground above the flood. Nine paths lead up from the river, each kept clear by the company that served under the dead.
 
@@ -45,9 +45,9 @@ Sixteen days from Qianjie the last Sun fort stands above a village of red barges
 - clerk | Sun Qianlu | The Hall of the River Captains | A small woman of thirty-seven with ink on her knuckles. She sings out the duties above the noise of the rain. | Every report she sends east ends at sunset. She needs the rescue parties to agree on a daylight account of how the last captain died.
 - judge | Sun Zhenrong | The Hall of the River Captains | A man of sixty with a broken nose and the deep red palms of a bridegroom. He invites the wounded to sit beside him. | He has married the sister of a chief he sentenced to death. She wants her brother's bones returned before she will wash the wedding paint from his hands.
 - inn | Tao Shuanglu | The Homeward Boat | A large woman of fifty-two with close curls and a rower's shoulders. She recognises every company by its tread on the plank. | She takes the names of missing soldiers to a clan singer who knows which have married in the hills. She will risk the journey for a mother who asks alone.
-- mate | Fang Chaoyong | The Sling Deck | An eager boy of seventeen with muscular legs who practises carrying the heaviest sleepers without waking them. | His father is too heavy for the two bearers who have gone after him. He wants another strong hand to go upriver with him at first light.
+- mate | Fang Chaoyong | The Sling Deck | An eager boy of seventeen with muscular legs who practises carrying the heaviest sleepers without waking them. | His father weighs more than two bearers can lift. A clan nurse taught him how to carry to a drum. He needs a cousin to say he learnt it in the sling deck.
 - mate | Dou Amei | The Sling Deck | A woman of twenty-six with pale lines of old wedding paint across her palms. She sleeps with one hand hanging down. | Her husband drowned holding her hand. She wants to learn how to lend a swimmer her breath before she dares take another hand in the water.
-- mate | Bao Jicheng | The Sling Deck | A thin salt dealer of forty-one with a ready laugh and a fine new set of ivory teeth. | He sold damp salt to a clan that saved his life. He wants to earn enough to pay them back before his son takes over the trade.
+- mate | Bao Jicheng | The Sling Deck | A thin salt dealer of forty-one with a ready laugh and a fine new set of ivory teeth. | He sold damp salt to the clan that saved him. Now he pays them the full rate for night pilotage. His son thinks the money goes on women and won't bring him home.
 - master | Sun Luozhu | The Red Pavilion | The Red Lady's granddaughter is thirty, with great dark eyes and a speaking voice that carries through two walls. | She has heard the turn in her own blood that the family calls an illness in one child of every generation. She wants to find the one they sent away.
 - master | Sun Kuanhai | The Spear Orchard | A former boatman of eighty with a powerful chest. He sets the pace for a charge by singing the names of rivers. | His company follows him into a rage so deep they once pursued their own bearers. He needs a pupil who can call him back in time.
 
@@ -89,7 +89,7 @@ The Red Pavilion | Way of Blood | 12
 She puts a pupil's hand on a fever patient's wrist and her own hand over it. Together they slow the racing heart until the sick man can drink without choking.
 Takes: A bearer who stopped to cool a captive's forehead on the way to the boats.
 Says: "He knew your hand when you came in. I want you here when he wakes."
-Forbids: Borrowing strength from a sleeping patient.
+Forbids: Letting an inspector feel the drum hand's pulse.
 Leaves: She puts the pupil's hand against their own heart until it has learnt to keep its time alone.
 
 ## Sun Dingshan
@@ -105,7 +105,7 @@ The Spear Orchard | Way of the Berserker | 13
 He leads a charge uphill through the mud until the pupils are striking trees with their bare fists. He sings a boat song from home and teaches them to stop on the first word they recognise.
 Takes: Somebody who let an enemy escape to keep a friend from striking a fallen man.
 Says: "I heard you calling me back. Tomorrow I shall teach you how far you can go."
-Forbids: Leading a charge before every fighter has heard the song that ends it.
+Forbids: Singing the words the nurses use when the captains' song gives out.
 Leaves: He teaches the pupil's closest friend the song and begs them to stay near in battle.
 
 # Tests
@@ -120,7 +120,7 @@ To win a captain's boat lead a crew of six, counting yourself, across to a stran
 ## The ground for the tenth mound
 The Nine Mounds | 7 | 3
 The Red Lady's grandson is dead and tonight's flood will reach the platform where his body lies. Earn a seat at the family table by finding him a grave on high ground. His mother insists he lie beside her brothers and sisters.
-- His wife has brought his written wish to lie beside her clan's dead. His mother calls the writing a forgery.
+- His wife has brought a clan cloth painted with the marriage hands. His mother knows the print. She mixed the red.
 - The only dry ground covers the spring that supplies the fort. The diggers refuse to foul the water with a fever burial.
 - His bearers saw him breathe under the shroud. His younger brother has already inherited his command and posted armed men round the bier.
 - The clans will give up a hill if their dead may cross Sun land in daylight. The captain who took that hill has sworn to hold it.
@@ -144,7 +144,7 @@ Learn the marching song of a company due back from the hills so the men can find
 ## Feed the hunting cats
 The Salt Planks | 3 | Animal Handling
 Give the cats meat from the hand before their new riders come to lead them through the crowded market.
-- One cat carries its first rider straight to the stall of the hunter who raised it and lies down for a farewell.
+- One cat bows to its clan hunter. He calls it an old Sun custom and gives the rider the meat to try again.
 - A cat smells its old master's blood on a rider's coat and pins him to the planks until the coat comes off.
 
 # Called to account
@@ -174,7 +174,7 @@ A clan singer says the song the southern Sun lodge sent home for tomorrow's less
 ## The company that cannot rest
 The Red Pavilion | 5 | 2
 The Red Lady gave a company of wounded soldiers strength to walk home, but their hearts still beat as fast as hers while she's away at war. {master} asks {name} to slow their hearts before they die of exhaustion tonight.
-- Their captain refuses to let go of her strength until his wife reaches the fort to see him stand.
+- The Yao lent them a lamp to march by. Put it out and the men begin breathing to a drum across the river.
 - A clan healer can quiet them with a drum. The wounded men have orders to arrest him for sounding the charge against them.
 - One of the company is still in the hills. His mother says the strength keeping him alive will end when the others fall asleep.
 
@@ -210,7 +210,7 @@ Once a year the clans bring water to a grave behind the last fort. Escort them p
 ## Bring the missing company home
 The Lamp Raft | 9 | 3
 The clans captured a company of soldiers at the ford after they took the night path without a lamp. Get the soldiers home before sunrise or the Red Lady will send burning boats against every village on that bank.
-- The soldiers crossed to surrender. Their captain offers the rescue party their weapons and begs them to report the whole company dead.
+- The men crossed to surrender. Their captain has put them down for burial with honours. The clan families want them home alive to draw their pay.
 - The clan chief will exchange them for the fever bark in the fort. The physician has enough left for one night's sick.
 - The captives are holding up the roof of a collapsed hall while the villagers dig their families out. The river is rising through the floor.
 

@@ -19,8 +19,8 @@ trades: Bring a roof tile and take away a set of bowls tuned to the rain in your
 # Powers
 ## The Rain Weavers
 a workshop | laying bedside drip lines | Zhao Qinfang | 2
-The weavers walk home in the rain with skeins trailing behind them to get the stretch out. Anyone with a fever in the house can ask for a line that runs from pillow to window without a sound.
-Secret: The weavers need the cutters to leave one jar open in each room so the night nurse can hear when it fills. They have sent her a tray of plugs swollen past removal to show at the next hiring.
+The weavers walk home in the rain with skeins trailing behind them to get the stretch out. Anyone with a fever in the house can ask for a line that runs from pillow to window without a sound. The nurse gets a tray of fat plugs.
+Secret: The Zhao kiln family bids for the night wards. A plug too fat for its jar asks the nurse to speak for open jars at the hiring. She can hear one fill from the stairs.
 Against: The Pith Men | A stopped jar gives no warning of overflow.
 With: The Pith Men | The cutters bore the holes through which the threads run.
 
@@ -32,11 +32,11 @@ Against: The Rain Weavers | A loose thread pulls out a carefully fitted plug.
 With: The Rain Weavers | The weavers bring exact measures of the holes from each house.
 
 # Goings
-- A patient's visitors applaud when the smallest bowl joins in.
-- A lotus grower brings back a plug with a green shoot through it.
-- A weaver reels in a thread with a spoon attached.
+- Water keeps the sick list. Rain fills its ink pot.
+- A clerk inspects the beds of a ward now under the eaves.
+- Call on a patient between drops.
 - Two men in the chair are arguing about which side of the wall they can hear.
-- The rice seller has matched two halves of a jar from different funerals.
+- A nurse trusts a mortal ear over a Music licence. She works nights now.
 
 # Schemes
 ## The thirsty chair

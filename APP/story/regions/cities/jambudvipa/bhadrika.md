@@ -1,7 +1,7 @@
 # City
 name: Bhadrika
 size: town
-trades: Buy a field's worth of seed by the colour of the roots in a dish of wet wool.
+trades: The Barley Widowers trust a root above a priest. Ask for wet wool before you buy seed.
 
 # Places
 - The Root Theatre | Clay dishes stand in tiers above a little stage. For 1 CC a buyer can have the wool turned over and see which grain struck first.
@@ -10,7 +10,7 @@ trades: Buy a field's worth of seed by the colour of the roots in a dish of wet 
 - The Bare Yard | A white plaster yard slopes towards a single black hole. Sweepers pay 3 CC a day for hands quick enough to catch escaping weevils here.
 
 # People
-- Varagili | The Root Theatre | A seed tester of 58 with long pink nails, she lifts each root as carefully as a hair from soup. | She has promised a merchant a hundred live grains from a damp sack. She offers 5 CC to count the shoots while she bargains for time.
+- Varagili | The Root Theatre | A seed tester of 58 with long pink nails, she lifts each root as carefully as a hair from soup. | She owes a merchant a hundred live grains. The village needs the shoots. Count them for 5 CC while she argues that roots count as delivery.
 - Kambuvel | The Mouse Chapel | A potter of 39 with round ears, he talks to his clay mice while pinching their tails shut. | A customer claims the god ate a pearl. He will give a silver tael for someone to sift the broken mice before the sweepers come.
 - Thenaiya | The Bare Yard | This speaking lizard of 22 wears a green sash and pays her catchers by the full thimble. | She has eaten the morning count in a fit of temper. She offers double pay for another thimble before the grain inspector arrives.
 - Pulliche | The Running Kitchen | A half-spirit cook of 47 with six elbows, he can stir four pots while tying a customer's wrist loop. | A runner dragged a whole bench away by a tangled cord. He offers ten breakfasts for its return before the noon rush.
@@ -36,7 +36,7 @@ With: The Wet Fleeces | The testers buy chipped mice for drainage and the potter
 - A runner has brought back two cups and one bench leg for his deposit.
 - Three farmers are comparing the breadth of their borrowed ears in the chapel doorway.
 - A green sash lies across the black hole while its owner finishes breakfast.
-- A man in the front row has felt a tail come through his seat.
+- A widow wants the seed tried in her field. The priest can come too.
 
 # Schemes
 ## The warm audience

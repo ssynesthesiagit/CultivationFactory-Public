@@ -32,11 +32,11 @@ Against: The Small Boil | A horse that scents hot oats turns into the line of be
 With: The Small Boil | The cooks know which patients will wake at the smell of leather and need felt round the straps.
 
 # Goings
-- A woman has brought the cook a sample of smoke in an upturned bowl.
-- Two grooms are walking backwards to see which end of the milk dish the fly prefers.
-- A bell has stood upright in the flour at every sneeze of the milk lad.
+- Smoke blows into camp. A drummer packs up to be at the edge again.
+- Two grooms lead a saddle home. The doctor says its rider got there before it.
+- The milk lad sneezes. His mother cups her hands under his shoulder.
 - A man outside the yellow tent has got as far as his third nickname with no reply.
-- The garlic horn has drawn a procession of hungry apprentices to Delgerun's pillow.
+- Delgerun's pillow has gone cold. His pupils keep breathing in time at the flap.
 
 # Schemes
 ## A bed for the cook

@@ -3,7 +3,7 @@ name: Linghu of the Long Grave
 order: clan
 size: great
 line: If the Emperor breaks a promise his grandfather made you, the Linghu can raise Grandfather's army to make him keep it.
-creed: We make sure a soldier's family still gets fed when the emperor who hired him dies. Forty-one emperors still hear cases in their tombs. Each evening you'll take them their dinner and read out the day's complaints. We'll teach you to march an army out of its graves if that's what it takes to get a widow paid. The law calls that a crime. The Throne looks away because forty-one emperors have asked it to, and no good house will sit at our table.
+creed: We have leave to take dinner to forty-one emperors. The licence calls it care of the earth above them. You'll read a widow's petition while the dishes cool. If His Majesty asks for his boots, come and get me. There's a way to march a regiment out of its grave. Learn it and your relations will eat elsewhere.
 law: Never turn your back on a tomb or give it false good news.
 trial: Take a dead minister his supper. You'll have to pass through all nine doors of the great tomb and come back with the dishes. Swear service for a white coat, a mat above the kitchens and a place on the evening round.
 host: a stately woman with cropped silver hair and a porter's shoulders
@@ -22,31 +22,31 @@ wants: relics
 Du Kenan | A man of sixty with an easy carriage and a gold tooth. He meets every funeral cart and offers to find the family a bed. | He used to rob imperial graves. The Linghu now pay him more than the judge earns to find ways into the tombs. He is looking for the man who taught him because somebody has beaten him to the new hill.
 Families come from Jiubao with old grants of land sewn into their coats. While they wait for an emperor to answer, they live above the shops that sell paper by the length of a petition.
 - Every morning a porter calls the names of those who have had a reply and reads it aloud for a copper.
-- In the coach yard a woman hires out her carriage to people who came on foot and have been made rich overnight.
+- A carriage for a successful heir costs twice as much on the way home. The driver has to change the arms while the horses run.
 - Soldiers on leave kneel along the road when the carts go by with the evening post for their old commanders.
 
 # Places
 - house | Linghu of the Long Grave | Forty-one wooded hills fill the valley. Each was raised over an imperial court. The Linghu live in a palace of white stone along the ridge that joins them.
 - start | The Heirs' Lodging | A long gallery gives every guest a view of the tombs. Candidates practise walking backwards along it while the other guests sit against the wall to keep their feet clear.
-- gate | The Supper Arch | Nine carts laden with silver dishes stand under the village arch. The names of the dead are painted on the covers in characters large enough to read by torchlight.
+- gate | The Supper Arch | Nine carts wait at the yellow line. Earth officials count the dishes in. A Puppetry clerk counts the feet coming out and allows for bearers.
 - market | The Street of Brush Sellers | Scribes sit beside the dealers in black pine soot. Ink ground here with water from the tombs carries a letter down through six fathoms of earth.
-- hall | The Court of Surviving Kin | The family assigns the day's work from a bench of carved ivory. At hearings the doors stand wide so that a whole funeral party can follow the case from the lawn.
+- hall | The Court of Surviving Kin | Justice has let the Linghu hear claims older than the reigning judge. In spring a good many families bring flowers for his health.
 - mat | The Bearers' Loft | The brick flues from the kitchens run under the sleeping mats. On cold nights the oldest bearers make room along the hottest flue for those just back from below.
 - books | The Library of Reigns | Each of the forty-one aisles begins with an emperor's will. At the far end clerks are still adding shelves for his letters.
 - chamber | The Alabaster Bier | For twenty merit the attendants lay a cultivator on the stone where the Linghu prepare their dead. In its deep cold the heart slows until one can feel the qi move between beats.
 - ring | The Court of Fallen Leaves | Two rows of golden poplars mark the bounds of the family ground. In autumn the fighters hear an opponent shift their weight even with their eyes shut.
-- yards | The Clay Barracks | Hundreds of clay soldiers hang from crossbeams by silk cords. Pupils in the galleries above practise bringing a whole company to its feet together.
-- kitchen | The Kitchens of the Reigns | Each emperor brought his own cooks to the valley. Their descendants keep forty-one fires going and vie for the honour of feeding the Regent at his family table.
-- more | The Lower Court | Beneath the ninth door of the great tomb sit clay figures of the ministers in their robes of office. When the dead wish to speak they borrow these mouths.
+- yards | The Clay Barracks | The clay soldiers wear their makers' trade stamps under the tongue. At inspection the whole company opens wide.
+- kitchen | The Kitchens of the Reigns | The cooks tend forty-one fires. The Pei send a stool with every petition. A pot of glue stands hot on the nearest stove for the joints.
+- more | The Lower Court | Under the supper stair a second court opens when the dishes come back. Here Yansui teaches Death. A pupil's kin may never call again.
 - more | The Forty-second Hill | Below a mountain of spoil the masons are cutting the sleeping chamber for the sovereign of this reign. The Regent visits each morning to hear what the stone will bear.
 
 # People
 - host | Linghu Zaolan | The Supper Arch | At seventy-three she can still lift a loaded bier by one end. She takes off her silver rings to help the bearers. | Her first husband died carrying a minister's meal. She knows exactly where he fell and will walk the whole descent with anyone who asks her to show them.
-- clerk | Linghu Wenpu | The Court of Surviving Kin | A thin man of forty with ink in his eyebrows from pushing his hair back as he writes. He calls the hardest duties first. | His branch gets the work of opening graves in winter. He has put his own sons at the head of the list so the main line will have to follow them.
+- clerk | Linghu Wenpu | The Court of Surviving Kin | A thin man of forty with ink in his eyebrows. He mends each Pei stool a little lower than it came. | The Pei claim the right to sit beside a ruler even after burial. When the seat sinks below the step he can enter their man as a kneeling petitioner and hear his own branch first.
 - judge | Linghu Shujing | The Court of Surviving Kin | The Regent's niece, eighty-six, has a splendid head of blue-black hair. She leans across the bench to hear a halting witness. | Her father left her everything on condition that she never marry. She has found a woman she wants to marry and is asking poor relations what they would do with her estate.
 - inn | Guo Shousong | The Heirs' Lodging | A cheerful man of fifty-two with one stiff knee, he can tell by a guest's gait how far they have carried a coffin. | His people have housed petitioners for ten generations. He keeps a room free for the descendants of a mason who once dug his whole family out of a fallen gallery.
 - mate | Pu Xueli | The Bearers' Loft | A girl of seventeen with a long plait and a scholar's careful hands. She reads the covers to the other bearers. | Her mother has been waiting nine years for an answer about her pension. Xueli wants someone to exchange rounds so she can serve the minister who owes it.
-- mate | Nie Hanzhou | The Bearers' Loft | A thickset veteran of forty-five who sleeps with his boots on. He wakes at the tread of a marching company. | His old regiment still draws pay at Jiubao though he buried most of it himself. He wants to follow the money to the families who ought to have it.
+- mate | Nie Hanzhou | The Bearers' Loft | A thickset veteran of forty-five who sleeps with his boots on. He wakes at the tread of a marching company. | His regiment still draws pay at Jiubao. He took a dead cook home for supper. His daughters lost their places in good kitchens over it.
 - mate | Yu Qingrong | The Bearers' Loft | A tall woman of twenty-eight with a shaved head and a lovely low voice. She sings the burial songs of the west. | She fled a wealthy marriage to sing at her sister's grave each evening. Her husband has offered the house a vineyard to have her sent back.
 - master | Linghu Yansui | The Lower Court | A spare man of ninety with a freshly shaved chin. He always offers his arm to the dead when they rise. | He was the Regent's wife's orderly. Every evening he walks her horse the length of the lane and asks whether she has any orders for him yet.
 - master | Linghu Chunpei | The Clay Barracks | A small woman of fifty-nine in a gown of purple damask. The nails of her left hand are worn to the quick by silk. | She has made a clay likeness of her brother who lost both legs in battle. He wants to command it himself and she fears he will go back to war.
@@ -89,7 +89,7 @@ The Regent rises when {name} comes in. Before the family sits down he gives them
 The Lower Court | Way of Death | 14
 He calls a dead courtier into his clay likeness for a single breath. The pupil learns to keep him there long enough to finish a sentence and to feel when he wishes to be released.
 Takes: A bearer who waited beside a stammering minister until the last word came out.
-Says: "He used to sing beautifully. Come early tomorrow and we shall ask him."
+Says: "Bolt the supper stair. He likes to sing while he puts his boots on."
 Forbids: Calling a soul a second time after it has asked to lie down.
 Leaves: He goes below to tell each of their dead visitors that the pupil can no longer receive them.
 
@@ -134,9 +134,9 @@ Mix the soot with tomb water until a test stroke sinks clean through the slab ab
 - The ink stops halfway down. A mason must lift the slab to recover a soldier's last appeal before the execution.
 ## Air the court robes
 The Lower Court | 3 | Sleight of Hand
-Ease the silk off the clay ministers before the damp rots the seams and put each badge back on the right breast.
+Air the court robes on their clay owners. Move each badge down a rank for every sentence passed since burial against its wearer.
 - An old minister recognises the stitches of his wife's hand and offers to dictate a letter of introduction for {name}.
-- A cuff comes away in strips. The minister refuses to sit in judgement in rags and six prisoners go back to gaol.
+- A minister wakes wearing a clerk's bird. He sends six prisoners back to gaol while he copies his own appeal.
 ## Count the missing men
 The Clay Barracks | 3 | Perception
 Walk the ranks after drill and mark every empty place before the potters shut their kilns for the night.
@@ -190,8 +190,8 @@ The dead minister of horses has asked for his daughter at supper. She came here 
 ## Deliver the winter allowances
 The Kitchens of the Reigns | 4 | 1
 A dead empress left the rent of an orchard to her cooks' widows. Distribute the silver at their fire today so they can buy coal before the last cart leaves for Jiubao.
-- The chief cook has struck his brother's widow off the list because she married again. She brings the will and demands a public reading.
-- An old widow has sent two grandsons to collect. Each claims the other put her out in the snow last night.
+- The will says widows of the hearth. A remarried cook's wife brings the brick her first husband stood on. It still bears her name.
+- The two grandsons carry rival orders. One bears the empress's seal. The other smells of pears.
 - The orchard keeper has brought baskets of frozen pears. He will sell his ox to make up the rent if the widows insist on silver.
 
 ## Recover the stolen jaw
@@ -300,5 +300,5 @@ Its rule: Every evening the lodger must take a report of the lady's breathing to
 
 # Corners
 - In the yard behind the letter shops, a tailor sews replies into the linings of coats for the journey home.
-- On the village green a row of empty sedan chairs waits for the dead who have leave to visit.
+- Empty chairs queue for the dead. One still has a footman to keep the sun off the silk.
 - At the bend in the burial road, children trace the gold characters on grants their parents have hung out to dry.

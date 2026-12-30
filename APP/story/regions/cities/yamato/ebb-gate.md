@@ -33,7 +33,7 @@ With: The Three Windows | The fruit lenders buy every faded knot for tying up yo
 
 # Goings
 - A clay face is wearing a silk patch exactly the colour of the bruise underneath.
-- The peach branch has come through the wrong window trailing a pair of officers' socks.
+- A pair of peaches comes back wrapped in enough silk to put the orchard in debt.
 - Two boats are holding a knot over a kettle between them while the tide pulls them apart.
 - A caller has thanked the box so often that the keeper has gone for a stool.
 - An inn has offered its best room for the return of a single bitten peach.

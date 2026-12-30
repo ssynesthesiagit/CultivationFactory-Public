@@ -54,3 +54,31 @@ Truth: Once a line has worked together its leader can use a missed strike to mov
 Lesson: Tali holds the last ladder while Uda leads the file away. Kasa spends her first order on a runner already safe. A reed catches Tali's coat. On the second retreat she waits until a reed passes his ear and calls a single pace sideways. The ladder drops between him and the next throw.
 Set: Lead the rear guard out of a narrow lane and leave one clear pace beside the last defender.
 Gives: to bring a rear guard clear between volleys
+
+## Mavren
+Manner: She sits in a palace stool in the middle of the gateway. The first squad to arrive usually picks up the stool and carries her inside. She gives them full marks if they remember to bring in the man who came to help her up.
+Before: She kept the fort shut against her own village for an hour on orders. Her brother comes back every spring with a cart of dung and a very good throwing arm.
+Holds: A guard should know the call a farmer uses to bring the cows home. That's the call he'll use for his family when the riders come.
+Of others: She asks Kasa to show her where a file will open to let a litter through. Then she parks the gate cart there and asks for another way in.
+Class: Uda can turn the cart in the width of the kitchen door. Tali knows the calls from farms across the ditch. He teaches them to the cooks so they can try the watch at odd hours.
+Year: She means to get her village through the gate on the first call. In winter she sends the watch out to learn the calls at milking time. In spring her brother gets to try them from behind his cart. By harvest she wants him leading the herd in while she stands outside at the tail.
+### Milk for the Driver
+Truth: You can step into the path of a blow meant for a friend close by if there's room to stand beside them.
+Lesson: Tali stands in the road holding a bowl of milk. Uda waits beside him between the shafts of a parked wagon. The cart comes at him and she tries to step in and catches her coat on a shaft. The driver gets milk down both boots. Uda rolls the wagon clear and tries again. She takes the bump and the driver gets a drink.
+Set: Find a place beside a bearer where you can step across a rolling sack before it hits their knees.
+Gives: to leave room for a quick step into danger
+### The Man Over the Horse
+Truth: You can help a neighbour dodge a blow that would graze them and guide them a little farther out of reach.
+Lesson: A stuffed rider flies off the wooden horse when the cart stops. Uda ducks and the rider's boot takes her hat. Mavren stands beside her on the next run. She helps Uda slip past the boot and guides her clear of the saddle coming over after it. Uda bows in her hat.
+Set: Help a friend dodge a swinging sack and get them clear of its return swing.
+Gives: to finish a friend's narrow escape
+### A Very Personal Insult
+Truth: A foe who takes up your challenge has a harder time striking anybody else.
+Lesson: Tali shouts a challenge at the whole squad. A man at the back walks up and slaps a wet rag on the milk bearer. Tali picks him out by the patch on his coat and calls him to fight. The man accepts. His next swipe at the bearer goes wide and Tali gets a good wash.
+Set: Draw the busiest attacker in a gate drill into a quarrel with you and keep the milk bearer clean.
+Gives: to turn a dangerous opponent's attention away from a friend
+### The Last Cow In
+Truth: Friends crossing ground you patrol can pass an enemy without giving them a free swing as they go by.
+Lesson: The first farmers run between the doors and get a chalk stripe across every back. Uda takes up her patrol along the gap. She walks the next family through under the chalk sticks and stays till the last drover passes. Mavren turns him round for inspection. Even the seat of his trousers is clean.
+Set: Cover the walk from the ditch to the inner door while a file of neighbours brings the herd in.
+Gives: to keep a way open past armed men

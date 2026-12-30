@@ -6,7 +6,7 @@ Rice Belly | wood | 2 | crawl under the branches above the wrestlers' rice barn
 See: Snow has bent a dozen pines into hoops. Under each hoop a wrestler squats with his topknot brushing the bark. The cook goes round with a pair of shears.
 Does: Each breath spent hardening the body under a living hoop does the work of two while hair touches bark. Any hair caught in the resin stays there until the next snowfall.
 Asks: Rub rice bran into the bark first. A visiting champion left this out and had to leave his eyebrows with the cook.
-Keeps: The cook has promised the smallest hoop to her daughter for her first bout. She offers board to anyone who can shift the incumbent before supper.
+Keeps: The cook promised her daughter the smallest hoop for her first bout. Her daughter has cut her hair. The cook blames the champion and wants him out by supper.
 sits
 
 ## The Diving Ducks

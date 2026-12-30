@@ -3,10 +3,10 @@ Then what the slate says, and what may be wrong with it. One of those is drawn e
 
 ## Carry earth to the terraces
 The Mushroom Terraces | 5 | 1
-The Mushroom-Mother needs forty baskets of earth carried from the lift to the growing shelves. Mind you don't spill any. She counts every spoonful and so does somebody else.
-- One of the baskets is heavier each time that it is put down, and the earth in it is warm in the middle.
-- The earth comes from the plain, says the label. There is a wedding ring in it, and a second one, and by noon there are nine.
-- Something has been planted on the lowest shelf that nobody there has sown. It has come up overnight, and it has knuckles.
+Forty baskets came up from the plain. The Mushroom-Mother wants each handful laid under the cap its owner will eat tonight. Keep the lift order. Some pupils haven't tasted home for years.
+- One basket grows heavier at every landing. Families are adding a pinch for pupils who came up empty-handed.
+- A wedding ring turns up in the first basket. By noon there are nine. The growers want the couples here to claim their paired shares.
+- A hand grows out of the lowest bed. It cups the falling soil and pulls it back under the shelf.
 
 ## Sit with the Shut Mouths
 The Shut Mouths | 8 | 2
@@ -17,10 +17,10 @@ The Shut Mouths need a record of every sound behind the third wall tonight. Ther
 
 ## Dust the four hundred drips
 The Drip Library | 6 | 1
-The Drip Library needs all four hundred spouts wiped clean and the basins emptied. If you find a slate lying face down, leave it that way.
-- One drip has stopped. Under it a word stands there whole that has been unreadable for three hundred years, and Slate-Cutter Yao must not see it.
-- The basins are full of small dry letters that have been washed out, and somebody has arranged them in a sentence.
-- One slate that lies on its face is breathing against the shelf, and it has got a little farther toward the edge than it was at the beginning.
+Wipe the four hundred spouts. Empty each basin under its own shelf. Yao reads the grit before she cuts a worn word again. Leave the slates face down till she comes.
+- One dry spout has spared a word for three hundred years. Slate-Cutter Yao's pupil cut the opposite order on every copy.
+- The letters in the basins spell out a plea from the drowned shelves. The divers ask for a longer line.
+- A face-down slate lifts with each breath. A reader below has put it over his air hole to keep the drips out.
 
 ## Take the rent round
 The Long Draught | 6 | 2
@@ -31,17 +31,17 @@ Eleven caves stand empty in the Long Draught, yet whatever lives in them is stil
 
 ## Knit the net before noon
 The Narrow Bridge | 4 | 1
-Bridge-Warden Sima has a cold and needs the net mended before noon. Knit up two holes and leave the other three alone. Ask nicely and he'll tell you which are which.
-- There is somebody in it, a very old bout, still tangled, who asks who has won.
-- The knots under the middle have been tied from below.
-- The rope that he has given out is new, and it is the colour of hair, and it is tightening its own knots.
+Bridge-Warden Sima wants two holes closed before noon. Leave the other three for his lines. He's going to lower the net with yesterday's losers still in it. Ask where they landed.
+- An old fighter refuses to climb out till somebody tells him who won his bout.
+- The knotter below is still tied to the middle line.
+- The new cord tightens when the caves hum. The first good blow will draw the holes shut.
 
 ## Wind the lift
 The Counting Shaft | 8 | 1
-The lift needs two people at the crank to raise one bucket as the other falls. One ring of the bell means people and two means stones. If there's no bell, wind faster.
-- The empty bucket is heavier than the full one, and has been for an hour.
-- It rings once, from much farther down than there is any landing.
-- The other one at the crank has not said a word since morning. They have their back to one. The real one comes at noon and apologises for being late.
+Take two places at the crank. One bucket pays for the other's climb. One ring means people and two means stone. If the bell stops, haul fast. The bottom crew will have both hands on the rope.
+- The empty bucket brings up a draft strong enough to lift the full one off its guides.
+- A single ring comes through the axle. A hand below has missed the last landing.
+- The morning hand holds the crank through the rock. The real one arrives at noon. Neither will let go until the other asks properly.
 
 ## Bring the lamps home
 The Lamp Bench | 5 | 2
@@ -52,10 +52,10 @@ Lamps were left scattered inside the mountain after a trial. Take a sack as far 
 
 ## Air the high mouths
 Hundred Mouths | 7 | 3
-The high openings at Hundred Mouths need airing after winter. Hang from a rope outside and remove all seven shutters. Don't look into any opening longer than you have to.
-- From the outside there are eight.
-- Behind the fourth shutter it is still winter, and somebody in there asks to have it put back, since the soup will get cold.
-- A pair of eagles has bred in one of them for thirty years. This year they are sitting on something that has a handle.
+Winter shutters come off the high mouths today. Hang outside and take down all seven before the first warm draw. Knock on each board. Anyone who answers has till sunset to move their bed.
+- Eight boards answer. The last covers a neighbour's kitchen.
+- Behind the fourth shutter a cook begs for another hour. His whole winter store will thaw together.
+- A pair of eagles has rented one opening for thirty years. They have woven the shutter handle into their nest.
 
 ## Carry the reminder as far as the landing
 The Toll Landing | 4 | 1
@@ -73,17 +73,17 @@ The kitchen needs four sacks of salt. Take them from the back of the cellar wher
 
 ## Listen at the new gallery
 The Scratched Wall | 6 | 3
-The town says that something is digging behind the old wall. Take a cup, hold it to the rock, and draw a line for each blow. Come away before it is through.
-- It is not digging toward the town. Two are digging, and toward each other, and the town lies in between.
-- The blows are the pattern in which the Loose Stones ask for help, and it is the pattern of a crew that was given up in the winter.
-- It has stopped, exactly on the other side of the cup.
+The town wants to know how long before the digging reaches the Scratched Wall. Listen through a cup. Mark every blow and move the cup when the chalk starts jumping. Leave a clear way out.
+- Two crews are driving towards the same knock. The town's last roof prop stands between them.
+- The Loose Stones recognise the winter crew's call for help. Their lamp at the fork went out this morning.
+- The digging stops under the cup. A thirsty voice asks for it through the first crack.
 
 ## Count the spades
 The Spade Rack | 5 | 1
-The Rack-Keeper needs every spade matched to the name on its slate. Compare the handles with the records and send any unclaimed spade to the forge. Send anyone missing a spade to the Rack-Keeper.
-- There is one too many. The handle is worn to the shape of a left hand, and there is fresh earth on the blade.
-- Two spades have the same name burnt into them, and before supper two people come for them.
-- The name on the spade next to {name}'s has been planed off this morning. The shavings lie swept up, very neatly, on {name}'s own hook.
+Match the spades to their slates before the forge takes the unclaimed iron. The Rack-Keeper wants to hear each doubtful blade on his counter. Send anyone who comes home empty-handed straight to him.
+- One spare blade rings like a missing digger's spade. Fresh soil in the socket smells of the plain.
+- Two spades bear the same name. Two hands want the worn one because it carries the right to finish a challenge.
+- A neighbour shaved the name away to dodge a shift. The shavings on {name}'s hook still spell out who was meant to relieve {name}.
 
 ## Stir until the breath turns
 The Warm Kitchen | 4 | 1
@@ -94,10 +94,10 @@ The mountain heats the soup for the sect, so all you have to do is stir and watc
 
 ## Polish the elders' bench
 The Hall of Ears | 3 | 2
-The elders need their bench polished while they're out. Use wax and a soft cloth and don't say a word. The wall remembers for nine days and repeats what it heard when everyone's seated.
-- It has kept something from last night: two elders, very low, about which of the new ones will not be missed.
-- There is one hollow more in the wall than there are seats. It is at the height of a child, and it is warm.
-- The cloth sticks in one place. Somebody has been sitting there since the last council, says the wall softly, and would like to be polished round.
+Wax the bench while the elders are out. Leave the ear hollows dry. The wall repeats nine days of talk when the council sits. Last time the wax kept the last speaker going through supper.
+- Two elders are counting beds for a rescue party. The wall repeats only the names of those they can spare.
+- One hollow sits below the bench. The servant who brings the soup can hear the council through it from the kitchen.
+- The cloth sticks over one warm seat. The wall asks for a little oil there. An elder is still listening from inside.
 
 ## Take the new ones to the privy
 The Long Draught | 8 | 1
@@ -115,10 +115,10 @@ Winter knocked down three piles of stones along the Cairn Road. Build them up ag
 
 ## Fetch the post from below
 The Foot Inn | 7 | 1
-The postman has left all the letters at the Foot Inn because he won't make the climb. Go down and sign for them, then bring them up without getting a single one wet.
-- The licence is in it, at last. It is made out to another sect on another mountain, and a man from there is sitting at the next table.
-- It has been signed for already this morning, with {name}'s name, in a better hand.
-- There are forty years of letters to people in the sect in the bag, all of them opened, and under each of them stands a short friendly answer.
+The postman heard his name from the pass and stopped at the Foot Inn. Sign for the letters and bring them up dry. He'll lend you his coat if you bring back a single word from the watch.
+- The licence names another mountain. Its messenger is at the next table waiting for a guide who knows which ladder goes there.
+- The receipt bears {name}'s signature. The innkeeper saw the hand reach through the post slot from inside the bag.
+- Forty years of letters lie open in the sack. A tenant answered each in turn and wants the postage paid before the replies leave.
 
 ## Sit in the corner with the bell
 The Breathless Room | 6 | 3

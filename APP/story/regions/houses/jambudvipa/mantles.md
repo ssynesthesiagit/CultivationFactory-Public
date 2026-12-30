@@ -291,6 +291,6 @@ Its rule: A pilot bringing a damaged ship in may call on the tenant for a fair w
 - Sempan's daughter has come back by the drains. She found the cloth in her own wagons and will give her seat to whoever helps her bring the drivers to trial.
 
 # Corners
-- In the mule bath the drivers wash their own hair downstream of the horses and argue over whose turn it is to go first.
+- A driver washes downstream of his mare. She stood by him in the flood and has first claim on anything dry, even his towel.
 - Beneath the lowest customs step a woman sews secret pockets into the coats of men waiting to be searched.
 - At the little shrine of the ramp the road god stands in a boat someone has made from a split clog.

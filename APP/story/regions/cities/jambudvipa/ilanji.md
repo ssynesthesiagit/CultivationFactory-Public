@@ -1,7 +1,7 @@
 # City
 name: Ilanji
 size: town
-trades: Bring a fresh grievance about pepper and sell the right to hear it before the picking starts.
+trades: Pepper tastes best in dispute. Pay to hear the case early and you may buy the crop cheap.
 
 # Places
 - The Sniff Court | Buyers sniff pepper through a partition and put their verdict into a funnel. For 1 CC hear the verdict after seeing the seller.
@@ -37,7 +37,7 @@ With: The Tight Mouths | The cutters store disputed samples and the graders keep
 - Three crows are practising the sneeze that got a whole cake yesterday.
 - A bride's uncle is sitting on a cork with both hands over the little ear.
 - The butter knife has reached the far end of the table and the speaker has asked for an extension.
-- A sack with four green thumbs on it has drawn a small crowd of mathematicians.
+- Four crows claim the same joke. The baker has sent for the dough to prove how old it is.
 
 # Schemes
 ## The pepper without a smell

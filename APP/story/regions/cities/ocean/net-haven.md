@@ -10,7 +10,7 @@ trades: Sell rope to a grateful crew and mend a rescue net for a place at supper
 - The Patch Mast | A bent mast reaches over the beach with a row of hooks for borrowed coats. A copper buys a patch in the right colour.
 
 # People
-- Yovi Lam | The Slack Belly | A net teacher of 41 with a wide smile, she can roll out of a hammock without waking her neighbour. | She tipped a frightened volunteer into the shallows. She offers a private lesson to someone who gets him into the net again of his own will.
+- Yovi Lam | The Slack Belly | A net teacher of 41 with a wide smile, she can roll out of a hammock without waking her neighbour. | She tipped a volunteer in. He claims the catch cleared her life. A private lesson for anyone who gets him to try again of his own will.
 - Hemi Rok | The Peel House | The rope peeler is 62 and has a grey moustache twisted the opposite way to the lay of a line. | He has found hair plaited into a lifting rope from Hook Roads. He offers a coil for word of the woman who tied it.
 - Pali Vin | The Extra Bowl | A cook of 33 with a burnt fringe, she sits down beside anyone too tired to lift a spoon. | A survivor will eat only from a particular cracked bowl. She offers a week of hot lunches for a potter who can copy the crack.
 - Bimo Tor | The Patch Mast | At 78 the patch seller has a bent back and a sharp eye for a shirt he once owned. | He has seen his old coat on a collector from Narrow Gate. He wants a message slipped into the pocket and will pay in dry clothes.

@@ -4,11 +4,11 @@ The truth, what comes of paying or refusing, and a clue are for the game master 
 ## The Lord's Second Garden
 3 | 6 | tax
 Chiyo | she, 51 | a gardener from Sabiura
-She collects for the garden the Haikage lord must keep during his year beside the Shogun in Hoshigura.
-True: His garden is finished. She wants to bring the gardeners' families over for the year.
-Yes: The families come. Next autumn the hero can stay in their empty houses in Sabiura.
-No: Half the gardeners go home. The lord sends soldiers to bring them back.
-Trick: Her list gives the height of each passenger. Offer space on a rice ship and she will plant the hero's courtyard for free.
+Chiyo asks for the cost of moving a garden from Sabiura to Hoshigura for the Haikage lord's year beside the Shogun.
+True: The trees went last week. The gardeners want their families there to face their creditors together at year's end.
+Yes: The families sail. Next autumn they lend the hero their empty houses in Sabiura.
+No: Half the gardeners walk home to answer their debts. Soldiers come to fetch them.
+Trick: The smallest tree on her list needs a child's berth. Offer deck space on a rice ship and she plants the hero's courtyard free.
 
 ## A Sword for One Bow
 1 | 1 | beg
@@ -22,20 +22,20 @@ Trick: The pawn ticket allows a day's hire. Rent the sword and he will teach the
 ## The Third Arm
 2 | 3 | debt
 Tae | she, 62 | a cutter at the reading house
-She says a sailor took a debt on his left arm for the hero. She wants the money before she crosses the mark.
-True: She cut the debt on two sailors for one loan and means to collect twice.
-Yes: The second sailor comes ashore with the lender and a blade.
-No: She brings both sailors to the baths by mistake. They sit comparing arms.
-Trick: Both cuts run through the same ship tattoo. Ask the tattooist for the crew list and bring the other debtor to the reading house for a refund.
+Tae shows the hero a sailor's left arm. He took a loan on the hero's behalf and she wants it paid before he sails.
+True: Two brothers each took the same debt to spare the other. Tae promised each man his brother would never hear of it.
+Yes: The second brother brings his pay ashore and finds the lender waiting for him too.
+No: At the baths the brothers spot the matching cuts. They march to the reading house together.
+Trick: Ask who witnessed the loan. Both men name their mother. She makes Tae cross the spare notch and return the extra fee.
 
 ## The Vanishing Front Step
 1 | 0 | theft
 Jiro | he, 19 | an ash sweeper with a deep wooden scoop
-He offers a season of clean mornings in Sabiura for payment today. He asks where the hero shakes out the money mats.
-True: He sifts the sweepings for coins and takes a little more through the open shutters.
-Yes: The doorstep stays spotless. By the third morning the hero's small change is gone.
-No: He sells the next house a heap of ash to spread across the hero's step.
-Trick: His scoop has a sieve underneath. Hire him to search the ash dump for a lost seal and split the reward.
+Jiro offers to sweep the hero's step in Sabiura before dawn. He wants a season's pay now and the ash to keep.
+True: His family lost its place on the sweepers' round. He steals coins left for the step's kami to buy it back.
+Yes: The step shines. By the third morning the front door refuses to let the hero out.
+No: He sifts the neighbours' ash instead. Their door opens for him alone.
+Trick: A copper rattles in his scoop. Hire him to clean the little shrine under the step and the neighbours give him his round back.
 
 ## Nine Sips
 2 | 2 | threat
@@ -58,29 +58,29 @@ Trick: The handle pulls towards a stack of cedar. Give it a plank and it cuts it
 ## Blue Oars at Low Tide
 3 | 5 | trade
 Nami | she, 33 | a boatwoman with a second eyelid
-She offers to buy the hour of safe passage through the reef from a Shiomi tide keeper and share it with the hero.
-True: She already knows the hour. She needs a decoy to draw the clan boats away from her cargo.
-Yes: Blue boats surround the hero. Her stolen lacquer gets through.
-No: She takes the outer passage and loses half her jars against the rocks.
-Trick: Her oars are painted Shiomi blue underneath. Turn them over and demand a place in the clan convoy she used to lead.
+Nami wants half the price of a tide keeper's advice. She offers to show the hero where Shiomi boats cross the reef at low water.
+True: She led those boats. She owes the new captain a catch before he'll let her family trade again.
+Yes: The blue boats close round the hero while her family rows the lacquer in.
+No: The captain takes half her jars and sends her home under escort.
+Trick: Her oars still wear Shiomi blue underneath. Ask her to turn them over and lead the hero in as her catch. The captain owes her a public welcome.
 
 ## A Needle Seller's Tenth
 1 | 4 | threat
 Hideo | he, 54 | a middleman with a case of needles
-He says somebody has hired a shinobi to follow the hero. For his usual tenth he will name the buyer.
-True: He has yet to find a buyer. He wants proof that the hero will pay for secrets.
-Yes: He names a harmless neighbour. Soon every bath keeper in the bay has a secret to sell.
-No: He follows the hero himself and walks straight into a clan ambush.
-Trick: His case holds a sketch of the hero for prospective customers. Add a false destination and see who turns up there.
+Hideo offers to name the buyer who hired a shinobi to follow the hero. He wants his usual tenth before sunset.
+True: He named a client in his sleep. His village will let him keep his trade if he can sell a warning without giving a name.
+Yes: He hands over a needle threaded with the buyer's clan colours. His village closes his shop anyway.
+No: He follows the hero to prove the danger and draws the ambush meant for the hero.
+Trick: Ask him to mend a sleeve with the buyer's thread. The clan tailor knows the stitch and Hideo keeps his word.
 
 ## Seven Years of Sand
 2 | 1 | trade
 Kinu | she, 21 | a young woman just home from clan service
-She wants iron sand for a practice yard. She offers lessons in hardening the feet the way the clan taught her over seven years.
-True: The village boats need crews who can stand barefoot on hot volcanic beaches.
-Yes: Her first crew lands below a smoking cliff and brings the hero sulphur to sell.
-No: The crews wait for the beach to cool. A rival bay takes the sulphur.
-Trick: Black sand clings to her wet heels. Follow her tracks to a fresh deposit and she will take digging labour as payment.
+Kinu offers seven years of lessons in standing on hot sand for the price of a practice yard. She wants the village crews there barefoot by dawn.
+True: Her father carried her pack up to the clan. Now his burnt feet may cost him his berth on the sulphur run.
+Yes: He lands first below the smoking cliff. His crew give the hero sulphur to sell.
+No: He steps ashore to prove he still can. His mates carry him back to the boat.
+Trick: The black grit on her heels is still warm. Offer to dig a yard there and she teaches the hero beside her father.
 
 ## The Diver's Cheek
 1 | 2 | tax
@@ -112,11 +112,11 @@ Trick: The skin puckers in a straight line when he bends his elbow. Invite a bli
 ## The Little Tea Door
 1 | 3 | debt
 Mitsu | she, 49 | a keeper of a tea hut
-She asks the hero to replace a House sword left outside during tea. The hero's guard took it by mistake.
-True: The guard brought it back at once. Mitsu wants to replace the chipped blade before its owner sees what she did opening oysters.
-Yes: The owner recognises the new blade and demands the old one as well.
-No: She serves oysters to the owner and bites down on the missing chip.
-Trick: Shell grit fills the scabbard. Show the owner where to look and he accepts a polish at her expense.
+Mitsu wants the hero to pay for a House sword. The hero's guard took it from the tea door and brought back painted bamboo.
+True: The owner came with bamboo. Mitsu saw him draw it by mistake and promised to save his post before tomorrow's muster.
+Yes: He takes the steel. His eldest arrives that night to have the debt cut on her own arm.
+No: The guard challenges the owner to draw. Mitsu bars the little door with her back.
+Trick: The guard kept the loose paint from his sleeve. Offer the owner a night's hire of real steel and Mitsu pays for the polish.
 
 ## Lantern at the Crossing
 2 | 5 | beg

@@ -291,6 +291,6 @@ Its rule: Whenever the fair moves, the lodger must ride the outside of the herd 
 - The woman sold him the mare twice. She rides straight to a third buyer with a fresh saddle and a purse of tea for the two beginners.
 
 # Corners
-- At the end of the comb rope sparrows pull the short hairs out of the mud for nesting.
-- Under the rear axle of the last anvil cart a dealer keeps his good boots dry in the cook's spare pot.
+- Sparrows steal tail hair. A dealer climbs a pole to check the dam of a bay.
+- A dealer keeps boots to lend to buyers. Some horses come back from a sale before the silver does.
 - Beside the mouth rope a man sells apples by the bite and counts a horse's mouthful as half the apple.

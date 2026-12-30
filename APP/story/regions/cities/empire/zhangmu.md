@@ -19,8 +19,8 @@ trades: Sell a disputed chest by the hinge or hire a room where the smell of hom
 # Powers
 ## The Bottled Cuffs
 a family | keeping household scents | Liu Yanrong | 2
-The family seals a travelling cuff under glass with a slip giving the date and the wind at the forest edge. When two heirs differ about their father's last address they pay to open the jar before witnesses.
-Secret: The keepers want the hinge makers to supply fittings for a travelling case that shuts without a breath escaping. They are carrying a jar of fresh onion round the pond and asking every cutter who smells it to sign.
+The family seals a travelling cuff under glass with a slip giving the date and the wind at the forest edge. When two heirs differ about their father's last address they pay to open the jar before witnesses. A jar of onion goes round the pond.
+Secret: The Liu carriers are buying the baggage court. Every cutter who smells fresh onion round the pond signs against his own hinge. The last case to hold its breath will set the price for all the travelling cases.
 Against: The Drowned Brass | A loose hinge can cost a family its last trace of home.
 With: The Drowned Brass | The brass workers cut the little collars that keep the glass lids tight.
 
@@ -32,11 +32,11 @@ Against: The Bottled Cuffs | The keepers demand new brass for cases whose wood h
 With: The Bottled Cuffs | Only the keepers have cloth that smells of the buyer's own house.
 
 # Goings
-- An heir recognises his father's sleeve by the smell of another family's soup.
-- The hinge men are fishing up a wedding lid with a funeral weight still attached.
-- A guest inside the sample chest has asked for a smaller teapot.
+- Water keeps the smell of home. A clerk sniffs the seam of a disputed chest.
+- A keeper admits the smell belongs to both heirs. They hire a room between them.
+- Let a visitor lift the lid before the kitchen starts frying.
 - The baker is counting backwards through a row of crusts to settle a birthday.
-- A lodging gate squeals in six different voices as a timber buyer comes in.
+- A porter airs the room reserved for a caravan that no longer runs.
 
 # Schemes
 ## Onions for six

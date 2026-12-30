@@ -19,8 +19,8 @@ trades: Buy a year's worth of dinners for a captive or sell a path through the o
 # Powers
 ## The Dinner Belts
 a household association | captive meal credit | Dong Qinzhi | 2
-Families buy a belt when a player leaves and add a knot whenever they can spare a dinner. The association honours the knots at either inn. An empty belt goes round the waist of the first relative to ask for credit.
-Secret: Dong wants Xiong to accept a knot in place of cash at the common pot. She has a winter's worth of unused belts and is sending relatives to stand at the handles with a knot held out in each hand.
+Families buy a belt when a player leaves and add a knot whenever they can spare a dinner. The association honours the knots at either inn. An empty belt goes round the waist of the first relative to ask for credit. At the pot a cousin holds out a knot.
+Secret: The Dong orchard money is buying the exchange office. Each knot accepted at Xiong’s pot will count as a captive kept all winter. Dong is sending relations in with unused belts.
 Against: The Divided Ladle | The cook charges twice for serving the same family on opposite sides.
 With: The Divided Ladle | Xiong feeds late arrivals when both inn kitchens have put out their fires.
 
@@ -33,10 +33,10 @@ With: The Dinner Belts | Dong guarantees the winter bean bill against the belts 
 
 # Goings
 - A dog has recognised the wrong hunting party and both parties are pleased to see it.
-- The chalk men have drawn a little bay round the leg of a diner who fell asleep.
-- A captive has sent home a belt with a knot tied in the buckle itself.
-- Two guides have met toe to toe in the Last Pace and are waiting for instructions.
-- The cook is fishing a wedding ribbon out of the beans with his eyes shut.
+- Earth fixes the border. A captive sleeps with his head in his own county.
+- A host cuts the guest’s meat with the blade turned homewards.
+- Both inns send a dinner to the burnt watch house. A dog eats like a lord.
+- A hunter lets a rider swear by his horse and must stand surety for him.
 
 # Schemes
 ## The long ladle

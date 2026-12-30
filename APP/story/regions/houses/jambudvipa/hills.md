@@ -294,6 +294,6 @@ Its rule: The room goes with command of the night alarm. At every false alarm th
 - His father died on the road here. The sister needs her brother's leave to light the pyre in his place. She has put the dead man's last order inside the message and it gives her the army.
 
 # Corners
-- Above Mule Gate a man with a chalk stick marks the height of each visiting heir on the day of arrival.
+- At Mule Gate a man chalks up how high each heir can hold an arm. The shortest has brought a very short speech.
 - On the Lower Steps the wives of wall menders sit on the new roof tiles until the pay comes up.
 - Behind the west granary a blind veteran teaches the call for supper to crows who live over the officers' tables.

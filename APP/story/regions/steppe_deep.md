@@ -76,9 +76,9 @@ Take: Learn the turn by falling until dawn. Either account earns enemies among t
 
 ## The Curlew Boats
 3 | up a reed channel where the bank sounds hollow under a paddle
-Zagas Navchaa | A square woman of 48 with a green glass eye carries a net full of stones. | She sank her father's boats to hide his landing places from the men who bought his fishing grounds.
+Zagas Navchaa | A square woman of 48 with a green glass eye carries a net full of stones. | She sank her father's boats. The men who paid for the crossings can have all the water they like. Let them find a landing.
 Five overturned boats lie end to end beneath the bank of Reed Lake. Each holds a pocket of air. A swimmer comes up through a hole in the first with blood running from both ears. He says the fourth has a horse breathing in it.
-- The buyers have hired divers to nail their claim to every keel.
+- Divers nail the same claim to every keel. The lake can read.
 - A curlew has built on the last hull and attacks anyone who rocks it.
 - The water is falling and a gang of fish smokers has begun cutting the exposed planks for fuel.
 Left there: to carry a breath under water in the hollow of a palm
@@ -582,11 +582,11 @@ Take: Wet Beard teaches the sideways call. Each use leaves the caller thirsty un
 
 ## The Oxen's Marriage Beds
 10 | up a hoof cleft in a blue mountain that has lain down to chew
-Mother Broad Yoke | A slate blue cow with a village of pensioned drivers on her back chews a ball of yellow grass. | She has spent forty years considering whether two oxen should be yoked together. Their drivers married while waiting and now want to part.
+Mother Broad Yoke | A slate blue cow with a camp of pensioned drivers on her back chews a ball of yellow grass. | She has spent forty years considering whether two oxen should be yoked together. Their drivers married while waiting and now want to part.
 Five terraces rise from hoof to shoulder. On each a pair of oxen sleeps under a wedding rug. A man driving a single ox down the slope looks over his shoulder as the other half of his cart comes after him through solid rock.
 - The City That Walks needs both oxen back before its heaviest platform reaches a stretch of bog.
 - The drivers' grown daughters have each promised the family cart to a different husband.
-- A pensioned ox has heard his answer at last and is taking the village down to meet his bride.
+- A pensioned ox has heard his answer at last and is taking the camp down to meet his bride.
 Left there: to set two unequal beasts a pace that neither has to break
 Who: Broad Yoke matched the teams that pulled the first platforms of the City. She could tell after a year's chewing which two beasts would still pull together when one went lame. Her own mate died while she considered a better offer. She wants guests to bring the drivers up together before she loses another pair to delay.
 Rule: Anything joined by a yoke moves as one even after the wood breaks. Both partners must stand still together to put it down.
@@ -943,7 +943,7 @@ Take: His wife teaches the dry swim on the journey. Every drought brings fishers
 ## The Red Threshold Laundry
 10 | along the frozen drain beneath a white line of washing visible only at dusk
 Bleacher Tergelun | A big woman of 38 has one red hand and one white one. | She washed the blood off a hundred murderers for the price of a cow apiece. Her own brother is going to hang for the lot.
-White coats flap above a trench full of red ice. A drop falls on a passing ox. All along the ridge riders in clean clothes wheel towards it at once. There are enough of them to ride down a town. The ox has already been shot through both knees.
+White coats flap above a trench full of red ice. A drop falls on a passing ox. All along the ridge riders in clean clothes wheel towards it at once. There are enough of them to ride down a camp. The ox has already been shot through both knees.
 - A rider wants to put the blood of her husband back on the man her family forgave for nine horses.
 - The laundry's last customer has come with a herd of white cattle and an army's winter coats.
 - Tergelun's brother has slipped his guards and is following the drain upstream with a torch.

@@ -13,7 +13,7 @@ Back: Retainers sell the right to redeem their swords from pawn. Bring a sheath 
 Host: Taisuke | he, 41 | A broad stripe of rice dust runs down his back. | He keeps a bowl of grain from every bale the buyer takes away.
 Hall: Merchants sit on high stacks with their clerks below. Carriers crowd round a single bale on the left. Give the clerk three coppers to join their purse. Each backer gets one vote by a show of hands and an equal share of the winnings. Each party hoists a rice flag to raise the price.
 Rule: Pay the carriers before the grain leaves. The last broker who tried to pay at the far end carried his cargo there himself. He is on his third summer.
-Back: Lords sell next year's rice duty. Carry the sample bale upstairs and tell the clerk how much of its weight is wet straw.
+Back: Lords sell next year's rice duty. Shoulder the sample bale. If you say how wet it is, the clerk will ask who called his lord a thief.
 
 ## The Hall of the Long Bow
 Host: Sawa | she, 73 | Her forehead bears a neat square of grey ash. | She takes a tenth from the winner and pays for any funerals arising from the sale.

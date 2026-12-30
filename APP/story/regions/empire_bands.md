@@ -16,13 +16,13 @@ Now: Geng has bought a shop with the injury fund. Shi wants the keys for the lam
 ### A Chair for Two
 the upper bend | 4 | 2
 A magistrate has hired two sedan chairs so we won't know which holds his silver. Lie below the bend and watch which chair makes the carrying poles bend most as they turn. Mark that one with lime for us and take a tenth.
-- His wife has brought her exercise stones and insists on riding with them.
+- His wife rides with the county weights. She has come to test the scales he bought with her dowry.
 - The rear bearers know the trick and swap loads behind the shrine.
 - A patrol archer has chosen the hollow under the bend for his dinner.
 ### Save the Brocade
 the thorn slope | 3 | 1
 Our newest carrying chair tumbled down the thorn slope this morning. The wood is smashed, but the silk covering will buy us a week's rice if we get it dry. Cut it free with shears before it rains and keep the fringe.
-- A porcupine has settled inside and backs out at the sound of tearing.
+- A strip bears the forbidden yellow. A bearer offers his shirt to wrap it in.
 - The owner has come down on a rope to recover his family crest.
 - Only the cloth holds the broken frame above a charcoal burner's hut.
 ### Teach the Limp
@@ -58,7 +58,7 @@ Now: Tao draws smoke down over the road to hide the raids. Min has seen him coug
 ### Catch the Draught
 the hill hospice | 3 | 2
 We'll lose our customers to cheap wood fires by winter if the wardens learn what got the hospice chimney drawing again yesterday. Climb up with a feather and see which way the air flows. I'll pay a silver to know the trick.
-- A sick cultivator breathes through the flue and sucks in anything loose.
+- A vein inspector has put his needle up the flue. He wants a reading for the whole ward before they light it.
 - The hospice cook has knocked through into the adjoining tax office.
 - A kite big enough to lift a man pulls the smoke above the basin.
 ### Feed the Potters
@@ -106,7 +106,7 @@ We want to turn the governor's pleasure boat into a floating inn, so we need her
 ### Salt the Uniforms
 the laundry creek | 3 | 1
 The admiral's men left their coats to dry inland. Rub salt into the seams so they'll itch and give themselves away in the reeds tonight. The washer pays us in soap and you can take half.
-- A young officer has stayed behind to sew on his first badge.
+- A young officer is sewing on his first badge. His father has paid for him to be seen in it today.
 - The washer has mixed the coats with those of the governor's kitchen staff.
 - Rain brings the whole company running to fetch its washing.
 ### A Mouthful Inland
@@ -142,13 +142,13 @@ Now: Zhai has sold the village ponies back to the levy twice. Nie's mother has l
 ### A General's Seat
 the inspection ground | 3 | 2
 The general wants to tower over his sons when they ride out for inspection. While they're eating, put his saddle on our tall grey horse. He'll pay a tael if his feet hang higher than his sons' stirrups.
-- The eldest son has brought a mounting block and a measuring cord.
+- The eldest son has paid the painter to leave a hand of sky above Father and no more.
 - The grey used to carry the general's executioner and recognises his whistle.
 - A saddle boy has orders to shorten every stirrup in the yard.
 ### Follow the Hay
 the north pasture | 5 | 1
 Our hay keeps disappearing from a locked barn. Dust the last truss with yellow pollen and follow the sneezes before the wind gets up. Find us a winter's feed and keep the barn pony.
-- The barn pony has learnt to draw the bolt with its lips.
+- A levy clerk feeds the remounts here. His warrant for winter quarters outlived the fort.
 - A buried garrison still feeds its horses through a hole in the floor.
 - The hay merchant carries a spare key and a warrant for unpaid rent.
 ### Cut the Parade
@@ -184,7 +184,7 @@ Now: Yan means to wake the prince and ask him to claim the orchards for his tena
 ### A Plate for Grandmother
 the west procession road | 3 | 1
 Every year a cook sends roast goose to his grandmother's tomb and the guards eat it themselves. Swap the labels on the goose and the guards' turnips before the procession leaves so she gets her dinner. Grandmother will show you where she hid her earrings.
-- The guards have hired a dog to find their dinner by smell.
+- The guards have entered the goose as their customary fee. The cook's aunt can claim it by admitting the debt.
 - Grandmother has taken vows against meat since her last visit home.
 - The turnips were carved into imperial portraits and one has lost an ear.
 ### Prune the Prince
@@ -226,13 +226,13 @@ Now: Duan wants to pluck Fang's flock for the palace order. Fang wants to buy pe
 ### Fetch the First Snow
 the outer rush beds | 4 | 1
 The palace wants only the pure white feathers the geese shed just before they land. Spread our black cloths over the rushes tonight to catch the soft feathers so you can see every speck of dirt. Keep the grey ones for a pillow.
-- A fisherman has spread identical cloths to dry his catch of tiny silver fish.
+- A palace buyer has laid out his own cloths. He claims whatever falls on the shadow of the imperial mark.
 - A rush fire upwind sends white ash across the whole bed.
 - The first flock lands squarely on the cloth and settles for the night.
 ### Ground the Honeymoon
 the bridal ferry | 3 | 2
 Our flying quilt has stranded a wedding party on a strip of sand and the tide turns soon. Take a flat boat out and sew fishing weights into the hem before they climb aboard the quilt again. The bride offers her gold comb.
-- The groom has been quietly cutting weights out to prolong the journey.
+- The groom's brother has paid for a delay. At sunset he becomes the first married son and takes the house.
 - The ferryman demands fares for everyone who flew over his boat.
 - A flock of ganders mistakes the quilt for a rival and attacks from above.
 ### The Pepper Trial
@@ -268,7 +268,7 @@ Now: Su wants to show the brokers she owns every hand on the farm. Meng wants th
 ### Taste the Boil
 the lower vents | 3 | 2
 We need to know if the basin's about to boil before we plant. Last time the water tasted of eggs a day beforehand. Lower clean cups into the three vents and bring the samples up covered. I'll give you seed for a bed of your own.
-- A vendor has been boiling eggs in all three vents since dawn.
+- A vendor boils eggs in all three vents. He pays spring dues and will see a deed before he moves his pots.
 - The first cup comes up full of molten tin from a buried foundry.
 - A surveyor follows the cup ropes back towards the unregistered farm.
 ### A Suit of Mud
@@ -310,13 +310,13 @@ Now: Pan means to sell the talking skull to pay for a physician. Luo has promise
 ### A Tooth for Town
 the jaw ridge | 5 | 2
 The ring round the well has split, so sand pours in whenever we draw water. Cut a new ring from the hollow tooth on the ridge and roll it down before people come for water this evening. The well keeper offers free water for a season.
-- A family has leased the tooth as a cool room for keeping meat.
+- A family holds the tooth as part of its founder's jaw. They will sell a shaving for medicine.
 - The tooth starts bleeding when the saw reaches the middle.
 - The well keeper measured across the hole and forgot the width of the stones.
 ### Teach the Echo
 the caravan school | 3 | 1
 Our new caravan drivers think three knocks mean dinner when they ought to turn their teams round. Set up a row of spine bones behind the school and have them practise turning at the sound before tomorrow's crossing. Their master pays in dried pears.
-- The school cook uses three knocks to announce every meal.
+- The cook beats three knocks for the Throne's ration. A driver who turns away forfeits his share.
 - One team turns so sharply that its cart sweeps the benches clear.
 - The practice spine answers twice to every blow of the hammer.
 ### The Missing Joint
@@ -358,7 +358,7 @@ An ice cutter lost his thumb and it went south in the straw round the noon shipm
 ### Test the Red Bath
 the warm spring | 2 | 1
 The free bath turned red overnight and the cutters think we've boiled somebody. Strain a jug through white linen and find the source before the next shift arrives. I'll fill your tub first for a week.
-- A dyer has moved his washing upstream to avoid the town fee.
+- A dyer washed a condemned man's robe upstream. His family paid to have the red stroke taken out.
 - Red scales in the linen grow teeth as they dry.
 - The spring keeper has painted the bottom to hide a crack.
 ### Unbend the Captain
@@ -394,7 +394,7 @@ Now: Kang's armour has begun to purr at meals. Mao wants to split it open while 
 ### Comb the Rigging
 the mast beach | 4 | 2
 A ship came back stripped and its owner blames our last hunt. Search the broken ropes for cat hair before he burns them for pitch. If you can prove someone cut them with a knife, he loses his deposit and you get it.
-- The mate used a knife to free a sailor from a tightening loop.
+- The mate cut a sailor free. His captain will call that damage to imperial stores if he speaks.
 - A wet cat is still climbing inside the hollow mast.
 - The owner has rolled the ends in hair from a furrier's floor.
 ### Bottle the Purr
@@ -436,13 +436,13 @@ Now: Gong has promised six dawn crowds. Liang can muster two. The cooks want the
 ### A Crowd in Clogs
 the carpenters' ascent | 3 | 1
 The blind man who gives the carpenters timber counts worshippers by their footsteps. We need him to hear forty people climb the shrine steps at dawn when only twelve are coming. Tie spare wooden shoes to bamboo poles and tap along. You get two good pine boards.
-- The donor's dog retrieves any shoe without a foot in it.
+- A real pilgrim recognises the shoes his guild sent to be buried with its master.
 - The carpenters recognise the sound of bamboo and demand oak poles.
 - Rain has made the steps too slippery for anyone in wooden shoes.
 ### Carry the Gout
 the wine shrine | 5 | 2
 A wine merchant wants to lead the dance again this year, so he needs a pilgrim to take the pain in his big toe. Carry his gout in your own toe until the last drumbeat. Give it back then and he'll pay for a winter's wine.
-- The drummer has orders to stop only when the merchant leaves the hill.
+- The drummer owes the merchant money. Each turn he keeps his creditor on the hill pays off a little more.
 - The merchant has lent out both feet and refuses to say which belongs to whom.
 - A passing healer draws the gout into a jar and offers it for sale.
 ### Reconcile the Ladles
@@ -478,7 +478,7 @@ Now: Tan has found the volume listing substitute prisoners. Ruan offers double w
 ### A Comma of Wax
 the prison bathing cove | 3 | 1
 A prisoner's life depends on a little red mark the judge made on his death sentence. It means he's pardoned, so we need it to survive the swim. Take wax to the bathing cove and cover the mark yourself before the tide turns. His wife offers two silver.
-- The judge has put a second mark on the other side of the swimmer.
+- A second mark on the swimmer's back gives the prison first claim on the body.
 - The wax seller stretched his stock with tallow that attracts hungry gulls.
 - A gaoler reads the pardon and asks to be paid for his lost hanging fee.
 ### Swim the Index
@@ -520,13 +520,13 @@ Now: Wei wants one night off to attend her sister's funeral. Jia needs a hundred
 ### Price a Falling Roof
 the sect carpentry yard | 4 | 2
 The sect pays us by the weight of its roof and claims the new one weighs next to nothing. Weigh a tile and count the stacks before the carpenters finish laying them. Prove we're owed more and keep the extra pay for one stack.
-- The tiles grow heavy only when they taste rain.
+- The tiles take weight from the rank of the man beneath them. The sect sent a kitchen hand.
 - The carpenter has included stacks destined for his own retirement cottage.
 - A novice has painted the stacks on a wall to conceal a shortage.
 ### Understudy the Mountain
 the shoulder court | 8 | 3
 Wei needs a night off from holding up the mountain. Get a hundred volunteers under the crossbeams and tell them when to stand up together so she can slip out. Hold it up till dawn and every family here will owe you a day's carrying.
-- The hall bows towards the funeral as soon as Wei leaves.
+- At the first bow to the coffin the mountain bows too. The chief mourner outranks the abbot.
 - A hundred volunteers arrive but half are paper doubles that fold under weight.
 - The elders have chosen tonight to fill the upper cistern.
 ### Catch a Hot Lunch
@@ -568,7 +568,7 @@ Our passenger died before his wedding shoes were finished and the new soles hurt
 ### A Quiet Approach
 the bamboo outskirts | 4 | 2
 A dead teacher wants to see his old classroom without frightening the pupils tomorrow. Take him there tonight and find a place behind the wall where he can hear the lesson. He'll teach you court speech on the way.
-- His former pupils are all grown and holding a memorial meal inside.
+- His old pupils are dining inside. To let him in would cost them the grant for a school without a master.
 - The wall carries every word spoken behind it straight to the master's desk.
 - The new teacher keeps camphor shavings in every corner against visitors.
 ### Divide the Twins
@@ -604,7 +604,7 @@ Now: Bo needs the last sound of her name for a new registration slip. Xia has tr
 ### Fit a Merchant's Mouth
 the reed exchange | 3 | 1
 A reed buyer keeps agreeing to deals before he hears the price. Before the auction starts, fit him with a tooth that makes him say no. He'll give you a bundle of his best cane for every deal he gets out of.
-- His wife is selling the first lot and expects him to raise the price.
+- His wife offers the first lot. By marriage law a bid from him binds her as well.
 - The tooth refuses to leave the box until paid in advance.
 - The auctioneer takes a shake of the head as a binding bid.
 ### Net the Last Syllable
@@ -646,13 +646,13 @@ Now: Zhong has promised the Yao an updated map tomorrow. Lai wants to move all t
 ### Iron Out a Sleeper
 the paper drying field | 3 | 2
 We rolled up a sleeping baker with the noon survey. Spread the maps in order and listen for snoring before his ovens need lighting tonight. Smooth him out with warm palms and he'll give you bread for a season.
-- The baker has rolled over and now lies across two separate sheets.
+- The baker has rolled across two sheets. Each ward will release its half on payment of the whole night's tax.
 - His apprentice has sold the loudest map to a traveller who misses home.
 - A paper maker is scraping the survey clean for a fresh commission.
 ### Measure the Lamp Reach
 the last lamp row | 5 | 1
 We need to map how far the light reaches now that the Yao have made their lamp posts taller. After dusk, walk away from each lamp with rice in a white bowl and mark where the rice disappears from view. Bring back the distances for a stamped travelling map.
-- The rice comes from a floating terrace and rises towards the nearest light.
+- The Yao have given the lamp tender leave to turn down the flame whenever a surveyor calls.
 - A patrol follows the white bowl with a lantern to help the surveyor.
 - The lamp lighter has shortened every wick to sell the spare oil.
 ### A Shadow for Trial
@@ -694,7 +694,7 @@ We need to know which floating inns have guards before we board them tonight. Th
 ### Take the Kitchen
 the south cut | 5 | 3
 The haulers we housed last winter still eat cold rice, so we're taking the kitchen off the first empty inn that floats down. Force the steersman towards the bow and cut the kitchen loose behind the stove. The copper pots will pay your summer rent.
-- The stove chimney carries a second hearth on the floor above.
+- The hearth above shares the flue. The census counts both households by the smoke from it.
 - A Wet Rope boat is tied alongside for the cook's wedding feast.
 - The steersman can push boiling water through the floor with his breath.
 ### Season the Boards
@@ -730,13 +730,13 @@ Now: Lu has given shelter to the lord who let him take the arrow. Qin wants to h
 ### Recognise the Walk
 the practice track | 3 | 1
 A lord with a stiff hip from riding wants to hire a double today. We need to copy his walk, so hire on to set his pace and see which leg he favours before the tailor hides it. I'll pay you the first silver from his purse.
-- The lord has offered a bonus to every runner who can copy his limp.
+- The lord has offered a pension for the limp. Veterans who served under him have come to claim it.
 - The tailor has put a high sole on the wrong boot.
 - The lord's sister takes his place outdoors because somebody shot at him yesterday.
 ### Turn the Team
 the lake narrows | 4 | 3
 Our new runner wants his wife free before her master reaches shore. She's driving the sledge carrying his baggage, so ride across the front of the team and lead them into the firs. The couple have offered us the whole load if we get them away.
-- His wife has accepted promotion and wants her husband to come back instead.
+- His wife now holds the household seal. She can free him if he will come back and bow to her in the yard.
 - The baggage includes a cage of hunting leopards secured by one rope.
 - A mounted archer rides backwards on the leading sledge to watch the baggage.
 ### Mend the Sleeve
@@ -772,13 +772,13 @@ Now: Shan has bought the pasture and ordered daily feeding to bring the price of
 ### A Lean Offering
 the high pens | 4 | 1
 We need meat for the birds at tomorrow's rich burial and the only sheep we have left give us milk. Fetch the butcher's spoiled meat before he buries it to hide the smell. He'll give you the hides for taking the lot.
-- The butcher has already sold the meat to a kennel keeper with six dogs.
+- The butcher has promised the meat to the governor's six dogs. A kennel boy will take a funeral invitation instead.
 - A bird that ate there yesterday lies stiff by the chopping block.
 - The shepherds recognise their own missing stock by the cuts in the ears.
 ### Hold the Mourners
 the bread gardens | 3 | 2
 The barley dealer's sons are paying men to drag out the funeral speeches until our birds get hungry. We still haven't been paid. Take away the speakers' butter tea and demand our fee before anyone speaks again. You get a silver for every brother who pays.
-- A speaker served with our archers and knows exactly how much food remains upstairs.
+- A speaker has reached the part about public service. Every former clerk present has the right to reply.
 - The youngest son has brought a pot that refills from the nearest full stomach.
 - Their mother has paid the town watch to sit among the speakers.
 ### A Lower Perch
@@ -814,7 +814,7 @@ Now: Han has agreed to take her commission back if the governor clears her name.
 ### Count the Oars
 the outer teeth | 3 | 1
 We think the levy ship is short of rowers because she rides too high for a ship with a full hold. Rent a seat on the watching bench and count the oars that come up dry each stroke. Tell us how many rowers are missing for a scout's silver.
-- The bench keeper has orders to report anyone counting below the sail.
+- A rower's widow draws his pay while the bench counts as full. She is aboard with a pole.
 - A second bank of oars works under a skirt of painted canvas.
 - The captain makes his recruits row in shifts to hide the fever aboard.
 ### Open the Hatch
@@ -856,7 +856,7 @@ Now: Wu Songnian can afford the first field again. Lan has shown the cousins how
 ### Pick a Breeder
 the fence trials | 3 | 1
 We need a sow clever enough to open a bolted gate and lead the herd out. At the fair, let each of the three red sows try to lift a latch. Mark the cleverest with tar and you can have her first male piglet.
-- The gate fitter has trained all three to wait for a particular cough.
+- All three sows know the gate fitter's cough. He has just been sent to the levy.
 - A brush maker has tarred every red back to collect loose bristles.
 - The cleverest sow lets the dogs out first to clear the yard.
 ### Stop the Drovers
@@ -898,7 +898,7 @@ Now: Su claims the old hulk counts as a lost ship and has extended every term ab
 ### Buy the Hour
 the tide well | 2 | 1
 I need to know the moment the dealer lands his prisoners. He brings them ashore when the tide wets the lowest blue silk rag in the well. Pay the keeper to watch from inside and wave when the water touches it. I'll pay you twice what she asks.
-- His pilot has sent a swimmer ahead to haul the ladder down a rung.
+- His pilot has hired a mourner to cry out each name as it lands. A dead man owes no passage money.
 - The well keeper recognises a nephew on the dealer's boat and calls to him.
 - A surge fills the well from below before the landing flags change.
 ### Divide the Chain
@@ -946,7 +946,7 @@ Since we took their carts the men who sell well water have hidden a spring from 
 ### Halt the Casks
 the white mile | 5 | 3
 Dai tasted fresh water leaking from one of six wine barrels on the way to the bridge. We need to know how many hold water. Stop the carts and draw a sample from each barrel before the armed guards close in. Keep any wine you find.
-- The vintners have floated a bladder of water at the top of every cask.
+- Every cask carries the salt office seal. The vintners pay duty on what leaks out when it is broken.
 - The escort captain can turn a splash of wine into a sheet of flame.
 - Two casks belong to a wedding party bound for the dry bank at Sanhui.
 ### Save the Last Tree
@@ -988,7 +988,7 @@ We need stones to practise with, so the quarry now sends them down red hot to st
 ### Hire a Listener
 the ginger kitchens | 4 | 1
 I think my brother might be sending a message from the quarry. The cooks hear tapping through the ginger rail at every refill. Bring up a cook who knows the old quarry signals to listen in private. If they recognise his call, I'll teach you to cool a burn.
-- The only cook who knew him has sworn never to climb those steps again.
+- The cook who knew him has married into the overseer's family. Her wedding vows cover news from the pit.
 - A debtor has been tapping messages to his creditor through the kitchen wall.
 - The signal names a flooded gallery the quarry master claims he filled with stone.
 ### Lower the Bell
@@ -1024,7 +1024,7 @@ Now: Xiang has agreed to cut short leaves for a judge who wants to expose the hi
 ### Seats for Seven
 the dinner grove | 3 | 1
 Our buyer has hired six aunts and a grandfather for one petition. We need lilies tall enough to hide them at dinner. At rehearsal, measure how high each head comes behind a pot. Bring me the heights before we cut and you can have the grandfather's unused supper.
-- The grandfather sits on his heels until guests arrive and then produces a cushion.
+- The hired grandfather outranks his host by birth. He has brought his own cushion and expects the high place.
 - Two aunts will attend for different families on opposite sides of the same table.
 - The chair tutor has promised to raise every guest above the host's poor relations.
 ### Wade for Blue
@@ -1072,7 +1072,7 @@ The young oysters settle on rough clay in summer. Lay our broken roof tiles roug
 ### Choose a Keeper
 the deep porches | 4 | 2
 The keeper tells the time by watching oysters close as the tide goes out. Her clock needs a new bottom oyster that shuts just as the porch dries. Watch a whole row through the falling tide and cut free the first one that shuts. She'll pay your winter mooring fee.
-- A soup cook tips boiling water through the porch boards to loosen the shells.
+- The keeper's pension depends on the harbour clock agreeing with the palace calendar. Today the tide came early.
 - The first shell closes on a silver ring still attached to a diver's finger.
 - A spring under the porch keeps the lowest step wet through every ebb.
 ### Prove the Hour
@@ -1108,7 +1108,7 @@ Now: The prefect will close the blood gutter to stop Red Furnace Hunger in the m
 ### Weigh the Appetite
 the lower outlet | 4 | 2
 Three tubs a day used to keep the beast in the canal quiet. Now I wonder how many we're feeding. Mark the waterline on the wall every time a jaw rises to feed tonight. Give me a count and I'll pay a silver per beast.
-- A shoal of scavengers lifts the water before the great mouth opens.
+- The town pays for each mouth the hunters feed. A butcher has learnt to raise a second ripple with a pole.
 - The marks on the far wall rise in the opposite order.
 - A skimmer has been cutting the blood with water to sell the rest upstream.
 ### Fetch a Live Bait
@@ -1150,7 +1150,7 @@ Now: Peng has accepted cattle from the rich farms for first use of the high past
 ### Find the Old Crest
 the thorn belt | 4 | 1
 Our joiners pay for proof of how high the flood reached. We thought the scorch on our mast marked the highest water until we saw a door caught in the thorns above it. Follow the ridge and bring back the highest splinter of timber you find.
-- A pair of nesting birds has carried splinters all the way to the summit.
+- A family has moved the mark uphill. They need proof the water reached the ancestral hall to draw new roof timber.
 - The old mast sank a yard into softened ground last summer.
 - A tenant cut the flood marks off his trees before selling the field.
 ### Walk the Hens
@@ -1198,7 +1198,7 @@ The dancers want pine gum that wears off by dinner, so they pay double for gum g
 ### Price a Fall
 the hurdle sheds | 3 | 1
 The wall carriers want cheaper pine gum for men who only sway on their feet. Watch a dozen customers try the padded hurdles and sort them by which way they fall. Bring me three who always fall sideways and earn a padded coat.
-- The shed floor slopes towards the stream under the weight of the customers.
+- A dyke captain has brought his whole shift. He wants them steady till the pay clerk has counted them.
 - A carrier tips his own hurdle to make the falling look worse.
 - All the sideways falls come from the same chipped tasting cup.
 ### Loosen the Bark
@@ -1234,7 +1234,7 @@ Now: Tian wants to destroy Ou's mixed shoal before the mayors hear of it. The yo
 ### A Taste Above
 the upper forks | 4 | 1
 We need fresh water for our fish because the salt reached our second trap last week. Take a dipper up each branch of the river and boil a sample dry on black stone. Find a branch that leaves no white ring and take the first trap site there.
-- A potter washes pale clay into the cleanest branch every morning.
+- The potter has the morning water by marriage. He'll trade it for a place at the red wedding.
 - The clear branch runs fresh only while the blue mayor waters his garden.
 - A family already draws its drinking water there and fears another fish camp.
 ### Carry the Mothers
@@ -1276,7 +1276,7 @@ Now: Cao has ordered a shaft under the narrowest bend to find the parent vein. X
 ### Follow the Flakes
 the stool bend | 3 | 1
 A gilder says his gold leaf can fold up so small we'd mistake it for a grain of gold. Spread white cloth under the stools and gather what falls when the procession sits down. He'll pay for the sweepings and we'll have a sample to test.
-- The stool keeper has sold the right to sweep to a family of beggars.
+- The stool keeper lets beggars sweep here by ancient grant. Their headman can quote the grant to the last speck.
 - A walker carries stolen leaf in a split shoe and sees the cloth going down.
 - A gust carries the lightest pieces straight into the washer's drinking jar.
 ### Dig Above Traffic
@@ -1318,7 +1318,7 @@ Now: Shao has sold the clay ranks to a general who needs them standing by autumn
 ### Sound the Furrow
 the south ploughland | 4 | 1
 A farmer broke two plough blades on buried helmets yesterday. Walk his furrows tapping with a wooden mallet and stick a bean stalk wherever you hear a hollow sound so we'll know where to dig. He'll give you a row of peas.
-- A potter buried his cracked pots here and they ring exactly like helmets.
+- A potter buried pots here to claim a kiln allowance. He can tell his pots by ear if nobody in uniform comes.
 - The third tap on a cavalry helmet calls a clay horse to its rider.
 - A neighbour moves the stalks across the boundary to claim the metal share.
 ### Keep Rank Dry
@@ -1366,7 +1366,7 @@ A woman left six black ewes with her cousin, who says wolves killed them that fi
 ### A Share of Milk
 the lambing tents | 4 | 2
 We've returned the black lambs, but their mothers stayed behind. Persuade the cousin to lend us enough nursing ewes to feed the lambs or the court will have to buy milk until summer. Keep the wool you shear from the foster mothers.
-- His own ewes have taken sick since the lambs left.
+- His ewes have sickened. The village will burn the whole flock if he admits he took in stock from outside.
 - His wife wants her years of milking heard as a separate claim.
 - One foster mother butts through felt whenever she hears the cousin's voice.
 ### Keep the Shearers
@@ -1408,7 +1408,7 @@ The mine agent knows us by sight, so hire three people who pick through the old 
 ### Where the Men Get Down
 the quarry turn | 5 | 2
 I used to change the cart horses at the quarry, but now the carts leave there empty. Carry a feed sack round the stables and find out where the prisoners pass to new drivers. I'll give you the brown mule if you discover which road they take.
-- The new driver leads the men away on foot through the cattle yards.
+- The new driver walks the men through the cattle gate. His master bought the right to take backs through there by weight.
 - The quarry owner works the men himself until the next cart comes.
 - A stable lad remembers Fan and calls his father out with a mattock.
 ### The Painted Collar
@@ -1450,7 +1450,7 @@ I need a cutting from the pepper vine in a ship cook's garden aboard his ship. R
 ### The Sweet Spring
 the headland caves | 4 | 2
 Our well turned slightly salty when we dug the new planting beds. Follow the yellow clay into the headland caves and hang a cup under each drip of fresh water. Find enough to water twenty vines and you'll have a share of the water for life.
-- The spring drains a lacquer yard and leaves a rash on bare skin.
+- The lacquer guild paid to have the spring declared salt. A guard is tasting the water of anyone coming away.
 - A nesting sea beast draws the cups under its belly with one claw.
 - The only sweet seep feeds a household living on the far cliff.
 ### Borrow a Fast
@@ -1486,13 +1486,13 @@ Now: Yu has paid a year's pensions with the price of an empty palace gate. Luo w
 ### Learn the New Step
 the gravel sheds | 2 | 1
 We need to recognise the footsteps of the new shield men in their padded heels. Pay for a turn on the palace gravel and have a recruit march past with his shield high, then low. Beat both rhythms for me on a drum and keep it.
-- His shield is wicker until the armoury takes delivery of the iron rims.
+- His shield is wicker. The armoury issued him a receipt for the weight of the iron he should be carrying.
 - A rival listener has paid to have the gravel watered.
 - The recruit can only march in time with a dozen others.
 ### Supper for Six Hundred
 the lower bend | 5 | 2
 We promised a cook six hundred hungry soldiers and she's already cooking the rice. Now I can hear the column turning off. Get her pots across the orchard to the river road ahead of the soldiers and she'll give us a copper for every bowl.
-- The fruit growers have shut their gates against hungry soldiers.
+- The growers owe quarters to men on the roll. The captain has brought the column under his old company name.
 - A baggage mule has gone down in the only gap wide enough for a pot.
 - The column is marching to put down a rising among the river cooks.
 ### A Prince's Buyer
@@ -1528,7 +1528,7 @@ Now: Peng ran the best time in ten years for Mai's nephew. She wants to claim it
 ### Take the Measure
 the broth queue | 2 | 1
 Our next patron won't see a fitter in private, so we need another way to measure his stride. Spread damp sacking where the water carriers put their buckets down on his way to lunch. Measure the distance between heel marks for me and eat at his expense.
-- The patron pays a carrier to fetch his broth uphill.
+- The carrier who fetches his broth has to wear his colours. A kitchen clerk measures the carrier each spring.
 - He walks short on purpose because a rival house is watching.
 - The cook shakes the sacking out over the ditch between customers.
 ### A Loose Coat
@@ -1570,7 +1570,7 @@ Now: Yin has found her mother in the servants' corner of Jin's family portrait. 
 ### A Place at Table
 the clan fishing lodge | 4 | 1
 I need a plan of the room where my brothers eat at the fishing lodge in summer. Get hired to fan away flies and trace the room in the dust under the table for me to copy tonight. You can have their little gold egg spoons.
-- An uncle has brought his dogs and they sleep under the table.
+- An uncle has moved his mat to the head of the table. His nephews will pay to have it drawn where it used to be.
 - The floor gets sprinkled with water between courses to lay the dust.
 - A cousin recognises the square hanging from the new servant's belt.
 ### The Lodge Sill
@@ -1612,7 +1612,7 @@ Now: Deng owes the wedding survivors another ten years of payments. Wei calls th
 ### Hear the Claim
 the washing stones | 3 | 1
 A stair merchant wants us to kill his former partner over a fatal fall. Ask the washerwomen who prepared the bodies for burial whether the partner still owes the families anything. I'll pay you even if we turn the merchant down.
-- One washerwoman is the partner's wife and needs him alive to earn her keep.
+- One washerwoman is the partner's wife. A finding of murder takes their house from her even if he dies first.
 - The families accepted timber in place of cash and the timber split.
 - A survivor overhears the price and offers to do the killing himself.
 ### The Right Landing
@@ -1654,7 +1654,7 @@ Now: Ou wants the county heads to admit women from the boats to their schools. S
 ### Find a Weak Wrist
 the practice steps | 2 | 1
 The magistrate's nephew presses so hard when he writes that he splits his brush. Find a rabbit that pulls away as soon as he presses down on its fur. Have him practise a lighter touch until it stays still. He'll pay for the rabbit and your supper.
-- His tutor takes every flinch for a sign of poor breeding in the rabbit.
+- The tutor insists a rabbit fit to furnish a magistrate's brush must have a pedigree. He draws them for a fee.
 - The nephew bears down harder whenever anybody watches him write.
 - The only lively rabbit belongs to an examiner trying to sell its litter.
 ### An Essay in Advance
@@ -1702,7 +1702,7 @@ We keep hauling stone up to the roof only to see it split round the rain hole. P
 ### Test the Seed Rice
 the hillside granary | 4 | 2
 I saw a wet patch over the summer grain. Crawl along the floor beams with a dry reed and push it up through the boards to find how deep the damp goes. The keeper pays a silver if we save the seed.
-- The floor has bowed till a man can barely turn his head.
+- A store clerk packs the gap with straw before each inspection. His father signed for dry grain.
 - A nest of grain snakes lies along the only dry beam.
 - The keeper has mixed soaked rice into the sound grain to make up weight.
 ### Fetch the Long Ladders
@@ -1738,7 +1738,7 @@ Now: Fei's sister hangs at dusk unless a pardon reaches her. Lu needs every hors
 ### Room on the Swing
 the halter shed | 2 | 1
 Our witness gets sick in a cart. Give him a bun and sit him on the swinging bench, then adjust the straps till he can keep it down. Hang the seat in our cart the same way and take what we save on hiring a litter.
-- He is sick only when facing the road towards the court.
+- He is sick only facing the court. An oath he swore in the yamen is trying to keep him away.
 - One halter stretches twice as far as its mate under a full load.
 - The bun seller has sent the wedding batch steeped in rice wine.
 ### The Wedding Guests
@@ -1786,7 +1786,7 @@ Our newest wrestler spent his last copper fishing the pieces of his written name
 ### Teach the Fall
 the tea slope | 4 | 2
 Our sword pupils keep landing on their injured thumbs when they fall. Take them up the tea slope and teach them to tumble over each shoulder in turn until they tuck both hands in. Their master pays a silver for every pair of hands you keep safe.
-- One pupil has a stiff neck from a bout he concealed.
+- One pupil has a stiff neck. He has spent the week bowing to a master who caught him learning Wrestling.
 - The gardener has driven new stakes under the leaves to hold the bank.
 - The pupils take the lesson for a challenge and rush together.
 ### Weigh the Sash
@@ -1822,7 +1822,7 @@ Now: Chai has booked the whole company indoors for winter. Song's wife will stan
 ### A Borrowed Kitchen
 the dumpling sheds | 3 | 1
 My wife cooked on a stove with a loose brick that rattled when she chopped. Find the stove we sold to the night cooks and borrow the brick for our kitchen scene. I'll take your next three turns at washing bowls.
-- The buyer has cemented the brick in to keep the smoke down.
+- The buyer set the brick in mortar. He pays for a single hearth and the clerk has heard chopping from both sides.
 - Every stove in the shed rattles since the paving sank.
 - The cook remembers the tune she chopped to and wants a part.
 ### The Little Quarrel
@@ -1864,7 +1864,7 @@ Now: Mao wants to drop the lower deck to let a river beast through. Dai says the
 ### The Length of a Household
 the census arch | 3 | 1
 The silk clerks leave everyone sleeping beyond the last pier out of the census. Drop a weighted line from each end of the census arch and mark the limits with floats. The tenants offer a week's broth for every bed you fit inside.
-- The bridge leans a little further downstream with each passing ox cart.
+- The guild has leased the river below the last pier. Its men are measuring where a sleeper's feet hang over.
 - A clerk insists on measuring from the old pier now under water.
 - The tenants have brought beds for relatives on the way from a flood.
 ### Make Way for Dinner
@@ -1906,7 +1906,7 @@ Now: Xiong wants to name her family and claim the cost of a cure from them. Pu f
 ### The Last Clear Line
 the roadside writing benches | 3 | 1
 Seven writers lost the ability to read at dusk in the same week. Take this page round their benches as the light fades and mark the last line each can read. Tell me who loses sight first and who follows in order and I'll pay you a writer's wage.
-- One writer knows the page by heart and keeps going in the dark.
+- One writer can recite the page blind. He wrote that same plea for every household in his ward.
 - The bench owner turns away anyone carrying a healer's black bag.
 - The first man to fail works all day behind the milk screen.
 ### A Sleeve of Soot
@@ -1948,7 +1948,7 @@ Now: Tan has sold the voyage to a merchant clearing the shore for oil sheds. Don
 ### Read the Underside
 the low rocks | 3 | 1
 A merchant claims the whole row of buildings is his warehouse. We need proof a family lives there. Make rubbings of the builders' names beneath the first floor and find out who added the kitchen later. Bring proof and earn a silver.
-- Oil has soaked the boards so thoroughly that charcoal slides straight off.
+- A family has scraped its kitchen god off the boards. To admit they cooked here costs them their warehouse rate.
 - The kitchen rests on separate piles outside the merchant's purchase.
 - The builder comes down with a plane to remove his mark before his creditors see it.
 ### Fit the Beam Gang
@@ -1990,7 +1990,7 @@ Now: Lin's daughter has offered palace places to pupils who give up their home s
 ### The Price of Breakfast
 the twin griddles | 2 | 1
 Our pupils ask for one cake on this bank of the river and the same words get them a whole panful across the water. Find the little word that changes the order and teach it before the cooks demand payment. You can eat the mistakes.
-- The two cooks use the same word and point with different elbows.
+- The two cooks agree on the word. Each points to the other bank when asked whose measure makes a cake.
 - A pupil is ordering by the pan to feed his fellow lodgers.
 - The ferryman has been adding a cake to every order as his fare.
 ### Call Across the Wind
@@ -2038,7 +2038,7 @@ Our last broad fleece won't fly since it got wet. Take two hawk spurs to the she
 ### A Mark Above
 an abandoned steeple | 4 | 2
 The hawks that steal our lambs fly too high for us to follow home. Rub red earth into a lambskin and tie it to the steeple before dusk so they'll carry the colour back with them. Find the red nest and take first choice of feathers.
-- A shepherd has taken shelter beneath the skin from hail.
+- A levy scout shelters under the skin. He takes the red marks for a signal from the riders.
 - Two hens share the catch and nest a mile apart.
 - The red earth belongs to a sect that marks its sheep with it.
 ### The Low Pass
@@ -2074,7 +2074,7 @@ Now: Bo took a pill out of a sleeve last night. Xiang recognised her mother's st
 ### The Last Buyer
 the pear fritter stall | 2 | 1
 I want to know where the stranger who buys up empty pockets at closing time goes afterwards. Sit over a dish of pear fritters tonight and watch which road the buyer takes. I'll pay for supper and let you choose tomorrow's stand.
-- The buyer changes coats with the cook behind the stove.
+- The buyer trades coats with the cook. The post pays him by the number of different pockets he comes home with.
 - A monkey recognises the watcher and comes begging for scraps.
 - The stallholder takes payment in advance for the whole table.
 ### Gravel in Both Sleeves
@@ -2116,7 +2116,7 @@ Now: Nie has ordered digging forks. Zuo thinks she means to sell early to buy a 
 ### The Bare Bough
 the lower flower stalls | 3 | 1
 Someone sold a branch from one of our trees yesterday. We knew it by the double white flowers. Buy the bare branch back before the stallholder burns it and study the cut. I'll give you a jar of honey if you can tell which of our knives made it.
-- A buyer has grafted the branch onto a roadside plum.
+- The buyer grafted it to a roadside plum. The road office claims the fruit of every tree on that bank.
 - The stallholder cuts every stem afresh for the jars.
 - One of the sisters lent her knife to the cook.
 ### The Wax Blanket
@@ -2164,7 +2164,7 @@ Our new driver laughed all the way downhill yesterday, even when he scraped the 
 ### The Narrow Load
 the twin doorsteps | 4 | 2
 A poor physician has hired half a cart for his medicine chest. Fit it between the wheels before the other customer loads his timber. Save the physician a second fare and he'll give you a bottle for bruises.
-- The chest must stand level or the powders mix.
+- The chest must ride above the driver's seat. The physician's seal gives his medicines precedence over mortals.
 - The timber buyer has paid for both sides in writing.
 - A wheel shrinks a finger's breadth when the chalk dries.
 ### The Running Rim
@@ -2200,7 +2200,7 @@ Now: Mo's eldest brother has sent Ding a demand for protection money. Mo wants t
 ### A Clean Collar
 the officers' washing line | 2 | 1
 A captain hid his terms for surrender inside his uniform collar and sent it out to be washed. Steam the collar loose before his servant collects it and bring me the strip with the terms on it. Keep the silver collar studs.
-- The servant knows the exact weight of the studs.
+- The servant weighed the studs at issue. A missing grain of brass comes out of his pension.
 - The captain sent six collars bearing six different offers.
 - The laundry woman reads every letter as she presses it.
 ### A Seat Near Steam
@@ -2248,7 +2248,7 @@ Our buyers like roots with curly hairs and the new brine grows them straight. Le
 ### A Proper Fork
 the quarry herb stall | 2 | 2
 An examiner is cutting roots in half to see where the fine hairs branch off. We need to know how he does it. Have him split one of ours and watch his knife. Bring me both halves and I'll teach you how to soak roots to make them grow overnight.
-- The examiner sends one half straight to the nearest dispensary.
+- One half goes to the dispensary. The other goes to the examiner's son, who is sitting the herb paper tomorrow.
 - A previous customer recognises Gong's distinctive trimming at the tips.
 - The knife turns black on touching the bitter salt.
 ### Water for Washing
@@ -2284,7 +2284,7 @@ Now: Su has sold dry season beds on the strength of a pond already half empty. C
 ### A Familiar Tile
 the lakeside tile buyers | 3 | 1
 A new sleeper keeps waking because he misses the sound of rain on his own roof. His daughter sold the roof to pay us. Find one of its tiles before they're ground up at the kiln so he can hear it again. She'll pay for your next bed.
-- Three households used the same stamp on their roof tiles.
+- Three households share the stamp. They were one roof at the last count and have kept it so for the levy.
 - The daughter sold the roof whilst her father still lived under it.
 - The kiln master wants a whole roof in exchange for breaking a set.
 ### A Quieter Dinner
@@ -2332,7 +2332,7 @@ The sect wants us to witness meals on both sides of the road at once tomorrow. B
 ### A Dumpling Short
 the trial meadow | 3 | 2
 A candidate swears he ate only five dumplings, but the tally on the cloth says six. Find the dog that sat under him before Fan empties the man's stomach. Prove the dog ate one and take the man's place at dinner.
-- The dog belongs to a senior disciple who forbids touching it.
+- The dog belongs to a senior disciple. Its meals come out of the same allowance as the candidate's.
 - The candidate fed it from the next man's plate.
 - The cook stuffed the last six dumplings with identical copper prizes.
 ### An Honest Shadow
@@ -2368,7 +2368,7 @@ Now: Fei saw her private exercise performed for laughs last night. Shen has spen
 ### A Thumb Too Many
 the leather offcut heaps | 2 | 1
 Our new pupil has six fingers and the shop wants twice the usual price to make a leather copy of his hand. Cut an extra thumb from a discarded leather hand before the glue makers take the scraps. Fit it neatly and I'll mend your gloves.
-- The shop cuts every rejected hand across the thumb joint.
+- The shop has a pattern for his hand in the drawer for beasts. He sees the label as they pull it out.
 - A discarded hand still clutches the purse of a paying guest.
 - The pupil's extra thumb bends towards the wrist under strain.
 ### The Heel Lesson
@@ -2410,7 +2410,7 @@ Now: Jiang wants to follow the vein through standing rice before it shifts again
 ### A Print in Clay
 the livestock fair | 2 | 1
 Someone sold our best training bull while we were out ploughing. His hoofprints are pressed into this clay slab. Compare them with the tracks at the potter's stall to find his new owner and you can be the first to work with the bull in the morning.
-- The potter uses one good print for a whole herd.
+- The potter uses one print for the herd. His father bought a lifetime exemption for that bull.
 - The bull chipped a hoof on the way to market.
 - The new owner demands a reward for reporting stolen stock.
 ### A Willow That Fits
@@ -2458,7 +2458,7 @@ Our last bale of fine cloth made the elder sneeze hard enough to burst a seam. R
 ### Wind on Credit
 the summit toll shelter | 5 | 2
 The keeper of the upper path demands a strip of our cloth as a toll. Show him how to trap his own breath in the threads and try to get us a whole season's passage in return. We'll carry your basket up free whatever he decides.
-- The keeper can breathe out only in short painful bursts.
+- The keeper breathes in short bursts. If the path master hears him wheeze he loses the post and his winter room.
 - His relief has orders to confiscate untaxed mountain air.
 - The shelter roof lifts whenever a filled strip opens inside.
 ### The Shoulder Hollow
@@ -2494,7 +2494,7 @@ Now: Bei has promised a merchant enough wine for a breakthrough attempt. Tang ta
 ### The Seating Garden
 the sweepers' field | 3 | 1
 We need the flowers that stood beside the medicine minister at dinner yesterday. The sweepers have laid the flowers out just as they were at table. Match buttons under the petals to his servants' coats to find the right bed. Keep any loose silver you find.
-- The minister exchanged servants with his host during dinner.
+- The minister lent his servants to the host over dinner. They took the flowers to the man they expect to serve next year.
 - A button seller has already raked the richest beds.
 - The sweepers planted a second minister's bed for paying visitors.
 ### A Thirsty Branch
@@ -2542,7 +2542,7 @@ Our new hound keeps guiding passengers to a dumpling stall instead of home. Buy 
 ### The Short Tread
 the pine joinery shed | 4 | 2
 A traveller put a foot through the step above the boundary stone. Get the joiner to fit a short replacement while both ends of the stair are open. Carry a full bowl across to prove it's safe and your next crossing is free.
-- The joiner is banned from setting foot in either county.
+- The joiner is barred from both counties. He has leave to work astride the stone if a guard holds each ankle.
 - The gap changes sides each time the dog turns round.
 - A boundary guard noticed the shoe that fell through yesterday.
 ### The Mourning Meal
@@ -2584,7 +2584,7 @@ Our new customer's mother kisses both his cheeks when he comes home, so the wax 
 ### The Soup Draught
 the quarry dining terrace | 4 | 2
 The family sat our wax copy of their son between two steaming soup pots and he'll melt unless we cool him down. Hang a cloth under the table and work the long fan from behind it. If he lasts through the fish you can have his untouched dinner.
-- A family dog has settled under the son's chair.
+- A younger son keeps nudging the pots closer. His seat improves if his brother leaves before the toast.
 - The long fan blows steam straight towards the guest of honour.
 - An uncle insists the son carve the fish himself.
 ### An Answer in Wax
@@ -2620,7 +2620,7 @@ Now: Ji has ordered a wedding supper for her husband's return. Meng wants to bri
 ### An Extra Ladle
 the forest grain store | 2 | 1
 A family forgot they had an eldest daughter and stopped sending rice for her. Perhaps the mule remembers the way. Take their grain measure back to the mule and see if it'll lead you home with a load. If it does I'll give you a sack of millet.
-- The family now measures grain with a smaller scoop.
+- The mother has taken to measuring an extra scoop each night. Her sons want a physician to cure her of it.
 - The mule takes the measure to the daughter's married home instead.
 - A collector has sealed the barn against unpaid root tax.
 ### The Harness Spoon
@@ -2668,7 +2668,7 @@ The summer heat is softening the wax on our pill box and we need a lock that sta
 ### Water Under Seal
 the dry well track | 4 | 2
 Our west guard fell sick after drinking from a sealed pot. Follow the water seller back to the well and watch him fill the next load. Find what went in and you can draw a guard's wage until he recovers.
-- The seller fills the pots from a cheaper well after dark.
+- The seller fills the pots from a cheaper well at night. The inspector's mother gets the first pot in the morning.
 - A guard has been mixing sleeping powder into the sealing clay.
 - The west guard sold his water and drank from a mule trough.
 ### The Winner's Sleeve
@@ -2704,7 +2704,7 @@ Now: Hanwan's ice merchants want the drying beach and offer a house in town to e
 ### The Gull Feeders
 above the black floats | 3 | 1
 The merchants have scattered fish guts on our roof to lure gulls. If even one bird peers under the edge of the roof, the sea opens beneath us. Scrape the roof clean before our gatherers set out and take home a whole salted cod.
-- The fish seller saw who paid for the guts and wants a place on the next crew.
+- The fish seller saw who paid. She wants a berth entered under her own name even if it costs the crew a search.
 - A gull has swallowed a brass hook and will fight anyone who comes near its mate.
 - Two roof poles have split under the weight and the walkers are already underneath.
 ### Fetch the Long Cuff
@@ -2752,7 +2752,7 @@ My sister scratched her cheek on a thorn and we need to burn the branch that has
 ### The Widow's Two Sitters
 the portrait stall outside Heiquan | 5 | 2
 A widow bought our soot for her husband's portrait. She says the picture has grown a beard since she buried him. Find out who actually posed for the painter before she reports us to the guild. Our share of the painter's fee will buy you a mule.
-- The painter grew a sitter from the dying man's ear and keeps him in the loft.
+- The painter grew a sitter from the dying man's ear. The sitter has begun asking for the widow's share.
 - The husband sold his own coffin twice and now works as a pallbearer across the river.
 - The widow recognises her husband's twin in the picture and wants him to support her household.
 ### Cool the Box
@@ -2830,7 +2830,7 @@ Now: The guild wants the family off the troughs so it can charge for every drink
 ### The Wet Saddle
 the first flower bank | 3 | 1
 An otter bit through a saddlebag of our best pitch and left black sticky tracks. Follow them to its hole and trade a fish for the bag before the sun melts the pitch. I'll put new soles on your sandals for the crossing.
-- The tracks lead under the trough and somebody has taken away its cover.
+- The tracks run under a trough marked for post horses. The last man who lifted the cover owes the Throne a horse.
 - A trader has already caught the otter and wants his ruined blanket paid for.
 - The pitch has stuck two pups together and their mother will follow whoever carries them.
 ### The Stolen Span

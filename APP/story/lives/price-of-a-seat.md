@@ -7,7 +7,7 @@ Shape: Start every dispute with the price of missing dinner and let the other si
 Counts: names
 
 ## 1. Last to Eat | 0 | 21
-Day: You carry the pot round to anyone stuck at work and bring back news of who can come tonight. A man who says he will be there for certain gets a small helping. You will have the pleasure of feeding him again.
+Day: Carry the pot to the people stuck at work. Stop in the arch. The women shelling peas on the far side go on shelling while you try to remember who has a hearth inside. They know the voting hour. They boiled the peas for it.
 May: Put a question to the diners before the cook takes the lid off and get a show of hands, with paws and wings counted too.
 Task: A tapper calls down from a palm at Talapur that he will come if the meeting waits for the evening price. Get his answer to the rent question up past the pot buyers who keep shouting a different question back at him. | Charisma | His whole climbing gang comes down together to speak. | The buyers tell the meeting he agreed to a rise. | 2
 Task: At Uttarmath the teacher has lent you a passage for dinner. Eight pupils can stand at a folding desk. Find a way to open it with a hot pot already inside and the joiner waiting at the far end for his share. | Intelligence | The joiner offers the room every week. | The teacher eats outside with a desk across his knees. | 1
@@ -37,7 +37,7 @@ Case: In the heat a neighbour has taken the shutters off her room. Everybody in 
 Falls: Let a purchaser lead you back for a second payment under another hearth and you lose the right to call a count.
 
 ## 3. Neighbour on the Mat | 14 | 65
-Day: Two households choose you to sit between them. You draw the other neighbours by lot from the meal pots. All afternoon the parties try to get you to call a witness who owes them money before he remembers he has somewhere else to be.
+Day: Sit between two households. Draw the other neighbours by lot from the meal pots. The first witness has come in a dream. Wake the man beside you before he misses his turn to object. He dreams the same case from the other end of the street.
 May: Convene a neighbours' court for a ward debt or nuisance. With both sides seated, put a remedy to the chosen neighbours and collect the agreed stake for the winner.
 Task: A smith's widow drives a singing nail through a paid bill. A second note rings from the wall. Find which of the two men claiming payment nailed up his own bill on the far side while the court was at dinner. | Wisdom | The widow gets her wage for settling one debt. | Both men take their bills to the furnace owners. | 2
 Task: A blind singer says a tavern owes him for every night his pupil sang his songs there. The keeper offers to pay for every word two neighbours can sing alike. Lead the room through the verse about the keeper's ears without laughing. | Charisma | Even the keeper knows the tune and pays for it. | A new verse earns the pupil another engagement. | 1
@@ -52,7 +52,7 @@ Case: A street of tenants paid a speaker to get their drain covered. He did it. 
 Falls: Eat from one party's pot while the other still has money on the mat and the next pair strike your name from the draw.
 
 ## 4. Mouth of the Ward | 24 | 104
-Day: At dawn a deputation waits outside your privy. By the time you get out it has split over who should go in next. You carry the winning words to the city hearing and come home to explain what the other wards heard.
+Day: A deputation waits at your privy. Carry its question to the city hearing. If the other wards agree at once, come straight home. By the time you get there your neighbours will have the pot on and a good defence ready.
 May: Speak ahead of private buyers for the ward at a city hearing and offer its voted labour in exchange for another ward's help.
 Task: The crows want a roof kept clear for a flight to the river. The tile sellers want a place to spread their wares. Get both to show the meeting how much room they use when a customer asks to see the bottom tile. | Intelligence | A strip along the ridge stays open at market time. | The sellers buy the whole slope for a season. | 2
 Task: A climber offers your ward the morning price a breath before he calls it across Talapur. Take the news along the crowded wall to the pot women in time for them to bid together against the owner of the biggest shop. | Dexterity | They get the first run of sap at cost. | The shop buys up the pots as well. | 2
@@ -67,7 +67,7 @@ Case: A neighbouring ward offers its votes for your new landing if you lend them
 Falls: Promise a day's labour the ward has voted down and the first neighbour called to work can speak you out of your place.
 
 ## 5. Holder of the Ward Purse | 36 | 168
-Day: Now the buyers come to your kitchen. One asks the price of every meal in the ward for a year. Another wants to know what it would cost to have his mother remembered kindly. You send them both to the woman who buys onions.
+Day: A buyer asks the price of feeding the ward for a year. His mother means to stand for office again as soon as she can walk. Send him to the woman who buys onions. She has a claim on the old lady that goes back two bodies.
 May: Commit the ward's common purse to a public bid, hire a hall for the whole city and bind the ward to pay for a measure the city's own court passes.
 Task: At the Nine Benches the old crocodile is still speaking when a creditor tries to make you answer for a loan. Keep him busy with the arithmetic on your fingers until the sixth bench has finished and you can ask for the city's terms. | Intelligence | The public rate saves a season's meals. | The creditor gets his private rate before the bell. | 2
 Task: A furnace owner has paid every neighbour in a lane to move away from the smoke. One door is still open. Sit by it with the old smith until he can hear your offer over the sound of the hammers he worked all his life. | Constitution | He sells the yard for a public washhouse. | The owner buys it for a second flue. | 2

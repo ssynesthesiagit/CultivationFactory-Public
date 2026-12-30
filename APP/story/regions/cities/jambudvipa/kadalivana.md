@@ -1,7 +1,7 @@
 # City
 name: Kadalivana
 size: town
-trades: Buy a dry bed by the height of the last flood and sell the mud off your doorstep to a potter.
+trades: Beds go by the last flood mark. The potters buy the mud and pray for a higher mark next year.
 
 # Places
 - The Ladder Orchard | Each trunk carries a ladder with a family's pots slung under the rungs. For 1 CC sleep above the highest pot and pull up the ladder.
@@ -10,7 +10,7 @@ trades: Buy a dry bed by the height of the last flood and sell the mud off your 
 - The Floating Hearth | Three empty jars carry a clay stove between the raised beds. A monkey poles it along and sells hot fruit cakes through the rails for 1 CC.
 
 # People
-- Vellumati | The Ladder Orchard | At 46 this long-legged ladder maker wears a plumb bob in each ear and speaks very precisely. | She has promised dry places to twelve cousins. She offers a new ladder to anyone who finds which tenants have gone home without taking their pots.
+- Vellumati | The Ladder Orchard | At 46 this long-legged ladder maker wears a plumb bob in each ear and speaks very precisely. | Twelve cousins are coming in from the flood. A new ladder if you can prove a pot left on a high shelf has less right to a bed than they do.
 - Kanduvan | The Lid Walk | A pot tester of 61 with a bent nose, he sings the note he expects before striking. | His best heel has split. He offers 4 CC for a sliver of elephant nail before the afternoon round of the buried stores.
 - Patteli | The Elephant Apron | This brindled elephant of 35 sells chewed thatch for bedding and speaks with her mouth full. | She tasted bitter medicine in the last apron. She wants a driver to sort the roof scraps by house and offers a ride above the mud.
 - Moyilan | The Floating Hearth | A white whiskered monkey of 28, he fries cakes and quotes the day's price in whole bunches. | His stove lists to port. He offers supper for two to whoever can get the jar on that side to stop belching.
@@ -36,7 +36,7 @@ With: The High Rungs | The ladders let a tester reach pots hung up for the rains
 - The stove monkey is taking soundings with a cake fork.
 - A tenant has paid for a fork and found a bunch ripening in it.
 - Two potters are trying to get a ladder out of a jar without waking the sleeper above.
-- A line of red ants has carried the rent up three rungs.
+- Three rungs up, the landlord still swears the floor is dry.
 
 # Schemes
 ## The rising rent

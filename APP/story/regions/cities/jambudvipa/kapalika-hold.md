@@ -1,7 +1,7 @@
 # City
 name: Kapalika Hold
 size: town
-trades: Buy the return of a litter pole or hire a careful voice to speak a dead man's full title.
+trades: The towns pay dearly to hear a dead man addressed in full. Try collecting for the walk back.
 
 # Places
 - The Pole Rest | Shoulder poles lie across two walls above a narrow lane. For 1 CC a bearer will point out the notch that belongs to your family.
@@ -10,7 +10,7 @@ trades: Buy the return of a litter pole or hire a careful voice to speak a dead 
 - The Empty Chair Road | Four chairs face the gate on the stretch where visiting officers set their loads down. For 1 CC sleep in one until a town sends for help.
 
 # People
-- Tavunel | The Pole Rest | A broad bearer of 50 with a white shoulder scar, she asks every caller which end they usually take. | Somebody has taken her front pole to a private funeral. She offers a silver for its return before the masters come to count the row.
+- Tavunel | The Pole Rest | A broad bearer of 50 with a white shoulder scar, she asks every caller which end they usually take. | Her pole went to a private funeral. A silver to fetch it. The town that barred her at the gate now wants her to carry its dead.
 - Irukkon | The Name Kitchen | This reader of 62 has a forked beard and a voice that carries through two closed doors. | He has been paid to call a dead man by a living prisoner's name. He offers the fee to whoever gets the prisoner's own account first.
 - Mollavi | The Ash Window | An ash spirit of 81 with a brass nose ring, she sorts metal by blowing gently across her fingers. | She found a ring still warm after three days. She offers a day's siftings for the hand measurement of the man who wrote for his ash.
 - Parukellu | The Empty Chair Road | At 24 the chair boy wears a splendid borrowed sash and salutes each arrival four times in quick succession. | An officer left a town key in his seat. He offers 4 CC to bring the man back before his fellows find they cannot go home.
@@ -36,7 +36,7 @@ With: The Notched Shoulders | The bearers know which heirs actually came to carr
 - Four officers have sat down facing one another and nobody can lift a chair.
 - The ash sorter is trying rings on the end of a spoon.
 - A reader has reached the third sister and the millet has boiled dry.
-- A litter pole is wearing the sash of a visiting town.
+- A whole town has sent a pole in to apologise.
 
 # Schemes
 ## The first name called

@@ -19,8 +19,8 @@ trades: Hire the relatives your petition requires and return them before the eve
 # Powers
 ## The Ready Aunts
 a household | providing petitioners' relations | Min Lanyue | 2
-Each aunt carries a little book of family ailments and a purse containing the exact sum her nephew is expected to refuse. For a second fee she will forget the refusal and offer the money again before witnesses.
-Secret: The aunts want the chair masters to take them home before the evening roll of guests. They have begun hanging their bowls on the chair poles to show how many suppers they lose waiting for the principal passenger.
+Each aunt carries a little book of family ailments and a purse containing the exact sum her nephew is expected to refuse. For a second fee she will forget the refusal and offer the money again before witnesses. Bowls hang from the idle chair poles.
+Secret: The Min silk cousins are buying the office that certifies kin. A bowl on a pole offers a bearer a job there. Min needs the chairs back before roll call or her aunts lose supper again.
 Against: The Level Poles | A long farewell costs an aunt her place at supper.
 With: The Level Poles | The bearers tell the aunts which side of a family has arrived.
 
@@ -33,10 +33,10 @@ With: The Ready Aunts | A practised aunt can tell a pupil exactly when a lady wo
 
 # Goings
 - An aunt has forgotten which nephew refused her purse and is offering it to both.
-- A chair pupil carries a full bowl up the bank on his head to save the fare.
-- The florist removes one leaf and two dinner guests immediately change places.
-- A petitioner opens the practice door to find his own mother on the other stool.
-- A late guest has brought a strip of hot cloth to keep his peg warm.
+- Earth owns the threshold. An aunt tamps it flat with her best shoe.
+- A page calls the roll of a nursery long since given over to petitions.
+- The host goes out backward to let a poor relation be first through.
+- Auntie admits she came for money. Her nephews ask for another aunt.
 
 # Schemes
 ## The early farewell

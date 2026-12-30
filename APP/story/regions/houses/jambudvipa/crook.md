@@ -295,5 +295,5 @@ Its rule: A sentry too tired for another round may leave their lamp by the pillo
 
 # Corners
 - At the cobbler's step a line of women rub their husbands' last thickness of leather away on a rough stone.
-- The street god of the kiln hands sits in a sling while his scorched wooden feet soak in a jar.
+- A veteran has lent the kiln god her crook. She makes the long crawl home on a board.
 - Beyond the last pilgrim stall a heap of stones has a deep groove where passing crooks keep striking the same spot.

@@ -10,7 +10,7 @@ Do: Trace a dropped ring | wisdom | The lowest catcher sells it back at brass we
 World: shut | the breakfast hoist
 Wrong: The basket climbs | An old pulley still takes orders from a dead porter
 Wrong: A guild man demands freight | His pay depends on loaded descents
-Wrong: Dogs dig into the buns | A cook hid a ham for his own family
+Wrong: Dogs guard a bun | Their master fell here. He still gets his share
 After: Sparrows sleep in holes in the loaf.
 
 ## The Soft Ear
@@ -39,7 +39,7 @@ Do: Remember a kitchen | intelligence | A widow gets the old stove set right and
 Do: Stand a double watch | constitution | Two sisters eat together above ground | Your knees give and the lantern moves on
 World: open | the cutters' stair behind the niches
 Wrong: A spoon bends towards daylight | The watchman's family has moved
-Wrong: A curtain sweats fresh water | A roof seam has opened
+Wrong: A curtain sweats fresh water | The roof inhaled river fog
 Wrong: A whole row stays dark | A lamp bearer sold the same hour twice
 After: Salt has grown white handles on the spoons.
 
@@ -113,7 +113,7 @@ Strangers: Announce your depth on entering or you pay for the deepest stall.
 Do: Keep a stall in bounds | strength | The owner feeds you fried minnows | You owe rent on the next rope too
 Do: Match a limp to a heel | wisdom | A guard lends you his dry upstairs bunk | You get the last two left boots
 World: open | the patrol table
-Wrong: A captain cannot stand | His boot strings are tied under the bench
+Wrong: A captain sits fast | He swore to hold this bank. The mud heard
 Wrong: The ford gains a step | A gravel cart tipped upstream
 Wrong: Someone arrests Lady Zuo | She told the fish wife to take every bribe giver
 After: Boot numbers show through on damp socks.
@@ -189,7 +189,7 @@ Do: Lift a jammed panel | strength | The household saves you a place by the flue
 Do: Find a cold room | wisdom | A shut-in lets you share her coal store | You open the pickle shed and freeze a crock
 World: custom | A hand through a low door may ask for hot water.
 Wrong: Nobody comes out on one street | A landlord nailed the panels against rent flight
-Wrong: The soup tastes of hay | A mule slept in the chaff
+Wrong: Hay in the soup | The mule below claimed its share
 Wrong: A hand wears a salt crust | A guest from Salt Watch Supper stayed above
 After: Small doors whistle at the evening breath.
 

@@ -11,7 +11,7 @@ Price: After an hour the lips turn blue. After a day the teeth ache in sunlight.
 Breath: qi | A morning here gives as much Water qi as a season beside the canal. Suck the air through a piece of ice. The gums go numb and little fish come to eat the blood.
 Grows: Sail weed bears a single oily nut in its hundredth summer. The Granary gives a share in a batch of Foundation pills for twelve. Glass perch nest among the nuts and bite through leather. Their clear roe buys a winter's rice per spoonful.
 Find: Sail weed
-Edge: The Dus and the Wens | They lend their juniors boats in pairs and have agreed to rescue swimmers before taking any catch. Both hire strangers to swim under the other boat and read the fishing marks burnt into its keel.
+Edge: The Dus and the Wens | The juniors go out in pairs. Rescue a swimmer before taking fish. A Du who hauls a Wen aboard can ask him to stand witness to a catch. Both houses hire strangers to read the marks under the other's keel.
 Heart: A female perch as long as a tax barge keeps the last bed of ripe nuts under her belly. She needs open water above the bed for her young to rise for air. Every night she tows the fleet out by its anchor ropes. By dawn the boats are miles beyond the bed and their crews have lost a day of the journey home.
 ### The Shrimp Rack Crossing | 1
 See: A hundred bamboo racks run out into the shallows. Beneath each drying mat lies a neat oblong of ice. A broad woman of sixty is feeling for perch eggs underneath one with a soup ladle.
@@ -49,7 +49,7 @@ Price: Within an hour the nails smell of pear skin. A day brings hard pads on th
 Breath: qi | Wood qi runs so thick here that a minute with one's nose against a fresh cut fills the lungs like a day in a sect garden. It tastes sweet and brings on violent thirst.
 Grows: The yellow chamber pear keeps hunger off for ten hours. Wine made with the red pith of a century pear carries the other ingredients of a Foundation pill into the blood. The winery offers a house for a sound branch. Bark monkeys strip trespassers down to the skin.
 Find: Yellow chamber pear
-Edge: The Mins and the Gaos | Both houses send juniors to renew the winery's stock. They have agreed to mark each graft with its maker's name and divide the wine accordingly. The youngest Gaos have learnt to lift a strip of bark whole.
+Edge: The Mins and the Gaos | Juniors cut their names into the grafts for the winery. A name draws a share of the wine for life. At last year's feast the Mins drank to the health of a Gao dead since spring. The youngest Gaos can lift a strip of bark whole.
 Heart: A pear tree split by lightning has lived for six hundred years on the roots of the whole hillside. Its crown is dying of thirst. The monkeys keep adding trees to feed it. They cut the downhill bridges first because the timber is already trimmed. Parties who took the high road last time spent their last four days looking down at the gap.
 ### The Low Espaliers | 1
 See: Pear branches run along the vineyard wall at waist height. A little grey monkey is sharpening a piece of slate against the coping. It puts the edge against the strap of a sleeping picker's basket.
@@ -87,7 +87,7 @@ Price: After an hour sweat leaves rusty streaks. After a day the eyelids swell. 
 Breath: qi | A single slow breath over hot ore draws in a week's Fire qi. It feels like swallowing warm broth. The smell of frying onions stays in the nose and hides the first smell of burning cloth.
 Grows: Furnace lilies set seed once in ninety years. A seed keeps a Foundation pill from splitting in the last firing and buys a poor disciple a place at the furnace. Ash hares eat the pods and kick hot grit at faces. Their grey fur saves smiths a fortune in salves.
 Find: Furnace lilies
-Edge: The Hous and the Cuis | The houses have agreed to send one junior cook with every six pickers and feed the injured free. Both know where cold ore lies in the stream. They charge strangers for clay knives before they mention it.
+Edge: The Hous and the Cuis | One junior cook goes with every six pickers. The injured eat free. A stranger gets a clay knife at the family price and a bill for adoption. Either house could point him to cold ore in the stream.
 Heart: A blind doe hare has made her nest inside the iron apron of a fallen furnace worker. She wants the litter warm until their fur comes in. Every evening she digs fresh ore bare beside the nest. The buried iron props of the mine turn white hot and bend. By the sixth evening the short way home lies under the hill.
 ### The Buckle Shelves | 1
 See: Stone shelves flank a shallow stream. Pairs of trousers lie folded on them with belts still threaded through the loops. A young cook stands knee deep in the current pressing a wet cloth against his waist.
@@ -125,7 +125,7 @@ Price: After an hour the heels itch. A day brings cramps in both calves. By the 
 Breath: qi | Lie face down on unmarked grass and draw Earth qi through the nose. In an hour the legs fill with a week's strength. The ground feels soft enough to sleep on and many do.
 Grows: Saddle cloves grow in the deepest prints. A hundred years under the hoof turns the buds black. A black bud steadies the legs through the shaking that comes with laying a Foundation. Army doctors pay in gold for them. Short grey stallions defend each patch against other grazers.
 Find: Saddle cloves
-Edge: The Mas and the Jis | Their juniors swear to keep horses off the return road and leave a white stake at every fresh crossing. Each house pays loose cultivators to record the hours of the other's practice gallops for next time.
+Edge: The Mas and the Jis | Juniors swear to keep horses off the return road and mark fresh crossings with white stakes. Each house pays loose cultivators for the hours of the other's practice gallops. The levy buys horses that can keep those hours.
 Heart: A stallion with a split heel has worn a ring round his last piece of sweet grass. He wants a mare from the remount pens and calls all night. Every mare brought up to catch him has added another run of prints to the ring. The strongest riders reach him on horseback and come off when yesterday's gallop strikes their mounts from below.
 ### The Chaff Lanes | 1
 See: A stout woman of fifty walks backwards shaking chaff from a sieve. Every few yards a little spout goes up through the mesh. Her thin husband crawls behind her picking brown buds with his teeth.
@@ -201,7 +201,7 @@ Price: In an hour the nose runs upwards into the eyes. After a day the ears ache
 Breath: qi | Catch the rising spray against the roof of the mouth and breathe through it. A cupful gives a week's Water qi and a sharp pain behind the nose. Swallowing becomes hard for an hour.
 Grows: Hanging turnips grow down from the wet ceilings. At eighty years the root forks and the smaller half can replace ginseng in a poor house's recipe for Foundation pills. A fork buys a farm outright. Flat green frogs cling to the leaves and spit a sap that seals the nostrils.
 Find: Hanging turnips
-Edge: The Luos and the Yans | Their juniors take turns filling tubes for the tenants. Both houses have agreed to leave the large half of every root in place. They pay by weight and never examine the cut end in front of the pickers.
+Edge: The Luos and the Yans | The juniors fill the tenants' tubes in turn. Leave the larger half of a root in the ground, both houses say. They pay by weight. Anyone who shows a cut end to a steward puts him under oath and walks home unpaid.
 Heart: An old tenant has been keeping a patch of turnips for his wife since they were both nineteen. She has one attempt left in her. The landlord's daughters have sent word that they want both halves this year. He has filled the hollow floor of the picking stage with water and is sawing through its last ties. The stage will crush everybody on it against the ceiling.
 ### The Upside Down Spring | 1
 See: A spring comes out of a crack under the lowest shelf. The water strikes the rock overhead hard enough to pit it. A young tenant is trying to press the lower end of a bamboo tube over the crack.

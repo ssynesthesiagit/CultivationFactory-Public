@@ -19,8 +19,8 @@ trades: Buy a length of lawn by the wind it catches and hire a pair of shoulders
 # Powers
 ## The Lifted Warp
 a league of cloth examiners | the grading of wind cloth | Shen Ruixiang | 2
-A strip that rises to the height of a finger goes to a bride. Two fingers will do for a washing line. The finest pieces go up the hill hanging from a stick so nobody need unfold them.
-Secret: Shen wants Dai to put up a second testing wall where the rock gives a steady draught. She is paying the pear sellers to hang scraps along the carrying path and mark the places where they never fall.
+A strip that rises to the height of a finger goes to a bride. Two fingers will do for a washing line. The finest pieces go up the hill hanging from a stick so nobody need unfold them. Pear twigs fly little streamers.
+Secret: The Shen pear fortune is buying the wind survey. A fluttering scrap offers Dai a site for a second testing wall. His choice will put the carrying path through whichever orchard he likes.
 Against: The Clay Shoulders | Dai has let the best stretch of windy wall to men with empty baskets.
 With: The Clay Shoulders | The examiners supply soft forehead pads and the carriers take the tested strips uphill without folding them.
 
@@ -32,11 +32,11 @@ Against: The Lifted Warp | The examiners cut samples from the carrying pads when
 With: The Lifted Warp | The family keeps the loom hole clear of clay and gets first use of the rejected lengths for slings.
 
 # Goings
-- A carrier has fallen asleep standing up and his passenger is collecting the rent.
+- Air belongs to Wood. Even the loom must face the spring wind.
 - Two brides are comparing the height of their breath strips against the same finger.
-- A knock from the millet pot has been answered under the door.
-- The pear chute has delivered a whole bobbin followed by an apology in charcoal.
-- A guide is walking uphill behind a strip of lawn that keeps turning back.
+- A man winds the crank of a lift carried off by a slide.
+- A carrier sends his son up to read Air. The other backs cut his rope wage.
+- A host walks downhill of a caller to take the dust.
 
 # Schemes
 ## The wall that breathes

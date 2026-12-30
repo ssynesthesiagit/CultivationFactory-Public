@@ -1,7 +1,7 @@
 # City
 name: Matrika-Nagara
 size: town
-trades: Buy a coat of whitewash by the word and hire a reader to stand by until it dries.
+trades: Whitewash goes by the word. Keep a reader beside you till the rent dries.
 
 # Places
 - The Peeling Yard | Strips of plaster hang from washing lines with the letters facing inwards. For 1 CC a tenant watches the last order from his old landlord crumble in a basin.
@@ -36,7 +36,7 @@ With: The Loose Plaster | Their soaking cloths save a picture reader the journey
 - A painter has ordered a short ladder with gravy on the side.
 - Three landlords are picking their names out of the same dish with hairpins.
 - A notice offering employment has crept as far as the heel of the man on the dot.
-- A civet is trying to draw the difference between a pig and a promise of pork.
+- A painter has read OUT to a tenant. The tenant wants to hear the rest of the wall.
 
 # Schemes
 ## The bald landlord

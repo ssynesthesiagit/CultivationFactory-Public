@@ -19,8 +19,8 @@ trades: A copper buys six oysters here and a silver piece buys the water they sp
 # Powers
 ## Brine Sisters
 a household league | winter well leases | Jin Shupei | 2
-The women let the depth of a well by the knot on a line. First knot gets the light and last knot gets the fattest oysters. A tenant can sell her place by tying her line to another woman's door.
-Secret: Jin needs Ma to raise six thresholds before the next flood to keep her leases good. She is selling the bottom knot twice in wells where the two tenants work opposite tides and paying his carters in advance.
+The women let the depth of a well by the knot on a line. First knot gets the light and last knot gets the fattest oysters. A tenant can sell her place by tying her line to another woman's door. Ma pays his carters early this year.
+Secret: Ma has advance pay to raise six thresholds. Jin lets the bottom knot twice to tenants on opposite tides. If they meet in a flood her family can say goodbye to the well leases they are buying from the town.
 Against: Shell Brothers | Loose shells trickle down and cut the basket lines.
 With: Shell Brothers | They bring the empty baskets uphill on the return journey.
 
@@ -32,11 +32,11 @@ Against: Brine Sisters | Their tenants keep pulling up the new floor to reach th
 With: Brine Sisters | Well rents pay for most of the work before winter.
 
 # Goings
-- A lead grandmother has tipped both houses over at the Dry Wedding.
-- The first bucket up has brought a marriage certificate with it.
+- At low Water the rent collector wades out with his book on his head.
+- Ask a caller how deep he likes his chair and shift it a rung.
 - Three sailors have put their reeds into the same earthen pot to hear a particularly fine oyster.
-- A bride is buying another inch of floor before her husband gets home.
-- Shell dust has left a white outline of the carter on his own door.
+- A boy rings for the oyster fleet that wintered here before the beds silted up.
+- A diver shows both tenants the same well rope. Her family owe a tide’s rent.
 
 # Schemes
 ## The blue stairs

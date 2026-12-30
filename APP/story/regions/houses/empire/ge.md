@@ -3,7 +3,7 @@ name: Ge of the Borrowed Years
 order: clan
 size: middling
 line: Buy another summer for your dying mother at the Ge dispensary. You can pay with one of your own.
-creed: We can give a dying man time to see his harvest in. You'll learn to take a day off the end of one life and seal it in a pill for somebody else. It'll keep as long as the seal holds. On the night round we write down every gift. When that man wakes up he'll want to know who gave him tomorrow.
+creed: Life goes under Wood. Ask a farmer how much a day is worth when the grain is bending and he can't get out of bed. We'll teach you to seal the last day of your life in a pill and give it to him. Write down the gift at night. He'll want to know whose harvest to bring in next.
 law: Anyone who takes a year must sign for it.
 trial: Pick someone to receive a day of your life. Give it to them and tell them face to face why you chose them. Swear to the Ge for a mulberry coat, a mat beside the dispensary and a place on the night round.
 host: a broad old man with white hair and very young eyes
@@ -21,35 +21,35 @@ wants: plants
 3 | 72.4 83.2 | east from Heshan on the road through the bamboo groves
 Shen Yuzhen | A woman of sixty with a strong back and a red umbrella. She walks down the queue each morning to take orders for breakfast. | She has spent all her savings buying back the days her husband sold before he left her. She needs a witness to claim them for their daughter.
 At Hourglass Yard the road from Heshan widens to take seven rows of beds. Patients move up one row each morning. On the seventh they can see the Grandfather's little shoes under the consulting table.
-- At sundown the sweet makers go along the rows with the soft barley twists the Grandfather likes best.
+- A retired midwife winds the yard clock back for the leap month struck from the court calendar.
 - Men who have sold a season stay to see what the buyers do on the first day of it.
 - A family with a patient too weak to travel takes turns lying in the queue to hold the place.
 
 # Places
 - house | Ge of the Borrowed Years | A great house of pale green tiles stands in a clearing in the bamboo. Its four wings stretch far enough to shelter the whole front row of beds from the rain.
 - start | The Seven Nights Inn | The inn gives candidates the rooms over the sweet shop. Through the wide floorboards they hear the families below deciding how much time each can spare.
-- gate | The Giving Benches | Two benches face each other across a low stone table in the yard. The hollows along its edge fit the little cups in which a day is given.
+- gate | The Giving Benches | Two benches face east across a stone table. A giver sits where the first light falls. The Wood examiner wants to see a face before he reads a pulse.
 - market | The Bamboo Exchange | Brokers write on fresh bamboo how many days their clients need. Sellers can read the offers from the road without letting the men behind the screens see their faces.
 - hall | The Long Consulting Room | The family hears disputes at one end of the table while the physicians examine patients at the other. The clerk sends attendants running the length of it with orders for the sick.
 - mat | The Night Dispensary | A dozen mats lie between the counter and the medicine cupboards. Each attendant sleeps with a hand through the loop of a cord that patients can pull from outside.
 - books | The Accounts of the Living | A clerk rules a new page on every wedding day. The two columns show at a glance what each spouse has given the other and how much remains on deposit.
 - chamber | The Warm Mortar | For thirty merit a lodger may sleep in the hollow where the first pills were ground. All night the stone gives back the warmth of other lives to strengthen the lodger's qi.
 - ring | The Physicians' Green | A low bank of clipped turf runs round the fighting ground. Patients well enough to sit up have the first row and their physicians sit directly behind them.
-- yards | The Garden of Measures | Each square of rich ground grows enough medicinal roots to bind one year into pills. The young attendants tend the plots in order of the age of the patients waiting.
-- kitchen | The Sugar Kitchen | Great copper pans hang over charcoal fires. After the family has eaten, the cooks draw out the sugar in long white ropes for the patients who must take bitter pills.
+- yards | The Garden of Measures | A square of roots binds one year in pills. Under the physician's permit for Blood a red cord runs round the beds. The inspector follows it on his knees at weeding time.
+- kitchen | The Sugar Kitchen | When Candle Court sends a taper the eldest Ge cuts it over a pan of sugar. Even the kitchen hands can tell a palace wick by the smell.
 - more | The Cupboard of Unclaimed Lives | A cupboard the length of a gallery holds the sealed gifts that nobody came to collect. In the oldest drawers the families named on the seals have died out.
 - more | The Hill of Long Service | The servants of ten generations lie among the Ge. The stones bear two ages, the years each lived and the years each gave away.
 
 # People
 - host | Ge Yanshou | The Giving Benches | The Grandfather's youngest son is a broad man of eighty-nine with white hair and the bright dark eyes of his father. | He took service as his father's bearer when his brothers divided the estate. He wants a successor strong enough to carry the old man and brave enough to put him down.
-- clerk | Ge Huaixin | The Long Consulting Room | A slight woman of thirty-seven whose right hand is stiff from writing. She can sign with either hand. | She has kept her mother's gifts out of the marriage accounts for years. Her father will claim them as joint property if he lives to see the next reckoning.
+- clerk | Ge Huaixin | The Long Consulting Room | A slight woman of thirty-seven whose right hand is stiff from writing. She can sign with either hand. | Her mother keeps the palace sickbeds as long as the family divide the taper. Her father claims half her years by marriage. She needs a cut so fine he won't see it.
 - judge | Ge Wenbo | The Long Consulting Room | A man of seventy in a plain cotton gown who gets down on his knees to hear people lying on low beds. | As a young judge he took a year from his own wife to save a dying man. He has paid her a month every year since and has yet to earn her forgiveness.
 - inn | Chai Meilan | The Seven Nights Inn | A woman of fifty-five with strong arms and a sugar burn across one cheek. She calls each guest by their home village. | She knows which brokers have bought days from every household in a village. She gives their names to widows who want to bring a joint case.
-- mate | Sui Dazhen | The Night Dispensary | A bricklayer of thirty, square and slow to wake. He lends his thick quilt to the patients outside. | He gave a year to a woman he pulled out of a fallen house. He wants to meet her again without having to tell her what she owes him.
-- mate | Ning Que'er | The Night Dispensary | A girl of sixteen with wide front teeth who does sums very fast on the joints of her fingers. | Her grandmother signed for a year and received ten days. She wants help reading the columns of the accounts before the broker comes for their house.
+- mate | Sui Dazhen | The Night Dispensary | A bricklayer of thirty, square and slow to wake. He lends his thick quilt to the patients outside. | He gave a stranger a year under a fallen roof. Her kin insist a mortal couldn't have that much to give. He's paid for the inquiry with his winter quilt.
+- mate | Ning Que'er | The Night Dispensary | A girl of sixteen with wide front teeth who does sums very fast on the joints of her fingers. | Her grandmother signed for a year and got ten days. The broker calls the rest winter sleep. She wants the governor's calendar to count the working days aloud in court.
 - mate | Bo Shulin | The Night Dispensary | A former magistrate of sixty-four, bald and soft-spoken, who addresses even the youngest attendant by their full rank. | He sentenced men to give years for unpaid fines. He wants to find the buyers and get enough time back to send the last prisoner home alive.
 - master | Ge Zhilan | The Sugar Kitchen | A woman of forty-eight with beautiful grey eyes and long hands that have turned amber from the herbs she handles. | Her aunt taught her how to open a pill without disturbing its seal. She wants a pupil to witness her doing it before she accuses her aunt of taking a share.
-- master | Ge Chongyuan | The Garden of Measures | A wiry man of sixty with a white beard cut square. He takes a pupil's wrist as gently as a bird. | His branch of the family bleeds so freely that few of them survive a sword wound. He will give his land to anyone who can teach his sons to stop it.
+- master | Ge Chongyuan | The Garden of Measures | A wiry man of sixty with a white beard cut square. He takes a pupil's wrist as gently as a bird. | His own sons bleed freely. His permit lets him trace the fault back through the family. He will give his land for a cure before the marriage clerks hear.
 
 # Head
 ## Ge Shouyi
@@ -85,21 +85,21 @@ The Grandfather asks {name} to sit beside him and divides a barley sweet in two.
 The Sugar Kitchen | Way of Alchemy | 13
 She gives the pupil a day of her own to seal in a sugar shell. Each evening they dissolve the shell and give the day back. She can tell them to the minute how much escaped.
 Takes: Someone who kept a patient's medicine dry through a night of rain at the back of the queue.
-Says: "I had plans for this evening. Please keep the whole of it."
+Says: "A cook pays on the pan. We pay on the years stuck to it."
 Forbids: Trying a new binding on a day promised to a patient.
 Leaves: She breaks the last shell herself and spends the evening writing out the recipe for the pupil.
 ## Ge Chongyuan
 The Garden of Measures | Way of Blood | 11
 He has the pupil press a finger to a cut stem and slow the flow of sap to match their heartbeat. In time they can close a wound with a hand on the wrist.
 Takes: Someone who held a wound shut all the way from Heshan without stopping to collect a fee.
-Says: "You saved him with both hands. Let us see what you can do with one."
+Says: "For the inspector, a pulse. For his mother, how long till he comes home?"
 Forbids: Slowing a patient's heart to make the count come out better.
 Leaves: He tests the steadiness of their hands one last time and returns the bandages they brought on the first day.
 ## Ge Yanshou
 The Giving Benches | Way of Life | 14
 He seats the pupil opposite an old friend and asks each to count the other's remaining days. He makes them begin again whenever the two counts improve as the light fails and they grow fond of each other.
 Takes: Someone who sat through a whole count with a patient who had nobody to ask for another day.
-Says: "You may hold her hand. It will make the arithmetic very hard."
+Says: "A seed year earns no interest. Take her hand and count again."
 Forbids: Giving a count within earshot of a buyer.
 Leaves: He offers to tell the pupil how much time they spent together and accepts their first answer.
 
@@ -107,14 +107,14 @@ Leaves: He offers to tell the pupil how much time they spent together and accept
 ## A gift under two names
 The Cupboard of Unclaimed Lives | 3 | 1
 A dying woman left a month of her life here under the name she used before marriage. Earn the ivory key by matching her old name to her married one and finding that month before nightfall. By then her second husband may claim it as her widower.
-- Her first husband is still alive. He has brought the old register and wants her to name their daughter as heir before he opens it.
+- The old slip shows a root the family sold before her marriage. A distant cousin has lived off its harvest ever since.
 - She married under her sister's name to escape a debt. Her sister needs the month herself and has the right seal.
 - She cannot speak. The clerk who knows her old name was sent away for theft and fears to enter the house.
 - The second husband has paid for another month already. He begs the Keeper to let his wife give the first to their dying son.
 ## The price of a winter
 The Long Consulting Room | 6 | 2
 The starving bamboo cutters need enough extra days of life to see them through winter. To become an Elder, persuade both branches of the family to give those days before the relief cart leaves. Neither side will give a day more than the other.
-- The main line counts the years its servants gave as its own. The servants want beds for their parents in exchange.
+- The house will spare the years set aside for failed examiners. The tutors want the cutters at their desks by spring.
 - The younger branch gave its share last night to keep its last heir alive. He offers to come to the table and return it at the cost of his life.
 - A cousin offers to close the gap with days taken from condemned men. Their appeal is being heard across the yard.
 - The cutters have sold the promise of relief to buy grain. A broker sits on the cart with the deed and two armed sons.
@@ -154,19 +154,19 @@ The judge has the clerk read out how long each person in the case has spent wait
 ## A year for the bearer
 The Accounts of the Living | 3 | 1
 A bearer who carried {master} out of battle was promised a year of life. His widow says he died without receiving it. Find his signature for {master} before the family closes his account at sunset.
-- He signed for the year and spent it on the friend who carried him the rest of the way. The friend has come to repay it.
+- He signed on a stretcher with his heel. The clerk wants proof of a missing toe from someone who marched behind him.
 - He died before he could write his name. The beautiful signature is his captain's work and the captain sits on the family council.
 - His widow signed for him while he lay senseless. She gave the year to their daughter and fears her husband knew.
 ## A summer on the shelf
 The Cupboard of Unclaimed Lives | 4 | 2
 The seal on a summer of life entrusted to {master} has begun to crack. Find a patient willing to take it before it goes to waste tonight. The giver stipulated that the recipient must go to war.
-- An old soldier volunteers. His daughter begs {name} to read him the clause that sends him back to his old regiment for life.
+- A camp laundress offers {name} her service book. It says she has seen more campaigns than the officer who signed it.
 - The giver commanded the enemy army. Taking the gift binds the patient to fight against the Ge and the guard has seen the seal.
 - A surgeon will take the summer to work behind the lines. The giver's sons demand proof that she will carry a weapon.
 ## The old man's wages
 The Seven Nights Inn | 3 | 1
 An old servant of {master} sold a month of his life to a broker to pay his fare home. He's waited nine nights at the inn for his money. Collect it before the inn takes his coat to pay for his bed.
-- The broker paid the man's son. The son spent it buying back a fortnight for his father and needs a cheaper way home.
+- The broker sent the money home by imperial post. The servant is listed among the effects going with it.
 - The innkeeper has the fare. She promised his wife to keep him here until the fever in their village passes.
 - The servant sold the same month twice. Two brokers are coming to collect and he can hardly live to morning as it is.
 
@@ -180,19 +180,19 @@ A woman had spent six days in the queue when she had to leave to bury her mother
 ## Divide the last sweet
 The Sugar Kitchen | 3 | 1
 A grandfather put the last year of his life into one sugar pill and left it to his six grandchildren in equal shares. Have the pill cut into six equal pieces before they leave after the funeral. All six must watch and sign for their shares.
-- The youngest is a grown man adopted yesterday. The other five lock him outside and ask for a fresh division.
+- A grandson has been struck from the rolls. The knife keeps cutting five shares and leaving a little sugar on the blade.
 - One granddaughter wants the shell kept whole for her grandmother. The old woman has dressed for her own burial already.
 - The pill maker finds the sweet hollow. The grandfather spent his year to attend his youngest grandson's wedding and asked her to keep quiet.
 ## Fetch the bearer from home
 The Giving Benches | 4 | 2
 Six patients will die tonight unless the Grandfather makes his evening visits. The only person he'll let carry him is his son, who's just gone home to his wife for the first time in a year. Bring his son back before the visits begin.
-- His wife is one of the six. He wants the Grandfather brought to her first and offers his own last year in payment.
+- The bearers' guild has paid for the privilege of carrying the old man. They want his son to put on their coat.
 - His brothers have barred the gate. They mean to force their father to grow up again and take back the management of the estate.
 - The old man fell on the way home. He begs {name} to walk under the back of his gown and take the weight in secret.
 ## Guard the signatures tonight
 The Accounts of the Living | 5 | 2
 A general has taken a year of life from each of a hundred wounded men. Their families are coming tomorrow to see where he signed for each year. Guard the book until dawn because soldiers are coming to tear those pages out.
-- The soldiers are the wounded men themselves. They gave willingly and their families will lose their pensions if the gifts are proved.
+- The general signed as father to his men. The clerk will protect the book if the families accept him as their head.
 - The general made a dying man sign as the recipient in his place. The widow has hired a thief to bring the false entry to court.
 - The clerk has already cut out the pages and bound them into the general's wedding book. His bride is riding away with it.
 ## Take a winter through the pass
@@ -286,6 +286,6 @@ Its rule: Whenever the Grandfather comes to work the tenant must stay up to watc
 - His mother once carried the Grandfather. He took the work to spare her. She is waiting at the door with the old harness on under her gown.
 
 # Corners
-- Behind the sweet shop a bench has deep cuts where patients have divided their last barley twist with a knife.
+- A planter buys a wet afternoon back for his wife. It was the day they met.
 - Under the bamboo arch a porter measures the waiting beds to see which will go through the dispensary doors.
 - At the far end of the seventh row a woman hires out her shoulder to people who must sleep sitting up.

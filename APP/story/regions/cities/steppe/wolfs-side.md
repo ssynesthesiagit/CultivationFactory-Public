@@ -32,11 +32,11 @@ Against: The Turned Tails | Their dogs trample the ground just where a trail beg
 With: The Turned Tails | The band pay for a warning nose before they put their hands into a dark place to take a print.
 
 # Goings
-- A guest has tapped the shin with a full spoon and the answer has come from the nearer pot.
+- A guest taps the shin for marrow. Something outside taps back for its share.
 - Three dogs have backed away in perfect order from a collar still round a sheep's neck.
 - The cook is waiting for a very large print to melt before she serves the smallest bowl.
 - A hunter has borrowed four boots to show how his missing brother walked on a bad day.
-- A wolf is lying just beyond the spears with a twist of onions between its paws.
+- A wolf brings onions to the spears. The cook asks who taught him to be a guest.
 
 # Schemes
 ## The dog that came forward

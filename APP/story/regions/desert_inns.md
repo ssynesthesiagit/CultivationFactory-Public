@@ -16,8 +16,8 @@ Host: Jun | he, 24 | His hair stands up where the kite line rubs. | He wants his
 Common: The letter writers sleep on their stomachs with ink drying on their cuffs.
 Room: For 1 ST your shutters open on the landing field. You can read the big letters as they come in.
 Quiet: -
-Table: Jun fries curds in lamb fat. The writers know which six words will bring a free remount from the far bank.
-Night: A groom has sent "Sell all twelve camels" to his bride instead of his drover. He offers a mare if you can haul the bag back. His bride owns exactly twelve camels. Her brothers have a buyer waiting at the far end of the line.
+Table: Jun fries curds in lamb fat. For six words the writers can tell a family where to meet a body. A portrait costs a rider's fare.
+Night: A groom offers a mare to haul back a message selling twelve camels. His bride thinks he means her twelve. He wants his own herd sold to bring a dead witness home before the wedding. Her brothers have already sent a buyer across.
 
 ## The Old Lake Bed
 village | 2
@@ -43,8 +43,8 @@ Host: Lian | she, 45 | She has a pear tree burnt into the skin of one arm. | She
 Common: Storm watchers sleep in a trench with blue tiles overhead. One holds a finger up between flashes.
 Room: For 5 ST your bed stands in a cellar full of pears ripening on straw.
 Quiet: Bring a sound glass bowl to the deep vault. Thirty feet of ash keep the thunder out.
-Table: Lian roasts duck with pear skins. The watchers know which tree stood through seven strokes this afternoon.
-Night: A master offers you a farm to lead him to that tree before his tribulation begins. Lian offers her orchard if you lead him away from the farm. Her parents live there. White sparks are jumping from his nails to the spoons.
+Table: Lian roasts duck with pear skins. The pickers pass round a twig that lived through seven strokes. A woman at supper knows the hand burnt into it.
+Night: A master offers a farm for a path to that tree before Heaven strikes him. Lian's parents live on the farm. They recognise the print of his last guide and want you to walk him past the guide's widow first. Sparks leap from his nails to the spoons.
 
 ## The Spare Husband
 village | 2
@@ -52,8 +52,8 @@ Host: Tao | he, 37 | He carries a roll of marriage papers in his hat. | He wants
 Common: Six witnesses bound for six different camps sleep round a map drawn in meal.
 Room: For 2 ST you get the wedding tent and the use of a very patient camel for portraits.
 Quiet: -
-Table: Tao steams mutton buns. He knows how many couples have taken the tent apart down the middle this year.
-Night: A husband asks you to help get his half through the door before his wife wakes. She has sewn every seam with his best bowstrings. He offers you a bow. The first string he cuts sends a tent peg clear through the kettle.
+Table: Tao serves hot buns in pairs. Each spouse gets a half to take away. The witnesses eat free for as long as the couple keeps talking.
+Night: A man offers you his bow to slip his half of the tent out before his wife wakes. She sewed the halves together with his bowstrings. The first cut drives a peg through the kettle. Their last witness sits up and asks for another bun.
 
 ## The Sawdust Yard
 town | 2
@@ -61,8 +61,8 @@ Host: Ying | she, 33 | She holds her cup by the rim with a pair of tongs. | She 
 Common: Stone buyers sleep on sacks of sawdust. One keeps sitting up to improve his offer.
 Room: For 2 ST the bed has a scale beside it for weighing a purchase in private.
 Quiet: The saw stops at a hand's depth. Buy a seat at the sale and the sawyer's lined booth is yours during the bidding.
-Table: Ying serves sheep's tongue in vinegar. The sawyers tell you whose share a buyer must have to force another cut.
-Night: A cook offers free meals for a safe walk to the vote in the yard. He wants the cutting stopped to pay the kitchen wages out of the sale. The buyer's rivals have poured hot fat on the stair to keep him upstairs.
+Table: Ying serves tongue in vinegar. The sawyers lay a slice aside for each dead cook whose family still owns a finger of the stone.
+Night: A cook offers free meals for an escort to the vote. He carries his mother's share in a little pot. The buyers barred the stairs to the dead. He asks you to carry her through the kitchen as the saw starts up.
 
 ## The Long Sleeve
 town | 1
@@ -88,8 +88,8 @@ Host: Ming | he, 49 | He crosses a room on the outside edges of his feet. | He w
 Common: Readers of buried streets sleep in slings. Their daughters sit below knitting mittens to keep them from digging in their sleep.
 Room: For 4 ST you get a swing bed with a cord to rock it from the pillow.
 Quiet: Walk across a tray of flour without leaving a print. Ming takes you to a silk chamber hanging free inside a tower.
-Table: He stews goat with dried plums. The daughters know which readers have drawn the same palace in their sleep.
-Night: A teacher starts climbing down a sling rope head first. His daughter offers you the palace plan to catch him. He has already pushed one rescuer through the floor into a buried guardroom.
+Table: Ming stews goat with plums. The readers' daughters spread the stones over a cloth to compare the rooms their parents drew in their sleep.
+Night: His old teacher climbs down head first. His daughter offers you the palace plan to catch him. A rescuer has already fallen through the floor. From the buried guardroom he taps the turn for the very bed the teacher drew.
 
 ## The High Shelf
 town | 1
@@ -97,8 +97,8 @@ Host: Mei | she, 28 | She keeps her skirts tucked up above pink knees. | She wan
 Common: Cutters sleep on shelves above the brine. The strongest woman lifts latecomers up by the belt.
 Room: For 1 ST a plank walkway takes you to a dry cubby with a clean change of socks.
 Quiet: Help pack the gaps round the salt door with clay. The old store stays silent until the sun cracks the blocks.
-Table: Mei boils barley in three changes of water. The cutters name the foremen who count wet salt at full weight.
-Night: A challenger wants you to dry her rival's winning block over the stove for a share of the next cutting. A funeral creditor packed a dead thief's hand inside to bring the weight up. As the salt cracks the fingers close on your sleeve.
+Table: Mei boils barley in three changes of water. The crews save the last rinse to wash the feet of men coming home in salt.
+Night: A cutter offers a share of her next block to dry the winning salt on your stove. A hand closes on your sleeve as the block splits. A creditor wants it weighed with the salt. Its wedding ring would clear the dead man's account.
 
 ## The Six Back Doors
 town | 2
@@ -106,8 +106,8 @@ Host: Rong | he, 42 | He wears six different keys down his plait. | He wants the
 Common: Witnesses sleep facing the wall as they will stand in court. One is rehearsing a quarrel in both voices.
 Room: For 2 ST you get your own way out into a lane of veil sellers.
 Quiet: Bring a white cord for a hearing. The thick clay walls of the practice room keep evidence private.
-Table: Rong grills liver on skewers. He knows which court attendants sell the order of cases before dawn.
-Night: A woman asks you to switch doors with her. Her landlord is buying off each witness as they leave. She'll split whatever you get. He has brought a purse for five of them and a garrotte for her.
+Table: Rong grills liver on skewers. A judge who dines here will hear a poor guest's case for the price of a white cord. Tonight every veiled diner has company.
+Night: A tenant offers to split a bribe if you trade doors with her. Her landlord brought a purse for five witnesses and a cord to strangle her. Rong offers his own key if she can bring the judge out to see which cord the landlord draws.
 
 ## The Hundred Wells
 city | 3
@@ -124,8 +124,8 @@ Host: Ping | he, 31 | Only his eyebrows stay black after the night shift. | He w
 Common: Mill hands sleep by day on empty meal sacks. A watchwoman seals the door with clay at sunrise.
 Room: For 1 ST you get a brush, a mirror and a bed behind two layers of black wool.
 Quiet: Take the stones out of the day's grain. The keeper lets you use his felt booth while the dead turn the mill.
-Table: Ping fries twists of dough. The hands can tell by the colour of the dust which mill grinds grain for camels.
-Night: Somebody pats your back. A hand comes through a slit in the wall and asks in signs for a loaf. Ping offers a season's flour to meet his tormentor. Opening the door early will cost everyone inside a week's pay.
+Table: Ping fries twists of dough. The mill hands shape theirs like the marks their dead partners used to leave on a loaf.
+Night: A hand pats your back through the wall and signs for bread. Ping offers a season's flour for an introduction. He knows that sign from his father's last shift. Break the clay seal before dusk and every sleeper loses a week's pay.
 
 ## The House of Borrowed Shade
 city | 3
@@ -142,8 +142,8 @@ Host: Han | he, 66 | He holds a measuring tape between his teeth. | He wants the
 Common: Returning travellers lie under the coats they left here years ago. Some can still do up the buttons.
 Room: For 3 ST Han lets out your seams while you sleep in a linen gown.
 Quiet: Leave your travelling name with Han. The winter coats round the fitting room stop every sound.
-Table: He steams lamb in cabbage leaves. The tailors know which officers came home with a different sword arm.
-Night: A woman offers her silk wardrobe if you will try on her brother's coat before the soldiers come. He hid his discharge papers in the lining. The soldiers have orders to take anyone wearing it back to the front.
+Table: Han steams lamb in cabbage. His tailors can tell which officers sent a dead substitute home by the way the sword cuff wears.
+Night: A woman offers her silk wardrobe if you put on her brother's coat. Han must see it hang on living shoulders to find the seam hiding his discharge. Soldiers are coming to collect whoever fits it. Her brother is already on their cart in a shroud.
 
 ## The Long Descent
 city | 3
@@ -178,8 +178,8 @@ Host: Yong | he, 48 | He wears felt mittens even when he pours the tea. | He wan
 Common: Hunters sleep between bare poles. A bell hangs from each on a line running out over the sand.
 Room: For 2 ST a clay hut has a heavy trapdoor and a ladder you can draw inside.
 Quiet: -
-Table: Yong roasts kid over dung. The hunters show you how to carry the ring of a bell to the far end of a tight line.
-Night: A hunter offers you a cat skin to keep his line taut while he goes out to reset the bait. Something heavy lands on the line. If you let go the bell will sound right beside the sleeping hunters.
+Table: Yong roasts kid over dung. The hunters pull a cord tight to send the ring to the far knot. A deaf boy keeps the near end between his teeth.
+Night: A hunter offers a cat skin if you hold his line while he resets the bait. The boy signs that his father has fallen across it. Let go and the bell rings among the sleepers. Pull and the hunter slides towards the cat.
 
 ## The White Mile
 road | 3
@@ -187,8 +187,8 @@ Host: Yan | she, 69 | She shaves frost from her veil with a silver knife. | She 
 Common: Sledge crews sleep round a stove big enough to take a whole door. A ghost is warming his boots inside it.
 Room: For 5 ST a hot stone bench runs the length of your bed and on into the stable.
 Quiet: Bring winter fuel for one family. The deep snow round the old coal store muffles even the runners on the road.
-Table: Yan stirs butter into tea. The crews know how much coal the great furnaces can burn before the passes shut.
-Night: A driver offers you a forge if you turn the next hundred sledges south to save the refuges. His father owns the forge. His father has sent horsemen to bring back every load and the son's head.
+Table: Yan stirs butter into tea. The crews mark the cold refuges in spilled salt. A ghost keeps moving the last mark farther up the pass.
+Night: A driver offers his forge for help turning the next hundred sledges towards those refuges. His dead father left the forge to whoever kept its fire alive. The horsemen sent to fetch the coal are warming their hands over the last lump.
 
 ## The Goat at the Top
 road | 1
@@ -196,8 +196,8 @@ Host: Ke | he, 22 | He wears a climbing hook through his belt. | He wants a buye
 Common: Cloud combers lie on ledges with their ropes fastened round their waists. The goat sleeps on the highest pillow.
 Room: For 1 ST a cave comes with a wool screen you can wring out for a drink at dawn.
 Quiet: -
-Table: Ke boils beans with mountain herbs. The combers know which ledges get mist on both sides after midnight.
-Night: The goat comes down wearing an abbot's sash. Ke offers her first kid if you climb up and fetch the rest of his guest's clothes. The abbot is clinging to a rock in his drawers and the goat has started eating the ladder.
+Table: Ke boils beans with herbs. The combers hang cups off the goat's horns. By midnight they know which ledge is wet on both sides.
+Night: The goat comes down in the abbot's sash. Ke offers her first kid to get him off the highest ledge. He is holding his robe open to catch the mist. A family below swears the first drops belong to them and has pulled up the ladder.
 
 ## The Way Upstream
 road | 2

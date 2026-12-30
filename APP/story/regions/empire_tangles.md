@@ -11,7 +11,7 @@ Truth C: Wen's son is still a pledge with {house}. Nobody sold the wheat. A whit
 People:
 ### Wen Dao
 garrison captain acting as magistrate | granary | 9 qi | he, 51
-Wants: His son home before the audit. Knows: The prefect will send relief on the word of two officers. Hides: His son wrote asking to stay with the house for good. Wen burnt the letter. Says to a stranger: "Tell me where you slept. I can get you a pass." If pressed: He offers the first signature in exchange for a private meeting with his son.
+Wants: His son home before the audit. Knows: The prefect will send relief on the word of two officers. Hides: His son wrote asking to stay with the house for good. Wen burnt the letter. A pass bearing the house address gets a messenger into the guest court. Says to a stranger: "Tell me where you slept. I can get you a pass." If pressed: He offers the first signature in exchange for a private meeting with his son.
 ### Lu San
 first clerk | farm | 0 none | he, 36
 Wants: A desk in the new store. Knows: Which guards take money from {foe}. Hides: He has promised them the keys if Wen falls. Says to a stranger: "The soldiers eat what we eat." If pressed: He offers one guard and the man's whole family as witnesses against Wen.
@@ -62,7 +62,7 @@ Truth C: The prefect gave twelve answers the force of law for a day. Fan has sen
 People:
 ### Fan Qingshu
 examiner | yard | 10 qi | he, 63
-Wants: Twelve appointments made before the prefect sees the cost of the sitting. Knows: Anyone leaving early must wait three years to sit again. Hides: He charged every family for a new desk and kept the change. Says to a stranger: "You can hear an appeal through a door." If pressed: He lets one candidate be questioned with a bucket between the two of you.
+Wants: Twelve appointments made before the prefect sees the cost of the sitting. Knows: Anyone leaving early must wait three years to sit again. Hides: He charged every family for a new desk and kept the change. The bucket marks the seat of a sick candidate. His family can claim the desk money back. Says to a stranger: "You can hear an appeal through a door." If pressed: He lets one candidate be questioned with a bucket between the two of you.
 ### Lei Su
 bench clerk | court | 0 none | he, 32
 Wants: One more night with the debt book. Knows: No collector can touch a person standing on the court mat during a hearing. Hides: He owes nine years of pay to a lender whose cases he calls first. Says to a stranger: "We can hear them in batches of ten." If pressed: He has the mat unrolled all the way out into the street.
@@ -113,7 +113,7 @@ Truth C: A disciple lies in a cleft below {camp}. For nineteen years his mother 
 People:
 ### Gu Shuang
 master of the branch | court | 21 body | she, 78
-Wants: The pass open and her teaching kept inside the sect. Knows: Striking a singer in mid lift can drop the whole load. Hides: She took silver from {house} to excuse six disciples from their duties here. Says to a stranger: "Put your hand under that lintel. Now tell me when I can let go." If pressed: She holds up the broken gatehouse for a hearing. She will kill anyone who starts a second verse beneath it.
+Wants: The pass open and her teaching kept inside the sect. Knows: Striking a singer in mid lift can drop the whole load. Hides: She took silver from {house} to excuse six disciples from their duties here. Their parents paid for the new lintel. Holding it up in public calls in the debt. Says to a stranger: "Put your hand under that lintel. Now tell me when I can let go." If pressed: She holds up the broken gatehouse for a hearing. She will kill anyone who starts a second verse beneath it.
 ### Shi Pei
 deacon of works | quarry | 17 body | he, 54
 Wants: The next vote of the elders and the loyalty of the gangs. Knows: The short verse for setting a load down safely. Hides: He can no longer straighten his left knee. Says to a stranger: "They can have every fifth day. Tell them I said it." If pressed: He teaches the short verse to one person in return for a public bow.
@@ -158,7 +158,7 @@ Truth C: Last spring robbers broke into the lower graves among the pines. At eac
 People:
 ### Tuo Niang
 old thunder sow | wood | 16 body | she, 90
-Wants: Two nights without a spear in her face. Knows: How deep to dig by the taste of the soil. Hides: She knew the last six hunters were running away. She followed them home to break the spear racks. Says to a stranger: "My left eye is good. Stand there." If pressed: She lets one person pull the iron free. The last man to climb her neck landed beyond the fence.
+Wants: Two nights without a spear in her face. Knows: How deep to dig by the taste of the soil. Hides: She knew the last six hunters were running away. She followed them home to break the spear racks. She knows the court form for surrender. The herald reads it to her keeper instead. Says to a stranger: "My left eye is good. Stand there." If pressed: She lets one person pull the iron free. The last man to climb her neck landed beyond the fence.
 ### Mo Zhi
 keeper of the reserve | lodge | 13 qi | he, 44
 Wants: The sow dead before the prefect rides out to hunt her in person. Knows: The prefect will charge him for every lost mast. Hides: He pledged next year's pine crop to buy his post. Says to a stranger: "I have a surgeon for you and a pension for your people." If pressed: He shoots anyone who opens the fence to her.
@@ -203,7 +203,7 @@ Truth C: The levy swore to serve until relieved. Each company knelt in turn on a
 People:
 ### Peng Zhaowu
 eastern general | camp | 22 qi | he, 65
-Wants: The road to {town} clear for the harvest carts. Knows: His infantry will run if ordered to charge their friends. Hides: He rode down a man under a white cloth yesterday. Says to a stranger: "Get me six hours and I will give you the road." If pressed: He guarantees one cart safe passage and burns any troops following it.
+Wants: The road to {town} clear for the harvest carts. Knows: His infantry will run if ordered to charge their friends. Hides: He rode down a man under a white cloth yesterday. Six hours lets him offer the dead man's kin the first cart. If they take it they accept his price. Says to a stranger: "Get me six hours and I will give you the road." If pressed: He guarantees one cart safe passage and burns any troops following it.
 ### Jin Yue
 western general | lines | 20 body | she, 58
 Wants: The hill before her horses eat the last standing grain. Knows: Peng has two bows left that can reach her from his tent. Hides: Her vanguard buried eighty men here last year and she has orders to bring their bones home. Says to a stranger: "You can have the carts back when my men have finished digging." If pressed: She offers a night without arrows for a day's fodder.
@@ -255,7 +255,7 @@ Truth C: Beneath the remains of {age} lies a street of the Ribfolk. Ning sealed 
 People:
 ### Wu Lin
 ferryman | ferry | 0 none | he, 67
-Wants: His niece to take the ferry at the old rent. Knows: The exact height of the river on the day his wife died. Hides: He takes a copper to lower the rope for a night boat. Says to a stranger: "Mind my coat when you sit down." If pressed: He sets his old measuring pole against the far landing. The knife cut marks the day of the funeral.
+Wants: His niece to take the ferry at the old rent. Knows: The exact height of the river on the day his wife died. Hides: He takes a copper to lower the rope for a night boat. A guest who sits on his coat takes the dry knot as the high water mark. His niece needs such a witness. Says to a stranger: "Mind my coat when you sit down." If pressed: He sets his old measuring pole against the far landing. The knife cut marks the day of the funeral.
 ### Xie Chun
 tea grower | garden | 0 none | she, 59
 Wants: A second opinion before she sells her land to pay for a drain. Knows: Which morning the first bush died in each row. Hides: She needs Wu's landing for the mouth of her drain. Says to a stranger: "The late tea used to be the best. Try the early one." If pressed: She lets a guest sleep among the drying racks for a season in return for keeping the rain book.
@@ -300,7 +300,7 @@ Truth C: The ink makers burnt the oak shutters of a gate of the Shoulder Kings. 
 People:
 ### Peng Mao
 headman of the cutters | clearing | 0 none | he, 43
-Wants: A winter's wood on every cart. Knows: The hour the deer come down. Hides: He sold the same place in the cutting line to twelve men to pay for a petition. Says to a stranger: "Five trips with a paste pot will buy you supper." If pressed: He takes the stranger round by the cart ruts.
+Wants: A winter's wood on every cart. Knows: The hour the deer come down. Hides: He sold the same place in the cutting line to twelve men to pay for a petition. He feeds the men by turns at his own table. A guest may wait for wood. A creditor can seize the cart. Says to a stranger: "Five trips with a paste pot will buy you supper." If pressed: He takes the stranger round by the cart ruts.
 ### Cai Ying
 maker of ink | grove | 0 none | she, 34
 Wants: The right to sell her ink to surgeons. Knows: One break as fine as a hair stops a ring working. Hides: She got the charcoal for nothing by promising to keep quiet about the gate. Says to a stranger: "Put your nail across the wet line. Now try it." If pressed: She names the buyers of whole sticks.
@@ -346,7 +346,7 @@ Truth C: The governor's felt is sound. Twenty years ago a relief party went unde
 People:
 ### Qin Ruo
 buyer of winter stores | post | 3 qi | she, 45
-Wants: Every coat issued before the inspection. Knows: The difference between a pressed edge and a knife cut. Hides: Her brother takes a fee on every bale that goes through the gap. Says to a stranger: "I will pay for a coat with the sleeves still in it." If pressed: She turns out the one she wears.
+Wants: Every coat issued before the inspection. Knows: The difference between a pressed edge and a knife cut. Hides: Her brother takes a fee on every bale that goes through the gap. Whole sleeves carry the inspection stamp. She needs enough to dress the front rank. Says to a stranger: "I will pay for a coat with the sleeves still in it." If pressed: She turns out the one she wears.
 ### Boro
 rider from the northern camps | beacon | 16 body | he, 38
 Wants: His sister down off the wall before the archers get leave to shoot. Knows: Who sold her the saddle. Hides: His knife is the one in a dead guard below her. Says to a stranger: "I asked him twice to put the bow down." If pressed: He will take a party over the grass to the men who packed the loads.
@@ -391,7 +391,7 @@ Truth C: The school kept a strip of each day's sky above its practice yard to sh
 People:
 ### Tao Shun
 surviving elder | beacon | 30 qi | he, 83
-Wants: His school still on the peak at the spring hearing. Knows: The three places a master can stand to turn a stroke aside. Hides: He chose a public duel because his right eye is going blind and the other elder knew it. Says to a stranger: "Come up on my left." If pressed: He will cut down anyone trying to bring the whole school off the mountain.
+Wants: His school still on the peak at the spring hearing. Knows: The three places a master can stand to turn a stroke aside. Hides: He chose a public duel because his right eye is going blind and the other elder knew it. He puts a stranger on his good side so the pupils will take the blind side for the place of honour. Says to a stranger: "Come up on my left." If pressed: He will cut down anyone trying to bring the whole school off the mountain.
 ### Xie Min
 mistress of the lower gate | hostel | 28 body | she, 67
 Wants: Eight thousand people down the supply stair. Knows: What weight each flight will take at a run. Hides: She barred the yard boys out before the duel and kept the betting money. Says to a stranger: "I can hold the landing up. You get the people off it." If pressed: She gives up her place on the rock to a better pair of hands.
@@ -436,7 +436,7 @@ Truth C: The three brothers took an oath together last spring to come back for t
 People:
 ### Ban Lian
 keeper of the water jars | sand | 0 none | she, 57
-Wants: Water sold by the bowl till the picking ends. Knows: Which trains took fruit instead of cash. Hides: She let the three wash the sand out of their clothes before the runners came. Says to a stranger: "A bowl for you and one to wash your knife in." If pressed: She brings out what settled in the washing tub.
+Wants: Water sold by the bowl till the picking ends. Knows: Which trains took fruit instead of cash. Hides: She let the three wash the sand out of their clothes before the runners came. A guest who washes a knife in her bowl can be made to answer for what lies at the bottom. Says to a stranger: "A bowl for you and one to wash your knife in." If pressed: She brings out what settled in the washing tub.
 ### He Fu
 foreman of the road | camp | 4 body | he, 32
 Wants: His hands back before the next drift. Knows: One can lift a point in melon rind. Hides: He held a man's arm down on the iron to see which way he would run. Says to a stranger: "Cut along the pale stripe. Slip a spoon under it." If pressed: He offers to follow a runner in a light cart.
@@ -481,7 +481,7 @@ Truth C: The contract was for eight hours each. A cold cup ends the bargain. Men
 People:
 ### Meng Ke
 captain of the escort | ground | 13 body | he, 44
-Wants: A full week's clear road to win the winter contract for {house}. Knows: When the first seventeen fell and what was in the pot. Hides: He made every new guard put a thumb to a statement that the pickers slept by choice. Says to a stranger: "You can count the packs yourself. I trust you." If pressed: He will kill the first guard who lets a knife through and offer the next one double.
+Wants: A full week's clear road to win the winter contract for {house}. Knows: When the first seventeen fell and what was in the pot. Hides: He made every new guard put a thumb to a statement that the pickers slept by choice. The winter contract calls for an independent count. He will enter the stranger as witness to the whole return. Says to a stranger: "You can count the packs yourself. I trust you." If pressed: He will kill the first guard who lets a knife through and offer the next one double.
 ### Hao Yun
 leader of the cutting party | terraces | 0 none | she, 31
 Wants: Her crew on their feet while there is leaf to pick. Knows: The order of every row in the packs. Hides: She took the escort's money for signing on forty people who wanted to go home. Says to a stranger: "Hold a leaf up. See the notch my thumb makes." If pressed: She hands over her knife and goes on with her teeth.
@@ -527,7 +527,7 @@ Truth C: A sitter has to see the next sitter take the stool. For a hundred years
 People:
 ### Kong Zhi
 mistress of the stools | post | 18 body | she, 64
-Wants: The old hands sitting till she can see a whole row change safely. Knows: Who can hold through another night. Hides: She can no longer feel her legs. Says to a stranger: "Put a cup to my mouth. Leave room for my nose." If pressed: She offers her own stretch for the first trial. She has had the houses below it cleared.
+Wants: The old hands sitting till she can see a whole row change safely. Knows: Who can hold through another night. Hides: She can no longer feel her legs. The last sitter taken down in a chair lost the family stipend. She wants to be lifted as a guest. Says to a stranger: "Put a cup to my mouth. Leave room for my nose." If pressed: She offers her own stretch for the first trial. She has had the houses below it cleared.
 ### Wei Pu
 leader of the relief | beacon | 12 qi | he, 36
 Wants: His soldiers on the stools before the old hands fall off them. Knows: The governor will lend him six hundred more for a day. Hides: Half his people have given their winter coats to the sitters. Says to a stranger: "Walk behind us. It breaks the wind a little." If pressed: He calls his people up in pairs to try the change again.
@@ -572,7 +572,7 @@ Truth C: The mint melted the copper feet off a row of First Survey posts. At dus
 People:
 ### Pei Xiu
 weaver | ward | 0 none | she, 34
-Wants: A week's pay in beans before the next bolt leaves. Knows: The first five shops the coins pass through on their way back. Hides: She took the door off an empty house to make her board. A man sleeping there died. Says to a stranger: "You can have my place by the stove." If pressed: She takes a ball of yarn and walks the whole day's errands backwards.
+Wants: A week's pay in beans before the next bolt leaves. Knows: The first five shops the coins pass through on their way back. Hides: She took the door off an empty house to make her board. A man sleeping there died. The stove place belongs to his widow. A stranger sitting there will keep the rent man from letting it. Says to a stranger: "You can have my place by the stove." If pressed: She takes a ball of yarn and walks the whole day's errands backwards.
 ### Cao Jinlu
 mint master | ground | 0 none | he, 55
 Wants: His family's loan repaid before his brother takes the business. Knows: How to tell one day's striking from another by the burr. Hides: He sent the prefect a string of good old cash as a sample. Says to a stranger: "Pick any ten out of my purse." If pressed: He will open the die chest for a promise to leave his brother out of the complaint.
@@ -617,7 +617,7 @@ Truth C: The lake has two mouths. The one under {ground} feeds it water in which
 People:
 ### Gong Shulan
 maker of troughs | reed | 0 none | she, 58
-Wants: Enough hands to put a stone boat at every landing. Knows: A trough will carry four till the first pebble drops. Hides: She cut the last two from her parents' grave. Says to a stranger: "Keep a pebble in your cup. Tip in lake water." If pressed: She gives away her own boat and takes the smallest to the broken arch.
+Wants: Enough hands to put a stone boat at every landing. Knows: A trough will carry four till the first pebble drops. Hides: She cut the last two from her parents' grave. Their names ride above water. Her brothers demand a funeral fee for every trip. Says to a stranger: "Keep a pebble in your cup. Tip in lake water." If pressed: She gives away her own boat and takes the smallest to the broken arch.
 ### Luo De
 master carpenter | crossing | 0 none | he, 46
 Wants: To cut the raft loose before the piers come down on it again. Knows: Which joints will pull free under strain. Hides: His brother went down with the raft. He still packs two dinners. Says to a stranger: "If you see a hand below, give it the saw by the handle." If pressed: He draws the old bed of the lake from the lengths of his piles.
@@ -662,7 +662,7 @@ Truth C: A master of the Iron Abacus built a breakwater that grows along a ship'
 People:
 ### Tian Yulu
 pilot of the rice ship | harbour | 9 qi | she, 49
-Wants: Every walker ashore before anybody searches her hold. Knows: Where the ship lost a strip of its keel on the bar. Hides: She let thirty people work their passage to Yamato and entered them as deaths to escape the owner's charge for empty bunks. Says to a stranger: "My ship draws six feet. Find out how they got her through four." If pressed: She lends her spare rudder and takes the first boat out.
+Wants: Every walker ashore before anybody searches her hold. Knows: Where the ship lost a strip of its keel on the bar. Hides: She let thirty people work their passage to Yamato and entered them as deaths to escape the owner's charge for empty bunks. She offered the islanders porters' wages. Their shipwright spotted the missing keel before her own men did. Says to a stranger: "My ship draws six feet. Find out how they got her through four." If pressed: She lends her spare rudder and takes the first boat out.
 ### Ge Kun
 salt commissioner | pans | 0 none | he, 54
 Wants: To collect enough duty to make good a loan on the next boiling. Knows: Which officials have shares in the rescue fleet. Hides: He has issued a salt pass for the ship to travel inland under a false name. Says to a stranger: "Take a seat. Your boots are leaving white marks." If pressed: He trades the copy for one missing leaf of the pilot's book.
@@ -707,7 +707,7 @@ Truth C: A hand bound at the wrist with a red root can leave its owner to go thr
 People:
 ### Cen Xiulan
 captain of the white cords | grove | 15 qi | she, 43
-Wants: Every working household on the rescue roll before the prefect comes. Knows: How to keep a hand alive in a box for a month. Hides: She has given her employers a demonstration using six of their own stewards. Says to a stranger: "Stay by me. I'll see you get a share fit to go home with." If pressed: She orders the cords to kill the doctor and offers his papers to the first to obey.
+Wants: Every working household on the rescue roll before the prefect comes. Knows: How to keep a hand alive in a box for a month. Hides: She has given her employers a demonstration using six of their own stewards. The order of names on the roll decides who gets a right hand. She keeps her patrons waiting for the ink to dry. Says to a stranger: "Stay by me. I'll see you get a share fit to go home with." If pressed: She orders the cords to kill the doctor and offers his papers to the first to obey.
 ### Lin Aru
 doctor from across the border | hollow | 6 body | he, 52
 Wants: The patients washed and out of the sun. Knows: A nut oil that will lift the red dressing and let a hand join its wrist again. Hides: He sold the captain the first pot of salve to pay his way home. Says to a stranger: "Hold my elbow. I have to use my left too." If pressed: He puts his own right hand back on in front of the cords.
@@ -752,7 +752,7 @@ Truth C: The river is trying to put out a fire. Under {clearing} a keeper's crac
 People:
 ### Fang Rulan
 commander of the lock guard | settlement | 27 body | she, 71
-Wants: The main stream kept off the high bank where twenty thousand people have taken shelter. Knows: Which timbers at the bend will go first. Hides: She gave the order to search the medicine boats. Says to a stranger: "Put a stone in your mouth. Bite it when you want to draw." If pressed: She will break the neck of a master gathering qi on the high bank.
+Wants: The main stream kept off the high bank where twenty thousand people have taken shelter. Knows: Which timbers at the bend will go first. Hides: She gave the order to search the medicine boats. She let a mortal pilot give the order to the masters. They have asked for his head once the bank is safe. Says to a stranger: "Put a stone in your mouth. Bite it when you want to draw." If pressed: She will break the neck of a master gathering qi on the high bank.
 ### Meng Zhi
 vein inspector | well | 14 qi | he, 53
 Wants: His locked book taken to the capital by someone who owes the local houses nothing. Knows: Where to stand in the shaft to feel a change in the vein. Hides: He drew two salaries last year and signed three different readings for the same spring. Says to a stranger: "You can have the key. I won't go down for the book." If pressed: He gives the order of the readings and the true depth of the shaft.

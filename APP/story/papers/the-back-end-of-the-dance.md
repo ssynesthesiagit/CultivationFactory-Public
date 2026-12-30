@@ -22,7 +22,7 @@ Asked who gave leave to take his blue trousers on pilgrimage, the four concerned
 
 A motion to deduct the cost from wages was lost when the turnspit asked what the cook got for dancing last week.
 
-Agreed that on the next occasion the steward can peel his own roots from noon till dark. Carried on lids.
+Agreed that next time the steward peels his own roots from noon till dark. He thanked us for thinking of his hands. The cook has sent his best knife home to his mother for safe keeping. Carried on lids.
 
 ## At the awning | rules on an inn's wall
 Lies: yamato, Fried Bean Curd | wall

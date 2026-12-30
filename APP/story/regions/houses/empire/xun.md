@@ -3,7 +3,7 @@ name: Xun of the Grey Incense
 order: clan
 size: middling
 line: River courts hire the Xun to catch liars. Give them your sleeve and they'll tell you who held you while you cried.
-creed: We help judges find out what happened when the witnesses all tell different stories. You'll learn to bring back every smell of a day by passing a shirt through grey incense smoke. You can smell fear in sweat that's been washed out a hundred times. We keep the linen from every trial and wedding as long as either party lives. Yes, yours too.
+creed: In court we stand on the strength of our Flowers. In the wash house roll up your sleeves. You'll learn to bring back a whole day with a pinch of grey smoke from a shirt washed a hundred times. A judge who won't have a Smoke hand to dinner will put his nose right in your armpit to find out who held you while you cried.
 law: No one in this family may wear perfume.
 trial: Go through nine bundles of old clothes. Tell us who was frightened, who was loved and who did the crime. Get it right and you may swear your oath for a grey gown, a mat in the linen court and work examining travellers.
 host: a neat little woman with a broad mouth and close-cut silver hair
@@ -21,7 +21,7 @@ wants: plants
 4 | 75.8 79.8 | by the southern road from Zhangmu through the camphor woods
 Madam Qu Zhifen | A former court clerk of sixty-three with long yellow nails who reads out letters to boatmen at the landing. | She has mourned her husband since the burning of the Lady's town. She has found his name among those allowed out and pays the boatmen to ask for him at every port.
 On the river below Zhangmu the camphor cutters built Nosegay round a landing where the Xun used to buy timber. Now the ships of princes wait here for a little grey powder wrapped in paper.
-- Noblemen take a bath at the landing before they sit down to write to the Lady.
+- Noblemen bathe before writing to the Lady. The bath water goes with the letter.
 - A mother sending a daughter overseas can have her wedding gown kept here against the day she comes home to seek a divorce.
 - In time of war the cutters sleep beside their trees because an army burns a year's wood in a night to hide its numbers from the Xun.
 
@@ -29,25 +29,25 @@ On the river below Zhangmu the camphor cutters built Nosegay round a landing whe
 - house | Xun of the Grey Incense | Seven courts of purple brick descend from the camphor woods to the water. The wind passes straight through them from the gates of the linen court to the Lady's chair.
 - start | The Washed Guest | Candidates leave their road clothes in the porch and eat in borrowed gowns. A laundress sits up all night to give the early failures their clothes back dry.
 - gate | The Nine Clothes Presses | Under a tiled canopy by the landing stand nine open presses of white porcelain. Villagers bring out the bundles for the trial on poles to keep them clear of other hands.
-- market | The Garland Steps | The flower sellers sit above the reach of the tide. At the lowest step a Xun servant takes delivery of the bare stems for the incense mills.
+- market | The Garland Steps | A stipend for the last palace perfumer keeps the flower steps in repair. His heirs stopped sending perfume when the court took to testing it on the messengers.
 - hall | The Court of Grey Incense | A bronze pan as broad as a bed hangs from four pillars. Between cases the clerk spreads the day's commissions on its cool rim for the examiners to choose.
 - mat | The Linen Court | Mats lie under the open verandah where the new retainers can watch the washing come in. A separate line crosses the court for each ship under examination.
-- books | The Archive of Sleeves | A square of cloth lies sewn into each judgement beside the testimony it confirmed or overturned. Readers use the ivory tongs to turn the heavy pages.
+- books | The Archive of Sleeves | Justice rents a sleeve from every judgement. A square cut out at the elbow means the case is being worn through again in the capital.
 - chamber | The Still Pavilion | Double doors keep the air inside perfectly still. For twenty-five merit one may spend a night following the passage of qi through the body by the changes in one's own scent.
 - ring | The Low Garden | Four walls of flowering jasmine keep the fighters from smelling one another's fear. The spectators sit above the flowers with a clear view down into the sand.
 - yards | The Beds of White Pinks | A hundred narrow beds yield flowers identical to the eye. Young examiners crawl down the paths to pick out by scent the one sick plant in each row.
-- kitchen | The Steaming House | Every dish goes to table under a close lid so that the examiners may work until dinner. When the lids come off together the whole court smells of river crab.
+- kitchen | The Steaming House | The Yao are served river crab under close lids. A guest who asks for a finger bowl gets one with a white pink floating in it, fresh from the beds.
 - more | The Court of Brides | Women waiting to hear the findings of the marriage clerks sit under bowers of yellow roses. Each has a private door into the street should she choose to leave.
-- more | The Landing of the Well | Passengers whom the Xun have cleared step ashore beneath white banners. Across the channel a single roof of green tiles marks the ward on the fever island.
+- more | The Landing of the Well | An inspector checks the physician's licence for Disease at the well. His white banners go through the boil with the island sheets each night.
 
 # People
 - host | Xun Heqiu | The Nine Clothes Presses | At seventy she cuts her silver hair close to the skull. Her broad mouth makes even a low word quite distinct. | Her first finding sent a man to prison for life. His daughter has brought the dead man's clothes and Heqiu wants fresh noses on the case.
-- clerk | Xun Shaoting | The Court of Grey Incense | A very tall man of thirty with freckles all the way up his scalp. He bows deeply to the boat people. | His mother worked the river until the main line bought her boat. He sends the best commissions to examiners who will take her out with them.
+- clerk | Xun Shaoting | The Court of Grey Incense | A very tall man of thirty with freckles all the way up his scalp. He bows deeply to the boat people. | His mother lost her boat to the main line. She can earn it back carrying the Yao finger bowls to court. A pink takes up the scent of everyone who handled the case.
 - judge | Xun Dinglan | The Court of Grey Incense | A stout woman of eighty-two in dark violet, with a gold cap on one tooth. She invites the accused to sit beside her. | She can no longer smell grief. She asks the youngest retainer present to examine the clothes of mourners before she hears a charge of false mourning.
 - inn | Mo Zhicheng | The Washed Guest | A man of fifty-eight with sleeves bleached almost white, who sits up to talk to anyone afraid of the morning. | He once washed the evidence out of a murderer's shirt. The murderer pays his rent and has just sent another parcel.
-- mate | Yu Songzi | The Linen Court | A round-faced girl of eighteen with rough red hands. She hangs her bedding out to air twice a day. | She shared a bed with her sister through a long fever. She wants a physician to tell her why she can still smell it on fresh sheets.
+- mate | Yu Songzi | The Linen Court | A round-faced girl of eighteen with rough red hands. She hangs her bedding out to air twice a day. | She smells her sister's fever on clean sheets. She has stopped a boat on her own breath alone and must feed the passengers till a physician agrees.
 - mate | Lou Qingpu | The Linen Court | A former courier of twenty-six with a flattened nose and a mild voice that hardens when anyone mentions the army. | His captain burnt incense to cover a retreat and left the wounded behind. He wants the orders examined for the smell of fear before the captain gets his command back.
-- mate | Zuo Ehuang | The Linen Court | A widow of forty-one with a fine white streak in her hair. She sleeps sitting up against a pillar. | Her husband's family locked her out after the burial. She wants his funeral robe examined to prove she was the one who nursed him to the end.
+- mate | Zuo Ehuang | The Linen Court | A widow of forty-one with a fine white streak in her hair. She sleeps sitting up against a pillar. | Her husband's kin barred her after the burial. The robe can prove she nursed him. She won't let them cut it for Justice. He wanted the sleeves left long for winter.
 - master | Xun Tingfang | The Beds of White Pinks | A man of forty-five with a gardener's bent back and a courtier's hands. He brings cut flowers to every hearing. | He has bred a pink that smells like a happy bride. His uncle wants the whole crop before his daughter's wedding and Tingfang needs somewhere to hide it.
 - master | Xun Yanshi | The Landing of the Well | A lean woman of fifty-nine who wears a boatman's hat and takes the hands of everyone coming ashore. | She has spent twenty winters nursing the people sent to the island. She will teach any retainer willing to give evidence against the ward keeper who sells their bedding.
 
@@ -86,21 +86,21 @@ The Nine Clothes Presses | Way of Smoke | 13
 She burns one pinch of grey incense under a gown worn for a year. The pupil learns to draw out the smell of a single evening by letting the smoke settle on one fold at a time.
 Takes: A keeper who found two different days of mourning on the same sleeve.
 Says: "Your first duty to the dead is to get the day right."
-Forbids: Burning the last pinch over evidence before the accused has arrived.
+Forbids: Allowing a judge to name a smell before the washerwoman has tried it.
 Leaves: She gives the pupil the gown to keep and puts the lid on the brazier.
 ## Xun Tingfang
 The Beds of White Pinks | Way of Flowers | 10
 He lets his pupil choose a bud and breathe a little qi into it each morning. The first lesson ends when the pupil can open it for a wedding and close it again for the journey home.
 Takes: Someone who saved a trampled flower long enough for a bride to wear it.
 Says: "She asked for the ones from home. We have two days to bring them on."
-Forbids: Putting the scent of a flower into a marriage sample.
+Forbids: Selling a court pink to a man who wears gloves.
 Leaves: He digs up the plant with all the earth round its roots and carries it to the pupil's bed.
 ## Xun Yanshi
 The Landing of the Well | Way of Disease | 14
 She gives her pupil the linen of the sick in the order in which they fell ill. They learn to recognise a fever on the breath of a passenger still strong enough to row.
 Takes: Someone who went with a sick stranger to the island and stayed to make up a clean bed.
 Says: "I can teach you to find the first sick man. You must promise to remember the last."
-Forbids: Sending a boat away without putting a nurse aboard.
+Forbids: Calling a fever by the name of the port that paid you.
 Leaves: She takes the pupil's next passage to the island and has their things delivered ashore.
 
 # Tests
@@ -114,7 +114,7 @@ A bride says her husband deserted her on their wedding night. To become a Reader
 ## The last boat of the season
 The Landing of the Well | 6 | 2
 A boat whose passengers may be sick is waiting for permission to land. Earn a place at the hearth by deciding who can come ashore before the river closes tonight. Find lodgings for the others or spend the flood season aboard with them.
-- The sick man is the only pilot who knows the channel to the island. His daughter begs to steer under his direction.
+- The only pilot is sick. His daughter has his coat. The ferry office tests pilots by the smell of the channel in the wool.
 - The passengers have exchanged clothes to spare a condemned friend. The guards ashore will hang him if he is identified.
 - The boat carries the dowries of seven sisters. Their husbands refuse to take the women in until the chests are cleared too.
 - The island ward is full. The keeper offers to make room by putting the weakest patients out on the landing.
@@ -123,7 +123,7 @@ A boat whose passengers may be sick is waiting for permission to land. Earn a pl
 ## Strip the garlands
 The Garland Steps | 2 | Nature
 Pick out the stems that will spoil the court incense by giving off a scent of their own when burnt.
-- The seller takes the fragrant stems back for wedding wreaths and pays {name} enough for a meal on the river.
+- The stems go back as bridal wreaths. A bride tips {name} for the chance to smell a courtship over again.
 - A single stem makes the magistrate's robe smell of another woman's garden and he sends the whole batch back.
 ## Air the gowns
 The Linen Court | 3 | Sleight of Hand
@@ -174,7 +174,7 @@ After years on the fever island an old nurse cannot sleep for the smell of sickn
 ## Return the wedding linen
 The Court of Brides | 3 | 1
 A marriage has ended after thirty years. Give each spouse back the linen they brought to the wedding before their children arrive to divide the house. Both want the same small pillow.
-- Their first child slept on it. The father will give up his share of the house if the mother lets him keep it.
+- A Justice seal has worn off on the pillow. The couple heard appeals in bed. The loser wants a hearing before their heirs.
 - The pillow holds the wife's first marriage contract. Her elder daughter needs it to claim a place among the heirs.
 - A servant embroidered the pillow for her own wedding and lent it for the day. She has waited thirty years to ask for it.
 ## Find the owner of the coat
@@ -198,7 +198,7 @@ Two Xun sisters have finished their term nursing on the island. Their brother ha
 ## Open the lower gates
 Nosegay | 7 | 3
 A rumour of plague has shut the river gates with six crowded passenger boats above them. A timber raft has broken loose upstream. Get the gates open and the ships through before the raft strikes.
-- The gate captain remembers the burning of the Lady's town. He will open only for a retainer willing to ride through on the first boat.
+- The captain can smell fever on the warrant to open. The physician who signed it put the paper under his pillow to keep it from curling.
 - The gate ropes have been cut. Men on the bank offer to haul by hand if the boats take their families out too.
 - One boat really does carry the sick. The other five captains are trying to sink it in the channel to keep it from following.
 

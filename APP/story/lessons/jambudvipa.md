@@ -14,7 +14,7 @@ See: At Uttarmath you hear a gate sing in a high sweet voice as it opens. A youn
 Closer: Offer to pass the oil up. She tips a drop on the stone a hand's width from the iron. Touch the place it lands when the gate begins the low part.
 Way: Stay for the closing song or walk the inside wall feeling for the hum under the plaster.
 Inside: Your fingertip finds a place where two notes grind together. You press and one slips under the other. The weight of the gate runs up your arm and out through your other palm into the wall. A little green door halfway down the street swings open on the same breath.
-After: The brothers agree that you owe both of them oil.
+After: The brothers claim the note. She claims the door.
 
 ## A Room Below the Road
 roof sounding | road | summer | version Wandering Gap
@@ -30,7 +30,7 @@ See: After the Nine Benches rise in Navadvara you see a sweeper spread a little 
 Closer: Help her shake out the mat. A second ring shows in the dust underneath with each seat turned a little towards its neighbour. Follow a grain from one ring to the other.
 Way: Sweep the whole floor after a sitting or eat there with her and keep the crows off.
 Inside: Your hand goes round with the broom and your bare foot draws a shorter curve inside it. Nine small pulls meet under your heel. You turn the inner ring a finger's width and the outer one takes the strain. Every entrance stands clear to you at once through the stone.
-After: The sweeper keeps the mat. She lets you have the rice stuck to the bottom of the pot.
+After: She gives the ants your rice. They kept the gates open while the Benches ate.
 
 ## The Elephant's Bad Letter
 royal post | road | spring | thought took a correction from someone who ate the evidence
@@ -62,7 +62,7 @@ See: At Brass Belly you wake to the sound of a woman slapping a table and accusi
 Closer: Sit with your elbows on the boards. When Suvi lifts a cover you feel a hollow knock come back up through the wood. Try to pick the next loaf before she does.
 Way: Help her feed the breakfast crowd or stay under the table tending the little fires.
 Inside: Your knuckle falls between two knots in the wood. A doughy thud comes back on one side and a clean little hop on the other. Your hand has the hot cover off before you smell the crust. Suvi splits the loaf and steam rolls out of a perfectly open crumb.
-After: She offers you a permanent place under the table with meals.
+After: Suvi offers you the post of taster. The table objects.
 
 ## The Beam Above Aunt Pavi
 bone supper | inn | night | method Ancestor-Bone Lantern Covenant
@@ -70,7 +70,7 @@ See: At a family inn by the Ninth Gate you find a stool set for somebody very sh
 Closer: Offer to prop it up. Pavi asks what you've done since breakfast and waits through all the good bits. The wood grows heavier each time you leave a bad bit out.
 Way: Hold the beam while you tell your day or take turns with a cousin willing to tell yours straight.
 Inside: The grain presses deep into your palms. A second pair of hands fits over yours from inside the wood. You admit what you kept from the day's wages and the weight goes right down into your bones. There it stays, holding you up as you slowly take your hands away.
-After: The stool creaks. Pavi serves the guest the soft middle of the rice.
+After: Pavi gives the beam your share. You know to the grain why.
 
 ## The Rain in Room Eight
 ceiling river | inn | storm | nothing
@@ -78,7 +78,7 @@ See: In a cheap room at Nalikera Port you look up into a brown river running acr
 Closer: Ask for the long pillow and lie with your head by the shutters. The same passenger comes past every hour wearing a different hat. Try getting him to hail the bank.
 Way: Rent the bed for a wet night or bring supper to the old couple who live under it.
 Inside: You cup your hands round your mouth and shout. Every passenger leans out at once. Hundreds of bright hats fall through the rain and pass straight through your bed. You feel the soft brush of a feather under your chin. By morning even the spit has dried without a mark.
-After: The couple have spent their savings on that room. They still hope to catch a hat.
+After: The couple want a hat for court. A wet bed earns a refund. A river costs extra.
 
 ## A Pinch of Yesterday
 ash weighing | wild | autumn | art Ash Clone
@@ -94,7 +94,7 @@ See: At the Widow's Gate you see a line of women walking backwards down the stre
 Closer: Look under the cloth where the street turns red again. A fine line of rice flour runs from doorstep to doorstep. Try keeping it whole across the busy mouth of an alley.
 Way: Take a skirt for the afternoon or crouch by the alley with a bowl of flour and mend each break.
 Inside: Your heel describes a little half circle. The line comes up against your ankle like the edge of a deep step. You draw your elbow in and feel the houses close ranks behind you. A brass ferrule slides along the air in front of your nose and goes harmlessly by.
-After: The tax man measures the alley from the other end. Somebody there has a longer skirt.
+After: A widow hands him the stick. Let him draw tomorrow's wall if he owns the street.
 
 ## The Indigo Dog
 dye chase | town | any | technique tianxia.aspect.thread
@@ -102,7 +102,7 @@ See: In Karpasapura you pass a blue dog with a white tail running between the dy
 Closer: Pick up the end trailing behind his left ear. Follow it through the crowded looms without pulling till you find out why the last weaver in line is running backwards.
 Way: Run with the spindles or stand at the crossing and lift the loose threads over people's heads.
 Inside: Your little finger hooks a strand going the wrong way. A twitch passes down the lane and comes back multiplied through every crossing. You turn your wrist and the whole tangle gathers into a clean loop round the running dog's middle. His feet go on running comfortably in the air.
-After: They wash him in shifts. The tail comes out blue.
+After: The dog claims his wages in blue. They leave the tail.
 
 ## A Mouthful of Saltstairs
 salt funeral | ruin | once | thought gave a dead city its last drink
@@ -134,7 +134,7 @@ See: In the hot square at Suvarnapatha you see a seller of fried cakes working r
 Closer: Ask to pass a cake through the spray. A quick twist of her paper cone opens a little window in the water. Try to follow the window round with your hand.
 Way: Fold cones for the lunch rush or stand in the spray catching cakes for the people behind you.
 Inside: Your thumb rolls the paper tight. Air screws up out of the hollow and takes your breath round with it. You draw your arm in close. A roaring wall of wind closes round the stove and holds every drop of flying fat inside it like a swarm of little golden stars.
-After: She hands you a rag and points to the stars.
+After: The stove god wants his share of the stars.
 
 ## The Proofreader's Goat
 grammar lesson | sect | any | thought let your grandmother have the last word in her own language
@@ -150,7 +150,7 @@ See: In a roofless yard at Dantapura you find a brass fish hanging nose down ove
 Closer: Lean over the rim and kiss the air the way she does. A soft smack comes up from below. Ask her to lower the fish while you keep your eyes shut.
 Way: Wind for her until the clouds clear or fetch the neighbours' water while she listens.
 Inside: Your lips purse and the sound goes down the shaft. A thin bright answer from the bucket rides just ahead of the flat wet one from the water. Your arm pays out exactly the length of rope between them. The bottom of the bucket touches without making even a ripple.
-After: She asks you to take over on washing days. Her lips are sore.
+After: She saves your kiss for the day the well men swear it never ran low.
 
 ## The Lamp Eater's Appeal
 wax testimony | forbidden | night | version Moonless Auditor
@@ -198,7 +198,7 @@ See: At a little border beyond Kanchipura you see peacocks filing through a gate
 Closer: Walk back along the hedge and find where the hens get in. The collector has cut a little window there for people who want to see the whole business for themselves.
 Way: Wait through a spring afternoon at the window or hire on to count the eyes going out.
 Inside: Your eyes water from keeping them open. A brown hen steps through the hedge in plain sight and a great blue fan fills the window. You feel a warm egg drop into your waiting hand. It has a painted eye on it that shuts when you turn it towards the light.
-After: By supper the egg is plain brown. The collector has a house full of them.
+After: The hen wants the egg back. The collector says he paid for the eye.
 
 ## The Empty Place in the Garland
 flower wage | town | dawn | thought kept a place open for a woman who came home late
@@ -206,7 +206,7 @@ See: At Pushpavana you watch a flower seller string a long garland with a bare s
 Closer: Stay till the porters come back. Each gets a flower tucked behind an ear. When the string is bare the seller still holds it high across the mouth of the lane.
 Way: Hold the far end until dawn or go round the warehouses asking who is still on the clock.
 Inside: Your arm aches and begins to lower of its own accord. Then a warm forehead touches the inside of your wrist. You lift the string high enough for a woman with a load twice her height to walk under. Your fingers pluck the flower from your own ear for hers.
-After: Tomorrow the seller brings a stool for you and another length of string.
+After: At dawn the seller waits outside the gate. The road crew have no flowers.
 
 ## The Broken Mouth of the Kiln
 potter's whistle | town | any | body You can whistle a clear note through a mouthful of water.
@@ -214,7 +214,7 @@ See: At Mridghata you hear a potter whistling away with his cheeks full of water
 Closer: Ask for a drink from the same jug. The broken lip leaves a little dry place at one corner of your mouth. Keep it there when you try to answer her.
 Way: Cool a firing with him or sing the rude verses back to his wife between sips.
 Inside: Your tongue banks the water against one cheek. A narrow stream of air slips along the other side and curls over your lip. The note rings so true that a jar on the shelf picks it up. You swallow in surprise and the jar finishes the whole bar for you.
-After: His wife works your name into the next verse. It rhymes very badly.
+After: His wife asks the jar who made the tune. It sings her name.
 
 ## The Boatman's Other Bank
 rope ferry | water | storm | technique tianxia.aspect.flowing_river
@@ -230,7 +230,7 @@ See: In the narrow passage to the red gate you see a condemned man trying to get
 Closer: Ask him whose coat it is. He gives a different name for every patch. Slip a hand inside one sleeve and feel how many hands are clutching at the lining.
 Way: Walk beside him inside the coat or go back down the passage calling each name until somebody answers.
 Inside: Your legs lock. Every person who has worn this coat is trying to turn round in your knees. You get a foot forward by promising them the sight of the sky. Outside the gate the whole weight falls across your shoulders. The man goes on alone in a thin white shirt.
-After: The guard lets you sit till you can walk. Nobody comes to take the coat back.
+After: The guard holds the coat out to the sun. He risks his post for a little more sky.
 
 ## The Last Argument at Post Forty-Seven
 dust debate | road | night | technique tianxia.aspect.sound

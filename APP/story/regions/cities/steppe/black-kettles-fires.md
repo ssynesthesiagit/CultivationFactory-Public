@@ -33,10 +33,10 @@ With: The Warm Fists | The brothers need a steady bed of hot ash to dry their sk
 
 # Goings
 - A scout has ridden back to ask how far one has to go for well done.
-- A spoon cut for a captain reaches clean through the roof of his tent.
+- A captain wants his ladle back. Across the lines they want seconds.
 - Two men at the pan have agreed on the hill and are now disputing the height of the horse.
-- A dripping rider is holding his flask up to the light with both eyes shut.
-- The cooks are fishing a set of bone rings out of the tripe with a forked stick.
+- A wet scout yells ‘Lost the ford!’ The cooks ask which army gets his supper.
+- The tripe is ready. A cook can tell by the enemy horses edging up for their share.
 
 # Schemes
 ## The flasks with little feet

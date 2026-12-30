@@ -2,11 +2,11 @@
 Way: empire, Gilt 8 > empire, Huangjing 15 > empire, Brushwater 5 > empire, Bare Board 9
 Looks: A square woman with a fine curl pasted to each cheek. Both curls lift when she laughs.
 Does: She cuts the shadow of a sitter out of black paper. In Gilt she gets gold scraps from the men who strip the straw elephants. A gold chin costs double. Plenty of people buy two.
-Trace: A black paper ear floats in the wash basin.
+Trace: A paper ear floats in the basin. On the wall the Rui procession goes by with the eldest son walking behind the grooms.
 Trace: Every portrait in the front room has the same splendid nose.
 Word: She can take ten years off you and sell them to a rich man.
 Wants: To see her own face carried at the head of a procession while she can still enjoy it.
-Hides: She cuts herself into every crowd she makes for the Rui.
+Hides: She cuts herself into every Rui crowd. Whoever walks behind her has lost his place in the succession. The eldest paid her to do it.
 Says: "Hold that sneer. Oh, I beg your pardon."
 Gives: sell | a pocket likeness for two coppers
 Road: A widow is coming up the hill. Du lies flat in the road amid a hundred paper figures. A gust has mixed the mourners with the men who come to seize the furniture. Easy enough to sort out, she tells {name}, pressing a dab of paste into one palm. Where does the fellow with his arms round the clock belong?
@@ -23,7 +23,7 @@ Trace: Two square dents face two more across the kitchen step.
 Trace: The cook has money for eggs and a sore throat.
 Word: A cousin is coming with an inheritance. He knows you by your ears.
 Wants: The weavers of Bare Board have hired him to find Du Yanbei before the next division of profits.
-Hides: He owes her his first good coat. He means to give her a day's start after serving the writ.
+Hides: He owes her his first good coat. He has sent it back for a longer hem. She has till it comes down to his shoes to get away.
 Says: "Sit down. It'll come to you once you see how long I can sit."
 Gives: hire | a watcher at the rear gate for a copper an hour
 Road: Gao walks backwards up the road in the prints of a woman who went down before him. At a muddy turn her feet join those of a crowd. He sees {name} and sits down hard in a puddle. A lady in a litter has just put her head out and called him by his working name. He holds out the dry stool.
@@ -40,7 +40,7 @@ Trace: A merchant is practising insults on a very pleased mother.
 Trace: A wooden sword lies outside a tent the size of a hat.
 Word: They once bit a prince on the ankle and got his seat at table.
 Wants: To eat a fourth breakfast under the same roof by invitation.
-Hides: The covered eye sees well. They watch what guests slip the dog.
+Hides: The covered eye sees well. They watch who feeds the dog before the guests. A hungry camp can spare a dog. It cannot spare that guest.
 Says: "Lovely baby. You'll be lucky to get a button for it."
 Gives: teach | how to leave a host in your debt for a slab of tea
 Road: A merchant kneels in the grass, pouring soup into his boot. Poor Flea is on all fours growling at him. On seeing {name} the merchant cries out for help in a language he thinks his host can't speak. Poor Flea wags a length of belt. The merchant offers {name} his other boot to say a few kind words to the dog.
@@ -57,7 +57,7 @@ Trace: Dogs have licked the spokes clean up to the hubs.
 Trace: A boy is racing a wheel downhill for a spoonful of dripping.
 Word: He can grease a cart so well it goes uphill while the team sleeps.
 Wants: To beat the great carts into camp on a little one drawn by his grandmother's old ram.
-Hides: He has been eating the best of the grease since his teeth came loose.
+Hides: He eats the best grease since his teeth came loose. The ram gets the sausage. He'd lose the winter carts if they saw which of them needed feeding.
 Says: "You try chewing a winter sausage with your gums and see who's laughing."
 Gives: mend | a hot axle for a pot of bones
 Road: The ram is in the cart. Borojiin is between the shafts. Both go past {name} at a fine clip. A string of pack oxen starts across the track below. Borojiin lets go of one shaft to wave for help and the cart starts to turn.
@@ -91,7 +91,7 @@ Trace: A cap full of horse dung hangs on the sale rail.
 Trace: People at the inn sit on their hands when ordering a drink.
 Word: He sold a lame horse for its weight in gold. His teeth came out in change.
 Wants: To buy a whole sale yard while its owner is standing in it.
-Hides: He can see very little beyond the front row and bids against flies on bright days.
+Hides: He can see very little beyond the front row and bids against flies on bright days. The well owner bids with a wet finger. He can hear that drop land on the hot rail from the other end of the yard.
 Says: "Going for the price of a saddle! Does the saddle know?"
 Gives: sell | a place in the front row for one copper
 Road: Oru is halfway through selling a fine grey mare to two men on opposite sides of a gully. The bids go up by hand signs. From where {name} stands it is easy to see that one man is a reflection in a sheet of polished brass. The other man draws his knife to cut open his purse.
@@ -108,7 +108,7 @@ Trace: A mule looks up hopefully at every passing cloud.
 Trace: Green stalks stick out of the bottom of a passenger chair.
 Word: She has trained a mule to climb the silver ladder with a man on its back.
 Wants: To get across the high gallery at Guaya with her eyes open.
-Hides: She goes the long way round and sends her hat over with the mules.
+Hides: She walks round and sends her hat over with the mules. Since a boy caught her at it he's been taking her end of the rope for half her pay.
 Says: "There's no shame in being afraid. Look at the size of that basket."
 Gives: guide | a nervous mount through the galleries for a measure of oats
 Road: The mountain draws breath. A hanging basket swings out over the drop with a very calm mule watching it go. Pei has her arms round a post. She tells {name} the passenger pays extra for a view. A hand comes up over the rim waving a considerable sum for a shorter ride.
@@ -124,7 +124,7 @@ Does: Couples bring him marriage locks joined at Tiesuo. He parts the halves wit
 Trace: A brass shaving curls round the stem of a wine cup.
 Trace: Two people in separate boats are laughing at the same key.
 Word: He can open any marriage lock with his teeth. His own has worn them flat.
-Wants: To make a joint both banks will agree is fair to undo.
+Wants: To part a lock without cutting the fine wire inside. On one bank it belongs to the bridge. On the other it's the bride's last tie home.
 Hides: His husband keeps sending him locks to part so they can have another wedding feast.
 Says: "Hold out your hands. Oh good, you're still speaking."
 Gives: mend | a torn lock plate for the weight of its rivets in copper
@@ -141,7 +141,7 @@ Does: She gives a voice to things people sit on. At Sixty Wheels the driver's be
 Trace: A saddle wears a gag of clean white felt.
 Trace: The cook keeps turning round to look at the lid of the pot.
 Word: She made an eagle tell what it saw from the air. The khan has gone into hiding.
-Wants: To make the old drummers at Drum Ring laugh in the middle of a quarrel.
+Wants: To get the bench at Drum Ring to say what the dead khan promised while the men who heard it are still sitting together.
 Hides: Her best jokes come from listening under the wagons when a wheel needs changing.
 Says: "Ask the cushion. I was out all afternoon."
 Gives: teach | how to throw a cough across a tent for a fox tail
@@ -176,7 +176,7 @@ Trace: Left sandals are cheap this morning.
 Trace: There is a row of heel prints in the dust beside the line of dead believers.
 Word: He has walked to Lamp Pass on bare coals. His right foot is made of wood.
 Wants: To wear out the distance his bedridden sister vowed to walk.
-Hides: She has been up and about for years. He likes the way she washes his feet when he gets home.
+Hides: She has been up and about for years. He likes the way she washes his feet when he gets home. She made the vow in shade. He fears the lender will take her feet the instant his stop.
 Says: "A blister at noon is a long evening's sermon."
 Gives: mend | a split heel strap for a spoon of oil
 Road: Meru stands at a fork with a pilgrim's foot in his lap. The whole sole has come away in one piece. On the inside somebody has drawn a way to water. The pilgrim wants it sewn up before the others see. Meru offers {name} the awl and turns the sole drawing side up.
@@ -192,7 +192,7 @@ Does: At Hedu she rents cupboard space by the hour to traders in the shallows. S
 Trace: A wooden duck bobs against the leg of a stall.
 Trace: Someone has hung a whole bolt of silk up a mast like a sail.
 Word: She can smell a flood a week off. Her ducks laid the eggs that bought the ford.
-Wants: To own a room high enough to keep her father's books dry through a bad summer.
+Wants: A dry room where her father's books can breathe out at dawn. Down in Hedu the pages have begun to turn together.
 Hides: She tore the blank leaves out of his books to make the first batch of receipts.
 Says: "Dry up to the knee or dry up to the neck? Different prices."
 Gives: carry | a chest above the water for one copper a crossing
@@ -209,7 +209,7 @@ Does: He plaits false tails for horses that have lost theirs to frost or a tight
 Trace: A bald patch of horsehide is drying on a hoop.
 Trace: Every dun horse in the sale pen swishes to the left.
 Word: He once put a mare's tail on a khan and now the khan wins races.
-Wants: To have somebody ask him who did his hair.
+Wants: To get the riders to let him plait in a tent this winter. They call him an old woman and take the credit for the tails.
 Hides: He cuts the best strands from his own plait for a horse he thinks will win.
 Says: "Go on, pull it. Let me get my foot against something first."
 Gives: sell | a switch to match a mount for a strip of good hide
@@ -261,7 +261,7 @@ Trace: A ghost of a pay list shows through the menu.
 Trace: Steam rises from a stack of official refusals in a dumpling basket.
 Word: She can peel the answer off a petition before the office has seen it.
 Wants: To put together enough good paper for a book with room for everybody who ever fed her.
-Hides: She reads the refusals first. A house that has just lost a pension gets its name put down twice.
+Hides: She reads refusals first. A lost pension gets two entries, one under the widow and one under the lord who ate at her fire as a boy.
 Says: "Leave a nice wide margin. Somebody's got to live on it."
 Gives: sell | six clean half sheets for a copper
 Road: Dai is picking scraps off a thorn hedge. The wind has done half her work for her. On a scrap that catches on {name} there is a red thumbprint and an order to pay the bearer. The old soldier coming down the lane is hunting in the ditch. Dai holds out the other half.
@@ -277,7 +277,7 @@ Does: She coaxes a single colour out of used brush water with a breath. The laun
 Trace: A wash tub has a ring of little blue hills inside it.
 Trace: The sky in a cheap painting has gone the colour of old teeth.
 Word: She stole the sky from a cave painting. The monks have to light lamps at noon.
-Wants: To see what colour a painter uses for the back of a mountain.
+Wants: A licence to take blue out of silk. The dyers say it's washing till they see the price. Then it's Ink and they send for the inspector.
 Hides: She has learnt to take blue out of a bruise. It hurts her in the very same place.
 Says: "There's a little more in there. Hold it up against your shirt."
 Gives: sell | a shell of clean blue for a fresh egg
@@ -294,7 +294,7 @@ Does: At Tea Gate he catches a brick on the back of each hand to keep his place 
 Trace: Two tea bricks stand on edge in the chalk.
 Trace: A row of catchers are practising with folded blankets.
 Word: He can catch a flying arrow in his teeth. He has swallowed two.
-Wants: To be the first man to catch a full day's tea without putting down his breakfast.
+Wants: To catch a full day's tea at a gallop. The men back home say anything you can do standing still is a trick for a dog.
 Hides: He can harden his hands only while he holds his breath. The ribbons hide the swelling.
 Says: "Throw it higher. I'd like time for a bite."
 Gives: teach | how to take a heavy catch on bent knees for a cup of butter tea
@@ -345,7 +345,7 @@ Does: Farmers pay her in grain to draw a hailstorm off a standing crop. She sell
 Trace: A strip of flattened grass ends at a kitchen door.
 Trace: The beer is ice cold in the middle of haymaking.
 Word: She buys bad weather by the acre. The last man to cheat her is still thawing.
-Wants: To carry a storm over the wall intact and drop it on the pasture her family lost to drought.
+Wants: To carry a storm over the wall and drop it on the pasture her family lost to drought. Her Weather licence stops at the last furrow.
 Hides: She has to let go of it when she sneezes. Hay dust terrifies her.
 Says: "Get your head out of the way. That's a very dear cabbage."
 Gives: hire | a clear sky over one threshing floor for a sack of grain
@@ -362,7 +362,7 @@ Does: Herd owners pay him to stand in the path of a stampede. He sets his heels 
 Trace: Two heel holes have filled with rain and a sparrow is bathing in one.
 Trace: A war mare backs out of the pen at the sight of a white rag.
 Word: He once stopped a charge all by himself. The riders are still going.
-Wants: To ride his own mare at a walk without feeling sick.
+Wants: To get his mare to stand for him in front of the buyers. They asked her what he was worth and she left.
 Hides: He is frightened of the height. On foot he can lift her clean over a cart.
 Says: "You sit up there if it's so pleasant. I'll take the biting end."
 Gives: fight | stop one mounted rush for the pick of the loose horses
@@ -380,7 +380,7 @@ Trace: A miller is pushing a stone in his sleep.
 Trace: Seven little heaps of salt stand on a paid bill.
 Word: She can give a dead man a day off. He spends it at the keeper's house.
 Wants: To get the hours spent walking from pit to mill counted as labour.
-Hides: She once ran a mill and owes her own crew almost a year apiece.
+Hides: She once ran a mill and owes her own crew almost a year apiece. Her own dead still call her mistress. If the walk counts she owes them the mill.
 Says: "You say it was a short walk. Fetch your boots."
 Gives: tell | the last shift a body worked for a day's mill wage
 Road: A file of dead salt haulers stands across the road. Enna is measuring the space between their steps with her own feet. A living keeper on the end of the line begs {name} to take the tally stick out of his hand. Enna asks how far he has carried it. He starts to cry.
@@ -396,7 +396,7 @@ Does: He bets a share of a pour that he can keep it liquid longer than the furna
 Trace: A bronze hinge has run down the door in a long green tear.
 Trace: The kettle boils when the wind blows from the empty chair.
 Word: He keeps a whole furnace up his sleeve. His tailor has retired on the profits.
-Wants: To cast a mirror in one pour wide enough for the whole crew to stand before it.
+Wants: To cast a mirror wide enough for every hand on the pour. The Fire scholars have asked for the men who do the thinking to stand alone.
 Hides: His left arm has set hard inside the sleeve. He has to heat it to bend the elbow.
 Says: "Mind the cuff. I liked that table too."
 Gives: mend | join a cracked casting in place for a ladle of the same metal
@@ -447,7 +447,7 @@ Does: The Nine Spans smiths pay her to take the pull of a bridge while they chan
 Trace: A hanging bridge has gone as stiff as a board.
 Trace: The smith has wrapped his hammer head in a whole winter coat.
 Word: She held the banks together through a flood. Her arms used to be quite short.
-Wants: To find a way of letting go that leaves her able to button her coat afterwards.
+Wants: To find the hand that held the first span for the smiths. She needs to know whether it ever opened again.
 Hides: She can feel a loose link in her sleep from the next valley. She has begun to feel one in her neck.
 Says: "If I start to whistle, run. That's the air coming out of the joints."
 Gives: mend | hold a failing span for the time it takes to fit a link for a season's firewood
@@ -481,7 +481,7 @@ Does: Pension households pool a little money to get him to walk the pay road. He
 Trace: A neat stack of iron discs props up the short leg of a tea table.
 Trace: The guard at the barrier bows to people carrying trays.
 Word: He has never drawn his sword. He once cut a fort into pieces with the scabbard.
-Wants: To return every scrap of a levy company's swords to the households that paid for them.
+Wants: To return every scrap of the levy swords before the autumn reckoning. The Metal office counts a missing point as a man still under arms.
 Hides: He ordered the levy to draw against his own teacher. He learnt the bow from the far side.
 Says: "Would you be so kind as to put the point down? I should hate to spoil the work along that edge."
 Gives: fight | safe passage past a company of swords for one pensioner's share of supper
@@ -498,7 +498,7 @@ Does: A khan pays her in winter pasture to move a camp that refuses to go. She g
 Trace: A perfect round of yellow grass surrounds a single steaming bowl.
 Trace: Every tent in camp has a slit cut in the floor big enough to run through.
 Word: She took the Khan's Tents in one morning. The khan still pays her rent.
-Wants: To move the camp of every chief who told her mother there was no place for one more tent.
+Wants: To make the chiefs who turned her mother away carry her tent this winter. The khan is coughing. She wants the promise spoken tonight.
 Hides: She keeps the pegs in her coat because she sometimes wakes up walking with somebody's house.
 Says: "Finish your soup. It gets a bit lively when I step over a stream."
 Gives: hire | move a furnished tent a day's march for grazing for twenty ewes

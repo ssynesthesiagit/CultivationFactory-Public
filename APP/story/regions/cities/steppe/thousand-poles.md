@@ -33,9 +33,9 @@ With: The Heavy Relations | A buyer who stays on behind an uncle generally hires
 
 # Goings
 - A very small buyer has brought his own uncle and is being offered change.
-- Two mares are eating oats from opposite ends of the bidding sleeve.
-- A man on a tub is refusing to come down until the mud gives up his other boot.
-- The pears on three saddles keep ringing after the horses have gone.
+- Two mares nose the bidding sleeve. A dealer quietly takes his hand out.
+- The Late Ones want their share of the mud. A buyer offers them the bit inside his boot.
+- Three saddles ring with silver. The buyer wants to hear the horses walk.
 - A bride is measuring her new relations with a trial string while her father bargains.
 
 # Schemes

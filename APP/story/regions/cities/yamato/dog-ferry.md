@@ -58,7 +58,7 @@ Two painted dogs start three spaces from a salmon. Toss a flat bone three times.
 
 # Goings
 - The keeper of the Scent Walk has turned away a man carrying a footprint home in a box of snow.
-- A dog has pulled the ferry bell six times and its owner is standing on the bank trying to sell the bell.
+- A dog has found its master's killer six times. Each time the widow pays it and lets her brother go.
 - The hands at the Head Sheds are boiling wedding ribbons off a string of salmon heads.
 - Two women are walking beside the sleeping Man in the Footprints with a dry board for every patch of open water.
 - A ferry has come back to the Two Bank Fair with six identical hunting coats and a pup asleep on each.

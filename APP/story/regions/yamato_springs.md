@@ -7,7 +7,7 @@ In each room: what one sees, what bars the way, how to get through and what one 
 Sayo Two Sieves | A small woman of sixty beats flour from her eyebrows with a fan. | She wants a cook to feed the servants taking the pilgrimage road before their masters catch them.
 Two women in travelling capes crawl laughing out of the flour chute. One has a white handprint on her back where the other pushed her. Down four short flights of steps somebody is frying cakes for the road.
 - A steward recognises his cook by her cakes and waits outside with her wages.
-- Rats have eaten through the flour sacks and Sayo needs baskets before supper.
+- A clan claims the flour as a runaway's wages. Sayo asks who put a wrist line on wheat.
 - A pilgrim with burnt hands wants somebody to finish frying his share.
 Left there: to follow a fugitive through a crowd by the flour on other people's sleeves
 Who: The bottom millstone woke after a hundred years of grinding beans for pilgrims. It grew a pair of hands and ground through three floors looking for the kitchen girl who used to sing to it. Sayo came back from Ise an old woman and has kept it company for six generations.
@@ -235,7 +235,7 @@ Take: A piece of the crust makes a good fog signal if carried in a dry tobacco p
 See: Blue shrimps swim across a flooded cut in the rock. On the far bank a diver in a white hood taps his knife against a lump of freshly formed salt.
 Stop: He wants the shrimps for bait. Once he wets the lump the sharp tapping drives them into every open sleeve and nostril in the cut.
 Through: Give him dried squid instead and borrow his hood for the crossing. Stretch a fine cloth across the current and carry the shrimps ahead like a catch in a net.
-Take: The diver knows a beach where the village boats washed up and wants help digging one out.
+Take: The diver knows where the village boats lie buried. Dig one out and he'll answer for you to the families.
 ### The Orders Rack
 See: Shelves hold dry parcels marked with depths and tide marks. A wet footprint leads to a gap between two parcels. From inside a man's coat comes an order to turn seaward.
 Stop: The man is the pilot's brother. He backs towards a pool with both hands round the parcel and offers money for a free passage.

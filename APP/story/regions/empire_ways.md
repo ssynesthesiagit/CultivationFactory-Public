@@ -4,21 +4,21 @@ and only the game master is told.
 
 ## Learn the breathing form that is more than boxing
 Red Carp Boxing Hall | 60 | 1 | Master Tie
-Master Tie takes people who came down the Stair, for nothing. After lamps-out there is a second lesson, and nobody speaks of it.
+Master Tie takes failed climbers free. The watch can sit through every boxing lesson. At lamps-out he asks the pupils to repeat the form without moving.
 - The form was made for killing one particular person, and whoever learns it to the end is expected to do it. Tie is too old now.
-- Three of Tie's pupils learned it before. All three broke at the same breath, and he has never found out why. He says so only when it is nearly too late to stop.
+- Three pupils broke at the same breath. All three learnt to turn east for Wood. Tie learnt facing the door of a yard since pulled down.
 - The sect that Tie refused has found him. Somebody in the yard is there to see whom he teaches.
 
 ## Buy a manual by its weight
 The Green Lamp | 48 | 2 | Granny Moth
 In the back rows of the night market a stall sells cultivation manuals on a kitchen scale, 5 ST a pound. A third of what is sold there is real.
 - The manual is real, and nine pages are missing from the middle. Granny Moth knows who has them, and what he takes for each page.
-- The last owner wrote warnings in the margin. They grow shorter, and the hand grows worse, and the last one is addressed to the next owner by name.
+- The owner copied the examiner's corrections down the margin. His hand gets worse with every improvement. The last line is a plea to try the old way.
 - It is a very good forgery by the Jade Curtain, made to find people who can follow it.
 
 ## Let a drunk doctor open the gates
 Ladle Lane | 24 | 3 | Doctor Bao
-Doctor Bao is said to have opened a dying woman's meridians with nine needles, once, for a bet. After dusk his hands shake.
+Doctor Bao opened a dying woman's meridians with nine needles for a bet. His licence calls it relief of pain. Come after dusk when his hands shake.
 - The woman lived eleven days. Bao kept the figures, and wants to know what a tenth needle does.
 - It needs qi from somebody who has it. There is a loose cultivator tied up in the back room, and Bao calls him a donor.
 - Somebody from above has paid Bao to report every patient in whom the needles stand upright by themselves.
@@ -26,22 +26,22 @@ Doctor Bao is said to have opened a dying woman's meridians with nine needles, o
 ## Ask the basin how
 Temple of the Drowned Magistrate | 36 | 2 | Sister Ruo
 Questions dropped into the temple basin come back answered, in an old hand, and the answers are true. Nobody has asked it this one and told the others what it said.
-- It answers with a list of nine small things to do, each harmless. Done in that order they open more than a body.
+- It prescribes nine errands. The final bow opens the breath and completes a dead magistrate's induction into office.
 - It will teach. It wants a witness for a drowning that the town has forgotten, and the witness must have been there.
 - It gives the way at once, and then the name of whoever will die for it. Sister Ruo reads the name first and puts the paper in her mouth.
 
 ## Take the lesson under the water
 The Drowned Streets | 12 | 3 | Mister Still
-The watchman of the reservoir goes down every night without a rope and comes up at dawn. He takes somebody along if they ask three nights running.
+The reservoir watchman goes down without a rope. Ask three nights running and he will enter you as a leak he has orders to trace.
 - Down there a school is in session, with an empty bench. Whoever sits on it is taught, and is counted from then on.
-- Mister Still has not breathed for nine years. The lesson is how, and it can be learned in one way only.
+- Mister Still has drawn no breath for nine years. His name still pays the air tax. Take his place on the roll and he can teach you how.
 - Everything under the water is glad to see them, calls them by the name of somebody who drowned, and asks when they mean to come home.
 
 ## Nurse a dying cultivator
 The Tow Road | 72 | 2 | Nameless Jiang
 In a tow shed up the road lies a loose cultivator who will be dead in three days. Whoever carries water for Jiang may ask one thing. There are others who carry water.
 - Jiang can pass on what is left, and it is a debt as well: whoever takes it is wanted, from that breath on, by those who did this to Jiang.
-- Jiang means to live. The others who carried water were asked to lie down beside the mat, and did.
+- Jiang means to live. The others lay down beside the mat to be counted as part of the sick man's household. The fever took them in order of seniority.
 - Jiang lies about nearly everything, and is ashamed only of the one true thing: this could have been taught to anybody, for nothing, in an afternoon.
 
 ## Do the sergeant a favour

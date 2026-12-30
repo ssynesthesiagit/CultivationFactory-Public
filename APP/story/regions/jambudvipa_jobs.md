@@ -4,10 +4,10 @@ time, and only the game master is told.
 
 ## Keep a pyre burning till dawn
 The Burning Ground | 6 | 1
-A dead man has to be ash by sunrise and nobody from his family has come. He was big and the wood is wet, so keep the fire going all night and turn him over once.
-- He was paid for by somebody who stands in the reeds all night and wants to see it with his own eyes, and is not satisfied.
-- He sits up. That happens, it is the sinews. Then he asks who is winning.
-- By the weight there are two in that sheet.
+See the green wood? His family paid for dry. Turn him once and keep him burning. If there's bone left at sunrise the next family has to pay his share of the ground rent.
+- The wood man in the reeds wants proof a lampless hand can finish the job. He'll dismiss his fire keeper tomorrow.
+- The dead man sits up to ask whether his family won the argument about spending his funeral money on a well.
+- There are two in the sheet. They shared a bed outside the dome. Nobody would sell them a joint pyre.
 
 ## Carry somebody over the wall
 The Quiet Ward | 5 | 3
@@ -18,17 +18,17 @@ A woman inside the Quiet Ward has thrown a note down asking to get out. Take a r
 
 ## Steal back a song
 The Birth Office | 6 | 2
-A whole street has put money together to get its song back. Steal it from the third drawer of Lord Sun Jinrao's travelling desk. It's written on yellow paper.
-- He is asleep with his head on it, and is singing it, and he has the tears of the whole street on his face.
-- The third drawer has a second bottom, and in it lies a list of singers. Nine of them have been crossed out.
-- It is not on the paper any more. It has gone into the desk, and the desk hums.
+The Birth Office takes a verse for every baby the street names. They've run out. Fetch the yellow paper from the third drawer of Lord Sun Jinrao's travelling desk before the next birth.
+- He sings in his sleep. Answer with a new verse and he'll reach for the paper to write it down.
+- The third drawer has a second bottom. Nine singers listed there are drawing a dead composer's pension on the strength of that tune.
+- The desk knows the words. It wants a share of the naming fees for every year it has sung them.
 
 ## Lose somebody at the fair
 The Causeway | 7 | 2
-A rich boy wants a night at the fair away from his four tutors. Help him get lost for the night and bring him back drunk and happy.
-- He has never been allowed to touch anything, for he was a burning saint last time. By the third stall one can see why.
-- The tutors have been paid by his uncle to look away tonight, and there are others who have not been told about the happy part.
-- He is a decoy with a good voice. The real one walks behind them all night with a broom and is noting everything down.
+A rich boy's four tutors auction his next life at sunrise. He wants a trade of his own to bid against them. Lose them at the fair and bring him home with a master.
+- By the third stall he's apprenticed to a cook. The cook knows what a burning saint was worth last time he had one at the stove.
+- His uncle paid the tutors to lose him. A night earning his keep frees the family from a vow to put him through temple school.
+- The boy with the broom is the real one. He wants to hear what the sweepers earn before anyone sees his purse.
 
 ## Bribe a turtle
 Foot of the River Stair | 4 | 2
@@ -40,30 +40,30 @@ A client's daughter faces her trial tomorrow and needs the fifth turtle in the r
 ## Sleep in a rich man's bed
 Banyan Market | 8 | 2
 A rich man has been warned he'll be murdered in his sleep tonight. He's staying with his sister, so sleep in his bed in Banyan Market and make sure you snore.
-- They come through the window, three of them, very quietly, and tuck the sleeper in, and sing until the breathing changes.
+- Three singers come through the window. They know the lullaby that sent him to the Court last time. It knows his breath.
 - He is under the bed. He wants to know who it is, and he has bitten through his own sleeve by midnight.
-- He has said it to four others for four other nights. None of the four came by for the money.
+- He has hired four sleepers for four nights. Each of the four woke owing the sister for a life saved.
 
 ## Fetch a skin from behind a counter
 The Birth Office | 5 | 2
-A friend needs a skin fetched from behind the counter at the Birth Office. It's yellow with black stripes and moth holes round the neck. Whatever you do, don't put it on.
-- It is warm on the hook, and it turns its head.
-- The clerk knows quite well whose it is, and has been brushing it every week for eleven years, and wants only to be told that she is well.
-- There are nine of them hanging there, and one of them is human.
+A friend has till dawn to claim her old skin. Then the Birth Office lets it out for processions. Look behind the counter for black stripes on yellow and holes round the neck.
+- The hook draws a pension for keeping the skin. It begs to go along.
+- The clerk has brushed it every week for eleven years. He wants a receipt from the woman who taught him how to stroke the fur.
+- There are nine skins. The moths come to one when the clerk calls her name. They've lived on her longer than he has.
 
 ## Bet on the wrong raft
 The Reed Bank | 4 | 1
-The Soft Hands want to see who follows your lead when you bet on the rafts. Put forty on the one with the bad knee and do your best to look foolish.
-- He wins. That had not been foreseen by anybody, least of all by him, and there are eleven people who would like to know who knew it.
-- The knee is not bad. He has been told to lose, and he asks in passing whether anybody has bet on him in earnest.
-- They are watching how one looks when one loses. They need somebody with that face.
+The Soft Hands are buying a bad dream off a raft man. They want to know who else has seen the finish. Put forty on the one with the bad knee. Watch who laughs before the start.
+- He wins. Eleven people dreamt of his fall and paid to wake before he hit the water. They want the rest of the dream free.
+- The knee is sound. The raft man wants to know whether a promise to lose made in a dream holds on the bank.
+- A sculptor is choosing a face for a street god of bad luck. The Soft Hands get paid if their customer loses in public.
 
 ## Dig out what the flood has left
 The Wet Ward | 6 | 1
 A family in the Wet Ward lost its god in the flood. Dig through a cellar full of mud to get him back and bring out the neighbour's god too if he's there.
 - Both are there. They have been holding hands down there since the rains.
 - The mud has kept the shape of everybody who was in the cellar, very exactly, down to the lashes, and nobody was ever missed.
-- There are steps going on under the cellar, dry ones, and they have been swept.
+- A dry stair runs down to a flood office. The clerk is still granting leave to build here.
 
 ## Take an oath for somebody
 The Dice Porch | 3 | 2
@@ -74,15 +74,15 @@ A man with a cold needs somebody to swear an oath for him at the Dice Porch. Sta
 
 ## Find out where the cat goes
 The Dry Stepwell | 5 | 2
-A widow wants to know where her cat goes at night because it comes home each morning with a wet collar. Follow it to the stepwell. There's been no water there for a hundred years.
-- There is water at the bottom from midnight until three. It is somebody's mirror, and she looks after her hair in it.
-- The cat is being given milk by somebody who lives on the nineteenth flight, going down, on the other side.
-- It is not the widow's cat. That one is lying under the fig tree. This one has been trying to be, very hard.
+A widow's cat comes home with a wet collar. The Dry Stepwell hasn't paid a water carrier in a hundred years. Follow the cat tonight. The widow has her mother's old pay book ready.
+- From midnight until three a woman combs her hair in a pool. She claims the water as dowry and pays the cat to keep watch.
+- A tenant on the nineteenth flight gives it milk. His lease ends when the well fills. He wipes the high water mark away each night.
+- The widow's cat lies under the fig tree. This one has been carrying water in its fur to keep the grave cool.
 
 ## Sit on a treasure
 The Yard of Dismissed Gods | 7 | 2
 A client has buried something in the Yard of Dismissed Gods and has to be away until morning. Sit on the spot till then. If the gods ask, there's nothing there.
-- They ask. They are very pleasant about it, and each of them knows a story about somebody who sat there.
+- Each god bids a little more for the right to answer when a voice under the seat calls for its mother.
 - What is buried knocks. It is the client.
 - By law, whoever sits in that yard for a whole night may be adopted by a street.
 
@@ -91,11 +91,11 @@ The Birth Office | 4 | 2
 A bailiff has read a file he should never have seen. Get him to breathe in from the jar here so he'll forget what he read. Keep your own eyes off the file too.
 - He has forgotten it already, twice, and each time he has written himself a note.
 - It is his own file.
-- He would like very much to forget. It is just that he is keeping it for somebody, who comes every evening and asks whether he still knows it.
+- A woman pays him to remember her husband. She gets a widow's ration as long as somebody living can swear they knew him.
 
 ## Hunt what eats doorsteps
 The Wet Ward | 8 | 3
-Something is licking the flour patterns off doorsteps in the Wet Ward, always nine in a row. Take salt and hunt it down between the second bell and the third.
-- It is a small thing, all tongue, and it is starving, since there is less and less in the flour of what it lives on.
-- It is a cow. She was sent by somebody, she is ashamed, and she stops in front of doors behind which there are children.
-- It walks on two legs, wears the red cloth, and has a list.
+Nine steps licked clean in a row. The Wet Ward pays me for every sound line at the third bell. Follow the trail from the second bell. Take salt to mark the houses still owed flour.
+- The little thing feeds on rice. The mill has been adding chalk. Offer real flour and it'll lead you straight to the last honest sack.
+- A cow has been sent to test the lines. She skips homes with children and wants the inspector to accept her word for those.
+- A man in red walks on two legs between houses. His list names the tenants who paid for a fresh drawing in advance.

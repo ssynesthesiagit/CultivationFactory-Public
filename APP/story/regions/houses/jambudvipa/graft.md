@@ -291,6 +291,6 @@ Its rule: The lodger must tell each visitor how many seasons the tree has stood 
 - The gardener sells stolen shoots to a tree judge. The root ends in a pot he buried last night. He needs the pupils to swear it grew on the judge's ground to get his price.
 
 # Corners
-- A woman sits beside the sluice filing the copper tags off the walking sticks of the dead.
+- A woman at the sluice is planting a dead man's stick. His sons stand by with an axe.
 - At the bend in the onion market an empty cradle hangs from a branch, waiting for the first ripe mango.
 - The god of the boat steps has a little pair of shears with which he keeps his shrine above water.

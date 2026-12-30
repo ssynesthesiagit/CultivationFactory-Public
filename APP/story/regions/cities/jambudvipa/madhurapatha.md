@@ -1,7 +1,7 @@
 # City
 name: Madhurapatha
 size: town
-trades: Buy a spoon that measures a fever dose or earn supper licking the spoons clean for the next trial.
+trades: A fever spoon must suit the tongue. Hungry men queue to try the next dose for a meal.
 
 # Places
 - The Tongue Gallery | A row of clay tongues sticks out of the wall at different heights. For a copper a buyer can see how far a syrup runs before it sets.
@@ -36,7 +36,7 @@ With: The Red Tips | The gallery sends back the sticky spoons for the family to 
 - A porter has cooled his dinner by mistake and is asking for his turn back.
 - The flies have the larger room to themselves for a wedding.
 - A fig seller is wearing a necklace of rejected doses.
-- A buyer with a sore throat has pointed to his second dab six times.
+- Six licks into the second dose the patient is asking for a vote.
 
 # Schemes
 ## The spoon you eat

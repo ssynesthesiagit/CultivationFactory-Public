@@ -19,8 +19,8 @@ trades: Sell the use of a fine wrist or buy a rabbit trained to sit through an e
 # Powers
 ## The Lap Boxes
 a family | rabbit hire | Bai Yuzhen | 2
-Each box has a little shutter through which a candidate can feed the occupant during a difficult passage. Tutors book the oldest does a season ahead. A rabbit that has sat a palace paper travels in a chair.
-Secret: The family needs the brush binders to leave a strip of fur down every back. They are asking writers to sign a petition with the shaky hand they get after resting a wrist on bare skin all morning.
+Each box has a little shutter through which a candidate can feed the occupant during a difficult passage. Tutors book the oldest does a season ahead. A rabbit that has sat a palace paper travels in a chair. The petition crawls across the page.
+Secret: The Bai rabbit farms have nearly bought the examination stalls. A shaky signature on their petition warns the brush binders to leave a strip of fur down each back or find another hall to supply.
 Against: The Split Quills | A close clipping makes a poor cushion.
 With: The Split Quills | The binders pay for all the loose fur in the boxes.
 
@@ -32,11 +32,11 @@ Against: The Lap Boxes | The family hires out the best hair by the hour.
 With: The Lap Boxes | The family feeds the rabbits through winter on credit.
 
 # Goings
-- A rabbit has eaten the question on thrift.
+- Fire dries the exam ink under guard.
 - An examiner holds a brush against his beard and asks for a closer match.
-- Two punts rock in opposite directions under one broad desk.
-- A tutor blows bean skins off a marriage portrait.
-- A scholar returns a shutter with a whole answer scratched inside.
+- A clerk clips quills for a hall gone over to brushes.
+- Lend a rival your wrist rest fur side up.
+- A binder signs his own essay. His regular scholar lets him go.
 
 # Schemes
 ## A bald essay

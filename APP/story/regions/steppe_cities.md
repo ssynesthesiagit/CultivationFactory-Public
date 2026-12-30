@@ -7,7 +7,7 @@ Then that person's name, looks and secret for the game master. Then the camp and
 Horse-Judge Dolgorma | A bow-legged woman of 61 who opens people's mouths before she thinks about it. | She can tell from a horse's teeth how its last rider died. A grey one was brought to her this spring, and she let it go at night and says it was stolen.
 The horse fair of the south goes wherever Fair Khan Boruldai leads the herd. From spring to the first snow there are always eleven thousand horses here. Each family carries a coil of rope on a packhorse and sells from its own length of the line.
 - Prices are agreed with the fingers, inside a sleeve. Whoever says a number aloud has a brother-in-law who will never forgive it.
-- The ground is trodden to flour. After rain people swim to breakfast.
+- A dealer swims to breakfast. He sold his place on the last dry horse.
 - A pole that stands empty for three years is pulled out, and the family sings to it.
 Grounds: In the lee of the southern hills the dealers part the lips of thin mares and reckon how much hay to buy. | At the first green banks west of the winter road the night riders take turns sleeping beside mares about to foal. | The bare hill hums as the families tie their horses to the thousand poles, each family at the pole it left last summer. | On the hard flats to the east, buyers from the forts gallop the horses in pairs to see which one tires first.
 
@@ -17,7 +17,7 @@ Tea-Taster Boro | A fat man of 48 with a silver spoon in his boot, who has very 
 Market Khan Odsarun takes the market from gate to gate under the wall on carts laden with tea and chalk. At each fort her people draw a chalk line that neither side may cross. The Empire's men throw bricks of tea across it and the horse dealers throw back the ends of the reins.
 - Interpreters stand on the chalk line and lie to both sides, for the good of the peace.
 - Tea bricks are money here. One breaks off a corner for dinner.
-- Soldiers of the fort come over in the evening without their coats, to dance, and are not recognised, out of politeness.
+- Off duty the soldiers come to dance in their shirts. If anybody calls a rank the tune ends and the chalk goes down.
 Grounds: Under the western forts the tea catchers sift the snow by the gates for the crumbs that fall to their share. | Where the thaw washes the chalk off the gravel below the next gate, two apprentices follow the bidding with a fresh stick each. | On the dusty strip below the eastern forts the dealers trot the remounts past the wall so the officers can see them from above. | On the way west they spread felt below each fort on the stony ground to save the corners of the dearer bricks.
 
 ## Black Kettles' Fires
@@ -161,7 +161,7 @@ Fish-Khan Zagas | A wet, merry man of 41 with a net for a cap, whom nobody takes
 The fishers of Reed Lake split their catch and dry it on racks to sell to the other Tents. Two horses swim with a hide boat between them and carry it upside down overland, with the rack poles underneath. All the other Tents make jokes about them, and every one of these jokes has the word smell in it.
 - A stranger is given fish until he praises it, and then more.
 - They say that the lake has no bottom, and that they have measured it.
-- On foggy mornings one hears people talking out on the water, on tents that float, a whole village.
+- On foggy mornings one hears people talking out on the water, on tents that float, a whole camp.
 Grounds: On the sheltered creeks south of the lake the fishers cut holes in the ice and pass a net from hole to hole with poles. | After the ice breaks up the rescue crews teach the young horses to swim in pairs over the flooded meadows of the western shore. | On the windy banks at the north end of the lake the fishers split the catch while archers of the Cranes keep off the gulls. | Along the eastern shore the reeds are tall and dry and the rack keepers weave them into mats to wrap the winter fish.
 
 ## Camel Rest

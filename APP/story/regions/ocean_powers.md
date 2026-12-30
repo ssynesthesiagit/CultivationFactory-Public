@@ -6,19 +6,19 @@ Foe: Narrow Gate | Lin hauled a tax collector out of the water while Du's farmer
 
 ## Toll Island
 Lives: The escorts collect by the mast. A second mast costs more because a ship with two can outrun its guards.
-Under: The Short Measure | They charge for a full cask and leave a sealed pot of air inside it. | Bai's nephew uses the saved water to pay the guards at Sweetwater.
+Under: The Short Measure | A sealed air pot in each cask saves water for the guards at dusk. | Bai's nephew promised full cups to men who turn their thirsty families away.
 Friend: Split Cape | Ren Yu advanced the timber for well doors against a share of the water money.
 Foe: Kindly Bay | Mira has offered free passage to every hand who tears down a well door.
 
 ## Kindly Bay
 Lives: The fleet sells captured cargo by the sack and lets a crew buy back what it needs for the passage home.
-Under: The Closed Fists | They tie officers' hands shut so the men cannot yield until somebody pays. | The prince's steward pays extra for each prisoner who comes home in disgrace.
+Under: The Closed Fists | They bind officers' fists before boarding. A prince must ransom a man who never showed his palms. | His steward pays to untie rivals in sight of their crews.
 Friend: Chalk Isle | The school trains the thirsty crews in return for books from captured ships.
 Foe: Toll Island | Bai means to charge even surrendered crews for the water they need to get home.
 
 ## Split Cape
 Lives: A third of every venture comes back to the sisters. A captain with a good record can borrow a whole crew on the strength of a name.
-Under: The Bridge Brokers | They change a debtor's coat between meetings so the same man can borrow three times. | The common cook keeps the profit to buy the kitchens when the sisters go broke.
+Under: The Bridge Brokers | They ferry a borrower across the bridge in three coats. Each sister sees a different captain. | The common cook wants a fleet that owes its third to the kitchens.
 Friend: Toll Island | Bai is the first customer in years to offer all three sisters the same terms.
 Foe: Hook Roads | Oru paid the families of a wreck before settling the sisters' claim on the hull.
 
@@ -30,7 +30,7 @@ Foe: Split Cape | The sisters seized two lifting boats against a debt on a wreck
 
 ## Chalk Isle
 Lives: The first class costs nothing. A place close enough to ask a question in the second can cost a pearl.
-Under: The White Sleeves | They rub a name off the public roll for a fee and sell the chalk rubbing twice. | An examiner collects each copy for the houses still hunting their pupils.
+Under: The White Sleeves | They rent expelled pupils' old names to hands who need a clean past ashore. | An examiner buys a name tonight to draw its owner out of hiding.
 Friend: Kindly Bay | Mira gives up every manual she takes for a season's teaching aboard.
 Foe: Far Tooth | Three school boats were last seen obeying a Wake Rider's signal to cross.
 
@@ -42,7 +42,7 @@ Foe: Chalk Isle | Ji An has begun teaching pupils how to recognise the pilots wh
 
 ## Narrow Gate
 Lives: Farmers bring the fleet grain in return for their deeds. Red silk from the tax ships pays for the next landing.
-Under: The Second Harvest | They collect rent a second time from farmers who cannot read their own deeds. | Du's cousin holds the tax rights and keeps a copy of each demand in the fort.
+Under: The Second Harvest | They buy back fields for sailors and collect the crop while the ships are out. | Du's cousin sends the bills to sea so tenants never learn who owns the land.
 Friend: Far Tooth | Nali has pledged a season of amber to pay for the landing at Copper Fort.
 Foe: Net Haven | Lin gives every rescued collector a chance to identify the farmers who attacked him.
 
@@ -50,7 +50,7 @@ Foe: Net Haven | Lin gives every rescued collector a chance to identify the farm
 Rule: The Mat Keepers | A company of auctioneers | Aunt Wei | 8 | She can close the market to a fleet by rolling up its mat.
 Wants: She needs the two captains to bid against one another long enough to cover a debt to the bank.
 Lives: A seller pays by the length of mat taken up. A buyer pays again for a witness who will swear the goods were bought fair.
-Under: The Bare Heels | They carry small jewels between their toes past the weighing bench. | Wei's nephew wants enough to open a rival fair on a raft.
+Under: The Bare Heels | They rent the space under a buyer's bare feet to sellers of loose pearls. | Wei's nephew promises them seats at his floating fair if they leave tonight.
 Friend: Many Roofs | The council sends bread for the fair and gets a stall for every garden.
 Foe: Copper Fort | Shen confiscated a load whose buyers had paid for witnesses. Wei refuses his officers a mat.
 
@@ -66,7 +66,7 @@ Foe: Old Hulls | The yard bought the tow ropes promised to the outer street and 
 Rule: The Yard Moot | A council of retired hands | Jin Fu | 7 | He gives the first cut to the crew that brought in the hull.
 Wants: He wants the living owner gone before the moot makes him put a ship back together.
 Lives: One large prize supplies beams for a street and planks enough to mend a dozen smaller boats.
-Under: The Pale Chips | They saw through a sound beam and fill the cut with wax to sell it twice. | The yard's buyer keeps the second payment for a house ashore.
+Under: The Pale Chips | They shave a prize keel clean of the tow crew's marks before the Yard Moot meets. | The buyer promised first cut to the divers who freed her.
 Friend: Sternfield | The sawyers pass on wrecks too big to cut in one tide.
 Foe: Many Roofs | The gardeners grew roots through a timber load and claimed it as a new street.
 
@@ -74,7 +74,7 @@ Foe: Many Roofs | The gardeners grew roots through a timber load and claimed it 
 Rule: The Net Mothers | A company of fishing families | Uma | 4 | The mother with the most full pots calls the turn.
 Wants: Uma needs a third shoal to bring both daughters back under her eye.
 Lives: The oil burns clear in a storm. A full pot buys enough sand to keep the cook fires off the decks.
-Under: The Dippers | They skim hot oil into hollow handles while the pots are weighed. | The younger daughter uses it to hire boats of her own.
+Under: The Dippers | A dipper of oil buys a boat a place beside the first fish tonight. | The younger daughter follows the lit dippers to find crews willing to desert her sister.
 Friend: Blue Kilns | The potters replace a cracked oil jar for a handful of fish.
 Foe: Seal Inlet | Whalers drove a hungry pod through the shoal and scattered a year's catch.
 
@@ -90,7 +90,7 @@ Foe: Underbank | Vana has taken six divers into her family and closed the road t
 Rule: The Sisters of Rain | A monastery of sailmakers | Sister Ao | 10 | She holds the shears until the abbess comes home.
 Wants: She wants the abbess down alive before an inquiry into who cut the sail.
 Lives: Stitch by stitch the sisters catch wind for the calms. An extra seam buys a ship another day under sail.
-Under: The Loose Stitches | They sell a second filling for sails they have secretly let out. | The monastery's porter is saving for a rope long enough to reach the cleft.
+Under: The Loose Stitches | They open a finger of each paid seam for boats stuck in the lee. | The porter wants his family home before the Sisters miss the wind.
 Friend: Kite Hill | The post sends news of squalls in return for scraps of wind cloth.
 Foe: Glass Beach | A copper rod diverted lightning through the monastery's highest sail.
 
@@ -114,7 +114,7 @@ Foe: Dry Sound | A pilot betrayed the course of the last escape boat and the fle
 Rule: The Oil Guild | A company of winter whalers | Toma | 8 | He assigns the ice berths and decides which crews get fuel first.
 Wants: He wants the chain back before the guild sees where he filed the catch.
 Lives: The whalers sell oil for lamps, amber for medicine and a warm place by the rendering fires for a copper.
-Under: The Cold Lamps | They pour water under the oil to raise the measure. | A guild widow keeps the good oil for boats going out to free the whale.
+Under: The Cold Lamps | They buy the long wicks of families ready to give up and keep the lamps lit. | A guild widow gets search boats near the whale while crews are missing.
 Friend: Breastbone | The cutters roof the winter sheds for first choice of ribs.
 Foe: Red Shoal | The Net Mothers sold cheap fish oil under the guild mark and took its northern customers.
 
@@ -138,7 +138,7 @@ Foe: Sweetwater | The well keepers have pledged the town's public cistern as sec
 Rule: The Lookouts | A line of watch families | Nan Ko | 12 | She closes the road east by putting out the last fire.
 Wants: She needs a second witness to the eye before the provision merchants force her to light up.
 Lives: Families dry whole meals on racks. Returning crews can sell their unused provisions back for half.
-Under: The False Fires | They set lamps on tall poles aboard boats and charge lost captains to lead them back. | A merchant wants the last light burning even if it moves.
+Under: The False Fires | They row a watch fire out to meet late ships and charge for the turn home. | A merchant pays them to stay out tonight. His daughter steers by that fire.
 Friend: Palm Stair | Ferrymen bring news of changes in the deep before the waves reach Easting.
 Foe: Kite Hill | An express letter promising a clear road east cost two lookout crews their boats.
 
@@ -154,7 +154,7 @@ Foe: Breastbone | A length of growing bone split the hull of a ferry while it la
 Rule: The Six Boats | A partnership of fishing families | Yan Fei | 3 | Each family gets a turn on the scales with Yan watching.
 Wants: She wants the three fleets to accept one basket between them before her village goes hungry.
 Lives: The smallest fish go into broth. The best go alive to the tables of the rich.
-Under: The Long Ladles | They sell fish out of the soup before the first customers arrive. | A hungry toll guard takes the fish in exchange for hiding the village's spare nets.
+Under: The Long Ladles | They dip live fish out of the broth when a fleet comes to collect. | A toll guard keeps them alive in his bath until the last flag goes by.
 Friend: Sweetwater | The well keepers send fresh water for the live fish and take soup in payment.
 Foe: Long Oven | A shipment of sour bread cost the fishing families the entire winter's stores.
 
@@ -178,7 +178,7 @@ Foe: First House | The Door Court refuses to honour the pledge of its cistern.
 Rule: The Jar Makers | A guild of potters | Po Lin | 5 | He breaks every jar that fails to cool his eyelid.
 Wants: He needs a ship out before the potters learn who invited a thirsty crew in.
 Lives: Southern ice goes into the clay of jars that keep water cold even on the hottest deck.
-Under: The Blue Thumbs | They smear blue slip over common pots and chill them for the sale. | A fuel merchant pays for the false jars to keep real ones scarce.
+Under: The Blue Thumbs | They chill common pots in a real jar and sell them full on the ebb. | A fuel merchant needs the good jars for a crossing without ice.
 Friend: Red Shoal | The fish boats deliver clean sand and take away the cracked wares.
 Foe: Sedge End | Wet packing mats let a named storm into the kiln shed.
 
@@ -186,7 +186,7 @@ Foe: Sedge End | Wet packing mats let a named storm into the kiln shed.
 Rule: The Bone Cutters | A company of builders | Sura | 8 | She chooses which rib can bear a winter's snow.
 Wants: She wants to learn whether the whole whale will grow back before she sells another roof.
 Lives: A pair of ribs spans a hall without a post. Whalers pay extra for the jaw to frame the door.
-Under: The Bone Dust | They sell ground roof scraps as medicine for broken bones. | Sura's apprentice has been testing dust from the living beam on his own leg.
+Under: The Bone Dust | They grind hired roof ribs down and sell the dust to injured whalers. | Sura's apprentice tried the living beam on his leg. His boot split overnight.
 Friend: Seal Inlet | The guild keeps every great rib for the cutters in return for shelter.
 Foe: Palm Stair | The ferrymen demand a new boat for every hull fitted with growing bone.
 
@@ -202,7 +202,7 @@ Foe: Blue Kilns | The potters sent back a whole winter's mats with scorch marks 
 Rule: The Lens House | A school of glass grinders | Kei | 7 | She tests the finished glass on a boat a mile away.
 Wants: She wants her husband's boat beached before tomorrow even if she has to buy it.
 Lives: Lightning turns the sand to glass. A clear spyglass lets a buyer read a sail before the crew can see him.
-Under: The Near Sight | They put a painted ship inside cheap glasses to impress a buyer. | Kei's brother uses the same trick to lure captains away from the reef.
+Under: The Near Sight | They paint a sail on a lens and sell families a last look at a lost ship. | Kei's brother points it seaward to lead search crews clear of the reef.
 Friend: Fan Bay | The bank sends cloudy pearls for polishing and pays in clear ones.
 Foe: High Rain | The sisters want the rods taken down before the next squall.
 
@@ -218,7 +218,7 @@ Foe: Sternfield | The sawyers have claimed every iron nail within reach of their
 Rule: The Hearth Kin | A family of bakers | Old Rin | 5 | She divides the hot cracks between households by the width of a loaf.
 Wants: She wants the flour moved before the whalers tow away half the town.
 Lives: Ships take hard bread by the sack. A warm bunk over an oven costs twice the price of supper.
-Under: The White Coats | They hide stolen flour in the lining of winter coats. | Rin's grandson wants a private store on the half that floats.
+Under: The White Coats | They sew flour into every coat sent across the crack. | Rin's grandson expects the ovens to split tonight. All the grain lies on the other side.
 Friend: Copper Fort | The navy pays for bread even when the ice holds the ships in port.
 Foe: Little Bream | The fishers blamed sour loaves on the bakers after storing them beside wet nets.
 

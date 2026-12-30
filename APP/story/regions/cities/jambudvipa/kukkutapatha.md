@@ -1,7 +1,7 @@
 # City
 name: Kukkutapatha
 size: town
-trades: Buy a hot breakfast on a running cart or sell a place within earshot of the post.
+trades: Breakfast runs alongside the post. A seat near the news costs more than the eggs.
 
 # Places
 - The Running Hearth | Cooks trot beside the loading carts with little pots swinging from shoulder hooks. For 2 CC get chicken broth poured through a funnel into your travel flask.
@@ -10,7 +10,7 @@ trades: Buy a hot breakfast on a running cart or sell a place within earshot of 
 - The Sleep Cart | A cart on blocks rocks under a dozen slung beds. Sleep for 1 CC and wake to the feel of a hand pulling your particular toe.
 
 # People
-- Mutturel | The Running Hearth | A quick cook of 42 with a scorched braid, she talks over her shoulder even when sitting still. | She poured a gold ear stud into a guard's flask. She offers 7 CC for a runner to catch him before the broth cools.
+- Mutturel | The Running Hearth | A quick cook of 42 with a scorched braid, she talks over her shoulder even when sitting still. | Her gold ear stud went into a guard's broth. Run for 7 CC. She can't afford to be known as a cook who tips the watch in gold.
 - Tollari | The Last Ear | A white cock of 28 with a black tongue, he lets stools and repeats the call in a careful undertone. | He has lost the top of his range. He offers a week's seats to someone who will test the last row with him at dawn.
 - Ekkavan | The Feather Clock | At 19 this plucker has feathers in his curls and writes very small letters with the blunt ends. | He found tomorrow's date on a quill still in a hen. He offers three free notes for the name of the man who delivered her.
 - Veyyomi | The Sleep Cart | A cart spirit of 68 with round brown eyes, she knows the weight of every sleeper by the swing. | A thirteenth weight has come aboard. She offers a bed for a week to whoever can find a spare toe to pull at the next call.
@@ -36,7 +36,7 @@ With: The Swinging Pots | The runners take stool money back to the keepers from 
 - The last stool has been carried three paces nearer the cock.
 - A plucker is addressing a letter on the back of a tail feather.
 - The sleep cart has woken a man who booked for tomorrow.
-- A runner is trying to rhyme a passenger's name with boiled neck.
+- A runner is selling the end of a proclamation by the egg.
 
 # Schemes
 ## The neck pull

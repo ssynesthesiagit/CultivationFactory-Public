@@ -9,7 +9,7 @@ is left there for whoever comes through.
 Grandmother Behind-the-Hearth | A tiny woman of 80, all in felt, who holds out a bowl of tea before one has sat down. | She has forgotten whose grandmother she is, and makes up for it with everybody.
 A white yurt, for six people as seen from outside. Inside there is room for a herd, and one is there, with all the lambs that were lost this year. Dogs go in and out. Whoever has been in there says that they had to eat too much and were asked when they would marry.
 - One of the guests by the fire is a wolf, and behaves better than any of the others.
-- The fire must not go out, and she has fallen asleep.
+- She sleeps. The fire asks to go out with the herd.
 - One of the lambs has been calling in a human voice since evening. It calls the name of a boy who was lost in the spring.
 Left there: to come in out of the wind wherever one stands
 
@@ -18,7 +18,7 @@ Left there: to come in out of the wind wherever one stands
 Groom Without a Horse | A man of 45 with bent legs, who carries his saddle himself. | He was thrown, and was too proud to say so. The horse has been telling it to the others ever since.
 In a hollow with good grass stand all the horses that ever ran away from somebody. They look up when a rider comes. Those who went in to fetch one back have mostly come out again on foot, and thoughtful. A few came out in a halter.
 - They hold court tonight. The horse that they have come on is a witness.
-- The grass is so good here because of what lies under it, and that pushes.
+- The grass comes up in long strips. Under each lies a rider in a bit.
 - A foal has been born with hands, and the mares have nobody whom they can ask about it.
 Left there: to be carried by whatever tries to throw one
 
@@ -60,20 +60,20 @@ Left there: to smell who will be the first to run
 
 ## The Seam of the Sky
 13 | up a rope that hangs out of a clear sky and is warm to the hand
-The Seamstress of the Upper Side | A woman with eleven fingers on each hand, seen from below and from very far away. | Every evening she sews the sky to the edge of the grass. She has run out of thread, and has been using what she finds.
-Here the sky is fastened to the ground, and the seam has come open by a hand's breadth. It is dark behind it, and something is leaning against it. Stars have fallen out and lie in the grass, burned out, as big as sheep. A clan of ninety tents was camped here. One finds the left half of everybody.
-- Something has got a finger through.
-- She has sewn somebody in by mistake, and they are knocking.
-- The thread leads back to a ball, and at the other end somebody is winding it up.
+The Seamstress of the Upper Side | A woman with eleven fingers on each hand, seen from below and from very far away. | She stitches the sky to the grass at dusk. Tonight she's using the horsehair ropes that hold down the tents below.
+The sky has come loose along a whole day's march. Through the gap a cold wind sucks the felt off ninety tents. Burnt stars lie in the beds. The seamstress calls down for enough hair to close the gap before dark. Below her the herd is already running bare-tailed.
+- A herder offers his own braid if the seamstress will spare his mare.
+- A Flint cutter caught in the seam signs for his knife.
+- The far camp is pulling its ropes back. Each tug opens a hole above the next tent.
 Left there: to cut a thing where it has been sewn together
 
 ## Where the Horizon Has Been Eaten
 18 | straight on, until nothing is far away any more
-The Bellwether | A black ram whose horns go round several times and then out of sight. | It ate the first thing that there was. It has been trying to give it back ever since, and it always turns out to be something else.
-There is a place where the plain has no edge any more, because it has been grazed off. Sheep stand there, more than anybody could count, and they are not after the grass. Whatever they look at for long becomes thinner. Three khans led their hosts against them. Of the hosts there is a boot, and of the khans nothing, and even in the songs about them there are holes.
-- They have all lifted their heads at once.
-- Somebody has shorn one of them. Out of the wool comes the sound of a town in the evening.
-- It counts people, in order to fall asleep, and cannot sleep tonight.
+The Bellwether | A black ram whose horns go round several times and then out of sight. | He ate the distance between winter and summer grass. He's trying to cough it up before the herds arrive together.
+Across the missing horizon a winter herd walks straight into summer lambing. The sheep eat the distance to whatever they watch. Three khans sent whole armies to drive them back. A single boot came through, still kicking. The ram wants a long riding song to give him room to turn before the next herd comes.
+- The singers run out of road halfway through a verse.
+- A shearer finds the missing camps in the fleece and hears his wife calling him to supper.
+- The sheep look up. Sunset comes so fast the drovers lose sight of the pass.
 Left there: to look at a thing until it gives way
 
 ## The Whey Bank
@@ -87,20 +87,20 @@ Left there: to drain curds in the crook of an elbow
 
 ## The Felt Shavings
 1 | under a curl of waste felt caught between two winter rocks
-Fluff Chin | A grey ball of wool walks on two chicken feet. | He grows a waterproof coat on scraps of felt and wants to be shorn before summer.
-Somebody has lined a hollow in the rock with circles of felt cut out for smoke holes. A round little beast goes sideways through the gap and sticks halfway. He offers the whole fleece to anyone with shears. His feet are still going.
-- A pair of cranes have pulled out enough wool to roof their nest and want the rest.
-- He has swallowed a yellow apprenticeship bead and the apprentice wants it back before his teacher sees him.
-- Rain has shrunk the lining round six sleeping hares and their ears stick out through the seams.
+Fluff Chin | A grey ball of wool walks on two chicken feet. | He lines his coat with smoke holes from discarded tents. A whole camp can breathe through him.
+Fluff Chin is wedged in a crack. Smoke pours out of his ears every time the winter cooks stir their fires. He wants somebody to shear the holes apart before the families pack up and pull him along with them.
+- A cook wants her own hole back with the smell of last winter's soup.
+- An apprentice recognises his yellow bead sewn into the wool and begs to have his first roof back.
+- Six fires draw together and the wool under his chin begins to scorch.
 Left there: to part wet felt without tearing it
 
 ## The Tea Cracks
 1 | down a cleft smelling of brick tea by the Slow Camels' grazing road
-Brown Lip | A brown mouth in the rock blows bubbles in a saucer. | She eats the salt in spilt tea and spits out the leaves for a second brewing.
-Six little pools of tea lie in the cleft. A camel has got its nose into the bottom one and the rock has closed on its moustache. A mouth asks for a pinch of salt to make up for what it drank.
-- The camel belongs to a runaway who needs it saddled before the caravan wakes.
-- A cook has poured in rancid butter and the mouth is about to be sick uphill.
-- A trader has found the second brewing stronger and is filling all his skins for sale.
+Brown Lip | A brown mouth in the rock blows bubbles in a saucer. | She promised the Slow Camels a second brewing on every crossing. Now a trader wants to buy the whole spring.
+Six pools bubble in the cleft. A mouth in the rock grips a camel by the whiskers. Brown Lip wants the trader to unload the tea he took for sale before the last drivers come for their share tonight.
+- The driver is a runaway and needs the camel free before the fort changes watch.
+- The trader offers salt enough to keep the pools sweet till the next crossing.
+- A cook has poured in old butter and the mouth is about to be sick uphill.
 Left there: to taste bad butter through a mouthful of salt
 
 ## The Rattle Nursery
@@ -114,11 +114,11 @@ Left there: to catch a knucklebone between two moving fingers
 
 ## The Stirrup Orchard
 2 | up the red gully where pairs of iron loops hang from roots
-Heel Granny | A squat iron woman of 70 keeps a file between her teeth. | She grows stirrups from the filings of worn pairs and needs a rider to try this year's crop.
-Iron loops ripen in pairs under the turf of a Dun Horse camp. Granny offers a pair for a circuit of the gully. A lad of 16 is hopping home with one boot because his left stirrup closed when he put weight on it.
-- A smith wants the root and has brought a spade wrapped in felt to keep Granny from hearing it.
-- One pair still kicks in time with the rider who wore the iron out.
-- The smallest loops fit a hawk's feet and the hawk is trying to carry off the whole branch.
+Heel Granny | A squat iron woman of 70 keeps a file between her teeth. | She files down stirrups dropped by riders who never came home. Each spring the filings grow a fresh pair.
+Under the turf iron loops kick in pairs. A lad of 16 hops past in one boot. Granny needs someone to ride the row before the Dun Horses leave. The loops that turn towards a tent must go home to the family tonight.
+- A smith wants the roots and hides a digging blade in his coat.
+- One pair is still keeping pace with a rider buried across the wall.
+- A widow hears her husband's lame left foot and will give a mare for the pair.
 Left there: to kick both feet free before a horse falls
 
 ## The Soot Parlour
@@ -132,20 +132,20 @@ Left there: to carry a campfire's smell in a closed fist
 
 ## The Reed Comb
 3 | across a mat of cut reeds into a dry bubble below Reed Lake
-Pike Bride | A long green woman of 26 combs fish bones out of her hair. | She breeds reeds with teeth to keep otters away from her spawning beds.
-The reeds close like a comb behind each passing fish. A fisher with a badly torn sleeve holds them apart with an oar. The green woman offers a basket of roe for every otter driven out before she lets the oar snap.
-- The fisher has hidden his catch in an otter skin and the reeds have smelt it.
-- An otter offers to show where the winter nets sank if somebody gets his tail loose.
-- The new shoots have grown teeth on both edges and the pike are penned outside with the otters.
+Pike Bride | A long green woman of 26 combs fish bones out of her hair. | She has promised the lake horses a way through the reeds for bringing her spawn back in the drought.
+The reeds part for a horse and close like teeth on the boat behind it. A fisher holds them open with a splitting oar. Pike Bride wants the swimmers to lead the boats through in pairs before the next herd enters the water.
+- The lead horse refuses to go until its rider takes the fish hooks out of his sleeves.
+- A stranded otter offers to chew through the towline if the crew will leave its nets.
+- The fishers are hiding their trade from visiting kin and won't call for help.
 Left there: to slide a forearm between closing jaws sideways
 
 ## The Larch Crutch
 3 | along the underside of a fallen trunk at the northern edge of the grass
-Resin Uncle | A bent man of 80 drips clear gum from his elbows. | He sets broken branches and needs bark from a living tree to splint his own back.
-A fallen larch holds up a whole stand of younger trees on its branches. Beneath it a bent man offers resin for a strip of bark as long as himself. Each time he coughs another heavy drum falls out of the branches.
-- The wood people have hung their best drums here for a year and will take a knife to anyone peeling bark.
-- A bear has come to rub its back against the one prop still holding.
-- The younger trees want daylight and offer a clear path through the wood to whoever pulls the prop away.
+Resin Uncle | A bent man of 80 drips clear gum from his elbows. | He holds up a fallen larch till the drums on it have heard a full year of the wood.
+Resin Uncle's back bends lower with every drumbeat. Families have come early for their hoops. He wants them to listen to what the green drums say before they take them home tonight to call the sick back to their tents.
+- A drummer calls her sister and a frightened young larch answers in her voice.
+- The oldest drum offers to take the weight if someone will hang it by its roots.
+- A wood family needs its hoop now to guide a lost hunter out by another gap.
 Left there: to brace a load with a bent stick
 
 ## The Salt Udder
@@ -177,11 +177,11 @@ Left there: to strip a frozen joint without blunting a knife
 
 ## The Pinch of Blue
 6 | through the blue hole left in a bank when a friendship bead falls out
-Blue Navel | A round blue man of 45 has a hole through his middle. | He feeds on the pull between sworn friends and wants a pair who live closer together.
-Hair runs taut through a blue tunnel. Two friends have ridden off in opposite directions and the hair has sawn through six mounted escorts at the waist. A blue man offers to find any missing friend if someone can slacken the line before it cuts him too.
-- One friend has gone over the wall and a border guard has hitched his spare team to the line.
-- A knot reader has tied two strangers together by mistake and fears losing her living if they meet.
-- The friends are racing round opposite ends of a lake for a prize of fifty mares.
+Blue Navel | A round blue man of 45 has a hole through his middle. | The oath between two friends feeds him. Tonight each has been called to fight on a different side.
+A line of hair saws through the blue tunnel as the friends pull apart. Six escorts lie cut in half. Blue Navel asks for someone to ride after them before the line cuts him too. Both have promised to come if the other calls.
+- One rider has gone over the wall to fetch his friend's brother.
+- Their daughters want to take the friendship into their own hair before the fighting starts.
+- The friends are circling the same lake looking for each other in the dark.
 Left there: to feel which end of a taut cord moved first
 
 ## The Hoofprint Bakery
@@ -204,11 +204,11 @@ Left there: to turn a flying shaft with a sweep of loose feathers
 
 ## The Thaw Cellar
 10 | under the iron snow where grass blades hang point down
-Ice Apron | A broad woman of 40 chops sheets of ice with her apron strings. | She stores the first thaw for thirsty herds and needs somewhere to pour last year's surplus.
-Through the floor one sees the winter camps of an entire river valley under clear water. A woman offers a summer of drinking water for a channel out to the salt flats. The ice between the two years of flood is down to a finger's thickness.
-- The Salt Riders are building a dam because fresh water would ruin their year's cutting.
-- A submerged tent still has smoke in it and the woman wants it lifted whole.
-- A herd is pawing through the crust above the cellar and each hoof brings down a shower of knives.
+Ice Apron | A broad woman of 40 chops sheets of ice with her apron strings. | She kept back last spring's thaw for the slow herds. Their drovers never came to claim it.
+Two winters lie one above the other under clear ice. A whole valley of drowned camps lies between. The woman calls for the drovers' descendants to take their share west tonight before the new thaw bursts through and sweeps away the tents above.
+- The Salt Riders send empty skins back. Sweet water would spoil the lake cutting.
+- A daughter refuses the water till she sees whether her father's tent still holds air.
+- A herd hears its old driver's call below and paws through the last layer of ice.
 Left there: to hear running water through a boot on ice
 
 ## The Thunderhead Picket
@@ -249,11 +249,11 @@ Left there: to find a blade under felt with the sole of a foot
 
 ## The Great Moult
 30 | inside the hollow quill of a feather washed up on the eastern coast
-Day Gander | A white gander preens a line of suns along his wing. | He flies the daylight south each autumn and needs fat for the sea crossing.
-Each feather lights a day's ride of country from the ice to the wall. The bare patch on his breast has left two kingdoms in darkness for a year. Kings have brought their cattle to the quill. He offers a day of light for every herd boiled down before he flies.
-- The Black Kettles have run out of fuel and the kings are pulling their own carts apart.
-- A loose feather has set the sea grass alight and the smoke is turning the flock inland.
-- A northern queen has greased the gander's feet to keep him from taking off until her harvest ripens.
+Day Gander | A white gander preens a line of suns along his wing. | Each autumn he takes the daylight after the herds. This year the last camps have no teams to move them.
+From the hollow quill one sees two kingdoms already dark under a bare patch on his wing. Kings offer him fat to fly south. He wants their teams sent north for the slow walkers before he takes the last light off the ice tonight.
+- The Black Kettles harness their cooks to the soup carts to free the oxen.
+- A queen demands a feather for every team that crosses into the dark.
+- The walkers have turned back for the winter herd that fed them and the gander is lifting his wings.
 Left there: to find south by the warmth inside a shed feather
 
 ## The Shearers’ Hindmost Bowl
@@ -267,11 +267,11 @@ Left there: to judge a limp from the wear inside a boot
 
 ## The Spare Sleeve
 1 | through a curtain of coat sleeves in a crack above the wool wash
-Tailor Ider | A narrow man of 64 pins his cuffs to his knees while he works. | His sister left a winter coat for the first stranger who could dress him without waking his cat.
-A tailor sits in his shirt with a fat cat asleep across his shoulders. His late sister's coat has room for two and enough lambskin to buy a ewe. He wants the trial over before his customers arrive to collect their wedding clothes.
-- The cat sleeps through shouting but wakes at the smell of the fish glue on the buttons.
-- A bride has paid for one sleeve of the prize and wants it cut off now.
-- The tailor's hands have gone numb and he has pinned both cuffs to his skin.
+Tailor Ider | A narrow man of 64 pins his cuffs to his knees while he works. | He sewed his sister's marriage sleeve into a travelling coat so her husband could take her warmth on watch.
+A cat sleeps on Ider's shoulders with one paw in an empty sleeve. His sister wants her sleeve back before tonight's divorce. Her husband is out with the herd and still has his hand in it. Ider asks for help getting him out without waking the cat.
+- The cat sinks its claws into the rider whenever the sheep stir.
+- The couple want the coat to go on doing night duty after they part.
+- His sister has started unpicking the cuff and snow blows through it.
 Left there: to put a coat on a sleeper without rolling them over
 
 ## The Chalk Foal
@@ -285,80 +285,80 @@ Left there: to sketch a horse's markings with three strokes
 
 ## The Last Felt Nail
 2 | down a turf ramp into a dismantled winter shelter
-Peg Maker Orso | A bald man of 71 holds a wooden mallet in his good hand. | He promised his dying partner to give their tools to the first person who packed the shelter without leaving a hole.
-The roof lies in rolls beside a hundred wooden pegs driven deep into frozen turf. Orso points to the badger holes that must stay open. A candidate with a bruised shin is trying to explain the difference to a badger with a mouthful of trousers.
-- A peg has taken root and a lone larch already has three prayer ribbons on it.
-- Orso buried his partner's ashes under one peg and wants that hole filled with clean snow.
-- A shepherd has blocked the badger runs to keep his lambs from breaking legs.
+Peg Maker Orso | A bald man of 71 holds a wooden mallet in his good hand. | He swore to leave the winter hollow fit for the next flock. He can no longer pull a peg one-handed.
+The felt lies rolled beside a hundred pegs frozen to the turf. Orso needs the holes filled before the lambs arrive. A badger has a man's trousers in its teeth. The man filled the wrong hole and the badger's family is still inside.
+- A peg has rooted into a larch and the first drovers have put ribbons on it.
+- Orso knows his dead partner's peg by the warmth of the ground around it.
+- A shepherd has stopped every run with wool and hears pups under his boots.
 Left there: to ease a peg out of frozen ground with a twist
 
 ## The Widow's Splice
 2 | along a horsehair rope dipping under a shelf of river ice
-Ferrywoman Suld | A woman of 48 with great red hands sits astride a hide float. | Her wife left the ferry to anyone who could mend its rope without stopping the crossing.
-A frayed towrope runs from bank to bank through a loop on the float. Suld points out a basket of hair and her wife's terms. Two Salt Riders are halfway across with a sick yak and the last thick strand is coming apart.
-- The yak will go into the water if anyone touches the green bead tied on its halter.
-- A rival boatman is pulling the loose hairs out from the far bank.
-- The basket holds human hair from broken oaths and its owners are coming to hang it up properly.
+Ferrywoman Suld | A woman of 48 with great red hands sits astride a hide float. | She took her wife's ferry oath. Now she feels every broken hair in the towrope pull at her own scalp.
+Suld sits astride the float with blood running behind one ear. Two Salt Riders have put a sick yak aboard. She'll take them over as promised if someone splices in fresh horsehair before the last strand pulls free.
+- The yak's owner offers his inherited braid. Suld wants to hear what comes with it.
+- The riders have cut their horses' tails for the funeral they expect on the far bank.
+- The best hair in the basket comes from broken promises and parts under a load.
 Left there: to splice a rope while it runs through a ring
 
 ## The Mare's Receipt
 2 | into a dip beneath the wheel ruts of the moving City
-Groom Bilig | A man of 28 with a harelip keeps scraps of leather under his cap. | His master left a purse of silver to the rider whose mare would give back a stolen glove.
-Six mares stand over a heap of gloves in a grassy dip. The dead groom taught them to pick pockets on market days. Bilig must pay out the purse before the City passes or take the mares back to work among the stalls.
-- A knot reader's glove has a bone bead sewn inside and she will pay double for privacy.
-- One mare gives things back only when addressed by the dead groom's pet name for her.
-- A merchant has recognised his purse in the heap and brought a whip.
+Groom Bilig | A man of 28 with a harelip keeps scraps of leather under his cap. | His master taught mares to take a rider's glove in payment for carrying him. Now they're collecting old debts.
+Six mares block the rut with a heap of gloves. Bilig wants each glove back on its owner's hand before the City rolls through. The mares will carry home anyone who can show them a matching pair. A man with no hands waits first in line.
+- A knot reader will pay to keep a bone bead inside her glove out of sight.
+- The oldest mare has brought back a glove buried with her first rider.
+- A dealer has the pair the waiting man needs and wants a season's service for them.
 Left there: to feel a horse's lips at a pocket through thick felt
 
 ## The Sour Starter
 3 | through the narrow end of a rock shaped like a milk skin
-Brewer Altai | A woman of 36 with one cloudy eye shakes a skin against her hip. | Her father left his best starter to whoever could tell which mare had eaten bitter herbs.
-A dozen skins of mares' milk hang in the cool rock. One bitter batch will spoil the whole summer's drink when the skins are mixed at noon. Altai offers her father's starter for the right choice. Two tasters are outside bringing up breakfast.
-- A rival has rubbed all the mouthpieces with wormwood and the milk itself smells sweet.
-- The sick mare has been feeding two orphan foals and the herders want her spared.
-- A thirsty wrestler has drunk the bad skin dry and needs to be got off his horse.
+Brewer Altai | A woman of 36 with one cloudy eye shakes a skin against her hip. | She promised the first drink of summer to the mare that carried her father through his last winter.
+A dozen milk skins hang in the rock. One smells of the bitter grass on the old winter road. Altai needs to know which herd still goes there before the milkers mix the skins at noon. Two tasters have lost all feeling in their tongues.
+- A drover has rubbed wormwood on the spouts to win a share of the first brew.
+- The old mare has adopted orphan foals and won't leave them to come to the feast.
+- The only man who knows the taste has sworn off drink and wants the mare brought to him.
 Left there: to smell a change of pasture in fresh milk
 
 ## The Unclaimed Fall
 3 | beneath a lip of turf overhanging a sand ring
-Wrestler Chuluu | A thickset man of 53 has sand in both ears. | His teacher left her silver belt to the first opponent who could put him down without disturbing the sand.
-The ring hangs over a marmot town. Chuluu explains that his teacher hated paying for collapsed roofs and shows the belt. He will take one more bout before the marmots come up. The last wrestler is digging his boot out with a spoon.
-- A marmot has offered to open a hole under Chuluu in return for a sack of roots.
-- The belt is holding up the ring's only stout prop and Chuluu needs a replacement.
-- Chuluu has sprained a knee and will accept a fall on a coat if nobody tells his pupils.
+Wrestler Chuluu | A thickset man of 53 has sand in both ears. | His teacher taught him that a man who disturbs the ground owes its master a hearing.
+A marmot stands in the wrestling ring holding up a silver belt. Chuluu shook down its winter burrow in his last fall. He needs a partner to show him how to land without moving the sand before the rest of the family comes up for damages.
+- The marmot wants a bout of its own and has already taken off its boots.
+- A pupil offers to lie under the sand and take the fall on his back.
+- The family have found a kitchen below the ring and want the cook to keep feeding them.
 Left there: to lower a falling man across one's thigh
 
 ## The Last Loose Feather
 4 | up a chimney of rock lined with white crane feathers
-Archer Solongo | A woman of 32 draws a string with her toes. | Her brother left his bow to whoever could loose an arrow past a nesting crane without making her rise.
-The crane sits between the firing ledge and a target of rolled hide. The bow shoots again by itself whenever a bird takes wing. Five archers hang pinned to the back wall. Solongo will lend her toe guard before the evening flight begins.
-- A fox has climbed up behind the nest and the crane has seen its shadow.
-- One pinned archer lives and wants an arrow through the cloth at his shoulder.
-- The target is full of grain and finches have found the hole in its back.
+Archer Solongo | A woman of 32 draws a string with her toes. | Her brother's arrows follow the first crane to fly. His daughter grew wings this autumn.
+Five archers hang pinned by their coats across the ledge. Every startled bird draws another shot from the bow. Solongo wants someone to loose the last arrow with their toes while she holds the nest steady. Her niece must fly south tonight.
+- A fox goes for the nest the moment Solongo takes her hands off the bow.
+- An archer knows the girl's winter call and begs to try it.
+- The last arrow carries a feather from the girl's own wing and turns towards her.
 Left there: to draw a short bow with the toes of one foot
 
 ## The Blue Coal Pan
 4 | through a smoke vent into a smith's pit beside the wall
-Bellows Boy Erke | A lanky youth of 18 wears a wet scarf over his nose. | His mistress left her soul iron to whoever could get it cold enough to wrap in silk.
-A lump of soul iron has burnt without shrinking since the smith died. Four men who tried water lie cooked in their coats by the vent. Erke offers silk for the trial because the pit roof is red hot and his bed is directly above it.
-- The smith's notes say the iron cooled once when the miners below stopped singing.
-- An imperial buyer has lined the silk with lead to make the parcel weigh more.
-- A draught now feeds the fire through the graves of the men who dug the pit.
+Bellows Boy Erke | A lanky youth of 18 wears a wet scarf over his nose. | His mistress paid the mine in silk. Now the iron calls her name each time he wraps it for the journey.
+Four men lie burnt beside the vent where they tried to cool the soul iron. Erke wants to carry it to his mistress's grave before the forge carts leave at dawn. Her horse has come back alone and put its nose against the hottest coal.
+- The iron sings the tune the diggers use to drown out the voices below.
+- An imperial buyer offers to carry it south if Erke will call the voice a fault in the metal.
+- The grave has started following the carts and the iron burns hotter with every step.
 Left there: to find a draught by the cool side of a coal
 
 ## The Dry River Hearse
 5 | down a bank of gravel inside the bend of a dry river
-Driver Khaliun | A square woman of 57 has a brass fare bowl strapped to her belt. | Her mother left a cart that runs on dry riverbeds to whoever could give a passenger a smooth ride.
-The cart runs as fast as the river did in flood. At every jolt it throws a passenger against the cliff. Eleven bodies lie at the first bend. Khaliun needs a driver to get her mother in her coffin to the family mound before the rains.
-- The coffin has a round bottom because the dead woman expected to go by boat.
-- A stowaway has lashed himself under the axle and calls out every stone he sees.
-- The river has started running again at the far end and the cart is picking up speed.
+Driver Khaliun | A square woman of 57 has a brass fare bowl strapped to her belt. | Her mother swore to drive the last family out before the river came back. The oath passed to Khaliun this morning.
+A hearse races down the dry bed as fast as the old flood. Eleven bodies lie where a jolt threw them at the first bend. Khaliun needs someone to balance her mother's coffin while she takes the last passengers aboard. Rain is falling upstream.
+- The family want the dead to ride in front to show the way.
+- A man under the axle calls out each stone in his dead mother's voice.
+- The river has reached the last bend and the family's sheep refuse to leave the gravel.
 Left there: to steer a cart by shifting a passenger's weight
 
 ## The Guest Knife School
-6 | under the low lintel of a tent carved into a south-facing cliff
+6 | under the low lintel of a school tent pitched against a south-facing cliff
 Pupil Ganzor | A wiry man of 74 wears a yellow bead on a single long braid. | His teacher freed every pupil who could end a supper with all the guests still friends. He has tried for 59 years.
-Two Red Threshold families sit facing one another over a boiled sheep. By the school's rule the carver gets the knives of everyone he sends home happy. The last six carvers lie under the table. Ganzor offers his lessons for help dividing the head.
+Two Red Threshold families sit down to a boiled sheep. Six carvers lie dead outside where the guests took back their knives after supper. Ganzor wants the head divided to both families' liking before anyone goes out to fetch a blade.
 - Both grandmothers expect the ears because each heard the first insult and spared the speaker.
 - A guest has filed his knife thin enough to break off in the joint.
 - Ganzor knows the feud ended yesterday and is afraid his friends will stop coming to supper.
@@ -366,11 +366,11 @@ Left there: to pass a knife hilt first while keeping hold of the edge
 
 ## The Sable Stair
 7 | up a northern larch by the little fur slippers nailed to its trunk
-Climber Odna | A light woman of 41 has a belt full of bark soles. | Her late climbing partner left a cache of winter sable to whoever could reach it by a different way each trip.
-Six paths of bark shoes lead to a fork high above the taiga. Each branch used twice snaps at the trunk. The snow below holds 15 broken bodies. Odna wants a new way up before a hungry pine marten ruins the fur.
-- The marten has lined its nest with the map showing which branches have already been used.
-- A wood family has hung a year's worth of drum hoops from the lowest unused limb.
-- Odna's partner came down by rope and the rope has grown into the bark.
+Climber Odna | A light woman of 41 has a belt full of bark soles. | Her partner broke the wood people's rule and used the same gap twice. Now every branch remembers a foot.
+Six trails of bark shoes climb towards the winter sable. Each limb used twice snaps off. The snow holds 15 broken bodies. Odna wants a fresh descent before the fur buyers come up the only route she has left.
+- A marten lines its nest with slippers from branches nobody has tried.
+- A family has hung the last good limb with drums that must stay till spring.
+- Her partner's rope has grown roots and the tree counts it as a branch.
 Left there: to take one's weight off a branch before it cracks
 
 ## The Borrowed Funeral
@@ -402,20 +402,20 @@ Left there: to part frozen wool along the grain with a breath
 
 ## The Lancer's Table
 15 | across a flat starstone sunk level with the high pasture
-Lance Bearer Yesui | A muscular woman of 60 balances a splinter of black stone on her thumbnail. | Her captain left his storm lance to whoever could serve tea on the stone without spilling a drop.
-A cup tips on the starstone and everything downhill takes its weight. The last spill drove an imperial army knee deep into rock and flattened the towns behind it. Yesui needs a steady hand to serve the captain's funeral tea before the summer storms roll in.
-- The cup has a rounded foot and the captain's saucer lies underneath the starstone.
-- An eagle has learnt to drop bones on the table to crack them open.
-- The captain's widow insists on butter in the tea and the added weight has bowed the lance.
+Lance Bearer Yesui | A muscular woman of 60 balances a splinter of black stone on her thumbnail. | She promised her captain tea at the first halt. He died in the saddle and his ten have kept riding since.
+A drop spilled here drives its weight into everything downhill. An imperial army lies knee deep in rock above a plain of flattened tents. Yesui needs a rider to balance the cup on her lance at a gallop so the ten can finally stop tonight.
+- The captain's mare keeps walking when the others halt to let him drink.
+- One rider insists the first drops belong to the sky and wind.
+- His widow wants butter in his tea and the extra weight bends the lance.
 Left there: to balance a full cup on a moving spear shaft
 
 ## The Khan's Small Chair
 18 | on hands and knees beneath a throne cut from a hill of chalk
-Seat Keeper Mandal | A short man of 82 has a folding stool tied to his back. | His khan left the right to call all twelve clans together to anyone who could give up the best seat at the feast.
-Every seat under the hill commands the obedience of everyone sitting lower down. Three kings have crawled in to beg their generals to get up. Mandal offers the khan's stool to a stranger because the feast ends at sunset and the generals have ordered a march south.
-- The stool unfolds another pair of legs whenever its owner tries to sit lower.
-- One general has ordered his men to dig a pit under the other guests.
-- The cook stands on the hill to stir the soup and has just learnt that everyone can hear her.
+Seat Keeper Mandal | A short man of 82 has a folding stool tied to his back. | He hopes to give up his khan's stool before the generals use it to call all twelve clans to war.
+Everyone seated below the stool obeys its owner. Three kings are on their knees begging their captains to rise. Mandal wants a guest to take the highest seat and invite everyone into their own tents. Even a khan can't give orders there. The march begins at sunset.
+- The stool grows another pair of legs whenever Mandal tries to step off.
+- One general orders his men to pull down their tents before the invitation comes.
+- The cook spreads her own tent over the stool and asks the generals to leave.
 Left there: to fold a stool under oneself without losing balance
 
 ## The Last Drum Hoop
@@ -447,20 +447,20 @@ Left there: to pick a wool thread out of linen by touch
 
 ## The Uphill Butter Race
 1 | after a pat of butter climbing the side of a grassy bowl
-Churn Boy Togoo | A boy of 15 with greasy knees carries a wooden sieve. | He wants to catch his family's winter fat before it reaches the hot stones on the crest.
-Every lump of butter here rolls towards the highest point it can see. A boy offers half a crock for help making a higher point than the ridge. His first attempt stands three crocks high and a dog is licking the bottom one.
-- A mounted archer has ridden along the ridge and the butter is following his hat.
-- The boy's grandmother has set out hot tea and the butter is climbing the steam.
-- A marmot has learnt to stand on its neighbours and is getting too fat to go home.
+Churn Boy Togoo | A boy of 15 with greasy knees carries a wooden sieve. | His grandmother promised butter to every tent that kept a cow alive through the ice. He's a crock short.
+The butter rolls towards the highest thing in sight. Togoo has stacked three crocks on the hill to catch it. He wants the herders to raise their tent poles together before the last pat melts. The richest man has brought a ladder.
+- The smallest tent has put a rider on its pole and the butter is climbing his boots.
+- Grandmother recognises the cow the rich man ate last winter on somebody else's lead rope.
+- A marmot stands on its neighbours and catches enough butter to stop up the burrow.
 Left there: to catch rolling grease on a cold blade
 
 ## The Courteous Burrow
 1 | backwards down a ramp polished by marmot bottoms
-Auntie Oyu | A little woman of 76 wears a cap trimmed with dried carrots. | She needs to get her sack of roots out before the marmots wake for supper.
-Inside the burrow everyone has to let the older party pass first. Oyu offers a share of her roots for an escort older than the marmot in the passage. He has a white muzzle and has been going out for a look at the weather since dawn.
-- The marmot has powdered his face with chalk to get ahead of his sisters.
-- A root has started to sprout and claims the age of the plant it came from.
-- Oyu's elder brother has arrived and insists on going in before she comes out.
+Auntie Oyu | A little woman of 76 wears a cap trimmed with dried carrots. | She fed the marmots through a frost. Now they call her aunt and expect her to settle their inheritance.
+A white-muzzled marmot blocks the burrow. He claims an archer's bow as eldest son. Oyu wants someone to count the thumbs in the family before the brothers dig up the weapon their ancestor used to shoot down the suns.
+- The eldest has painted a claw on each paw to look like a thumb.
+- A sister has brought the old archer's missing thumbs wrapped in bark.
+- The youngest offers Oyu the winter roots if she'll leave the seventh sun alone.
 Left there: to turn round in a passage narrower than one's shoulders
 
 ## The Pickled Echo
@@ -474,20 +474,20 @@ Left there: to dry a pinch of salt against one's wrist
 
 ## The Mitten Ford
 2 | along the line of wet handprints crossing a dry stream bed
-Fisher Selen | A woman of 29 with bare red feet wrings out a pair of mittens. | She needs her brother on the opposite bank to let go of his fishing rod.
-Here the hands of anyone wading work the feet of the person opposite. Selen's brother is reeling in a pike and she is dancing towards a deep pool. She offers the catch for a second pair of hands to walk him backwards onto dry land.
-- The brother has tied the line round his wrist and the pike is heading for Reed Lake.
-- A wrestler opposite is cracking his knuckles and his partner has gone down clutching both ankles.
-- Selen has spotted a dry crossing but must get her brother to point both thumbs left.
+Fisher Selen | A woman of 29 with bare red feet wrings out a pair of mittens. | Her brother promised to give up fishing before his marriage into a family that despises lake work.
+At this ford a man's fingers move the feet of whoever faces him. Selen dances towards deep water as her brother reels in his last pike. She wants him walked backwards with a pair of mittens before his bride arrives to hear his faults.
+- He tied the line to his wrist and the pike is heading for Reed Lake.
+- His bride has caught the other end of the line and won't let supper go.
+- His future father-in-law wants the rod for himself once the guests leave.
 Left there: to take a sideways step on slippery stones without crossing the feet
 
 ## The Sleeper's Hitch
 2 | past a row of horses tied to a snoring man's shadow
-Horse Minder Nasan | A very fat man of 56 sleeps with one eye open. | He pays in dried meat for someone to keep the flies off until the owners return.
-A sleeping person's shadow holds any knot tied in it. When the sleeper wakes the ropes come loose. Nasan has a dozen racehorses tied to his nose and a fly walking up it. The last stampede cost him two teeth and a saddle.
-- A rival rider is roasting pepper upwind to make Nasan sneeze.
-- The sun is setting and the shadow has drawn the horses across a clan's grazing road.
-- A mare has lain down asleep and her shadow falls conveniently across the rope ends.
+Horse Minder Nasan | A very fat man of 56 sleeps with one eye open. | He lent his shadow to the owners of the racehorses so they could sleep before the start. Now he needs another sleeper.
+A sleeper's shadow holds any rope till the first blink of waking. A dozen racehorses tug at Nasan's nose. Two owners have called him by the wrong name already. A third is asking his horse for the one name he must answer.
+- A rival wants to see which mares will run home before the start.
+- The sun drops and the shadow pulls the herd along a neighbour's grazing road.
+- A mare lies down across the rope ends. Her rider wants the best place at the start for her shadow.
 Left there: to knot a rope without shaking the far end
 
 ## The Bridegroom's Sleet
@@ -501,11 +501,11 @@ Left there: to speak distinctly through chattering teeth
 
 ## The Inside Racecourse
 3 | through the ribs of an unfinished racing saddle on a hilltop
-Saddler Mergen | A man of 24 with a twisted foot holds two little pennants. | He wants his apprentice to finish the race before a buyer takes the saddle away.
-On this course a horse gains the distance its rider thinks it has left to go. Confident riders are still at the start. The apprentice expects a long afternoon and has already gone through two fences. Mergen offers the saddle for a safe finish.
-- A rival has told the apprentice that the winning post stands on the far side of the wall.
-- The favourite's rider has shut his eyes and his horse is gathering itself for a tremendous leap.
-- A buyer is moving the finishing flag nearer to spare the last good fence.
+Saddler Mergen | A man of 24 with a twisted foot holds two little pennants. | His apprentice boasted she could ride to the wall and back by supper. The buyers have come to check.
+Here a horse travels as far as its rider thinks it has left to go. The apprentice expects a long ride and has shot past two waiting herds. Mergen waves both flags for someone to show her the finish before she reaches the wall.
+- Her father rides out with the evening kettle to make her think she's home.
+- A buyer wants her to see the sea and offers a herd for the unfinished saddle.
+- She shuts her eyes to picture the whole road back at once.
 Left there: to judge a gallop's length with the eyes shut
 
 ## The Smoke Hole Fishery
@@ -519,11 +519,11 @@ Left there: to spread a casting net from a kneeling position
 
 ## The Right Hand Quarry
 4 | between two banks of flint shaped like thumbs
-Knapper Arslan | A man of 51 carries his right hand in a padded bag. | He wants to get his cutters out before the evening shift starts work on the other side.
-Every blow struck here lands on the same spot on the opposite bank. Flint workers have chipped a row of steps into the far cliff through the bodies of their mates. Arslan offers a year's arrowheads for help signalling across before the heavy hammers come out.
-- A trapped cutter has begun tapping a call for help directly opposite the rescue party.
-- The far bank has a seam of loose stone that one well placed blow would bring down as a ramp.
-- A foreman wants the witnesses buried and has brought two oxen to drag a boulder off the edge.
+Knapper Arslan | A man of 51 carries his right hand in a padded bag. | He promised to bring his cutters home with both hands fit to speak the signs of the Flint.
+Every hammer blow lands on the opposite bank as well. The last shift cut steps through the men across the gap. Arslan holds his broken hand in a bag. He needs someone to sign the order to stop before the heavy hammers come out.
+- A cutter taps for help and the answering blows strike his mates.
+- The only man who can finish Arslan's sign has sworn never to work for him again.
+- The far crew read the sign backwards and start their heaviest swing.
 Left there: to place a hammer blow by sighting along the thumb
 
 ## The Hungry Hearth Rugs
@@ -537,20 +537,20 @@ Left there: to roll a rug from under a heavy load
 
 ## The Low Flying Ford
 6 | beneath a flock of geese standing still above a torrent
-Boatman Davaa | A lean man of 34 carries a paddle full of beak holes. | He needs to turn the lead goose before the flock sets off for warmer water.
-Here the river flows wherever the lead goose points her bill. Yesterday she preened her back and drowned the whole ferry queue on the bank behind her. Davaa offers a boatload of furs for help turning her downstream before she flies south over the winter camps.
-- A hunter has tied a fish to his saddle and is riding towards the camps.
-- The second goose has begun challenging for the lead and the river is tearing itself into forks.
-- The bird will follow the reflection of a white wing in a polished shield.
+Boatman Davaa | A lean man of 34 carries a paddle full of beak holes. | He lent the lead goose to a wedding party to bring water along their dry marriage road.
+The river follows the goose's bill. Yesterday she preened and drowned the whole ferry queue behind her. Tonight the bride goes home to her own people. Davaa needs the bird turned before the river follows her across the winter camps.
+- The bride stitched a fish into her saddle to keep the bird close.
+- The groom offers a herd for enough water to bring his own people along.
+- A polished wedding plate shows a white wing and the goose turns to greet it.
 Left there: to turn a swimming bird with a flash of reflected light
 
 ## The Wrong Side Wake
 7 | under a black felt hung out to dry on a burial mound
-Mourner Badam | A woman of 58 has sewn her coat on inside out. | She wants her husband back in his coffin before his creditors see him walking about.
-Here turning a dead person's coat inside out puts the wearer in the grave and the owner back on foot. A rack of burial coats stands beside 30 newly closed graves. Badam offers silver for help catching her husband and getting his coat back on him.
-- The husband is visiting each new grave to ask which wearer would like to stay buried.
-- A furrier has cut two burial coats into strips and sewn them into a single hat.
-- Badam's sister put on the coat for a joke and has begun clawing through the lid.
+Mourner Badam | A woman of 58 has sewn her coat on inside out. | She took her husband's coat back after his burial. Now his eldest wants to know who carries the family feud.
+Turn a burial coat inside out and its owner walks while the wearer lies buried. Beside 30 fresh graves Badam's husband is asking for his braids back. She wants him in his coat before his son rides out tonight to kill the man who killed him.
+- The dead man wants his son to hear how kindly his enemy looked after his horse.
+- A furrier has sewn both enemies' coats into the same blanket.
+- Badam's sister is under the lid in his place and can hear the son saddling up.
 Left there: to reverse a coat without letting go of either cuff
 
 ## The Whipstock Banquet
@@ -573,11 +573,11 @@ Left there: to lead a sheep uphill with a tuft of wool
 
 ## The Unhorsed Mile
 12 | into a strip of bare grass between two lines of saddled horses
-Remount Man Turgen | A man of 49 with a crushed ear crawls along a line of reins. | He wants to get his riders back into their own saddles before the war band turns east.
-Anyone who dismounts here changes places with the nearest person on foot, however far away. A whole banner got down to water its horses. The sick of nine provinces lie on the grass and armed riders have appeared beside their beds. Turgen offers remounts for help arranging the return.
-- A clerk has marked each bed on a hide but two patients shared a blanket.
-- Raiders have begun dismounting in pairs to get inside an imperial fortress.
-- A patient has stood up and now every rider who gets down lands on top of him.
+Remount Man Turgen | A man of 49 with a crushed ear crawls along a line of reins. | He promised to bring back his whole ten. He can find their horses and a great many strangers.
+Dismount here and you trade places with the nearest person on foot. A banner stopped for water and emptied the sickbeds of nine provinces. Turgen wants the patients lifted into saddles and the riders called home on foot before the war band turns east tonight.
+- A patient who has never ridden begs to stay with the horse that chose him.
+- A captain orders his riders to stay inside the fort where they landed.
+- The last rider has lost his legs and asks whether a friend can carry him home.
 Left there: to water a horse without taking either foot out of the stirrups
 
 ## The Uneven Peace
@@ -627,11 +627,11 @@ Left there: to mount from a moving cart without pulling on the bit
 
 ## The Curd Lodgers
 1 | through a cleft where flat white cheeses dry on strings
-Whey Uncle Gombo | A lean man of 72 sucks a scrap of leather. | His sisters put him out for selling the winter curds twice.
-Four disgraced dairy hands live on the whey that runs down from the White Ewes' summer camp. Today the stream runs clear. Gombo offers his last good milk bag for a quiet look uphill before the lodgers have to go home hungry.
-- An otter has dammed the channel with spoons and will trade them for a trout.
-- The milkers have taken to washing sores upstream. Gombo's eldest sister is diverting the whey to save him.
-- One lodger has dug a private pool and is fattening a pig for the Empire's winter market.
+Whey Uncle Gombo | A lean man of 72 sucks a scrap of leather. | He scoffed at his sisters for feeding the slowest walkers. They sent him to keep pace with them.
+Four dairy hands follow the White Ewes on swollen feet. The whey that usually runs down to them has stopped. Gombo offers his last milk bag for a look ahead. Tonight his sisters choose who gets the last place on the cart.
+- A sister has dammed the whey to make cheese for the walkers.
+- The quickest man keeps doubling back to carry the others' packs.
+- A traveller with no braid has given up his seat and nobody wants to say who fed them.
 Left there: to tell by touch how far milk has turned
 
 ## Three Days Under Canvas
@@ -645,20 +645,20 @@ Left there: to carry two full bowls up a bank in one hand
 
 ## The Ash Collar Camp
 2 | upwind of a ring of dogs with grey necks
-Dog Judge Chinbat | A bow-legged man of 51 scratches his chin with a flea comb. | He shelters dogs sentenced to death for taking mutton from inside the flock.
-Ash hides the white collars by which the shepherds know their dogs. Rain is coming across the grass. Chinbat offers a trained watch dog to anyone who helps him move the pack under cover. The first volunteer has lost a trouser leg.
-- A shepherd has come to pardon his dog. Three answer to the same whistle and he wants all three.
-- The smallest dog has found a lame ewe and is keeping the others off with some difficulty.
-- A wolf has rolled in the ash and learnt to sit for a scrap of liver.
+Dog Judge Chinbat | A bow-legged man of 51 scratches his chin with a flea comb. | He hides dogs condemned for taking sheep from the middle of the flock. He wants their owners to see where the pens stood before the move.
+Rain spots the ash on the dogs' white collars. Chinbat needs the old sheep ropes laid out before the shepherds recognise their dogs. The pack keeps circling a patch outside the ring. The last man to enter it lost a trouser leg.
+- Three dogs answer the same whistle and lead their owner to a trail of wolf hair.
+- A lame ewe lies outside the old rope. The smallest dog has kept her alive.
+- A wolf has rolled in ash and learnt to sit for liver.
 Left there: to separate fighting dogs with a rolled saddlecloth
 
 ## The Pockets of Shimen
 2 | under a loose facing stone on the grass side of the wall
-Pea Cook Badam | A square woman of 60 wears a fort cook's apron. | She feeds the wall guards' retired parents out of rations for soldiers who deserted.
-In rooms between the two faces of the wall 30 old people shell peas. A clerk is tapping the masonry outside to find loose stone. Badam offers a sack of tea for a diversion before he finds the extra mouths. Two grandfathers have fetched their slings.
-- The clerk's father lives here and has been tapping back to ask for tobacco.
-- The peas carry the fort seal in red dye. A grandmother has spilt a basket through an arrow slit.
-- A mason has opened the outer face for repairs and wants his mother admitted before he closes it.
+Pea Cook Badam | A square woman of 60 wears a fort cook's apron. | She takes the guards' parents along with the tea caravans and draws rations in the names of deserters.
+In the gap between the wall faces 30 old travellers shell peas for the road. A clerk taps along the stone counting mouths. Badam needs the camels brought round before he reaches the opening. Two grandfathers have fetched their slings.
+- The clerk's father taps back to ask whether his son is coming along this year.
+- The fort seal shows red on every pea and a grandmother has spilt a basket in the gap.
+- The family guarding the pass wants its unpaid sheep before the camels cross.
 Left there: to find hollow stone with the butt of a knife
 
 ## The Last Leg Club
@@ -681,11 +681,11 @@ Left there: to pin loose cloth to felt with a thrown skewer
 
 ## The Low Roof Riders
 3 | crawling beneath the turf overhang where the ponies go down on their knees
-Bank Rider Buga | A very tall man of 33 has grass roots in his hair. | He trains messengers to ride beneath the banks past archers who collect private tolls.
-A buried stream has cut a riding track beneath the grass. Whole families sleep in the dry bends. A practice arrow has just come through the roof into the soup. Buga offers free passage for a scout to locate the hole from above.
-- A pupil has sold the route to the toll keeper for a saddle and wants protection from the families.
-- A marmot colony has thinned the roof. The next drove of yaks will come through into the beds.
-- A Crane archer is shooting at the sound of hooves to win a bet. His sister holds the stakes.
+Bank Rider Buga | A very tall man of 33 has grass roots in his hair. | He carries warnings for families who won't graze along another clan's road even to outrun a war band.
+Ponies kneel to enter a stream bed under the turf. A red arrow has come through into Buga's soup. He wants eyes above to see who fired it before his pupils carry a stranger's call to war through every camp tonight.
+- A pupil saw his father's colours on the shaft and has already saddled up.
+- A drove of yaks overhead is pressing the bank down on the ponies' backs.
+- A Crane archer wants his shaft back. He was trying to warn his sister below.
 Left there: to slide down a pony's flank and ride under its neck
 
 ## The Red Wash House
@@ -717,38 +717,38 @@ Left there: to recognise a sleeper by the rhythm of their breath
 
 ## The Bitter Saddle Ward
 6 | past the bitter smell of crushed herbs in a fold of the summer grounds
-Sand Nurse Erkhem | A fat man of 40 walks on two wooden feet. | He nurses riders who caught a wasting sickness from sharing prize saddles at Sixty Wheels.
-The sick sit in holes with their legs buried in hot sand. Beyond them stand 80 pairs of boots still full to the ankle. Erkhem offers his race mare for the silver saddle that started it all. Its owner is entering another race tomorrow.
-- The owner has given the saddle to a healer who cuts off silver filings to sell as a cure.
-- A groom has sewn the infected padding into six cheap saddles and kept the silver for himself.
-- The mare recognises the saddle by smell and bolts towards home whenever it comes near.
+Sand Nurse Erkhem | A fat man of 40 walks on two wooden feet. | He took a racing saddle as payment for nursing a dying rider. He never asked the horse if it agreed.
+The sick sit buried to the knees in sand. Beyond them stand 80 pairs of boots full to the ankle. Everyone who rides on the silver saddle loses the use of both feet. Erkhem begs for the mare that first wore it before tomorrow's race.
+- Her old rider's family want the saddle hung up for the mare to judge at auction.
+- A groom has put the silver on a fresh saddle and kept the padding for his son.
+- The mare will come to the smell of the sand where her rider slept.
 Left there: to steer a galloping horse with the weight of one hip
 
 ## The Bankside Parliament
 7 | between willow screens on an island that drifts with the spring floods
-Ladle Speaker Undral | A woman of 77 with webbed hands sits in a fish basket. | Her Reed Lake relations vote each spring on which fishing grounds to sink beneath the flood for spawning beds.
-Each voter carries a ladle. Where a majority pour water the bank gives way down to bedrock. Seven camps went under last spring. Undral offers a boatload of smoked pike for someone to move a sleeping camp before the last ladles tip.
-- The sleepers have taken poppy tea for toothache. Only their oxen are fit to drive.
-- The voters have seen poisoned fish downstream and want the flood to wash the poison out before supper.
-- A camp elder has dug a trench to turn the flood on his brother's better pasture.
+Ladle Speaker Undral | A woman of 77 with webbed hands sits in a fish basket. | Her kin each pour a ladle for the bank they want flooded to give the pike a place to spawn.
+The bank with the most ladles sinks to bedrock. Seven camps went under last spring. Today every ladle points at the tents of riders who refuse to eat fish. Undral wants their carts hitched before the vote. The riders won't touch a fish rope.
+- A cook recognises the men who begged him for dried pike during the ice.
+- The riders offer the oxen to anyone who'll bring their tents out unseen.
+- A fisher pours early and the first cart sinks to the hubs.
 Left there: to feel a bank about to slip through the soles of one's feet
 
 ## The Bowyers Under Snow
 8 | through a snow tunnel braced with pairs of bent horns
-Snow Bowyer Gan | A narrow man of 48 has a groove across his cheek from a bowstring. | His Flint kinsfolk make bows strong enough to shoot through hills and live under snow to catch stray shafts.
-An arrow comes through six ridges of packed snow and splits a kettle. The bowyers mark its depth beside the names of 43 dead testers. Gan offers the bow to anyone who finds out why the shaft turned towards the kitchen.
-- The cook melts down spent arrowheads for pots. Each new shaft seeks the iron of its fellows.
-- A rival bowyer has slipped a strip of homing pigeon's bone under the grip. Its loft stands above the stove.
-- The tester aimed at the cook because she sold his design. He is asking for a second shaft.
+Snow Bowyer Gan | A narrow man of 48 has a groove across his cheek from a bowstring. | His Flint kin shoot through hills. They test bows in the drifts before they sell to either side of a feud.
+An arrow crosses six ridges of snow and splits the kettle between two buyers. Gan has cut 43 dead testers' names into the horn braces. He wants the buyers to read the marks before they call the shot a breach of the cooks' peace.
+- The cook melted spent points into the kettle. Fresh arrows follow the old iron.
+- One buyer recognises the sign his brother cut before changing sides.
+- A tester asks to shoot again with the kettle out in front of the line.
 Left there: to tell which way a bow will twist by stroking the horn
 
 ## The Milk Tooth Colony
 10 | across a field of shed teeth as big as lambing pens
-Foal Dentist Khaliun | A small woman of 32 files a tooth with a strip of sandstone. | Her family of mare spirits breeds foals large enough to graze above the clouds and keeps them away from ordinary grass.
-A foal noses under the fence for a fallen apple. One bite takes the turf off a valley along with two winter camps. Khaliun offers a sack of sky oats for help weaning it before its mother comes down to feed the rest.
-- A horse dealer has planted apples along the track to the capital to lure the foal into a sale yard.
-- Its mother has a split teat and will stand still for anyone carrying warm grease.
-- The foal is cutting a tooth and wants hard wood. The nearest forest holds the winter camps of nine clans.
+Foal Dentist Khaliun | A small woman of 32 files a tooth with a strip of sandstone. | Her mare kin graze above the clouds. She files the milk teeth that pull whole pastures up by the roots.
+A foal tries to bite the bell off its first halter. One snap takes two winter camps off the grass. Khaliun asks for a rider who knows the weaning song before the dam hears that bell and brings the whole sky herd down.
+- A dealer rings the matching bell on his lead mare to draw the foal south.
+- The dam has sore teats and wants the foal put on grass today.
+- The foal wants a branch to chew. Its lips already touch the northern wood.
 Left there: to ease a sore jaw by pressing under the ear
 
 ## The South Facing Exiles
@@ -771,11 +771,11 @@ Left there: to keep a coal alive in a fold of wet felt
 
 ## The Guests of Honour
 18 | along a carpet laid under the grass towards a feast heard through the turf
-Gag Steward Odon | A man of 55 in a patched robe pours tea for seated figures in crowns. | He shelters deposed rulers whose followers must obey any order they hear in their ruler's own voice.
-At each place a gag lies beside a bowl. One guest asks for water and outside the hill the armies of three kingdoms turn aside to dam the rivers. Odon offers a royal seal for a silent way to ask the guests what they need.
-- One guest can give orders by coughing in the rhythm of a cavalry drum. He wants his throne back.
-- The interpreter has been reading lips and selling the orders in bottles to the Empire's generals.
-- A guest has swallowed a fish bone. Her first cry will bring every archer of the Cranes to her aid.
+Gag Steward Odon | A man of 55 in a patched robe pours tea for seated figures in crowns. | He takes in rulers whose people rode away. Their last followers still obey every word they hear at his fire.
+A gag lies beside each guest bowl. One khan asks for water and the armies of three kingdoms march to dam the rivers. Odon needs a Flint hand speaker before the next course. He promised his guests they could order their own supper.
+- A khan beats the cavalry call on his cup and asks for his banner back.
+- An interpreter has offered to speak for the guests if they lend him their voices till dawn.
+- A Crane has swallowed a fish bone. Her first cry will summon every archer in her flight.
 Left there: to order a meal with the fingers of one hand
 
 ## The Far Marriages
@@ -793,34 +793,34 @@ Crown Herd Tulgat | A shepherd of 81 wears a dozen little thrones as belt buckle
 Below the flock the capitals of the earth wobble on broad woolly backs. A ram rubs against a post and the Empire's wall splits from end to end. Tulgat offers safe passage to any country for help separating two rams about to butt heads.
 - A khan has smeared both rams with rutting scent to break the wall. His saddle bag holds the antidote.
 - One ram sees its rival in the brass roof of a palace. A strip of felt would cover it.
-- The shearers have tied the rams together by their fleeces. The knot lies under a town full of sleeping people.
+- The shearers have tied the rams together by their fleeces. The knot lies under a camp full of sleeping people.
 Left there: to turn a charging ram by covering one eye
 
 ## The Butter Steps
 1 | down a flight of greasy steps cut in the bank of a summer stream
-Churn Girl Anu | A girl of 15 rolls a milk skin with her foot. | She found that each step shakes a skin exactly as much as a day's ride.
-A broken dairy cart stands at the top. Below it skins of mare's milk bounce down the steps into a shallow pool. Anu offers half the butter for help catching them before they burst. A duck has learnt to open the ties.
-- The duck belongs to a rival dairy hand who pays it in curds for each empty skin.
-- Anu's last skin holds her father's best milk wine. He is coming down the steps with guests.
-- A loose step shakes the butter straight back into milk. A wedge of bone would steady it.
+Churn Girl Anu | A girl of 15 rolls a milk skin with her foot. | She must finish a day's churning for the lame drivers left behind when the dairy carts moved.
+Each step jolts a milk skin as much as a day's ride. Anu sends the skins rolling down three at a time. She needs someone below to catch the butter before it reaches the pool. A duck is undoing the ties faster than she can knot them.
+- The last driver insists on walking his own share down despite his bad hip.
+- Her father has promised the first butter to guests who travel faster than the carts.
+- A loose step churns backwards and the drivers are getting milk for supper.
 Left there: to judge the thickness of cream through a leather bag
 
 ## The Spare Sole Pavement
-1 | over a patch of paving worn into the shapes of bare feet
-Boot Uncle Yadam | A man of 65 in mismatched boots carries a bucket of hoof glue. | He has reopened a fort cobbler's yard where leather pressed into a footprint takes the shape of the foot that made it.
-Two dozen scraps of wet hide curl into soles on the paving. Yadam offers boots for a pair of fresh prints before the fort riders collect their order. Every surviving print belongs to the same bow-legged sentry with a sore left heel.
-- The sentry comes back each night to stamp out rival prints because Yadam pays him by the pair.
-- A camel has trodden on the officers' row. The captain wants the wide ones for snow.
-- The glue has stuck a barefoot thief to the paving. He knows where the good hides went.
+1 | over flat river stones worn into the shapes of bare feet
+Boot Uncle Yadam | A man of 65 in mismatched boots carries a bucket of hoof glue. | He fits boots to the footprints left by people who failed the ride to the City and walked all the way back.
+Press wet hide on a print and it curls into a sole to fit the walker. Two dozen pairs wait on the stones. Yadam needs help finding the last rider before the rain. Her prints turn back towards the moving City halfway through the row.
+- She left her boots for someone in the Tail and wants no one to know.
+- The tracks of a grey horse stop beside her bare heels.
+- A sentry has stamped over every print he recognises from the fort.
 Left there: to pad a blister with a shaving of fresh hide
 
 ## The Reed Needle Bed
 1 | through a mat of reeds sewn together with horsehair
-Net Aunt Suvd | A smiling woman of 49 has a needle tucked through each cuff. | She has planted the last seeds from a Reed Lake garden that grew needles for sewing nets.
-Each ripe stalk splits to show a bone needle with an eye. Suvd promises a bundle for help harvesting before the geese settle. The first picker sits on a stool while his wife pulls the crop out of his trousers.
-- A goose has swallowed the only stalk still bearing seed and is trying to take off.
-- A net buyer wants the garden burnt before his customers learn how cheaply needles grow.
-- The needles have threaded themselves on a passing horse's tail. Its rider thinks the tugging means wolves.
+Net Aunt Suvd | A smiling woman of 49 has a needle tucked through each cuff. | She tows the last mat of needle reeds behind the tents. Her neighbours want it cut loose before the crossing.
+Each stalk splits to show a bone needle with an eye. The reeds have started sewing the boats together by their towropes. Suvd wants the needles picked before the swimming horses turn for open water. Her first helper is sewn to his stool.
+- A goose has swallowed the stalk that bears next year's seed.
+- A fisher wants the boats left joined to take his whole tent across.
+- The needles have threaded a mare's tail and the rider thinks she's shying at wolves.
 Left there: to thread a needle in a crosswind
 
 ## The Spare Rib Span
@@ -834,29 +834,29 @@ Left there: to prise jaws apart with a twisted strap
 
 ## The Hollow Hay Rick
 2 | under a thatch of standing grass on the crest of a bare hill
-Fodder Mistress Burte | A short woman of 58 has hay sticking out of both ears. | She has opened a buried fodder store that dries anything inside by drawing the wet into its roof.
-Crisp green hay lines a chamber under the hill. A shepherd crawls out with lips cracked wide enough to bleed. Burte offers winter feed for two horses to whoever gets his brother out before the roof starts dripping again.
-- The brother went in for his wages. Burte has hidden the pay bag under the lowest bale.
-- The wet roof has sprouted a crop of mushrooms that put the pickers to sleep.
-- A thirsty herd is licking the roof bare. One more hoof through the thatch will flood the store.
+Fodder Mistress Burte | A short woman of 58 has hay sticking out of both ears. | She kept her winter hay dry under this hill by letting the thatch draw water out of everything below.
+A shepherd crawls out with split lips. His brother is still inside stacking hay against the next iron snow. Burte offers feed for two horses if somebody can call him out. His cousins have begun to drive their thirsty flock onto the wet roof.
+- The brother won't leave until Burte names the tents she'll feed first.
+- A healer wants the dry hollow for a man who nearly drowned.
+- The flock licks the thatch bare and the first hoof breaks through.
 Left there: to breathe through damp wool without taking in dust
 
 ## The Whip Clay Pits
 2 | following the crack of a whip below the salt crust
-Potter of Reins Bold | A thick man of 26 wears a clay apron split down the front. | He fires clay in a Salt Rider kiln where every lash on the floor gives the heat of a dung fire.
-A row of milk pots turns red at each stroke. Bold drops his whip to nurse a blistered palm. He offers a pot that will stand a fall from horseback for help finishing the firing before the salt crust caves in.
-- A drover is beating his oxen overhead and the pots have begun to melt.
-- The apprentice has sealed a live fox in a jar to make a pot that yelps at thieves.
-- Salt water leaks through a crack. Bold has enough clay to plug it if somebody breaks the wedding set.
+Potter of Reins Bold | A thick man of 26 wears a clay apron split down the front. | The Salt Riders pay him to make pots that can fall off a yak. Every whip crack under the crust fires a batch.
+Milk pots glow red in a hollow under the salt. Bold lays his whip down and the pots get hotter. He needs a rider to stop the drivers overhead cracking theirs before the crust gives way under the loaded train.
+- The drivers are whipping the ground to make a tired yak walk for its missing master.
+- An apprentice has taught the echoes to answer to save Bold's hands.
+- Salt water leaks in. Bold can plug the hole with the clay promised for a wedding.
 Left there: to crack a wet lash with a short turn of the wrist
 
 ## The Moulting Tower
 3 | climbing a ladder of eagle perches on the sheltered side of a cliff
-Quill Dealer Toli | A woman of 31 has yellow eyes and feathered elbows. | She has baited a ruined Crane watchtower that grows a flight feather for each arrow shot from the top.
-The stairs bristle with feathers long enough to fletch a dozen arrows apiece. Below, a hunter limps after an arrow lodged in his boot. Toli offers a sheaf of shafts to get the bow away from her excited apprentice.
-- The apprentice is shooting at a hawk that has carried off his purse. It nests under the top step.
-- A Crane patrol has seen the flights and takes them for a call to muster.
-- The new feathers lift the tower a handspan with every gust. The ladder has come clear of the ground.
+Quill Dealer Toli | A woman of 31 has yellow eyes and feathered elbows. | She unfolds a Crane lookout of lashed poles above the ledge. Each shot from it grows a flight feather.
+A dozen bowmen cling to the poles as the new feathers lift them off the ledge. Toli wants the shots stopped before the wind takes the lookout over the marsh. Her apprentice is still shooting to pay off his yellow apprenticeship bead in quills.
+- His teacher promised to release him at sunset if he fills her last sack.
+- A patrol takes the shots for a muster and starts the battle dance below.
+- A hunter has tied his horse to the ladder and its front feet have left the ground.
 Left there: to straighten a bent flight feather with breath and thumb
 
 ## The Furrow Fans
@@ -870,20 +870,20 @@ Left there: to scatter a handful of grit in a narrow strip
 
 ## The Saddle Tree Nursery
 4 | through a fence of live larch branches bent into stirrups
-Graft Mother Otgon | A woman of 70 trims twigs with a curved thumbnail. | She grows wooden saddle frames on a stand of larches planted by riders who had no time for joinery.
-A fresh saddle closes round the first warm back it touches. Six dead ponies hang among the branches. Otgon offers her only tame saddle for help cutting a rider loose before the tree draws him up to join them.
-- The rider stole a green saddle to win a race. His friends are cutting down the whole tree to free him.
-- The trunk bleeds pitch that sets hard on steel. Otgon keeps a bone saw in her bedding.
-- A larch spirit wants the rider to carry its seedlings south and will open the saddle for a witnessed braid.
+Graft Mother Otgon | A woman of 70 trims twigs with a curved thumbnail. | Riders call her a coward for working under trees. They come after dark for the saddle frames she grows there.
+Every green saddle closes on the first warm back it touches. Six dead ponies hang from the larches. Otgon needs riders to cut a man loose before the branch lifts him. His friends don't want anyone to see them coming out of the wood.
+- The trapped man is the loudest singer of the song about cowardly woodworkers.
+- His friends brought steel axes and the pitch sets hard on iron.
+- A larch asks for a ride south for its seedlings and wants a witness to the bargain.
 Left there: to find the grain of wood with a fingernail
 
 ## The Deep Tea Press
 4 | under a slab of black tea wedged across a ravine
-Brick Taster Uugan | A man of 54 has brown teeth and a flattened ear. | He has started using a caravan press that draws the weight of every loaded camel nearby onto one stone.
-The camels above walk lightly enough to leave no prints. Under the stone lie tea bricks stamped with the faces of the last eight workers. Uugan offers a camel load of tea to anyone who can clear the jam before the next caravan passes.
-- A worker's silver ear pick holds the stone up. His widow is reaching for it with tongs.
-- The caravan is carrying hollow jars. Uugan's partner is filling them with water to crush him.
-- A tea buyer has crawled under the slab to change the stamp to that of a dearer garden.
+Brick Taster Uugan | A man of 54 has brown teeth and a flattened ear. | He pressed the winter tea with the weight of passing camels to spare a team too lame to pull.
+The train above leaves no tracks. Its whole weight rests on a stone below. Eight workers' faces mark the bricks. Uugan wants the drivers to unload before the next camel kneels. They say no beast that walks so lightly needs a rest.
+- A worker has wedged the press with her silver ear pick and calls for a longer pin.
+- The drivers want their full freight paid before they take a bale off.
+- A runaway crawls under the stone to scrape his face off the tea bound for the fort.
 Left there: to ease a heavy stone sideways on dry tea leaves
 
 ## The Blue Bead Loft
@@ -897,11 +897,11 @@ Left there: to turn a headlong collision into a rolling embrace
 
 ## The Brass Fish Ladder
 6 | down a series of brass pools beside a frozen fall
-Scale Smith Zorigt | A broad man of 47 has silver scales across his scalp. | He has patched a fish ladder that lets anything swimming upstream grow large enough to clear the next rise.
-Minnows leap into the lowest pool. At the top a pike swallows a boat and nine Reed Lake fishermen in one gulp. Zorigt offers its weight in silver scales for help opening the side channel before the pike reaches the spawning shallows.
-- The boat is still afloat in the pike's stomach. Its crew are rowing hard towards daylight.
-- A bear has learnt to swim up the ladder and sits astride the side channel eating the catch.
-- The side channel leads back into the lowest pool. A brass partition has been fitted the wrong way round.
+Scale Smith Zorigt | A broad man of 47 has silver scales across his scalp. | He built the pools to carry the spring catch uphill to families who won't come down to the fishing tents.
+Each fish grows large enough to jump to the next brass pool. A pike at the top swallows a boat and nine fishers. Zorigt wants the families above to turn their watering channel aside before the next leap brings the pike among their lambs.
+- The fishers are rowing inside the pike and someone recognises a brother's song.
+- A herder wants the pike for winter meat and has sent for the longest horse ropes.
+- A grandmother opens her tent flap and calls the pike by her mother's name.
 Left there: to leap out of deep water with both hands full
 
 ## The Felt Siege Roll
@@ -924,20 +924,20 @@ Left there: to read raised letters backwards by touch
 
 ## The Long Shadow Causeway
 10 | along the shadow of a single standing milestone at sunset
-Road Widow Mungun | A woman of 56 draws a black line with a stick of charcoal. | She has cleared a road for the Long Reins that shortens every journey by laying the far end over the near one.
-The far end of the road lies across the western salt lakes. Brine pours through the ruts into a hundred valleys of lambing grass. Mungun offers a day's journey to anywhere for help swinging the milestone round before the flocks drown.
-- Her husband is coming along the road with a herd. Turning the stone now will strand him in deep salt.
-- A toll collector has set the stone in lead and is taking a sheep from each family climbing to safety.
-- The only dry place within reach is a fort yard packed with the Empire's cavalry.
+Road Widow Mungun | A woman of 56 draws a black line with a stick of charcoal. | She promised a Long Reins bride one last visit home. Her milestone lays the far end of a journey across the near one.
+The bride asked for the lake of her childhood. Brine pours from the western salt flats into a hundred lambing hollows. Mungun wants the bride to show her where the family camp went before the last lambs drown. The bride has forgotten the way.
+- Her husband is leading the wedding herd across the shadow and cannot turn on the narrow road.
+- A guide knows the way by the stars and wants the lamps put out.
+- The bride remembers a drinking song and every yak along the road turns west.
 Left there: to measure a road's slope with a drop of grease
 
 ## The Horsehair Breakwater
 12 | over a dune under which the sea beats against a woven wall
-Shore Weaver Khad | A small man of 74 plaits wet horsehair with his toes. | He has begun to unpick a barrier woven from the tails of horses that once drove the eastern sea back.
-Every freed tail becomes a horse and gallops inland. Behind it a ridge of water follows as high as the taiga. Three river valleys have already filled with sea fish. Khad offers the horses for help weaving a patch before the tide turns.
-- The horses will swim back for salt. Khad sold his supply to a passing caravan this morning.
-- A drowned city on the seaward side has hooked the loose ends and is pulling itself ashore.
-- The patch needs hair from a living mare. The only mare here belongs to a wave with teeth.
+Shore Weaver Khad | A small man of 74 plaits wet horsehair with his toes. | He freed the tail of the mare that carried his family inland when the sea came over the grass.
+Each loose tail in the woven wall becomes a horse with a wave behind it as high as the taiga. Three river valleys are full of sea fish. Khad needs the mare to lead the herd back before high tide. He can't bear to tie her in again.
+- She comes for salt and stops where the last wave broke.
+- A drowned camp has tied its tent ropes to the tails and is hauling itself ashore.
+- The mare offers her mane for the patch if Khad will swim beside her.
 Left there: to splice two wet cords with bare toes
 
 ## The Winter Marrow Forge
@@ -960,11 +960,11 @@ Left there: to lift a wet stain with a pinch of dry earth
 
 ## The High Salt Pans
 23 | up a white slope to terraces above the weather
-Sky Salter Zandan | A heavy woman of 68 tests the air on her tongue. | She has reopened the pans where the Salt Riders once dried out clouds to make salt fine enough for a khan.
-A terrace fills with clouds and drains into a sack. Far below, the rivers of seven kingdoms shrink to threads. Their rulers have sent crowns for weighing against a single rain cloud. Zandan offers a sack for help breaking the crust before the last clouds set.
-- The crowns are full of lead. Her scales have tipped and emptied the stored rain into one valley.
-- A salt merchant has driven his yaks onto the crust to stamp it hard before the price falls.
-- The oldest terrace holds a sea storm in dry flakes. A cook has sprinkled them over hot broth.
+Sky Salter Zandan | A heavy woman of 68 tests the air on her tongue. | She dried the first clouds to pay for a salt train whose yaks never came down from the pass.
+Clouds harden into salt above the weather. The rivers of seven kingdoms have nearly run dry. Zandan hears bells in the crust. She wants the lost yaks freed before the kings break the pans for rain. Their drivers count as living while the herd walks.
+- The heirs brought hammers to settle their fathers' estates before the beasts get loose.
+- A salt merchant hears his own bell and drives his team up to answer.
+- The first crack lets a sea storm out over the waiting drivers.
 Left there: to draw a cup of water from morning mist
 
 ## The Axle of Noon
@@ -978,38 +978,38 @@ Left there: to grease a turning axle without getting a sleeve caught
 
 ## The Mare's Lower Lip
 1 | between two slips of turf under a disused milking line
-Erdene Soft Hands | A woman of 72 sits with both wrists in cold water. | Her mother could put a charging herd to sleep. A frightened mare killed her in her sleep, so she wanted a pupil who could tell fear from rest.
-A grey mare stands asleep over a roll of hide. On the exposed end somebody has drawn a horse with its lower lip hanging loose and a hand taking the roll. The mare has her lips pressed tight. Erdene shows the bruises on her wrists.
-- Smoke from a dung fire carries the smell of the wolves that slept on the dung heap.
-- A tooth has split and the mare will let a woman feel along her jaw.
-- A buyer wants the drawings for breaking stolen horses and has brought a sleeping draught.
+Erdene Soft Hands | A woman of 72 sits with both wrists in cold water. | Her mother could put a whole herd to sleep. Erdene promised to carry her last lesson to the mares that still keep watch for her.
+A grey mare stands with her eyes shut over a roll of hide. Erdene needs it for tonight's lesson. The painted mare on the end has a loose lower lip. This one's mouth is clamped tight. Erdene shows what happened to her wrists when she reached under too soon.
+- The mare smells wolves on the bedding the riders brought to soften the ground.
+- A split tooth keeps her jaw tight. She'll let her old rider feel for it.
+- A dealer has promised the fort a sleeping herd by morning and wants the roll.
 Left there: to feel a sleeping horse begin to dream
 
 ## The Quiet Axle
 1 | up a dry wash behind a pair of upright cart shafts
-Togor the Younger | A boy of 14 with a deep voice pushes a wheel taller than himself. | His grandfather took a hundred carts through a sleeping army and died under the last one. He left his grease horn to a driver who could hear a cracked axle.
-Three loaded carts coast down a slight slope towards a wall of wool bales. A silver horn hangs under each bed. Two horns ring with every turn of the wheels. A cut across the boy's palm fits the teeth inside one of those two horns.
-- The silent cart carries a wounded scout who begs to be taken past the bales.
-- A wheelwright has stuffed wool into a good horn to keep the secret in his family.
-- The bales have begun to slide towards the gully where Togor's sister is gathering fuel.
+Togor the Younger | A boy of 14 with a deep voice pushes a wheel taller than himself. | His grandfather taught him to listen for a split under load. Tonight he has to choose which cart will carry the camp's oldest riders over the ice.
+Three carts coast downhill towards wool bales. A silver horn under each bed sounds when the axle bends. Two ring together. Togor wants someone to ride beside the quiet wheel. His grandfather's grease horn is wedged in the hub.
+- The silent cart carries a wounded scout who knows the ice broke at noon.
+- A wheelwright packed wool round the split to keep his team at the front.
+- The elders insist on riding the test run with their winter loads.
 Left there: to hear a split in wood under load
 
 ## The Last Blue Thread
 1 | beneath a bank where a strip of blue sash trails in the shallows
-Seamstress Ujin | A square woman of 39 holds a strip of silk between her toes. | Her teacher sewed severed limbs back on in the saddle. Fever took him before he could teach her how to end the stitch without cutting off the blood.
-A fresh sheep's heart beats in a wooden dish. A needle works its way round a cut in the heart. Each time the thread draws tight the heart stops. On the dish the healer has carved a loose loop round a grain of barley.
-- Ujin needs the stitch before her brother's crushed hand turns black.
-- The heart belongs to a ram that still walks and follows the dish wherever it goes.
-- The healer's son will trade his father's needle for a promise to teach the loose riders first.
+Seamstress Ujin | A square woman of 39 holds a strip of silk between her toes. | She once stitched a rider's hand so tight he lost his grip on the reins. Tonight the loose riders need her to save the hand of the only man who can lead their team.
+A sheep's heart beats in a dish beside a strip of blue sash. Ujin's stitch closes the cut and stops the beat. She needs a steady hand to hold a barley grain under the loop while she pulls. Outside the team is already moving.
+- The driver is her brother. He'd rather lose a hand than let the carts fall behind.
+- A ram follows the dish and stumbles with every pull.
+- The City's healer wants her sash back before anyone sees her helping Downwind.
 Left there: to tie a stitch that gives with the pulse
 
 ## The Short Cast
 2 | down the chalk face below a hawk's feeding ledge
-Falconer Yalgu | A bald man of 56 wears a thick glove on his head. | His wife could bring down a storm lance with a hawk line. Lightning killed her when she held on too long. She left the line to whoever lets go in time.
-A hawk of plaited rawhide dives at a red tassel. Its line runs through a row of clay fists. As the tassel brushes the ground every closed fist bursts. The open hands still bear the paint on their nails. Yalgu offers a practice line.
-- A live hawk has taken the tassel for prey and caught a foot in the plait.
-- Yalgu's rival has smeared the practice line with glue and waits below with a net.
-- A rider above is flying a stolen lance and offers a remount for safe passage.
+Falconer Yalgu | A bald man of 56 wears a thick glove on his head. | His wife taught him to cast a hawk line across a storm lance. He hung on too long and pulled her out of the sky. Now he needs someone to catch the lances coming down riderless.
+A rawhide hawk dives at a red tassel. Along the line every clay fist still shut when the tassel hits the ground bursts into powder. Yalgu asks for an open hand before the first loose lance drops into the hunting camp below.
+- His wife's hawk recognises the tassel and dives with the practice bird.
+- A young lancer has tied himself to his weapon to keep it from falling.
+- An old hunter offers his glove if the falling iron can be turned away from the eyries.
 Left there: to shed a taut line without losing skin
 
 ## The Guest's Knife Rest
@@ -1023,20 +1023,20 @@ Left there: to pin two wrists with one forearm
 
 ## The White Heel Marks
 2 | across a patch of bare clay behind the wrestling ground of a winter camp
-Boro Long Back | A stooping man of 32 walks with a crutch under each arm. | His aunt threw nine mounted men with one turn of her hips. She died of a broken neck trying ten. She left her belt to whoever can fall safely.
-A stuffed ox swings low over a circle of frozen clay. White paint marks the places where a pair of heels, a hip and a shoulder should land in turn. Beyond the shoulder print lies a belt wide enough to support a broken back.
-- Boro wants to try again and needs someone to catch him if his knees give way.
-- A champion has moved the shoulder mark to keep his younger sister out of the ring.
-- Thaw has exposed the ox's iron horn and the leather cover lies under the sweep of its head.
+Boro Long Back | A stooping man of 32 walks with a crutch under each arm. | His aunt threw nine mounted men in a morning. His family expect him to do as well before they trust him to harden the new Marrow riders. His knees gave way yesterday.
+A stuffed ox swings across frozen clay. Boro wants a pupil to show the riders how to fall under a mount before they bring a live bull in. White heel marks turn sideways where his aunt rolled out. His own tracks end under the horns.
+- An old rider wants Boro to call the turns from his crutches.
+- The strongest pupil refuses to fall in front of his future wife's kin.
+- The bull smells its old hide on the stuffed ox and breaks its tether.
 Left there: to roll clear of a falling mount
 
 ## The Bowyer's Steam
 3 | through a fissure smelling of wet horn above Reed Lake
-Horn Cutter Selen | A woman of 25 has white patches across her cheeks. | Her mother made bows that shot through three ranks of shield bearers. Steam scalded her lungs. She wanted the last bow bent slowly enough to spare the horn.
-A bow lies straight across a steaming trough. A painted archer bends it a finger's breadth for every drop that falls from the roof. Splinters from six bows stick out of the leather screen. Selen has stitched the screen together with her own hair.
-- Water has begun to pour through a new crack and Selen needs clay to stop it.
-- A man from the Wall offers a winter's grain for the bow and has brought six hungry witnesses.
-- The bow bears the mark of a tent whose last archer wants it burnt with her.
+Horn Cutter Selen | A woman of 25 has white patches across her cheeks. | Her mother made bows that pierced three ranks of shields. The lake crews want the last horn bent for a boat instead. It came from the ox that hauled their tents clear of the ice.
+Each drop from the roof bends the horn another finger's breadth over the steam. Six bows have burst through the leather screen. Selen wants the crew to sing the ox's walking song before the next drop. He always slowed at the chorus.
+- A fisher remembers the tune only when he pulls against a load.
+- The fort offers winter grain for the bow and hungry archers block the vent.
+- The ox's old driver wants the horn on the lead cart for the march.
 Left there: to feel horn about to split through a leather grip
 
 ## Ten Across the Snow
@@ -1050,7 +1050,7 @@ Left there: to spread a rope's pull across a line of walkers
 
 ## The Windward Wick
 4 | into a ring of split rocks above a burnt grazing road
-Lamp Mother Kere | A woman of 59 has loose skin hanging from her chin to her collar. | Her husband steered grass fires round whole towns with a twist of a wick. He burnt trying to save their herd and left his lamp to whoever saves the tents first.
+Lamp Mother Kere | A woman of 59 has loose skin hanging from her chin to her collar. | Her husband steered grass fires round whole camps with a twist of a wick. He burnt trying to save their herd and left his lamp to whoever saves the tents first.
 A fire runs across a bed of dry moss towards little white tents. Turn the wick and the fire turns with it. On the herd side lie seven charred bodies of full grown riders. Kere shows how the flames leap out wherever a tent catches.
 - Kere has put a braid from her husband's killer inside one tent and wants it left to burn.
 - The moss has rooted through the rock into dry grass on the slope below.
@@ -1059,20 +1059,20 @@ Left there: to turn a tongue of flame with a twist of wool
 
 ## The Hollow Antler Rack
 4 | between leaning birches hung with strips of elk hide
-Hunter Odoi | A short man of 43 in bark shoes keeps his mouth full of snow. | His teacher could call an elk out of a man's body. She died with a bull's antlers through her lungs. She wanted her calls learnt by someone who could stop halfway.
-Seven hunters kneel frozen among the birches with antlers growing through their caps. A strip of hide shows a mouth blowing into a horn and a thumb closing the side hole as the first tine breaks through. Odoi offers the smallest horn on the rack.
-- A hunter's wife has brought hot stones and wants her husband thawed before the next call.
-- A bull answers from the wood and charges each tree that carries a strip of hide.
-- Odoi has an elk growing inside him and spits out the snow to show its teeth.
+Hunter Odoi | A short man of 43 in bark shoes keeps his mouth full of snow. | His teacher called an elk out of a hunter. Now the wood families want their sons back before the herd leaves. He keeps snow in his mouth to stop the call halfway.
+Seven hunters kneel among the birches with antlers growing through their caps. Odoi needs a steady thumb to close the side hole on his horn at the first tine. Too late and the hunters will go north with the elk tonight.
+- A wife has sewn her husband's true name inside his cap and needs it read into the horn.
+- A bull hears the call and charges every tree that carries a hunter's scent.
+- Odoi spits out the snow. His teeth have already changed.
 Left there: to break off a call without drawing breath
 
 ## The Sinking Saddle Tree
 5 | under the bank where a whirlpool brings up carved saddle bows
-Swimmer Altani | A thickset woman of 36 wears inflated goat skins round her waist. | Her father rode along river bottoms to cut the legs from invading horses. He drowned when his saddle slipped. He left his saddle tree to whoever could right it underwater.
-A wooden horse turns belly upwards in the brown water. Nine riders still have their feet in the rows of stirrups along its sides. A bronze rider under the neck shifts his weight from foot to foot. Each time he straightens the horse its mouth opens on a silver buckle.
-- Altani will lend her skins to anyone who brings back the rider with the copper braid.
-- A ferry crew has hooked the horse and will drag it through the rocks at dusk.
-- The buckle holds a list of the fords where the Empire can cross in flood.
+Swimmer Altani | A thickset woman of 36 wears inflated goat skins round her waist. | Her father rode the river bottom in flood to find the old ford. Now the dry road ends midstream. She needs his silver buckle to show the herd where his saddle turned over.
+A wooden horse rolls in brown water. Nine drowned riders hang from its stirrups. A bronze rider shifts his knees under its neck and each time the horse rights itself the mouth opens on a buckle. Altani asks for a swimmer before the lead ox reaches the bank.
+- The ox has followed this horse for years and walks straight in.
+- The ferry crew want the ford forgotten and have hooked the wooden horse.
+- The buckle bears the mark of a clan that swore to close the crossing in war.
 Left there: to shift a saddle back into place with the knees
 
 ## The Red Arrow Quarry
@@ -1095,11 +1095,11 @@ Left there: to pour two equal streams from one lip
 
 ## The Rein of Sinew
 8 | down a slope scored by the hooves of a single ox
-Teamster Qada | A man of 61 with one enormous shoulder drags a brass yoke. | His master could take the strain of six thousand oxen through one rein. His heart burst on a steep descent. He left the rein to whoever shares the load before pulling.
-Four carts laden with boulders hang above a drop on one length of sinew. Three spare lengths lie coiled on the bank beside four equally worn pegs. The hands of the last team to try still grip the taut rein. Qada points out their bodies far below.
-- A teamster clings to the lowest cart and begs for the others to be cut free.
-- Qada has sold one peg to a smith who is already heating his forge.
-- A landslip has put a camp below the carts within reach of the falling stones.
+Teamster Qada | A man of 61 with one enormous shoulder drags a brass yoke. | His master drove six thousand oxen for the City. Qada took his place by boasting he could feel a weak team through a single rein. Today the old drivers have come to see him do it.
+Four carts of stone hang over a drop on one length of sinew. Three spare traces lie beside four worn pegs. The last drivers fell with their hands still locked on the line. Qada wants ears against the pegs before he shifts the pull. Below him the City's cooks are passing.
+- A driver clings to the lowest cart and calls his ox by its calf name.
+- The oldest team pulls harder when it hears the cooks.
+- A retired ox has stepped into the empty yoke and refuses to wait.
 Left there: to hear which trace takes the most strain
 
 ## The Long Shears
@@ -1122,11 +1122,11 @@ Left there: to ask a mount to descend by breathing out
 
 ## The Unburnt Shift
 15 | down a shaft where a single white coat hangs over burning soul iron
-Pit Singer Ula | A woman of 46 has a miner's cloth sewn across her mouth. | Her teacher could sing the heat out of a vein of soul iron. The foremen buried him alive. He left his coat to whoever cools the whole vein before taking it.
-A seam of fire runs south under the Wall. Through gaps in the smoke one sees the empty foundations of 30 forts. The singer taps a slow beat on the rock. With each note sung to that beat another length of the seam turns black, starting at the far end.
-- The foremen have sent a choir to drown out the beat before the Empire loses its fuel.
-- Ula can sing the lowest note if somebody cuts the stitches and holds her jaw together.
-- Prisoners are climbing through the cold end and need the song kept up until the last reaches daylight.
+Pit Singer Ula | A woman of 46 has a miner's cloth sewn across her mouth. | She sang the heat out of a seam to let a shift out. The foremen stitched her lips shut. Now she needs the returning miners to sing their way back for the ones left below.
+A white coat hangs over burning soul iron. Through the smoke stand the empty foundations of 30 forts along the Wall. Ula taps the walking beat. Each sung note blackens a length of iron from the far end. A hand reaches through the coat for the next singer.
+- The foremen offer a winter's pay for the work song that keeps the seam alight.
+- Ula can hum the missing low note if somebody holds the cloth clear.
+- Prisoners climb out through the cold end and beg for a slower verse.
 Left there: to carry a note through a mouthful of dust
 
 ## The Weight of Welcome
@@ -1140,11 +1140,11 @@ Left there: to pass a full bowl over a shoulder without turning
 
 ## The Lame Mountain's Shoe
 23 | through a gap between the grass and a mountain lifting its foot
-Farrier Qulanai | A woman of 90 braces a hoof pick against her hip. | Her father shod the mountains that follow the northern herds. One kicked him into the sky. He left his hammer to whoever finds the stone that made it lame.
-A hoof of black rock hangs above the summer grounds of five hosts. Each breath shakes loose another shower of tents and bones from the tread. Three khans have driven golden wedges under the heel. Qulanai points to a single patch of soft pink stone that flinches from her pick.
-- A court has taken shelter behind the offending stone and will fall with it unless lowered on ropes.
-- The stone is a starstone and a hundred storm riders are coming to split it in place.
-- Qulanai recognises the head of her father's pick under the pink skin and wants it buried with his coat.
+Farrier Qulanai | A woman of 90 braces a hoof pick against her hip. | She shod this mountain when it first followed the northern herds. Its kick sent her father skyward. Now she must lift the stone under its foot before it steps onto her own winter road.
+A black hoof hangs above the summer grounds of five hosts. Tents and bones fall from the tread with every breath. Three khans have wedged gold under the heel. Qulanai wants them to lift together when she touches the pink stone. The mountain knows her pick and flinches.
+- A court has pitched behind the loose stone and needs ropes to get its carts down.
+- Storm riders have recognised a fallen star and want to split it under the hoof.
+- The old pick she lost in the north is still under the skin and the mountain remembers.
 Left there: to find a buried splinter by tapping round it
 
 ## The Eye's Lower Lid
@@ -1167,11 +1167,11 @@ Left there: to warm a lamb through the soles of its feet
 
 ## The Lark's Second Lung
 1 | through a low arch of grass where the larks come down for breath
-Piper Enke | A freckled man of 22 has a reed between his front teeth. | He wants breath enough to call his scattered goats across the valley before the wolves feed.
-Every spring the larks sing above the same bend in the grazing road. Their spent qi collects in the long grass. Breathe there and one can call for miles. Enke's nose has begun to bleed. Two war scouts are crawling towards the arch with signal horns.
-- The scouts serve different khans and each needs to sound a retreat before the other hears it.
-- A goat answers from a wolf den and Enke knows the voice of the wolf inside.
-- A trapper has netted the larks and will exchange them for a share of the goats.
+Piper Enke | A freckled man of 22 has a reed between his front teeth. | He promised to call the last goats home before the wolves take their share. His father's whistle no longer brings them.
+Spent qi from the larks gathers here where the grazing road bends. One breath carries a call for miles. Enke has blown till his nose bleeds. Two scouts crawl up with horns. If they sound the muster first, the goats will run with the war horses.
+- The scouts need the herd clear before their riders take the bend.
+- A goat answers from the den in the voice of Enke's father.
+- A wolf offers to drive the goats back if allowed to choose from the middle.
 Left there: to carry a call across running water
 
 ## The Tallow Flowers
@@ -1202,21 +1202,21 @@ The wood people hang their broken bows here. Qi runs out of the horn grips into 
 Left there: to set a splint that gives as a leg swells
 
 ## The Yoke Rub Bank
-2 | under a bank freshly rubbed smooth by the lead oxen of passing towns
-Clay Kneader Mergen | A wide man of 50 has blue mud dried to his elbows. | He wants enough clay to toughen the shoulders of a team bought too young for the autumn pull.
-The oxen rub the day's strain into this bank. Their qi thickens skin wherever the wet clay sticks. Mergen cuts a strip off his palm as thick as saddle leather. Behind him a pair of shield makers are digging fast. The bank has begun to lean.
-- One digger has clay across his eyelids and needs it washed away before it sets.
-- A team with bleeding shoulders has broken loose and is pushing through the men to reach the bank.
-- Mergen's buyer wants the clay for whipping prisoners without leaving a mark and has brought a whip to try.
+2 | under a bank freshly rubbed smooth by the lead oxen of passing camps
+Clay Kneader Mergen | A wide man of 50 has blue mud dried to his elbows. | He promised his first autumn haul to the tents that lent him oxen. The team has grown too sore even to take the yoke.
+Oxen leave the strain of a day's march in this bank. The qi in its mud thickens skin like saddle leather. Mergen peels a strip off his palm to pad the yoke. Shield makers are loading the rest before the lame teams come in tonight.
+- A shield maker offers to pull the first cart if he can keep the clay.
+- The team smells its own sweat in the shields and charges the rack.
+- An old ox refuses the padded yoke and pushes the young pair out of the traces.
 Left there: to pad a sore shoulder with wet hide
 
 ## The Downhill Frost
 3 | up a fan of white grass below the reindeer grounds
-Ice Gatherer Oyunche | A woman of 28 with a shaved crown carries a bundle of fish in her coat. | She is taking fresh fish south for her sick father and has lost all feeling in her arms.
-A herd of white reindeer sleeps on the ridge each summer. The cold qi of their breath rolls downhill and settles in the grass. A body lying here needs neither food nor water until it stirs. Three fur buyers are dragging a sleeping man towards their sledge.
-- The sleeper owns the buyers' winter stores and they want his thumb on a sale before he wakes.
-- Oyunche has laid the fish under her arms and their fins have frozen to her skin.
-- A grass fire is driving the herd uphill and the sleepers will wake hungry together.
+Ice Gatherer Oyunche | A woman of 28 with a shaved crown carries a bundle of fish in her coat. | Her father will eat fish only while the neighbours sleep. She's bringing his catch south under her coat before he wakes.
+The breath of the sleeping reindeer rolls downhill in a white fan. Its cold qi keeps sleepers from hunger till they stir. Three fur buyers drag her father towards their sledge. Oyunche needs him fed before they wake him to pay for his winter coat.
+- He promised his first meal to the man who carried him out of the snow.
+- The fins have frozen to her sleeves and a buyer recognises the lake catch.
+- The reindeer rise and a whole slope of sleepers begin asking for supper.
 Left there: to slow hunger by cooling the back of the neck
 
 ## The Ember Breeding Stones
@@ -1230,11 +1230,11 @@ Left there: to nurse an ember through sleet in a cupped hand
 
 ## The Hock Deep Pool
 4 | under a raft of reeds drifting against the wind on Reed Lake
-Fisher Bortei | A long woman of 55 walks on the outsides of her feet. | She wants to dive for her partner's body before the reed cutters drain the pool into their channels.
-The qi of a drowned herd churns the mud beneath the raft. Wade in and the legs kick hard enough to break ice. Stay until the mud reaches the knees and they keep kicking. Eight swimmers lie tangled in the roots with their heels worn to bone.
-- The cutters have found a silver saddle below the roots and are hauling it up with somebody still strapped in.
-- Bortei's legs have begun to kick on dry land and she begs for broad hobbles.
-- A stallion made of mud is driving the drowned horses towards the cut and the raft is coming apart.
+Fisher Bortei | A long woman of 55 walks on the outsides of her feet. | Her partner went down after the lead mare that towed their tent. She wants them both home before the cutters open the channels.
+A drowned herd still kicks in the mud under the raft. Its qi lends a swimmer the strength to smash ice. Knee deep, the kicking never stops. Eight bodies hang by their heels in the roots. Bortei wants a rider to call the lead mare up from shore.
+- The cutters have hooked a saddle with her partner still strapped in.
+- Bortei kicks even on dry ground and asks for the mare's broad hobbles.
+- A mud stallion drives the herd towards the channel before it can hear the call.
 Left there: to swim clear of reeds on one's back
 
 ## The Marrow Shelf
@@ -1248,20 +1248,20 @@ Left there: to slacken a locked jaw from behind
 
 ## The Black Wool Eddy
 5 | down a spiral of black fleece snagged on the horns of dead sheep
-Spinner Naranche | A woman of 69 spins on a spindle tied to her belt. | She needs cloth that turns a knife because her sons have sworn to fight over the winter ground tomorrow.
-A whirlwind caught a whole shearing camp here. Each autumn it comes back carrying the qi of the shearers in its wool. The fleece wraps a standing body in bladeproof felt. Twelve bundles have faces pressed through from inside. Armour sellers wait with hooks for the next turn.
-- One bundle is breathing through a spindle hole and the sellers have already agreed a price for it.
-- Naranche has spun a cord across the eddy and needs a rider to pull it tight.
-- The sons have followed their mother and each believes the other has already been fitted for a coat.
+Spinner Naranche | A woman of 69 spins on a spindle tied to her belt. | Her sons have sworn to fight over who leads the winter march. She wants both in coats no blade will pierce before tomorrow.
+An autumn whirlwind spins the lost shearers' qi into felt no knife can cut. Twelve faces push out through the bundles. Armour sellers wait with hooks. Naranche wants the wool spun round an empty saddle this time. She needs someone to ride it into the wind and jump clear.
+- A trapped shearer breathes through a spindle hole and calls for a longer thread.
+- The sellers have bought the next turn and want a living rider inside the coat.
+- Both sons come to claim the saddle, each certain the other has his armour.
 Left there: to keep an air pocket under heavy felt
 
 ## The Hollow Thunderhead
 6 | up a stair of hailstones caught in the wake of a storm lance
-Sky Groom Onggu | A bowlegged man of 27 wears bronze caps on his fingertips. | He has to discharge the storm through his hands before his mare can come down carrying him.
-A broken starstone lance spins in the hollow of a cloud. Each turn draws more qi from the storm. Hair rises first, then teeth come loose and rise through the cheeks. A score of bridles hang above a score of dead riders. Lance makers are climbing with copper nets.
-- The mare has taken the loose bit between her teeth and lightning runs down the reins.
-- A net has caught the lance by the butt and points it straight at a summer gathering.
-- Onggu will give his bronze caps to anyone who can bring his brother's body down before the hail melts.
+Sky Groom Onggu | A bowlegged man of 27 wears bronze caps on his fingertips. | He fitted his mare with a metal bit to take her up the storm road. Now the broken lance is drawing it out through her teeth.
+A starstone lance spins inside the cloud. Every turn draws qi from the storm and iron from the riders. A score of bridles hang above a score of bodies. Onggu wants the mare's bit off before the copper nets of the lance makers close round her.
+- The mare bites down every time her rider takes a frightened breath.
+- A net catches the lance and points it straight at the summer gathering.
+- Onggu knows his brother's bridle and offers his bronze caps to have it sent home.
 Left there: to bleed a spark off a buckle before touching it
 
 ## The Mound's Long Root
@@ -1275,11 +1275,11 @@ Left there: to peel turf away with every root intact
 
 ## The Throat of Brass
 8 | down a shaft where the miners' singing comes back in a lower key
-Ore Listener Chulu | A man of 57 with a scarred throat holds a brass cup to the wall. | He wants to hear which shift is still alive before the foreman seals the lower workings.
-A vein of soul iron has grown round a buried war horn. Its qi makes the bones of the ear catch every voice underground. After a song even a footfall breaks the little bones. Forty dead singers lie with blood down their necks. The foreman has brought a battering ram.
-- The trapped men are tapping on the horn and Chulu needs felt packed round its mouth.
-- The foreman has sold the horn to a khan who wants to hear tunnelling under the Wall.
-- A singer recognises her own voice below and follows it towards a floor thin as an eggshell.
+Ore Listener Chulu | A man of 57 with a scarred throat holds a brass cup to the wall. | His daughter leads the shift song. He promised to answer her last verse every night, even after the foreman bought his voice for the surface crew.
+Soul iron has grown round a buried war horn. Its qi lets Chulu hear every singer underground. After a whole song a footfall breaks the bones of the ear. Forty singers lie dead beside him. He holds out the cup for a fresh listener before the foreman seals the shaft tonight.
+- The shift taps the beat for a missing singer and waits for a voice from above.
+- The foreman has promised the horn to a khan whose riders guard the mine.
+- A woman hears her own reply from the far side of the floor and starts digging.
 Left there: to hear digging through the wood of a prop
 
 ## The Red Grass Tide
@@ -1320,11 +1320,11 @@ Left there: to judge a horse's load by its shadow
 
 ## The Salt Crown Basin
 23 | through a circle of salt left on the grass by a vanished inland sea
-Brine Mother Qori | A great woman of 73 carries a shallow dish of water on her head. | She keeps the last fresh water above the salt so that the migrating birds can finish their crossing.
-The sea left its qi in the salt. Sweat here draws water out of the nearest living thing. A thirsty rider has drunk a forest dry through his skin. Beyond him stand the shrivelled herds of nine kingdoms. The khans have sent their rain callers with bowls of ice.
-- A caller has begun to sweat under his furs and the birds are dropping all round him.
-- Qori offers a feather that finds fresh water to whoever carries the dish while she rests her neck.
-- The khans want the basin flooded to stop a host and have promised the same far bank to three peoples.
+Brine Mother Qori | A great woman of 73 carries a shallow dish of water on her head. | She promised the migrating birds water for guiding the herds out when the sea went dry. Tonight the last flock arrives.
+The sea's qi stayed in the salt. Break a sweat here and the nearest living thing dries out. One rider has drunk a forest through his skin. Nine kingdoms' herds stand shrivelled round him. Qori needs a cool head to carry the dish before the khans send in their runners.
+- A rain caller starts sweating under his furs and birds drop round him.
+- The lead bird recognises the dish and turns the flock towards the thirsty rider.
+- The khans offer three herds for a path across the basin before their enemies arrive.
 Left there: to cool the skin before the first bead of sweat forms
 
 ## The Turn Beneath Heaven
@@ -1347,20 +1347,20 @@ Left there: to cut a coat free without touching the skin
 
 ## The Dog's Far Bark
 1 | past a sleeping camp dog whose bark comes from beyond the ridge
-Goatherd Jebege | A boy of 16 carries a pup under each arm. | He followed the bark to find the pups and needs someone to call his name from outside.
-Over the ridge every sound runs away from the mouth that made it. A shout goes miles. The only path back follows the sound of one's own name spoken outside. A woman has paid a passing rider her good boots to stay there calling until she gets through.
-- The rider is going hoarse and wants a drink before he calls another name.
-- Jebege has given the pups names that only he knows and they keep wriggling out of his arms.
-- A wolf has heard the calls and is waiting beside the path for the smallest animal.
+Goatherd Jebege | A boy of 16 carries a pup under each arm. | He knows the path out follows a true name. He gave his to his mare and now she won't come near the ridge.
+Each sound runs miles from the mouth that made it. Only a true name called from outside leads its owner home. A woman has traded her boots to keep a rider calling. Jebege wants the pups taken to his mare before the rider leaves and the camp moves on.
+- The mare knows the pups by smell and fears the wolf scent on their backs.
+- The rider offers to call the boy out if he can keep the name for later.
+- A wolf on the ridge calls the mare by the name her first rider gave her.
 Left there: to recognise a dog's bark across two ridges
 
 ## The Butter Lamp Snow
 1 | under a low drift lit from beneath by a row of butter lamps
-Churn Wife Solgo | A woman of 42 with a twisted lip feeds a flame from her thumb. | She is keeping a path open for her husband who went back for the winter butter.
-Warm light falls upwards through the snow. Wherever a lamp goes out the drift closes solid behind it. The last ten paces to daylight take a whole pat of butter. Solgo has scraped her churn clean and the nearest wick has begun to smoke.
-- Her husband has found the butter under a sleeping bear and needs a long hook.
-- A traveller will give up his tallow candles if somebody brings his lame ewe out first.
-- Meltwater is running towards the lamps and Solgo needs a trench dug with the churn lid.
+Churn Wife Solgo | A woman of 42 with a twisted lip feeds a flame from her thumb. | Her husband went back for the butter promised to the tents that took them in last winter. She needs it to keep his way home open.
+Each butter lamp sends light up through the snow. Let it go out and the drift freezes solid. The last ten paces cost a whole pat. Solgo's churn is empty. The families waiting for their share are coming with bowls as the first wick begins to smoke.
+- Her husband found the butter and won't touch what he promised away.
+- An old hostess offers her share if Solgo will carry her fire on the next move.
+- A family has brought its own butter and wants no one to see who fed whom.
 Left there: to feed a lamp without drowning the wick
 
 ## The Backward Shearing
@@ -1383,26 +1383,26 @@ Left there: to speak clearly while walking into a strong wind
 
 ## The Hoofprint Ladder
 2 | down a string of hoofprints pressed into the air over a ravine
-Colt Catcher Noyan | A thin man of 20 hangs by his elbows from a print. | He is waiting for the colt to take another step so he can climb within reach of its head.
-A colt stands in midair cropping grass from the far lip. Each step it takes leaves a foothold behind. Each foothold breaks under the second foot that touches it. To get back one must lead a fresh horse out over the drop and leave it on the other side.
-- The colt has a stone in its hoof and refuses to move until somebody prises it out.
-- A rustler has a spare horse and wants the colt's brand cut away in exchange.
-- An eagle has settled on the highest print and Noyan's sister is climbing towards it.
+Colt Catcher Noyan | A thin man of 20 hangs by his elbows from a print. | He promised the colt to the first rider it would carry. His sister took him at his word and followed it over the edge.
+A colt grazes in midair. Each step leaves a foothold that breaks under the next foot to touch it. Noyan hangs from the last one. He calls for a fresh horse to lay a path back before the colt reaches the far herd and his sister runs out of prints.
+- The colt stops for a stone in its hoof and offers the foot to Noyan.
+- A thief will lend his mare if the colt chooses him first.
+- His sister has taken off her boots to spread her weight and an eagle lands beside her.
 Left there: to stand in one stirrup while changing horses
 
 ## The Rain Inside Leather
 3 | under a row of waterskins hung from a dead larch
-Water Seller Ayaga | A wiry woman of 54 holds an empty skin open over her head. | She wants to catch enough rain to float her husband's body out of the biggest skin.
-Rain falls inside every piece of leather here. A boot fills in six breaths. Behind the hanging skins a steep bank runs with water from abandoned coats. The only footholds out are dry rawhide loops that swell shut as soon as the first climber steps in.
-- A climber has both ankles caught and the rain inside his trousers is pulling him down.
-- Ayaga has recognised the stamp on a skin stolen from a camp that died of thirst.
-- A saddle maker offers to cut his stock into fresh loops for a share of the water outside.
+Water Seller Ayaga | A wiry woman of 54 holds an empty skin open over her head. | Her husband charged for water at a well. She needs his body out of the biggest skin before the families he turned away come to drink.
+Every piece of leather fills with rain in six breaths. Water spills from a bank of coats. Ayaga turns her skins out to the thirsty herd below. She asks for a hand on the rawhide loops up the bank. Each swells shut under a climber's weight.
+- A drover has both boots caught and the herd is following his whistle uphill.
+- A widow knows the mark on a skin her husband gave for a single drink.
+- A saddler cuts his stock into fresh loops and asks for his old payment back.
 Left there: to slit a waterlogged boot safely at the heel
 
 ## The Long Noon Rest
 3 | across the shadow of a tethering post that points straight down
 Watchman Dashi | A round man of 68 wears a strip of sunburn across his closed lids. | He has kept watch through 40 meals and needs a stranger to wake his relief.
-Under the post a whole team sleeps standing in harness. Whoever wakes a sleeper takes on all the sleep that person missed before lying down. The way out runs under a sleeping ox. Dashi says the team pulled the town for three days without a halt.
+Under the post a whole team sleeps standing in harness. Whoever wakes a sleeper takes on all the sleep that person missed before lying down. The way out runs under a sleeping ox. Dashi says the team pulled the camp for three days without a halt.
 - A drover has kept his ox awake with a thorn and wants it removed before the team starts again.
 - Dashi's relief has been pretending to sleep because a blood enemy has joined the watch.
 - A grass fire is coming and the strongest rider offers to take the sleep if carried out afterwards.
@@ -1419,35 +1419,35 @@ Left there: to unpick a felt seam with the teeth
 
 ## The Empty Elk Drive
 4 | behind a line of birch beaters walking through the northern wood
-Hunter Eruge | A man of 33 in bark shoes has a white tail tied to his belt. | He hopes to draw the drive away from his people while they move their sick across the clearing.
-The beaters are trees. They close round anything that runs and drive it towards a pit full of sharpened antlers. Of 18 hunters only Eruge still walks. He shows where an elk shed both antlers to squeeze through the roots. Even a belt buckle catches in the gap.
-- A wounded hunter in the pit knows a path under the roots and asks for a rope.
-- The white tail has caught the eye of a real hunting party approaching from the other side.
-- Eruge's people have started running because one of the trees has lifted their sickbed into its branches.
+Hunter Eruge | A man of 33 in bark shoes has a white tail tied to his belt. | He took his sick kin back through the gap they used to enter the wood. Now the birches are driving them like elk.
+The trees close round anything that runs. Ahead lies a pit full of sharpened antlers. Of 18 hunters only Eruge still walks. He wants someone to lead the sick out by a fresh gap while he runs with the white tail. The roots have caught his buckle.
+- A man in the pit knows the way out and wants a rope to lead the others.
+- Hunters across the clearing see the white tail and lift their bows.
+- A birch takes the sickbed up in its branches and the bearers start running.
 Left there: to walk steadily while something closes from behind
 
 ## The Kindly Snow Wall
-5 | through a low porch kept clear of snow by a pair of red hands
-Hostess Amura | A very stout woman of 60 has a red handprint on each cheek. | She has tried to stay cold enough to get out since the hands brought her in last winter.
-Hands reach out of the snow to rub warmth into anyone who shivers. They go on until the body is hot enough to melt a passage through the wall. Twelve cooked men lie halfway through. Amura shows a strip of skin she left frozen to the last pair of hands.
-- A feverish rider can melt the passage already and needs help keeping the hands off his face.
-- Amura recognises her husband's rings on a pair of hands and wants one cut free.
-- A snowbound caravan has seen the steam and is bringing its coldest people to the porch.
+5 | through an arch of snow swept clean by a pair of red hands
+Hostess Amura | A very stout woman of 60 has a red handprint on each cheek. | She welcomed a freezing stranger here last winter. Now the hands insist on finishing the kindness for every rider who passes.
+Hands reach from the snow to rub warmth into shivering guests. They stop when a body melts a passage clear through the bank. Twelve men lie cooked halfway out. Amura wants the hands to hear her say the guest days are over before the next caravan arrives.
+- A feverish rider has melted a gap already and the hands reach through for his companions.
+- She knows her husband's rings on the fingers and wants his help turning the guests away.
+- The drivers see steam and send their coldest people ahead.
 Left there: to keep a shiver out of the shoulders
 
 ## The Ledger of Scars
 6 | between two shoulder blades of a buried ox standing edge upwards
-Wound Reader Belgute | A bald man of 58 wears a shirt slit open down the back. | He came to learn who struck his brother from behind and now carries the wound himself.
-Every scar on the ox bones opens on the body of whoever traces it. Through the pain one sees the hand that dealt the blow. Thirty avengers have bled dry beside the bones. The path out lies across a long knife cut that opens under bare or shod feet.
-- A woman has seen her own hand striking and wants the mark scraped away before her kin arrive.
-- Belgute knows a healer who can bind a sole tightly enough to last the walk back to camp.
-- An ox driver recognises the butcher's mark on the far blade and begs everyone to keep their hands clear.
+Wound Reader Belgute | A bald man of 58 wears a shirt slit open down the back. | He inherited a red bead for his brother's death. He wants to see who struck before he passes the feud to his son.
+Trace a scar on the ox bones and the cut opens on your own skin. Through the pain you see the hand that struck. Thirty avengers bled out here. A knife scar spans the path home. Belgute wants his son stopped before he crosses it to help him.
+- A woman recognises her own hand and begs to tell the family why she struck first.
+- The son's horse steps across and comes back with a split hoof.
+- An ox driver knows the cut his butcher left and lays a plank across it.
 Left there: to bind a cut sole without taking weight off it
 
 ## The Town Under Canvas
 7 | under the loose corner of a cart cover spread across the grass
 Tent Mother Urmai | A woman of 71 carries a sleeping dog as flat as a piece of felt. | She wants to roll her people up and carry them clear before the owner folds the cover.
-A whole town lies pressed flat against the underside of the cover. The painted fires still burn and the dogs bark sideways. Weight on the cloth flattens whatever stands below. Forty riders lie under one saddle. Urmai points to the only way out, a seam as wide as a fingernail.
+A whole camp lies pressed flat against the underside of the cover. The painted fires still burn and the dogs bark sideways. Weight on the cloth flattens whatever stands below. Forty riders lie under one saddle. Urmai points to the only way out, a seam as wide as a fingernail.
 - The owner is laying out stones to dry curds and has just reached the wedding tents.
 - A flat rider offers to lead the way through the seam if somebody rolls his horse round a pole.
 - The painted fires have caught the cloth and Urmai needs the burning quarter cut away from the rest.
@@ -1455,11 +1455,11 @@ Left there: to roll a painted hide without cracking the paint
 
 ## The Runaway Funeral
 8 | into a procession of black carts racing down a dry riverbed
-Pall Bearer Jochin | A man of 46 with a missing ear runs beside the front wheel. | He wants to get his living wife out of her coffin before the procession reaches the burial slope.
-Every cart carries a coffin. Whoever steps off a moving cart lands inside the next coffin with the lid nailed down. The last cart drags a plough that turns the occupied coffins under. Jochin points to a rider who jumped clear by leaving both feet in the stirrups.
-- Jochin's wife has worked one nail loose and is scratching directions to the catch on the lid.
-- A rider has brought a horse fast enough to draw alongside and demands his father's coffin in payment.
-- The plough has struck rock and the carts behind the break are piling up against each other.
+Pall Bearer Jochin | A man of 46 with a missing ear runs beside the front wheel. | His wife took the last step off a cart to see a dead rider on his way. Now he hears her knocking from the next coffin.
+Step off a moving cart and you land under the next coffin lid. A plough behind the last team turns the coffins under. Jochin wants a horse brought alongside before the slope. The only rider who got clear kept both feet in the stirrups when he swung down.
+- His wife has worked a nail loose and is tapping the pace of her own mare.
+- A rider offers a horse if his dead father can ride in the lead for once.
+- The plough strikes rock and the dead start calling for their teams.
 Left there: to spring from a running cart without looking down
 
 ## The Well of Saddles
@@ -1474,7 +1474,7 @@ Left there: to recognise a rider by the set of an empty saddle
 ## The White Road Home
 12 | along a pale track beaten into the grass by bare human heels
 Returner Qasarun | A man of 64 carries a warm hearthstone in a sling. | He is trying to move his home to the far end of the track so his people can get off it.
-Every step here puts one's winter hearth a step farther away in the direction of travel. Whole towns have been pushed through the Wall. Smoke rises from broken carts for six days along its foot. Qasarun shows how to get clear by breaking the stone that marks one's own hearth.
+Every step here puts one's winter hearth a step farther away in the direction of travel. Whole camps have been pushed through the Wall. Smoke rises from broken carts for six days along its foot. Qasarun shows how to get clear by breaking the stone that marks one's own hearth.
 - A loose rider has found the road moving the tent that cast him out and wants to learn who welcomed him back.
 - Qasarun's mother will fight to keep the stone that has carried their fire through nine generations.
 - Soldiers at the Wall are driving prisoners onto the track to clear the grazing land for settlers.
@@ -1500,11 +1500,11 @@ Left there: to rise from the ground without bending either knee
 
 ## The Milk White Hunger
 23 | through a split in the skin forming on a sea of boiled milk
-Ladle Keeper Esuna | A woman of 40 sits in a copper bowl with her lips sewn shut. | She tasted the milk once and has been trying to starve out the thing that drank through her.
-Every mouthful taken here empties every udder on the Steppe. Under the skin of milk something sucks at a hole as wide as a winter valley. Nine courts have pitched their tents along the rim to feed it. Esuna cuts away a piece of her tongue and the skin parts to daylight.
-- The courts are pouring in their last stores because the thing has begun to suck the blood from dry udders.
-- A mare demon has brought her whole line to kick the hole shut and needs the tents cleared.
-- Esuna has written the names of the courtiers who sold the first bowl to a starving host.
+Ladle Keeper Esuna | A woman of 40 sits in a copper bowl with her lips sewn shut. | She shared her last bowl with a hungry host. Something swallowed through her mouth and still comes to be fed at dusk.
+One sip empties every udder on the Steppe. Under the milk skin a mouth sucks at a hole as wide as a winter valley. Nine courts bring their last stores. Esuna holds out a spoon upside down. She wants the khans to turn their bowls over together before the next feeding.
+- The courts fear that once the milk runs out the mouth will draw blood.
+- A mare demon brings her line to kick the hole shut and needs the tents cleared.
+- A courtier offers to open Esuna's stitches if she'll name who sold the host its first bowl.
 Left there: to swallow bitter medicine without tasting it
 
 ## The Unfinished Dismount

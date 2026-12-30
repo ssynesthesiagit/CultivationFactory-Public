@@ -58,13 +58,13 @@ Secret: Ren had the magistrate's testimony cast inside the dinner bell before hi
 house | birds
 Known for: Beastmastery, Death
 Keeper: Lin Gui | she, 33 | a feather tucked behind each ear | wants a funeral speaker for her father | repeats names carefully
-Stranger: Identify a trade from a clay palm. Gui lets you search both lower floors. | - | Persuasion
+Stranger: Name a trade by its clay palm. Gui's burial warrant covers both lower floors. | - | Persuasion
 Rule: Leave each bag beneath its hand.
 - Clay fingers knock together as families hunt for a missing relative by touch.
 - A pickpocket's bag holds drawings of every grip he taught the watch.
 - A vulture spreads its wings across the loft hatch. Beyond lies the speech that brought a flock down in a blizzard.
 Talk: "They came down as soon as I admitted how he earned our keep."
-Secret: Gui took her father's prints while he slept to prepare his funeral. The bag fills with scraps describing his day. He vanished yesterday. Read tonight's scrap to find him.
+Secret: Behind the funeral bags Gui teaches Death. She took her father's prints in his sleep. His bag fills with notes on his day. He vanished yesterday. Read tonight's scrap to find him.
 
 ## The Paste Wall
 house | bowl
@@ -108,7 +108,7 @@ Secret: Wen's sisters agreed as girls to honour any request sung in rounds. He k
 house | candle
 Known for: Dreams, Fire
 Keeper: He Yun | she, 29 | wax across one eyebrow | wants a waking companion till dawn | speaks very close to your ear
-Stranger: Tend another reader's flame for an hour. Yun gives you a downstairs couch. | 2 | Persuasion
+Stranger: Tend a sleeper's flame for an hour under the dream inspector. Yun assigns a licensed couch downstairs. | 2 | Persuasion
 Rule: Wake your neighbour before you get up.
 - Wax drips into trays beneath picture books on dressing a dead prince.
 - Brown rings mark the page where a wax servant first climbed out of a dream.
@@ -132,7 +132,7 @@ Secret: Bo folds a strip of cabbage into every hundredth dumpling to count the w
 house | caves
 Known for: Ink, Illusion
 Keeper: Luo Mei | she, 36 | blue heels | wants a sketch of her old street | describes places from the river
-Stranger: Paint a stool that holds your weight. Mei pays your ferry fare on the first two floors. | 3 | Persuasion
+Stranger: Paint a stool that holds you. The examiner sits on it too. Mei's ferry licence pays your fare on the first two floors. | 3 | Persuasion
 Rule: Let wet houses dry in peace.
 - Oars knock against reading stools beside books of cheap cottage plans.
 - A painted stream carries you to instructions for adding a room to a crowded house.
@@ -158,8 +158,8 @@ Secret: Kang gave his double a tongue to call for help if thieves came. It keeps
 house | cen
 Known for: Poison, Water
 Keeper: Cen Xiu | she, 55 | black braid tied in white | wants her son's engagement ended | always offers you a seat
-Stranger: Name a debt a marriage settled. Xiu shows you the first two floors. | 2 | Persuasion
-Rule: Untie no ribbon.
+Stranger: Name a debt settled by marriage. Xiu takes you through the physician's gate to the first two floors. | 2 | Persuasion
+Rule: Untie no ribbon. The antidote master counts them in front of the inspector.
 - Reels clack as readers wind back white ribbons to find a marriage settlement.
 - Black silk leads to accounts of unpaid war levies.
 - A row of stained cups illustrates the first signs of poisoning.
@@ -172,11 +172,11 @@ Secret: Xiu taught a drowned witness to speak through her son's soup so he could
 house | coin
 Known for: Fate, Imbuement
 Keeper: Xu Ping | he, 48 | vinegar stains on his sleeves | wants a lucky roofer for his new hall | quotes interest before price
-Stranger: Show a receipt from a ruined family. Ping lets you open their jars downstairs. | 1 | Persuasion
+Stranger: Show a ruined family's receipt. Ping opens the downstairs jars under the bank's right to value lost goods. | 1 | Persuasion
 Rule: Replace every lid before sunset.
 - Pickle jars pop as borrowers unroll the terms of their loans.
 - A governor's sale papers list the price of each office in his gift.
-- Dice in a shallow dish show how much luck a family has left.
+- Behind the governor's papers a dish of dice gives the luck left to a family.
 - A cashier weighs your purse against a brick before admitting you to the lesson on taking back unused luck.
 Talk: "Father sold seven good years. The general used six."
 Secret: Ping put the spare year into a roof tile to protect his hall. Toss a coin beneath each eave. Where it lands on edge you can climb up and claim the year.
@@ -198,7 +198,7 @@ Secret: Rong cut a window between cases to see whether her son stood next in lin
 house | doors
 Known for: Space, Illusion
 Keeper: Ma Yi | he, 22 | tea stains on his knees | wants his guests home before his wedding | gives directions twice
-Stranger: Reach through the letter slot and shake Yi's hand. He opens the bottom floor. | - | Persuasion
+Stranger: Shake Yi's hand through the letter slot. The inspector seals your cuffs together for the licensed visit downstairs. | - | Persuasion
 Rule: Keep one foot outside the cupboard.
 - Knuckles rap behind panels bearing directions to the guest rooms.
 - Peepholes show where readers went wrong. A chalk plan gives the shortest walk back.
@@ -224,8 +224,8 @@ Secret: Fen addressed a summons to the river itself to prove the boatmen innocen
 house | drum
 Known for: Blood, Music
 Keeper: Han Po | he, 57 | red cord round both wrists | wants a drummer who can sleep by day | taps out long names
-Stranger: Keep time while Po stitches a page. He lends you a stool for two floors. | 1 | Persuasion
-Rule: Stop reading when the night march starts.
+Stranger: Keep time while Po stitches. His army surgeon's pass covers a stool on two floors. | 1 | Persuasion
+Rule: Stop at the night march. The surgeon must hear every pulse when he reports to the watch.
 - Wheels rattle along a strip of skin recording where each army camped.
 - A tune for dressing wounds runs beneath the names of surviving surgeons.
 - A dead standard bearer lowers his spear across the stair to the drum call that sends a company home.
@@ -236,8 +236,8 @@ Secret: Po stitched his brother's company into the victory parade to spare them 
 house | duanmu
 Known for: Earth, Space
 Keeper: Duanmu Ning | she, 31 | dust on one sandal | wants letters from a travelling mason | asks when you left
-Stranger: Describe both ways across a pass. Ning gives you the first floor. | 2 | Persuasion
-Rule: Leave the facing page for the traveller.
+Stranger: Describe both ways over a pass. Ning gives you the first floor on the survey master's permit. | 2 | Persuasion
+Rule: Leave the facing page for the traveller. The border guard inspects both sides.
 - Messengers read outward journeys aloud to find companions for the road.
 - Letters pasted opposite show which inns still stand a century later.
 - A mason walls up the top step each morning. Beyond lies the route that brings a whole caravan home before it leaves.
@@ -286,8 +286,8 @@ Secret: Shan glued a stone down to keep his father's regiment near home. Soften 
 house | ge
 Known for: Blood, Alchemy
 Keeper: Ge Zhen | she, 49 | hair white on one side | wants her wedding day back | reckons time in harvests
-Stranger: Bring both spouses to dispute a balance. Zhen opens their downstairs ledger. | - | Persuasion
-Rule: Sign only in your own column.
+Stranger: Bring both spouses to dispute a balance. The pedigree examiner sits with Zhen at their ledger downstairs. | - | Persuasion
+Rule: Sign in your own column. A licence to settle descent ends at the ruled line.
 - Pens scratch as couples work out how many summers they can spare.
 - Two wedding cups sit beside instructions for sharing the pain of a long illness.
 - A physician feels both your pulses before opening the book on reclaiming years from a dead spouse.
@@ -398,21 +398,21 @@ Secret: Yan's sister traded her loom for a divorce. Yan buried the tablet to sav
 house | huangfu
 Known for: Metal, Fate
 Keeper: Huangfu Ke | he, 47 | a strip of horn over one eye | wants a pension for his first mate | tells stories in the present tense
-Stranger: Point out a rock that tore a hull. Ke lets you read the lower gallery. | 1 | Persuasion
+Stranger: Point out a rock that tore a hull. Ke admits you below on the strength of the admiral's standing order. | 1 | Persuasion
 Rule: Keep the windows clear for lookouts.
 - Horn sheets rattle over drawings of the reef at each tide.
 - A bent iron rail marks the lesson on lifting a ship without breaking her back.
 - Widows pin the Duke's payments beside accounts of the last voyage.
 - A captain grips the ladder in one fist. His log tells how he put a sinking ship ashore alone.
 Talk: "He lifted the ladder with us on it."
-Secret: Ke angled a horn sheet to watch his mate walking on the far beach. Everyone thinks she drowned. Follow her reflection to the cave where she keeps the crew's unpaid silver.
+Secret: Ke hides the Fate charts behind a horn sheet angled to watch his mate on the far beach. Everyone thinks she drowned. Follow her reflection to the cave with the crew's unpaid silver.
 
 ## The Books of Descent
 house | jars
 Known for: Beastmastery, Disease
 Keeper: Chu Ying | she, 32 | gold dust on her nose | wants a snake willing to adopt an orphan | hisses through her teeth
-Stranger: Introduce yourself to a talking snake and earn an introduction in return. Ying opens two floors. | - | Persuasion
-Rule: Ask before touching a relative's skin.
+Stranger: Get a talking snake to introduce you in return. Ying opens two floors on the beast doctor's warrant. | - | Persuasion
+Rule: Ask before touching a relative's skin. The plague inspector has lost a finger here.
 - Long drawers scrape open on pedigrees written in gold across shed skins.
 - Tiny skins show which hatchlings survived a fever and what they ate.
 - Dinner menus list the poisons each family can taste.
@@ -461,7 +461,7 @@ Secret: Cheng put a bead up his nose to hear what the dead bid at their own auct
 house | lampless
 Known for: Darkness, Dreams
 Keeper: Sun Ai | she, 41 | padded knees | wants the dormitory floor mended | speaks with her hand on your wrist
-Stranger: Follow a knotted cord through the dark without letting go. Ai admits you downstairs. | - | Persuasion
+Stranger: Follow the cord through the dark without letting go. Ai takes the other end downstairs. The inspector holds the licence. | - | Persuasion
 Rule: Step over any reader lying down.
 - Cords brush your cheeks. The lowest knots teach you to tell a fist from a footfall.
 - Crawl under a shelf to finish a lesson on waking before a blow lands.
@@ -485,10 +485,10 @@ Secret: Pu planted tea under the hearth to feed the fire with its roots. They ha
 house | lean
 Known for: Hunger, Unmaking
 Keeper: Tao Jin | she, 63 | a spoon tied to her wrist | wants her neighbours eating together again | asks what you had for breakfast
-Stranger: Finish a bowl in front of Jin. She lets you inspect the dinner lists downstairs. | 1 | Persuasion
+Stranger: Eat a bowl in front of Jin. Her patron buys dinner for the watch while you read the lists downstairs. | 1 | Persuasion
 Rule: Eat when the meal bell rings.
 - Drawers bang open as guests look up promises they made over dinner.
-- A row of empty bowls holds recipes for sharing one man's appetite among twenty.
+- Behind a false drawer a row of empty bowls holds recipes for sharing one man's appetite among twenty.
 - A cook demands a second helping before showing you the dish that brought hunger back to Jiubao.
 Talk: "I smelled those onions and cried all the way to market."
 Secret: Jin hid the town's appetite in her spoon to stretch the winter grain. She fears the first feast will empty the barns. Stir one household's pot at a time to give it back slowly.
@@ -524,7 +524,7 @@ Secret: Du cut a cart road through her own orchard to evacuate the sick. Find th
 house | light
 Known for: Radiance, Yang
 Keeper: Han Mo | he, 32 | salt in his beard | wants a relief keeper with good eyes | calls across small rooms
-Stranger: Identify three ships in the night drawings for a seat downstairs. | 1 | Persuasion
+Stranger: Name three ships in the night drawings. The harbour inspector adds you to the lamp master's permit downstairs. | 1 | Persuasion
 Rule: Leave the stones on the open pages.
 - Sailcloth covers flap in the stairwell. Tired keepers drew the reefs at every tide.
 - A row of charcoal faces shows how a freezing sailor looks just before he lets go.
@@ -536,7 +536,7 @@ Secret: Han trained the lamp on a pearl boat so his wife could dive through wint
 house | linghu
 Known for: Death, Formations
 Keeper: Linghu Su | she, 71 | jade thumb ring | wants her grandfather discharged | addresses the dead by rank
-Stranger: Read a will aloud to its witnesses. Their nod admits you to two floors. | 5 | Persuasion
+Stranger: Read a will aloud. A nod from the witnesses admits you to the two floors covered by the imperial burial grant. | 5 | Persuasion
 Rule: Stand when a sovereign signs.
 - Forty-one aisles begin with wills. Bronze fingers tap the clauses still in force.
 - Petitioners hunt through bundles of letters for promises of land.
@@ -549,7 +549,7 @@ Secret: Su's grandfather volunteered for service until the last letter arrived. 
 house | mang
 Known for: Hidden Eye, Darkness
 Keeper: Mang Yi | he, 46 | needle through his cuff | wants a guide for a blind friend | gives directions by touch
-Stranger: Sew your route here onto silk to use the first floor. | 2 | Persuasion
+Stranger: Sew your route onto silk for the first floor. The scout master unrolls his warrant for the sentry. | 2 | Persuasion
 Rule: Cut no knot.
 - Guides snap silk maps open. You can feel every bend above the gorge.
 - Pebbles sewn into pockets teach rescuers how different depths of rubble muffle a breath.
@@ -561,7 +561,7 @@ Secret: Yi sewed a second ridge over a pass to keep tax riders away from his vil
 house | masks
 Known for: Life, Disease
 Keeper: Shen Rong | she, 38 | cotton round one finger | wants clean water for the ward | asks when it started
-Stranger: Mend a patient's cloth figure and read the cases downstairs. | - | Persuasion
+Stranger: Mend a patient's doll under the examiner's eye. The infirmary charter lets you read the cases below. | - | Persuasion
 Rule: Point with the blunt end of the needle.
 - Patients queue beside dolls to show a doctor exactly where the pain began.
 - Blue stitches trace a fever from one household to the next along a canal.
@@ -598,8 +598,8 @@ Secret: Mei put a plate behind the general's bath to catch his breath as he dict
 house | nalan
 Known for: Dreams, Poison
 Keeper: Nalan Bo | he, 50 | lilac nails | wants to hear his mother's laugh again | quotes his creditors
-Stranger: Deliver a letter of thanks in person to read downstairs. | 3 | Persuasion
-Rule: Keep each promise tied to its thanks.
+Stranger: Deliver thanks in person. A physician must take you downstairs as a patient under the sleep cure licence. | 3 | Persuasion
+Rule: Keep each promise tied to its thanks. The medical visitor reads the pairs aloud.
 - Paper rustles as lenders trace twelve generations of debts to the Duke.
 - Grieving husbands browse accounts of afternoons spent dreaming beside their wives.
 - A taster demands a sip of your tea before showing you how to enter another person's dream.
@@ -670,7 +670,7 @@ Secret: Hui sent the goat to visit a nobleman who barred the doors against docto
 house | regrets
 Known for: Shadow, Piercing Needle
 Keeper: Lu Shi | he, 54 | black ribbon at his throat | wants a florist who delivers uphill | apologises by full name
-Stranger: Compose an apology the bereaved will accept to read downstairs. | 5 | Persuasion
+Stranger: Write an apology the bereaved accept. The prefect's man admits you below under a warrant to study wounds. | 5 | Persuasion
 Rule: Pull the cord as soon as you feel faint.
 - Cupboard doors bang shut behind readers studying deaths by drowning.
 - A stool turns to reveal needle charts for murders once blamed on heart trouble.
@@ -682,20 +682,20 @@ Secret: Lu accepted two fees to kill the same man. He hid the second apology ins
 house | rui
 Known for: Illusion, Fate
 Keeper: Rui Yan | she, 35 | eleven hat pins | wants a tailor sworn to silence | tries a different accent on each guest
-Stranger: Lay places for a duke and his poor relations to study downstairs. | 2 | Persuasion
-Rule: Sit where your card says.
+Stranger: Lay places for a duke and his poor relations. His household licence admits you downstairs to study Illusion. | 2 | Persuasion
+Rule: Sit where your card says. The inspector sits in the duke's chair when he is away.
 - Servants call titles while recruits study invitations that excuse a nobleman from the levy.
 - Tiny dining tables show how far each family sat from the host year by year.
 - A recruiting officer watches the stair to a pattern for making one coat appear on eleven backs at once.
 Talk: "I ate beside myself at the spring feast."
-Secret: Yan invited the officer to dinner to give the lads time to escape. Change his place card and he'll spend the evening facing the wall.
+Secret: Yan hid his Fate books under the officer's chair and invited him to dinner to let the lads escape. Move his card and he'll face the wall all evening.
 
 ## The Last Leaves
 house | screen
 Known for: Puppetry, Shadow
 Keeper: Cao Ping | he, 62 | felt between his teeth | wants a villain willing to retire | mouths the actors' lines
-Stranger: Work the curtain for a performance to read the first two floors. | - | Persuasion
-Rule: Bite the felt before reading an ending.
+Stranger: Work the curtain for a show. The stage master puts you on his permit for the first two floors. | - | Persuasion
+Rule: Bite the felt before reading an ending. The censor listens from the pit.
 - Puppets bow beneath playbills that show how to give a shadow knees.
 - Tenants leaf through two centuries of stage leases to see who owns their homes.
 - The villain cuts the ladder ropes when readers approach the line that ends his part for good.
@@ -718,10 +718,10 @@ Secret: Li planted that cutting in the path of a proposed road. Show the surveyo
 house | souls
 Known for: Spirit Companions, Yin
 Keeper: Wei Fu | he, 73 | wet trouser hems | wants someone to share his rent | repeats names until somebody answers
-Stranger: Call the ferry roll at dusk to read both lower floors. | - | Persuasion
+Stranger: Call the ferry roll at dusk. Wei's warrant to find kin opens both lower floors. | - | Persuasion
 Rule: Use a pet name only once.
 - Ferry clerks read descriptions of the dead over the slap of water.
-- Paper rooms unfold to show how little space a ghost needs beside your bed.
+- Behind the rent books, paper rooms unfold to show how little space a ghost needs beside your bed.
 - A homeless physician blocks the landing until someone offers him a room. He knows how to keep a host healthy for fifty years.
 Talk: "He asked which side I sleep on."
 Secret: Wei promised the physician's room to a paying lodger. The ghost kept his half of the lease. Match the torn edges to win him his bed back.
@@ -730,8 +730,8 @@ Secret: Wei promised the physician's room to a paying lodger. The ghost kept his
 house | star
 Known for: Stars, Gravity
 Keeper: Su Min | she, 24 | iron beads in her plait | wants a clear view west | gives the hour to the breath
-Stranger: Stretch a hide over the frame at dusk to study downstairs. | 1 | Persuasion
-Rule: Cover a missing star with your finger.
+Stranger: Stretch a hide at dusk. The court astronomer signs you onto the night watch downstairs. | 1 | Persuasion
+Rule: Cover a missing star with your finger until the inspector has checked the master's chart.
 - Herders peer through holes in hides to learn which stars guide cattle home.
 - Iron balls roll across a tilted sky chart to show where falling stones will land.
 - A lump of star metal pins down the instructions for throwing it back. Six men have yet to lift one corner.
@@ -755,11 +755,11 @@ Secret: Fan ran a wire from the magistrate's barn to his own seed store to colle
 house | struck
 Known for: Void, Retribution
 Keeper: He Qing | she, 39 | ash on her chin | wants her sister to recognise her | introduces herself twice
-Stranger: Bring the married name of a daughter who escaped the fire to search downstairs. | - | Persuasion
+Stranger: Bring the married name of a daughter who escaped the fire. Her husband's protection gets you downstairs. | - | Persuasion
 Rule: Speak each daughter's name before turning the page.
 - Charcoal stands creak under family trees that lead to surviving kin.
 - A wedding procession painted on silk shows where an unseen walker can slip past guards.
-- A dog follows your scent up the stair to the rite that lets one chosen person see you again.
+- A dog follows you up a stair hidden by the silk. Beyond the lock lies the rite that lets one chosen person see you again.
 Talk: "My husband walked right through the door I was holding for him."
 Secret: Qing taught the dog to carry letters to her sister. Put a scrap of a missing person's wedding clothes in its collar and it will find them too.
 
@@ -767,7 +767,7 @@ Secret: Qing taught the dog to carry letters to her sister. Put a scrap of a mis
 house | subtracted
 Known for: Unmaking, Force
 Keeper: Deng An | he, 81 | scissors on a string | wants his fear of heights back | leaves out greetings
-Stranger: Shorten a lesson until a novice can remember it to read downstairs. | 1 | Persuasion
+Stranger: Cut a lesson to a length a novice can carry in his head. Deng lifts the cellar hatch for you to read below. | 1 | Persuasion
 Rule: Save every cutting.
 - Monks trim books on lifting heavy loads down to a single exercise.
 - Offcuts rustle in baskets labelled with the fears each exercise removes.
@@ -779,8 +779,8 @@ Secret: Deng sold his fear to a mason who wanted an excuse to quit. The mason's 
 house | suns
 Known for: Blood, Spear
 Keeper: Ma Yun | she, 52 | braided red sash | wants a drummer with steady hands | counts aloud between breaths
-Stranger: Open the shutters at morning drill. All may read the lower four floors. | - | Persuasion
-Rule: Give up your bench to the wounded.
+Stranger: Open the shutters for morning drill. The army doctor's licence admits all to the lower four floors. | - | Persuasion
+Rule: Yield your bench to the wounded. The inspector counts the men still standing.
 - Imperial charts show how qi travels through a resting body.
 - Drums shake the shutters beside a quicker breathing drill for the charge.
 - Spearmen use straw men to practise freeing a comrade pinned to the ground.
@@ -830,11 +830,11 @@ Secret: Ke rubbed his cousins' scent on a trading drum to get them through the p
 house | walk
 Known for: Death, Talismans
 Keeper: Zhou Fei | she, 63 | bell tied in a stocking | wants a bridge repaired | gives directions from the graveyard
-Stranger: Draw the last mile to your door for a place downstairs. | - | Persuasion
+Stranger: Draw the last mile home. The burial guild's charter covers a seat downstairs. | - | Persuasion
 Rule: Muffle bells before entering.
 - Porters unroll county maps to find the loose fence panels marked by travellers.
 - Paper feet walk over model bridges to test which will bear a funeral party.
-- A dead ferryman waits on the stair for his fare. Pay him to learn the bell call that brings a drowned traveller ashore.
+- Behind the loose stair a dead ferryman asks his fare. Pay him to learn the bell call that brings a drowned traveller ashore.
 Talk: "He came up carrying his boots."
 Secret: Zhou booked the magistrate's funeral procession across the ruined bridge to force an inspection. Show the inspector where the paper feet fall through and he'll release the repair money.
 
@@ -893,20 +893,20 @@ Secret: Wan drew the county champion losing to a washerwoman. He paid her to han
 house | wood
 Known for: Verdant Growth, Spirit Companions
 Keeper: Ren Song | he, 76 | birch cane | wants a plot for his village | calls trees by their donors' names
-Stranger: Add a rung to a reading ladder to use the first two platforms. | - | Persuasion
+Stranger: Add a rung to use the first two platforms. The governor protects the grove as a refuge for stray beasts. | - | Persuasion
 Rule: Scrape away no bark.
 - Families circle birches to read the terms of gifts made to displaced villagers.
 - Ladders knock against yearly marks showing how far the forest marched.
 - A nest of talking magpies recites the boundaries of farms now deep in the wood.
 - A birch grips the top ladder until you promise it soil. Its crown bears the words that turn a marching tree aside.
 Talk: "It walked round our kitchen and took the privy."
-Secret: Ren promised his village a meadow already given away. The magpies saw the first owner die without heirs. Bring them before the land clerk to free the meadow.
+Secret: Ren promised away a meadow twice. His bond with the magpies could ruin him. They saw the first owner die without heirs. Get the land clerk to hear them as trained birds to free the meadow.
 
 ## The Books of Last Service
 house | wuma
 Known for: Shadow, Traps
 Keeper: Wuma Yu | she, 31 | two mourning bands | wants a bodyguard of her own | gives both sides a turn
-Stranger: Read a family's account to the survivor for use of the facing desks downstairs. | 4 | Persuasion
+Stranger: Read a family's account to the survivor. The watch captain countersigns the master's pass for the facing desks below. | 4 | Persuasion
 Rule: Leave both books open at the same death.
 - Survivors correct the drawings of where their guards stood when they died.
 - Arrows jut from a door beside instructions for spotting a trap meant for your companion.
@@ -918,7 +918,7 @@ Secret: Yu wrote both accounts of her twin's death so her twin could leave servi
 house | ximen
 Known for: Dreams, Verdant Growth
 Keeper: Ximen Hua | he, 45 | antler buttons | wants his hounds to sleep indoors | speaks as if approaching deer
-Stranger: Walk a bride's boundary in stocking feet to study on two floors. | 5 | Persuasion
+Stranger: Walk a bride's bounds in stockings. Her dream examiner takes you over two floors on his marriage licence. | 5 | Persuasion
 Rule: Cross the glass in pairs.
 - Contracts under glass tell brides which woods come with each marriage.
 - Couples walk great maps to find the rooms where the forest may hunt them.
@@ -969,7 +969,7 @@ Secret: Cai chalked her own feet over the general's marks to practise in secret.
 house | zhen
 Known for: Glass, Illusion
 Keeper: Zhen Liang | he, 40 | spectacles on a cord | wants his reflection released | reads backwards with ease
-Stranger: Copy a water vow from the opposite bank to read the lower two floors. | 3 | Persuasion
+Stranger: Copy a water vow from the far bank. A marriage inspector compares it under the mirror master's seal. Read on the lower two floors. | 3 | Persuasion
 Rule: Face your spouse's reflection when quoting a vow.
 - Children hold pages to mirrors to read their parents' wedding promises.
 - Shallow bowls replay the hand movements that bind a reflection to glass.
@@ -1019,7 +1019,7 @@ Secret: Mo planted a cutting under the common room so people without kin could b
 city | Wuying
 Known for: Radiance, Shadow
 Keeper: Pan Yi | he, 37 | scorched cap | wants a full night's darkness | talks with his eyes shut
-Stranger: Trim the wicks under six beds for leave to study downstairs. | 1 | Persuasion
+Stranger: Trim wicks under six beds. The lamp inspector lends you his spare coat for the licensed lesson below. | 1 | Persuasion
 Rule: Leave every lamp burning.
 - Inspectors ring bells as streets pass the nightly test for shadows.
 - Shopkeepers study pictures of the marks a thief leaves in bright air.
@@ -1126,7 +1126,7 @@ Secret: Yun planed a slope into the practice boards to prepare for a crooked exa
 clan | The Yans Behind the Limekiln
 Known for: Fire, Death
 Keeper: Yan Mei | she, 59 | ash in her eyebrows | wants a burial plot upriver | speaks with her mouth covered
-Stranger: Sift a tray of cold ash for bone and read the ground floor wall. | - | Persuasion
+Stranger: Sift cold ash for bone. The prison warrant permits a family to read the ground floor wall. | - | Persuasion
 Rule: Put every fragment on the plate.
 - Kiln workers wash lime off the wall to read the burial wishes of condemned travellers.
 - A funeral clerk seals the ladder with a strip of paper. Above it lies the method for burning the last trace of qi from a body.
@@ -1148,8 +1148,8 @@ Secret: Fei fed the mare bitter peel so she'd reject a fine bale and he could bu
 clan | The Ches of Sour Corner
 Known for: Poison, Water
 Keeper: Che Rong | she, 65 | stained fingertips | wants a quiet place to sleep | measures time in nights
-Stranger: Take a turn stirring the lees at midnight for use of the bedside books. | - | Persuasion
-Rule: Drink water only from the shed.
+Stranger: Stir the lees at midnight. The poison master's licence admits a taster to the bedside books. | - | Persuasion
+Rule: Drink water only from the shed. The medicine inspector keeps the dipper there.
 - Sleepy readers check the bubbles against pictures of herbs still too bitter to swallow.
 - A cook tastes your wine before letting you copy the method for growing yeast that draws poison from cheap herbs.
 Talk: "We brought our own jar and took home enough medicine for winter."

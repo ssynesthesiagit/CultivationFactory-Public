@@ -13,10 +13,10 @@ Since: The first muster of each year in {town} is held under the banner of the {
 
 ## A Taste of Chestnuts
 small | none
-The {one} want to sell the tea that wins the {other} so many orders from court. Through a potter they hire shinobi who sell charcoal in {town}. They take back the spent fuel from the castle tea room and try the different woods under pans of the same leaf. They find which gives the tea its taste of roasted chestnuts and send a live cutting home with the potter.
+The {one} served the Shogun tea over a brazier borrowed from the {other}. Now he wants that chestnut taste every morning. To admit the loan would cost them the court order. A potter brings shinobi charcoal sellers to {town} to find which wood sweetens the steam. Tomorrow he takes a rooted cutting home in a tea jar.
 - A charcoal woman gives a copper off the next basket if the cook lets her have the sweepings from the hearth.
-- A woman in the market is making tea in six little iron pans. She lets people smell it for nothing.
-- The potter has had to take the bottom out of a travelling basket for something with quite a length of root.
+- A woman has brewed the same leaf in six iron pans. She pays anyone who can pick out the cup she serves twice.
+- A potter is punching air holes in a jar that bears a palace order to keep the lid shut.
 > The castle ash pit | The scullion has had to sweep each hearth separately. The woman tipped every bag but the one from under the tea pan straight back into the pit.
 > The charcoal yard | Behind the pans lie twigs tied to cups with straw. A carter who once carried messages for the shinobi knows the woman tasting the tea. He has seen her send the potter out for fresh twigs twice.
 > The potter's stall | A new set of tea jars bears the crest of the {one}. The potter has been told to bring the little tree to {home} first. The jars can wait until they have the taste right.
@@ -52,9 +52,9 @@ Since: Travellers wearing the crest of the {one} pay for hot water in {town}.
 
 ## The Boards Come Down
 small | none
-The {one} want a woman in {town} who can catch a spear between her palms. She teaches at a roadside school and has refused a place with the {other} to keep her pupils together. The {one} lend a visiting duelling master their best spearman. He teaches her to turn the shaft inside the catch. She takes the school signboard in a fair bout and offers the whole school places at {home} to get it back.
-- A stranger has paid for the broken spear shafts in the market and asked for all the points as well.
-- There is a fresh hole in the inn yard fence at the height of a woman's elbow.
+The {one} learn that a spear teacher in {town} has promised her dying master never to leave his board. She turned down the {other} even when her pupils went hungry. The {one} send a spearman to teach a visiting duellist how to twist free of the teacher's grip. Tomorrow the visitor will challenge for the board. She has orders to hang it at {home} and offer rice to every pupil who follows.
+- A stranger is buying up broken practice spears. She pays double for one with fresh palm prints.
+- At the inn a woman keeps her hands flat on the table while a man turns a pole between them.
 - The school has had its signboard down to be washed and put it back on two nails instead of six.
 > The spear stall | The smith has been asked to chalk the shafts where the schoolmistress sets her palms. On each one the chalk has been rubbed off in a spiral.
 > The inn yard | A visiting duelling master shows a spearman her two palms. Each time he turns the shaft in the catch she makes him do it a little slower.
@@ -65,11 +65,11 @@ Since: The laundress outside {town} hangs her washing on the practice poles of t
 
 ## The Widows Have Company
 great | head
-The head of the {other} keeps dead retainers on the rolls to draw their rice for a private army. The {one} fear that army. Through a grave tender they hire shinobi to visit the widows in {town} as mendicant monks, learn the dates of death and bring the widows to collect this year's pay together. Rather than let the Shogun's inspector ask where the rice went, the ruler steps down and disbands the men.
-- Two monks have been doing the rounds with a begging bowl big enough for a bath and coming back with flowers.
+The widows at {town} still cook for their husbands on pay day. Somebody collects the bowls and returns them clean. The {one} suspect the ruler of the {other} is feeding a private army on dead men's pay. A grave tender finds shinobi to follow the bowls dressed as begging monks. Tomorrow the widows will demand the missing rice at the gate. The ruler gives up the seat to keep the inspector out.
+- Two monks have come back from begging with a stack of empty bowls. Each bears a dead man's crest.
 - The shrine has run out of little brushes for cleaning the lettering on the tablets of the dead.
 - The women waiting outside the pay gate have brought stools from home and a kettle big enough to serve the watch.
-> The shrine porch | Somebody has laid thin paper over the tablets and rubbed them with soot. Only the names of men who died in harness have come off on the paper.
+> The shrine porch | The widows want the dates on the tablets copied before the boards are changed. They will take the copies to the pay gate.
 > The monks' lodging | A widow who used to carry salt for the shinobi knows both monks. They have shown her where her husband put his mark for rice three years after she buried him.
 > The grave tender's hut | The tender has a promise from the {one} to feed the widows until a new head takes the castle. The inspector is to get the rubbings if the extra spears stay under arms.
 Done: The old head has taken the road in a plain coat. The new one has paid the widows and sent a hundred very fit mourners home.
@@ -78,9 +78,9 @@ Since: At every pay day in {town} the retainers answer to their names in bare fe
 
 ## Another Coat of Plaster
 great | war
-The {one} cannot take a disputed castle while the Shogun keeps ordering the stronger side to pull down whatever it builds. They have their masons strip their own outer wall in sight of his inspector. He orders the {other} to match them. As the last stones come into {town}, the {one} send the proper letter and march their Body Refiners through the gap before the Shogun can put either wall back.
-- A wagonload of old coping stones has come to the market for cleaning. Every last tuft of moss has to come off.
-- Two spearmen with a very civil man between them have gone round the builders' stalls pricing a day's work.
+The Shogun's inspector swore to leave both castles equally strong. The {one} invite him to watch their best Body Refiner hold up the plaster while masons take the wall down behind him. The inspector orders the {other} to open their wall just as wide. Tomorrow the {one} will send a challenge through {town} and march through the breach while the plaster still stands.
+- A mason is cutting handholds on the inside of a sheet of plaster thick enough to stand a spear thrust.
+- Two spearmen wait outside a bath while a man with bare white arms asks how long the strongest bather can hold a beam.
 - Carters are paid by the load for bringing stone into {town} and have to find their own way round the heaps.
 > The masons' sheds | Each coping stone has a number on the underside. The men have been paid to stack them in the order they will need for putting the wall up again.
 > The builders' inn | A master mason has drawn two walls in spilled meal for his gang. One is to come down in courses. For the other he wants a gap wide enough for eight abreast.
@@ -91,10 +91,10 @@ Since: Every cart in {town} owes the castle a journey a week for the duration of
 
 ## A Part for a Tall Woman
 great | war
-The {other} hold the grown heir of the {one} hostage in {town} against a renewal of fighting over three rice villages. The {one} mean to have those villages back. Through a theatre owner they engage shinobi players to teach the heir a dance behind a mask. A player of her height takes her seat while she dances out with the company. Once she is safe the {one} send notice and take the field.
+The hostage at {town} has promised the {other} that her seat beside their lord will never stand empty. Her kin of the {one} want three rice villages back and dare not march while she sits there. The {one} hire shinobi to dance as cranes at supper. Tomorrow she will change places with a tall dancer under cover of a wing. The {one} send their challenge as soon as she reaches their lines.
 - A travelling company offers free seats to women tall enough to look over the screen at the back of the stage.
-- Somebody is learning a dance in the guest quarters. The same short run of drumbeats goes on well past supper.
-- The players have taken the door off their cart shed to get a procession of very tall cranes inside.
+- A lady in the guest quarters is learning to rise from a cushion without letting the cushion show.
+- The costume maker has widened a crane's wing till the bird can barely get through the door.
 > The theatre steps | All the tall women had their height taken in stocking feet. The theatre owner has kept only the figures that agree with a notch on a stick from the hostage quarters.
 > The costume shed | The dresser has stitched an extra pair of sleeves inside one crane. She knows the players for shinobi. They pay her to dress them without once seeing their hands.
 > The owner's box | A sword with the crest of the {one} lies wrapped in the heir's travelling coat. Her old fencing tutor has come to meet the last crane and take her home before the march on the rice villages.
@@ -104,12 +104,12 @@ Since: Every player entering or leaving {town} now shows both wrists at the gate
 
 ## Bran in the Best Rice
 small | none
-The {one} lose a sack in ten to the millers of {town}, who take their fee in polished rice by the scoop. The {other} have refused to alter the fee. A cook in the pay of the {one} persuades the barracks to try rice with the bran still on and shows the wives how much further a sack goes. Once the soldiers ask for it the millers agree to work for coppers.
+A miller takes a sack in ten from the {one} for polishing rice at {town}. The {other} say no retainer would eat the brown rice his family eats at home. The {one} send a cook to feed the men and their wives side by side after drill. Tomorrow the men can have white rice if they take the miller's share out of their wives' bowls. The miller settles for coppers.
 - The cheapest rice in the market has gone up a little and the white rice has come down to meet it.
-- A cook is giving lessons in soaking rice. The lesson lasts most of the morning and includes a seat.
+- A cook has asked the barrack wives to bring the bowls they use at home. Several are trying to borrow larger ones.
 - The men coming off guard have taken to bringing their own bowls to the mill and asking to see the scoop.
 > The barrack kitchen | Two equal sacks have been made up into balls of rice. The cook has set the extra balls from the brown sack along the windowsill facing the married quarters.
-> The married quarters | The women say the new cook taught them to ask for the miller's tenth in their husbands' bowls. He came here with his own set of scoops.
+> The married quarters | The cook wants a wife to serve her husband from her own bowl. The women want the captain's wife to go first.
 > The cook's lodging | The scoops fit into a chest branded by the {one}. Under the lid is a reckoning of what their rice will cost to mill at a copper a sack instead of a tenth.
 Done: You can get a sack milled for a copper now. For another copper the miller will tell you what bran does to the insides.
 Failed: The captain came round to look at the bowls. He gets half the miller's scoop and he likes his rice white.
@@ -143,12 +143,12 @@ Since: Retainers of either clan get their armour mended for the cost of the iron
 
 ## The Mat Is Too Small
 small | foes
-The {one} would like their wrestlers to open the new houses in {town}, a living their friends the {other} keep for their own stable. A retired wrestler offers to disgrace the local champion by getting him to sell a fall. The {one} supply the purse. The old man takes it straight to the champion and claims a share of the reward for exposing a bought bout. The two clans end their friendship.
+A champion of the {other} stamps each new floor in {town} to show it will bear a wrestler. His knee has gone bad. The {one} offer gold for a fall on that knee tomorrow so their stable can take the work. The retired wrestler carrying the bribe taught him his first stamp. He takes the gold to his pupil and offers to stand beside him when he names the {one} in public. The clans part enemies.
 - An old man with ears like dried mushrooms has been asking builders how much they pay to have a floor stamped down.
-- The champion has put on his good coat to receive a visitor and had to eat his dinner standing up.
+- The champion receives callers standing up. His old teacher has brought a stool and sat down himself.
 - The stable has moved its best mat out into the street and still there is no room for the people waiting.
 > The builders' bench | Every builder was offered the same reduction for changing stables. The offer holds good only if the champion goes down on his right knee at the next bout.
-> The stable kitchen | The cook saw a retired wrestler set a purse on the champion's right knee. Then he asked how much a man could get for carrying it out again in public.
+> The stable kitchen | The old man has put a purse under his pupil's knee. He wants the cook to see the seal before he breaks it.
 > The champion's room | The purse holds gold wrapped in a strip from a floor plan. The other half hangs here with the offer of the {one} to stamp down every new floor for half the old fee.
 Done: The champion opened the purse in the street. The {other} have returned the friendship cups to {home}. The old man has a handsome new pair of ears in gold.
 Failed: The champion gave the purse back unopened. Both stables stamped the new floor for nothing. The builder has asked them to come back about a crack.
@@ -156,10 +156,10 @@ Since: Wrestlers wearing the colours of the {one} cannot get a bout in {town}.
 
 ## The Wrong Side of the Screen
 great | head
-The ruler of the {other} means to offer the Shogun an adult hostage from each lesser branch, including a woman married into the {one}. To keep her at {home}, the {one} employ shinobi through a screen painter. They open the partition behind the tea room in {town} so the branch elders hear their ruler offer the inspector their kin in place of the ruler's own. The elders withdraw their spears until the ruler yields the seat.
+The ruler of the {other} has asked each branch for the honour of sending a grown hostage to court. Nobody dares decline first. A bride of the {one} at {home} hires shinobi through the {one} to seat all the branch elders behind a painted screen at {town}. Tomorrow they will hear the ruler beg the inspector to spare the ruling family alone. They take their spears to the next heir.
 - The painter has taken a screen back because the herons in the reeds can be seen quite plainly from behind.
-- The best room at the inn is let for the price of a small one to anybody attending the family council.
-- People having tea next door have complained that they can hear a guest trying to get a seed out of his teeth.
+- An innkeeper has let the same good room to every branch of a clan. Each was promised a private hearing.
+- A retainer behind a screen answers his lord's cough by habit. The painter sends him outside.
 > The best room | The new screen covers a gap in the partition. Put an ear to the heron's breast and one hears the person on the host's mat better than the one at one's elbow.
 > The painter's bench | The painter's assistant has cut the names of the branch elders into the screen feet to seat them in order. His master pays the shinobi by the sitting.
 > The inn kitchen | The painter has left the room money with the cook. She served the same elders at the wedding at {home}. The steward of the {one} told her to keep the elders there until they hear the bride offered as a hostage.
@@ -195,12 +195,12 @@ Since: Rice bearing the crest of the {one} comes into {town} after supper and pa
 
 ## Too Many Guest Mats
 great | friends
-The Shogun has rewarded the {other} for winning a border quarrel by ordering them to lodge his soldiers at {town} until the losers recover. The {one} lost. They send their quartermaster to count the mats and offer to feed half the garrison if the {other} give them half the disputed rice land. The quartermaster sets up a common kitchen before the inspector comes to see how well the winners are doing.
+The {other} have won the border fields and the honour of lodging the Shogun's garrison at {town}. Their lord has begun sleeping on bare boards to give a soldier his mat. His defeated neighbours the {one} send their own bedding as a gift. At dawn the {other} will have to answer it. They offer half the land for help feeding the men and the clans open a common kitchen.
 - An old soldier is going from inn to inn asking how many men can sleep in a room with their armour on.
-- The mat sellers will take a promise of rice after harvest for anything wide enough to sleep on.
+- The mat seller is cutting off the labels on a wagon of bedding. He saves the cords in case the sender wants an answer.
 - The new kitchen by the gate has a very large pot with a pair of locks on the lid.
 > The inn passage | Every guest mat has been marked with a number in one of two hands. The landlord says the man doing the odd numbers knew the size of the garrison before the herald came.
-> The mat shop | The old soldier is a quartermaster. He has paid for the odd mats with orders on the villages that changed hands at the end of the fighting.
+> The mat shop | The quartermaster has paid for the odd mats himself. He wants a strip of his father's field back when the land is divided.
 > The common kitchen | The quartermaster carries one key on a cord in the colours of the {one}. He has drawn the new boundary along the kitchen table in rice, with a bowl at either end for the Shogun.
 Done: The Shogun's men are eating well. The two clans have sworn to divide the harvest and the cost of every mouth he sends us.
 Failed: The inspector counted the mats and sent half the men to {home}. Each clan now has just enough rice to feed the other's guests.
@@ -234,9 +234,9 @@ Since: The two houses crew the widow's boat together at {town}.
 
 ## The Siege Has Eaten the Floor
 great | head
-The ruler of the {other} at {town} sells the strips of sweet potato woven into the siege mats and spends the money on fine dinners. The {one} fear losing the harbour in a siege. They pay a Kumaki mat maker to enter the ruler's kitchen contest with a soup made from one mat chosen by the guests. She brings an old mat for a second pot.
-- A cook is sharpening a pair of garden shears.
-- The steward wants everybody to sit on the same patch of floor.
+At {town} the ruler of the {other} boasts that the garrison can live on its floor through a siege. The {one} have seen the potato strips meant for the mats on sale. They send a Kumaki mat maker to enter tomorrow's cookery match. She lets the captains cut their own soup from the floor. When they taste rushes they hand the castle to the heir.
+- A cook measures a guest's sitting place with garden shears.
+- The steward offers his own cushion to any captain willing to sit near the door.
 - Two pots have boiled all morning. Only one has drawn flies.
 > The mat chest | The new mats are stuffed with plain rushes. The steward has laid the last good one under the guests of honour.
 > The kitchen drain | A dealer buys dry potato strips here by the bale. His last payment was a basket of live lobsters for the ruler.
@@ -286,10 +286,10 @@ Since: At {town} a pilgrim must hand back an empty bowl before the {one} release
 
 ## The Glaze Below the Water
 small | friends
-In a dry summer the {other} accuse the {one} of dipping into their spring at night. The {one} sink a stack of flawed cups from Small Cups under the lip at {town}. A potter reads the white lines left by falling water. Each drop comes at low tide. Both houses send divers to plug a crack that opens to the sea.
+The {other} have posted a guard at the spring in {town}. He swears he never slept, yet the water fell and his clan blames the {one}. To save him a duel the {one} hire a potter from Small Cups to mark each fall on blue glaze. Tomorrow he shows both houses the ebb marks. They lend him divers to seal the crack to the sea and keep the watch together.
 - A potter is buying back cups with blisters in the blue.
-- People sit up all night watching a bowl without a fish in it.
-- A diver has ordered a ball of wet clay as big as his head.
+- The guard's wife sits up with a cup of spring water. She wants to see whether it falls indoors too.
+- A diver is kneading clay with his toes. He needs both hands free to hold a man down.
 > The spring lip | A scratch on each cup marks the hour it went under. The chalky bands stop halfway down two cups a tide apart.
 > The tide stair | The same shells stuck in the potter's clay live in a seam that sucks at a hand when the tide falls.
 > The divers' fire | The {one} have bought the clay. A diver of the {other} has agreed to hold the potter's son down while he packs the seam.
@@ -299,15 +299,15 @@ Since: The {one} and the {other} share the cost of a spring diver at {town}.
 
 ## A Fleet in the Laundry
 great | war
-The {one} want the war boats of the {other} out of the harbour at {town} for one tide. They hire roof boys from Sakaitsu to pass a warning along the coast in the order used for a sudden rise in rice. At the last roof a washerwoman turns the signs into a report of enemy sails offshore. While the boats give chase the {one} row in and cut the harbour chain.
+The {one} know why the watch of the {other} at {town} never misses a sail. The captain takes every warning from his mother at the wash line. She lost her sight last winter and he still won't relieve her. The {one} hire Sakaitsu roof boys to call out rice prices as her signal to haul down sheets in pairs. At tomorrow's alarm the fleet sails out and the raiders cut the chain.
 - The price of rice has gone up a little further on every roof.
-- Sheets on the headland come down in pairs.
+- A washerwoman counts the sheets by touch. She asks a roof boy to call louder when the price doubles.
 - A fishing crew is wrapping its oars in old stockings.
 > The price roof | The boys get a copper for each rise even if no rice sells. The last boy watches for the wash to come down before he stops.
-> The clothes line | From the watch post two sheets together look like a single broad sail. The washerwoman has a sketch of the alarm for a fleet.
+> The clothes line | Two sheets down together tell the captain to sail against a fleet. The roof boys promised his mother they would keep watch for her.
 > The fishing boat | Under the stockings lie cold chisels and a chain link worn thin by practice. The orders of the {one} give them one ebb to get inside.
-Done: The fleet chased the washing round the point. The first boat back ran into a harbour full of enemy spears.
-Failed: The wind wrapped the fleet round a pole. The watch caught the rowers with their stockings on.
+Done: The captain went to sea on his mother's word. By the time he turned back the enemy held both ends of the chain.
+Failed: A boy called the price too soon. The captain saw his mother give the alarm before he had even left the wash yard.
 Since: The {other} fight the {one} for the broken chain at {town}.
 
 ## A Road With a Sore Heel

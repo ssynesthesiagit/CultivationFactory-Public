@@ -14,7 +14,7 @@ trades: Trade a winter catch for the use of your boots and buy a bark coat fitte
 - Harunobe | The Salmon Stair | A broad fish counter of 39 with a grey streak in his beard, he nods to each passing tail. | His tally is short by the same dozen each dusk. He offers two fish to a sitter who will watch the gap under the trading shed.
 - Honoka | Shrine of the Wet Paw | The keeper is a woman of 67 with very long palms who addresses a visitor's gloves before taking them off. | The head turned towards a drain today. She offers a fur hood for a small boat to find where the drain meets running water.
 - Mokiharu | The Farewell Shelf | A cook of 44 with one large gold tooth, he makes a little speech before putting a spoon into the fire. | A ladle has refused three farewells by rolling off the shelf. He pays a silver for the name of the debtor who still needs it.
-- Yaeho | The Salmon Stair | A slim net maker of 19 in a patched bark coat, she knots her hair up with a spare mesh. | She found a tuft of fur in a net stretched across a dry step. She offers to mend a coat for a tracker who can name the animal.
+- Yaeho | The Salmon Stair | A slim net maker of 19 in a patched bark coat, she knots her hair up with a spare mesh. | She knows the paw that tore her net. A mended coat if you tell the hunters it went upriver. It pulled her father out last winter.
 
 # Powers
 ## The Forked Branches
@@ -32,7 +32,7 @@ Against: The Forked Branches | Bark dust blown down from the loft makes a brown 
 With: The Forked Branches | The loft women dry the counters' leggings for a share of the evening fish.
 
 # Goings
-- A coat has reached down from the loft and hooked its twig in the owner's hat.
+- A coat on the peg bows to the river. Its new owner takes a lesson.
 - A counter has sent for a second bowl because a salmon swallowed the first pebble.
 - The retiring spoon has been given the biggest cheek in the pot by common consent.
 - A wet paw print on the highest step has acquired a little fence of counting sticks.

@@ -1,7 +1,7 @@
 # City
 name: Patalakosha
 size: town
-trades: Buy a little daylight by the spoonful or hire a discreet throat to cough over your sleep talk.
+trades: Daylight comes down by the spoonful. Hire a cough if you talk of money in your sleep.
 
 # Places
 - The Sun Ladle | A chain of polished spoons throws daylight down the third shaft onto a white dish. Pay 1 CC to check the colour of a stone or an egg yolk.
@@ -37,7 +37,7 @@ With: The Bent Suns | A spoon turned sideways lets an attendant watch a patient 
 - A pupil has coughed a drop back into the cup above him.
 - The cook is sending a nurse a spoonful at a time on the daylight chain as a reflection.
 - Two cousins are disputing which of them put a green patch on a royal egg yolk.
-- A banker has come down a storey to apologise for the shine on his buckle.
+- A banker paid for a cough and got a sermon. Everybody heard the sum.
 
 # Schemes
 ## The lip lesson

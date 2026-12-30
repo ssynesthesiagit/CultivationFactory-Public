@@ -7,7 +7,7 @@ Shape: Give the player a difficult opponent and let victory get in the way of ea
 Counts: defeats
 
 ## 1. Jacket for a Second Fall | 0 | 25
-Day: Go along the ruts behind Sixty Wheels looking for a bit of level ground. Pick the buckles out of it. Put on the short open jacket and offer somebody a hold. You can tell a good teacher by how clean the back of the jacket is at breakfast.
+Day: Find level ground behind Sixty Wheels. Pick the buckles out of it. Put on the jacket and tell the nearest tent how far you can be thrown. By the time you hit the ground a man is waiting at your mark with a cup and an insult.
 May: Take the second half of a paid lesson as partner and call the winner back to show the hold before anybody else takes a turn.
 Task: The big man says he felt a mouse run over his instep. Get down close while Borsulai takes him by the sleeves again. See which of her toes leaves the ground last before his whole great shadow comes down on top of you. | Wisdom | You learn the little trip and he tries it on you. | He sits on your dinner and goes away believing in mice. | 1
 Task: A tea catcher has a grip like a gate in frost. Work a fist along the inside of his sleeve without loosening his fingers so he can feel the point where a twist of his wrist takes your shoulder along with it. | Dexterity | He rolls you over his wrist as neatly as a brick. | The seam opens and he catches your bare elbow. | 1
@@ -37,7 +37,7 @@ Case: A stranger has been taking away little cakes of your wet earth. He dries t
 Falls: Stamp a mark into a pupil's track to win an argument and the pupils make you wear the spare jacket where they can see your feet.
 
 ## 3. Seller of the Second Bout | 19 | 115
-Day: Watch a good wrestler beat a poor one for nothing. Sell the poor one a lesson before the dust comes off. Spend the rest of the day trying to get the good one to come back and risk being remembered for the second bout.
+Day: The first bout is free. Sell the loser a lesson while the dust is on him. Ask the winner once to come back. Ask twice and he'll put on his jacket all right. You'll be eating by yourself for the rest of the fair.
 May: Put up two lessons out of your own takings as a prize for a return match and choose who gets taught between bouts.
 Task: A courier has lost to the same hunter every spring. Borrow the stuffed sleeve at Sky Eagle and send it down the cord at the speed of the hunter's reaching hand. Give the courier time to catch it without looking up at the bird. | Dexterity | He catches your sleeve even faster and takes you with it. | The eagle gets the sleeve and a fine start on your cuff. | 2
 Task: A broad lady at the Five Tongues wants a lesson from a man whose speech she cannot follow. Get his meaning across with the gloves laid out on the hide before the owner of the middle one strikes a bargain on your behalf. | Charisma | She understands the turn and shows you two ways out of it. | You buy a winter's worth of left gloves. | 2
@@ -52,7 +52,7 @@ Case: A woman on the wall side has caught a man by the sleeves across the chalk 
 Falls: Take a fee to keep the winner away until a second bout is impossible and the losers come to learn from your footprints instead.
 
 ## 4. Teacher of the Open Side | 31 | 195
-Day: People come looking for the hole in a famous wrestler's guard. Charge them for showing you how far they have got. Take the famous part yourself. Some days a whole tent comes to learn how to get past the left hand of one very large aunt.
+Day: Play the part of a famous wrestler. Sometimes a whole tent comes to learn how to get past the left hand of a large aunt. She fed them through the bad winter. Nobody will try the hold on her till the first fresh grass.
 May: Open a school beside the Flat Place and name a pupil to take fees there in your absence. Demand a free bout with anyone teaching under your jacket.
 Task: A pupil who refines the body has grown used to standing through a push like a gatepost. Find a way to show her the moment a mortal heel would have turned by balancing a full wooden cup on the back of your foot. | Dexterity | She tips the cup with a turn that takes you down with it. | She breaks the cup and goes back to standing still. | 2
 Task: A singer knows a bout from a hundred years ago by heart. Get him to stretch the bit between the boast and the fall over a whole evening while the school tries every grip that fits the words about the spotted sleeve. | Charisma | An old turn comes alive again under your ribs. | The boast grows by forty lines. | 3
@@ -67,7 +67,7 @@ Case: The best pupil in the school is teaching a way to go down without hurting 
 Falls: Allow a teacher to demand money for an ordinary bout under your jacket and the Flat Place sends you out to find your own pairs again.
 
 ## 5. Maker of the Flat Place | 46 | 175
-Day: Walk out before the carts take their places. Set your jacket down where the ground feels good. A circle of onlookers forms round it while you go off to eat. By the time you get back a cook has put a price on the shade of your shoulders.
+Day: Set your jacket on the grass before the carts come. Go off to eat. By the time you're back the market has settled round it. A man tries to buy the patch for tomorrow. Sell him the jacket and see which way he goes with it.
 May: Set the school's ground for the next halt of Sixty Wheels and give the places along its edge to the trades that will travel with it.
 Task: The Grease Yard wants a clear run for the great wheels through yesterday's wrestling ground. Work out where the crowd will drift when two men lock up facing the sun so the grease hands can roll a barrel through without taking anybody's legs away. | Intelligence | The hands get through and one stays to show you a barrel turn. | A barrel wins the afternoon's loudest cheer. | 2
 Task: A hunter has come down from Sky Eagle with an eagle dance so good the winners keep asking him to do it for them. Get him into a jacket and find the step that puts a dancing man just beyond a wrestler's reach. | Dexterity | He steps past your grip and puts you under his wing. | He teaches you the dance for five coppers. | 1

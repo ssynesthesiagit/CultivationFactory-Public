@@ -89,7 +89,7 @@ Twelve equal sectors on a round board bear boot prints numbered one to twelve cl
 # Goings
 - A man at Butter End is trying to get a catcher to open both hands at once so he can tell which fort paid him last.
 - A gust has lifted the catching felt and seventy people are holding out bowls under the same corner.
-- Two apprentices have chalked opposite sides of a puddle and an interpreter stands in the middle with his boots round his neck.
+- Two apprentices set a tea brick on edge. The fort wants duty on the shadow.
 - A soldier at the dance has asked for an introduction to the woman who has washed his coat every night for nine years.
 - A grey on Rein Run has done the return journey alone and the sentries are bidding for the sack of gravel as well.
 - The lender's bowl is going round the hands of a whole family while Erdeni explains what happens if the mare has twins.

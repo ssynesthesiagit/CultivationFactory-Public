@@ -19,8 +19,8 @@ trades: Hire a breakfast big enough to end a feud and sell a mountain story for 
 # Powers
 ## The Pan Handles
 a league of breakfast cooks | the sale of places at the pan | Du Yanzhi | 2
-Each house heats its own end of the pan with a different wood. A diner follows the smell to the right handle. When a quarrel ends the two cooks exchange firewood in front of the guests.
-Secret: Du wants Xia to let her serve late breakfasts on the lower awnings while the paving is cleared for chairs. She has sewn little pockets for bowls along a strip of old cloth and is trying it with cold beans.
+Each house heats its own end of the pan with a different wood. A diner follows the smell to the right handle. When a quarrel ends the two cooks exchange firewood in front of the guests. Du hems an awning with bowl pockets.
+Secret: The Du fur family wants the peace court. Each bowl pocket on Du’s awning offers Xia a paying seat at the hearings if she may serve late breakfasts below while the chairs take the yard.
 Against: The Under Cloth | Xia charges a sleeper's rent for each bowl left in his keeping.
 With: The Under Cloth | The cooks feed the night hands and the awnings keep falling boots out of the pan.
 
@@ -32,11 +32,11 @@ Against: The Pan Handles | A guest who wakes smelling of onions can claim a fres
 With: The Pan Handles | The keepers send the first waking guests to the pan and borrow warm bricks to dry the lower cloth.
 
 # Goings
-- A bride has sent an egg back down the Chair Gap for a second opinion.
-- The fig cord has caught a procession of guests halfway round the trunk.
+- Earth sets the table. Both sides of a feud sit on the paving.
+- Offer the far handle of the pan to the kinsman with the shortest reach.
 - A fur dealer is insisting on the end of a story before he takes back his best skin.
-- Two cooks are solemnly exchanging the same stick of wood.
-- A sleeper is following his shoe along the awning with his eyes shut.
+- A bride feeds her foe alone. Her uncles send back the pan.
+- A page reads the peace terms to a house that died out in winter.
 
 # Schemes
 ## Breakfast overhead

@@ -3,7 +3,7 @@ name: Lampless Order
 order: order
 size: middling
 line: Their blind teachers can feel a punch coming through the floor. Give them two years and you'll dodge it in your sleep.
-creed: We teach you to spot an attack from behind. Walk down the hall to breakfast and somebody will take a swing at you. It's pitch dark in here, so you'll have to feel their feet on the boards. After a year you'll feel the air move against your back as the fist comes round. After two you can sleep through practice.
+creed: Hidden Eye gets a seat at the Water examination. Darkness and Dreams get an inspector apiece. Both men have lovely light feet. Learn to tell them apart on the way to breakfast and you'll soon feel a fist coming through the floorboards. After two years you can turn over in bed and let it go by.
 law: Never make a light anywhere indoors.
 trial: Take one end of a cord and give the other to a stranger. Lead them from one end of the dark house to the other. Come out together and claim a soft suit, a plaited mat and a turn guiding guests.
 host: a long-faced blind man with silver hoops in his ears
@@ -23,29 +23,29 @@ Shan the Ferrule | A thickset cane maker of 61 who walks about on the hard stone
 Steam off the ford hides a dozen little houses on the forest road to Luzhen. Each has a bench outside to sit on while one's eyes get used to the afternoon. At the upper end the trees meet overhead.
 - Travellers leave their flints at the first bench and get a hot chestnut to carry between their fingers instead.
 - The woman who hires out guides will let customers listen to each one walk the length of her shop before they choose.
-- Each evening the crier reads the news waist deep in the ford so the eel catchers can hear it over the rush of water.
+- The crier stands waist deep in the ford to read warrants. On land the boards give away who runs.
 
 # Places
 - house | Lampless Order | A low roof of black shingles runs the length of a forest ridge. Under the eaves hang the worn soles of everyone who ever learnt to cross the house without a light.
 - start | The Shut Eye | Two rooms either side of a warm spring. One is open to the road. In the other a guest may try a whole night in the dark for the price of whatever breaks.
 - gate | The Feel of the Door | A deep porch smells of crushed fern. Put a hand through the hole in the door and a guide will close it round the cord for the crossing.
-- market | The Rattling Walk | Each trader has a different sort of seed in a gourd. They shake these on approach and stop shaking while the customer handles the wares. Money changers use live beetles.
-- hall | The Floor of Enquiry | The clerk gives out duties at the wide end of a fan of floorboards. At the narrow end the judge can feel through her chair where each witness stands.
+- market | The Rattling Walk | The Yao bought the street lamps. Each evening a boy rattles a ladder past the stalls to light the wicks the Order took out at dawn.
+- hall | The Floor of Enquiry | Justice sends witnesses here to walk their evidence. Sighted men are asked to take their boots off. They put too much faith in leather.
 - mat | The Soft Passage | A stretch of thick pile carpet has a bed woven into either edge every six feet. A new sleeper learns to find the right place by the change from goat to rabbit underfoot.
 - books | The Hanging Sentences | The Order writes in knots. Readers run their fingers along strings hung from a beam. To follow a long argument to its end they sometimes have to crawl under the shelves.
-- chamber | The Shut Nut | A shell of polished black wood closes round a sitter. Beyond the ticking of one's own jaw the small sounds of the forest come through the roots in the floor, as strong as the rush of a river.
+- chamber | The Shut Nut | The Dreams licence is stitched inside the bed curtain. An inspector holds the loose end. He can pull the whole thing down at the first cry.
 - ring | The Flour Room | The fighters enter the dark from opposite ends of a floor laid ankle deep in rice flour. The crowd listens through the wall for the first heavy fall.
-- yards | The Ear Garden | Round a patch of moss stand screens of different weaves. A pupil walks in the middle while seniors throw handfuls of little clay balls through the gaps in the weave.
-- kitchen | The Spoken Dinner | Steam comes in under the pots from the spring. The cook describes each dish down to the direction in which the fish is looking. His apprentice has the smaller job of describing the bones.
+- yards | The Ear Garden | A narrow bed of gravel runs round the Darkness class. The inspector walks it in silk socks. Nobody has had the heart to tell him about his knees.
+- kitchen | The Spoken Dinner | A servant calls each dish by name. When the Mang come down for dinner he calls out the cook's name too. She gets quite a round of applause.
 - more | The Mouth in the Chest | A lamp lit outdoors burns inside a locked chest. Its flame draws nightmares out of sleepers. If light escapes through the lid every sleeper in the house shares the worst dream in it.
 - more | The Bare Stair | A flight of steps leads through the roof into daylight. People who have spent years in the dark go up under hoods to let their eyes grow used to the sun.
 
 # People
 - host | Elder Ruiqiao | The Feel of the Door | A blind man of 72 with a long face and silver hoops. He listens for the little clink they make when he turns. | Somebody has learnt to imitate his earrings and gives orders in his name at night. He needs a stranger to follow the sound because the impostor knows his pupils' steps.
-- clerk | Sister Seedpod | The Floor of Enquiry | A low, hearty voice at about the height of the elbow. She is 40 and has two fine strong arms to walk on. | She puts poor petitioners on the boards nearest the judge, where a trembling foot can be felt. A merchant has paid her to put his accuser on a loose plank tomorrow. She means to tell the judge.
+- clerk | Sister Seedpod | The Floor of Enquiry | A hearty voice at elbow height. She is 40 and walks on two strong arms. She asks the Mang to name the cook from her step. | Both houses want the Justice fee for hearing witnesses behind a screen. The cook has a wooden heel from the Mang workshop. A wrong answer costs them the autumn cases.
 - judge | Blind Mother Ji'an | The Floor of Enquiry | A woman of 64 in a coat of smooth silk, blind from birth. She strokes the arms of her chair when amused. | She can feel the weight of a knife through her chair. For a week somebody with a pupil's light step has brought an axe to hearings. She wants them followed home.
 - inn | Fungus Bojun | The Shut Eye | A man of 38 whose hands smell of dried mushrooms. He keeps his voice at the same pleasant pitch when falling over furniture. | He lets the Order listen through the wall while guests sleep. Yesterday he heard his missing brother calling for help in a guest's dreams and wants to hear him again.
-- mate | Nail Head Xun | The Soft Passage | A small, fidgety lad of 16 with a metal patch on a heel that can be heard from the far end of the passage. | Somebody stole his spare shoes and wears them on night raids on the kitchen. He needs a witness to sit with him in bed until the next time the cook hears his heel.
+- mate | Nail Head Xun | The Soft Passage | A small, fidgety lad of 16 with a metal patch on a heel that can be heard from the far end of the passage. | The Yao offered to mend his heel for a report on the sleepers. He brought the offer to breakfast. Now the inn shuts its door against him.
 - mate | Pinto Mo | The Soft Passage | A large woman of 27 with a burr in her voice and a habit of saying the names of things just before touching them. | Her mother joined the Order under another name and never came home. Pinto has her thumbprint in clay and wants help matching it to the wax before the old prints are melted down.
 - mate | Sandal Kongyu | The Soft Passage | Fifty-two, a sandal maker with a cough like a dog scratching. He knows everybody's weight to the nearest cup of rice. | He wants an hour alone in the judge's chair to find out where the steps of his runaway apprentice come up through the floor.
 - master | Miss Black Plum | The Ear Garden | A woman of 45 with a high sweet laugh, cool cheeks and a stiff brush of hair above each eye. | She lost her sight late. The last thing she saw was her husband barring the door of a burning house. She needs someone to find out who was inside before he comes back for her.
@@ -86,7 +86,7 @@ A keeper puts a cold gloved hand over {name}'s and guides the oil can into the s
 The Ear Garden | Way of Darkness | 12
 She teaches a pupil to draw their shadow up like a cloak and vanish into it. Then she sends them across the sunny moss while the other pupils call out each part they can still see.
 Takes: One who lent a patch of shade to a man about to wake on the Bare Stair.
-Says: "Let it out at the elbows a little. You'll want to bend."
+Says: "Keep your elbows in. The man on the gravel counts shadows."
 Forbids: Leaving a piece of darkness on the ground where a blind person expects the sun.
 Leaves: She picks the stitches out at the shoulders and lets the old shade fall back into place behind them.
 
@@ -126,9 +126,9 @@ A nightmare has escaped from the lamp and is moving from bed to bed. The sleeper
 # Turns
 ## Strip a sentence
 The Hanging Sentences | 3 | Sleight of Hand
-Pick the mildew out of the knots in the account of the first crossing without changing the length of a pause.
+Clean the mildew from the knotted account of the first crossing. A pause before a title can cost a guide his rank.
 - A knot comes up clean under the thumb and a very rude aside by the first guide is read for the first time in years.
-- Two knots run together. The guide's warning to duck now comes just after the low beam and {name} must find a reader who remembers the right order.
+- Two knots slip together. The first guide now addresses a prefect as his younger brother. The family offers {name} a new cord to leave it so.
 
 ## Put a face on supper
 The Spoken Dinner | 2 | Performance
@@ -183,8 +183,8 @@ The lamp is failing and tonight the sleepers will have to face all the nightmare
 ## Call the right voice
 Snuffer's Ford | 3 | 1
 A blind elder is bringing a witness against the ferry master home from Luzhen. The ferry master has hired a woman to mimic the elder's voice and lure the witness away. Find the elder by her step and escort both travellers safely home.
-- Two women make the right sound. The impostor is following a pace behind the elder in a pair of her old shoes.
-- The elder has twisted an ankle and arrives in a porter's basket. He wants double his fee to carry her past the ferry master's men.
+- Two women sound right. The mimic has the elder's old shoes. A Yao lamp man offers light if he can name the witness.
+- The elder comes in a basket. Justice pays for a witness on foot. Her bearer offers to walk her usual step for half.
 - The witness is the ferry master's wife. She recognises his voice on the bank and wants to go back for her sister.
 
 ## Bring the end of the sentence
@@ -300,5 +300,5 @@ Its rule: If the wick stops stirring, wake the keeper and help refill the lamp. 
 
 # Corners
 - On the first bench a line of flints in little numbered socks waits for its owners to come back.
-- A soft place in the ford takes a perfect print of the sole and keeps it till the next rain.
+- A clerk inks the thumbs of the lamp lighters each night to prove they saw the flame.
 - The stall selling second-hand canes has a row of wooden hands above it for matching the grip.

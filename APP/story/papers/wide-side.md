@@ -24,7 +24,7 @@ I got in after dark with both hands full of pins and went to put them in my mout
 
 Tried to stay up this morning to say how well it suits. Woke to the smell of hot bread and the sight of two great bare feet backing very carefully out of the door.
 
-Put an egg in the hollow tonight. Hope it keeps warm.
+Put an egg in the hollow tonight. Call him a great lump if he asks who left it. He hauled me out by the hair and I haven't got the words for him yet.
 
 ## Cut here | carpenter's order
 Lies: ocean, Sternfield | stall

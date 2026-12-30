@@ -19,8 +19,8 @@ trades: Have a rejected name made into a seal or buy a scabbard for the walk hom
 # Powers
 ## The Loose Strokes
 a guild of steel pickers | the recovery of shed letters | Ning Yanhua | 2
-The pickers sit with their elbows in the runnel and a strip of lodestone across their knees. A disappointed owner may buy his name back by weight. A successful one generally buys a full stop for luck.
-Secret: Ning wants Song to buy the strokes by the pound for scabbard ornaments. She has set the washers to assembling the names of famous victors on paper so he can see how well they fit a narrow strip.
+The pickers sit with their elbows in the runnel and a strip of lodestone across their knees. A disappointed owner may buy his name back by weight. A successful one generally buys a full stop for luck. Names take shape on narrow strips.
+Secret: The Ning sword family is buying the trial seals. Famous victors pieced together on paper show Song what he can spell along a narrow scabbard if he buys the rejected strokes by the pound. Nobody need go home a loser.
 Against: The Quiet Linings | Song uses painted wood for the same ornaments at half the price.
 With: The Quiet Linings | The pickers supply steel dust for polishing and take the sweepings from the lining benches.
 
@@ -32,10 +32,10 @@ Against: The Loose Strokes | The pickers charge by the reputation of the first o
 With: The Loose Strokes | The family sends candidates to recover lost names and gets spare silk bags to line the mouths of sheaths.
 
 # Goings
-- A candidate is practising his bow in a ditch with an exceptionally deep end.
-- The gardener has served two bowls to a sword and sent its owner outside.
-- A comb full of steel commas has caught in the silk of the last sieve.
-- A challenger is filing a rhyme off the side of his scabbard.
+- Metal cuts the names that failed. Even a shaving costs money.
+- A herald calls for the losers at the old gate of victory.
+- A washer keeps a beaten name whole. It costs her a week’s weight.
+- Offer a man the empty scabbard mouth down on his walk home.
 - The hedge has acquired a hole just wide enough to shake an unbandaged hand through.
 
 # Schemes

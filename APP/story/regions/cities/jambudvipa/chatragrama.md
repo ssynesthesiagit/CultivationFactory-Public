@@ -1,7 +1,7 @@
 # City
 name: Chatragrama
 size: town
-trades: Buy a dry place to stand by the shoulder and a gutter to send the rain to somebody else's stall.
+trades: Rain belongs to the shoulder it hits. Umbrella men will gladly sell you the right to pass it on.
 
 # Places
 - The Drip Exchange | Brass bowls sit beneath a row of cloth spouts. Dyers bid for clear runoff by the bowl and gardeners take the coloured water home for a copper.
@@ -10,7 +10,7 @@ trades: Buy a dry place to stand by the shoulder and a gutter to send the rain t
 - The Standing Puddle | A square of cloth holds a pond overhead for seam trials. Buyers walk underneath with a page of dry flour balanced on the head.
 
 # People
-- Madiyali | The Drip Exchange | A spout maker of 50 with a long silver nose pin, she tests a curve by pouring tea down it. | Her biggest customer wants clear water beside a dye stall. She offers 6 CC to trace which roof sends the first streak of red.
+- Madiyali | The Drip Exchange | A spout maker of 50 with a long silver nose pin, she tests a curve by pouring tea down it. | The dye stall blames a red spout on the rain. For 6 CC trace the first red streak. She'll take the roof god to court if she must.
 - Koodavan | The Dry Shoulder | A broad cape cutter of 38, he measures customers with his arms and remembers them by the width of the embrace. | A party of five ordered a cape and six came to collect it. He offers a dry cloak for help finding the extra traveller's receipt.
 - Mazhaivi | The Standing Puddle | A rain spirit of 83 with flat white feet, she walks round the pond edge and names each leak after a relative. | A leak has answered to her own name. She offers 5 CC for someone to stand under it and repeat exactly what it says.
 - Kuzhalan | The Rain Supper | A speaking monkey of 27 with carefully parted whiskers, he pulls the empty bowls up with his tail. | A customer has tied a demand for money to the broth cord. He offers supper for three to find who is holding the other end.
@@ -36,7 +36,7 @@ With: The Turned Lips | Spout makers finish the capes' trailing corners and the 
 - A customer's flour has risen in one neat blister over his left ear.
 - Three gardeners are bidding for a bowl of water the colour of ripe plums.
 - A broth cord is drawing a wet signature steadily up towards the kitchen.
-- Two monkeys have put their tails through the same spare opening to keep them dry.
+- Two monkeys are suing for the rain their tails caught outside the awning.
 
 # Schemes
 ## The walking roof

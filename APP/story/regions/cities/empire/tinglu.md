@@ -19,8 +19,8 @@ trades: Sell a quiet reed for a kitchen straw or buy a loud one with a witness t
 # Powers
 ## The Short Choir
 a cooperative | sorting reed ends | Wen Ailan | 2
-The sorters string rings on rushes in the order in which they came off the stem. A mourner looking for the end of a name may take the whole string home overnight against a deposit of three coppers.
-Secret: The sorters want the sounding men to mark the bank as well as the depth. They have paid the keeper of the silt trays to collect mud from every place where two rings give the same family name.
+The sorters string rings on rushes in the order in which they came off the stem. A mourner looking for the end of a name may take the whole string home overnight against a deposit of three coppers. Silt dries in trays along the bank.
+Secret: The Wen reed lands will pay for the sounding office if the trays prove a shift of bank. Where two rings give the same family name the mud tells the sorters which men can be pressed to add a bank to their marks.
 Against: The Lead Shoal | A depth alone leaves too many families claiming one voice.
 With: The Lead Shoal | The lead fish bring up enough silt to settle a claim.
 
@@ -33,10 +33,10 @@ With: The Short Choir | The sorters find buyers for measurements of beds already
 
 # Goings
 - A roll asks for another roll as the baker takes it off the spit.
-- A cutter has hung a little lead fish from each ear to stretch new cords.
-- Two widows sit back to back sharing the same last syllable.
-- The silt keeper recognises a visitor by the mud he brought in.
-- A flute buyer waits for a reed to finish declining his offer.
+- Water must know its depth. A reed without a witness goes to the cook.
+- Draw the short straw out of a guest’s broth for him.
+- A boat calls its draught at a toll cut now thick with reeds.
+- A listener names both banks as home. His kin divide his boat.
 
 # Schemes
 ## The fish that said east

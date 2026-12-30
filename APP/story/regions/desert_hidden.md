@@ -6,38 +6,38 @@ is left there for whoever comes through.
 
 ## The Flour Pocket
 1 | under the mill at Narin through a hole a donkey kicked in the plaster
-Miller Sani | A woman of 48 wears flour sacks over her boots. | She bored a hole in the chute to feed her sisters during the siege. Both now own mills.
+Miller Sani | A woman of 48 wears flour sacks over her boots. | She cut the chute to pay her sisters their dead husbands' share during the siege. Both own mills now and deny the same share to their workers.
 Flour falls in a fine stream into a room just big enough for a bed. Someone asleep under a heap of wool has drawn a wet cloth across his mouth. His hand rests on the string that rings the mill bell.
 - The sleeper offers a sack to anyone who can get him out before his shift begins upstairs.
 - A widow has dyed her grain blue to see where it goes.
-- The bell brings six mill hands who all think they alone know about the hole.
+- Six hands answer the bell. Each brings a bowl marked with a dead miller's name.
 Left there: to catch flour in a cloth without raising dust
 
 ## The Calf Shelter
 1 | between two leaning slabs behind a bank of dried camel dung
-Herdsman Beki | A lad of fourteen carries a pot of warm milk. | He rubbed a stray calf with his mother's bedding so her favourite cow would take it.
+Herdsman Beki | A lad of fourteen carries a pot of warm milk. | He rubbed a stray with his mother's bedding. If her cow takes it before the witnesses arrive, his mother can sell a first calf and leave with a tent.
 A white calf kneels in a patch of sun. Someone has sewn a little tent out of wedding veils and pegged it over the other calf. Both have the same black spot over one eye. Rain runs off one spot in black streaks.
 - A bride wants the real first calf sold today so she can leave with her tent.
 - The cow spits at anyone wearing the scent of the missing groom.
-- A drover offers both calves for the name sewn inside the veil.
+- The drover offers both beasts for the veil. The last witness signed it before he died.
 Left there: to get a reluctant calf to suck a wet finger
 
 ## The Wax Steps
 1 | up the footholds exposed when the afternoon sun melts a yellow streak on the cliff
-Wax seller Oru | A man of 62 has a spoon tucked behind each ear. | He gathers used ear plugs here and boils them down. He keeps the gold studs that come out.
+Wax seller Oru | A man of 62 has a spoon tucked behind each ear. | He melts used plugs for the gold studs. He kept one batch cold after his dead master spoke through the pot and asked for his wages.
 Small pots sit on each step above the road. The highest catches clean wax dripping from a crack. At the bottom a young woman picks through a greasy pile of wool with two long pins. Her ears are bleeding a little.
 - She lost a pearl borrowed for a wedding and offers her donkey for it.
 - A guide has bought the whole day's wax to keep his rivals here overnight.
-- A deaf potter offers to lead the stranded travellers if someone lends him a mount.
+- A deaf potter will lead the stranded party if someone points out which mouths are moving among the pots.
 Left there: to shape an ear plug that comes out in one piece
 
 ## The Onion Raft
 2 | down a newly opened drain beside the last field at Silt End
-Gardener Peli | A woman of 33 has green shoots threaded through her braid. | She floated her seed onions down here to escape a levy. Her brother took the blame for the loss.
+Gardener Peli | A woman of 33 has green shoots threaded through her braid. | She floated the seed under the fields when the levy counted mouths. Her brother confessed to theft so the dead growers would keep their draw.
 A raft of reeds turns slowly on brown water beneath the fields. A line tied to its bow runs into a narrow pipe. Each time a bucket goes down a well overhead the raft moves a little closer to the pipe.
 - A man in the pipe begs someone to cut the line caught round his boot.
 - The levy men offer half the crop for a way under the village wall.
-- The raft carries a load of dung straight towards the drinking well.
+- Dung on the raft threatens the well. A farmer cuts loose the seed to save his right to judge today.
 Left there: to turn a raft with a rope from the bank
 
 ## The Spare Shadow
@@ -51,11 +51,11 @@ Left there: to find a loose tent peg by feeling the cloth
 
 ## The Salt Comb
 2 | along a row of salt teeth laid bare by a night flood
-Cutter Yeli | A woman of 70 wears thick leather mittens. | She hid her gang's pay inside a block when riders came. She needs help turning it over before they return.
+Cutter Yeli | A woman of 70 wears thick leather mittens. | She hid the wages in salt when the riders came. Now she needs the block turned before the brine eats the names of the dead men owed a share.
 Between the teeth of salt a narrow trench leads to a work face streaked with copper green. A pair of boots sticks out beneath a slab. Whoever wears them is tapping one heel against the ground in time to a well song.
 - The pinned man will sing the missing turn if somebody takes his place under the slab.
 - A buyer insists on breaking every block before paying for the load.
-- Fresh water pours down the trench and the cutters fight over who gets to catch it.
+- Fresh water cuts into the pay marks. A cutter cups both hands over his father's name.
 Left there: to split a salt slab along a wet thread
 
 ## The Quiet Kiln
@@ -78,11 +78,11 @@ Left there: to recognise a walk by the wear on a hem
 
 ## The Cat's Pantry
 4 | through a split in the roof of a buried pen after the sand slides off
-Hunter Togan | A man of 44 wears felt soles tied on with gut. | He put bells on the rival hunters' water skins to draw the cats away from his injured wife.
+Hunter Togan | A man of 44 wears felt soles tied on with gut. | He hung bells on rival hunters' skins to draw cats off his injured wife. The rivals came back carrying her and he daren't ask them to drink.
 A dead camel hangs by the neck between two posts. High above it a spotted cat lies along a beam with a brass bell caught between its teeth. Below the beam a woman holds both hands tight over a row of little bells.
 - She will give up the best hunting ground for a silent way down.
 - A hunter at the door starts calling his lost camel with a bell.
-- Two hungry cubs crawl from the carcass towards a bag of dried meat.
+- A cub paws a skin open. A hunter reaches for the bell with his teeth to keep both hands on the litter.
 Left there: to still a swinging bell with a loop of wool
 
 ## The Hood Wash
@@ -96,38 +96,38 @@ Left there: to peel wet cloth off a burn with running water
 
 ## The Glass Ladder
 5 | down the black rungs revealed when lightning splits a sand hill
-Bowl maker Hesi | A woman of 28 wears a veil of fine wire. | She broke her master's finest bowl to see how he made it. She hid the pieces on separate rungs.
+Bowl maker Hesi | A woman of 28 wears a veil of fine wire. | She broke her master's bowl to learn how he faced Heaven and kept his hands. She hid a piece on each rung for him to find on the climb back.
 The ladder descends into solid glass. Through it one can see a man climbing up from below with a bowl under his arm. His fingers have burnt through to the bone. Each time he reaches for a rung it turns red.
 - His apprentice offers a fortune for the bowl and begs everyone to leave the man below.
 - A broken rung releases a breath of hot air that smells of pears.
-- A second ladder appears in the glass beneath the feet of the heaviest visitor.
+- A second ladder forms under the heaviest guest. The man below asks to trade places before his fingers go.
 Left there: to judge the heat of glass by the shadow it casts
 
 ## The Kneeling Bank
 6 | through a badger run enlarged by the fall of an earth wall
-Bank builder Aruk | A man of 66 wears green silk round one knee. | He buried the payroll under the bank to keep his crew digging until the flood passed.
+Bank builder Aruk | A man of 66 wears green silk round one knee. | He buried the wages under the bank. The living left at dusk. He needs their families to dig out the pay before the keeper releases the dead.
 Inside the bank dead labourers kneel shoulder to shoulder with their backs against the roof. A keeper crawls along the line pulling splinters from their hands. Behind him a fallen section has flattened a mule to the thickness of a mat.
 - A farmer offers his orchard for the release of the woman holding up the middle.
 - The crew outside strike silver and start digging straight down.
-- Water squirts through a labourer's ribs each time the keeper moves his hand.
+- Water spurts between a woman's ribs. The keeper calls for her son to take her weight while he sets a brace.
 Left there: to brace loose earth with a bent back and both heels
 
 ## The Kite Loft
 7 | along a fallen mail line into a cleft below Kite Hollow
-Post runner Bira | A woman of 19 has a hook strapped to her belt. | She cut the line to stop her brother's challenge reaching a swordsman. The swordsman came looking for it himself.
+Post runner Bira | A woman of 19 has a hook strapped to her belt. | She cut the kite carrying her brother's challenge. He died that evening. The swordsman has come to ask if a keeper can make him keep the appointment.
 A hundred kites plaster the ceiling of the cleft. Wind drives their glass strings through the rock in long straight cuts. A swordsman crouches behind a stone post. Half his scabbard lies on the far side of the chasm.
 - A letter promising peace flaps just beyond his reach on the longest string.
 - A runner offers the winter mail fees to anyone who can anchor a rescue line.
-- A gust blows the floor clear of sand and exposes a nest of sleeping cliff cats.
+- A gust uncovers sleeping cats. The swordsman signs for the letter to be read without a word aloud.
 Left there: to duck a taut string by watching the dust on it
 
 ## The Bone Ferry
 8 | across a fresh salt crust to the tip of a moving rib
-Ferryman Kadan | A man of 73 sits astride a rib with a long pole. | He fed the beast his own blood to teach it to surface here. Now it follows his daughters too.
+Ferryman Kadan | A man of 73 sits astride a rib with a long pole. | He fed the beast his blood to buy a crossing for his kin. It follows his daughters inland and he needs a way to buy the road back.
 A spine runs under the salt from shore to shore. Each slow breath lifts a row of ribs clear of the crust. A wagon rides between two ribs with its wheels still turning. There is a red smear where the driver sat.
 - The ferryman's daughter wants a cut bound before the beast reaches her camp.
 - The wagon holds enough coal to keep a refuge warm through winter.
-- A keeper tries to raise the skeleton while the beast is still breathing.
+- A keeper mistakes the ribs for a dead ferry crew and steps into reach to give an order.
 Left there: to ride a rolling load without putting a foot down
 
 ## The Thirsty Loom
@@ -159,11 +159,11 @@ Left there: to break off an answer by biting the inside of a cheek
 
 ## The Fallen Balcony
 18 | out of a newly uncovered upstairs door onto the underside of the desert
-Mason Jori | A man of 59 carries a plumb line that hangs upwards. | He drove the first wedge to tip a robber lord's palace off its foundations. He lost the wedge in the fall.
+Mason Jori | A man of 59 carries a plumb line that hangs upwards. | He tipped the palace with a wedge when the lord sold the shade over an entire valley. The wedge fell too. Now he needs a roof for everyone below.
 The balcony overlooks the roots of mountains. Wells hang down like wet ropes. A palace tumbles slowly past with men still scrambling on its roof. Wherever a falling tile strikes a root, a mountain above topples across the road.
 - The lord offers all his wells to anyone who can catch his roof beam.
 - A mason's apprentice has found the wedge and wants to tip the palace back.
-- One hanging well is unravelling above a valley full of sleeping drovers.
+- A dangling well unravels. The drovers asleep below own the water in it till morning.
 Left there: to find the true upright in a falling room
 
 ## The Skull Plough
@@ -186,29 +186,29 @@ Left there: to carry a live coal in ash through a bitter night
 
 ## The Button Well
 1 | under a loose flagstone lifted by a sprouting date palm
-Water boy Jasu | A boy of fifteen wears a coat with thirty buttons. | He takes a button for each drink so his blind grandmother can count the customers by touch.
+Water boy Jasu | A boy of fifteen wears a coat with thirty buttons. | His blind grandmother counts drinks by the buttons he takes. He sews a coin behind each one to buy her a day of judgement before her sons sell the well.
 A trickle runs from a palm root into a little cup. A queue of thirsty mice sits along the rim. On the wall a coat hangs from a peg with a silver coin sewn behind each button.
 - A runaway bride needs her buttons back before her witnesses arrive.
 - A mouse carries the only gold button down a narrow hole.
-- Grandmother offers the well for a day to whoever catches the boy watering his friends for free.
+- Grandmother offers tomorrow's first draw for the name of the friend who drinks without taking off a button.
 Left there: to sew a coin flat inside a cuff
 
 ## The Saddle Kitchen
 1 | through a curtain of saddle pads hung to dry over a washout
-Cook Liri | A woman of 64 turns bread with a broken stirrup. | She cooks the night riders' supper on their saddles while they sleep. She needs a rider to take her east.
+Cook Liri | A woman of 64 turns bread with a broken stirrup. | She bakes on the saddles of sleeping riders to pay her fare east. Her dead son rides night patrol there and she wants him to smell breakfast again.
 In a hollow just below the road six saddles lie upside down in hot sand. Thin cakes bake on their iron plates. A hungry man with a red scarf round his head is trying to lift one with his teeth.
 - The man has both hands tied and offers a stolen horse for breakfast.
 - A rider finds his saddle stuffed with the cook's best dates.
-- The smell brings a wedding party whose own cook vanished at the last well.
+- A wedding party follows the cakes. Their missing cook taught the dead rider to make them.
 Left there: to bake bread on iron without leaving a taste of rust
 
 ## The Crow Smelter
 1 | beneath a mat of wire blown clear of the gravel by a dust devil
-Smith Oran | A man of 37 has copper curls caught in his beard. | He taught the crows to fetch bright scraps. One brought him the stamp for the camel bars of Golden Forge.
+Smith Oran | A man of 37 has copper curls caught in his beard. | His crows brought the camel stamp of Golden Forge. He wants the apprentice to see which bird returns to the missing smith's grave before the guild counts tools.
 Crows hop about a hollow lined with copper shavings. In the middle a little furnace runs on the wind from a crack. A smith's apprentice sits beside it trying to tempt a crow down with a polished spoon.
 - The apprentice must return the stamp before the morning count.
 - A crow drops a ring still warm from a dead porter's hand.
-- The wind shifts and blows hot shavings into the drovers' wool.
+- Hot shavings blow into the wool. A bird drops the stamp to snatch a bright burial clasp.
 Left there: to call a crow down with a flash of metal
 
 ## The Spare Grave
@@ -222,20 +222,20 @@ Left there: to sleep cool in sand a hand below the surface
 
 ## The Listening Stool
 2 | up a drain beneath the auction benches at Tash
-Carpenter Goro | A man of 42 sits with his ear against a stool leg. | He hollowed the legs to hear bids from below and sell the prices to late buyers.
+Carpenter Goro | A man of 42 sits with his ear against a stool leg. | He bored the stool legs so his deaf daughter could feel the bids. He sells her notes to late buyers to pay for a listener's burial.
 Six hollow legs come down through the ceiling. Above each one a buyer taps a blind stone from a different bed. A girl below marks the taps in clay. A long saw is working through the ceiling beside her.
 - The girl offers her notes for help getting her stool back upstairs.
 - A buyer hears his own bid repeated and demands his deposit back.
-- A listener stakes his house on a sound the carpenter made with his knee.
+- A man stakes his house on a knock from below. The carpenter's daughter signs that it was her father's knee.
 Left there: to carry speech through a hollow stick
 
 ## The Ice Wardrobe
 2 | behind a slab of ice that comes loose just before sunrise
-Dresser Yana | A woman of 31 has a row of pins between her lips. | She hid a captain's travelling clothes here so his wife could follow his trail by the burrs.
+Dresser Yana | A woman of 31 has a row of pins between her lips. | She froze the captain's coat to keep the burrs on it. His wife knows each halt by its thorns and wants to find him before the wrong man takes his name.
 Coats hang stiff as boards in a cleft facing away from the sun. Each has a name from Eren sewn inside the collar. A naked footprint in the frost leads to a bundle of blankets that sneezes.
 - A clerk has lost the list that matches the coats to their owners.
 - A fugitive offers silk for a coat that smells of a different man.
-- Meltwater starts washing the ink out of the collars nearest the door.
+- Thawing ink joins two names. A clerk asks which family should get the bundle that sneezes.
 Left there: to ease frozen sleeves apart without tearing the lining
 
 ## The Donkey Chapel
@@ -267,29 +267,29 @@ Left there: to lock a bent knee with a pinch of grit
 
 ## The Fringed Pit
 4 | under a carpet of red scarves exposed by a landslip near Red Fold
-Rider Batu | A man of 29 has a copper fringe across his brow. | He lowered the witnesses here to escape an ambush and sold the ladder to buy a fresh horse.
+Rider Batu | A man of 29 has a copper fringe across his brow. | He hid the witnesses in the pit and sold the ladder for a horse. He needs a judge here before the landlord buys tomorrow's law.
 A dozen tenants stand at the bottom of a hunting pit. One holds a white cord up to the light. Above them a row of sharpened stakes hangs by a single twisted scarf. A knife saws at it from behind a stone.
 - The landlord offers a year's rent to anyone who gets his witnesses out alive.
 - A tenant recognises the knife and wants the owner taken alive for trial.
-- The fattest witness has found a badger hole wide enough for everyone else.
+- A broad tenant can pass everyone else through a badger hole. He asks who will stay to hear him testify.
 Left there: to spread a load across the seams of a scarf
 
 ## The Backward Mill
 5 | into the grain hopper when the wind drives the sails backwards
-Miller Ensa | A woman of 58 has a streak of black meal across her chin. | She ground a beast's teeth for a wealthy cultivator and hid the last tooth to bargain for her sight.
+Miller Ensa | A woman of 58 has a streak of black meal across her chin. | She ground a beast's teeth for a cultivator who promised her sight. The last tooth still calls him teacher. She wants him here before it grows a mouth.
 Below the hopper a pair of millstones turns in midair. Flour flies up between them and comes out as grain. A man caught by the sleeve is coming apart into strips of flesh that climb back towards the bones above.
 - His sister offers her own arm if the miller can put him together.
 - A buyer wants the tooth before it grows back into the jaw.
-- The sails stop and a whole winter's grain hangs overhead.
+- The sails stop. A voice in the hanging grain offers the miller her sight if she lets the jaw close.
 Left there: to tear a sleeve free with one turn of the elbow
 
 ## The Bellows Bed
 6 | under a sleeping shelf when a gust blows the blankets to the ceiling
-Coal seller Tavi | A man of 67 breathes through a hollow horn. | He put a breathing beast beneath the refuge to keep the floor warm. He starves it to keep it small.
+Coal seller Tavi | A man of 67 breathes through a hollow horn. | He put the beast under the refuge to honour a dead host's promise of warm beds. He feeds it less each winter to keep it from lifting the floor.
 A great leathery chest rises under the floorboards. At each breath red gravel rattles in the gaps. A guest has put a foot through the boards and the heat has stripped the boot clean off his foot.
 - A hunter offers to feed the beast if the guests will clear the room.
 - The horn splits and the coal seller starts breathing in time with the floor.
-- A guest finds a second chest rising under the coal shed.
+- A second chest rises under the coal shed. The guests argue over whether the young one has a right to shelter.
 Left there: to time a jump to the lift of a breathing flank
 
 ## The Prisoners' Stair
@@ -321,20 +321,20 @@ Left there: to step off moving sand without falling forwards
 
 ## The Red Rain House
 12 | under a roof that appears when the first red drops strike the gravel
-Physician Keli | A man of 72 washes his instruments in rain. | He opened a vein in a beast sleeping under the basin to cure a fever. He needs a needle as long as a spear.
+Physician Keli | A man of 72 washes his instruments in rain. | He bled the beast to cure his father's fever. His father died old in a morning. He needs a spear length of needle to close the wound before rain reaches town.
 Rain drums on a roof of stretched skin. Beyond the eaves red water rises over the tops of the palms. Every drop that strikes bare flesh brings out a year's growth of hair. A young soldier has died of old age at the threshold.
 - A bald merchant offers his fortune for a single sealed drop.
 - A healer has learnt to take years off again by sending them down a well.
-- The beast rolls over and the flood changes course towards the sleeping towns.
+- The beast rolls. A keeper races ahead of the rain to get the living indoors before their own dead outlast them.
 Left there: to catch one drop of rain on an oiled needle
 
 ## The Clay Cradle
 15 | down a fresh crack inside a flood jar at Blue Clay
-Potter Mina | A woman of 84 rocks a lump of wet clay. | She shaped a new river bed to bring water to her sons. She left her thumb across the southern outlet.
+Potter Mina | A woman of 84 rocks a lump of wet clay. | She shaped a river for her sons. The southern owners bought judgement upstream at dawn. She keeps her thumb on the outlet until they hear the dry villages too.
 A small clay plain fills the jar. Real clouds drift over it. A woman smooths a ridge with her thumb and a line of mountains sinks outside. Water piles up against her other hand to the height of the southern passes.
 - A boatman on the little plain waves a coat for rescue.
 - A son wants the river turned through his brother's fields before the harvest.
-- The clay starts drying and every crack opens a gorge in the south.
+- The clay cracks. A potter offers his household draw to wet the gorge opening under his house.
 Left there: to feel the slope of wet ground through a fingertip
 
 ## The Hooded Sun
@@ -357,20 +357,20 @@ Left there: to send a voice round a bend with cupped hands
 
 ## The Empty Bridle
 30 | up a rein hanging from the sky during an eclipse
-Drover Yeren | A man of 86 stands barefoot on a brass bit. | He unbridled the beast that carries the sky to let it drink. He hid the bit from the kings who rode it.
+Drover Yeren | A man of 86 stands barefoot on a brass bit. | He let the beast drink and hid its bit. The kings promised a mouthful for every well they rode over. He wants them to watch what that costs.
 The bit spans the basin. Below it a great mouth laps at the clouds and draws water out of every well. Above it the stars slide towards one horizon. Men and camels cling to the ground by their shadows alone.
 - A king offers the eastern sunrise to whoever gets the bit between the teeth.
 - The drover's wife has tied their tent to a star now dipping into the sand.
-- The beast sees its own shadow in the last pool and shies.
+- It shies at its shadow. A drover offers the shade of his whole camp to cover the last pool.
 Left there: to make a thirsty mount lift its head between swallows
 
 ## The Pear Drawer
 1 | through a split trunk after a stroke of lightning at Ash Orchard
-Picker Eri | A girl of sixteen wears a basket on her back. | She slides bruised pears down the trunk to her grandfather. He sells them to buy her climbing shoes.
+Picker Eri | A girl of sixteen wears a basket on her back. | She sends bruised pears down to her grandfather. He buys her shoes with the proceeds and checks the fit against feet left behind after the lightning.
 A wooden drawer sticks out of the hollow trunk at knee height. Inside it lie six black pears and a pair of new shoes. A little farther in an old man is trying to pull a boot off a sleeping stranger.
 - The stranger has climbed down the wrong tree with the owner's wages.
 - A buyer will pay more for the burnt stalks than for the fruit.
-- The old man needs somebody with small feet to try the shoes before he pays.
+- He wants a small foot for a fitting. His granddaughter has been climbing barefoot since the last strike.
 Left there: to pick a pear without shaking the branch
 
 ## The Third Bench
@@ -393,11 +393,11 @@ Left there: to open a woven seam without cutting a reed
 
 ## The Lame Camel's Turn
 2 | round a spur of rock only visible from a kneeling camel
-Drover Kiri | A man of 34 walks with one stiff leg. | He trained his camels to kneel here so he could slip away from his creditors at the Long Fair.
+Drover Kiri | A man of 34 walks with one stiff leg. | He taught the camels to kneel at his mother's grave. His creditors followed. Now he wants proof of which calf paid for her tent before they divide the herd.
 A path turns sharply into a hollow full of grazing camels. Each has a little pad tied beneath one knee. A woman with an account book sits astride the tallest beast and cannot persuade it to kneel.
 - She offers to cancel one debt for a dignified way down.
 - A calf slips out wearing the marriage bells of two different households.
-- A rival drover has spread thorn cuttings across the return path.
+- A rival lays thorns over the grave. The animals cannot kneel without tearing their pads.
 Left there: to bring a camel to its knees with a touch behind the ear
 
 ## The Warm Ink Room
@@ -411,11 +411,11 @@ Left there: to read faint ink by chilling the paper against ice
 
 ## The Melon Shelf
 2 | through a crack behind a waterfall that runs for one hour after rain
-Farmer Udo | A man of 68 carries a little net on a pole. | He grows melons over the drop to keep them from his brothers. He promised the first ripe one to each brother.
+Farmer Udo | A man of 68 carries a little net on a pole. | He promised each brother the first melon. Their dead mother left the well to whoever grew it and all the roots meet behind his bed.
 Green vines hang from a shelf halfway down a gorge. A single yellow melon swings in a net below. Three men on the opposite bank are throwing hooked lines at it while the water rises round their ankles.
 - A bride needs the seeds to plant her share of a divided farm.
 - One hook catches the belt of a climber coming up with a basket.
-- A thirsty guide offers a well song for half the juice.
+- A guide offers the road to another well for enough juice to keep the brothers talking till dark.
 Left there: to judge a melon's weight by the bend of its stalk
 
 ## The Crooked Toll Jar
@@ -429,20 +429,20 @@ Left there: to tell a falling silver coin from copper by ear
 
 ## The Scent Post
 3 | under a rubbing post knocked flat by a bull camel
-Hunter Remi | A man of 21 has sour milk on his boots. | He planted cat scent on his uncle's post to scare buyers away from a herd he hoped to inherit.
+Hunter Remi | A man of 21 has sour milk on his boots. | He marked his uncle's post with cat scent to keep the herd unsold till the old man died. His uncle has since promised the beasts to whoever carries him home.
 A ladder of knotted wool leads into a den lined with shed camel hair. A young cat sleeps on a heap of bells with its paws over its ears. A drover hangs by his elbows from the last knot.
 - The drover will part with a breeding bull to get his feet clear of the bells.
 - A hunter outside starts dragging a scented hide towards the herd.
-- The cat wakes and follows the smell of milk up the ladder.
+- The cat follows milk up the ladder. The uncle is above it feeding a calf from his sleeve.
 Left there: to mask a fresh trail with a handful of camel hair
 
 ## The Sinking Shop
 4 | across a counter thrust through the sand at The Sunken Yard
-Shopkeeper Luni | A woman of 63 has scales chained to her belt. | She bought the cellar cheaply by hiding the fact that the street sinks whenever the scales balance.
+Shopkeeper Luni | A woman of 63 has scales chained to her belt. | She bought the cellar cheaply once she knew each fair weighing sank the street. She means to reach her family's buried jars before the well runs dry.
 The shop windows look into packed sand. A customer pours gravel onto one pan while a blind stone sits on the other. Through the floorboards comes a slow crunch of breaking pots. A hand reaches up between the boards.
 - The customer wants the shop low enough to reach his buried front door.
 - A digger below offers twice the asking price to anyone who knocks the stone off.
-- Sand breaks through a window and starts filling the lighter pan.
+- Sand fills the light pan. The hand below lifts it to spare the last jar.
 Left there: to hold a balance just short of level with a breath
 
 ## The Sleepless Trench
@@ -456,29 +456,29 @@ Left there: to wake a sleeper by tapping a familiar walking pace
 
 ## The Rib Joint
 5 | through a hole left by a loose splinter above Under the Ribs
-Carver Pema | A woman of 38 has bone dust in her eyelashes. | She cut a seat inside the joint to hear the beast breathe and sold the safest plots to her cousins.
+Carver Pema | A woman of 38 has bone dust in her eyelashes. | She sold her cousins the plots that rise when the beast breathes. Now the poorer roofs are breaking. She needs someone in the moving seat to mark the next safe breath.
 Two walls of bone slide past each other a finger apart. Between them a carved seat moves up and down. Through holes in the seat one can see a street of roofs beginning to buckle beneath the weight.
 - A tenant offers his whole shop for a wedge driven in before the next breath.
 - A cousin is sawing away the seat to keep the rents high.
-- The joint snaps shut on a rope with four climbers still attached.
+- The joint grips a rope. Four climbers feel a fifth hand giving the sign to let go.
 Left there: to set a wedge with the heel of a boot
 
 ## The Sword Vines
 6 | down a hollow stake pulled loose by a dead ox
-Keeper Rako | A man of 47 wears green silk over one eye. | He planted soldiers' arms under the vines to train them up the posts. He kept their swords to sell later.
+Keeper Rako | A man of 47 wears green silk over one eye. | He planted soldiers' arms to hold the vines. He sold their swords to pay for graves and kept the hands long past the harvest he promised.
 Hands come out of the soil in rows. Each grips a vine thick with white grapes. At the far end a wine seller lies face down with a hand round each ankle. A sword sticks through his empty basket.
 - The seller knows where the other swords lie and wants a share.
 - A widow has found her husband's ring on a hand that refuses to open.
-- A second keeper calls the file to arms from outside the fence.
+- Another keeper calls the file to arms. The hands lift the whole vineyard by its roots.
 Left there: to pry a grip loose with a twist of the thumb
 
 ## The Cut Through Glass
 7 | through the edge of a cracked tribulation bowl at Hara
-Glazier Seli | A woman of 50 has a glass splint on her chin. | She put her apprentice's name on a flawed bowl to save her licence. The crack leads straight to his bench.
+Glazier Seli | A woman of 50 has a glass splint on her chin. | She signed a flawed bowl with her pupil's name. His family now hears him blamed whenever the glass rings. She wants the crack followed before his trial.
 A passage barely wider than a shoulder runs between black mirrors. In each mirror a man raises a hammer. At every blow a blade of glass crosses the passage. One has cut a bronze anvil neatly in half.
 - The apprentice will stop hammering if someone carries his name back to the guild.
 - A buyer offers gold for the strip of glass that cut bronze.
-- The mirrors begin to copy the movements of the people in the passage.
+- The mirrors copy a visitor's swing. The apprentice offers his own hammer to strike the signature out.
 Left there: to see a flying shard by the flash along its edge
 
 ## The Mourner's Lung
@@ -501,11 +501,11 @@ Left there: to save a knee on a long descent with a loaded basket
 
 ## The Sand Shears
 12 | between the halves of a dune split lengthways by a rider's scarf
-Rider Kuren | A man of 41 holds a pair of copper shears. | He cut a road between two armies to get his sister to a hearing. He cannot close it until she returns.
+Rider Kuren | A man of 41 holds a pair of copper shears. | He cut a road for his sister to reach the well court. If he closes it while she rides, her evidence dies with her and the armies divide the wells.
 Two banks of sand stand higher than the mountain passes. Between them a woman rides along a strip of white cord. Behind her the banks close hard enough to squeeze a line of iron wagons into a single bar.
 - A judge offers to hear the case on horseback if someone brings a spare mount.
 - One army is climbing the bank on ladders made of spears.
-- A messenger carries a pardon that would let the rider turn back at once.
+- A pardon catches up. It covers the rider alone and she carries the claims of a valley.
 Left there: to cut a straight line through cloth in a high wind
 
 ## The Sleeping Wells
@@ -519,29 +519,29 @@ Left there: to keep a ladle from striking the rim in darkness
 
 ## The Glass Scabbard
 18 | through a cut in the sunset above the western gravel
-Sword teacher Reni | A man of 69 holds a hilt in both hands. | He sheathed a bolt of lightning to spare his pupils. He needs another teacher to take the hilt while he sleeps.
+Sword teacher Reni | A man of 69 holds a hilt in both hands. | He caught the bolt meant for his pupils. They call him their only teacher. He needs one of them to accept a pupil tonight and take the hilt while he sleeps.
 A black glass sheath runs along the horizon. Inside it a white blade kicks against the sides. Each time the teacher's fingers slip a little farther down the hilt a line of hilltops bursts into flame.
 - A pupil offers both hands and begs someone to stand behind him.
 - A general wants the blade drawn a finger's width towards the northern pass.
-- A crack runs down the sheath towards the camp where the pupils sleep.
+- A crack runs towards the sleeping class. A pupil starts waking them to ask who will study under her.
 Left there: to rest one finger at a time without loosening a grip
 
 ## The Borrowed Faces
 23 | behind a judge's veil caught on the horns of a stone ram
-Judge Anu | A woman of 87 has a different face each time she turns. | She lent her face to a poor claimant so a king would hear her. The claimant has been ruling in her place.
+Judge Anu | A woman of 87 has a different face each time she turns. | She lent her face to a woman too poor for a hearing. The woman now gives orders in it. She wants a judge who knew her before she had a crown.
 A wall of faces stretches from the salt pits to the northern farms. Each mouth gives orders in the voice of a ruler. Below them armies march in opposite directions across the same narrow causeway. The river is full of horses.
 - The claimant offers a province for one more day behind the veil.
 - A soldier recognises his mother's face giving the order to drown the prisoners.
-- A blind witness can name the judge by touch if the armies let him cross.
+- A blind witness can tell them apart by the way they take his wrist. Both armies want him first.
 Left there: to recognise a speaker by the way the jaw moves
 
 ## The Basin Plug
 30 | under the first bucket drawn from a well deeper than the mountains are high
-Digger Osen | A man of 90 sits on a stopper of red clay. | He pulled the stopper once to drain a flood and lost the sea. He has heard his fishing crew knocking below ever since.
+Digger Osen | A man of 90 sits on a stopper of red clay. | He drained a flood and lost the sea. His crew still knocks below. He promised their families bodies and hears the old signal for a living passenger.
 A round clay floor turns slowly beneath the desert. Along its rim sand pours into a darkness full of sails. Every turn draws the mountains closer to the hole. A mast comes up through the clay with a living man tied to it.
 - The sailor offers to bring back the sea if somebody cuts him loose.
 - The digger needs the weight of a mountain to hold the stopper down.
-- A king's fleet comes up under full sail and tears the rim away.
+- A king's fleet tears at the rim. Its dead oarsmen are rowing towards the sound of their own names.
 Left there: to stop a leak with clay pressed through cloth
 
 ## The Last Guest
@@ -555,11 +555,11 @@ Left there: to slip under a taut tent skirt without lifting a peg
 
 ## The Wool Window
 1 | through a torn bale wedged in a cleft above the camel road
-Packer Ereni | A man of 32 has wool stuffed down his sleeves. | He packed a window into the bale so his father could watch the herds he had to sell.
+Packer Ereni | A man of 32 has wool stuffed down his sleeves. | He sold the herd to pay for his mother's funeral. His father counts the red saddles from the window to see how many journeys she still owes.
 A ledge behind the bale overlooks the whole road. An old man sits on a cushion counting passing camels with dried peas. He puts the black peas apart in a little dish every time a red saddle goes by.
 - He will pay for word of the woman who used to ride in front.
 - A buyer finds his best wool hanging out over the drop.
-- The last red saddle goes past on a camel running loose.
+- The last red saddle comes by empty. The old man drops his peas and calls for a carrying strap.
 Left there: to count a moving herd by watching the shadows between beasts
 
 ## The Deserters' Barber
@@ -573,11 +573,11 @@ Left there: to shave by touch in the dark
 
 ## The Floating Oven
 2 | through a reed hatch left open when the lake moves away from The Reed Camp
-Baker Jala | A man of 46 wears a floury mat round his hips. | He built the oven on a raft to follow the lake without paying ground rent. The owner now claims the water too.
+Baker Jala | A man of 46 wears a floury mat round his hips. | He built a floating oven to bake for people the lake leaves behind. The bank owner bought the water today and wants rent for every loaf that crosses it.
 A round oven floats on the last pool under the reeds. A woman ferries loaves ashore in a wooden bowl. At the far end a man in good boots stands up to his waist measuring the depth with a rent stick.
 - The woman needs the last loaf delivered dry to win a wager.
 - A dead guard walks into the pool and its keeper refuses to get wet.
-- The lake drains away and the hot oven settles on dry reeds.
+- The pool drains into the reeds. The owner insists the baker owes ground rent before he can move the fire.
 Left there: to keep a bowl level in the wake of a boat
 
 ## The Bridal Ford
@@ -591,20 +591,20 @@ Left there: to test a flooded ford with a tent pole
 
 ## The Coal Sleeve
 2 | up a seam of warm gravel where a landslip stripped the hill
-Miner Rudi | A man of 58 has a white streak across his beard. | He hid coal in the hollow wall to keep the night refuge open after the owners stopped paying him.
+Miner Rudi | A man of 58 has a white streak across his beard. | He hid coal in the wall when the owners struck the missing off the guest list. Tonight their families have come to warm the beds they paid for.
 A passage just wide enough for a coal sack leads to a chamber thick with soot. Six people sit round a cold grate rubbing their hands. A thin line of fresh air runs along the floor beneath a loose board.
 - A woman will trade her winter wool for the first hot seat.
 - A miner underneath needs the board lifted before anyone lights a fire.
-- The owners have sent a clerk who knows the weight of every missing sack.
+- A clerk knows every missing sack by weight. One weighs exactly what his dead brother did.
 Left there: to find a draught with a pinch of soot
 
 ## The Bell Tailor
 3 | under a hanging hide that lifts when the wind blows from behind the pens
-Tailor Airi | A woman of 36 wears little leather cups on her fingers. | She made covers for hunters' bells at The Empty Pens and kept one uncovered to lure a cat into her brother's trap.
+Tailor Airi | A woman of 36 wears little leather cups on her fingers. | She covered the bells at The Empty Pens and left her brother's bare to bring a cat to his trap. He died yesterday. She wants his hunting share for his wife.
 A row of bells hangs silent inside a hide shelter. Under each bell a scrap of leather bears the name of a hunter. A man with a trap on his foot is reaching for the one bell still able to ring.
 - He wants the cat to come close enough for one good shot.
 - A hunter offers her best bow for the name cut off the last scrap.
-- The cords start snapping under the weight of a cat walking across the roof.
+- A cat walks over the roof. Each snapping cord drops a bell on the name of the hunter below.
 Left there: to fit a soft cover to a bell with one hand
 
 ## The Borrowed Tooth
@@ -636,11 +636,11 @@ Left there: to feel a rise in water through a stone wall
 
 ## The Running Stitch
 5 | through a seam torn open in the great awning at Copper Shade
-Sailmaker Turi | A woman of 42 has a copper needle as long as her arm. | She stitched two stretches of road together to shorten her walk home. Her creditors now live a step away.
+Sailmaker Turi | A woman of 42 has a copper needle as long as her arm. | She stitched the roads together to get home in time to turn her dying mother towards the quiet side. Her creditors can now reach the bed before the bearers.
 Behind the seam two roads cross at shoulder height. Camels on the upper road step over the heads of travellers below. One stitch has given way and a cart wheel has come down through the roof of a crowded tea tent.
 - A carter offers the load to whoever takes the weight off his team.
 - A creditor has caught his coat in the next stitch to go.
-- Cutting the seam will leave a wedding party two days from water.
+- Cutting the seam leaves a wedding party two days from water. Their witness is already drinking on the other side.
 Left there: to stitch torn cloth while it bears a load
 
 ## The Shield Kitchen
@@ -663,11 +663,11 @@ Left there: to read a shouted warning from the shape of a mouth
 
 ## The Grave Sling
 8 | into a sling caught between two peaks when a funeral rope breaks
-Bearer Duran | A man of 68 has white loops sewn to both shoulders. | He tied the sling to a dead giant's finger to lift heavy coffins. He never asked what made the finger move.
+Bearer Duran | A man of 68 has white loops sewn to both shoulders. | He promised the giant a place in every funeral he lifted. The keepers pay him by the coffin. He needs somebody to ask the giant what place he meant.
 A sling the size of a courtyard hangs over the pass. At one end a great finger curls round the rope. At the other a dozen coffins lie smashed against the cliff. A living bearer clings to a brass handle.
 - The bearer needs a second rope before the finger straightens.
 - A keeper offers to take command of the hand for the price of one coffin.
-- A giant's ghost asks to have a thorn pulled from under the nail.
+- The giant's ghost wants a thorn out. It is the peg holding the bearer's end of the sling.
 Left there: to swing a hanging load away from a rock face
 
 ## The Wax Sea
@@ -690,11 +690,11 @@ Left there: to divide a drink exactly between two mouths
 
 ## The Stone Nursery
 15 | through a fresh cut a hand deep in the wall of a blind stone bed
-Listener Iriya | A woman of 62 carries a padded mallet. | She struck all six beds together to win a bet. She alone knows the order in which to quiet them.
+Listener Iriya | A woman of 62 carries a padded mallet. | She struck all six beds to prove the cooks owned a single stone. Only she knows how to quiet them. She wants their shares acknowledged before the town falls.
 Six ridges of stone rock from side to side. Between them houses bounce like dice in a bowl. At each knock from below another ridge tears loose from the plain. One already hangs above the nearest town by a thread of crystal.
 - A buyer wants his offer accepted before the hanging ridge comes down.
 - A listener trapped on the ridge taps out the order with his heel.
-- Miners have started cutting the thread to sell the crystal.
+- Miners cut the thread for the last unpaid cook. He is below it waving them away.
 Left there: to tell which of two knocks came first through stone
 
 ## The Town in Felt
@@ -717,11 +717,11 @@ Left there: to pitch a call across a gale on the turn of the wind
 
 ## The Teacher's Footstool
 30 | under a stool of black glass that casts its shadow towards the sun
-Pupil Talun | A man of 90 kneels with a slate on his knees. | He copied the last lesson wrongly to keep his younger sister from taking the teacher's place. She kept the original.
+Pupil Talun | A man of 90 kneels with a slate on his knees. | He copied the lesson wrongly so his younger sister would never hear herself called to the teacher's place. She kept the original and wants the lost pupils counted first.
 On the slate a line of kneeling pupils stretches round the desert. Each time the old man rubs out a figure a voice falls silent across Aras. Lightning strikes the blank spot until the glass beneath his knees runs like water.
 - His sister offers the original to anyone who will read it without answering the calls.
 - A silent pupil climbs out of the slate and tries to put his name back.
-- The old man's sleeve wipes out a whole row and the sky turns white above the wells.
+- His sleeve erases a row. The wells turn white and families start shouting the missing names back at him.
 Left there: to erase one stroke of wet ink with a strand of hair
 
 ## The Stool Facing the Wall
@@ -786,29 +786,29 @@ Left there: one blue lens that shows where thirsty men last turned aside and mak
 
 ## The Heel of the Loaf
 1 | sideways past the oven at Narin
-Baker Uldevu | A fat man blows on a burnt thumb. | He wants to eat a whole loaf warm once before his teeth go.
+Baker Uldevu | A fat man blows on a burnt thumb. | His dead partner earned a loaf a day. He wants the last one warm before the mill changes hands.
 A dozen crusts sit on a plank in a nook. A mouse has worked straight down the row to the dear end.
 - A blind buyer picks the prison bread above the master's own.
 - A silver tooth turns up in the soft middle.
-- The apprentices need a judge who can still taste after the pepper loaf.
+- The apprentices need a tongue that can tell a dead man's ration from prison bread after the pepper.
 Left there: to tell old flour by chewing the heel cold
 
 ## The Good Side of the Camel
 1 | behind a hide stretched to dry at Tamar Well
-Painter Nerki | She has a blue chin and a very steady hand. | She hopes to get her beast onto Mina's next road hide.
+Painter Nerki | She has a blue chin and a very steady hand. | She wants Mina to paint her camel on the road hide so its missing riders' families can follow it.
 A slit gives onto a yard full of pictures of the same camel. On every one a different man rides in front.
 - The beast has eaten the only picture the rider liked.
 - Two brothers want their father painted smaller than the saddle bag for leaving them so little.
-- The camel kneels each time the brush comes near its bad knee.
+- The camel kneels for the brush. A widow knows which rider taught it to spare that knee.
 Left there: to draw a beast so its owner knows it from behind
 
 ## The Little End of the Bar
 2 | through a cold flue at Golden Forge
-Filer Tovek | His beard glitters when he laughs. | He means to buy his first hammer with the iron in his beard.
+Filer Tovek | His beard glitters when he laughs. | He saves iron in his beard to buy the hammer his father still swings on the night shift.
 Beneath a grate old women draw little black stones through heaps of sweepings. Nails stand up as the stones go by.
 - One stone has caught a needle through a sleeve and the woman needs both hands to work.
 - The Bar Guild wants its stamp back in one piece from the filings.
-- A cook has been putting the sweepings on the path to catch a thief by his shoes.
+- A cook scatters filings to find which dead smith walks through her kitchen in iron shoes.
 Left there: to fish a broken needle out of wool with a lodestone
 
 ## The Supper Before the Cry
@@ -822,47 +822,47 @@ Left there: to pick up a tune from somebody catching breath
 
 ## The Back Scratchers' Steam
 2 | along a warm crack outside Kuru
-Bather Eshti | She wears a comb on a long handle round her neck. | She wants the salt crews to give her a seat on a raft for life in return for the spring.
+Bather Eshti | She wears a comb on a long handle round her neck. | She'll trade the spring for a raft seat so her family can find her when the salt takes her legs.
 Steam curls off a pool no deeper than a hand. A row of bare backs rubs up and down against a door laid on its side.
 - The door has started sprouting where a splinter went into a cutter.
 - A bather has left the day's pay in a coat and everyone has put on the wrong one.
-- A trickle of cold water raises gooseflesh in the exact shape of a key on one back.
+- A cold trickle traces a key on a back. His mate knows the key to the drowned pay room.
 Left there: to rub salt out of the seams of a coat without soaking it
 
 ## The Six Word School
 1 | over a parapet at Kite Hollow into a gap between roofs
-Post aunt Velunki | Her left palm is ruled in squares. | She is learning to read the letters her partner sends home to his mother.
+Post aunt Velunki | Her left palm is ruled in squares. | Her partner writes home for his dead mates. She wants to read the answers to their mothers herself.
 Bits of broken crockery lie face down in rows. A grown man turns one over and sounds out the word for help. His bench mates clap.
 - Someone has mixed up the pieces of a very urgent plea.
 - The fastest reader knows every word upside down and none the right way up.
-- A woman wants to fit a whole year's news on one copper and has got as far as spring.
+- A widow has a copper for a year's news. She spends the first word telling him she waited.
 Left there: to cut a message down without losing who did what
 
 ## The Basket for the Way Up
 2 | behind the lowest landing at The Low Steps
-Carrier Shemru | A broad woman with a padded skullcap keeps looking up. | She wants her old father to see the street again without anybody seeing him crawl.
+Carrier Shemru | A broad woman with a padded skullcap keeps looking up. | Her father still carries other people home. She wants him upstairs before his last customers see him crawl.
 A chair made from a broken hamper hangs over a short flight of stairs. Four grandfathers offer quite different advice to the man at the crank.
 - One passenger can bend his knees only if he faces backwards.
 - A stuck load of water at the other end needs drinking down to the right weight.
-- The stair owners offer to buy the chair if it can go round a corner.
+- The stair owners will buy the chair if it can turn with a burial pole across the knees.
 Left there: to rig a seat that stays level on a slope
 
 ## The Onion Cup Course
 1 | between the furrows where two fields overlap at Silt End
-Runner Kirdek | One big toe pokes up through a shoe. | He has backed his grandmother to beat the mounted guard.
+Runner Kirdek | One big toe pokes up through a shoe. | He backs his grandmother. The winner chooses which village the guard watches tonight.
 A strip of trodden earth winds so tight about a vegetable bed that a rider can shake hands with the man on his tail. The prize cup smells of stew.
 - A rider claims his horse finished while he was still in the saddle on the ground.
 - The bulb at the winning post has been going home a little every night in a cook's apron.
-- The old champion wants help getting out of the cup he wore for a hat.
+- The champion is stuck in the cup and the guard needs him to point out the safest ditch.
 Left there: to take a tight turn on wet ground without slowing
 
 ## The Bed Between the Runners
 2 | under the snow caught behind a coal sled at Cold Hearth
-Hauler Arshun | He has ice on the ends of his lashes. | He plans to sleep through his own retirement feast to spare his friends the cost.
+Hauler Arshun | He has ice on the ends of his lashes. | His mates owe him a feast for every winter he carried them. He means to sleep through the reckoning.
 The sled rests on blocks above a pocket of warm air. Five men sleep spooned together. A sixth kneels outside waiting for them all to turn.
 - A sleeper has frozen his braid to the iron runner.
 - A woman with a very cold dog asks how much room a dog takes once thawed.
-- The front block is shrinking in the heat of six pairs of feet.
+- The front block melts. A sleeper offers the place his dead partner still pays for.
 Left there: to bank snow so a bed can breathe
 
 ## The Unlucky Mouthful
@@ -885,20 +885,20 @@ Left there: to match a road to the grit in a boot seam
 
 ## The Sleeve in Pledge
 1 | past the swinging backs of the coat hooks at Eren
-Pawnbroker Oshkei | His right arm is dressed for court. | He lent too much on an officer's cuff and needs the officer promoted.
+Pawnbroker Oshkei | His right arm is dressed for court. | He lent on a cuff whose dead owner still draws pay. A promotion would clear the debt.
 A narrow booth has sleeves for curtains. Hands reach through from the street and try on rings of braid. A copper rolls down one sleeve into a tray.
 - The two halves of a uniform are due at different dinners.
 - A debtor can pay in full if somebody reads the rate sewn inside the elbow.
-- A hand stays out for a long time with a farewell written on it.
+- A hand bears a farewell. The buyer knows the writing of an officer still on the roll.
 Left there: to set a sleeve so the arm can lift a sword
 
 ## The General Under the Stool
 1 | through a dog flap behind the grain bins at The Split Fort
-Drummer Tugesh | He wears a tiny red coat on one finger. | He wants a posting where the officers have poorer hearing.
+Drummer Tugesh | He wears a tiny red coat on one finger. | He wants a post where the officers cannot hear him give the dead a speaking part.
 A puppet general stands on a mouse trap before a crowd of boots. The whole theatre fits under a stool. A real officer's spurs come into view.
 - The officer offers a much better ending if he gets to play the horse.
 - The trap goes off and a ring with the regimental seal flies into the grain.
-- A petition to let the farmers go home has been put into the puppet's mouth in the captain's own hand.
+- The puppet spits out the captain's own plea to let the farmers bury their guards at home.
 Left there: to throw a voice down to floor level
 
 ## The Witnesses' Honeymoon
@@ -912,20 +912,20 @@ Left there: to tell who sat where by the grease on a tent wall
 
 ## The Grass Behind the Targets
 3 | flat on the belly beneath the archery bank at Saddle Gap
-Groom Kavrit | He leads with a lump of sugar in each fist. | He is keeping his judge's old mount alive till the judge gets out of bed.
+Groom Kavrit | He leads with a lump of sugar in each fist. | He keeps the judge's blind mount fed. It can pick out a missing witness by her whistle.
 In a hollow safe below the arrows a blind horse crops grass round the boots of a sleeping rider. The horse stops with each whistle to count the shots.
 - The rider has been walking in his sleep and the next flight is due.
 - A fine paid in horses has left this one owing a tail hair to each of forty tenants.
-- The old horse knows the whistle of a rider given up for dead and tries to climb the bank.
+- The horse climbs towards a rider given up for dead. The judge calls for his hearing cord.
 Left there: to lead a blind mount by breathing against its cheek
 
 ## The Nest in the Drawstring
 3 | through the puckered mouth of a wool store
-Sorter Kelmik | She holds a torn ear to her head. | She wants the birds to carry her red wool home so she can follow them to summer grass.
+Sorter Kelmik | She holds a torn ear to her head. | She wants the birds to take her red thread to the summer camp her dead guide never got to name.
 White birds have sewn a nest across the loft with thread pulled from sacks. A beak punches through a bronze scoop.
 - A cock dives at the shine of eyes.
 - The bottom sack splits above a sleeping carter.
-- An archer pinned by his sleeve offers his bow for a way down.
+- An archer offers his bow to cut his sleeve loose. The nest holds the end of a guide's red thread.
 Left there: to follow a flock by the fall of loose down
 
 ## The Better Echo's Room
@@ -939,47 +939,47 @@ Left there: to send one word clear across a windy cut
 
 ## The Bottom Balcony
 3 | by a rain spout at The Sunken Yard
-Breaker Gurven | A big woman has a rope burn round her waist. | She needs a whole window to finish the house she is building from the top down.
+Breaker Gurven | A big woman has a rope burn round her waist. | She needs a window that casts enough shade to claim a home on the buried street by noon.
 A balcony hangs by one bent nail over a buried street. A man below swings a pick at any hand reaching for the rail.
 - A paving buyer is trapped behind the shutters with his purse hanging out.
 - A sneeze from a wall brings down half a kitchen.
-- Two gangs start pulling the balcony up through different roofs.
+- Rival crews pull through separate roofs. Both sold the same patch of shade for tomorrow.
 Left there: to lower a frame through a hole narrower than itself
 
 ## The Bread Door Revolt
 5 | down a sack slide beneath the granary at The Split Fort
-Cook Arbeki | His ladle has a point beaten on it. | He wants to get his company fed before the officers see what he has served them for a month.
+Cook Arbeki | His ladle has a point beaten on it. | He fed the living on the dead guards' flour. The keeper comes for the account tonight.
 Men behind a wall of bread hold long forks level. A spear driven through six loaves has broken off short.
 - The hungry side has a battering ram made of last winter's ration.
 - An officer promises pardons through the door while his men heat oil.
-- The only man with the key has choked on a lump of bran.
+- The man with the key chokes on bran. A dead cook still knows the way through the bread.
 Left there: to soften siege bread inside a wet hide
 
 ## The Dimple in the Saw
 6 | through the pit beneath a stalled blade at Tash
-Partner Selduk | He has a string of copper finger guards. | He wants to sell a second slice before the first buyer sees how thin it is.
+Partner Selduk | He has a string of copper finger guards. | He sold the same glint to a living buyer and a keeper buying for a dead crew.
 A disk of rock turns on a pivot. A silver glint keeps coming round. A severed glove goes round with it. Men with clubs wait for the disk to stop.
 - The glint leads a knife hand out from under the rim.
 - A cook demands her finger's width right across the middle.
-- The pivot slips and the disk rolls towards the ladder.
+- The disk jumps towards the ladder. The keeper orders his crew to catch their share.
 Left there: to hear when a turning stone is about to jump its bed
 
 ## The Low Ceiling School
 4 | on hands and knees under a practice yard
-Boxer Omrek | Both his ears lie flat as spoons. | He hopes to beat his tall sister just once while their mother can still see.
+Boxer Omrek | Both his ears lie flat as spoons. | He wants to beat his tall sister for the right to carry their mother home while she can still judge.
 A line of pupils kneels under a slab. At each end a fist comes through a brick. There is room to fall only forwards.
 - A pupil with a broken nose names a stranger as his second.
 - The tall sister lies down and begins to win.
-- Two pupils have bet the roof props on the next bout.
+- Two pupils bet the roof props. The dead teacher's widow has come for the wood.
 Left there: to hit hard from a kneeling start
 
 ## A Cage Made of Saddles
 5 | between the bellies of tethered camels
-Dealer Heshka | She wears a gold bit round her wrist. | She wants the hostage to recognise the men who sold her a stolen herd.
+Dealer Heshka | She wears a gold bit round her wrist. | She wants the hostage to name the sellers before a judge takes her herd for a dead man's debt.
 Inside a ring of saddles a bound man holds a lit coal in his teeth. Bowmen watch from behind the humps. Pitch drips off the ropes.
 - The ransom beast comes in foaming at the mouth.
 - The captive spits fire at the first familiar voice.
-- The archers recognise their paymaster on the wrong side of the ring.
+- The bowmen recognise their paymaster. He promised their families the same beasts at dawn.
 Left there: to part a pitchy rope with one live coal
 
 ## The Knife Run in the Wash
@@ -993,20 +993,20 @@ Left there: to find the feet of somebody behind a hanging sheet
 
 ## The Hot End of the Line
 7 | along a kite cord into a cleft at Kite Hollow
-Line doctor Burdei | His palms are blistered in little squares. | He needs the post kept open until his medicine comes across.
+Line doctor Burdei | His palms are blistered in little squares. | His medicine is coming by wire. He needs the line kept open even if the fever reaches his keeper.
 Below the lip a feverish woman grips a wire. Each shiver sends a red pulse along it. A hawk on the wire bursts into flame.
 - The far crew sends a wet blanket sliding down towards her.
 - A knife gang comes to cut loose the whole sick ledge.
-- The fever passes to whoever reads the hot letter caught in the pulley.
+- The hot letter passes fever to its reader. A dead postman holds out his hand for it.
 Left there: to bleed heat off a wire into damp sand
 
 ## The Pen With No Corners
 4 | through a flap of turf outside The Empty Pens
-Hunter Sorvik | He walks with his elbows tucked in. | He is after the bell his partner swallowed on a dare.
+Hunter Sorvik | He walks with his elbows tucked in. | His partner swallowed the bell to keep a cat off their trail. He needs him out before it rings.
 A herd runs in a circle inside a round pit. A man's fist comes up between the horns on every turn. One bull has climbed halfway out on the backs of the rest.
 - A sand cat jumps on the last beast high enough to reach.
 - A hunter starts shooting into the crush for the meat.
-- The herd parts round an old woman shaking a feed bag with a hole in it.
+- An old woman shakes a torn feed bag. The herd parts round the spot where she buried its driver.
 Left there: to enter a running herd at its own pace
 
 ## The Other End of the Salute
@@ -1020,11 +1020,11 @@ Left there: to move beneath a line of raised shields
 
 ## The Bottle Breakers' Wind
 8 | over a wool fence on Cloud Comb Peak
-Climber Oltari | A short woman has corks in her cheeks. | She needs every rival flask gone before the buyer tests hers for added snow.
+Climber Oltari | A short woman has corks in her cheeks. | She added snow to a dead climber's last draw. She needs the other flasks broken before the comparison.
 A rope bridge twists in a crosswind. Men with slings sit astride the ropes. Glass falls so thick it has cut a stair in the ice.
 - A climber slides down the hand line with a knife between his heels.
 - A loaded net tears and draws the bridge up the cliff.
-- An abbey bell brings a master who can throw the wind back in the slingers' faces.
+- An abbey master turns the wind back. He wants a drop left for the climber's household.
 Left there: to cross a swaying rope with a full flask open
 
 ## The Vigil at the Wrong Bed
@@ -1038,20 +1038,20 @@ Left there: to carry a bed through a door on its edge
 
 ## The Bowyers' Falling Ground
 9 | up a fresh split in the bone at Under the Ribs
-Bowyer Irketu | She wears a hook instead of a thumb. | She has wagered her shop on putting an arrow through her own falling hat.
+Bowyer Irketu | She wears a hook instead of a thumb. | Her shop owes shade to the street. Shooting her falling hat through the brim wins a new brace.
 A row of hats drops past a slit of sky. Arrows nail them to bone. One shaft goes clean through a brace thick as a horse.
 - A rival throws down a man in the winning hat.
 - The street below begins to lean towards the archers.
-- A climber swings into the slit with a knife for every bowstring.
+- A climber cuts bowstrings. His father is the dead man holding the last sound brace in place.
 Left there: to judge a drop by the turn of a hat brim
 
 ## The Broth Beneath the Crust
 10 | through a patch of bubbling salt outside Kuru
-Raft cook Tashvi | He has a white stripe down his tongue. | He wants one egg big enough to feed the crew that left him here.
+Raft cook Tashvi | He has a white stripe down his tongue. | He wants an egg big enough to pay the whole crew for coming back to carry him home.
 Under a clear lid of salt a pale lizard circles an egg the size of a raft. Its tongue takes the flesh off a goat in one lick. The bones float up clean.
 - The hatchling comes up through the lid underfoot.
 - A starving crew harpoons the mother from a raft tied to the entry rope.
-- The broth drains and bare feet start sticking to the floor.
+- The broth drains. Bare feet stick beside the prints of the crew that left him.
 Left there: to float a heavy load on its own hollow shell
 
 ## The Mile of Greasy Wicks
@@ -1065,11 +1065,11 @@ Left there: to twist a wick that burns at an even pace
 
 ## The Sale of the Last Cup
 4 | down a spillway plugged with a rug
-Crier Varduk | He has a cup mark round his lips. | He drank half the lot and needs the room dark for the sale.
+Crier Varduk | He has a cup mark round his lips. | He drank half the last cup. In daylight the buyers can see how little time as judge it buys.
 Six bidders squat in a dry tank with daggers out. Water shines at the bottom of a cup. A dog licks the outside through the bars.
 - A bidder offers blood by the spoonful and rolls up another man's sleeve.
 - The dog finds a wet scent behind the auction block.
-- A cracked lip sticks to the rim during inspection.
+- A bidder sticks to the rim. The others claim his first draw began when his lips got wet.
 Left there: to draw a drink from the sweating side of a cold tank
 
 ## The Hand That Held the Gate

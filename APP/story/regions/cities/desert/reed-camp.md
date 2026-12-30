@@ -4,10 +4,10 @@ size: town
 trades: Rent a strip of road across wet sand and eat flat fish on a bank of shells.
 
 # Places
-- Fork Bank | Fishers stand on shells with long forks laid across their toes waiting for the sand to lift. Stay out of the way and watch for nothing.
-- Tail Roll | Mat hands ride the last roll of rushes and wind it up under their feet behind the beasts. A stranger pays a copper at the entrance.
+- Fork Bank | Fishers stand on shells with long forks laid across their toes waiting for the sand to lift. Watch free behind the forks. Mind the undertow.
+- Tail Roll | Mat hands ride the last roll of rushes and wind it up under their feet behind the beasts. A copper admits a stranger. Toes up!
 - Pot Ridge | Upside down pots lead to the sleeping bank and each family cuts a different door in the rim. Neighbours pay in bread.
-- Fin Stove | Fish fins dry on a fan of reeds that the cook folds straight into the fire at supper. A silver piece hires the whole place till dusk.
+- Fin Stove | Fish fins dry on a fan of reeds that the cook folds straight into the fire at supper. A silver piece buys the place till dusk, last fan included.
 
 # People
 - Yeri Arin | Fork Bank | At 53 the head of the Shell Forks has a long braid tied up with string. She laughs through the nose. | She will pay a stranger to feed a train that arrived a tide too early. There is a fish basket for anyone who stays till dark.
@@ -54,8 +54,8 @@ Since: A cook walks behind each mat crew.
 
 # Matters
 ## {who} has a bet running at Pot Ridge. They say a wet handprint appears inside a pot too small for a hand. They need {name} to dig round the pot without turning it in full view of Meva Vanu. The pay is 5 CC and a fish basket. Unless someone gets there first, the next wave will take away the print.
-- A traveller pressed the clay while it was soft and damp brings out the print.
-- A fisher fitted the top over a much wider buried pot. The marks are easiest to see in the early light.
+- A wet print comes up where a potter pressed soft clay round her husband's hand.
+- The pot has no bottom. A fisher reaches up from a buried jar to test how far the lake has risen.
 ## Someone has run all the way from Fin Stove to tell {who} that a fin starts beating as the fan closes. They want a second opinion. They ask {name} to open the fan over a shallow bowl in the company of Ashi Ori. The pay is 6 CC and a reed shoe. If nobody goes, the cook will thrust it straight into the fire.
-- A live flat fish is stuck between the layers. The first customer of the day can swear to it.
-- A split reed springs against the fin whenever the cook grips the handle. A neighbour saw it from the far side and kept quiet.
+- A live flat fish lies in the folds. It beats faster when the lake turns underfoot.
+- A split reed taps the fin. The cook copied the warning his brother used before he went under the sand.

@@ -19,8 +19,8 @@ trades: Buy the life story of an ox by the year or sell a pair of shoes that can
 # Powers
 ## Horn Readers
 a company of witnesses | cattle histories | Yu Shuangzhen | 2
-The readers put a notch in a horn for every year they can account for. A beast with a smooth horn goes to the shoe trade. One with a full life on record gets a procession of former owners to the desk.
-Secret: Yu wants Dai to keep the hooves of six cattle apart until their owners can settle which crossed the battlefield. She has paid the kitchen hands to dance in borrowed shoes so the hoof parings will still be there at dawn.
+The readers put a notch in a horn for every year they can account for. A beast with a smooth horn goes to the shoe trade. One with a full life on record gets a procession of former owners to the desk. Kitchen hands dance in borrowed shoes.
+Secret: The Yu cattle family is buying the army remount books. Dai must keep six sets of hooves apart till the owners prove which crossed the battlefield. Kitchen hands dancing in borrowed shoes leave the parings untouched till dawn.
 Against: Soft Heels | The shoemakers take the best hides cheap when a witness is late.
 With: Soft Heels | Dai matches hoof marks on old shoes to the tracks described by herdsmen.
 
@@ -32,11 +32,11 @@ Against: Horn Readers | A long account leaves the leather too stiff to cut round
 With: Horn Readers | The readers send every beast of doubtful temper to the shoe benches.
 
 # Goings
-- A witness is trying to recall whether the ox turned left at its first wedding.
+- Wood gives an ox its years. A buyer takes a hide back for a missing spring.
 - A ladle has beaten a neat row of dents round the soup pot.
-- A pair of shoes is going round the kitchen with a different cook in each.
-- The measurer has charged a hide rent for the extra paving it occupies.
-- An empty yoke is waiting at the horn desk for somebody to give it a year.
+- The drover reports the colour of a brand cut out of use after the war.
+- In a cook’s house slip off your shoes and lend him the warmer pair.
+- A clerk credits a victory to an ox. The veterans vote him out of the feast.
 
 # Schemes
 ## The year without thunder

@@ -1,7 +1,7 @@
 # City
 name: Sudarshana
 size: town
-trades: Hire a handsome back for the evening circuit and buy a view of your house as a stranger sees it.
+trades: The crows judge a house from the scrub. Hire a fine back for the circuit and see what they see.
 
 # Places
 - The Westward Eye | A polished brass bowl on a high scaffold shows a whole street backwards. For 2 CC see which patches need another coat.
@@ -10,7 +10,7 @@ trades: Hire a handsome back for the evening circuit and buy a view of your hous
 - The Sleeve Posts | Stuffed sleeves hang from poles at throwing height. A copper buys three casts and the right to keep any buttons knocked loose.
 
 # People
-- Vattamma | The Westward Eye | A brass polisher of 46 with white lashes, she keeps one eye closed when speaking to a householder. | A whole row has vanished from her bowl. She offers 6 CC to climb the scaffold and sight along the rim.
+- Vattamma | The Westward Eye | A brass polisher of 46 with white lashes, she keeps one eye closed when speaking to a householder. | A row of houses has vanished from her bowl. Climb up for 6 CC. The crows take a missing roof off the lime roll at dusk.
 - Sennodan | The Spare Procession | This elegant man of 53 hires out walkers and can recognise a family by the swing of its elbows. | A widow needs her late husband's gait for one last circuit. He offers a coat to anyone who remembers the limp.
 - Kuruneli | The Grey Kitchen | A kitchen demon of 72 with two fine ivory horns, she serves the blackest cakes to the whitest coats. | Her back wall has been whitened in the night. She offers free dinners to find who now sees it from outside.
 - Oliyaru | The Sleeve Posts | A ring tutor of 30 with padded thumbs, he praises misses that come back without collecting anybody's hat. | A ring returned with a button bearing his father's burial mark. He offers lessons for a search of the stuffed sleeves.
@@ -36,7 +36,7 @@ With: The Brass Horizon | The walkers get their posture checked in the bowls and
 - A crow has perched on the brass rim and blacked out an entire respectable household.
 - The kitchen is selling cakes wrapped in the unworn insides of practice sleeves.
 - A painter has asked the scaffold girl to whistle his estimate to his wife on the next ring.
-- A ring has come back carrying a grey tassel and three men have stopped walking to feel their collars.
+- Three crows on the western wall are shouting the names of houses that forgot to whiten their backs.
 
 # Schemes
 ## The seated circuit

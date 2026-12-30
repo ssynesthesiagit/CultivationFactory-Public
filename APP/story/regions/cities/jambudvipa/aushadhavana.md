@@ -1,7 +1,7 @@
 # City
 name: Aushadhavana
 size: town
-trades: Buy a square of moving shade and sell a careful account of how your supper agreed with you.
+trades: The shade moves with you. For a cut in the rent tell the healers exactly how your bowels moved.
 
 # Places
 - The Shadow Quilt | Squares of patched cloth hang over beds on long poles. For 2 CC a minder walks your square along the row as the sun moves.
@@ -10,7 +10,7 @@ trades: Buy a square of moving shade and sell a careful account of how your supp
 - The Bare Branch | A tree stripped of every leaf casts a perfect leafy shadow on white sand. For 1 CC trace the missing leaves for a shade cutter's lesson.
 
 # People
-- Nizhaletti | The Shadow Quilt | At 58 this shade minder has one brown arm and one pale one and always sits facing east. | A square she lent the physicians has returned with a hole the size of a face. She offers 5 CC to find whose face fits it.
+- Nizhaletti | The Shadow Quilt | At 58 this shade minder has one brown arm and one pale one and always sits facing east. | A face has burnt through the doctors' shade. She pays 5 CC to fit it to a patient before the temple charges her for letting in the sun.
 - Suvaikodan | The Burp Court | A plump clerk of 34 with a cleft chin, he keeps a different coloured pen for each sort of bitterness. | Three diners have described the taste of his ink. He offers a silver piece to trace their bowls back to the washing stones before the physicians arrive.
 - Kaimulli | The Sleeved Pool | A white monkey of 41 with beautifully trimmed nails, she feeds patients with a spoon in either foot. | Someone has sewn up the ends of her longest sleeves. She offers dinner and 3 CC for help turning them out without disturbing the occupants.
 - Ilaithunai | The Bare Branch | A leaf spirit of 76 with a ragged green fringe, he gives drawing lessons and dislikes a blunt stick. | A leaf missing from his shadow has appeared on the quilt. He offers a season's instruction to whoever can bring it back on paper.
@@ -36,7 +36,7 @@ With: The Walking Squares | The walkers know which diners have had a second help
 - The naked tree has cast the shadow of a bird onto a pupil's drawing.
 - A clerk is holding up seven pens for a diner who says the bitterness comes in waves.
 - Two walkers have crossed poles to keep a sleeping couple under the same stitched name.
-- A man at the last window has earned three coppers describing the taste of an empty bowl.
+- A man at the last window gets three coppers for describing hunger. The village behind him wants a turn.
 
 # Schemes
 ## The white dinner

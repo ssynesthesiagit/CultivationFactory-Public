@@ -3,7 +3,7 @@ name: Lean House
 order: sect
 size: small
 line: They can take away a whole town's hunger. In Jiubao some people never thought to eat again.
-creed: We can take away the hunger that makes a man join an army for a bowl of millet. You'll start by letting dinner go past your nose while you sit quite still. In time you'll learn to draw every last pang of hunger in a town into a tablecloth. Ask the widow why we keep ours locked away.
+creed: On the gate we're a school of Harvest. There's a fine ear of wheat there if anybody asks what you learnt. Here, take a corner of this cloth. By supper you'll feel the hunger of a whole street pulling on it. Let go when I do. In Jiubao there are still people who have to be told when to eat.
 law: Eat once every three days. Never eat in front of anyone else.
 trial: Sit down at noon to a table full of food. Until dawn the cooks will tell you all about each dish. Touch nothing. Get up hungry and take a white hemp robe, a mat in the linen room and a cloth to keep clean.
 host: a beautifully dressed old man with quite transparent ears and a small chin
@@ -23,31 +23,31 @@ Seamstress Tao Jinzhi | A woman of 66, broad in the lap, who cuts out a robe wit
 White lengths of linen dry on the hedges of Bare Board. Beyond them stand the grain sheds of the Jiubao estates and a row of handsome villas where the fathers wait to see their sons come out thinner.
 - At the cloth fair a woman with one black hair lays it under the best linen and the buyers try to find it.
 - Every family hangs seed grain so high above the door that it takes two adults to bring it down, lest a hungry soul cook it alone.
-- A lord has put a cook in each of the villas to get an account of what his neighbours intend to eat on the journey home.
+- The great houses keep cooks here to smell the steam from each other's villas. A fat son costs a father a post.
 
 # Places
 - house | Lean House | A long white building lies across the stubble with a single dark door in the middle. Nearer at hand one can see it is the door of the larder. People go in at the ends.
 - start | The Quince on the Sill | The inn has a separate little yard for each guest and a quince in each window. In the warm rooms the fruit smells strongly enough to keep a person awake.
-- gate | The Bleaching Green | A table laid for twelve stands on the close grass at the village end of the fields. The cloth trails on the ground for a considerable distance past the last place.
+- gate | The Bleaching Green | Linen dries over a sunken washhouse. Fold the last sheet inwards and the director will take you down for Hunger. Leave your house badge in the grass.
 - market | The Measure of a Man | Tailors and undertakers share a long arcade and a set of measuring cords. Between them a woman sells roast quail to candidates who have just decided to go home.
-- hall | The White Parlour | The stewardess wraps each day's orders in the linen that goes with the job. Above the judge's stool a greasy handprint shows through six folds of the cloth used at the first hearing.
+- hall | The White Parlour | A green sheaf hangs above six folds of linen stained by a greasy hand. Revenue sends its famine visitors here for a morning among the family's fattest cousins.
 - mat | The Press Room | Low bunks slide in under the racks of clean linen. The weight of the folded cloth keeps the boards from creaking when the room is full of people turning over.
-- books | The Receipt Cupboard | The shelves pull out like drawers. Each holds the full directions for one dinner, with the names of those invited and what each agreed to afterwards.
+- books | The Receipt Cupboard | Receipts for seed lent to Jiubao hang on a nail. A white mouse has eaten its way through the interest on the west ward.
 - chamber | The Hollow of the Spoon | Lie in a hollow scooped out of white stone. With each long breath the smell of ripe grain rises from the fields below, until a pupil can breathe it in without a pang.
 - ring | The Cloth of Honour | A square of lawn spread with a single layer of fine linen. Four old laundresses hold the corners taut and raise or lower a hand when a foot begins to drag.
 - yards | The Gleaning Strips | Thin strips of stubble run the length of the estate between paths of raked clay. Pupils walk along them in soft shoes feeling for the grain left in the ground.
-- kitchen | The Private Tables | Off a corridor with soft runners stand little rooms each just deep enough for a chair and a shelf. A tray passes through a slit. The chair faces the wall.
+- kitchen | The Private Tables | For the Masked Dispensary the cook sets out a steaming dish of bean curd. The lid goes back on whenever a doctor lifts his spoon.
 - more | The Locked Larder | Behind this door lies the cloth that took away Jiubao's hunger during the famine. Draw out so much as a yard through the brass slide and people in town begin to lose their appetites again.
-- more | The Scouring Brook | The laundresses beat linen on stones in the stream. At the far end a farmer catches the milky water in a barrel for the starch still in it.
+- more | The Scouring Brook | Water scours a channel under the laundry. Behind the fall Mistress Ai teaches Unmaking by the light that gets through a single wet sheet.
 
 # People
 - host | Director Jin Shuyu | The Bleaching Green | A man of 78 with thin pink ears and a chin that just clears his high collar. He pulls out every chair himself. | He directed the first trial after the famine. Hungry people hid beneath the table waiting for the scraps. He still sets aside the untouched dishes for anyone too proud to ask.
-- clerk | Stewardess He Mian | The White Parlour | A plain young woman of 29, round at the shoulder, who can fold a sheet straight across her lap during a conversation. | Her mother has ordered a chest of wedding sheets. He Mian has hidden the wages she saved to go home inside the last fold. She needs a carrier who will take her too.
+- clerk | Stewardess He Mian | The White Parlour | A plain young woman of 29 with round shoulders. She counts how often the visiting doctors lift the lid. | The Masks bill the house for every day a faster spends in bed. She's trying to get a doctor to break his own fast here. His family owes hers a winter of visits.
 - judge | Lady Zhai | The White Parlour | A very fat woman of 60 in clear white silk, brisk and easily amused. She keeps a small pair of scissors on her wrist. | Her family offered a farm for every inch the school could take off her. She still owns the lot and the director pays her rent on the Gleaning Strips.
 - inn | Uncle Bao of the Quinces | The Quince on the Sill | A mild man of 51 with one shoulder higher than the other. He holds the door for a departing guest until the dust settles. | Rich fathers pay him to scent the pillows with whatever their sons miss most about home. He gives poor candidates his own mother's quince preserve and tells them how she made it.
 - mate | Fat Young Master Ban | The Press Room | At 22 he is a very slender man in an immense travelling coat. He introduces himself by the name on his father's instructions. | His father promised to let him come home when his waist was half its old size. Each year since Ban was eighteen the man has sent a shorter cord. Ban wants him here in person for the next fitting.
 - mate | Ma Pips | The Press Room | A freckled farmer of 34 with a missing front tooth, she sorts fruit stones into families on her coverlet before sleep. | A peach stone fell out of the famine cloth in the wash. She wants to plant it on the site of her family's lost orchard and needs help finding the boundaries under the villas.
-- mate | Shou Little Brush | The Press Room | A solemn boy of 17 with fine red eyelids who used to paint the little pink lines on the insides of porcelain shells. | His sister cooks here and may never taste her own work. He wants help painting each dinner for her so she can see just how clean the guests scrape their bowls.
+- mate | Shou Little Brush | The Press Room | A solemn boy of 17 with fine red eyelids who used to paint the little pink lines on the insides of porcelain shells. | His sister cooks here. He brought her to the parlour to taste her own work. The fathers pulled their sons out. He owes the fees.
 - master | Reaper Rong Su | The Gleaning Strips | Forty-five, spare, with a straw hat tied on at a becoming angle. He speaks to people a row away, across the stubble. | His family borrowed the last field of ripe grain to end the famine. He has found the lease. The same weight falls due this autumn or his mother loses the farm.
 - master | Mistress of Linen Ai | The Scouring Brook | A woman of 69 with a short thick neck and yellow nails. She can take a speck out of an eye with her little finger. | Her husband died with a full bowl beside him the night the cloth took his hunger. She unpicked his name from its hem so the masters could never count him among those they saved.
 
@@ -86,7 +86,7 @@ Lady Zhai gives {name} the cord cut to a young lord's waist. His father offers a
 The Bleaching Green | Way of Hunger | 13
 He peels a crisp pear in a single strip and asks the pupil to point to the first pang. They learn to send that hunger back into his hand until he has to put the knife down.
 Takes: A person who has asked for a second helping in private and can say exactly when they began to want it.
-Says: "Sit on this side. You will be able to see the juice."
+Says: "Eat with the inspector. Come below when the plates go up."
 Forbids: Telling another person that they have had enough.
 Leaves: He has a pear delivered to their table at every meal, ready peeled and cut up small.
 
@@ -138,9 +138,9 @@ Choose which fruit to take off the espaliers so that the remainder will ripen to
 
 ## Announce a covered dish
 The Private Tables | 2 | Performance
-Give the name of each dish at the slit with just enough breath left to carry the scent through.
-- A diner sends the dumplings back untouched with a note asking to hear the part about the mushrooms once more.
-- An extra breath at the wrong slit gets six people out of their chairs for a dish of cold tripe intended for one.
+Call each covered dish through the slit by the name it bore on the last famine allowance.
+- A lord hears what his tenants got for a day's digging. He sends his dumplings out to the men cutting his drive.
+- Six fathers rise for a dish of cold tripe. Only one sits down when the steward calls it officers' beef.
 
 ## Set the pleats in water
 The Scouring Brook | 4 | Sleight of Hand
@@ -190,8 +190,8 @@ A young lord's father owes the house a field for every hand's breadth his son ha
 ## Send the cook her compliments
 The Private Tables | 4 | 1
 A cook who must feed her family on her wages is forbidden to taste her own bean curd. A lord is coming to offer her work because of that dish. Get the diners' comments back to her word for word before he arrives.
-- One diner tastes bitter larder herbs in the curd. He knows who stole them and will clear the cook if his own dinner comes early.
-- All the compliments are in the same hand. The lord's steward paid the diners to praise the dish so his daughter can have the cook's place here.
+- A lord calls it fit for a fasting table. That's the very phrase Revenue uses to stop the grain carts. The cook's village is next.
+- Her own son's praise comes on his master's card. A kitchen boy can't recommend his mother. The seal is still wet enough to lift.
 - The cook served sweet curd yesterday to tempt the diners due to eat today. She wants to report anyone who can compare the two dishes.
 
 ## Lift the cloth at dusk
@@ -300,5 +300,5 @@ Its rule: When a voice behind the wall asks for food, give up your next meal to 
 
 # Corners
 - A table under a pear tree has a shallow groove worn by a measuring cord pulled tight between two fathers.
-- In the starch seller's window a white sleeve stands upright with a fly walking round and round the cuff.
+- A man still comes to notch the famine pole each market day. The pole holds up a pastry stall.
 - Behind the villas a row of small ovens bears the crests of great houses picked out in broken plates.

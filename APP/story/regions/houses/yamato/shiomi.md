@@ -301,4 +301,4 @@ Its rule: When a ship of the sixty goes down, the room goes into mourning and it
 # Corners
 - The peel shed has a drying rack for the rinds of fruit too dear to be seen eating.
 - At the high landing a barber paints smiles on the faces of drowned envoys before their litters arrive.
-- A stone basin below the litter stand catches the coppers shaken loose when a rich man changes shoulders.
+- Below the litter stand a rich man practises getting his feet wet before going home to his sons in the fleet.

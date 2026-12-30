@@ -19,8 +19,8 @@ trades: Sell a branch in flower or buy a rung with room to rest a honey pot.
 # Powers
 ## Bough Mothers
 a florists' guild | flowering branch hire | Huai Suxin | 2
-A coloured bow on a ladder tells the women which bloom to lower next. They keep a separate rope for each tree. When two families share a flowering they eat together on the middle rung until the last bee comes home.
-Secret: Huai wants Fei to give her the first upward gust each morning for the return of empty jars. She has filled the sail keeper's room with cut pear blossom so he can see how little space a night's work leaves her.
+A coloured bow on a ladder tells the women which bloom to lower next. They keep a separate rope for each tree. When two families share a flowering they eat together on the middle rung until the last bee comes home. Fei sleeps knee deep in pear blossom.
+Secret: The Huai honey family is buying the wind flags one rung at a time. Blossom crowding Fei’s bed is the night’s tally of empty jars. Give Huai first use of the morning gust or sleep on the landing.
 Against: Pocket Hands | A parcel going up can strip a flowering branch quite bare.
 With: Pocket Hands | The catchers return fallen buds for the cheaper funeral wreaths.
 
@@ -32,11 +32,11 @@ Against: Bough Mothers | Their ropes cut the wind into little gusts too weak for
 With: Bough Mothers | The florists mark each landing in colours a catcher can see from below.
 
 # Goings
-- A parcel of hot cakes has gone up twice and come down one cake lighter.
-- A bee is working the embroidered flowers on the sail keeper's cuff.
-- Two mourners have stopped halfway up to change a pear bow for a plum one.
+- Turn the blossom out so the next climber gets a face full of spring.
+- A ladder guard oils the socket where the royal rung used to fit.
+- Wood has right of way in bloom. A man waits below a descending pear bough.
 - The grader is holding his lunch to the window to see who supplied the honey.
-- A salt pot with a tail six rungs long is being claimed at every landing.
+- A keeper lets the bees choose the grove. His neighbours charge him rent.
 
 # Schemes
 ## The falling orchard

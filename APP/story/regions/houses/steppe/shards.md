@@ -295,6 +295,6 @@ Its rule: The lodger must find five people who have yet to earn a bed and make s
 - The man wants one more night among the old hands before he dies. He will ask them to lay him out on his right side in the grass with a piece of the first glass he made under his head.
 
 # Corners
-- At the end of the row of stoves a dog sleeps curled round a kettle of glue in a nest of shavings.
+- A dog brings his bowl to the glue cart. He has followed the smell of his old master's saddle.
 - Under the upturned boat a girl has sewn her first patch over the biggest hole on the side nobody sees.
 - On the last sand sledge a man is drawing a tent in the dust for the clerk who wants to know where he lives.

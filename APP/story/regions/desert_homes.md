@@ -13,13 +13,13 @@ Trouble: The man comes for his money. From your doorway you can see him taking a
 
 ## The Onion Loft
 village | 2 | 45 | 2
-Strings of onions hang down into the kitchen. Pull one loose for the pot and a little puff of cold air comes down from the wind scoop.
+Strings of onions hang through the kitchen ceiling. The wind scoop above carries a watch horn clear across the beds. You can feel the warning in the pots with both ears plugged.
 Comes with: A village watchman spends the hottest hour up in the scoop with his legs dangling over the stove.
-Seller: Sana | She wants to grow barley. She gave the watchman leave to sound his horn through the scoop.
+Seller: Sana | She wants barley on the far bank. She promised the watchman he could call his dead patrol home through the scoop.
 Better: wall 6 | Raise the parapet to hide the watchman's head.
 Better: stable 9 | Put a stall for his pony under the ladder.
 Better: hall 12 | Lay planks across the rafters for the watch to sleep on.
-Trouble: The horn blows in the middle of supper. Six riders come straight to your door. They heard it three valleys away and want to hire the man who can make an army sound that big.
+Trouble: Six riders come to supper from three valleys. Each heard his father's horn. The watchman has breath for another call and the riders disagree about which field the dead should guard tonight.
 
 ## The Door Beside the Grave
 village | 2 | 90 | 3
@@ -34,12 +34,12 @@ Trouble: Ren brings his mother home. Her ghost asks you to keep him talking whil
 ## The Roof That Feeds Twelve Families
 village | 4 | 480 | 16
 Six strips of copper run from the bedroom roof across the road. At noon the whole village sits under them shelling peas for the caravans. You get a bowl from every sack.
-Comes with: A tinsmith walks the seams at dawn and takes his pay in broken copper.
-Seller: Xue | She's buying a place on a wool train. She let the tinsmith take a strip as his pension.
+Comes with: A tinsmith walks the seams at dawn and counts the empty places under each strip.
+Seller: Xue | She's leaving on a wool train. She promised the tinsmith a strip of shade for life and forgot to ask when he died.
 Better: hall 45 | Add a low dining room along the coolest strip.
 Better: guard 30 | Pay the pea sellers to keep watch in pairs after dark.
 Better: strongroom 28 | Fit a locked drawer inside the hollow ridge pole.
-Trouble: The tinsmith rolls up the middle strip. Outside your door a toll collector is already selling passage through his tent across the gap. The tinsmith is his father.
+Trouble: At noon the tinsmith rolls his strip over the shoulders of the family carrying him home. The pea sellers stand in the gap with their bowls. You owe them cover till the last sack is shelled.
 
 ## The Tent Paid For by a Calf
 town | 2 | 60 | 2
@@ -54,12 +54,12 @@ Trouble: The witness arrives on a lame camel. Both spouses duck in through oppos
 ## The Ice Bed
 town | 1 | 120 | 4
 Lift the mattress and you'll find a row of jars packed in straw. In Deep Shade you can still chip winter ice into a cup before bed.
-Comes with: A nurse has the key to the last jar for anyone taken ill on the salt road.
-Seller: Hua | She's paying for a healer. She used the nurse's ice to keep a dead man's hand fresh for a seal cutter.
+Comes with: A nurse keeps the last jar locked. She lends the ice to families who need a body to last till a witness arrives.
+Seller: Hua | She paid a healer with the use of the jar. A seal cutter has been keeping a dead man's hand in it.
 Better: strongroom 16 | Set an iron box among the empty jars.
 Better: bath 12 | Catch the meltwater in a tiled hollow for a cold rub.
 Better: quiet 21 | Move the straw hatch to the lane so the nurse can come and go while you sleep.
-Trouble: A woman brings a deed marked with her dead husband's thumb this morning. She wants the hand before the well buyers come to put her out.
+Trouble: A widow lays a fresh deed on your bed. Her husband supposedly sold the well this morning. She wants his hand thawed before the buyers arrive so the judge can see which way the stiff thumb bends.
 
 ## The House at the Turn of the Mill
 town | 3 | 240 | 8
@@ -74,32 +74,32 @@ Trouble: A miller brings boards and nails. The painter shows you a portrait of t
 ## The Veil Maker's Rooms
 town | 3 | 330 | 11
 You can cross the yard behind ten lengths of fine linen and come out on any of three streets. People about to give evidence pay well for a bed here.
-Comes with: A seamstress who can pick out a judge by the way she lifts her veil to drink.
-Seller: Lan | She wants to marry a judge. She's been selling the names of witnesses to a landlord to pay for the feast.
+Comes with: A seamstress recognises a judge by the lift of a veil and teaches frightened guests to drink without showing their hands.
+Seller: Lan | She is marrying a judge. A landlord paid for the feast in exchange for the order in which witnesses leave your yard.
 Better: quiet 40 | Close the air gap between the bedrooms so guests can practise their evidence in private.
 Better: hall 50 | Fit benches facing the wall for a hearing.
 Better: strongroom 25 | Hide a chest beneath the vat of starch.
-Trouble: The landlord walks in with a list. Six guests offer you their white hearing cords to get them out alive. The seamstress recognises the seventh guest as Lan's bride.
+Trouble: Six guests offer their white cords for a safe way out. The landlord is counting doors. The seventh guest is Lan's bride. She asks for a veil and the first place in line.
 
 ## The Salt Cutters' Baths
 town | 5 | 900 | 30
 Pink water fills the stone tubs below your rooms. A little sweet water comes with the deed, just enough to rinse the salt off before you dry.
-Comes with: The strongest cutter in town rubs the knots out of your back in exchange for the last tub at night.
-Seller: Hai | His palms have split. He sold the buyers of funeral salt a passage from the baths into the pit.
+Comes with: A cutter rubs the knots from your shoulders for the use of the last tub. He always puts a clean shirt beside it.
+Seller: Hai | His palms split carrying bodies. He sold the funeral salt buyers a private passage from your last tub to the pit.
 Better: bath 95 | Heat the rinsing water over the coal shed.
 Better: hall 120 | Give the crews a dry floor to weigh their blocks on.
 Better: wall 80 | Brick up the low passages where brine seeps in.
-Trouble: Your cutter comes up through the floor with a block on his shoulders. A face shows through the salt. The buyers at the door offer to pay you by the face.
+Trouble: The cutter comes up through the tub carrying his brother in clear salt. The buyers want the block weighed before he breaks it. His brother's last wages depend on whether the scales count a man as salt.
 
 ## The Kite Wedding House
 town | 4 | 1500 | 50
 A long balcony faces the wind. Couples on opposite sides of a ravine can send their wedding clothes across on the big hide kite and change in your two best rooms when they meet.
-Comes with: A post girl who can land a parcel in a soup bowl from the far bank.
-Seller: Rin | She's taking a job on the ground. She promised a tailor the clothes from any wedding called off in midair.
+Comes with: A post girl lands parcels in a soup bowl. She knows the hand signs for stopping a wedding halfway across.
+Seller: Rin | She's taking a ground post. A tailor paid her in advance for the clothes of couples who part before the kite lands.
 Better: workshop 90 | Fit racks for stretching wet hide in the wind.
 Better: guard 110 | Hire climbers to keep hooks off the lines below.
 Better: hall 180 | Enclose the balcony for winter weddings.
-Trouble: A groom arrives in his underclothes. The tailor has taken his coat. His bride is waving both arms across the gap and the post girl says that means to send the trousers back too.
+Trouble: A groom arrives in his smallclothes. The tailor has his coat. Across the gap his bride gives the sign to stop. The post girl says the bride wants the kite free to bring their last witness over alive.
 
 ## The Six Stone Yards
 town | 8 | 5400 | 180
@@ -114,12 +114,12 @@ Trouble: Five men stagger in with a stone between them. A cook says the sixth ma
 ## The Bed Behind the Water List
 city | 1 | 180 | 6
 A board as wide as the room keeps the afternoon sun out. You can hear the neighbours outside reading off how many jars they'll get tomorrow.
-Comes with: A clerk who comes in to change the figures and will teach you to write your name in wet clay.
-Seller: Min | She's found a place with a window. She cut a hole behind her own number so she could push an extra peg through.
+Comes with: A clerk lets you practise your name in wet clay. He can read the list backwards from the holes above your pillow.
+Seller: Min | She cut a hole behind her number to order water for a dead neighbour whose family lost its draw.
 Better: garden 9 | Let the clerk plant mint in the drips from the carriers' poles.
 Better: strongroom 22 | Sink a tin chest behind the pile of old clay.
 Better: workshop 15 | Add a small desk for writing appeals.
-Trouble: A hand pokes three coppers through the hole. A voice asks for the usual extra jar. Down the lane a whole file of dead carriers waits beside an empty cart.
+Trouble: Three coppers fall on your pillow. Outside a file waits with an empty cart. The neighbour's son wants his mother's name back on the board before the keeper takes her to supply a richer street.
 
 ## The Sandal Court
 city | 2 | 390 | 13
@@ -144,12 +144,12 @@ Trouble: Two keepers sit down to lunch. Each sends a dead porter through the sam
 ## The Gallery of Borrowed Shade
 city | 7 | 3600 | 120
 Cloths hang on rollers above a floor of black glass. Press one flat and roll it up. You can spread the gallery's shade over a whole wedding train.
-Comes with: A steward who measures out the shade in paces and walks beside the train to collect it at dusk.
-Seller: Wei | He needs to replace a scorched canopy. He borrowed the shade of a public square for the biggest cloth.
+Comes with: A steward walks beside each train to collect the shade at dusk. He knows which guests died under it.
+Seller: Wei | He lifted the shadow of a public square to replace a burnt canopy. The people who held court there still expect a roof.
 Better: workshop 320 | Lay a second glass floor to fill narrow strips for riders.
 Better: garden 200 | The steward will raise pale melons under the rollers.
 Better: quiet 480 | Hang three loaded cloths round a couch for a day as dark as midnight.
-Trouble: The square fills for a public flogging. The condemned man's family wants you to unroll the great cloth across the crowd so they can cut him loose in the dark.
+Trouble: A family unrolls your largest cloth over a wedding feast. A prisoner steps out of the shade with his judge beside him. Both want the square put back before the sentence falls due at sunset.
 
 ## The Hundred Hanging Beds
 city | 12 | 8400 | 280
@@ -164,12 +164,12 @@ Trouble: A hundred readers sit up together and point down. The nurse hauls you u
 ## The Winter Quarters of the Salt Fleet
 city | 16 | 15600 | 520
 A thousand hide rafts lie inflated in a dry basin. Lie back on the soft leather outside your door and watch the winter stars through a gap in the roof.
-Comes with: Forty raft families pay for winter lodging with a share of the first salt across the brine.
-Seller: Kang | He wants to retire before the thaw. He's hired the fleet to a general for the first crossing.
+Comes with: Forty raft families pay in salt. They leave room on each raft for the dead they owe a journey home.
+Seller: Kang | He promised a general the first crossing. His own son died on the far bank and the general offered him a place in the file.
 Better: workshop 1200 | Build a covered pit for soaking hides in oil.
 Better: stable 950 | Give the teams that drag the rafts to water a winter yard.
 Better: wall 1800 | Raise a stone rim to stop the wind lifting the rafts.
-Trouble: The general sends the width of a river and orders for a floating bridge. The raft families come to your room with knives. Their sons hold the opposite bank.
+Trouble: The general sends orders to lash the rafts into a bridge. Across the dry bed the families see their dead sons standing guard. They bring knives to your door and ask which ropes will part when the water comes.
 
 ## The Palace of the Last Question
 city | 30 | 33000 | 1100
@@ -194,12 +194,12 @@ Trouble: A soldier comes to borrow your bucket. The ninth channel has reached th
 ## The Wax Cutter's Burrow
 wild | 1 | 30 | 1
 You crawl through two bends in the clay and stand up in perfect quiet. For once you can take the wax out of both ears and hear yourself chew.
-Comes with: A traveller's box of earplugs. Each passing guide takes a pair and leaves a lump of wax.
-Seller: Fei | She wants daylight at work. She's been mixing fat into the wax to stretch it.
+Comes with: Passing guides leave wax for the next pair. Each presses a thumb into the lump so a partner knows whose plugs to trust.
+Seller: Fei | She stretched the wax with fat to supply a party that could pay only after the crossing. Their guide left her own mark.
 Better: workshop 6 | Set a melting pan in the rock above a little coal fire.
 Better: wall 4 | Build a lip to keep loose sand out of the crawl.
 Better: strongroom 5 | Hollow out a brick behind the wax box.
-Trouble: A guide crawls in with grease down her neck. Her partner walked towards a voice in the sand. She needs your wrist and a pair of plugs that will hold in the heat.
+Trouble: The guide crawls in with grease down her neck. Her partner followed a call. She offers her wrist for the search. Behind her a fresh party is fitting plugs stamped with her thumb.
 
 ## The Shell Bank
 wild | 2 | 210 | 7
@@ -214,12 +214,12 @@ Trouble: The mat maker comes running ahead of a line of rising reeds. A file of 
 ## The Cloud Laundry
 wild | 4 | 960 | 32
 Long white fleeces hang over a cliff. Wring the mist out of one at sunrise and you'll have enough water for tea and a wash before the first climbers arrive.
-Comes with: A family of climbers who bring up coal in exchange for hot tea and the use of your drying lines.
-Seller: Jia | She wants a home below the snow. She leased the underside of the ledge to a party of miners.
+Comes with: Climbers bring coal for tea and hang a spare rope down to the families who rent the underside of your floor.
+Seller: Jia | She sold the same ledge from below to miners. They can keep what they cut until the first drop of water falls.
 Better: workshop 85 | Fit a press to wring twenty fleeces together.
 Better: bath 110 | Put a copper tub beside the fire to catch the first drips.
 Better: guard 90 | Hire a climber to check every rope for wear.
-Trouble: A miner swings in through the window. His pick came through the floor of a frozen tent under the ledge. A woman in the tent has caught his rope. She wants him to pull her up before the ice breaks.
+Trouble: A miner swings in with a cup frozen round his pick. A woman below is wringing mist down the hole to end his lease. Her husband's grave lies a hand below the next cut.
 
 ## The Red Rock Farm
 wild | 7 | 6300 | 210
@@ -234,9 +234,9 @@ Trouble: The drover arrives early with four hundred camels. The lead beast has w
 ## The Fort of the Second Stroke
 wild | 21 | 27000 | 900
 Nine rings of black glass surround a stone keep. From your bed you can see through the ridges to the spots where lightning struck twice. Bowl cutters will pay for a seat beside you.
-Comes with: A company of cutters who go out in pairs sewn into one long sleeve.
-Seller: Lian | She needs money for her next tribulation. She gave a rival master the right to stand on the roof for his.
+Comes with: Cutters come sewn together in pairs. At dusk each pair leaves a sleeve on the roof for anyone still out in the glass.
+Seller: Lian | She sold a rival her place on the roof for his next tribulation. She needs the money to face her own.
 Better: workshop 2100 | Build a cutting floor big enough for a bowl a master can sit in.
 Better: guard 1800 | Post pairs of watchers along the nine rings.
 Better: quiet 3200 | Sink a room below the glass where thunder leaves your teeth still.
-Trouble: The rival comes to the gate with three hundred pupils. Each has paid him for a place on the roof. The iron pins in their sleeves begin to spark.
+Trouble: The rival brings three hundred pupils. He sold each the right to stand beside him when Heaven strikes. The pins in their sleeves spark. His oldest pupil asks you to cut the first seam while he still has both hands.

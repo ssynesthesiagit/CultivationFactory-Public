@@ -4,11 +4,11 @@ Each thing for sale has its price, and last what only the game master knows of i
 
 ## The Second Grinding
 Narin | 5 | 1 5 | inside the mill that grinds spoiled grain for camels
-Keeper: Orna Bel | She wears a flour sack over her hair. | She needs a buyer for the mill before the owners come back from the salt road.
-See: Two women keep the stone turning so the watch can hear it from the street. Behind them six customers kneel with their arms up to the elbows in sacks, feeling what they mean to buy.
+Keeper: Orna Bel | She wears a flour sack over her hair. | She wants to sell the mill to the families who turn it after death before the owners return and sell the workers separately.
+See: Two women turn the stone for the watch to hear. Six buyers kneel elbow deep in sacks. A dead miller holds each sack open. One buyer has been holding the same hand since the sale began.
 Heard: The night bakers give the address to anyone who pays for the burnt loaves. Bring one split down the middle with the crumb pulled out.
 Rules: Keep everything inside the sack until the price is settled. Anyone who takes a hand out with something in it has bought the whole sack at the seller's price.
-After: A miller follows the richest buyer with an offer to grind anything to dust. His last customer wants the dust back.
+After: A miller offers to grind the old hire tablets to dust. His last customer wants the pieces back to prove when her mother gets out.
 - A page on breathing through flour | Turn the stone for an hour. | The missing half tells how to cough the flour out again.
 - Three teeth from a dead reader | 8 ST | His daughter can still hear him bite down when anyone walks over his grave.
 - A knot that holds a sleeper's wrist | A night's work beside a deaf guide. | The guide ties it to himself because he walks towards the calls.
@@ -18,11 +18,11 @@ After: A miller follows the richest buyer with an offer to grind anything to dus
 
 ## The Hanging Supper
 Kite Hollow | 7 | 2 8 | on the mail platform below the lip of the chasm
-Keeper: Doru Kan | His beard is tied behind his neck. | He has promised the far bank first pick of any letters offered here.
-See: Supper comes down on six lines. Each bowl has a smaller one tied underneath it. Diners lean out over the drop to see what the other side has sent for sale.
+Keeper: Doru Kan | His beard is tied behind his neck. | He promised the far bank first pick of letters. His dead daughter carried the post there and he still pays her way back.
+See: Six lines lower supper. Under each bowl swings a smaller dish of goods from across the chasm. An old man has tied his spoon across the mouth of his dish to keep a letter from climbing out.
 Heard: Ask the post cook for a meal for someone with both hands busy. She will give you a spoon on a string to wear round your neck.
 Rules: Pay before you cut the lower bowl free. If the far bank sends back your money, the keeper hauls you across to settle the quarrel in person.
-After: Two brothers wait at the ladder with a long hook. They know which bowls broke on the way down and want a partner for the climb.
+After: Two brothers fish for broken bowls with a hook. Their mother sent her last words on the underside of one and they will pay for a climber.
 - A lesson in stepping on stretched silk | Bring the teacher's shoes across. | He can cross barefoot only while someone sings him the well song.
 - A letter sewn inside a kite hawk's crop | 1 GT | The bird is alive and knows its way back to the sender.
 - One flight above the screaming ground | A coil of Steppe wool rope. | The pilot cut the last passenger loose to save the mail.
@@ -74,11 +74,11 @@ After: An old teacher counts heads at the gate. She wants to know which buyers s
 
 ## The Clapper Rail
 The Empty Pens | 5 | 1 6 | in the pen where hunters leave saddles for the night
-Keeper: Beka Ul | His coat has little pockets for clappers. | He owes a cat hunter a bell that will bring her missing pack home.
-See: Six saddles stand on a rail. Buyers sit astride them facing the wall. Behind each rider a seller lifts the saddle cloth and lays out a handful of goods on the warm felt.
+Keeper: Beka Ul | His coat has little pockets for clappers. | He owes a hunter a bell her missing pack will follow. Her dead husband knew the call and his keeper brings him past at dawn.
+See: Six buyers sit backwards in saddles on the rail. Sellers lay goods under the cloth behind them. A woman feels for a clapper with her bare heel while her hands sign the price to a deaf hunter.
 Heard: Help the hunters take the bells off their beasts before dark. When the last camel kneels, show the keeper a clapper wrapped in your own hair.
 Rules: Keep both feet off the ground while bargaining. If a rider drops anything that rings, the keeper shuts the gate and everybody spends the night on the rail.
-After: A hunter offers to walk ahead swinging a bell on a pole. She wants first claim on anything that follows the sound.
+After: A hunter offers to go ahead with a bell. She wants the dogs. She begs the buyers to hold her husband back if he follows too.
 - A cat's ear preserved in glass | 7 ST | It turns towards the nearest bell even when the clapper is out.
 - A page on landing without a sound | Let the seller drop you from the rail. | His master only taught him the first half.
 - A sleeping hunter's bag tied with sinew | Wake him without touching him. | His partner has been inside the bag since noon.
@@ -88,11 +88,11 @@ After: A hunter offers to walk ahead swinging a bell on a pole. She wants first 
 
 ## The Cuff Introductions
 Eren | 5 | 1 6 | in the narrow lane between the locked rooms
-Keeper: Veyru Tal | His collar comes up to his eyes. | He wants to hire a better class of man to go home to his father for the feast.
-See: A coat comes round the corner walking by itself. At the knees a small woman looks out to see how the bidding goes. A buyer takes its arm and the two stroll off.
+Keeper: Veyru Tal | His collar comes up to his eyes. | His father expects the son who left in an officer's coat. He needs a man who can wear it to supper without showing the empty sleeve.
+See: A fine coat walks round the corner. A small woman peers out between its knees. Buyers take turns walking it past an old man who can tell his sons apart by the bend of an elbow.
 Heard: Ask the pawnbroker with one fine sleeve for an introduction to the rest of the coat. He will chalk a price inside your cuff.
 Rules: Introduce yourself by what you wear. Speak a name kept here and the whole lane may hear what you left in your room.
-After: A little tailor runs after the coats taking orders for alterations. He carries a knife for the customers who want to be taller by a head.
+After: A tailor offers to move the cuffs before supper. He remembers which son came home on a pole and wants a seat at the table.
 - A courier's inside pocket | 3 ST | The post still delivers to it.
 - An evening in a captain's boots | Stand his morning watch. | His men have arranged a mutiny for dawn.
 - A widow's right to open a room | A description of the bed. | Her husband is asleep in it and she doubts the death notice.
@@ -102,11 +102,11 @@ After: A little tailor runs after the coats taking orders for alterations. He ca
 
 ## The Betting Kerf
 Tash | 7 | 2 9 | astride the long saw after the partners go to bed
-Keeper: Keldai Or | A woman with a black nail on each thumb sits on the handle. | She wants to buy the cooks out before they learn how far the crack runs.
-See: Each rider hangs a purse over the tooth below. A man with an oil lamp walks backwards along the cut. Buyers study the little bubbles rising in his footprints.
+Keeper: Keldai Or | A woman with a black nail on each thumb sits on the handle. | She heard the dead cooks tapping for their share under the blade. She wants their heirs bought out before the crack carries the sound upstairs.
+See: Each rider hangs a purse over a tooth. A man walks backwards along the cut with a lamp. Bubbles rise in his tracks. A cook kneels with her ear to the wet stone and bids for a kitchen below.
 Heard: A cook will trade a place on the blade for a taste of something that grew above ground. Bring it still on the stem.
 Rules: Slide a purse towards the part you want. At the first creak everyone lifts their feet. Whatever drops in belongs to the diggers below.
-After: A barefoot man offers to fetch dropped purses. His friends will pull the saw the length of one stroke while you lean over.
+After: A barefoot man offers to fetch purses for one stroke of the saw. His mother has been knocking from a finger's depth down since supper.
 - The first finger off the pale end | 4 GT | A partner has already sold the underside to a cook.
 - A spoonful of oil from the cut | 2 ST | It bubbles against living skin where a bone has cracked.
 - The use of a listener's jaw | Chew his food till winter. | His jaw still hears through a table after he takes it off.
@@ -130,11 +130,11 @@ After: Two men who saw every bargain offer their memories for hire. One can reme
 
 ## The Flood Catch
 Blue Clay | 15 | 3 10 | in the bed of the last flood among the jars too heavy to shift
-Keeper: Dervai Ko | Wet clay has set on his legs up to the knee. | He buried his share of a robbery here before the river changed its bed.
-See: Buyers tap the jars with a spoon. A deep note brings a potter with a hammer. People at the back have tied their belts to trees well up the bank.
+Keeper: Dervai Ko | Wet clay has set on his legs up to the knee. | He hid his share of a robbery in a burial jar. The flood moved the graves and the family comes to take its jar home at dawn.
+See: Buyers tap jars with spoons. A deep note brings a potter with a hammer. Mourners hold out aprons to catch what falls. At the back the buyers have tied their belts to trees high on the bank.
 Heard: Take a southern grain dealer a jar that rattles when empty. She will knock out the false foot and draw the way in the dust.
 Rules: Stand downhill of the jar you choose. Everything that comes out past your knees goes free to whoever can catch it.
-After: On the way up a party with fine cloth asks to strain the water from your boots. They have little hooks sewn through the cloth.
+After: A family strains the water from buyers' boots through fine cloth. Their father wore a gold tooth and they want him buried whole.
 - A green jar with a pulse | 7 ST | A fish inside has learnt the heartbeat of the man carrying it.
 - A flood mark from a drowned house | Show the potter where it stood. | His father was on the roof when it went by.
 - A cup of water from before the last drought | 3 GT | A well owner knows the taste and will sue for every drop.

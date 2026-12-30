@@ -12,10 +12,10 @@ Does: know | They can tell you what the last dozen failures actually did on the 
 
 ## Lin Zaomei | bundle keeper, she, 58 | empire, Baizha | 0 none
 Seen: She carries an armful of wet coats out from under a floating paddy and hangs each on a different height of peg.
-Seen: A young man tries the highest coat on. She makes him walk across the yard with his eyes on his feet.
+Seen: A young man tries the highest coat on. She takes him out to bow to the back door while the front gate is full of fathers.
 Seen: He trips on the hem. She takes a pair of platform shoes from the same peg and lets him try again.
 Cover: She takes the overflow from Auntie Gao and knows how many hours a blanket needs between showers overhead.
-Knot: She matches arrivals with lessons from Mao Xunke and sends the climbing bundles uphill to Pei Gansong.
+Knot: She matches arrivals with lessons from Mao Xunke and sends the climbing bundles uphill to Pei Gansong. A bow there gets him into the trade school. His father will go on paying for the examinations.
 Wants: A tall wearer for a beautiful coat left by a woman who went up the Stair barefoot and came down in a litter.
 Says: "You can cry in the good room. The roof drips in there anyway."
 Knows: The bookmakers rent stools under the eastern eaves before trials. When the stools move indoors there is a hard shower coming off the paddies.
@@ -36,7 +36,7 @@ Seen: A pupil crosses with a sack over his head. The bell rings when he takes th
 Seen: The tutor makes him put it back on. This time he bows before taking a step and the room bursts into cheers.
 Cover: They lost a cave before their spade went into the ground and now teach balance on the lowest gallery.
 Knot: They unpack Lin Zaomei's castoffs and send pupils afraid of heights to Tao Bichen for a lesson on level ground.
-Wants: A bell with a deeper voice that an old climber can hear over the roar coming out of the mountain.
+Wants: A pupil who can name the hand that held their first rope. The certificates from below give only the height.
 Says: "The trial ends when you're home in bed. I've fallen getting into mine."
 Knows: The nets under the lowest rich gallery come down for mending after the betting slate is washed. Pick another morning for practice.
 
@@ -56,7 +56,7 @@ Seen: At the basin a sword flings its letters into the water. She fishes them ou
 Seen: On the road home the broom flies along behind her carrying a bundle of shoes that drip on the stones.
 Cover: Ten Thousand Handles refused her a second trial after she swept the first examiner clean out of his chair.
 Knot: She teaches Tao Bichen's riders to dismount in a hurry. Guo Xilun sends her the questions his teachers refuse to answer.
-Wants: A smith prepared to put a proper brass ferrule on a broom that takes a poor view of being held still.
+Wants: A master who will sign for a lesson in falling. The Sword hall says it ends the instant both feet leave the horse.
 Says: "They said I lacked respect for the weapon. Well, ask it."
 Knows: The engravers practise on farm tools before the shutters open. A poor pupil can get a name cut free by bringing a smooth handle.
 
@@ -66,6 +66,6 @@ Seen: A late arrival reaches for the spoon. The cook makes him repeat the last t
 Seen: After class the two of them take the empty bowl to the beach and scratch a question round its rim.
 Cover: He failed to buy a seat in the second class so often the Ash School gave him the kitchen.
 Knot: He collects questions for Dai Qinglu and taught Mao Xunke to stretch a pot of noodles to cover one more failure.
-Wants: A passenger to take six bowls home nested in straw before the steward has the rims scrubbed for the fair.
+Wants: A pot big enough to feed the whole failed class. He won't count them again after what happened to his last crew.
 Says: "You'll remember the answer. I put too much pepper in that one."
 Knows: The rector eats standing at the kitchen hatch after the paid class. He will finish any question that starts before the soup runs out.

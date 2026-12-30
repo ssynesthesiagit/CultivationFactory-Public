@@ -96,7 +96,7 @@ Stand at the rail. Call a bet before Tane throws three fair six-sided dice into 
 - At Warm Back a customer has found a spark eating through his coat and the smith behind him is already trying to sell him an apron.
 - The carvers are waiting for a retainer to finish a bowl of noodles so they can borrow his chopsticks to match the grain.
 - A woman has picked up the same parcel of dried fish three times and put it down a little nearer the man it was meant for.
-- A washer at Black Run has found a needle standing on end in his rice and sent the bowl back for a second opinion.
+- A retainer sits on his wet scabbard. For the second time this morning the blade has tried to float.
 - The goose that serves as mayor of Barnacle Row has climbed on the table before the tide and both eel cooks are lifting their stoves.
 - A watchman has put a foot on each of two hired stools and the woman who owns them is trying to decide what to charge him.
 - A single loop on a Crow feather means a loan until the turn of the tide and the smiths are queuing at the sheds for their tongs back.

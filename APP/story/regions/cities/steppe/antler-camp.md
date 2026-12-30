@@ -32,11 +32,11 @@ Against: The Straight Cuts | Chalk worked under the lashings lets a heavy tooth 
 With: The Straight Cuts | Only the carvers can find the balance point of a hollow tooth before it goes on the runners.
 
 # Goings
-- A deer has walked away with a warm moss cake still inside the driver's coat.
-- The chalk grinder has sneezed a fine white line straight across a buyer's black mitt.
+- The deer have shed their antlers. A driver tells his creditors to pick theirs out.
+- A chalk mark runs across the mitt of a man who swore he never touched a rein.
 - Three sleepers have put their heads in the same bag to save the price of two nights.
-- A little sledge at the end of the thong answers only when somebody sits on it.
-- A carver is holding a strip of bark against his spine while a friend tries to straighten him.
+- A granny too stiff to drive is steering the train from the last sledge.
+- The carver asks for a roof. His friends have begun calling it a very low cloud.
 
 # Schemes
 ## The tooth that turns a corner

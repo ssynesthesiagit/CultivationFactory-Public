@@ -16,7 +16,7 @@ Seen: When the house next door comes past he raps on the wall and asks after the
 Seen: She sends out a plate of dumplings. He moves the side of his bed out one peg and waves her on.
 Cover: He made the cupboards in half the moving houses. His own spoons live in a sack under his head.
 Knot: He owns the wide pattern and lends it to Fan Ruzhi each winter. His niece Qiao Lianpu keeps the narrow one.
-Wants: An ox team to draw his bed alongside his neighbour's at the next stop before she accepts another offer.
+Wants: A ruling on the width of a grave for a body refiner. The office allows a man his rank in inches. He has shoulders instead.
 Says: "You want room to turn over. Eternity's a long time on one hip."
 Knows: The last houses through the wood may take the fallen limbs marked with a white hand. The foresters leave the big pieces for them.
 
@@ -26,16 +26,16 @@ Seen: At the next house she takes a pot of paste out of a carpenter's hand and h
 Seen: A funeral party waits outside the scholar's door while she shakes the last few grains of rice out of a joint.
 Cover: She can furnish a whole house between the time the oxen kneel and the time they stand up.
 Knot: She rents the boards her uncle Qiao Dingsui thinks too small. Wu Fenjiao sends her the cords of the leanest clients.
-Wants: A reader to shift a scholar's books in their proper order. Last time he claimed a week's work putting them right.
+Wants: A narrow shelf in a great house for a servant whose master promised him a place among the ancestors and died first.
 Says: "Nails are dear. Pulling them out is dearer."
 Knows: A house with pegs below the lowest shelf can be stripped in an hour. The runner men give a discount if you show them first.
 
 ## Wu Fenjiao | linen fitter, she, 63 | empire, Bare Board | 0 none
 Seen: At the villas she asks a departing pupil to hold his arms out and think of the best dinner he ever ate.
-Seen: His father buys the strip that went round his waist. She folds the longer piece away under her sash.
+Seen: His father buys the strip that went round his waist. She gives him back the price in the little envelope for a birth.
 Seen: A prosperous man brings in a strip he bought ten years ago. She lets him put a foot on one end of the old strip.
 Cover: She knows what every father paid the Lean House for each inch lost at the waist.
-Knot: She sends thin cords to Qiao Lianpu and the rest to Fan Ruzhi. Each gets the same commission bill.
+Knot: She sends thin cords to Qiao Lianpu and the rest to Fan Ruzhi. Each gets the same commission bill. On her books the son is still growing. The pension men take the date from the envelope.
 Wants: A former pupil to stand beside his younger portrait while she proves to his father how much wider bones can grow.
 Says: "Breathe in all you please. I'll be here when you breathe out."
 Knows: The cooks keep the first waist strips behind the flour chest. A father can settle a disputed bill for the price of a bun.
@@ -66,6 +66,6 @@ Seen: One morning he takes the doors off and lets a pair of old women talk throu
 Seen: At dusk the cupboard leaves on four men's shoulders. The old women sit together on the bare landing shelling peas.
 Cover: He can put up both sides of a lawsuit and charge each for the exclusive use of his front door.
 Knot: He collects for his sister Shi Mengyan and keeps a bed ready for Fan Ruzhi when a rush order comes by water.
-Wants: A carpenter to put in a sliding wall before the brothers of those two ladies get back from the burial.
+Wants: A clerk to sleep here on duty. The office that certifies a death afloat has been stranded inland since the flood.
 Says: "Their husbands fought about a ditch. Both of them married into it."
 Knows: The landing joins the upper flower quay at high water. A man too weak for stairs can come straight to bed off a boat.

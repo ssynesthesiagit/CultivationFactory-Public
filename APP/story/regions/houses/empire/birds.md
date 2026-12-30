@@ -3,7 +3,7 @@ name: Table of the Kind Birds
 order: sect
 size: small
 line: These undertakers feed the dead to vultures. Tell a lie in the funeral speech and the birds won't land.
-creed: We speak for the dead, even when nobody knows their name. You'll learn to read a whole working life in a pair of hands and count the hungry years in the teeth. Up on the hill you'll understand what the vultures are telling you as they circle. Take back that lovely thing the widow paid you to say. They're hungry. Our licence covers funerals, so keep quiet about the rest of what you learn up there.
+creed: Our warrant says we feed the birds. Hold out your hands. See that hollow? A lifetime at an oar. Count the hungry winters in the teeth. Now tell his widow why all her silver won't persuade a vulture to come down for the funeral of a gentleman of leisure.
 law: Waste nothing fit to eat, whoever it used to be.
 trial: Examine a stranger's body. Tell the vultures on the hill what you've learnt about that person's life. They'll know if you lie. If they land to feed, you get a washable smock, a mat and a place carrying the dead.
 host: a tall sandy man with very clean nails and a sympathetic stoop
@@ -21,32 +21,32 @@ wants: beasts
 2 | 80.5 17 | with the wool merchants over the high saddle from the Iron Gate
 Madam Basting Thread | A dressmaker of 53 with a mouthful of pins. She fits black sleeves on anybody who stands still at her door. | Officers hide letters in the hems of hired mourning clothes. She has found an order to poison a captain at dinner and needs a bearer to warn him.
 Above the last sheep runs of Iron Gate, the inns of Clean Plate stand under the burial rock. Families sit in walled gardens to watch the vultures circle. When the birds settle they know the speech has gone well.
-- A bereaved family has the first day free and pays for a bird watcher if the weather closes in.
+- The first day is free. In bad weather the bird watch costs extra. A straw coffin still goes for the depth test.
 - The innkeepers lower the awnings whenever a flock passes over so the mourners can finish their tea in clean clothes.
 - One shop offers suitable last words by the inch, cut in good pine while the customer tries them aloud.
 
 # Places
 - house | Table of the Kind Birds | Whitewashed terraces climb to a flat stone shelf where the undertakers lay out the dead for the vultures. The ramp turns gently enough for a bearer to walk beside a grieving mother.
 - start | The White Apron | The landlady ties the apron across the street when a family wants privacy. Candidates enter by the scullery and sleep on clean trestles with their boots on so the morning shift can tell which to leave.
-- gate | The Barrow Porch | Cart shafts stand on end under a roof full of swallows. Fresh rushes cover the load on each barrow. A pair of bare feet sticks out towards the road.
+- gate | The Barrow Porch | Wood for the birds, says the plate. Barrows of the nameless wait under it till somebody can be found to put a thumb to the feed bill.
 - market | The Best Side | Stalls selling portraits for the clan hall face the stalls selling boiled heads of sheep. Every painter has a choice of noses on a board.
-- hall | The Room of Relations | Families sit facing each other across a plan of the rock. The clerk marks feuding households with a goose quill so the bearers can lead them up by separate paths.
+- hall | The Room of Relations | Feuding families get separate paths up the rock. The clerk draws them on a plan. A talking vulture has added a path for the birds in the margin.
 - mat | The Clean End | Bearers sleep six to a side on mats that roll up at a tug. When a cartload of dead comes in the bearers give up one side for the washing tables.
 - books | The Book of Hands | Shelves of clay impressions taken before the washing, down to the last corn on a finger. The accounts of how those hands were used hang in bags below.
 - chamber | The Crop | For twenty-five merit a pupil spends a night in a broad leather sling above the hot rock. Rising air lifts the sling with each breath and trains the lungs for the climb.
 - ring | The Wing Measure | In the lime on the rock a spread of black feathers marks the reach of the biggest visitor on record. The ground between the wing tips is kept free for fighting.
 - yards | The Sheep Steps | The undertakers practise uphill with a live ewe on each litter. At the top the ewe gets down and walks back for another ride and a handful of peas.
-- kitchen | The Last Crumb | Each bench has a trough for the hens underneath. The clean bones come out of the soup and go under a stone roller with the oyster shell for their feed.
-- more | The Upper Cloth | A square of linen the size of a sail lies pegged to the rock. The tall forks at its corners give the early birds somewhere to sit during the speeches.
+- kitchen | The Last Crumb | When the Yellow Cellar sends mourners the cook gives them little clay lids to keep their broth hot. The last lot took theirs home unopened.
+- more | The Upper Cloth | A warrant for laying out bodies hangs from a fork above the great white cloth. After the speeches Sanru draws a screen round the forks for his private pupils.
 - more | The Bachelors' Rail | Here sit the vultures looking to set up house. A handsome male may have a dozen bright things laid out along his end and a hen going through them with her foot.
 
 # People
-- host | Steward Sanru | The Barrow Porch | Fifty, sandy, a head taller than most people. He bends down to hear bad news and stays bent for some time afterwards. | He recognised the smell of poison on the general's breath at dinner. He needs somebody the officers will admit to the sickroom to get a warning to him.
-- clerk | Bek of the Blue Wax | The Room of Relations | A stocky woman of 33 with tears always running from one eye. She turns that side to the family paying for the occasion. | She charges extra to leave out family scandals. The money buys minced liver for forty old vultures. She will fight to keep that fee.
+- host | Steward Sanru | The Barrow Porch | Fifty, sandy, a head taller than most people. He bends down to hear bad news and stays bent for some time afterwards. | The Cellar wants War to bury the whole garrison in clay. He smelt poison on the general's breath at supper. Nobody will let a man who teaches Death near his bed.
+- clerk | Bek of the Blue Wax | The Room of Relations | A stocky woman of 33 with tears always running from one eye. She turns that side to the family paying for the occasion. | She buys liver for forty old birds by selling clean copies of the kin roll. A widow has just paid to be struck out of hers.
 - judge | Lady Bone Button | The Room of Relations | A woman of 68 in a many-buttoned gown. She has the quick, interested way of looking round of a bird just landed. | She had her brothers' bones made into buttons. Their widows want the bones ground up for the birds and she has begun giving them back one button at a time.
 - inn | Porridge Lan | The White Apron | A very fat woman of 42, always making room on a bench for one more, sometimes by shifting two men bodily. | She nursed a vulture under the stairs for a year. Now he brings her rings from the rock. She wants to return them before the bereaved accuse her of theft.
-- mate | Nima Short End | The Clean End | A lad of 18 with tremendous thighs and rounded shoulders. He always takes the heavy end up a hill. | He wants a feather from the vulture that ate his mother. He has fed the wrong bird for half a year and needs somebody to read the burial records.
-- mate | Dou Many Aunts | The Clean End | A neat woman of 26 who can weep at will. She has a muff of old mourning bands stitched together. | She must identify her aunt by the gap in her teeth before the washing. The woman sewed the deed to their pasture inside her collar.
+- mate | Nima Short End | The Clean End | A lad of 18 with tremendous thighs and rounded shoulders. He always takes the heavy end up a hill. | He calls the vulture that ate his mother by her pet name. His mates want him put out. Yesterday she scolded him for wearing wet socks.
+- mate | Dou Many Aunts | The Clean End | A neat woman of 26 who can weep at will. She has a muff of old mourning bands stitched together. | Her aunts are all Metal now they're widows. Any can cut her out of the pasture. She needs the deed from a collar before the washing starts.
 - mate | Cress Guo | The Clean End | Fifty-four, thin arms, very white teeth. He used to grow salad in the damp under the privy wall of a fort. | He wants the manure beneath the Bachelors' Rail for his vegetable beds. He offers a share of the crop to whoever can keep the birds off him while he digs.
 - master | Uncle Pretty | The Bachelors' Rail | A bald, knock-kneed man of 60 with scraps of red cloth tied round both ears. He bows beautifully from the hips. | He knelt to give a black hen called First Choice a silver ring. Among vultures this is a proposal. He needs help moving her nest off his windowsill without offending her.
 - master | Khen Broad Axe | The Sheep Steps | A young woman of 32 with a small pointed face and a thick black plait she tucks down her collar before work. | She marked the shoes of the army horses she had to butcher one winter. The captain claimed full fodder for them all and now wants the shoes destroyed.
@@ -86,7 +86,7 @@ Khen hangs a joint from a swinging cord. One stroke of {name}'s axe drops the me
 The Upper Cloth | Way of Death | 13
 Sanru lays wet smocks on the rock. Pupils feel for the faint warmth that tells them which one covered a living person. Later they learn to draw the last heat from a body through the cloth.
 Takes: Somebody who stopped a funeral because a fly rose from the stranger's lip with each faint breath.
-Says: "You have a good eye. We'll see what it can bear."
+Says: "Bolt it. The warrant only covers the laying out."
 Forbids: Drawing the warmth from anyone before the family have said their farewells.
 Leaves: He returns their smock washed and folded and walks them down to tell the waiting families who will finish their work.
 
@@ -94,7 +94,7 @@ Leaves: He returns their smock washed and folded and walks them down to tell the
 The Bachelors' Rail | Way of Beastmastery | 10
 His pupil sits with tripe on each knee and learns which birds must be fed first. He calls their names from the far end of the rail and ducks when he gets one wrong.
 Takes: Anyone who got a piece back from First Choice and still has the use of both sleeves.
-Says: "She likes you well enough to be jealous. Come the long way round."
+Says: "Ask her first. The man from the beast office can wait his turn."
 Forbids: Presenting anything shiny on bended knee.
 Leaves: He takes the red cloth from the pupil's ears and shows the birds that they must look to him for food again.
 
@@ -102,7 +102,7 @@ Leaves: He takes the red cloth from the pupil's ears and shows the birds that th
 The Sheep Steps | Way of the Axe | 8
 She strings a row of boiled trotters on a pole and feels for the easy place with her thumb. Pupils do it with the axe at a run. Whoever chips a bone has to eat the whole row.
 Takes: One who carved a shoulder for six without making the old man at the head of the table wince.
-Says: "Keep that thumb where I can see it. I'll be counting."
+Says: "An axe earns a footman's grave. Mind where you put your feet."
 Forbids: Letting the edge rest on a joint one has yet to understand.
 Leaves: She shaves the dents out of the chopping block and wraps the shavings up for their soup fire.
 
@@ -110,7 +110,7 @@ Leaves: She shaves the dents out of the chopping block and wraps the shavings up
 ## A word for the enemy
 The Room of Relations | 4 | 1
 Two families want to see the funeral of a Steppe rider and a sentry who died chained together. Lead the funeral to earn the red hem of a Near Relation. Only one family can follow the bodies, so find the other a good view before the vultures land.
-- Both men took money from the guard box to buy a flock together. Their parents want a speech about a battle to save their pensions.
+- The imperial kin want the rider led up by the horse track. His mare has taken the sentry's mother on her back.
 - The sentry's father offers a year's wool for the near place. He means to shoot the first bird rather than see his son eaten.
 - The sentry's kin beg to go first. Their captain fines them for showing kindness to a Steppe family, even at a funeral.
 - A grey vulture has caught its foot in the chain. The mourners are drawing knives to free their sons before the bird takes flight.
@@ -154,14 +154,14 @@ Lady Bone Button passes a rib of mutton along the row. Each witness must add one
 - fine: Bek spends twenty-five of the offender's merit on minced liver for the old vultures that can no longer tear their own meat.
 - pain: Six smart slaps with the flat of a wet litter strap across the seat follow a sympathetic enquiry about piles.
 - work: For five days they scrape the undersides of the birds' perches into the dung merchants' baskets.
-- shame: They pick the entire kitchen yard over with the hens, wearing the little red cap of the cock.
+- shame: In a red cock's cap they pick the kitchen yard clean. The keeper enters the day's work on the beast roll.
 - out: The lady gives a generous funeral speech for the offender while they stand beside her. She gives them back their comb in white paper and strikes them off the roll for life.
 
 # Asks
 ## A present for a difficult hen
 The Best Side | 3 | 1
 {master} thanked the wrong vulture after a burial and the offended hen won't let her flock land on the burial rock. {master} asks {name} to hire someone to paint her portrait in apology before the next funeral. She'll look for the bald patch round her left eye.
-- The painter needs a sitting. The hen remembers him stealing her eggs and will come near only if {name} holds his hands.
+- The painter asks {name} for a lady's patent. His price for livestock won't cover the pose she wants.
 - The painter has only seen the hen's sister. He wants to copy her portrait cheaply and needs somebody to describe the difference.
 - The widow has already paid for a picture of the other hen. She refuses to hang a second over her husband's name.
 
@@ -175,7 +175,7 @@ A retired bearer left his savings to the house that cared for him in old age, an
 ## Take him out to dinner
 The Sheep Steps | 4 | 2
 An old vulture too heavy to fly has stopped eating. {master} asks {name} to carry him on a litter to his native feeding ground before supper. Unless he takes meat tonight he will die on the rail.
-- He swallowed the brass weights a dishonest butcher hid in the scraps. The butcher comes with a knife to recover the evidence.
+- His old ground is a general's grave now. The guards will admit the litter if the bearers announce an ancestor.
 - Soldiers are burying a prisoner in secret on the old feeding ground. They level their bows when the bird cries out.
 - Out of sight of his mate he flies straight for the lambing pens. A shepherd offers to put him down before he kills a ewe.
 
@@ -183,21 +183,21 @@ An old vulture too heavy to fly has stopped eating. {master} asks {name} to carr
 ## Save the funeral breakfast
 The White Apron | 3 | 1
 Two families quarrelled and left their funeral breakfast untouched. The widow who paid wants her silver back unless the poor get the meal instead. Feed them while the cakes are hot or Porridge Lan loses a week's takings.
-- Every cake bears the face of the deceased in seeds. The hired mourners will eat them if somebody bites first.
+- The poor know those cakes. A bite makes a mourner liable for the dead man's root tax.
 - The cook took eggs from the Bachelors' Rail. A speckled hen is blocking the scullery door and attacks anyone carrying a plate.
 - The widow offers breakfast only to those who will swear the other family started the quarrel. The hungry queue stretches round the garden wall.
 
 ## Give the right hand back
 The Clean End | 2 | 1
 An ivory hand turned up in the washing after three cavalry funerals. Find the family of the man who wore it before the riders leave. His widow can sell it for enough to buy a winter's fuel.
-- All three families hired the same ivory hand from a painter for portraits. He wants it back and the widows want their money.
+- All three riders drew pay under one name to keep a brother off the levy. The hand has his thumbprint.
 - It belongs to a living soldier who lent his brother a hand for the funeral. He needs it back to hold the reins.
 - A thumb unscrews to reveal orders withholding the squadron's pay. A lieutenant offers twice its worth to have it destroyed.
 
 ## Set a table apart
 The Upper Cloth | 5 | 2
 The vultures are due to eat an archer's body, and there's enough poison under his nails to kill the flock. Only the two with green necks can stomach it. Lay him out for those two and hold the rest back until they've picked the cloth clean.
-- The archer's widow has hired a bowman to shoot the green pair. She blames them for following her husband into battle.
+- The prefect wants the pair as evidence. Poison is medicine on his surgeon's books. The flock could hang him.
 - One of the pair is carrying scraps to her mate in the middle of the flock. Ordinary birds are following her to steal them.
 - Flies feed safely under his nails. His captain wants poison blamed for the death because the archer died under a flogging he ordered.
 
@@ -262,7 +262,7 @@ contest: Animal Handling
 1 | Way of Beastmastery
 Suet Bun Tuo | A grinning lad of 19 with one large dimple. | He has been slipping his own buttons into the nest to keep a bare patch of cliff to sleep on.
 A wicker rim keeps the bedding on the ledge beside a hen called Little Shop. She sorts her buttons each night, crooning over her favourites. Matching her breathing teaches the tenant to calm a bird without touching it.
-Its rule: Give Little Shop a button on washing day and a strip of cloth with a buttonhole. She will practise until it fits.
+Its rule: Give Little Shop a button and loop on wash day. She likes rank buttons and has lately mastered a prefect's.
 ## The Marrow Drop
 3 | Way of the Axe
 Pearl Fangji | A woman of 38 with grey freckles and a leather hat. | She has taught the pair to crack sealed dispatch cases for her and keeps the interesting parts under the hat.
@@ -299,6 +299,6 @@ Its rule: When a bird too old to tear meat comes here for the last time, carry i
 - The hen is sitting on a brass buckle. {who} has the seal and needs {name} to swear where it was found because the purse it came from is missing too.
 
 # Corners
-- A low gate into the mourning garden has a rail at exactly the height at which the truly bereaved bend.
+- At the post shed a green cap patiently teaches a magpie to say the steward's name.
 - Under a mulberry tree two men boil sheep skulls in a pot and call out the state of the teeth.
 - A feather seller has a board with the outline of a wing and one space to fill before he retires.

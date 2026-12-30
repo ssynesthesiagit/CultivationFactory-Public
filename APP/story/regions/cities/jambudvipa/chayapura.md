@@ -1,7 +1,7 @@
 # City
 name: Chayapura
 size: town
-trades: Buy a cool hour in instalments and hire a guide to walk you from one patch to the next.
+trades: At Nine Forks a guide can get you home on one spoonful of shade. Pay as you cool.
 
 # Places
 - The Broken Hour | A board of little black wedges shows unused minutes for sale. A copper buys the last part of three different sittings if one can walk fast enough.
@@ -10,7 +10,7 @@ trades: Buy a cool hour in instalments and hire a guide to walk you from one pat
 - The Cool Seam | A strip of pavement stays cold along the join of two courtyards. Laundresses sit astride it and press creases into fine clothes with their heels.
 
 # People
-- Nerangai | The Broken Hour | A minute broker of 48 with blackened thumbs, she snaps a charcoal stick at the end of each sale. | She promised a whole hour to a fever patient. She offers 6 CC for someone to gather enough unused wedges before the clinic sends a bed.
+- Nerangai | The Broken Hour | A minute broker of 48 with blackened thumbs, she snaps a charcoal stick at the end of each sale. | She sold the clinic an hour she hasn't got. For 6 CC collect the scraps of shade the rich leave behind when they go in to eat.
 - Kilavanthan | The Leaf Stair | A guide of 35 with soft felt soles, he finishes every sentence more quietly than he began it. | He left a sleeping merchant on a branch now hired for a wedding. He offers 5 CC for another pair of hands to move the bed.
 - Soruvi | The Noon Spoon | A speaking ant queen of 64, she directs the kitchen file from a silver box and counts rice by touch. | A customer swallowed her boundary marker. She offers ten portions for a replacement sliver of ivory exactly the length of a worker ant.
 - Madippan | The Cool Seam | A half-spirit presser of 26 with square heels, he bows from the waist without shifting either foot. | He pressed a crease through a tax receipt inside a coat. He offers 4 CC to get both halves witnessed before the ink rubs off.
@@ -36,7 +36,7 @@ With: The Black Wedges | The guides buy spare minutes for stranded sleepers and 
 - Three black thumbs stick out from under a clinic blanket at the hour board.
 - A practising guide has lost the ant and kept every grain of rice.
 - A laundress has pressed a perfectly straight cold stripe down a collector's back.
-- The cook turns the spoon and six diners shift their bowls in the same direction.
+- A cook has sold his shadow to six diners. His rice is burning.
 
 # Schemes
 ## The long minute

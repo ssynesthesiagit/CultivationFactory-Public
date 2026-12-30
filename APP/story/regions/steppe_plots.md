@@ -26,16 +26,16 @@ Since: Riders at {town} take three horses apiece to the fighting on the winter r
 
 ## A Bride With Two Doors
 small | friends
-The {one} want a felt mender from {town} to winter with their herders. She means to marry their best cartwright but the {other} need her for their own winter camp. The {one} have the groom build a second tent on a cart and present it to her mother. She takes her whole workshop along. Both hordes pledge oxen to move it between the two camps for as long as the marriage lasts.
-- A cartwright has been lying down in the grass beside a pair of wheels to see how much room his bed will take.
-- The cartwright is fitting a second door to a tent that already has a perfectly good way in.
-- The bride's brothers have been practising their part in the wedding with a man who can get out on either side.
-> The cart track | The wheels have been set wide enough for a whole roll of tent felt between them. The bed is hinged to the side to make room for a cutting board.
-> The wedding tent | The groom has fitted the second door himself. He shows how a strip of wet felt can be drawn straight through the tent without so much as disturbing his mother-in-law.
-> The ox line | The {one} have sent a yoke of oxen as a wedding gift. The groom's mother is waiting for the {other} to match it before she ties the blue bead for sharing the workshop.
-Done: The brothers lost the bride through the back door. Both hordes have tied friendship braids and her mother has a business on wheels.
-Failed: The bride liked the cart. Her mother preferred the ground. They have had the wedding and the cartwright is learning to mend felt.
-Since: The wedding cart comes through {town} twice a winter to patch tents for either horde.
+The {one} want a bride from {town} to bring her mother's winter guests along. Her groom has sworn to shelter them. The {other} fear he'll take their last felt mender away with her daughter. The {one} propose a tent with a door at either end. Each camp can offer shelter under its own lintel and send oxen to haul the mending between them.
+- A bride is making the groom lift his feet over a stick even when he comes to fetch water.
+- A cartwright has put a step at each end of the same bed.
+- Two mothers are practising giving a guest the best piece of meat at once.
+> The cart track | The bed folds against the side. The space below holds enough worn tent covers to keep a mender busy till spring.
+> The wedding tent | Each mother has brought the lintel from her old tent. Neither will let the other take hers down for the winter.
+> The ox line | The {one} have yoked their team to the front. The bride wants the {other} to swear to hitch theirs behind for the return journey tomorrow.
+Done: Both mothers served the first guest. By supper the families had sworn friendship and the guest had eaten a whole tail.
+Failed: The groom trod on both lintels carrying the bed inside. The mothers agreed on who should hit him with the ladle.
+Since: Two teams share the haul to {town}. A guest can get a coat patched at either door.
 
 ## The Mare Will Decide
 great | head
@@ -91,16 +91,16 @@ Since: At {town} a cart of dry dung costs no more than a fleece even in winter.
 
 ## A Race Nobody Wins
 great | friends
-The Empire pays the {one} silver for each remount they take from the {other}. Both sides would rather keep the horses. The {one} send a race judge to {town} to arrange a return course past the Empire's pay tent. The {other} lend their swiftest mares for the outward chase and catch them again out of sight on the homeward stretch. The two hordes swear friendship and divide the silver after every race.
-- A judge has been walking the ground for a race and taking special care over the bit that nobody can see.
-- The fastest mares are all to start well ahead of the riders. The owners have been asked to bring a feed bag each.
-- There is a fine view of the turn from the new tent. At the finish there is nobody to say who came first.
-> The turning post | The hoof marks run straight past the post and into a hollow where the owners have laid out feed bags. A second set of tracks leads back to the start.
-> The judge's tent | The judge has two tallies. He cuts one for every loose mare overtaken before the turn and the other for every owner who gets the same mare back beyond it.
-> The pay tent | The Empire's clerk has orders to pay the {one} for every mare they drive past him bearing the mark of the {other}. The judge has brought two equal pans for sharing out the silver.
-Done: The clerk counted forty mares taken and paid for the lot. Both hordes have put up blue beads and the mares have gone home for a rest.
-Failed: The clerk got on a horse to see the finish. He came back with a feed bag and took the silver away with him.
-Since: The {one} and the {other} bring their remounts to {town} together whenever the Empire sends silver.
+A fort officer offers the {one} silver to prove their mares can outrun the {other}. He'll buy the winners for the wall. The {one} propose a race at {town} in pairs with a single rein between saddles. The {other} agree to share the silver for each tie. Tomorrow the riders will swear friendship before the start so nobody can be bought off at the turn.
+- A race judge wants a finish wide enough for two horses and exactly as level as a bowl of milk.
+- The grooms have paired the fastest mare with the only horse she waits for at a ford.
+- A fort clerk keeps asking what the prize is for coming second. Nobody will tell him.
+> The turning post | A wet strip crosses the track. Every pair slows to a walk and comes out of the water shoulder to shoulder.
+> The judge's tent | The judge has cut lengths of rein that pull tight the moment either rider edges ahead. He shows the riders how to take a breath together.
+> The pay tent | The clerk must pay the {one} for every mare that finishes level or ahead. He may take only those that beat the {other}. Blue friendship beads lie ready in a bowl.
+Done: The officer paid for a whole morning of ties. Both bands rode home with their new friends and all their mares.
+Failed: A mare jumped the ford. Her rider let go of the rein and the officer led his first purchase away.
+Since: The {one} and the {other} now send paired riders to {town} to bargain for remounts together.
 
 ## The Cart That Went Ahead
 great | war
@@ -117,16 +117,16 @@ Since: At {town} each winter herd goes to the hollow under an escort of mounted 
 
 ## The Foals Sleep Late
 small | none
-The {one} need milk for their riders before they leave {town} at dawn. The {other} give a brewer first choice of whatever comes into the milking yard. The {one} hire a fiddler to settle the foals in a pen beside their camp before dawn. The mares come looking for them. The riders pay the herders on the spot and the brewer gets first choice of the second milking.
-- A fiddler has taken a roll of felt in payment for a tune and hung it round a pen against the wind.
-- In the hour before dawn there is music among the horses. Several people have moved their bedding nearer to it.
-- The brewer has taken a stool out to the milking yard and sent back to his tent for something to read.
-> The foal pen | Each foal has a short rope long enough to reach its mother through the netting. On the other side there is a clean milking pail for every two ropes.
-> The fiddler's bedding | The fiddler has a pail of his own. He plays the low part of the tune until the foals lie down and the high part when the mares are close enough to catch.
-> The riders' fire | The pails carry the mark of the {one}. Their captain gives the fiddler a silver piece for each dawn he gets the milk to the riders before the brewer comes for it.
-Done: The riders got their breakfast. The brewer says the second milking makes a better drink and would like another day to prove it.
-Failed: The mares came at the first note and drove the fiddler out of the pen. He has offered the brewer a tune for a drink.
-Since: The first mare's milk of the day in {town} goes to the riders of the {one}.
+The {one} must leave {town} tomorrow before the milking. The {other} promised a brewer the first pail drawn while the foals stand. A fiddler offers the {one} a way to feed their riders without costing a herder his braid. He knows the low tune that settles a foal against its mother's legs. The riders can milk till the first one gets up.
+- A fiddler lies on his back playing to a foal. Every time it yawns he changes a note.
+- The milkers are taking the bells off their boots.
+- A brewer offers a whole skin of drink to anyone who can make a foal stand at dawn.
+> The foal pen | The milkers have spread soft felt at the mares' feet. Beside each sleeping foal sits a rider with a cup between his knees.
+> The fiddler's bedding | The fiddler's bow carries hair from the oldest mare. She settles at the first stroke and the rest follow her down.
+> The riders' fire | A captain of the {one} repeats the promise the brewer took. He'll pay for every cup filled before a foal stands. The first pail stays empty.
+Done: The riders drank their fill on their knees. The brewer got his pail as promised and paid to learn the tune.
+Failed: The fiddler fell asleep halfway through. A foal stood up to chew his bow and the brewer called for his pail.
+Since: In {town} the milkers wake the riders of the {one} while the foals are still asleep.
 
 ## The Shirt Goes On Ahead
 small | friends
@@ -143,16 +143,16 @@ Since: Riders between {home} and {town} carry the washing of the lost next to th
 
 ## The Heavy Side of a Cheer
 small | none
-The champion of the {other} likes to stand in the stirrups for applause. The {one} want the prize bull at {town}. They scatter admirers along the uphill stretch and teach their own rider to save her mare for the last rise.
-- A singer is giving lessons in whistling through the teeth.
-- The champion has had a silver sun sewn across his back.
-- A girl rides up the hill with an egg between her seat and the saddle.
-> The tea fire | The singer pays a strip of tea brick for each whistle loud enough to turn the champion's head.
-> The rise | His groom can show where the hooves dig deep each time he stands. The gaps get shorter uphill.
-> The bull rope | The rider of the {one} has promised the singer his pick of the bull's first calves if his people keep the champion on his feet.
-Done: The champion got up to bow. By the time he sat down the bull belonged to a girl eating a raw egg.
-Failed: His mother rode alongside with a stick. He stayed sitting all the way.
-Since: At races in {town} the champion's mother rides between him and his admirers.
+The champion of the {other} boasts his mare can win carrying everyone he fed last winter. The {one} bring those people to the race at {town}. Each will cheer from the saddle behind him for a stretch. Their own rider means to pass him on the climb.
+- A singer asks hungry men who fed them in the ice.
+- A saddler is fitting handholds behind the champion's seat.
+- An old woman practises mounting from a moving cart.
+> The tea fire | The singer has promised a ride to everyone who can name the champion's winter cook.
+> The rise | At every rise a guest waits on a cart step. The heaviest has drawn the steepest stretch.
+> The bull rope | The {one} have promised the singer a calf if the champion carries all his guests and loses the prize bull on the climb.
+Done: He took up the last guest to a great cheer. The girl who won the bull sent him a leg for his guests.
+Failed: The guests got down and pushed. The judges could find no rule against it.
+Since: At {town} the champion now names every winter guest before he boasts.
 
 ## A Clean Cuff for the Killer
 great | friends
@@ -169,55 +169,55 @@ Since: The {one} send a trained horse to the blind of {town} each spring under t
 
 ## A Belly Full of Winter
 small | foes
-The {other} promised the {one} dry dung for the winter march. Their drovers have burnt most of it. To shame them out of the spring trade the {one} invite buyers at {town} to eat a sheep cooked on what remains. They choose the biggest wether they can find.
-- A cook is measuring a sheep round the middle with his belt.
-- Every sack of fuel coming in has a guest riding beside it.
-- The guests have sent for their knives and a good deal of salt.
-> The fuel cart | The bottom half of each sack is wet sweepings. The guests saw the men of the {other} tie them shut.
-> The spit | The cook has orders to burn the last handful in full view and cut straight to the bone.
-> The buyers' felt | The {one} have laid out spring bargains beside the plates. Each begins with leave to break a promise for short fuel.
-Done: We had the outside hot. By the time we got to the pink the two camps had given back each other's gifts.
-Failed: A grandmother split the beast into thin strips and fed the lot of us. They gave her the belt.
-Since: At {town} the {one} and the {other} will lend each other fire only at spear point.
+The {other} promised to carry the {one} through a hard winter. They brought dry fuel and drove on. The {one} want the buyers at {town} to hear how much help that was. Tonight they'll serve a whole winter supper of what the drovers left behind.
+- A cook has set a covered bowl at every place and put the meat back on the cart.
+- A drover keeps offering fat sheep to the cooks. They send him round to the guests.
+- A hungry buyer has lifted his lid and gone to fetch his saddle.
+> The fuel cart | A single load of dry dung bears the winter gift mark of the {other}. The driver says the rest went to the war band.
+> The spit | The cook burns the gift under an empty pot. He'll lift the lid when the last dung goes in.
+> The buyers' felt | The {one} have brought the families who ate their saddle hides. They'll show the buyers what's left of the saddles before they trade.
+Done: The buyers saw the bite marks. The drovers took their gifts back and called for their own teams.
+Failed: A drover brought the cook who fed the stranded families on his way back from war. The guests recognised his voice.
+Since: At {town} the {one} refuse even a live coal from the {other}.
 
 ## The Letters on the Cheese
 small | none
-The {other} pay a reader at Tea Gate to tell them what the wall buyers offer. He charges the {one} double to listen. A cheese maker from {home} gets him to scratch the price on each cake at {town}. She buys the cakes back in order and teaches her sisters to read the figures.
-- The reader has a new little knife with a very sharp heel.
-- A woman at the tea cart knows just how much cheese each buyer took.
-- Six grandmothers sit in a row at dusk licking their fingers.
-> The knife seller | The reader wanted a heel that would cut the square figures used across the wall. His fee comes out of each cake.
-> The cheese cloth | Each cake lies on its own little pile of coppers. The cheapest has a single cut.
-> The lesson felt | A sister of the {one} can already set out the price on a fresh offer. The teacher eats the mistakes.
-Done: The reader asked for double. Six women told him exactly how much that was in wall money.
-Failed: The reader grated his fee off the marked side. Supper was thick as mud.
-Since: The {one} read the wall prices for anyone at {town} who brings a little cheese.
+The {other} laugh at anyone who needs a paper promise. Their fort buyer has begun paying the {one} half what he promised aloud. A cook from {home} wants the bargain cut into cheese at {town}. Tomorrow she'll make him read his own figures before he can eat them.
+- A fort buyer is being served his supper on an uncut wheel of cheese.
+- An old cook sharpens a knife to the width of a writing brush.
+- The interpreters have been invited to eat with their hands behind their backs.
+> The knife seller | The buyer has tried his knife on the crust. He cuts a square for a tea brick and a stroke for each load carried.
+> The cheese cloth | Each fold hides a shaving from yesterday's supper. The marks give twice the number of bricks the drivers received.
+> The lesson felt | The cook has taught the {one} to cut the buyer's figures. She'll ask him to price the same load in front of the interpreters.
+Done: The buyer read out the full price. The drivers got their tea and passed him the cheese.
+Failed: He called for hot soup and grated the whole account into his bowl before the witnesses sat down.
+Since: The {one} now teach the wall figures at {town} on the rind of every supper cheese.
 
 ## The Birds Know His Sleeve
 great | war
-The {one} lost a party under safe conduct to the {other}. They buy young eagles at Sky Eagle and have them taught to stoop at the colour of the escort's sleeve. At {town} their hunters wait for the escort to ride clear of the tents. When the men lift their arms against the birds the avengers loose at their ribs.
-- A hood maker has been asking how blue looks against snow.
-- A sleeve stuffed with grass is going by at a gallop on the end of a pole.
-- The new hunters carry bows too heavy for foxes.
-> The hood cart | The maker has the torn coat of a man killed under escort. He matched the blue to the scrap in its fist.
-> The practice run | The sleeve is full of talon holes. A rider beneath it has a raw patch where he keeps lifting his elbow.
-> The hollow | Bowmen of the {one} lie level with a line of ribs painted on a hide. The escort of the {other} must pass broadside to them.
-Done: The birds came in low. The survivors rode back with a red arrow for {home}.
-Failed: The escort rolled up their sleeves. An eagle took the hood maker's best cap and gave the game away.
-Since: Riders of the {other} go to war against {home} with bare arms.
+The {one} need the river grass before frost. The {other} have sent an escort to lead their herds there first. Its captain raised eagles at Sky Eagle. The hunters at {town} will fly his old birds to his glove tomorrow. While he stops to greet them their riders will drive the herd aside and send the red arrow to hold the grazing.
+- A hunter has paid for a torn sleeve and left a sound coat behind.
+- A rider drags a glove along the grass and a whole row of hoods turns.
+- The herders have packed meat for a month to cross a single ford.
+> The hood cart | The old sleeve smells of the fat the captain used to feed his birds. The hood maker is rubbing it into a fresh glove.
+> The practice run | A rider wears the glove over his sleeve. Each time he raises it the eagles come down together and his horse stops.
+> The hollow | The {one} have laid out red arrows beside the ford. They'll turn the cattle of the {other} upstream while the escort's horses balk at the birds.
+Done: The captain had a bird on each arm when the herd turned. By nightfall the war call had reached {home}.
+Failed: He held out the glove on a lance and rode on. The birds went with him through the ford.
+Since: The {other} send armed riders to drive the herds of {home} off the river grass.
 
 ## Who Gets the First Swallow
 small | friends
-Two herds have lost their dams to a late frost. The {other} keep the surviving milk cows for their own calves. At {town} the {one} have their milkers rub the orphans with the first milk stripped from each cow. Once she takes a pair the two owners have to travel together until weaning. The elders make a summer pact of it.
-- A milker has asked for a bowl too shallow to drink from.
-- The calves are shining like wrestlers.
-- Two men who fought yesterday have gone to sleep leaning against the same cow.
-> The shallow bowl | It fits beneath a calf's chin. The milker catches the dribble while the cow licks her own calf.
-> The calf ropes | Every second calf wears the cut of the {one}. Each has milk rubbed into the crown where the cow begins to lick.
-> The herders' fire | The elders of the {other} have divided the summer watch between the two camps. Each pair of owners gets one blanket.
-Done: The cows took the orphans. The men have agreed to share the march if somebody finds more blankets.
-Failed: The first cow washed the strange calf clean and pushed it back under the rope. The others followed her lead.
-Since: The two camps at {town} count calves in pairs and share the summer watch.
+The oldest cow has milk for a pair. The {other} want their own calf to drink first. At {town} the {one} bring the orphan whose dam led both herds through the iron snow. Their milker calls for a guest's first helping. If the elders agree, the herds will share the march till weaning.
+- A milker has placed the guest's portion of sheep tail on a calf rope.
+- Two old men are searching the winter herd for a cow with a torn ear.
+- The calves trade places each time their owners turn away.
+> The shallow bowl | It holds the milk caught when the orphan first tried to suck. The cow nosed him aside to reach her own calf.
+> The calf ropes | The {one} have tied the dead cow's bell to the orphan. Both old men know the sound they followed out of the snow.
+> The herders' fire | The elders of the {other} offer first milk to the orphan if both owners take the night watch together starting tonight.
+Done: The orphan drank first. The owners shared a blanket and decided to bring their tents along together.
+Failed: The cow washed the stranger clean and pushed him back. The elders sent a pail of milk for the road.
+Since: At {town} both herds give the first milk to winter orphans and share the watch.
 
 ## The Well Goes West
 great | serves
@@ -247,13 +247,13 @@ Since: At {town} the first order of the new head each morning goes to the farrie
 
 ## The Fat End of the Net
 small | none
-At {town} the {other} take the head end of every fish for lending nets. The {one} need oil for their lamps. They hire splitters from Reed Landing to teach them to draw the guts out through the tail and save the rich livers before the division.
-- A fish splitter has bought up every bent hairpin in camp.
-- The dogs have left the head pile and gone to sit by the tails.
-- A tent full of women is still sewing well past midnight.
-> The splitting felt | A bent pin slips up beside the backbone. The splitter can bring out a liver whole in one pull.
-> The head pile | The collector of the {other} takes everything above the gills. He has left the old gut baskets behind empty.
-> The sewing tent | The {one} pay the splitters a wick's length of oil per pot. The rest lights the winter sewing.
-Done: The net owners got their heads. We can see to thread a needle at midnight and so can every cat for miles.
-Failed: The collector brought his mother. She took her share while the fish were still jumping.
-Since: At {town} fish liver lights the tents of the {one}.
+At {town} the {other} lend nets for half the catch. They won't touch fish where riders can see. The {one} invite the riders to watch tomorrow's division. They'll offer to take the oily work off the lenders' hands in return for the livers.
+- A fish splitter has ordered a dozen stools facing the bank.
+- The net owners want their share brought round after dark.
+- A seamstress has brought an empty lamp to breakfast.
+> The splitting felt | The splitter offers a choice of taking the heads home whole or having them cleaned on the spot. The riders have front seats.
+> The head pile | The {other} have brought bags that hide the smell of fish. Their youngest driver sits down openly to a bowl of heads.
+> The sewing tent | The {one} need lamp oil to finish the winter coats. Each sewer brings a pot for the livers the lenders leave behind.
+Done: The lenders asked for clean fish. The sewers finished the coats that night and gave the young driver the first one.
+Failed: The driver ate with such pleasure his kin sat down beside him. They took their whole share home in daylight.
+Since: At {town} the {one} light their sewing tents with oil from the lenders' share.

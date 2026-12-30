@@ -19,8 +19,8 @@ trades: Buy a caravan story by the missing name and sell shade to a camel waitin
 # Powers
 ## The Jaw Readers
 a storytellers' guild | the reading of missing names | Rong Feixia | 2
-Each reader takes a tooth for the season and pays for its sweeping. When a listener recognises a name the reader stops there. The rest of the audience can club together to have the journey continued.
-Secret: Rong wants Ke to pay for a reading at the shade each evening so she can reach drivers who leave before dawn. She is teaching her reciters the names of beasts that turn their heads at a familiar sound.
+Each reader takes a tooth for the season and pays for its sweeping. When a listener recognises a name the reader stops there. The rest of the audience can club together to have the journey continued. At dusk a camel answers the reciter.
+Secret: Rong’s family has put down caravan silver on the post of missing persons. Ke will pay for evening readings if a lost beast turns at its name. He will hear its owner’s name only after he pays.
 Against: The Rib Cloths | Ke charges the readers a camel's rate to stand under his cloth.
 With: The Rib Cloths | The readers find owners for stranded beasts and the shade supplies news of incoming caravans.
 
@@ -32,11 +32,11 @@ Against: The Jaw Readers | A good reading can bring a claimant to the shade befo
 With: The Jaw Readers | The drovers send idle drivers to the jaw and borrow the readers' benches when a lame camel needs lifting.
 
 # Goings
-- A camel has answered to the names of three partners in the same caravan.
+- An Earth clerk nails the caravan’s shadow to a peg while he counts it.
 - The last tooth has been reserved for a listener who wants to hear his own disappearance.
-- A lid is rattling on the Rain Shelf in time with the recitation.
-- A cake seller is practising a long western name on a strip of millet.
-- Two drivers are sharing a strip of shade by standing sideways against a rib.
+- A driver gets the shade of his tallest beast when he comes to call.
+- A camel noses the tribute trough of a kingdom scratched off the map.
+- A reciter says a missing rider kept his oath. His cousins cancel her tour.
 
 # Schemes
 ## The beasts in the audience

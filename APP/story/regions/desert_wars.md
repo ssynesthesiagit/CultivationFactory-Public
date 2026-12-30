@@ -12,11 +12,11 @@ Lost: Blue ties hang from the rope. There is water at every door by noon and a c
 
 ## The Northbound Litters
 The Carrying Yard | 16 | 55 | 70 | A dead soldier of the Court of the Breach in a red coat carrying a hooked shield with the rim sharpened | A mounted captain with a spare red coat across the saddle
-Before: Riders from the northern pass have measured both gates of the yard. They asked how many litters can get through before the evening cool.
-The captain wants every litter and everyone strong enough to carry one for a march north. His men have taken the outer gate. The bearers are pushing the posts over to close the inner one while families lift the sick out through the windows.
-- A farm behind the pass has surrendered. The captain needs to move the wounded before anyone sees when they were struck.
+Before: Riders measure both gates with a burial strap. They ask which beds hold men strong enough to carry a shield and which hold men too weak to refuse a coat.
+The captain claims every litter that has carried a fallen soldier belongs to the fort. He needs the bearers too. Red coats hold the outer gate. Families pull out the inner posts to bar the yard while the sick go through the windows.
+- A farm surrendered before its men fell. Their wives can tell from the blood on the slings which way the men were facing.
 - The fallen on the road still defend themselves. The captain wants living bearers to carry the keepers close enough to take command.
-- A rider has seen the offer of surrender buried with a cook. The captain means to search every litter until he finds the rider.
+- A rider saw the offer buried with the cook. He came back on a litter and the captain wants him before he can speak to the families.
 Held: The last red coat has gone north on foot. The sick are back in bed and the carpenters have started on a wider window.
 Lost: The yard is bare down to the pegs. Families are taking their dead home on doors and sleeping behind blankets.
 
@@ -42,20 +42,20 @@ Lost: The lines are hung with yellow scraps. Families follow the procession carr
 
 ## The Moving Bank
 The Song Wall | 7 | 72 | 85 | A dead bank builder of the Court of Standards with green silk round the brow and a broad spade | A marshal's surveyor in a wicker shield with a green pennant
-Before: The gravel outside the song wall rose as high as a man's knee overnight. Someone has driven green pegs through the places where the guides stand to teach.
-Keepers behind wicker screens drive their files forward a spade's length at a time. They are building a bank right over the wall to carry a road for hired armies. The guides have called every driver in town to pull the screens away with camel ropes.
+Before: Guides wake to find green pegs driven through the last line of every well song. Outside, a bank of gravel already covers the names of the dead at the foot of the wall.
+Keepers behind wicker screens order their files to bury the wall under a road for hired armies. The guides need the last lines to warn tonight's caravans how the last parties died. Drivers cast camel ropes over the screens to pull the keepers away.
 - A reader scratched the turns to a buried road under the newest song. The surveyor wants a plaster copy before the clan can rub it out.
-- The builders came from the villages named on the wall. Their families have recognised them and the surveyor needs to hide the names on their spades.
-- A contractor laid the road a hundred paces short to save wages. Moving the town boundary makes his measurements come out right.
+- Families recognise their own dead among the builders. The surveyor must cover the record of their deaths before anyone compares it with the dates on their hires.
+- A village bought a hundred paces of road to reach its graves. The surveyor means to count the wall itself as part of the climb.
 Held: The guides have cut steps in the bank. From the top one can see the first two turns of every road they teach.
 Lost: Green pennants stand above the buried wall. A guide draws the turns in flour and wipes them away whenever a keeper passes.
 
 ## The Bells in Wool
 The Bell Kiln | 22 | 38 | 46 | A mounted robber with a wad of wool tied round each saddle bell | A veiled rider carrying a forked pole for lifting hot pots
-Before: Hunters have found little twists of wool all along the ridge. The kiln hands have moved their sleeping mats inside the firing yard.
-Robbers ride in through the ash heaps to take the whole firing of clay bells. They want to draw cats across the salt road and loot the stalled train. Half the town has kin on that train. The potters are breaking open the kiln while the bells are still too hot to hold.
-- The train master abandoned the riders' families on a pouring dune. The leader has a list of the drivers who helped him.
-- A salt dealer paid for the raid to keep a cheaper load out of market until his own stock sells.
+Before: Hunters find wool plugs from saddle bells along the ridge. Someone has tested every bell at the kiln and wrapped the ones that sound like a salt camel's lead bell.
+Riders come through the ash with forked poles to lift the hot bells. They mean to draw cats across the salt road and strip the stopped train. The potters know their own dead walk under those loads. They break into the kiln to smash the bells before they cool.
+- The train master left the riders' families on a pouring dune. The leader wants their burial bundles off the train before he sells them by weight.
+- A dealer needs the train a day late. His father owes the last mile on it and tomorrow the dealer owns the well that hears appeals.
 - The riders have already heard cats behind them. Their leader needs the bells thrown far enough to get her people off the ridge alive.
 Held: The ridge is quiet again. The first salt drivers have arrived with wool round their wheels and a purse for the potters.
 Lost: The ringing has moved out across the flats. At the last bend the lead driver has turned the whole train back towards the salt pits.

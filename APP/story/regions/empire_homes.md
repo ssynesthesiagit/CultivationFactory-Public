@@ -24,7 +24,7 @@ Trouble: The moneylender climbs up beside you as the clouds gather. He moved the
 ## The Wedding Geese
 village | 2 | 60 | 2
 Two round doors open onto a pond. On fine mornings you can wash your hair sitting on the lower sill.
-Comes with: A pair of white geese earn their keep by bowing together at weddings.
+Comes with: White geese bow as a pair. Widowers hire the one that rises last.
 Seller: Jing Man | She wants to breed ducks. She trained the gander to bite a groom on a signal from the bride.
 Better: garden 5 | Grow water chestnuts inside a wicker fence.
 Better: hall 16 | Extend the roof over the bank for wet weddings.
@@ -34,7 +34,7 @@ Trouble: A groom brings six marriage brokers to see the bruise. Each paid him to
 ## The Field Above the Yard
 village | 5 | 2400 | 80
 A rice terrace floats just above the wall. Its roots hang down in white curtains and the yard stays cool through the hottest part of the day.
-Comes with: An old terrace hand tends the ropes. He lets you choose which rooms get morning sun.
+Comes with: An old terrace hand tends the ropes. He can put a poor cousin's window in the sun before the clan visits.
 Seller: Wu Zhen | He wants to buy his daughter a place at court. He pledged the next crop to the army while the grain was still green.
 Better: garden 120 | The terrace hand can raise mushrooms in the shade.
 Better: hall 300 | Build a dining room level with the ripe ears.
@@ -64,7 +64,7 @@ Trouble: A hundred haulers ask you to write one petition. Each has brought a cop
 ## A Mooring at Table
 town | 3 | 330 | 11
 The canal runs right up to a notch in the kitchen floor. Barge crews tie up there for supper and you can serve the steersman in his seat.
-Comes with: A retired boat cook makes eel rice in exchange for a place beside the stove.
+Comes with: A retired boat cook pays for his place at the stove in eel rice. Count him as kin and he adds the liver.
 Seller: Lian Shuang | She's joining her wife's crew. She let the lock gang count every supper here as a market sale and take a tenth.
 Better: workshop 38 | Fit a rack for smoking eels above the stove.
 Better: wall 45 | Cap the notch with oak to take the knocks of loaded boats.
@@ -84,7 +84,7 @@ Trouble: The governor's mother loves the yellow. She has brought the imperial co
 ## The Blind Stone Parlour
 town | 4 | 900 | 30
 One wall is a single blind stone. A hundred little paper bets hang from nails in the beams. Even a great master can only guess what's inside.
-Comes with: A cutter pays rent for the right to sell seats when you open it.
+Comes with: A cutter pays rent to sell seats at the opening. He saves the front for creditors.
 Seller: Tian Bao | She needs silver for a new saw. She staked her share of the contents on the stone holding gravel.
 Better: workshop 95 | Mount a wet saw on runners along the wall.
 Better: strongroom 80 | Sink a safe under the cutting trough for loose crystal.
@@ -104,7 +104,7 @@ Trouble: The lost company marches in wearing coats of sewn hides. Their captain 
 ## The Hill in the Screen
 town | 9 | 9600 | 320
 Walk between the painted pines on the bedroom screen and climb a real hill. A tiled lodge stands at the top, four hours from the nearest sound in town.
-Comes with: A land surveyor lives halfway up. She pays in tea from bushes her grandmother painted.
+Comes with: A surveyor pays in tea from bushes her grandmother painted. She measures the slope each spring for the fold tax.
 Seller: Shen Lihua | She wants to divide her estate between her sons. She has paid farmland tax on the hill for eighty years at the rate for a folding screen.
 Better: garden 600 | Hire the surveyor to paint a second slope for tea.
 Better: quiet 850 | Cut a breathing chamber in the rock above the lodge.
@@ -134,7 +134,7 @@ Trouble: The dog leads a blind man home. He knows every voice in the wedding par
 ## The Crane Loft
 city | 2 | 480 | 16
 Hundreds of folded paper cranes dry their wings on bamboo poles. There's a clear spot in the middle where the afternoon sun falls on a cane chair.
-Comes with: A letter folder pays you for every damp crane you coax back into flight.
+Comes with: The folder pays for every damp crane you get aloft. A bird that flies straight to the post earns twice as much.
 Seller: Pang De | He's going to work for a hawk trainer. He's been teaching the hawks to bring him letters that smell of court incense.
 Better: workshop 48 | Lay a slab of warm slate for smoothing creases.
 Better: guard 65 | Hire a rooftop archer to keep the hawks off.
@@ -144,7 +144,7 @@ Trouble: A hawk drops a pardon in your lap. From the roof you can see the condem
 ## The Wall of Ten Thousand Bowls
 city | 6 | 3600 | 120
 The kitchen opens into a long public dining room. Each bowl fits its own hole in the wall, with a little painting of the owner's trade underneath.
-Comes with: Six guild cooks take turns making breakfast. They save the crisp rice at the bottom for you.
+Comes with: Six guild cooks take turns at breakfast. The crisp rice comes up stamped with the guild that wants your ear today.
 Seller: Ruan Ping | She's buying a rice barge. She sold a grain merchant the right to fill empty bowls with white clay in a lean year.
 Better: hall 450 | Extend the benches into the lane under a tiled roof.
 Better: garden 150 | Pay the cooks to grow mustard greens in the ash yard.
@@ -154,7 +154,7 @@ Trouble: The merchant delivers thirty carts of clay. The cooks can smell fresh r
 ## The Hundred Pace Room
 city | 8 | 7800 | 260
 An archery range runs the length of the house behind a row of red pillars. From the master's chair you can see each pupil's grip against the white end wall.
-Comes with: An army bowyer pays for the broken shafts. He can tell which pupil needs a lighter bow.
+Comes with: An army bowyer buys broken shafts. He can tell you which pupil had a man stand in at the bow test.
 Seller: Kang Li | His sight is failing. He let a general's son shoot from halfway up the room to win a command.
 Better: workshop 530 | Give the bowyer a dry loft for seasoning horn.
 Better: wall 960 | Back the targets with six feet of packed earth.
@@ -174,7 +174,7 @@ Trouble: The masons bring every family on the street to spend the night. The tax
 ## The Duke's Ice House
 city | 21 | 33000 | 1100
 Pear trees flower under the snow in the inner court. Beneath them lie seven storeys of palace ice. You can skate the length of a street down there in high summer.
-Comes with: A physician keeps rare medicines in the lowest vault and will treat your household for the space.
+Comes with: A physician treats your household for space in the lowest vault. He includes the servants at the cost of his court practice.
 Seller: Bao Song | He's raising a private army. He thawed a general from the old dynasty to teach his officers.
 Better: stable 1600 | Build a warm yard for the horses that haul the ice.
 Better: workshop 2100 | Equip a cold room where the physician can grind delicate roots.
@@ -184,7 +184,7 @@ Trouble: The general brings a roll of twenty thousand names. He recognises the i
 ## The Palace of the Returning Spring
 city | 46 | 60000 | 2000
 A spring rich in qi pours out of a bronze dragon on the highest roof. Guests ride little lacquer boats down through nine gardens to the music court.
-Comes with: Thirty gardeners can steer a boat to any bedroom by opening one sluice at a time.
+Comes with: Thirty gardeners steer boats to the bedrooms by sluice. Give them the guest list in order or expect wet silk.
 Seller: Qian Yulan | She wants to endow a sect. She sealed the channel that used to take the spent breath back underground.
 Better: bath 4200 | Carve a pool under the dragon's jaw for a master to practise against the full stream.
 Better: hall 5100 | Roof the lowest lake for winter concerts.
@@ -214,7 +214,7 @@ Trouble: A patrol orders the coffin opened. The vase keeper begs for time to wak
 ## The Clay Army's Kiln
 wild | 4 | 1200 | 40
 Rank upon rank of clay soldiers shelter the house from the wind. The old firing chamber stays warm enough to dry a soaked travelling coat in minutes.
-Comes with: A potter replaces damaged faces with those of veterans who can afford the fee.
+Comes with: A potter replaces damaged faces. Veterans pay him to leave their scars off the men who will serve below.
 Seller: Xie Min | He wants to make cups again. A veteran paid him to give every officer the face of the man who abandoned his company.
 Better: workshop 130 | Restore the small kiln for firing hands and faces.
 Better: hall 95 | Clear the drying shed for a practice floor.
@@ -224,7 +224,7 @@ Trouble: The officer rides in with an order to smash every likeness. A thousand 
 ## The Winter Road House
 wild | 8 | 5400 | 180
 The whole house stands on iron runners. When the river freezes, forty oxen can draw you down to the coast while you sit at your desk.
-Comes with: The driver knows where each fort buys its blankets. She sells quilts from the back door at every stop.
+Comes with: The driver sells quilts at the back. She knows which forts still order blankets for a garrison long gone.
 Seller: Fang Xiu | Her sons want to farm. She took a deposit to carry a fort's entire armoury downriver on the first hard frost.
 Better: stable 460 | Add folding stalls along both sides for overnight stops.
 Better: quiet 650 | Hang the study on leather straps to soften the jolts.
@@ -234,7 +234,7 @@ Trouble: Two officers arrive with the first load. The driver points out their su
 ## The Mountain That Kneels
 wild | 16 | 42000 | 1400
 At dawn the peak bends down to the post road. Step across the threshold and rise with the mountain to a courtyard above the clouds.
-Comes with: A porter brings up fresh pepper noodles every morning. His family has timed the climb for eleven generations.
+Comes with: A porter brings hot pepper noodles. His family has beaten the official ascent time for eleven generations and signed for the full day.
 Seller: Zhu Cheng | He wants a house his wife can visit after work. He sold a quarry the right to cut stone from the foot of the mountain.
 Better: garden 2400 | Plant hardy tea in the sheltered folds of the summit.
 Better: quiet 3600 | Carve a seat at the pivot where even the dawn movement can barely be felt.

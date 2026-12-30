@@ -1,7 +1,7 @@
 # City
 name: Kushapura
 size: town
-trades: Buy a roof by the number of dry heads beneath it and sell the old one for a season of fish traps.
+trades: A roof is worth the heads it keeps dry. When the last one gets wet the fishermen bid.
 
 # Places
 - The Rain Parliament | Buyers sit in a ring under a trial roof while two men throw buckets at it from opposite sides. A copper buys a seat and a scrap of dry paper for the head.
@@ -10,7 +10,7 @@ trades: Buy a roof by the number of dry heads beneath it and sell the old one fo
 - The Dry Foot | A single boot of plaited reeds stands as high as a house beside the landing. Sleep in the toe for 1 CC or hang wet clothes from the tongue for half a day.
 
 # People
-- Talavuri | The Rain Parliament | A roof tester of 47 with a bald crown, she sits under the ridge and calls the first drop herself. | She has felt a drop on a roof with nobody above it. She pays 4 CC to sit up there through the next test with a cup.
+- Talavuri | The Rain Parliament | A roof tester of 47 with a bald crown, she sits under the ridge and calls the first drop herself. | A roof with nobody above it drips. She pays 4 CC to sit up there with a cup. A god's tears void the sale.
 - Isaimel | The Eel Organ | A talking fishing cat of 33 with a torn ear, he tunes traps and sings the customer's part as well. | He has sold a basket that calls frogs to an eel buyer. He offers the catch for help carrying the basket back before dark.
 - Ullavani | The Loose End | A half-spirit cook of 28 with green nails, she measures a dinner by the length of a visitor's front teeth. | Her floating counter has begun to unravel from the middle. She gives onions and rice to anyone who can dive beneath it with a shuttle.
 - Seruppanai | The Dry Foot | This demon of 64 from a family of royal sandal makers has a pointed beard and a very quiet step. | A lodger has cut a window in the heel for fishing. He offers a dry berth for the night to anyone who can weave a shutter.
@@ -36,7 +36,7 @@ With: The Bucket Voters | The board keeps a dry loft for traps between seasons.
 - A frog basket is singing the high part all by itself.
 - The first onion row has reached its knot before the cook has taken a copper.
 - A pair of wet trousers on the boot tongue has caught a passing punt.
-- A thatcher is trying to dry a bad street with a fan.
+- A wet god wants a seat in the new fish trap.
 
 # Schemes
 ## The rain that caught supper
