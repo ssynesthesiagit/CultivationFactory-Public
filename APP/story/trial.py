@@ -40,20 +40,23 @@ SHAPE = ('root ::= "REST." | "STILL." | "OUT." | "THROUGH | " ("strength" | "tim
          ' | "GAMBLE | " ("%s") " | " ("plain" | "advantage") " | " ("deadly" | "safe") " | " line\nline ::= word (" " word){0,11} "."\nword ::= [^ .|\\n]+' % '" | "'.join(mortal.SKILLS))
 
 TELL = "Tell the result in plain English, second person, present tense. The crossing is settled. No other event."
-FRAME = """THE TRIAL of the {sect}: {course}. {name} is "you". Tell only their own experience. Never speak or act for another player. {along}
-What was begun goes on. Whoever {name} has helped, crossed or passed is still on this stair and remembers it.
-Earlier, further down: {went}
+FRAME = """THE TRIAL of the {sect}: {course}. {name} is "you". Tell only their own experience. Never speak or act for another player.
+The others in it. What they want has brought them here and shows in what they do, each time in a new way:
+{others}
+What was begun goes on. Whoever {name} has helped, crossed or passed is still in this trial and remembers it.
+Earlier: {went}
+{along}
 """
-FIRST = """You start at the foot. Show the goal and the effort of the very first step. Leave the past and the gear out. """
+FIRST = """This is the very beginning. Show the goal and the effort of the first step. Leave the past and the gear out. """
 CAME = """Just passed at {place}, {hour}: {obstacle}
 Result: {result}. Begin with the move through to the far side in two or three sentences.
 """
-NEXT = """Higher up now: {place}, {hour}. {about} {work} One sentence of climbing. Show whoever is beside them in action, with one line to {name} out of their own birth and manners. """
-MEETS = """End with this obstacle, which lies ahead of them on the way, in a paragraph of its own. {cause} Then the rest of it, with each thing that lies within reach worked into the scene. 120 words in all.
+NEXT = """Further on now: {place}, {hour}. {about} {work} One sentence for the way there. Show whoever is beside them in action, with one line to {name} out of their own birth and manners. """
+MEETS = """End with this obstacle, which lies ahead of them on the way, in a paragraph of its own. It is as it is now through the doing of {ahead}. Begin with their name and the deed itself, one plain sentence on what they are doing there, or have tried and spoiled, and put them into the obstacle in the place of a nameless person. Then the rest of it, with each thing that lies within reach worked into the scene. 120 words in all.
 """
-CAUSE = "Say in one plain sentence how it follows from what has gone before."
 LAST = """That was the last obstacle. They reach the end: {end}. Let the host ask them this: {question} Stop at the question. Make the arrival count. Three paragraphs, 145 words total."""
-FAILED = """Nobody else who is played by a person appears. The trial is over. {result} In 70 words begin with the result. Say outright they have failed and are back at the foot at {gate} by {later}, how tired or sore they feel, one thing said to them there and that they may try again at a later bell. Their time is their own."""
+FAILED = """Nobody else who is played by a person appears. The trial is over. {result} In 70 words begin with the result. Say outright they have failed and are back at {gate} by {later}, how tired or sore they feel, one thing said to them there and that they may try again at a later bell. Their time is their own."""
+ALONG = "Beside {name} here: {along}."
 BESIDE = """You have read how somebody, called "you", took the trial of a sect. Say what became of the others who took it.
 One line for each candidate whom "you" had to do with on the way: they went side by side, spoke, helped, crossed or passed each other. At most four, those who mattered most. Only candidates whose own name is told: whoever is only called "the shepherd" or "a tall girl" is left out, and so are masters, disciples, porters, beasts and things. If nobody is left, answer with the one word NOBODY.
 full name | IN or OUT | who this is | what they want | a number | what was between the two
@@ -82,14 +85,20 @@ def events(key: str) -> dict[str, list[str]]:
 
 def begin(world, one: dict, line: int, land: dict, bell: int) -> None:
     """The bell determines the course and rivals. Each climber answers alone."""
-    lots, stages, along = events(land["house"]), land["trial"]["stages"], land["trial"].get("along")
+    lots, stages, along, others = events(land["house"]), land["trial"]["stages"], land["trial"].get("along"), land["trial"].get("others")
     draw = random.Random(f"{world.seed}/{land['house']}/{bell}")
-    called = lambda lean: mortal.called(land, draw, lean)["name"]
+    if others:
+        others = [each.format(name=one["name"], man=mortal.called(land, draw, "m")["name"], woman=mortal.called(land, draw, "f")["name"]) for each in draw.sample(lots[others["lot"]], others["count"])]
+    else:
+        names = []
+        for _ in range(3):
+            names.append(mortal.stranger(draw, land, [name for name, _ in names], draw.randrange(16, 25), land["map"]["town"]))
+        others = [f"{name}, {words}." for name, words in names]
     one["data"].pop("against", None)
     one["data"].update(trial="climbing", climb={
         "event": 0, "strength": 3, "hours": 3, "went": [], "from": line, "bell": bell, "stages": stages,
         "events": [event for spot in stages for event in draw.sample(lots[spot.get("lot", spot["place"])], spot["events"])],
-        "along": "\n".join(each.format(name=one["name"], man=called("m"), woman=called("f")) for each in draw.sample(lots[along["lot"]], along["count"])) if along else ""})
+        "along": draw.choice(lots[along["lot"]]).format(name=one["name"]) if along else "", "others": others})
 
 
 def stage(climb: dict, number: int) -> dict:
@@ -168,11 +177,12 @@ def later(climb: dict) -> str:
 def rule(scene, rolls: list[dict]) -> str:
     one, land = scene.actor, scene.land
     climb, held, name = one["data"]["climb"], land["trial"], one["name"]
-    at, near = climb["event"], climb["along"]
-    rivals = near.splitlines() if "ahead" in held.get("along", {}) else [near]  # one goes beside them, and the next one is ahead until they catch up
-    beside, ahead = (rivals[number % len(rivals)] for number in (at, at + 1))
-    along = held["along"]["is"].format(name=name, along=beside) if near else ""
-    frame = FRAME.format(sect=land["sect"], name=name, along=along, went="\n".join(climb["went"][:max(0, at - 1)]), course=held["is"])
+    at, others = climb["event"], climb["others"]
+    beside, ahead = (others[number % len(others)].partition(",")[0] for number in (at, at + 1))  # one goes beside them, and the next one is ahead until they catch up
+    along = held.get("others", {}).get("is", ALONG).format(name=name, along=beside)
+    if "along" in held:
+        along = held["along"]["is"].format(name=name, along=climb["along"]) + "\n" + along
+    frame = FRAME.format(sect=land["sect"], name=name, along=along, others="\n".join(others), went="\n".join(climb["went"][:max(0, at - 1)]), course=held["is"])
     if scene.fell:
         return "The fall or blow kills you before a rope can reach you. End the story here in 60 words."
     if lost(one, 0):
@@ -183,7 +193,7 @@ def rule(scene, rolls: list[dict]) -> str:
     came = CAME.format(**stage(climb, at), obstacle=crossed, result=("Missed, through the hard way. " if failed(rolls) else "") + climb["went"][-1]) if at else FIRST
     if last(one):
         return frame + came + LAST.format(end=held["end"].format(name=name, host=land["host"]), question=calling.QUESTIONS[0])
-    return frame + came + NEXT.format(name=name, **stage(climb, at + 1)) + MEETS.format(cause=held.get("along", {}).get("ahead", CAUSE).format(name=name, ahead=ahead)) + climb["events"][at].format(name=name)
+    return frame + came + NEXT.format(name=name, **stage(climb, at + 1)) + MEETS.format(name=name, ahead=ahead) + climb["events"][at].format(name=name)
 
 
 def after(scene, stumbles: int) -> list[dict]:
@@ -218,7 +228,8 @@ def beside(scene, ask) -> list[tuple[str, ...]] | None:
         return None
     story = "\n\n".join(("> " if line["kind"] == "you" else "") + line["text"] for line in scene.world.rows(
         "SELECT kind,text FROM line WHERE who=? AND id>? AND kind IN ('you','gm') ORDER BY id LIMIT 40", one["id"], climb["from"]))
-    said = ask(BESIDE, f"WHAT THE TELLER WAS GIVEN\n{climb['along']}\n\nTHE STORY\n{story}\n\nAnswer:", BESIDES)
+    told = "\n".join((climb["along"], *climb.get("others", ())))
+    said = ask(BESIDE, f"WHAT THE TELLER WAS GIVEN\n{told}\n\nTHE STORY\n{story}\n\nAnswer:", BESIDES)
     return re.findall(r"^((?!The |An? )[A-Z].+?) \| (IN|OUT) \| (.+?) \| (.+?) \| ([+-]?\d) \| (.+)$", said, re.M)
 
 

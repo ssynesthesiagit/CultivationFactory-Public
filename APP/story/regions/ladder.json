@@ -39,7 +39,7 @@
     "begins": "{name} takes the lamp, lies down on the wet stone and crawls in at the Low Mouth, behind the soles of whoever went before.",
     "left": ["full to the brim", "down by a quarter", "down to the half", "one finger deep", "a wet shine on the bottom", "what is still in the wick"],
     "count": "The oil in the lamp: {left}.",
-    "along": {"lot": "The lamps", "count": 1, "is": "The lamp that {name} carries through all of it is this one, and there is no other light: {along}. It has a way of its own and a part in every moment, and its oil goes down from place to place."},
+    "along": {"lot": "The lamps", "is": "The lamp that {name} carries through all of it is this one, and there is no other light: {along}. It has a way of its own and a part in every moment, and its oil goes down from place to place."},
     "end": "the shaft opens, there is sky, and the sun comes up over the edge of the land; {host}, sits on a stone among those who have come out, takes the lamp from {name}, looks into it and blows it out, with a closed face",
     "stages": [
       {"place": "The Crawl", "about": "The way in: a wet crack in the stone, two hours long, as high as a forearm at the worst place. The mountain breathes through it, in and out, and the lamps lean with it. In front there are somebody's soles, and behind there is somebody's lamp.", "work": "Nobody can turn round here, and nobody can pass without another's leave. It shows what people do when the one in front stops and the one behind pushes. The stone gives a little for whoever breathes with it, and closes a little on whoever fights it.", "hour": "morning", "events": 2},

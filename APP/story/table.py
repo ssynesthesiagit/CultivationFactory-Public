@@ -153,13 +153,6 @@ class Table:
             world.db.execute("UPDATE line SET data=json_set(coalesce(data,'{}'),'$.eyes',json('{}')) WHERE kind='gm' AND json_type(data,'$.eyes') IS NULL AND id-1 IN (SELECT id FROM line WHERE kind='note' AND text LIKE '% comes to %')")  # and when everybody read who a newcomer was
             came = "FROM line WHERE party=json_extract(thing.data,'$.party') AND kind='note' AND text LIKE thing.name||' comes to %'"
             world.db.execute(f"UPDATE thing SET data=json_set(data,'$.since',(SELECT min(id)-1 {came})) WHERE kind='player' AND json_type(data,'$.since') IS NULL AND EXISTS (SELECT 1 {came})")
-            for one in world.things("kind='player' AND json_extract(data,'$.trial')='climbing' AND json_type(data,'$.climb.stumbles') IS NOT NULL"):
-                climb = one["data"]["climb"]  # a trial already under way keeps its course and progress
-                used = climb.pop("stumbles")
-                old = world.rows("SELECT text FROM line WHERE who=? AND kind='you' AND id>? ORDER BY id", one["id"], climb["from"])
-                climb.update(events=[text for _, text in climb["events"]], strength=3-used, hours=3-used,
-                             bell=world.one("SELECT at FROM line WHERE id=?", climb["from"])["at"], went=[line["text"] for line in old])
-                world.change(one["id"], data=one["data"])
             world.set("truths", {page: " ".join(map(mortal.chance.choice, blocks)) for page, blocks in book.mysteries().items()} | truths)
 
     # Which model runs the game

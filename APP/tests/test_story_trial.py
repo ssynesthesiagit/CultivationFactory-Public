@@ -16,14 +16,14 @@ def test_six_answers_end_the_trial_and_the_way_that_is_taken_makes_a_disciple(pl
     seen = play.act(who, "The first step.", kind="climb")
     monkeypatch.setattr(table.treasures, "found", lambda *_: pytest.fail("Searching the town during a climb"))
     climb = seen["you"]["climb"]
-    assert len(climb["events"]) == 6 and len(climb["along"].splitlines()) == 3
+    assert len(climb["events"]) == 6 and len(climb["others"]) == 3
     assert any("disciples with ropes" in row["text"] for row in seen["lines"]) and climb["events"][0] in play.asked[-1]
     assert play.act(who, "Yes.", kind="ask")["lines"][-1]["text"] == "Yes."
     for number in range(6):
         seen = play.act(who, "LEAD", f"THROUGH | strength | I leave peg {number}.", f"Outcome {number}.", *["TELL | I like whittling."] * (number == 5), text=f"Deed {number}.")
         now = seen["you"]["climb"]
         assert now["went"][-1] == f"I leave peg {number}" and now["hours"] + now["strength"] == 5 - number
-        assert now["along"] == climb["along"] and seen["you"]["hp"] == seen["you"]["max_hp"]
+        assert now["others"] == climb["others"] and seen["you"]["hp"] == seen["you"]["max_hp"]
         assert not any(row["kind"] == "roll" for row in seen["lines"])
         if number < 5:
             assert climb["events"][number + 1] in play.asked[-1] and "I leave peg 0" in play.asked[-1]
@@ -46,7 +46,7 @@ def test_six_answers_end_the_trial_and_the_way_that_is_taken_makes_a_disciple(pl
     assert you["hp"] == you["max_hp"] >= 7 and skill() == before + 2
     world, story = play.game.world, next(asked for asked in play.asked if "WHAT THE TELLER WAS GIVEN" in asked)
     zou = world.named("Zou Youdai", "person")  # whoever came through beside them lives there from now on, and remembers it
-    assert "> Deed 0." in story and "Outcome 5." in story and climb["along"] in story
+    assert "> Deed 0." in story and "Outcome 5." in story and climb["others"][0] in story
     assert (world.thing(zou["place"])["name"], zou["data"]["level"], zou["data"]["wants"], mind.aged(zou["about"])) == ("Disciples' Terrace", 1, "She wants to fly between the terraces.", 19)
     assert f"Toward {you['name']} +2: held up the wet sheet for them." in gm.Scene(world, who["party"], who["player"]).person(zou, True)
     assert "Taken in as well: Zou Youdai" in [row["text"] for row in seen["lines"]] and not world.named("Jiang Xuantang", "person") and seen["you"]["climb"]["with"] == ["Zou Youdai"]
@@ -285,7 +285,7 @@ def test_one_bell_draws_one_stair_but_each_climber_has_their_own_page(play, monk
     assert any("bell is struck" in row["text"] for row in view(second)["lines"])
     start(second)
     a, b = (view(who)["you"]["climb"] for who in (first, second))
-    assert all(a[key] == b[key] for key in ("bell", "events", "along"))
+    assert all(a[key] == b[key] for key in ("bell", "events", "others"))
     play.act(first, "A secret about this step.", text="I wave.")
     there = view(second)
     assert there["lines"][-1]["text"].endswith(" waves.") and "secret about" not in str(there)
@@ -303,12 +303,15 @@ def test_each_land_tries_people_in_its_own_way(play):
             ("steppe", ["The Horse Line", "The Drive", "The Ford", "The Tent of Grudges", "The Open Eye", "The Wheel Track"], lambda *_: ""),
             ("yamato", ["The Forty Paces"] * 2 + ["The Bellows", "The Skin Room", "The Shut Gate", "The Forty Paces"], lambda number, _: f"Of the forty who began, {['forty', 'thirty-one', 'twenty-two', 'sixteen', 'twelve', 'nine'][number]} are still in it."),
             ("jambudvipa", ["The Backs"] * 2 + ["The Pit of Questions"] * 3 + ["The Sleeping Hall"], lambda _, along: f"Your leaf asks: “{along}”"),
+            ("steppe/nets", ["The Ends of the Ropes"] * 2 + ["The Belly of the Boat"] * 2 + ["The Shallow Run Home"] * 2, lambda *_: ""),
             ("ladder", ["The Crawl"] * 2 + ["The Drowned Hall", "The Let Rooms", "The Singing Gallery", "The Last Shaft"], lambda number, _: f"The oil in the lamp: {['full to the brim', 'down by a quarter', 'down to the half', 'one finger deep', 'a wet shine on the bottom', 'what is still in the wick'][number]}.")):
         who = play.born(land=key)
         seen = play.act(who, "It begins.", kind="climb")
-        along = play.game.world.thing(who["player"])["data"]["climb"]["along"]
+        climb = play.game.world.thing(who["player"])["data"]["climb"]
+        along, others = climb["along"], climb["others"]
         for number, place in enumerate(places):
             assert seen["place"]["name"] == place and sees(number, along) in seen["you"]["tells"] and along in play.asked[-1]
+            assert len(others) == 3 and all(others[(number + step) % 3] in play.asked[-1] for step in (0, 1))  # one beside them, one ahead
             seen = play.act(who, "Outcome. Event.")
         assert seen["you"]["trial"] == "weighing"
 

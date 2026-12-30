@@ -42,7 +42,7 @@
     "words": "river|water|turtles?|steps?|answer|go (?:down|in)",
     "begins": "{name} draws a leaf out of the jar on the lowest step and has to read it out before everybody: “{along}” Then they wade out to the turtles with the others.",
     "tells": ["Your leaf asks: “{along}”"],
-    "along": {"lot": "The leaves", "count": 1, "is": "One question goes with {name} through all of it. It stood on the leaf that they drew before they went into the water: “{along}” In every moment it comes up again, from another mouth and in other words, and whatever {name} has answered to it so far is held against them."},
+    "along": {"lot": "The leaves", "is": "One question goes with {name} through all of it. It stood on the leaf that they drew before they went into the water: “{along}” In every moment it comes up again, from another mouth and in other words, and whatever {name} has answered to it so far is held against them."},
     "end": "the light comes, {name} wakes of their own accord with the leaf in their hand, and nothing stands on it any more, and {host}, is sitting beside the mat with a closed face",
     "stages": [
       {"place": "The Backs", "about": "Nine river turtles as wide as ox carts, lying in a row across the brown Vetra at first light, each with moss, candle ends and a small shrine on its shell, and the current pulling between them.", "work": "They are citizens and very old, and each asks something before it lets anybody step on. A back sinks a little under a lie and more under a boast. Others are standing on the same back, and whoever falls in is taken along by the river.", "hour": "morning", "events": 2},
