@@ -96,14 +96,19 @@ def _distances(start, step_legal, within=None):
 
 def _search_step(engine, viewer, candidates, policy, hostiles, recent, *, sightings=None):
     """Plan one exploration step; return the chosen candidate row, or None."""
+    from .flight import profile
     from .movement_history import endpoints
     previous = endpoints(engine, viewer.entity_id)
     rows = [c for c in candidates if c.kind == 'MOVE' and c.destination is not None
-            and c.destination.z == viewer.position.z
             and c.source_definition_id == 'system:combat.movement'
             and c.movement_cost_ft > 0 and not c.metadata.get('hazard_exposure')
             and not c.metadata.get('reaction_exposure') and c.destination not in previous
             and c.destination != viewer.position]
+    # Search the floor from the lowest safe plane reachable this turn.
+    z = viewer.position.z
+    if z and rows and profile(engine, viewer).speed_ft:
+        z = min(z, min(c.destination.z for c in rows))
+    rows = [c for c in rows if c.destination.z == z]
     ways = {c.target_ids[0]: c for c in candidates if c.source_definition_id.startswith(OPEN)}
     if not rows and not ways:
         return None
@@ -124,8 +129,8 @@ def _search_step(engine, viewer, candidates, policy, hostiles, recent, *, sighti
             return (a[0] == b[0] or a[1] == b[1]) and all(cell in doors or cell not in grid.blocked for cell in (a, b))
         if grid.qi_hazard and any(cell in grid.qi_hazard for cell in grid.footprint_cells(b, footprint)):
             return False
-        if viewer.position.z:
-            return grid.volume_step_legal((*a, viewer.position.z), (*b, viewer.position.z), footprint=footprint)
+        if z:
+            return grid.volume_step_legal((*a, z), (*b, z), footprint=footprint)
         return grid.step_legal(a, b, footprint=footprint)
     distance = _distances(start, step_legal)
     known = {(a.position.x, a.position.y) for a in hostiles}
