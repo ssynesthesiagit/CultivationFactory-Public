@@ -266,10 +266,16 @@ def technique(turn, c):
     parts["cost"] = -cost(turn, prices)
     if facts.get("self_harm"):
         parts["own_harm"] = -870 * max(1, facts.get("self_expected_damage") or 0) / turn.hp
+    if "readied" in info:
+        parts["ready"] = (.5 if turn.guesses else .1) * 650 * info["readied"] / turn.me.maximum_hp
+        parts["cost"] = -cost(turn, info["costs"])
+        return result
     if facts.get("target_knowledge") == "LAST_OBSERVED":
         # A last sighting never has a present HP, AC or hit guarantee.
         if not turn.foes and info.get("attack") and not possible:
-            parts["guess"] = 9
+            # Struck blindly where it was last seen: worth it while that place is still hidden from view.
+            hidden = turn.guesses.intersection(c.target_ids)
+            parts["guess"] = max(9, .15 * 650 * info["damage"] / turn.me.maximum_hp) if hidden else 9
         return result
 
     parts["cost"] -= info.get("lost", 0) * 1000 / turn.me.maximum_hp
@@ -392,7 +398,9 @@ def technique(turn, c):
     elif info.get("calls") and not result.blows:
         parts["command"] = 650 * info["damage"] / turn.me.maximum_hp
     elif info.get("commands"):
-        parts["command"] = 75 if turn.foes else 0
+        # The servants strike this turn only where they can walk to; otherwise they set out.
+        near = any(not a.primary_combatant and turn.distance(a.position, foe.position) <= a.speed_ft + 5 for a in turn.friends for foe in turn.foes.values())
+        parts["command"] = max(75, near * 650 * info["damage"] / turn.me.maximum_hp) if turn.foes else 0
     elif not result.blows and source not in turn.active and source not in log.used and not info.get("too_late"):
         if info.get("this_turn"):
             result.prepares = True

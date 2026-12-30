@@ -208,6 +208,24 @@ def _position_key(position):
     return f"{position.x},{position.y},{position.z}"
 
 
+def _lost_from(engine, actor, foes, candidates):
+    """For every square it could walk to: the foes it knows the place of now and would lose there (behind a wall, or deafened by the dark)."""
+    from .read_queries import read_frame
+    from .target_knowledge import can_see, located
+    from .zones import current_inside_grants
+    result = {}
+    there = actor.model_copy()  # one stand-in for every square: what does not depend on the place is asked once
+    with read_frame(engine):
+        for spot in {_position_key(c.destination): c.destination for c in candidates if c.kind == "MOVE" and c.destination}.values():
+            there.position = spot
+            lost = [foe for foe in foes if not can_see(engine, there, foe)]
+            if lost and not any(row.get("muffles") for _zone, row in current_inside_grants(engine, there).values()):
+                lost = [foe for foe in lost if not located(engine, there, foe)]
+            if lost:
+                result[_position_key(spot)] = [foe.entity_id for foe in lost]
+    return result
+
+
 def _flank_positions(engine, actor, known_actors, foes, candidates, own_frame):
     """Project native flanking outcomes without exposing hidden actors to scorers."""
     from .flanking import flanking_squares
@@ -447,6 +465,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
     # Cover is a geometric estimate, not knowledge of an opponent's hidden weapon list.
     cover = engine.grid.cover_bonus(nearest.position, actor.position) if nearest else 0
     from . import loadout
+    from .prepared_actions import READY, best_blow
     from .turn_uses import _offered_while_the_state_lasts
     actions = {}
     offered = {c.source_definition_id for c in candidates if c.actor_id == actor.entity_id}
@@ -570,6 +589,9 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
         for aid, info in actions.items():
             if engine.action_catalog[aid].concentration:
                 info["lost"] = held.get("damage") or 2 * held.get("control", 0)
+    if not foes and READY in actions:
+        blow = best_blow(engine, actor)
+        actions[READY].update(readied=blow[1] if blow else 0, costs=blow[2] if blow else ())
     flank_positions = _flank_positions(engine, actor, known_actors, foes, candidates, own_frame)
     bodies = _exposed_bodies(engine, actor)
     # What the actor can spend on defence instead of its next technique.
@@ -590,6 +612,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
             "actions": actions, "maximums": dict(actor.resource_maximums),
             "active_sources": sorted(active), "current_cover": int(cover),
             "guesses": guesses,
+            "lost_from": _lost_from(engine, actor, [engine.state.actors[a.entity_id] for a in foes], candidates),
             "unseen": [a.entity_id for a in foes if not can_see(engine, actor, engine.state.actors[a.entity_id])],
             # How hurt and how well guarded a foe in sight looks: life left (none once it is down), most life, Armor Class.
             "foes": [[foe.entity_id, foe.current_hp and foe.current_hp + foe.temporary_hp, foe.maximum_hp, ac_now(engine, foe)]

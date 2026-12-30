@@ -173,11 +173,14 @@ class Ground:
         nearest = 10000
         now = later = risk = response = shared = 0.
         friend_range = min((turn.distance(p, a.position) for a in turn.friends), default=10000)
+        lost = turn.ctx.tactics.get("lost_from", {}).get(f"{p.x},{p.y},{p.z}", ())
         for t, enemy in turn.foes.items():
             feet = turn.distance(p, enemy.position)
             close += feet <= 5
             nearest = min(nearest, feet)
             current, future = self.reach(t, feet)
+            if t in lost:
+                current = 0.  # out of sight there: nothing to aim at this turn
             now, later = max(now, current), max(later, future)
             if self.opening or turn.level >= 4:
                 danger, answer = self.exposure(t, p, feet, cover, friend_range)

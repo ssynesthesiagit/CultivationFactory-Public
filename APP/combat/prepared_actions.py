@@ -4,9 +4,10 @@ Supplemental actions use their own economy through the normal candidate gates.
 
 Ready: the fighter spends its Action, says what it will do (one attack, an ability of its own that costs an Action, a teleport of its
 own, or a move up to its Speed) and which moment it waits for (:func:`_moments`: the reaction events the game already announces). It then holds a
-condition that carries a reaction row of its own (``data["answer"]``, read by typed_reactions._generic_rows), so when that moment
+condition that carries reaction rows of its own (``data["answers"]``, read by typed_reactions._generic_rows), so when that moment
 comes the ordinary reaction question is asked, and "yes" spends its Reaction. An ability is paid for as it is readied, and one that
-is no weapon attack is held with Concentration. Not used by the start of its next turn, it is gone. The computer is never offered it.
+is no weapon attack is held with Concentration. Not used by the start of its next turn, it is gone. The computer readies its
+strongest blow when it does not know where any enemy is (:func:`best_blow`), for the moment one shows itself.
 """
 from .state_events import remember_recorded_event
 
@@ -66,7 +67,29 @@ def install_ready(engine):
 
 def offer_ready(engine, actor):
     from .needle import answerable
-    return [READY] if answerable(engine, actor) else []
+    from .stealth import foes
+    from .target_knowledge import located
+    return [READY] if answerable(engine, actor) or not any(located(engine, actor, foe) for foe in foes(engine, actor)) else []
+
+
+def best_blow(engine, actor):
+    """What the computer readies against an enemy it cannot find: (key, what it is likely to do, its cost), or None. An attack can still be
+    aimed at an unseen enemy that has just struck; nothing it gets back only by a Long Rest waits for a moment that may not come."""
+    from .target_knowledge import is_attack
+    from .weapon_delivery import ready_weapons
+
+    best = None
+    for key, (_name, _feet, _effect, costs, _ability) in _acts(engine, actor).items():
+        forms = ready_weapons(engine, actor).values() if key == 'attack' else [engine.action_catalog[key]] if key in engine.action_catalog else ()
+        for action in forms:
+            typed = action.parameters.get('typed') or {}
+            held = key != 'attack' and not typed.get('weapon')  # with Concentration, which the enemy's blows may break
+            if action.target_kind == 'SELF' or held and actor.concentration or 'long' in str(typed.get('use_limit')).lower():
+                continue
+            damage = (action.parameters.get('expected_damage') or 0) * (.5 if held else 1) * (1 if key == 'attack' or is_attack(action) else .5)
+            if damage > (best[1] if best else 0):
+                best = (key, damage, costs)
+    return best
 
 
 def _acts(engine, actor):
@@ -98,44 +121,51 @@ def _acts(engine, actor):
 
 
 def _moments(engine, actor, feet):
-    """What it can wait for: key -> (words, the reaction moment). ``feet``: how far the readied act reaches (None: a move or a teleport)."""
+    """What it can wait for: key -> (words, the reaction moment, or each of them). ``feet``: how far the readied act reaches (None: a move or a teleport)."""
     from .typed_reactions import opportunity_reach
 
     reach = int(opportunity_reach(engine, actor) or 5)
     far = feet if feet and feet > reach else None
     near = {'kind': 'enters_range', 'at_step': True, 'in_sight': True}
     acted = {'kind': 'creature_acted', 'range_ft': feet, 'requires_sight': True}
+    at_you = {'kind': 'creature_acted', 'at_owner': True}
     return {'near': (f'an enemy comes within {reach} feet of you', {**near, 'range_ft': reach}),
             **({'close': ('an enemy comes within 30 feet of you', {**near, 'range_ft': 30})} if not feet else {}),
             **({'view': (f'an enemy comes into view, or within {far} feet of you', {**near, 'range_ft': far})} if far else {}),
-            'at_you': ('an enemy has attacked you or caught you with an ability (after it hits or misses)', {'kind': 'creature_acted', 'at_owner': True}),
+            'at_you': ('an enemy has attacked you or caught you with an ability (after it hits or misses)', at_you),
+            **({'shows': ('an enemy shows itself: it comes into view, or has attacked you', {**near, 'range_ft': feet}, at_you)} if feet else {}),
             'attacks': ('an enemy has attacked anyone', {**acted, 'where': {'weapon': True}}),
             'technique': ('an enemy has used a Technique', {**acted, 'where': {'technique': True}}),
             **({'away': ('an enemy moves out of your reach', {'kind': 'leaves_reach'})} if far or not feet else {})}
 
 
 def ready(ctx, _row):
+    from .needle import answerable
     from .save_context import pick
     from .source_compilation import _traits
     from .typed_executor import run_effects
 
     engine, actor = ctx.engine, ctx.actor
     acts, ways = _acts(engine, actor), {}
+    blow = None if answerable(engine, actor) else best_blow(engine, actor)
     for key, act in acts.items():  # an ability with several uses is one line, and is then asked which
         ways.setdefault(act[4], []).append(key)
     key = pick(engine, actor, 'choice:ready_act', 'Ready', list(ways), subject=actor, optional=False, prompt='What will you do?',
+               preferred=blow and [acts[blow[0]][4]],
                labels={one: _name(engine, acts, keys) for one, keys in ways.items()})[0]
     if len(ways[key]) > 1:
         ways = ways[key]
-        key = pick(engine, actor, 'choice:ready_way', 'Ready', ways, subject=actor, optional=False, prompt='Which use of it?',
+        key = pick(engine, actor, 'choice:ready_way', 'Ready', ways, subject=actor, optional=False, prompt='Which use of it?', preferred=blow and [blow[0]],
                    labels={one: acts[one][0] for one in ways})[0]
     else:
         key = ways[key][0]
     name, feet, effect, costs, _ability = acts[key]
     moments = _moments(engine, actor, feet)
-    words, moment = moments[pick(engine, actor, 'choice:ready_moment', 'Ready', list(moments), subject=actor, optional=False,
-                                 prompt=f'{name}: when will you do it?', labels={one: f'When {row[0]}' for one, row in moments.items()})[0]]
+    words, *whens = moments[pick(engine, actor, 'choice:ready_moment', 'Ready', list(moments), subject=actor, optional=False,
+                                 preferred=blow and ['shows'], prompt=f'{name}: when will you do it?', labels={one: f'When {row[0]}' for one, row in moments.items()})[0]]
     lasts = 'until_start_of_next_turn'
+    if blow:
+        effect['at'] = 'target'  # at the enemy that showed itself
     if key in engine.action_catalog:
         weapon = engine.action_catalog[key].parameters['typed'].get('weapon')
         effect['paid'] = not weapon or not any(_traits(engine, actor, 'readied_unpaid'))
@@ -147,9 +177,9 @@ def ready(ctx, _row):
             limit_duration(ctx.__class__(engine, actor, ctx.action, ctx.intent, {**ctx.typed, 'duration': {'kind': lasts}}, [actor], actor), {})
             lasts = 'concentration'
     run_effects(ctx, [{'type': 'condition', 'condition': 'readied', 'applies_to': 'self', 'duration': lasts, 'condition_data': {
-        'label': f'Readied: {name}, when {words}', 'answer': {
+        'label': f'Readied: {name}, when {words}', 'answers': [{
             'feature_id': READY, 'block': 'generic', 'name': f'Ready: {name}', 'ask': True, 'costs': [], 'numbers': {}, **moment,
-            'effects': [{'type': 'release_ready', 'act': effect}]}}}])
+            'effects': [{'type': 'release_ready', 'act': effect}]} for moment in whens]}}])
 
 
 def _name(engine, acts, keys):
@@ -157,6 +187,20 @@ def _name(engine, acts, keys):
     first = acts[keys[0]][0]
     option = keys[0] in engine.action_catalog and engine.action_catalog[keys[0]].parameters['typed'].get('option_label')
     return first.removesuffix(f': {option}') if len(keys) > 1 else first
+
+
+def can_release(engine, actor, foe, row):
+    """Whether what the computer readied can be aimed at this enemy now; if not, it keeps waiting."""
+    from .effect_kinds import _weapon_targets
+
+    act = row['effects'][0]['act']
+    if act.get('at') != 'target':
+        return True
+    if act['type'] == 'granted_weapon_attack':
+        return bool(_weapon_targets(engine, actor, foe, unarmed=act['unarmed']))
+    action = engine.action_catalog[act['readied']]
+    free = action.model_copy(update={'economy': 'NONE', 'costs': (), 'parameters': {**action.parameters, 'free_primary': True}})
+    return any(foe.entity_id in aim.target_ids or aim.destination == foe.position for aim in engine._action_candidates(actor, free))
 
 
 def release(ctx, row):

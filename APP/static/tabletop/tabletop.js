@@ -2079,8 +2079,8 @@ async function useGroup(group, {preferTargets = [], previewed = false, composed 
   if (group.destination_choice && options.length) return actOnce(options[0].candidate_id);
   // A single legal square is still a placement, not consent to cast there.
   // In particular, a filtered area may have only the caster's square left.
-  if (options.length === 1 && !options[0].area?.center && !options[0].destination) return previews(options[0])
-    ? chooseFromList(group, options) : actOnce(options[0].candidate_id);
+  // A lone creature with a roll preview is aimed at like any other: the hint gives the reasons, a click on it is the choice.
+  if (options.length === 1 && !options[0].area?.center && !options[0].destination && !previews(options[0])) return actOnce(options[0].candidate_id);
   const preferred = preferTargets.length && options.find(option => !option.destination && option.target_ids.some(id => preferTargets.includes(id)));
   if (preferred) return previews(preferred)
     ? chooseFromList(group, [preferred]) : actOnce(preferred.candidate_id);
@@ -2105,7 +2105,8 @@ async function useGroup(group, {preferTargets = [], previewed = false, composed 
     const places = destinations.map(({destination: at}) => `${at.x},${at.y}`), heights = new Set(places).size < places.length;
     const what = [byTarget.size && "a creature or object", (areas.length || destinations.length) && "a square"].filter(Boolean).join(" or ");
     app.targeting = {group, actorId, decisionId: app.menu?.decision_id, stateVersion: app.menu?.state_version,
-                     byTarget, areas, destinations, resolve, hintText: `${group.label}: choose ${what}${heights ? ". Then you choose the height." : ""}`};
+                     byTarget, areas, destinations, resolve, hintText: `${group.label}: choose ${what}${heights ? ". Then you choose the height." : ""}${
+                       options.length === 1 ? Object.values(options[0].roll_previews || {}).map(row => `. ${row.text}`).join("") : ""}`};
     app.pendingChoice = {kind: areas.length || destinations.length ? "placement" : "target", label: group.label, actor_id: actorId,
                          prompt: `${what} for ${group.label}`};
     if (open) open.resolve(false);

@@ -2085,7 +2085,7 @@ def _generic_rows(engine: Any, actor_id: str, kind: str) -> list[dict[str, Any]]
     lent += [{**row, "reacting_for": held.source_actor_id} for held in actor.conditions.values()
              if (marks := held.data.get("rule", {}).get("stands_in_for")) for row in _rows(engine, held.source_actor_id, "generic") if row.get("requires_mark") in marks]
     if kind in MOMENTS:
-        lent += [held.data["answer"] for held in actor.conditions.values() if held.condition_id == READIED]
+        lent += [row for held in actor.conditions.values() if held.condition_id == READIED for row in held.data["answers"]]
     # A "you or an ally" row (includes_self) answers the reactor's own event too, not only an ally's.
     answers = []
     for row in [*_rows(engine, actor_id, "generic"), *lent]:
@@ -5945,7 +5945,7 @@ def dispatch_creature_reactions(engine: Any, subject: Any, kind: str, *, moved_f
     if subject is None:
         return
     from .event_filters import fits
-    from .prepared_actions import READY
+    from .prepared_actions import READY, can_release
 
     answered_before_commit = event and event.get("answered_before_commit")
     _expire_marks(engine)
@@ -6014,6 +6014,8 @@ def dispatch_creature_reactions(engine: Any, subject: Any, kind: str, *, moved_f
                 if kind == "structure_threatened":
                     in_range = engine._distance_actor_to_cell(watcher, engine._broken_at) <= row["range_ft"]
                 if not in_range or not _subject_ok(engine, watcher, doer or subject, row):
+                    continue
+                if row["feature_id"] == READY and not can_release(engine, watcher, subject, row):
                     continue
                 if row.get("requires_self_mark") and not bears_mark(watcher, watcher.entity_id, row["requires_self_mark"]):
                     continue

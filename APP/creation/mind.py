@@ -31,6 +31,7 @@ from story import models
 
 from . import core, moves, raising, shaped, sheet
 from .dice import EXTRA, Dice
+from .menus import JOBS, jobs
 from .rows import ABILITIES, numbers, path_level
 from .walk import POINTS, RISE_LEVELS, Walk
 
@@ -81,7 +82,8 @@ ARTS = """Now the arts. At level {level} this person has without choosing:
 THE ARTS THEY CAN LEARN. A level in front says when an art can be learned first, "after" says what has to be learned before it.
 {arts}
 {more}
-Choose what makes this one person good at the way of fighting you gave them. First the arts that do the one thing the idea promises, by what their text says. Then a blow or a bolt that uses the main ability, something for the Bonus Action, something for the Reaction. Then what makes those better, then what gets them out of trouble. At most two that need Concentration. Arts marked with the same "takes turns" work one at a time: two of one mark are plenty. Pass over arts that answer something they never do, and arts for crafting or travel unless the idea is about that.
+Choose what makes this one person good at the way of fighting you gave them. First the arts that do the one thing the idea promises, by what their text says. Then a blow or a bolt that uses the main ability, something for the Bonus Action, something for the Reaction. Then what makes those better.
+Whoever fights has six jobs to do, and < > behind the name of an art says which of them it does: {jobs}. {lacks}Take more than one for the jobs that their way of fighting lives by: who hunts or kills by stealth moves and finds, who stands before others guards, who leads servants or heals helps, who fights hordes hurts many. At most two that need Concentration. Arts marked with the same "takes turns" work one at a time: two of one mark are plenty. Pass over arts that answer something they never do, and arts for crafting or travel unless the idea is about that.
 Answer with these lines:
 PLAN | what they do in the first round and in a normal round after it, in two short sentences that name the arts for the Action, the Bonus Action and the Reaction
 {lines}"""
@@ -449,11 +451,12 @@ class Character:
             take["GAINS"] = lambda said: gains.extend(said.split("; "))
         free = sum(name.startswith(("aspect_talent", "talent:", "bonus:")) for name in waiting) + sum(min(EXTRA[self.draft["power"]][1], slot["needs"]) - len(slot["picked"]) for name, slot in waiting.items() if name.startswith("training:"))
         reach, waits = self.reach()
+        lacks = Dice.lacks(self.walk)
         by_name = called({key: menus.names[key] for key in reach})
         printed: dict[str, list[str]] = {}
         for name, key in sorted(by_name.items(), key=lambda item: menus.talents[item[1]]["minimum"]):
             kind = menus.talents[key]["kind"]
-            printed.setdefault(menus.talents[key]["aspect"], []).append(f"- {name}:{' [' + waits[key].rstrip('.') + ']' if key in waits else ''}{f' [{kind}, takes turns]' if kind else ''} {told(self.rules, key)}")
+            printed.setdefault(menus.talents[key]["aspect"], []).append(f"- {name}:{' [' + waits[key].rstrip('.') + ']' if key in waits else ''}{f' [{kind}, takes turns]' if kind else ''}{f' <{", ".join(done)}>' if (done := jobs(key)) else ''} {told(self.rules, key)}")
         learned: list[str] = []
         count = min(free + 2, len(by_name), 42) if free else 0
         if count:
@@ -462,7 +465,8 @@ class Character:
             take["ARTS"] = lambda said: learned.extend(said.split("; "))
         if len(shape) == 1:
             return
-        self.ask(ARTS.format(level=level, given=self.given(), more="\n".join(more), lines="\n".join(lines),
+        self.ask(ARTS.format(level=level, given=self.given(), jobs="; ".join(f"{job}: {does}" for job, does in JOBS.items()),
+                             lacks=f"Nothing they have yet does these: {', '.join(lacks)}. Take one art for each of them as soon as the list has one. " if lacks else "", more="\n".join(more), lines="\n".join(lines),
                              arts="\n".join(f"{short(menus.names[aspect])}\n" + "\n".join(rows) for aspect, rows in printed.items())),
                  ' "\\n" '.join(shape) + (f"\nart ::= {one_of(by_name)}" if count else ""), take, {}, 900,
                  presence_penalty=1.5, repeat_last_n=400)  # looks back over this answer only, so that no art is named again and again
@@ -473,6 +477,10 @@ class Character:
                 self.put("arts", {f"rise:{cl}": [insights[said]["id"]], f"rise_ability:{cl}": [f"{self.order[0]}:1"]})
         self.score()
         chosen = list(dict.fromkeys(by_name[name] for name in learned))
+        # What nobody does yet and the answer left out: one art in four is kept for it.
+        for job in [job for job in lacks if not any(job in jobs(key) for key in chosen[:free])][:free // 4]:
+            if able := [key for key in reach if job in jobs(key) and key not in waits]:
+                chosen.insert(max(0, free - 2), able[0])
         kinds = [menus.talents[key]["kind"] for key in chosen]
         spare = [key for at, key in enumerate(chosen) if kinds[at] and kinds[:at].count(kinds[at]) >= 2]
         self.grant([*self.second, *(key for key in chosen if key not in spare), *self.later, *spare], ["arts"])
