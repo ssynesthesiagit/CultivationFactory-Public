@@ -7,6 +7,7 @@ land's own record with the page laid over it. The parts that the land's own hous
 """
 from __future__ import annotations
 
+from collections import Counter
 from collections.abc import Iterator
 from functools import lru_cache
 from pathlib import Path
@@ -84,6 +85,33 @@ def _circle(head: str, rows: list[str], people: list[str]) -> dict:
     return {"name": name, "at": at, "about": f"{does} What they are after: {wants} How one gets in: {enters}", "people": [one | {"level": int(one["level"]), "circle": name} for one in who]}
 
 
+@lru_cache(None)
+def teachings(key: str) -> tuple[str, ...]:
+    """One Way for each master, in the order they stand on the house's page."""
+    return tuple(rows[0].split(" | ")[1] for _, rows, _ in blocks(page(key)["Masters"]))
+
+
+def enter(land: dict) -> dict:
+    """Enter this house under its masters' phases. A licence follows the master."""
+    register = land["register"]
+    land.update(entry="", closed={})
+    if register:
+        ways = teachings(land["house"])
+        phases = Counter(register[way]["phase"] for way in ways)
+        del phases["No phase"]
+        entry = "Registered under " + ", then ".join(name for name, _ in phases.most_common(2)) + "."
+        limited = {way: row["standing"] for way, row in register.items() if row["standing"] in ("watched", "sealed", "foreign")}
+        licensed = [way for way in ways if way in limited]
+        land["closed"] = {way: standing for way, standing in limited.items() if way not in ways}
+        if licensed:
+            entry += " Licence for " + ", ".join(way.removeprefix("Way of ") for way in licensed) + "."
+            if any(register[way]["standing"] == "sealed" for way in licensed):
+                entry += " Rites only. Inspectors call here and good houses stay away."
+        land["entry"] = entry
+        land["primer"] = [*land["primer"], f"{land['sect']}. {entry}"]
+    return land
+
+
 def over(land: dict, key: str) -> dict:
     """The land's record with a house's page laid over it."""
     has = page(key)
@@ -98,7 +126,7 @@ def over(land: dict, key: str) -> dict:
         "page": f"{all_} of the {own['name']}", "errands": "duties", "at": where["hall"], "clerk": who["clerk"], "books": where["books"], "chamber": where["chamber"], "mat": where["mat"],
         "costs": {what: int(own[what]) for what in ("pill", "reading", "chamber")}, "pay": dict(enumerate(map(int, own["pay"].split()), 1)), "wants": own["wants"].split(),
         "bouts": {**bouts, "field": FIELD[own["size"]], "at": where["ring"], "hour": int(bouts["hour"]), "healed": True}, "sale": {**sale, "at": where["hall"], "hour": int(sale["hour"]), "host": who["clerk"], "comer": bouts["comer"]}}
-    return land | {
+    return enter(land | {
         "house": key, "hosts": own.get("hosts"), "head": head(key), "sect": own["name"], "known": own["line"], **{part: own[part] for part in ("order", "size", "creed", "law")}, "spots": where | {"town": town}, "start": where["start"], "gate": where["gate"], "host": f"{who['host']}, {own['host']}",
         "map": land["map"] | {"home": [float(share) for share in at.split()], "town": town, "by": by, "gate": here.partition("\nGate: ")[2].partition("\n")[0].strip()}, "starts": land["starts"] | {"trial": own["trial"]},
         "trial": {**trial, "stages": [{"place": place, "hour": hour, "about": about, "work": work, "events": 2} for place, hour, about, work in re.findall(r"^## (.+) \| (.+)\n(.+)\n(.+)", has["Trial"], re.M)]},
@@ -106,4 +134,4 @@ def over(land: dict, key: str) -> dict:
         "places": [{"name": town, "about": about}] + [{"name": name, "about": about} | ({} if role == "house" else {"in": own["name"] if role in INSIDE else town}) for role, name, about in spots],
         "people": [{"name": name, "at": place, "about": about, "hidden": hidden} for _, name, place, about, hidden in people] + [one for circle in circles for one in circle["people"]], "circles": circles,
         "corners": re.findall(r"^- (.+)$", has["Corners"], re.M),
-        "primer": land["primer"][:4] + [PRIMER.format(**own, town=town, by=by, first=land["sect"], there=land["map"]["town"], begins=own["trial"])]}
+        "primer": land["primer"][:4] + [PRIMER.format(**own, town=town, by=by, first=land["sect"], there=land["map"]["town"], begins=own["trial"])]})

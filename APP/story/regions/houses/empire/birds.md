@@ -3,7 +3,7 @@ name: Table of the Kind Birds
 order: sect
 size: small
 line: These undertakers feed the dead to vultures. Tell a lie in the funeral speech and the birds won't land.
-creed: We speak for the dead, even when nobody knows their name. You'll learn to read a whole working life in a pair of hands and count the hungry years in the teeth. Up on the hill you'll understand what the vultures are telling you as they circle. Take back that lovely thing the widow paid you to say. They're hungry.
+creed: We speak for the dead, even when nobody knows their name. You'll learn to read a whole working life in a pair of hands and count the hungry years in the teeth. Up on the hill you'll understand what the vultures are telling you as they circle. Take back that lovely thing the widow paid you to say. They're hungry. Our licence covers funerals, so keep quiet about the rest of what you learn up there.
 law: Waste nothing fit to eat, whoever it used to be.
 trial: Examine a stranger's body. Tell the vultures on the hill what you've learnt about that person's life. They'll know if you lie. If they land to feed, you get a washable smock, a mat and a place carrying the dead.
 host: a tall sandy man with very clean nails and a sympathetic stoop

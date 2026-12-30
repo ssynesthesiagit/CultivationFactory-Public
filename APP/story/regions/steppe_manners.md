@@ -1,0 +1,44 @@
+## under felt
+- The rider empties his cup into the grass outside. | Your offer has had its only hearing. | Drink yours and leave it. Ask twice and get a grudging yes.
+- “Your brother died. Come in and get some soup.” | The worst news belongs first, even at supper. | Step inside or the bearer repeats it louder for you.
+- The cook sweeps a clean arc round the left side of the fire. | There's room with us. Come round sunwise. | Go the other way and the ladle turns you back.
+- A host calls your clever daughter a disgrace to goats. | The whole tent admires what she did. | Insult his children back or have their virtues explained all evening.
+- The host pulls your wet bowstring through a lump of fat outside. | Your enemy expects you fit to fight after guest right. | Tell him where to meet or have him choose the ground.
+- “Your tea tastes of boots. Here, have mine.” | You gave offence by watering a guest's bowl. | Brew again or hear about those boots at every fire.
+- The youngest lifts the door felt high with both hands. | Raise your feet well clear of our threshold. | Tread on it and the whole family collects an apology.
+- The third evening ends with a long account of tomorrow's tailwind. | Ride early. Your protection runs out at breakfast. | Saddle before dawn or bargain for your life as family.
+- The visitor gives the cook the first news from Tea Gate. | This pays for supper and honours the kitchen. | Pass it round or the visitor thinks you doubt it.
+- The widow puts her late husband's boots beside the guest's bed. | She offers a place beyond the third morning. | Try them on or leave before she divides the work.
+## the braid bench
+- A rider holds a blue bead against your hair. | One evening could give you a friend here. | Name your obligations first or inherit a surprise enemy.
+- The knot reader turns a bone bead away with her thumb. | That promise is nobody's business at this fire. | Talk of another or finish your reading outdoors.
+- A man shakes his left braids over your saddle. | His father left him a quarrel with yours. | Name an elder to hear it or meet him mounted.
+- The smith puts a yellow bead in your right palm. | He has room to teach one apprentice. | Ask the length of service or stay until he retires.
+- The seller draws his green braid across the mare's muzzle. | An older animal debt has first claim here. | Choose another horse or answer to the original lender.
+- A bald guest takes his cap off halfway through your oath. | He needs to know how you will bind him. | Call a knot reader or lose a willing partner.
+- She brings her comb to the coffin while the lid stands up. | The eldest is still considering the whole inheritance. | Tell her the worst debt now or carry it yourself.
+- A rider brings you a white braid on his pillow. | He admits breaking faith before you accuse him. | Ride with him to the White Line or leave him friendless.
+- The new friend asks a loose-haired child to repeat your boast. | He wants the words tested without making an oath. | Give distances and witnesses or be laughed off the bench.
+- A widow ties back every lock except one black bead. | A promised death is still due from her. | Leave the named rider home or make the funeral his.
+## horse talk
+- The buyer lays his forehead against the bay's before greeting you. | The horse gets first say in this sale. | Wait for its answer or take suspicion home unsold.
+- “My grey outran hail from here to Nine Cairns.” | Race me along the same ground tomorrow. | Bring a fresh mount or let the boast stand all winter.
+- A herder throws his best saddle on your worst pony. | He thanks you for lending it in hunger. | Accept the joke or make him name how hungry.
+- The scout lays a sweat dark saddlecloth across your sleeping face. | Your horse has come back under another rider. | Get outside fast or buy your beast back at market.
+- A drover walks between you and his string with a full cup. | He has an insult to deliver in peace. | Drink and listen or settle it among the horses.
+- The khan sends his spare mount straight across the ring. | He needs you beside him before the vote. | Ride it back or see somebody else take the reins.
+- The host loosens your girth while you describe the road. | He means to feed you before you leave. | Dismount or eat from a bowl held overhead.
+- The catcher offers one hair from the hank at Thousand Poles. | He thinks your new horse was stolen. | Match the tail now or lose your purchase at muster.
+- A seller names the men his grey has thrown, beginning with himself. | He likes your nerve enough to offer a trial. | Mount before the stories end or he raises the price.
+- The guard whistles his own horse away from your picket. | Something hunts close to the line tonight. | Move yours too or stand watch over an easy kill.
+## wheels turning
+- An aunt hands you the greasy end of a linchpin. | She wants your shoulder under the axle. | Lift with the others or walk behind the carts.
+- The lead driver lets your wheel cut his rut. | You can join the City for this stage. | Keep pace or pay Downwind hands to fetch your load.
+- The drummer unbuttons his belled coat and lays it on your lap. | Watch his body while he goes after a soul. | Stay beside him or answer for whoever wakes inside.
+- A shepherd rolls your bed into the middle of his felt. | He takes your night watch in thanks. | Sleep now or both of you go tired tomorrow.
+- “One more wheel!” calls the outrider, kicking dust across your tracks. | Your cart would close the gap against raiders. | Turn broadside or see the flock driven through your place.
+- The kettle owner hands the guest his longest stirring pole. | Your appetite has finally earned you work. | Stir to the bottom or get the burnt portion.
+- “Your axle sings like my uncle before he fell apart.” | The wheelwright thinks the pin is going. | Stop to look or collect your pots along the ruts.
+- A smith sets a cold horseshoe beside your felt purse. | He wants fuel with the next payment. | Bring dung cakes or wait until another customer heats iron.
+- The driver loads your chest with its handles facing out. | Yours is the first stop on this march. | Be ready when he slows or carry it back alone.
+- The whole line raises cups as the last cart clears the ford. | Those who held the crossing earned public thanks. | Name the helpers or the forgotten ones charge next time.

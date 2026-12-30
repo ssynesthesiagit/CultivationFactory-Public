@@ -83,7 +83,14 @@ def region(key: str) -> dict:
     if house:
         return houses.over(region(land), key)
     own = json.loads((REGIONS / f"{key}.json").read_text(encoding="utf-8")) | {"house": key, "head": houses.head(key)}
-    return region(own["within"]) | own if "within" in own else own
+    if "within" in own:
+        own = region(own["within"]) | own
+    # A province keeps its own roll. The parent land's writ need not run there.
+    file = REGIONS / f"{land}_register.md"
+    own["register"] = {way: dict(phase=phase, standing=standing, says=says)
+                       for phase, rows, _ in houses.blocks(file.read_text() if file.exists() else "")
+                       for way, standing, says in (line.split(" | ") for line in rows)}
+    return houses.enter(own)
 
 
 def lands(key: str) -> list[str]:

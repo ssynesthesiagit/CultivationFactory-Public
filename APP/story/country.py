@@ -330,7 +330,7 @@ def changes(world, land, i, j, k, what):
             job = f"Has the say here, aged {chief['age']}" if not n else f"Works here, aged {dice.randint(18, 75)}"
             own = {"level": 0} if n else {"level": chief["level"], "keeps": spot}
             if own["level"]:
-                own.update(path=chief["path"], dao=dice.choice(list(dao.aspects())))
+                own.update(path=chief["path"], dao=dice.choice(dao.common(land)))
             data["residents"].append(world.add("person", name, f"{job}. Lives by {one['lives']}.", region=land, place=spot, data=own))
         data["keeper"] = data["residents"][0]
         goods = treasures.draw(dice, 0, "consumable", luck=0)

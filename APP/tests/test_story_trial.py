@@ -1,4 +1,5 @@
 import json
+import random
 from types import SimpleNamespace
 import pytest
 from story import atlas, body, book, calling, cities, danger, dao, forming, gm, heights, insight, manuals, mind, mortal, own, pace, purse, scars, sect, signs, slip, standing, table, tales, trial
@@ -137,6 +138,55 @@ def test_who_is_to_be_woken_hears_what_the_ways_are_and_takes_one_that_is_theirs
     assert "NOT THEIRS\nWay of Traps, Way of Music" in play.asked[-3] and "Neither. I speak for the dead." in play.asked[-3] and "none of them was it: Way of Traps, Way of Music" in play.asked[-2]
     seen = play.act(who, "You wake.", "TIME | 1 hour", kind="vow", text=vow(seen, "Way of Death", QI, "option_a"))
     assert (seen["you"]["aspect"], seen["you"]["trial"]) == ("Way of Death", "disciple") and not {"calls", "passed", "offer", "answered"} & seen["you"].keys()
+
+
+def test_the_register_limits_teachers_and_shelves_but_not_a_lonely_waking(play):
+    """A master can open a watched or sealed Way here without opening it across the Empire."""
+    from story import houses, libraries
+    world, land = play.game.world, mortal.region("empire")
+    register = land["register"]
+    rows = (mortal.REGIONS / "empire_register.md").read_text().splitlines()
+    assert sum(line.startswith("Way of ") for line in rows) == len(register) == 89 and register.keys() == dao.every().keys()
+    assert len({row["says"] for row in register.values() if 12 <= len(row["says"].split()) <= 35}) == 89
+    assert {register[way]["standing"] for way in dao.common("empire")} == {"proper", "trade", "lower", "watched"}
+    assert all(dao.common(key) == list(dao.aspects()) for key in mortal.LANDS if key != "empire")
+    pupil = SimpleNamespace(world=world, actor={"data": {"background": "River Child"}}, land=land)
+    offers = world.bodies.offer("River Child", list(dao.aspects()))["ways"]
+    for key in ("empire", *houses.every("empire")):
+        masters = {m["way"] for m in sect.texts(key)["masters"]}
+        allowed = {way for way, row in register.items() if row["standing"] in ("proper", "trade", "lower")} | masters
+        for path in dao.PATHS:
+            pupil.land = mortal.region(key) | {"untaught": set(dao.PATHS) - {path}}
+            expected = {way for way in offers if path in offers[way] and way in allowed}
+            assert expected and set(calling.ways(pupil)) == expected
+    pupil.land = land
+    for start in ({"road": True}, {"way": "alone"}, {"book": next(iter(dao.methods()))}):
+        pupil.actor["data"] = {"background": "River Child", **start}
+        assert set(calling.ways(pupil)) == set(offers)
+    for lib in libraries.every("empire", world.seed).values():
+        house = mortal.region(lib["house"] or "empire")
+        for floor in range(1, len(lib["floors"]) + 1):
+            if floor == 1 or floor < len(lib["floors"]):
+                books = libraries.shelf(world, lib, floor)
+                assert not any(manuals.sealed(house, spec["teaches"], spec["id"], watched=floor == 1) for spec in books)
+    who, _ = disciple(play, aspect="Way of Death")
+    scene = gm.Scene(world, who["party"])
+    assert not any(manuals.sealed(scene.land, spec["teaches"], spec["id"]) for week in range(20) for spec in manuals.fair(scene, random.Random(week)))
+
+
+def test_a_traveller_meets_the_register_and_a_pupil_hears_a_whisper(play):
+    """A traveller faces the local prejudice and a teacher leaves directions to another pupil."""
+    who, world = disciple(play, aspect="Way of Death", land="jambudvipa")
+    scene = gm.Scene(world, who["party"])
+    register = mortal.region("empire")["register"]
+    assert register["Way of Death"]["says"] not in scene.sheet(scene.actor)
+    scene.party["region"] = "empire"
+    assert register["Way of Death"]["says"] in scene.sheet(scene.actor)
+    pupil = SimpleNamespace(world=world, actor={"name": "Mei", "data": {"background": "River Child"}}, land=scene.land)
+    lesson = calling.answers(pupil, "Can I learn the Way of Shadow?", False, [])
+    answer = next(line for line in lesson.splitlines() if line.startswith("Way of Shadow:"))
+    assert "Way of Air (Wood," in lesson and register["Way of Shadow"]["says"] in answer
+    assert answer.partition("Pupil whispers: ")[2] == "Office of Small Regrets, Lantern Screen, Wuma of the Left Hand."
 
 
 def test_a_prepared_beginning_brings_friends_a_dream_and_things_that_lie_hidden(play, monkeypatch):

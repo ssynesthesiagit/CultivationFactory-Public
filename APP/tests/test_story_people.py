@@ -129,6 +129,37 @@ def test_a_spirit_keeps_to_its_rules_and_the_player_sees_what_it_does(play, monk
     assert spirit["hidden"] in play.asked[-2] and len(seen()) == 1 and seen()[0] in play.asked[-2]
 
 
+def test_a_clerk_keeps_her_views_abroad_and_only_a_fluent_guest_reads_the_gesture(play):
+    """A traveller keeps her prejudices while a local custom depends on the listener and the scene."""
+    from story import tongues, views
+    who, world = disciple(play)
+    scene = gm.Scene(world, who["party"])
+    world.seed = 143
+    clerk = scene.people()[0] | {"about": "A clerk.", "data": {"level": 0}}
+    view = views.voice(scene, clerk)
+    assert "Takes for granted:" in view and "It shows:" in view
+    scene.party["region"] = "steppe"
+    assert views.voice(scene, clerk) == view and not views.voice(scene, scene.actor)
+    assert not any(views.voice(scene, clerk | {"data": {kind: True}}) for kind in ("spirit", "animal", "beast"))
+    scene.party["region"] = "empire"
+    assert view in scene.person(clerk, True) and view not in scene.person(clerk, False)
+    scene.actor["data"].update(region="jambudvipa", tongues={tongues.COURT: 59})
+    guest = clerk | {"about": "A workman with a sealclerk's brush."}
+    customs = set()
+    for turn in range(30):
+        world.set("clock", world.now + 240)
+        assert not views.manners(scene, [guest])
+        custom = views.manners(scene, [clerk])
+        customs.add(custom)
+        if custom:
+            assert "Show only the surface" in custom and len(custom.split()) < 120
+            scene.actor["data"]["tongues"][tongues.COURT] = 60
+            read = views.manners(scene, [clerk])
+            assert "hero's own head" in read and read.startswith(custom.partition("Show only")[0])
+            scene.actor["data"]["tongues"][tongues.COURT] = 59
+    assert "" in customs and len(customs) > 2
+
+
 def test_a_matter_ends_and_only_the_player_skips_ahead(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(pace, "left", LEFT)

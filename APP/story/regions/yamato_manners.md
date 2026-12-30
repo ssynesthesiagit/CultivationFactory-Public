@@ -1,0 +1,44 @@
+## the arm
+- Your host offers his left arm before you ask his name. | He trusts you with the debts of his house. | Offer yours or keep business to the price of tea.
+- A visitor stops an inch short of your sleeve and bows. | You have come very close to giving offence. | Step aside or receive a formal challenge in company.
+- The lender lays five coppers beside the reading house door. | He accepts the loan on the terms discussed. | Bring a witness or leave the debt without a notch.
+- The cutter warms a little bowl of water for a second cut. | Your creditor has agreed to acknowledge payment. | Stay to have it crossed or owe it again next winter.
+- The eldest rolls up a sleeve before the funeral meal. | There is time to declare a family debt. | Speak before the evening cuts or petition the heir later.
+- A reader leaves his meal untouched until the room empties. | He needs the privacy his calling requires. | Go outside or leave the only witness hungry.
+- The bride's creditor compliments the light for reading arms. | He wants something dearer than money before the wedding. | Arrange a private meeting or let him name his price aloud.
+- A boatman turns the waves on his arm towards the bereaved family. | He carried their dead home and seeks recognition. | Name the voyage before the mourners or he goes to the reader.
+- The innkeeper smooths a cloth over the guest's prison bar. | Your past can stay private under this roof. | Keep the peace or the cloth comes off at supper.
+- The last visitor of the year arrives carrying two stools. | An unpaid obligation must be spoken of face to face. | Sit through the account or start the year in disgrace.
+## at the gate
+- “Yes,” the steward says while continuing to tie up the shutters. | Your request has reached him. Nothing is promised. | Wait for an undertaking or come tomorrow to closed shutters.
+- “I will come.” He puts his sandals beside yours. | You have his word for the journey. | Say when and go home or embarrass him with guarantees.
+- The door slides shut so gently that the paper barely stirs. | Your last remark has exhausted the household's patience. | Send a considered apology or find the gate barred next time.
+- “Idiot, come round here before you soak the good mat.” | A friend offers shelter without ceremony or audience. | Take the back way or bow through the public reception.
+- The guard asks which name your family prefers for memorials. | Your next step will be treated as an attack. | Back away formally or draw before crossing the sill.
+- A guest turns both sandals towards the path while you pour. | He declines a second night under obligation. | Wrap a road meal or lose him before the kettle boils.
+- The messenger brings your unopened letter back smelling of high cedar. | The guardian house has given its customary answer. | Let the matter rest or lose a second messenger's time.
+- A cook sets a whole sack of rice beside the apology mat. | The offence calls for a gift heavy enough to keep. | Receive it with both hands or prolong the quarrel.
+- The watchman thanks you twice for coming such a long way. | Your business here has reached a polite end. | Go while he bows or be escorted past the queue.
+- An old woman opens the gate just wide enough for a shoulder. | A single friend may enter without retainers. | Leave the others outside or conduct business in the lane.
+## steel and straw
+- The fencing teacher lays his own practice sword across your knees. | He accepts you for the morning's work. | Get up before he does or spend it sweeping.
+- A retainer praises the stitching on your scabbard at length. | He will spare you the shame of drawing bamboo. | Praise his mount or force him to discuss your blade.
+- The smith turns a blade so the old maker's name faces up. | He refuses to take credit for another house's work. | Thank the lineage first or take repairs elsewhere.
+- Your opponent smooths the sand over his first heel mark. | He agrees to begin again after your slip. | Bow once and reset or concede the first exchange.
+- A second bowl of sand waits beside the washing trough. | The smith wants help through the night. | Roll up your trousers or collect cold iron tomorrow.
+- A captain calls his oldest friend by every title he holds. | Friendship must give way to a clan order. | Ask for terms before witnesses or face him alone.
+- The pawnbroker wraps your bundle in a faded nursery blanket. | He can take the steel without exposing your need. | Use the rear door or have the sword priced in public.
+- The winner sits down to retie a perfectly sound sandal. | The loser may rise without an audience. | Get up now or accept a helping hand before everyone.
+- A teacher gives the injured pupil the heaviest broom in the yard. | You may stay without admitting you cannot fight. | Sweep steadily or be asked to take your turn.
+- “May our two schools borrow your garden until the dew dries?” | Two masters intend to settle precedence before pupils arrive. | Show them the stone yard or lose a year's work on the moss.
+## debts at table
+- The neighbour returns a rice tub full of split sweet potatoes. | Kumaki thanks you with food the distillers passed over. | Cook some tonight or shame a household short of rice.
+- The host leaves one bowl facing the closed shrine door. | The dead have been fed their proper portion. | Bow where you sit or be stopped at the door.
+- A diver lays the pearl you lost years ago inside a pickled plum. | He has repaid a kindness beyond his lord's knowledge. | Swallow your surprise or the lord claims the find.
+- The pilot folds a Funazu flag underneath your bowl. | Your passage is paid through the strait. | Board with the pilot or pay a second crew.
+- The steward asks whether the rice is soft enough for travel. | You leave on clan business before morning. | Ask for it wrapped or miss your marching orders.
+- The family elder pushes the salt away from the empty place. | A death in this house is still too fresh. | Drop the dead man's affairs or eat alone.
+- The noodle seller switches to very exact court speech at Hakata. | The translation has become evidence in a dispute. | State only what broke or pay for the whole crate.
+- A friend takes the burnt half of your fish without asking. | He thanks you and spares you a fresh debt. | Complain about his greed or turn it into ceremony.
+- The hostess asks if your apologies always arrive before the soup. | You came prepared to offend her today. | Return after reflection or see the gift sent back.
+- A guest lays tomorrow's breakfast rice beside the family pot. | He asks to stay on as a working dependent. | Give him a morning duty or send the rice home.

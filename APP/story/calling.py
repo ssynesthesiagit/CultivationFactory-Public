@@ -7,7 +7,7 @@ from __future__ import annotations
 from functools import lru_cache
 import re
 
-from . import dao, mortal
+from . import dao, houses, mortal
 
 MANY = 4  # the Ways that come to somebody
 
@@ -86,14 +86,35 @@ def told() -> dict[str, dict]:
 
 
 def ways(scene) -> list[str]:
-    """Those that can be opened in somebody here: on a path that is taught in this land, and that the book allows if they have woken by one."""
+    """Those that can be opened in somebody here: on a path that is taught in this land, and that the book allows if they have woken by one. A pupil needs a licensed master for a watched or sealed Way. Those who wake outside a house are free of its rules."""
     data = scene.actor["data"]
     walks = {*dao.methods()[data["book"]]["paths"]} if "book" in data else {*dao.PATHS} - (set() if "way" in data else {*scene.land.get("untaught", ())})  # a school takes only those who can walk a path it knows
-    return [name for name, row in scene.world.bodies.offer(data["background"], list(dao.aspects()))["ways"].items() if row.keys() & walks]
+    shut = () if {"book", "road", "way"} & data.keys() else scene.land["closed"]
+    return [name for name, row in scene.world.bodies.offer(data["background"], list(dao.aspects()))["ways"].items() if row.keys() & walks and name not in shut]
 
 
-def _listed(names: list[str]) -> str:
-    return "\n".join(f"{name} ({'a plain skill' if (one := told()[name])['kind'] == 'plain' else 'a power'}): {one['does']} It suits {one['suits'][0].lower()}{one['suits'][1:]} When it goes wrong: {one['wrong']}" for name in names)
+@lru_cache(None)
+def _whispers(land):
+    schools = {}
+    for key in (land, *houses.every(land)):
+        house = mortal.region(key)
+        for way in houses.teachings(key):
+            schools.setdefault(way, []).append(house["sect"])
+    return {way: " Pupil whispers: " + ", ".join(names) + "." for way, names in schools.items()}
+
+
+def _others(land, names, pupil):
+    if not (register := land["register"]):
+        others = [name for name, way in dao.every().items() if name not in names and way["grade"] < 3]
+        return OTHERS.format(name=pupil, others=", ".join(others))
+    schools = _whispers(land["key"])
+    lines = [f"If {pupil} asks about a Way below, the teacher refuses in the words people use here. Only another pupil whispers afterwards where to learn it. The teacher never names a house."]
+    lines.extend(f"{way}: {row['says']}{schools.get(way, '')}" for way, row in register.items() if way not in names)
+    return "\n".join(lines) + "\n"
+
+
+def _listed(names: list[str], register=None) -> str:
+    return "\n".join(f"{name} ({register[name]['phase'] + ', ' if register else ''}{'a plain skill' if (one := told()[name])['kind'] == 'plain' else 'a power'}): {one['does']} It suits {one['suits'][0].lower()}{one['suits'][1:]} When it goes wrong: {one['wrong']}" for name in names)
 
 
 def two(scene) -> str:
@@ -136,13 +157,15 @@ def answers(scene, text: str, answered: bool, came: list[dict]) -> str:
     alone, passed = bool({"book", "road"} & data.keys()), data.get("passed")
     who = {"name": one["name"], "teacher": data.get("teacher") or scene.land["host"]}
     where, turned = (ALONE if alone else CLASS).format(**who), PASSED.format(**who, passed=", ".join(passed)) if passed else ""
+    register = scene.land["register"] if not alone else {}
+    if register:
+        where += " The teacher names the phase of each Way as it comes up and points out any that have none."
     if came:
         return LAST.format(**who, text=text, where=where, before="\n".join(f"- {each}" for each in data["calls"]), passed=turned, closes=CLOSES[alone].format(**who),
-                           came="\n".join(f"{_listed([way['name']])} It has called them because: {way['why']}" for way in came))
-    others = [name for name, way in dao.every().items() if name not in names and way["grade"] < 3]
+                           came="\n".join(f"{_listed([way['name']], register)} It has called them because: {way['why']}" for way in came))
     ends = OPEN.format(**who, came=", ".join(way["name"] for way in data["offer"]["ways"])) if "offer" in data else NEXT[answered].format(**who, question=QUESTIONS[asked(data)["number"] - 1][1].format(**who))
-    return LESSON.format(**who, text=text, where=where, answers=ANSWERS[alone].format(**who), tries=TRIES[alone], ways=_listed(names), before=" / ".join(before) or "nothing yet", passed=turned, next=ends,
-                         others=OTHERS.format(**who, others=", ".join(others)) if others and not alone else "")
+    return LESSON.format(**who, text=text, where=where, answers=ANSWERS[alone].format(**who), tries=TRIES[alone], ways=_listed(names, register), before=" / ".join(before) or "nothing yet", passed=turned, next=ends,
+                         others=_others(scene.land, names, one["name"]) if not alone else "")
 
 
 def opens(scene, ask, said: list[str], passed: list[str]) -> list[dict]:

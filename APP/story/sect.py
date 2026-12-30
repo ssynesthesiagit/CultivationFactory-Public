@@ -81,7 +81,7 @@ def texts(key: str) -> dict:
 
 def gates() -> list[dict]:
     """For the front page: the lands where one can be born, and in each the houses whose trial one can take, its own first."""
-    gate = lambda land: {**{key: land[key] for key in ("house", "sect", "order", "size", "known", "creed", "law")}, "town": land["map"]["town"], "trial": land["starts"]["trial"], "head": {key: land["head"][key] for key in ("name", "title", "fame")},
+    gate = lambda land: {**{key: land[key] for key in ("house", "sect", "order", "size", "known", "entry", "creed", "law")}, "town": land["map"]["town"], "trial": land["starts"]["trial"], "head": {key: land["head"][key] for key in ("name", "title", "fame")},
                          "ways": [each["way"].removeprefix("Way of ") for each in texts(land["house"])["masters"]]}
     return [{**{key: mortal.region(land)[key] for key in ("key", "name", "native", "hanzi", "line", "tribe", "tribes", "starts")}, "houses": [gate(mortal.region(each)) for each in (land, *houses.every(land))]} for land in mortal.LANDS]
 

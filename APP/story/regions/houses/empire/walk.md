@@ -3,7 +3,7 @@ name: Guild of the Long Walk Home
 order: guild
 size: middling
 line: They get dead travellers home for burial by ringing a little bell. The dead walk the whole way.
-creed: We bring home people who die on the road. At dusk you'll write directions on a strip of paper and lay it across a dead traveller's forehead. Ring your bell and he'll get up and follow you till dawn. He thinks he's had a nap. Tell him what really happened and his knees will buckle. How far can you carry him?
+creed: We bring home people who die on the road. At dusk you'll write directions on a strip of paper and lay it across a dead traveller's forehead. Ring your bell and he'll get up and follow you till dawn. He thinks he's had a nap. Tell him what really happened and his knees will buckle. How far can you carry him? Good sects bar their gates when we pass. Our licence covers the bell and the road, so never tell a clerk how the dead get up.
 law: Never tell a dead person they're dead.
 trial: Lead a dead traveller over the hill tonight. You'll have to answer their questions along the way. Get them there on their own two feet and you'll earn a straw hat, a bed for daylight hours and work bringing up the rear.
 host: a bandy little man with a white moustache waxed against the wind

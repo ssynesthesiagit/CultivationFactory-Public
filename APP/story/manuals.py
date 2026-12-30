@@ -330,19 +330,29 @@ def _familiar(grade, aspects):
     return [key for key in _every("techniques", grade) if aspects.intersection(library.ways(library.books()[key]))]
 
 
+def sealed(land: dict, kind: str, key: str, *, watched=True) -> bool:
+    """Does it teach a Way that this land, or this house of it, keeps shut away?"""
+    closed = land["closed"]
+    if not closed:
+        return False
+    ways = (_ways()[way]["name"] for way in library.ways(library.books()[key])) if kind == "techniques" else (subject(kind, key).get("of"),)
+    return any(way in closed and (watched or closed[way] != "watched") for way in ways)
+
+
 def fair(scene, dice: random.Random) -> list[dict]:
     """The books that a sect has copied for its disciples: a scripture that they can go over to, a Way, an art and a manual of techniques, every second time one of their own, now and then a version of a Way of theirs."""
     has = scene.actor["body"]
     grade = 1 + (has["level"] >= 5 and dice.random() < 1 / 2)
-    available = [key for key in _every("art", grade) if allows(scene.actor, teachable()[key]["aspect"])]
+    may = lambda kind, keys: [key for key in keys if not sealed(scene.land, kind, key)]
+    available = may("art", [key for key in _every("art", grade) if allows(scene.actor, teachable()[key]["aspect"])])
     own = [key for key in available if teachable()[key]["aspect"] in has["learned"]]
-    rows = {"method": _carry(scene.actor, _every("method", 1), dice), "way": [key for key in _every("way", 1) if allows(scene.actor, key)], "art": own if own and dice.random() < 1 / 2 else available}
+    rows = {"method": _carry(scene.actor, _every("method", 1), dice), "way": may("way", [key for key in _every("way", 1) if allows(scene.actor, key)]), "art": own if own and dice.random() < 1 / 2 else available}
     walks = {way for way in _ways() if allows(scene.actor, way)}
-    local, open_books = (_familiar(grade, frozenset(ways)) for ways in (walks.intersection(has["learned"]), walks))
+    local, open_books = (may("techniques", _familiar(grade, frozenset(ways))) for ways in (walks.intersection(has["learned"]), walks))
     rows["techniques"] = local if local and dice.random() < .5 else open_books
-    if (other := [key for key in _every("version", 1) if dao.versions()[key]["aspect"] in has["learned"]]) and dice.random() < SHARED:
+    if (other := may("version", [key for key in _every("version", 1) if dao.versions()[key]["aspect"] in has["learned"]])) and dice.random() < SHARED:
         rows["version"] = other
-    books = [copy_of(dice, kind, choose(dice, keys, scene.land["key"], "shelf") if kind == "techniques" else dice.choice(keys)) for kind, keys in rows.items()]
+    books = [copy_of(dice, kind, choose(dice, keys, scene.land["key"], "shelf") if kind == "techniques" else dice.choice(keys)) for kind, keys in rows.items() if keys]
     return [this for this in books if not _has(scene.actor, this) and name(this) not in {item["name"] for item in scene.items(scene.actor["id"])}]
 
 

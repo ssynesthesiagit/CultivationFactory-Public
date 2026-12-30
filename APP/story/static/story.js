@@ -252,7 +252,7 @@ async function birth({ world, land, gate = land, background = "", spent = null, 
       which.replaceChildren(...halves.filter(all => all.length).map((all, at) => button(`${all.length} ${all.length === 1 ? all[0].order : tribes[at]}`, () => show(at))));
       which.children[half].ariaPressed = "true";
       list.replaceChildren(...["vast", "great", "middling", "small"].flatMap(size => halves[half].filter(one => one.size === size)).map(one => el("li", {}, el("button", { type: "button", ariaPressed: String(one === chosen), onclick: () => { over.close(); anew({ spent, gate: one.house }); } },
-        el("strong", {}, one.sect), el("span", {}, one.known), el("span", { className: "muted" }, whose(one))))));
+        el("strong", {}, one.sect), el("span", {}, one.known), one.entry && el("span", {}, one.entry), el("span", { className: "muted" }, whose(one))))));
       over.scrollTop = 0;
     };
     const over = el("dialog", { className: "gates", ariaLabel: `The ${tribe}s of this land` },
@@ -262,7 +262,7 @@ async function birth({ world, land, gate = land, background = "", spent = null, 
     document.body.append(over); over.showModal();
   };
   const door = chosen && (how === "trial" || how === "school") && el("section", { className: "birth-gate" },
-    el("h2", {}, chosen.sect), el("p", { className: "muted" }, whose(chosen)), el("p", { className: "birth-line" }, chosen.known), el("p", {}, chosen.creed), how === "trial" && el("p", {}, el("strong", {}, "The trial. "), chosen.trial),
+    el("h2", {}, chosen.sect), el("p", { className: "muted" }, whose(chosen)), el("p", { className: "birth-line" }, chosen.known), chosen.entry && el("p", {}, chosen.entry), el("p", {}, chosen.creed), how === "trial" && el("p", {}, el("strong", {}, "The trial. "), chosen.trial),
     el("details", {}, el("summary", {}, `Who leads it: ${chosen.head.name}, ${chosen.head.title}`), el("p", {}, chosen.head.fame), el("p", {}, el("strong", {}, "The one law. "), chosen.law)),
     !friend && houses.length > 1 && button(`Look at all ${houses.length} ${tribe}s`, look));
   page.replaceChildren(el("section", { className: "birth" },
@@ -927,7 +927,7 @@ function standing() {
     el("p", {}, ripe.gate ? "Failing costs half of your attainment, and it always leaves something in the body." : "Failing costs half of your attainment. Whoever misses by 5 or more carries something away from it in the body."),
     el("p", { className: astray ? "at-odds" : "muted" }, astray ? `${astray}: your qi has gone the wrong way. You roll twice and keep the worse one, or once where nothing disturbs you. Treat it first.` : "Where nothing disturbs you, you roll twice and keep the better one."),
     el("div", { className: "act-row" }, button(!home ? "Try where you are" : mine ? `Try in ${the(mine.title)}` : words.mat, () => goes("mat")), home ? bought(chamber, costs.chamber, () => goes("chamber")) : null)) : null,
-  still && door ? el("section", { className: "group" }, el("h3", {}, `The gate of the ${door.sect}`), el("p", {}, door.line), el("p", {}, door.creed), el("p", {}, el("strong", {}, "The one law."), ` ${door.law}`),
+  still && door ? el("section", { className: "group" }, el("h3", {}, `The gate of the ${door.sect}`), el("p", {}, door.line), door.entry && el("p", {}, door.entry), el("p", {}, door.creed), el("p", {}, el("strong", {}, "The one law."), ` ${door.law}`),
     door.trial ? el("p", {}, el("strong", {}, "The trial."), ` ${door.trial}`) : el("p", {}, "You have qi already, so there is no trial for you. One of theirs who has come as far as you meets you in the ring, and if you win that bout they take you in."),
     door.shut ? el("p", { className: "muted" }, door.shut) : el("div", { className: "act-row" }, button(door.trial ? "Ask for the trial" : "Ask to be taken in", () => send("door", "")))) : null,
   errand ? null : group(given.board, board.map(one => el("li", { className: "entry" }, el("strong", {}, one.title), el("p", {}, one.about),

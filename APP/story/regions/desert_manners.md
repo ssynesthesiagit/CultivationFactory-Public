@@ -1,0 +1,44 @@
+## a patch of shade
+- The host stretches his awning far enough to cover your sandals. | He offers protection for the space covered. | Move your feet inside or lose the benefit of his word.
+- A traveller lays one waterskin along the edge of your shadow. | She asks shelter in exchange for that much water. | Draw it under cover or she takes it on.
+- The owner folds the cloth back as far as yesterday's crease. | The extra shade you requested is refused. | Keep to the old patch or renegotiate in sunlight.
+- “Would you like to lie beside your mother when the time comes?” | Your host considers the insult worth a killing. | Make amends before leaving cover or go out guarded.
+- The drover gives you the shaded side of his last beast. | He thanks you for carrying his partner. | Walk there quietly or turn a kindness into a public debt.
+- Your host measures the moving shadow with an upright finger. | Your protection ends when the sun reaches that mark. | Arrange an escort or face the road alone then.
+- The widow opens a corner of her cloth towards your loaded sling. | Her offer extends to the dead traveller. | Bring the burden inside or deny a relative shelter.
+- A guide takes the awning pole and points it down the trail. | He wants the party moving before heat closes the pass. | Roll your mat now or spend the day here.
+- The shade seller shows both palms flat against the black glass. | He wants witnesses to the size of the purchase. | Trace the edge or buy another stall's smaller patch.
+- A spouse slides the tent pole through the straps on the other camel. | You may take the common tent when you part. | Call the wedding witnesses now or keep sharing it across the fair.
+## at the rope
+- The owner draws first and gives you the wet handle. | He will hear your claim while water lasts. | State it briefly or lose the judge to dry mud.
+- A mother nests your cup inside the family stack. | Your thirst counts against the household draw today. | Take only your measure or leave the youngest short.
+- The keeper opens seven fingers above a blue apron. | The price is seven years after death. | Ask which house gets water or bind yourself for another.
+- The singer holds out a palm before the last line. | Tell me how the party ahead of us died. | Sing it back or pay for the road twice.
+- The well boy hands you the empty bucket mouth down. | No more water can be sold today. | Leave for the next well or sleep beside dry rope.
+- A driver knots your frayed bucket rope with a strand from his best halter. | He thanks you for saving a beast. | Keep the knot in use or make his gratitude look cheap.
+- The judge turns his back and smooths a white cord. | You may speak unseen at White Bench. | Steady your voice or give your station away at once.
+- The buyer puts a clean cup under the leaking jar. | He holds you responsible for each lost drop. | Replace the jar or make up the loss from your draw.
+- A keeper offers a pad cut to the width of a pole. | You may choose future service as a water carrier. | Try the fit or leave the choice to the court.
+- The well owner washes his hands over your uncovered bowl. | He has treated your share as waste water. | Demand a fresh draw now or carry the insult home.
+## in the file
+- A bearer turns two white loops towards the approaching family. | We can take your dead all the way home. | Name the hearth or the search begins at Tamar Well.
+- The living keeper places your hand under a slipping jar. | The dead carrier will save himself first. | Take the weight or watch a household's draw spill.
+- A porter in yellow cord gets a fresh mark on the kitchen wall. | Another salt journey comes off the funeral bill. | Check it against Brass Mile or pay in extra miles.
+- The officer folds a red coat open at the neck. | You may look for your kin among the fallen. | Identify them quietly or wait for the next patrol.
+- The pilgrim steps aside and lifts a corner of white cloth. | Walk between the hoods under their free protection. | Keep inside the lines or hire your own escort.
+- The foreman counts out bowls under a strip of green forehead silk. | The Standards want the keepers fed before work. | Serve the living first or watch the flood beat the bank.
+- The last keeper falls and the guide spreads both arms. | Give the unattended file room to defend itself. | Back away or be taken for a threat.
+- At Eren a soldier takes hold of the far end of the pole. | The dead carry no farther towards imperial land. | Change shoulders here or risk the keeper's life beyond.
+- “My aunt said so after burial,” the cook adds over the pot. | The ghost gave advice without the keeper's authority. | Ask her at home or bargain with the wrong party.
+- The bearer gives you his wrist before lifting the sling. | Learn my signal apart from the burden's tug. | Practise now or miss a warning on the road.
+## after dusk
+- Your partner squeezes once and points away from the low ground. | The dangerous sound comes from the other side. | Follow the finger or hear your name too clearly.
+- A drover shakes a felt wrapped bell beside your ear. | He wants the whole string checked for noise. | Test every clapper or draw a sand cat tonight.
+- A guide runs a thumb under the foot of a flat dune. | Watch for the sand pouring out below. | Turn the beasts aside or lose them through the top.
+- The driver holds out fresh wax without turning his head. | Your plug is loose enough to worry him. | Press it home or be led away by a voice.
+- A hunter lays a finger on the far knot of a tight cord. | Sound is travelling to the other end. | Give it slack or warn the quarry before moving.
+- An old Sen reader pushes a shovel under your sleeping rug. | He fears following the footsteps in his sleep. | Wake at the first scraping or find him digging with his hands.
+- A traveller pinches his lips when you start a family greeting. | Keep my home name out of the dark. | Use a touch instead or give the slope a handle.
+- The guide pulls every coloured thread out of the painted hide. | You must know the road without the map. | Show the burns by memory or stay for another lesson.
+- A cook opens a pan towards a passing red coat. | A household wants one moment of recognition. | Step aside quickly or the smell loses its hold.
+- The lookout ties her shoes before handing you the onions. | Silt End expects more riders than the watch can stop. | Eat ready to run or lose time finding boots.
