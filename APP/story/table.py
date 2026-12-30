@@ -2,7 +2,9 @@
 from __future__ import annotations
 
 import base64
+from collections import Counter
 from concurrent.futures import Future, ThreadPoolExecutor
+from contextlib import contextmanager
 from functools import lru_cache
 import io
 import json
@@ -102,6 +104,7 @@ class Table:
         self.folder = folder
         self.live: dict[int, dict] = {}  # party -> what the browser should show of the turn being played
         self.changed, self.reading = threading.Condition(), threading.Lock()
+        self.seated, self.next = set(), Counter()  # the parties whose passages are being told or written down, and how many of a party wait to say what they do next
         self.tailor, self.made = ThreadPoolExecutor(1), {}  # sheets for whoever is about to fight, one after the other, and the ground they fight on: person or place -> what it adds to them
         self.meant: dict[str, list[float]] = {}
         self.pen = ThreadPoolExecutor(1)  # events that are written while the story is read
@@ -278,7 +281,7 @@ class Table:
 
     def delete(self, player_id: int) -> None:
         """The player is done with this character, who is gone from the world. What they did in it stays."""
-        with self.world.turn, self.world.saving():
+        with self._seat(self.world.thing(player_id)["data"]["party"]), self.world.turn, self.world.saving():
             if "errand" in (data := self.world.thing(player_id)["data"]):
                 scene = gm.Scene(self.world, data["party"], player_id)
                 standing.alone(scene, scene.actor)
@@ -291,11 +294,12 @@ class Table:
     def play(self, party_id: int, player_id: int, text: str, kind: str = "you") -> None:
         """Start a turn. It finishes on its own even if the browser is closed."""
         with self.changed:
-            if kind == "open":  # whoever comes to others walks in when the passage being told has ended
-                self.changed.wait_for(lambda: not self._telling(party_id))
-            elif self._telling(party_id):
+            if kind != "open" and self._telling(party_id) and self.live[party_id]["who"] == player_id:
                 raise ValueError("The game master is still answering.")
-            elif kind not in (*APART, "fight", *GOES):
+            self.next[party_id] += 1  # whoever comes to others walks in when the passage being told has ended, and what a friend does comes next too
+            self.changed.wait_for(lambda: not self._telling(party_id))
+            self.next[party_id] -= 1
+            if kind not in ("open", *APART, "fight", *GOES):
                 if name := fight.others(scene := gm.Scene(self.world, party_id, player_id)):
                     raise ValueError(f"{name} has a fight before them, and that comes first.")
                 if fight.helpless(scene) and kind not in ("you", "rest", "sleep"):
@@ -305,6 +309,19 @@ class Table:
             self._playing(party_id, [player_id, text, kind])
         goes = kind in GOES or kind == "you" and any(named(friend["name"], text) for friend in self._near(gm.Scene(self.world, party_id, player_id)))
         threading.Thread(target=self._goes if goes else self._turn, args=(party_id, player_id, text, kind), daemon=True).start()
+
+    @contextmanager
+    def _seat(self, *parties: int):
+        """The passages of a party come one after the other. Those of others who play in the same world come at the same time, wherever they are."""
+        with self.changed:
+            self.changed.wait_for(lambda: self.seated.isdisjoint(parties))
+            self.seated |= {*parties}
+        try:
+            yield
+        finally:
+            with self.changed:
+                self.seated -= {*parties}
+                self.changed.notify_all()
 
     def _telling(self, party_id: int) -> bool:
         return (self.live.get(party_id) or {}).get("busy", False)
@@ -318,14 +335,17 @@ class Table:
     def _goes(self, party_id: int, player_id: int, text: str, kind: str) -> None:
         """Whoever leaves the others or comes to them, by a button or in their own words, goes as soon as what was done last is written down, and their turn is played where they are then."""
         world = self.world
-        with world.turn:
-            try:
+        try:
+            with self._seat(party_id), world.turn:
                 self._record(party_id, self.model())
-                with world.saving():
-                    there = self._beside(party_id, player_id, int(text)) if kind == "join" else self._sought(party_id, player_id, text) if kind == "you" else self._apart(party_id, player_id)
-                    self._playing(party_id)
-            except Exception as problem:
-                return self._failed(party_id, problem)
+                friend = int(text) if kind == "join" else self._sought(party_id, player_id, text) if kind == "you" else None
+            with self._seat(party_id, *([world.thing(friend)["data"]["party"]] if friend else [])), world.turn, world.saving():
+                there = self._beside(party_id, player_id, friend) if friend else party_id if kind == "you" else self._apart(party_id, player_id)
+                if kind == "you" and friend:
+                    self._comes(there, player_id, friend)
+                self._playing(party_id)
+        except Exception as problem:
+            return self._failed(party_id, problem)
         if there != party_id:
             with self.changed:
                 self._show(party_id, busy=False)
@@ -357,17 +377,16 @@ class Table:
                 world.change(player_id, data={**scene.actor["data"], "before": told, "since": told[-1][2] + 1, "party": there})
         return there
 
-    def _sought(self, party_id: int, player_id: int, words: str) -> int:
-        """Whoever goes to another player's character in their own words is there before the words are played."""
-        friend = next((one for one in self._near(gm.Scene(self.world, party_id, player_id)) if pace.seeks(one, words, self._judge)), None)
-        if not friend:
-            return party_id
-        there = self._beside(party_id, player_id, friend["id"])
-        scene = gm.Scene(self.world, there, player_id)
-        self._line(there, "note", None, f"{scene.actor['name']} comes to {listed(pace.others(scene))}", {"type": "go"})
-        scene.party["data"]["untold"] = [*scene.party["data"].get("untold", []), ["join", self._join(there, scene, str(friend["id"]))]]
+    def _sought(self, party_id: int, player_id: int, words: str) -> int | None:
+        """The other player's character whom somebody goes to in their own words."""
+        return next((one["id"] for one in self._near(gm.Scene(self.world, party_id, player_id)) if pace.seeks(one, words, self._judge)), None)
+
+    def _comes(self, party_id: int, player_id: int, friend: int) -> None:
+        """They are there before their words are played."""
+        scene = gm.Scene(self.world, party_id, player_id)
+        self._line(party_id, "note", None, f"{scene.actor['name']} comes to {listed(pace.others(scene))}", {"type": "go"})
+        scene.party["data"]["untold"] = [*scene.party["data"].get("untold", []), ["join", self._join(party_id, scene, str(friend))]]
         scene.keep()
-        return there
 
     def _leaves(self, scene: gm.Scene, how: str) -> list[list[int]]:
         """Somebody goes on without the others, who read of it, and turns their back on what they were in the middle of. Returns what has been told of them until now, stretch by stretch."""
@@ -405,7 +424,7 @@ class Table:
     @busy()  # an update of the game waits for it
     def _turn(self, party_id: int, player_id: int, text: str, kind: str) -> None:
         world = self.world
-        with world.turn:
+        with self._seat(party_id), world.turn:
             model = self.model()
             try:
                 self._keep_sheets()
@@ -426,7 +445,7 @@ class Table:
                 market = "market" in scene.party["data"]
                 if market and kind not in (*danger.STAYS, "buy", "sell", "aside", "instalment", "homeward"):
                     kind, text = "homeward", ""
-                learns = scene.actor["data"]["trial"] in ("weighing", "offered") and (lambda system, question, shape: models.ask(model, system, [question], heat=0.3, shape=shape))
+                learns = scene.actor["data"]["trial"] in ("weighing", "offered") and (lambda system, question, shape: self._says(model, system, [question], heat=0.3, shape=shape))
                 said, meant = text, kind == "you" and (("lesson", calling.hears(scene, text, self._judge, learns)) if learns else fight.looks(scene, text, self._judge))
                 if meant:
                     kind, text = meant
@@ -651,18 +670,23 @@ class Table:
                 self.write(key)
             try:
                 if kind not in APART:
-                    self._offer(party_id, model)
+                    if not self.next[party_id]:  # else a friend already goes on
+                        self._offer(party_id, model)
                     self._record(party_id, model)
                     self._go_on(mortal.region(scene.land["key"]))
                 self._show(party_id)
-                if kind not in APART:
-                    self._picture(party_id, player_id, line, kind, passage)
                 self._tidy(gm.Scene(world, party_id, player_id), model)
                 days.born(world, gm.Scene(world, party_id, player_id).people(), self._embed)
                 self._prepare(gm.Scene(world, party_id, player_id))
                 self._ahead(party_id, player_id, model)
             except OSError:
                 pass  # the passage is safe; the next turn records it first
+        if kind not in APART:
+            with world.turn:
+                try:
+                    self._picture(party_id, player_id, line, kind, passage)
+                except OSError:
+                    pass  # it goes without one
 
     def _told(self, owed: dict) -> list[str]:
         """What was asked last, and the passage that answered it."""
@@ -703,7 +727,7 @@ class Table:
                 else "\n" + pace.ANSWERS.format(name=one["name"], asker=asker["name"], words=scene.before()[1]) if asker else "\n" + fight.DECIDES.format(name=one["name"], beaten=listed(beaten), are="is" if len(beaten) == 1 else "are") if beaten else "\n" + pace.STEPS_IN.format(name=one["name"]) if owed.get("unasked") else roads.offers(scene) + beasts.offers(scene))
             if "◇" in passage:
                 question += "\n" + gm.SINCE.format(text=passage.rpartition("◇ ")[2])
-        show(models.ask(model, gm.PLAYER, [scene.seen() + question], show, heat=0.5, shape=shape) + "\n")  # without the game master's page, or its secrets end up in the choices
+        show(self._says(model, gm.PLAYER, [scene.seen() + question], show, heat=0.5, shape=shape) + "\n")  # without the game master's page, or its secrets end up in the choices
 
     def _counts(self, scene: gm.Scene, more: int = 0) -> bool:
         """Whether what somebody does now is one of the answers that say who they are: any in a trial or in Heaven's storm, and the last on a duty, of which ``more`` passages are still to be recorded."""
@@ -748,7 +772,7 @@ class Table:
         errand = owed.get("errand") and not forbidden.inside(scene)
         if errand:
             question += "\n" + standing.RECORDS.format(name=scene.leads["name"], **scene.leads["data"]["errand"])
-        called = gm.split(models.ask(model, scene.system(), [*told, question], heat=0.2, shape=shape))[1]
+        called = gm.split(self._says(model, scene.system(), [*told, question], heat=0.2, shape=shape))[1]
         if errand and "rooms" in (on := scene.leads["data"]["errand"])["is"]:
             gift = scene.world.thing(on["find"])["name"]  # what they saw out of reach is not a second thing
             called = [row for row in called if row[:2] != ["ITEM", gift]]
@@ -785,10 +809,14 @@ class Table:
             scene.party["data"]["unrecorded"] |= {"moved": {item: holder["id"] for item, holder in scene.moved.items()}, "sought": scene.sought}
             scene.keep()
 
+    def _says(self, model: dict, *asked, **how) -> str:
+        with self.world.waiting():
+            return models.ask(model, *asked, **how)
+
     def _judge(self, judge: str, question: str, shape: str) -> str:
         """A verdict on one thing, by a short text with examples of its own: with the whole page before it, the game master says yes to too much."""
         model = self.model()
-        said = models.ask({**model, "options": {**model.get("options", {}), "dry_multiplier": 0}}, judge, [question], heat=0, shape=shape)  # here it may say a name or a sentence again
+        said = self._says({**model, "options": {**model.get("options", {}), "dry_multiplier": 0}}, judge, [question], heat=0, shape=shape)  # here it may say a name or a sentence again
         return said.removeprefix("Answer:").strip()  # a game master who is not held to the shape now and then writes the question's last word again
 
     def _wake(self) -> None:
@@ -945,7 +973,7 @@ class Table:
             action = "\n".join(filter(None, [sight, *lessons.page(scene, road, room and not sight), action]))
         asked = base + action + "".join(f"\n({roll['text']})" for roll in rolls) + blows + beyond + "\n\n" + order() + others + gm.PLAINLY * (kind != "ask")
         shape = gm.answer(scene) if kind == "ask" else opens if kind == "open" else gm.TOLD
-        passage, called = gm.split(models.ask(model, scene.system(), [asked], show, heat=0.3 if kind == "ask" else 0.6, shape=shape, tells=True))
+        passage, called = gm.split(self._says(model, scene.system(), [asked], show, heat=0.3 if kind == "ask" else 0.6, shape=shape, tells=True))
         if not passage:
             raise ValueError("the game master lost the thread. Send it again.")
         passage = sound(passage)
@@ -957,7 +985,7 @@ class Table:
             (tried or standing).then(scene, rolls) if tried or (kind == "you" or kind == "cling" and not standing.deep(scene)) and "next" not in beat else ("", "")
         if then:
             told = passage + "\n\n" + (f"{head}\n\n" if head else "")
-            passage = told + sound(gm.split(models.ask(model, scene.system(), [asked, passage, then + others], lambda more: self._show(party_id, text=told + gm.split(more, partly=True)[0]), shape=gm.HAPPENS if kind == "open" else gm.TOLD, tells=True))[0])
+            passage = told + sound(gm.split(self._says(model, scene.system(), [asked, passage, then + others], lambda more: self._show(party_id, text=told + gm.split(more, partly=True)[0]), shape=gm.HAPPENS if kind == "open" else gm.TOLD, tells=True))[0])
         return asked, passage, called, rolls, leap
 
     # A fight
@@ -969,7 +997,8 @@ class Table:
         if how == "board":
             for one in [scene.place["id"], *sum(now["sides"], []), *now.get("aside", ())]:
                 if one in self.made:
-                    self.made[one].result()
+                    with world.waiting():
+                        self.made[one].result()
             self._keep_sheets()
             now["match"] = world.bodies.match(self._people(scene), ground.now(world.thing(scene.place["id"]), scene.land, world.now), self._how(scene, now["sides"]))
         elif how.startswith("bet"):
@@ -1006,7 +1035,9 @@ class Table:
         return self._book(scene.land, self.world.thing(scene.place["id"]), [fight.fighters(scene, side) for side in sides], self._how(scene, sides), self.world.now)
 
     def _fought(self, scene: gm.Scene, sides: list[list[int]]) -> list[dict]:
-        return (self.booked[scene.party["id"]].pop(self._as_they_are(scene, sides), None) or self._books(scene, sides)).result()
+        fought = self.booked[scene.party["id"]].pop(self._as_they_are(scene, sides), None) or self._books(scene, sides)
+        with self.world.waiting():
+            return fought.result()
 
     def _as_they_are(self, scene: gm.Scene, sides: list[list[int]]) -> str:
         """A fight goes as it goes for these people, as hurt as a player's character among them is now, and with what they carry."""
@@ -1632,7 +1663,7 @@ class Table:
             old = [line for line in scene.lines if line["id"] <= scene.party["data"].get("ashore", 0)]  # whoever has gone to another land has left all that behind
             if old or len(scene.lines) > gm.ENOUGH:
                 old = old or scene.lines[:-gm.KEEP]
-                text = models.ask(model, gm.RECAP, ["\n\n".join(scene.said(line) for line in old if line["kind"] not in ("ask", "aside", "note"))], limit=220, heat=0.3)
+                text = self._says(model, gm.RECAP, ["\n\n".join(scene.said(line) for line in old if line["kind"] not in ("ask", "aside", "note"))], limit=220, heat=0.3)
                 with self.world.saving():
                     row = self.world.db.execute("INSERT INTO summary(party,upto,at,text) VALUES(?,?,?,?)",
                                                 (scene.party["id"], old[-1]["id"], old[0]["at"], text.strip())).lastrowid

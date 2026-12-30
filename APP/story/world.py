@@ -134,12 +134,23 @@ def recaps(one: dict) -> str:
     return f"SELECT * FROM recap WHERE {tale(one, 'since+1', 'upto')}"
 
 
+class Data(dict):
+    """What a record holds, and ``was``: how it stood in the world when it was read."""
+    was = "{}"
+
+
+def _read(row: dict) -> dict:
+    data = Data(json.loads(row["data"]))
+    data.was = row["data"]
+    return {**row, "data": data}
+
+
 class World:
     def __init__(self, folder: Path):
         folder.mkdir(parents=True, exist_ok=True)
         self.folder = folder
         self.lock, self.deep = threading.RLock(), 0  # and how many savings lie in each other
-        self.turn = threading.Lock()  # one turn at a time: one clock, one game master
+        self.turn = threading.RLock()  # held by the one turn that is going on in the world, while the others wait for the game master
         self._open()
         if not self.one("SELECT id FROM thing WHERE kind='player' LIMIT 1"):  # nobody has been born here, so it begins once more, with what the game knows today
             self.db.close()
@@ -185,6 +196,18 @@ class World:
             finally:
                 self.deep -= 1
 
+    @contextmanager
+    def waiting(self):
+        """Whoever waits for an answer lets the others who play here go on. What is saved together stays together: nobody comes in between."""
+        gives = self.turn._is_owned() and not self.lock._is_owned()
+        if gives:
+            self.turn.release()
+        try:
+            yield
+        finally:
+            if gives:
+                self.turn.acquire()
+
     def rows(self, sql: str, *args) -> list[dict]:
         with self.lock:
             return [dict(row) for row in self.db.execute(sql, args)]
@@ -229,10 +252,10 @@ class World:
 
     def thing(self, thing_id: int | None) -> dict | None:
         row = self.one("SELECT * FROM thing WHERE id=?", thing_id)
-        return row and {**row, "data": json.loads(row["data"])}
+        return row and _read(row)
 
     def things(self, where: str, *args) -> list[dict]:
-        return [{**row, "data": json.loads(row["data"])} for row in self.rows(f"SELECT * FROM thing WHERE {where}", *args)]
+        return [_read(row) for row in self.rows(f"SELECT * FROM thing WHERE {where}", *args)]
 
     def add(self, kind: str, name: str, about: str = "", *, hidden="", state="", place=None, holder=None, region=None,
             data=None, at=None) -> int:
@@ -249,7 +272,11 @@ class World:
         if "data" in fields:
             if "wants" in fields["data"]:
                 self._index(f"w{thing_id}", f"{self.thing(thing_id)['name']}. {fields['data']['wants']}")
-            fields["data"] = json.dumps(fields["data"])
+            if isinstance(data := fields["data"], Data):
+                self._catch_up(thing_id, data)
+            fields["data"] = json.dumps(data)
+            if isinstance(data, Data):
+                data.was = fields["data"]
         self.db.execute(f"UPDATE thing SET {','.join(f'{key}=?' for key in fields)} WHERE id=?", (*fields.values(), thing_id))
         if why:
             self.note(thing_id, why, kind="change")
@@ -264,6 +291,19 @@ class World:
         if "name" in fields or "about" in fields:
             row = self.thing(thing_id)
             self._index(f"t{thing_id}", f"{row['name']}. {row['about']}")
+
+    def _catch_up(self, thing_id: int, data: Data) -> None:
+        """Take over what another turn has written into this record since it was read, wherever this one has changed nothing."""
+        there = self.one("SELECT data FROM thing WHERE id=?", thing_id)["data"]
+        if there == data.was:
+            return
+        was, there = json.loads(data.was), json.loads(there)
+        for key in was.keys() | there.keys():
+            if was.get(key) != there.get(key) and was.get(key) == data.get(key):
+                if key in there:
+                    data[key] = there[key]
+                else:
+                    data.pop(key, None)
 
     def note(self, thing_id: int, text: str, kind: str = "fact", *, at=None) -> None:
         cursor = self.db.execute("INSERT INTO note(thing,at,kind,text) VALUES(?,?,?,?)", (thing_id, self.now if at is None else at, kind, text))

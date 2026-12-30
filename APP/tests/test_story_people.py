@@ -1,5 +1,6 @@
+import threading
 import pytest
-from story import afar, atlas, book, danger, dao, days, families, fight, fresh, gm, heaven, hidden, jungle, mind, mortal, mysteries, pace, powers, purse, roads, signs, standing, table, treasures, walking, war
+from story import afar, atlas, book, danger, dao, days, families, fight, fresh, gm, heaven, hidden, jungle, mind, models, mortal, mysteries, pace, powers, purse, roads, signs, standing, table, treasures, walking, war
 
 from tests.story_play import GOES_ON, LEFT, begun, comes, disciple, gathered, play, scene_is, seed_country, unthreatened
 
@@ -694,3 +695,51 @@ def test_two_parties_hear_different_accounts_but_share_one_fate_for_the_district
         a.save([["TANGLE", "0", "1"]], [])
         ended = tangles.districts(world, "empire")[title]
         assert ended["end"] == 2 and ended["by"] == right["player"]
+
+
+def test_four_who_play_at_the_same_time_in_one_place_wait_for_nobody(play, monkeypatch):
+    four, stub, at_once = [disciple(play)[0] for _ in range(4)], models.ask, threading.Barrier(4, timeout=20)
+    world, told = play.game.world, lambda party: [line["text"] for line in world.rows("SELECT text FROM line WHERE party=? AND kind='gm' ORDER BY id", party)]
+
+    def ask(model, system, talk, on_text=None, tells=False, **how):
+        if tells:
+            at_once.wait()  # the game master is asked for all four passages before the first one is there
+            return f"The bell rings for {talk[-1].rpartition('> ')[2].partition(':')[0]}."
+        return "TIME | 1 minute" if '"TIME | "' in how.get("shape", "") else "They came." if system == gm.RECAP else stub(model, system, talk, on_text, **how)
+
+    monkeypatch.setattr(models, "ask", ask)
+    hall = world.thing(four[0]["party"])["place"]
+    assert all(world.thing(one["party"])["place"] == hall for one in four)
+    for one in four:
+        play.game.play(one["party"], one["player"], "I look at the bell.")
+    begun("_turn")
+    assert [told(one["party"])[-1] for one in four] == [f"The bell rings for {world.thing(one['player'])['name']}." for one in four]
+    assert not any("unrecorded" in world.thing(one["party"])["data"] for one in four)  # and what happened is written down for each of them
+
+    monkeypatch.setattr(models, "ask", stub)
+    party, friends = four[0]["party"], [four[0]] + [disciple(play, party=four[0]["party"])[0] for _ in range(3)]
+    before, first = len(told(party)), threading.Event()
+    monkeypatch.setattr(models, "ask", lambda *asked, tells=False, **how: first.wait(20) and f"Rain, {len(told(party))}." if tells else ask(*asked, **how))
+    play.game.play(party, friends[0]["player"], "I look at the rain.")
+    with pytest.raises(ValueError):
+        play.game.play(party, friends[0]["player"], "I look at the rain.")  # nobody does two things at once
+    say = [threading.Thread(target=play.game.play, args=(party, one["player"], "I look at the rain.")) for one in friends[1:]]
+    for one in say:
+        one.start()
+    first.set()
+    for one in say:
+        one.join()
+    begun("_turn")
+    assert told(party)[before:] == [f"Rain, {before + number}." for number in range(4)]  # those who are together are told of one after the other, and nobody's words are turned away
+
+
+def test_two_turns_that_write_into_one_record_keep_what_both_have_written(play):
+    world, who = play.game.world, play.born()["player"]
+    one, other = world.thing(who), world.thing(who)
+    del one["data"]["wants" if "wants" in one["data"] else "age"]
+    one["data"]["seen"], other["data"]["heard"] = ["a"], {"b": 1}
+    with world.saving():
+        world.change(who, data=one["data"])
+        world.change(who, data=other["data"])
+    kept = world.thing(who)["data"]
+    assert kept == other["data"] and kept["seen"] == ["a"] and kept["heard"] == {"b": 1} and kept.keys() == one["data"].keys() | {"heard"}
