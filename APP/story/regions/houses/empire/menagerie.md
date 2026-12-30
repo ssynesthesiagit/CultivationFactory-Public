@@ -220,26 +220,22 @@ A duke has sent back the red she-wolf born of Madam Gan's fury. Wrestle her to t
 is: a night inside a cage on the main path to the feeding ground, with the door standing wide for the candidate and for every neighbour going by
 words: cages?|go in|enter\w*|spend the night|sit\w*|feed\w*
 begins: {name} steps between the rails, turns twice for the sniffing party and follows a broad striped back up the path.
-dice: BODY
 end: the meat cart comes round the bend and {host}, leans through the open door to see who has stayed for breakfast
 ## The Supper Cage | evening
 There is clean straw on the paving and an iron dish full of warm joints. The low sun throws a row of black bars across the path. A little cloud of blue flies marks the place where the door stands open.
 Take supper inside. Any beast may come in and eat. A candidate who steps outside before breakfast goes home, and anyone who forces a guest to stay is barred for life. The tiger comes at dawn to decide whom he trusts. He can smell on a hand the difference between meat offered freely and meat used as bait.
 - A little brown dog sits on the sill and begs {name} for a bone. Its brass collar promises the price of a mule for its return. Across the path a buyer has opened a sack. He asks {name} to toss the bone his way. The dog has begun to edge backwards at the sound of his voice.
 - A carter calls out that the dish he gave {name} belongs to a sick bear. He offers a fresh one if they push the first one out. The bear has both front paws on the rim. The carter says the medicine in the meat will put anyone smaller than a bear to sleep till noon.
-+ A dog noses out the piece of supper {name} always saved for someone when they ate together at home. That person is standing beside the cart now, asking to share a meal as they used to before the quarrel. The dog has brought her whole hungry litter to the dish. There is just the one joint left.
 ## The Hour of Grooming | midnight
 The straw is hot and getting hotter. A row of backs presses against the outside of the bars, rising and falling at different speeds. Inside the door a long nail draws a straight furrow through the straw.
 Make room for a sleeper and return the first kindness it offers. A grooming bite may be quite hard. A hand snatched away before a tooth lets go may leave a finger in the guest. A frightened person can ask a neighbour for help through the bars. The neighbour may demand a grooming in turn and will choose the spot.
 - A grey ape has picked every flea off {name}. Now it offers the back of its neck. A plaited silk cord runs deep into the fur and out between the bars. The keeper holding it says the ape will tear his face off if freed. He begs {name} to leave the knot alone. The skin beneath it is raw.
 - A spotted cat asleep in {name}'s lap has given them a careful wash up to the elbows. Its mother comes for it with a bloody patch on her flank where her tongue cannot reach. She nudges the water bowl towards {name}. To wash her wound they will have to wake the little cat, whose claws are buried in their jacket.
-+ A hound settles against {name} with the smell of the last place they slept soundly. It used to guard that house and still answers to the name they gave it. Now a stranger calls from outside, claiming he bought the dog. He offers news of the people who lived there if {name} will send it out to him.
 ## The Breakfast Path | first light
 All the beasts have turned the same way. The flies are still asleep on the sunny bars. Far off a wheel squeaks, then another, and every nose inside the cage lifts a little higher.
 Stay inside till the cart arrives. The council tiger enters and lies with his back to a candidate he trusts. That earns a place here. If he turns to face the candidate and backs out, they go home. He will bite a hand that tries to turn him. Many keepers are short a finger.
 - The tiger lies down with his forequarters inside and his hindquarters on the path. The carter wants {name} to get him all the way in or all the way out. He has the traces round his waist and the whole cart pushing him downhill. There is just room to get a foot between the tiger's paws and the sill.
 - A keeper asks {name} to hold out a joint so the tiger will turn his back to eat and they will pass the trial. A strip of hide runs from the joint to a loop under the straw. A candidate in the next cage calls out that the loop will close on the tiger's neck when he bites.
-+ A carter has brought a creature {name} once fed when they barely had enough for themselves. He offers to leave it here if it still comes at their old dinner call. Otherwise it goes on to a nobleman's garden. The tiger has just settled across the doorway. At the first sound from the cart his ears go flat.
 
 # Bouts
 custom: no_weapons

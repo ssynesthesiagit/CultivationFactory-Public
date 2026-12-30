@@ -208,26 +208,22 @@ A length of tow has caught in the high branches. The other end is going out to s
 is: a ride in the wake of a ray with a heavy tow
 words: ray|wake|tow|amber|row
 begins: {name} ties an empty boat astern as the ray dives. A little red float knocks against the stern. The ray goes so deep the white patch on her back looks no bigger than a grain of rice.
-dice: BODY
 end: {host}, weighs the amber and checks the tow for a loose knot
 ## The Sinking Water | morning
 Fish spill over the side. A dark back breaks the water. The side nearest the cliff sinks away first. For a moment the pool has a steep green wall with a little boat halfway up it.
 Turn across the ray's track before the water draws down. Look along the ridge of the back to the nearer end. The empty boat will keep going the old way for a little while after the first one turns.
 - A loose oar fouls the tow. The blade rises end on out of the water beside {name}. It has taken a whole turn of line with it.
 - The ray doubles back. Her eye goes past level with the knee of {name}. A loose shell is rattling somewhere above the water.
-+ A voice like an old shipmate's calls {name} from the empty boat. There was always a laugh after that call on a good day. The boat goes down into the trough before the laugh can come.
 ## The Red Float Underfoot | noon
 The line has gone straight down between the boats. A bit of red cork shows through the floorboards. The second boat is coming up on the wrong side of the first with her nose still under water.
 Get a little belly back into the line and let the tow rise clear. There is room to carry the two boats side by side if the next wave takes them together.
 - The cork comes up between the feet of {name} with a nail in it. The nail holds the loop that keeps the empty boat in reach.
 - A scatter of fish in the bottom has slid against one ankle of {name}. The other boat rises light and very fast. Its shadow falls over both knees.
-+ A name comes clear on the wet side of the red float. It is the one {name} once waited a whole night to hear called out among the people coming home.
 ## The First Gull | afternoon
 A gull settles on the first patch of quiet water. Her feet spread wide and a little ring runs out from each toe. In the space between the rings something yellow turns in the light.
 Skim the amber from that patch and return with both boats. The safest side of the patch is moving away from the steps. Watch the line astern when the hand goes down for the amber.
 - A bright lump drifts towards a whirlpool. Each turn takes it a little farther under. A piece of loose red wood with the mark of {name}'s tow has gone in ahead of it.
 - A gull swallows the small piece. It sits very low and looks reproachfully at {name}. Under its wing a second little light shines through the feathers.
-+ The amber smells of the home {name} lost. On the bank somebody opens a door and the sharp smell of a meal left too long on the fire comes out to meet it.
 
 # Bouts
 custom: ring_out

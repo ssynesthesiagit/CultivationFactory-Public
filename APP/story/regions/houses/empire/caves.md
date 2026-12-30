@@ -219,26 +219,22 @@ A sheet of painted sky is peeling off above the royal hunt. Its afternoon heat w
 is: a sitting in the north light for a portrait of oneself complete down to the last thing one would rather have left out
 words: sit\w*|portrait\w*|pose\w*|take the chair|paint me
 begins: {name} sits in the cane chair and a nun puts a damp thumb to the paper to mark the height of their eyes.
-dice: WORD
 end: the sitter and the portrait look each other over, and {host}, takes a small pair of scissors out of her sleeve
 ## The North Light | morning
 The cane seat creaks when a thought passes through the sitter's head. Across a little space of bare flags a sheet of white paper stretches from one pillar to the other and moves in the breeze.
 Sit for the outline and tell the painter who ought to be in the picture. Every name spoken gets a place in the middle distance. Whoever the sitter leaves out comes up close, sometimes between the brush and the sitter. Once the ink dries a likeness can visit the person it was taken from and show them the company they keep.
 - A woman in the next chair has named the husband she fled. His painted likeness has her by the sleeve. She begs {name} to name her as a friend so she can step into their picture instead. If he holds on, he will come too and learn where {name} lives when the painter puts in their home.
 - A servant pays strangers to name his dead captain at every sitting. Each portrait gives the captain another house to visit. He offers {name} fine paper wide enough to show their whole street. A woman behind him says the captain comes to her house every night to look for men who deserted him.
-+ A hand at the edge of the sheet makes the secret sign {name} once used to warn a friend of danger. The painter asks what it means. If {name} tells her, the apprentices copying the portrait will learn it too. If they keep quiet, the picture will show the friend's face and the place where they used to meet.
 ## The Laying on of Colour | afternoon
 There is a blue taste at the back of the mouth. The painter has put in the far hills and stands with the wet end of a brush just clear of the sitter's breast.
 Ask where each stain on the sitter's clothes came from. The answer appears in colour. A freely admitted stain may be drawn small. A denied one spreads until it fills the sheet. To finish the picture the sitter must then beg a strip of paper from the next candidate, who may need every inch.
 - Blue dust on {name}'s sleeve brings up the pit where the lapis was mined. Men in chains point at a dealer in the porch. He offers {name} his whole sheet of paper to call the blue a patch of sky. The painter says that lie will leave the men buried under blue when the picture dries.
 - A red thread clings to {name}'s coat. The woman who lent them a blanket last night begs them to explain at once that it came from the wedding dress she unpicked to make the blanket. Otherwise the picture will show her hiding place. Her family are here and have sworn to punish anyone who helped her run away.
-+ A dab of brown brings back the day {name} stood waiting to hear whether somebody they loved would live. The painter asks who brought the news. If {name} answers she can fit the scene in a corner. If they refuse, the whole sickroom will appear, including the face of the person who caused the illness.
 ## The Hanging Gallery | evening
 A draught runs along the backs of the new portraits. The people on the paper put their hands out to the wall to steady themselves. Below the rail Brushwater is lighting its lamps.
 Introduce the finished portrait to the keepers and explain every figure before the ink dries. The portrait may speak once to correct the sitter. The keepers admit only those who can account for the whole picture. They hang every portrait, including those of failed candidates, where anyone can see it.
 - A family in the corner of {name}'s portrait beg to be introduced as neighbours. They live in the painted street behind the sitter. The keeper says neighbours may stay, but strangers must go back to the sheet they came from. Their old sheet is curling in a brazier and {name} has never seen them before.
 - A little painter in the corner of the picture has {name}'s face. He offers to use the portrait's one chance to speak to explain a detail the sitter cannot place. The keeper warns that a painted copy who speaks for the sitter may claim half their pay. The ink is nearly dry.
-+ The picture shows {name} walking away from somebody they remember begging to stay. The keeper offers to fetch that person's portrait to show who left first. If {name} agrees the whole gallery will see both sides of the quarrel. Otherwise the keeper will send them home unless they accept the painted account as true.
 
 # Bouts
 custom: plain

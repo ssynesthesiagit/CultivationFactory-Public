@@ -219,26 +219,22 @@ The living broth has knocked its fence flat and is surging down the hill. Divert
 is: a night on the hot side of the brass rail at the Front Stove, serving forty tables of ten from the first hiss of oil to the last bowl of rice at daybreak
 words: cook\w*|stoves?|banquet\w*|fire\w*|light up|take the wok|trays?
 begins: {name} shoulders a rack of trays and follows the pennant of the roast course up the hill to the Front Stove.
-dice: BODY
 end: the last diner lets out a long comfortable breath, the fire door slams and {host}, comes through the rail with a skewer in each fist
 ## The First Oil | evening
 The wok has to be swung over the fire on a pair of chains. Fat runs down the sides and comes back up in a sheet when a cook puts a paddle in. The brass rail is hot through a folded coat.
 Each candidate holds the oil back from the lip with a paddle while the birds go in. Fear sends flame up the shaft. A steady second hand can turn it back, leaving another place unguarded. Step outside the rail and the trial ends for good. The first birds go to the woodcutters.
 - The man feeding the fire has put a whole log in sideways. His jacket is caught on a broken branch and the other end is starting to burn. He asks {name} to get the paddle under the branch. One lift will send a sheet of oil over the rail. His mates are coming up to the rail with their plates out for the first birds.
 - A live drake with a red ribbon round its neck lies among thirty birds sliding towards the oil. The ribbon means the school has promised to spare it. The server begs {name} to pull it free. He can hold the tray for one breath. If {name} lets go of the paddle the next wave of oil will strike him across the chest.
-+ The scent of frying duck brings back the last hot meal {name} shared with somebody they miss. The woodcutter holding out a plate is that person's brother. He begs {name} to tell him where they parted so he can start looking tonight. The man who hired him to cut wood is listening and has offered silver for the very same news.
 ## Orders at the Rail | nightfall
 Runners shout table numbers into the steam. Sweat comes out of the end of each sleeve when a fist closes. Behind the cooks a man with a long brush paints a black stroke for every tray going out.
 Serve forty tables in the order called. Keep one foot on the lever that feeds air to the fire or the meat goes out raw. A missed call means lifting the heavy platter back over the rail to heat it again. Anyone who serves a table out of turn must give up the stove and leave.
 - Two runners arrive at {name}'s elbow for the last platter of kidneys. The first has ten soldiers due to march at once. The second points to ten black wolves at the next table. The wolves have begun to follow the soldiers out. The second runner begs {name} to break the order of service before the wolves find supper on the road.
 - A taster falls to one knee beside {name}. He smells poison in the gravy and begs for two stamps on the lever, the signal to drop every dish at once. A wedding party is passing under a tower of hot sugar. The taster cannot get enough breath to call out to them himself.
-+ A runner calls out the false name {name} once used to get out of trouble. A stranger at that table has promised to pay an old debt to anyone who answers to it. The runner offers to take {name} over while the money is still on the table. The next order is already being called.
 ## The Bottom Rice | midnight
 The court is ankle deep in bones. Inside the rail the heat has taken the curl out of the ends of the brushes. A great iron pot of rice is going on the bricks for anybody still hungry.
 Stir until sunrise. The rice pot grows deeper with every guest still hungry, and the paddle must scrape the bottom each turn or the rice burns. Put a spoonful to a guest's lips and the cook feels exactly how hungry they are. Anyone who lets a hungry guest leave loses their place for good.
 - An old lady has brought her pet in a cage. Every time she slips it a spoonful the rice pot sinks another arm's length. She begs {name} to open the cage so it can eat its fill straight from the pot. The keeper who caught it says it ate his whole flock in one night.
 - A soldier asks {name} for a last ladleful to take to his brother on sentry duty. The sergeant says he has already carried out a sackful and means to sell it. He will have the soldier flogged if he catches him with more. Through the gate {name} can see a sentry too weak to stand.
-+ The last diner pushes away a cold bowl. He is the man who once left {name}'s table in anger and never came back. He will eat if {name} tells the whole kitchen what started the quarrel. The server has orders to take him down to the departing boats at sunrise, hungry or full.
 
 # Bouts
 custom: ring_out

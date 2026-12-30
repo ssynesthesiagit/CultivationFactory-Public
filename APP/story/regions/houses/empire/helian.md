@@ -217,26 +217,22 @@ A border feud has driven six families out with their dead in open carts. Armed h
 is: a march over the dry pass at the head of nine strangers, with nine to be brought back to the trough alive by nightfall
 words: lead\w*|march\w*|pass|nine|walk\w*|climb\w*|trough|set out|guide\w*
 begins: {name} steps up to the trough and calls the nine strangers into line for the climb.
-dice: BODY
 end: the last travellers drink at the trough and {host}, calls the guides forward to hear the count
 ## The North Trough | morning
 The spring runs no faster than a man can drink. Nine people stand beside each candidate with their packs open. Above the roofs a white scar runs the length of the mountain.
 Take charge of nine strangers for the crossing and the return. Each party draws ten skins of water. The guide drinks last and carries what the others cannot. When the sun clears the gate the trough is shut. Anyone left here then costs the guide a year before another trial.
 - One of the nine has brought his wife's ashes to scatter at the crest. He cannot carry both the urn and his water up the slope. He asks {name} to carry the urn. It weighs half as much as he does and he will stay at the trough rather than leave it behind.
 - A muleteer in the next party spills two skins. Her mother is among her nine and cannot climb on half a share. She offers {name} the use of her spare mule for one full skin. The people behind {name} have heard her and begin to count their shares again.
-+ A traveller in the line calls {name} by the name they answered to on their first journey away from home. He remembers who paid for that journey and asks for the same kindness now. His creditor will let him march if {name} pledges the first year's pay of a guide. The sun has reached the gateposts.
 ## The Far Side of the Pass | noon
 Beyond the crest the path falls steeply to a little fort. The gate guard has spread a cloth in the shadow of the wall. From here the people still climbing look small enough to hold on a palm.
 Bring all nine to the far gate and let the guard mark each hand with ink. Feed them before eating. Turn back in time to cross the crest before the wind gets up. A missing mark costs the guide the trial. The guard will shelter anybody too weak to make the return.
 - A woman in the nine finds her husband on sentry duty. His company marches east tonight and she has been waiting three years to see him. She begs {name} for the length of a meal alone together. The guard points out the line of dust already coming over the crest.
 - Two travellers have beaten a third for taking their food. The guard offers to lock both attackers up and send two fresh men back in their places. All four hands will bear the same mark. The injured man tells {name} he will walk back alone if those two come near him again.
-+ The guard once served beside someone {name} left behind in trouble. He has news of how it ended. He will take {name} inside to hear the whole account if they give him their meal for a prisoner. The nine have started eating and the climb back is the hardest part of the day.
 ## The Seventh Bend | evening
 The wind blows the dust towards home. Below the last turn the widows are coming out with lanterns to watch the parties descend. Each light disappears in turn behind the stone wall.
 Keep the nine within reach of one another round the bend. A gust here can carry a tired walker over the edge. Show all nine marked hands at the trough before nightfall. The last person to arrive names the guide and tells the widows which orders they obeyed on the road.
 - The man at the tail calls for {name} to stop. His sister's ladder has fallen from the cliff and she is stranded on a ledge where she cuts fodder. Nine belts tied together would reach her. The next party is coming fast round the blind turn and will have nowhere to stop.
 - A traveller has washed the ink from his hand tending a wound. He asks {name} to lend him the brush in the guide's case before the widows see. He will swear he walked every step. The youngest of the nine says she will tell the widows who gave him the brush.
-+ At the turn {name} sees somebody who once took the blame for an order they gave. That person is guiding eight people down and begs the loan of one of the nine for the count. The widows have promised a winter's work to every guide who returns with nine. One of the two will go home without it.
 
 # Bouts
 custom: ring_out

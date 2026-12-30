@@ -211,26 +211,22 @@ The sick pilgrims stretch halfway round the walls and the doors are turning sout
 is: a full turn of the shell gates carrying a chair man's cramp in your own leg without letting it pass to the pupil who relieves you
 words: cramp\w*|carry\w*|take\w*|turn\w*|bear\w*|chair|gates?
 begins: {name} sits down at the Rear Pole Rest and sets their leg against the chair man's knotted calf.
-dice: BODY
 end: the last door faces home again, and {host}, comes down the line to take the cramps into her own coils
 ## The Rear Pole Rest | morning
 The chair man has worked since midnight. Sweat has dried white along the edge of his shoulder pad. One foot is turned in so far the outer ankle rests on the ground.
 Each candidate takes a cramp from a bearer by touching the cramped muscle and drawing the hurt in with a breath. A serpent offers a length of coil. The clerk marks the willing recipient's name on the carrying pole. The bearer must walk unaided to the first gate. Taking his strength as well as his pain is theft and ends the trial.
 - The man beside {name} begs them to take the cramp in his other leg as well. He needs both legs sound to earn his second fare carrying a sick woman home. The examiner says a candidate may take as much pain as they please. At the next wall the candidates must carry a loaded chair themselves.
 - A woman shows {name} her name cut into the chair man's pole. He borrowed her strength for one journey and has made six. She wants it back while the clerk is here to witness the return. The bearer says he cannot get as far as the first gate on his own legs even if the cramp goes.
-+ The chair man remembers carrying somebody {name} once tried to help. He says he still has the pain that person left behind at the wall. He can let it go with the cramp and tell {name} what became of them on the walk to the gate. He has carried it for years and it has bent his back.
 ## The Shell Circuit | noon
 At each bend the curve of the wall hides the next door. A drop of water runs the length of the chair pole and falls on the hand of the bearer behind.
 Candidates take the front pole through the seven rings. Each open gate draws the cramp towards the nearest resting body. Keeping the hurt in the same leg means keeping that leg under load. A candidate who puts the pole down may have to follow the cramp all the way to a villager's bed and pay for the return chair.
 - A patient leans out of the chair and asks {name} to lower the pole so he can touch his wife's hand in the passing file. She is going out to the burning ground to die beside the river. Her hand lies just below his reach. The cramp is already pulling towards her resting arm.
 - The rear bearer slips on a wet scale and calls to {name} to stop. A serpent on watch can take the rear pole if the chair keeps moving. The fallen man's hand is caught in the strap and he begs them to put the chair down before the strap pulls tight.
-+ Somebody who once sheltered {name} when they had nowhere to go has come to the gate. The old friend sees their limp and offers a shoulder under the pole for the steepest stretch. The clerk warns that whoever takes the weight will take the cramp too. The friend has a long walk home.
 ## The Change of Watch | evening
 The doors come round one after another to face the road they faced at dawn. A fresh pupil takes the far end of each stool. Between the two seats lies a strip of transparent skin.
 Sit with the aching leg pressed down until the last gate comes home. At the change of watch a relief lays their chin beside the candidate's on a folded skin. The skin keeps a hurt from crossing. A candidate who passes the cramp to the relief loses the place and owes them care until they walk again. Ammai takes back each cramp that stays put.
 - The pupil relieving {name} has brought a skin with a split down the middle. His sister needs the sound half to sit her own watch tonight. He asks {name} to fold the other half twice and trust it. A fresh skin costs his wages for a season and the last door has begun to move.
 - The chair man comes running up. His next passenger has paid him to bring back the very cramp he gave {name}. A lame husband can claim a bed beside his dying wife in the paupers' ward. The man asks {name} to let him take it back before the examiner comes. The relief can see everything.
-+ The pupil who comes to relieve {name} is somebody who once bore the blame for something they did together. They put the folded skin out of reach. They want {name} to tell the examiner the truth about that day before they hand it back. The last gate is turning. Without the skin the cramp will pass to them and {name} will fail.
 
 # Bouts
 custom: no_weapons

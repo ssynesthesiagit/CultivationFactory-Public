@@ -214,26 +214,22 @@ Valley stone has arrived and Jinu has ordered the first pillar raised. Hold it c
 is: a wrestling match on the spear stair in a storm, to put a sworn brother down on one knee while his hand stays on the traveller he guards
 words: wrestl\w*|kneel\w*|knee\w*|stair\w*|grip\w*|throw\w*|climb\w*|safe passage
 begins: {name} goes to the first pillar and takes hold of the free arm of a brother about to swear safe passage.
-dice: BODY
 end: the traveller calls down which knee touched first, and {host}, comes up the stair with a roll of black cotton
 ## The First Pillar | morning
 The brother kneels at the iron with his left hand on a traveller's shoulder. A line of cooks stands ready with the cushions. The first words of his oath come back through rain a long way up the pass.
 The candidate must take a grip before the brother rises and keep it up the stair. He swears to keep one hand on his traveller until the top. If his hand comes off, the candidate fails and he has broken an oath against iron. The next time he bends, the edges inside his bones may cut him lame for life.
 - The traveller shows {name} an open sore on her shoulder. She asks them to get a fold of her wrap under the brother's palm before he stands. His fingers are already digging in. A moment of daylight under that palm will break his oath. She says she can bear the grip as far as the turn and no further.
 - The brother has sworn to deliver a man to the far gate. Now a woman says she paid for this very escort and the cook asks {name} to hold the brother down until she sorts it out. He is already rising. His traveller points up at the last train leaving for his village and begs them to let him go.
-+ The cook offers {name} a cushion to swear to the truth of what they say next. She knows about a journey on which they had to choose who went on. If they tell her what happened, she will show them where their opponent's grip is weak. Three people bound for home are waiting to hear it too.
 ## The Mule Turn | noon
 On the bend there is room for one pair of feet side by side. The traveller goes round with a cheek against the rock. The brother has turned his free elbow in under the candidate's ribs.
 The brother tries to force the candidate to let go by walking them backwards round the turn. Both must keep moving until the traveller stands on the broad step above. A candidate who goes outside the spear rail can get back in only by pulling on the brother's arm. The storm repeats his oath loudly enough to drown a call for help.
 - A train of mules comes down against the file. The driver begs {name} to reach over with a foot and kick his lead beast's nose away from the spear points. That means standing on one foot against the brother's push. The mule is a step away and the driver has the rope wrapped round his wrist.
 - A porter on the outside of the turn has got his foot wedged between two spears. He holds out his hands to {name}. If the file goes by him he will be pushed over the edge. To give him room the candidate must make the brother take a step backwards towards his traveller on the narrowest part of the stair.
-+ A voice calls {name} by a name they once answered to at home. It belongs to the person who most wanted them to stay. Someone below the rail is using that voice to ask for a hand. To see who it is {name} must lean out and give the brother the whole width of the step.
 ## The Broad Step | evening
 The rain runs off the brother's chin into the hollow of the traveller's collarbone. Every time the storm repeats his promise his grip tightens. Above the broad step is the dry arch of the far gate.
 The candidate has until the traveller crosses the sill to bring the brother down on one knee with his hand still in place. Either knee will do. The traveller can stop to help or hurry through. If the candidate drops first or breaks the grip they must go home. A fall against the unguarded ends of the rail can take an eye.
 - The traveller tells {name} she is paid a copper each time she brings a brother through the gate still on his feet. With one more she can hire a litter for her mother. She offers to stand still for the price of a litter now. The brother has heard her and sets his heels for a throw.
 - The brother's old wound has opened below his right knee. He asks {name} to take him on the left. He keeps that leg behind the traveller, who is stepping up onto the sill. His wounded leg is straight and close enough to hook with a heel. The surgeons at the gate can see the blood.
-+ The traveller has recognised a throw {name} learnt from somebody who once had them at their mercy. She asks them to name that person for the judges before they use it. Her husband was crippled by the same hold and she wants the teacher tried. The gate is one stride ahead of her.
 
 # Bouts
 custom: two_on_two

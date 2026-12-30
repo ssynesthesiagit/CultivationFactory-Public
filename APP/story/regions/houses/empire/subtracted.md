@@ -219,26 +219,22 @@ Rising water is pushing against the stone that seals the deep well under the rin
 is: six doors on the hill, something of your own to give up at each door and a person left at the last one able to say who has arrived
 words: give\w*|givin\w*|doors?|six|part with|take .*away|surrender\w*
 begins: {name} knocks on the cedar door in the field and a hand comes round the edge palm upwards.
-dice: WORD
 end: the sixth door swings back on a clear view of the five below and {host}, holds up a length of grey cloth against the sky
 ## The doors of the pack and the coat | morning
 The cedar door has a little bronze pan at its foot. A few paces up the hill two posts carry a crossbar hung with coats. The collectors have backed their carts right up to the pan.
 At the first door give up something useful from your pack. At the second give up something worn for comfort. Say how each became yours. If another person owns a share, the pan burns your palm and you must go home. Once the cart moves, even a gift made by mistake is gone for good.
 - A collector shows {name} a purse on the pan with their name freshly inked on it. He offers to swear he gave it to them and split the money afterwards. The purse would spare {name} their best tool. Behind the cart a candidate is searching the grass for her fare home.
 - A woman has offered the lining of her coat at the second door. The keeper will accept it once she cuts it free. Her hands are too cold to handle a knife. She asks {name} to cut it for her. The cart that would take her home warm and whole is about to leave.
-+ {name} remembers borrowing something they badly needed and promising to return it. The lender has come to the first door. They offer to make it a gift so that {name} can surrender it safely, if {name} will promise to come home and work for them all winter.
 ## The doors of thanks and blame | noon
 Two doorways are cut through a single upright slab of chalk. Above one a patch has been rubbed smooth by hands going up to make a mark. Above the other the marks are very sharp and deep.
 At the third door give up the thanks owed you for a kindness. At the fourth give up an apology somebody owes you. Name each deed. The keeper writes it on a slate and sells the claim. The buyer alone can now demand a favour in return or make the offender kneel in public.
 - A woman asks {name} to carry her up the steps to the third door. They could sell the thanks she owes for the lift and keep a far greater claim. Her son begs them to refuse. He spent a year working off the last debt of thanks his mother incurred here.
 - A young man spits on {name}'s shoe and offers to let them sell the right to his apology at the fourth door. In return he wants the same insult. His father is waiting with money to buy the right to make {name} kneel before the whole village.
-+ The keeper asks {name} to remember a kindness they did for somebody who took a long time to thank them. He will accept that debt at the third door. A recruiting officer offers the highest price. He wants the person {name} helped to carry his baggage over the pass this winter.
 ## The doors of habit and name | evening
 A pair of hinges stands up in the grass. Beyond it the sixth door is the width of a man between two elders holding out their arms. Their sleeves stir in the wind from the pass.
 Give up a bodily habit at the fifth door and something people recognise you by at the sixth. Once the next candidate passes, each loss is permanent. Tell the elders who you still are. Anyone who cannot answer stays in their care until a friend comes to claim them.
 - The man ahead of {name} gave up the habit of breathing in his sleep. Every time his eyes close his chest stops moving. The keeper can put the habit back if {name} gives up a second habit of their own before the next candidate passes. The man has been awake for two nights.
 - At the last door an elder offers to take the sound of {name}'s footsteps so they can keep their singing voice. A housebreaker waiting beside him has paid a deposit. He tells {name} quite openly that he intends to leave a witness alive to say whose steps were heard on the gravel.
-+ {name} remembers the first person who could pick them out in a crowd and the particular thing that always gave them away. The elders will take that for the sixth door. A letter from that person says they are coming tonight to find {name} among the hundreds going down the hill.
 
 # Bouts
 custom: ring_out

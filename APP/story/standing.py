@@ -14,7 +14,7 @@ import re
 
 from combat import realm_bands
 
-from . import arts, atlas, bands, beasts, book, cargo, caves, cores, dao, days, families, forbidden, forming, groves, heaven, heights, herbs, hidden, inns, insight, jungle, manuals, meets, mind, mortal, purse, realm, roads, sagas, scars, sect, signs, slips, springs, treasures, trial, veins
+from . import arts, atlas, bands, beasts, book, cargo, caves, cores, dao, days, families, forbidden, forming, groves, heaven, heights, herbs, hidden, inns, insight, jungle, manuals, meets, mind, mortal, purse, realm, roads, sagas, scars, sect, slips, springs, treasures, trial, veins
 from .world import DAY, HOUR, clock_label, listed
 
 PASSAGES, SPOILT = 4, 2  # how long an errand is, and the failed rolls that spoil it
@@ -40,7 +40,7 @@ KINDS = {
                  "took": "has taken a job from {clerk}", "along": "comes along for a share of their own",
                  "won": "{name} stands before {clerk} at {at}, who asks one dry question and, whatever they make of it, counts out {pay}. If {name} left it undone, {clerk} pays nothing",
                  "lost": "{name} stands before {clerk} at {at}, who asks one dry question and pays nothing"},
-    "refused": {"offers": "WAYS TO WAKE A BODY WITHOUT A SECT THAT PEOPLE IN {at} KNOW OF, and nobody there has heard of any more", "took": "will try this way to wake, which needs no sect", "along": "is the one who knows it",
+    "refused": {"offers": "ONLY IF ASKED, ways to wake without a sect in {at}", "took": "will try this way to wake, which needs no sect", "along": "is the one who knows it",
                 "won": "the body opens. For the first time a heat in {name} moves when told; it hurts, and nobody could mistake it. If {name} left it undone, the body stays shut instead, and this way closes for good",
                 "lost": "the body stays shut, and this way closes for {name} for good"},
 }
@@ -78,7 +78,7 @@ BENEATH = ", and {name} is far beneath that: nothing there holds back, and {mate
 KEEPS = ("The place is kept by {keeper}.", "{keeper}, who kept the place, is dead, and it has not been kept since.")
 PARTS = (
     "This passage lets it come out, close and concrete, and it wants something of {name} that costs them whichever way they go.",
-    "This passage brings it to a head: {turn}. {mate} has a will of their own, and they {how}. Stop at the moment before {name} decides.",
+    "Show how what {name} has done brings this errand to a head. {mate} has a will of their own, and they {how}. Stop at the moment before {name} decides.",
     "This passage settles it: whatever {name} does now, tell it through to its end, with what each of them has won or lost by it. Stop there; you will be asked for the rest.")
 RIVAL = " {rival} has come for it as well, by another way, and they {act}."
 FIND = " In the middle of it something comes to light that nobody has written down yet, and {mate} sees it too. Show it up close and call it by its name: {what}"
@@ -87,68 +87,42 @@ AGAIN = """({name} tries a way to wake once more that has shut to them for good:
 THEN = "Now the end of it, 50 to 70 words: {end}."
 BACK = "Now the end of it, {room} words. It is {when}, and {all} are {back} {place}. Say in two sentences how it came out there, and for whom; no more money changes hands there. Then {end}."
 SCHOOL = " From now on they belong to a school, {name}: {about} Show who or what brought them to it. {comes}"
-TAKES = """You read what a player says their character does and answer one question: which of these things does the character take on, buy or do by it? NOTHING if they only ask about it, look at it, think about it, steal it, or do something else.
+TAKES = """Which listed deed does the player agree to, buy or do now? NOTHING for directions, going to meet someone, asking, looking, thinking, stealing or doing something else.
 
 """ + "\n\n".join(f"The things: {things}\nWhat they do: {does}\nAnswer: {answer}" for things, does, answer in (
     ("Count the lamps on Reed Street (pays 3 merit); Sit with the widow until morning (pays 9 merit); Copper Weather Vane (costs 12 merit)", "I tell the clerk I'll count the lamps", "Count the lamps on Reed Street"),
     ("Count the lamps on Reed Street (pays 3 merit); Sit with the widow until morning (pays 9 merit); Copper Weather Vane (costs 12 merit)", "I ask what happened to the widow", "NOTHING"),
     ("Count the lamps on Reed Street (pays 3 merit); Sit with the widow until morning (pays 9 merit); Copper Weather Vane (costs 12 merit)", "I put the money down and take the vane", "Copper Weather Vane"),
-    ("Count the lamps on Reed Street (pays 3 merit); Sit with the widow until morning (pays 9 merit); Copper Weather Vane (costs 12 merit)", "I sign for the night with the widow", "Sit with the widow until morning"),
     ("Count the lamps on Reed Street (pays 3 merit); Sit with the widow until morning (pays 9 merit); Copper Weather Vane (costs 12 merit)", "I look at the board and take the duty that brings the most", "Sit with the widow until morning"),
-    ("Count the lamps on Reed Street (pays 3 merit); Sit with the widow until morning (pays 9 merit); Copper Weather Vane (costs 12 merit)", "I read what is on the duty board", "NOTHING"),
-    ("Count the lamps on Reed Street (pays 3 merit); Sit with the widow until morning (pays 9 merit); Copper Weather Vane (costs 12 merit)", "I walk to Reed Street to look at the lamps", "NOTHING"),
-    ("Count the lamps on Reed Street (pays 3 merit); Sit with the widow until morning (pays 9 merit); Copper Weather Vane (costs 12 merit)", "I ask who bought the last weather vane", "NOTHING"),
+    ("Sit with the widow until morning (pays 9 merit)", "I ask at the inn where to find the widow", "NOTHING"),
     ("Count the lamps on Reed Street (pays 3 merit); Sit with the widow until morning (pays 9 merit); Copper Weather Vane (costs 12 merit)", "I slip the vane up my sleeve while nobody looks", "NOTHING"),
-    ("Count the lamps on Reed Street (pays 3 merit); Sit with the widow until morning (pays 9 merit); Copper Weather Vane (costs 12 merit)", "I run at the bailiff who shouts at the widow", "NOTHING"),
-    ("Count the lamps on Reed Street (pays 3 merit); Copper Weather Vane (costs 12 merit); The Lantern Races", "I go to the races", "The Lantern Races"),
     ("Count the lamps on Reed Street (pays 3 merit); Fight in The Pole Day; Watch The Pole Day", "I find a place by the rope at the Pole Day", "Watch The Pole Day"),
     ("Count the lamps on Reed Street (pays 3 merit); Fight in The Pole Day; Watch The Pole Day", "I sign up for the Pole Day", "Fight in The Pole Day"),
     ("Count the lamps on Reed Street (pays 8 GT); Copper Weather Vane (costs 30 GT); Sell Jade Comb (brings 4 GT); Sell Horn Lantern (brings 6 GT)", "I sell the comb for whatever it brings", "Sell Jade Comb"),
-    ("Count the lamps on Reed Street (pays 8 GT); Copper Weather Vane (costs 30 GT); Sell Jade Comb (brings 4 GT); Sell Horn Lantern (brings 6 GT)", "I ask what it would bring if I sold the lantern", "NOTHING"),
     ("Count the lamps on Reed Street (pays 3 merit); Look into The Bell With Five Guesses; Accuse Pang Dali; Accuse Wen Daiyu", "I go through the lanes and ask who has heard the bell at night", "Look into The Bell With Five Guesses"),
     ("Count the lamps on Reed Street (pays 3 merit); Look into The Bell With Five Guesses; Accuse Pang Dali; Accuse Wen Daiyu", "I get up on the well and say before everybody that it was Pang Dali", "Accuse Pang Dali"),
-    ("Count the lamps on Reed Street (pays 3 merit); Look into The Bell With Five Guesses; Accuse Pang Dali; Accuse Wen Daiyu", "I ask Wen Daiyu if they had anything to do with it", "NOTHING"),
-    ("Count the lamps on Reed Street (pays 3 merit); Look into Geese on the Wrong Pond (Somebody has painted the feet of the magistrate's geese yellow)", "Why does anybody paint a goose? I ask the boy who feeds them", "Look into Geese on the Wrong Pond"),
-    ("Count the lamps on Reed Street (pays 3 merit); Look into Geese on the Wrong Pond (Somebody has painted the feet of the magistrate's geese yellow)", "I look for the magistrate and ask about my papers", "NOTHING"),
     ("The One Lid (cheap inn); The Dry Cuff (dear inn with a quiet chamber); The Two Mats (good shop with pills)", "I want the best inn in town", "The Dry Cuff"),
-    ("The One Lid (cheap inn); The Dry Cuff (dear inn with a quiet chamber); The Two Mats (good shop with pills)", "I look for somebody who sells pills", "The Two Mats"),
-    ("The One Lid (cheap inn); The Dry Cuff (dear inn with a quiet chamber); The Two Mats (good shop with pills)", "I ask the porter which inn he would choose", "NOTHING"),
     ("The Barrel (cheapest: costs 4 CC); The Sleeping Cat (costs 7 ST); The Priest (dearest: costs 2 GT)", "Seven silver for the cat. Put it under the saw", "The Sleeping Cat"),
     ("The Barrel (cheapest: costs 4 CC); The Sleeping Cat (costs 7 ST); The Priest (dearest: costs 2 GT)", "I buy the cheapest one", "The Barrel"),
-    ("The Barrel (cheapest: costs 4 CC); The Sleeping Cat (costs 7 ST); The Priest (dearest: costs 2 GT)", "I buy the most expensive one", "The Priest"),
-    ("The Barrel (cheapest: costs 4 CC); The Sleeping Cat (costs 7 ST); The Priest (dearest: costs 2 GT)", "Cat or Barrel, which would you buy, I ask the woman with the pipe", "NOTHING"),
     ("The Barrel (cheapest: costs 4 CC); The Sleeping Cat (costs 7 ST); The Priest (dearest: costs 2 GT)", "I take the Barrel in both hands. How heavy is it?", "NOTHING"),
     ("The Glass Marsh (4 days away); The Hanged Bridge (9 days away)", "I run down to the bridge and hide under it", "NOTHING"),
-    ("The Hanged Bridge (9 days away)", "I wait on the bridge until they open", "NOTHING"),
     ("The Glass Marsh (4 days away); The Hanged Bridge (9 days away)", "I pack rice for a week and set out for the marsh", "The Glass Marsh"),
-    ("The Glass Marsh (4 days away); The Hanged Bridge (9 days away)", "Has anybody ever come back from the bridge, I ask", "NOTHING"),
     ("The Well That Hums (right here, to go in)", "I throw a pebble in and listen", "NOTHING"),
     ("The Well That Hums (right here, to go in)", "I tie the rope round my waist and climb down", "The Well That Hums"),
-    ("Go to the Stone Yard", "I want to try my luck with a stone", "Go to the Stone Yard"),
     ("Drink what the river leaves (The Mud Landing: A ferrywoman boils river mud, and whoever keeps it down for three days wakes up hot.); Be counted among the dead (The Lime House: Some who lie a night in the pit there get up able to feel qi.)", "I crawl back to the pit and lie down in it again", "Be counted among the dead"),
     ("Drink what the river leaves (The Mud Landing: A ferrywoman boils river mud, and whoever keeps it down for three days wakes up hot.); Be counted among the dead (The Lime House: Some who lie a night in the pit there get up able to feel qi.)", "I drag my dead leg to the window and push at the shutter again", "NOTHING"),
     ("Drink what the river leaves (The Mud Landing: A ferrywoman boils river mud, and whoever keeps it down for three days wakes up hot.); Be counted among the dead (The Lime House: Some who lie a night in the pit there get up able to feel qi.)", "I ask the ferrywoman whom the mud has killed", "NOTHING"),
-    ("Go to the Stone Yard", "I ask the porter who has made money at the Stone Yard", "NOTHING"),
-    ("The Hans of Lantern Lane (Han Yi wants the key back)", "I tell him I'll fetch his key", "The Hans of Lantern Lane"),
-    ("The Salt Meeting (go there tonight)", "I ask who trades at the Salt Meeting", "NOTHING"),
     ("The Salt Meeting (in 4 nights: wait for it and go there)", "I haul sacks at the harbour until the night of the market", "The Salt Meeting"),
-    ("The Salt Meeting (in 4 nights: wait for it and go there)", "I sleep in a barn tonight and look for work in the morning", "NOTHING"),
-    ("Go home (leave the night market)", "I go out the back and change coats before I go home", "Go home"),
     ("Go with the Hill Dogs (they take you to their boss)", "Will you take me along? I want to join you", "Go with the Hill Dogs"),
-    ("Go with the Hill Dogs (they take you to their boss)", "I ask what their boss is like", "NOTHING"),
     ("Join the Hill Dogs (their test)", "I ask to be taken in", "Join the Hill Dogs"),
     ("Leave the Hill Dogs (for good)", "I leave the camp to buy food", "NOTHING"),
     ("Leave the Hill Dogs (for good)", "I'm through with this crew. I quit", "Leave the Hill Dogs"),
-    ("Challenge the boss (one bout for the crew)", "I call the boss out in front of everyone", "Challenge the boss"),
-    ("Cut on; Sell it to Fat Qian (brings 9 ST)", "Open it. All the way through", "Cut on"),
-    ("Cut on; Sell it to Fat Qian (brings 9 ST)", "I take the nine silver", "Sell it to Fat Qian"),
-    ("Cut on; Sell it to Fat Qian (brings 9 ST)", "I ask Qian what he sees in it that I don't", "NOTHING"),
     ("Win Old Ru's leave to read (Give him a verse he has not heard. Then two floors are open.); Go into The Salt Shelves", "I ask Old Ru if a rowing song counts as a verse, and sing him the one my mother had", "Win Old Ru's leave to read"),
-    ("Win Old Ru's leave to read (Give him a verse he has not heard. Then two floors are open.); Go into The Salt Shelves", "I ask Old Ru what kind of verse he likes", "NOTHING"),
     ("Work a shift (eight hours for the dyers, 4 CC. Carry water to the vats.)", "I take the hauling job", "Work a shift"),
-    ("Work a shift (eight hours for the dyers, 4 CC); Fish Floor (Down the ramp behind the net menders.); Rope Stair (Up past the vats.)", "I ask a net mender what they do down there", "NOTHING"),
     ("Work a shift (eight hours for the dyers, 4 CC); Fish Floor (Down the ramp behind the net menders.); Rope Stair (Up past the vats.)", "I stir the vats for them until dark and hold out my hand", "Work a shift"),
     ("Work a shift (eight hours for the dyers, 4 CC); Fish Floor (Down the ramp behind the net menders.); Rope Stair (Up past the vats.)", "I go further in, wherever most people are going", "Fish Floor")))
+AGREES = re.compile(r"(?:^|[.,!?“\x22]\s*)I(?:['’]ll| will| want to| ask to| offer to)? (?:accept|agree|sign|take|volunteer|join|pledge|apprentice|become|be taken in|work (?:for|as))\b"
+                    r"|\b(?:count me in|hire me|sign me up|take me (on|as|in)|accept me as|let me join|I.m in)\b", re.I)
 SELLS = re.compile(r"\b(?:sell|sold|trade|pawn|barter)", re.I)
 RECORDS = """{name} was in the middle of this: {title}. Only if {name} gave it up, ran off from it or betrayed it, one more line:
 LEFT | why"""
@@ -360,8 +334,8 @@ def closed(scene) -> list[dict]:
 
 
 def _way(kind: str, one: dict) -> tuple[str, str, str]:
-    """A way to wake has a riddle for a title: what it is, and which words mean it, stands in what people say of it."""
-    return kind, f"{one['title'].partition(' ')[2]} {one['place']} {one['who']} {one['about']}", f"{one['place']}: {one['about']}"
+    """Only the deed can start a way to wake. Its teacher and address are leads."""
+    return kind, one["title"].partition(" ")[2], f"{one['who']} at {one['place']}: {one['about']}"
 
 
 def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
@@ -380,13 +354,18 @@ def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
         every |= meets.meant(scene)
         if (rim := forbidden.edge(scene)) and forbidden.allowed(scene, rim):
             every[rim["title"]] = ("errand", "", "go into the first depth")
-        every |= {title: ("errand", f"{title} {job['who']} {job['about']} accept help yes agree", job["about"]) for title, job in families.asks(scene).items()}
+        willing = AGREES.search(words)
+        if willing:
+            every |= {title: ("errand", f"{title} {job['who']} {job['about']} accept help yes agree", job["about"]) for title, job in families.asks(scene).items()}
         giver = gives(scene, away(scene))
         for one in board(scene):
+            if not willing and words.strip(" .").casefold() != one["title"].casefold() and (one.get("own") == "crew" or "pay" in giver):
+                continue
             if one.get("own") == "crew":
                 every[one["title"]] = ("errand", f"{one['what']} join crew take taken test try prove accept", one["about"])
             elif "pay" in giver:
-                every[one["title"]] = ("errand", f"{one['title'].partition(' ')[2]} {one['place']} duty job errand board work", f"pays {_worth(giver, one)}")
+                if one["title"].lower() in words.lower() or re.search(r"\b(duty|job|errand|board|work|accept|sign for|take on)\b", words, re.I):
+                    every[one["title"]] = ("errand", "", f"pays {_worth(giver, one)}")
             else:
                 every[one["title"]] = _way("errand", one)
         if crew := scene.actor["data"].get("crew"):
@@ -400,10 +379,9 @@ def meant(scene, words: str, ask, more: dict) -> tuple[str, str] | None:
     every |= trades(scene, words) | more | cargo.meant(scene)
     if kind and not scene.stays:
         every |= {road["title"] + atlas.walks(words, scene.land["key"]): ("errand", road["title"], atlas.long(atlas.away(scene, road), scene.land["key"])) for road in roads.ways(scene).values() if roads.called(road["title"], words)}
-    if kind and not scene.stays:
         every |= beasts.meant(scene, words)
-    if kind and not scene.stays and (here := scene.place["name"]) in roads.ways(scene):
-        every[here] = ("errand", "", "right here, to go in")  # it lies before them, and "in" is enough to name it
+        if (here := scene.place["name"]) in roads.ways(scene):
+            every[here] = ("errand", "", "right here, to go in")  # it lies before them, and "in" is enough to name it
     return _means(words, ask, every)
 
 
@@ -432,6 +410,8 @@ def unheard(scene, name: str) -> str:
 def _means(words, ask, every):
     said = {word for word in re.findall(r"\w+", words.lower()) if len(word) > 2} - {"the", "and", "with", "for", "from", "who", "that", "into", "until"}
     every = {one: row for one, row in every.items() if row[1].lower() in words.lower() or said & set(re.findall(r"\w+", row[1].lower()))}  # only what they have named can be meant, and "take" names nothing
+    if not AGREES.search(words):
+        every = {title: row for title, row in every.items() if row[0] != "pupil"}
     if not every:
         return None
     things = "; ".join(f"{one} ({worth})" if worth else one for one, (_, _, worth) in every.items())
@@ -561,7 +541,7 @@ def now(scene, look: bool = False) -> str:
                 find += RIVAL.format(rival=rival["name"], act=mind.HOW[mind.toward(scene, rival, "weaker")])
                 world.change(rival["id"], place=scene.place["id"])
     frame = _far(scene, errand, mate, on["wrong"]) if "at" in errand else FRAME
-    return "(" + (frame + PARTS[on["part"] - 1] + find).format(**on | {"name": one["name"], "all": _all(scene, mate), "mate": mate["name"], "about": errand["about"], "how": how, "turn": signs.turn(scene), "what": find and treasures.told([there])}) + ")"
+    return "(" + (frame + PARTS[on["part"] - 1] + find).format(**on | {"name": one["name"], "all": _all(scene, mate), "mate": mate["name"], "about": errand["about"], "how": how, "what": find and treasures.told([there])}) + ")"
 
 
 def beyond(scene, rolls: list[dict]) -> str:

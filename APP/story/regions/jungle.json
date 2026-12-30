@@ -119,7 +119,6 @@
     "is": "getting the last pot to the people already across. Find the first turn of a Wheel in what you do. Keep enough of yourself to put the spoon down",
     "words": "spoon|feed|carry|supper|cross|trial|wheel|pot",
     "begins": "Old Seli closes {name}'s fingers on a warm spoon. A notch for every mouth. Half the notches are fresh. Mudi the elephant offers a knee to climb on.",
-    "dice": "BODY",
     "left": [
       "the pot still open",
       "a lid bound down",
@@ -147,7 +146,6 @@
         "place": "The Rope Ford",
         "hour": "nightfall",
         "events": 2,
-        "changes": true,
         "about": "A carrier is holding the rope steady for everyone. The flood is at his lips. He says he could hold it all night.",
         "work": "Take the pot over. Root can put heels down into the stone. Furnace can keep the taste of heat. Follow whichever Wheel answers the work. Get the carrier to lift a foot before he drowns."
       },

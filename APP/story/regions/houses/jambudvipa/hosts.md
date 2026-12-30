@@ -215,26 +215,22 @@ The general has hired men to take the palace. They are coming up the back lane a
 is: a day to learn what a penniless traveller did in the war and announce her by a title that will seat her above a prince
 words: announc\w*|titles?|introduc\w*|travell?er|tea|kitchen|steps|escort\w*|present\w*
 begins: {name} walks up the Kitchen Steps alongside a barefoot woman who has come to ask the palace for a meal.
-dice: WORD
 end: the White Host looks out of the cup and names the order of the seats, and {host}, comes to dress the successful candidates for supper
 ## The Kitchen Steps | morning
 The carpet is wet with dew. A woman with a bundle of washed linen stands looking at the orchard where two armies once camped. She has walked nine days to collect her last week's wages as a laundress.
 Each candidate must bring a poor traveller to the palace and find them a true title of honour. This woman washed uniforms for both armies and brought news between them. Get her account before the kitchen doors close at noon. Anything said before three listeners holds in court, including an admission of spying.
 - The laundress carried a dying soldier's last words to his brother across the lines. The brother has come to thank her. He asks {name} to call the other old soldiers over to hear it too. They can vouch for the woman's courage, but their captain hanged two men for carrying messages across those lines.
 - The laundress asks {name} for a week's wages before she says another word. The last candidate to bring her here won a sash by praising her for working for nothing. The pay clerk has refused her claim ever since. She has walked the road twice now and needs the money to get home.
-+ The laundress asks {name} when they first worked for someone who refused to pay. She wants them to tell the other candidates the story so they understand why she has come so far for a week's wages. If they do, she will tell them about the men she saved. Three professional gossips are sitting on the steps.
 ## The Rolls of Honour | noon
 The keeper of the rolls has laid out the names of everyone honoured for the peace. The prince who paid for the washing appears on six leaves. The woman who did it sits on the floor to rest her feet.
 Find proof of a deed that deserves a higher seat than the prince's gift of money. The laundress smuggled men too sick to walk home in her linen carts. The keeper will hear one witness before he shuts the rolls. A witness who lies here loses the right to speak for anybody again.
 - A former prisoner offers to tell {name} how the laundress got him home under wet sheets. His captors still have a claim on his labour. Their steward has followed him in with the rope that bound him. The prisoner asks {name} to pay off the last year of his service before calling him forward.
 - The prince's mother can prove who drove the carts because she rode in one herself. She asks {name} to give her son half the credit for lending the horses. The laundress says she stole them. The keeper is reaching for the leaf that lists the thieves still wanted by the prince's stable master.
-+ Somebody who once got {name} out of trouble steps forward to testify. The keeper will accept that person's word for the laundress if {name} explains exactly what help they received. He wants to know whether their benefactor also helped people escape the law. If so he must cut the name off the roll.
 ## The Head of the Tea Table | evening
 A prince sits in the place of honour beside the throne. Shvetaka pours the first cup. A pale face comes up through the tea and looks from the prince to the woman in her clean working clothes.
 Announce the laundress by one title and say what she did to earn it. The White Host, the god in the cup, awards the higher seat to whoever did more to get the soldiers home. A false title sticks to the speaker for life. A true one that beats the prince's wins a sash and a place here.
 - The prince offers {name} a purse heavy enough to buy the laundress a shop if they call her his faithful servant. She would like the shop. The god asks who gave the order to get the men out. If the prince takes the credit he keeps his seat and {name} goes home tonight.
 - A survivor calls from the foot of the table. His wife drove the second cart and died on the road. He wants {name} to give her an equal share of the title. The god will count only the men each woman carried if the credit is divided. The prince paid for the passage of more than half.
-+ Shvetaka asks {name} for the title they would have given the person who first made them welcome when they had nothing to offer in return. He will let the laundress take that title if they tell the company why it fits them both. The god will hear the whole story, including what made {name} so poor, or judge by the numbers alone.
 
 # Bouts
 custom: first_blood

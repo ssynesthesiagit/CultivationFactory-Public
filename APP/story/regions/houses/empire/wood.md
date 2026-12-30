@@ -219,26 +219,22 @@ A root has risen under an imperial cart of iron bars. Turn the root aside before
 is: a walk into the wood with the iron left in Splinter, to ask one tree for a branch and settle what is owing for it
 words: ask\w*|branch\w*|tree\w*|wood|leav\w* (?:the |my )?iron|forest
 begins: {name} steps over a line of little red leaves laid end to end in the dust of the Iron Fair.
-dice: WORD
 end: a branch comes out into the sun in a pair of hands and {host}, takes his hat off to it
 ## The Last Bare Yard | morning
 On the far side of the line the first leaves are just overhead. A smith turns out the pockets of a very grand advocate. All the little things coming out are laid on a board in order of size.
 Leave all iron with the smith. Ask a tree its name, use it when asking for the branch and say exactly what the wood will become. The tree can insist on seeing the finished work. A candidate who promises one use and puts the branch to another loses their place in the sect.
 - The advocate offers {name} the name of an oak that will answer before noon. In return he wants a branch long enough for a gallows. The condemned man's wife is sitting under the oak, waiting for news of an appeal. She asks for one more day. The trial ends this evening.
 - An old dog follows {name} to the line with an iron hook in its jaw. The smith offers to remove it for the first shaving off their branch. A hunter recognises his lost hound and asks them to leave the hook alone until he can fetch a muzzle. The tree ahead has just begun to say its name.
-+ On the smith's board {name} recognises an iron tool they once borrowed and lost. The smith says its owner went into the wood to work off the cost of replacing it. He can call them back now if {name} will take over the debt. It will cost every coin they brought for the tree.
 ## The Asking Side | noon
 The tree turns a little to bring a smooth patch of bark level with the candidate's face. On the rough side a clerk waits with a brush to write down the bargain.
 The tree speaks its price on the smooth side. Hear it out. Anyone who interrupts agrees to everything the tree goes on to ask. After it finishes the candidate may bargain or walk away empty-handed. Call the clerk round from the rough side to witness the final terms. The sect will enforce every promise the clerk records.
 - For the branch the tree wants one day of {name}'s labour every spring, walking ahead to warn the people in its path. It draws breath to say how many years. The clerk starts to write "for life" and asks {name} to correct him now if that is wrong. The tree is still speaking.
 - The tree asks {name} to find a dry home for the family of squirrels in the branch before evening. The innkeeper offers her loft if they will stand surety for the grain stored there. Last winter this family ate through a farmer's whole supply of seed. The squirrels are already carrying their bedding down.
-+ The tree asks for leave to put a root across the sill of the house {name} once left for good. They remember who stood in the door to see them go. That person still lives there. The tree offers the branch for a promise to move the household next spring, even if that means going home in person.
 ## The Giving Side | evening
 The sun has got under the wood and picked out one low branch in red. At its root a pale circle shows, fine as the line round a wrist where a bracelet has been taken off.
 Pay what was agreed or find somebody willing to pay if the candidate fails. The clerk names that person in the deed. A pale ring closes round the branch when the tree is satisfied. Catch it in both hands as it falls. Tearing it loose early bars the candidate from the wood for life.
 - An old man reaches out under {name}'s hands. He paid for this branch thirty years ago with the use of his right hand. He will accept half if {name} asks the tree to split the wood lengthways. The tree says it can do that, but only one half will be strong enough to bear weight.
 - A nest in the branch holds three eggs. The tree asks {name} to wait for the birds to come home before moving it. The smith calls out that he will close the trial in ten breaths. He can keep the line open for the price of the whole evening's work his men will miss.
-+ The clerk reads out the name of somebody who once stood surety for {name}. They remember the day that person had to pay up for them. The tree will take the same person's word again and let {name} carry the branch away at once. It will send the bill to their old friend tonight unless they find another way to pay.
 
 # Bouts
 custom: ring_out

@@ -220,26 +220,22 @@ The founder's sword has loosened on the summit. A fall would send it through the
 is: a climb up the mountain of the dead to find one sword willing to let go, and a descent in its company with the whole school looking on
 words: climb\w*|swords?|handles?|take a blade|go up|draw\w*
 begins: {name} accepts a strip of sleeve and puts a foot on the lowermost guard.
-dice: BODY
 end: the point crosses the last tile in Whetstone and {host}, offers the pair of them one chair
 ## The Lower Grips | morning
 There is scarcely room to set a foot between the hilts. Cord makes a good step and ivory rolls. A little way up, all the tassels turn their ends towards the newcomer at once.
 Climb past the red tassels to the swords free to choose a bearer. Wrap a strip of sleeve round a grip before trusting your weight to it. Bare handles can close on a hand hard enough to take the skin off. Any sword pulled clear must cut something before it goes back into the ground.
 - The climber below {name} has put a foot on a loose ivory grip and spun all the way round it. The tassel is tight across his throat. He holds up his strip of silk for {name} to take and pull. The blade under {name}'s other hand is coming loose. The pull will finish the draw.
 - A man selling breakfast cakes offers to point out the loose grips if {name} will carry his tray to the top. He has two sons on the slope who have had nothing since yesterday. The tray needs one hand to keep it level. The next stretch has no footholds at all.
-+ A grip under the silk bears the mark of the person who taught {name} their first trade. They remember the firm hand that guided theirs through the first day's work. The sword offers to guide them up the same way if they take the silk off. A strip of skin hangs from the bare grip.
 ## The Red Tassels | noon
 Above the last red knot the stone is worn into basins by kneeling. The air smells of hair oil and hot brass. Down on the promenade the spectators put up fans to keep the sun out of their eyes.
 Choose a handle and pull. A willing blade comes out easily and may demand a price for its service. If two candidates grip it together it chooses between them. If someone boasts of their skill the dead owner may rise to test it. A climber who leaves without a sword has no place in the school.
 - A sword loops its cord round {name}'s wrist. Another climber has had her hand caught in the other end since yesterday noon. She begs them to cut the cord and set her free. The sword has promised to go down the mountain with the first person who will leave her tied here for stealing it.
 - A sword with a pearl at its pommel comes up an inch for {name}. Its point passes through the ring of a little brass blade and the two rise together. The steward calls up that each candidate may bring down one sword. A rival offers to free the brass blade if she can keep the one with the pearl.
-+ A sword repeats the praise {name} once accepted for somebody else's work. It comes loose as far as the point. The dead owner rises from the earth to ask for a demonstration of the skill they claimed. He will release the sword for an honest account instead, loud enough for the spectators below.
 ## The Public Stair | afternoon
 Two lines of white sleeves hang over the rail all the way down to the tea garden. A silk case lies open at the bottom. The sword rests in the hand with the pleasant weight of a full cup.
 Bring the sword down in the hand that drew it and make the first cut before putting it away. A sword held too tightly may turn the wrist and challenge a spectator. Hold too loosely and it may leap to someone else. The candidate who arrives with an empty hand goes home.
 - A handsome bearer on the upper landing holds a thumb out to {name}. The first courtesy is his by seniority, he says. The next man down holds out a little card saying that whoever cuts a thumb of this family takes over its quarrel. The point is inclining very prettily towards the offered nail.
 - The sword in {name}'s hand strains back towards a second smaller sword bound in the same colours. Its old owner carried the two together. The steward offers to bind the first to their wrist so it cannot fly back. His licence hangs from the cord. If he ties it on, the sword belongs to him.
-+ The person who received the first fine gift {name} could afford has brought it to the steps to show the crowd. The blade turns in their hand to make its first cut through the gift. The owner begs them to turn it aside. The only other thing in reach is {name}'s thumb.
 
 # Bouts
 custom: first_blood

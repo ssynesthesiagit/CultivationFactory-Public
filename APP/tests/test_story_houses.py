@@ -12,6 +12,16 @@ def test_a_duty_is_done_with_somebody_and_ends_in_merit(play, monkeypatch):
     monkeypatch.setattr(standing, "ATTAINED", {1: 20, 2: 20, 3: 20})
     who, world = disciple(play)
     start, duty = world.now, next(row for row in play.game.view(who["party"], who["player"])["standing"]["board"] if row["place"] != "Merit Hall")
+    with monkeypatch.context() as m:
+        lamp = "Sit with a lamp that is going out"
+        m.setattr(standing, "board", lambda _: [dict(duty, title=lamp)])
+        scene = gm.Scene(world, who["party"], who["player"])
+        assert not standing.meant(scene, "I hold up my clay lamp.", lambda *_: lamp, {})
+        assert not standing.meant(scene, "I ask how much the lamp duty pays.", lambda *_: lamp, {})
+        pupil = {"Ask Elder Li to take you as a pupil": ("pupil", "Elder Li pupil", "a roll")}
+        assert not standing._means("I ask the elder where a pupil starts.", None, pupil)
+        assert standing._means("Take me as your pupil.", lambda *_: next(iter(pupil)), pupil)[0] == "pupil"
+        assert standing.meant(scene, "I accept the lamp duty.", lambda *_: lamp, {}) == ("errand", lamp)
     merit = int(duty["pay"].split()[0])
     seen = play.act(who, "The way there.", "TIME | 1 hour\nGO | Baizha", kind="errand", text=duty["title"])
     mate = world.named(seen["standing"]["errand"]["mate"], "person")
@@ -58,7 +68,7 @@ def test_whoever_belongs_to_no_house_gets_into_one_at_its_gate(play, monkeypatch
     assert not look(mortal_)["door"] and goes(mortal_)["door"]["trial"] == land["starts"]["trial"]
     seen = play.act(mortal_, "A brush.", "TIME | 1 hour", kind="door", text="")
     assert (seen["you"]["trial"], seen["you"]["sect"], seen["door"]) == ("waiting", "empire/bells", None) and land["law"] in play.asked[-2]
-    assert play.act(mortal_, "Ropes.", "TIME | 1 minute", kind="climb", text="")["place"]["name"] == land["gate"]
+    assert play.act(mortal_, "Ropes.", kind="climb", text="")["place"]["name"] == land["gate"]
 
     who, _ = disciple(play)
     with world.saving():
@@ -351,9 +361,11 @@ def test_a_cave_is_taken_in_one_bout_and_others_come_for_it(play, monkeypatch):
     assert not seen["fight"] and cave(seen, "Kettle Hole")["holder"] == comer and f"Kettle Hole belongs to {comer} now" in str(seen["lines"][-3:]) and "good room of their own" not in str(play.game.view(who["party"], who["player"])["you"])
 
     friend, _ = disciple(play, land="ladder", party=who["party"])  # of those who are together only one at a time has a bout before them
+    who["party"] = world.thing(who["player"])["data"]["party"]
     waits, theirs, said = lambda: play.game.view(who["party"], who["player"])["fight"], lambda: play.game.view(friend["party"], friend["player"]), lambda seen: str(seen["lines"][-9:])
     world.bodies.goes["won"] = 1
     keeper = cave(play.act(who, "A spade.", "TIME | 1 hour", kind="cave", text="The Low Cough"), "The Low Cough")["holder"]  # two seasons later it may be another one
+    play.join(friend, who)
     assert {cave(theirs(), title)["shut"] for title in ("The Cold Cupboard", "The Window")} == {great.FIRST}
     play.act(friend, "They look on.", "TIME | 1 minute", text="I stick my spade before The Cold Cupboard.")
     assert waits()["names"][1] == keeper and theirs()["place"]["name"] == "The Low Cough"
@@ -367,12 +379,18 @@ def test_a_cave_is_taken_in_one_bout_and_others_come_for_it(play, monkeypatch):
         world.change(who["party"], data=data)
         world.set("caves", world.setting("caves") | {"The Window": {"who": friend["player"], "since": 0}})
     seen = play.act(friend, "Morning.", "TIME | 1 minute", kind="sleep", text="")
-    assert seen["place"]["name"] == "The Window" and "before the door of" not in play.asked[-2] and not seen["fight"] and f"{keeper} keeps The Low Cough" in said(seen)
+    assert seen["place"]["name"] == "The Window" and "before the door of" not in play.asked[-2]
+    who["party"] = world.thing(who["player"])["data"]["party"]
+    assert not seen["fight"] and waits()["names"][1] == keeper  # a bystander leaving cannot forfeit the other player's bout
+    play.join(who, friend)
+    assert not waits() and f"{keeper} keeps The Low Cough" in said(play.game.view(who["party"], who["player"]))
     seen = play.act(friend, "Morning again.", "TIME | 1 minute", kind="sleep", text="")
     assert seen["fight"]["bout"] and "before the door of" in play.asked[-2] and cave(play.act(who, "Mist.", "TIME | 1 minute"), "The Cold Cupboard")["shut"] == great.FIRST
     play.act(friend, "The kitchen.", "TIME | 1 minute", kind="part")  # whoever goes their own way walks off from it
     friend["party"] = world.thing(friend["player"])["data"]["party"]
-    assert friend["party"] != who["party"] and not waits() and f"The Window belongs to {seen['fight']['names'][1]} now" in said(play.game.view(who["party"], who["player"]))
+    loss = f"The Window belongs to {seen['fight']['names'][1]} now"
+    assert friend["party"] != who["party"] and not waits()
+    assert loss in said(theirs()) and loss not in said(play.game.view(who["party"], who["player"]))
     assert not play.act(friend, "The stair.", "TIME | 1 day")["fight"] and not play.act(who, "Mist.", "TIME | 1 day")["fight"]
 
 
@@ -431,9 +449,9 @@ def test_every_town_can_read_and_only_one_reader_finds_the_odd_thing(play, monke
         scene.on_go([], lib["title"], lib["floors"][0], lib["town"])
         line, found = libraries.odd(scene, lib)
         assert line in libraries.page(scene) and line in str(libraries.view(scene))
-        choice = next(k for k in libraries.meant(scene) if line in k)
+        choice = next(k for k in libraries.meant(scene, "") if line in k)
         libraries.act(scene, [], choice)
-        assert line not in libraries.page(scene) and choice not in libraries.meant(scene)
+        assert line not in libraries.page(scene) and choice not in libraries.meant(scene, "")
         if isinstance(found, str):
             assert found in scene.actor["data"]["passes"]
         else:

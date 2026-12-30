@@ -219,26 +219,22 @@ A wedding party has opened the acrobats' vintage. Every guest is leaping in time
 is: a crossing of the stream on nine stepping stones with a brimming jar against the chest and a cup to be taken in company on every stone
 words: cross\w*|step\w*|stones?|jar\w*|take a cup|drink\w*|ford\w*
 begins: {name} lifts a jar to the breast, tests the weight of the wine against the lip and steps out over the water.
-dice: BODY
 end: the jar goes down on the far bank and {host}, stoops to share a drink over the rim with the last cousin
 ## The Three Long Steps | morning
 The stones are laid just a little further apart than a person walks. Each has a relative on it with a flask and a pair of cups. In the shallows two men hold a blanket between them.
 Carry the jar open. Each cousin pours from a separate flask. Both cups must touch the lips together or the cousin rolls the loose stone underfoot. The family sends anyone who spills wine home for good. The two men with the blanket catch falling candidates before the current takes them under the house.
 - The first aunt holds a cup to {name}'s mouth with a live wasp on the inside of the rim. Her own cup has a second one. She begs {name} to blow both off together. A breath will carry them straight back among the relatives waiting on the next two stones. She has begun to tilt the cups.
 - The young man on the second stone has jammed his foot in a crack and cannot reach {name} with the cup. He asks them to lean the full jar against his chest and pull him free. His grip is slipping. If they call the blanket men to lift him out, there will be nobody here to share the drink.
-+ A cousin proposes a toast to the person {name} once had to leave behind on the road. He saw them part and offers to tell {name} what became of that person if they stay for a second cup. The first cup has already set their knees shaking. He leaves on the next cart to Shuangta.
 ## The Turn in the Middle | noon
 Here the current runs over the next three stones in a thin sheet. Small fish dart between the cousins' bare toes. The wet stone feels like soap.
 The wine here remembers the dance of the people who trod the grapes. At each stone both drinkers must follow the steps their feet begin to make. They may hold each other up, but the candidate must keep the jar full through every turn. A single spill ends the crossing for good.
 - The man facing {name} recognises his late wife's dance in the first step. He asks to lead the whole turn himself so that he can feel her dance with him again. The dance ends with a bow low enough to touch the stone. He will need both hands on the jar to get up again.
 - A hired treader on the next stone has gone all season without pay. He refuses to share a drink with {name} until somebody agrees to stand up for him at dinner. The aunt who hired him says anyone who gives such a promise can pay the wages out of their own pocket.
-+ The wine brings back the dance {name} learnt from somebody they once loved. They remember exactly where their teacher used to stumble. The cousin opposite has a stiff knee and asks to be warned before the difficult step. To show him where to put his foot, {name} must stand on one leg in the current.
 ## The Short Ones | afternoon
 The last three stones are so close that the heels catch on the one behind. The bank comes up very high from this angle. Above it a little row of chins rests on the rail of the drying yard.
 At each of the last three stones a cousin jumps from the rail with two cups. The candidate must catch the cousin against one shoulder while keeping the open jar upright against the other. Both must then stand and drink together. The first drop lost from the jar sends the candidate home.
 - A very big cousin on the rail asks {name} to brace for his weight. His little sister offers to slow his fall with a strap round his middle if {name} promises her a share of their first wages. The leather is tearing at the buckle. If it snaps she will go over the rail with him.
 - A gust catches a cousin's open parasol as he jumps and carries him towards the deep pool. He calls for {name} to throw him the end of their sash. He cannot swim. The sash holds the base of the jar against their hip and there is only time to undo one knot.
-+ The last cousin asks {name} to catch him under the arms. They remember the last time somebody fell within their reach and what it cost to try to save them. The cousin sees them hesitate and offers to jump feet first instead. That will spare their arms, but his heels will come down beside the jar.
 
 # Bouts
 custom: plain

@@ -86,7 +86,7 @@ def goes(scene, marks: list[dict], title: str) -> str:
     scene.on_go(marks, title)
     for each in (master, pupil):
         world.change(each["id"], place=place["id"])
-        world.learns(scene.ids, each["id"])
+        scene.learns(each["id"])
     one["data"]["hall"] = {"event": title, "at": place["id"], "until": world.now + DAY, "round": 0, "days": far, "home": home}
     _faces(scene, pupil["id"])
     return GOES.format(**_words(scene, one) | {"pupil": pupil["name"], "known": pupil["about"].rstrip("."), "away": atlas.label(far), "by": by, "how": how, "clock": clock_label(world.now)})

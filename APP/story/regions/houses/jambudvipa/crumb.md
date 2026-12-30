@@ -214,26 +214,22 @@ The loft has caught fire. The old birds who flew in the siege have gone back for
 is: a hearing at Baker Thangam's oven to win a whole cake with a new opinion about the pepper crop against every earlier version the crows can recall
 words: opin\w*|pepper|cake|speak\w*|queue|bread|bake\w*|argu\w*|sell\w*
 begins: {name} steps onto the first brass stud in the Pepper Queue and gives White Fan their name.
-dice: WORD
 end: the tasters hold up both hands for a whole cake, and {host}, flies down with a spoon
 ## The Pepper Queue | morning
 Fresh bunches of pepper lie on a mat beside the oven. The green berries have been stripped off one long stem. Thangam invites the candidates to count the places where a berry ought to have grown.
 Each candidate must offer an opinion of their own about this year's pepper before quoting anyone else. White Fan calls it up to the loft. The first speaker keeps the right to argue it at noon. A candidate who repeats a paid opinion without naming the oven of first sale loses the hearing and goes home with a crust.
 - A picker shows {name} the patches of rot on the backs of the bunches. She wants them to say that the merchant who packed the good side out should pay for the bad berries. It might earn a cake. The merchant is her father. He says she will lose her place in the garden if the charge is spoken aloud.
 - A man ahead of {name} in the queue can see the pepper mat only when the crowd parts. He asks them to call out how many berries are missing. He has a thought about the size of the harvest and needs the count to prove it. If he gets it right he will have first claim on the argument about the missing berries.
-+ A woman in the queue remembers a meal {name} once had to earn the hard way. She asks them to tell the candidates how they earned it, to shame a grower who pays his pickers only in food. He offers {name} a look at his private count of the crop to keep the story out of the queue. White Fan is coming down the line.
 ## The Loft Shutters | noon
 Above the oven the shutters swing out. Row after row of crows leans forward in the smell of burnt flour. Out of one black beak comes the cracked voice of a gardener who died before this crop was planted.
 For each opinion the loft calls down the nearest earlier ones in the voices that sold them, giving the oven each time. The candidate must tell the tasters precisely where the new thought begins. Three knocks on the shutter end the answer. Anyone who gives away the new part to another speaker loses all claim to it.
 - A crow calls down the very words {name} put to White Fan. He says he heard them at the temple oven last year. Its baker calls up that he was away burying his wife that day. He will swear the oven was cold if {name} asks. His apprentice, who opened it to feed the mourners, begs them to let it pass. She took the flour without leave.
 - A widow recognises her husband's voice in an old opinion on pepper rents. She lost her garden because the landlord swore her husband died before he could object to the rent rise. She asks {name} to spend the rest of their hearing getting the crow to tell the court the date. She could recover her garden. The first knock sounds above the shutters.
-+ One of the crows gives back a judgement {name} once made about somebody they knew well. A merchant sold those words here for a cake and used them to persuade pickers to leave that person's service. The taster offers {name} the rest of this hearing to claim the words as their own and say whether they still stand by them. The pepper question will have to wait for another day.
 ## The Mouth of the Oven | afternoon
 Thangam draws out a round cake freckled with black pepper. A taster puts a knife across it. Above him the last crow still listening draws one foot up into the feathers of her breast.
 Each candidate has one last chance to state the whole opinion with the part that is new. The tasters call the size of the loaf. A whole cake wins a perch. The baker catches the winning words in a jar to sell to the merchants. Once the lid goes on, even their author must name this oven when repeating them.
 - The taster offers {name} the whole cake if they can name a garden where the opinion could be put to the test before dark. A woman offers hers. Her pickers call across that they have been out since dawn and will have to climb the vines again for nothing if the merchants come. The knife presses into the crust.
 - A young baker asks {name} to let her catch the answer in her own jar. A first sale under her own oven's name will let her open a shop. Thangam says she can keep the jar if she gives the winner a cake of her own. The young woman has only the cake she was taking home for her family's supper.
-+ The last crow knows the voice of a person whose good opinion once mattered to {name}. She can repeat what that person said about them when they parted. She asks for the first bite of the cake in return. Thangam reminds the queue that whoever eats first wins the perch. The crow says she flies to the island tonight and will stay there.
 
 # Bouts
 custom: first_blood

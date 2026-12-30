@@ -219,26 +219,22 @@ The village is losing roof tiles to a wind that sucks them up a passage inside t
 is: one barefoot circuit of the peak by the iron chains and the single log, back to the lower lamp ahead of the fog
 words: chains?|barefoot|round the peak|circuit|climb\w*|log|take off my shoes
 begins: {name} leaves their shoes on the lip of the stone lantern and steps onto the first link in bare feet.
-dice: BODY
 end: the flame of the lower lamp comes into view between two wet rocks and {host}, holds out a shell full of salt
 ## The Hanging Chains | morning
 The links are broad enough for both feet till the chain leaves the rock. Up there they turn edge on. Far down in the valley a white strip lies across the river and fattens at both ends.
 Climb to the notch and come off the chains on the cedar side. The party may use each other's backs. Anybody going down a link they have climbed finds it laid flat against the cliff with their toes behind it. A horn from the notch marks the first rise of fog. Those still on the lower chain then will need a short cut.
 - A man climbing ahead of {name} has got his big toe into the iron ring that joins two lengths of chain. He can lift his weight on {name}'s head for a moment to slip it out. Down below a woman is already using the back of {name}'s knee for a step.
 - A long nose sticks out of the notch. Its owner is offering a pull up by the hair to the first candidate willing to wager their nose against his on who gets round before the fog. He has a handful of {name}'s hair already and wants to hear the stakes said clearly.
-+ The knot on a pack beside the chain brings back the day somebody packed for {name}'s first journey away from home. Their old travelling companion is on the ledge, too tired to carry that same pack any further. They offer to show {name} a short cut in return for taking it. The bottom is pulling away under the weight.
 ## The Log Above the Trees | noon
 The top has been worn smooth down the middle and the bark at either side peels away in great chewy strips. A shell sounds on the far side. The geese lift out of the trees below in a white sheet.
 Cross the single rolling log before fog hides the far stump. Weight on the far end steadies it. A fall into the trees leaves one way back into the trial, along the branches to the far side. The cedar folk keep anything that lands in a nest. A climber who cannot get out owes them a season's service for a rescue.
 - A very fat man has got to the middle lying flat. His bare feet work up and down behind him and the log inches round. He invites {name} to walk on his back and stand on the far end to hold it still. He has a row of fresh cupping blisters down the spine.
 - A cedar neighbour meets {name} halfway with a goose to pay a debt to the lord. He will hold the log steady if they take the bird now. It has a heavy purse tied to its feet and needs both hands to hold it. His wife calls from the stump that the purse contains her savings and she wants them back.
-+ Below the log a gambler calls the name {name} once used to hide from somebody. They remember the last time they nearly answered to it in public. He offers to keep it from the geese that repeat every word at the toll gate if {name} will stop on the log and play him for their coat.
 ## The Wet Side | afternoon
 The first wisps get between the toes here. A runnel worn into the rock goes almost straight down towards the light of the lamp. Beside it hangs a very familiar stretch of chain, dry and easy to hold.
 Descend by the chute or make a fresh route on the crags. The dry chain is the morning chain. A climber who uses it again is disqualified. Anyone still above the Lower Lamp when fog covers it must stay the winter in the upper hut, feeding the stranded parties from their own share of rice.
 - A climber is stuck head first in the chute. He begs {name} to pull him out by the ankles before the water backing up behind him covers his mouth. The flood will sweep three people from the ledge below. They can hear a warning if somebody climbs out of the chute to call down to them.
 - Two lights show through the mist. Yuzuka calls to {name} to put out the upper one. A thief has moved her lamp to a dead end and the last party is following it straight into the fog. A man coming down with his hands full of eggs begs them to wait until he can see the next foothold.
-+ A shell carrier names the person who once fed {name} for nothing when they were far from home. They remember how hungry they were that night. Their benefactor has missed the turn above the chute. The carrier can go back for them if {name} stays to direct the other climbers here until he returns. Fog already covers his knees.
 
 # Bouts
 custom: no_qi

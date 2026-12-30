@@ -36,11 +36,11 @@ USED = """You read what a player says their character does, and which things the
     ("Old Fei; Hu Lan", "Water-Breathing Talisman", "The rope creaks. Hu Lan is already up to her knees in the well.", "I stick the talisman on her back before she goes under", "Water-Breathing Talisman | Hu Lan"),
     ("Old Fei; Hu Lan", "Water-Breathing Talisman", "\"And if I have to go down there again?\" says Hu Lan.", "I give her the talisman to keep", "NOTHING"),
     ("Hu Lan", "Smoke-Step Escape Bead; Moon-Dew Clarity Tea", "Hu Lan puts the kettle back on the coals.", "I pour myself a cup of the clarity tea and leave the bead with Hu Lan", "Moon-Dew Clarity Tea | me")))
-SEARCHES = """You read what a player says their character does and answer one question: what do they search? THE PLACE, if they look around it for something, or into, under or behind something there. The name of somebody who lies there, if they go through the clothes or the things of that one. NO, if they do neither.
+SEARCHES = """Is the player actually searching for hidden belongings? Answer THE PLACE for going through a room or probing a hiding place. Give a person's name for searching their clothes or possessions. NO for passing through, looking for a way or seat, touching an object, using it or simply looking around.
 
 """ + "\n\n".join(f"Lying there: {lie}\nWhat they do: {does}\nAnswer: {answer}" for lie, does, answer in (
     ("nobody", "I look under the floorboards", "THE PLACE"),
-    ("nobody", "I ask Hu Lan what she is looking for", "NO"),
+    ("nobody", "I look for a quiet corner to set down my kit", "NO"),
     ("nobody", "I go through his room while he sleeps", "THE PLACE"),
     ("Captain Ru (a gate captain); Ma Shi (a hired knife)", "I turn the captain over and go through his coat", "Captain Ru"),
     ("Captain Ru (a gate captain)", "I look at the captain and wait until he can speak", "NO"),
@@ -343,7 +343,7 @@ def called(scene, words: str, ask) -> tuple[str, dict | None]:
     if not (mine := [item for item in among(scene.items(one["id"])) if spoken(item, words)]):
         return "", None
     once = {item["name"]: item for item in mine if "uses" in item["data"]}
-    there = {other["name"]: other for other in (*scene.living, *scene.people()) if other["id"] != one["id"]}
+    there = {other["name"]: other for other in (*scene.living, *scene.in_view(words)) if other["id"] != one["id"]}
     names = lambda some: " | ".join(json.dumps(name, ensure_ascii=False) for name in some)
     used, _, whom = ask(USED, f"There: {'; '.join(there) or 'nobody'}\nThe things: {'; '.join(once)}\nBefore: {' '.join(scene.last.split()[-60:])}\nWhat they do: {words}\nAnswer:",
                         f'root ::= "NOTHING" | ({names(once)}) " | " ({names(("me", *there))})').partition(" | ") if once else ("", "", "")

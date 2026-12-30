@@ -50,7 +50,7 @@ def visit(scene, marks, site, stop=True):
         scene.on_go(marks, place["name"])
         pace.begins(scene, {})
     else:
-        scene.world.learns(scene.ids, place["id"])
+        scene.learns(place["id"])
         ages.observe(scene, marks, site)
     trail(scene, site["at"])
     if not stop:

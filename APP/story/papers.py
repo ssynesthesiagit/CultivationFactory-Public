@@ -92,7 +92,7 @@ def find(scene, kind, words):
     scene.paper = dice.choice(pool)
     p = every()[scene.paper]
     kept = "stays on the wall" if p["spot"] == "wall" else "is taken along"
-    return f"(Among the things here ({p['spot']}) this is read and {kept}. Show it in passing, its words appear separately. {first(p)})"
+    return f"(Among the things here ({p['spot']}) this is read and {kept}. Give it one sentence in passing. Its words appear separately. {first(p)})"
 
 
 def read(scene, marks, name):

@@ -214,26 +214,22 @@ Two captains hired groups of Crane archers to guard the same pasture. Now it tur
 is: a night dancing on one foot, changing places on the turn and shooting by ear at a sheep bone that hangs on a hair and knocks against a stirrup
 words: danc\w*|hop\w*|shoot\w*|loose\w*|turn\w*|bones?|stirrups?|one foot|rope
 begins: {name} takes a bow at the Hopping Rope, chooses a foot to stand on and waits for the first step.
-dice: BODY
 end: a hundred stirrups hang still in the dark, and {host}, dances along the row to make room for those who have hit their bones
 ## The Hopping Rope | evening
 The last of the sun shines through the white coats of the dancers ahead. The old man at the head of the line lifts a foot, and a hundred pairs of trousers fill with wind on the same side.
 Hop the rope on one foot with a strung bow in hand and stay up for a whole circuit of the seven carts. One may lean on a neighbour. Both go home if a second foot touches ground. Tell the frightened ones the truth. The dance that foretells a death is the one before battle. Tonight a fall costs only the entry fee.
 - A woman at the rope asks to put a hand on the shoulder of {name} for the hop. She has been up all night nursing her father and her good leg is shaking. The fletcher reminds {name} that if either of them puts down the other foot both will be out. She has spent her last sheep on tonight's fee.
 - The dancer beside {name} is dropping out. He offers to take their heavy war bow and give them his little hunting bow before he goes. It will save them a great deal of weight on the turns. The shepherd who lent him the bow points out that it takes a very good archer to hit a bone at eighty paces with it.
-+ A fletcher recognises the step {name} learnt from somebody they used to dance with. He offers to sing them all the way round to the tune the two of them liked best if {name} will say where he can find their old partner. A black bead hangs in his hair. It means he has promised somebody a death.
 ## The Stirrup Line | nightfall
 In the last of the light a sheep bone swings on a single horsehair beside each iron stirrup. The shepherds give the rope a shake. A little peal runs along it from one end to the other.
 The dancers change places at each turn, hopping one place to the left. Listen for the note of the new stirrup and sing it back before the next turn. A neighbour can give the note once. Three wrong notes put the singer out. A dancer may rest a foot between turns until the last light goes. Then everybody strings out for the shot.
 - The man beside {name} has sung two wrong notes. He begs for the note of his new stirrup. The woman on the other side has her lips to their ear asking for the same help. Each dancer may help just once. She paid the man's fee as well as her own and needs one of them to earn a place tonight.
 - A moth as big as a cap has settled in the stirrup ahead of {name}. Nothing sounds when the bone hits it. The shepherd offers to beat the moth out and shake the line again if {name} asks. Five dancers at the far end still have to sing their notes back. The second peal will drown them all.
-+ The rider beside {name} was there on a day when {name} held their tongue and let somebody else take the blame. She is about to miss her third note. She will tell the judges all about that day on her way out unless {name} sings it for her. Each dancer may help just once. The friend on the other side is struggling too.
 ## Eighty Paces from the Bones | midnight
 The lamps go out behind the shepherds. There is the sound of a bow creaking quite near your ear. Two places down the row somebody has started to cry, very quietly, in time with the knocking.
 On one foot, turn with the flight and hop one place to the left. Each dancer has one blunt arrow to hit the bone at their new place by ear. They must loose while the bone still swings. A hit ends the knocking. A miss costs the price of the bone and a place in the flight. Anyone who helps a neighbour must still make their own shot.
 - The man on the left of {name} has lost a place on the turn. Both are facing the same bone. He begs {name} to hop again and take the next one before it stops swinging. The little hop will put them square in front of a woman who has already drawn. She can hear the bone, and nothing else.
 - A shepherd calls to {name} from behind the targets. The bone at their new place has twisted up in its hair. He offers to give it a pull if they will wait until he can crawl out of the way. It still taps very faintly. The other dancers are drawing their bows. His daughter begs {name} to call a halt. That will cost the row another night's fees.
-+ The dancer next to {name} once gave up a place so that {name} could have it. Now their bow has cracked on the draw. They ask for the bow of {name} to make their one shot. They will hand it straight back. Two bones are still knocking, one much more slowly than the other.
 
 # Bouts
 custom: first_blood

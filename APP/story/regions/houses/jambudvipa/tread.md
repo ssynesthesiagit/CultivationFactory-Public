@@ -215,26 +215,22 @@ A whole city rests until nightfall on the one stone Hira leaves unmarked. Now th
 is: a day at the little end of a quarry lever, feeling through the heels when to lift a gate block free without bringing the weight of its old arch down on the cutters
 words: lever\w*|lift\w*|steps?|beam|heel\w*|quarry|take\w*|shoulder\w*
 begins: {name} follows Underbeam's prints down the Lever Steps and puts a shoulder to the little end of the beam.
-dice: BODY
 end: the last cutter rolls clear, the block settles on the sledge, and {host}, comes down the steps with a lump of wet dust
 ## The Lower Tread | morning
 The short end of a teak beam sticks through the hole in a fallen gate block. Six shoulders fit underneath it. Above, a row of elephants rest their forefeet lightly along the other arm.
 The block still carries the weight of the arch it held up. Each time the herd presses down the ground under the candidates' heels goes soft with the weight. Lift just as it hardens again and the block rises a finger. A shoulder put in early can be ruined for life. Anyone who steps out gives up their place.
 - The woman at the tip of the beam has carried stone for twenty years. She asks {name} to exchange places before the first lift because her bad shoulder will take less strain nearer the pivot. Out at the tip the wood travels twice as far. When {name} looks up they can see where the last bearer struck their head on the rock above.
 - A young bull on the long arm has heard that his father held this beam down alone. He asks {name} to call for the others to step back when he tries. A successful lift earns him his father's place at the head of a crew. If he slips the beam will drop on the six people underneath.
-+ The cutter kneeling at {name}'s feet recognises the way they brace for a load. He asks where the person who first taught {name} to lift lives now. He owes that teacher money and wants to pay it back. For an answer he will clear the loose grit from under their heels. A bailiff with orders to arrest the teacher is listening.
 ## The Wedge Hole | noon
 The sun has come round far enough to show the hollow beneath the stone. A cutter crawls in with a wedge held between his teeth. Through the wood one can feel him knocking it home.
 The cutters drive wedges in as the block rises to keep it from dropping back. Each candidate must hold the beam up until the cutter below taps twice. Heels begin to go numb. A neighbour may set a bare foot on yours to pass on the feel of the ground. If either goes down the cutter has only the wedge to save him.
 - A cutter taps twice beneath {name} and the woman beside them says she saw his wedge split. She wants them to hold on while she reaches down to put in a spare. Her share of the load will come onto {name}'s shoulder and the elephants above have begun taking their feet off the beam.
 - The man on {name}'s left has lost all feeling below the knees. He asks for a foot to stand on until the next double tap. A stone chip sticks out of his sole, sharp enough to cut straight into the foot beneath it. The surgeon says the only way to get it out here is to pull the man from under the beam and end his trial.
-+ Beneath the block a cutter starts the song they sang on a day when {name} had to part from somebody. He was there. He offers to tell them what happened after they left if they lower an ear to the wood now. When they bend, the weight they carry will pass to the tired woman beside them. The cutter is crawling out on the far side.
 ## The Sledge Bed | evening
 The runners scrape over the stone between the candidates' feet. The whole herd has come up onto the long arm. The roar that comes through the beam is the noise of a gate coming down.
 When the last wedge comes out the block bears the full weight of the old arch once more. The cutters must stay under it to guide the sledge. Each candidate must feel for firm ground and lift on that instant. Once the stone rests flat on wood the burden lifts. Anyone caught between the runners when it lands will lose a foot.
 - A cutter has trapped his sleeve under the near runner. He begs {name} to stamp on the heel of the runner and tip it up so he can get loose. That foot must come down inside the path of the sledge. The old bull at the tow rope can see only the back of the block and is taking up the slack.
 - The woman beside {name} feels the ground firm first and calls on them to lift. The man beneath her is her husband and she can see his back bending under the stone. The earth under {name}'s own feet is still giving way. If she heaves alone the block will roll onto the men on the far side.
-+ The foreman calls out the name of a person {name} once made a promise to. That person has come to claim it before the herd takes them in. The foreman offers to repeat the promise for {name} and have the whole herd stand behind it. He needs the exact words now. If the herd has to keep it for them, {name} will work without pay until the debt is settled.
 
 # Bouts
 custom: ring_out

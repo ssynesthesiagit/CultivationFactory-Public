@@ -208,7 +208,7 @@ def strikes(scene, words: str, ask) -> str:
     away = scene.elsewhere(words)
     far = [one["name"] for one in away]
     seen = lambda one: f"{one['name']} ({beasts.on(scene, one)['look']})" if "beast" in one["data"] else one["name"]  # it is told as "the white back"
-    question = lambda before: ASKED.format(there=", ".join([*(one["name"] for one in scene.living if one is not scene.actor), *map(seen, scene.people()), *far]) or "nobody", before=before, now=words)
+    question = lambda before: ASKED.format(there=", ".join([*(one["name"] for one in scene.living if one is not scene.actor), *map(seen, scene.in_view(words)), *far]) or "nobody", before=before, now=words)
     if ask(JUDGE, question(" ".join(scene.last.split()[-60:])), 'root ::= "BLOWS" | "NO"') == "NO":
         return ""
     who, whom, kind = ask(SIDES, question(scene.last), AGAINST).removeprefix("Answer: ").split(" | ")
@@ -369,7 +369,7 @@ def begins(scene, sides: list[list[dict]], kind: str, told: bool = False) -> str
     now = {"who": one["id"], "sides": [[each["id"] for each in side] for side in fresh], "bout": kind == "bout",
            "hurt": {str(each["id"]): each["data"]["stands"] for side in fresh for each in side if "stands" in each["data"] and not rested(each)}}
     if kind != "bout":
-        now["aside"] = [each["id"] for each in ready(scene, scene.people()) if each["id"] not in sum(now["sides"], []) and "beast" not in each["data"] and rested(each)]
+        now["aside"] = [each["id"] for each in ready(scene, scene.in_view()) if each["id"] not in sum(now["sides"], []) and "beast" not in each["data"] and rested(each)]
         wants = torn(scene, now)
         now["aside"] = sorted(now["aside"], key=lambda each: str(each) not in wants)[:STAND]
     for each in (each for side in (*fresh, fighters(scene, now.get("aside", ()))) for each in side if "body" not in each):

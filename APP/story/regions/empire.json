@@ -35,19 +35,21 @@
   },
   "power": "qi, the breath in all things, which a body can be woken to; whoever has it is stronger than ten who have not, and everything in the empire turns on it",
   "start": "Three Lanterns House",
-  "starts": {"trial": "At dawn climb all four thousand steps of the Cloud Stair with the others. Put in your hours at a clerk's desk, then spend the night in the rice fields. Pass and you'll have a grey robe, a terrace mat and regular work at the Granary.", "road": "You woke your power by yourself and never told the clerks. That is against the law, and hunters get paid for people like you. You begin alone on the road.", "town": "You have no power, and you want nobody over you. Somebody in this town can wake it in you without a sect. It is against the law, so ask quietly."},
+  "starts": {"trial": "At dawn set out on the Cloud Stair. Reach the top of its four thousand steps before the last bell. With each step the weight of its qi grows heavier. Pass and you'll have a grey robe, a terrace mat and regular work at the Granary.", "road": "You woke your power by yourself and never told the clerks. That is against the law, and hunters get paid for people like you. You begin alone on the road.", "town": "You have no power, and you want nobody over you. Somebody in this town can wake it in you without a sect. It is against the law, so ask quietly."},
   "gate": "Foot of the Cloud Stair",
   "host": "Elder Fan, a round, jolly and exact man",
   "trial": {
-    "is": "a climb up a stair of four thousand steps, and above it two more places, which are others for every climber, so that nobody can sell the answers",
-    "words": "climb\\w*|stairs?|steps?|go up",
-    "begins": "{name} starts to climb.",
-    "dice": "BODY",
-    "end": "it is over and the light comes, and {host}, is waiting with a brush, a page and a closed face",
+    "is": "four thousand steps up the Cloud Stair to the bell on the ridge before its last stroke, with the stair's qi pressing harder on every climber at every step",
+    "words": "climb\\w*|stairs?|steps?|go up|bell",
+    "begins": "{name} starts up the Cloud Stair with the others. Reach the top before the last stroke of the bell.",
+    "left": ["three hundred", "two hundred", "a hundred and ten", "sixty", "thirty", "fourteen"],
+    "count": "Of three hundred starters, {left} are still climbing.",
+    "along": {"lot": "Those on the stair", "count": 3, "is": "Beside {name} here: {along}"},
+    "end": "the last of the four thousand steps, the bronze bell overhead, the weight of the qi lifting. At dawn {host} meets {name} there with brush and paper",
     "stages": [
-      {"place": "The Four Thousand Steps", "about": "The stair above the court, wet stone going up into the cloud, each step a hand higher than is comfortable, roped on one side and open on the other.", "work": "It shows who carries another and who climbs over them. A step grows heavier under anyone thinking of a person they wronged. Other climbers are always within reach, and it is a long fall.", "hour": "morning", "events": 2},
-      {"place": "The Ledger Room", "changes": true, "about": "A long dry room inside the mountain, ledgers to the ceiling, one desk, one lamp, one clerk who does not look up.", "work": "A mistake or a favour is offered that helps the climber, and someone else will pay for it. What the climber has done stands on a page already, in a hand they know. The clerk never advises.", "hour": "afternoon", "events": 2},
-      {"place": "The Night Field", "changes": true, "about": "A flooded terrace under no moon, a post, a lamp with oil for one watch, and rice standing as high as a person.", "work": "Something in the rice speaks kindly, in voices it has eaten, some of them known to the climber. The lamp keeps it off. It can take a hand, a memory or a life, and it keeps every bargain.", "hour": "nightfall", "events": 2}
+      {"place": "The Four Thousand Steps", "about": "The broad lower stair rises past the sheds and gardens above the court. The summit bell is a glint of brass over the cloud.", "work": "Each step drives the weight deeper into the shoulders.", "hour": "morning", "events": 2},
+      {"place": "The Water Cuts", "about": "Halfway up, the stair winds among the cuts that feed water to the terraces. White rock throws the afternoon sun in the climbers' faces.", "work": "The weight of the stair's qi makes standing up from a crouch hard work.", "hour": "afternoon", "events": 2},
+      {"place": "The Bell Ridge", "about": "The last stretch runs along a cold bare ridge. The bell hangs from two red pillars above the top step.", "work": "Every step bears down harder now. Even the front runners use their hands. The last stroke is near.", "hour": "evening", "events": 2}
     ]
   },
   "standing": {
@@ -99,7 +101,7 @@
     "A prefect can tell from the way his host cuts a pear that he has lost a province. He will finish the pear. Give him a poor relation to take home and he may still save the family. The woman who cut it will go through the peelings for enough to stew.",
     "Cultivators rule. The Vermilion Audit maps and taxes dragon veins. Cultivate without a seal and your family pays for an untaxed root. By law all qi comes through Wood, Fire, Earth, Metal and Water. Each feeds the next and Water feeds Wood. Wood parts Earth, Earth dams Water, Water quenches Fire, Fire melts Metal and Metal cuts Wood. Pupils sing the Five Rectifications. They save towns from floods and fever. Ministers lock away the exceptions. Doubt the phases and you doubt the Throne. Examiners ask about proper Ways. Trades pay tax. Lower Ways earn wages and eat outside. Watched Ways need licensed masters under inspection. Licences for sealed Ways cover rites alone. Such houses teach the rest behind shut doors. Good families avoid them. The Jade Curtain, the secret police, hunts anyone raising corpses or binding souls. Foreign Ways go unlisted. Body refiners earn a mule's keep. After a spirit awakens in someone, even their mother washes the cup. Cultivators believe hardest. They ask your phase before your name. A gifted beggar stole a pill. Without a precedent it never happened. Examiners give receipts for bribes.",
     "Mortals are nearly everybody: of a hundred people hardly one has qi, and that one has the office, the seal and the last word. They dig, haul, cook, copy and bury. Cultivators are rare, watched and owed deference, and one of them can kill a street and be fined for the paving. Mortals have some hold over them through money and the right seal on the right paper.",
-    "The White Lotus Cloud Granary is a great sect of food, medicine and floating rice terraces. It feeds nine canal cities and never lets them forget it. In trial season it takes mortals with nobody behind them, because it needs hands. Its trial opens at every dawn of the season, at the foot of the Cloud Stair above Baizha. Most candidates fail. Some die.",
+    "The White Lotus Cloud Granary is a great sect of food, medicine and floating rice terraces. It feeds nine canal cities and never lets them forget it. In trial season it takes mortals with nobody behind them, because it needs hands. Its trial opens at every dawn of the season, at the foot of the Cloud Stair above Baizha. Most come back down on the disciples' ropes and can try at a later bell.",
     "Baizha, the White Lock, is the canal town under the terraces: weigh-locks, grain barges, boarding houses, pawnshops, trial tutors, bookmakers taking bets on who comes down in a basket."
   ],
   "money": "10 copper cash (CC) make 1 silver tael (ST); 10 ST make 1 gold tael (GT). The copper cash is the smallest coin. A bowl of noodles is 1 CC, a dormitory bed 2 CC, a day's haulage pays 3 CC.",

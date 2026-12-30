@@ -220,26 +220,22 @@ A man has bought both shores and claims the water between goes with them. Show t
 is: a crossing on a moving chain to a ship under way, a cup to keep full for the captain and the ship's flag to bring down
 words: board\w*|chain\w*|cross\w*|flag\w*|tea|clamber\w*
 begins: {name} takes a red pennant from the clerk and steps onto the first iron link.
-dice: BODY
 end: the ship shoots past the last tooth of the jaw, and {host}, takes the cup by the rim to look at the wet mark inside
 ## The Bight | morning
 The chain hangs from the rock to a timber float in the fairway. As the float rises and falls the links twist underfoot. Each bears the maker's name in letters just high enough to trip on.
 Get to the float before the trial ship comes abreast. Crawling is slow and perfectly respectable. Anyone calling for the tub pays the rower a season's wages and goes home. Show the pennant to get covering shots from shore. The crew have padded shafts and a very good view of the hands. They fly their own flag at the stern.
 - A candidate in front of {name} has wedged both feet in one link. His brother is bringing the rescue tub alongside. He offers {name} his share of the next haul to pull him free before his brother sees him stuck. It will take both hands and the ship is nearly level with the float.
 - The current called Little Sneak takes the float sideways. A loop of chain rises with {name} at the top and a woman hanging inside by her elbows. She can drop into the rescue tub for a season's pay or swing clear with a push from a foot. The next link is coming over on the foot that stays.
-+ The mark on the link under {name}'s hand is the mark of the smith who made the first tool they ever earned money with. The smith is in the rescue tub, calling for help. His hand is caught between two links. A jump into the tub will cost {name} the trial. The chain is beginning to tighten.
 ## The Tea Run | noon
 At the float a cook fills a clay cup to a black line just below the rim. A hook on the passing ship catches the loose end of the chain. The cook points to the captain waiting above.
 Carry the tea up the last moving reach and over the side. A wet rim counts as a spill. The hook runs aft along a rail and drops free at the stern. Anyone still on the chain goes under the rudder with it. A hand lent here entitles the lender to the first pull at the flag rope once aboard.
 - The woman ahead has hooked both elbows over the rail and balanced her cup on the back of her neck. She will kick a foothold clear if {name} takes her cup as well as their own. One spill costs them both the trial. Without the foothold {name} must swing round the hull by one hand.
 - The hook has caught in the rail. Men on deck are coming with a mallet to strike it loose. A sailor offers {name} a dry way aboard through the cargo hatch for a sip of tea. He has a brush to paint a lower line in the cup. The cook is watching from below.
-+ The tea smells of the last hot drink {name} shared with somebody they promised to come back for. That person is looking down from the rail. They drop a loop of rope and ask for a date this time. They will pull {name} aboard for a promise made before the crew. The hook is halfway to the stern.
 ## The Stern Castle | afternoon
 The deck slopes down towards a low chair in which the captain is shaving a piece of dried bonito into his mouth. The red flag streams from a staff behind him. A boy holds a looking glass up to the cup.
 Bring the full cup to the flagstaff, lower the flag and serve the captain. A spill or a drink before the flag comes down costs the trial. The crew defend the staff with kitchen tools. Lowering the flag stops all shooting. Hoist it again for each candidate.
 - One of the crew has fried a whole skate stiff as a board and stands swinging it by the tail. The captain offers {name} his knee for the cup if they let the man get a good blow in. He has a wager on how many blows the fish is good for. His knee is going up and down.
 - A second ship rounds the point with archers crowded into the bows. The trial ship's bowmen are drawing up to the ear. The flag rope falls loose into {name}'s hand just as the captain tells them to leave it flying until he can make out the colour of the other coats. Another candidate has a knife at the rope below.
-+ In the captain's mirror {name} recognises the person who once paid their passage away from home. They have come to collect the debt. They want the flag to fly until their own boat slips past the chain in the confusion of the trial. The captain calls for his tea. The next candidate is already reaching for the rope.
 
 # Bouts
 custom: plain

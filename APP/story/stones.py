@@ -177,7 +177,7 @@ def buy(scene, marks: list[dict], name: str) -> str:
     there = [each for each in _folk(scene) if each["name"] not in (land["keeper"], land["listener"]) and each["place"] == scene.place["id"]]
     if there:
         by = mortal.chance.choice(there)
-        world.learns(scene.ids, by["id"])
+        scene.learns(by["id"])
         stone |= {"by": by["id"], "offer": max(1, int(float(f"{stone['price'] * float(cut.partition(' ')[0]) * mortal.chance.uniform(*OFFERED):.2g}")))}
     one["data"]["stone"] = stone
     scene.on_time(marks, "30 minutes")
@@ -212,7 +212,7 @@ def cut(scene, marks: list[dict], sold: bool = False) -> str:
     if inside == "thing":
         there = treasures.there(world)
         what = treasures.draw(mortal.chance, 0, "strange", there) if mortal.chance.random() < MADE else treasures.draw(mortal.chance, stone["grade"], taken=there, luck=LUCK, land=scene.land['key'], place='ruin')
-        world.learns(scene.ids, treasures.lay(world, what, owner["id"], scene.land["key"]))
+        scene.learns(treasures.lay(world, what, owner["id"], scene.land["key"]))
         if not sold:
             marks.append({"type": "got", "text": f"{one['name']} now carries: {what['name']}"})
             if by:

@@ -214,26 +214,22 @@ The sixth bridge is rising through a street that swung out over it. Cut the wet 
 is: a turn on the tail rope of a street in the Underpier Wards, keeping the cook's ladle level while the houses either side of him come up at different speeds
 words: haul\w*|ropes?|ladle\w*|soup|lift\w*|pull\w*|street\w*|take hold
 begins: {name} steps onto the Cookshop Landing and takes the loose end of the tail rope round one hip.
-dice: BODY
 end: the sling crew makes the street fast, the cook pours out the ladle for supper, and {host}, reaches down to pull the last hands up
 ## The Cook's Window | morning
 The cook puts his longest ladle through a hole in the sill and fills it to a red line inside the rim. A fine skin of fat settles over the yellow broth. The floor begins to tip.
 The crew above lifts the houses on either side at different speeds. The cookshop hangs between them. Haul on the tail rope to lower the near end of the shop and pay it out to let that end rise. Keep the soup level with the line. A spill ends the trial. A rope wound round the hand can take the hand away when the street jumps.
 - An old man at the near end of the shop asks {name} to let him stay at his table for the lift. He cannot climb the ladder and the crew will charge him a day's wages to carry him up. His weight will help keep this end down until the far house starts to move. Then somebody will have to lift him.
 - The cook's apprentice has left a basket of live coals under the tail rope. She asks {name} to heave the rope clear while she crawls under to fetch them. One hard pull will tip the ladle. Already a black patch on the underside of the rope is spreading from strand to strand.
-+ A woman on the sill offers to push down on the ladle handle whenever the floor tips. She learnt the trick from somebody who once helped {name} to pass a test they dreaded. She wants to hear what that help cost them before she puts her hand out. The examiner can hear every word from his seat above the window.
 ## The Gap between the Houses | noon
 The dyer's roof on the left is level with the cook's window. On the right the potter is still shouting up from his ground floor. The strip of daylight between the two houses narrows with each pull.
 Walk the rope along a wet beam to keep it clear of the closing gap. Take up the slack whenever the dyer's house rises and give it back as the potter catches up. The soup must stay at the mark. A candidate may call for a halt once. Even then the houses will swing a handspan closer before they stop.
 - A hand comes up through the gap with a copper in it. A diver asks {name} to take his return fare and call a halt so he can climb out. He has found a crack in the pier. The dyer says the whole weight of his house will settle on that crack if the crew stops now.
 - The potter's wife has paid to come up first. Seeing the dyer's roof already above her she takes a knife to the rope that holds his awning out. It will fall across the cook's ladle. She offers {name} the knife to cut the awning loose at the other end. The beam to get there is green with slime.
-+ A shout comes from the dyer's roof. Somebody who let {name} down once when they needed help has caught their foot in the gap. They know whose hands are on the tail rope. They ask for the one halt now. At the far end of the beam the cook is pointing to the knot that must be untied before the street can rise the last few feet.
 ## The Underside of the Arch | evening
 The cook ducks under the stonework. The light from his fire falls on a thousand names scratched overhead by people who have spent the rains close enough to the arch to touch it from bed.
 The houses stop one after the other. Take the whole pull across the hips until the crew drives a peg through the eye of the rope. Even now a spoonful over the rim costs a place. Listen for knocks before giving the order to drive the peg. Once it goes home the space under the floor stays shut until the river falls.
 - The crew has the peg up when {name} hears the double knock of a diver asking to be pulled out. The cook says his son is below and offers his own bed for the season if they hold on. The man with the mallet says it is the loose end of a chain. The rope has begun to cut through the wrap at their hip.
 - The dyer's sling parts at the last splice. He calls to {name} to run the tail rope through his window so he can hitch his house to the shop. Without it the dye vats will go through his floor into the river. Below the sill the cook's wife is shaking her head and pointing to a split along the window frame.
-+ The last name cut into the arch belongs to somebody {name} once hoped to see again. The peg will cover a line below it giving the bank and house where they went to live. The crew will wait for {name} to get close enough to read it if they take three steps up the curve of the stone with the rope still round their hips.
 
 # Bouts
 custom: ring_out

@@ -219,26 +219,22 @@ A split in a glass tooth is spreading towards the dragon's jaw. Cut the tooth of
 is: the making of a hollow bead from a spoonful of white sand and one true thing spoken through a pipe while the glass is soft
 words: blow\w*|beads?|pipes?|melt\w*|say the truth
 begins: {name} puts their lips to a cold pipe at the stall and blows a blue thread straight out at the far end.
-dice: WORD
 end: the beads come out of the ashes, and {host}, holds up red silk for those that are whole
 ## The Lip Stall | morning
 The pipes taste of old coins. The blue wool at the end of each stirs in the hot wind off the bank. Somebody is trying to say a very long sentence on one breath.
 Practise saying one truth of your own through a pipe into a spoonful of sand. Your words leave furrows anyone can read. A lie turns one grain black for each person wronged by it. At noon the whole spoonful goes into your bead. Even if you tell the truth then, the black grains show for life.
 - A former headman lied about the grain he kept for himself in a famine. He begs {name} to trade half their white sand for his black grains before the magistrate's clerk comes to count them. He offers enough silver for a winter's food. Anyone looking at {name}'s bead will think the lies were theirs.
 - An old blower offers {name} a bent pipe so they can speak into the sand without the other candidates hearing. In return he wants a copy of the furrows pressed into wet silk. A dealer beside him explains quite openly that families will pay good money to learn what their relations said here.
-+ A candidate who lived next door to {name} has spoken about the night their family left home. His account ends with an accusation against somebody they loved. He offers to smooth the sand and begin again if {name} tells him why they really left. The other candidates have moved close enough to hear.
 ## The Little Mouth | noon
 The heat draws the skin tight across the cheeks. On the end of the iron a bead the colour of runny honey sags towards the floor every time the hand lets up.
 Turn the pipe so the ball of glass stays round. Blow one true thing about yourself into it. A lie cracks the bead and ends the trial. A helper can turn the pipe by invitation. Everything either person says into it stays in the glass, where a good ear can hear it for years.
 - The woman turning the pipe for {name} has started naming her debtors into a side hole. She wants a permanent record she can take to court. Let her finish and she will keep the glass turning, but {name} will have to appear before the judge every time she goes to collect.
 - A man opposite has blown a lie. A splinter of his bead sinks into the soft glass on {name}'s pipe. He offers to take it out with his tongs if asked. His hand is shaking. Kou reaches for the shears to cut the glass off altogether before the splinter can crack it.
-+ Only a word will fit in the breath {name} has left. The name of someone they once blamed for their own mistake comes to mind. Kou can lend them breath enough to tell the whole truth about that day. She wants to hear it first, in front of the person waiting behind them.
 ## The Bed of Ashes | evening
 Little mounds of ash stretch down the shelf under the dragon's lower jaw. Here and there a mound falls in with a soft tick. In the quiet afterwards the teeth overhead squeak against one another.
 Bury the bead in ash until it cools. It repeats the words you spoke into it once. Acknowledge them aloud to the examiner or the bead will split. The glass dragon above the bed sometimes speaks in the examiner's voice. A word addressed to the dragon costs the speaker their breath for life.
 - The next bead rolls into {name}'s ashes while its maker is away nursing a burn. The two will fuse if they cool together. A dealer offers to swear that he heard the maker ask {name} to move it. His price is a place close enough to hear both beads speak.
 - The dragon repeats {name}'s truth in Kou's voice and asks if they stand by it. Kou herself is bent over the far end of the shelf, out of earshot. The bead is almost cold. Answer the wrong voice and the dragon takes their breath. Wait too long and the bead will split.
-+ The bead repeats the cruel words {name} once said to a friend in front of a laughing crowd. That friend is tending the ashes tonight. They ask {name} to deny the words this time, even if it costs them the bead. They cannot bear to hear the others laugh again.
 
 # Bouts
 custom: ring_out

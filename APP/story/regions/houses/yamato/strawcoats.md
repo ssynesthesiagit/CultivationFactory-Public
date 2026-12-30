@@ -220,26 +220,22 @@ The tax boat took the wrong branch in the dark with soldiers hidden under the de
 is: one night to bring in the whole of a standing field with a party of strangers and get it under cover before the tax boat comes round the bend
 words: reap\w*|harvest\w*|sickles?|bring in|cut\w* (the )?(rice|field)|tax boat
 begins: {name} takes a sickle off the willow and puts a hand out into the circle of strangers to find who is next along the row.
-dice: BODY
 end: the boat noses in against a bank of cut straw and {host}, goes along the backs of the tired people with a scoop of the seed rice and a pocketful of string
 ## The Division of Sickles | nightfall
 A last streak of light lies across the standing rice. Beyond it somebody is putting up the price flags upside down for the night. Under the willow a dark circle of hands closes round the first bundle of straw.
 Each party signs for its row with thumbprints in a circle so the tax man cannot hang the first signer as a ringleader. Only strangers may work together. Declare an acquaintance now and change rows or both lose their chance. The first cut must be made without a light to keep the field hidden. A lost sickle costs the party a share of seed.
 - The man beside {name} has worked with everyone here except them. He offers the better of his two sickles if {name} will make up a new party with him at the next willow. It stands over the tax landing. He has a lord's crest inside his coat and the boatmen know him by sight. If he stays he cannot sign.
 - A woman points to the knife being passed round to prick thumbs for the circle. The man holding it is cutting the first signer's name into the handle for the tax man. She wants {name} to throw it in the river. The party must pay for the iron, and the first signer is her husband.
-+ The bundle of sickles bears a knot {name} learnt from the first person who trusted them with a blade. That same voice now offers to show them which bundle holds the good iron. If {name} admits they know their teacher they must find another row before dark. If they hide it and are caught both go home empty-handed.
 ## The Middle Rows | midnight
 Knee deep in black water between walls of rice, with cut ends scraping the shins and the smell of green stalks up the nose. The working line can be heard somewhere ahead by the little grunts at the turn.
 Cut low, bind the sheaves in pairs and pass them back to the bank. A dropped sheaf floats straight to the tax boat and tells the soldiers where to look. The tallest rice grows over deep holes left when the rebels tore out the old fence posts. Anyone who falls in needs a hand out before the mud closes round their knees.
 - A man with irons on both wrists is up to his chin in a hole. He bites the cord of the sheaf in {name}'s hands to keep from sinking. If they pull him out he will show them a dry passage under the bank where the tax man never looks. His guards are following the furrow by torchlight.
 - Two women cutting towards each other have each promised the last strip of rice to a different gleaner. Both families need it to eat tonight. They ask {name} to stand where the cutting should stop and divide the row. Every stalk left standing when the boat arrives belongs to the tax man, and both gleaners walk with sticks.
-+ A hand behind {name} takes a bundle and passes back something they lost on a journey and have wanted ever since. The finder asks for the next sheaf in exchange. His family have gone two days without rice. The reaper ahead calls for {name} to keep the bundles moving. She counts them as she cuts.
 ## The Low Bridge | first light
 The carrying boards go under a bridge so low that the top sheaves brush the slime off it. There is a blue light on the water at the turn and the sound of a pole feeling for the bottom.
 Get every sheaf under the bridge and into the store before the tax boat clears the bend. The last load rides on the joined backs of the company. If it arrives in time the whole row joins the league. Anyone caught with grain owes tax on the entire field. Answer to a name called from the boat and the collector enters it on his roll for life.
 - A punt full of soldiers is jammed under the last carrying board. The boatman asks {name} to give him the board for a lever. He can swing the punt across the ditch to delay the tax boat. Without the board the last load will have to pass over the soldiers' heads and any one of them could seize it.
 - The last bundle is too high for the bridge. An inspector hiding inside asks {name} to cut the binding so he can walk. He has the last two sheaves under his arms. He promises to carry them to the store and keep his mouth shut if the league takes him in. His men can see the path from the bend.
-+ A voice from the boat calls the name {name} answered to at home. It belongs to someone who once searched for them for days when they went missing. The collector promises to put the searcher ashore if {name} answers. Otherwise the boat will take that person all the way to Kamisaki. Answering puts {name} on the tax roll for life.
 
 # Bouts
 custom: no_qi

@@ -116,18 +116,14 @@ def test_a_spirit_keeps_to_its_rules_and_the_player_sees_what_it_does(play, monk
     who = play.born("A gate.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | | here")
     world = play.game.world
     world.change(who["player"], data=world.thing(who["player"])["data"] | {"trial": "refused"})
-    there, spirit = world.named("Weigh-Lock Market", "place")["id"], next(one for one in world.things("kind='person'") if "spirit" in one["data"])
+    there, spirit = world.thing(who["player"])["place"], next(one for one in world.things("kind='person'") if "spirit" in one["data"])
     assert spirit["data"]["older"] and all(f" {rule} " in spirit["hidden"] for rule in ("takes in payment", "cannot refuse", "cannot bear"))
     with world.saving():
         for one in world.things("kind='person'"):
             world.change(one["id"], place=there if one["name"] in ("Old Shen", spirit["name"]) else None)
-    monkeypatch.setattr(mortal.chance, "random", lambda: 0)  # the next matter lies between two people
-    ends = lambda *answers: (scene_is(play, who, 0), play.act(who, *answers, kind="skip", text=""))
     seen = lambda: [text for one in play.game.view(who["party"], who["player"])["known"] if one["name"] == spirit["name"] for text in one["events"]]
-    ends(OSError())
-    assert "Now one of the two turns to" in play.asked[-1] and not seen()  # what was never told has not happened
-    ends(f"Shen talks with {spirit['name']} at the well.", "TIME | 5 minutes")
-    assert spirit["hidden"] in play.asked[-2] and len(seen()) == 1 and seen()[0] in play.asked[-2]
+    play.act(who, f"Shen talks with {spirit['name']} at the well.", f"TIME | 5 minutes\nEVENT | {spirit['name']} has taken Old Shen's shadow in payment | town", text=f"I ask {spirit['name']} what it wants.")
+    assert spirit["hidden"] in play.asked[-2] and len(seen()) == 1
 
 
 def test_a_clerk_keeps_her_views_abroad_and_only_a_fluent_guest_reads_the_gesture(play):
@@ -167,7 +163,7 @@ def test_a_matter_ends_and_only_the_player_skips_ahead(play, monkeypatch):
     who, last = play.born(), "TIME | 3 days\nGO | The Moon | far"
     assert not play.game.world.thing(who["party"])["data"].get("scene")  # nothing breaks in on the first evening
     scene = gm.Scene(play.game.world, who["party"], who["player"])
-    _, evening = pace.evening(scene)  # what is written for it comes when they let it, and so does what is behind it
+    evening = pace.drawn(scene.world, scene.land["house"], scene.actor["name"], "Lin", "The first evening")
     with play.game.world.saving():
         pace.begins(scene, evening)
         scene.party["data"]["scene"] = 3
@@ -179,7 +175,7 @@ def test_a_matter_ends_and_only_the_player_skips_ahead(play, monkeypatch):
     day = signs.of(play.game.world, one)
     play.act(who, "Somebody pays more.", "TIME | 5 minutes")
     assert "Here the matter turns" in play.asked[-2] and f"so plainly that nobody could miss it: {behind.rstrip('.')}" in play.asked[-2]
-    assert day["cast"]["turns"][day["line"]].format(name=one["name"]) in play.asked[-2]  # in the way that the hour of the day's sign has it
+    assert day["cast"]["turns"][day["line"]].format(name=one["name"]) not in play.asked[-2]  # no unrelated turn of the hour
     before = play.game.world.now
     seen = play.act(who, "The bunk is hers.", "SELF | I sit down.", "TIME | 5 minutes")
     assert "This is the end of the matter" in play.asked[-3] and seen["skip"] and play.game.world.now == before + 5
@@ -196,8 +192,9 @@ def test_a_matter_ends_and_only_the_player_skips_ahead(play, monkeypatch):
     with world.saving():
         world.set("clock", dawn := world.now - world.now % gm.DAY + gm.DAY + 5 * gm.HOUR)
     scene_is(play, who, 0)
+    place = world.thing(who["player"])["place"]
     seen = play.act(who, "Two of them come.", "TIME | 1 minute", kind="skip", text="")
-    assert world.now > dawn + gm.DAY and seen["you"]["hp"] == seen["you"]["max_hp"] and seen["place"]["in"] in ("White Lotus Cloud Granary", "Baizha")
+    assert world.now > dawn + gm.DAY and seen["you"]["hp"] == seen["you"]["max_hp"] and seen["place"]["id"] == place and seen["skip"]
     promised = world.now + 600
     with world.saving():
         world.add("promise", "you to Senior Sister Kuang", "sweep the terrace", holder=who["player"], region="empire", data={"due": promised})
@@ -206,14 +203,15 @@ def test_a_matter_ends_and_only_the_player_skips_ahead(play, monkeypatch):
     play.act(who, "She has come.", "TIME | 1 minute", kind="skip", text="")
     assert world.thing(kuang)["place"] == world.thing(who["player"])["place"]
     assert "the time is up for a promise. you to Senior Sister Kuang: sweep the terrace" in play.asked[-2] and world.now >= promised
-    monkeypatch.setattr(hidden, "falls", lambda chance: chance in (pace.UNASKED, pace.ECHOES))  # the next matter asks for nobody, and comes from something that they did days ago
+    monkeypatch.setattr(hidden, "falls", lambda chance: chance == pace.ECHOES)  # the next matter asks for nobody, and comes from something that they did days ago
     monkeypatch.setattr(danger, "hard", lambda *_: 1)
     one = world.thing(who["player"])
     with world.saving():
         world.happened(f"{one['name']} sold a bell that was not theirs.", place=one["place"], region="empire", about=[one["id"]], at=world.now - 9 * gm.DAY)
     scene_is(play, who, 0)
-    play.act(who, "Two people haggle.", "AWAY | I go home.", "TIME | 1 minute", kind="skip", text="")
-    assert f"comes upon something that goes on without them: 9 days ago this happened: {one['name']} sold a bell" in play.asked[-3] and pace.STEPS_IN.format(name=one["name"]) in play.asked[-2]
+    seen = play.act(who, "Two people haggle.", "SELF | I go home.", "TIME | 1 minute", kind="skip", text="")
+    assert f"9 days ago this happened: {one['name']} sold a bell" in play.asked[-3]
+    assert seen["skip"] and seen["place"]["id"] == place and not world.thing(who["party"])["data"].get("threat")
     scene_is(play, who, 3)
     seen = play.act(who, "Insight | easy | time | nobody | plain | whose bell it is", "You know that bell.", "TIME | 1 minute", text="I look at the bell from close by.")
     assert "before anybody tells them: it goes back to something" in play.asked[-2] and ("You have found out what is behind it", who["player"]) in [(line["text"], line["who"]) for line in seen["lines"]]
@@ -244,7 +242,7 @@ def test_the_player_can_take_their_time_and_follow_a_loose_end(play, monkeypatch
     scene.page(None)
     assert secret in scene.brought(wonder, None) and secret not in scene.seen()
     seen = play.act(who, "Inside is a letter.", "AWAY | I put it down.", "TIME | 2 minutes", text=wonder)
-    assert not seen["skip"] and party()["behind"] == secret and secret not in play.asked[-2] and "has taken this on" in play.asked[-3]
+    assert not seen["skip"] and party()["behind"] == secret and secret not in play.asked[-2] and "has chosen to take this on" in play.asked[-3]
     seen = play.act(who, "Tea again.", "TIME | 1 minute", text="I put it down.")
     assert seen["skip"] and not party().get("behind")
     play.act(who, "YES", "You follow him.", "TIME | 3 minutes", text="I follow the ferryman.")
@@ -358,12 +356,8 @@ def test_what_nobody_can_explain_adds_up_is_answered_once_and_ends_by_itself(pla
     with world.saving():
         new = world.thing(mysteries.begins(world, mortal.region("empire"), this["place"], world.now))
     assert new["name"] != this["name"]
-    monkeypatch.setattr(mysteries, "BRINGS", 1)
     monkeypatch.setattr(danger, "hunts", lambda scene: None)  # whoever was accused may come back for that
     play.act(who, "Rain.", "TIME | 1 day")  # by now the three have a will of their own
-    scene_is(play, who, 0)
-    play.act(who, "Somebody waits.", "TIME | 1 minute", kind="skip", text="")
-    assert f"is one of the three whom people suspect of this: {new['name']}" in play.asked[-2] and new["data"]["clues"][0][0] in play.asked[-2]
     luck(20)
     for _ in range(2):
         with world.saving():

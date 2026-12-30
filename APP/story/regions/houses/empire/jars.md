@@ -219,26 +219,22 @@ Last spring a hundred beasts went into the west jar. Now the cork has risen the 
 is: a day and a night in the Kind Pit with thirty other candidates, giant toads under the ledge and one roast pig guarded by a centipede
 words: pit|descend\w*|go down|jump\w*|climb\w*|steps?
 begins: {name} goes down the steps until the last one comes away underfoot and drops with them into the clay.
-dice: BODY
 end: the steps are let down into the pit in the morning rain and {host}, leans over to offer a beautifully dry hand
 ## The Damp Shelf | morning
 The wall is red and greasy, the floor pitted with the prints of great webbed feet. Under the shelf something is taking a breath so deep that the loose ends of thirty-one belts point inwards.
 Reach under the shelf for a silver spoon and keep it till dawn. The giant toads suck in hard enough to swallow a frightened candidate whole. A partner can brace against the wall and hold the seeker by the ankles. At noon the hosts take away any spoons still under the shelf. Those without one must go home.
 - A toad has sucked {name}'s sleeve halfway down its throat. A man with clay all over his face can slice the cloth free. He wants the first spoon they find for himself. The hosts are collecting the unclaimed spoons at the far end of the shelf already.
 - A woman beside {name} has reached the spoons. Further in she can feel a trapped candidate kicking feebly. She asks {name} to hold her by the ankles while she crawls in to pull him out. She will pass out two spoons if she can, but the toad has begun to breathe in again.
-+ A toad spits up something {name} once promised to keep safe for another person and then lost. It lands beside a silver spoon just inside the toad's reach. There is time to snatch one thing before it draws breath. A candidate beside them offers to fetch the other if he can keep it.
 ## Dinner on the Floor | evening
 A roast pig comes down on a litter of green leaves. A long narrow back comes out of a hole in the clay and goes round the pig twice before the tail has come clear of the hole.
 Eat one spoonful of the roast and keep it down. The centipede straddling the pig lets those who match her pace walk between her feet. She slows for somebody carrying a companion and speeds up at a shove. A second helping earns a bite that leaves the tongue numb for life.
 - The man beside {name} has caught his ankle between two of the centipede's feet. She drags him round and round the pig. He begs {name} to step into her path and carry him through the next turn. His spoon lies in the mud and he cannot bend to reach it.
 - A woman on the litter offers to throw the pig's ear out to {name} for the loan of a spoon. Hers has slipped down the pig's throat. A dozen candidates wait below with their hands out. If she drops the spoon it will be a long fight to get it back.
-+ The smell of the crackling brings back the night somebody went hungry so that {name} could eat. A stranger with a twisted knee asks for a ride through the moving legs. He can carve for both of them, but only a scrap of meat remains on this side of the pig.
 ## The Big Drink | midnight
 The pit fills with warm rain. Round the shelf stand five hosts with long silver ladles. The toads are afloat now and the occasional great white belly turns up to catch a little of the rain.
 Stay afloat till dawn with the spoon in sight. Drink alone from a host's ladle and the host lifts you out of the trial for good. Share a drink and the host ties the pair together by the wrists to swim for the steps. The toads swallow any loose silver.
 - An exhausted swimmer clings to {name}'s belt and calls for a ladle. He begs them to share the drink so he can finish the trial. The host has the cord ready to tie their wrists. The man's legs have stopped kicking and there are hours of swimming left.
 - A toad has a spoon sticking out of its nostril. A woman treading water empty-handed asks {name} to lure it closer with a flash of their own silver. She will take the first watch and tow them while they rest if she gets her spoon back. The toad opens its mouth.
-+ A hand under the shelf taps out the signal {name} once learnt from somebody they loved so the two could call for help in secret. The hand taps it again. There is just room to swim in sideways. To get through the gap {name} would have to leave their spoon behind.
 
 # Bouts
 custom: hold_ten

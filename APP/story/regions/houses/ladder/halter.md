@@ -214,26 +214,22 @@ The gorge is flooding again. A line of mares tied nose to tail stands on a shelf
 is: a morning to teach a young mule to walk away from a cry for help and draw the caller up out of the gorge on a rope
 words: teach\w*|train\w*|pull\w*|mules?|sling\w*|lead\w*|halter\w*|collar\w*|gorge
 begins: {name} takes a green mule from the Colts' Rail and buckles the broad hauling collar round its neck.
-dice: BODY
 end: the last rope goes back on its peg, and {host}, waits by the stable door with a basket of apples
 ## The Turf at the Rescue Brow | morning
 Each rescue sling holds six little sacks of damp sand. The mules come running to the sound of a friendly voice. The first time the sand comes bumping up behind them they kick it all over the grass.
 By noon each candidate must teach a green mule the rescue pull. At a call from behind it must lean into the collar and walk steadily away until the sling comes up over the lip. Practise with sand. At the first backward step take off a parcel and carry it. Every armful taken off now leaves the beast less prepared for the weight of a person.
 - A woman beside {name} has a mule that will only walk away from her voice if another animal goes first. She asks to tie the two together for the rest of the morning. Hers will learn the pull. If it balks as it did just now, the jerk may teach both of them to fear the collar.
 - A groom offers {name} the use of a quiet yard where their mule can hear one voice at a time. He wants the sand for his own candidate, a big man who needs more weight in his sling. In the quiet yard {name} will have to stand in the traces themselves to give the mule anything to pull against.
-+ The mule turns towards {name} every time they call. Sister Fu asks them to use the voice of somebody they used to obey at once, and say what that person said to make them go away. She can teach the mule on those words before noon. Then {name} must use them again when they are hanging above the brook.
 ## Over the Lip | noon
 Two sisters fasten the sling round each candidate's thighs and lower them into the gorge. From below the white belly of the bridge fills half the sky. The mule's ears disappear over the rim.
 The sisters give the mule the rope. Call once for the pull, then as often as the animal needs. If it turns to come to the caller, the sling drops towards the brook. A raised fist brings the sisters to the rope and ends the attempt. The brook's landlady keeps whatever touches the water, even a hand, until she gets a year's service for it.
 - A candidate has lost her voice from calling all morning. She holds her sling against the rock and mouths the name of her mule at {name}. A call from them might start hers. If both start together the ropes will cross above her head. The sisters on the bank are watching for her fist.
 - One of the straps of the sling beside {name} has caught on a thorn tree. The sling is tipping. The man in it begs for a knife. The only way to reach him is to swing sideways and put both feet against his sling. Already the mule above {name} has begun to pull hard enough to lift them out of reach.
-+ The brook's landlady calls up a name {name} once cried out when they needed help. She wants to know whether that person came. For an honest answer she will hold the sling clear of the water if the mule backs up. The person on the next rope knows the name too and has turned round to listen.
 ## The Walk to the Colts' Rail | afternoon
 The mules come home with the ropes coiled on one side and the wet slings packed on the other. At the bridge every candidate gets a wave from the people who watched from the bank.
 Take the same mule home on foot and bring in all its gear before the evening breath draws the mist up the gorge. At the first backward step take a parcel off and carry it the rest of the way. The sisters watch from the inn steps. Leaving so much as a length of rope for the next driver costs a candidate the belt.
 - A mule backs away from the bridge and its driver lifts off a wet sling. His shoulder comes out of joint with a sound that {name} hears across the road. He begs them to put his shoulder back before the sisters come. If it slips again on the bridge he may go over with the sling.
 - Bridge-Mother Lai raises her broom. The spirit whose back makes the bridge needs room to stretch. A drover stuck halfway with a broken axle offers {name} his best pair of gloves to get his cart across before it goes over. Their mule has just taken a step back from the noise. The mist is coming up between the wheels.
-+ Somebody who once did a hard day's work in place of {name} has come up to see them finish. The visitor wants that day back tomorrow to go home for a funeral. The sisters are taking names now for the dawn watch over the sick mules. Taking the visitor's shift at the inn means missing that watch and losing a week's pay.
 
 # Bouts
 custom: ring_out

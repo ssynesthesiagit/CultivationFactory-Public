@@ -217,26 +217,22 @@ Four generals' sons mean to dig up the driver whose delay cost their fathers the
 is: a march through a mock battle carrying hot breakfast for three hundred veterans beyond the stream and bringing their bowls back empty
 words: carry\w*|breakfast|march\w*|cauldron\w*|bowls?|feed\w*|field|gate
 begins: {name} puts a shoulder under the breakfast beam and calls the seven other bearers to their feet.
-dice: BODY
 end: the last bowl goes back on its peg and {host}, feels the bottom of the pot for warmth
 ## The Breakfast Gate | morning
 A copper cauldron of millet and pork swings from a beam across eight shoulders. Beyond the gate the first flight of blunted arrows beats on the lids of the empty supply carts.
 The candidate leads seven bearers, all working soldiers who must obey any order given from under the beam. The pot holds three hundred full portions and six to spare. Each stop lets the wind cool the millet. A candidate who leaves the beam loses command. The arrows can break a collarbone through a coat and any bearer lost must be replaced on the field.
 - A bearer beside {name} feels the seam giving way on his shoulder pad. He begs for a halt to fold his coat under it before the next volley. The bearers in front can reach the shelter of a cart in twelve running steps. They call back that they will have to drag him if he falls.
 - A cook runs up to {name} holding a strip of torn cloth. The bag of salt split as he seasoned the millet. He wants the lid off to taste it and add water before anybody eats. Each bearer must let go with one hand to help lift the lid. The archers have begun to draw again.
-+ The first command {name} ever obeyed at a cost to themselves comes back in the very words the rear bearer uses now. He wants the youngest bearer ordered out from under the beam to draw the archers' fire. The young man says he will go if {name} can tell him what good came of obeying that order last time.
 ## The Ford under Fire | noon
 The veterans are still waiting for breakfast. From the near bank the bearers can see the men beyond the stream holding out their bowls. In the middle of the ford the water comes up over the cart wheels.
 The pot must cross above the water. If the copper touches the stream the veterans will taste cold fat in the last bowls and send the whole team home. The defenders may pull a bearer out with a hooked pole. A captured bearer can be ransomed for a bowl of hot millet from the candidate's own supply.
 - The first hook catches the strap round {name}'s waist. The man at the other end is standing on a bare rock with his back to the deep pool. One pull will take him off his feet. He calls that he cannot swim. The men beside him have their poles ready for the next two bearers.
 - A team ahead has dropped its pot into the ford. Their captain asks {name} to let his men take the downstream side of the beam where they can steady it against the current. Their hands are raw from the hot copper. If they get through, their captain claims the right to feed his own wounded first.
-+ A veteran on the bank calls {name} by a name they once answered to when they needed help. He remembers who came to their aid. That person has asked him to guide them through the ford today. He will have to leave the two injured bearers he is supporting in the shallows. The water is rising at their backs.
 ## The Last Company | afternoon
 The three hundred sit in their ranks on the earthwork. The men at the back have been watching the steam above the copper since morning. Some have gone to sleep with their bowls between their knees.
 Every soldier must get a full hot bowl and finish it before the drum for the evening march. The candidate still carries one end of the beam while the team takes the pot down the ranks. The veterans can ask for seconds. Each bowl given away must come out of the six spare portions. The last soldier decides whether the meal was hot.
 - A captain asks {name} for another helping for the six men who stood in the ford all morning. They are shaking too badly to hold their bowls. At the back of the company a cook has counted three men whose first helpings went into the mud when a horse broke loose. The drummer is climbing the bank.
 - The last man in the line holds out a cold bronze bowl thick enough to draw the heat out of his breakfast at once. He offers {name} his thin wooden one instead if they will take a sealed letter to his wife. His officer has forbidden the whole company to send word of where they are going tonight.
-+ A soldier has set aside his portion for the person who first taught {name} to share a meal. He tells them what that person once gave up so they could eat. He asks to have the bowl carried to the gate before the column leaves. The judge is counting the empty bowls and his is the only one still full.
 
 # Bouts
 custom: hold_ten

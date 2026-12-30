@@ -214,26 +214,22 @@ Thirty mules lie pressed against the rock on the western slope because the wind 
 is: a day on the roof of the Toll Mill with a strip of felt to keep the wind off a man pouring a bowl of flour from one scale pan to another
 words: shelter\w*|shield\w*|climb\w*|felt|roof|mill|flour|scales?|pans?|toll keeper|take the strip
 begins: {name} takes a strip of felt from Sister Fu and climbs the outside stair of the Toll Mill.
-dice: BODY
 end: the toll keeper sets the second pan on the hook, the beam comes level, and {host}, steps out from behind the mill with a red robe over her arm
 ## The Mill Doors | morning
 The iron ring of the door latch is big enough to get an arm through. The handrail ends here. Above it the front wall of the mill leans out over the stairs with every gust.
 The candidates must get their felt up through the mill and onto the roof. A cord outside opens the far door on the sheltered side. Pull it before lifting the bar here so the landlord of the gap can go straight through. Open the near door first and the trapped wind tears the roof loose. Whoever blocks the landlord's way owes her a year of service.
 - A porter calls to {name} through a chink. He has fallen against the far door with a sack on his chest. If it opens outwards he will go through it and over the edge. He begs them to lift the bar on the near side first and come in to help him. The rafters are already lifting under the tiles.
 - The candidate ahead of {name} has pulled the cord and felt it part. She can get round to the far door along the sill if {name} will tie their two strips of felt together and hold her weight. Sharp tile edges line the sill. Both candidates must shelter the toll keeper with whatever felt they have left.
-+ One of the mill hands is somebody who once gave {name} a bed when they had nowhere to sleep. The miller has just put them out for theft. They point to a quilt inside and beg {name} to throw it down as they go through. The miller calls up the stairs that whoever helps a thief here will go to gaol with them.
 ## The Roof Ridge | noon
 A red woollen thread hangs from each end of the beam of the scales. Both point out across the town, straight as the iron needle of Shan's vane. The toll keeper crawls up the tiles on his knees.
 Stand astride the ridge and stretch the felt until both threads hang straight down. Do this before the shadow of the sail passes over the scales three times to earn a place at the afternoon weighing. Candidates may help each other. A foot off the roof ends the attempt. A hand caught in a turning sail will never close properly again.
 - The toll keeper's knee has gone through a rotten tile. He asks {name} to let go with one hand and pull him clear before the sail comes round. Both threads are just beginning to drop. If the felt flaps free it will knock the next candidate off the roof. She is reaching for the loose corner now.
 - The candidate to the west has got both his threads straight by turning the wind on {name}. He begs them to wait until the keeper has seen him do it. He promises to come over and hold their felt afterwards if they bear it a little longer. One of {name}'s feet is sliding down the pitch of the roof.
-+ A drover calls up the name of somebody {name} once failed to protect. He has news of what happened afterwards and is leaving with the westbound train. To hear him above the wind {name} must turn the felt to shelter him instead of the scales. The second shadow has gone by and the mules have started to move.
 ## The Toll Keeper's Pans | afternoon
 The toll keeper wipes the hook of the scales with his thumb. He hangs a pan with a bowlful of flour on it and slides the weight along the beam till the brass points meet.
 The pans weigh alike. The keeper takes the first off the hook, pours the flour into the second and weighs it against the same weight. The candidate must hold the felt round him through the pour. A difference of one grain either way costs the robe. Shaking flour off a sleeve to make up the loss earns a lifelong ban from the mills.
 - The miller's wife sees a weevil crawl up out of the flour and begs {name} to flick it off before her husband sees it. He will have to burn the whole sack if he knows there are weevils in it. The flour has already been weighed and the insect is as heavy as a barley grain.
 - A sudden gust takes the toll keeper's cap. His hair comes down over his eyes. He asks {name} to step in close and let him brace his elbow on their shoulder so he can pour by touch. He is a heavy man. His wife calls for him to stop. A second weighing will have to wait till next season.
-+ The toll keeper was with the last train through the country {name} left behind. He names the person there who taught them to earn their bread. He has a letter from that person inside his robe and the wind has just lifted it clear of his coat. To catch it before it goes over the ridge {name} must let go of one end of the felt.
 
 # Bouts
 custom: ring_out

@@ -206,26 +206,22 @@ A rumour of plague has shut the river gates with six crowded passenger boats abo
 is: the examination of nine bundles of clothing from a river prison to say who was afraid, who was loved and who unlocked the condemned woman's cell
 words: smell\w*|bundles?|clothes|cloth\w*|examin\w*|incense|sniff\w*|presses|trial
 begins: {name} opens the first of the nine presses and lifts a prison gown into the grey smoke.
-dice: WORD
 end: the clerk carries the sworn findings to the magistrate and {host}, gives the successful readers clean gowns
 ## The Prisoners' Clothes | morning
 The first three bundles smell of stone after rain. A gaoler lays the prison roll on the table. Beside each of three women's names he has drawn the shape of the patch on her gown.
 A woman under sentence of death escaped last winter. Her two cellmates are still in irons. The magistrate wants to know which of the three cried out in fear when the door opened. Grey incense brings back the sweat of that night. Name the frightened woman and defend the finding aloud. The one who raised the alarm earns a pardon.
 - The gown with the strongest smell of fear has a square patch. The gaoler has put the escaped woman's name beside the square. A prisoner shows {name} an older roll that gives it to her and asks them to accuse him before the court. He will be alone with her again tonight if the magistrate doubts them.
 - Both prisoners claim to have cried out. The younger tells {name} that her companion has been promised a beating by the escaped woman's brothers if she earns the pardon. She asks for the credit herself. Her companion can barely stand the weight of the irons and the men who made the promise are sitting beside the door.
-+ The smell of fear brings back a time when {name} called for help. The prisoner whose gown they hold asks them to tell the magistrate how long they waited for somebody to come. She waited that long herself and needs him to believe the watch had left its post. The man who commanded it is taking down every name mentioned.
 ## The Visitors' Clothes | noon
 Three visitors have sent the coats they wore to the prison. In the warmth of the smoke one can distinguish the smell of a particular woman's skin in the lining of each coat.
 The magistrate thinks the prisoner most loved by the visitors arranged the escape. Name her from the next three bundles. A long embrace leaves the prisoner's scent deep in the visitor's cuffs. A brief search by a prisoner working at the gate leaves it on the outside alone. The visitors who held the chosen woman will be detained for questioning.
 - One visitor is a blind man. He asks {name} to feel where a prisoner sewed up the torn lining while he wore the coat. He says that is how her scent got inside. If he is held tonight his daughter will have to lead the family buffalo home across the river alone. The prisoner calls him Father.
 - A woman in the crowd asks {name} to name her as the one who wore the coat with the deepest scent. Her brother lent it to her to visit the woman he loved. He is due to marry a Xun this evening. If his name goes down the marriage clerks will break the match. A false witness goes to prison.
-+ Inside the third coat is the scent of a house where {name} was once welcome. The owner asks for the name of the person who opened that door to them. He says the escaped woman is safe there now and he needs to send her money. A clerk leans close enough to hear the address and has his brush ready.
 ## The Clothes of the Watch | afternoon
 The last three bundles are the uniforms of the men who guarded the cell. Each has a deep breast pocket. The green stain of a bronze key reaches to the bottom of all three.
 All three carried the key in turn. Whoever unlocked the door knelt in the oil the prisoner poured under it and held her as she came out. Draw the two scents from one uniform and name its wearer. He will die in her place. A candidate who refuses to name a man loses the chance to swear. A false charge under oath carries the same sentence.
 - The uniform with oil on both knees belongs to the youngest guard. His father admits to {name} that he wore it that night and begs to be named in his place. He knows exactly where the oil was spilt. His son calls across the court that he told his father all about it last night.
 - The guard whose clothes carry both scents says the prisoner had a pardon in her hand. He begs {name} to delay the finding until his wife brings it from home. The magistrate is boarding his boat. If he leaves without a name all three guards go back to prison and the candidates go home.
-+ The guilty guard reminds {name} of somebody who once broke a rule for their sake. He asks them to say in open court what that person risked and why, before they give his name. The magistrate has agreed to hear one plea for mercy. He also has authority to try the offence that {name} would be admitting.
 
 # Bouts
 custom: no_weapons

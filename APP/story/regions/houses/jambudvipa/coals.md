@@ -214,26 +214,22 @@ A king has sent hungry troops to take the famine jars before Vennali can read ou
 is: a day at the Ration Steps claiming a woodman's meal for a woman whose whole bundle went into the mending of those steps yesterday
 words: claim\w*|meal\w*|wood\w*|steps|appeal\w*|plead\w*|bundle\w*|supper
 begins: {name} stands beside the woman on the mended flight and calls up to the cooks for a woodman's meal.
-dice: WORD
 end: a cook turns the woman's bowl over above the pot, and {host}, brings the first piece of toasted crust down the steps
 ## The Foot of the Mended Flight | morning
 A woman sits on the bottom step with a coil of carrying rope in her lap. The ends of the sticks she brought up yesterday show between the stones. A wet footprint covers each one.
 A load of wood earns the bearer a meal on the day it goes into the fire. The woman put hers under the steps to hold them up. Get three named witnesses to say she brought a full load before the morning line has gone by. A witness who lies loses the right to claim a meal here for life.
 - A carrier offers to be the third witness if {name} will say the woman helped him carry his bundle as well. He wants her to get half his meal today in case the plea fails. She says she never touched his wood. His wife has come to listen with the empty pot she expects him to fill for supper.
 - The mason who stood above the gap saw the whole bundle go in. He asks {name} to promise he will still be paid for the repair if he admits she did the work. Three cooks stand near enough to bind that promise. Without his pay he has to give up the room he rents on the hill tonight.
-+ A woodman says he once saw {name} carry a load much too heavy for them. He names the place and asks them to tell the line why nobody would help that day. If they do he will stay to give evidence for the woman. Somebody else who was there is close enough to dispute every word. The woodman is next for his bowl.
 ## The Clerk's Landing | noon
 Down below, half the railings are already in the cooking fires. Vivek Patwari, the new clerk, has had his desk carried to the landing. A cook keeps measuring its width against the mouth of the stove.
 The clerk has accepted that a full load came up the hill. He says the woman was strong enough to mend the steps and can earn her dinner elsewhere. Make him state his refusal aloud before the queue so a priestess can hear the appeal. An offer of work accepted on the woman's behalf binds her to it for the term spoken.
 - The clerk offers the woman a year's work mending the steps in place of a single meal. He asks {name} to answer before the masons go down the hill. The woman has to turn her sick husband in his bed at noon each day. A year's pay would buy a cart to bring him here, at the end of the year.
 - A cook asks {name} to call the clerk a thief. He must then read his whole ruling to the queue in his own defence, including the names of those he has refused today. He tells them why one woman asked him to keep her name off the list. Her husband has been looking for her with a knife.
-+ The clerk has heard of a time when {name} had to work for a meal. He offers to let that bargain stand for this one if they tell the crowd the terms they took. The woman asks how long she will be bound for. The cooks are lifting the desk by its legs and the clerk wants an answer while he still has somewhere to write it.
 ## The Appeal at the Common Pot | evening
 The last of the desk is burning. The woman holds her bowl out with both hands. At her feet a line of people coming down after supper steps from one end of her bundle to the other.
 Persuade the priestess to count the wood under the steps as fuel for today's meal. She will hear one claim before the cooks put the fire to bed. What she allows this woman she must allow every bearer hereafter. A promise of replacement wood will be collected at dawn even if it costs the speaker the roof over their head.
 - A cook offers {name} a coal to put between the sticks so the priestess can see the wood burning. She will stamp it out as soon as the bowl is full. The mason shakes his head. The steps are packed with dry grass below the sticks and there are still sixty people on the flight.
 - A man with a cart of new timber asks {name} to claim a meal for every stick laid in the road. He will supply wood enough to make good the woman's bundle tonight. Behind him the woodmen who carry a whole load each for one supper begin asking how many meals the hill can afford to give a cart owner.
-+ The priestess asks {name} who gave them a meal once when they had nothing to offer in return. If they name that person she will credit the woman with a bowl from the same household. The name will be read to the kings as that of a house with rice to spare. Their grain collectors are sitting on the top step.
 
 # Bouts
 custom: ring_out

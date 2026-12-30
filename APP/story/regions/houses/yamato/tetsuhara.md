@@ -219,26 +219,22 @@ Six bearers are holding a red-hot blade across the toll road. Only its owner may
 is: fifteen folds over a cooper's block under a pair of wooden hammers, with a count of ten to get the shoulders up each time
 words: fold\w*|hammers?|billets?|take the blows?|stand up
 begins: {name} puts their stomach to the curve of the block and the cooper shifts a wedge under it until both heels touch the grass.
-dice: BODY
 end: the cooper knocks out the wedge and {host}, comes round to the front with a basin to see who can still bend down to wash
 ## The Cooper's Green | morning
 The block smells of spilt wine. Two people in leather aprons strike their hammers together over one's head to get the time right. There is a little pile of shavings at the feet to be sick into.
 For the first five rounds the hammers fall together high on the back. Stand upright before the cooper counts ten or leave the trial. Hands on the block help but risk a crushed finger. Anyone lending a neighbour a hand must leave it out for the next blow. A false count disqualifies both friends.
 - The woman at the next block has a private arrangement with the coopers. For a silver they drive her wedge a little farther in after each blow. Another inch and the block will lift her to her feet. She offers {name} a turn for the loan of the silver. One of the hammer men has his heel against the wood and is waiting to see which way to kick.
 - The hammer above {name} has split. A wooden sliver as long as a chopstick points down at their back. The striker offers his whole purse if they will keep quiet for one blow. He can change hammers at the break. If the cooper sees the split before then he will dock the striker a season's pay for neglect.
-+ The cooper turns the block and {name} recognises the mark of a place where they once worked until their hands bled. Beside it somebody has carved the names of those who escaped that work. The cooper offers to hold the block up so they can look for a friend they left behind. They will have to take the next blows on their knees.
 ## The Wet Staves | noon
 Five rounds have gone by. The green is all mud. They bring out wet staves and lay one down each spine with the curve going the wrong way. The hoop round the middle is quite cold.
 One hammer strikes each end in turn until the stave bends to fit. Straighten up five times with the hoop on. Those who hold their breath bruise black under the band. Tell the cooper of an old break and he will pad it, for a notch payable in work. A broken stave means the next one goes on green and twice as thick.
 - The hoop is cutting a smith's mark into {name}'s chest where an oath of service goes. The smith offers to stop the round and fit a smooth band if they agree to work his forge for a winter. If they wait for the regular change of bands the mark may already be deep enough for him to claim their service.
 - A man folded almost to his shoes has got both hands round the bottom end of {name}'s stave. His own has sprung up above his head and he needs a pull to get under it again. One good jerk would do it. The wood at the back of {name}'s neck is beginning to make a noise like tearing cloth.
-+ A woman from home offers to pad the place where {name} once broke a bone. They remember the weeks she spent nursing them and the debt they left unpaid. She wants the cooper to cut a second debt beside the first for her trouble today. The next blow will land just above the old break.
 ## The Last Cooling | evening
 The shadows of the hammers fall across the river. At the foot of each block a wide tub has been let into the ground. Ice brought down from the forest jumps in it at every stroke.
 For each of the last five folds the face goes under water. The count begins when the first bubbles come up. Whoever hauls a neighbour out gets the time left on the neighbour's count added to their own. Water swallowed here can spoil a voice for life. Blood shed into a tub buys the first blade quenched there, and the smiths have come to watch.
 - The smith beside {name}'s tub has a little saw ready for quenching. The prisoner who ordered it died under the hammers. The smith offers the saw to {name} for a drop of blood before the next blow. A guard beside him says anyone who takes it will have to explain why a prison bar lies half cut through.
 - A striker has fainted face down in the next tub and pinned the candidate under his apron. The other strikers cannot see what happened. His long plait lies across {name}'s wrist. One pull could roll him clear of the water but would leave their arm across the block under the next pair of hammers.
-+ The cold brings back the last drink {name} shared with somebody before they parted in anger. That person's voice comes from the next block now, asking whether they still mean what they said. The cooper is on six. To see who it is {name} must turn against the weight of the hammers. The speaker says they are leaving at ten.
 
 # Bouts
 custom: first_blood

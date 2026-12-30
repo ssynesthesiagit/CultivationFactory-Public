@@ -161,7 +161,7 @@ def arrive(scene, marks, site, hours=0):
         scene.on_time(marks, f"{hours} hours")
     seasons(world)
     place = wilds._place(scene, title, site["about"], site["at"], site["by"], vein=True)
-    world.learns(scene.ids, place)
+    scene.learns(place)
     scene.on_go(marks, title)
     pace.begins(scene, {})
     row, met = state(world, title), ""
@@ -177,7 +177,7 @@ def arrive(scene, marks, site, hours=0):
             if not row.get("visitor"):
                 name = re.match(r"[A-Z][\w’'-]*(?: [A-Z][\w’'-]*)*", site["trouble"])[0]
                 row["visitor"] = world.add("person", name, site["trouble"].split(". ")[0] + ".", hidden=site["trouble"], place=place, region=scene.land["key"], data={"level": mortal.BEGIN[site["strength"] - 1]})
-            world.learns(scene.ids, row["visitor"])
+            scene.learns(row["visitor"])
             world.learns([row["visitor"]], place)
             row["told"] = sorted({*row["told"], row["visitor"]})
             met = GUEST.format(**site)
@@ -237,7 +237,7 @@ def deals(scene, words):
         if site["kind"] != "hidden" or not (site is here(scene) or roads.called(title, words)):
             continue
         row = state(scene.world, title)
-        for other in [*scene.people(), *scene.living]:
+        for other in [*scene.in_view(words), *scene.living]:
             if other is scene.actor or other["id"] in row.get("told", []) and row.get("owner") != scene.actor["id"]:
                 continue
             how = ["Tell"]
@@ -319,7 +319,7 @@ def act(scene, marks, choice, ask):
         if not foe:
             foe = world.add("person", site["host"], site["guard"], place=scene.place["id"], region=scene.land["key"], data={"level": level}) if site["kind"] == "held" else scene.stranger("a rival for the last seat", level, 18 + level)["id"]
             save(world, title, guard=foe)
-        world.learns(scene.ids, foe)
+        scene.learns(foe)
         caves._faces(scene, title, scene.place["id"], world.thing(foe), False, "seat")
         return None, f"({actor['name']} faces {world.thing(foe)['name']} for {title}. A bout decides it. No blow falls yet.)"
     if how.startswith("rent"):

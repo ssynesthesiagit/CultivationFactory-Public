@@ -219,26 +219,22 @@ The river has to pay a beggar a copper to cross, just like any traveller. Last t
 is: a day's begging with an empty bowl, two gifts to be got at the shops, two on the bridge and two under it, from people who mean to keep them
 words: beg\w*|ask\w*|gifts?|bowl\w*|hold out|hand out|six people
 begins: {name} hangs their bundle on the stone thumb and holds out the shallow horn bowl to the first pair of hands.
-dice: WORD
 end: six different people have given up something they wanted to keep and {host}, holds the bowl level with his eyes to see what stands above the rim
 ## The Back Doors | morning
 The shutters are going up in front and the first dirty water comes out at the back. A hundred cooks can name a beggar from the sound of the bowl dragged once along the wood.
 Persuade two reluctant shopkeepers to put gifts of their own in the bowl. A purchase or a theft fails the trial. Each story told at a door reaches the next one ahead of the teller. A made-up family can mean years of answering questions about relations who never lived.
 - A woman sorting lentils offers {name} the letter her husband grips in both hands, if they can persuade him to release it. It pardons the brother who went to the block this morning. The husband wants it read out before the neighbours so they know his brother died innocent. The executioner lives next door and has come out with his sons.
 - A cook has one duck left and hopes to sell it before the morning crowd goes home. He asks {name} to tell the customers how the kitchen smells. A kind word might move him to give up the neck he saved for his own supper. Behind him the ducks are feeding in the drain.
-+ In the pawnbroker's window {name} sees the very thing they once pawned to buy food. They remember the meal and who ate it with them. The broker will give it back if they tell the queue how little he paid and how far it went. The person who shared the meal made them promise never to tell.
 ## The Crown of the Bridge | noon
 The sun is on the white stones. Everyone has an umbrella up. From bowl height there are only legs to choose from and the odd little square of shade where two rich men have stopped to talk.
 Win two more gifts before the shadows reach the toll box. The toll keepers repeat every promise they hear to the guards at both ends. A candidate who owes a favour must make good on it before leaving the bridge, even if the delay costs them the last two gifts.
 - Two chair bearers have carried a passenger halfway when one goes lame. The passenger has paid for the full crossing and hired a fresh pair. Each man claims the fare because the other chose the steep road. They ask {name} to settle it. The winner might spare a strip of shoulder padding. The loser goes home hungry.
 - The toll keeper holds a copper over {name}'s bowl. He wants one good reason a poor man should give to somebody with six senior beggars standing behind them. One of the six is lifting the lid of his toll box. A warning will save the keeper his job and give the senior a good look at whoever betrayed him.
-+ A woman ties her sandals the way somebody once taught {name} on a long walk home. She learnt it from the same man. She will give {name} her spare cord if they tell her why he had to sell his sandals on that journey. Their teacher is begging just behind her and shakes his head.
 ## The Steps to the Dry Places | evening
 On each step sits a beggar with the day's takings set out to fit back into a bowl. Even the space between two fingers has a use. Supper is being served on the stones below.
 Seek the last two gifts from members of the fellowship. All six must fit below the rim together. A candidate who gives something away to make room must find another willing giver before the cook serves supper. Anyone who gives out of pity loses their seat at the best fire that night.
 - A woman shows {name} a letter folded inside a bead. The letter proves she owns a field. Under house law she must give the field away before the count or leave the bridge. She asks {name} to tell her who most needs it. She could part with the bead in thanks, but it holds her coat shut.
 - A big fellow offers {name} the rest of his soup if they can tell a story that takes his appetite away. Otherwise he means to finish it before the cook comes round again. He will pour every drop into their bowl. The other gifts are packed close together and the broth is thick with grease.
-+ A beggar is acting out the day {name} first asked a stranger for help and was turned away. They recognise their own outstretched hand. He offers them the paper his story is written on if they tell the crowd what happened next. If they keep quiet he means to finish with the account he bought from the person who refused them.
 
 # Bouts
 custom: ring_out

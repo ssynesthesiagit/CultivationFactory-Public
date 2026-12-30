@@ -214,26 +214,22 @@ A grain convoy has mistaken the blue flames of the water wall for the signal to 
 is: a night out with the moths on the black reach, screening just the false lights with paper wings until the last towman has rounded the bend
 words: wings?|cover\w*|blot\w*|screen\w*|towpath|moths?|reach|light\w*|go out
 begins: {name} holds out both arms on the Bending Stair for the moths to fit the paper wings.
-dice: BODY
 end: the last towrope swings inland, the moths come down off the wind, and {host}, brings a collar full of the scent of the river
 ## The Last Dry Step | evening
 The moths button black paper over the candidates' outstretched arms. Down on the path the men are easing their shoulders into the loops of rope. The first lamps come alight in pairs along the water.
 Each candidate must spread both wings against the wind and walk to the foot of the steps. The moths show them how to turn edgeways past a reader. A wing that shades a page costs its wearer a place. There is time to mend a tear until the first rope draws tight.
 - A candidate's wing has split down the middle. The maker asks {name} to spare the wide edging of one of theirs. It will cover the split, but the maker shows them how much narrower it will leave their reach. The young man has paid for his trial with the boat fare home. The first towmen are leaning into their ropes.
 - An old man halfway down asks {name} to take his elbow for the descent. He needs to catch the boat carrying his wife's body to the burning ground. He weighs enough to bend a wing spar and his free hand is busy holding a book in the light. He is still learning the words he must say at the fire.
-+ A cleaner recognises {name} from the place where they first earned their keep. She wants the name of the person who taught them that work. She has money to give that person and offers to waterproof both wings in return. The man who came with her says he has a claim on the money and asks for the address as well.
 ## The Water Wall | nightfall
 Under the wall the path narrows to two boards. The river smells of wet hemp. Three lamps stand on the inside of the bend. Over the water two rows of false lights have appeared, one high above the boards and one level with them.
 Each candidate must get between the towmen and a false light. A real lamp has a post that breaks the reflection in the river. The moths cover the upper lights and call the lower ones out to the candidates. Anyone who steps towards a false light can go under the boards and be carried away for good.
 - The moth above {name} has caught a foot in a cobweb between the posts. She asks them to raise one wing so she can get a grip and pull free. Her light is showing through the web. Raising the wing will uncover the lower light just as two men abreast come along the boards.
 - A woman on the first boat calls to {name} that her husband fell into the river last night. She can see his hand on a post below them now. She begs {name} to lift one wing so she can see him clearly. A towman calls that the post has no reflection and orders both wings spread wide.
-+ Somebody calls up from the water in the voice of a person {name} once let down. The voice asks for the help they failed to give that day. A towman offers to hold their wings while they look over the edge. His own tow team is already a dozen steps ahead of him.
 ## The Outer Board | midnight
 The last boat has a high deck. To hide the lights from the men on it the candidates must stand on a single wet plank with their arms above their heads. The paper has begun to sag.
 Keep both wings up until the last man on the rope turns inland. Any candidate who shows him a false light or hides a true one fails. A neighbour can hold up a tired arm at the cost of leaving their own post. The moths use the scent in the paper to find anyone who falls. Soaked paper loses its scent.
 - The last towman has slipped his rope to kneel on the path. His old shoulder has come out again. He begs {name} to let him brace his wrist against a wing spar while he sets it. Without help he will hold the line here until the relief comes. With his weight on it the wet spar may snap.
 - A moth settles on the wrist of {name} and asks for leave to bite through the paper. Her mate went under the boards and his scent is still dry where he gripped the wing. She needs that scrap to tell the searchers whom to look for. A hole the size of her head will show a pin of light to the steersman, who has just called that he is losing the turn.
-+ The inspector beside {name} heard them call out in their sleep at the inn. He repeats the words they said the last time they were too tired to go on. He will lend them his shoulder for the last stretch if they tell him who had to go on in their place. He judges claims for unpaid work and the whole watch can hear him.
 
 # Bouts
 custom: ring_out

@@ -219,26 +219,22 @@ The Court kept an innocent man's wound in the execution block until it escaped t
 is: a night on the bench hearing three cases, with a load to lift at the end of each and one's own name called in the last
 words: judg\w*|hear\w*|cases?|bench|stool|sit\w*
 begins: {name} sits on the stool and feels the three legs go a little way into the bank.
-dice: WORD
 end: the marsh birds settle on the rail of the bench and {host}, comes up the steps with a folded coat over his arm
 ## The Theft of a Dinner | nightfall
 A woman has a length of chain round her ankle and a dab of gravy on her chin. The cook stands at her side with his ladle raised. It is getting dark enough for the first mosquitoes.
 Stop the cook until the woman has heard the charge. Hear them both and decide who owes the price of the meal. Each time you accept hearsay as proof the stool grows heavier. You must carry it up the steps to the next hearing. The cook offers to help if you find for him.
 - The cook lifts a gold ring from the pot. The woman admits she left it there to pay for dinner, but it belongs to her husband's mother. The cook offers to drop the charge if {name} lets him keep it. Its owner is asking for it back so she can pawn it for rent.
 - A man on the bank says he ate half the dinner. He asks {name} to put him in chains too so he can sleep under cover tonight. The woman says he is her brother and has been taking the blame for her all his life. He will lose his post as a guard if convicted.
-+ The woman names a meal {name} once ate when they could not afford to pay. They remember who covered the cost and what it meant to them. She says that same person promised to pay for her dinner tonight. She asks {name} to accept her word. The witness lives a day's ride away.
 ## The Hired Back | midnight
 Under the grille a prisoner lies face down on a bench. He has taken five of another man's six strokes. On the scales beside his head the oath to take them all weighs a little over a pound.
 The prisoner swore to take six strokes for the man who hired him. His oath turned to lead on the scales. He wants his pay now. The hirer insists on the sixth stroke first. Decide who gets paid and who takes the stroke. Read the charge before the blow. Leave the oath unsettled and its weight goes on your shoulders.
 - The hirer's wife brings the full fee to {name}. Her husband was sentenced for beating her this morning. She wants the prisoner paid now and the sixth stroke given to her husband. The prisoner begs {name} to let him earn the money himself. If he takes hers the husband will punish her at home.
 - The man with the bamboo asks {name} for leave to strike the lead oath instead. Breaking the oath will release the prisoner and spare his back. It also cancels his right to payment. His son is waiting at the grille with a bill for his mother's funeral and the undertaker beside him.
-+ The tooth marks in the lead remind {name} of someone who once took a punishment meant for them. That person steps forward now and asks {name} to return the favour by taking the sixth stroke. The prisoner will be paid in full. A bruised back will make it harder to stand at the last hearing.
 ## The Case of the Judge | first light
 A place has been swept for one person between the shafts of a handcart. The stool is on the great bench now. Behind it sit the cook and the prisoner, both washed and ready to listen.
 The cook and the prisoner read a charge against the candidate for the way they judged tonight. Hear both, admit any wrong and give sentence on yourself. The bench lifts the weight of each wrong honestly faced. You have one chance to stand with the rest. Stand and you join the Court. Whatever you conceal goes home on your back.
 - The cook accuses {name} of letting him offer a bribe in open court. He will withdraw the charge if they drop the case against him for raising his ladle before the reading. The woman he meant to strike has come to see whether a cook and a judge can pardon each other over her head.
 - A strong young man steps between the shafts of the cart. He offers to carry whatever weight {name} cannot lift. In return he asks to be cleared in advance of the charge he faces tomorrow. His sister calls from the steps that she brought the charge and asks {name} to hear it first.
-+ {name} remembers a kindness that once changed their life and the person who did it. The clerk says the credit for that kindness would lift them clear of the seat. He asks {name} to name the giver. That person faces judgement tomorrow and will lose the chance to use the credit in their own defence.
 
 # Bouts
 custom: ring_out

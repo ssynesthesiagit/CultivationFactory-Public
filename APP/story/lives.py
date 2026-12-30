@@ -4,7 +4,7 @@ from pathlib import Path
 from random import Random
 import re
 
-from . import danger, families, great, jungle, lessons, mortal, purse, sagas
+from . import danger, families, great, jungle, lessons, mortal, purse, sagas, standing
 from .world import DAY
 
 JUDGE = """Which of these deeds does the player actually do? NO if unrelated, just asking or considering.
@@ -22,7 +22,8 @@ SUFFIX = {
 FALL = """Did the worker commit the specified breach in this passage? The dismissal rule is hypothetical.
 Answer YES only if the deed or passage shows the worker actually committing that breach.
 Answer NO if they fulfilled their duty, if someone else did it, or if it was only planned or alleged."""
-INTENT = re.compile(r"\b(join|sign|start|hire|help|volunteer|work|job|shift|duty|report|want in|count me in|I.m in|accept|agree|yes|take|decide|choose|let|allow|refuse|try|do it)\b", re.I)
+JOIN = re.compile(r"\b(join|sign on|sign up|hire|volunteer|work|job|shift|duty|want in|count me in|I.m in)\b", re.I)
+INTENT = re.compile(r"\b(start|help|report|accept|agree|yes|take|decide|choose|let|allow|refuse|try|do it)\b", re.I)
 
 
 @cache
@@ -122,36 +123,32 @@ def view(scene):
 
 
 def page(scene):
-    world, lines, passing = scene.world, [], []
+    world, one, lines, passing = scene.world, scene.actor, [], []
     for life in _here(scene):
         title = life["title"]
-        workers = [(one, state) for one in scene.living if (state := one["data"].get("lives", {}).get(title))]
-        if not workers:
+        if not (state := one["data"].get("lives", {}).get(title)):
             passing.append(life["Begins"])
             continue
         if end := world.setting("end of " + title):
             lines.append("This holds for good: " + end)
-        for one, state in workers:
-            step = life["steps"][state["rank"]]
-            lines.append(f"{one['name']} is known here as {step['name']} for {title}. {step['May']}")
-            if one is scene.actor:
-                lines.append(f"For you alone: {life['True']} {life['Shape']}")
-                for role, person in state["people"].items():
-                    who = world.thing(person)
-                    if not who["state"] and world.town(who["place"]) == world.town(scene.place["id"]):
-                        lines.append(f"{role}: {who['name']}. {who['hidden']}")
-                if "task" in state:
-                    lines.append("Unfinished work: " + step["tasks"][state["task"]][0])
-                if case := _case(world, life, state):
-                    lines.append("Bring this to them if it has not come up yet. Leave it open: " + case["text"])
-                for deed, _ in _ends(world, life, state):
-                    lines.append("Possible if they choose, never suggest: " + deed)
+        step = life["steps"][state["rank"]]
+        lines.append(f"{one['name']} is known here as {step['name']} for {title}. {step['May']}")
+        lines.append(f"For you alone: {life['True']} {life['Shape']}")
+        for role, person in state["people"].items():
+            who = world.thing(person)
+            if not who["state"] and world.town(who["place"]) == world.town(scene.place["id"]):
+                lines.append(f"{role}: {who['name']}. {who['hidden']}")
+        if "task" in state:
+            lines.append("Unfinished work: " + step["tasks"][state["task"]][0])
+        if case := _case(world, life, state):
+            lines.append(f"Because of their work as {step['name']}, this awaits their decision: " + case["text"])
+        for deed, _ in _ends(world, life, state):
+            lines.append("Possible if they choose, never suggest: " + deed)
     if passing and not scene.leads and not great.busy(scene):
         day = world.now // DAY
         if not Random(f"{world.seed} {scene.place['id']} {day} {len(scene.lines)}").randrange(5):
             first = Random(f"{world.seed} {families.town(scene)}").randrange(len(passing))
-            sight = passing[(first + day) % len(passing)]
-            lines.append("Show in passing without offering it: " + ". ".join(sight.split(". ")[:2]).rstrip(".") + ".")
+            lines.append("One sentence in passing, no offer: " + passing[(first + day) % len(passing)].partition(". ")[0].rstrip(".") + ".")
     return "\n".join(lines)
 
 
@@ -177,8 +174,11 @@ def meant(scene, words, ask):
     if scene.actor["state"] or scene.leads or great.busy(scene) or not (local := _here(scene)):
         return
     offers, lines, shapes = {}, [], ['"NO"']
+    joining = JOIN.search(words) and standing.AGREES.search(words)
     for i, life in enumerate(local, 1):
         choices = _choices(scene, life)
+        if "JOIN" in choices and not joining:
+            continue
         offers[str(i)] = life["title"], choices
         lines.append(f"LIFE {i}: {life['title']}")
         for key, text in choices.items():
@@ -186,7 +186,7 @@ def meant(scene, words, ask):
             shapes.append(f'"LIFE {i} {key}"' + SUFFIX.get(key, ""))
     offered = "\n".join(lines)
     nouns = lessons._nouns(offered)
-    if not (INTENT.search(words) or lessons._nouns(words) & nouns or
+    if not offers or not (joining or INTENT.search(words) or lessons._nouns(words) & nouns or
             (any({"DO", "OWN"} & c.keys() for _, c in offers.values()) and lessons._nouns(scene.last) & nouns)):
         return
     reply = ask(JUDGE, f"{offered}\nLast: {scene.last}\nPlayer: {words}\nAnswer:", "root ::= " + " | ".join(shapes))

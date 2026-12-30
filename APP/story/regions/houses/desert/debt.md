@@ -224,7 +224,6 @@ A row of returned lids has gone up on end. The nails all point towards the Count
 is: the disputed mile between a coffin shop and the post where a family expects to take a porter home
 words: mile|debt|porter|measure
 begins: Heni shows {name} a cord and a bill with one mile left to pay. The family have already dug the hole.
-dice: WORD
 end: {host}, knots a yellow cord round the new weigher
 
 ## The Measure | dusk
@@ -232,21 +231,18 @@ A porter waits at the post beside his keeper. His left sandal has a new strap. I
 Measure the road he walked against the creditor's cord. The ends should meet at the post. The creditor counts the short way across the bend. The keeper says the porter went round by the houses. A full mile will clear the bill even without a day's allowance. Leave a gap and Lu will ask for the time the load spent on the road.
 - A knot slips. The cord begins to run through a ring set deep in the stone. The keeper asks {name} to put a finger in to stop it. The last man who did that now signs his name with the other hand.
 - The creditor stands on the end. He says the end belongs under the heel of the man who paid for the funeral. A barefoot woman pushes through to tell {name} that she sold her shoes to pay for it. She wants to stand there herself.
-+ A patch of familiar cloth marks the halfway point. It came from a coat {name} once lent and never saw again. A hand turns it back to show the patch inside. The old borrower is here with a better account of the route than anybody else. They want the debt forgiven in front of the creditor first.
 
 ## The Day Board | nightfall
 A cook outside the shop lifts the lid of a pot. Each time a load leaves the yard she drops a knucklebone in. She tips yesterday's bones onto a board still greasy from supper.
 Find out which day the porter left. A road day begins when the loaded file crosses the sill. A closed gate can cost the buyer a whole day. The shop keeps its own tally by nights spent outside. Get a witness who saw the feet cross.
 - The cook calls {name} to see a bone wedged under the rim. She remembers the man who came back for a strap. Say she missed him and she loses her board. She begs for time to find the cobbler.
 - The shop man shows {name} a clean stroke across the sill where he painted it last night. His wife is on her knees with a fresh brush. She will put it down if somebody pays for the paint.
-+ An old travelling companion of {name} was sleeping in the doorway. They remember whose feet went over them. To call them up means telling the court why the two of them once slept outside a locked gate.
 
 ## The Settlement | bedtime
 A family waits with a bier. The widow has brought all the pegs to close the box. One by one the coffin maker takes them out of her hand and lays them on his side of the pan.
 Show Lu how much the road was worth. The last mile and a day on the road are worth the same on this bill. Credit the day even if the porter stood still. If either clears the balance the family can take him. Say aloud who gets any change. Rul will write down the very words used.
 - A clerk has rubbed out the price. He offers {name} a look at his private copy if they'll let him keep the difference. The widow has her husband's old wage cut into a stick. One end of the stick has been in the fire.
 - The keeper demands a fee. He says he has walked the whole way twice to find the missing strap and shows {name} his bleeding heel. The coffin maker offers to pay him in pegs. The widow needs every one to keep the sand out.
-+ The family offers {name} a keepsake from home. It's a little box with the mark of the first person who paid {name} for work. Inside lies a brass ounce filed thin. Lu sees the mark and asks whether that person can be trusted.
 
 # Bouts
 custom: no_qi

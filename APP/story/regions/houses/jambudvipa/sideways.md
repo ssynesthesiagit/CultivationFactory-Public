@@ -214,26 +214,22 @@ Flood water has scoured the mud from under the bonesetters' shops. Get the pract
 is: a day's sideways march under the low corner of the shrine through flood mud, trading places with a sinking bearer while the stone boatman's smile holds water
 words: carr\w*|shrine|sideways|shoulder\w*|bear\w*|mud|lift\w*|smile
 begins: {name} steps sideways off the Slanting Flags and ducks under the low corner of the shrine.
-dice: BODY
 end: the shrine comes to rest on its new bed, the pole boys look into the smile, and {host}, unbuckles the wet shoulder pieces
 ## The Slanting Flags | morning
 The stone boatman sits on a raft of beams in water up to his mouth. A boy fills the hollow of the smile to the brim. Below it a row of backs comes up out of the mud.
 Candidates take turns at the low corner. Each must find the beam by touch and lift with the other bearers until the idol's navel shows. The instant water spills from his smile the crew must set him down and the bearer at that corner is out. A foot trapped under a beam can be crushed for good.
 - A pole boy has caught his father's best pole under the shrine. He asks {name} to raise the corner a hand higher while he pulls it clear. He earns his living with that pole. The water in the smile is already deep at the far end and the other bearers have begun to step away.
 - A crab at the next beam feels the seam of his shell opening. He asks {name} to take his end too until his sister gets here. The double weight will drive their knees into mud that has already swallowed a shoe. If he stays under the beam it will strike bare flesh when the shell gives.
-+ A ferryman on the bank calls out the name of somebody who once carried {name} when they could go no further. He has a message from that person and his boat is casting off. He will shout it across the yard if {name} gives the word. The whole crew will hear. To hear it privately they must leave the beam now.
 ## The Cut in the Bank | noon
 The sun strikes the water under the beams and the glare hurts even with the eyes shut. Ahead, the old breach cuts a brown stripe across the yard. The bearer on the river side sinks to the chin.
 Each candidate must change places sideways with a bearer going down in the cut. Their backs must touch as they pass so the corner stays level. The mud lets go of a leg turned edgeways. Pulling straight up can wrench a knee out of joint. Calling for a boat ends the caller's trial and saves both bearers.
 - The sinking woman tells {name} she has a stiff knee. She needs them to go under altogether and turn her foot for her before they change places. She can hold the beam for six breaths more. On the bank her husband has seen her go down and is asking {name} whether to bring the boat.
 - A chain from the old landing has come tight across the gap between the two backs. The sinking bearer asks {name} to slip it off its peg. It holds the ferry steady for the lame passengers stepping ashore. The boatman calls for a moment more, and the water closes over the bearer's lower lip.
-+ In the cut {name} recognises the voice of somebody they once let down. That person is here on a ferry and offers to stand in the mud and brace their feet for the change. First they want {name} to admit aloud what happened. Three pole boys are close enough to witness it. The other bearer is sinking fast.
 ## The Brick Aprons | evening
 The last of the water runs off the brick paving in thin red streams. The bearers' legs shake on the hard ground. A woman kneels with a bowl of rice flour to draw round the shrine when it settles.
 The crew must lower the beams together onto four beds of wet sand. Each candidate crawls clear sideways with their shell still on. The boys check the smile for a full measure of water. A spill costs the last bearer under that corner a place. Tomorrow's rent runs twelve paces from wherever the smile comes to rest.
 - A tenant has seen where the mouth will come down. One more pace will put her stove on clan ground and cost her a second rent. She begs {name} to stop the file now. The sand bed is a pace ahead. The other corners have begun to come down and the smile is full to the edge.
 - The bearer beside {name} has worn through a strap. Her shell stays fast under the corner while she wriggles free. She needs {name} to hold the beam up while she puts it on again or she fails. The boy watching the smile calls that he can see the first drop beginning to hang from the lip.
-+ A passenger points out a mark on the beam to {name}. It belongs to a household that once took them in. The crew bought the wood as salvage after a flood. If {name} claims it for that household before the beam touches sand, the clan owes them a new roof. The shrine must stay up while the judge comes down to look.
 
 # Bouts
 custom: ring_out

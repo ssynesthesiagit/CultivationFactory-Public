@@ -51,7 +51,6 @@ CREATE TABLE IF NOT EXISTS knows(who INTEGER, thing INTEGER, PRIMARY KEY(who, th
 CREATE TABLE IF NOT EXISTS bond(person INTEGER, toward INTEGER, score INTEGER, why TEXT, PRIMARY KEY(person, toward));
 CREATE TABLE IF NOT EXISTS line(id INTEGER PRIMARY KEY, party INTEGER, at INTEGER, kind TEXT, who INTEGER, text TEXT, data TEXT);
 CREATE TABLE IF NOT EXISTS summary(id INTEGER PRIMARY KEY, party INTEGER, upto INTEGER, at INTEGER, text TEXT);
-CREATE VIEW IF NOT EXISTS recap AS SELECT *, lag(upto, 1, 0) OVER (PARTITION BY party ORDER BY id) AS since FROM summary;
 CREATE TABLE IF NOT EXISTS vector(ref TEXT PRIMARY KEY, v BLOB);
 CREATE VIRTUAL TABLE IF NOT EXISTS words USING fts5(text, ref UNINDEXED, tokenize='porter unicode61');
 CREATE INDEX IF NOT EXISTS words_ref ON words_content(c1);
@@ -130,8 +129,8 @@ def tale(one: dict, first: str = "id", last: str = "id") -> str:
 
 
 def recaps(one: dict) -> str:
-    """The summaries that tell nothing but their story: each one goes from the line after ``since`` to the line ``upto``."""
-    return f"SELECT * FROM recap WHERE {tale(one, 'since+1', 'upto')}"
+    """Each player has a record of their own, even after joining another group."""
+    return f"SELECT * FROM summary WHERE party={one['id']}"
 
 
 class Data(dict):

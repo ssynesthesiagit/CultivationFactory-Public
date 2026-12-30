@@ -343,14 +343,14 @@ def page(scene):
 
 def passage(scene, strangers=False):
     """One passage only. The table keeps the mark with the passage, so a failed request loses nothing."""
-    world, data = scene.world, scene.party["data"]
-    if strangers and (visit := world.setting("visit")) and visit["land"] == scene.land["key"] and data.get("saw") != visit["day"]:
+    world, data = scene.world, scene.actor["data"]
+    if strangers and (visit := world.setting("visit")) and visit["land"] == scene.land["key"] and data.get("saw_visit") != visit["day"]:
         if "warning" in visit or _near(scene, visit):
-            data["saw"] = visit["day"]
+            data["saw_visit"] = visit["day"]
             text = visit.get("warning") or visit["seen"]
-            return f"(Give the whole passage to what they see now. {text} Nobody knows why. Leave time to act.)"
+            return f"(In one sentence in passing show what is visible here. {text} Nobody needs them.)"
     if (look := world.setting(f"look {scene.actor['id']}")) and "heard" not in look and (strangers or look.get("noticed")):
-        return f"(This passage is about this alone: {look['ask']} Nobody knows who is asking. Stop before the answer.)"
+        return f"(After their own action, one passing sentence they can ignore: {look['ask']} Nobody knows who is asking.)"
     return ""
 
 

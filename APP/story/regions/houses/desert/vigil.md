@@ -224,7 +224,6 @@ All the little flames over the hill have bent one way. Below them the sleepers' 
 is: the walk with the slowest
 words: pilgrim|line|walk|guard
 begins: Pada lends {name} a staff and points to a limping woman.
-dice: BODY
 end: {host}, folds a white hood over the candidate's head
 
 ## Choosing the pace | dusk
@@ -232,21 +231,18 @@ On the flat before the hill a woman takes a step each time a boy at the table br
 Find out how long she can go between rests. Let her set the pace to the first post. The fast walkers leave a gap at the back for a bed to come in. Choose whether to use it now or keep it clear for someone who can no longer stand.
 - A man puts a little coin under the hand of {name} and points at the gap. He has walked all day carrying his brother. Both men can have a place if they can get there. The woman has heard the coin strike the wood and stops walking.
 - The boy starts to run his finger downhill and the woman hurries to keep up. She says she can do it all the way. From behind her {name} can see the wet print of the bad foot getting smaller with every step.
-+ The woman gives {name} a little lamp made from a cup they once left behind on a journey. A name has been scratched on it since. She wants to know if that person is still waiting for them at the far end of the walk.
 
 ## The Narrow Bend | nightfall
 The guards draw together on a slope. The last light catches the brass shoes of the staffs. Between two of them there's just room to see a hand hanging down the side of a bed.
 Get the woman inside before they turn. The keepers open the line at a touch on the elbow. Once the bend cuts them off from the rear they have to walk on till they see the next keeper. The woman can take a step on the bad leg if she has a sound arm on that side. She has no money for a place and owes none.
 - Her stick catches in a hem. The guard keeps walking. The cloth pulls up over the back of his head. A man beside {name} recognises a scar on the neck and wants the hood all the way off. The woman won't let go of the stick till her foot is on level ground.
 - A mule blocks the path. The driver holds out the reins to {name}. He can lead her through backwards if somebody takes the weight of the great jars swinging either side of the saddle. The woman has already tucked herself under one to keep out of the wind.
-+ She leans on {name} like someone at home. She knows just where to put the hand that leaves the arm free. She asks who taught them to take a weight that way. The same person once turned her away from a door in winter and she would like to know if they ever spoke of it.
 
 ## The Last Rise | bedtime
 The woman's knee gives way below the fire. She sits down very carefully as if there were a stool behind her. Two lines of bare heels are coming up the rise at the height of her eyes.
 Get her up without leaving the line. The lamp has to come too. A bed can be made between two staffs with the cloak off a willing back. The line will slow to the pace of the last keeper who has a hand up. Reach the fire with the woman sheltered and nothing taken for her place.
 - A man offers a bed for silver. He puts his price straight to {name} while the woman is getting a coin out of a knot in her belt. The bed has a sick man in it who is trying to stand to give her room. His feet have yet to touch the ground.
 - A guard loses its footing. The rail gives under the weight. One end of it is coming round behind the knee of {name}. A keeper could get the guard up if someone takes her lamp. The wind has already put out the next two lights.
-+ The woman asks for news of the old well. She means the one where {name} last heard a particular piece of news. She has heard a different ending to it. If they sit with her long enough to say what they remember she will tell them who came back for the bucket. The last keeper's arm is beginning to shake.
 
 # Bouts
 custom: first_blood

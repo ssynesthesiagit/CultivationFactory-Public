@@ -224,7 +224,6 @@ A hired army has almost finished a bank. The rear rank is still in the cut and t
 is: the recovery of a standard
 words: standard|pit|rank|spade
 begins: Jaro gives {name} a spade and points out the family stones.
-dice: BODY
 end: {host}, ties on a strip of green silk
 
 ## The First Spear | morning
@@ -232,21 +231,18 @@ A point sticks up beside a grave. Somebody has tied a scrap of wool round the ir
 Follow the shafts away from the grave. A soldier fell with his point towards the enemy. Feel for the heel of his spear and find the next one level with it. The line of heels will lead to the flag. Keep the spade outside the line between the family stones even below ground.
 - A shaft bends back. The wood is green under the bark. A man in the next pit asks {name} to let him cut it for a splint. His partner has turned an ankle and the ladder is coming up soon. Cut it and the point will spring back at the stone.
 - A rival moves a stone. She says the turf was still wet under it when she got here. She shows {name} the square of dead grass where it used to stand. From below Jaro calls for a name to put down against the move.
-+ A name on a stone is familiar to {name}. A woman of that family once stood up for them at considerable cost. The date on the stone is a year before she did it. Her son wants a rubbing taken right down to the foot where the earth is packed tight against it.
 
 ## Room for a shoulder | noon
 The spear heels meet at a narrow mouth. A cold draught carries the smell of wool through the gap. The grass above it lifts and settles with every breath.
 Make a hole big enough to get a shoulder through without letting the turf drop. Leave a pillar under the grass or put a prop in its place. Whoever goes in must have a clear way backwards with both hands full.
 - A pair of boots comes through soles first from the other side. Their owner begs {name} to pull. His green belt has caught on something and every kick shakes earth down the back of his neck. One boot is braced against the pillar.
 - The wet end of the prop splits. Jaro offers {name} his coat to bind it. Without it he won't go down after anybody. The man selling spare wood at the lip wants half of every find for the length of the dig.
-+ In the roof a thumb has left the same double print as the hand that first taught {name} a piece of work. Jaro asks for the name. Someone with that print walked away from a rich square years ago and still owes the crew their share.
 
 ## The Silk | afternoon
 Green cloth shows under a slab. The edge has been turned up and sewn over a row of little lead weights. Beneath them the shaft runs into the wall at a slant.
 Free the flag without toppling the stones. Jaro wants the whole standard with the weights still in it. Carry it up in view of the family. They will look under the cloth for any earth of theirs. A hand's breadth of clean gravel lies between the slab and the nearest grave.
 - A root pins the hem. It's the last root of the bush shading the family seat. A woman on the seat offers {name} the knife her father carried and asks them to cut the silk instead. The weights have begun to come through the stretched cloth.
 - The slab begins to slide. At the high end a rival throws {name} the loop of a rope. She means to take the weight on a family stone. Jaro is already coming down the ladder with a prop. His coat has caught on a rung.
-+ The stitches match a coat from home. Somebody taught {name} how to hide a coin in just such a seam. There is a round hard thing inside with a hole at the centre. An old digger offers to look away while they take their first find. Jaro will weigh the hem at the top.
 
 # Bouts
 custom: hold_ten

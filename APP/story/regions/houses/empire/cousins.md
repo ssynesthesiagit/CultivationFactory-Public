@@ -207,26 +207,22 @@ The keeper will hang if inspectors find that someone has stitched the family lis
 is: a walk the whole length of Stipend Lane, giving every household of the four thousand cousins its proper form of address without once counting the heirs
 words: walk\w*|greet\w*|address\w*|call\w*|lane|doors?|announc\w*|climb\w*
 begins: {name} comes to the Door of Unbleached Silk and waits for the first of the cousins to draw the curtain.
-dice: WORD
 end: the last curtain falls back into place and {host}, reads the names of those who may speak for the blood
 ## The Door of Unbleached Silk | morning
 The first stretch of the lane is hung with curtains so pale that the morning sun takes all the colour out of them. The poorer relations have come outside to hear their titles.
 Each door speaks for a whole household. Below the first turning the greeting is Cousin followed by the name on the lintel. A white mourning strip means the heir must be greeted by their own name instead. Candidates may ask the neighbours who has died. A wrong name closes the door and ends the walk unless the family itself calls the candidate back.
 - The lintel above {name} gives the name of a man whose funeral is going up the street. His widow has torn down the white strip. His heir draws the stipend from the moment a caller greets him and he has promised to turn her out. She begs to hear her husband's name once more.
 - Two brothers in mourning each tell {name} the other is the heir. Their father died owing more than the house is worth. At the sound of the greeting the creditor on the bench will take the new head of the household away to work off the debt. A neighbour offers to name the elder for a price.
-+ The cousin at the door recognises the sound of the country where {name} grew up. He offers to forgive a wrong title if they repeat the words they once used to welcome somebody home. His daughter has come back after a disgrace. She waits behind him, afraid to go in. The words will tell her what welcome she can expect.
 ## The Turning of the Married Daughters | noon
 A long awning shelters the doors where two colours hang side by side. The women of the blood sit at their looms in the shade and their husbands receive the callers.
 Here a daughter keeps her own rank. Where her yellow hangs higher, greet her as Lady of the House and her husband as Guest. Where the two hang level, greet them both as Cousin. Calling a resident husband Guest costs him his share of the next payment. He may forgive the error and let the caller pass at his own expense.
 - A man on a ladder lifts his daughter's curtain above her husband's as {name} approaches. He wants his son-in-law sent away before the pay clerk arrives. The woman at the loom holds up the marriage paper showing equal rank. Her father says he will cut off her allowance if {name} reads it aloud.
 - The two curtains hang level. A woman tells {name} her husband died last winter and the man receiving callers is his brother. If he is greeted as Cousin before witnesses he will claim his dead brother's place in the house. The brother says that without his allowance the widow cannot pay her servants.
-+ One of the women asks {name} how the person who raised them was addressed by people who thought themselves above that household. She will lower her curtain and receive her common husband as an equal if she hears what it felt like to live there. Her husband asks {name} to answer softly. Her father has the next door.
 ## The Highest Door | evening
 The last houses have curtains of deep yellow silk lined against the light. Footmen hold them open on long poles. At the end of the lane the Aunt sits with her sewing on her knee.
 Greet a prince or princess by the title the footman gives and the Aunt as Your Highness. At each door the footman may ask how many stand between his master and the Throne. A candidate who gives a number has counted the succession. The footman takes them straight to the judge. A candidate who offends a prince by refusing must obtain his pardon before sunset.
 - A prince tells {name} that he has been ordered to provide horses for everyone above him in rank before nightfall. He asks how many saddles to send down. If he sends too few he must give up his own team. If he sends too many the judge will want to know how he arrived at the number.
 - The footman announces a princess. A second voice behind the curtain orders {name} to greet her as Dowager. The footman says her husband has just died and the poor woman cannot bear the news. The voice belongs to her son. He needs witnesses to his father's death before his creditors come to take him away.
-+ The Aunt asks {name} to address her as they once addressed the person at home who had the right to forgive them. She wants to hear the words that won a pardon then. The footman has just warned the candidates that the Aunt can take them into service only if they speak her proper title in front of him.
 
 # Bouts
 custom: ring_out

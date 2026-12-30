@@ -214,26 +214,22 @@ Men who cut timber beyond Linbian's red boundary have set fire to the brush to s
 is: a burn of your own to seal by the taste of the smoke in the evening breath, and a whole chain link to heat through on the first basket
 words: tast\w*|smok\w*|kilns?|seal\w*|burn\w*|clay|charcoal|light\w*|fire\w*
 begins: {name} goes to the Clay Bank and takes the end of a pipe between their lips.
-dice: WORD
 end: the smith strikes the hot link on the anvil to show how far the heat has gone, and {host}, brings the family paper up to the forge
 ## The Holes in the Bank | afternoon
 A clay pipe runs down from each smoking kiln. The smoke comes out cool against the lips and tastes of wet bark. Behind each candidate a family waits to hear how much of yesterday's wood has turned to charcoal.
 The family lit the kiln yesterday. The candidate must learn the taste of its smoke and ask for enough clay to stop every vent. The bank belongs to a spirit who gives just what she is asked for, once. Anyone who digs for more without her leave owes her a year's work prising stones out of the bank.
 - The family behind {name} have given their youngest cutter the job of counting the vents. He admits he fell asleep on the warm turf and guessed at eight, a lump of clay for each. He begs {name} to ask for twelve without telling his mother why. She pays in good charcoal for every extra lump and has promised to put him off the hill if he sleeps on duty again.
 - The woman beside {name} has asked for dry clay by mistake. The landlady of the bank empties a basket of dust at her feet. She offers {name} the silver she saved for her journey home for half their water. With half a jar {name} can wet the clay or soak the felt that will have to stop any sparks that get loose.
-+ Among the burners stands somebody who once taught {name} a piece of work they can still do with their eyes shut. Their old teacher wants them to say before the families what they were paid for that work. The cutters are about to agree a wage for it here. Their foreman offers to count and stop every vent for {name} if they name half the sum.
 ## The Two Hundred Kilns | evening
 The mountain draws breath. Smoke pours out of the vents sideways and lies along the hill in a single bitter sheet. On the turf a hand closes round each lump of wet clay.
 Each candidate must pick out their own smoke by taste and call for the vents to be stopped when its sweetness turns dry on the tongue. Too early and the wood stays brown inside. Too late and it burns to ash. The gang obeys the first call. A candidate who draws hot smoke straight from a vent can lose their taste for life.
 - The candidate upwind of {name} knows by the taste that her wood is ready. Two of her gang are down the slope being sick. She begs {name} to lend her two hands for the time it takes to stop the vents. Her smoke is so thick that until she seals her kiln {name} can taste nothing else. With two hands gone {name} will have to leave two vents open.
 - The wind lifts the turf at {name}'s feet. A red tongue of fire comes through and the keeper of the next kiln shouts for them to seal now. His roof lies straight in the path of the sparks. The smoke still tastes sweet. The gang could beat out the fire with their wet felt if they put down the clay and turn their backs on the vents.
-+ A cutter working for {name} calls out the very words somebody once used to hurry them into a decision they regret. He wants them to seal early because his wife has gone into labour down the hill. He alone knows where the vents are under the smoke. The midwife calls up that the last basket going down to the huts is about to leave.
 ## The Smith's Fire | nightfall
 Flue Sister Kou takes the heat out of the sealed kilns. Frost settles on the clay. The families lift the turf and fill one basket apiece from the top of each black heap.
 Each candidate must tell the smith how to lay the charcoal and when to try the iron. The smith cuts the link at a blow if the heat has gone through. A dark core costs the candidate their place. The family keeps the rest of a good burn. A poor one goes to the smith to pay for the spoiled iron.
 - The smith finds a piece of brown wood in {name}'s basket. He offers to let them pick out the bad sticks if he can keep the weight of the waste in good charcoal from the family's heap. The old woman who paid for the wood says she has promised that charcoal to the smith who lent her the gang's wages. The bellows boy is waiting for orders.
 - The first blow on another candidate's link has split the smith's hammer. He asks {name} to fetch a new one off the wall. The family has pledged it for a loan. One mark on the head and the lender can demand his money back. Without it the smith must go down to the huts for his own and {name}'s charcoal is burning away on the hearth.
-+ The smith knows the mark on a piece of iron {name} has carried or used before. He names the person who gave it to them and says that person still owes him for it. He will take the price out of the family's heap if {name} lets him. Otherwise he will call in the debt tonight. He waits with the tongs on the link.
 
 # Bouts
 custom: plain

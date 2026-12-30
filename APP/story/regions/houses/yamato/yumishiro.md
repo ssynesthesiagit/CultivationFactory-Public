@@ -219,26 +219,22 @@ Every archer on the south steps has spent the day's shot. Riders have broken thr
 is: a day standing in place of the post at the side of a straw target, with the masters taking their one shot apiece
 words: posts?|targets?|stand\w*|butts?|take my place
 begins: {name} slips an arm into the socket at the side of a white target and stands it up on the clay.
-dice: BODY
 end: the sun goes behind the last shooting step and {host}, walks the line with a green thread between her hands
 ## The Heel Holes | morning
 The target smells of damp straw. The bottom rests on a peg in the bank and the whole weight of the top comes across the elbow. At the other end of the ride a line of people kneel.
 Each candidate sets both heels in the holes and holds the disc vertical till evening. A step out ends the trial. In the morning silence a warning has to be given with the free hand. A raised fist stops the shooting at one's own butt and calls the men who take a candidate away. They come very slowly.
 - A wasp goes into the socket beside {name}'s wrist. More come up out of the packed straw. The candidate to the right has a twist of smoking rush in his teeth and holds the end out sideways. The paper face is dry enough to take fire from the ash.
 - A woman on the shooting steps shows {name} how to signal withdrawal with a closed fist. Behind her a man draws his bow straight at her shoulder. She is watching only {name}. In the morning silence the surest way to stop him is to give the very signal that will cost them their place.
-+ In the socket {name} recognises the mark they once cut on a possession they had to pawn. A scrap of it sticks out of the straw. The peg setter offers to free it for a silver piece before he drives the next wedge in. Taking it out will leave their arm loose in the socket for the rest of the day.
 ## The Round of the Kneeling Bows | noon
 The first words of the day come down the ride distinctly, each archer naming the place where the shaft will go in. One says the middle. The next says the width of a barley grain above the hand.
 Each master names a mark before shooting. The candidate holding the target must call out where the arrow struck and how far it missed. A miss earns the holder a sack of the archer's rice. A false call earns a cut on the forehead when the paper is checked. A neighbour may help judge the near edge.
 - A point comes out through the socket and rubs against {name}'s wrist. The master called the centre. He says one sack of rice is all his family has left for the year and offers half now if {name} will call a hit. Bunzo has started down the lane to inspect the paper.
 - An arrowhead breaks off in the next target. The woman holding it calls a miss and needs the rice for her fare home. The archer asks {name} to feel whether the iron touches the stud he named. The next bow is already bent. Reaching that far will put their hand over the face of the target.
-+ An archer calls his mark in the measure used where {name} grew up. They remember how the local cloth seller added an inch for families too poor to buy a full coat. His arrow lands that extra inch beyond the mark. The clerk asks whether to count it as a hit. The archer is the seller's son and a miss will cost him his rice.
 ## The Low Sun | evening
 The round faces turn yellow and the shadows of the shafts run across them like the spokes of wheels. Now the shooting steps are in the sun. One can see a hand open long before the string is heard.
 After the final hit turn the target edge on before Tomoe reaches it with her green inspection thread. A late turn catches the feathers in the thread and ends the trial in failure. An early turn exposes the arm to any arrow still in flight. Keep both heels in their holes until Tomoe has passed.
 - Two men have knelt down opposite {name}. One opens his hand and a shaft strikes home. The other has his string against his cheek. The first points at a case on the ground between them and shouts that they have only the one arrow between them. The thread has reached the next butt.
 - A crane lands on {name}'s target with a snare trailing from its leg. The cord tangles round the next candidate's throat. He begs them to turn their disc to the left before the bird takes off. That will give him slack but swing the points sticking out of the straw against {name}'s ribs.
-+ The last archer asks {name} to name the person who first trusted them with a paid job. They remember what that first wage bought. She can send today's target home to that person with the story of their trial if they name them before she shoots. It will also tell the recipient where to collect any debt still owing. The green thread is one target away.
 
 # Bouts
 custom: ring_out

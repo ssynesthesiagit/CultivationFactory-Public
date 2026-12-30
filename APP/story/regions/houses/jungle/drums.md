@@ -165,20 +165,17 @@ Turn armed men back before the ford.
 is: carrying a ferry vow
 words: drum|sing|call|vow|beat
 begins: Yali taps twice, waits a breath and taps once for {name}.
-dice: WORD
 end: {host}, lets the ferry take {name} across
 ## The Loud Bank | morning
 The crews shout over each other for the one boat still tied up.
 Keep two beats and a gap through the noise.
 - A basket of loose gourds rattles past.
 - A hungry paddler grabs the stick.
-+ A friend calls {name}.
 ## The Waiting Boat | noon
 The ferryman holds the rope in his teeth to free one hand for his bowl.
 Give the last beat after the rest that lets him eat.
 - A chief demands haste.
 - The rope frays.
-+ The ferryman divides his bread with {name}.
 
 # Bouts
 custom: no_weapons

@@ -218,26 +218,22 @@ The ferry crew have until nightfall to turn back an imperial regiment crossing t
 is: a descent on a stone through the ice to the drowned kings, where each candidate must recognise the king who first took their native place under his protection and bow to him
 words: div\w*|descend\w*|bow\w*|stone\w*|kings?|ice|lake|go down|sink\w*
 begins: {name} steps onto the Stone Landing and gives the clerk the name of the place they call home.
-dice: BODY
 end: the divers lift the last swimmer through the ice and {host}, waits with a sealskin coat for everyone who bowed to the right king
 ## The Stone Landing | morning
 The divers are breaking the ice round a royal barge. On the quay a clerk unrolls a painted map of all the places that ever asked the Cen for protection.
 Each candidate finds their home on the map and learns the badge of the king who protected it. For a place beyond the map the first king stands surety. Each must then carry a diving stone aboard. The barge sails when the clerk rolls up the map. Anyone still ashore loses their passage for the year.
 - A woman carrying her stone stumbles on the gangplank and drops it into the lake. She asks {name} to help her bring another from the far end of the quay. The clerk is rolling up the map. If they go together they may both miss the boat. If she boards without a stone she will be put ashore in front of the men who lent her the fare.
 - A candidate from an island conquered by the Cen sees the face of the king who took it on the map. He asks {name} to witness his claim that the island lies outside the kingdom so he can bow to the first king instead. The clerk says a false witness loses the right to dive for life.
-+ The clerk shows {name} two places on the map and asks which one they called home when they felt safest. He will send word of their service there if they pass. Someone in that place once gave them shelter and could use the Queen's favour. The letter will also tell everybody there where to find {name}.
 ## The Divers' Barge | noon
 A pool inside the hull lies open to the lake. The candidates stand waist deep on a shelf round it, breathing the steam from a pan of hot stones.
 Each candidate must ride a stone down a guide rope to a ledge halfway to the kings. There is air under the ledge, enough for a second breath. Letting go of the stone brings a swimmer straight back to the surface and ends the trial. Divers teach the sign for help before they lower the first pair.
 - The woman paired with {name} has only one sound hand. She needs it for the stone and asks to hook her other arm through their belt to keep beside the rope. If she lets go of her stone on the way down, her rising body will drag {name} up with her.
 - The guide rope jerks twice, the sign for help. A diver reaches for the rope to haul it up. A man already on his way down has his fingers caught in the strands. Only {name} can see him through the ice. A shout will stop the diver and break the one law of the house before the whole crew.
-+ A diver recognises the way {name} draws breath against the cold. She names the person who taught them to endure a hard thing and asks where that person lives now. She wants them to train her daughter. She offers her own warm diving coat for an answer before the plunge. The person she seeks once asked {name} to keep their whereabouts private.
 ## The Court Below | afternoon
 Light from the hole in the ice falls across white sand. The kings stand in rows with their sleeves floating out beside them. A silver badge fastens each robe at the throat.
 After a breath under the ledge each candidate rides the stone down to the sand. They must kneel before the king whose badge they learnt and touch their forehead to his feet. Divers watch from above. Release the stone to rise. Whoever bows to the wrong king owes that king's descendants a year of unpaid service on shore.
 - Two kings stand close enough for their robes to overlap. The candidate beside {name} points to the silver badge caught under a fold of silk and begs with joined hands for help uncovering it. Both hands are needed to lift the heavy cloth. The candidate offers to hold the stone for {name} while they do it.
 - A diver has fallen across the feet of the king {name} must bow to. His long hair has wound round the buckle of the king's shoe. He holds out a knife by the blade. His air is escaping in great bubbles, and the other divers above are already beckoning the last candidates up.
-+ At the king's feet {name} hears the words they once most wanted to hear from somebody they lost. The lake has kept the rest of that person's farewell as well. To hear it they must press an ear to the sand until the voice falls silent. There is barely breath enough left for the bow and the long rise through the dark.
 
 # Bouts
 custom: ring_out

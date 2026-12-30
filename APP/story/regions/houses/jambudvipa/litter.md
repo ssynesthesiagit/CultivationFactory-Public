@@ -211,26 +211,22 @@ On the old battlefield loose bones gather into a beast long enough to lie across
 is: a day at the stockade speaking for a condemned prisoner's right to choose his own bearer until the skull lamp burns for him in spite of the kiln buyer's claim
 words: plead\w*|prisoner\w*|stockade|lamp\w*|claim\w*|speak\w*|bearer\w*|witness\w*
 begins: {name} takes the stool outside a condemned man's cell and asks him who shall carry him out.
-dice: WORD
 end: the clerk takes down the name for which the lamp burns, and {host}, brings the new shoulder pads along the row of cells
 ## The Window of Last Directions | morning
 A condemned man sits rubbing oil into his feet for the walk to the block. On the other side of the bars a kiln buyer is counting out what he paid for the body a year ago.
 The man sold his bones to feed his mother. He wants his sister to carry him home before the kilns get them. A witnessed sale gives the buyer first claim. Find out what he actually bought and have the prisoner's wish heard by three named witnesses. An offer made aloud here binds whoever makes it, down to the last copper.
 - The buyer's three porters saw the sale. They offer to repeat every word if {name} pays them for the day before their master sends them out with a cart. The prisoner's sister can lend {name} that much. She will have to walk the whole way home with her brother on her back if she spends the hire of the litter.
 - The prisoner asks {name} to call his mother up as the third witness. He wants her to know how he paid for her food. His sister has kept the sale from her for a year. She says their mother will give back every copper and go hungry again rather than let the kilns have her son. The other witnesses must go back to work.
-+ A woman peering through the window recognises {name} from a day when somebody spoke up for them. She will stay as third witness if {name} tells the prisoner just what that person had to give up to be heard. She thinks he expects his sister to do as much. The prisoner's mother is close enough to hear every word.
 ## The Buyer's Bench | noon
 In the heat the prisoner's sister has rolled her shoulder cloth into a pad. A hired man from the kilns sits down beside her. He has brought a litter with a lid that locks from outside.
 Win the sister leave to carry her brother home. The buyer fears she will give the bones to the river after the family burning. He will take a surety for their return or hear an argument that he never bought the journey. If the judge finds for him his man will take the body straight to the kiln. A surety answers with their own bones.
 - The sister asks {name} to stand surety. She can bring all the bones except those of his right hand. Her father made her swear he would have his son's right hand to put beside his own on the pyre. The buyer has already promised that hand to a maker of charms. He points to the right hand of {name}.
 - The hired carrier admits he witnessed the original sale and heard the buyer promise the prisoner a night at home. He asks {name} to buy out his year of service before he speaks. Without the work his family will lose their room at the kilns. The judge is about to call the buyer's own witnesses.
-+ The judge asks {name} to think of a bargain they once made when they were hungry or afraid. She will hear it as an example of how far a buyer can hold somebody to such a sale. Her ruling will bind both bargains. A clerk sits ready to send the result back to the person who dealt with {name}.
 ## The Skull Niche | evening
 The clerk brings up a clean skull from the court and pours oil into the crown. Through the bars the prisoner can see the empty litter and the bare feet of the people gathered round it.
 Have the prisoner name his bearer and three witnesses repeat what the judge allowed. The skull lamp lights for a right witnessed aloud. A flame for his choice must last till the clerk closes court. If it goes out the kiln buyer takes the body by default. Anyone who gives false witness here loses the right to speak for their own dead.
 - The guard at the niche has damp tongs in his hand. He offers to put them away if {name} will promise him the next unclaimed body for his wife's medicine. The clerk has turned to the next cell. The prisoner's sister sees the tongs coming and begs {name} to agree. A widow runs up the yard asking whether anyone has claimed her man.
 - The sister hears the clerk call for witnesses and her voice gives out. She is the third. The prisoner asks {name} to fetch water from the guardroom so she can speak. The buyer is waiting for them to go. As soon as the stool is empty he can sit down and put his claim first with three men of his own.
-+ The clerk asks {name} whose hands they would want on their own litter if they died this evening. He knows of somebody they once promised to come back to and offers to send them a message with the court runner. If they speak now their choice will stand for life. If they keep quiet the kilns can claim them like any other stranger who dies here alone.
 
 # Bouts
 custom: no_weapons

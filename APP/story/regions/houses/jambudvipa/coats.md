@@ -272,26 +272,22 @@ Kaveri buried last year's rent under the shrine. Tonight every straw man in her 
 is: a walk to the boundary stone to talk the Field Tenant into wearing a straw face with only the contents of a farmer's pockets to argue from
 words: pocket\w*|straw|persuad\w*|talk\w*|argu\w*|tenant|face|coat|bench|bargain\w*
 begins: {name} sits down beside a farmer on the Pocket Bench and turns out the pockets of the coat he has worn all harvest.
-dice: WORD
 end: the stone blinks twice and the chosen face opens its eyes above the millet, and {host}, sits down beside the successful candidates with a basket of coats
 ## The Pocket Bench | morning
 A farmer has brought the coat he wore to keep the crows off his millet. His mother sits beside him feeling his face with both hands. On the bench lies a straw man with a good broad smile.
 The Field Tenant takes a face to frighten birds with. It prefers one that has worked. The farmer's pockets hold a sling cord, a brass button and a handful of millet. Ask how he used them. Only these things may be offered as proof that the straw man can do his work. A thing given away now is gone for the trial.
 - The farmer's mother begs {name} for the brass button. She wants to sew it to his wristband. If he loses his face she can still tell him from the other men in blank linen by feeling the marks on it. Without it the straw man will have nothing bright to catch a bird's eye.
 - A woman from the next farm recognises the sling cord she lent the farmer to guard both plots. She wants {name} to say before the bench that both farms have a claim on it. Then the stone may ask the straw man to guard twice as much ground. Otherwise she will take the cord home now.
-+ The farmer asks {name} to tell his mother about a time they had to let somebody else do their work. She wants to know what went wrong. If she hears an honest account she will tell them why the last straw man failed. The other candidates can hear every word and the first pair are already leaving for the fields.
 ## The Last Furrow | noon
 At the edge of the field a crow is eating grain off a bent head of millet. Two eyes open in the stone beside the peg. The straw man's sleeves hang down empty in the heat.
 Show the Field Tenant how a straw man could keep this field. The stone will try whatever use a candidate names for the things in the pockets. Make a promise before the farmer and the two wardens and the candidate must keep it in person if the figure fails, for a full season without wages.
 - The crow offers to fly off at a wave of the empty sleeve if {name} feeds him the millet. The stone will see a bird frightened away. The farmer says that handful came from the only row that survived the dry and has to seed his whole field next year.
 - The stone wants to know how the figure will reach the far ditch with a stone. The farmer can throw that far only with a running start. He begs {name} to say the straw man may run the length of the ridge too. His neighbour points to the narrow path where his wife brings the cows in every evening. She cannot outrun a man of straw.
-+ The stone asks {name} how the person they feared most used to stand. It will try that pose on the straw man with his hands deep in the pockets. The two wardens will stitch the likeness into the rent cloth beside {name}'s account of the fear. If they decline, the stone will try the farmer's face instead.
 ## The Choice at the Stone | evening
 The farmer holds the coat open. The field has gone quiet and the eyes in the stone turn first to the man and then to the head of stuffed linen. The wardens wait with threaded needles.
 Make the last offer using what remains in the farmer's pockets. Say why the figure in his coat will guard the crop better than his living face. If the stone agrees, the candidate joins the shrine. Otherwise the farmer wears blank linen until the next harvest and the candidate must look him in the face before going home.
 - The stone offers to accept the straw face if {name} will let it keep the coat and everything in the pockets for good. The farmer nods. His wife says she hired the coat from a widow for one harvest. To buy it outright will cost them the grain they put aside for rent.
 - The farmer's brother has come to the last hearing. He asks {name} to leave one pocket open for mice. They will gnaw the stuffing out and the stone will have to let the coat go early. His brother needs the coat back for a winter job. The stone asks who will stand watch if the straw head falls.
-+ The god wants {name} to name the first person who recognised them after a long absence and tell how that person knew them. If they can show the same sign with what is left in the pockets the farmer may go free. The god wants the right to wear that look at this boundary every year. The farmer is holding his breath.
 
 # Bouts
 custom: ring_out

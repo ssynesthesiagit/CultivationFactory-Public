@@ -214,26 +214,22 @@ Fort drovers on the road with the company have built a cattle pen across the pat
 is: a fitting for an old mare's last climb, from the four prints she leaves in clay to the moment when she offers her next foot of her own accord
 words: fit\w*|shoe\w*|sho\b|plate\w*|prints?|hooves|hoof|mare|clay|anvil|forge\w*
 begins: {name} spreads wet clay across the cloth and stands aside for an old dun mare to walk over it.
-dice: BODY
 end: the mare sets her weight on the smooth plate, the smiths look down to see which foot she will lift and {host}, comes to stand at her shoulder
 ## The Clay Cloth | morning
 The old mare goes across the clay in four careful steps. Her rider stands well back, holding his hands tight together under his arms to keep from showing where the trouble lies.
 Each candidate has one crossing to read. Put a hand into each print to find the foot she saves by taking weight on the others. Tell Tulgat which foot needs the first smooth plate and lift it without a rope. The old mare has earned the right to refuse a hand. A second attempt after a refusal costs the candidate the right to work on her for life.
 - The old rider beckons {name} to the far end of the cloth. He wants to show them how to lift the bad foot without hurting her. If Tulgat sees him help, he will send the mare to another candidate. He holds out his scarred palm so {name} can see what happened when he tried it alone.
 - A candidate beside {name} slipped as he bent to feel a print. His knee has gone through the mark of the near forefoot. He wants to copy their print. If Tulgat finds a false print he will send both candidates home. If the mare has to walk the cloth again the rider will take her away for good.
-+ The mare flinches at a smell on {name}'s coat. Her rider recognises it from a place where {name} once took shelter and asks who gave them a bed that night. His family have been looking for that person. He offers a clean coat to work in if {name} will tell him how to find the place before the mare turns away.
 ## The Low Forges | noon
 The heat comes through the soles from the bed of sand under each forge. On the anvil lies a bar long enough for one plate, with a thumb's breadth to spare.
 The plate must fit the hoof chosen in the morning. Work it hot and beat the underside smooth so the mare can slide a foot free of loose stones on her last climb. The smiths pass a piece of silk over it to find rough spots. When the bar cools it remembers the tongs that held it. Anyone who borrows a finished plate can be found out with a call.
 - A woman at the next fire has dropped her hot plate between the wheels. She asks {name} to lift the end of her cart while she gets it out. Her hands are wrapped against burns. The fire under the plate {name} has nearly finished will die while they help. Every other fire is in use.
 - The smith feeding the fires has made a fine plate for this mare. He offers {name} a second bar if they will let his plate go through the silk test ahead of theirs. Tonight he loses his hammer unless he can show the judges a clean strip of silk. Tulgat is about to count the candidates and the plates.
-+ A smith who once worked with somebody from {name}'s past points out a fault in their stroke that he remembers seeing in that person's work. He offers to set it right by guiding the next blow. For his fee he wants the whole row to hear {name} tell him where that person went wrong. The bar is losing its colour.
 ## The Old Rope | evening
 The old mares stand with their heads over the soft rope, one with her chin on the next mare's back. The riders have gone to supper. One man has left his bowl on the ground and stayed.
 Fit the cold plate with short nails, put the foot down and wait with an empty hand. If the mare offers another foot before the smiths finish eating, Tulgat takes the candidate in. Touching her again first ends the trial. A nail driven too deep costs the hand that drove it the right to shoe a horse for the company.
 - A nail bends at the first blow and the apprentice who brought it to {name} starts to cry. He sold the sound ones to feed a mare the company retired without paying for her keep. He can fetch fresh nails from the judge if {name} will let him say they lost the first lot. The mare is taking her weight back.
 - The rider who stayed comes up to {name} as the mare lowers her foot. He asks to put a hand on her neck. Tomorrow he goes back to the war band and she goes to the rope of the pensioners. Tulgat warns that whenever she feels her rider's hand she stands quite still until he takes it away.
-+ The mare offers her next foot at the sound of a call {name} used long ago for an animal they cared for. Somebody behind them has made it. Tulgat wants to know who taught it to them both. If they know one another he will ask the mare to choose again in silence. Behind {name} a familiar voice begs them to let the old girl rest.
 
 # Bouts
 custom: ring_out

@@ -219,26 +219,22 @@ A dead emperor has called out his guard to punish a town for withholding tribute
 is: the evening journey through the nine doors of the great tomb with a dead minister's supper, and the climb backwards with his dishes
 words: carr\w*|supper|meal|dishes|tray|descend\w*|tomb|go down|doors?
 begins: {name} takes a covered tray from the cart at the Supper Arch and follows the bearers down into the great tomb.
-dice: BODY
 end: the last door swings shut below the village and {host}, lifts the cover to count the dishes
 ## The First Three Doors | afternoon
 The steps are wide enough for six bearers abreast. Before each door a bronze strip crosses the stair where generations of bearers have worn the stone away with their heels.
 Each candidate must get a full meal through all nine doors before the ministers rise from table. At each bronze strip they bow with the tray at shoulder height. A dish set down on the stair belongs to the tomb for good. Its bearer goes home. A hand under a neighbour's tray is allowed.
 - The woman in front of {name} has lost the use of one arm since the first bow. Her tray is slipping towards the bronze strip. She asks {name} to take the weight on one elbow until the next landing. Her cover is already sliding and the hot fat will run straight down the offered sleeve.
 - A guard has stopped a man carrying a single bowl. His dead wife cooked for the court and he brings her fresh fruit every year. Today the guard admits only the supper party. He offers {name} the gold pin from his hair to carry the bowl under their cover. The cover will sit crooked for every bow.
-+ A petitioner recognises {name} and calls out the name of somebody who once fed them when they had little to eat. That person needs a favour from the minister below. The petitioner wants to slip a letter under the largest dish. To make room {name} must lift the dish clear while balancing the tray on one hand.
 ## The Fourth to the Ninth Door | evening
 Beyond the fourth door the roof comes down so low that the bearers have to crawl. At the ninth it opens into a chamber tall enough for the ministers to wear their court hats.
 Slide the tray ahead on the forearms, keeping every dish off the floor. At the far end each minister speaks through a clay mouth and asks for news of home before he eats. Good news falsely given costs the bearer their voice for life. A minister who hears bad news can keep the whole table sitting until he has had it explained.
 - The minister of war asks {name} whether the fort his sons held still stands. A bearer from Jiubao says it fell last winter. His brother is waiting to serve the next course and will lose his place if the court goes into mourning. He begs {name} to speak only of the victory the summer before.
 - A dead minister's wife has come down with supper beside {name}. Her husband is blind and she wants to guide his fingers to her face before he goes back to his grave. To lift her, {name} must first find someone to hold their tray. Any dish laid on the floor is lost and its bearer fails.
-+ A minister asks {name} about a promise they made long ago and have yet to keep. He knows the other party and offers to release them from their share of the bargain tonight. He wants {name} to take the whole burden before witnesses. Otherwise he will send a Reader to demand an account from both of them tomorrow.
 ## The Long Ascent | nightfall
 The candles have burnt down to the rims of their dishes. From above comes the scrape of heels searching for the next step. Every bearer is climbing backwards towards the light of the village.
 Bring every dish back through the nine doors before the outer guard shuts the tomb. Anyone who turns their back on the tomb loses the right to enter it again. A bearer who misses the closing must spend a year serving below until the great doors open for the next trial. Only sworn bearers have keys to the kitchen stair.
 - A silver plate rolls past {name} and drops into the well beside the stair. Its owner begs for a grip on his belt while he goes down head first to reach it. Without the plate he goes home in disgrace. The men at the outer door have begun to heave the first great leaf shut.
 - An old bearer who spent the last year below has come up behind {name}. His eyes ache in the torchlight and he cannot see the steps. He asks to hold on to their coat. His weight will slow them both and his daughter is waiting at the arch in her wedding clothes to take him home.
-+ A voice from the foot of the stairs repeats the last words {name} heard from somebody they lost. The speaker has borrowed a minister's mouth to answer one question before the doors shut. To be heard over the feet of the bearers {name} must go back down three flights. Already the gap between the outer doors is barely wide enough for a tray.
 
 # Bouts
 custom: no_weapons

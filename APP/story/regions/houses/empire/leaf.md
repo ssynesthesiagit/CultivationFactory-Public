@@ -219,26 +219,22 @@ A general took a mortal wound on the way to sign the peace. Keep his last mouthf
 is: a sitting at the Guest Stone with six people who have come for six different things and a kettle cooling in the wind off the saddle
 words: tea|pour\w*|serv\w*|kettle|guests?|brew\w*
 begins: {name} takes the handle in a folded cloth and lifts the kettle off the little stove beside the Guest Stone.
-dice: WORD
 end: the last wet circle comes up on the stone and {host}, draws a seventh cup out of his sleeve
 ## The Pouring | morning
 A woman with a spade sits by a man in a captain's coat. At the far end a matchmaker is counting the white hairs on the head of a very young groom. Two stools still stand empty.
 Serve four guests now and save water for two more. The woman needs a grave for her brother. The captain wants a deserter back. Both claim the fourth cup because whoever drinks from it settles disputes among the morning guests. The server owes a day's wages for each promise they cannot keep.
 - The woman tells {name} that red earth belongs to the village for graves. The captain wants this patch for a guard post. She begs {name} to dig under his stool before giving him the fourth cup. His boot covers the one spot where red clay shows through the grass.
 - The captain asks {name} to pour over a coat button. In hot water it points to the soldier who wore it last. He promises to let the woman have her grave if he catches his deserter. Across the table the groom covers the gap where a button is missing from his jacket.
-+ On an empty stool lies the patched travelling coat {name} once lent to somebody who promised to come back. They know their own stitches. The captain wants the coat searched for a deserter's papers. The woman offers to hide it under her skirts if {name} will give her the fourth cup.
 ## The Wait | noon
 The last two guests have arrived from opposite ends of the saddle, an old picker with white down on her sleeves and a barefoot ferryman. The first tips of leaf in the cups are beginning to uncurl.
 Fill the last two cups. Keep all six waiting until the leaves open. Plain Dealing makes a drinker answer truthfully once the leaves lie flat. The groom wants his freedom. The matchmaker earns a fee if he admits breaking his word. If anyone drinks early the server must start again with what water remains.
 - The groom begs {name} to let him drink early and swear he never agreed to the marriage. He did agree, but only because his father threatened to turn him out. The matchmaker has her brush ready to write down his answer. The last leaf is opening against the rim.
 - The matchmaker asks {name} to wait for the bridal chair before serving the groom. If the bride refuses to get in, the matchmaker will release him without a fee. At the bend the bride is arguing with the bearers. The ferryman has already lifted his cup to his mouth.
-+ A verse from the terrace brings back the day {name} waited for somebody to come home and learnt they had chosen to stay away. The groom asks how long it took them to stop waiting. If they can tell him that much he will wait for his bride. Every face turns towards them.
 ## The Drinking | afternoon
 A thin line of water on the stone runs from one wet circle to the next. The kettle has stopped singing. All along the saddle the men in the tents have got up and begun to fasten their belts.
 All six must drink willingly before the kettle cools. The picker wants her strip of river bank back. The ferryman needs it to land his boat and wants a paying passenger tonight. Each guest must keep the last promise they make before emptying their cup. A blow struck while the water is warm ends the trial in failure.
 - The ferryman will drink if {name} pays for a crossing tonight. He needs the fare to buy medicine for his wife. The picker says the soldiers on the far bank are pressing every passenger into service. She offers to pay the fare herself if he promises to move his landing.
 - The picker asks {name} to draw the edge of her land on the wet stone before she drinks. She needs room for a path to carry her tea down. The ferryman has set his cup where the path must end. He says his boat feeds two families and he will stay thirsty until his landing is safe.
-+ The captain offers to drink first if {name} tells the table about the time somebody spoke in their defence when everyone else thought them guilty. He wants to know what became of that witness. The same person is sheltering his deserter now. The matchmaker has her brush ready to take down a name.
 
 # Bouts
 custom: ring_out

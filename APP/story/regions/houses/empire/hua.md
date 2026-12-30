@@ -217,26 +217,22 @@ Forty wives have ridden out of a besieged fort under Hua protection. Their pursu
 is: a walk in one's best clothes through the family fire, which catches at loose cloth, to take a place at the Lady's dinner
 words: walk\w*|dress\w*|fire|kiln|dinner|enter\w*|silk|cross\w*
 begins: {name} steps before the long mirror in their finest clothes and offers both arms to the dresser.
-dice: BODY
 end: the diners rise to receive the last arrivals and {host}, offers the fire to those ready to surrender their family names
 ## The Long Dressing Room | morning
 The bronze mirrors have been polished with fine white sand. A line of old women sits by the door with scissors in their laps. Each has dressed a hundred brides for this walk.
 Each candidate must wear the finest clothes they own. The dressers open the cloth over every scar. They will sew loose ends down against the fire until the procession leaves. Whoever misses it must wait a year. Anyone caught hiding a scar loses the right to try again.
 - A man in a rich coat begs {name} to let him go last in the queue. His mother is still sewing the hem and the dresser will cut off whatever hangs loose. The gold worked into it would keep them both for a winter. The dresser warns {name} that anyone who lets a man change places must wait with him until the work is done.
 - The dresser finds a scar on a woman's shoulder where a slave mark has been cut away. A man in the street is paying silver for news of just such a woman. She asks {name} to stand across the open front until she can join the crowd. The dresser calls for the next pair of arms.
-+ The dresser recognises a stitch she learnt in the place where {name} grew up. She asks which of the people there taught them to dress for a great occasion. She can send that person a bolt of silk today at the Lady's expense. The gift comes with a demand to appear here and answer for {name}'s good character.
 ## The Long Mouth of the Kiln | afternoon
 Through the wavering air one can see the servants laying the table. The first pair of walkers go in holding their sleeves down against their thighs. The smell of singed hair follows them.
 Walk through in pairs. Fire catches a loose fold first and runs up it towards the face. A hand pressed flat will put it out at the cost of a burn. Anybody may turn into a side passage for water and safety. They lose their place at dinner and any silk they leave behind.
 - A young man has tied his sleeves to his belt. His partner has fallen and he cannot free his hands to lift her. He asks {name} to cut him loose as they pass. His wide sleeves will fly straight into the fire. The nearest side passage is already behind him.
 - A woman's train catches under the heel of the walker behind her. She calls to {name} to tear it away before the fire takes it. The woman who lent it to her calls from the side passage that she will take a year of the borrower's wages for every yard lost.
-+ Through the heat {name} hears the song that somebody used to sing to them when they were afraid. The singer knows who taught it to them and calls out that there is news of that person. They are taking a burnt companion out by the side passage. To hear the news now {name} must follow them out of the trial.
 ## The Table of Eleven Wells | evening
 The long table shines with eleven rows of silver cups. Each candidate's place is marked with a strip of silk bearing the name of the family they were born into.
 Walk the length of the table without leaning on it. Show the diners every burn taken on the way. Whoever reaches their cup before the meat is carved may swear. The Lady pays for the care of every burn shown here. A candidate who hides one is sent away for good.
 - A walker beside {name} has a burnt sole. Her brother offers his good horse if {name} will let her lean on their shoulder for the last stretch. Her place is at the far end and the carver has begun to sharpen his knife. The horse is waiting outside with a saddle on.
 - A candidate shows a fresh burn and names the man who pushed him into the fire. The man is seated among the Lady's sons. The injured walker asks {name} to stop and demand that the son stand up for an answer. The family waits for another voice before it will interrupt the carving.
-+ A servant brings {name} a message from somebody who once expected them home for dinner and waited in vain. That person has come all the way to Tinder for one meal together before {name} gives up their name. The servant can fetch them to the family table now if {name} will give them their own place.
 
 # Bouts
 custom: first_blood

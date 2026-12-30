@@ -217,26 +217,22 @@ Refugees are still on the last mile of road outside a city that broke its treaty
 is: a walk from one white milestone to the next over a mile that grows longer underfoot, to finish before the day of departure ends
 words: walk\w*|mile\w*|road\w*|stone\w*|set out|start\w*|step\w*
 begins: {name} tells the toll keeper one piece of news and steps from the Stone of Departure onto the trial road.
-dice: BODY
 end: the keeper at the far stone calls out the date and {host}, kneels to take off the walker's shoes
 ## The Stone of Departure | morning
 The road runs straight between two flooded fields. At the far end a keeper sits under a yellow umbrella. He is near enough for the candidates to see the pear he is peeling for breakfast.
 The dead man under the first stone walked this mile with a limp. The road remembers his pace. For each step taken faster than his it adds two more to the far end. The beat of his stick comes up through the soles. Anyone leaving the paving for a shorter way fails. The date must still be today's when the walker arrives.
 - An old woman who cannot feel the tapping through her shoes asks {name} to walk arm in arm with her until she learns the dead man's pace. She has already added half a field to her mile. The keeper warns that for as long as their arms are linked the longer road belongs to both.
 - A man runs past {name} carrying a letter that could stop his sister's wedding. The far stone draws further away at every stride. He begs {name} to take the letter ahead while he learns the pace. Her bridegroom is walking beside them. He says he will fight anyone who takes it.
-+ The toll keeper calls after {name} with news of a journey they once made in haste. Somebody who travelled with them has come back to this road and wants to walk it again beside them. The first stone is still within reach. Turning back to meet that person will add every step already walked to the distance still to go.
 ## The Long Part of the Mile | noon
 The keeper at the far end has finished his pear. The trees along the verge have gone by so often that the candidates know every nest in them. The sun stands straight overhead.
 Here the stone gives each walker the distance once walked by somebody they passed without helping. The extra stretch ends at the place where that traveller finally rested. A companion may take half the distance by matching steps. A walker who tries to cut across a bend goes back to the first stone and loses the day.
 - A man beside {name} has drawn the long march of a prisoner he once passed in chains. He asks them to share it. Already he has walked through the soles of both shoes. The prisoner's resting place is a grave on a hill that the man remembers took a whole company from dawn until dark to climb.
 - The road gives {name} the walk of a woman who crossed the mountains selling salt. Her pack lies on the paving. A candidate behind them offers to shoulder it and share the distance if {name} will give him both shoes now. His feet have left a line of blood on the white stone.
-+ Beside the road sits someone {name} once left to make a journey alone. They say where they had to go after the parting and how long it took to get there. They are willing to walk half of it again beside {name} if the two can agree before the next bend on why they parted.
 ## The Far Stone | evening
 The keeper has put away his umbrella. Lanterns are coming out in Zero Stone, so close across the fields that a walker can see the long taper going from house to house. The last rise is steep.
 The keeper calls the date at every footfall. At midnight he changes it and the walkers still on the road lose their chance to swear this year. Anyone can leave by the path back to the village. Those who stay on through the change of day must finish every mile they owe, even if it takes the rest of their lives.
 - A walker has fallen within ten paces of the stone. He begs {name} to carry him to the path home before midnight. The path leaves the road halfway down the hill. His sister is calling up from the village that she will keep his place at home if he can get there tonight.
 - A woman has come up the slope backwards with her face to the road. She calls to {name} that the tapping has stopped and offers to count the pace from memory. She needs their arm to keep from falling. At her last count the stone moved a hundred paces away from her.
-+ A voice from the village reminds {name} of a day they once wished would never end. The keeper can give them the rest of that day to finish the climb if they tell him what made it precious. He warns them that the road will keep the memory in payment. The lamps are going out below.
 
 # Bouts
 custom: ring_out

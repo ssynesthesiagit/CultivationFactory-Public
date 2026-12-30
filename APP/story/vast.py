@@ -286,7 +286,7 @@ def _arrive(scene, marks, one, state, name, entering=False):
     if name not in state["places"]:
         state["places"][name] = world.add("place", name, _local(one, room["See"]), region=one["land"], data={"vast": one["title"], "quiet": room["quiet"], "at": one["at"], "by": one["by"]})
     scene.place = world.thing(state["places"][name])
-    world.learns(scene.ids, scene.place["id"])
+    scene.learns(scene.place["id"])
     marks.append({"type": "go", "text": name, "painting": one["painting"] if entering else ""})
     for hero in scene.living:
         hero["data"].setdefault("sketch", {}).setdefault(one["title"], {})[name] = state["holds"][name]
@@ -399,7 +399,7 @@ def act(scene, marks, choice):
     if way["exit"]:
         place = wilds._place(scene, one["title"], one["Line"], one["at"], one["by"])
         scene.place = world.thing(place)
-        world.learns(scene.ids, place)
+        scene.learns(place)
         marks.append({"type": "go", "text": one["title"]})
         return roll, f"({listed(scene.living)} came out of {one['title']} by {to}. {way['how']} They stand outside.)"
     danger_roll = _arrive(scene, marks, one, state, to)

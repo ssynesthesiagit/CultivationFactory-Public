@@ -217,26 +217,22 @@ The warlord's riders have come to collect the village sons while the Marquis is 
 is: an introduction under a borrowed name at the Marquis's dinner, followed by the long business of getting to the fruit without being exposed
 words: announc\w*|dinner|fruit|pretend\w*|introduc\w*|balcony|dine\w*|impersonat\w*
 begins: {name} climbs to the herald's side and draws a card bearing the name of a guest who has sent apologies.
-dice: WORD
 end: the gardeners bring in the pears and {host}, bows to the people who still hold their places
 ## The Herald's Balcony | afternoon
 Below the balcony the guests are getting out of their chairs and straightening their clothes. On the back of each card the steward has written why its owner could not come.
 Each candidate must answer to the name of an absent guest and give the company a reason for their unexpected arrival. The herald allows one change of card before he calls the name. Whoever is exposed goes home. A promise made in front of the company binds the speaker under their own name.
 - A woman recognises the name on the card in {name}'s hand. Her father has refused to see her since she married a groom. She begs {name} to receive her as a daughter before the guests. She can tell them every detail of his journey. Her real father will demand satisfaction for the use of his name.
 - The next candidate draws the name of a man wanted for debt. Two bailiffs are climbing the steps. She asks {name} to exchange cards because she knows how to play their part and offers a purse heavy enough to pay half the debt. The herald has drawn breath to begin.
-+ Among the arrivals {name} sees the person who first taught them how to behave in fine company. That person calls out a greeting under the name they knew back then. The herald offers to have the visitor turned away before the guests hear a second greeting. The visitor has walked a long way to see {name} received.
 ## The Chamber of Precedence | evening
 The Marquis's four sons come in one at a time by different doors. The first three slip out in turn and pass the one good coat to the next brother in the passage. By the fourth entrance the guests are helping themselves to wine.
 Find the seat due to the borrowed name. An error lets the person displaced demand proof of birth. Leave the table before the fruit or admit the pretence and the trial ends in failure. Speaking of the cold costs a candidate their seat even if every word of their story is believed.
 - A guest beside {name} has begun to shake so badly that he spills his wine. He asks them to tell the steward why he needs the chair by the brazier. The steward has orders to move a guest only on the word of a neighbour and the man in the warm seat outranks both of them.
 - The hostess seats {name} above an old general who lost both sons defending the district. He says the man whose name they bear once promised him the higher place for life. He will accept an apology on both knees. The other guests want to hear why a man of such rank should kneel.
-+ A dish comes round that {name} last ate on a day of great rejoicing at home. The cook recognises them and asks them to tell the company who taught her to make it. She stands to win a place in the palace kitchen. The story would place {name} far from the city where their borrowed family lived.
 ## The Supper Stage | nightfall
 The partitions slide back and the gardeners come into view at the far end of the stage. Each carries a pear in both hands. The herald begins the last round of introductions.
 Before the fruit is served the Marquis asks each guest to name one kindness they will do for the village. The real speaker owes the gift even after the borrowed name comes off. A challenge to a name must be answered before the pear reaches the plate or the candidate must go home and still pay for the gift.
 - A village mother asks {name} to promise her son a place in the stables of the lord they are playing. She knows the lord is away. She offers to vouch for {name} if they promise to feed the boy themselves until he returns. His last journey took seven years.
 - The owner of the borrowed name arrives as the gardeners reach {name}. He will let the performance stand if they give him the necklace the hostess presented at dinner. His wife recognises it as a piece he pawned to pay for his journey and holds her hand out for it.
-+ The Marquis asks {name} to give another young person the chance that changed their own life. He names the person who once made that chance possible. A village girl stands up at once to claim the gift. If {name} acknowledges the debt in front of the company the herald will have to explain how the Marquis knows them.
 
 # Bouts
 custom: plain

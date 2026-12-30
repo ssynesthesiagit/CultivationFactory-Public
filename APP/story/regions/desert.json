@@ -42,13 +42,12 @@
     "is": "a night in pairs carrying a dead stranger home across the screaming sand without answering a single call",
     "words": "bearer[s]?|listen\\w*|wax|strap|bones?|carry|scream\\w*",
     "begins": "Sela puts wax in both ears of {name} and takes their wrist. A bone calls from the left. She eases one plug, closes it before the words come clear, squeezes once and points right. She waits for {name} to show her the same thing. The other bearer takes the back of the sling.",
-    "dice": "BODY",
     "left": ["at the bench","beside the first rib","on the hard ridge","above the moving sand","by the family stones","at the door"],
     "count": "The two bearers are {left}.",
     "along": {"lot": "The other bearers","count": 1,"is": "The other end of the sling belongs to {along}. Keep this same person with {name} all night. When the wind rises they can only speak by touch and pointing."},
     "stages": [
       {"place":"The Listening Strip","hour":"dusk","events":2,"about":"White bones stick out of a hard strip of ground. Sela walks alongside to the first rib. She stops the pair with a hand on a wrist.","work":"Stop on firm ground. Ease one wax plug for the direction alone. Close it before the words come clear. Squeeze once and point away from the sound. Let the candidate try. Show how the lips begin to shape an answer if they wait."},
-      {"place":"The High Track","hour":"midnight","events":2,"changes":true,"about":"The sling pulls downhill. A voice below the track sounds like somebody left behind at Rush Well. Loose sand pours into a hole where a walker stepped off.","work":"Keep the pair together on hard ground. The one who listens needs the other's hand. Show the difference between a tug on the sling and a squeeze on the wrist. Let them trade places."},
+      {"place":"The High Track","hour":"midnight","events":2,"about":"The sling pulls downhill. A voice below the track sounds like somebody left behind at Rush Well. Loose sand pours into a hole where a walker stepped off.","work":"Keep the pair together on hard ground. The one who listens needs the other's hand. Show the difference between a tug on the sling and a squeeze on the wrist. Let them trade places."},
       {"place":"The Family Stones","hour":"first light","events":2,"about":"The family waits behind a low wall with a grave dug beside the door. Wind crosses the bones between the wall and the pair.","work":"One last call asks for a teacher. Bring both bearers and the body to the right door. A living hand can clasp a wrist through the opening. Wait for the wind to drop before speaking."}
     ],
     "end": "at sunrise {host}, takes the weight off the shoulders of {name} and asks the other bearer to show how they found the quiet side"

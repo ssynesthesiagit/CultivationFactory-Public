@@ -219,26 +219,22 @@ Everyone in Jiubao feels full after one bite since someone pulled a yard of fami
 is: a sitting from noon to the first light of morning, with hot dishes brought out and discussed in detail before a company who may touch nothing on the table
 words: sit\w*|table\w*|take my place|fast\w*|laid cloth|pull out|take a seat
 begins: {name} draws the chair close to the table on the green and lays both hands palm down on their knees.
-dice: BODY
 end: the sun comes through the linen on the hedges and {host}, goes round with a warm wet towel to check each mouth for grease
 ## The First Cover | noon
 The grass under the cloth is cool against the ankles. A man goes along the table opening little clay parcels of chicken with a mallet. The steam smells of lotus leaf and the sweet grease just under the skin.
 Stay seated and touch no food. Each candidate must help a cook describe a dish they knew at home. A lie brings the grease of that dish to the liar's lips. Lick it off and the trial ends. Wipe a neighbour's mouth for them and taste their dinner until nightfall.
 - A carver asks {name} to lean close and judge by the smell whether the chicken is done. Across the table a young man is turning grey. He has braced his foot against {name}'s shoe to stay upright. Moving closer to the bird will tip him out of his chair and cost him his place.
 - The woman beside {name} has let her sleeve get into the gravy. It is running up the fine silk towards her wrist. She asks for a corner of the cloth to press against it. The nearest corner lies under a dish of hot fat balanced on three very small feet directly above {name}'s knees.
-+ The broth tastes thin, says the cook. He asks {name} to name the missing ingredient. The smell takes them back to the day their family sold the last of it to pay a debt. The creditor sits opposite. He offers to tear up what remains of the debt if {name} says the broth was always made this way.
 ## The Talk of Fruit | evening
 Little lamps have been put down amongst the pears. The light comes through the cut edges of the fruit and shows the fine hard grains in the flesh. A woman describes the sound of a first bite.
 Bearers carry the whole table indoors on a platform. Keep both feet on the boards until the chairs are safely through the narrow door. Each chair slides towards whatever its occupant wants most. Admit the wish aloud and the chair stops. The stewardess writes the wish down to send home. A foot off the boards ends the trial.
 - The chair opposite slides towards a young man's father at the door. The young man begs {name} to brace a foot against his chair. He cannot bear to let his father hear how much he wants to go home. A jug of hot syrup slides after him straight towards {name}'s lap.
 - The woman beside {name} has hooked her feet under their ankles. Her chair is sliding towards a tray of peeled grapes and she needs their weight to hold it back. She offers to keep quiet about the name {name} called out when the table began to move. Their own heels are starting to lift.
-+ Among the pears lies the sweet that {name} always saved for somebody they loved. The carver offers to send a plate of it to that person tonight for the old price. He needs the address. Their chair slides towards him and the stewardess waits with her brush to write down where that person lives.
 ## The Last Sitting | midnight
 The doors of the parlour close. It is warm in here after the green. The talk has come round to the scraping of a pan with a wooden spoon and the hard brown rice which comes away in a sheet.
 Stay seated until the birds begin and stand hungry enough to ask for breakfast. The director passes a napkin cut from the famine cloth under the chairs. Under both feet it draws out hunger and then each wish confessed at dinner. A wish lost this way never returns. Pin one corner with a heel to stop the napkin moving.
 - The candidate beside {name} has both feet on the cloth. He cannot remember why he wanted to join. He asks {name} to pull the cloth away before it takes his wish to go home as well. To reach the far edge they will have to slide down until their knees are almost off the chair.
 - A cook crawls under the table to free the trial napkin from the edge of the tablecloth. She begs {name} to pin the napkin with one heel. A heavy tureen is sliding towards her head. If the linen stops now the soup will spill over {name}'s knees.
-+ In the dark {name} remembers the morning grief kept them in bed until somebody brought a bowl of rice and sat with them. Now the cloth brushes their ankle. The director says it can take away the wish to see that person again and all the hurt that goes with it. The first bird stirs in the gutter.
 
 # Bouts
 custom: plain

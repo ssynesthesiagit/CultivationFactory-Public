@@ -218,26 +218,22 @@ A fire on the north ridge has driven a thousand deer as tall as houses towards B
 is: three nights asleep at the foot of the tree that chose you, until on the third morning it decides whether to let you up
 words: sleep\w*|lie down|tree\w*|oak\w*|ribbons?|roots?|rest\w*|forest
 begins: {name} walks under the white ribbons until one falls across their shoulder and leads them to their tree.
-dice: BODY
 end: the third morning comes, the roots draw apart under those who may rise, and {host}, walks among them calling the hunt
 ## The First Night under the Oaks | evening
 White ribbons trail from the low branches to the shoulders of the sleepers. The last warmth of the sun has gone out of the bark and the hollows between the roots are filling with mist.
 Each candidate must sleep against the trunk for three nights. The tree takes a little of the sleeper's warmth to learn the feel of them. A blanket may be shared. Anyone too cold to sleep can call for the hunters, who will carry them out and give their place to another.
 - The young man at the next oak has brought a blanket long enough to reach both trees. He offers {name} half if they will keep him awake until his father passes on the late hunt. He ran away to join and wants his blessing. Both trees are drawing warmth already and his teeth are knocking together.
 - A woman with a hunter's coat over her arm comes looking for her husband. She wants {name} to call the hunters to carry him out before he swears away the right to inherit their orchard. He lies asleep on the far side of the trunk. The hunters carry out whoever calls as well.
-+ The tree draws from {name} the warmth of the first place where they ever felt safe. It offers to keep them just that warm for all three nights if they tell it where the place is. Its roots will reach there by morning and take the same warmth from the people sleeping there now.
 ## The Second Night in the Roots | nightfall
 The first night left a shallow hollow in the shape of each sleeper. Now roots as thick as a wrist have grown round the edges. They bend easily under the hand while the sky is light.
 On the second night the tree fits its roots round the sleeping body. A candidate can arrange them before they harden. A root across the chest can stop the breath. A tree asked for a cut will lift the end in consent or bury it in refusal. Cutting without leave costs the place for good.
 - A root crosses from {name}'s tree to the throat of a sleeping man. It buries its end when his sister asks to cut it. She can get her brother out if {name} takes the weight of the root across their own shoulders. It will harden there for the whole night. The light is going.
 - Another candidate kneels beside {name} and offers to hold the roots wide until they set. In return he wants them to move over a hand's breadth so he can sleep against the trunk too. His own tree has died. The last two who shared a tree were carried away together when it closed on them.
-+ A root has grown exactly along the line of an old hurt that {name} remembers well. The tree offers to draw the hurt out for good. It will send the pain back to the person who caused it, for one night only. The root is beginning to stiffen and the tree wants an answer.
 ## The Third Night at the Heart of the Oak | midnight
 The bark has closed over each sleeper up to the chin. Through a gap above the face a few stars show. With every breath the wood yields a little less.
 On the third night the sleeper must keep enough room to breathe until dawn. At first light the tree lets up those it trusts to live beside it. The others must call the hunters before the bark meets over their mouths or live out their years inside the tree, able to speak only in dreams.
 - The woman beside {name} has used her last free hand to hold a gap open for them. Now she needs it back to call the hunters with her whistle. If she takes it away the bark will close on {name}'s chest. She says she can wait for three more breaths.
 - In a dream a man inside the oak tells {name} that he has lived there for forty years. He can show them where to push to keep the wood apart. He wants their promise to cut him out tomorrow. The tree has already refused him leave and he knows what the house does to a hunter who cuts without asking.
-+ {name} dreams of the last time somebody asked them to stay and they went away. The tree can carry a message back to that person tonight. It will open the bark wide enough for one sentence, and promises to let {name} hear the answer if they stay inside it past dawn.
 
 # Bouts
 custom: ring_out

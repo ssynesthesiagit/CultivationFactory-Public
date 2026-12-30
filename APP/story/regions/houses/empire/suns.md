@@ -218,26 +218,22 @@ The clans captured a company of soldiers at the ford after they took the night p
 is: the walk from the last fort to the river through country the clans hold at night, carrying a lamp to guide home the bearers of the dead
 words: lamp\w*|light\w*|walk\w*|path|dead|bear\w*|river|fort|carr\w*
 begins: {name} takes a burial lamp from the hands of a waiting family and joins the line at the landward gate.
-dice: BODY
 end: the first red barge puts in to take the dead aboard and {host}, opens his arms to welcome the bearers of the lamps
 ## The Landward Gate | nightfall
 The sun goes down behind the fort and the sentries come in at a run. Beyond the gate the only people left on the road are the men and women carrying the Sun dead.
 The clans allow one light for each dead person on the path at night. A candidate must find the bearers of the person their lamp belongs to by calling the name painted on it. Anyone still at the gate when it shuts must wait a year. Whoever takes a light out without a body will be hunted as a scout.
 - A mother tells {name} that the body under the cloth belongs to another family. She knows her son's feet. She asks them to lift the cloth before the gate shuts. The bearers have come a long way through the heat and say that once the wrappings are undone they will need an hour to bind him up again.
 - Two brothers lie in one shroud when the bearers answer {name}. Each needs a light. The second candidate has taken ill. Their mother holds out his lamp and begs {name} to carry both. It takes a hand to hold each lamp and the path drops steeply down a bank of wet clay.
-+ A woman near the gate recognises {name} from a journey both made long ago. Someone they trusted with a secret on that journey has sent a warning. The messenger has sworn to read it before witnesses because it concerns a murder. She leaves when the gate shuts. The company will hear the secret if {name} stays to listen.
 ## The Clay Bank | midnight
 The bearers lower their loads down a slope cut into great red steps by the rain. At the foot of the bank bare feet move in the fern beside the path.
 A lamp bearer goes backwards down the slope so the bearers above can see where to put their feet. A clan escort waits below to count lights and bodies. If a flame goes out, the bearer must climb back for fire from the next party. A party left in the dark can be taken for soldiers and shot.
 - The man at the head of the litter slips and grabs the coat of {name}. He begs them to hold his weight until the others can lower the body to the ground. The lamp is tipping against his sleeve. Unless he lets go soon the last of the oil will run out over his arm.
 - A clan woman steps between {name} and the next red step. Her father died here today and the bearers are about to tread on his face. She needs the light long enough to lift him clear. Above them the bearers are already sliding in the mud and calling for light.
-+ The escort sings a verse of a song {name} learnt from somebody who once cared for them. A young hunter asks for the name of the person who taught it. His clan has been looking for the one who sold their song to the Suns. He will guide the litter safely down a shorter path for the name.
 ## The River Ford | first light
 On the far side of the ford the red barges lie with their planks out. On this bank the families of the clan dead have come down to wash them in the shallows.
 The candidate must hold the lamp high and wade ahead of the litter through the last deep channel. The boatmen steer towards a steady flame. A lamp lost here costs the candidate the oath. The boats have orders to take every body aboard even if the men on shore must swim out with it on their backs.
 - Halfway over, a hand rises beside {name} and closes round the lamp stand. A Sun soldier has been lying among the reeds all night with an arrow in his back. He needs the stand to pull himself upright. The boatmen have seen the light dip and are turning towards the next litter.
 - A woman on the bank calls to {name} in the speech of the fort. The dead man on the litter is her husband. If they turn the light towards her the boatmen will see her wedding paint and take her aboard. Her brothers are watching with their bows and have sworn to keep her here.
-+ The crossing brings back the day somebody took a great risk to get {name} safely home. The captain offers to repay that kindness in their stead. He will carry one passenger anywhere on the river free of charge if {name} gives him the name now. A sick bearer beside them has just asked for that last place aboard.
 
 # Bouts
 custom: ring_out

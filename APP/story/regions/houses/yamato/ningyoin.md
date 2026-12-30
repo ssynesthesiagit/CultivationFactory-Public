@@ -219,26 +219,22 @@ A broker can take all the wooden guards on the sea wall for what the house owes 
 is: supper with a merchant and two talking dolls, to learn by questioning them which one stole a widow's rice before the swordsman takes the thief's life
 words: dolls?|supper|sit down|collection|take a seat|guest\w*
 begins: {name} puts both hands under the little jar and lets the girl on the stool wash them for supper.
-dice: WORD
 end: the long knife goes back in its box and {host}, reaches across the table for the spoon with the bad edge
 ## The three customers | afternoon
 The table has a slot by each place for the passage of a narrow cord. A man in a merchant's coat sits opposite. The woman on the left has a hinged jaw. The man on the right has a little door in his chest.
 A merchant sent two talking dolls, a rice measurer and a porter, to deliver a sack to a widow. She got nothing. Choose the thief in secret. The other two tell the truth. Each doll answers questions only after a bite. Serve both before the merchant or lose the trial. By nightfall the candidate must name the thief for execution.
 - The merchant asks {name} for the first bean. He knows who worked the dolls' strings on the day of the theft and offers the name in exchange. The rice measurer opens her mouth. "If you serve him first they'll send you away. If you serve me I'll tell you who paid us, but I never saw the hands above us."
 - The porter says he still has the bill for the load inside his chest. He asks {name} to prise the door open with the lid of the rice measure. The measurer says she will have to count every grain aloud once the lid comes off. That will take the rest of supper and she alone saw the sack being filled.
-+ The smell of the rice brings back a meal somebody gave {name} when they had nothing to eat. The merchant asks who fed them and where that person lives. He says the widow will need just such a friend tonight. If {name} will give him the address he will tell them where he bought the missing rice. He buys on credit.
 ## The carrying charge | evening
 The lamps are lit below the table. Through the slots one can see the underside of a man's arm and a ring of keys swinging on a piece of gut. The hot dishes come up through a trap in the middle.
 The measurer had the store key, the porter carried the sack and the merchant paid the boatman. Let the thief give a weight or a fare that contradicts both other accounts. Before the sweets arrive the candidate may offer their left arm for a notch of service owed. This binds them to deliver rice for life and spares the thief if they name the right one.
 - The boatman charged by weight. The man below hands {name} a scale and offers to fetch the boatman's silver to prove how heavy the sack was when it left. The boatman is under arrest for taking too much. His wife asks {name} to leave the silver where it is until she has bought his release with it.
 - The porter offers to walk the route for {name} on the boards and show where he stopped to rest. His pole has caught in the cords holding up the hot dishes. Unless somebody takes their weight the soup will fall on the man below. The porter says he must start now to finish before the sweets.
-+ The measurer asks {name} to recall the first time they saw a debt cost somebody their home. She wants them to tell the merchant what happened, so he will lend the widow rice against her house. He offers to open his accounts to {name} in exchange. His last borrower is sleeping on the quay.
 ## The knock on the bowl | nightfall
 Sweet chestnut paste sticks to the roof of the mouth. The man who held the keys has come up through the floor and stands at the table with a long blade the colour of a mackerel's back.
 The swordsman taps one bowl at the candidate's request. That diner may say one last sentence. Ask for the thief's trade and the evidence. A sound verdict wins a place. The blade kills the accused, flesh or wood, unless service was pledged for the true thief. Then cut only the thief's service cord. A wrong verdict costs an innocent life and ends the trial.
 - The merchant puts the exact price of a new porter beside {name}'s bowl and asks them to spend the last question on him. He says he can prove the porter stole the rice. The porter says he can name the buyer if he gets that last sentence. The swordsman asks which bowl to tap.
 - The widow calls through the window that somebody has just paid her for the rice. She begs {name} to take the service mark so nobody dies. The sweets are already here. The swordsman will allow a late pledge only if {name} gives up the right to ask a last question as well.
-+ The diner nearest the blade makes a small movement of the mouth. It is exactly what somebody did when they lied to {name} and were believed. The swordsman will let {name} ask that diner one more question if they tell the table who fooled them and how. The clerk is writing everything down for the public hearing.
 
 # Bouts
 custom: no_weapons

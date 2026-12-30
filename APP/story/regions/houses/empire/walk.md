@@ -219,26 +219,22 @@ A whole caravan drowned at the ford back when the river ran above ground. This m
 is: a walk at night over the yellow hill with one dead traveller who has slept away a good part of the journey and has a number of questions
 words: walk\w*|lead\w*|travell?er\w*|hill|bell\w*|take .*home
 begins: {name} takes the little bell by its padded handle and steps out in front of the waiting straw hat.
-dice: WORD
 end: the traveller ducks neatly under the beam of the First Rest and {host}, steps out of the shadow with a pinch of salt
 ## Out by the jaw | nightfall
 The first stars show between the teeth above the well. Behind comes the sound of one pair of good shoes catching up and the disconcerting business of the feet getting into step before the knees.
 Ring once to start the dead traveller walking. Say where the road leads and how far it is. Each lie takes you both back to the foot of the hill. Tell the traveller they are dead and they fall down for good. Bring them in on foot at first light.
 - The traveller recognises his wife burning paper money at the well. Her family burns it only at funerals. He asks {name} whose funeral it is and stops to hear the answer. She has seen him too. She lifts the wooden tablet with his name on it for the mourners behind her to read.
 - A muleteer offers {name} a place on the tailboard for the climb. The traveller can ride among the baggage for the price of a parcel of bones. He wants to know why his fare is so low. The muleteer starts to explain. If the man learns he is dead he will never walk again.
-+ The traveller draws a gate in the sand. {name} remembers walking out of that gate for the last time and why they left. He asks whether the person who lived there was kind to them. He refuses to move until he hears the truth. Somebody from that household has come to the well to listen.
 ## Where the wind changes | midnight
 All the white road behind lies in view from the saddle. The wind is at their backs for a moment and the traveller's coat blows forward with a dry hollow sound like a sail being shaken out.
 Keep the paper directions on the traveller's brow or he will lose his way in the wind. Answer his question about his body. Whatever ailment you name will trouble you too until you ring him in at the resting house. Name a stopped heart and neither of you will get there.
 - The wind lifts the paper from the traveller's brow. He reads the two weights written underneath his name and asks {name} why he weighs so much less than when he left Huangjing. His finger rests on the line where the physician wrote what the fever did to him. The last dab of paste is coming loose.
 - The traveller jumps a ditch and leaves one foot standing in its boot on the far side. He asks {name} to fetch it and tell him what has happened. He can balance on one leg until they get back. If they say he has lost a foot they must make the jump on one leg too.
-+ The traveller touches an old sore spot on {name}'s body. They remember how they got hurt and who helped them then. He says he hurts in exactly that place and asks what the injury was called. He has stopped walking. Naming it will bring back the pain for the rest of the climb.
 ## The lamps in the hollows | first light
 From the top of the last slope the lamps of the resting houses make a wavering line along the sand. The one at the end is a cook going out with a covered dish at a good pace.
 Answer the last question and persuade the traveller to rest his brow against the beam until nightfall. At sunrise his shadow opens into a grave across the path. Anyone who steps inside before the question is answered stays buried there when the traveller walks on.
 - The traveller asks {name} to share one last breakfast before they go inside. He wants to eat sitting on the edge of the grave his shadow has made. The cook signals that there is only enough for one. The shadow is spreading towards the cook's feet as he waits for the answer.
 - The oldest customer has walked for ninety years. He calls out a welcome from under the beam. The traveller asks {name} how long that man has waited to go home. He says he will take his chances on the road alone if the guild has kept anybody waiting longer than a season.
-+ The traveller names someone {name} parted from before they could say all they meant to. The parting comes back to them, down to the last words they did say. He offers to carry the rest of the message on his next journey if {name} speaks it now. The walkers under the beam are close enough to hear.
 
 # Bouts
 custom: ring_out

@@ -119,7 +119,7 @@ def test_the_great_cities_fit_together(play, monkeypatch):
         assert hidden_place in {row["name"] for row in scene.nearby()}
         with monkeypatch.context() as now:
             now.setattr(hidden, "falls", lambda chance: chance == 1 / 2)
-            matter = pace._matter(scene, "", world.now)[2]
+            matter = pace._matter(scene, world.now)[2]
             assert any(matter["behind"] in ways for ways in city["matters"].values())
         plot = world.thing(powers.inside(world, scene.land, town, world.now))
         assert plot["hidden"] in powers.page(scene)
@@ -237,7 +237,8 @@ def test_the_host_receives_those_who_keep_the_peace(play, monkeypatch):
     scene_is(play, who, 0)
     seen = play.act(who, "An opening.", "TIME | 1 minute", kind="skip", text="")
     place = world.setting("found")[title]
-    assert seen["place"]["name"] == title and not seen["springs"]
+    assert seen["place"]["name"] != title and seen["skip"] and title in play.asked[-2]
+    assert not seen["springs"]
     monkeypatch.setattr(roads, "harm", lambda *_: "")
     play.act(who, "Inside.", "TIME | 1 hour", kind="errand", text=title)
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: 20 if (low, high) == (1, 20) else low)
@@ -385,6 +386,7 @@ def test_a_peaceful_crew_shows_the_way_but_hearsay_does_not(play, monkeypatch):
             rolls = iter([False, True, True])
             text = wilds.meets(scene, [], town, scene.land["map"]["town"], "")
         assert title in text and "threat" not in scene.party["data"] and not wilds.camps(scene)
+        assert not wilds.guides(scene, "I ask about work.")
         wilds.brought(scene, [], f"Go with {title}")
         assert camp in wilds.camps(scene) and not scene.party["data"].get("threat")
         scene.on_go([], standing.of(scene)["at"])
@@ -601,7 +603,7 @@ def test_idle_coin_brings_somebody_who_remembers(play, monkeypatch):
     monkeypatch.setattr(hidden, "falls", lambda chance: True)
     with world.saving():
         assert not purse.drawn(scene, world.now, strangers=False)
-        text, spot, more = pace._matter(scene, "", world.now)
+        text, spot, more = pace._matter(scene, world.now)
         pace.begins(scene, more)
         scene.keep()
     cost = more["hand"]["cost"]

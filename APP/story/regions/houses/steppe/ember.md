@@ -214,26 +214,22 @@ Six women have hired the lightest yaks to go out after a salt train lost in a st
 is: a hearing over a missing driver's estate, learning his calls from his wife and getting a dyed yak to kneel for a load his own beast never carried
 words: call\w*|kneel\w*|yak\w*|wife|widow|load\w*|packer|dye\w*|salt|hear\w*
 begins: {name} sits down by the missing driver's wife and asks how her husband called his yak down to take a load.
-dice: WORD
 end: the judge looks at the load lying between the yak's knees, the sons come forward to hear who gets the salt and {host}, opens a bag of cheese
 ## The Wife's Place at the Crust Fire | morning
 A woman in a driver's coat sits rubbing a pinch of salt between her palms. Her grown sons have set a sack each beside her. Both sacks lie flat.
 A driver counts as living while his yak walks. A packer has dyed a beast to match this driver's dead yak and keep his sons from inheriting. His wife knows his calls. In his string a long note brings a salt yak to its knees. Two short ones bring a tent carrier down. Learn both without letting the packer hear, or he will fetch a salt yak.
 - The wife asks {name} to take the sons out of earshot. When the family gets the salt the sons will divide it and ride away with the tent. She wants a promise that they will leave her a roof before she teaches the calls. The younger son offers to leave her his own tent if {name} will find out why she wants him gone.
 - The packer has come to the fire for his breakfast. The wife can put the calls into a song if {name} will sing the lower part loudly enough to cover her voice. Her husband taught her that song on their last night together. At the first line her eldest son puts down his bowl and asks {name} to let her finish it alone.
-+ The wife recognises the way {name} takes breath before a high note. Somebody who used to sing with them taught her that way of doing it. She offers to tell where that person lives now if {name} will finish the song they used to sing together. The packer is coming along the row of fires. She has time for the song or the two calls.
 ## The Loading Side of the Kneeling Cloth | noon
 The packer has brought a black yak with white feet. It chews slowly as the sons lay out two bags of salt. Next to them a rolled tent gives off the smell of wet wool.
 The wife says her husband's yak carried only salt. The hired animal carries tents. A trained yak kneels only at the call for its own load. The candidate must persuade the packer to let them try both calls before the judge. He can refuse on grounds of cruelty if the beast is lame. A candidate who calls before the judge comes gives him time to change beasts.
 - The packer shows {name} a sore place behind the yak's knee. He wants them to agree it must be led home. The elder son says it is a dab of red dye and offers to wash it off. If he touches the beast before the judge sees it the packer will accuse him of making the sore himself.
 - A keeper brings a length of rope to lead the animal away. She hired it to the packer until noon and needs it to carry her tent. She will wait if {name} will find six people to carry the tent for her. The sons can name five. She asks {name} to be the sixth. It would mean missing the hearing.
-+ The keeper of the cloth knows a promise {name} once made about an animal in their care. He asks in front of the packer how well they kept it. If the answer satisfies him he will vouch for their care of the yak. Otherwise the packer can insist that somebody else give the calls and take the place in the line.
 ## The Ten Paces before the Judge | evening
 The old judge sits her horse at one end of the strip. At the other the packer has laid the tent beside the salt. His hands are deep in his sleeves.
 The candidate must give the long salt call first and the two short notes for a tent second. The hired yak stands through the first and kneels at the second. The judge will then release the salt to the sons. If the packer gets the yak down at the first call she will make them wait another year. A candidate who forces the beast down loses their place for good.
 - On the long note the packer begins to draw a cord tight under the yak's forelegs. The younger son begs {name} to call out to the judge before the beast falls to its knees. His mother says any break in the long note will sound like two short ones. The judge is watching the yak's head and the cord is hidden in its hair.
 - The packer offers {name} a winter's salt to let him call the beast a second time himself. He says that if the sons claim their share tonight the cutters who sold it in advance will have to pay with their yaks. A line of men with empty halters has come to stand beside the sons. The judge asks who is to call next.
-+ The first long note brings a face out of the crowd that {name} knows from a parting they regret. That person has hired the same beast to keep a roof over their own family. They ask {name} to let them lead it home before the judge can seize it as proof of the fraud. The sons are lifting the tent for the second call.
 
 # Bouts
 custom: ring_out

@@ -214,26 +214,22 @@ Since the company billed Tailapura for an extra year of escort, the great lamps 
 is: a night crossing of the Shadow Piers with a limping passenger and two swinging lights to keep his runaway shadow at his heels
 words: walk\w*|cross\w*|lamps?|lanterns?|piers?|escort\w*|stile|shadow\w*
 begins: {name} takes a light in each hand at the Double Stile and asks the man with the stick to set the pace.
-dice: BODY
 end: the clerk counts two arrivals on the far bank and {host}, holds up a blue sash against the white toll wall
 ## The First Board | evening
 The man with the stick steps hard on the left foot and barely touches down on the right. Two little oil flames swing from long brass handles. The planks are greasy under the first bare step.
 Get leave from every shadow on the floor before shifting either light. A nod covers the whole crossing. Swing the lights in turn so the two halves of the man's shadow meet under his bad heel at each step. If they part for a stride the shadow escapes. A guard can fetch it back once at the cost of half the candidate's oil.
 - A porter has fallen asleep across the first plank. His shadow keeps shaking its head at {name}. The man has walked for two days to catch the last ferry home and needs waking now to make it. His shadow points out the raw patches under his feet and asks for an hour. The lamps are burning at both ends of the plank.
 - The toll clerk asks {name} to hold both lamps high while he checks the passenger's purse. He thinks his missing pay is in it. The man with the stick gives leave to move the lights but says he cannot keep his balance without seeing the boards. The clerk offers a fresh jar of oil for half a dozen steps like that.
-+ The man with the stick asks {name} to walk the way somebody once walked beside them when they were hurt or very tired. He wants to hear who it was and how far they went together. If the pace suits him he will give up his stick for {name} to brace the lamp handles against. The clerk lists everyone named as a possible source of unpaid tolls.
 ## The Broken Reach | nightfall
 Here the boards narrow to the span of a hand. The passenger stops to rub his knee. When he straightens, the outline of a man with two sound legs is running up the boards ahead.
 The shadow has got clear. The shadow nodded at the stile, so the candidate can run past the man, lower one light to make a long shadow of their own and catch the fugitive underfoot. Bring it back to his bad heel before it gets round behind him. From there it can pitch him into the river and hold him under.
 - A woman coming the other way has caught the runaway under her basket. She asks {name} to take one handle and help her shift the load before the boards give way. Both hands are needed for the lights. The passenger offers to hold one, but his free hand is all he has to catch the rail if the shadow gets loose.
 - The fleeing shadow offers {name} its heel. It wants a promise before the guards that the man will be carried the rest of the way. Every time he leans on his stick the point goes straight through its palm. The nearest litter costs a season's wages and the shadow is backing towards the end of the plank.
-+ A drowned guard calls {name} by the name someone used for them before a parting they regret. The guard carried a message from that person to the ford and died before delivering it. She offers to repeat it now if {name} steps on her hand to draw her up to the boards. The runaway is almost within reach of the passenger's back.
 ## The Landing Steps | midnight
 The last steps run up out of the brown water to a line of white cloth hung for counting shadows. The passenger's bad foot is dragging. The two brass handles have worn the palms quite raw.
 Bring man and shadow up the steps together. Get leave to swing the lights wide at the cloth so the clerk can count one man and one whole shadow. If the shadow runs again the candidate must catch it alone. Once the clerk drops the cloth any part left on the river side belongs to the ford for good.
 - The passenger asks {name} to leave the shadow of his stick on the wet side. He says he can walk without it on land and the shadow has promised to stay if spared the point. The clerk says he counted a stick going on and will send the man all the way back for it if he sees it missing.
 - A drowned guard clings to the passenger's heel. She begs {name} to let her through under his foot because her mother lies dying in the street above. If the clerk sees a second head on the cloth he will call a search and hold everyone here till dawn. The old man says his leg will not bear another hour upright.
-+ The passenger asks {name} about a burden they once took on for another person and have never managed to put down. He offers to bear the weight of that memory from here on. His shadow begs {name} to refuse. It carried his grief for him once and that was how it learnt to run. The clerk reaches for the cloth.
 
 # Bouts
 custom: plain

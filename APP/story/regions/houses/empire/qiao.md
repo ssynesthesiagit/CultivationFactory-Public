@@ -218,26 +218,22 @@ Rain has loosened the last stretch of roof over the beds. Carry six patients up 
 is: a day and a night spent being something the house lacks, ending when the people who needed you say whether they want you back
 words: help\w*|offer\w*|volunteer\w*|serve\w*|ask\w*|lack\w*|need\w*|take a turn|stand in
 begins: {name} goes along the Asking Step at sunrise to hear what the house has gone without in the night.
-dice: WORD
 end: the morning callers come back to say who kept their word, and {host}, sets out breakfast for those they ask to stay
 ## The Asking Step | morning
 The people on the step have been waiting since before light. They make room for a man carrying his wife on his back. She points to the place beside her where he is to sit.
 Candidates must find a want that nobody in the house can meet and say exactly what they will be for the next day and night. The person who accepts the offer can release them. A candidate who simply walks away leaves that person waiting another day and loses the right to swear.
 - A potter asks {name} to be his hands. Both of his are bound up after a burn and he has a contract to finish today. He can talk them through the work. His wife begs {name} to be his keeper instead. The doctor says the heat of the kiln will cost him the use of his fingers.
 - A widow wants {name} to be the relative who sits beside her at the hearing of her husband's will. His family have promised to let her keep the house if she comes alone. She cannot read. The clerk is calling the family in and says whoever takes the seat must stand behind any debt she accepts.
-+ An old bearer asks {name} to be for him what somebody once was for them on the worst night they spent away from home. He wants to hear exactly what that person did before he agrees. His sons are listening. They offer {name} a day's pay to say he needs nothing they cannot give him themselves.
 ## The Supper Ward | evening
 The rain has begun. People bring their bowls away from the wet side of the room and move along the benches until there is room for the candidates to sit with the people they have served.
 The candidates must arrange supper for everyone who has come to depend on them. Nobody eats alone. A companion can be borrowed if both parties agree. Before the lamps go out each candidate must tell the night staff what they promised in the morning and what still has to be done. Candidates pay for any help needed to finish their work.
 - The woman eating with {name} has just seen the husband she left come into the ward. She wants them to take her supper behind the screen and stay there with her. The man has a warrant to search the building for his wife. He offers to pay the whole ward's food bill if {name} tells him where she sits.
 - An old man has been nursing a single mouthful of rice to keep {name} beside him. His daughter says he is afraid to go to bed because his brother died there last night. She wants {name} to promise him another bed. The only dry one left belongs to a bearer who will be back from the hills before midnight.
-+ Someone at the next table recognises {name} from a meal at which they once had to go hungry so another person could eat. The stranger wants the story told aloud to settle a quarrel with her son about what children owe their parents. He offers his own bed for the night if {name} will leave the matter between the two of them.
 ## The Last Round | midnight
 The rain is loud enough now to drown a call from the next bed. By each pillow somebody has left a cup and a little length of string for the patient to tie to a helper's wrist.
 Until daylight each candidate must keep the promise they made at the step or persuade the person who took them on to let them go. At daybreak that person will say whether the house should keep them. A patient who cannot speak may answer with a pull on the string. The night staff take one pull for yes and two for no.
 - A bearer asks {name} to hold the string from his father's bed while he goes to fetch his mother. His father wants to see her before he dies. She lives beyond the last kiln. The string already tied to {name}'s wrist leads to a patient who needs two strong arms to lift him every time he starts to cough. The coughing has begun.
 - A patient offers to speak well of {name} at dawn if they will take her through the back door now. She has heard her sons agree to sell the house while she sleeps. The rain has washed out the lower road and her legs will carry her only as far as the gate. The buyer is passing the gate with the deed. Her sons stand guard on the stairs.
-+ A patient asks {name} what somebody once said to them on a night they thought they would never see morning. Her husband is dying and she wants to know what comfort she can give him. He has asked {name} to let him sleep. A tug on the string will wake him while there is still time to hear her.
 
 # Bouts
 custom: no_weapons

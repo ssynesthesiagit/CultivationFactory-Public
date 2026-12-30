@@ -215,26 +215,22 @@ Six houses claim they paid to build the locks and want their toll renewed. Escor
 is: a stand in the great ring against two otter wrestlers to give a stranger from the south gate the third witness she needs to claim her husband's ferry
 words: stand\w*|wrestl\w*|ring|witness\w*|steps?|otter\w*|hold\w*|enter\w*
 begins: {name} goes down the Beast Steps beside a widow from the south gate and shows the two wrestlers an empty pair of hands.
-dice: BODY
 end: the promise takes hold in the stones, two wet heads rise at the lip of the ring, and {host}, swims over with a cup of hot tea
 ## The Steps to the Ring | morning
 A widow stands ankle deep at the foot of the steps with a coil of ferry rope over one shoulder. On either side of her a wrestler lies flat in the water with just the nostrils showing.
 The widow's late husband left the ferry to his brother. He will give it to her with its debts. She has two witnesses. To earn the right to be her third, cross the shallows on foot between the wrestlers. They may take a leg each. A hand down means going back to the steps. At sunset he can give the boat to another man.
 - The widow offers {name} one end of the rope. A good pull from her will get them past the first rush. Her brother by marriage calls from the far bank that he will charge anyone who takes hold of the ferry rope a full share of the debts. The two witnesses turn to see whether {name} takes it.
 - One otter shows {name} a deep cut in his forepaw. He asks them to take him on the sound side so he can finish his watch and draw his pay. On that side the drop into the channel is steep. His partner has already gone under on that very edge and the widow says he can pull a bull off its feet.
-+ One of the witnesses recognises {name} from a journey they made with somebody they were sorry to part from. He can tell them where that person took ship afterwards. He is being called away to another hearing and wants {name} to come back up two steps to hear him. He offers to stay if {name} hears him now. The wrestlers have begun to drive the other candidates across.
 ## The Lip of the Shallow Half | noon
 The lip is a strip of rough stone just wide enough for two feet together. Below it the river is deep green. One can see the pale soles of the otters' hind paws as they turn.
 The owner on one bank names the ferry's debts. The widow on the other may dispute each one. The candidate in the current must keep both knees out of the water while the wrestlers try to fold them. If either knee goes under, the owner begins the sum again. A debt the widow accepts aloud before all three witnesses will be hers even if she loses the ferry.
 - The owner names a year's rent for the hut where the widow nursed his brother. She calls on {name} to dip a knee before she answers so she can find the receipt in her waistcloth. On the last restart one wrestler twisted that knee. He tells his partner to twist harder on the next one.
 - A lock guard on the bank holds up a red stick. He wants {name} to turn and see the notches on it proving that the toll has already been paid. The owner is naming that toll again. Turning on the narrow lip means giving both otters a clear grip from behind. The widow has drawn breath to accept the charge.
-+ The owner adds a fare left unpaid by somebody {name} once helped get away. He offers to strike it off if they say where that person went. The widow asks {name} to let her take the debt instead. It is more than she can earn in a season and a man on the bank has already offered her a loan against the ferry.
 ## The Speaking Stone | evening
 The river is red at the tops of the waves. The empty ferry comes alongside and a man steps out onto her bow with the long pole in his hands. The widow puts down her rope.
 The owner must promise the ferry to the widow by name before the man on the bow pushes off. The two bank witnesses raise their sticks. The candidate must stay upright in the ring against both otters until the whole promise has been spoken and repeat it exactly. If the candidate falls, the owner can give the boat to the man with the pole.
 - The man on the bow shouts to {name} that the owner has used the name of a ferry that sank last year. He offers to hold the boat while they ask for the right one. His price is a season's work aboard her. The widow had promised that place to her sister and the two otters are climbing up {name}'s back.
 - Halfway through the promise one otter gets a hind paw wedged between the stones. His partner begs {name} to bend down and lift the stone with him. The current is pulling the trapped wrestler under. A knee in the water will end the trial and the owner is already telling the man on the bow to get ready.
-+ In the last breath of the bargain the widow promises free passage for life to the person who once paid {name}'s way when they could go no further. She calls on {name} to supply the name before they repeat her words. The old benefactor once asked to be kept out of any public account of that journey. The counters have their pens ready.
 
 # Bouts
 custom: no_weapons

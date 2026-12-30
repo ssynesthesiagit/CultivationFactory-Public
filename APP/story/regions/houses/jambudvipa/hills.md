@@ -214,26 +214,22 @@ A crowd is trapped on five roofs. When somebody answered a shout from outside th
 is: two debates before the five garrisons, first for the toll that feeds the soldiers on the hill and then for the grain the villages paid to get past them
 words: debate\w*|argu\w*|defend\w*|speak\w*|tolls?|grain|roof\w*|chang\w* sides
 begins: {name} climbs the toll house stair and takes the speaking place above the road.
-dice: WORD
 end: the grain comes down the hill to the waiting buyers, the drummers dip their hands in cold beer, and {host}, holds up the yellow robe of a Companion
 ## The Roof of the Toll House | morning
 Below the parapet a brother dips a bowl into each passing sack. He shows the bowl to the hill above him before he empties it into the soldiers' bin. Five garrisons sit in the sun facing the roof.
 Defend the toll of one bowl a sack against a village speaker while holding one arm up. The garrisons vote by drum. Three drums win the case. Every promise made to earn a vote binds the speaker after the trial. If the arm drops the other side may finish the argument unopposed. The loser carries the winner's books to the next roof.
 - The captain of the east garrison calls to {name} for a promise to feed the wounded out of the toll. He gives his vote for a single bowl a man each day. The weighing brother shows the candidates the line of men who came home on litters. On a quiet day their share would empty the bin before the guard had eaten.
 - An old woman below the parapet asks {name} to hold up the bowl so her sons on the other hills can see the new bottom in it. She made the bowl herself. The brother has put in a false bottom to take less from the poorest villages. If the officers see it he will lose the post that feeds his family.
-+ The village speaker calls on {name} to tell the garrisons about the first person who ever fed them at a cost to themselves. That person once paid this toll too. The clerk offers to find the entry and send the grain back if {name} gives him the name. The soldiers are waiting to hear why that household alone should be excused.
 ## The Crossing of the Roofs | noon
 A ladder laid flat between the two roofs bows above the grain carts. At either end a brother is pouring beer into cups for the speakers. The men on the carts take off their hats to watch.
 Change places with the opponent and take up the other case. Before either may step off the ladder, each must state the strongest reason the other gave and win the other's assent. A speaker can insist on every word. Anyone who gives up the crossing loses their place. A bargain made on the ladder is heard by the carters below.
 - Halfway across, the village speaker asks {name} to leave out the name of the soldier who sold her the figures for the toll. On the roof she gave it in a voice too low for the captain to hear. Down here he stands on the nearest cart. He offers {name} his vote for the name. The soldier will go to prison.
 - A porter below the ladder begs {name} to ask the other speaker what happens to the men who carry the grain back to the villages. His brothers carried it up for nothing. The speaker will promise them wages out of the grain if {name} agrees to make up any shortage when the villages weigh it out tonight.
-+ The other speaker repeats an argument {name} once won at home and names the person who lost it. She has come from that person's house. She offers to accept a single sentence in place of her whole case if {name} will admit before the carters that the loser was right. A carter sets down his cup to carry the answer home.
 ## The Buyers' Roof | afternoon
 At this height the soldiers' bin stands level with the speakers' eyes. The grain dealers have come out on the road with empty carts. Each time a drum sounds the drivers move up a place.
 Win three drums for the return of the grain to the villages. The garrisons will hear a new way to pay for the guard, or evidence that they have been paid already. The toll must stand for the next journey. Lose and the dealers buy the grain for a copper a bowl. The villages will pay five tomorrow to get it back.
 - A lender offers {name} the money to pay the guard if he can choose the day of the next debate. He will put it on the day the new crop comes in. The village speaker explains that when the crowd blocks the road his buyers will be the only men who can reach the store. The third drum is waiting for an answer.
 - The captain who guards the night road tells {name} his soldiers would give up their share for a night's leave at home. They have been on the hill since sowing. He wants the village men to take their place until dawn. The women waiting by the carts have never driven a laden team down the pass without them.
-+ A soldier stands up to tell the hills what {name} once did when somebody else's food was in their keeping. He offers to count it as service to the guard and vote the grain back in payment. The person who went without a share that day is on the steps. They ask {name} for leave to tell the rest before the drums answer.
 
 # Bouts
 custom: hold_ten

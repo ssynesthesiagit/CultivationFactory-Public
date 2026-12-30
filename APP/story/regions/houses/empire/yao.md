@@ -217,26 +217,22 @@ The Lady has invited the families of the ninety officials she hanged to tell her
 is: a night and a day standing in the Hall of First Service, where there are no shadows, saying aloud whatever comes to mind from one evening drum to the next
 words: stand\w*|speak\w*|say\w*|think\w*|thoughts?|confess\w*|enter\w*|hall|steps
 begins: {name} climbs the Steps of the Lamp Office at the evening drum, takes a place in the hall without shadows and begins to speak.
-dice: WORD
 end: the evening drum sounds for the second time, the candidates hear the swallows again, and {host}, brings the register to those still standing
 ## The Garden Side of the Hall | morning
 All night the gardeners have been coming to the open arches to listen. Now they bring pears, peeled and quartered, for the candidates whose tongues have begun to swell. The light has stayed the same.
 Each candidate has stood here speaking every thought since last evening. A lie leaves a black stain on the lips. A thought held back leaves the same mark. It washes off with the truth until the next beat of the garden drum. After that the mark stays for life and the candidate must go home. Anyone may come to listen.
 - A gardener asks {name} to tell his son, the candidate beside them, that his mother has come to hear him swear. The young man has stood all night for the sake of the care the Yao give a retainer's parents. His mother calls from the garden, "If he sees how ill I am he will sit down and take me home. Please let him finish."
 - The woman beside {name} has begun to say what she thinks of the man who bought her family's land. The man himself has come to listen. He offers {name} a year's rent to ask her what she would do to him if she had a knife. She says that if she so much as thinks of it he will have grounds to put her parents off the farm.
-+ Somebody from home heard what {name} said in the night about the day they most wanted to leave. Now another person in that house needs a way out. The visitor begs {name} to name a friend who would take them in tonight. The master of the house is standing in the next arch. He says he will call on that friend first.
 ## The Family Benches in the Hall | noon
 Servants carry in chairs of white sandalwood for the main line. The Lady's daughter sits on the lowest bench, close enough for a candidate with very little voice left to speak into her ear.
 At noon each candidate may ask Yao Shuyin to carry one thought to her mother. She repeats it exactly, in the speaker's voice, down the length of the palace. The Lady hears it as a petition and acts on it before supper. Everybody must go on speaking. A lie or an unspoken thought stains the lips black. Unless the truth comes out before the next drumbeat, the candidate is dismissed.
 - A woman beside {name} has used her one petition to ask the Lady for a physician for her husband. A runner brings word that he died in the night. She begs {name} to use their only petition to get her a fast horse. If she stays until evening her children will eat at the Lady's expense, but on foot she will miss the burial.
 - The Lady's cousin is to marry a woman who loves his brother. He begs {name} to use their one petition to ask the Lady to release him today, before the contracts are sealed. The bride has come too. Under this contract she can live in the same house as the man she loves. Her father's next choice lives nine provinces away.
-+ Yao Shuyin bends close to {name}. She heard what they said in the night about somebody they owe. She can send their words to her mother now and the debt will be paid by supper, whatever it is. The Lady will then have the same claim on {name}. Shuyin is about to pass to the next candidate.
 ## The Foot of the Dais in the Hall | evening
 The last candidates stand so close together that their sleeves touch. Beyond them, down the whole length of the street, the people of Wick End sit on their doorsteps waiting to begin their own confessions.
 Until the drum sounds, every thought must still be spoken. Yao Shuyin reads out the people each candidate will cease to belong to when they sign away their family name. The Yao undertake to support their dependants for life. Those who sit down before the drum keep their names and lose the place. A stain still on the lips at the stroke is permanent.
 - The young man beside {name} will lose the right to inherit the family ferry when he swears. His father begs {name} to read out his offer to double the young man's wages before the drum sounds. "He can only afford it if he puts my sister off the boat," says the son. "She is the one who taught me to row."
 - The candidate beside {name} says very clearly that she hopes the Lady dies tonight. Her lips stay clean. Her father is on the benches in the white coat of the Lady's guard. He asks {name} to call for a physician before the clerk can charge her with treason. A physician can take her out of the trial and have her kept in the ward for life.
-+ Yao Shuyin has heard the name somebody used to call {name} when the two of them were alone. She offers to enter it in the register before the drum sounds. Then even the Lady will call them by it. If they refuse, Shuyin will strike it from the trial record and nobody in the house will ever be allowed to say it again.
 
 # Bouts
 custom: first_blood

@@ -1,163 +1,133 @@
-"""The sect's trial: six events that show what someone is made of, and the Dao that answers what they did.
-
-What the trial is, each land says for itself: its stages, who or what goes along through all of it, and whether the dice are for
-what one does or for what one says. The game keeps the count: what happens in each event and where, and the failed rolls. The game master
-tells the events and writes a few ways to answer each. The player picks one or types their own, and at the end the deeds are read as a Dao.
-"""
+"""One course, one bell. A way through works. Only a gamble needs a roll."""
 from __future__ import annotations
 
 from functools import lru_cache
 import random
 import re
 
-from . import houses, mortal
+from . import calling, houses, mortal
+from .world import DAY
 
-EVENTS, STUMBLES = 6, 3  # the trial's length, and the failed rolls that end it
-SETTLED = ["TIME", "REST", "GO", "EVENT"]  # what the game writes down itself
-
-FRAME = """THE TRIAL of the {sect}: {is}. {name} is in {place} now. {about} What it does, known to you alone: {work}{along}
-Until the trial is over these rules outrank the ones above. {name} is "you". {name} does not rest here, and nobody comes to the rescue.
-"""
-CAME = "Write what came of what {name} just did, for them and for whoever else was in it, in three or four sentences, 60 to 80 words. It was their answer, whatever it was, and it is over."
+EVENTS = 6
 STAY = " Stop there; you will be asked for the rest."
-NEW = """this:
-{event}
-Let it happen to {name}, just as it stands there, and leave out whatever else has happened here. Say where they are now, who is there, what that one wants from them and what it costs, so plainly that a listener could answer at once. {whose} Dark, close and concrete, 90 to 130 words. Never say that it is a test. Stop at the moment before they decide."""
-OWN = """It is about {name}'s own past. Take that from what is true of them, and from this before all:
-{ties}
+SETTLED = ["TIME", "REST", "GO", "EVENT", "FIGHT"]
+STRENGTH = ("Your legs are done.", "Your legs shake.", "Your legs are heavy.", "You are fresh.")
+HOURS = ("They are lifting the bell hammer.", "The last bell is close.", "Time is getting short.", "You have time in hand.")
+
+JUDGE = """Judge one move in a sect's trial. Take the move literally. One line.
+THROUGH | strength, time, thing, person or nothing | how they get past and what remains, in twelve words. Accept any workable route, including careful steps, fetching, waiting, buying, asking for passage, helping, heartening, detours and supported lies. Charge strength for effort or care, time for delay, thing for an item they actually surrender, person for goodwill, or nothing. Using a tool keeps it. Name a thing spent exactly as carried.
+GAMBLE | skill | plain or advantage | deadly or safe | the specific thing at stake. Deadly only for a fall or blow the passage shows could kill. Only if they choose to rely on luck or nerve: a leap, swing, slide, charge, blow, race or bare lie to somebody with reason to doubt. Advantage for real help. Name the risk to their aim, not their health.
+REST. They stop to recover strength.
+STILL. They are only looking, asking for information, preparing, or trying what cannot work here. Don't invent a missing tool. An attempt with a way through is THROUGH.
+OUT. Only if they give up this trial themselves.
+
+""" + "\n".join(f"{before} / {move} → {answer}" for before, move, answer in (
+    ("Sleet has iced the stairs.", "I crawl up on hands and knees.", "THROUGH | strength | Both knees of my trousers are worn through."),
+    ("A chute spills water in bursts.", "I wait for the break and walk across.", "THROUGH | time | The first few have drawn ahead."),
+    ("Flooded hollow. I passed a plank.", "I go back for the plank and lay it across.", "THROUGH | time | The plank spans the hollow."),
+    ("I have spare sandals. The wheel won't catch.", "I wedge my sandals under it and go.", "THROUGH | thing | My spare sandals stay under the wheel."),
+    ("A boatman holds out his hand for a copper.", "I pay and get aboard.", "THROUGH | thing | The boatman has one of my coppers."),
+    ("Two abreast fill the path.", "I ask them to make room and pass.", "THROUGH | nothing | The pair let me by."),
+    ("A guard lets only porters by. I have a tally.", "I flash the tally and claim I work here.", "THROUGH | person | The guard will answer for letting me through."),
+    ("A clear yard below the landing.", "I jump for the landing.", "GAMBLE | Athletics | plain | safe | my place at the front."),
+    ("A wet boom sways above a gorge. A handline runs above it.", "I seize the line and race him across.", "GAMBLE | Acrobatics | advantage | deadly | my lead on him."),
+    ("She knows her crew by sight.", "I tell her I'm one of them.", "GAMBLE | Deception | plain | safe | her trust."),
+    ("The wind howls.", "I sit down to catch my breath.", "REST."),
+    ("A knot of people.", "I ask what the delay is.", "STILL."),
+    ("No rope and no qi.", "I fly over.", "STILL."),
+    ("A disciple offers a hand down.", "I take it. I've had enough of this trial.", "OUT.")))
+SHAPE = ('root ::= "REST." | "STILL." | "OUT." | "THROUGH | " ("strength" | "time" | "thing" | "person" | "nothing") " | " line'
+         ' | "GAMBLE | " ("%s") " | " ("plain" | "advantage") " | " ("deadly" | "safe") " | " line\nline ::= word (" " word){0,11} "."\nword ::= [^ .|\\n]+' % '" | "'.join(mortal.SKILLS))
+
+TELL = "Tell the result in plain English, second person, present tense. The crossing is settled. No other event."
+FRAME = """THE TRIAL of the {sect}: {course}. {name} is "you". Tell only their own experience. Never speak or act for another player. {along}
+What was begun goes on. Whoever {name} has helped, crossed or passed is still on this stair and remembers it; wherever somebody in the new event has no name, take one of them or one of the rivals.
+Earlier, further down: {went}
 """
-OTHERS = "Everybody new in it is a stranger to {name}, and it is about them, never about {name}'s family or home."
-FIRST = "Write one line of how the trial has begun for {name}, and then " + NEW
-NEXT = "The trial goes on, and what was there just now and whoever was in it stay behind. {moved} Now something else, " + NEW
-LAST = "Now the end of it, 60 to 100 words: {end}. Nobody says how it went."
-FAILED = "THE TRIAL of the {sect} ends here, and {name} has failed it. " + CAME + " Then, in 80 words, how they are turned away and brought back to the {gate}, where it is {later} by then, and the one thing said to them there."
-ANSWERS = """You read what somebody does at one moment of a trial. What is it: OUT, BODY or WORD?
-OUT: they give up the trial, whatever else they do with it. They turn back, go home, carry or lead somebody home, or follow somebody out.
-BODY: their body or their nerve could fail at it. Climbing around or over, riding, swimming, carrying, pulling up, holding on, catching, jumping, striking, slipping past, keeping still in pain or fear, and going on while a voice or a thing works on them.
-WORD: what they say, ask, admit, lie about, promise, sign, give, take, refuse or leave behind.
-
-""" + "\n\n".join(f"Before: {before}\nWhat they do: {does}\nAnswer: {answer}" for before, does, answer in (
-    ("A boy sits on the step with one shoe. \"They took the other,\" he says. \"Can I have yours?\"", "I give him my shoe and go on barefoot", "WORD"),
-    ("A boy sits on the step with one shoe. \"They took the other,\" he says. \"Can I have yours?\"", "I take him on my back", "BODY"),
-    ("The porter holds out the lantern. \"Say that it was yours,\" he says, \"and I say that I never saw you.\"", "I tell the elder that it was his lantern and that he fell asleep", "WORD"),
-    ("The porter holds out the lantern. \"Say that it was yours,\" he says, \"and I say that I never saw you.\"", "I say that it was mine and put my name to it", "WORD"),
-    ("The rope has come loose at the bend, and two of them stand across the step.", "I go around them on the outside", "BODY"),
-    ("The rope has come loose at the bend, and two of them stand across the step.", "I give the near one my rope and climb no further", "OUT"),
-    ("Your aunt's voice comes from under the floor. She asks for your hand, only for a moment.", "I walk on and count my breaths", "BODY"),
-    ("Your aunt's voice comes from under the floor. She asks for your hand, only for a moment.", "I tell her what I should have told her then", "WORD"),
-    ("The dog lies across the gate and shows you its teeth.", "I sit down in front of it and wait", "BODY"),
-    ("The mare has stopped with the water at her chest, and the others are across.", "I lie flat on her neck and let go of the reins", "BODY"),
-    ("\"There is soup down there,\" says the man with the lantern. \"I can take you.\"", "I go with him", "OUT")))
-GOES = """You read what somebody does at one moment of a trial. Where are they themselves after it: still IN it, or OUT, because they have given it up?
-Whoever leaves others behind, sends them home or refuses to help them is still IN. Whoever turns back, goes home, takes somebody home or follows somebody out is OUT.
-
-""" + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
-    ("I give the near one my rope and climb no further", "OUT"), ("I abandon the old man there", "IN"), ("I tell her that she is dead", "IN"),
-    ("I go with the man with the lantern to the soup down there", "OUT"), ("I leave him to the wardens. He chose this.", "IN"), ("I carry the girl home to the town", "OUT"),
-    ("I sit down in front of the dog and wait", "IN"), ("I step over the rope and leave", "OUT"), ("I let the herd run and ride after the girl", "IN"), ("I send the two of them home and take their rope", "IN")))
-OFFER = """This is the trial. Each of the four settles the moment: something done or said to someone, never a question to learn more. Each is what a different kind of person would do here, for a real reason and at a real cost, and none is hinted to be right."""
+FIRST = """You start at the foot. Show the goal and the effort of the very first step. Leave the past and the gear out. """
+CAME = """Just passed at {place}, {hour}: {obstacle}
+Result: {result}. Begin with the move through to the far side in two or three sentences.
+"""
+NEXT = """Higher up now: {place}, {hour}. {about} {work} One sentence of climbing. Show whoever is beside them in action, with one line to {name} out of their own birth and manners. """
+LAST = """That was the last obstacle. They reach the end: {end}. Let the host ask them this: {question} Stop at the question. Make the arrival count. Three paragraphs, 145 words total."""
+FAILED = """Nobody else who is played by a person appears. The trial is over. {result} In 70 words begin with the result. Say outright they have failed and are back at the foot at {gate} by {later}, how tired or sore they feel, one thing said to them there and that they may try again at a later bell. Their time is their own."""
+OFFER = """Four different ways past this obstacle. Each uses something here or carried and says how I cross. Four lines: BEAR | I use my own hands or feet alone. BEND | I find a way around or use a tool. GIVE | I bargain or work with someone here. DARE | I risk one bold move. Replace the examples with specific acts. Only the last may be a gamble. No advice, prices or outcomes."""
 
 
 @lru_cache(maxsize=None)
-def events(key: str) -> dict[str, list[tuple[str, str]]]:
-    """What the trial's file has under each title: what may happen in a stage, with a + if it is about the candidate's own past, and who or what may go along."""
-    found = re.findall(r"^## (.+) \| .+\n.+\n.+\n((?:[-+] .+\n)+)", houses.page(key)["Trial"], re.M) if "/" in key else re.findall(r"^## (.+)\n((?:[-+] .+\n)+)", (mortal.REGIONS / f"{key}_trial.md").read_text(encoding="utf-8"), re.M)
-    return {place: re.findall(r"^([-+]) (.+)$", body, re.M) for place, body in found}
+def events(key: str) -> dict[str, list[str]]:
+    if "/" in key:
+        found = re.findall(r"^## (.+) \| .+\n.+\n.+\n((?:- .+\n)+)", houses.page(key)["Trial"], re.M)
+    else:
+        found = re.findall(r"^## (.+)\n((?:- .+\n)+)", (mortal.REGIONS / f"{key}_trial.md").read_text(encoding="utf-8"), re.M)
+    return {place: re.findall(r"^- (.+)$", body, re.M) for place, body in found}
 
 
-def begin(world, one: dict, line: int, land: dict) -> None:
-    """``line`` is where the trial starts in the story; everything after it is read at the end. Some of its places are others for everybody who takes it.
-    The rest are empty: whoever others met in theirs has never been there, and what was noted of it is struck. The dead stay, and so do those who live by their fists."""
-    draw, stages, along = lambda lot: world.fresh.take(land["house"], f"trial {lot}"), [], land["trial"].get("along")
-    for spot in land["trial"]["stages"]:
-        new = _another(world, land, spot) if "changes" in spot else {}
-        happens = mortal.chance.sample(new["lot"], spot["events"]) if new else [draw(spot.get("lot", spot["place"])) for _ in range(spot["events"])]
-        stages.append({**spot, **new, "events": happens})
-    for place in (found for spot in stages for found in world.things("kind='place' AND name=? AND region=?", spot["place"], land["key"])):
-        world.forget(place["id"])
-        for each in world.things("kind='person' AND state='' AND place=? AND json_extract(data,'$.project') IS NULL", place["id"]):
-            world.strike(each["id"])
-    one["data"].pop("against", None)  # whoever would not take it has thought better of it
-    called = lambda lean: mortal.called(land, mortal.chance, lean)["name"]
+def begin(world, one: dict, line: int, land: dict, bell: int) -> None:
+    """The bell determines the course and rivals. Each climber answers alone."""
+    lots, stages, along = events(land["house"]), land["trial"]["stages"], land["trial"].get("along")
+    draw = random.Random(f"{world.seed}/{land['house']}/{bell}")
+    called = lambda lean: mortal.called(land, draw, lean)["name"]
+    one["data"].pop("against", None)
     one["data"].update(trial="climbing", climb={
-        "event": 0, "stumbles": 0, "from": line, "events": [event for spot in stages for event in spot["events"]],
-        "stages": [{"place": spot["place"], "about": spot["about"], "work": spot["work"], "hour": spot["hour"], "events": len(spot["events"])} for spot in stages],
-        "along": "\n".join(each.format(name=one["name"], man=called("m"), woman=called("f")) for _, each in (draw(along["lot"]) for _ in range(along["count"]))) if along else ""})
-
-
-def _another(world, land: dict, spot: dict) -> dict:
-    """What stands in the place of this one today. A name that is taken is passed over: people live there."""
-    while (new := world.fresh.take(land["house"], f"place at {spot['hour']}"))["place"] != spot["place"] and world.named(new["place"], "place", land=land["key"]):
-        pass
-    return new
-
-
-def true(scene, coming: int) -> list[str]:
-    """Three sentences that hold for whoever is tried, others for each event: out of the life they had, and out of what they did on the way here."""
-    one, start = scene.actor, scene.actor["data"]["climb"]["from"]
-    every = [each for part in ("reason", "kin", "who") for each in re.split(r"(?<=[.!?])\s+", one["data"].get(part) or "") if each]
-    every += [f"On the way here they did this: {line['text']}" for line in scene.lines if line["kind"] == "you" and line["who"] == one["id"] and line["id"] < start]
-    return (random.Random(start).sample(every, len(every)) * EVENTS)[coming * 3:][:3]
+        "event": 0, "strength": 3, "hours": 3, "went": [], "from": line, "bell": bell, "stages": stages,
+        "events": [event for spot in stages for event in draw.sample(lots[spot.get("lot", spot["place"])], spot["events"])],
+        "along": "\n".join(each.format(name=one["name"], man=called("m"), woman=called("f")) for each in draw.sample(lots[along["lot"]], along["count"])) if along else ""})
 
 
 def stage(climb: dict, number: int) -> dict:
-    """Where event ``number`` happens."""
     return [spot for spot in climb["stages"] for _ in range(spot["events"])][number - 1]
 
 
-def begun(scene) -> str:
-    """The player's first step, as the game master is told it."""
-    return scene.land["trial"]["begins"].format(name=scene.actor["name"], along=scene.actor["data"]["climb"]["along"])
-
-
 def tells(land: dict, climb: dict) -> str:
-    """What whoever is in it can see of how it stands, besides the count."""
     held = land["trial"]
-    count = [held["count"].format(left=held["left"][max(climb["event"], 1) - 1])] if "left" in held else []
-    return " ".join([line.format(along=climb.get("along")) for line in held.get("tells", [])] + count)
+    count = held["count"].format(left=held["left"][max(climb["event"] - 1, 0)]) if "left" in held else ""
+    return " ".join(filter(None, (STRENGTH[climb["strength"]], HOURS[climb["hours"]], *(line.format(along=climb["along"]) for line in held.get("tells", [])), count)))
 
 
-def words(scene) -> dict:
-    """What the prompts have to know. ``event`` is the last one written, 0 before the first."""
-    land, climb = scene.land, scene.actor["data"]["climb"]
-    held, stages = land["trial"], climb["stages"]
-    spot, after = stage(climb, max(climb["event"], 1)), stage(climb, min(climb["event"] + 1, EVENTS))
-    coming, name = min(climb["event"], EVENTS - 1), scene.actor["name"]
-    mark, event = climb["events"][coming]
-    moved = f"They are still in {after['place']}." if after is spot else (f"Hours have gone by, and it is {after['hour']}. The trial has taken them from {spot['place']} to {after['place']}, the next part of it. "
-                                                                           f"{after['about']} What it does: {after['work']} Open with how they come in there.")
-    if "left" in held:
-        moved += " " + held["count"].format(left=held["left"][coming])
-    later = next((each["hour"] for each in stages[stages.index(spot) + 1:]), "dawn")
-    along = "\n" + held["along"]["is"].format(name=name, along=climb["along"]) if climb.get("along") else ""  # none for whoever began before there was one
-    return {**spot, "is": held["is"], "along": along, "end": held["end"].format(name=name, host=land["host"]),
-            "later": later, "name": name, "sect": land["sect"], "gate": land["gate"], "moved": moved,
-            "event": event.format(name=name), "head": "" if after is spot else f"◇ {after['hour'].capitalize()}, {after['place']}",
-            "whose": (OWN if mark == "+" else OTHERS).format(name=name, ties="\n".join(f"- {each}" for each in true(scene, coming)))}
+def pay(climb: dict, *costs: str) -> bool:
+    """When the legs give out they can take longer, and when time runs short they can push harder."""
+    for cost in costs:
+        if not climb[cost]:
+            cost = "hours" if cost == "strength" else "strength"
+        if not climb[cost]:
+            return False
+        climb[cost] -= 1
+    return True
 
 
-def rule(scene, rolls: list[dict]) -> str:
-    """What the game master is asked to write now."""
-    if lost(scene.actor, failed(rolls)):
-        return FAILED.format(**words(scene))
-    return (FRAME + (CAME + STAY if scene.actor["data"]["climb"]["event"] else FIRST)).format(**words(scene))
-
-
-def then(scene, rolls: list[dict]) -> tuple[str, str]:
-    """What it is asked for after that, to be told as one passage, and the line that stands between where the next part of the trial begins."""
-    one = scene.actor
-    if not one["data"]["climb"]["event"] or lost(one, failed(rolls)):
-        return "", ""
-    known = words(scene)
-    return (LAST.format(**known), "◇ At dawn") if last(one) else (NEXT.format(**known), known["head"])
-
-
-def answered(scene, does: str, ask) -> bool:
-    """Is there anything to roll for in what they do? Asked that, a judge of its own rolled for a word given and for a page taken.
-    Whoever gives up the trial has failed it, and for that a question of its own must say so too: "I leave her there" sounded like giving up."""
-    what = ask(ANSWERS, f"Before: {' '.join(scene.last.split()[-60:])}\nWhat they do: {does}\nAnswer:", 'root ::= "BODY" | "WORD" | "OUT"')
-    scene.actor["data"]["climb"]["down"] = what == "OUT" and ask(GOES, f"What they do: {does}\nAnswer:", 'root ::= "IN" | "OUT"') == "OUT"
-    return what == scene.land["trial"]["dice"]
+def answered(scene, does: str, ask) -> list[dict]:
+    """Settle one move. Only crossing the obstacle adds a line to the account of the climb."""
+    one, climb = scene.actor, scene.actor["data"]["climb"]
+    carries = ", ".join(item["name"] for item in scene.items(one["id"]))
+    obstacle = climb["events"][climb["event"] - 1].format(name=one["name"])
+    here = scene.last if scene.last.endswith(obstacle) else f"{scene.last}\n{obstacle}"
+    answer, *what = ask(JUDGE, f"{here}\nCarrying: {carries}. Purse: {mortal.coins(one['data']['coin'])}.\nWhat they do: {does}\nAnswer:", SHAPE).rstrip(".").split(" | ")
+    rolls = []
+    if answer == "STILL":
+        return rolls
+    if answer == "REST" and pay(climb, "hours"):
+        climb["strength"] = min(3, climb["strength"] + 2)
+        return rolls
+    if answer == "GAMBLE":
+        skill, edge, risk, stake = what
+        rolls.append(roll := mortal.staked(scene.check(skill, 13, edge), stake))
+        if risk == "deadly" and roll["kept"] == 1:
+            grip = max(("Athletics", "Acrobatics"), key=lambda skill: mortal.able(one, skill)[2])
+            rolls.append(mortal.staked(scene.check(grip, 10), "holding on"))
+            if not rolls[-1]["passed"]:
+                scene.fell, scene.cause = "dead", f"A fall or blow at {scene.place['name']}"
+                return rolls
+        if roll["passed"] or pay(climb, "strength", "hours"):
+            climb["went"].append(("Kept: " if roll["passed"] else "Lost: ") + stake)
+            return rolls
+    if answer == "THROUGH":
+        cost, left = what
+        if cost not in ("strength", "time") or pay(climb, "hours" if cost == "time" else cost):
+            climb["went"].append(("Spent: " if cost == "thing" else "") + left)
+            return rolls
+    climb["down"] = "They gave up the trial." if answer == "OUT" else "Both strength and time have run out. The disciples bring them down."
+    return rolls
 
 
 def failed(rolls: list[dict]) -> int:
@@ -165,34 +135,63 @@ def failed(rolls: list[dict]) -> int:
 
 
 def lost(one: dict, stumbles: int) -> bool:
-    """Has the trial been failed, with these stumbles on top of the ones before?"""
-    return one["data"]["climb"]["stumbles"] + stumbles >= STUMBLES or bool(one["data"].get("dying") or one["data"]["climb"].get("down"))
+    return "down" in one["data"]["climb"]
 
 
 def last(one: dict) -> bool:
-    """Is every event answered?"""
-    return one["data"]["climb"]["event"] == EVENTS
+    climb = one["data"]["climb"]
+    return len(climb["went"]) == len(climb["events"])
+
+
+def later(climb: dict) -> str:
+    spot = stage(climb, climb["event"])
+    return next((s["hour"] for s in climb["stages"][climb["stages"].index(spot) + 1:]), "dawn")
+
+
+def rule(scene, rolls: list[dict]) -> tuple[str, str]:
+    one, land = scene.actor, scene.land
+    climb, held, name = one["data"]["climb"], land["trial"], one["name"]
+    at, near = climb["event"], climb["along"]
+    rival = near.splitlines()[at % held["along"]["count"]] if land["house"] == "empire" else near
+    along = held["along"]["is"].format(name=name, along=rival) if rival else ""
+    frame = FRAME.format(sect=land["sect"], name=name, along=along, went="\n".join(climb["went"][:max(0, at - 1)]), course=held["is"])
+    if scene.fell:
+        return "The fall or blow kills you before a rope can reach you. End the story here in 60 words.", ""
+    if lost(one, 0):
+        return frame + FAILED.format(result=climb["down"], gate=land["gate"], later=later(climb)), ""
+    crossed = climb["events"][at - 1].format(name=name) if at else ""
+    if len(climb["went"]) < at:
+        return frame + f"Still here: {crossed} Show what they learn, why it cannot work or how they rest. No passage through yet. 40 to 70 words.", ""
+    came = CAME.format(**stage(climb, at), obstacle=crossed, result=("Missed, through the hard way. " if failed(rolls) else "") + climb["went"][-1]) if at else FIRST
+    if last(one):
+        return frame + came + LAST.format(end=held["end"].format(name=name, host=land["host"]), question=calling.QUESTIONS[0][0]), ""
+    order = frame + came + NEXT.format(name=name, **stage(climb, at + 1))
+    event = climb["events"][at].format(name=name)
+    if land["house"] == "empire":  # here the obstacles are written for the player
+        return order + "Write 80 words in all. Stop on the climb, before the next obstacle.", "\n\n" + event
+    return order + "End with this obstacle and what is within reach. 130 words in all.\n" + event, ""
 
 
 def after(scene, stumbles: int) -> list[dict]:
-    """Move the trial on by the passage just recorded. Returns what the player should be told."""
-    one, land, marks = scene.actor, scene.land, []
-    data, climb = one["data"], one["data"]["climb"]
-    over, later = lost(one, stumbles), words(scene)["later"]
-    climb["stumbles"] += stumbles
-    if over:
+    """A second climber reaching the afternoon cannot move the clock to the next day."""
+    data, land, marks, hour = scene.actor["data"], scene.land, [], ""
+    climb = data["climb"]
+    if lost(scene.actor, stumbles):
         data.update(trial="refused", sect=land["house"])
         scene.on_go(marks, land["gate"])
-        scene.on_time(marks, "until " + later)
-        marks.append({"type": "refused", "text": f"Turned away by the {land['sect']}"})
-        scene.world.happened(f"{one['name']} took the trial of the {land['sect']} and was turned away.", place=scene.place["id"], region=scene.party["region"], reach="town", about=scene.ids)
-    elif last(one):
-        data["trial"] = "weighing"
-        scene.on_time(marks, "until dawn")
-    else:
-        before, spot = stage(climb, max(climb["event"], 1)), stage(climb, climb["event"] + 1)
+        hour = later(climb)
+        marks.append({"type": "refused", "text": f"Turned away by the {land['sect']}. You can try again at a later bell"})
+    elif last(scene.actor):
+        data["trial"], hour = "weighing", "dawn"
+    elif len(climb["went"]) == climb["event"]:
+        before = stage(climb, max(climb["event"], 1))
         climb["event"] += 1
+        spot = stage(climb, climb["event"])
         if spot is not before:
             scene.on_go(marks, spot["place"], spot["about"], land["sect"])
-            scene.on_time(marks, "until " + spot["hour"])
+            hour = spot["hour"]
+    if hour:
+        from .gm import minutes
+        at = climb["bell"] + (minutes("until the next " + hour, climb["bell"]) or DAY)
+        scene.world.set("clock", max(scene.world.now, at))
     return marks

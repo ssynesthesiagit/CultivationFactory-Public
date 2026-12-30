@@ -219,26 +219,22 @@ The builders need the great drum called Big Red out of the tower so they can str
 is: a third of a night on a hide drum beating the step of the Loud Dead as they march out of the dust under the tower
 words: drum\w*|beat\w*|keep the step|dance\w*|take the sticks
 begins: {name} takes a pair of sticks from a tub at the Fat Gate and the drummer in the tub marks time on the soles of their feet.
-dice: BODY
 end: the next pair of hands comes down on the rim, and {host}, catches the outgoing drummer round the middle with a hot egg ready
 ## The Fat Gate | evening
 A dozen ox skins lie with their hair down on the road. The drummers in the tubs have their knees up to their chins. A smell of hot grease comes as far as the gate with every change of wind.
 Dance on a hide at the gate to learn the step. On every turn leap over one silent beat with both feet off the skin. Only the dead drummer may sound that beat. Whoever lands on it keeps marching for life, even in bed. A stick dropped here costs the candidate their place.
 - A man in a tub offers to kick the skin from below so {name} can leap the silent beat. He wants a word of praise for his family's hides when the buyers come round. His own heel shows through a thin patch in the middle. If the skin tears, both feet will come down in the gap.
 - An old campaigner falls across {name}'s skin and goes on dancing on his back. His medals are caught at the edge. He begs for the end of a stick to pull himself upright before the next leap. The man in the tub has orders to take both sticks for good from anybody who lets one go.
-+ The drummer plays the dance {name} learnt at home from the first person who ever took their hand on a crowded floor. That partner steps out of the dead column and offers to lead them through the turn once more. Their old dance ends with both heels down on the very beat the living must leave empty.
 ## The Supper Stairs | nightfall
 The stairs turn round the outside of a kitchen so hot that the tallow runs off the lamps. Between the rails one sees the first spear points go by below and the soup leap up in the bowls.
 Dance up the stairs with a drum strapped to the belly and pass the step from skin to skin. The cooks feed anyone who opens their mouth on the turns. A hungry stomach sounds like an empty drum to the dead. They carry its owner off to supper with them and never bring them back.
 - A candidate below has been sick over the rail. The dead have sent up a ladle for him on the point of a spear. He begs for the piece of fat pork hanging from {name}'s drum cord before they take him away. It is all {name} has left. On the next turn the cook is ladling out clear water.
 - A dancing cook catches the neck of a roast goose in {name}'s drum strap. She begs them to hold still while she works it free. If {name} misses a stroke the candidate behind will lose the step. A dead horseman below has hooked the dangling legs with a long fork and is urging his horse on.
-+ The cook offers {name} the very dish they once shared with somebody on the night they parted for good. The other half goes to the dead. Call that person's name and they can climb up for a last meal together. The cook warns that whoever calls a guest out of the column must march in their place until the plates are cleared.
 ## The Top Skin | midnight
 The hide underfoot lifts the soles off the ground between strokes. The town lies flat and pale on one side and the field on the other is black with the backs of heads. A stick comes up wet with dew.
 Dance on the great drum for a third of the night. Beat the step with both sticks. Leave one beat empty each turn for the dead drummer. A missed stroke turns the column towards the tower. An extra stroke brings the dead up a storey. A helper may take a stick but must march with the dead until relieved.
 - One of {name}'s sticks splits down the middle. The halves strike a little apart and the front rank starts up the stairs. A dead soldier holds out his spear shaft as a fresh stick. He asks {name} to pull him up to see his house. The whole rank has hold of his belt.
 - A woman climbs through the net with her son's little coat. He went for a soldier forty years ago. She begs {name} for one extra beat to bring him up to the kitchen where a place is laid for him. His company burned this street in the war. The survivors are dancing round the spits below.
-+ In the silent beat {name} hears the laugh of a friend who died before they could settle a quarrel. The friend starts to say what happened that day. The next stroke will drown out the answer. Aunt Belly Thunder offers to take a stick and beat softly if {name} will find somebody to march in her place before dawn.
 
 # Bouts
 custom: ring_out

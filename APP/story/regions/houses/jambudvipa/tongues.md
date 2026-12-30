@@ -211,26 +211,22 @@ The sea god is said to have given an hour for another wave. Empty the low end of
 is: a morning selling fish with the left hand while the right tells the gong striker whether the sea god has named a boat or ordered it ashore
 words: bid\w*|sell\w*|auction\w*|sign\w*|fish|rail|listen\w*
 begins: {name} steps onto the Buyers' Rail and opens their left hand for the first bid.
-dice: WORD
 end: the boat captain accepts the ruling on the morning's sale, and {host}, holds up a blue wrap against the sky
 ## The Buyers' Rail | morning
 The first catch glitters on the slabs below. Each seller has a row of shells for the price. Behind the buyers a man stands by the noon gong with a hand cupped to his ear.
 Until noon the city keeps silent for the gods. Candidates take bids with the left hand and keep the right free to pass on a god's last word. Closing the left fist binds the seller to the price shown in shells. A spoken word ends the trial. Even a failed candidate owes the seller the difference on a mistaken price.
 - A woman with a single basket of sprats shows {name} the sign for a quick sale. She needs the money for a place on the last cart to her father's burning. The only buyer has put down a shell for the whole basket. Her boat partner shows the price of the bait they bought together. It comes to six shells.
 - A visiting buyer hired both hands of an interpreter. The man has gone off to breakfast and the buyer offers {name} his full fee to tell him with the right hand which lot he has just bought. A porter is tipping the best fish into somebody else's basket. The striker is watching the candidates' right hands.
-+ A sailor gives {name} a sign they learnt long ago from somebody they trusted. It meant that the two of them were to leave together at once. The sailor points to a familiar figure waiting on a departing boat and offers to take over the rail. Hansa has just struck another candidate off for stepping down.
 ## The Stroke of Noon | noon
 In the last moments before the gong the wind drops. Between two waves a voice says what sounds like the name of a boat, Come Home. Out past the bar her green sail fills.
 The god sometimes names the boat whose fish he wants offered and sometimes orders the crew ashore. The right hand flat means a name. Beckoning brings the boat in and costs the crew a day's fishing. The striker passes on the sign with his first stroke. Until then candidates must keep the auction going with their left. An idle hand costs a place.
 - The captain's wife shows {name} how the god usually ends an order, with a long falling note. She heard it just now. Her son points to his father on the boat making the same sound on a conch. If the boat comes in today the father must face a creditor who can take his sail.
 - The striker has raised his mallet. A girl recording the god's words signals {name} to ask him for another breath of time because she can still hear a word forming. The waiting buyers have begun to close their purses. If the gong comes late the last catch will go unsold and the boatmen will charge the delay to whoever asked for it.
-+ The god says Come Home again in the voice of somebody who once asked {name} to come back. This time he adds the very reason they gave. The striker signs for the whole message to be passed down the wall to the boat before he strikes. Every neighbour will learn why they left. A shortened message could cost them the trial.
 ## The Captain's Account | afternoon
 By mid-afternoon Come Home is back from the bar. The captain and his crew carry up the baskets left from the morning sale. The judge has the windows opened.
 After the gong each candidate gives the captain the words they heard and accounts for the price of his catch. A candidate who can defend the signal and the sale before three buyers wins the blue cloth. A false account gives the captain a claim on their future wages. The buyers speak in order of arrival, after any bakers from Ilanji.
 - A baker from Ilanji claims the right to speak first because his people sheltered the city after the wave. He will vouch for {name}'s account if they put his spoiled fish back among the captain's unsold lots. The cook from the temple is waiting to take those lots away for the evening meal.
 - The captain admits he blew his conch low to change the sound of the god's last word. He begs {name} to keep it out of the account. A second offence will cost him his boat. His youngest sailor heard it too and offers to back {name} in court. The sailor stands to get the boat.
-+ Among the buyers is somebody who knew {name} when they had to depend on another person's good word. The buyer offers to tell the court exactly what that person said on their behalf. It will settle any doubt about their honesty. The person who helped them had asked to be kept out of it, and a clerk is ready to take down the name.
 
 # Bouts
 custom: no_weapons

@@ -17,8 +17,7 @@ from .world import DAY, HOUR
 LINES = (5, 8, 11, 14, 18, 21)  # the hour at which each line begins, from the bottom up
 YARROW = {6: 1, 7: 5, 8: 7, 9: 3}  # how often a count of the stalks leaves each number; odd is a whole line, and 6 and 9 move
 
-SHAPE = "How this day is, for you alone: {shape} Let it show in what people here want and in what goes wrong for them, and let nobody remark on it."
-TURNS = "it comes about in this way, for which you find the people and the things: {turn}"
+SHAPE = "How this day is, for you alone: {shape} Colour the scene with it. It causes no event."
 BECOMES = " The day is turning into another, for you alone: {shape} Let the end lean that way as far as what {name} did allows."
 
 
@@ -47,12 +46,6 @@ def hour(scene) -> tuple[tuple, bool]:
     day = of(scene.world, scene.actor)
     half = day["line"] // 3 * 3
     return day["now"]["lines"][half:half + 3], day["moves"][day["line"]]
-
-
-def turn(scene) -> str:
-    """The way in which a matter turns at this hour."""
-    day = of(scene.world, scene.actor)
-    return TURNS.format(turn=day["cast"]["turns"][day["line"]].format(name=scene.actor["name"]))
 
 
 def shape(scene, at: int | None = None) -> str:

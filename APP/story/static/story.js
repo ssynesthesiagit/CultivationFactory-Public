@@ -70,6 +70,60 @@ async function showMasters(world) {
     el("p", {}, "With friends, use DeepSeek through Command Code or a local game master."), ...masters.map(pick));
 }
 
+// A model takes a turn only after a person has played.
+async function addPlayer(one) {
+  const list = el("ul"), issue = el("p", { className: "wrong", role: "alert" }), mine = playing;
+  const over = el("dialog", { className: "gates players", ariaLabel: "Add a player", onclose: () => over.remove() },
+    el("div", { className: "gates-head" }, el("h2", {}, "Add a player"), button("Close", () => over.close(), "quiet")),
+    el("p", {}, `Who will play beside ${one.name}? They'll take a turn after each move you or a friend makes in this world.`), list, issue);
+  document.body.append(over); over.showModal();
+  try {
+    const { masters } = await call("/masters");
+    for (const row of masters.filter(m => m.local || m.id === "deepseek-friends")) {
+      const choose = el("button", { type: "button", disabled: !row.ready, onclick: async () => {
+        for (const b of list.querySelectorAll("button")) b.disabled = true;
+        issue.textContent = "";
+        choose.replaceChildren("Drawing a character…");
+        try {
+          await call(`/lives/${one.id}/players`, { model: row.id });
+          over.close();
+          if (mine === playing) await refreshPlayers();
+        } catch (problem) {
+          issue.textContent = problem.message;
+          choose.replaceChildren(row.name);
+          for (const b of list.querySelectorAll("button[data-ready]")) b.disabled = false;
+        }
+      } }, el("strong", {}, row.name), el("span", {}, row.about), el("span", {}, row.ready ? "Ready" : "Not ready"));
+      if (row.ready) choose.dataset.ready = "yes";
+      list.append(el("li", {}, choose));
+    }
+  } catch (problem) { issue.textContent = problem.message; }
+}
+
+async function refreshPlayers() {
+  if (!view) return route();
+  if (await see(view.you.id, playing)) show();
+}
+
+function playerControls(one) {
+  if (one.state === "dead") return null;
+  if (!one.played_by) return button("Add a player", () => addPlayer(one));
+  const issue = el("span", { className: "wrong", role: "alert" });
+  const doIt = async (action, event) => {
+    const clicked = event.currentTarget;
+    clicked.disabled = true;
+    try {
+      await call(`/lives/${one.id}/player`, { action }, "PUT");
+      if (action === "take" && view?.you.id !== one.id) location.hash = one.id;
+      else await refreshPlayers();
+    } catch (problem) { issue.textContent = problem.message; clicked.disabled = false; }
+  };
+  return el("div", { className: "act-row" },
+    el("span", { className: "muted" }, `${one.played_by}${one.resting ? " · resting" : ""}`),
+    button(one.resting ? "Let it play" : "Let it rest", event => doIt(one.resting ? "play" : "rest", event)),
+    button("Take it over myself", event => doIt("take", event), "quiet"), issue);
+}
+
 // The threshold
 
 /** The ways to begin a life, and what the paper is called that each one carries. */
@@ -90,9 +144,9 @@ function threshold() {
   const life = one => {
     const line = el("li", {}, el("a", { className: "life", href: `#${one.id}` },
       el("span", { className: "hanzi", lang: "zh-Hant" }, one.hanzi), el("span", { className: "life-text" }, el("strong", {}, one.name),
-        el("span", {}, one.state === "dead" ? `${one.background}. Died at ${one.place}.` : `${one.background}, at ${one.place}${one.once ? `. Once ${one.once}` : ""}`),
-        one.last && one.state !== "dead" && el("span", { className: "life-last" }, one.last))),
+        el("span", {}, one.background))),
       el("button", { type: "button", className: "quiet", ariaLabel: `Delete ${one.name}`, onclick: () => line.replaceChildren(...sure) }, "Delete"),
+      one.state !== "dead" && el("div", { className: "returns" }, playerControls(one)),
       ...one.returns ? [el("div", { className: "returns" }, el("p", {}, "This soul reached the Foundation Realm. It comes round again."), button("Find a body", () => again(one.id), "primary"))] : []);
     const whole = [...line.children], wrong = el("p", { className: "wrong", role: "alert" });
     const sure = [el("div", { className: "sure" }, el("p", {}, `Delete ${one.name}? You can't play them again. The world keeps what they did.`), wrong, el("div", { className: "act-row" },
@@ -398,13 +452,14 @@ function suggest(text) {
 
 function show() {
   const at = document.activeElement;  // whoever is typing goes on where they were
-  document.querySelector("#lines").replaceChildren(...(view.more && !older.done ? [button("Show what came before", before, "quiet")] : []), ...drawn([...older, ...view.lines]));
+  document.querySelector("#lines").replaceChildren(...(view.more && !older.done ? [button("Show what came before", before, "quiet")] : []), ...drawn([...older, ...view.lines]), view.elapsed && el("p", { className: "arrive" }, view.elapsed));
   rail(); composer(); choices(); side();
   if (at.isConnected) at.focus({ preventScroll: true });
 }
 
 /** What the game master offers after the last passage. Typing something else always works. */
 function choices() {
+  if (view.you.played_by) return document.querySelector("#choices").replaceChildren();
   if (view.game) return document.querySelector("#choices").replaceChildren(el("strong", {}, view.game.score), ...view.game.moves.map(text => button(view.game.beats[text] ? text + " · beats " + view.game.beats[text] : text, () => send("you", text), "choice")));
   const last = view.lines.findLast(line => line.kind === "gm"), named = id => view.others.find(one => one.id === id)?.name, to = last?.data?.to;
   const offered = !document.querySelector("#composer").hidden && last?.data?.choices || [], asked = view.you.question;
@@ -780,6 +835,7 @@ function composer() {
   let inside = null;
   if (view.soul.returns) inside = [el("p", {}, `${you.name} is dead. But a soul from the Foundation Realm comes round again: somewhere tonight somebody has just died, and the body is still warm.`), button("Find a body", () => again(you.id), "primary")];
   else if (you.state === "dead") inside = [el("p", {}, `${you.name} is dead. The world keeps what they did.`), button("Begin another life", () => { location.hash = ""; }, "primary")];
+  else if (you.played_by) inside = [playerControls(you)];
   else if (you.dying) inside = [el("p", {}, `${you.name} is dying. Each roll of 10 or more is a success. Three successes and the bleeding stops, three failures and this life is over.`),
     el("p", { className: "tally" }, `Successes ${you.dying.good} of 3. Failures ${you.dying.bad} of 3.`), button("Hold on", () => send("cling", ""), "primary")];
   else if (view.fight) inside = [blows()];
@@ -788,11 +844,11 @@ function composer() {
   document.querySelector("#composer").hidden = Boolean(inside) && !(inside[0]?.className === "blows" && !view.fight?.match);
   document.querySelector("#climb").hidden = !view.gate;
   instead.hidden = !inside?.length;
-  const tried = document.querySelector("#trial"), { event, stumbles } = you.climb || {}, errand = view.standing?.errand, storm = you.storm;
+  const tried = document.querySelector("#trial"), { event } = you.climb || {}, errand = view.standing?.errand, storm = you.storm;
   tried.hidden = you.state === "dead" || !errand && !storm?.part && (you.trial !== "climbing" || !event);
   tried.replaceChildren(...errand?.depth ? [el("strong", {}, errand.title), ` · Depth ${errand.room.number}, ${errand.room.title}. ${errand.gate}`] : errand ? [el("strong", {}, `${errand.own ? errand.own.head : STANDING[view.standing.kind].on}: ${errand.title}. `), `With ${[errand.lead, errand.mate].filter(Boolean).join(" and ")}.${errand.room ? ` Room ${errand.room.number}: ${errand.room.title}.` : ""}`]
     : storm ? [el("strong", {}, `Heaven's storm. ${storm.won} of 3 answers have held, ${storm.lost} of 3 have not. `), "What it holds against you is true. Own it, and you roll twice and keep the better one. Turn from it, and you keep the worse. Meet it with what you can do, or give up something dear for good.", storm.guard && !storm.over ? ` ${storm.guard.name} stands beside you.` : ""]
-    : [el("strong", {}, `The trial, ${event} of 6. `), you.tells ? `${you.tells} ` : "", "Whatever you do is your answer.", stumbles ? ` You have failed ${stumbles === 1 ? "once" : "twice"}. The third time you are sent away.` : ""]);
+    : [el("strong", {}, `The trial, ${event} of ${you.climb.events.length}. `), you.tells, " You can look around or stop to catch your breath."]);
   instead.replaceChildren(...(inside || []));
 }
 
@@ -1295,6 +1351,8 @@ function you() {
   });
   return [box, el("header", { className: "plate" }, el("span", { className: "hanzi", lang: "zh-Hant", ariaHidden: "true" }, signs(one.hanzi)),
     el("div", {}, el("h2", {}, one.name), el("p", {}, `${one.background}, ${one.age}`), el("p", {}, one.level ? view.standing?.paths.map(each => `${each.name}, level ${each.level}`).join("; ") || `${one.path}, level ${one.level}` : one.path ? `${one.path}, only just awake` : "Mortal, level 0"))),
+  !one.played_by && !one.state && el("section", { className: "group" }, playerControls(one),
+    group("Model players", [...view.others, ...view.elsewhere].filter(other => other.played_by && !other.state).map(other => el("li", { className: "entry" }, el("strong", {}, other.name), playerControls(other))))),
   view.arts && group("What you can do", view.arts.known.map(one => art(one, idle || view.standing?.errand ? button("Use it", () => suggest(`I use ${one.name} `)) : null))),
   ...view.arts ? pools() : [],
   view.arts && el("p", { className: "muted" }, view.arts.recovery),
@@ -1385,9 +1443,9 @@ function here() {
   return [el("h2", {}, view.place.name), el("p", {}, view.place.about), view.daily && el("p", {}, view.daily), ...(view.library.title ? town.reverse() : town).flat(), ...languages(free),
     group("People", all.filter(one => one.kind === "person").map(one => row(one, toward(one.bond) ? `${one.about.replace(/\.$/, "")}. ${toward(one.bond)}.` : one.about)), "Nobody you know by name."),
     free && view.stones?.at ? button(`Go to ${the(view.stones.at)}`, () => send("yard", "")) : null,
-    group("Beside you", view.others.map(other => el("li", { className: "row" }, el("strong", {}, other.name), el("span", {}, other.state === "dead" ? "Dead" : `${other.hp} of ${other.max_hp} hit points`)))),
+    group("Beside you", view.others.map(other => el("li", { className: "row" }, el("strong", {}, other.name), el("span", {}, other.state === "dead" ? "Dead" : other.wears)))),
     free && view.free && view.others.some(other => other.state !== "dead") ? button("Go your own way", () => send("part", "")) : null,
-    group("Played by others", view.elsewhere.map(other => el("li", { className: "entry" }, el("strong", {}, other.name), el("p", {}, `${other.place}.${other.doing ? ` In the middle of ${other.doing}.` : ""}`), free && other.near && button("Go to them", () => send("join", String(other.id)))))),
+    group("Played by others", view.elsewhere.filter(other => other.near).map(other => el("li", { className: "entry" }, el("strong", {}, other.name), free && button("Go to them", () => send("join", String(other.id)))))),
     group("Hidden here", view.soul.hidden.filter(one => one.here).map(one => el("li", { className: "entry" }, el("strong", {}, one.things), el("p", {}, `It is ${one.about}. Nobody else knows of it.`), idle && button("Take it back", () => send("unearth", String(one.id)))))),
     group("Lying here", view.known.filter(one => one.kind === "item" && one.at === view.place.name && !one.state).map(one => row(one, one.about))),
     group("Nearby", view.known.filter(one => one.kind === "place" && one.id !== view.place.id && (one.at === view.place.in || one.at === view.place.name)).map(one => row(one)))];

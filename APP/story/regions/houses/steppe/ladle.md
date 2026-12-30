@@ -211,26 +211,22 @@ Two war bands have come to the Ox Pot to exchange prisoners. One captain thinks 
 is: a ride on a pony with live coals and wet dung to keep a miner in sight of smoke all the way home through the fog ahead of a Red Door rider
 words: rid\w*|pon(?:y|ies)|coals?|pan|smok\w*|dung|min\w*|fog|escort\w*
 begins: {name} takes a pony at the Pony Fire and rides out with a pan of hot coals under ash and a bag of wet dung.
-dice: BODY
 end: the miner comes in among the forty fires, a cook takes the pony by the bit, and {host}, holds out a black coat
 ## The Far End of the Smoke | morning
 From the saddle the last thread of smoke from camp is just visible. A man in a miner's hood comes stumbling out of the white fog. Behind him a rider calls out a greeting in the courteous fashion of Red Threshold.
 The rider means to kill the miner for a death owed to his family. He will keep the peace while the miner can see a cook's smoke. Each candidate must get their own pan smoking before the fog hides the camp. The miner travels on foot. A candidate who lets the smoke fail leaves him at the rider's mercy.
 - The miner has been running with a lamp under his coat and his sleeve has caught fire. He begs {name} to beat it out before the fat spreads. He can still see the last smoke of the camp over their shoulder. The rider has stopped to watch how fast the fog is coming down.
 - A second candidate has dropped her coals in wet grass. Another miner running from the same rider is coming straight towards her. She asks {name} for half their live coals. It took the whole pan to get the first puff of smoke out of the wet dung and the camp is nearly out of sight.
-+ The rider calls {name} by a name they used to answer to at home. He brings news of a person who once kept them safe. That person is ill and has asked to see them. He offers his own swift horse if {name} will turn back now. He can catch the miner easily on foot.
 ## At the Pony's Tail | noon
 There is just room between the fog and the ground to see a pair of white boots each time the rider gains a little. The heat of the pan comes through the felt and bites at the thighs.
 The candidate rides backwards, looking straight at the miner to make sure he can see the smoke. He has to stay within arm's reach in this fog. The pony knows the way home but will bolt if a coal falls on its rump. The rider draws his blade whenever the miner takes his eyes off the pan.
 - The miner begs {name} to let him ride behind them. His shoes have worn through and he is leaving bloody tracks. Sitting behind the pan he could keep his eyes on the smoke, but the pony has already stumbled under one rider. The avenger offers to lead it by the bridle if they put the miner up.
 - The rider sees a knife up the miner's sleeve and demands that {name} disarm him before he will let them pass. The miner found the knife in a dead foreman. The mark on the handle will clear him of the killing. If {name} takes it out here the rider will see his own family mark.
-+ The miner tells {name} why he ran away from the mine. He has left somebody to pay his debt, just as {name} once left somebody to deal with the consequences of a choice they made. He begs them to tell him how that turned out before he decides whether to go back. The rider has drawn alongside to hear the name of whoever paid for them.
 ## The Three Outlying Fires | evening
 Three pans of coals stand high on poles before the camp. The fog above them is the colour of butter. Through it comes the sound of an iron ladle scraping the bottom of a very large pot.
 Since a Red Door rider killed a miner under smoke and blamed the fog, the line puts three fires high above the approach, on the ridge above the killing ground when they pass that way. Keep the pan smoking until the miner himself sees the three plumes. Get him to the forty fires and give him and his pursuer bowls before asking either for a name.
 - The rider hands {name} his bow as they reach the first fire and asks for a small bowl to drink from in the saddle. His other hand is still on his knife. The big bowls for armed guests are beside the cooks. The miner cannot see the high smoke yet and the last of the dung is burning away.
 - A woman at the first fire says the miner coming in behind {name} is her husband. He has been gone nine years. She begs them to stop and let her take him home before the foreman's men see him. His debts would go with him. She has a single coal in a cup to get him there under smoke.
-+ A cook waiting at the last fire greets {name} with a dish made just the way somebody at home used to make it for them. The cook learnt it from that person and has a message for their ears alone. The cooks ride out with the relief pans now. To hear it {name} must leave the miner to serve the armed rider himself.
 
 # Bouts
 custom: ring_out

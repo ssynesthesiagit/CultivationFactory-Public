@@ -219,26 +219,22 @@ A court blade cuts a stroke into its own steel whenever it kills. It gained one 
 is: a last night spent sitting beside the condemned, with leave to do one thing for them before they go out at dawn
 words: sit\w* (?:up|with|beside)|last night|vigil|keep\w* (?:watch|company)|take the chair|last request
 begins: {name} bows to the back of a stranger's neck at the white square and follows the stranger in.
-dice: WORD
 end: the post road turns white in the little shutter and {host}, comes in with a basin for two pairs of hands
 ## The Two Pillows | evening
 The prisoner is a woman of about fifty who kept the change of horses on the short road. She has a large burn on one cheek from a winter stove. She plumps both pillows and offers the better one.
 The woman held back a horse and a pardon arrived too late to save a life. Her appeals have failed. Stay awake with her until dawn. Only her last request before the shoes arrive binds the candidate. Help her choose it. If the candidate falls asleep the house sends them home and she faces the rest of the night alone.
 - The woman puts her own left arm alongside {name}'s on the pillow. She asks them to take over a little notch for a bag of oats. It will otherwise pass to her son, who swore to buy the mare out of service with his first wage. The clerk at the door will do it now for five copper. He has a long strip of other accounts under his arm.
 - The rider who brought the pardon too late comes to the shutter. His hands shake so badly he has to rest his chin on the sill. He asks {name} to make her tell him which horse he should have taken. He will come back every watch until she answers. She turns her burnt cheek to the wall and asks for one quiet hour.
-+ The prisoner remembers the day {name} parted from a travelling companion on this road. She still has the thing their companion left in the saddlebag for them. She offers to send for it tonight if {name} will tell the clerk why they went their separate ways. The clerk says he must record every word for the court.
 ## The Change of Horses | midnight
 The two horses outside change places. There is a little sound of iron striking iron and one of them rubs its nose along the shutter. The woman puts a hand down flat where the breath comes through.
 She kept the fresh horse for someone she loved. She will name them for a confidence of equal weight. If the clerk hears the name through the shutter the court can try that person too. Shut it and a rider with news must go round to the gate. From here nobody can hear a horse on that stretch of road.
 - Her son kneels outside with his mother's burn copied in red on his cheek so she will know him after years away. He begs {name} to call the clerk. He can take her sentence onto his own arm and die in her place. She tries to close the shutter against his knees before the clerk can hear.
 - The prisoner asks {name} to play the post wife so she can practise apologising for holding the horse. Outside, the real post wife arrives with oats and hears the request. She asks {name} to keep her presence secret. She has waited years to hear an apology and fears the prisoner will fall silent if she sees her.
-+ A messenger brings the answer to a plea {name} once sent in great haste. They remember what depended on its arriving in time. The prisoner says the seal inside will prove which rider delayed it. She asks to open it before the clerk so he can bring charges. That would put the whole of their private plea on the court record.
 ## The Shoes at the Door | first light
 A pair of straw sandals comes into view under the shutter. The room is light enough to see where the woman's hair has gone white at the roots. There is a comb on the sill and one tooth missing from it.
 Ask for her final wish in her own words. Left to herself she wants to hear the grey mare answer her call once more. Only she may agree to a substitute. Carry out the wish before she crosses the square or accept a binding debt cut on the arm for later service. Refusal costs the candidate their place.
 - She asks {name} to let her ride down the street on the fresh horse. For thirty years she has followed each rider on foot. A messenger runs towards the saddle with a red packet between his teeth. He calls that he has a pardon for another court and needs the horse at once.
 - She asks {name} to write on the back of the framed pardon the name of the person who took the fresh horse. The clerk says only a new pardon entitles anyone to open the frame. He will lose his post if the seal is broken. Without that name her son will go on believing she took a bribe.
-+ She asks {name} for the very words that once gave them courage to leave a place they feared, including the name they went by then. They remember who said it and why they had to go. The clerk outside with the shoes has orders to record every name. She wants to hear the words before he comes in.
 
 # Bouts
 custom: no_qi

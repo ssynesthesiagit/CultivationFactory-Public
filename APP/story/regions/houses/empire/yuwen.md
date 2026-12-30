@@ -206,26 +206,22 @@ Two brothers from the senior branch of the family have drawn swords over who mus
 is: a breakfast of studied insults at which one must choose the quarrel that belongs to a second and stop the blades when blood is drawn
 words: breakfast|eat\w*|sit\w*|insult\w*|quarrel\w*|challeng\w*|table|terrace|fight\w*
 begins: {name} sits down at the Breakfast Terrace and lets Yuwen Jinxia pour the first cup.
-dice: BODY
 end: the last pair of swords goes back into the rack and {host}, lays a pair of white gloves on each successful candidate's plate
 ## The First Cup | morning
 The guests put both hands flat on the marble while the tea goes round. Yuwen Jinxia begins with the guest at her right. By the time she reaches the candidates two men have left the table in tears.
 Jinxia insults each candidate and then a servant whose livelihood she can take away. Answer the personal insult at once by accepting an explanation or demanding an apology. Take up the servant's quarrel in the yard. A candidate who reaches for a blade on their own account must fight without a second and loses the chance to join.
 - Jinxia calls {name} a thief and slips a gold ring into their hand under the table. Then she accuses the girl who poured the tea of stealing it. She offers to withdraw the first charge if {name} will open their hand. The girl says the ring is hers and begs them to look inside it before they let the company see.
 - Jinxia says {name} came to eat at the expense of better people. She offers to eat her words if the cook will pay for their breakfast. He agrees at once. His wife tells {name} that he has paid for every candidate this week and tonight the glovemaker comes for the rent. The cook holds out his purse for them to take.
-+ Jinxia names the person whose good opinion {name} once worked hardest to earn. She says that person gave a very poor account of them in a letter. The messenger beside her says she has left out half a sentence. She offers {name} the whole letter in exchange for leave to dismiss him for reading it. He asks them to hear him first.
 ## The Walk to the Yard | noon
 A servant walks beside each candidate down the steep stair from the terrace. Two men in the saffron of the family block the last turn. Each has drawn a short sword and laid it across the other's.
 Each servant answered the insult before noon by challenging Jinxia. Now escort the servant to the yard for the bout. Get the servant past the crossed swords uncut. A second may turn a blade with a rod or offer an arm to take the edge. A wound to the servant here counts as a defeat and costs them their livelihood.
 - The man above {name} on the stair offers to lift his sword. He wants the servant to admit in front of the other candidates that Jinxia was right. The servant agrees to say it to get through with a whole skin. A clerk waiting on the turn asks {name} to witness the admission. With it the judge can dismiss the servant before the bout.
 - The servant takes hold of {name}'s sleeve and asks to go down first. She knows the man with the lower sword. He promised her mother that he would never draw her blood. If he lifts his blade the other one will fall across her shoulders. She asks {name} to be ready to catch it on a bare forearm.
-+ One of the guards steps aside to let {name} see the scar they once helped put on somebody, by their own hand or by an order they gave. Its owner has come to see who will trust them with a blade now. The servant asks for the story before they go on. The guards have begun to press the crossed swords towards them.
 ## The Line of the Seconds | afternoon
 The drumstick rises above the parapet for the first of the twelve strokes allowed for a bout. In the yard below, the servant and Yuwen Jinxia stand with their points touching. The sand laid at noon still shows the marks of the rake.
 At the first wound from a blade step between the fighters and turn both points away. The loser must hear the other's grievance before the last stroke. Even in defeat the servant can ask the judge to restore their place. A second who allows another thrust is put out whatever the injury. The blades are sharp and Jinxia is very fast.
 - Jinxia takes a little cut across the cheek. Before {name} can move she asks for one more exchange. The servant has called her a coward in front of her own sons and they have come down from the balcony to watch. She promises to restore the servant's place and double the wages if {name} will let the blades meet again.
 - A spot of blood falls between the fighters. The servant begs {name} to wait. His lip split on the stair and neither blade has touched him. Jinxia has already begun a second thrust. If {name} stops a fight before a hit is made the servant will have to face her again tomorrow and miss the boat that takes him home to his dying father.
-+ The servant draws back a hand to strike a blow that {name} remembers from a quarrel they could have stopped long ago. Jinxia is bleeding already. The servant calls out the name of the person who paid for that earlier hesitation and asks for one stroke for their sake. To reach the blade in time {name} must put an unguarded hand in its path.
 
 # Bouts
 custom: first_blood

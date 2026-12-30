@@ -219,26 +219,22 @@ Lightning has escaped from a broken jar and set the ripe fields alight. Ride rou
 is: a watch at an iron pole on the hill above Dry Barn until a storm has come and gone and a stranger's field has had its rain
 words: hold\w*|stand\w*|climb\w*|pole\w*|storm\w*|hill|grip\w*|rain
 begins: {name} takes a handful of earth from a farmer at the Ground of Choosing and climbs the hill to the iron poles.
-dice: BODY
 end: the last roll of thunder dies beyond the peach orchards and {host}, walks up the row with the farmers to see which fields have kept their rain
 ## The Lower Slope | morning
 Farmers kneel to pack the earth from their fields tight round the foot of each pole. The iron is cold enough to make the fingers ache. Far below, the first dust blows off the road.
 The earth tells the rain where to fall. A candidate must keep one hand on the pole from the moment the farmer rises until the last thunder has passed. If both hands come away the field loses its turn and the candidate goes home. The farmer stands beside them to tell them what the crop needs.
 - The farmer at the foot of {name}'s pole opens his hand to show two kinds of earth. His married daughter has been struck off the family roll and has no right to a pole. He wants to mix in her soil before he stands. Her seedlings will live, but the half shower left for his own rice will barely cover the roots.
 - A woman has climbed the hill to warn {name} that the pole is loose. Her husband died trying to hold it upright in a gale. She offers to brace it with her back if {name} will give her the first sack of corn they earn here. The farmer is brushing the dirt off his knees.
-+ The farmer remembers a time when {name} had to depend on somebody else's charity. He names the person who helped and says their land lies next to his. He will break the bank between the fields to share the rain if {name} promises to work for him every free day until the shortfall is paid.
 ## The Hill in the Storm | afternoon
 Rain comes up the slope in a dark sheet. Out in the valley each field under a sound grip has its own patch of silver. The paths between them are still dry.
 The first bolt runs down the tallest pole and out along the row. The hand on the iron closes hard and must be eased open finger by finger while the other hand takes the strain. Anyone who hides under a coat or crouches under a ledge is sent down. A hand left clenched through a second strike can stay shut for life.
 - The woman at the next pole reaches out to {name} with her free hand. Her other hand is locked on the iron. She begs for help to prise it loose before the second bolt closes it for life. Her field feeds the old soldiers of her village. Between the two poles the ground has washed away and to reach her {name} must lean out over the drop.
 - A boy sent up to watch the crop calls to {name} that the bank above the rice has burst. His father wants them to let go now before the seedlings wash away. The farmer beside the pole says the lower paddies are dry and his family will have nothing to eat if the rain stops here.
-+ As lightning crosses the ridge a familiar voice calls the name {name} went by at home. Somebody they once left behind has come to take the next strike for them. The farmer says a helper who touches the iron must stay for the rest of the storm. The visitor holds out a hand for permission.
 ## The Last Thunder | evening
 The sun has come out under the edge of the cloud. The wet iron steams. High on the slope a man with heavily bandaged hands walks from pole to pole listening for thunder beyond the hill.
 The last few drops swell the grain. Even when the sky is clear the storm can come back across the ridge. The candidates must judge when to let go. A roll of thunder after they release the pole costs them the trial. Holding on too long draws water back out of the field into the hot iron.
 - The farmer beside {name} breaks open an ear and presses the milky grain into their palm. He says the crop has all it needs and begs them to let go. His wife points across the valley where the farmers are taking off their hats to a cloud that has yet to cross the ridge.
 - The man with bandaged hands offers {name} his ear against the pole. He can hear thunder a valley away through iron. In return he wants their word that they will stand his mother's watches all winter. His mother calls up that she has agreed to stand for three other families as well. They have already paid her.
-+ The smell of hot iron brings back a time when {name} held on too long and somebody else paid dearly for it. The farmer can see the first dry patch spreading in his field. He begs them to let go now. From beyond the ridge comes a sound that could be cart wheels or the beginning of another roll.
 
 # Bouts
 custom: ring_out

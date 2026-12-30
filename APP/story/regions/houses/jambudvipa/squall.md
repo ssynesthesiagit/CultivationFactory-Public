@@ -214,26 +214,22 @@ A captain lashed six ships together to pay for just one depth reading, copying t
 is: a reading of the wet edge of a copper seal and a hearing aboard a ship whose captain has paid for passage until her captain gives the order to put back in his own voice
 words: dip\w*|seal\w*|copper|read\w*|passage|put back|captain|board\w*
 begins: {name} goes down the Dipping Stair to meet the captain and hold out a dry hand for the seal.
-dice: WORD
 end: the ship comes round under the captain's own orders, and {host}, holds out a bowl of crushed green weed
 ## The Dipping Stair | morning
 The captain counts the price of a dip into the pilot's palm. His sailors have been waiting six days to sail. They lean over the rail to see the edge of the disc as it leaves the sea.
 The beast below leaves a bead on the rim towards the open water for leave to pass, towards the land for a refusal. This bead stands on the landward edge. Each candidate must show it to the captain and say what it means. A second dip costs another fee. A candidate caught turning the disc loses the right to handle a seal for life.
 - The captain's daughter asks {name} to show her father the bead before the crew sees it. He sold her boat to pay for this dip and promised the men their wages out of the next cargo. She can give him time to get ashore. The mate holds out his hand for the disc and says the crew will keep the ship if the captain leaves.
 - An old pilot offers to take the wet disc from {name} and dip again at his own expense. His son is waiting on the far island for a doctor aboard this ship. The doctor says a new answer will let them sail. Sagar calls down that a candidate who gives up the first reading gives up the trial.
-+ One of the sailors knows the first person who trusted {name} with something valuable. He asks them to tell the crew what became of it. He will swear to the reading himself if they speak about that day. Otherwise he means to tell the captain how the affair looked to the person who did the trusting. The bead is beginning to shrink.
 ## The Steering Bench | noon
 In the heat of the day the planks smell of tar and sour fish. The captain has set his bare foot against the steering oar. The kitchen boats have come out to see whether they should cook another meal.
 The captain has cast off despite the refusal. He believes he bought passage. Each candidate may bring one witness before him to say what the fee buys. He must hear the witness out. The crew will take an order only in his own voice. Anybody who borrows it to turn the ship is put ashore without a lamp.
 - A kitchen woman asks {name} to call her. She heard the pilot sell a dip and knows his exact words. If she stays quiet her family may yet keep its best customer. The captain says he will hear her as promised, then strike her boat off the list of those his ships will ever buy from again.
 - The mate remembers the captain working as a pilot and charging for refusals himself. He offers to tell the crew. He asks {name} to promise him a place on a seal boat first. The captain will dismiss him for saying so in front of the crew. New pilots can give up their own first berth to a sailor they name.
-+ The captain asks {name} to tell him about a journey they once had to abandon and who had paid to get them that far. He offers to hear their story in place of a witness. He will turn if they can show him how to face his backers. The sailors gather close enough to hear the answer and the one witness waiting to speak starts down the ladder.
 ## The Outer Teeth | evening
 Two white lines of surf draw together off the bow. The captain's foot is still on the oar. Behind him the kitchens show a line of little lamps and the first hot smell of coconut comes over the rail.
 The candidate must get the captain to say the order to put back in his own voice before the bow reaches the broken water. A nod will leave the helmsman on course. At the last rock Sagar will cut the sail loose and take the ship in himself. Whoever leaves it to him loses the trial and owes the crew a new sail.
 - The captain says he will give the order if {name} will take the blame for the delay before the cargo owners. The fruit in the hold will be rotten tomorrow. The mate says the owners will take a season of work from a new pilot for the loss. The helmsman has started to count the rocks aloud.
 - A swimmer comes up on the seaward side waving a torn sail. The captain offers to put back if {name} can get the kitchen boat behind them to go out for the man. Its cook is willing. She needs a shore name to pay for her boat if the beast refuses it passage. The captain has begun to turn towards the swimmer.
-+ The captain knows somebody who once waited in vain for {name} to come home. He says he cannot bear to disappoint his own family that way. He will turn back if {name} will send word to both households and explain both absences. His clerk is waiting with a palm leaf. The surf breaks over the bow.
 
 # Bouts
 custom: no_qi

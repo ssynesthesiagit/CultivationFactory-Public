@@ -14,9 +14,9 @@ def test_the_first_wheel_turns_at_work_after_the_flood(play, monkeypatch):
     assert data()["sect"] == "jungle" and data()["coin"] == 0 and len(sect.gates()[-1]["houses"]) == 9
     assert lanes.every("jungle").keys() == atlas.towns("jungle").keys()
     assert {key for key in mortal.LANDS if "jungle" in mortal.region(key)["crossings"]} == mortal.region("jungle")["crossings"].keys() == {"jambudvipa", "empire"}
-    play.act(who, "Seli waves.", "TIME | 1 minute", kind="climb")
+    play.act(who, "Seli waves.", kind="climb")
     for _ in range(trial.EVENTS):
-        seen = play.act(who, "Across.", "Supper.", "TIME | 1 minute", text="I carry the pot above the current.")
+        seen = play.act(who, "Across. Supper.", text="I carry the pot above the current.")
     assert seen["you"]["trial"] == "weighing"
     seen, sheet = play.ways(who, "Way of Air | You did it.\nWay of Water | You did it."), world.bodies.of
     monkeypatch.setattr(world.bodies, "of", lambda one: (seen := sheet(one)) | ({"paths": {"Chakra": seen["paths"][QI] | {"pool": "Chakra"}}} if one["data"].get("path") == "Chakra" else {}))  # the stand-in writes everybody down as a cultivator of qi

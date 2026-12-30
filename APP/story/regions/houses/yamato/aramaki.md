@@ -219,26 +219,22 @@ A procession carries a model of Hoshigura large enough to hide armed men. Its be
 is: a watch from noon to noon on a footstone at the ordinary gate, in full armour with the face kept towards Hoshigura
 words: stand guard|take (the )?watch|armou?r\w*|footstones?|gate|on guard
 begins: {name} steps into the painted soles on the footstone and a spare runs a thumb under the chin strap and takes up the slack.
-dice: BODY
 end: the shadow of the lintel withdraws from the toes a second time and {host}, walks along with a little square of rice for each mouth still at its post
 ## The Gate of Ordinary Traffic | noon
 The sun strikes under the peak of the helmet. A strip of felt under the chin has been wet by several chins before this one. Heat comes up off the brass heads of the nails between the toes.
 One foot must always touch the painted stone. Lift both and the watch ends in failure. Use the spear to help traffic, but every moment a lord is delayed gets added to the watch. Turn away from Hoshigura and the marshal marks a black bar above the eyebrows for life. A barred guard can never serve again.
 - A lord in a sealed chair asks {name} to hook the butt of their spear through the carrying loop until his guards catch up. He fears his bearers have been paid to kidnap him. The bearers show an order to run him straight to the physician. Every moment they wait will be added to the watch.
 - A woman offers {name} an afternoon in the shade of her broad hat for a copper. Then she sees the officer opposite and asks for a favour instead. He is her son, missing since the war. If {name} calls out his childhood name she will see whether he turns. A turned back will cost him his post for life.
-+ A carter points to a name cut into the gatepost. It belongs to the person who first taught {name} to stand up to a bully. They were accused of deserting this post. The carter offers to show the discharge mark that clears them if {name} leans round the post to read it. Both heels are already at the edge.
 ## The Closing of the Leaves | nightfall
 The six leaves of the gate swing shut one after another. Through the wicket one sees a single stripe of road and the lamps of people coming up it at a trot. Under the armour the shirt has set hard with salt.
 Close the small wicket in the gate against late arrivals while keeping one foot on the stone. Anyone owed a favour by a candidate may claim it aloud before the watch. A guard who helps a neighbour close a gate must hold both leaves until the night rounds end. Admit a traveller after the last drum and lose the post.
 - A prisoner wedges his head in the wicket. He asks {name} to keep it open until his wife can bring the pardon she bought with their house. His escort says the boat for the mines sails at the last drum. If he misses it the escort must feed him all winter. His chain draws tight.
 - The next guard offers to turn away the next two late parties for {name} if they catch the rat carrying off the last of his dinner. The rat runs up their spear towards their hand. The first party is a family carrying a coffin. They are begging to get through while there is still time for burial.
-+ A traveller pushes a folded coat through the wicket. {name} remembers sewing their last piece of silver into its lining on the day they gave the coat away. The traveller needs that silver for a bed tonight and asks to borrow the guard knife to cut the seam. The captain counts the knives at the last drum.
 ## The Inspection of Soles | first light
 The road is white with mist and every other footstone has a brush laid across it. A thin line of ants has found the rice caught in the laces at the back of a knee.
 Until noon the old guard tries to draw the candidates off their stones with orders they must obey. Return each salute to the same depth. An inspector brushes ink under each foot as it lifts. If both soles show ink before noon the watch ends in failure, even if the feet were lifted hours apart.
 - A retiring captain bows to {name} with his forehead on the stone and cannot get up. He asks them to hook his belt with their spear and help him to his feet. He weighs twice what they do. The inspector is waiting for them to return the bow before the captain rises.
 - A spare brings orders to clean the painted soles under {name}'s boots. He offers to wipe them one at a time and hide the ink with his sleeve. His arms already bear the stripes he earned for helping another candidate. If he returns with the work unfinished he will get six more.
-+ The last inspector orders {name} to step aside for a mounted lord. They remember the last time they disobeyed an order to let a powerful man through and who paid for it afterwards. The inspector offers to spare their neighbour the same punishment if they step down now. The noon shadow still covers their toes.
 
 # Bouts
 custom: no_qi

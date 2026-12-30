@@ -214,26 +214,22 @@ The first thousand riders went out to meet a Flint caravan and found its oxen de
 is: a ride in fifth place among ten files of ten brown coats, to bring one's own ten out of the tall grass in order at the first call
 words: rid\w*|fifth|fil\w*|ten|coats?|mount\w*|grass|banners?|saddl\w*
 begins: {name} takes a brown coat off the rail and leads a dun horse into fifth place.
-dice: BODY
 end: the last files pass under their banners and {host}, rides up the middle with the khan's spare horses
 ## The Brown Rail | morning
 A hundred brown coats hang on the rail. Behind it the fifth horse in each file has an empty saddle. The old hands have tucked their hair inside their collars and taken off their rings.
 Each candidate rides fifth among nine trained riders. Until the captain lifts the rail they may learn how each sits a horse and which of ten banners the leader salutes. Then the files ride in pairs at a gallop, close enough for a knee between saddles to be crushed. Anyone who falls must let the whole hundred pass before getting up.
 - The fourth rider has come straight from a burial and both his hands are shaking. He asks {name} to take his reins as well as their own for the first gallop. He can keep his place that way. The horses will be so close that if one goes down the other will have to go with it.
 - The candidate in the next file has been watching the wrong leader. She offers {name} her father's good sabre to change places before the rail goes up. She knows the first four riders in their ten by name. Nobody in her file has looked round yet and the leaders have finished saluting the banners.
-+ The ninth rider recognises the way {name} mounts and asks after the person who taught them. He says that person owes him a horse. He will forgive the debt if {name} takes his lame spare and lets him have the fresh dun for himself. The captain is coming to lift the rail.
 ## The Tall Grass | noon
 The stems strike the hands hard enough to leave little red cuts. First ten lines of heads go by, then a hundred heads going every way at once. Close beside the knee a horse breathes out hard.
 At noon the files scatter. The trained riders will follow a fifth rider who matches their stride and turns across their noses. Each candidate must gather the nine in their old order before the evening call. They may take a stranger through a tight place, but the stranger's own file must then come looking for them. If two horses meet head on, both riders can die here.
 - The sixth rider of another ten has lost a stirrup and is hanging from one side of his horse. He calls to {name} to turn across its nose while he hauls himself up. Two of their own riders are keeping pace on that side. A sharp turn will send both of them back into the press.
 - The first four in the file of {name} have gathered behind a woman on a fast mare, mistaking her for their fifth. She asks {name} to leave the four with her. Her own ten has scattered and she needs their weight behind her to push through the crush. Beyond her the files are closing up again.
-+ A rider calls the name of someone {name} once failed to keep up with. It is the name she gives her horse, and every time she calls, the memory of being left behind comes back so sharply that the dun misses a stride. She offers to ride out of earshot if {name} will take her back through the crush to her ten.
 ## The Ten Banners | evening
 The banners rise above the grass in a different order from the morning. Beside each stands a captain with a horn. All ten take a breath together. The horses begin to pull against the bit.
 At the first call every file must come out under the banner its leader saluted in the morning. The fifth rider must bring the ten through at a run in their original order. A second call brings the grooms to catch strays. Whoever still has riders in the grass goes home on foot. The ten have to pay for any horse that comes out lame.
 - The last man in the ten of {name} calls out that his mare is limping. He wants the whole file to ease to a trot so he can feel whether she is fit to run. If they slow down now they will hear the second call in the grass. Each of the nine has a hand on his purse.
 - A gust wraps two banners round their poles. A captain lifts a corner of one to show {name} the colour. He calls for them to take the inside turn now, before the other ten comes through. The first man in that file has already turned and cannot see the horses coming at his flank.
-+ Just under the banner stands somebody whose good opinion once mattered more to {name} than winning anything. They have come all this way to see the ride and a loose horse has caught its trailing rein round their ankle. They call to {name} to keep going. A groom is running towards them with a knife, a good twenty paces away.
 
 # Bouts
 custom: first_blood

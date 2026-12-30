@@ -208,26 +208,22 @@ A party of guards has started turning the beached boats over to find men who lef
 is: taking a laden barge by surrender
 words: rice|barge|yield|surrender|talk
 begins: {name} steps onto the rail with empty hands. A woman on shore counts the men aloud. She counts one more than can be seen from the rail.
-dice: WORD
 end: {host}, counts the sacks and checks every sailor for cuts
 ## The High Rail | morning
 Six hungry men stand across the deck. The fullest sack has been laid flat across their feet. A little white stream runs out through a seam each time a foot shifts.
 Make them an offer that leaves enough rice to bring home. The nearest man can hear a whisper. The farthest has a fresh strip of cloth tied round both ears.
 - A sailor asks for the sack that hides his savings. The coins clink as the rice runs out. The man beside him has heard that sound in his own bag before.
 - Their captain forbids speech. His lips stay shut too. One cheek moves as if he were trying to get a knot undone with his tongue.
-+ One has fed {name} before. He holds out the very cup he used then. There is a line scratched inside to show where a fair helping ends.
 ## The Hidden Cook | noon
 A knife taps under the hatch. At every third tap a flake of burnt rice jumps through the crack. The men above have started to edge away.
 Win the cook's surrender before the cargo moves. The man on the hatch has a heavy foot on the ring. He wants to hear the knife go down first.
 - He wants the crew to apologise. They made him eat the first spoonful out of every pot all the way here. He has saved the spoon for the captain.
 - He thinks the men above are dead. He has heard their voices used to call men out of hiding before. He wants one to finish a very bad song he made up at sea.
-+ He offers {name} a remembered dish in return for silence. A smell comes through the crack that has been missing from the table for years. He has even remembered which part to leave out.
 ## The Weight on the Plank | afternoon
 A single plank runs from the rice to the beach. The first sack down it will touch the head of a sailor taking a breath through a cane. A bare hand comes out from under the load and lies open on the deck.
 Get the rice ashore with every skin whole. Give the man at the bottom the same chance to hear the terms as the men who stood up to hear them.
 - A splinter catches in the cuff of {name}. The man underneath is trying to push the plank higher with his back. A drop of red comes out of the sack against his cheek.
 - The crew start passing sacks to {name} faster than a person can put them down. Somebody has called out that the last sack ashore belongs to the man who carries it.
-+ A hand on the plank gives {name} the private sign someone used long ago when it was unsafe to speak in company. There was a second half to it that meant to leave at once.
 
 # Bouts
 custom: no_weapons

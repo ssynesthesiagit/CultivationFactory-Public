@@ -206,26 +206,22 @@ The bamboo cutters across the pass have eaten even the grain they kept for plant
 is: a gift of one day taken from the end of one's own life and an explanation, face to face, of why this particular person should have it
 words: give\w*|offer\w*|donat\w*|day|life|choos\w*|benches|cup
 begins: {name} sits on a Giving Bench and holds out a wrist for the Grandfather's son to count.
-dice: WORD
 end: the chosen person swallows the day and {host}, brings the two halves of the oath for the new attendant to read
 ## The Seven Rows | morning
 The beds stand so close that a walker must turn sideways to pass between them. People have dressed for the visit in the best clothes they can still get into without help.
 Choose anybody living to receive a day. The Ge will fetch them if they can come by evening. Hear the claims of the waiting sick first. Anyone promised the day aloud may hold the giver to it before the judge. A candidate who makes two promises will have to give two days, even if they fail.
 - A man asks {name} for a day to finish teaching his wife the account of their debts. She takes them aside and offers them his good coat to promise the day to somebody else. Every hour he stays alive his brothers come to the bed with another paper for him to sign and she must pay what he owes.
 - A woman at the back calls to {name} to choose the stranger beside her. He has just offered her his place in the first row. She has learnt that he did it because he expects to die tonight. He asks them to use the day to get her through the night instead. Neither can reach the front without help.
-+ The clerk asks {name} to think of a person who once gave up a day of work for them when the loss of a day's wages meant hunger. He offers to send the family horse for that person now. To send it they must promise the day aloud. The sick in the seven rows have yet to put their claims.
 ## The Drawing of the Day | noon
 A physician warms a little cup between her hands. When she sets it down there is a round of white sugar in the bottom, soft enough to take the print of a finger.
 A giver names the recipient, presses a thumb into the sugar and says what they had hoped to do with their own last day. The physician draws a full day of life into the sweet while they speak. If they lie the sugar stays soft and the day runs out on the table. They must give another day to go on.
 - A broker has bought the last day of the life of the man sitting beside {name}. He claims the sweet as soon as it hardens. The bargain holds only if the broker comes before the drawing. The man begs {name} to swear the broker came late. The judge knows where each candidate sat and can ask them all. The man's wife is waiting to receive it.
 - The physician tells {name} that the woman opposite has less than a day to live. If she presses her thumb down she will die here. The woman wants to finish her gift to her husband and asks {name} to keep him talking while she makes it. He has just turned to ask why his wife has been kept so long.
-+ The physician asks {name} to name the person to whom they made a promise they still mean to keep before they die. The person beside them knows the other party and begs them to give a false name. A debt collector is looking for that person and stands behind the bench. If the sugar stays soft {name} will lose the day and have to give another.
 ## The Facing Benches | evening
 Two lamps stand level with the faces of the giver and the chosen guest. The patient who has to be carried in lies high on pillows to meet the giver's eyes.
 The giver must explain their choice directly to the recipient. A person who hears a reason they cannot accept may refuse the gift. The candidate has until the lamps burn out to persuade them. At the end of the evening an unaccepted day goes into the cupboard under the guest's name. The giver loses it and must go home.
 - A woman has been listening to {name} explain their choice. She asks the guest to sell her the sweet for her dying father and offers enough to keep a family for a year. The guest asks {name} to release them from any obligation to swallow it. Only a day swallowed in front of the giver earns a place here.
 - The clerk asks {name} to let him read out their reason to the seven rows. He says that a generous example will bring other givers out of the crowd. The person opposite begs them to refuse. Their family believes they came here to give a day and will take the keys of the house from them if they have come to receive one.
-+ The person chosen asks {name} to tell them about a time somebody made a gift to them and later came to collect a favour worth far more. They want to know what this day will cost them in years to come. They will only take it if {name} gives them the right to refuse a request one day, whatever it is.
 
 # Bouts
 custom: plain

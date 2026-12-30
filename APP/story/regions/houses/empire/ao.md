@@ -219,26 +219,22 @@ The Bride has gone down the stairs into the sea for the night. Something inside 
 is: a voyage out of the harbour on the ebb in a boat bearing one's name, without oars, and the return on the first flood
 words: boat\w*|ebb\w*|flood\w*|tide\w*|board\w*|sail\w*|cast off|launch\w*|row\w*
 begins: {name} steps into the boat that bears their name and casts off from the Landing of Names as the water begins to fall.
-dice: BODY
 end: the flood lifts the boats against the landing and {host}, reaches down with a knife to free the name planks
 ## The Last Step Above Water | morning
 The harbour chains sink out of sight to let the boats through. A painter on the steps holds up red fingers to show where the lacquer on the prows is still wet.
 Each boat goes out with a single candidate. The watch will lower the chains for the returning boats once, at the top of the flood. A candidate must bring their own name back on their own prow. Without oars they must steer by moving their weight from side to side. Anyone who turns back inside the chains loses the season.
 - A painter calls after {name} that he has missed a stroke in their name. He can still reach the prow with his long brush if they lean far enough forward to swing the stern out. The boat beside them is already close enough to scrape paint and its owner begs them to keep straight.
 - A woman clinging to a mooring rope asks {name} for a tow beyond the chains. Her husband lost his footing walking the links last night. She has seen a head above the water near the last buoy. Her weight will pull the stern down and the wash of the outgoing fleet is already breaking over the sides.
-+ The painter has written the family name that {name} once had good reason to conceal. Somebody on the steps has recognised it and started running up to the watch. The painter offers to wipe it off before it dries. The guards at the towers are checking every prow against the list of candidates.
 ## The Bare Banks | noon
 At the turn of the tide the boats lie scattered between long banks of black sand. Far out beyond the reefs the sea is gathering into one smooth blue ridge.
 When the water empties from under a hull the candidate must get out and face the prow inland before the flood hits it sideways. The first water runs in deep cuts through the sand. Whoever leaves a boat to help another may have to swim back across a channel where they walked out dry.
 - A candidate has trapped her ankle under the keel of her boat. She begs {name} to put a shoulder to it before the first water fills the hollow where she lies. A thin stream already divides the two boats. Her own is twice the weight of theirs and lies broadside to the sea.
 - Two men have come out from the islands to strip a wreck while the banks are bare. They offer {name} a bag of pearls to carry a bronze mirror home. They say it belonged to the Bride's first intended husband. The mirror takes both men to lift. With it aboard the smallest wave would come over the side.
-+ In the exposed timbers of a wreck {name} sees the mark of somebody who once taught them a trade. A sailor on the next bank says he can prove what became of that person if they help him turn over a heavy beam. The first water has begun to lift the stern of their boat.
 ## The Harbour Mouth | afternoon
 The boats ride the flood back towards the white terraces. The mothers are standing in a line above the landing, each with a coil of rope ready to throw.
 The guards lower the chains as the flood reaches the highest step. Candidates have one passage between the towers before the chains rise again. Anyone who thanks the sea for the passage owes it the boat under them. The seams spring open at the last word. A swimmer who reaches shore alive without their boat must wait another year.
 - A man beside {name} cries out his thanks to the sea when the chains go down. Water pours between the planks. He begs for a lift. His hands close over the edge of their boat and the water rises to within an inch of the rim.
 - A loose end of chain has caught the name plank of the boat ahead. The candidate aboard calls to {name} to ram him free before the watch hauls up the iron. He offers his whole share of the next salvage. The red plank on their own prow is the first thing that will strike his stern.
-+ Among the people holding ropes {name} recognises somebody whose help they once refused. That person's rope falls across the bow. They call out that taking it will put {name} under the same obligation they refused before. The boat is drifting past the steps and the next coil is still in a woman's arms.
 
 # Bouts
 custom: ring_out

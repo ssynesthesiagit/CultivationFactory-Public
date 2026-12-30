@@ -529,13 +529,14 @@ def record(scene) -> str:
     return BREACH.format(law=scene.land["law"].rstrip("."), who=f"the {scene.land['tribe']}, or {master['name']}" if master else f"the {scene.land['tribe']}", name=one["name"], or_=f"; or did what {master['name']} forbids a pupil: {_own(one, master['name'])['forbids'].rstrip('.')}" if master else "")
 
 
-def meant(scene) -> dict[str, tuple[str, str, str]]:
+def meant(scene, words: str) -> dict[str, tuple[str, str, str]]:
     """What the player's own words can mean by all this (standing.meant)."""
     if not home(scene):
         return {}
+    from . import roads  # it reads this module while it loads
     one, today = scene.actor, scene.world.now // DAY
     has = of(one)
-    out = {turn["title"]: ("chore", f"{turn['title']} {turn['place']} turn duty chore work", f"pays {_pays(turn)} merit") for turn in roster(scene)}
+    out = {turn["title"]: ("chore", f"{turn['title'] * roads.called(turn['title'], words)} turn duty chore work", f"pays {_pays(turn)} merit") for turn in roster(scene)}
     out |= {row["about"]: ("homework", f"{row['name']} {row['about']} homework assignment", f"work set by {row['name']}") for row in courses.due(one) if not row["done"]}
     out |= {title: ("errand", f"{title} {test['place']} test rank raised {test['what']}", f"the test for {test['what']}") for title, test in tests(scene).items()}
     out |= {title: ("errand", f"{title} {ask['place']} {ask['what']} asks", f"for {ask['what']}") for title, ask in asks(scene).items()}

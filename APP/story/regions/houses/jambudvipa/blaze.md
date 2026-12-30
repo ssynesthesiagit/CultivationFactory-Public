@@ -213,26 +213,22 @@ A hundred hired cows are carrying seed across a failing dyke. The Far Bank Choir
 is: a walk out along the crown of the dyke with a cow to turn before the voice in the drain counts up to her number, without breaking either bank
 words: lead\w*|turn\w*|cow\w*|dyke\w*|halter\w*|walk\w*|cattle
 begins: {name} takes a coil of soft rope at the Milk Mile and goes down the line to meet the cow.
-dice: BODY
 end: the cow puts her nose in the home trough, the voice passes her number, and {host}, comes up with a cup of milk
 ## The Hurdles by the Stool | morning
 The herdsmen open the hurdles a cow at a time. Each man bends to tell a candidate the number his cow answers to. Under the boards somebody is drawing breath to sing.
 Lead a cow past the king for him to pick out his own. The palace pays a singer in the drain to count from one to a thousand by dusk. When a cow hears her number she walks straight into the water. A candidate may exchange cows here. Once past the stool, whoever lets a cow go under must pay her owner the price of a new one.
 - A young herdsman has given {name} a cow with a very low number. He begs them to keep her. A cow that passes the trial can earn her owner a living on the dyke, and his father means to sell her for meat if she comes home again untried. The next cow in line answers to nine hundred.
 - The king has recognised the white umbrella on the brow of the cow in front of {name}. Her owner asks them to rub it with a wet thumb before the king claims her. She says the dairyman painted it on last night. The clerk warns that anyone who touches a disputed mark must stay to give evidence and lose today's turn.
-+ A drover who knew {name} before they came to Kosal offers them the steadiest cow on the mile. He wants them to admit before the whole levy that they once failed somebody who trusted them. He says his own son failed under just such a load and stands to be dismissed for it. The clerk is already opening the hurdle for the next pair.
 ## The Crown of the Dyke | noon
 The black mud at either edge has dried to a shell the colour of good firm ground. There is just room in the middle for four hooves and a pair of feet if nobody moves sideways.
 Turn the cow to face home before her number comes. Let her pivot on a hind foot or back her round in short steps. One hoof through the crust ends the trial. Anyone who goes down the bank to prop it up for a neighbour has to get back up before their own cow hears her number. The drains run deep enough to drown a man standing.
 - The candidate ahead has his heel caught in a crack. He begs {name} to back their cow against his so he can lean on her rump and pull free. The two beasts have been trying to get at each other with their horns since the hurdles. The crack is opening all the way across the crown.
 - A woman down in the drain holds up a padded hook. For the price of a calf she will lift the hindquarters of {name}'s cow through the turn. She can reach the cow only if they let her stand with one foot on the soft edge. The voice below has begun to take two numbers at a breath.
-+ The count pauses. The singer calls {name} by a name they heard often in a house where they once lived. He offers to leave their number out altogether if they will call back the name of the person in that house who taught them most about fear. A neighbour from those days is holding the rope of the next cow.
 ## The Walk Home | afternoon
 The cows can smell the wet bran in the trough at the foot of the dyke. They pull hard enough to take the skin off a palm. Across the drain the herdsmen are running to keep up.
 Bring the cow down to the home trough with both banks intact. The voice is close to her number now. If it gets there, a hand over each ear will keep her on the road until the next number. Take care of the horns. The king pays for a funeral here and the family has to find the money for the cow.
 - The candidate behind {name} has only one hand. His number comes just before theirs. He asks them to put a palm over his cow's far ear for the space of one breath. To reach across they must drop their own rope. Their cow is already nosing the bank for a way down to the water.
 - A palace groom runs up beside {name} with a scoop of bran. He wants them to let his master's daughter go by first so the king will see her come in at the head of the line. He can keep their cow still with the bran, but the count will go on and the girl is limping badly.
-+ Somebody on the far bank calls out a promise once made to {name} and still unkept. It is the very person who made it, down in the water with a rustler's hook across their throat. The rustler wants the halter thrown across to him before the next count. If he gets it he can pull the cow straight off the dyke.
 
 # Bouts
 custom: ring_out

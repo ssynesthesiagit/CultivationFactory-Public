@@ -219,26 +219,22 @@ A burning ship tied up like a present is driving straight at the fleet. Turn it 
 is: six hours on a sill of rock across the tide race, forty people standing abreast while the sea comes in from their toes to their mouths
 words: stand\w*|wade\w*|tide\w*|race|sill|take my place
 begins: {name} steps down onto the white rock and sets their heels against the edge of the cut.
-dice: BODY
 end: the stick floats clear of the high mark, a boat comes down the line, and {host}, has a little silk purse open on her knee
 ## The Dry Cut | morning
 The rock is barely wide enough for a pair of feet. Behind the heels it falls away the length of a spear into green water. The first trickles over the top are quite warm.
 Set forty candidates abreast by height so the full tide reaches each chin. Both feet must stay on the rock for six hours. A step off costs a place for good. The women on shore record each gift and blow. Those still standing join the house, but the judges cut any unpaid debt into the new retainer's arm at high water.
 - A sailor wore cork soles to look tall enough for the deep end beside his wife. Now the soles have floated up in front of {name}. He begs them to hide the cork before the judge sees it and sends him away. She offers a silver to whoever finds the shoes. Already he is standing on tiptoe.
 - The woman on the left bows to {name} and catches her hair in the clasp at their elbow. A wave is coming. She begs them to wrench the clasp open before the water covers her mouth. The clasp holds the purse with their return gifts in it. Her hair is bound so tightly that she cannot raise her head.
-+ A judge shows {name} a brass weight cut from a set of scales they once used to settle a debt. It brings back the person who paid more than their share that day. That person has sent the weight as a gift and asks for public thanks in return. Acknowledging the help would tell the other candidates exactly how short {name} was.
 ## The Waist of the Bay | noon
 Spray goes clear over the street. Below the surface the folds of forty jackets stream inland together. A soup boat noses along the row and the smell of fried onion hangs in the salt air.
 The current is strongest now. Bend the knees and lean into it or go over backwards. Each bowl of soup costs a copper. If somebody else pays it counts as a gift. A boatman reaches once with a hook for anybody swept off. Beyond him the current runs straight into the castle piles.
 - The soup seller puts a bowl to {name}'s lips and says it is paid for, by the man three places down. That man has just started to go backwards. He holds out an arm to {name} across the two between, who will have to bend under it together. One of them has a mouth full of soup.
 - A blue mooring rope brushes {name}'s belly. A woman on a passing barge urges them to grip it to steady the whole row. She has tied the other end round the neck of a man swimming after the barge. He owes her a ship. If the rope draws tight he will go under.
-+ The soup seller names a gift {name} once took from a friend who asked for nothing back. He is that friend's brother and says his sister had to pawn her boat to pay for it. He offers to settle the debt if {name} holds his boat against the current while the row eats. He has already called the judge over to witness the offer.
 ## The Top Inch | afternoon
 The water lies thick and smooth under the nose. Each little swell lifts the chins together. On the stick the last inch is painted vermilion, and the lady in the chair has put her shoes up.
 Read each debt aloud. An equal return settles it. Anything extra counts as a fresh gift or blow and must be answered in turn. Make the last exchanges under water, where a swinging arm can lift both feet off the rock. When the stick floats free at high water the judges call a halt and mark the arms of those who still owe.
 - The man beside {name} comes up with blood running from his nose. A woman still owes him a slap and he begs {name} to take it for him. He will take their first night watch in return. The woman has been working her shoulder round under water for some time. She advises {name} to bite down first.
 - A lady calls a debt of one life against {name}. A diver held their feet through the worst of the run, she says. Right under them an upturned face looks through the water, its hair caught deep in a cleft. Reaching down would put {name}'s whole head under. The stick has begun to rock.
-+ A runner holds up the answer to the first gift {name} ever gave in the hope of getting something back. Even wet and far off it is exactly what they hoped for. The sender has told him to take it home unless he puts it into both their hands before high water. To reach him {name} must lean past the point of balance.
 
 # Bouts
 custom: ring_out

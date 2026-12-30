@@ -215,26 +215,22 @@ The man who carries the frontier pay out of the ditch has brought enough silver 
 is: the purchase of a fresh mule for the western post by finger talk inside a hired sleeve, with a third hand in the cloth trying to agree two prices
 words: bid\w*|buy\w*|sleeves?|bargain\w*|finger\w*|mules?|remounts?|chalk\w*|make an offer
 begins: {name} takes a stick of chalk at the Sleeve Stalls and goes down the line of mules for sale.
-dice: WORD
 end: the sleeve comes off, buyer and seller call out the same sum together, and {host}, counts the price into the seller's hand
 ## The Line of Remounts | morning
 The sellers have washed the left side of each mule for the chalk. On the right the winter mud is thick enough to stand a comb in. Madam Wu walks down that side of the line.
 Each candidate must choose a beast fit to take a post rider one stage and chalk every fault beside the asking price. The seller may lower the price when the faults go on. The company will pay up to thirty silver. A buyer who leaves a fault unmarked will have to pay for the beast if it breaks down on the road.
 - A woman asks thirty silver for her last mule. The man who lent her the money for it will take her cart at noon if she falls short by a single copper. A little blood runs out of the mule's right ear. She begs {name} to give her time to fetch a healer before they mark the fault. The other buyers are on their way to the sleeves.
 - A rider shows {name} a handful of aniseed. He saw a dealer feed it to the black mule to hide the sour breath of a sick beast. He wants a warning put on her flank before his captain buys her. The dealer holds up the two silver pieces he will pay for the rider's name. The captain is counting out the price.
-+ One mule bears the brand of a household where {name} was once welcome. The family has lost its land for debt. The seller offers to take {name} to the person there they most want to see again if they will buy this beast at the full thirty. One hoof has split to the hair. The first rider out is going over loose stone.
 ## The Hired Sleeve | noon
 The broker stands between buyer and seller and stretches out one broad silk sleeve. Old grease has made the cuff quite stiff. Inside, a hand turns palm upwards to receive the first offer.
 The buyer traces a sum in the seller's palm. The seller traces an answer in the buyer's. A squeeze accepts. The broker slips his hand between theirs through a slit in his cuff. He tries to agree a low price with the seller and a higher one with the buyer, keeping the difference. Speaking or pulling a hand out ends the trial.
 - The seller showed {name} a crooked finger before they began, so they would know him by touch. Now two crooked fingers press into their palm together. One writes twenty, the other thirty. The seller's face is white. The clerk tells {name} to squeeze one hand now or let the next candidate have a turn.
 - The broker holds a knife to {name}'s thumb. With his free hand he traces thirty on their palm. The seller is still offering twenty-two, leaving the broker eight silver. A cry will bring the guards and cost {name} the trial. The blade is just beginning to bite.
-+ Somebody who once helped {name} out of a tight place taught them a private sign. A hand inside the sleeve gives it now and writes thirty, all the company allows. The other hand offers twenty. The broker says very quietly that he knows who taught {name} that sign and will give them news of that person for a squeeze on thirty.
 ## The Call under the Gallows | afternoon
 The three of them walk up the bank steps still joined by the sleeve. Under the beam of the gallows a clerk sits with the sale book across his knees and a brush in his mouth.
 Either party can ask for the sum again by tracing a circle. When the clerk lifts the sleeve both must call the price together. If they agree the company buys the mule and hires the buyer. Otherwise the company pays the higher sum. The broker pockets the difference and the rejected candidate owes the company that much. The debt follows them wherever they go.
 - The seller's wife steps up to {name} with the agreed price written on a slip in her fist. She will show it to them for the price of a winter's lodging. Behind her the broker gives {name} the very same wink he gave her before the bidding began. The clerk reaches for the cuff.
 - A man steps out of the temple and lays a hand on the mule's bridle. He says that the seller stole her and points to a brand under the saddle. If the two prices agree the company takes possession and he must sue for her. If {name} calls a different sum, the priest will hold the beast here to find out who owns her.
-+ The clerk remembers a time when {name} was cheated and he stood by and let it happen. Today he offers to lift the sleeve a little at the seller's end to let {name} see whose fingers give the last price. The judge is watching the pair of them and he will lose his post if she catches him. He waits for a nod.
 
 # Bouts
 custom: no_qi

@@ -211,26 +211,22 @@ The new beam over the bell is splitting. Brace it from the two rails before the 
 is: a descent through eleven households on one end of a rope, sending a full water pot up the other end from rail to rail to the roof poor
 words: down|descend\w*|climb\w*|lower\w*|pass\w*|pot\w*|rope\w*|carpet\w*|rail\w*|bell\w*
 begins: {name} clips on at the Top Rail and leans out to take the weight of a full water pot eleven storeys below.
-dice: BODY
 end: the first cup comes up brimming on the roof, a hand strikes the lip of the bell, and {host}, leans over the rail with the names of those who arrived together
 ## Under the First Carpet | morning
 It is dark under the carpet until somebody opens a door below. Then one can see to the bottom. On the opposite side of the shaft a porter at each rail has a hand up, waiting.
 The pot rope runs over a wheel at the roof. A separate guide rope clips to each rail. As the candidate climbs down, a brimming pot goes up the other side. At each floor swing the pot by its long steadying cord into the next porter's hands. They steady it for the next lift. Call your own weight before each door opens. A fall costs the guide below a year's pay.
 - Just before {name} calls down, the guide asks them to say they weigh less than they do. He mended the rail below himself after the guild refused him timber. If the clerk hears the true weight he will clear the landing and send the guide home without pay. A family of five is taking breakfast beneath the rail.
 - A newcomer tied to the shop rail by a guide has pulled so hard that the knot is closing on his ribs. He asks {name} to swing over and cut him loose. The swing will send the pot out of the waiting porter's reach. A shopkeeper offers to free him for the price of water for a whole house.
-+ A roof woman calls {name} by a name they once used to get out of trouble. She was there and remembers who had to answer for it. She will catch the pot at the next rail if {name} lets her give that person their present name and where to find them. Otherwise the pot has to go up two storeys in one swing.
 ## The Crossed Ropes | noon
 Here the two sides of the rope come level. The pot passes close enough for a thirsty climber to see the reflection of their own mouth in it. Hot oil drips from the kitchen rail.
 At the middle landing pass the pot by hand round the post that holds up the kitchens. The candidate must take their hook off one rail and clip it on the next while holding the pot. A second pair of hands can steady either. If a drop falls on the cook's hot pan the whole stair hears it and the climb is over.
 - An old woman waiting by the post has a fistful of salt. She asks {name} to stop for one breath so she can rub it into the wet rail for a better grip. The cook tells them what she earns from the water shops for each pot that reaches the roof unfit to drink. The hook is already slipping.
 - The cook offers {name} a hand with the pot if they lift the floor door for him now. A man on the other side is trying to get a bed through before his father dies on the stair. Nobody has called the weight. The cook has one hand free. The other holds a pan of hot oil level over the bed.
-+ A voice from the kitchen belongs to somebody who once fed {name} when they had nothing. The speaker is about to lose their place for spilling a pot on this very turn. If {name} will show how the post catches the sling they can keep their job. The cook demands a demonstration with the full pot above the pan.
 ## The Lip of the Bell | evening
 Below the last carpet the brass curves away underfoot. The rope ends a good arm's length short of it. High above, a crowd has gathered round the roof cup with the long handle.
 The candidate has to swing in and touch the lip at the instant the first cup is drawn above. The people at the roof dip when the pot reaches their rail. Paying out the guide rope gives a longer swing but takes time. Miss the lip and the guide rope will dash the climber against the wall.
 - A carrier has fallen between the last landing and the bell. He can hold on until {name} comes level with him. He asks for the end of their rope to pull himself up. If he puts his weight on it the pot will leap the last few feet and the water will go over the heads of the crowd.
 - The first drink is for the family who lent the pot. Their mother calls down to {name} to hold off until her husband reaches the roof to draw it. He has carried other people's water for forty years. The porter just under the roof is holding the pot steady at arm's length. He says his shoulder is coming out of its socket.
-+ Somebody on the last landing holds out a hand to {name}. It bears the mark of an injury they once saw somebody take for them. The stranger knows the place and the day. They offer to pull {name} close enough to touch the lip in time if they promise before the watch to take the injured person's next turn in danger.
 
 # Bouts
 custom: plain

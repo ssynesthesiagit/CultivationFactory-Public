@@ -220,26 +220,22 @@ The boat tied over the outer bed is turning round in tight circles. Go out with 
 is: a descent to the shell beds as second on a diver's line, a wait on the bottom and a climb together at the tug to come up
 words: dive\w*|diving|down|second|line|take the stone|go under
 begins: {name} puts a loop of soft cord round their middle and takes the wet end of the diver's line.
-dice: BODY
 end: the two heads come up beside the boat, and {host}, feels under each nose with the back of a wet finger
 ## The Stone Between Two Feet | morning
 The boat lies above a slope of white sand. At the gunwale a diver is putting oil in both ears with a soft feather. A stone with a loop of plaited hair in it lies between two sets of toes.
 Practise in the shallows first. One long tug from the diver means rise together. Two short ones ask the second to share a breath through the reed. Each breath given shortens the giver's life by one breath and lengthens the receiver's by as much. A second who surfaces alone gets the weight of the stone marked on their arm and goes ashore for good.
 - The diver showing {name} how to pass air through the reed coughs blood into it. She asks them to swear she gave a full breath so the grandmothers will let her work. Her family eats from her share of the catch. If she cannot give air in return, {name} must carry them both on the next dive.
 - A man on the next line has put his toes through the loop of {name}'s diving stone. His own stone split and he will lose his turn if he goes ashore for another. He begs to share. The divers they must follow are already going down on opposite sides of the boat.
-+ The diver taps a plea for air on {name}'s wrist. They remember the last time someone begged them for breath and what happened before help came. The old woman in the basket notices their hand shaking. She offers to take them through the signal again if they tell the whole boat why it frightens them. The others are waiting to dive.
 ## The Green Steps | noon
 Slabs of weed lie one below another down the rock. Sunlight comes through the weed in round yellow patches. The rope feels quite thin in a closed fist and each ear hurts in a different way.
 Go down together to learn the way through the weed and return on the tug. The stone runs ahead and drops clear at the foot of the steps. The second keeps above the diver, with a little slack to swim across to a mouth. Fear takes air in little gulps. Letting the line go here loses the way back through the weed. The tide combs it shut overhead.
 - The diver has hidden a white pearl under her tongue. She gives two short tugs for air and points at {name}'s basket. She must spit out the pearl to take the reed. Whoever carries an uncounted pearl ashore loses their share of the season's catch. If they let it fall it will vanish into the weed.
 - The stone catches on a shelf with the loop round {name}'s heel. The diver below pays out the last of the line and signals for them to hurry. A crab has caught the loop in its claw. Cutting it will free them at once, but the next pair need the stone to get down before the tide turns.
-+ In a patch of light {name} sees a wrist bound with the knot somebody at home once taught them to undo in the dark. They remember the fear of being tied fast with the lights out. A stranger trapped by the wrist in the weed needs them to undo it now. Their own diver has reached the last of the line and tugs twice for air.
 ## Under the Ear | afternoon
 On the last dive the sun has gone from this side of the rock. The white wraps look grey. Under a shelf of stone the diver is at work with the knife, shoulders going steadily in and out.
 Stay until the diver gives one long tug. Something on the bottom has learnt every signal the boats use. A real tug tightens the whole line. A false one leaves slack beyond the pulling hand. Follow a false call and leave the diver behind, and the grandmothers will never let the second dive for them again.
 - A long tug comes up the line while the diver's arm is still wedged in a crack. Beyond the bend the cord lies slack on the sand. The diver waves {name} away with her knife. A dark hand starts winding in the line between them. Staying within reach to help her will bring them both against the rock.
 - Two short pulls come from the diver below. Behind {name} another swimmer catches their shoulder and points at his own blue lips. His line has parted and the boat cannot feel his calls. There is one breath left to give. The diver has a clear way up but her foot is still in the loop of the stone.
-+ The line spells out the name of the person {name} once left to face an accusation alone. They remember what they could have said in that person's defence. Now the hand below begins to tell the boat who was really to blame. Pinching the cord will silence it and cut off the diver's signal to come up.
 
 # Bouts
 custom: ring_out

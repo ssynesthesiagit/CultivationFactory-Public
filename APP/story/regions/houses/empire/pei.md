@@ -217,26 +217,22 @@ A prince has just ordered a massacre of prisoners over supper. Four servants hea
 is: a day beside a visiting governor, doing him nine useful services before he leaves without once drawing his attention to the person who did them
 words: attend\w*|serv\w*|governor|elbow|bridge|follow\w*|assist\w*|help\w*
 begins: {name} takes a place at the governor's elbow as his travelling chair comes to rest beside the bridge.
-dice: WORD
 end: the governor's curtains fall shut and {host}, empties each glove and counts the petals aloud
 ## The Near End of the Bridge | morning
 The governor has been travelling all night to attend his mother's second wedding. While he washes his face behind a silk curtain, the two families assemble on opposite banks in their finest clothes.
 Each candidate must do the governor three useful services before he reaches the hall. Pei Yunke puts a petal in each candidate's glove for every need they meet. Courtesies the governor could do without count for nothing. If he turns to see who helped, that candidate loses the day. A candidate can speak freely to everybody else in the procession.
 - The governor's mother has come down to embrace him. His new stepfather expects the first bow and has threatened to call off the wedding if he fails to get it. The governor's sister asks {name} to lead their mother back across the bridge before he sees her. The old woman has walked here on a broken foot.
 - A bearer kneels beside {name} to show where the shaft of the governor's chair has split. He can bind it in the time it takes to comb the governor's hair if somebody lends him a silk sash. The only sash stout enough holds up the governor's wedding gift, a hanging portrait of his dead father.
-+ The governor has chosen for his mother's wedding the very song that {name} remembers from a gathering long ago. The singers falter at the verse that gave offence that day. Their leader begs {name} to give them the words before the governor begins to sing along. His mother has asked to hear only verses fit for a second marriage.
 ## The Wedding Dais | noon
 The governor sits between his mother and his father's eldest brother. The peonies have been cut low. From his place he can see the mouth of every person who speaks to the bride.
 Three more services bring the count to six. A service here must spare the governor an embarrassment before his father's kin. Candidates can put words into the mouths of willing guests by speaking to them behind their fans. Anyone the governor catches doing so is sent away. His uncle can end the marriage by leaving before the wine is poured.
 - The uncle has just found his dead brother's seal on the new marriage deed. The governor used it to save his mother the shame of admitting she had sold her own. The uncle asks {name} to fetch the original seal box. Inside it lies the pawnbroker's bill. The governor is already rising to propose the first toast.
 - The bride's chair stands an inch higher than her husband's. His sons send word through {name} that they will walk out unless the chairs are changed before the wine comes. The bride needs the extra inch to rise without help. The governor has promised her that nobody here will learn how ill she is.
-+ One of the wedding guests recognises {name} from a meal at which somebody once went hungry. He has seen the same thing happening among the governor's servants and means to tell the whole company what happened then. He will hold his tongue if {name} gets the governor's own untouched dish down to the waiting bearers while the uncle watches.
 ## The Leaving Stair | evening
 The governor's household comes down the stair in pairs. At the bottom his mother stands in her new husband's colours. The bearers have opened the curtains for the last farewell.
 The last three services must help the governor leave his mother well provided for. He has until the lamps are lit to give orders for her comfort. After that her new household has sole charge of her. Pei Yunke counts nine petals for a pass only if the governor can look straight at the candidate on departure and fail to recognise them.
 - The bride asks {name} to slip her old nurse's wages into the list the governor is signing. Her husband has refused to feed another servant. The governor's steward will pay the nurse by striking off the man who carries the bride upstairs at night. The steward has dipped his brush and waits for a name.
 - The governor's mother wants him to leave his best horse for her to ride home if the marriage fails. His groom tells {name} the governor needs that horse tonight to reach a dying friend in Jade Law City. The groom can saddle the animal for one of them before the governor comes down the last flight.
-+ The bride has heard how {name} once took leave of somebody dear to them. She asks what they wish they had said and offers to say it to her son before he goes. He has been asking all day who helped her find the right words for her vows. She insists on giving credit for this kindness when he asks again.
 
 # Bouts
 custom: no_qi

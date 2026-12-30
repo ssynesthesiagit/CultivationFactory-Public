@@ -157,7 +157,7 @@ def find(scene, marks, one, choice):
         place = roads.there(world, land, road)
         world.set("found", world.setting("found", {}) | {title: road | {"mouth": place["id"]}})
     road = atlas.found(scene)[title]
-    world.learns(scene.ids, road["mouth"])
+    scene.learns(road["mouth"])
     for hero in scene.living:
         trace(hero, land, age["key"], age["last"], layer["sign"] % 3)
     return f"They have found {title}. {road['about']} A mark points the way to {age['last']}. They are still outside. " + ("It has been stripped already." if "shut" in road else "Show the way down. Stop at the entrance.")

@@ -219,26 +219,22 @@ The clan stone has broken loose and is rolling down its old ruts. Turn it before
 is: the gathering of a company at supper to move the clan's stone by the breadth of a hand before the first bowl of breakfast is served
 words: push\w*|mov\w* (the )?stone|heav\w*|handbreadth|join the table|stone
 begins: {name} holds out a hand to be measured across the knuckles and is shown a place among the people who will be pushing with them.
-dice: BODY
 end: the first bowl comes out under a little lid and {host}, takes a last look at the gap behind the stone and brings out the tea things
 ## The Supper on the Stone | evening
 They have put the table out on the green with one end resting on the stone. Each place is laid with a belt instead of a cushion. There is a handsome clear soup with something much larger just under the surface.
 Everyone who sits down may join the push. Weigh them and let the lightest decide when supper ends. Anyone caught cheating carries a lead button sewn into their belt for life. The company must agree whose hand will measure the distance. A narrow hand saves work, but its owner must risk putting it flat behind the stone before it settles.
 - The lightest man stops with his dumpling halfway to his lips. He will lend his narrow hand for the measure if {name} gives him their whole breakfast. He says he will need the food because he earns his living sewing and a crushed finger could cost him his trade. He will keep everyone at supper until he has an answer.
 - A woman brings {name} a basin of stew. Her husband is the biggest man on the green. He promised to take the heaviest end of the stone, but the physician has given him a sleeping draught for his back. She offers {name} his share of the winnings from yesterday's bouts to take his place before the medicine works.
-+ The guest beside {name} pours the last drop of tea on the back of their hand. It brings back the last meal {name} shared with somebody they miss. The guest was there and offers to tell them where that person went afterwards. In return she wants {name} to persuade the company to use her broad hand so her husband need never risk his fingers.
 ## The Getting Under | midnight
 Lanterns stand in the ruts with the flames leaning towards the river. In the light under the stone every face is a different shade of yellow. The smell of supper comes out through the skin at the first lift.
 Get shoulders under the uphill edge. The stone takes the shape of the first backs to lift it and holds that shape until dawn. An empty place throws an extra person's weight on the nearest back. A neighbour who calls the tired person's name can take that weight for one breath while they crawl out. Whoever leaves loses their place in the house.
 - Two candidates have squeezed into one hollow beside {name}. The man below is running out of breath. He asks {name} to call his name and give him room to crawl out. The woman on top says she can keep lifting alone, but her knees are already bending and if she goes too, the whole load falls on {name}.
 - A man has propped his share of the stone on a wooden ladle. He offers {name} the handle for a moment's rest. A crack is spreading down the bowl. Unless somebody takes the weight soon it will split, and the man has put his good hand directly under it to feel when it starts to give.
-+ The carrier beside {name} names a stretch of road where they once had to set down somebody too heavy to carry any further. He was the one who took the other end that day. Now his shoulder has slipped. He wants {name} to call his name so he can get out. His wife beside him says they need his place here to eat this winter.
 ## The First Bowl | first light
 The sun catches a row of brass ladles on the grass. At the lower end of the green the cooks are coming up the slope with a tray between them and their best small steps.
 Push together until the chosen hand fits flat behind the stone. The lightest diner may call for breakfast at any time. The moment the first bowl leaves the tray the attempt ends. If the hand has fitted by then, everyone still pushing wins a place and full keep, including anyone who came out of the crowd to help.
 - A goose comes out of the crowd and pushes beside {name}. Its owner begs them to make room for its other foot. If the bird helps move the stone the house must keep it for life. One of the breakfast bearers has already paid for the goose and says he will collect the price from whoever lets it join.
 - The measuring hand has a thick pad of cotton across the knuckles. Its owner begs {name} to pull the binding off with their teeth before the last heave. He owes a bookmaker who bet against the company. The man promised to forgive the debt if the pad stayed on, and he has come to collect.
-+ Beyond the gap stands somebody {name} once walked away from in the middle of a meal. They have come to finish the quarrel that ended it. They offer to forgive the words {name} used that day if they come and share the first bowl now. The company needs one more heave, and the visitor's litter is already leaving.
 
 # Bouts
 custom: ring_out

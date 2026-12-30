@@ -214,26 +214,22 @@ A wedding train has scattered in a night stampede. As long as two people sing th
 is: a night listening to two riders sing the way to the well and the way home, and singing the verse that brings them together where their roads cross
 words: sing\w*|songs?|rid\w*|listen\w*|verses?|roads?|fork|well
 begins: {name} stands between the two horses at the Singing Fork and listens as the riders strike up their separate songs.
-dice: WORD
 end: both voices come in on the same note, and {host}, brings out a coil of new wedding cord
 ## The Singing Fork | evening
 Two guides sit back to back on their horses. One sings in a voice so low it tickles the feet. The other sings the high part old women use to call their daughters in to tea.
 One guide sings the road to the summer well. The other sings the way home from a distant marriage. Each verse tells a day's ride. The candidates must learn both songs by ear before the guides ride out. Each may ask for one verse again. Whoever gives a wrong direction to a guide pays for the journey to put it right, even after failing the trial.
 - An old man recognises the homeward song of his married daughter. He begs {name} to spend their one request on the verse he needs to visit her. The singer says the daughter paid a mare to keep that verse out of her father's hearing. The old man has come a very long way with a cradle he made himself.
 - The rider with the low voice has a cough. He lost the words for two days of the well road in a single fit of it. His son offers to sing them again for {name} if they let the old man ride out without telling Odval. One more failure of his voice and she will take his last class away.
-+ The high voice turns to a tune somebody once sang to {name} to comfort them. The guide knows the tune from that very night. She will sing the homeward road twice if {name} can give her the missing words. A listener at her elbow knows the singer and would dearly like to know where that person spent the night.
 ## The Carts in the Dark | midnight
 Both horses are out of sight. A long way off, first to the right and then to the left, a voice rises. The second voice takes a little longer to reach the ear each time.
 The riders trace their roads round the carts, one circuit to a day. Both sing of a camp of white sheep, one on the third circuit and one on the fifth. Tell the first to wait there two verses. A mistake can send a singer five real days away. Give directions for the moon in which they will meet.
 - The well singer puts a camp of white sheep at the crossing. The other sings of the same flock two moves farther north. A shepherd begs {name} to call the sheep back to their old ground in the meeting verse. His lost ewes are there and will come through with the riders. So will the wolves he fled from.
 - The well singer has reached the crossing. A woman beside {name} hears the jingle of her husband's harness in the pause. He never came back from that road. She begs for one more verse of waiting so she can call him. The home singer is already taking the last bend. Any longer and he will pass the waiting place.
-+ The two songs name a place {name} knows by the last thing anybody said to them there. The old guide listening beside them asks for those words. He can tell which season the speaker meant from the turn of a phrase and save {name} from sending the riders to different camps. He is the father of the very person who spoke.
 ## The Last Bend | first light
 The sky pales over one file of carts. The people who have been sitting up to listen all night are on their feet. At either end of the long cloth a cup of tea stands ready.
 Sing the missing verse to both riders, naming the crossing as it will be when the second arrives. While the candidate holds the note, the two stretches of ground draw together and the singers can ride through to one another. A break in the voice leaves them as far apart as the song says. Anyone caught on the wrong side must ride the whole way home.
 - The first rider's daughter has waited all night with her bedding for a chance to go through to her husband's people. She begs {name} to sing one more day of the road past the crossing. Her father says she is welcome to go. He asks who will ride the extra day to fetch him back if {name} gives out on the way.
 - A guide from Nine Cairns answers the verse in place of the second rider. She has been sent to return one of the sixty mares owing to the Line. Odval holds out her hand to stop {name}. The mare is ready to foal and will never walk the road home. Taking her will mean accepting her as payment in full, the guide calls.
-+ Someone whose voice {name} used to listen for at the end of a long day answers from the far road. They have heard every word of the meeting verse and ask {name} to come through before it ends. The guide next to them offers to take up the note for a single breath. After that the journey back will take five days.
 
 # Bouts
 custom: no_weapons

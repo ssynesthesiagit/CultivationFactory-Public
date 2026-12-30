@@ -219,26 +219,22 @@ Both generals will withdraw as soon as they have letters from their sons saying 
 is: an evening between two enemies who have no common tongue, interpreting every course of a dinner that both must finish in peace
 words: translat\w*|interpret\w*|speak\w*|dine\w*|dinner|meal|landing|guests?|sit\w*
 begins: {name} meets two enemy captains at the Landing of Farewells and takes the place between them.
-dice: WORD
 end: the last dishes go back to the kitchen, the two guests rise together, and {host}, brings the reed pen for the oath
 ## The Walk to Table | afternoon
 Two barges lie on opposite sides of the steps. On one deck the families of men taken prisoner sit in mourning clothes. On the other the men who took them wait under arms.
 Each candidate must bring two captains who fought each other to the same table. A Bu interpreter on either side gives the candidate the words they need in private. The guests hear only what the candidate chooses to repeat. Either captain can end the trial by walking away. A promise made in both languages binds the speaker twice.
 - One captain asks {name} to call her the victor when she goes up the steps. Her soldiers have gone unpaid since the battle and only a victory will release their wages. The other captain says that if he hears the salute his men will know he surrendered and his brother will take his command before dinner.
 - The captain on the lower step offers {name} the names of six prisoners who are still alive. He wants his enemy to take his arm in front of both crews. The other captain lost a hand in the battle and begs {name} to let him keep his empty sleeve tucked away until they reach the hall.
-+ One interpreter knows the first words {name} ever learnt in another tongue and who taught them. The words would make a gracious greeting here. The captain waiting on the steps offers a seat of honour to anyone who can say them and name the teacher. His men have been looking for that person since the battle.
 ## The First Course | evening
 Steamed fish comes to the table whole, with the head towards the seat of honour. The captains sit opposite each other. Each has brought a list of the men taken alive.
 Get both captains to eat while they agree how many prisoners to send home. Each may ask for a pledge from the candidate before taking a bite. A promise repeated in the other tongue must be paid in full a second time. The interpreters will warn of a mistake once. A guest who leaves hungry ends the trial.
 - A captain offers to release a prisoner for a year of {name}'s service. The man's wife is serving the fish. She begs {name} to give the promise again in her language so she can tell her husband herself. The captain holds up two fingers. He will collect both years and release just the one man.
 - A name on both lists belongs to the same man. He changed sides twice and is serving at this very table. He asks {name} to call him dead before the captains recognise him. The first captain has promised his mother a pension if he died in service. The other has sworn to deliver his body for burial.
-+ One captain has heard about a promise {name} once made and had trouble keeping. He asks how it ended before he will trust them to carry his offer to the other side. Across the table his enemy points to a prisoner who heard that promise and offers to release her if {name} keeps her part in it quiet. The fish is going cold.
 ## The Farewell Cups | nightfall
 The cooks put down two small cups of pear wine and withdraw. Through the open side of the hall the prisoners can be seen coming down to the boats in their travelling clothes.
 The captains must drink to each other's safe return and rise together. A toast speaks for the person who gives it. An interpreter who says "I promise" instead of naming the speaker assumes the debt in person. Until both cups are empty either captain can call the prisoners back. Walking out alone ends the trial for the candidate.
 - One captain can no longer swallow. He asks {name} to drink for him and promise safe conduct to his enemy all the way home. The other captain's route passes through a town where he hanged the mayor. The mayor's sons have hired bowmen. The prisoners on the steps are waiting for the cups to empty.
 - A prisoner throws himself down before the table. The man with whom he is being exchanged killed his brother. He begs {name} to ask the captains to leave them both behind to stand trial. His own captain has already raised her cup. She says she will take every prisoner back if a single man refuses the exchange.
-+ The last prisoner to come down the steps was with {name} on a day they would gladly live over again. The prisoner asks them to tell the captains just what happened that day. It would prove the prisoner was far from the battle for which both sides want a hanging. It would also tell both armies where to find the others who were there.
 
 # Bouts
 custom: plain

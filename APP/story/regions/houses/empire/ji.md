@@ -217,26 +217,22 @@ Two armies have agreed to listen as a musician plays the memories of a village t
 is: a night with a finger on a low string listening to a single life, and at first light the naming of the person who lived it
 words: listen\w*|play\w*|hear\w*|string\w*|zither\w*|landing|sit\w*|name\w*
 begins: {name} steps on to the landing to hear the names of three people who came out of the lost city.
-dice: WORD
 end: the last listener names the life they have heard and {host}, leads those who knew it to the household register
 ## The Listening Landing | nightfall
 Three old people come down to the river. A woman shows where she once spun silk. Her brother points out the boat he built. His wife offers each candidate a cake from her oven.
 One piece will carry the memories of one of these three until dawn. Let each candidate ask one question before taking the string. The life is the spinner's. Her brother built the boat and his wife baked the bread, but the spinner alone learnt both trades from them. Anyone who applauds must leave.
 - The old boatbuilder asks {name} to spend their question on the night he left the city. His sister has accused him of taking the boat before the neighbours could board. He wants a chance to clear himself before them all. The other candidates are asking about the trades the three practised as children.
 - The baker offers to tell {name} what each of the three ate on the road if they will ask her husband why he never went back for her father. She has waited sixty years for an answer. The old man says he will go home if anybody speaks of the people left behind.
-+ The spinner recognises the cloth of a garment {name} once received from somebody dear to them. She knows where the giver went after they parted. She offers to answer one question about that person now. The host reminds {name} that every candidate gets just one question before the music begins.
 ## The Night Pavilion | midnight
 Under one finger the silk feels thick as a mooring rope. With the first low notes comes the smell of fresh bread. Then the listeners feel wet wood under their bare feet.
 Keep a finger on the string or lose the rest of the piece. The spinner remembers kneading bread while her brother's wife guides her hands, then fitting a plank under her brother's eye. Make both lessons plain. The listeners feel themselves growing old together. Anyone who lets go must still name the life at dawn.
 - The candidate beside {name} begins to call the baker Mother. His own mother reaches through the screen and asks {name} to lift his hand off the silk before he loses her altogether. He grips the string harder. His place in the house will pay for the medicine his mother needs this winter.
 - An old man across the room has begun to weep at the smell of the bread. He offers {name} his boat if they will break the string before the night of the escape. His father was left on the bank. The other candidates will have to answer at dawn on what they have heard so far.
-+ The hands guiding the dough make the very movement {name} remembers from the first time somebody taught them a difficult task. The player offers to let the lesson from their own life run to its end. Everyone on the string will share it and the time it takes will come out of the boatbuilding lesson.
 ## The Steps above the River | first light
 The last notes follow the feet of a woman running down to a boat. Her brother reaches up to take her hand. His wife pulls a hot loaf apart for the three of them.
 Ask each candidate separately whose life they heard and how they know. Accept the spinner with a reason drawn from either lesson or the final crossing. A wrong answer costs a year. Those who bow to the player may swear. Those who clap are dismissed even if they answered rightly.
 - The boatbuilder asks {name} to say it was his life. He wants the court to believe he was the one running down the bank when the boat left without the neighbours. He offers his workshop in exchange. A clerk from the survivors' court has come to hear every answer.
 - The baker asks {name} to describe the loaf in the last passage before giving an answer. She hid her father's last silver in the dough. Her brothers accuse her of keeping it. If {name} remembers her dividing it with the bread, they will let her come home. The host allows one answer apiece.
-+ An old listener tells {name} that in the last passage they called out for somebody they once failed to reach in time. He offers to draw the memory of that parting out of {name} and share it so they can bear it together. The host is coming for an answer now. Everybody still touching the silk will hear what happened.
 
 # Bouts
 custom: ring_out

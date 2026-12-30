@@ -34,7 +34,7 @@ def _ford(play, monkeypatch, tmp_path):
 
 
 def test_web_in_passing(play, monkeypatch, tmp_path):
-    """One party sees one detail, unlabelled, and a week cannot buy it twice."""
+    """A private sight can be ignored. Only an approach brings that person over."""
     who, scene = _ford(play, monkeypatch, tmp_path)
     monkeypatch.setattr(mortal.chance, "randrange", lambda n: int(n == 12))
     monkeypatch.setattr(mortal.chance, "choice", lambda rows: next(row for row in rows if row[0] == "Len0"))
@@ -43,6 +43,7 @@ def test_web_in_passing(play, monkeypatch, tmp_path):
         line = webs.glimpse(scene, False, True)
         assert "A wet cap." in line and "no hint" in line and "Len" not in line and "Ford" not in line
         assert not webs.glimpse(scene, False, True)
+        assert not webs.meant(scene, "I sharpen my blade.", None)
         scene.keep()
         scene = gm.Scene(scene.world, who["party"])
         scene.world.set("clock", scene.world.now + 7 * DAY)

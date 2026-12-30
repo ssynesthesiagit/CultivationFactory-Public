@@ -215,26 +215,22 @@ The dead king pledged the city for his brother's debts. His heir can renew the p
 is: a day beside a widower on the white cloth, helping him cut his bond to a lord without losing the pension his wife earned in the kitchens or staining either sole red
 words: cut\w*|cloth\w*|widower\w*|pension\w*|speak\w*|knife|feet|sever\w*
 begins: {name} steps barefoot onto the court cloth and asks the widower what he wants to take home from the cut.
-dice: WORD
 end: the judge lifts the widower's heels for the last time, and {host}, brings out a new knife in a case of pale wood
 ## The Widowers' Flags | morning
 The paving smells of lemon peel. An old man with burn marks along his forearms stands at the end of a strip of clean white cotton. His lord's steward has come with a purse for the pension.
 Have the widower tell the court what binds him to his lord. He owes a day's work each week for his cottage. His late wife earned him a pension of five coppers a day in the lord's kitchens. If he lies about either bond the ground turns his soles red and the cut is refused. The candidate may interrupt him at any time.
 - The steward asks {name} to have the widower say he never worked in the kitchens. Then the pension will plainly be his wife's earnings and safe from the cut. The old man holds up his burnt arms. He tended the ovens every night when his wife was ill. He never took a coin for it. If he lies his feet will turn red in front of the clerks.
 - The widower wants {name} to introduce him as the late cook's husband so the steward cannot pretend he has come for somebody else's money. The Daughters forbid introducing anybody by a relation. Two other men of his name have come to draw pay and the steward says he will open the purse just once.
-+ One of the clerks remembers a name {name} used to be known by because of somebody else. He offers to say it aloud by way of showing the widower how much a name can prove. It would bring a witness out of the queue who could vouch for the cook. That witness has been looking for {name} for years.
 ## The Kitchen Witnesses | noon
 The cooks have finished feeding the court. They come out in a row on the far side of the cloth with their hands still wet. The steward has laid the five coppers out in front of him.
 Get the cooks to tell the widower exactly what his wife earned so he can claim it in his own words. She won the pension by feeding the lord's household through a siege. The steward calls it charity that will end with the old man's service. Three voices can prove the promise. A false claim will redden the widower's feet even if the cooks agree.
 - Two cooks have given evidence and the third has asked {name} to promise her a bed at the court before she speaks. She sleeps above the ovens and the steward is already calling for her bundle. The only bed {name} can offer is the mat they will earn if the widower gets through the cut.
 - A scullion tells {name} that the lord promised the cook five coppers for each day her husband survived her. He heard it through the drain while he was stealing rice during the siege. The steward says the thief owes a year's service for every handful. The other two witnesses will go back to the ovens when the rice boils.
-+ The steward recognises {name} from a meal they once took when they could not pay. He offers to call his own third witness if they tell the court whose food it was. The owner still feeds people who come to the back door and still denies doing it when the steward asks where the rice has gone.
 ## The Severance Yard | evening
 The widower's feet have left two damp prints on the cloth. The judge lays the back of her knife against the ground between him and the steward. On the other side of the yard the new kitchen fires are being lit.
 Tell the widower how to name the bond he gives up and the one he keeps. He must surrender his cottage to be free of the weekly labour. The pension is his as long as he lives unless he gives it up too. Once the knife goes through nothing can be taken back. Both soles must still be white when he walks away.
 - The widower's brother has been sleeping in the cottage since his own roof fell. He begs {name} to put off the cut until the rains are over. The widower shows them how his hands shake. Tomorrow is his day of service and the steward has ordered him to carry boiling oil down the kitchen steps.
 - The steward offers the widower a room for life in exchange for the pension. The old man asks {name} to say which he should take. Five coppers a day will feed him and his grown daughter. She has come to the gate with their bedding. The room is in the men's quarters and the door shuts at dusk.
-+ The widower asks {name} to tell him about a time they went away from a place where somebody still expected them to work. He wants to know what it cost them to leave. The steward has a clerk ready to take down any debt they admit to. The judge is waiting for the old man's last word.
 
 # Bouts
 custom: ring_out

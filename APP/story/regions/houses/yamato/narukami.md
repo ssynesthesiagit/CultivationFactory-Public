@@ -219,26 +219,22 @@ The other valley has planted a taller pine on the boundary to draw the midsummer
 is: a turn at the great drum on the bare hill in a summer storm, beating until the hide gives a blow back of its own
 words: beat\w*|drum\w*|thunder\w*|storm\w*|take the sticks
 begins: {name} leaves the last bit of metal in a sock and takes the wet path up between the drums with a beater in each hand.
-dice: BODY
 end: the last roll goes off down the other side of the hill and {host}, comes up with a basket of ginger against her hip and a strip of red cloth flying out behind her
 ## The Lower Drums | afternoon
 Up here the grass lies flat in two different directions. The drops are as big as the little white pears and the first ones sting. People at the bottom have turned their hats upside down to catch a sample.
 Strike each drum on the climb and answer every clap at once with a shout or a blow. A weak stroke jolts the elbow. Let somebody else answer and the clerk cuts a notch in the candidate's arm for a day of unpaid work. Miss a clap altogether and the next person on the path takes the place.
 - A farmer holds a jar under {name}'s beater. Under an old agreement the first person to catch a drop shaken off at the answer can name the field that gets the shower. His beans are dying. The farmers below paid for this rain and will charge {name} for the whole shower if it falls on his beans.
 - A woman ahead has caught her beater in the lacing. Each pull turns the bare frame towards {name}, who must strike the skin to pass. She begs them to cut the laces before she slips down the bank. That will save her but leave the drum useless. The first flash has lit the path.
-+ A man calls {name} by the nickname they had when they first worked for their keep. He remembers the foreman who gave them that name and asks where to find him. He offers to answer the next clap while they speak. It will cost a day's unpaid work. He says the foreman still owes the whole crew their wages.
 ## The Hill Drum | evening
 The hilltop is in the cloud. Every hair on the arms stands up at once. One feels the leather give under the beater and then the wind drives the whole wet skin in against the frame.
 Beat the great drum in pairs without a break. Each candidate must give an extra stroke for every clap. Two players striking the same order together can call down the weather they name. The uphill player takes the full wind. Change ends without losing time or the pair must start the climb again.
 - The other player has begun to beat out an order for hail to drive locusts off his family's rice. He offers {name} half the harvest to join him for the last three strokes. Below the drum a pear grower is waving her arms at them. Hail will strip her trees a day before picking.
 - A young bull has come up the slope dragging half a shed. Its horns catch under the drum and lift the skin beyond {name}'s reach. A woman at the ropes offers to pull it clear if {name} will drop a beater and take the strain. Their partner calls out that a missed stroke sends them both back down the hill.
-+ A guard beats out the knock {name} once agreed on with somebody who needed a safe place to hide. That person is at the gate again with armed men in pursuit. The guard needs an answer now. If {name} beats the order to open the gate, the pursuers will hear which house took their quarry in.
 ## The Back Stroke | nightfall
 The cloud opens below the hill for a moment and one can see every wet field separately. There is a second of such stillness that the water running out of the end of a stick sounds quite loud.
 Take the drum alone and answer each clap. Keep playing between claps until the drum strikes back hard enough to lift both feet clear. Then the candidate has passed. A stiff arm can cost the hearing on that side. Anyone who takes hold of the same beater risks being thrown down the hill with the player.
 - A man from the far valley has tied a little drum under the rim so the first answer will call rain to his farm too. He begs {name} to wait while he unties it. He has just heard that the stream by his house is over its banks. There is a flash behind his head. Missing the clap ends the trial.
 - The drum heaves and a hand reaches out from under the rim. A repairer has been caught inside since the morning. He begs {name} to break through the hide before the next blow deafens him. The only other way in is through a little door on the far side, where the wind has piled fallen branches against it.
-+ From a field below, the person who paid for {name}'s journey calls up to ask for the repayment they agreed on at home. They want the first rain sent to their field. The great drum will carry a spoken answer to every farm. At the foot of the hill the people who bought that rain are waiting to hear it.
 
 # Bouts
 custom: no_weapons

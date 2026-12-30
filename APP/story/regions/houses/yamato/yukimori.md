@@ -220,26 +220,22 @@ An avalanche carried a whole way house down the pass against the gate. The trave
 is: a night on the snow field, forty starting alone by different paths, to find one another and be found in company by the dogs at first light
 words: snow\w*|field|go out|take a path|walk\w*|set out|drift\w*
 begins: {name} takes a spade from the pile and goes out through a narrow cut in the bank.
-dice: BODY
 end: a dog sets its forefeet on the first step with the tail end of the rope in its teeth, and {host}, leans out to count the boots
 ## The Ends of the Paths | evening
 The light goes out of the hollows first. From the last post the other paths show for a little way, black stitches on a white sleeve. There is just enough wind to fill a footprint from the toes back.
 Forty start alone with a spade and rope enough to join two waists. Turn back at the last post and try again next winter, or go on and find company before dawn. The dogs will guide only pairs home. A lone walker must find the way back unaided and may lose feet to the cold.
 - A man leans over the bank between the paths. He offers to lift {name} high enough to see where the wood begins if they pass him their rope. He also wants their name for his book. He collects debts in Yukinaka and says he will strike off a day's interest for anyone who tells him which of his debtors came out tonight.
 - A dog is wedged in the hollow last post. Its keeper wants {name} to come back and help him ease it out, which will cost them this year's trial. They could split the post here with a spade, but it holds back a bank of snow above the keeper's head. The dog has stopped struggling.
-+ A coat lies on the last post. The crooked fastening brings back the day {name} lent it to someone who promised to come home before the first snow. A traveller reaching up from the drift says the owner is searching for them on the next path. He offers to guide them there if they turn back now and give up the trial.
 ## The Low Wood | midnight
 Under the snow there is a wood. A few black twigs show where the trees end. The cold has got through the soles by now. Sound carries a long way under the crust and comes up at the wrong tree.
 Find a partner and dig between the buried treetops before the wind rises. A spade laid across the opening counts as a door. Whoever hears a knock must let the caller in without asking a name, even if there is barely room for two. Dig too far to widen the shelter and the floor may collapse between the trees.
 - A man trapped under the crust knocks beneath {name}'s feet. A woman crawling across from the next hollow begs them to wait before breaking through. The crust is all that holds her above a long fall between the trees. The man says he is running out of air and has found a thin place just under her knee.
 - A stranger offers {name} the warm inside place in a shelter for two. He wants their spade to break a saw cutting through the back wall. A woman beyond it calls that her shelter has fallen in and asks to join them. The stranger says that one more cut will bring his roof down too.
-+ A hand slips into {name}'s mitten after a knock at the snow door. The crooked finger brings back the night they shared their last blanket with someone who left before dawn and took it along. That person is here asking to share again. Their boots are dry. They offer to lend them to {name} if they can sleep beside the door.
 ## The Dog Light | first light
 There is a low pink edge to the field. The wind has dropped. A bark cracks the crust of ice in the hair inside the hood. Far off, a pair of little brown ears goes along above the snow.
 The dogs lead pairs to the steps. Both people must take the lead, though one may carry the other. A dog leaves a sock with a lone walker and moves on. Those who return alone fail the trial but a knock still wins them shelter. Left too long on the field a walker can freeze beyond the help of the stove.
 - A man takes one end of a dog's lead and offers the other to {name}. Then he sees his pursuer's coat on the rise. He offers {name} a year's wages to wait in the drift until the man goes ahead so he cannot follow them home. The dog is pulling hard towards the steps and the man's hands are turning grey.
 - Three candidates including {name} have one dog between them. It will take only two down. A second dog comes out of the wood with blood up to its collar. The third walker asks {name} to follow it back to find an injured partner for him. Their own partner says their feet have gone numb and they must leave now.
-+ The dog leaving a sock at {name}'s feet has brought one darned by the person who used to mend their clothes when they could afford no others. They remember that person's hands at work by a low fire. A familiar call comes from the cold end of the field. The dog is already trotting back towards the sound. A stranger nearby offers {name} the other end of a lead home.
 
 # Bouts
 custom: no_weapons

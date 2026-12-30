@@ -219,26 +219,22 @@ The dead scholars finally passed their examination on floods. Their written orde
 is: one night shut in an examination cell with a single brush, three questions and nine sheets, of which eight must go into the fire
 words: exam\w*|cell\w*|brush\w*|sit\w*|writ\w*|draft\w*
 begins: {name} stands up out of the cushions, takes a brush from the beadle and steps into the narrow space between two walls.
-dice: WORD
 end: the shutters come up along the Comb, and {host}, goes by in a punt with a long pair of tongs for the ninth sheets
 ## The Square for the Name | evening
 A cup of ink fits into a hole beside the elbow. Two dead candidates crowd the desk to read the question upside down. One has spent fifty years here getting the first line wrong.
 Write who is applying for power and who gave them leave. Burn three drafts. Everyone named appears at the window. A borrowed name can replace the writer's own for life. The ghosts here failed this question. They may watch, but the beadle disqualifies anyone who lets one sign as a second applicant.
 - A dead scholar shows {name} the space for a guarantor behind the fold. His signature would save them having to summon anyone from home. In return he wants his name beside theirs as joint applicant so he can leave the cell. A beadle is counting the heads in each cell with a stick.
 - The woman next door has ruined a sheet with an inky thumb. She puts her scissors through the rat hole and begs {name} for the blank half of a draft in exchange for a book of model answers. Every sheet has its name square on that half. The beadle rejects a draft without one.
-+ The second sheet bears the signature of the person who once paid {name}'s fare to leave home. Below it is the promise they made in return. A ghost offers to erase the debt if allowed to go home in their place. If the ink stays, the examiner will call the lender here tonight to ask whether {name} kept their word.
 ## The Question of the Breach | midnight
 The partition has gone wet to the height of the bench. A plan of a broken bank comes through the rat hole, and a little black wave runs the length of it and strikes the wall.
 Choose which of two villages must send labourers to mend the bank. Only a written order will move the figures on the map. Each correction costs a real day's work in the chosen village. Burn three drafts before the last question. Help brought in from beyond the map is charged to the candidate's home village.
 - A delegation from the smaller village comes to the edge of the map with a ladder. The surveyor marked their houses as pasture. They offer {name} sixty workers if they put the village back on the map. A tax collector is coming over to count the houses. His bill will take the villagers' winter grain.
 - An examiner calls through the wall offering {name} full marks for ordering the smaller bank cut. Flooding the market would save both villages a week of work. A trader holds up his awning for the order to be written on. The other traders are asleep under their stalls and he has already moved his goods uphill.
-+ The timber merchant on the map once lent {name} money to feed people in hiding. He offers enough wood to save both villages if {name} will put their names in writing so he can claim the cost from the county. The paper will be read in public. The people who shared that meal are still being hunted.
 ## The Use of Office | first light
 The fire has eaten six sheets. At the bottom of the cup a black hair turns in a very little ink. The third question is on the back of the shutter in letters an inch high.
 Give one order in the name from the first answer. Say who must carry it out and who pays. Burn the seventh and eighth attempts. Copy all three answers onto the ninth sheet before the shutters rise. A properly signed order on that sheet takes effect even if the writer fails. All eight heaps of ash must be present.
 - An examiner outside asks {name} to order his dismissal. His hands shake too badly to write and his family depend on his salary. He promises a recommendation sealed with his thumb if {name} will release him from office today. He asks them to put their own name in the space for the person who must tell his wife.
 - A rat brings the eighth sheet back out of the coals. It offers to return it for an order keeping the message holes open through winter so its family can reach the grain store. The beadle coming down the row with mortar is also counting the heaps of ash. He will find {name} one short.
-+ In the fire {name} hears the voice of somebody who once turned them away when they begged for help. On the ninth sheet they can order that person to open their house to everyone turned away from the Academy this winter. The fire reminds them who lives there now. It is the one friend who took {name} in.
 
 # Bouts
 custom: plain

@@ -214,26 +214,22 @@ The pack follows the Flint stone carts every night because the drivers owe nine 
 is: a parley with the wolf who took a ewe from the middle of a flock, to get him to admit the theft by laying her ear tag at the shepherd's feet
 words: howl\w*|wolves|wolf|tags?|shepherd\w*|ewe|call\w*|parley|persuad\w*|listen\w*
 begins: {name} goes out to the Shepherd's Stool and asks the shepherd which ewe the wolf took.
-dice: WORD
 end: the shepherd looks down at the white skin between his feet, and {host}, sets the meat for the new carvers on a clean board
 ## The Shepherd's Stool | morning
 A shepherd has brought his whole flock. The ewes stand packed so tight round his stool that anyone who wants to speak to him has to push a way in with both knees.
 A sheep taken from the edge of the flock is rent for grazing among wolves. A sheep taken from the middle is theft. The wolf has this ewe's brass tag between his teeth. Learn where she stood and what the shepherd will take for her. Anything promised to him before the flock goes to water comes out of the candidate's own share of the hunt.
 - The shepherd's wife asks {name} to promise two ewes for the one the wolf took. It gave enough milk to keep two orphan lambs alive and she wants a mother for each. The shepherd offers to accept a single ewe if {name} will take the smaller lamb away before his wife has to see it go hungry.
 - A hired man tells {name} he saw the wolf go straight into the middle of the flock. He will say it again when the wolf comes if the shepherd gives him the lamb he earned last year. The shepherd offers {name} the man's job and the lamb besides for keeping quiet about the unpaid wages.
-+ The shepherd knows of a time {name} lost something that belonged to somebody else. He is willing to forgive his hired man for losing the ewe if {name} will say how they made up that earlier loss. The owner of the missing thing has just come up behind him and will hear every word.
 ## The Hill Portion | afternoon
 The wolf has come down to the stones in full daylight. The brass tag clicks against a long tooth as he pants. A grey stripe of hair stands up between his shoulders when the shepherd comes into sight.
 He claims the ewe as rent. A tag left on a stone means a live sheep is waiting to be found. A tag laid at the shepherd's feet admits a theft and binds the pack to pay. Hear the whole howl before answering. Nachin lets each candidate look through the wolf's eyes once. Anyone who answers too soon has to go out among the wolves alone to beg another hearing.
 - The wolf shows {name} the ewe still on her feet among his pack. He wants to lay the tag on the stone and let them fetch her for a fee. The shepherd says she will bleed to death on the way. He will send his sons to save her as soon as the wolf admits the theft.
 - Halfway through the howl the shepherd fits an arrow to his bow. The wolf has just named the man's brother as the one who let him in among the sheep. The brother begs {name} to stop the howl before the wolf tells the shepherd what he took in payment. Nachin has a hand on the shepherd's wrist and is losing his grip.
-+ Looking out through the wolf's eyes, {name} recognises the hands of a person who once fed them when food was short. Those hands held a piece of this ewe's meat out to the wolf. He offers to go straight to the shepherd's feet if {name} will say whose hands they were. The shepherd's sons are listening and know how to follow a trail.
 ## The White Skin | evening
 The sheep have gone off to graze. The shepherd sits alone with his boots on the clean skin. A path through the crowd leads from the mouth of the camp to the toes of those boots.
 The wolf must come the whole way of his own accord and put down the tag between the shepherd's feet before the meat is served. The candidate may go beside him and give their word for his safe return. A hand on his neck makes the admission worthless. If he lays the tag anywhere else the shepherd is free to ride out after the pack at dusk.
 - The wolf has come as far as the last pair of boots before the stool. An old woman bars his way. She owes his mother a debt of meat for saving her from a boar and offers to pay for the ewe here and now. She asks {name} to let him go home clear of blame. The shepherd will take the meat and still wants the tag.
 - A lame wolf comes up beside {name} and offers to take the tag from her son and admit the theft herself. One more theft will cost the young one his place in the pack. His mother will lose the right to eat at the stones. She has been living on those portions since she went lame.
-+ At the edge of the skin the wolf gives a little cry that {name} knows from a time they were badly frightened. He has smelt the very thing they were afraid of on the shepherd's boots. If {name} will tell him what happened that time, he will trust them to go the last pace beside him. The whole camp is near enough to hear.
 
 # Bouts
 custom: no_weapons

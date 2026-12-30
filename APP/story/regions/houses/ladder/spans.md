@@ -214,26 +214,22 @@ The singers of the Second Voice have prised six planks off the bridge in tonight
 is: a turn in a sling under the bridge, driving a pin home in time with the wedding dance so the bride cannot pick out a single stroke
 words: sling\w*|pin\w*|hammer\w*|wedding\w*|danc\w*|under the (?:bridge|planks)|driv\w*
 begins: {name} steps into a working sling at the Dumpling Gate and takes a hammer from the bride.
-dice: BODY
 end: the dancers stand back from the rail, and {host}, draws the sling up for the bride to see who was at work below her feet
 ## The Bride's Rehearsal | morning
 Each foot comes down flat and hard enough to jump the dust out of the planks. The bride leads the line, looking back over her shoulder to see who still remembers the turn her grandmother taught her.
 Dance behind the bride until you can keep her time with either hand against your thigh. At the turn there is a whole beat of silence. A stroke in that gap will cost the temple its toll and the candidate a place. The bride may change the dance at any time. The musicians have to follow her too.
 - The groom takes {name} aside. He has paid for a simple country dance and he cannot keep up with his bride. He asks them to show him the turn while the musicians rest. If he misses it twice more his father will take him home. The bride has called the candidates over to learn a new ending before the fiddlers start again.
 - The landlord of the anchor cave wants his dance. He comes in a block of iron with two handles. His usual partner has a swollen wrist and begs {name} to take one side. They will feel the beat through the iron as plainly as a hand on the knee. Last year's pair had to hold their hammers with both hands afterwards.
-+ The bride has heard that {name} knows a dance from home. She offers to use it for the wedding if they will show it to her now and tell her who taught it to them. A guest from the same place steps forward and says that dance was never meant to be done by strangers. He wants the name of the teacher too.
 ## The Underside of the Crossing | afternoon
 The monks lower the candidates over the rail. Below the planks each footfall comes first as a little spray of grit, then as a blow in the belly through the strap of the sling.
 Find the worn pin marked with white chalk and ease it out while a Watcher holds the two links together. Wear the pin until its weight is back in place. Seat the new pin with the fingers. Leave the hammer in your belt until the dance begins. A pin dropped into the gorge leaves you wearing its weight in scrap for life unless you go down after it.
 - The old pin comes out in two pieces. The lower half lodges on the footboard of the sling below {name}. A Watcher with both hands on the chain asks them to lift it clear before the next cart shakes it loose. To reach it they must let the sling out past the knot they can pull themselves up by.
 - A woman working out of sight along the chain calls for the pin {name} just took out. Her own is in the gorge. If she can borrow one to put in her apron she will keep her place on the crew. The monk who weighs the iron at the end of the dance knows how much each hand owes.
-+ The Watcher remembers a journey on which somebody paid the fare for {name}. He wants to know who it was. The fare was paid with a piece of silver clipped from a stolen wedding cup. If {name} will give him a lead before the dance begins he will see that they have a clean name when the wedding guests go home.
 ## The Wedding Dance | evening
 After the meal the guests crowd onto the planks in soft shoes with hard wooden heels. Through a gap at the rail one can see the bride turn her head and put a finger to one ear.
 Drive the pin flush before the last turn. Strike when the dancers stamp. If the bride can pick out one blow she raises a hand, gets back the wedding toll and ends the candidate's trial. When the dancing stops the Watcher will let go of the joint. A pin left standing proud can spring out under the weight of the guests and take the smith's eye.
 - The fiddler breaks a string. The bride keeps dancing, but half the guests have stopped and {name} can hear the work of the smith in the next sling quite distinctly. He begs them to knock his pin in on the next stamp. His hammer is at the bottom of the gorge and there are four stamps left.
 - The bride's father kneels down at the rail over {name}. He offers to teach them his trade for a year to strike once in the quiet. His daughter spent her rent on the toll. She will have to go home with her husband to the house she ran away from last winter.
-+ As the bride turns, the chain sings a few notes of a song somebody used to sing to {name} when they were afraid. The spirit in the anchor knows the rest. He offers to beat time for them through the sling if he may have that memory of being comforted to keep for himself. The last figure is beginning overhead.
 
 # Bouts
 custom: plain

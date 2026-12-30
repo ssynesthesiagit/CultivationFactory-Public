@@ -141,10 +141,10 @@ def test_the_night_road_and_a_hidden_haven(play, monkeypatch):
     assert start["you"]["wears"] == mortal.region("ocean")["remains"][0]
     assert start["you"]["coin"] == 0 and len(start["you"]["items"]) == 2
     assert not any(town["title"] == "Fan Bay" for town in start["cities"])
-    seen = play.act(who, "The boat goes out.", "TIME | 1 minute", kind="climb")
+    seen = play.act(who, "The boat goes out.", kind="climb")
     assert seen["hour"] == 18
     for n in range(trial.EVENTS):
-        seen = play.act(who, "The turn.", "The next mark.", "TIME | 1 minute", text="I pull on the oar.")
+        seen = play.act(who, "The turn. The next mark.", text="I pull on the oar.")
     assert seen["hour"] == 5 and seen["you"]["trial"] == "weighing"
     seen = play.ways(who, "Way of Air | You did it.\nWay of Water | You did it.")
     seen = play.act(who, "You wake.", "TIME | 1 hour", kind="vow", text=vow(seen, "Way of Air", seen["offer"]["ways"][0]["paths"][0], "option_a"))
@@ -199,10 +199,10 @@ def test_a_bearer_buys_a_well_song_and_comes_home_by_another(play, monkeypatch):
     assert "Rush Well" in world.thing(who["player"])["data"]["home"]
     charts(world, who, "desert")
     assert not any(town["title"] == "Ash Orchard" for town in view()["cities"])
-    seen = play.act(who, "Two bearers.", "TIME | 1 minute", kind="climb")
+    seen = play.act(who, "Two bearers.", kind="climb")
     assert seen["hour"] == 18
     for _ in range(trial.EVENTS):
-        seen = play.act(who, "We cross.", "The next bend.", "TIME | 1 minute", text="I squeeze her wrist and point away from the call.")
+        seen = play.act(who, "We cross. The next bend.", text="I squeeze her wrist and point away from the call.")
     assert seen["hour"] == 5 and seen["you"]["trial"] == "weighing"
     seen = play.ways(who, "Way of Air | You did it.\nWay of Water | You did it.")
     seen = play.act(who, "You wake.", "TIME | 1 hour", kind="vow", text=vow(seen, "Way of Air", seen["offer"]["ways"][0]["paths"][0], "option_a"))

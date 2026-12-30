@@ -219,26 +219,22 @@ The clay horses at the head of the line have smelt ripe grain. Turn the first ch
 is: a night lying in the yellow ranks under the mound, coated with fine slip from the crown to the heel, while the officer counts the living with the clay
 words: lie down|ranks?|slip|dip\w*|count\w*|take my place
 begins: {name} steps into the trough and two men with ladles begin at the shoulders.
-dice: BODY
 end: the officer gives leave to rise, and {host}, comes down the line with a basin of warm water on his hip
 ## The Dipping Steps | evening
 The slip is fine yellow clay mixed with water. It smells of cut roots and comes up cold through the toes. On the steps the dippers pinch breathing holes in a row of newly coated faces.
 Each candidate needs a coat of slip thick enough to hold a print of their body until dawn. Leave a hole to breathe through. Clay repeats every lie it hears. In the trough it sets hard round the liar's mouth as well. Anyone cut free by the dippers must leave the trial.
 - A woman up to her neck begs {name} to help her out before her husband reaches the steps. He sent money to buy her out of the levy. She spent it on a place here for her brother. If she lies the clay will seal her mouth. If {name} lifts her now both coats will break and both will have to go home.
 - One of the men with the ladles finds a little bronze strip in the mud down {name}'s back. He says quite clearly that it entitles the wearer to a field. He will leave it there for half the crop. On the step above, a man with a scar the shape of the strip is hunting for it with a rake.
-+ The cold slip fills a scar {name} got protecting somebody from a blow. A dipper knows the shape of the weapon. He wants the attacker's name before he will smooth the clay so it comes away cleanly at dawn. The man beside him wears that same weapon and has turned to listen. Without help the scar will tear open.
 ## The Recumbent File | nightfall
 Down a ramp greasy with the drippings of eight thousand lamps a file of soldiers lies flat in the dark. Between each pair is a place just wide enough for a person with both elbows tucked under.
 Lie flat with the left neighbour's shield on the chest. Rest one's own shield on the neighbour to the right. If a candidate moves, the shields slide together until the next living person takes their whole weight. Anyone who lifts a shield to help must hold it there until the count ends or risk crushing a neighbour.
 - The veteran on the left asks {name} to put two fingers through a hole in his shield and grip the broken strap. Otherwise it will slip over his face and seal his breathing hole. A potter warns that the drying clay will trap those fingers until dawn. The veteran has already begun to gasp.
 - Six places down a candidate coughs and the shields begin to slide towards {name}. The clay soldier on the right says to tip the edge up and send the weight back. The coughing stops. The man's heels beat the ground. If {name} takes the weight instead they must hold six shields off their own chest until dawn.
-+ A soldier beside {name} has the face of somebody they once nursed through a fever. It asks to be turned on its side to ease the pain, in the very words {name} remembers from that night. Its shield will tip onto the next candidate if they move it. The candidate is breathing in short, shallow gasps.
 ## The Counting Walk | midnight
 The officer goes round on foot with a measuring cord. One sole comes down flat. The other drags a little ridge of earth along ahead of it. He touches the chin of each soldier with a knot.
 Keep still until the officer has counted twice and gives leave to rise at dawn. Answer his questions in a single breath. Clay repeats any lie and the officer leaves the liar here as a soldier for life. He writes every promise made during the count on the speaker's back. Nobody goes home until they have kept it.
 - A robber lies by the last lamp holding the bronze pin he stole from the officer's bad knee. The officer asks {name} who took it. The robber begs them to offer to put it back without naming him. The officer hangs thieves, and whoever mends a joint must care for it for the rest of its owner's life.
 - A crack runs down the length of {name}'s neighbour. The officer offers to count them as one until a potter comes. That will save the neighbour from being broken up for spare clay. It will also make {name} answerable for every unkept promise written on his back. The writing runs all the way down to his heels.
-+ The officer names somebody {name} once promised to come back for. He knows how long that person has waited. If {name} admits the promise before the clay, he will send a double to fetch them tonight, and keep {name} here until they arrive. He is drawing breath to ask whether the promise still holds.
 
 # Bouts
 custom: plain

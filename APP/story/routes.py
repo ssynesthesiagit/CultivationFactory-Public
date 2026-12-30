@@ -16,7 +16,7 @@ from fastapi import Body, FastAPI, HTTPException
 from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import eyes, gm, models, mortal, own, peoples, sect, slip, tales, voice, writing
+from . import eyes, friends, gm, models, mortal, own, peoples, sect, slip, tales, voice, writing
 from .body import Bodies
 from .table import Table
 from .world import SPAN
@@ -165,10 +165,28 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
         table(player).delete(player)
         return {"ok": True}
 
+    @app.post("/api/story/lives/{player}/players")
+    def add(player: int, body: dict = Body()) -> dict:
+        game = table(player)
+        try:
+            with busy():
+                return once(body, lambda: friends.add(game, player, body["model"]))
+        except ValueError as problem:
+            raise HTTPException(409, str(problem)) from problem
+        except OSError as problem:
+            raise HTTPException(503, models.silent(game.model(), problem)) from problem
+
+    @app.put("/api/story/lives/{player}/player")
+    def control(player: int, body: dict = Body()) -> dict:
+        friends.control(table(player), player, body["action"])
+        return {"ok": True}
+
     @app.post("/api/story/lives/{player}/turn")
     def turn(player: int, body: dict = Body()) -> dict:
         game = table(player)
         try:
+            if game.world.thing(player)["data"].get("played_by"):
+                raise ValueError("Take this character over to play them yourself.")
             once(body, lambda: game.play(game.world.thing(player)["data"]["party"], player, body.get("text", "").strip(), body.get("kind", "you")))
         except ValueError as problem:
             raise HTTPException(409, str(problem)) from problem

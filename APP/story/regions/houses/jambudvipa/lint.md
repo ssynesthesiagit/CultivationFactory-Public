@@ -215,26 +215,22 @@ The ditch along the hedge has filled with lint. One gust will send a wall of it 
 is: a hearing for a roller who has half a voice, reading every guess back to her until she nods on the last word before the wheels start again
 words: hear\w*|read\w*|stools?|petition\w*|complain\w*|listen\w*|roller\w*|guess\w*|sit\w*
 begins: {name} sits down opposite a woman from the seed floors and takes a blank palm leaf on one knee.
-dice: WORD
 end: the wheels take up their turn again and {host}, passes down the line with a white veil for every candidate whose roller nodded
 ## The Petition Stools | morning
 Across the narrow space between the stools a woman leans forward. She smells of pear juice. Each time she opens her mouth there is a little click in her throat before the first sound comes out.
 A roller has come to recover the basket of seed that pays her rent. First get her name. She has breath for the first half of a word. Read each guess back to her. A nod before three witnesses makes the words hers. A name entered wrongly can put the debt on another woman for life. Candidates may ask the waiting women for help.
 - The roller gets out the first half of a name she shares with her elder sister. Her sister asks {name} to use hers instead. The roller is to marry into a family that refuses to take a debtor. The clerk says the elder already owes two baskets. With a third against her name she will lose her place on the floor today.
 - A foreman offers {name} the name on his wage roll. The woman opposite shakes her head hard enough to shake loose the pins of her veil. The foreman says that if she has worked under a false name he will have to take back every copper he has paid her. He has called two other clerks to witness her answer.
-+ A woman in the queue knows the name {name} used to go by among the people who brought them up. She offers to tell them the roller's name if they will say aloud how they came by their own. Somebody from home has followed her to court to hear that story. The clerk is about to send the women still waiting outside.
 ## The Stopped Row | noon
 At the first cough a wheel stops. The silence travels down the row as each woman hears the next. Under the stools a few loose seeds roll on until they come up against the ridges.
 The roller says somebody took her basket while the wheels were turning. Take her along the row to point out who did it. Read back each guess at the charge and wait for her nod. Three owners walk behind the pair to hear it. A charge the roller takes back will cost her a month's wages. Without one she goes home to the landlord empty-handed.
 - The roller points to a little heap of seed under the stool of the woman who stopped first. That woman begs {name} to ask whether she was keeping it safe. The foreman is waiting to hear the word theft. If he can dismiss the woman who coughed he need never pay the row for this stoppage.
 - A boy brings {name} the empty basket from the rent collector's cart. He says his mother sold the seed to pay the roller's rent. His mother sits next to the roller and keeps shaking her head. If {name} reads that explanation back and the roller agrees, the collector will ask the boy's mother to show where the money went. He has had none.
-+ Among the women on the floor {name} recognises somebody who once stood up for them when nobody else would. She has the missing seed on her lap. She asks {name} to give her until evening to explain. The roller holds out both hands to her. The owners say this is the last row they have time to hear today.
 ## The Step Below the Owners | afternoon
 On the raised floor the clerk holds out the leaf to be read. Beyond his shoulder the spinners are sitting ready with one foot on the rim and the thread drawn tight between their fingers.
 The roller must say what she wants done. Read the whole complaint back to her, down to the last word of the remedy. Her nod binds the court to it and wins a veil for the reader. When the first wheel turns the hearing ends. A woman who leaves without a settlement must work off her rent in the landlord's fields.
 - The roller gets as far as the sound for a stool. The owner offers {name} a place beside her at the next sitting if they ask the roller to accept a stool in lieu of the missing seed. It is worth twice as much. The only vacant stool stands at the back of the shed where the last two women lost their voices in a season.
 - The roller points first to the accused and then to the fields. The clerk asks {name} to put down that she wants the accused sent to pick in her place. The accused begs them to try the word together. Two can earn the rent in a week. Alone in the hot fields with her bad chest she doubts she will last a day.
-+ With the last of her voice the roller begins a word that somebody once said to {name} when they had done that person a wrong. The clerk heard only the beginning. He asks {name} to tell the owners what the word meant then, so they can judge what she wants now. The woman at the first wheel knows the other side of that quarrel and offers to tell it herself if {name} declines.
 
 # Bouts
 custom: no_weapons

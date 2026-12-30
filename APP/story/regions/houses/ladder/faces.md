@@ -215,26 +215,22 @@ An imperial rider and his escort have come for six deserters who are to be execu
 is: a watch on the wall with a stranger whose face you must give to a carver in words alone, plainly enough for their mates to know them by torchlight from the trees
 words: watch\w*|stand\w*|carv\w*|face\w*|post\w*|stranger\w*|guard\w*|describ\w*|wall
 begins: {name} takes a fresh knife from the bench outside the gate and carries it up the wall to meet the stranger on watch.
-dice: WORD
 end: the last name comes out of the trees and {host}, turns the post towards the fort so the two who stood watch together can see it
 ## The Wall above the Wood | morning
 A low sun comes through the firs straight into the eyes of the watch. A stranger stands on the walk with a hand raised to shade their face. They have brought breakfast for two.
 The pair keep watch until noon. The candidate may ask the stranger anything and must learn their face well enough to describe it later. The stranger takes the knife back to the carver. Any marks made with it to help the memory cost the candidate their place. At dusk the candidate must stand on the stranger's right and name them at the second count.
 - The stranger's jaw is bound up after a fall on the ice. He offers to take off the bandage for {name} if they will help him tie it again before the surgeon comes round. The surgeon has promised him another month in the sick hut if he disturbs the dressing. His mates are going south to Heitan tomorrow and he wants to go with them.
 - Halfway through the watch the stranger asks {name} to turn their back while she changes places with her sister. They have taken turns serving one dead woman's term for a year. Today's sister has to be at the paw stalls to meet the fur buyer who feeds them both. The other has a scar that can be seen from the trees. Only one face can go up.
-+ The stranger has the very turn of the head that {name} remembers from somebody they once waited a long time to see again. A trapper passing with his catch notices them looking. He knew that person too. He offers to take {name} down to his hut to read a letter from them before he goes out for the winter. The stranger will have to stand the rest of the watch alone.
 ## The Shaving Horse | afternoon
 Shen has stripped the bark from the top of a post and set it between the jaws of his bench. A canvas screen shuts out the wall. Fresh curls of pine stick to his knees.
 The candidate must tell Shen how to cut the face without another look at the stranger. He cuts exactly what he is told. Once he takes wood away he can only cut deeper. Each year a carver gets a sable for every face still known after a winter outside. He tells the candidate what the weather will cost him if they ask for shallow cuts.
 - A woman brings {name} a silver pin to pay for a small change. The stranger on the wall is her husband. He lost an eye in an accident for which the guard still owe him a pension. She wants the socket cut deep enough for the pay clerk to see from the gate. He wears a glass eye and most of his mates have never seen him without it.
 - The carver has reached the mouth when the stranger calls from behind the screen. His mates know him by two broken teeth. He begs {name} to give him a whole set for the wall. He wrote home that he spent half his pay on a good set of ivory teeth. His mother is due tonight with the mules from the south.
-+ Shen recognises the description {name} gives of the stranger's eyes. He once cut eyes like those for a person who did {name} a kindness they could never repay. He can set the two faces side by side if {name} tells him what happened. Everyone inside the screen will hear. Otherwise the old face comes down tonight to make room for the new one.
 ## The Edge of the Trees | nightfall
 Two torches go up the wall on long poles. The new face stands between them with wet snow in the hair. At the edge of the wood a row of bare heads turns upwards.
 Three of the stranger's mates must name them correctly at first sight. The candidate can tell the torch bearers where to stand until the light falls on the face. Then they must be silent. A name called out to help the watchers costs the candidate the coat for good. The last torch goes down when the counters call the company to supper.
 - A torch bearer points out a split in the cheek of {name}'s carving. He can hide it by taking his torch out beyond the rail. The rope that should hold him there has gone to the charcoal hoist. He asks {name} to take his weight by the belt while he leans out. The wood is wet under their feet and the watchers are getting into place.
 - One of the three watchers asks {name} to call for a delay. She has just come out of the lit hall and can scarcely see the wall. The counters will hold supper if {name} agrees to take the whole table's washing tomorrow. If the wait lasts until the torches burn out the carver will take the head down and give the post to somebody else.
-+ One of the watchers knows {name} by a name they used to answer to. He calls up that somebody from those days has offered him a year's pay for word of where they are. He will keep the fort out of it if {name} gives him the address of a friend the buyer can visit instead. He has to send word tonight. The first torch is coming level with the face.
 
 # Bouts
 custom: no_weapons

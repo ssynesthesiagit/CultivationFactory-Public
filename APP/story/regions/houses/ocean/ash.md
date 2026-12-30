@@ -208,26 +208,22 @@ A crack has opened along the foot of the tower. Get the families out from under 
 is: the teaching of a stroke between two waves
 words: write|stroke|teach|chalk|slate
 begins: {name} kneels by a black slab as the tide draws back. The sharp end of a broken cup presses through the cloth at the knee.
-dice: WORD
 end: {host}, watches the beginner repeat the stroke and offers a brush
 ## The Wet Stone | morning
 A white stroke bends twice across the rock. Where the first bend turns the sea has worn a little hollow the size of a thumb.
 Copy it before the next wave reaches the edge. The people on the cliff are upside down. Pay attention to which end they call the beginning.
 - A pool hides the first bend. A fish in it follows the point of the chalk. Its tail brushes away the powder.
 - The chalk breaks in half. One half writes red. The clerk on the bank has just called for the red chalk back.
-+ The line recalls a letter {name} never sent. There was room at the foot for just such a mark. A stranger looking over from the next slab asks who it was for.
 ## The New Pupil | noon
 A rower takes the chalk in his left hand. His right is shut fast round a message from home. A boat waits to take his answer.
 Help him repeat the bends without touching the stone yourself. The wave is already white against the outside edge. He can spare one look at the teacher.
 - He sees the line from the other side. His first attempt says the exact opposite of what he means to send.
 - A rival calls out the wrong turn. The rower knows that voice from a long voyage together. He starts to obey.
-+ He knows who first taught {name} to draw that shape. He gives the old correction in the very same voice and waits for the answer that used to follow.
 ## The Answer Boat | afternoon
 The messenger has hauled his little boat up over the writing. A strip of wet black wood shows down the side. The rower wants to sign for his own pay from now on.
 Have him put the stroke where the messenger can read it from his seat. The water will float the boat clear in a few breaths. Give the rower a way to remember it when he is alone.
 - The messenger offers {name} a silver piece to let him go on signing for the man. He has a whole bag of change for the purpose.
 - A swell rolls the boat away from {name}. The rower holds up a good first bend on the palm of his hand. His fingers close over it as he grabs for the rail.
-+ The words the rower has chosen to go beside the stroke are the last words somebody wrote to {name} before a long parting. He asks what they mean together.
 
 # Bouts
 custom: first_blood

@@ -1,4 +1,4 @@
-"""Long stories share a clock across all lands. Only their meetings belong to a party."""
+"""Long stories share a clock across all lands. Each person remembers only their own meetings."""
 from functools import cache
 from pathlib import Path
 from random import Random
@@ -223,8 +223,8 @@ def here(scene):
     return " ".join(lines)
 
 
-def _met(scene, state):
-    return state.get("met", {}).get(str(scene.party["id"]), [])
+def meetings(scene):
+    return [row for party in scene.world.sagas.get("met", {}).values() for row in party if scene.actor["id"] in row["who"]]
 
 
 def meet(scene, called, at):
@@ -233,7 +233,7 @@ def meet(scene, called, at):
     town = _town(scene)
     spot = "any town" if town else "wild" if land == "ocean" or atlas.where(scene).get("wild") else "road"
     fits = {land, f"{land}, {spot}", f"{land}, {town}"}
-    used = {(row["key"], row["act"], row["index"]) for row in _met(scene, state)}
+    used = {(row["key"], row["act"], row["index"]) for row in meetings(scene)}
     choices = []
     for key, story in state.get("live", {}).items():
         label = story["act"]
@@ -266,7 +266,7 @@ def remember(scene, more):
     key, label, index = more["saga"]
     first = re.split(r'(?<=[.!?])\s+|(?<=[.!?]")\s+', more["text"], 1)[0]
     state["met"].setdefault(str(scene.party["id"]), []).append(dict(
-        key=key, act=label, index=index, day=world.now // DAY + 1, place=scene.place["name"], text=first, who=scene.ids))
+        key=key, act=label, index=index, day=world.now // DAY + 1, place=scene.place["name"], text=first, who=[scene.actor["id"]]))
     world.set("sagas", state)
 
 
@@ -277,7 +277,7 @@ def nearest(scene):
     land, town = scene.land["key"], _town(scene)
     place = f"{land}, {town}"
     beside = {one["id"] for one in scene.people()}
-    met = _met(scene, state)
+    met = meetings(scene)
     choices = []
     for key, story in state["live"].items():
         act = book()[key]["acts"][story["act"]]
@@ -305,7 +305,7 @@ def page(scene):
             lines.append(f"{name} is {one['state']}. {why} Leave them out of events from now on.")
         elif one["place"] == scene.place["id"]:
             lines.append(scene.person(one, False))
-    for row in _met(scene, state):
+    for row in meetings(scene):
         if row["key"] == key:
             lines.append(f"They saw this at {row['place']} on day {row['day']}: {row['text']}")
     return "\n".join(lines)

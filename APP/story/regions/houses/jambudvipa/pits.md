@@ -215,26 +215,22 @@ The diggers are trying to reach the prince's father by following his voice under
 is: a day on the casting floor to catch the first note of a falling ladle in a coat fold and carry it beyond the open moulds
 words: catch\w*|ladle|fold\w*|coat|felt|bridge|note|stand\w*|listen\w*
 begins: {name} takes a coat from the peg under the Ladle Bridge and feels along the hem for the two stiff corners.
-dice: BODY
 end: the gate watch hear the captured notes let loose over the fields, and {host}, flies down with a bundle of slings
 ## Under the Ladle Bridge | morning
 Heavy black coats hang within reach of the ground. The bats have their noses in the seams. On the bridge a founder is tipping the last bronze out of a ladle as broad as a door.
 Each candidate must choose a coat and practise snapping a fold shut over a sound before the temple moulds open. A closed fold keeps the note inside until the hands part. A split seam lets it through. The bats test each coat with a call that can cost an unprotected ear its hearing for good.
 - A candidate who lost a hand in a bronze spill asks {name} to tie one corner of his coat to his stump. The knot needs a long strip of felt. He has already cut his own hem too short. The bats are working their way down the line and he points to the hem of the coat in {name}'s hands.
 - The woman beside {name} drops to her knees at the first call. She asks to practise with one ear against their back so she can feel when the call comes. She will have to hold them round the ribs. Red Fold gives each pair one chance to catch the note and will send both home if either misses.
-+ A bat asks {name} to name a sound that once made them run for their life. She can give that call now and teach them how to catch it before the fear takes hold. The rest of the line will hear the answer. If {name} keeps it private the bat will use the call that brought the last pair to their knees.
 ## The Open Mould | afternoon
 The clay walls of a temple bell stand open to the air. A singer with a cup of water waits on a stool. High above his head the empty bronze ladle begins to slide off the bridge.
 Snap the coat shut at the first touch of bronze on stone. The open clay keeps the first note it hears. The singer waits for the ladle to land before he gives the bell its proper note. Keep quiet and hold the fold shut all the way to the gate. Whoever spoils the bell owes a season's labour.
 - The singer tips his cup and a crack runs down it. He catches both halves. The water is running out between his fingers. He reaches towards {name}'s drinking flask. Without a drink he cannot hold the note. The ladle is already coming over the edge and the flask hangs inside the coat.
 - The founder's apprentice sees where the ladle will strike. A stone has come loose there and the ladle will bounce straight into the mould. He points to the only timber he can wedge under it and beckons {name} to take the other end. Both will be directly under the bridge when the bronze comes down.
-+ The singer mouths the name of somebody {name} once failed to protect. He learnt his first song from that person. He points to a second mould behind them and spreads both arms, asking them to cover it too. The name of their old friend is cut in the clay. A span that wide leaves barely a finger's grip on either corner.
 ## The North Gate Walk | evening
 The walk runs uphill past the last open moulds. Each captive note pulls against the felt with the weight of the ladle that made it. At the far end the watch have raised a pole to mark safe ground.
 Carry the note past the pole without opening the fold. Beyond it each candidate must let the sound go by itself so the watch can recognise the ladle. Those who bring out an empty coat go home. If a note escapes among the moulds, the first bell it spoils will be hung over the offender's bed for life.
 - A bat has caught her wing in the hinge of the gate. The watch are looking out towards the fields. She hooks a claw into {name}'s sleeve and points up at the bar. One hard push will free her. Both hands are needed to keep the felt shut and the last mould stands open at their feet.
 - A candidate falls against {name} and the two folds twist together. He begs them to keep walking with him and pull apart on the far side. If both notes go at once the watch will hear only one. He offers to let {name} go first, but his hands are already slipping.
-+ At the pole a watchman recognises {name} from a journey on which somebody else bore most of the load. He wants them to wait for that person, who has come to see them finish and is still climbing the stair. He will tell the whole watch what they owe if they go ahead. The seam between their hands is giving way.
 
 # Bouts
 custom: ring_out
