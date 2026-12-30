@@ -1,0 +1,212 @@
+## gifts
+who: clerk, magistrate, merchant, elder
+- The headman's goose arrives with a child's old shoe tied round its bad foot. | The village asks the levy clerk to count cripples kindly. | Send the shoe back stuffed with straw. Roast the bird and the lame men come for inspection.
+- A pair of inkstones comes in a box fitted for three. | The examiner leaves his price to the last candidate. | Fill the hollow with silver or sit another spring beside the same draughty window.
+- She sends the new river warden a little dam of yellow clay. | Earth will hold Water. The prefect offers cover for the missing barges. | Name the prefect's man deputy. Hire another and divers visit the wrecks.
+- An old umbrella comes back with every rib freshly spliced. | Your ally has settled every obligation between you. | Find another roof before the hearing. Expect his vote and lose by one.
+- A cutting from the judge's pear tree comes to the lamp maker in bud. | Wood feeds Fire. The judge will make your name. | Light his street on credit or see another maker's mark above the gate.
+- Five fine brushes arrive with the hair still on the hare. | The hill chief offers tribute if the clerk will do the work. | Write the petition yourself. Send instructions and receive another hare.
+- The widow gives the tax collector a brazier from Slagmouth. | Fire melts Metal. She can have his assessment overturned. | Reckon again at home or explain the figures before her furnace partners.
+- His wedding gift is a bolt of silk exactly the width of a mourning sash. | The groom's first wife's kin still expect their share. | Call on her father before the feast or creditors walk in with the musicians.
+- The general sends his old nurse a model barge with a working rudder. | Her sons may steer the grain fleet if she can still steer them. | Send it back manned with dolls. An empty deck gives the contract to strangers.
+- A red lacquer tray holds one plum for each living brother. | The youngest may divide the estate. The missing brother counts as dead. | Take the first plum or support his household another year.
+- The governor gives his retiring tutor a cushion embroidered on both sides. | The tutor may still sit in either council. | Visit both on opening day or the empty chair goes to a cousin.
+- A merchant's birthday carp comes swimming in the magistrate's own basin. | The merchant knows who bought the confiscated goods. | Return his stock quietly. Thank him in writing and he keeps the note for court.
+- The bride's aunt receives four season cakes in a box with five wells. | The groom's house leaves the centre, Earth, to her landed family. | Slip in a field deed. Without it the couple lodge with her.
+- A green shoot has put out leaves through the bottom of the prefect's gift basket. | Wood parts Earth. His pupil wants your office. | Offer a smaller post immediately or find the pupil measuring your desk.
+- The courier brings snow packed in the ashes of last summer's beacon. | Water can put out Fire. The watch captain knows who took the credit. | Share the reward before thaw or hear the true alarm time at muster.
+- Two rolls of Brushwater silk show the same patch of imperial yellow. | Both houses have bought favour from the same hand. | Compare prices in private. Wear it to court and the seller disowns you both.
+- The abbot sends back last year's calendar bound in new silk. | He wants the old rents renewed for another term. | Copy last year's figures or the temple closes its shortcut through the hills.
+- A doctor leaves a packet of seeds inside the archivist's empty medicine jar. | Water feeds Wood. A buried pedigree could save the doctor's pupil. | Fetch the birth leaf or watch a promising boy go back to hoeing.
+- The storekeeper receives a small iron weight baked inside a loaf. | Earth feeds Metal. The grain office will stand behind an honest weighing. | Break bread before the dealers or bear their shortfall yourself.
+- The inspector's mother gets the first warm quilt off the village looms. | The weavers ask to deliver before the cold assessment. | Send a cart tonight. Wait for the roll and the merchants buy the lot.
+- A school sends the prefect a beautifully carved stand for a bell. | His promised bell is now the only thing lacking. | Pay the founder or sit beside the stand at every prize day.
+- The pearl dealer wraps a single oyster in a map of the lower river. | The entire bed is available to the governor's family. | Send a diver with the answer or the next family gets the tide.
+- The visitor leaves a fine whetstone under the sleeping swordsman's sandal. | Metal cuts Wood. The orchard elder needs a champion. | Wear the sandal to his gate by dawn or he settles with the loggers.
+- The retiring judge sends the archivist a silver fish with a hollow belly. | Metal feeds Water. His last judgement can reach the archive unseen. | Return the fish full of ink or the judge burns his private copy.
+- The old minister's birthday peaches arrive in the basket he sent when you were poor. | He remembers the loan. Your son can see how little you began with. | Carry it home yourself or your son hears the sum at dinner.
+## tea and food
+- Grandmother pours the second cup into the saucer and gives it to the dog. | The beast keeper may stay. His talking companion ranks with the dogs. | Drink alone or lose the introduction by asking for another chair.
+- The youngest clerk pours for the general while the prefect holds the pot warm. | The prefect has put the purse in that clerk's hands. | Ask him what tea costs. Bargain upstairs and the garrison gets no boots.
+- A whole fish comes to table with its head towards the canal widow. | She controls the crossing now. Her sons still have knives. | Wait for her first cut or pay both sons a toll.
+- The soup reaches the frontier captain with a firm white skin. | His warning has cooled in the capital. | Ask for fresh orders or return to a fort that still expects relief.
+- A host fishes the only pepper out of the scholar's bowl. | Your hot speech can still be taken out of the record. | Supply a cooler copy before tea or stand by every word.
+- All the dumplings on the examiner's plate have their seams pinched into ears. | The cook knows the listening post is manned. | Talk of flour. Name a patron and he gets a visit.
+- The mother of the house cuts a wedding cake with the tax knife. | The dowry will be counted at full value. | Declare the hidden field or the groom inherits the fine.
+- The apothecary sweetens the bitter cup herself and takes the first swallow. | She stands surety for a watched pupil's medicine. | Take the next swallow or the ward sends both away.
+- A little straw sandal stands upright in the headman's dish of goose fat. | The levy clerk has granted the village one exemption. | Name the lame man now. Hesitate and the clerk names his nephew.
+- The judge asks the accused man's cook for the recipe twice. | A place in the judge's kitchen is open in return for testimony. | Send the cook his wages now or learn what he saw over supper.
+- A cup with the old school crest passes straight across the new master's place. | The graduates still obey the retired teacher. | Invite him to give the toast or collect subscriptions from an empty hall.
+- Two bitter rivals dip their buns in the same dish of oil. | Their quarrel leaves the oil price quite safe between them. | Buy before the toast or pay tomorrow's common price.
+- At the third course a servant brings out the travelling chopsticks. | The envoy's visit ends with this meal. | Wrap up the bargain. Ask for fruit and depart with verbal courtesies.
+- At the lantern feast a white rice ball dissolves in hot red syrup. | Fire melts Metal. The censor's objection has lost its force. | Raise the toast again or the fearful donors take their silver home.
+- The host offers the crumbling part of the salt cake to his eldest. | The monopoly can pass down only in pieces. | Name the other heirs or face a challenge at the salt gate.
+- The second infusion goes round in the order of last year's examination results. | Those marks still govern the appointments despite the new test. | Sit in the old order or lose even the old place.
+- A widow serves the inspector pears peeled in one long strip. | She can account for an unbroken line of descent. | Ask to meet the heir or waste a month looking for a gap.
+- The steward brings broth for two in a pot that takes four hands to lift. | The neighbouring houses must maintain the bridge together. | Take a handle or pay for the ferry alone.
+- A little heap of burnt rice is set beside the granary seal. | The fire loss belongs on the keeper's account. | Offer to replace it or lose the keys before dessert.
+- The magistrate blows on the merchant's tea until his own goes cold. | The merchant's business takes precedence over the bench today. | State the price of relief now or the petitioners get their turn.
+- The singer gets a second chicken before the guest of honour gets his first. | The host is buying a version of tonight. | Give the singer a better ending or live with the host's.
+- A novice serves clear water in the cups reserved for visiting scholars. | Even the Water shelves may be consulted today. | Ask for a volume by name. Ask for the key and the shelves close.
+- The prefect sprinkles earth from his own garden round a leaking wine jar. | Earth dams Water. He will stop the news at his gate. | Keep your servants overnight or answer for the story in the street.
+- A pensioner finds her favourite pickles packed neatly for the road. | Her long seat at the family table has run out. | Thank the youngest son for lodging or go hunting rooms after dark.
+- The banquet ends with one enormous bun still sealed in its steamer. | The final share belongs to whoever can bring the missing partner. | Fetch him before it cools or divide the debt among yourselves.
+## seats and doors
+- The village stool has a new foot on the side towards the ditch. | The headman expects the ditch people to have a voice. | Let their man speak or clear your own channel next flood.
+- The governor's chair stands on the seam between two provincial carpets. | He claims both banks until the survey ends. | Address him from the seam or concede your bank to his deputy.
+- The porter walks the retired judge one pace past the family boundary stone. | The family will defend his acts even outside its jurisdiction. | Ask for witnesses today or meet the circuit judge alone tomorrow.
+- A screen keeps the bride's uncle out of sight of the musicians. | His mourning stands. The wedding can go ahead without his public blessing. | Leave him behind the screen or he must stop the music.
+- The clerk lays the muster roll down the middle of the only bench. | The army takes half the available seats. | Clear a place for its captain or billet his men at home.
+- A guest is shown in through the door used for returning library books. | He is welcome to restore what he borrowed. | Produce the missing page or leave by the same door unheard.
+- The prefect rises just far enough to let his little dog underneath. | The visitor's new rank has yet to reach this house. | Use the old title here or wait standing for confirmation.
+- A chair from the sickroom is carried up to the high table. | The dying elder retains his vote through whoever sits there. | Wait for his nurse. Sit first and inherit his hospital bills.
+- The post inspector gets the low seat nearest the street. | Every departing guest will pass within his reach. | Leave together or answer his questions one by one.
+- The porter folds back both leaves for a farmer carrying a sheaf. | The harvest estimate outranks every man waiting outside. | Hear him first or set the tax on last year's yield.
+- A thick mat under the younger sister brings their eyes level. | Both heirs may speak for the shop. | Get both marks or buy the same goods twice.
+- The side gate stays open the width of a sedan pole. | A passenger may enter here on foot and unseen. | Get down around the bend or the bearers announce the visit.
+- The new teacher's desk faces the wall of painted ancestors. | His lessons are to follow the house line. | Begin with their primer or tutor only the servants.
+- Two folding chairs travel behind the envoy wherever he goes. | The hosts insist on witnesses even during a stroll. | Save private terms for a letter or have them read back at council.
+- The archivist sets a low desk astride the sill with half the drawers indoors. | You may consult what he pushes through. His assistant can still deny admitting you. | Copy from the street side. Step over and the assistant must report you.
+- The host walks his cousin to the door of the counting room. | Family favour stops where the accounts begin. | Bring security for the loan or walk home empty.
+- At court the map hangs low enough to hide the western delegation. | The west has already been spoken for in the border settlement. | Stand to correct the map or lose the pass.
+- The old abbot takes a child's stool beside the novice on trial. | Any punishment reaches his teacher as well. | Offer correction within the house or quarrel with the whole order.
+- The empty chair has its back towards the capital. | Nobody will answer for the absent lord's loyalty. | Turn it before sitting or have your seat recorded beside his.
+- The gatekeeper oils the hinges while the petitioners file inside. | The house expects them back often before a decision. | Arrange turns at the gate or spend the planting season here.
+## words
+- “Your predecessor used to know the ferryman's birthday to the hour.” | The toll collector owes a regular payment at midnight. | Ask the ferryman's age or find the chain across the canal.
+- “How fortunate that your mother still takes the garden path alone.” | The jailer knows how to reach your family. | Withdraw the charge today or hire guards for the garden.
+- “Governor, may I trouble you to move your deputy's sleeves off the soup?” | The seated governor hears his own deputy addressed in his place. | Laugh and exchange seats or learn who rises when the deputy does.
+- “Your late husband had such a good ear for bells.” | The missing captain's death can be accepted without a body. | Ask for the pension now or keep waiting without pay.
+- “We shall consider the roof as soon as the swallows leave.” | The temple will give nothing towards the summer repairs. | Buy thatch yourself or hold the rites in the rain.
+- “Such a clear voice ought to carry beautifully across the northern marches.” | One more objection earns the singer a frontier posting. | Sing something old or start packing furs before applause.
+- “I hope your books sleep better than mine in this damp.” | The auditor invites an exchange of damaging accounts. | Lend one volume or wake to a search of the stacks.
+- “Venerable Ancestor, could you still show us that turn of the wrist?” | Your juniors think you belong among the portraits. | Name a successor gracefully or perform the hardest turn with a roomful of critics.
+- “Even your stable boys have such handsome writing hands.” | The examination steward has spotted the substitute writer. | Withdraw the candidate sick or have both hands compared.
+- “We must ask the river office where the river used to be.” | The building permit will wait on a defunct office. | Lease another plot or keep paying interest on bare bricks.
+- “Only a very secure house could afford such plain gates.” | The bandit broker expects payment for leaving them standing. | Praise his watchmen and hire one or replace the gates.
+- “Has your little nephew got over his fear of green caps?” | The Curtain has already questioned somebody in the family. | Go home together. Send the nephew out alone and they try again.
+- “Please tell the cook his salt reminds me of the capital.” | The inspector recognises a restricted grade in a private kitchen. | Show the purchase slip or surrender the cellar stock.
+- “Master of Horses, how did you find our roads?” | The general has been reduced to care of the mounts. | Report on fodder or get corrected before the ranks.
+- “Even the hills must have heard of your daughter's fine root.” | The sect wants first claim before rivals arrive. | Offer a lesson today or lose the family's tuition grant.
+- “What a blessing to have two perfect copies of one seal.” | The clerk offers the forger a way into official work. | Give him the second die or he exhibits both.
+- “Your name is so short it would fit on any tablet.” | The elder expects a donation to the memorial hall. | Choose a stone or let the mason choose your bill.
+- “The bridge accounts deserve a hearing with both banks present.” | The upstream village washed away. The treasury means to keep the tolls. | Find a surviving householder or keep buying planks from your own purse.
+- “Our junior has quite mastered the unphased exercises by now.” | The visiting adult who teaches Force has overstayed his welcome. | Offer to spar outside or receive a beginner's sash.
+- “I hear your boat can carry almost anything uphill.” | The lock master wants his private cargo carried free. | Ask where to load or wait below every grain barge.
+- “What a comfort that you keep the old village names.” | The surveyor needs a witness against the new boundary. | Recite them in order or see the fields entered as waste.
+- “Madam Treasurer, will you count us in for a song?” | The merchant's wife is invited to take charge of subscriptions. | Name a modest sum first or cover the shortfall herself.
+- “The shutters here fit almost as well as those at home.” | An exile knows his host has visitors listening. | Open them and talk weather or have the conversation sent home.
+- “Your sword is wasted on the likes of us poor scholars.” | The academy will pay to have a duel cancelled. | Ask the price of a lecture or fight for nothing.
+- “Our new rice has quite the flavour of your father's last good year.” | The relief patron expects the son to match a ruinous donation. | Pledge by the sack. Offer a whole harvest and the clerk takes you literally.
+- “Your honour still has the riding seat of a young man.” | The bench wants its oldest member on circuit. | Volunteer for the near towns or draw the mountain road.
+- “Little brother, I remember the year your beard came in.” | An old debtor claims seniority before the moneylenders. | Call him elder and reschedule or be shamed for pressing kin.
+- “Such restraint in a Fire pupil deserves a public demonstration.” | The rival expects the quiet pupil to fail before witnesses. | Choose the exercise yourself or let the rival supply wet tinder.
+- “We shall discuss your wages once the estate comes out of mourning.” | The heir intends to live on the steward's savings. | Take grain in advance or work a year for condolences.
+- “Who would ever guess you began at the servants' gate?” | The matchmaker can reveal the groom's birth to his bride's family. | Introduce her as an aunt or settle her fee twice.
+## poems and old cases
+- The flautist sings the verse about a king who borrowed a spade. | Next he dug his own moat. The town refuses labour. | Hire diggers or take the first shift in silk.
+- The judge asks how many legs the goose had in the county painting. | In the old case two villages claimed relief on the same bird. | Compare the petitions first or lose both exemptions for fraud.
+- The scholar ends his couplet with the moon still in the well. | The next line breaks the bucket. The rescue fund is empty. | Pass a hat now or leave the trapped miners waiting.
+- The abbot requests the old ballad of the two left boots. | One thief wore both. The rival accusations have one author. | Compare the hands or punish two innocent novices.
+- The clerk dusts off the decision concerning the tax on shadows. | An awning once counted as a second floor. The market faces reassessment. | Roll up the cloth or pay rent on shade.
+- The envoy quotes the first half of the ode to ripe millet. | The birds came overnight. His army expects supper here. | Open the stores by consent or see them opened with axes.
+- Grandmother sings the line where the carp puts on a hat. | Next it asks for wages. She approves the talking fish's claim. | Pay it a ferryman's share or lose her vote.
+- The examiner mentions the year every candidate wrote the same fine ending. | That class sat again. He knows the essay seller. | Change tutors by tomorrow or be questioned with the rest.
+- The porter hums the march of the nine returning banners. | The tenth held the pass alone. A rear guard needs volunteers. | Send a son or surrender the family's share of glory.
+- A widow asks for the old ruling on firewood found afloat. | Whoever recovered it paid the cutters. Salvage wages come first. | Set aside a portion or the boatmen keep the wreck.
+- The governor recites the garden poem up to the opening of the gate. | Next comes winter. His hospitality ends before the snows. | Arrange quarters downhill or winter in the baggage shed.
+- The archivist reads the case of the bride who married a bridge. | Her husband's title carried its repairs. The new dignity has costs. | Inspect the timbers first or spend the dowry on piles.
+- The old tutor taps out the metre of the empty cradle song. | The next verse names an adopted heir. He knows the succession plan. | Welcome the ward tonight or lose your place as guardian.
+- The captain asks which edition gives the ending of the Salt Rebellion. | The victor rewrote it. He offers the defeated a say. | Bring a clean account by dawn or go down as bandits.
+- The host quotes the cook who measured a whole lake with one spoon. | The next line names the man who sold him the spoon. Your surveyor took money. | Change the measure before bidding or buy a lake with half its water missing.
+## clothes and colours
+- The canal judge wears yellow boots through the winter floods. | Earth dams Water. He will uphold the embankment owners. | Move the moorings now or pay for every gouge.
+- Green cuffs show under the new governor's thick autumn coat. | Wood risks Metal for the farmers. He will hear tax appeals. | Bring crop samples or lose the chance at first frost.
+- A widow turns up in the red silk of her husband's finest summer. | Fire melts Metal. She means to fight the sentence. | Offer to reopen the case or face her supporters outside.
+- The archivist wears a black winter sash to the lantern feast. | Water quenches Fire. He can spoil tonight's triumph. | Leave the disputed battle out or hear the casualty roll.
+- The master puts a white cap on the new orchard steward. | Metal will cut Wood. The old hands face dismissal. | Present the wage book or lose the whole pruning gang.
+- A teacher's gown has been let out with cloth from a pupil's house. | The family now feeds the school and expects preference. | Leave a prize for their son or lose winter coal.
+- The general's dress sword hangs from a plain packer's cord. | He stands with the baggage train over arrears. | Pay the drivers first or march without tents.
+- The examiner wears his rain cape inside out on a cloudless day. | The candidates may see the lining they paid for. His superiors see thrift. | Compliment the stitching quietly or have your contribution read out as charity.
+- A merchant wears his late partner's coat with both pockets turned out. | The estate has paid him nothing. He wants witnesses. | Acknowledge the balance or let him walk the exchange like that.
+- The governor's silk slippers have fresh straw soles sewn underneath. | He plans to inspect the wards on foot. | Lead him down the poorest lane or let him choose one.
+- The younger twin wears the elder's wedding belt to the clan meal. | The brothers have exchanged duties under an existing match. | Address the younger as groom or reopen the dowry bargain.
+- The jailer comes to dinner in sleeves too narrow for a purse. | No payment by hand will reach him tonight. | Put money on the prison meal account or leave your friend hungry.
+- The abbess has sewn a little red sun over her green collar. | Wood feeds Fire. Her school will sponsor the public recital. | Name her pupils first or rent your own stage.
+- An old officer ties his hair with the faded ribbon of a lost fort. | Survivors of that garrison expect a hearing. | Make room for their roll or have it sung outside.
+- The broker has embroidered the shop sign across both his son's sleeves. | The boy may bind the business with either hand. | Get his mark before his father changes clothes for him or bargain afresh.
+## papers
+who: clerk, magistrate, elder, merchant
+- The deed comes dated for the next Water day. | Nobody signs then. The seller is backing out. | Ask for a fresh date or arrive with silver to a locked house.
+- The clerk completes even the box for the petitioner's burial village. | The journey under orders is expected to go badly. | Get a substitute named or leave instructions with your kin.
+- A single brush stroke joins the two fields on the tax map. | One household must answer for both crops. | Separate the plots before harvest or pay your neighbour's arrears.
+- The archive number belongs to the shelf above the flood stain. | The original survives despite what the steward has sworn. | Ask for a ladder or accept his cheaper copy.
+- The levy form bears the crest of a regiment long disbanded. | The captain needs men off the current books. | Demand a live muster number or serve without pension.
+- A second sheet carries nothing except the final curl of the signature. | The writer wants both sheets kept together against additions. | Bind them at once or have the first page disowned.
+- A receipt for examination incense lists the candidate's place among contributors. | The customary gift fell below the going rate. | Buy another bundle or take the desk by the privy.
+- The judge returns the complaint folded along the accused man's name. | He can proceed if the patron disappears from the charge. | File against the steward or watch the whole case sleep.
+- The marriage register gives the bride a separate line for her boats. | Her cargo fleet stays under her command. | Put her seal on freight orders or lose the tide.
+- The inspector's copy carries the old spelling of the ferry village. | He is working from the roll before the exemption. | Find the charter or count out ten years of tolls.
+- The warrant leaves space for a very long list of possessions. | The bailiff means to recover his costs in goods. | Pay his journey money or see the beds carried out.
+- The office sends a mourning notice on promotion paper. | The vacancy is yours if you attend the funeral. | Travel tonight or let the chief mourner choose another.
+- The canal licence gives a width exactly equal to the governor's pleasure boat. | Every broader boat must unload at his brother's wharf. | Bring a narrow lighter or pay the family twice for one crossing.
+- A perfect red circle surrounds the word for temporary. | The new holder may borrow the seal for one sitting. | Return it at sundown or face a charge of usurpation.
+- The cook's bill names every guest by full examination rank. | The host can prove exactly who attended the meeting. | Settle separately before leaving or join the petition by association.
+- A petition returns with a fresh sheet sewn over the first paragraph. | The clerk offers room for a more suitable ancestor. | Start with the loyal uncle or be judged by the rebel.
+- The granary receipt is numbered one on the last day of autumn. | The keeper has opened a second set of accounts. | Ask which book goes upriver or pay into the private one.
+- The prefect writes the order in the hand he uses for family letters. | He expects family loyalty beyond the reach of his office. | Answer by his nephew or have the order denied in public.
+- A travel pass allows the bearer to return by either bank. | The inspector wants a report on the opposite shore. | Bring back landing prices or lose the privilege next trip.
+- The copyist leaves the old man's title in the present tense. | The office will accept one last direction from his sickbed. | Fetch his mark before sunset or let the heirs decide.
+- The clerk sands the witness column before anyone has touched a brush. | The witnesses have already been chosen elsewhere. | Ask to see the other sheet or travel here for nothing.
+- A red thread binds the acquittal to a blank transfer form. | The prisoner goes free on accepting a distant post. | Fill in a town or take the next vacancy on the frontier.
+- The docket has the same number as the prior winter's grain riot. | The magistrate sees one continuing offence among the bakers. | Produce the old pardon or face a second conviction.
+- The courier's expenses include the price of a boat back before dawn. | The capital expects an answer without consulting the council. | Wake the elders now or answer under your own seal.
+- The final stroke of the apprentice's name runs into the master's square. | The master accepts liability for the boy's work. | Send repairs to him or forfeit his guarantee by hiring outside.
+## silence and time
+- Three breaths pass before the elder sets down his brush. | Your proposal has room for one amendment. | Offer the cheaper figure or he writes the first one down.
+- Five breaths go by before the elder lifts his eyes. | The bargain is closed against you for today. | Bow out now or pay a caller's fee for staying.
+- The minister calls on the anniversary of your grandfather's demotion. | He offers a chance to repair the family record. | Bring out the old orders or let the disgrace stand another generation.
+- The wedding answer arrives before the matchmaker gets her shoes on. | The other family needs money before its debts become known. | Ask for a day's grace or marry into a seizure.
+- The judge lets the rain drum through the whole of the oath. | He will allow the witness to begin again. | Speak clearly in the lull or lose the testimony.
+- The host waits for the night soil cart before opening his gate. | A guest may leave under cover of its smell. | Walk behind it or greet the watchers at breakfast.
+- Nobody claps until the cook comes out of the kitchen. | The feast belongs to the one who paid for it. | Thank the cook's guild or lose the next free meal.
+- The general arrives halfway through the reading of the dead. | He will accept responsibility from this name onward. | Start a fresh column or bill the wrong commander.
+- The abbess keeps her hands folded while the collection bowl passes twice. | The family opposite must make up the missing roof money. | Give before the third round or lose the front cushion to a donor.
+- The new seal is delivered just after the last ferry leaves. | The outgoing clerk has a night to settle old scores. | Stay with the ledgers or inherit his final entries.
+- The tax man sits through milking without asking for a stool. | He intends to count the yield of every cow. | Show the sick beasts first or pay on a full herd.
+- The hall clock stops for the length of the widow's testimony. | Her allotted time has been quietly enlarged. | Call the next witness now or the steward restarts it.
+- The host spends the entire farewell winding up a child's kite. | He wants to hear what the servants say outside. | Keep your farewells sweet or have them repeated indoors.
+- A scholar arrives for condolences on the first day the family may laugh again. | He wants the widow to hear his offer without her late husband's brothers. | Invite him into the garden. Keep the gate shut and he courts the next household.
+- The scholar waits for the street bell before finishing the disputed sentence. | The scribe must leave the last words out. | End the minutes there or own the accusation yourself.
+## third people
+- A schoolboy asks the general how many beans make a siege ration. | His tutor wants the shortage acknowledged before the parents. | Give a true measure or have the class weigh supper.
+- The barber brings the old minister a sketch of this year's official cap. | The tailor upstairs is asking whether to fit a successor. | Order a lining or find your measurements passed on.
+- A fishwife delivers two baskets to the house listed as vacant. | The neighbour who paid her knows the fugitive is there. | Move him with the baskets or expect a paid visit.
+- An actor asks the censor how a disgraced man ought to walk. | The playwright offers to drop the censor's brother from the play. | Suggest a limp unlike his or hear the family laugh copied too.
+- A ferryman asks the bride which bank to call home on his tally. | Her mother has given her the choice of household. | Name a bank now or be entered under the groom's roof.
+- A delighted apprentice delivers two perfect clay impressions of a single chipped seal. | His master knows which office lent the smugglers its stamp. | Ask the boy to demonstrate or give the lender time to mend the chip.
+- A blind singer comes to collect a fee from both quarrelling merchants. | Their common patron wants the public quarrel kept lively. | Pay for another verse or let the market see the partnership.
+- The gardener asks the jailer where to plant the prisoner's favourite tree. | The family will pay for a long comfortable confinement. | Show him the yard or they buy a transfer.
+- A laundress returns the captain's shirts to his deputy's new address. | The quartermaster has already moved command down the street. | Call there in plain clothes or be turned away in uniform.
+- The gravedigger measures the living uncle's stride for a family path. | The heirs will let him choose his own place in the line. | Walk beside his favourite nephew or lie among distant cousins.
+- The noodle boy brings a double portion to a clerk working alone. | His old partner wants to share the evening's receipts. | Leave half outside or the partner comes in to count.
+- A caravan cook asks the envoy how many mouths a treaty feeds. | The mule owners need a firm length of stay. | Order provisions by the day or pay for a month.
+- A proud father recites the prefect's private verse at the school concert. | The tutor knows whose poems won the examination. | Sponsor the school library or hear the second verse at court.
+- A mason asks the governor which side of the monument gets morning sun. | The donor will pay for the first name visible at dawn. | Face his panel east or pay the mason yourself.
+- A page brings the losing advocate dry socks in the winning house's colours. | The winner offers him a way past the creditors at the flooded ford. | Wear them above the shoe or the household boat rows straight past.
+## posts and honours
+- The best swordsman becomes guardian of the walled north door. | His employer wants his sword out of circulation. | Ask for a roving patrol or spend spring guarding bricks.
+- The headman gets a silver ladle for measuring flood relief. | He must make the short grain last under public eyes. | Demand full sacks before accepting or take the blame for hunger.
+- The governor names his rival historian of the unfinished canal. | The rival may record every theft at a safe distance. | Send copies home or see the history finished without you.
+- The deaf old drummer is made keeper of the silent bell. | His company has found him a pension with dignity. | Bring the sticks on feast days or the treasury cuts the post.
+- A widow receives the right to lead the spring plough. | Her claim to the disputed farmland now has public backing. | Cut the first furrow yourself or the cousins plough across it.
+- The examiner appoints his cleverest pupil reader of anonymous complaints. | The pupil will learn which friends must be dropped. | Recognise no handwriting aloud or become the next complaint.
+- The army awards a boatman command of every vessel he can raise. | The wrecks are his to salvage at his own expense. | Choose a shallow reach or go broke commanding mud.
+- The youngest councillor is asked to fix the order of provincial seats. | Every slight will have a single convenient author. | Copy the last good plan or make enemies across the province.
+- The merchant gains the title of Father of the Western Road. | He has bought the repairs as well as the tolls. | Send gravel ahead of the collectors or face a blockade.
+- The retiring censor receives a lifetime seat beside the musicians. | His presence is required where nobody can hear his remarks. | Send objections in writing or lose them under the cymbals.
+- The palace offers the physician custody of the imperial medicine spoons. | He may inspect doses and will answer for them. | Weigh each one yourself or inherit the cook's mistakes.
+- A frontier scout becomes instructor in proper court approaches. | His friends want him in the capital during the inquiry. | Teach slowly or be sent back before he testifies.
+- The prefect gives the soup seller charge of winter hospitality. | A public kitchen has passed into private hands. | Keep the old price through frost or feed a riot.
+- The disgraced teacher wins a plaque for excellence in retirement. | His pension depends on the school staying shut. | Take pupils only as guests or lose the monthly rice.
+- The new governor is invited to carry the old man's parasol. | The province will follow whoever can honour a defeated enemy. | Keep him in shade or spend a year replacing loyal clerks.

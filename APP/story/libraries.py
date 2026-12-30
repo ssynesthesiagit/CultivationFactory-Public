@@ -164,7 +164,8 @@ def _simple(reign, land, town):
             common.append(key)
     dice.shuffle(home)
     dice.shuffle(common)
-    return [manuals.copy_of(dice, "techniques", key) for key in (home + common)[:dice.randint(4, 7)]]
+    books = [key for key in home + common if not manuals.sealed(mortal.region(land), "techniques", key)]
+    return [manuals.copy_of(dice, "techniques", key) for key in books[:dice.randint(4, 7)]]
 
 
 @lru_cache(maxsize=None)
@@ -189,8 +190,15 @@ def _stock(reign, land, title, floor):
             own = [key for key in pool if manuals.subject(kind, key).get("of") in ways]
             key = dice.choice(own if own and dice.random() < .75 else pool)
         taken.add(key)
-        books.append(manuals.copy_of(dice, kind, key, lib.get("family")))
+        copy = manuals.copy_of(dice, kind, key, lib.get("family"))
+        if _shown(lib, floor, kind, key):
+            books.append(copy)
     return books
+
+
+def _shown(lib, floor, kind, key):
+    """Without a licence, watched texts stay off the first floor and sealed ones stand only at the top."""
+    return floor == len(lib["floors"]) or not manuals.sealed(mortal.region(lib["house"] or lib["land"]), kind, key, watched=floor == 1)
 
 
 @lru_cache(maxsize=1)
@@ -206,7 +214,10 @@ def _rest(reign):
                 if key not in drawn:
                     home = manuals.subject(kind, key).get("land")
                     local = [place for place in homes if place[0] == home]
-                    land, title, _ = place = dice.choice(local or homes)
+                    place = dice.choice(local or homes)
+                    if not _shown(_houses(place[0])[place[1]], place[2], kind, key):
+                        place = random.Random(f"{reign} {key}").choice([each for each in homes if _shown(_houses(each[0])[each[1]], each[2], kind, key)])
+                    land, title, _ = place
                     rest.setdefault(place, []).append(manuals.copy_of(dice, kind, key, _houses(land)[title].get("family")))
     return rest
 

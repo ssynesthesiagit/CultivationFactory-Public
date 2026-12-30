@@ -13,7 +13,7 @@ import json
 import random
 import re
 
-from . import dead, ages, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, country, courses, creeds, crossing, danger, dao, days, doors, families, feasts, fight, forbidden, forming, games, great, groves, halls, heaven, heights, herbs, inns, insight, journal, jungle, lanes, libraries, lives, manuals, meets, mind, mortal, mysteries, pace, papers, peoples, powers, purse, roads, roots, sagas, scars, sect, signs, souls, spirits, springs, standing, stones, tales, tangles, tongues, treasures, vast, veins, walkers, walking, walls, webs, writing
+from . import dead, ages, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, country, courses, creeds, crossing, danger, dao, days, doors, families, feasts, fight, forbidden, forming, games, great, groves, halls, heaven, heights, herbs, inns, insight, journal, jungle, lanes, libraries, lives, manuals, meets, mind, mortal, mysteries, pace, papers, peoples, powers, purse, roads, roots, sagas, scars, sect, signs, souls, spirits, springs, standing, stones, tales, tangles, tongues, treasures, vast, veins, views, walkers, walking, walls, webs, writing
 from .world import COUNT, DAY, DEEP, GONE, HOUR, World, clock_label, named, plain, recaps, tale, without
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says, where they go and when. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -50,6 +50,7 @@ HOW TO WRITE
 - Nothing sexual happens in this story or is spoken of in it, whoever asks for it. Love shows in what people do for each other.
 - The world is hard and fair. People refuse, cheat, leave and die. Nobody owes the character a warning, but what they would plainly see and feel there is told before it counts; then let it land. Death is permanent.
 - The RECORDS are true. Never contradict them. Whoever is dead stays dead, whatever is lost stays lost. Use the people and places in them before you invent new ones.
+- People speak their prejudices sincerely, in passing. Never preach or correct them.
 - Secrets in the records are for you. Let them shape what people do; reveal one only when the player earns it.
 - A mortal has no qi and no arts, only wits, hands and a little training. A cultivator has the arts written down for them, which do what is said there, up close and in the flesh; anything else they try with qi stays a warmth under the skin.
 
@@ -511,7 +512,7 @@ class Scene:
         data, has, things = one["data"], one["body"], self.items(one["id"])
         scores = " ".join(f"{key} {mortal.signed(mortal.mod(score))}" for key, score in has["scores"].items())
         is_ = f"cultivator at {mortal.rung(has['level'])}, on {self._walks(one)}, {data['aspect']}, by the {has['method']}" if has["level"] else "a mortal without qi"
-        stands = "; ".join([is_, *self.stands(one)])
+        stands = "; ".join([is_, *self.stands(one)]).rstrip(".")
         lines = [f"{one['name']}, {peoples.called(one)} of {data['age']}, {data['background']}, {stands}. "
                  f"{'Dying. ' if data.get('dying') else ''}HP {mortal.hp(one)}/{has['hp']}. {scores}. Trained in {', '.join(mortal.trained(one))}.",
                  *peoples.sheet(one), *roots.settled(one), *data.get("knacks", ()),
@@ -558,6 +559,9 @@ class Scene:
             out.append(f"once of the {data['was']}, and out of it for good")
         out += halls.known(self.world, one) + caves.known(self.world, one)
         out += [f"on the path of {path}. {self.land['paths'][path]}" for path in one["body"]["paths"] if path in self.land["paths"]]
+        if self.land["register"] and "aspect" in data:
+            way = dao.leads(one)
+            out.append(f"If the {way} comes out here: {self.land['register'][way]['says']}")
         if home["speech"] != self.land["speech"] and tongues.known(one).get(self.land["speech"][0], 0) < tongues.STEPS[3]:
             out.append(f"a stranger here, from {home['name']}")
         return out
@@ -590,7 +594,11 @@ class Scene:
             text += f" A cultivator at {mortal.rung(level)}" + (f", {one['data']['dao']}, on the path of {one['data']['path']}." if "path" in one["data"] else ".")
             text += f" They follow a version of it, {dao.versions()[own]['name']}: {arts.gist(arts.art(own)['text'])}" if "dao" in one["data"] and (own := dao.follows(one)) in dao.versions() else ""
         text += f" One of {one['data']['circle']}." if "circle" in one["data"] else ""
-        text += creeds.voice(self, one) if fully else ""
+        if fully:
+            text += creeds.voice(self, one) + views.voice(self, one)
+            row = self.land["register"].get(one["data"].get("dao"))
+            if level and row and row["standing"] in ("watched", "sealed", "foreign"):
+                text += f" If their Way comes out here: {row['says']}"
         text += spirits.speaks(world, one)
         if one["data"].get("lies", 0) > world.now:
             text += " Was beaten to the ground in a fight today, and can hardly stand."
@@ -628,9 +636,9 @@ class Scene:
         something happens. ``meaning`` is that of the last passage. What counts most stands last, closest to what is asked."""
         world, place = self.world, self.place
         spoken = " ".join(line["text"] if line["kind"] == "gm" else line["text"].title() for line in self.lines[-6:])
-        there = self.people()
-        with_them = [one for one in there if named(one["name"], self.last)]
-        self.apart = [one for one in there if one not in with_them][:8]  # they have no part in it so far
+        present = self.people()
+        with_them = [one for one in present if named(one["name"], self.last)]
+        self.apart = [one for one in present if one not in with_them][:8]  # they have no part in it so far
 
         reborn, born, life = "past" in self.actor["data"], "born" in self.actor["data"], self.land["standing"].get(self.rank, {}).get("page")
         sure = [book.ref(self.books[-1], name) for name in (place["name"], *[one["name"] for one in with_them][:2], life, born and "The peoples here") if name] + [book.ref("everywhere", "Reincarnation")] * reborn
@@ -688,6 +696,8 @@ class Scene:
         out.append("HERE\n" + ("\n".join([*(self.person(one, False) for one in self.apart), *(self.person(one, True, meaning) for one in with_them)]) or "- nobody known by name")
                    + (("\nLying here: " + ", ".join(item["name"] for item in lying if item not in hidden)) if len(lying) > len(hidden) else "")
                    + ("\nHidden here, and known to you alone until you are told that it is found: " + treasures.told(hidden) if hidden else ""))
+        if custom := views.manners(self, present):
+            out.append(custom)
         self.shown = {one["id"] for one in (*with_them, *self.apart, *dead, *kept, place, *self.players)}, pages
         return "\n\n".join(out) + f"\n\n{self.story()}\n\n"
 

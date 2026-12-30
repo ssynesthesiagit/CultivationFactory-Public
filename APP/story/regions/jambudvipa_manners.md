@@ -1,0 +1,44 @@
+## closing a bargain
+- “Would your ox object to being delivered on Tuesday?” | The buyer accepts the price pending delivery. | Argue the day or spend another hour discussing oxen.
+- The dealer asks the only named crow to step outside. | He wants to bargain below three witnesses. | Talk freely now or pay the crow to come back.
+- “Done,” says the aunt in front of the entire wedding. | The terms just became binding on her. | Repeat your part or find yourself sued before cake.
+- A spice seller agrees with your first figure without tasting anything. | She wants you gone before the good stock comes. | Walk away or buy yesterday's sweepings at full price.
+- The porter asks which uncle might perhaps be paying. | He needs a real promise before lifting anything. | Name yourself aloud or carry the chest upstairs alone.
+- A broker calls two passersby over to admire your parrot. | The named bird completes his set of witnesses. | Mind your verbs or own a very expensive cage.
+- The cook stuffs a soft bun into his employer's mouth. | The drunk is about to promise too much. | Change the subject or the kitchen blames you tomorrow.
+- “How far could your purse walk without the rest of you?” | The guide wants a deposit for the dangerous stretch. | Leave coin with the gate cook or travel only as far as lunch.
+- A merchant tears your bill up while praising the paper. | She wants spoken terms the neighbours can enforce. | Gather witnesses or go home with pretty scraps.
+- The cloth seller argues down the price you offered him. | He thanks you for sending him good customers. | Defend his workmanship or embarrass him into taking full price.
+## under the dome
+- The neighbour starts her flour line at your end this morning. | She needs help completing her nine turns. | Join your lines carefully or answer for the gap.
+- A guard says simply “Inside” and drops the fruit he was peeling. | Something has come within reach of the gate. | Cross now or watch the doors meet from outside.
+- “Does your grandfather still draw as neatly as that?” | Your family has left a doorstep smudged. | Find the broken promise or hear neighbours naming candidates.
+- A householder puts a second bowl of flour by his door. | He invites the lodger into the work of citizenship. | Take tomorrow's turn or keep paying the stranger's rent.
+- The roof boy beckons with a fistful of wet lime. | Your dry patch has the best view of the breach. | Make room or have him climb across your awning.
+- “Which gate would you give us in exchange for yours?” | Your city has insulted theirs by offering protection. | Praise a local defence or lose your welcome.
+- The bell keeper gives you the stick while tying his sandal. | He needs relief for one full round. | Keep the beat or explain the missed stroke to the ward.
+- “Have you seen the rain from the other side?” | The landlord declines to lodge you another night. | Collect your bedding or find it outside the curve.
+- A porter scratches a little roof over your name in dust. | He can vouch for an address inside. | Follow him home or face the gate questions alone.
+- The watch captain asks what colour your roof looks from underneath. | He suspects you sleep outside on an inside pass. | Describe the rafters or get sent to join the outer queue.
+## the benches
+- The crocodile on the sixth Bench draws a long breath. | Your objection must wait till he finishes. | Sit very still or lose the rest of your hearing.
+- The judge offers the witness a bowl large enough to swim in. | The fish has full standing in this case. | Address it directly or repeat the evidence after lunch.
+- “Is the dream here to answer questions in person?” | The bench wants the dreamer's source examined. | Call the sleeper or lose that part of the claim.
+- An advocate takes the chalk and draws another stair beside yours. | Your method deserves a serious rival demonstration. | Show the first step or yield the crowd to him.
+- A widow asks the price of hearing her husband's case twice. | She disputes the new claimant's earlier life. | Bring a memory only kin could know or lose the estate.
+- The clerk asks whether the god stood upstream or down. | The divine account needs an ordinary check. | Give a location or see it filed as hearsay.
+- Two disputants invite a lime seller to sit between them. | They want a judge of insults with no stake. | Score the wit fairly or become their next subject.
+- “Can we hear that once without your beautiful adjectives?” | The court suspects the witness of selling a tale. | Give the bare distance or pay for wasted time.
+- The elephant lifts one edge of the market awning with his trunk. | The Bench wants every stallholder to hear this ruling. | Stop haggling or miss the new weight of a pound.
+- A scribe closes his book midway through a splendid objection. | The objector has run out of paid time. | Put down another copper or save the ending for the street.
+## company
+- “Who taught you to be wrong so early in the morning?” | Come share breakfast and defend your opinion. | Pull up a stool or miss the fresh cakes.
+- A scholar asks your mule for a better version of yesterday's lecture. | You bored him past the bounds of friendship. | Give one good example or dine among the drivers.
+- The innkeeper hangs your best insult above the serving hatch. | Your wit has earned a night's lodging. | Supply a fresh one tomorrow or pay in coin.
+- The pupil lays a question across your path in flower petals. | She wants instruction beyond the public lesson. | Answer with a harder problem or lose her to another stair.
+- A host invites you to correct the family history over supper. | You are being welcomed as an intimate. | Find one small error or eat to the end of time.
+- A healer cuts the argument short with one word, “Boil.” | Somebody has recognised what is in the well. | Put the kettle on before asking who or share the next bed in the ward.
+- A singer returns your compliment in the metre of a funeral bill. | You mistook hired mourning for a street performance. | Pay the proper wage or hear your name in rhyme.
+- The ferry carp asks whether your boots have paid separately. | It thanks you for removing the mud. | Wiggle a toe in answer or get the whole joke explained.
+- “Perhaps your city has a use for that story.” | The listeners here have heard quite enough. | Give up the floor or compete with the dinner gong.
+- The old cook challenges you to improve his mother’s pickle. | He wants your company again next season. | Leave a jar to ripen or let the invitation lapse.

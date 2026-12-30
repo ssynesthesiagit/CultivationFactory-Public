@@ -123,6 +123,16 @@ def aspects() -> dict[str, dict]:
     return {name: way for name, way in every().items() if way["grade"] == 1}
 
 
+@lru_cache(None)
+def common(land: str) -> list[str]:
+    """Those that people of a land walk in the open."""
+    register = mortal.region(land)["register"]
+    if not register:
+        return list(aspects())
+    shares = {"proper": 12, "trade": 4, "lower": 3, "watched": 1, "sealed": 0, "foreign": 0}
+    return [name for name in aspects() for _ in range(shares[register[name]["standing"]])]
+
+
 @lru_cache(maxsize=1)
 def versions() -> dict[str, dict]:
     """The versions of the Ways that somebody can follow, by key."""

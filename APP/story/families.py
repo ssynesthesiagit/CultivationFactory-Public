@@ -105,7 +105,7 @@ def met(scene, prose: str) -> None:
             if old and "family" in old["data"]:
                 continue
             place = scene.place if plain(name) in said else roads._same(world, "place", key, one["town"])
-            data = {"family": one["title"], "level": level, "path": one["path"], "dao": mortal.chance.choice(list(dao.aspects()))}
+            data = {"family": one["title"], "level": level, "path": one["path"], "dao": mortal.chance.choice(dao.common(key))}
             if old:
                 world.change(old["id"], about=looks, hidden=secret, data=old["data"] | data)
             else:

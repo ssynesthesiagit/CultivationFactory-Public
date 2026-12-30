@@ -3,7 +3,7 @@ name: Linghu of the Long Grave
 order: clan
 size: great
 line: If the Emperor breaks a promise his grandfather made you, the Linghu can raise Grandfather's army to make him keep it.
-creed: We make sure a soldier's family still gets fed when the emperor who hired him dies. Forty-one emperors still hear cases in their tombs. Each evening you'll take them their dinner and read out the day's complaints. We'll teach you to march an army out of its graves if that's what it takes to get a widow paid.
+creed: We make sure a soldier's family still gets fed when the emperor who hired him dies. Forty-one emperors still hear cases in their tombs. Each evening you'll take them their dinner and read out the day's complaints. We'll teach you to march an army out of its graves if that's what it takes to get a widow paid. The law calls that a crime. The Throne looks away because forty-one emperors have asked it to, and no good house will sit at our table.
 law: Never turn your back on a tomb or give it false good news.
 trial: Take a dead minister his supper. You'll have to pass through all nine doors of the great tomb and come back with the dishes. Swear service for a white coat, a mat above the kitchens and a place on the evening round.
 host: a stately woman with cropped silver hair and a porter's shoulders

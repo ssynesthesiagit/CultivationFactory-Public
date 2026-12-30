@@ -1,0 +1,44 @@
+## the bowl
+- The sailor cuts the fish and turns the bowl your way. | Will you take my watch when I'm sick? | Choose a piece or leave him looking for a bowl mate.
+- Two hands carry one empty bowl back to the cook. | Their last shared meal has ended the partnership. | Change the watch list or leave a sick berth uncovered.
+- The cook sets your old bowl within reach on a low shelf. | You can still make up for ten days. | Bring your mate back or see strangers eating from it.
+- “You miserable excuse for a corpse.” A prawn lands in your rice. | Thanks for hauling me out alive today. | Complain about its size or endure a tearful accounting.
+- The captain tips his drinking share into a clean bowl. | He offers a promise before the watch. | Listen for the tide before drinking half or accept a loose deadline.
+- A guest leaves a bright little moon of tea behind. | He keeps a sip of luck for the crossing. | Clear the cup quietly or frighten him by pressing the last drop.
+- The cook makes a Dry Sound sign over the scraped pot. | Supper is finished for this whole watch. | Answer in kind or stand hungry at an empty hatch.
+- A deckhand pushes the larger half back across the bowl. | You have shorted yourself once too often. | Eat your share or be reported sick to the cook.
+- The pilot keeps chewing through the most interesting part of supper. | One pupil alone may hear the road. | Move your stool away or lose your berth for listening.
+- The cook takes your bowl back and paints the blue line lower. | Easting thinks your feet ready for rougher service. | Carry the next meal without spilling or stay below with the pots.
+## hauled aboard
+- “Where are the rest?” comes before anybody asks your name. | The boat is ready to go back out. | Point first or lose the last light telling your story.
+- The rescuer drops a dry shirt straight over your head. | You have a place in the Dry Loft. | Wear it till you own another or shiver through the tally.
+- A clerk offers you chalk beside a wall of tools. | Draw a trade by which kin can find you. | Choose carefully or old creditors arrive before your family.
+- The Boat Keeper lifts a little bone tiller over the crowd. | A cry outside the reef needs hands now. | Jump aboard or hear the launch leave without you.
+- The Road Captain shakes the silver float clear of her net. | Every boat in haven is wanted outside. | Cast off now or explain your dry hull at the inquiry.
+- The newest survivor gets the stool beside Captain Lin Su. | She wants the drift described while still fresh. | Trace it on the table or send rescuers searching blind.
+- The man you saved holds your oar out across both palms. | Your debt is clear. He asks you to stay freely. | Take the oar or have your bag carried ashore.
+- The shirt owner brings a needle instead of an empty bag. | Keep the shirt. The owner means to mend it. | Hold out the torn cuff or miss a free repair.
+- The widow buys a long wick and asks for your best oil. | Her missing hand gets another night of waiting. | Light it together or leave her watching the bowl alone.
+- A Net Hand sets his little wooden bowl beside your bare feet. | He asks you to tell the others how you stayed afloat. | Show the trick now or let another crew try it in the dark.
+## the road
+- The pilot lets you rub sand from the lead between your fingers. | She invites a guess at the ship's position. | Compare the tray before speaking or lose her trust.
+- The loose line stands straight down and the helmsman drops his joke. | The downrush has taken hold beside you. | Pull for green over sand or follow the rail under.
+- A sailor takes the little bell off your sounding lead. | The Chasm will tell other ships our business. | Work quietly or give away the turn to pursuers.
+- A pilot covers a patch of stars with a scrap of sail. | You may try for a lesson in the road. | Hold course on the gap or go back to bailing.
+- The lookout comes down asking for another pair of eyes. | Something has come up beyond the true drop. | Get your shoes on or run over shell barefoot.
+- “Which day?” The mate answers by scratching his ear with a spoon. | He refuses to name a day of arrival. | Ask how much rice remains or hear kitchen nonsense.
+- The helmsman takes your whistled tune up with his teeth shut. | Stop spending the luck of the ship. | Hum instead or lose your turn on deck.
+- The pilot sings the first turn slowly into your good ear. | He cares whether you make it home. | Sing it back exactly or leave the next turn unlearnt.
+- A basket with a tiny sail bumps alongside your oar. | A homebound crew wants its letters carried onward. | Reach for it or take the next one in earnest.
+- The mast sitter offers you half the plank over deep water. | You may share the costly place for practice. | Sit lightly or pay for the whole crossing yourself.
+## ashore
+- A naga lays a wet writing board beside your wandering finger. | You have come too close to a family scale. | Practise on wood or apologise to every cousin present.
+- “How many pillows have we got left over?” asks the mate. | He needs sleeping places assigned without a head count. | Report by empty bunk or have the crew blame you for bad luck.
+- A trader puts a different flag on top of your bundle. | He offers passage under colours welcome at the next port. | Hoist it offshore or pay the hostile harbour rate.
+- The first mate hands your sea bag down before the gangplank lands. | Your time on this crew is over. | Go with the bag or chase it along the quay.
+- A harbour cook switches from quay talk to his grandmother's speech. | The pearling dispute has become a family matter. | Fetch your own speaker or accept his account of ownership.
+- The laundress puts a damp shirt into the owner's outstretched cup. | Anybody wanting dew must wring their share. | Twist before sunrise or buy drops from the cook.
+- A pilot offers to tell you how he died last winter. | You have asked too much about his life ashore. | Laugh and buy supper or dine without a pilot.
+- The escort captain points to the bare socket for another mast. | He suspects you mean to outrun him. | Show the stowed spars or pay for two masts.
+- A captive gets first bid on his own bag of rice. | Kindly Bay will let him provision the return. | Buy it now or follow the sack to market.
+- The lender at Split Cape asks who would sail with you again. | She will take a good name as security. | Bring an old shipmate or find your own crew.

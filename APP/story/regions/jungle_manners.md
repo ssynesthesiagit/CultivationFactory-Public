@@ -1,0 +1,44 @@
+## the thread
+- The guide rolls one knot between finger and thumb and says your name. | One hearth has asked for you alone. | Leave your brother here or both of you walk back.
+- A honey seller asks how well your bow likes its wrapping. | Keep the weapon covered beyond the thread. | Tie it tighter or take your hunt back outside.
+- The guide turns your knot over and starts talking about figs. | Your request to visit another fire is refused. | Eat where invited or get company back to the edge.
+- A woman holds your empty honey jar out over the raft. | She wants use of it for the return trip. | Name a small favour or watch it go back empty.
+- The hunter asks who eats you while he guts a fish. | Tell him where your kin and obligations lie. | Name a hungry relation or spend supper among strangers.
+- “Did your grandmother see that with both her eyes?” | Your story needs somebody to stand behind it. | Give the source or wait for everyone to laugh.
+- The guide sets your pack down and goes back alone. | You may now ask the elder about learning. | Ask again yourself or leave with only a good meal.
+- A boy wears your copper through a hole in a leaf. | Your offer of money has delighted the wrong person. | Offer some work or carry your own load upriver.
+- Two sets of footprints join yours on the third morning. | Your watchers are ready to be met. | Sit where they can see your hands or walk another day.
+- The last paddler greets you with your full name and perfect courtesy. | You have worn out the welcome at this hearth. | Get in the boat or wake beside cold ash.
+## taking the fire
+- An old woman asks where you sleep while rolling up your hammock. | The village moves today and wants you along. | Take the other end or follow the dogs on foot.
+- The aunties argue over two fruits while wrapping live coals in bark. | You may still choose which river we take. | Bring a ripe sample or walk till their fruit is ready.
+- A hunter hands you a tuft of hair longer than his arm. | The village must come to the kill. | Carry fire towards the tracks or miss the first cutting.
+- A fisher lays two identical dream fish side by side in mud. | Two sleepers saw the same warning last night. | Lift your gear high or leave it to the flood.
+- A fisherman cups a hand behind his ear where the frogs were singing. | The bank has gone quiet around us. | Get off the mud or be last into the trees.
+- A grandmother tells the loud chief where his servants have gone fishing. | He has given one order too many. | Laugh and help pack or find the village gone.
+- The lead canoe noses aside to let your crooked little boat past. | They will follow your choice of channel today. | Pick by the current or lose the boats behind you.
+- The mourners lean the cold hearth stones against a single tree. | This sleeping place belongs to the dead now. | Take your embers elsewhere or find yourself sleeping alone.
+- A man plants a yam while telling you about his bad knee. | He wants a hand on the next crossing. | Offer your shoulder now or find his fire still burning behind.
+- Two old friends divide a coal between three curls of bark. | The feast has made three villages out of two. | Choose whose dogs to follow or lose your sleeping mat.
+## kin and hunger
+- A grown hunter brings the smallest cutting bowl to the banyan. | He asks to join your family at Underleaf. | Show him a root or leave him asking in that small voice.
+- The cook at High Pot puts two hands on the long spoon. | That mouthful is the last one tonight. | Let go with your teeth or lose the handle to hunger.
+- Auntie gives your portion of sour lime to a cousin within earshot. | She is calling you back to your own name. | Claim the bigger half or your kin keep singing till dawn.
+- A mourner at Milk Steps lets water run through both hands. | The pull has taken the dancer too far. | Wade in dressed or lose your partner downstream.
+- The drummer sings your promise back a little slower at the end. | Check how long your people must feed mine. | Correct it now or keep a whole family through fruiting.
+- The bride nudges one last place clear in the little boat. | She wants your uncle aboard before he makes demands. | Fetch him quickly or hear what he wants from shore.
+- A tiger guest accepts a fringe of reeds across his knees. | The dogs may come close and know him. | Leave the reeds there or spend the meal separating dogs.
+- A milk healer draws your crooked paddle in the mud beside a fine straight one. | She thanks you with the pick of her family's paddles. | Choose the lighter one or carry home the one they tease you with.
+- The fisher cuts his good net apart beside yours at the ford. | The beast expects a first fish from each net. | Free your own first catch or wait another crossing.
+- A cook asks how you managed to burn the wet side of a fish. | You have finally earned the right to be teased. | Blame his fire or get polite portions again tomorrow.
+## what carries
+- A runner says there was a little water above the hammocks. | The flood has taken the whole sleeping place. | Bring boats instead of blankets or leave people in trees.
+- The elephant backs away from the bone on your palm. | Your dead cannot safely rest in this ground. | Carry the ash onward or risk a hungry return.
+- The caller's daughter rests a flat hand between his shoulders. | She is ready to take the next breath for him. | Make room behind her or miss the change of call.
+- A watcher gives you a spotted leaf and points across the valley. | Check the cat tracks on a second hill. | Bring an actual print or start a flight from foliage.
+- The elder puts the free end of your wrist cord in a friend's hand. | That friend must bring you back from the trial. | Teach them your name now or hear the wrong one later.
+- At night your guide calls the great cat a badly folded blanket. | Keep its daylight name away from this camp. | Use the joke or be moved beyond the firelight.
+- A Vanara peels a fruit and offers you the unripe end. | Guess when this tree will feed us again. | Give a season or lose your chance to learn the round.
+- The ash walker asks what your uncle liked with fish. | You may speak for him while the fire burns. | Tell a true kitchen story or let a stranger remember him.
+- The second drummer fits your name into the gap between paddle calls. | The far bank wants you to hear a promise. | Cross before they sing it through or inherit somebody else's account.
+- The hunter leaves the best cut beside a trail nobody uses. | Somebody who never came back still eats here. | Pass without calling out or bring their hunger home.

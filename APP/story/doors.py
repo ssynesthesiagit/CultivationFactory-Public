@@ -119,4 +119,4 @@ def view(scene) -> dict | None:
     """For the player."""
     if not (land := _open(scene)):
         return None
-    return {**{key: land[key] for key in ("sect", "order", "creed", "law")}, "line": land["known"], "trial": land["starts"]["trial"] if scene.rank != "sectless" else "", "shut": _shut(scene, land)}
+    return {**{key: land[key] for key in ("sect", "order", "entry", "creed", "law")}, "line": land["known"], "trial": land["starts"]["trial"] if scene.rank != "sectless" else "", "shut": _shut(scene, land)}

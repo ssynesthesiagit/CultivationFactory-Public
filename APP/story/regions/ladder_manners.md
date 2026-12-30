@@ -1,0 +1,44 @@
+## at a mouth
+- The guide knocks once and holds his knuckles against the rock. | Wait here while the first tenant answers. | Keep your lamp still or start the asking over.
+- Two short knocks come through the abandoned shaft wall. | The Loose Stones inside are doing well. | Go on with your work or waste their air answering questions.
+- Three quick taps and one long one shake dust from the prop. | The diggers forbid anybody to come through. | Withdraw along your line or join the trouble inside.
+- A slow steady beat travels through the blade of your spade. | A buried crew wants you digging right here. | Mark the spot at once or lose them when the beat stops.
+- The listener holds a spoonful of fresh milk outside the opening. | She suspects a branch of the Sour Mouth. | Wait for curds or carry spoiled provisions all week.
+- A host cups his hand round the flame before you speak. | Your voice carries dangerously far in this hole. | Lower it or conduct your business on the cliff.
+- The elder asks who taught you that turn of the wrist. | He needs your knocking lineage before admitting you. | Give a teacher's name or sit outside with the packs.
+- The guide lays your palm where his cheek rested on the wall. | He wants another opinion on the tapping inside. | Give the count quietly or send a search party to the wrong shelf.
+- The lamp leans and everybody sits down in mid sentence. | The evening draw has begun at this mouth. | Hook on quickly or lose your feet to the wind.
+- The miner puts one crumb in a crack before dividing lunch. | The first tenant has taken its share. | Eat yours exactly or return the difference before leaving.
+## on the line
+- “Six strands. Five sound.” The porter waits under the load. | He needs a decision about the frayed line. | Order a replacement or own the cost of a fall.
+- The new partner sits back hard against your belay. | She accepts you as the person holding her. | Take the strain or lose the partnership before climbing.
+- A porter lays his single glove on your folded coat. | Watch my gear while I run the doctor up. | Sit on it or answer for a guild glove.
+- The leader uncoils only enough rope to reach your boots. | You are to follow directly behind him. | Tie in short or be left at this turn.
+- A Heitan smith hangs your broken link over his own fire. | He accepts blame for a cold middle. | Bring the rest of the chain or keep climbing on doubtful iron.
+- A driver turns both pack mules broadside on the landing. | This plank is closed until the sway stops. | Wait uphill or back your load down in public.
+- The carrier says “It held” and passes you the next coil. | Your splice has earned another day's wages. | Start the next length or yield the job to another.
+- The last climber puts the cut end in your palm. | You left too little tail on that knot. | Retie it before witnesses or climb alone next time.
+- A gloved hand stays open beneath the swinging glass basket. | The guild wants payment for the careful lift. | Count it out now or carry glass yourself upstairs.
+- The belayer asks your weight with every pocket full. | He offers to take you up as you stand. | Give the whole figure or be weighed before everyone.
+## the rungs
+- An empty hook hangs beside the only free place at supper. | That seat belongs to somebody who fell. | Find another perch or be asked to name the dead.
+- The house hook faces the wall above a pile of freight. | The guild has refused the whole household. | Hire outside hands or wait beside your undelivered goods.
+- A porter raps the wall beside your belt with his nail. | Your own hook needs attention right now. | Check it yourself or discover the fault in midair.
+- The net owner holds your dropped axe halfway up by its haft. | He offers the usual half price return. | Pay before he tires or shop for another axe.
+- A letter comes climbing back up with its string still tied. | The catcher has respected the privacy of your house. | Lower a greeting. Offer money and you accuse him of reading.
+- The neighbour points out a fine view straight ahead after your cup falls. | Looking down would insult the people below. | Admire the fog or hear the new owner name a price.
+- An innkeeper dangles a single rope end beside the rented hook. | A hammock costs extra for the night. | Ask for cloth now or sleep hanging by your belt.
+- The clerk calls out your weight again with the cheese included. | He invites a correction before assessing the difference. | Empty the disputed pocket or pay on the cheese.
+- A speaker at Toll Landing changes feet and sits down. | The floor is yours for one leg's worth. | Stand promptly or let the other claimant finish first.
+- An old woman takes her net in while you unload. | She will forgo whatever falls from your basket. | Thank her by securing it or lose goods several floors farther.
+## sharing a shelf
+- The cook scrapes a last fleck of butter onto your thumb. | Your full share has reached you down to the crumb. | Lick it clean or embarrass a careful host.
+- A neighbour comes with an oil spoon the size of yours. | The lamp loan can be settled tonight. | Fill it level or remember the remainder another winter.
+- The visitor folds his blanket to the width of a boot. | He asks for very little sleeping space. | Move a pot aside or send him down before dark.
+- A salt cutter passes the lantern to your family's niche first. | He remembers a kindness to his own dead. | Keep the glass clean or spoil the next family's turn.
+- The charcoal burner offers you a sniff from inside his sleeve. | He wants a second opinion on the kiln. | Name the smell quickly or let the whole burn run past readiness.
+- The host chalks your family's knock on the outside of his door. | Your people have standing leave to visit. | Show them the mark or they wait outside through supper.
+- The host lowers your pack one rung during breakfast. | He needs the sleeping ledge cleared today. | Follow the pack after tea or fetch it from below.
+- A climber leaves the warmer half of a stone beside you. | Your watch in the cold has been noticed. | Take it against your coat or waste the stored heat.
+- The lamp keeper pinches out his wick while yours still burns. | He trusts your oil for the way back. | Walk together or pay for a fresh light below.
+- A voice from the next shelf gives the depth of your snore. | You have kept the whole ledge awake. | Turn over now or rent a blind hole tomorrow.
