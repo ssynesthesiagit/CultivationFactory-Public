@@ -4297,7 +4297,7 @@ async function buildFightBuilder() {
   if (maps.default_arena_id) mapSelect.value = maps.default_arena_id;
   const skillSelect = document.createElement("select");
   skillSelect.innerHTML = '<option value="personal">Each fighter’s own effort</option>' + COMPUTER_SKILLS.map(([title], index) => `<option value="${index + 1}">${title}</option>`).join("");
-  skillSelect.value = "personal";
+  skillSelect.value = String(COMPUTER_SKILLS.length);  // a fight at the table is a test of strength unless one says otherwise
   const rules = document.createElement("details");
   rules.className = "tt-prefight";
   const summary = document.createElement("summary");
