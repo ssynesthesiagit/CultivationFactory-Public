@@ -3,6 +3,7 @@ import pytest
 
 from combat import needle, save_context, typed_executor
 from combat.gate2_runtime_models import Position, ReactionDecision
+from combat.paid_relocation import Destination
 from tests.athletics_sweep_support import BOW_KIT
 from tests.foundation_fight import ALLY, FOE, ME, ActionIntent, Fight, mechanics, picking, ready, script, use
 
@@ -220,12 +221,28 @@ def test_a_readied_ability_goes_off_when_its_moment_comes(monkeypatch):
         assert not bears(f.me, "readied") and f.me.concentration is None
 
 
+# Why: the two most wanted readied acts: get away once an enemy has attacked me (hit or miss), and not when it attacks a friend.
+def test_a_readied_teleport_answers_only_an_attack_on_me(monkeypatch):
+    f = Fight(["tianxia.talent.void.empty_step_bonus_action_20_ft_1_cp_stamina"], cl=10, cp=9)
+    f.foe.position, f.ally.position = Position(x=4, y=6), Position(x=5, y=6)
+    hold(f, monkeypatch, "empty step", "attacked you")
+    monkeypatch.setattr("combat.paid_relocation.ask_destination", lambda ctx, reach, **how: Destination(Position(x=0, y=6), True))
+    start = f.me.position
+    for target in (ALLY, ME):
+        f.e.state.current_actor_id, f.foe.action_available, f.me.reaction_available = FOE, True, True
+        blow = next(c for c in f.e.legal_candidates() if c.display_name == "Unarmed Strike" and target in c.target_ids)
+        script(f.e, [2] * 40)  # it misses
+        f.e.execute_intent(ActionIntent(intent_id=f"blow{target}", decision_id=blow.decision_id, candidate_id=blow.candidate_id, actor_id=FOE,
+                                        state_version=blow.state_version, target_ids=blow.target_ids, destination=blow.destination))
+        assert bears(f.me, "readied") is (target == ALLY) and (f.me.position == start) is (target == ALLY)
+
+
 # Why: "keep Focus if it does not happen": a readied weapon attack of this fighter is paid for only as it is made; and what works on my own hits
 # rolls one die again once a fight, for the readied shot only.
 def test_a_readied_shot_keeps_focus_and_may_roll_again_on_a_hit(monkeypatch):
     f = Fight([SNIPE, part("#phasic_shot"), "insight.patient-trigger"], cl=9, primary="Qi", kit=BOW_KIT)
     f.foe.position, f.foe.armor_class, f.ally.position = Position(x=10, y=6), 10, Position(x=11, y=6)
-    hold(f, monkeypatch, "snipe shot", "phasic shot", "has attacked")
+    hold(f, monkeypatch, "snipe shot", "phasic shot", "has attacked anyone")
     assert f.me.resources[FOCUS] == 1 and f.me.concentration is None and bears(f.me, "readied")
     blow = next(c for c in f.e.legal_candidates() if c.display_name == "Unarmed Strike" and ME not in c.target_ids)
     f.me.reaction_available = True
@@ -245,7 +262,7 @@ def test_an_automatic_defence_asks_before_it_takes_the_reaction_of_a_readied_act
         return ReactionDecision(checkpoint=checkpoint, reactor_id=reactor, reaction_source_id=source, selection="USE" if source.endswith("combat.ready") else "DECLINE")
     for held in (False, True):
         if held:
-            hold(f, monkeypatch, "snipe shot", "phasic shot", "has attacked")
+            hold(f, monkeypatch, "snipe shot", "phasic shot", "has attacked anyone")
         monkeypatch.setattr(f.e, "_reaction_decision", answer)
         f.e.typed_ask_reactors = {ME}
         f.e.state.current_actor_id, f.foe.action_available, f.me.reaction_available = FOE, True, True

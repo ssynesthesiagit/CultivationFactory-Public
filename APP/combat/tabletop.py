@@ -46,6 +46,7 @@ from typing import Any, Iterable
 # costs the records appended since, not the whole fight.
 from .effect_rows import walk_effects
 from .journal_feed import HIDDEN_LOG_EVENT_TYPES, journal_since
+from .prepared_actions import READY_TEXT
 
 MAP_SCHEMA = "TianxiaTabletopMap.v1"
 BUTTONS_SCHEMA = "TianxiaSheetButtons.v1"
@@ -1882,6 +1883,7 @@ BASIC_DESCRIPTIONS = {
     "Dodge": "Until the start of your next turn, attack rolls against you have disadvantage if you can see the attacker, "
              "and you make Dexterity saving throws with advantage.",
     "Disengage": "Your movement doesn't provoke opportunity attacks for the rest of this turn.",
+    "Ready": READY_TEXT,
     "Hold Position": "Hold your ground once on your turn, without spending an Action or movement. You can still take other actions or end your turn.",
     "End Turn": "End your turn. Unused movement and actions are lost.",
     "Hide": "Only while no enemy can see you (darkness, a thick cloud, behind a wall or out of sight): a DC 15 Dexterity (Stealth) "
@@ -1903,6 +1905,7 @@ SYSTEM_ACTION_DESCRIPTIONS = {
     "system:combat.dash": BASIC_DESCRIPTIONS["Dash"],
     "system:combat.dodge": BASIC_DESCRIPTIONS["Dodge"],
     "system:combat.disengage": BASIC_DESCRIPTIONS["Disengage"],
+    "system:combat.ready": BASIC_DESCRIPTIONS["Ready"],
     "system:combat.hold_position": BASIC_DESCRIPTIONS["Hold Position"],
     "turn:end": BASIC_DESCRIPTIONS["End Turn"],
 }
@@ -2498,7 +2501,7 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
         shape["group"] = next((button["group"] for button in buttons if button["id"] == base), "actions")
         buttons.insert(at + 1, shape)
     for system_id, label, economy in (("system:combat.dash", "Dash", "ACTION"), ("system:combat.dodge", "Dodge", "ACTION"),
-                                     ("system:combat.disengage", "Disengage", "ACTION"),
+                                     ("system:combat.disengage", "Disengage", "ACTION"), ("system:combat.ready", "Ready", "ACTION"),
                                      ("system:combat.hold_position", "Hold Position", "NONE")):
         buttons.append({"id": f"act:{system_id}", "label": label,
                         "group": "basic" if economy == "ACTION" else _economy_group(economy), "kind": "combat", "economy": economy,
