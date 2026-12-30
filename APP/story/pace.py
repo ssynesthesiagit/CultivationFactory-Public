@@ -204,18 +204,19 @@ def meditates(scene, words: str, ask) -> tuple[str, str] | None:
 
 
 def rests(scene, words: str, ask, done) -> list:
-    """The night or the hours of meditation in what the player says, whichever comes first, between what they say before it and what after it. A night comes once in a turn, and so does meditation."""
+    """The night or the hours of meditation in what the player says, whichever comes first, between what they say up to it and what after it. A night comes once in a turn, and so does meditation.
+    What leads up to it is left whole: "I go back to my bed", never "I go back to my"."""
     found = []
     if "sleep" not in done and (deed := sleeps(scene, words, ask)):
-        spot = NIGHT.search(words) or DAWN.search(words)
-        found.append((spot.start(), next((dawn.end() for dawn in DAWN.finditer(words, spot.start()) if not dawn["stays"]), spot.end()), deed))
+        start, upto = (NIGHT.search(words) or DAWN.search(words)).span()
+        found.append((start, upto, next((dawn.end() for dawn in DAWN.finditer(words, start) if not dawn["stays"]), upto), deed))
     if "cultivate" not in done and (deed := meditates(scene, words, ask)):
-        found.append((*(SITS.search(words) or WORKS.search(words)).span(), deed))
+        start, end = (sits := SITS.search(words) or WORKS.search(words)).span()
+        found.append((start, end if sits.re is SITS else start, end, deed))
     if not found:
         return [words]
-    start, end, deed = min(found, key=lambda one: one[0])
-    return [part for part in (words[:start], deed, words[end:]) if part == deed or " " in part.strip()]
-
+    start, upto, end, deed = min(found, key=lambda one: one[0])
+    return [part for part in (" " in words[:start].strip() and words[:upto], deed, words[end:]) if part == deed or part and " " in part.strip()]
 
 def talk(scene, words: str, ask) -> dict:
     """What this passage is if they turn to another player's character. What the players have to say to each other is theirs, and as long as they like."""
