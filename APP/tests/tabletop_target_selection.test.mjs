@@ -43,20 +43,26 @@ function harness() {
   return {app, calls, context};
 }
 
-for (const preferred of [false, true]) {
-  test(`roll reasons are reviewed before ${preferred ? 'preferred' : 'single'} target commits`, async () => {
-    const {context, calls} = harness();
-    let reviewed;
-    context.chooseFromList = async (group, options) => { reviewed = options; return false; };
-    const option = {candidate_id: 'canopy-shot', target_ids: ['target'],
-      roll_previews: {target: {mode: 'DISADVANTAGE', text: 'Disadvantage: canopy between you and the target'}}};
-    const group = {label: 'Dagger thrown', options: preferred
-      ? [option, {candidate_id: 'other', target_ids: ['other']}] : [option]};
-    await context.useGroup(group, preferred ? {preferTargets: ['target']} : {});
-    assert.equal(reviewed[0], option);
-    assert.deepEqual(calls, []);
-  });
-}
+test('roll reasons are reviewed before a preferred target commits', async () => {
+  const {context, calls} = harness();
+  let reviewed;
+  context.chooseFromList = async (group, options) => { reviewed = options; return false; };
+  const option = {candidate_id: 'canopy-shot', target_ids: ['target'], roll_previews: {target: {text: 'Disadvantage: canopy between you and the target'}}};
+  await context.useGroup({label: 'Dagger thrown', options: [option, {candidate_id: 'other', target_ids: ['other']}]}, {preferTargets: ['target']});
+  assert.equal(reviewed[0], option);
+  assert.deepEqual(calls, []);
+});
+
+test('the only target is hit with a click on it, after the hint gave the roll reasons', async () => {
+  const {app, context, calls} = harness();
+  const pending = context.useGroup({label: 'Dagger thrown', options: [{candidate_id: 'canopy-shot', target_ids: ['target'],
+    roll_previews: {target: {text: 'Disadvantage: canopy between you and the target'}}}]});
+  assert.match(app.targeting.hintText, /Disadvantage: canopy/);
+  assert.deepEqual(calls, []);
+  context.onTokenClick('target', {});
+  assert.equal(await pending, true);
+  assert.deepEqual(calls, ['canopy-shot']);
+});
 
 test('hovering a legal target shows its roll sources before commitment', () => {
   const {app, context, calls} = harness();

@@ -10,7 +10,7 @@ from typing import Any
 import path_keys
 from character_creation.starting_proficiency_authority import build_starting_proficiency_choice_contract
 from combat.factory_compiler import TYPED_AUTHORITY
-from combat import aspect_versions, manuals, summons
+from combat import aspect_versions, manuals, senses, summons
 from combat.table_advance import base_abilities, base_ability_index
 from combat.table_foundation import fm
 from combat.table_levelup import ROOT
@@ -171,6 +171,37 @@ def purpose(record_id: str, text: str) -> str:
         if found & types:
             return name
     return "Craft" if CRAFT.search(text) else "Sense" if SENSE.search(text) else "Boost"
+
+
+# What a fighter has to be able to do, whoever they are, the most needed first. An art may do several of these.
+JOBS = {"strike": "hurts one enemy", "many": "hurts several at once", "guard": "keeps harm away", "move": "gets there or gets away",
+        "find": "finds who hides or stands in the dark", "help": "mends or strengthens"}
+
+
+def finds(row: Any) -> bool:
+    """Whether a sense it gives shows where the hidden and those in magical darkness are."""
+    if isinstance(row, dict):
+        kind = senses.rules()["kinds"].get(str(row.get("sense"))) or {}
+        return bool("darkness" in kind.get("through", ()) or kind.get("pinpoints")) or any(map(finds, row.values()))
+    return isinstance(row, list) and any(map(finds, row))
+
+
+@lru_cache(maxsize=None)
+def jobs(record_id: str) -> list[str]:
+    """Which of the JOBS a record does."""
+    mechanics = rule_json(TYPED_AUTHORITY)["mechanics"]
+    row = mechanics.get(record_id) or {}
+    done: set[str] = set()
+    for part in (row, *(mechanics[key] for key in row.get("split_into") or [])):
+        does = {name for name, types in PURPOSES if types & _effect_types([part.get(key) for key in ("effects", "options", "while_active", "answers")], set())}
+        done |= {job for job, name in (("strike", "Attack"), ("guard", "Protect"), ("move", "Move"), ("help", "Heal")) if name in does}
+        if "Attack" in does and part.get("area"):
+            done.add("many")
+        if finds([part, senses.rules()["grants"].get(record_id)]):
+            done.add("find")
+    if record_id in allies():
+        done.add("help")
+    return [job for job in JOBS if job in done]
 
 
 def plain(value: str) -> str:

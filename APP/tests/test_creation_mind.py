@@ -14,6 +14,7 @@ from creation.dice import Dice
 from creation.forging import LISTS
 from creation.immortal import Workshop
 from creation.leveling import Leveling
+from creation.menus import finds, jobs
 from story.body import Bodies
 from creation.rows import numbers
 from creation.walk import BUDGET, POINTS, Walk
@@ -127,6 +128,15 @@ def test_whoever_is_too_weak_for_the_weapons_of_their_aspect_still_rolls_a_treas
     choices = {"path": ["tianxia.path.spirit_awakening"], "aspect": ["tianxia.aspect.axes"]}
     rolled = core.fill(rules, {"id": "x", "level": 10, "power": "heroic", "choices": choices}, seed=1)["choices"]
     assert "STR:8" in rolled["scores"] and rolled["treasure_weapon"]
+
+
+# Why: a build that cannot find who stands in the dark, or does nothing at all for one job of a fight, loses to whoever knows it. A sense counts
+# only if it pinpoints or sees the hidden.
+def test_an_art_is_known_by_the_jobs_it_does_and_the_dice_want_the_missing_ones(catalog_environment):
+    assert jobs("FIRE_TAL_FIREBALL_ART") == ["strike", "many"] and "find" in jobs("tianxia.path.spirit_awakening.feature.spiritual_sense")
+    assert finds({"sense": "tremorsense", "range_ft": 30}) and not finds([{"sense": "darkvision"}, {"sense": "see_invisible"}])
+    rules = create_app(catalog_environment["settings"]).state.creation.rules()
+    assert set(Dice.lacks(Walk(rules, rules.menus, {"id": "x", "level": 1, "power": "heroic", "choices": {}}))) >= {"many", "find"}
 
 
 def test_a_rolled_fighter_leaves_at_home_what_it_cannot_carry(catalog_environment):

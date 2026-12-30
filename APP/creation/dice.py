@@ -7,9 +7,10 @@ from typing import Any
 from combat import manuals
 from combat.factory_compiler import aspect_weapons
 from combat.realm_bands import REALMS
-from combat.table_advance import default_spread
+from combat.table_advance import base_ability_index, default_spread
 from factory_authoring import names, path_access
 
+from .menus import JOBS, jobs
 from .rows import ABILITIES, SKILL_ABILITY, numbers
 
 EXTRA = {"supporting": (1, 2), "heroic": (2, 2), "rival/boss": (3, 3)}
@@ -76,6 +77,13 @@ class Dice:
         """A Narrow Channel takes a low level's whole pool."""
         return 1e-6 if option["narrow"] and walk.level < 5 else 1.0
 
+    @staticmethod
+    def lacks(walk: Any) -> list[str]:
+        """The jobs of a fight that nothing the character has does yet (creation/menus.py JOBS)."""
+        known = [*walk.features, *walk.have["talents"], *(key for aspect in walk.have["aspects"] for key in base_ability_index().get(aspect, ()))]
+        done = {job for key in known for job in jobs(key)}
+        return [job for job in JOBS if job not in done]
+
     def _aspect(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         """The Aspects the Subpaths print beside those the character has, the main one above all."""
         first = [walk.menus.talents[key]["aspect"] for key in walk.wanted.get("aspect_talent", []) if key in walk.menus.talents and "aspect_talent" in self.held(walk)]
@@ -89,6 +97,9 @@ class Dice:
         beside, main = walk.menus.beside, walk.choices.get("aspect", [])
         near = sum(beside[key][option["id"]] for key in [*walk.have["aspects"], *main, *main]) + sum(walk.menus.named[path_id][option["id"]] for path_id in walk.have["paths"]) / 10
         near += sum(1 / len(path_access.PATHS[path_id]["primary"]) for path_id in primary)  # the few Aspects that Chakra has to itself come often
+        if name != "aspect":  # one learned later may do what the first ones cannot
+            taught = {job for key in walk.menus.talents_of.get(option["id"], ()) if walk.menus.talents[key]["minimum"] <= walk.level for job in jobs(key)}
+            near = (0.1 + near) * 4.0 ** len(taught & set(self.lacks(walk)))
         return (4.0 if primary else 1.0) * (0.02 + near)
 
     @staticmethod
@@ -144,7 +155,7 @@ class Dice:
         if "price" in option:
             return 1.5 ** (self.hand(walk, option["line"]) - 10) if option["group"] == "Weapons" else 0.02
         made_for = set(walk.menus.treasures[option["id"]].get("aspect_influences") or ()) & {path_access.access()[key]["name"] for key in walk.have["aspects"]}
-        return {"Mortal": 0.02, "Spiritual": 3.0, "Saint": 9.0, "Sovereign": 27.0, "Imperial": 81.0}[option["group"]] * (10.0 if made_for else 1.0)
+        return {"Mortal": 0.02, "Spiritual": 3.0, "Saint": 9.0, "Sovereign": 27.0, "Imperial": 81.0}[option["group"]] * (10.0 if made_for else 1.0) * 10.0 ** len(set(jobs(option["id"])) & set(self.lacks(walk)))
 
     def _subpath(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         return (6.0 if option["group"] == "Open" else 1.0) * (0.2 + len(walk.menus.subpath_aspects[option["id"]] & walk.have["aspects"]))
@@ -171,6 +182,7 @@ class Dice:
             fit *= 6.0 if attacks < 2 else 1.5
         elif option["does"] not in have:
             fit *= 2.0
+        fit *= 5.0 ** len(set(jobs(option["id"])) & set(self.lacks(walk)))
         if row["kind"] and sum(one["kind"] == row["kind"] for one in known) >= 2:
             fit *= 0.01
         return fit

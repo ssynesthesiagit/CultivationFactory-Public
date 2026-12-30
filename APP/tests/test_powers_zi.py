@@ -199,7 +199,7 @@ def hold(f, monkeypatch, *words):
 
 
 # Why: Ready is paid for on my turn and played on another's; it must go off once, at the moment picked, with my Reaction, and be lost if the
-# Concentration that holds it breaks. The computer is never offered it (its lists stay as short as they were).
+# Concentration that holds it breaks. The computer is not offered it while it knows where an enemy is (its lists stay as short as they were).
 def test_a_readied_ability_goes_off_when_its_moment_comes(monkeypatch):
     f = Fight(["FIRE_TAL_FIREBALL_ART"], cl=10, cp=9)
     ready(f.e)
@@ -219,6 +219,25 @@ def test_a_readied_ability_goes_off_when_its_moment_comes(monkeypatch):
                                         state_version=step.state_version, target_ids=step.target_ids, destination=step.destination))
         assert (f.foe.current_hp < hp, f.me.reaction_available) == ((False, True) if broken else (True, False))
         assert not bears(f.me, "readied") and f.me.concentration is None
+
+
+# Why: the computer, with no enemy to be found, readies its best blow by itself; it goes off at the enemy that comes into view, not at one it cannot aim at.
+def test_the_computer_readies_its_blow_for_an_enemy_it_cannot_find():
+    f = Fight([SNIPE, part("#phasic_shot")], cl=9, primary="Qi", kit=BOW_KIT)
+    f.foe.position, f.foe.armor_class, f.ally.position = Position(x=11, y=1), 5, Position(x=1, y=12)
+    wall = {(8, y) for y in range(8)}
+    f.e.grid.blocked, f.e.grid.opaque = frozenset({*f.e.grid.blocked, *wall}), frozenset({*f.e.grid.opaque, *wall})
+    ready(f.e)
+    use(f.e, "Ready")
+    assert bears(f.me, "readied")
+    hp, f.e.state.current_actor_id, f.me.reaction_available = f.foe.current_hp, FOE, True
+    for x, y, shot in ((11, 5, False), (11, 9, True)):
+        f.foe.movement_remaining_ft = 60
+        step = next(c for c in f.e.legal_candidates() if c.kind == "MOVE" and c.destination == Position(x=x, y=y))
+        script(f.e, [15] * 40)
+        f.e.execute_intent(ActionIntent(intent_id=f"walk{y}", decision_id=step.decision_id, candidate_id=step.candidate_id, actor_id=FOE,
+                                        state_version=step.state_version, target_ids=step.target_ids, destination=step.destination))
+        assert (f.foe.current_hp < hp, bears(f.me, "readied")) == (shot, not shot)
 
 
 # Why: the two most wanted readied acts: get away once an enemy has attacked me (hit or miss), and not when it attacks a friend.

@@ -28,6 +28,7 @@ STEP = 2             # what any walk costs, so a move that changes nothing is no
 OUT_OF_REACH = 60    # one enemy that can no longer strike at a flier
 FOE_TURN = 0.2       # the share of a whole life one enemy usually takes in its turn
 GUESS = 0.15         # a blind strike at the place where an enemy was last seen
+READIED = 0.5        # a blow held for the moment it shows itself
 CROWDED = 0.7        # a shot with an enemy beside the shooter
 EXHAUSTED = 60       # the level of Exhaustion for emptying a CP pool: about half a lost turn over the rest of a fight
 # What each part of a move's worth is, in the words of its reason.
@@ -188,8 +189,10 @@ class Worth:
     def place(self, position, cover=0):
         if not self.foes:
             return 0, {}
+        from .ai_tactics import _position_key
         distances = [(_feet(position, foe.position), foe) for foe in self.foes]
-        reach = max(self._reach_worth(foe, feet) for feet, foe in distances) + max(
+        lost = self.profile.get("lost_from", {}).get(_position_key(position), ())
+        reach = max(self._reach_worth(foe, feet, False if foe.entity_id in lost else None) for feet, foe in distances) + max(
             (gain * self._near(position, self.actions[aid]["lies_at"]) for aid, gain in self.lying.items()), default=0)
         beside = sum(1 for feet, foe in distances if feet <= 5)
         danger = 15 * max(0, beside - 1) * (1 + 2 * self.missing) + sum(self._exposed(foe, feet) for feet, foe in distances)
@@ -198,7 +201,6 @@ class Worth:
         light = self.light.get((position.x, position.y, position.z))
         ground += 2 * self.darkness if light == 0 else self.brightness * 2 - self.darkness if light == 2 else 0
         if self.profile.get("flank_positions"):
-            from .ai_tactics import _position_key
             ground += 20 * bool(self.profile["flank_positions"].get(_position_key(position)))
         parts = {"reach": reach, "danger": -danger * self.dao["safety"], "ground": ground * self.footing}
         return sum(parts.values()), parts
@@ -238,6 +240,8 @@ class Worth:
             return parts  # Scouting leaves the fighter unable to attack or force saves.
         if info.get("return_to_body"):
             return {"way": BEFORE_SEARCH}
+        if "readied" in info:
+            return {"cost": -self.cost(info["costs"]), "harm": (READIED if self.profile.get("guesses") else GUESS) * self._share(info["readied"], self.actor.maximum_hp, self.actor.maximum_hp)}
         if facts.get("target_knowledge") == "LAST_OBSERVED":
             # Nobody is known to be there. Where the place is hidden it is a guess at half a chance, struck blindly.
             if info.get("attack") and set(candidate.target_ids) & set(self.profile.get("guesses", ())):
