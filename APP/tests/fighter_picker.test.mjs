@@ -185,8 +185,8 @@ test("a pick from the picker creates the same fight as the old dropdown", async 
   old.sides[1].surprised.checked = true;
   await old.create.click();
   assert.deepEqual(old.posts.at(-1).surprised, ["actor:factory.b"], "a side taken by surprise names its fighters");
-  assert.equal(old.picker.skill.value, "personal");
-  assert.deepEqual(old.posts.at(-1).computer_skill, {}, "the server assigns each fighter one permanent effort");
+  assert.equal(old.picker.skill.value, "5");
+  assert.deepEqual(old.posts.at(-1).computer_skill, {"actor:factory.a": 5, "actor:factory.b": 5, "actor:factory.c": 5}, "the computer plays its best unless one says otherwise");
   assert.deepEqual(old.posts.at(-1).computer_players, {"actor:factory.a": "mixed", "actor:factory.b": "mixed"});
 
   // New way: click the slot face / "+ Add fighter", then a card in the picker.
@@ -285,6 +285,7 @@ test("Mixed, Tactics and Daoheart use local seats and keep explicit choices on a
     opened.onPick({pid: ["a", "b", "c"][i], mode: "LOCAL_AUTO"});
     assert.equal(entry.control.value, mode);
   }
+  picker.skill.value = "personal";  // each keeps the effort the server gave it
   await create.click();
   assert.deepEqual(posts[0].computer_players, {"actor:factory.a": "daoheart", "actor:factory.b": "tactics", "actor:factory.c": "mixed"});
   assert.deepEqual(posts[0].control_modes, {"actor:factory.a": "LOCAL_AUTO", "actor:factory.b": "LOCAL_AUTO", "actor:factory.c": "LOCAL_AUTO"});
