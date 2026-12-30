@@ -17,7 +17,7 @@ def test_six_answers_end_the_trial_and_the_way_that_is_taken_makes_a_disciple(pl
     monkeypatch.setattr(table.treasures, "found", lambda *_: pytest.fail("Searching the town during a climb"))
     climb = seen["you"]["climb"]
     assert len(climb["events"]) == 6 and len(climb["along"].splitlines()) == 3
-    assert any("disciples with ropes" in row["text"] for row in seen["lines"]) and any(row["text"].endswith(climb["events"][0]) for row in seen["lines"])
+    assert any("disciples with ropes" in row["text"] for row in seen["lines"]) and climb["events"][0] in play.asked[-1]
     assert play.act(who, "Yes.", kind="ask")["lines"][-1]["text"] == "Yes."
     for number in range(6):
         seen = play.act(who, "LEAD", f"THROUGH | strength | I leave peg {number}.", f"Outcome {number}.", text=f"Deed {number}.")
@@ -26,7 +26,7 @@ def test_six_answers_end_the_trial_and_the_way_that_is_taken_makes_a_disciple(pl
         assert now["along"] == climb["along"] and seen["you"]["hp"] == seen["you"]["max_hp"]
         assert not any(row["kind"] == "roll" for row in seen["lines"])
         if number < 5:
-            assert any(row["text"].endswith(climb["events"][number + 1]) for row in seen["lines"]) and "I leave peg 0" in play.asked[-1]
+            assert climb["events"][number + 1] in play.asked[-1] and "I leave peg 0" in play.asked[-1]
     assert seen["you"]["trial"] == "weighing" and seen["place"]["name"] == "The Bell Ridge"
     names = ("Way of Air", "Way of Traps")
     seen = play.ways(who, "".join(f"{name} | You did it.\n" for name in names))  # what they did opens the Ways
@@ -100,7 +100,7 @@ def test_a_place_at_school_for_two_without_a_trial(play, monkeypatch):
     seen = play.act(who, "A passerby.", "TIME | 1 minute", kind="sleep")
     assert seen["skip"]
     assert seen["place"]["id"] == before
-    assert "one sentence in passing" in play.asked[-2] and "Nobody approaches" in play.asked[-2]
+    assert "nobody presses them" in play.asked[-2] and "how the one has led to the other" in play.asked[-2]
 
 
 CHAKRA_WAYS = {"Way of Vitality": 2, "Way of Predator": 2, "Way of Phasing": 2, "Way of Chakra Imbuement": 2, "Way of Drain": 4}

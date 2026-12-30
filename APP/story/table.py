@@ -1104,17 +1104,17 @@ class Table:
             sight = papers.find(scene, kind, text) if not (blows or threat or scene.fell) else ""
             sight = sight or webs.glimpse(scene, road, room)
             action = "\n".join(filter(None, [action, sight, *lessons.page(scene, road, room and not sight)]))
-        prompt, obstacle = trial.rule(scene, rolls) if climbing else (order(), "")
+        prompt = trial.rule(scene, rolls) if climbing else order()
         asked = base + action + "".join(f"\n({roll['text']})" for roll in rolls) + blows + beyond + "\n\n" + prompt + others + gm.PLAINLY * (kind != "ask")
         shape = gm.answer(scene) if kind == "ask" else opens if kind == "open" else gm.TOLD
         if kind in ("look", "lesson") or "next" in beat or beat.get("brief"):
             shape = gm.BRIEF
-        elif beat.get("loose") or beat.get("unfolds") or obstacle:
+        elif beat.get("loose") or beat.get("unfolds"):
             shape = gm.HAPPENS
         passage, called = gm.split(self._says(model, f"{gm.SPEECH}\n{trial.TELL}" if climbing else scene.system(), [asked], show, heat=0.3 if kind == "ask" else 0.6, shape=shape, tells=True))
         if not passage:
             raise ValueError("the game master lost the thread. Send it again.")
-        passage = sound(passage) + obstacle
+        passage = sound(passage)
         if leap:
             if leap["head"]:
                 passage = f"{leap['head']}\n\n{passage}"

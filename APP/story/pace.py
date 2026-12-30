@@ -111,8 +111,9 @@ REMEMBERS = """Write how {name}, who is "you", remembers that waking, out on the
 HUNTED = "{who}, {is_}, has come for {name}. This lies between them: {why}. They want no money and no apology for it.{more} Nobody here will step in between, and it is plain how strong they are. Nobody strikes yet."
 BRINGS = " This time they have brought somebody: {new}, {is_}."
 ECHOES, SINCE = 1 / 3, 5 * DAY
-SEEN = """Show {name} where they are and one thing they can do here alone. In one sentence in passing, something nearby that involves only other people: {matter} Nobody approaches {name} or asks anything of them. 70 to 120 words in all.
+SEEN = """Show {name} where they are and one thing they can do here alone. Then this comes up nearby: {matter}{tie} They can take it up or walk past, and nobody presses them. 70 to 120 words in all.
 {record}"""
+TIE = " It has come about because of something in {name}'s own life: {own} Say in one plain sentence how the one has led to the other."
 ECHO = """{ago} days ago this happened: {event} It has gone on since then without {doer}. Somebody has lost by it, or lives on it, or has done the same after them, and out of that has come one thing that {who} wants of {other} right now. Make it something definite, with a price for {other} on either side. Show the link with that deed."""
 ROOTS = "it goes back to something that {doer} was in {ago} days ago. {event}"
 OWED = "the time is up for a promise. {promise}. {who} has come about it, and they {how}."
@@ -428,6 +429,14 @@ def _due(scene, at: int) -> dict | None:
     return min((one for one in scene.promises() if "else" not in one["data"] and scene.world.now < one["data"].get("due", 0) <= at), key=lambda one: one["data"]["due"], default=None)
 
 
+def _own(scene) -> str:
+    """Something of this character's own that a matter drawn by lot can come from: a late deed, somebody who remembers them, or what sent them here."""
+    world, one = scene.world, scene.actor
+    deeds = world.rows("SELECT e.text FROM event e JOIN part p ON p.event=e.id WHERE p.thing=? ORDER BY e.at DESC LIMIT 3", one["id"])
+    minds = world.rows("SELECT t.name || ' remembers: ' || b.why text FROM bond b JOIN thing t ON t.id=b.person WHERE b.toward=? AND t.kind='person' AND t.state='' ORDER BY b.rowid DESC LIMIT 3", one["id"])
+    return mortal.chance.choice([*(row["text"] for row in (*deeds, *minds)), one["data"]["reason"]]).rstrip(".") + "."
+
+
 def _echo(scene, who: str, other: str) -> dict | None:
     """Something this character did days ago, and what has come of it since."""
     world, used = scene.world, scene.actor["data"].setdefault("echoes", [])
@@ -462,6 +471,7 @@ def _matter(scene, at: int, strangers: bool = True) -> tuple[str, dict, dict] | 
         return sight, spot, {"sight": sight, "unasked": True}
     first, second = scene.strangers(2)
     called, other = first.partition(",")[0], second.partition(",")[0]
+    tie = TIE.format(name=name, own=_own(scene))
     if hidden.falls(1 / 4) and (meeting := sagas.meet(scene, called, at)):
         more, person = meeting
         if person:
@@ -469,9 +479,11 @@ def _matter(scene, at: int, strangers: bool = True) -> tuple[str, dict, dict] | 
         record = scene.person(person, True) if person else first
     else:
         here = "The wild" if atlas.where(scene).get("wild") else "The road" if scene.out else "The sect" if world.thing(world.town(spot["id"]))["name"] == scene.land["sect"] else "A town"
-        more = hidden.falls(ECHOES) and _echo(scene, called, other) or drawn(world, scene.land["house"], other, called, here, town=cities.here(scene).get("name", ""), near=atlas.near(scene))
+        if more := hidden.falls(ECHOES) and _echo(scene, called, other):
+            tie = ""  # that is a deed of theirs already
+        more = more or drawn(world, scene.land["house"], other, called, here, town=cities.here(scene).get("name", ""), near=atlas.near(scene))
         record = f"{first}\n{second}"
-    return SEEN.format(name=name, matter=more["text"], record=record), spot, {**more, "unasked": True}
+    return SEEN.format(name=name, matter=more["text"], tie=tie, record=record), spot, {**more, "unasked": True}
 
 
 def go(scene, leap: dict) -> list[dict]:

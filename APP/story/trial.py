@@ -41,7 +41,7 @@ SHAPE = ('root ::= "REST." | "STILL." | "OUT." | "THROUGH | " ("strength" | "tim
 
 TELL = "Tell the result in plain English, second person, present tense. The crossing is settled. No other event."
 FRAME = """THE TRIAL of the {sect}: {course}. {name} is "you". Tell only their own experience. Never speak or act for another player. {along}
-What was begun goes on. Whoever {name} has helped, crossed or passed is still on this stair and remembers it; wherever somebody in the new event has no name, take one of them or one of the rivals.
+What was begun goes on. Whoever {name} has helped, crossed or passed is still on this stair and remembers it.
 Earlier, further down: {went}
 """
 FIRST = """You start at the foot. Show the goal and the effort of the very first step. Leave the past and the gear out. """
@@ -49,6 +49,9 @@ CAME = """Just passed at {place}, {hour}: {obstacle}
 Result: {result}. Begin with the move through to the far side in two or three sentences.
 """
 NEXT = """Higher up now: {place}, {hour}. {about} {work} One sentence of climbing. Show whoever is beside them in action, with one line to {name} out of their own birth and manners. """
+MEETS = """End with this obstacle, which lies ahead of them on the way, in a paragraph of its own. {cause} Then the rest of it, with each thing that lies within reach worked into the scene. 120 words in all.
+"""
+CAUSE = "Say in one plain sentence how it follows from what has gone before."
 LAST = """That was the last obstacle. They reach the end: {end}. Let the host ask them this: {question} Stop at the question. Make the arrival count. Three paragraphs, 145 words total."""
 FAILED = """Nobody else who is played by a person appears. The trial is over. {result} In 70 words begin with the result. Say outright they have failed and are back at the foot at {gate} by {later}, how tired or sore they feel, one thing said to them there and that they may try again at a later bell. Their time is their own."""
 OFFER = """Four different ways past this obstacle. Each uses something here or carried and says how I cross. Four lines: BEAR | I use my own hands or feet alone. BEND | I find a way around or use a tool. GIVE | I bargain or work with someone here. DARE | I risk one bold move. Replace the examples with specific acts. Only the last may be a gamble. No advice, prices or outcomes."""
@@ -101,8 +104,7 @@ def answered(scene, does: str, ask) -> list[dict]:
     one, climb = scene.actor, scene.actor["data"]["climb"]
     carries = ", ".join(item["name"] for item in scene.items(one["id"]))
     obstacle = climb["events"][climb["event"] - 1].format(name=one["name"])
-    here = scene.last if scene.last.endswith(obstacle) else f"{scene.last}\n{obstacle}"
-    answer, *what = ask(JUDGE, f"{here}\nCarrying: {carries}. Purse: {mortal.coins(one['data']['coin'])}.\nWhat they do: {does}\nAnswer:", SHAPE).rstrip(".").split(" | ")
+    answer, *what = ask(JUDGE, f"{scene.last}\n{obstacle}\nCarrying: {carries}. Purse: {mortal.coins(one['data']['coin'])}.\nWhat they do: {does}\nAnswer:", SHAPE).rstrip(".").split(" | ")
     rolls = []
     if answer == "STILL":
         return rolls
@@ -149,28 +151,25 @@ def later(climb: dict) -> str:
     return next((s["hour"] for s in climb["stages"][climb["stages"].index(spot) + 1:]), "dawn")
 
 
-def rule(scene, rolls: list[dict]) -> tuple[str, str]:
+def rule(scene, rolls: list[dict]) -> str:
     one, land = scene.actor, scene.land
     climb, held, name = one["data"]["climb"], land["trial"], one["name"]
     at, near = climb["event"], climb["along"]
-    rival = near.splitlines()[at % held["along"]["count"]] if land["house"] == "empire" else near
-    along = held["along"]["is"].format(name=name, along=rival) if rival else ""
+    rivals = near.splitlines() if "ahead" in held.get("along", {}) else [near]  # one goes beside them, and the next one is ahead until they catch up
+    beside, ahead = (rivals[number % len(rivals)] for number in (at, at + 1))
+    along = held["along"]["is"].format(name=name, along=beside) if near else ""
     frame = FRAME.format(sect=land["sect"], name=name, along=along, went="\n".join(climb["went"][:max(0, at - 1)]), course=held["is"])
     if scene.fell:
-        return "The fall or blow kills you before a rope can reach you. End the story here in 60 words.", ""
+        return "The fall or blow kills you before a rope can reach you. End the story here in 60 words."
     if lost(one, 0):
-        return frame + FAILED.format(result=climb["down"], gate=land["gate"], later=later(climb)), ""
+        return frame + FAILED.format(result=climb["down"], gate=land["gate"], later=later(climb))
     crossed = climb["events"][at - 1].format(name=name) if at else ""
     if len(climb["went"]) < at:
-        return frame + f"Still here: {crossed} Show what they learn, why it cannot work or how they rest. No passage through yet. 40 to 70 words.", ""
+        return frame + f"Still here: {crossed} Show what they learn, why it cannot work or how they rest. No passage through yet. 40 to 70 words."
     came = CAME.format(**stage(climb, at), obstacle=crossed, result=("Missed, through the hard way. " if failed(rolls) else "") + climb["went"][-1]) if at else FIRST
     if last(one):
-        return frame + came + LAST.format(end=held["end"].format(name=name, host=land["host"]), question=calling.QUESTIONS[0]), ""
-    order = frame + came + NEXT.format(name=name, **stage(climb, at + 1))
-    event = climb["events"][at].format(name=name)
-    if land["house"] == "empire":  # here the obstacles are written for the player
-        return order + "Write 80 words in all. Stop on the climb, before the next obstacle.", "\n\n" + event
-    return order + "End with this obstacle and what is within reach. 130 words in all.\n" + event, ""
+        return frame + came + LAST.format(end=held["end"].format(name=name, host=land["host"]), question=calling.QUESTIONS[0])
+    return frame + came + NEXT.format(name=name, **stage(climb, at + 1)) + MEETS.format(cause=held.get("along", {}).get("ahead", CAUSE).format(name=name, ahead=ahead)) + climb["events"][at].format(name=name)
 
 
 def after(scene, stumbles: int) -> list[dict]:
