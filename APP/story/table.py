@@ -1528,7 +1528,8 @@ class Table:
         while plan:
             if isinstance(plan[0], tuple):
                 return plan.pop(0)
-            plan[:1] = pace.rests(scene, plan[0], self._judge, done)
+            if len(plan) == 1:  # what stands before a night has been read already
+                plan[:] = pace.rests(scene, plan[0], self._judge, done)
             if isinstance(plan[0], str):
                 if deed := named(scene, plan[0]):
                     return deed

@@ -127,3 +127,14 @@ def test_cave_heart_changes_the_round_and_the_story_for_good(play):
         gift, *thing = CAVE["ends"][0][2:]  # a favour is owed, only a thing is carried
         assert thing in [[], *([item["name"]] for item in scene.items(who["player"]))] and (thing or gift in [row["about"] for row in scene.promises()])
         assert delves.meant(scene, CAVE["ends"][1][0], lambda *_: "NOTHING") is None
+
+
+def test_going_to_bed_beside_a_cave_is_a_night_in_the_dormitory(play, monkeypatch):
+    who, world = disciple(play)
+    heard, mat = [], mortal.region("empire")["standing"]["disciple"]["mat"]
+    monkeypatch.setattr(delves, "nearby", lambda _: list(delves.every("empire").values()))
+    monkeypatch.setattr(delves, "_step", lambda scene, words, *_: heard.append(words))
+    play.act(who, "Steam.", "TIME | 1 minute\nGO | The Weight Room")
+    seen = play.act(who, "YES", "Light.", "TIME | 1 minute", text="I go back to my bed and lie down. In the morning I go down to the well.")
+    assert seen["place"]["name"] == mat and 4 * 60 <= world.now % 1440 < 10 * 60
+    assert heard == ["I go back to my bed", " I go down to the well."]  # nobody is asked about half a sentence

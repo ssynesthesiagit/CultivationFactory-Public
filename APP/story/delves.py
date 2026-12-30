@@ -12,6 +12,9 @@ WAYS = "They stay in this chamber as long as the passage lasts. The ways on from
 STEPS = """A player says what their character does at or in a cave. Which of the listed steps do they take with it, however they put it?
 "Deeper", "on" or "further" is the first way that is not walked yet. "Back" is the way they came, one chamber. "Out" is all the way out where that is listed, and otherwise the way they came.
 Whoever only looks at something, asks, talks, waits, fights, works on something or uses a power where they stand takes none of them. Answer with the letter alone, or NONE."""
+ENTERS = """There are caves near somebody in a story. You read what has just gone on, what the caves are called and how they look from outside, and what the player says that their character does next. Which cave do they go into with it now?
+They have to mean the cave: they name it or say cave, they go after something at its mouth or a sound out of it, or they stand before it already and go in or down, alone or behind somebody. Whoever goes for a walk, goes home, goes after a person elsewhere or goes into a house, a hall or a street goes into none, and neither does whoever only looks, asks or gets ready.
+Answer with the letter alone, or NONE."""
 HOW = """Somebody tries to get past what bars the way in a cave. Which one skill does their way of doing it call for most? For directing qi itself say Cultivation.
 After it write FITS if it is one of the ways that work or another good use of what is there, and PLAIN if they just push on."""
 END = """Read the deed at the heart of a cave. Which of the letters says what they have done?
@@ -380,11 +383,11 @@ def view(scene):
     return dict(sites=sites, oil=oil, guide=guide, buy=bool(sites and not scene.out and scene.actor["data"]["coin"] >= 5))
 
 
-def _step(scene, words, steps, ask):
+def _step(scene, words, steps, ask, asks=STEPS, what="steps"):
     """Which of the steps the player's own words are. The page's buttons say it outright."""
     letters = dict(zip("ABCDEFGHIJKL", steps))
     told = "\n".join(f"{letter}: {steps[step] or step}" for letter, step in letters.items())
-    said = ask(STEPS, f"What goes on: {' '.join(scene.last.split()[-80:])}\nThe steps:\n{told}\nWhat they do: {words}\nAnswer:", 'root ::= "NONE"' + "".join(f' | "{letter}"' for letter in letters))
+    said = ask(asks, f"What goes on: {' '.join(scene.last.split()[-80:])}\nThe {what}:\n{told}\nWhat they do: {words}\nAnswer:", 'root ::= "NONE"' + "".join(f' | "{letter}"' for letter in letters))
     return ("delve", letters[said]) if said in letters else None
 
 
@@ -408,7 +411,7 @@ def meant(scene, words, ask):
         choices = {k: ("delve", k, v) for c in nearby(scene) for k, v in Crawl(scene, c["title"]).choices().items()}
         if choices:
             return (standing._means(words, ask, choices | {OIL: ("delve", "lamp oil torch", "")})
-                    or GOES.search(words) and _step(scene, words, {"Enter " + c["title"]: "They go into " + c["title"] + ". " + c["Mouth"] for c in nearby(scene)}, ask) or None)
+                    or GOES.search(words) and _step(scene, words, {"Enter " + c["title"]: c["title"] + ". " + c["Mouth"] for c in nearby(scene)}, ask, ENTERS, "caves") or None)
 
 
 def act(scene, marks, choice):
