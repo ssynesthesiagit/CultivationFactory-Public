@@ -1815,6 +1815,11 @@ class Table:
 
     # What the player may see
 
+    def today(self, player_id: int) -> dict:
+        """Where they are and what they did today, for whoever has looked away. It is no move, and nothing of it goes into the story."""
+        scene = gm.Scene(self.world, self.world.thing(player_id)["data"]["party"], player_id)
+        return gm.day(self._says(self.model(), gm.TODAY, [scene.today()], heat=0.3, shape=gm.TODAY_SHAPE))
+
     def view(self, party_id: int, player_id: int, before: int | None = None) -> dict:
         world = self.world
         scene = gm.Scene(world, party_id, player_id)

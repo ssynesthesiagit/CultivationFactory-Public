@@ -428,6 +428,9 @@ def again(scene, marks: list[dict], title: str) -> str:
     return AGAIN.format(name=name, **way)
 
 
+JOB = "The player knows nothing of this job yet: within the first three sentences somebody says it straight out, as one tells a newcomer and without hinting, what they are to do, for whom, and what it is good for."
+
+
 def take(scene, marks: list[dict], title: str) -> str:
     """Send the character off with somebody. Returns what the game master is told, and nothing if somebody else was faster."""
     title, foot = atlas.how(title)
@@ -478,9 +481,9 @@ def take(scene, marks: list[dict], title: str) -> str:
             return (f"({way}{one['name']} goes in {errand['by']}. {mate['name']} {kind['along']}. It is {clock_label(world.now)}. "
                     f"{_far(scene, errand, mate, wrong)}{hidden.passage(one['data']['errand'])})")
         if not far:
-            return (f"({one['name']} goes in: {title}. {errand.get('entry') or f'''The way in goes {errand['by']}.'''} {errand['about']} {mate['name']} {kind['along']}. It is {clock_label(world.now)}. Tell in two or three sentences how {_all(scene, mate)} get in, and what becomes of the way behind them. "
+            return (f"({one['name']} goes in: {title}. {errand.get('entry') or f'''The way in goes {errand['by']}.'''} {errand['about']} {JOB} {mate['name']} {kind['along']}. It is {clock_label(world.now)}. Tell in two or three sentences how {_all(scene, mate)} get in, and what becomes of the way behind them. "
                     f"Then what it is like in there, who or what is there, and at the end the first small sign that something is wrong. {_far(scene, errand, mate, wrong)})")
-        return (f"({one['name']} {kind['took']}: {title}, {atlas.label(far)} away, {by}. {how} {errand['about']} {mate['name']} {kind['along']}. It is {clock_label(world.now)}. Tell the way there in two or three sentences: what it was like, and what "
+        return (f"({one['name']} {kind['took']}: {title}, {atlas.label(far)} away, {by}. {how} {errand['about']} {JOB} {mate['name']} {kind['along']}. It is {clock_label(world.now)}. Tell the way there in two or three sentences: what it was like, and what "
                 f"people said when they heard where {_all(scene, mate)} were going. Then how they come to it, what it looks like and who or what is there, and at the end the first small sign that something is wrong. {_far(scene, errand, mate, wrong)})")
     one["data"]["errand"] |= {"town": hired} if hired else {}
     scene.on_go(marks, errand["place"])
@@ -501,7 +504,7 @@ def take(scene, marks: list[dict], title: str) -> str:
     pay = f" It pays {_worth(kind, errand)}." if "pay" in kind else ""
     if hired:
         pay += f" What it is like in {hired}: {mortal.chance.choice(scene.city['lines'])}"
-    return (f"({one['name']} {kind['took'].format(**kind)}: {title}. {errand['about']} {mate['name']} {kind['along']}.{pay} It is {clock_label(world.now)}. Write how {_all(scene, mate)} come to "
+    return (f"({one['name']} {kind['took'].format(**kind)}: {title}. {errand['about']} {JOB} {mate['name']} {kind['along']}.{pay} It is {clock_label(world.now)}. Write how {_all(scene, mate)} come to "
             f"{errand['place']} and begin, what it is like, and at the end the first small sign that something is wrong. What is wrong, known to you alone: {wrong})")
 
 

@@ -12,7 +12,7 @@ from fastapi.testclient import TestClient
 import pytest
 from story import atlas, book, days, eyes, fresh, friends, gm, models, mortal, pace, peoples, pictures, powers, purse, roots, routes, slip, table, voice
 
-from tests.story_play import LEFT, QI, Sheets, begun, every_house, play, vow
+from tests.story_play import LEFT, QI, Sheets, begun, disciple, every_house, play, vow
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -564,3 +564,18 @@ def test_what_has_happened_in_one_world_happens_in_no_other(tmp_path, monkeypatc
     one.write("empire", "duties", lambda writer, asked: "\n\n".join(new))
     assert other.take("empire", "duties")["title"] == "Wash the bell" and "duties" in one.lacks("empire")
     assert fresh.name(one.take("empire", "duties")) in told  # only when there is nothing left at all
+
+
+def test_what_happened_today_is_told_without_a_move(play):
+    who, world = disciple(play)
+    play.act(who, "Yes, both of them.", kind="ask", text="Is the ladder still there?")
+    with world.saving():
+        world.set("clock", world.now + 3 * 1440)
+    for number in range(9):
+        play.act(who, f"Jar number {number}.", "TIME | 1 minute", text=f"I count jar {number}.")
+    now, lines = world.now, len(world.rows("SELECT id FROM line"))
+    play.left[:] = ["NOW | You are among the jars.\nDID | Today, morning | You counted nine jars.\nDID | Day 2, evening | You slept.\nOPEN | One jar is missing."]
+    assert play.game.today(who["player"]) == {"now": "You are among the jars.", "did": [["Morning", "You counted nine jars."], ["Day 2, evening", "You slept."]], "open": ["One jar is missing."]}
+    read = play.asked[-1]
+    assert "I count jar 0." in read and "Jar number 8." in read and "[Today, " in read and "ladder" not in read and "The dormitory." not in read
+    assert (world.now, len(world.rows("SELECT id FROM line"))) == (now, lines)

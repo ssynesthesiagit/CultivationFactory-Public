@@ -160,6 +160,15 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
         world = table(player).world
         return own.offers(gm.Scene(world, world.thing(player)["data"]["party"], player))
 
+    @app.get("/api/story/lives/{player}/today")
+    def today(player: int) -> dict:
+        game = table(player)
+        try:
+            with busy():
+                return game.today(player)
+        except OSError as problem:
+            raise HTTPException(503, models.silent(game.model(), problem)) from problem
+
     @app.delete("/api/story/lives/{player}")
     def delete(player: int) -> dict:
         table(player).delete(player)

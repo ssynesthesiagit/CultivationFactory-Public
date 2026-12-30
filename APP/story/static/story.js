@@ -474,9 +474,25 @@ function choices() {
     view.delves.here && upright() && !view.fight && openings(view.delves),
     !view.delves.here && offered.length > 0 && !asked && view.lines.findLast(line => line.kind === "gm" || line.kind === "look" && line.who === view.you.id).kind === "gm" && button("Take a good look around", () => send("look", ""), "quiet"),
     view.arts && !view.you.awakened && button("What can I do?", aboutYou, "quiet"),
+    view.lines.length > 0 && button("What happened today?", today, "quiet"),
     view.skip && button("Let time go by until something happens", () => send("skip", ""), "quiet"));
-  document.querySelector("#choices").replaceChildren(...(view.offer ? [same(`way ${view.you.id} ${view.offer.ways.map(one => one.name)}`, reading)] : "open" in view.you ? [same(`form ${view.you.id}`, forming)] : [view.great?.lot && bidding(), blind(), signboard(), asked?.number === 1 && el("p", {}, `${view.you.school ? "This is the lesson before the waking." : view.you.way ? "Something in you has opened, and it has the shape of everything you did." : "It is over. Someone has written down everything you did."} What you answer now decides which Ways come to you.`), asked && el("p", {}, `Question ${asked.number} of ${asked.of}. `, el("strong", {}, asked.text)), ...(!view.fight && !document.querySelector("#composer").hidden ? view.search.map(one => button(`Search ${one.name}`, () => send("search", String(one.id)), "choice")) : []), (to === view.you.id ? named(last.who) : named(to)) && !document.querySelector("#composer").hidden && el("p", { className: "muted" }, to === view.you.id ? `${named(last.who)} is waiting for what you say.` : `It is for ${named(to)} to answer. You can wait for that, or do something else.`), ...offered.map(text => button(text, () => send("you", text), "choice")), controls.childElementCount && controls, view.you.awakened && waking(), calm() && view.journal?.fight.length && same(`saw ${view.you.id} ${JSON.stringify(view.journal.fight)}`, sights)].filter(Boolean)));
+  document.querySelector("#choices").replaceChildren(...(view.offer ? [same(`way ${view.you.id} ${view.offer.ways.map(one => one.name)}`, reading)] : "open" in view.you ? [same(`form ${view.you.id}`, forming)] : [view.great?.lot && bidding(), blind(), signboard(), asked?.number === 1 && el("p", {}, `${view.you.school ? "This is the lesson before the waking." : view.you.way ? "Something in you has opened, and it has the shape of everything you did." : "It is over. Someone has written down everything you did."} What you answer now decides which Ways come to you.`), asked && el("p", {}, `Question ${asked.number} of ${asked.of}. `, el("strong", {}, asked.text)), ...(!view.fight && !document.querySelector("#composer").hidden ? view.search.map(one => button(`Search ${one.name}`, () => send("search", String(one.id)), "choice")) : []), (to === view.you.id ? named(last.who) : named(to)) && !document.querySelector("#composer").hidden && el("p", { className: "muted" }, to === view.you.id ? `${named(last.who)} is waiting for what you say.` : `It is for ${named(to)} to answer. You can wait for that, or do something else.`), ...offered.map(text => button(text, () => send("you", text), "choice")), controls.childElementCount && controls, recap.of === sofar() && recap.card, view.you.awakened && waking(), calm() && view.journal?.fight.length && same(`saw ${view.you.id} ${JSON.stringify(view.journal.fight)}`, sights)].filter(Boolean)));
   document.querySelector("#say").placeholder = asked ? "Or say it in your own words" : offered.length ? "Or do something else" : "What do you do?";
+}
+
+/** Where they are and what they did today, for whoever has looked away from the story. It is no move, and the answer stands until something new has happened. */
+let recap = {};
+const sofar = () => `${view.you.id} ${view.lines.at(-1)?.id}`;
+async function today() {
+  if (recap.of !== sofar()) {
+    const mine = recap = { of: sofar(), card: el("section", { className: "aside-answer today", role: "status" }, el("p", { className: "thinking" }, "Reading back over the day.")) };
+    choices();
+    call(`/lives/${view.you.id}/today`).then(({ now, did, open }) => mine.card.replaceChildren(el("h3", {}, "What happened today"), ...prose(now),
+      el("ul", {}, did.map(([when, what]) => el("li", {}, el("strong", {}, `${when}. `), what))), ...open.length ? [el("p", {}, el("strong", {}, "Still open")), el("ul", {}, open.map(one => el("li", {}, one)))] : []),
+    problem => { mine.of = ""; mine.card.replaceChildren(el("p", { className: "wrong" }, problem.message)); }).then(() => mine.card.scrollIntoView({ block: "nearest" }));
+  }
+  follows = false;
+  recap.card.scrollIntoView({ block: "nearest" });
 }
 
 /** What the button says that hands a fight on the board over to the game: everybody gives only their own character, and then those whose players have left. */

@@ -9,6 +9,7 @@ from __future__ import annotations
 from contextlib import contextmanager
 import copy
 from functools import cached_property, lru_cache
+from itertools import groupby
 import json
 import random
 import re
@@ -102,6 +103,13 @@ GONE | person, beast or item | what became of it
 HEAL | who | how
 FACT | name | what is true
 DONE | words of the promise | kept or broken"""
+TODAY = """Somebody comes back to their story after a break, or has followed it with half an eye, and wants to know where they are and what they did. You get how things stand now and what they have read, oldest first, under the time it happened. Tell it to them as "you", for somebody who remembers none of it. Answer in these lines and nothing else:
+NOW | where they are and with whom, what they are trying to do there, for whom and why, in two short sentences
+DID | the time above it | one thing they did or that befell them, and what came of it
+OPEN | one thing that they still have to do, answer or pay, or that somebody owes them
+Write one NOW, three to seven DID in the order it happened, and up to three OPEN. The latest things matter most, so most of the DID are about them. Put small things together and leave out what led nowhere.
+It is read at a glance: plain words, one short sentence to a line, twenty words at most. The reader has forgotten every name and every thing: say in a few words who or what it is when it first comes up, and what a duty is about. Tell only what the lines tell: no advice, no guess at what lies behind it, and what somebody only claimed stays their claim."""
+TODAY_SHAPE = 'root ::= "NOW | " line ("DID | " line)+ ("OPEN | " line)*\nline ::= [^\\n]+ "\\n"'
 RECAP = """Write down what a game master must remember from these lines, in at most 90 words of plain past-tense sentences: who did what, what was said or agreed, what is still open. What somebody only claimed stays their claim. Use the names. No commentary."""
 
 COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)} | {"KNOT": 3, "KIN": 3, "FED": 1, "LANE": 3, "COIN": 3, "LEFT": 1, "FIGHT": 2, "LIGHT": 1, "BREACH": 2, "MARKET": 1, "HELPED": 2, "PEER": 1, "TANGLE": 2, "SAGA": 1}
@@ -126,6 +134,12 @@ ARRIVED = """root ::= one (gap one){4,14} "\\n\\n" {me} (gap one){6,24}
 gap ::= " " | "\\n\\n\"""" + ONE
 JOINED = """root ::= {me} " " one (" " one)? "\\n\\n" one " {there}" text+ [.!?] (" " one){0,2}""" + ONE  # who comes in, and whom they see there, both by name
 ME = "You are {name}, {age}, from {home}."  # stands in the shape word for word: left to the model, home and family now and then ran into each other
+
+
+def day(told: str) -> dict:
+    """What the game master has made of somebody's day, for the page."""
+    rows = re.findall(r"^\W*(NOW|DID|OPEN) *\| *(.+)$", told, re.M)
+    return {"now": " ".join(text for key, text in rows if key == "NOW"), "did": [[at.strip().removeprefix("Today, ").capitalize(), did.strip()] for key, text in rows if key == "DID" for at, _, did in [text.partition("|")]], "open": [text for key, text in rows if key == "OPEN"]}
 
 
 def sentences(low: int, high: int) -> str:
@@ -480,6 +494,18 @@ class Scene:
         parts = ["EARLIER", *(row["text"] for row in old)] if old else []
         recent = [self.said(line) for line in self.lines if line["kind"] not in ("ask", "aside")]
         return "\n\n".join([*parts, "THE STORY SO FAR", *(recent or ["(This is the opening.)"])])
+
+    def today(self) -> str:
+        """How things stand for this player and what they have read since the day began. A day that is still young takes in what came before it."""
+        one, now, on = self.actor, self.world.now, self.leads and self.leads["data"]["errand"]
+        rows = self.world.rows(f"SELECT * FROM (SELECT * FROM line WHERE {tale(one)} AND kind NOT IN ('ask','aside') ORDER BY id DESC LIMIT 400) ORDER BY id")
+        lines = [read for row in rows if (read := eyes.reads(row, one["id"], one["name"]))]
+        when = lambda at: clock_label(at).replace(f"Day {now // DAY + 1}, ", "Today, ")
+        begins = min(now // DAY * DAY, *[line["at"] for line in lines if line["kind"] == "gm"][-8:][:1])
+        stands = [f"NOW it is {when(now)}, and {one['name']} is at {self.place['name']}.", *(f"{other['name']} is in the party." for other in self.living if other is not one),
+                  *([f"On hand: {on['title']}. {on['is'].get('about', '')}"] if on else []), *(f"Promised, {owed['name']}: {owed['about']}" for owed in self.promises())]
+        read = [f"[{at}]\n\n" + "\n\n".join(map(self.said, some)) for at, some in groupby((line for line in lines if line["at"] >= begins), lambda line: when(line["at"]))]
+        return "\n".join(stands) + "\n\nWHAT THEY HAVE READ\n\n" + "\n\n".join(read)
 
     def sheet(self, one: dict, *, secrets=True) -> str:
         data, has, things = one["data"], one["body"], self.items(one["id"])
