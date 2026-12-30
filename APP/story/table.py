@@ -875,6 +875,7 @@ class Table:
         scene.lines = scene._lines()  # what an errand has paid stands there now
         scene.present(told[1], self._judge)
         scene.ranks(told[1], self._judge)
+        others = trial.beside(scene, self._judge)
         changed = ([] if "COIN" in asked.get("settled", ()) else scene.paid(told[1], self._judge)) + treasures.passed(scene, told[1], self._judge, lambda item: "USES" in settled and "uses" in item["data"] or item["name"] == owed.get("used"))
         with world.saving():
             for player in scene.living:
@@ -883,7 +884,7 @@ class Table:
                 if note := player["data"].pop("reckoning", ""):
                     changed.append({"type": "coin", "text": note, "who": player["id"]})
                     player["data"]["last_bill"] = note
-            changed += libraries.due(scene) + great.after(scene) + sect.goes_on(scene) + bands.rises(scene) + bands.shares(scene)
+            changed += trial.stay(scene, others) + libraries.due(scene) + great.after(scene) + sect.goes_on(scene) + bands.rises(scene) + bands.shares(scene)
             lanes.belongs(scene, changed)
             self._marks(party_id, changed)
             del scene.party["data"]["unrecorded"]

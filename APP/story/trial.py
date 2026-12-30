@@ -6,7 +6,7 @@ import random
 import re
 
 from . import calling, houses, mortal
-from .world import DAY
+from .world import DAY, listed
 
 EVENTS = 6
 STAY = " Stop there; you will be asked for the rest."
@@ -54,6 +54,20 @@ MEETS = """End with this obstacle, which lies ahead of them on the way, in a par
 CAUSE = "Say in one plain sentence how it follows from what has gone before."
 LAST = """That was the last obstacle. They reach the end: {end}. Let the host ask them this: {question} Stop at the question. Make the arrival count. Three paragraphs, 145 words total."""
 FAILED = """Nobody else who is played by a person appears. The trial is over. {result} In 70 words begin with the result. Say outright they have failed and are back at the foot at {gate} by {later}, how tired or sore they feel, one thing said to them there and that they may try again at a later bell. Their time is their own."""
+BESIDE = """You have read how somebody, called "you", took the trial of a sect. Say what became of the others who took it.
+One line for each candidate whom "you" had to do with on the way: they went side by side, spoke, helped, crossed or passed each other. At most four, those who mattered most. Only candidates whose own name is told: whoever is only called "the shepherd" or "a tall girl" is left out, and so are masters, disciples, porters, beasts and things. If nobody is left, answer with the one word NOBODY.
+full name | IN or OUT | who this is | what they want | a number | what was between the two
+IN: they reached the end too, or were on a good way there when they were last seen. OUT: they gave up, were brought down, or were stuck, hurt or spent when they were last seen.
+Who this is: woman or man, how old in words, between sixteen and twenty-four unless the story says something else, from what home, how they look and by what habit one knows them. 15 to 30 words.
+What they want: their own reason for coming, in one sentence.
+The number says how they stand to "you" after all this, from -3 to 3. What was between the two: 4 to 12 words that begin with what this one did or what was done to them, and call the other one "them".
+
+For example:
+Han Bo | IN | A man of twenty from a cooper's yard, broad and red-haired, who counts under his breath and laughs at his own jokes. | He wants to earn enough to buy his sister out of her contract. | 2 | was pulled out of the ditch by them
+Lin Que | OUT | A woman of seventeen, a clerk's daughter with ink on her cuffs, who corrects everybody's grammar. | She wants to read what her father was forbidden to copy. | -1 | lost her place on the ledge to them"""
+BESIDES = r'''root ::= "NOBODY" | line ("\n" line){0,3}
+line ::= cell " | " ("IN" | "OUT") " | " cell " | " cell " | " "-"? [0-3] " | " cell
+cell ::= [^|\n]+'''
 OFFER = """Four different ways past this obstacle. Each uses something here or carried and says how I cross. Four lines: BEAR | I use my own hands or feet alone. BEND | I find a way around or use a tool. GIVE | I bargain or work with someone here. DARE | I risk one bold move. Replace the examples with specific acts. Only the last may be a gamble. No advice, prices or outcomes."""
 
 
@@ -195,3 +209,41 @@ def after(scene, stumbles: int) -> list[dict]:
         at = climb["bell"] + (minutes("until the next " + hour, climb["bell"]) or DAY)
         scene.world.set("clock", max(scene.world.now, at))
     return marks
+
+
+def beside(scene, ask) -> list[tuple[str, ...]] | None:
+    """What became of those who took the trial with a character who has passed it, going by their story. It is asked once."""
+    one, climb = scene.actor, scene.actor["data"].get("climb", {})
+    if one["data"]["trial"] != "disciple" or not climb.get("from") or {"down", "with"} & climb.keys():
+        return None
+    story = "\n\n".join(("> " if line["kind"] == "you" else "") + line["text"] for line in scene.world.rows(
+        "SELECT kind,text FROM line WHERE who=? AND id>? AND kind IN ('you','gm') ORDER BY id LIMIT 40", one["id"], climb["from"]))
+    said = ask(BESIDE, f"WHAT THE TELLER WAS GIVEN\n{climb['along']}\n\nTHE STORY\n{story}\n\nAnswer:", BESIDES)
+    return re.findall(r"^((?!The |An? )[A-Z].+?) \| (IN|OUT) \| (.+?) \| (.+?) \| ([+-]?\d) \| (.+)$", said, re.M)
+
+
+def stay(scene, others: list[tuple[str, ...]] | None) -> list[dict]:
+    """Whoever came through as well lives in the house from now on, with a life of their own, and remembers the climb."""
+    if others is None:
+        return []
+    world, one = scene.world, scene.actor
+    land = mortal.region(one["data"]["sect"])
+    kind, came = land["standing"]["disciple"], []
+    mat = world.named(kind["mat"], "place", land=land["key"])["id"]
+    for name, end, about, wants, score, why in others:
+        found = world.one("SELECT id,kind FROM thing WHERE name=? AND kind IN ('person','player')", name)
+        if end == "OUT" or found and found["kind"] == "player":
+            continue
+        who = found["id"] if found else world.add("person", name, region=land["key"])
+        if "level" not in (data := world.thing(who)["data"]):  # a friend who climbed at the same bell may have brought them already
+            rank = kind["is"].partition(",")[0]
+            world.change(who, about=f"{about.rstrip('.')}. {rank[0].upper()}{rank[1:]}, taken in after the same trial as {one['name']}.", place=mat,
+                         data={**data, "level": 1, "dao": mortal.chance.choice(houses.teachings(land["house"])), "wants": wants})
+        world.feels(who, one["id"], int(score), why)
+        world.learns([one["id"]], who)
+        came.append(world.thing(who))
+    one["data"]["climb"]["with"] = [each["name"] for each in came]
+    if not came:
+        return []
+    world.happened(f"{listed(came)} came through the trial of the {land['sect']} beside {one['name']}.", place=mat, region=land["key"], about=[one["id"], *(each["id"] for each in came)])
+    return [{"type": "trial", "text": f"Taken in as well: {listed(came)}"}]

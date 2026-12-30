@@ -23,9 +23,9 @@
 - The voices stop. The partner loosens a plug to hear the family's answer. Sand starts running in towards the basin. The step can take both bearers heel to toe if the family takes the sling now.
 
 ## The other bearers
-- a young woman who used to draw water for a street of forty houses and knows how to take a load on one hip
-- a widower of fifty who has walked this far twice and answered both times when his wife called
-- a girl of eighteen who learnt the signals from her deaf father and can hold a wrist very still
-- a former camel driver with one stiff knee who kneels with the good one whenever he has to wait
-- a woman of sixty who bought her own husband's last mile and wants to learn to bring him home
-- a potter's son who makes a little hollow in the wax so the plug will come out cleanly
+- {woman}, twenty, who used to draw water for a street of forty houses and knows how to take a load on one hip
+- {man}, a widower of fifty who has walked this far twice and answered both times when his wife called
+- {woman}, eighteen, who learnt the signals from her deaf father and can hold a wrist very still
+- {man}, a former camel driver with one stiff knee, who kneels with the good one whenever he has to wait
+- {woman}, sixty, who bought her own husband's last mile and wants to learn to bring him home
+- {man}, a potter's son, who makes a little hollow in the wax so the plug will come out cleanly
