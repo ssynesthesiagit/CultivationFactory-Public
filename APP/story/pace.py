@@ -291,12 +291,8 @@ def _turned(scene, words: str, ask) -> dict | None:
     """The other player's character that these words are meant for."""
     if not (there := others(scene)):
         return None
-    stands, told = next(((line["text"], line["who"]) for line in reversed(scene.lines) if line["kind"] == "gm"), ("", None))
-    for one in there:
-        if one["id"] == told:
-            stands = re.sub(r"\byou(r?)\b", lambda found: one["name"] + "'s" * bool(found[1]), stands, flags=re.I)
     who = " ".join(f"{one['name']}, {peoples.called(one)} of {one['data']['age']}, {one['data']['background']}. {one['data'].get('who', '')}".strip() for one in there)
-    whom = ask(TURNS_TO, MEANT.format(there=who, stands=stands, does=words), "root ::= [a-zA-Z] [a-zA-Z' -]{1,60}")
+    whom = ask(TURNS_TO, MEANT.format(there=who, stands=scene.last, does=words), "root ::= [a-zA-Z] [a-zA-Z' -]{1,60}")
     return next((one for one in there if named(one["name"], whom)), None)
 
 

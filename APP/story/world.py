@@ -254,6 +254,10 @@ class World:
         row = self.one("SELECT * FROM thing WHERE id=?", thing_id)
         return row and _read(row)
 
+    def upto(self, party: int) -> int:
+        """The last line of a party. Whoever comes to it now reads what comes after."""
+        return self.one("SELECT max(id) AS id FROM line WHERE party=?", party)["id"] or 0
+
     def things(self, where: str, *args) -> list[dict]:
         return [_read(row) for row in self.rows(f"SELECT * FROM thing WHERE {where}", *args)]
 

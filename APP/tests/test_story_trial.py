@@ -77,7 +77,7 @@ def test_a_place_at_school_for_two_without_a_trial(play, monkeypatch):
     mat = land["standing"]["disciple"]["mat"]
     for record in ("", f"\nGO | {mat}"):
         seen = play.act(who, "There is a lamp.", "PLACE | I go to my bed.", "TIME | 5 minutes" + record, text="I go to my bed." if record else "I examine the lamp.")
-        assert f"has never yet seen the place where they will sleep from now on: {mat}" in play.asked[-3]
+        assert f"has never yet seen the place where they will sleep from now on: {mat}" in play.asked[-4]
         assert mat in play.asked[-2] and "awakened" not in seen["you"]  # the page about their powers goes with the first thing they do
     assert all(world.thing(p["player"])["data"]["house"]["home"] for p in (who, friend))
     play.act(friend, "I sit down.", "TIME | 1 minute")
@@ -206,10 +206,11 @@ def test_a_prepared_beginning_brings_friends_a_dream_and_things_that_lie_hidden(
     (folder := play.game.folder / "tales").mkdir()
     (folder / "two-bells.json").write_text(json.dumps(tale), encoding="utf-8")
     assert tales.every(play.game.folder) == [{"key": "two-bells", "title": "Two Bells", "line": tale["line"], "heroes": ["Shen Yue", "Old Knock"]}]
-    who = play._run(("The first morning.", "The keeper asks.", "TIME | 5 minutes"), lambda: play.game.prepared("two-bells"))
+    who = play._run(("The first morning.", "The keeper asks.", "TIME | 5 minutes", "Knock on bronze.", "The keeper nods.", "TIME | 1 minute"), lambda: play.game.prepared("two-bells"))
     world, asked = play.game.world, "\n".join(play.asked)
     other = world.setting("tale")["heroes"]["Old Knock"]
     seen, theirs = (play.game.view(who["party"], one) for one in (who["player"], other))
+    assert [[line["text"] for line in one["lines"] if line["kind"] == "gm"] for one in (seen, theirs)] == [["The first morning.\n\nThe keeper asks."], ["Knock on bronze.\n\nThe keeper nods."]] and "comes to" not in str(seen["lines"])
     assert tales.played(world) == "two-bells" and seen["clock"].endswith("morning") and seen["standing"] and theirs["standing"]
     assert "there was no trial" in asked and not any(said in asked for said in ("passed its trial", "passed the trial")) and not any(one["school"] for one in play.game.lives())
     assert "the Reed Deck" in str(seen["you"]["items"]) and "the Bell Rope" in str(theirs["you"]["items"]) and "Rope" not in [item["name"] for item in theirs["you"]["items"]]

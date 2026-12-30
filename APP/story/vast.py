@@ -124,8 +124,7 @@ def hears(scene, prose):
             gate = next((i for i, (room, _) in enumerate(one["entries"]) if room.lower() in prose.lower()), None)
             if gate is None and _known(scene, one):
                 continue
-            for hero in scene.living:
-                ages.trace(hero, one["land"], one["age"], one["title"], _hint(scene, one) if gate is None else gate)
+            ages.trace(scene.actor, one["land"], one["age"], one["title"], _hint(scene, one) if gate is None else gate)
 
 
 def _state(world, one):

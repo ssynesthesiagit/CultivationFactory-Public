@@ -13,7 +13,7 @@ import json
 import random
 import re
 
-from . import dead, ages, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, country, courses, creeds, crossing, danger, dao, days, delves, doors, families, feasts, fight, forbidden, forming, games, great, groves, halls, heaven, heights, herbs, inns, insight, journal, jungle, lanes, libraries, lives, manuals, meets, mind, mortal, mysteries, pace, papers, peoples, powers, purse, roads, roots, sagas, scars, sect, signs, souls, spirits, springs, standing, stones, tales, tangles, tongues, treasures, vast, veins, views, walkers, walking, walls, webs, writing
+from . import dead, ages, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, country, courses, creeds, crossing, danger, dao, days, delves, doors, eyes, families, feasts, fight, forbidden, forming, games, great, groves, halls, heaven, heights, herbs, inns, insight, journal, jungle, lanes, libraries, lives, manuals, meets, mind, mortal, mysteries, pace, papers, peoples, powers, purse, roads, roots, sagas, scars, sect, signs, souls, spirits, springs, standing, stones, tales, tangles, tongues, treasures, vast, veins, views, walkers, walking, walls, webs, writing
 from .world import COUNT, DAY, DEEP, GONE, HOUR, World, clock_label, named, plain, recaps, tale, without
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says, where they go and when. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -104,9 +104,9 @@ WANDERS = OPENS % "280 to 350" + """Then what came to them on the road some mont
 Then, in one or two sentences, what {name} did with it once, to whom, and what came of it: something a person does who {one}, or something hard to be proud of, which a person does who {other}. Say what they did there, and never what kind of person that makes them.
 Then now, in the present: {name} comes alone to {place}. Say what kind of place it is and who else is on the way, and end with something ahead of {name} that they are about to walk into."""
 FIRST = ("a sound", "a smell", "the people in the street", "the water and what is on it", "the weather", "something that is for sale on the first corner", "the road that ends here")  # left to itself, the model begins every story with the same sentence
-JOINS = """Somebody new walks into the story: {name}, who is "you" from here on. The player has read everything above. Write two paragraphs, 70 to 110 words together.
-First, in two or three sentences, who {name} is, what they left and why they came to the {sect}.
-Then, in two or three, how {name} comes into {place} just now. {text}"""
+JOINS = """Somebody new comes into the story: {name}, who is "you". Neither {name} nor their player has seen or heard anything of what was told to the others. Write two paragraphs, 90 to 130 words together, and call {name} "you" in both from the first word to the last.
+First, in two or three sentences, who they are, what they left and why they came to the {sect}. It begins like this: {me}
+Then, in three or four, how {name} comes into {place} just now: what kind of place it is, and who is there. {text}"""
 MOMENT = """Now the first thing that happens there, as {name} sees and hears it, in short paragraphs, 140 to 190 words together: {text}
 Let it happen just as it stands there. Begin with it breaking in on {name}: what somebody does or says. {name} is "you" and a stranger, and can only follow what is said above or now, so tell outright and at once who these people are, what they are to each other and what has happened between them. Then what they want of {name}, and what anybody could see that it would cost and bring. Stop before {name} answers."""
 
@@ -182,7 +182,7 @@ TOLD = PROSE + "root ::= prose"
 ONE = """\none ::= [A-Z] text+ ([.!?] | speech) | speech (" " [a-z] text+ ([.!?] | speech))?\ntext ::= [^".!?|—*\\n] | speech\nspeech ::= "\\"" [^"|—*\\n]+ "\\""\n"""  # a sentence; whatever is said in one go counts as one, and its quotation marks close
 ARRIVED = """root ::= one (gap one){4,14} "\\n\\n" {me} (gap one){6,24}
 gap ::= " " | "\\n\\n\"""" + ONE
-JOINED = """root ::= {me} " " one (" " one)? "\\n\\n" one " {there}" text+ [.!?] (" " one)?""" + ONE  # who comes in, and whom they see there, both by name
+JOINED = """root ::= {me} " " one (" " one)? "\\n\\n" one " {there}" text+ [.!?] (" " one){0,2}""" + ONE  # who comes in, and whom they see there, both by name
 ME = "You are {name}, {age}, from {home}."  # stands in the shape word for word: left to the model, home and family now and then ran into each other
 HAPPENS = """root ::= one (gap one){3,8}\ngap ::= " " | "\\n\\n\"""" + ONE
 CALLED = re.compile(r"\b(young( master| miss)?|(junior |senior )?(brother|sister)|disciple)\b")  # what others put before a player's name
@@ -427,9 +427,14 @@ class Scene:
     def ids(self) -> list[int]:
         return [one["id"] for one in self.players]
 
+    def told(self, one: dict) -> list[dict]:
+        """What no summary tells yet, of the party or of what one of them has been there for."""
+        return self.world.rows(f"SELECT * FROM line WHERE {tale(one)} AND id NOT IN (SELECT line.id FROM ({recaps(one)}) JOIN line ON line.id>since AND line.id<=upto) ORDER BY id")
+
     def _lines(self) -> list[dict]:
-        """What no summary tells yet."""
-        return self.world.rows(f"SELECT * FROM line WHERE {tale(self.party)} AND id NOT IN (SELECT line.id FROM ({recaps(self.party)}) JOIN line ON line.id>since AND line.id<=upto) ORDER BY id")
+        """The same as the player has read it whose character acts, who is "you" in all of it."""
+        one = self.actor
+        return [read for line in self.told(one) if (read := eyes.reads(line, one["id"], one["name"]))]
 
     @property
     def last(self) -> str:
@@ -449,6 +454,7 @@ class Scene:
         """The same scene, with another of the players as the one who acts."""
         seen = copy.copy(self)
         seen.actor = next(one for one in self.players if one["id"] == who)
+        seen.lines = seen._lines()
         return seen
 
     def friend(self) -> dict | None:
@@ -494,8 +500,8 @@ class Scene:
         return self.world.things("kind='promise' AND state='' AND region=? AND holder IN (SELECT value FROM json_each(?)) ORDER BY id", self.party["region"], str(self.ids))
 
     def offered(self) -> dict:
-        """The choices under the last passage."""
-        return next((json.loads(line["data"]) for line in reversed(self.lines) if line["kind"] == "gm" and line["data"]), {})
+        """The choices that the one who acts had under the last passage."""
+        return next((line["data"] for line in reversed(self.lines) if line["kind"] == "gm" and "ways" in (line["data"] or {})), {})
 
     def said(self, line: dict) -> str:
         if line["kind"] in ("gm", "look"):
@@ -505,8 +511,8 @@ class Scene:
         return f"> {self.world.thing(line['who'])['name']}: {line['text']}"
 
     def story(self) -> str:
-        """Everything said so far: summaries of the old, the recent word for word."""
-        old = self.world.rows(f"SELECT text FROM ({recaps(self.party)} ORDER BY id DESC LIMIT 8) ORDER BY id")
+        """Everything said so far, as the player has read it whose character acts: summaries of the old, the recent word for word."""
+        old = self.world.rows(f"SELECT text FROM ({recaps(self.actor)} ORDER BY id DESC LIMIT 8) ORDER BY id")
         parts = ["EARLIER", *(row["text"] for row in old)] if old else []
         recent = [self.said(line) for line in self.lines if line["kind"] not in ("ask", "aside")]
         return "\n\n".join([*parts, "THE STORY SO FAR", *(recent or ["(This is the opening.)"])])
@@ -792,7 +798,7 @@ class Scene:
                     continue  # word of it has not come this far
                 found[ref] = f"{row['text']} ({ago(world.now - row['at'])}, {world.thing(row['place'])['name']})"
             elif kind == "s":
-                mine = world.rows(recaps(self.party) + " ORDER BY id DESC")
+                mine = world.rows(recaps(self.actor) + " ORDER BY id DESC")
                 found |= {ref: one["text"] for one in mine[8:] if one["id"] == number}
             if len(found) == 5:
                 break

@@ -15,8 +15,8 @@ from math import ceil, cos, dist, pi, sin
 from random import Random
 import re
 
-from . import houses, jungle, lanes, mortal
-from .world import DAY, listed, tale
+from . import eyes, houses, jungle, lanes, mortal
+from .world import DAY, listed
 
 KM, ROAD = 8.05, 1.3  # so many kilometres is a pixel of the painting of all Tianxia, by the bar of miles on it, and so much longer than the line is the road
 FOOT, RIDE = 27, 97  # kilometres in a day: fifty li on foot, or six posts of thirty li with fresh horses, and as much by barge and ship
@@ -388,7 +388,7 @@ def known(scene, every: dict[str, dict], ways: int = 1) -> list[dict]:
     """Those of the places that the character knows of, with the days it takes to get there. Of the largest houses everybody has heard."""
     charted, been, world = scene.land["key"] in maps(scene), scene.actor["data"].get("been", []), scene.world
     routes = lanes.every(scene.land["key"])
-    heard = "" if charted and not routes else " ".join(row["text"] for row in world.rows(f"SELECT text FROM line WHERE {tale(scene.actor)} AND kind='gm'")).lower()
+    heard = "" if charted and not routes else " ".join(told["text"] for told in eyes.told(world, scene.actor)).lower()
     at, now = spot(scene), world.now
     if scene.land["key"] == "jungle":
         here = lanes.here(scene)

@@ -228,7 +228,7 @@ def go(scene, marks: list[dict], title: str) -> str:
     fare += feasts.road(scene, bank or destination)
     been = world.one("SELECT 1 FROM knows WHERE who=? AND thing=?", one["id"], start["id"])
     world.happened(f"{who} left for {land['name']}.", place=scene.place["id"], region=leaves["key"], reach="town", about=scene.ids, at=world.now - far * DAY)
-    scene.party["data"]["ashore"] = scene.lines[-1]["id"]
+    scene.party["data"]["ashore"] = world.upto(scene.party["id"])
     scene.on_go(marks, start["name"])
     if closed:
         webs.kept(one).pop("pass", None)
