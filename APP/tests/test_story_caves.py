@@ -1,4 +1,4 @@
-from story import atlas, delves, gm, mortal, roads
+from story import atlas, dao, delves, gm, mortal, roads
 from tests.story_play import disciple, play
 
 CAVE = next(iter(delves.every("desert").values()))
@@ -49,6 +49,7 @@ def test_cave_round_leaves_signs_before_the_beast_arrives(play):
         delves.elapsed(scene, hour * 60)
         found = next(one for one in scene.people() if one["data"].get("patrol") == key)
         scene.world.change(found["id"], data=found["data"] | {"lies": scene.world.now + 1440})
+        assert "clear of whoever is at them" in dao.four(scene, 1, False, True)[0]
         scene.party["data"].pop("threat", None)
         for _ in crawl.rounds[key]["route"]:  # beaten, it does not go on with its round
             since = scene.world.now
@@ -76,6 +77,13 @@ def test_cave_search_and_spoils_stay_taken_for_the_next_hero(play, monkeypatch):
     again = step("Enter " + TITLE)
     assert again["here"] == first["here"] and delves.LOOK not in again["ways"]
     assert not any(i["name"] == "Find from " + first["here"] for i in other.items(who["player"]))
+    assert len(again["rooms"]) == 1 and moved["here"] not in again["ways"].values()  # their map is their own
+    into = next(iter(open_room["ways"]))
+    for beast in (True, False):
+        monkeypatch.setattr(delves.Crawl, "hunted", lambda *_: beast)
+        assert step(into)["here"] == moved["here"]
+        now, out = other.world.now, step(delves.OUT)  # in one go, unless something hungry is on the way
+        assert other.world.now > now and (out["here"] == first["here"] if beast else "sites" in out)
 
 
 def test_cave_commission_pays_only_on_the_first_delivery(play, monkeypatch):
@@ -116,4 +124,6 @@ def test_cave_heart_changes_the_round_and_the_story_for_good(play):
         key = next(iter(crawl.rounds))
         assert after.position(key, 0) != crawl.position(key, 0)
         assert CAVE["ends"][0][1] in after.page()
+        gift, *thing = CAVE["ends"][0][2:]  # a favour is owed, only a thing is carried
+        assert thing in [[], *([item["name"]] for item in scene.items(who["player"]))] and (thing or gift in [row["about"] for row in scene.promises()])
         assert delves.meant(scene, CAVE["ends"][1][0], lambda *_: "NOTHING") is None

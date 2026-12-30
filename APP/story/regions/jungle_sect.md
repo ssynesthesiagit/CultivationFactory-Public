@@ -1,16 +1,16 @@
 # Ranks
 ## Spoon Mate
 a wooden spoon wrapped in a fig leaf
-They have a dry mat, a supper mate and a first class on the Mud Ring. They can lift any lid to see how much is left.
-An elbow nudges {name} along a bench. A stranger fits a second spoon into the same leaf and divides the crisp bottom of the pot exactly in two.
+They sleep close enough to feel a supper mate's pulse jump. They can lift any lid to see how much is left.
+An elbow nudges {name} along a limb. A stranger fits a second spoon into the same leaf and divides the crisp bottom of the pot exactly in two.
 ## Pot Keeper
-a loop of twisted leaf with two iron hooks
-They open the store and send supper to any household for a week on their own word.
-Piru hangs a key from {name}'s first hook. A woman from the last house on the bank hangs her empty pot on the other.
+a loop of twisted leaf with two bone hooks
+They can ask every fire for a share and send supper to any family for a week on their own word.
+Piru hangs the last bundle of smoked fish from {name}'s first hook. A woman just off the water hangs her empty pot on the other.
 ## Hearth Elder
-a strip of white bark with the names of the households
-They make a guest a member of the grove and speak for a beast at a hearing.
-Mudi holds out her trunk. Luni lets {name} read out the first name. The elephant takes the strip and wraps it round the new elder's arm.
+a strip of white bark knotted once for each family
+They can take a guest into the grove and speak for a beast when families quarrel.
+Mudi holds out her trunk. Luni lets {name} name the family at the first knot. The elephant takes the strip and wraps it round the new elder's arm.
 
 # Masters
 ## Old Seli
@@ -22,7 +22,7 @@ Forbids: Pulling an ear to save a walk.
 Leaves: Mudi puts the pupil's pack down very gently.
 ## Ravi
 The Mud Ring | Way of Earth | 11
-He has a pupil stand against the push of a flood and lift one heel at his call. Root keeps the other foot steady.
+He loops a cord round his own waist and the pupil's wrist. He has the pupil stand against the push of a flood and lift one heel at his call. Root keeps the other foot steady.
 Takes: Somebody who knew when to move.
 Says: "Leave me room to get a leaf under one heel."
 Forbids: Holding a stance through a cry for help.
@@ -38,9 +38,9 @@ Leaves: He covers the fire with a clay lid.
 # Tests
 ## Feed the far huts
 The Pot Shed | 4 | 1
-Take one pot round a row of houses without exposing a family that cannot afford to give anything back.
-- The richest man opens his door with an empty bowl.
-- A tiger spirit wants its share at the same door as a hunter.
+Take one pot from fire to fire without giving away which family has nothing left to share.
+- A man with a whole pig in his boat holds out an empty bowl.
+- A tiger spirit wants its share at the same fire as a hunter.
 - The last family gave the cook their only pot.
 - A neighbour follows with a tally stick and a sharp knife.
 ## Give a guest a name
@@ -56,7 +56,7 @@ Find a household for an old woman who has come home after thirty years with the 
 The High Beds | 2 | Insight
 Put each guest beside somebody they can bear to wake up next to.
 - A pair who quarrelled all the way here ask for a mat between them for their dog.
-- Two claimants to the same house recognise each other's bedding.
+- Two claimants to the same boat recognise each other's bedding.
 ## Feel the pulse
 The Fig Steps | 2 | Medicine
 Find the slow beat under Mudi's ear and count it aloud.
@@ -65,7 +65,7 @@ Find the slow beat under Mudi's ear and count it aloud.
 ## Turn the grain
 The Eating Floor | 3 | Perception
 Find the first warm patch in the seed before the whole pile spoils.
-- A wet bundle comes out with a silver ring inside it.
+- A wet bundle comes out with a shell ring inside it.
 - A sour smell runs the length of the floor.
 ## Take the weight
 The Mud Ring | 2 | Athletics
@@ -76,7 +76,7 @@ Catch a sack coming off a shoulder while keeping one foot free.
 # Called to account
 ## The Empty Place | Aunt Bela | she
 Bela serves supper. She leaves a place for whoever went without and hears that person first.
-- fine: She spends twenty-five merit on a sack of grain.
+- fine: She takes twenty-five merit and has the offender carry a sack of grain.
 - pain: She makes the offender carry a full pot at arm's length.
 - work: Five days go to washing every bowl after supper.
 - shame: The offender tells the whole floor whose meal went missing.
@@ -85,35 +85,35 @@ Bela serves supper. She leaves a place for whoever went without and hears that p
 # Asks
 ## The spare share
 The Eating Floor | 2 | 1
-Find who puts a meal under the steps each night before {master} has to explain the missing grain.
+Find who puts a meal under Mudi's knee each night before {master} has to explain the missing grain.
 - A porter feeds a wife who has been sent away.
-- The steps have begun to chew.
+- Mudi has learnt to chew without moving her ears.
 - A fosterling grown rich wants to know if the old dog still comes.
 ## An elephant's answer
 The Fig Steps | 3 | 1
 Learn why Mudi blocks the way whenever {master} tries to go to bed.
-- A snake has settled in the rafters.
+- A snake has settled in the roof leaves.
 - She wants a song her old handler used to sing.
 - A boy of seventeen has taught her to ask for a late meal.
 ## The blue hand
 The Leaf Loft | 4 | 2
-Find a blue handprint for {master} on a roll of names before the family comes to claim a field.
-- It belongs to a river spirit who signed in flood water.
+Find a blue handprint for {master} on a bundle of planting sticks before two families dig the same patch of yams.
+- A river spirit left it when she took her share of the planting.
 - The hand has one more finger than the claimant.
-- Two leaves have been pasted together with rice.
+- Two sticks have grown together at the grip.
 
 # Head
 ## Mother Luni
 The Keeper of the Spare Mat | 15 | The Eating Floor
-A woman of 72 in a faded blue skirt counts a room of sleeping people by the pulses she feels through the boards. She stops at a gap and sends for a hot towel.
-Her first guests slept on her own mat. Now she can feed a whole village for a week. She wants every house to keep one supper spare.
+A woman of 72 in a faded blue skirt counts sleepers by laying one finger on the tree that holds their slings. She stops at a gap and sends for a hot towel.
+Her first guests slept on her own mat. Now she can feed a whole village for a week. She wants every fire to keep one supper spare.
 Speaks: She asks who had the last helping and waits through the silence that follows.
-Wants: She sold a city buyer the road to Bitter Hill for enough grain to fill the first store. Jasu has brought the receipt. She wants to buy the valley back before her fosterlings see it.
+Wants: She taught a city buyer the road to Bitter Hill for grain in a lean year. Jasu heard his men singing it yesterday. She wants them out before her fosterlings hear the song.
 - "You can tell me while I peel these."
 - "Sit on my side. He'll see you better."
 - "I gave him the road. I thought they'd keep the trees."
 
 # Audience
-## Luni puts a salt receipt in front of {name}. Jasu stands in the doorway with a pot of seed. He wants the people who ate from the first store to buy his valley back. Luni asks {name} to call them in or take him to see how little grain is left.
-- The receipt bears the names of three other groves that have never given a bowl.
+## Luni breaks off in the middle of a walking song. Jasu stands beside {name} with a pot of seed. He wants everyone who ate the first grain to help carry his people out of Bitter Hill. Luni asks {name} to call them over or show him how many of them already need carrying.
+- Jasu can sing three more verses. Each takes a buyer to another grove.
 - Jasu will accept a place for his people on the dry shelf if Luni tells them herself.

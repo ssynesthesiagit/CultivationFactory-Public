@@ -3,7 +3,7 @@ from functools import lru_cache
 import random
 import re
 
-from . import arts, atlas, days, forbidden, great, houses, insight, manuals, mortal, slips
+from . import arts, atlas, days, forbidden, great, houses, insight, jungle, manuals, mortal, slips
 from .world import DAY, HOUR
 
 OUT = {"road", "wild", "water", "forbidden"}
@@ -191,7 +191,7 @@ def attend(scene, marks, choice):
     scene.on_time(marks, hours + " hours")
     roll = mortal.staked(mortal.check(scene.actor, skill, int(dc)), "to see it through")
     if not roll["passed"]:
-        if data["coin"]:
+        if data["coin"] and not jungle.inside(scene):
             data["coin"] -= 1
             cost = "One copper is gone."
         else:

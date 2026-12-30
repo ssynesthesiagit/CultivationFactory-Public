@@ -48,6 +48,8 @@ CHOICES = """
 {ways}. These words are for you alone: write the deed itself, as plain and concrete as what stands before the character, and never name its way."""
 AWAY = """
 AWAY turns its back on all of this, for something else that {name} wants for themselves: where to, and what for, with none of the people and things of this passage in it."""
+FLEES = """
+AWAY gets {name} clear of whoever is at them here: which way they run, and how."""
 
 ANSWERED = "What goes on: {before}\nWhat they do: {does}\nAnswer:"
 JUDGE = """You read what somebody does at a moment that counts, and say in which of these ways they do it. Go by the deed, not by how it is put.
@@ -286,8 +288,8 @@ def four(scene, line: int, counts: bool, free: bool) -> tuple[str, str]:
         asked = [way for way in (mine, ACROSS.get(mine), OF[signs.hour(scene)[0]]) if way]
     kinds = list(dict.fromkeys([*asked, *draw.sample(list(WAYS), len(WAYS))]))[:4 - free]
     draw.shuffle(kinds)
-    every = kinds + ["AWAY"] * free
-    return ("\n".join(f"{kind} | I ..." for kind in every) + CHOICES.format(ways=". ".join(f"{way} {WAYS[way][1]}" for way in kinds)) + AWAY.format(name=scene.actor["name"]) * free,
+    every, away = kinds + ["AWAY"] * free, FLEES if {"threat", "fight"} & scene.party["data"].keys() else AWAY
+    return ("\n".join(f"{kind} | I ..." for kind in every) + CHOICES.format(ways=". ".join(f"{way} {WAYS[way][1]}" for way in kinds)) + away.format(name=scene.actor["name"]) * free,
             shape(every))
 
 

@@ -1,10 +1,10 @@
 # City
 name: Green Roof
 size: town
-trades: Hire a roof by the span and pay extra for cranes overhead.
+trades: Hang a wet frond over the cooking fire. Tila will show you how to keep the smoke under it while you eat.
 
 # Places
-- Knee Rail | Thatchers hang from a smooth pole over the drop. For a copper try a knot with both hands while somebody holds your ankles.
+- Knee Rail | Thatchers hang from a smooth pole over the drop. Try a knot with both hands while somebody holds your ankles.
 - Cold Ribs | Fruit hangs in nets between the lower rafters. Reach up from a narrow ledge and pay for what comes loose in one shake.
 - Nest Tax | A white crane takes the first stick of every bundle offered here. Buyers wait to see where it lands before choosing a roof.
 - Borrowed Noon | A round gap travels along the thatch as workers change places. Gardeners pay in fruit to have the gap stop over a bed.
@@ -41,7 +41,7 @@ With: Bent Legs | Only roof ties can hold a full harvest.
 # Schemes
 ## The second harvest
 small | trade | Bent Legs | Cold Nets
-The binders lace a second roof of open weave just beneath the fruit nets. Every shake leaves the buyer empty handed while the fruit rolls along the weave to the knee rail. The binders pay out the angry buyers in fruit in exchange for the right to run the cooling ledges.
+The binders lace a second roof just beneath the fruit nets. Every shake sends the fruit rolling to the knee rail. When the pickers arrive hungry, the binders will feed them and ask them to help move the fire before the birds find it.
 - A shake makes two thumps.
 - The rail smells of melon.
 - Baskets go up empty.

@@ -347,10 +347,10 @@ def test_whoever_wants_no_sect_wakes_in_a_far_town_and_lives_off_work(play, monk
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
     world, life = play.game.world, {**slip.drawn(play.game.world, "empire"), "start": "town"}
-    who = play._run(("An inn.", "Somebody knows.", "TIME | 5 minutes"), lambda: play.game.begin(life))
+    who = play._run(("An inn.", "TIME | 5 minutes"), lambda: play.game.begin(life))
     first, second, _ = play.game.view(who["party"], who["player"])["standing"]["board"]
     scene = gm.Scene(world, who["party"], who["player"])
-    assert life["against"] in play.asked[0] and f"{first['title']}, at {first['place']}, with {first['who']}" in play.asked[1] and "wants none over them" in play.asked[1]  # the first evening brings word of a way that they can take
+    assert life["against"] in play.asked[0] and f"{first['title']}, at {first['place']}, with {first['who']}" in play.asked[0] and "nothing breaks in on them" in play.asked[0]  # the first evening is their own, with word of a way that they can take
     town = scene.city["title"]  # any but the sect's, which is too far away to take its trial after all
     assert first["title"] in book.errands("town", "ways") and world.town(world.named(first["who"], "person")["place"]) == scene.place["id"] and not pace.climbs(scene, "I climb after all.", lambda *_: "BEGINS")
     for way, last in ((first, "LEFT | was afraid"), (second, "")):

@@ -1,13 +1,13 @@
 # City
 name: Far Orchard
 size: town
-trades: Buy a voyage of sour fruit packed to open one lime a day.
+trades: Spit the pips where you stop for a drink. Years from now a whole boat crew may be glad you did.
 
 # Places
 - Pip Spit | A long trough runs between the beach trees. Spit a pip beyond the last notch to have your whole basket cleaned for free.
 - Sailor Beds | Low hammocks hang between trees planted over ashes. A relative can sleep above a sailor for the price of watering both ends.
 - Green Wake | A line of floating fruit shows which way a loaded boat will drift. Take the last lime if you swim the length.
-- Knife Nursery | Little grafts grow through holes in an old sail. Hire a patch of shade for a copper and sharpen knives while you wait.
+- Knife Nursery | Little grafts grow through holes in an old sail. Tuck a cutting under the hem for the next family to take upstream.
 
 # People
 - Anvi Iru | Pip Spit | Anvi is a pip champion of 61 with a red stripe down the nose. He talks round a mouthful of pips. | He is looking for a guest to beat a sailor with a gap between his teeth. The pay is a voyage basket.

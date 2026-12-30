@@ -5,7 +5,7 @@ from functools import lru_cache
 import random
 import re
 
-from . import atlas, days, families, fight, houses, manuals, masterworks, mortal, roads, sect, slips, treasures
+from . import atlas, days, families, fight, houses, jungle, manuals, masterworks, mortal, roads, sect, slips, treasures
 from .world import DAY, DEEP, clock_label
 
 ROOM = """{title}, {owner}, in {town}. Keeper: {keeper}. For a stranger: {terms}
@@ -45,7 +45,7 @@ def _houses(land: str) -> dict[str, dict]:
                          family=key if clan else "", level=clan["levels"][-1] if clan else atlas.read(land, "cities")[key]["level"])
         out[title] = entry | dict(ways=ways.split(", "), keeper=keeper, terms=terms, price=int(price.split()[0]) if price != "-" else 0, skill=skill,
                                   rule=rule, talk=talk, secret=secret, floors=floors)
-    return out
+    return {name: lib for name, lib in out.items() if land != "jungle" or lib["town"] in jungle.EDGE}
 
 
 @lru_cache(None)
@@ -58,7 +58,7 @@ def every(land, seed=0):
     out = _houses(land).copy()
     cities = {lib["town"] for lib in out.values() if lib["kind"] == "city"}
     for town in atlas.towns(land):
-        if town in cities:
+        if town in cities or land == "jungle" and town not in jungle.EDGE:
             continue
         name, words = random.Random(f"{seed} {land} {town}").choice(_public(land))
         title = name.format(town=town)

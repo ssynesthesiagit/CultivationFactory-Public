@@ -2,7 +2,7 @@ These lands are known by sight and by the stories told of them. The way leads to
 Inside, one law holds through five depths. Each has its own level, obstacle, way through and prize.
 
 ## The White Foot Hills
-Bitter Hill | wood | beyond the last bark garden where the trees bend downhill
+Bitter Hill | wood | past the last bark garden, following the cuts that get lower on each trunk
 See: White marks go up the wooded hills in files a hundred abreast. By day each looks like a little bath cut in salt. At night trees bend over them. From the ridge one can hear the sound of a great many people trying to get their feet out of mud.
 Said: Lady Nivala wore iron boots. Both stand full of salt on the seventh ridge. Prince Kemun rode an elephant and his banners still move between its knees. Healer Asori took a roll of mats. One came out under a man missing both heels. He sold the salt in his footprints for enough to feed his village through the Double Rise. A pinch keeps fever bark good for ten years.
 Law: A footprint in bare earth holds its maker to the depth of water in it. The deepest print wins. Salt forms at its rim as it dries. Empty every print and the walker comes free. Wood takes no prints.
@@ -10,7 +10,7 @@ Price: An hour stiffens the ankles. By evening roots grow through the toes. In t
 Breath: body | A single stance in the salt gives a year's strength to the Root. Stand through a shower and the heels settle so hard the bones split before the feet lift.
 Grows: Heel salt buys a silver tael a pinch from bark merchants. Bent figs put out a white fruit that keeps a severed root alive on the journey home. The rooted soldiers swing their branches at anyone carrying an axe.
 Find: Heel salt
-Edge: The Heel Families | They gather salt from branches laid across the prints. They know a mat laid before the first step will carry a whole party. They keep quiet about the prints under their own kitchens.
+Edge: The Heel Families | They gather salt from branches laid across the prints. They know a mat laid before the first step will carry a whole party. They lift their cooking mats with poles before they move on. Nobody offers to show a guest what lies underneath.
 Heart: A marching elephant as long as the western hills stands over the first army lost in the Ravening. She planted her feet to hold up the pass while the soldiers withdrew. Rain fills the valleys she trod in. She still waits for the order to leave. Every commander who reached her climbed down into a print to drain it and sank with the next rain.
 ### The Salt Margins | 2
 See: A strip of bare ground lies between two rows of figs. Half a footprint sticks out under a plank. Rain drips from a leaf into the hollow and a bark cutter sinks by inches.
@@ -23,7 +23,7 @@ Stop: Each blow shakes rain out of the crowns. Her son's print is filling and th
 Through: Hold a cloak over the print till she sees him rise. Crawl under the shields on a mat or cut a branch and face the whole company.
 Take: Her shield bears the order of march. She wants her son carried to the rear.
 ### A Valley of Boots | 13
-See: Two iron boots stand above the treetops. Between them six villages have built their houses on stilts. Water pours from the upper boot into the lower through a long bamboo pipe.
+See: Two iron boots stand above the treetops. Between them six villages have slung their beds for the night. Water pours from the upper boot into the lower through a long bamboo pipe.
 Stop: The lower village cuts every bridge as strangers approach. Their people sink whenever the upper village drains its fields into the boot.
 Through: Carry a proposal up the pipe to share the water between empty prints. Swing across on the bootlaces or offer the lower village your last dry timber.
 Take: The boot lining makes rafts that turn aside arrows. Cutting it starts a leak.
@@ -119,9 +119,9 @@ Said: Hunter Vesun carried a painting of his quarry inside his hat. Both banks w
 Law: Wet clay pressed to a face takes an exact mould. Put the mould on another living face and the two owners exchange looks until the clay dissolves. Fire the mould and the exchange holds for good. Each mould works once.
 Price: In an hour the skin softens. By evening fingertips leave dents. Three days wash the ears smooth. In a month the whole head takes the shape of its pillow. Even a brief visit leaves a permanent thumbprint behind one ear.
 Breath: body | Warm clay rises between the toes in a steady flood. Knead it underfoot to feel every muscle in the face separately. Too much leaves the smile fixed through sleep.
-Grows: Mirror carp remember the last face they saw in their scales. Hunters pay a year's wages for a live one. The blue sedge binds wet clay through a dry season. Masked crocodiles sleep with their snouts in the best beds.
+Grows: Mirror carp remember the last face they saw in their scales. At Red Landing hunters offer a year's wages for a live one. The blue sedge binds wet clay through a dry season. Masked crocodiles sleep with their snouts in the best beds.
 Find: Mirror carp
-Edge: The Clay Cousins | They sell pots and lend faces to people running from the hunters. They know which clay dissolves in a single tear. They keep the queen's mould damp in a jar under the fires.
+Edge: The Clay Cousins | They paddle after the shifting clay beds and lend faces to people running from the hunters. They know which clay dissolves in a single tear. They keep the queen's mould damp in a jar under the fires.
 Heart: A potter made a face big enough for the river when its banks began to eat people. She wanted to see where the mouth would open next. The river took her face and learnt to ask for food. It offers every chief who comes a chance to rule both banks. Once the chief wears the river's face the weir keeps their mouth shut and the potter fires the mould.
 ### The Looking Shoal | 2
 See: Silver fish swim between clay faces in a handspan of water. One turns on its side to show a fugitive's face. Two men on the bank start unrolling a net with lead weights.

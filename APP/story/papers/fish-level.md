@@ -1,12 +1,12 @@
 # How high a fish thinks it is
 Lands: jungle
-True: Miri Padu set out to measure the slope of the water in the Crooked Reservoir by suspending a fish in a glass box. Her colleagues laughed when she said the fish pointed uphill even on dry land. The porters had kept the same end forward all the way home. A kitchen hand who fed the fish from the front of the box could turn it with a spoon.
+True: Miri Padu set out to measure the slope of the water in the Crooked Reservoir by suspending a fish in a glass box she brought from Needle Bank. Her colleagues laughed when she said the fish pointed uphill even on dry land. The porters had kept the same end forward all the way home. A kitchen hand who fed the fish from the front of the box could turn it with a spoon.
 Together: The expedition discovered how far the fish could see through two walls of cloudy glass.
-Ends: jungle, The Crooked Reservoir | Hold a spoon behind the painted screen at the fish stall and walk along it. | A long nose keeps pace with the spoon until the paint thickens. Miri has taken a job here testing the sight of old fish before the growers buy them. | person Miri Padu, student of sight, she, 38
+Ends: jungle, The Crooked Reservoir | Hold a spoon behind the painted hide the fishers hang between two poles and walk along it. | A long nose keeps pace with the spoon until the paint thickens. Miri has come back with the fishers to test the sight of old fish before they let them go. | person Miri Padu, student of sight, she, 38
 
 ## The chair of level water | an exam question with three answers
 Lies: jungle, Third Roost Ruins | library
-Looks: A plumb line hangs through a hole in the top of a sheet of bark.
+Looks: A plumb line hangs through a sheet of bark caught in a crack in the fallen street. A visitor copied a question from a school across the thread.
 Text:
 A fish lowered into the high corner keeps its nose towards the hill. Carried in its water over a pass it keeps its nose towards the head of the party even on the way down. What shall we publish?
 
@@ -26,7 +26,7 @@ Allow a place ahead for the kitchen hand who has always gone ahead of the bearer
 
 ## Things I could get between us | field observations
 Lies: jungle, The Old Builder Gate | inn
-Looks: Greasy spoon bowls have left little moons beside the lines that pleased the writer.
+Looks: A visitor tucked this scrap under a stone at the last cooking fire. Greasy spoon bowls have left little moons beside the lines that pleased the writer.
 Text:
 My hand flat against the box. He came.
 
@@ -36,4 +36,4 @@ Two bits of the cloudy glass the porter broke yesterday. He came so quick he gav
 
 I put the feeding spoon in my belt behind my back and walked round him twice. He went round twice. I gave the spoon to the girl who does the pots and went round again. He stayed with her.
 
-They can carry their own box tomorrow. I sold the cook a fish the same size to put in the pan. I'm going to school.
+They can carry their own box tomorrow. I gave the cook a fish the same size to put in the pan. I'm going back with the fishers.

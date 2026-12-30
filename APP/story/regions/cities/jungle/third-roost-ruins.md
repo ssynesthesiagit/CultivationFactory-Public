@@ -1,12 +1,12 @@
 # City
 name: Third Roost Ruins
 size: town
-trades: Hire a climbing partner who knows which windows still have a floor.
+trades: Veni will lend you a climbing rope if you take the loose end and walk backwards while she tries the next link.
 
 # Places
-- Gutter Inn | A fallen gutter wide enough for two sleepers runs down the sky chain. The lower berth costs less whenever rain threatens.
+- Gutter Inn | A fallen gutter runs down the sky chain. Two climbers can lie in it to catch their breath. Nobody waits for dark to find out where it drains.
 - Upright Door | Climb through a door laid flat across two links to have your breath counted. A second try costs a feather.
-- Chair Orchard | Furniture hangs by its legs from window bars. For a copper sit facing the ground and have a meal tied to your wrist.
+- Chair Orchard | Furniture hangs by its legs from window bars. Sit facing the ground and have a meal tied to your wrist.
 - Wind Pocket | Pilgrims stand in a shaft to let the updraught take their weight. Loose change comes out above the chamber when the wind turns.
 
 # People
@@ -18,11 +18,11 @@ trades: Hire a climbing partner who knows which windows still have a floor.
 
 # Powers
 ## Low Pillows
-a family | level beds | Chavi Chur | 1
-They pack folded cloth under the low side of a guest until water in a saucer stands level on the chest. A level night costs so much that newly married couples usually take it in turns.
+a family | rest stops | Chavi Chur | 1
+They pack folded cloth under the low side of a guest until water in a saucer stands level on the chest. At the first drop of spilled water the next climber takes a turn.
 Secret: They want the chamber keepers to release a stack of flat stone shutters. They are sending up guests with saucers to demonstrate the need. The first guest has come down with a full saucer frozen quite solid.
 Against: Single Air | Breath trials shake the gutter.
-With: Single Air | Judges send tired climbers straight to bed.
+With: Single Air | Judges send tired climbers to the gutter.
 
 ## Single Air
 a company | climb witnesses | Pavi Hek | 2
@@ -35,18 +35,18 @@ With: Low Pillows | Pillow cloth catches falling witnesses.
 - A chair arrives with a table still attached.
 - Two sleepers meet in the middle of the gutter.
 - A feather goes up before the climber.
-- A coin keeps landing in the same man's lunch.
+- A pip keeps landing in the same man's lunch.
 - Someone has painted the sky side of a floor blue.
 
 # Schemes
 ## The sleeping ascent
 great | none | Low Pillows | Single Air
-The hosts tie the entire gutter to the swinging chamber while the judges sleep in it. At the turn of the wind the chamber lifts the gutter past the trial door. The hosts demand feathers for a dozen sleeping pilgrims to prove how little the present trial says about a climb.
+The hosts tie the entire gutter to the swinging chamber during the judges' noon nap. At the turn of the wind the chamber lifts the gutter past the trial door. The hosts demand feathers for a dozen sleeping pilgrims to prove how little the present trial says about a climb.
 - A cable trails from a pillow.
 - Saucers all tip east.
-- The door gets a night watch.
+- The door gets a noon watch.
 > Gutter Inn | A spare loop fits the chamber hook.
-> Upright Door | A list of sleepers claims one breath each.
+> Upright Door | A witness allows the sleepers one breath each.
 > Chair Orchard | The chair ropes have been shortened to clear the rising gutter.
 Done: A snorer won the climb.
 Failed: A judge woke on the first swing.

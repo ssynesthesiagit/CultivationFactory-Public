@@ -1,10 +1,10 @@
 # City
 name: Little Reed
 size: town
-trades: Buy a tune a calf can find in a whole valley of flutes.
+trades: Cut a pipe to match a lost calf's cry. Stand well to one side when you try it.
 
 # Places
-- Tooth Bench | Makers clamp a reed between their teeth while the buyer taps out the family rhythm. A wrong note earns another length of cane.
+- Tooth Bench | Makers clamp a reed between their teeth while a herder taps out the family rhythm. A wrong note earns another length of cane.
 - Knee Cut | A punt slides over the level reed stumps at flood. Pay a cup of milk to hear the bed play against its bottom.
 - Sleeping Post | Mats round a post deaden the sound of a first lesson. Inside the roll a calf can hear its own name clearly.
 - Milk Hollow | A hoof shaped pool under the floor fills between calls. Stand a jug in the print and watch the cream rise with each breath.

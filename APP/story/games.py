@@ -4,7 +4,7 @@ from pathlib import Path
 from random import Random
 import re
 
-from . import feasts, houses, lessons, mortal, purse, sagas
+from . import feasts, houses, jungle, lessons, mortal, purse, sagas
 from .world import DAY, named, plain
 
 THINGS = re.compile(r"^A (?:hinge|marrow spoon|little square|little iron ring|paper ship|painted strip of hide)\b")
@@ -47,6 +47,8 @@ def ready(world, town, g):
 
 def tables(world, land, town, at):
     for g in every().values():
+        if land == "jungle" and town not in jungle.EDGE:
+            g = g | {"stakes": [0, 0]}  # no coin inside
         if not {land, "everywhere"}.intersection(g["lands"]):
             continue
         if not re.search(rf"\b{plain(g['where'])}s?\b", at):

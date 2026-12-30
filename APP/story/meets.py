@@ -5,7 +5,7 @@ from functools import lru_cache
 from random import Random
 import re
 
-from . import danger, families, great, hidden, houses, manuals, mortal, pace, purse, roads, sagas, treasures
+from . import danger, families, great, hidden, houses, jungle, manuals, mortal, pace, purse, roads, sagas, treasures
 from .world import COUNT, DAY, HOUR, listed, plain
 
 HEARD = """NIGHT MARKET: {title}, {where}, every {nights} nights, next {when}. {heard}
@@ -37,6 +37,8 @@ def every(land: str) -> dict[str, dict]:
     out = {}
     for title, (line, *rows), goods in houses.blocks(file.read_text(encoding="utf-8") if file.exists() else ""):
         town, nights, levels, where = line.split(" | ")
+        if land == "jungle" and town not in jungle.EDGE:
+            continue
         one = {key.lower(): value for key, value in (row.split(": ", 1) for row in rows)}
         wares = [{"name": name, "cost": cost, "price": price(cost), "secret": secret} for name, cost, secret in (row.split(" | ") for row in goods)]
         out[title] = one | {"title": title, "town": town, "nights": int(nights), "levels": list(map(int, levels.split())), "where": where, "goods": wares}
@@ -45,7 +47,7 @@ def every(land: str) -> dict[str, dict]:
 
 def known(scene) -> dict[str, dict]:
     land = scene.land["key"]
-    return {row["name"]: every(land)[row["name"]] for row in scene.world.rows("SELECT name FROM thing JOIN knows ON thing.id=knows.thing WHERE who=? AND region=? AND json_extract(data,'$.meet')", scene.actor["id"], land)}
+    return {row["name"]: every(land)[row["name"]] for row in scene.world.rows("SELECT name FROM thing JOIN knows ON thing.id=knows.thing WHERE who=? AND region=? AND json_extract(data,'$.meet')", scene.actor["id"], land) if row["name"] in every(land)}
 
 
 def hears(scene, prose: str) -> None:

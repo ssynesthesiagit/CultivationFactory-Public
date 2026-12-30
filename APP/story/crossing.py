@@ -34,6 +34,8 @@ def _days(scene, way: dict) -> int:
 
 
 def _worth(scene, way: dict) -> str:
+    if jungle.inside(scene):
+        return f"{_days(scene, way)} days away, work on the way"
     return f"{(far := _days(scene, way))} days away, costs {mortal.coins(atlas.fare(scene, far))}, or work on the way"
 
 
@@ -43,7 +45,7 @@ def _towns(scene) -> dict[str, dict]:
         return {}
     land, now = scene.land, atlas.where(scene)
     home = {"title": land["map"]["town"], "at": land["map"]["home"], "by": now["by"], "about": ""} if now else {}
-    return {one["title"]: one for one in (*filter(None, [home]), *atlas.cities(land["house"]).values()) if one is not now}
+    return {one["title"]: jungle.sight(scene, one, now.get("title")) for one in (*filter(None, [home]), *atlas.cities(land["house"]).values()) if one is not now}
 
 
 def page(scene) -> str:
@@ -81,7 +83,7 @@ def meant(scene, words: str) -> dict:
 
 def view(scene) -> list[dict]:
     """The other lands, for the map."""
-    return [{"title": title, "at": mortal.region(way["to"])["map"]["world"], "days": (far := _days(scene, way)), "fare": mortal.coins(atlas.fare(scene, far)), "works": scene.actor["data"]["coin"] < atlas.fare(scene, far), "by": way["by"],
+    return [{"title": title, "at": mortal.region(way["to"])["map"]["world"], "days": (far := _days(scene, way)), "fare": "work on the way" if jungle.inside(scene) else mortal.coins(atlas.fare(scene, far)), "works": jungle.inside(scene) or scene.actor["data"]["coin"] < atlas.fare(scene, far), "by": way["by"],
              **{key: mortal.region(way["to"])[key] for key in ("name", "hanzi", "line")}} for title, way in every(scene).items()]
 
 
@@ -89,14 +91,18 @@ def cities(scene) -> list[dict]:
     """The home town and the cities, for the map."""
     one, sheet, now = scene.actor["data"], scene.land["map"], atlas.spot(scene)
     home = atlas.seats(scene.land["key"])[sheet["town"]] | {"by": atlas.where(scene).get("by", "")}
+    here = lanes.here(scene)
+    home = jungle.sight(scene, home, here)
     visited = {home["title"], atlas.here(scene).get("title"), *one.get("been", [])}
     camp = lambda town: {"moves": atlas.SEASON - scene.world.now // DAY % atlas.SEASON, "stops": [atlas.stands(town["at"], season * atlas.SEASON * DAY) for season in range(atlas.YEAR)]}
-    cards = meets.cards(scene, wilds.cards(scene, [{**{key: town[key] for key in ("title", "about", "by", "days", "walk", "fare", "poor")}, "at": (at := atlas.position(scene.world, town)), "house": "house" in town and {key: town[key] for key in ("sect", "order", "size", "known")}, "been": (been := town["title"] in visited), "here": at == now and not scene.place["data"].get("spring"), "camp": town["grounds"] and camp(town), "power": powers.card(scene.world, scene.land["key"], town["title"], been), "gate": walls.told(scene, town)}
+    cards = meets.cards(scene, wilds.cards(scene, [{**{key: town[key] for key in ("title", "about", "by", "days", "walk", "fare", "poor")}, "report": town.get("report", ""), "at": (at := atlas.position(scene.world, town)), "house": "house" in town and {key: town[key] for key in ("sect", "order", "size", "known")}, "been": (been := town["title"] in visited), "here": (here == town["title"] if scene.land["key"] == "jungle" else at == now and not scene.place["data"].get("spring")), "camp": town["grounds"] and camp(town), "power": powers.card(scene.world, scene.land["key"], town["title"], been), "gate": walls.told(scene, town)}
             for town in (home | atlas.told(scene, home), *atlas.known(scene, atlas.cities(scene.land["house"])))]))
 
     ruins = scene.world.setting("ruins", [])
     state = scene.world.sagas
     for card in cards:
+        if card.get("report"):
+            card["about"] = card["report"] + " " + card["about"]
         if card["been"]:
             card["heard"] += sagas.customs(state, scene.land["key"], card["title"], scene.world.now // DAY)
         card["heard"] += [row["note"] for row in one.get("texts", {}).values() if row["land"] == scene.land["key"] and row["town"] == card["title"]]
@@ -107,11 +113,11 @@ def cities(scene) -> list[dict]:
 
 def _pays(scene, marks: list[dict], fare: int, works: str) -> str:
     """On a ship and in a caravan everybody who has the fare pays it, and the others work for it. Returns how that went."""
-    broke = [one for one in scene.living if one["data"]["coin"] < fare]
+    broke = scene.living if jungle.inside(scene) else [one for one in scene.living if one["data"]["coin"] < fare]
     for one in scene.living:
         if one not in broke:
             scene.on_coin(marks, one["name"], f"-{fare} CC", "for the passage")
-    return f"{listed(broke)} had no money for the fare and worked for it: {works}" if broke else "The fare is paid."
+    return f"{listed(broke)} worked for the passage: {works}" if broke else "The fare is paid."
 
 
 def travels(scene, marks: list[dict], title: str) -> str:
@@ -177,6 +183,7 @@ def arrive(scene, marks, town, leaves, far, by, how):
         eyes = walls.enters(scene, town)
         walls.pays(scene, marks, wall)
         scene.on_go(marks, place["name"])
+        jungle.seen(scene)
         if shut or powers.shut(world, land["key"], title):
             webs.kept(scene.actor).pop("pass", None)
         world.happened(f"{who} arrived in {title}.", place=place["id"], region=land["key"], reach="town", about=scene.ids)
@@ -208,13 +215,13 @@ def go(scene, marks: list[dict], title: str) -> str:
             each["data"].pop("bank", None)
     far = _days(scene, way)
     cost = atlas.fare(scene, far)
+    fare = _pays(scene, marks, cost, way["work"])
     scene.party["region"], land = way["to"], mortal.region(way["to"])
     if "ship" in way["by"] or "boat" in way["by"]:
         scene.speech = tongues.SEA
     scene.passes((world.now // DAY + far) * DAY + 9 * HOUR)
     for each in scene.living:
         each["data"].pop("stone", None)
-    fare = _pays(scene, marks, cost, way["work"])
     who, start, home = listed(scene.living), world.named(land["start"], "place"), mortal.region(one["data"]["region"])
     if bank:
         start = roads.there(world, "jungle", atlas.cities("jungle")[bank])
@@ -274,10 +281,23 @@ def steer(scene, marks, answer):
         if scene.fell:
             return roll, f"({roll['text']}. Tell just what came of ignoring the warning.)"
         return roll, wreck(scene, marks, trip)
+    if not trip.get("tracks") and scene.land["key"] == "jungle" and title in jungle.grounds() and not (jungle.guide(scene, title) or title in scene.party["data"].get("guides", {})):
+        ground = jungle.stay(title, scene.world.now // DAY + 1).ground
+        if town["at"] != ground.at:
+            scene.passes(scene.world.now + DAY)
+            old = next(g for g in jungle.grounds()[title] if g.at == town["at"])
+            place = f"Cold hearth of {title} at {old.name}"
+            rule = "Follow the sap on the bent stems or beat twice on a hollow root and wait for an answer. The wide tracks lead into hungry earth."
+            wilds._place(scene, place, rule, old.at, "on foot", camp=True)
+            scene.on_go(marks, place)
+            scene.party["data"]["passage"] = trip | {"tracks": True, "rule": rule}
+            return roll, f"(They cleared the last turn. {place}. The ash is cold. {old.leave} Show the signs. {rule} Wait for their choice.)"
     if not trip["peril"]:
         for hand in scene.living:
             lanes.learn(hand, scene.land["key"], title, marks)
         scene.party["data"].get("guides", {}).pop(title, None)
+    if trip.get("tracks"):
+        return roll, arrive(scene, marks, town, scene.place["name"], 1, "following the tracks", "A reply on a hollow root leads them to the moving fire.")
     return roll, arrive(scene, marks, town, scene.place["name"], 1, trip["by"], "They cleared the danger. Tell only the last stretch.")
 
 

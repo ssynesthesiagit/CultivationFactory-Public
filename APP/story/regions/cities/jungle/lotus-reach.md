@@ -1,11 +1,11 @@
 # City
 name: Lotus Reach
 size: town
-trades: Buy white lotus flour at the edge of a tiger's dinner ground.
+trades: A dog has the first taste of the lotus flour. If it starts to purr, leave the rest for the owner of the pool.
 
 # Places
 - Knee Ferry | Passengers sit knee to knee along a narrow dyke on a sledge pulled by buffalo. A tuft across the lap earns a double space.
-- Mud Lung | A long reed brings air to a digger below the pool. Pay a copper to mind the top and take every broken root.
+- Mud Lung | A long reed brings air to a digger below the pool. Keep the end above water and feel for the quick double tug that means pull.
 - Paw Parliament | Wet clay covers a raft where the chief's guests leave their votes. An attendant wipes the tails off the count with a leaf.
 - Dog Table | Dogs eat behind a woven screen while guests dine in borrowed shapes. Bones slide through a slot at a height agreed last rains.
 
@@ -27,7 +27,7 @@ With: Pool Daughters | The washers feed the team on peelings.
 ## Pool Daughters
 a household | lotus milling | Oru Hek | 1
 A bride brings a stone from her own pool to the mill. The colour of a cake tells a neighbour whose wedding paid for it. A widow keeps her stone turning until the last guest from the funeral goes home.
-Secret: They need another strip of reeds left standing over their best pool. They have invited the matron to inspect the new shoots before the farmers vote. The new strip would cost the chief a handsome rent in flour.
+Secret: They need another strip of reeds left standing over their best pool. They have invited the matron to inspect the new shoots before the farmers vote. The new strip would cost the chief his share of the flour.
 Against: Wide Knees | Sledges crush the first shoots.
 With: Wide Knees | The drivers carry stones too heavy for a raft.
 
@@ -41,7 +41,7 @@ With: Wide Knees | The drivers carry stones too heavy for a raft.
 # Schemes
 ## A mouthful of white
 small | trade | Wide Knees | Pool Daughters
-The drivers pay the millers in advance for a feast of snow white cakes. They supply a red wedding stone as their contribution. When every cake comes out pink they invoke the feast pledge and take the stones in payment for feeding the guests from their own stores. The matron gets the first cake.
+The drivers ask the grinders for a feast of snow white cakes. They supply a red wedding stone as their contribution. When every cake comes out pink they invoke the feast pledge and take the stones to keep feeding the guests from their own stores. The matron gets the first cake.
 - A red stone rides alone.
 - Drivers buy up yesterday's cakes.
 - Guests compare pink tongues.

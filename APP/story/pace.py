@@ -333,11 +333,18 @@ def drawn(world, key: str, name: str, who: str, *parts: str, way: str = "", town
     return {"text": told[0].upper() + told[1:], "own": part == PAST, "behind": behind}
 
 
-def whispered(scene) -> dict:
-    """The first evening of somebody who wants no sect: somebody there knows how one wakes without, and wants something."""
-    way, new, name = standing.board(scene)[0], mortal.chance.choice(scene.strangers()).rpartition(", ")[0], scene.actor["name"]
-    first = drawn(scene.world, scene.land["house"], name, new.partition(",")[0], "Another way", way=f"{way['title']}, at {way['place']}{', with ' * bool(way['who'])}{way['who']}. {way['about']}")
-    return {**first, "text": f"{first['text']} {name} has never seen them before: {new}."}
+def whispered(scene) -> str:
+    """What is said in the land's towns of a way to wake without a sect: the first on the board."""
+    way = standing.board(scene)[0]
+    return f"{way['title']}, at {way['place']}{', with ' * bool(way['who'])}{way['who']}. {way['about']}"
+
+
+def evening(scene) -> tuple[str, dict]:
+    """The first matter that comes to somebody who has not begun yet, written for just that: the evening before the trial, or somebody who knows how one wakes without a sect."""
+    name, seeks = scene.actor["name"], scene.rank == "refused"
+    new = mortal.chance.choice(scene.strangers()).rpartition(", ")[0]
+    more = drawn(scene.world, scene.land["house"], name, new.partition(",")[0], "Another way" if seeks else "The first evening", way=whispered(scene) if seeks else "")
+    return COMES_WITH.format(matter=more["text"], name=name, record=f"{name} has never seen them before: {new}" * seeks), more
 
 
 def audience(scene) -> tuple[str, dict, dict] | None:
@@ -463,6 +470,9 @@ def _matter(scene, told: str, at: int, strangers: bool = True) -> tuple[str, dic
         return HAND.format(matter=text, name=name, record=scene.person(foe, True)), spot, {"threat": {**hunter, "who": foe["id"]}}
     if not promise and (form := forming.stirs(one, world.bodies)):
         return forming.told(one, form), spot, {"form": form}
+    if not promise and one["data"].pop("evening", 0) and scene.rank in ("waiting", "refused"):
+        text, more = evening(scene)
+        return text, spot, more
     if not promise and not scene.out and (hand := purse.drawn(scene, at, strangers)):
         text = hand["text"]
         if "hand" in hand:

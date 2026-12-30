@@ -5,7 +5,7 @@ from functools import lru_cache
 import json
 import random
 
-from . import mortal, sagas, treasures
+from . import jungle, mortal, sagas, treasures
 from .world import DAY
 
 # In GT, except where a purse or a counter actually changes hands (copper).
@@ -123,7 +123,7 @@ def first(one):
 
 def owes(scene, one):
     """What the season takes that has ended while the passage was told, and is not paid for yet."""
-    if scene.world.now // SEASON < first(one) or scene.world.now // SEASON <= one["data"].get("season", scene.world.now // SEASON):
+    if jungle.inside(scene) or scene.world.now // SEASON < first(one) or scene.world.now // SEASON <= one["data"].get("season", scene.world.now // SEASON):
         return 0
     return min(one["data"]["coin"], sum(bill(one, treasures.among(scene.items(one["id"])), scene.city.get("gate"), scene)))
 
@@ -150,6 +150,11 @@ def season(scene, one, due=False):
         if world.now >= order["end"]:
             release(scene, order, one)
     if now <= since or not due:
+        return
+    if jungle.inside(scene):
+        data.update(season=now, saved=data["coin"], poor=False,
+                    reckoning=f"{one['name']} owes a turn on the carrying pole for food and gear.")
+        scene.on_promise([], one["name"], "take a turn carrying the sick for the families who fed me")
         return
     if since < first(one) - 1:
         since = data["season"] = first(one) - 1
@@ -204,6 +209,11 @@ def beds(scene):
 def sleep(scene, marks, bed, inn=""):
     from . import caves, inns, sect, standing
     one = scene.actor
+    if jungle.inside(scene):
+        if not scene.out or scene.place["data"].get("country", {}).get("souls"):
+            scene.on_time(marks, "1 hour")
+            return "They carried dry wood for an hour. A family tied up a hammock beside their own and took the first watch."
+        return ""
     if inn:
         scene.on_go(marks, inn)
     if home := inns.home(scene):
@@ -253,7 +263,7 @@ def wish(scene, words, ask):
 
 def place(scene):
     from . import families
-    return families.town(scene)
+    return "" if jungle.inside(scene) else families.town(scene)
 
 
 def town(scene):
@@ -392,6 +402,8 @@ def _balance(order):
 
 def view(scene):
     one, world = scene.actor, scene.world
+    if jungle.inside(scene):
+        return dict(inside=True, season="Food and care go round. Take your turn carrying the sick.", beds={}, orders=[], smith=[], dealers=[], town="", trade="", hand=None)
     items = treasures.among(scene.items(one["id"]))
     living, care, dues = bill(one, items, scene.city.get("gate"), scene)
     here = town(scene)
@@ -446,6 +458,8 @@ def drawn(scene, at, strangers=True):
     data, land = scene.actor["data"], scene.land["key"]
     if later := next((note for note in data.get("later", []) if note["land"] == land and at >= note["at"]), None):
         return {"text": f"Show what has come of the meeting with {later['who']}: {later['what']}", "returned": later}
+    if jungle.inside(scene):
+        return
     spare = idle(scene.actor)
     if not spare or data.get("asked_for") == at // SEASON:
         return

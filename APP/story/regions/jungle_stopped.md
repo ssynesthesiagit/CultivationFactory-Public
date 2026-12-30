@@ -21,17 +21,17 @@
 - A young woman with a knife between the toes of each foot | {who} wants {name} to wrestle on the wet path until one falls. The winner takes the only place left in a grove that can cure their fever.
 - A man in a lime stained coat with a long tube of hollow cane | {who} will blow bitter juice into {name}'s eyes to break a hunter's spell. Three strangers ahead walked smiling into the same open jaws.
 - A broad faced woman carrying a mat covered in little clay stoves | {who} demands one hot coal from {name} for each stove. The Long Kitchen lost all its fires in one downpour and a valley is eating raw roots.
-- A bald man with a grey palm on the forehead and a heavy brass chain | {who} wants {name} chained to the funeral cart as a living witness. The last nine carts returned from Ash Meadow carrying twice as many dead.
+- A bald man with a grey palm on the forehead and a heavy brass chain | {who} wants {name} tied to the ash sling as a living witness. The last nine slings returned from Ash Meadow carrying twice as many dead.
 
 - A woman with a red thread stretched between two spears across the road | {who} will turn {name} back until the guides can tie fresh knots. The river moved the boundary last night and left nine villages outside their own land.
-- A man with a red jaw painted beneath the chin and a long wooden fork | {who} wants the first bite of everything {name} carries. A lodge rival hid enough hunger meat in one traveller's lunch to empty a market in an hour.
+- A man with a red jaw painted beneath the chin and a long wooden fork | {who} wants the first bite of everything {name} carries. A lodge rival hid enough hunger meat in one traveller's lunch to strip a camp in an hour.
 - A woman in a soaked blue coat with a copper funnel at each ear | {who} demands that {name} stop breathing for twenty counts. The sound of a buried spring is all that stands between the lower rice fields and a year of dust.
 - A wiry man of 80 holding an open sack that smells of sour limes | {who} will put the sack over {name}'s head. A runaway fruit tree follows the scent and the old man needs it led away from his bed.
-- A woman with a shaved head and a pair of sharp brass scales | {who} claims the weight of {name}'s shadow in silver. The last traveller over the sky stones lost all weight and took a loaded barge up with him.
+- A woman with a shaved head and a pair of sharp brass scales | {who} claims the weight of {name}'s shadow in stones. The last traveller over the sky stones lost all weight and took a loaded barge up with him.
 - A bearded man in a dry reed coat with a bow strung for rain | {who} orders {name} to carry a false flood call west. The real one will send thirty villages over the bridge before the eastern widows can get their cattle across.
-- A Vanara woman hanging by one foot with an armful of split fruit stones | {who} wants {name} to swallow a vault seal before the court searchers arrive. The seal would let Suri collect the salt debts of an entire ridge twice.
+- A Vanara woman hanging by one foot with an armful of split fruit stones | {who} wants {name} to swallow the only whole pip before the climbers arrive. She has promised Seni that this tree will never take root again.
 - A young man with a washboard on one arm and a club of twisted linen | {who} demands {name}'s shirt to replace a Sun captain's ruined one. The captain has threatened to boil the washer in the same red dye.
-- A thickset woman with blackened fingers and a funeral jar strapped to the belly | {who} insists that {name} take the jar and run. Every dead soldier in the pass follows the ashes and the village ahead has no walls.
+- A thickset woman with blackened fingers and a funeral jar strapped to the belly | {who} insists that {name} take the jar and run. Every dead soldier in the pass follows the ashes and the families ahead are still packing.
 - A smiling man with a string of little wooden hands round the neck | {who} will take a thumbprint from {name} in hot wax. One more guest in favour of felling the grove gives the timber buyers a majority over the living.
 - A woman of 40 with the skin of a snake wound round both fists | {who} demands a strip of {name}'s bedding to bind a bite. The dressing peeled itself off a dying hunter and is making for the wells.
 - A lanky man with a long grey braid and a bag full of dripping stones | {who} wants {name} to carry one stone uphill. Every stone rolls home at night and a hundred missing well diggers may still be alive down there.

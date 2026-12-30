@@ -1,5 +1,5 @@
 import pytest
-from story import ages, atlas, country, gm, lanes, mortal, sect, standing, tangles, trial, vast, veins, walkers, walking, wilds
+from story import ages, atlas, country, crossing, gm, inns, jungle, lanes, libraries, mortal, purse, roads, sect, standing, tangles, trial, vast, veins, walkers, walking, wilds
 
 from tests.story_play import QI, disciple, play, vow
 
@@ -21,7 +21,7 @@ def test_the_first_wheel_turns_at_work_after_the_flood(play, monkeypatch):
     seen, sheet = play.ways(who, "Way of Air | You did it.\nWay of Water | You did it."), world.bodies.of
     monkeypatch.setattr(world.bodies, "of", lambda one: (seen := sheet(one)) | ({"paths": {"Chakra": seen["paths"][QI] | {"pool": "Chakra"}}} if one["data"].get("path") == "Chakra" else {}))  # the stand-in writes everybody down as a cultivator of qi
     play.act(who, "You wake.", "TIME | 1 hour", kind="vow", text=vow(seen, "Way of Air", "Chakra", "option_a"))
-    assert data()["path"] == "Chakra"
+    assert data()["path"] == "Chakra" and data()["coin"] == 0
     world.bodies.kept[data()["project"]]["method"] = "River Stair Method"
     seen = play.act(who, "The current divides.", "TIME | 1 minute", kind="cultivate", text="2 | | | Root")
     assert data()["wheels"] == ["Root"] and data()["attained"]["Chakra"] == 2 and set(seen["sits"]["practices"]) == {"Root"}
@@ -52,6 +52,9 @@ def test_a_guest_has_one_hearth_and_a_song_home(play, monkeypatch):
     assert data()["cord"] == {"Reed Bend": "Mother Luni"}
     seen = play.act(who, "The rafts.", "TIME | 1 minute", "The walk.", kind="cross", text=enter)
     assert seen["place"]["name"] == "Thread Market" and len(seen["crossings"]) == 1
+    friend = play.born("They make room.", "TIME | 1 minute", party=who["party"], land="jambudvipa")
+    assert world.thing(friend["player"])["data"]["cord"] == data()["cord"]
+    assert len(play.act(friend, "They look around.", "TIME | 1 minute")["crossings"]) == 1
     go = lambda title: play.act(who, "The bank.", "TIME | 1 minute", kind="travel", text=title + atlas.WALKS)
     assert go("High Pot")["place"]["name"] == "Thread Market"
     seen = play.act(who, "The guide shakes her head.", "TIME | 1 minute", kind="walk", text="north 1 0")
@@ -90,7 +93,8 @@ def test_above_the_flood_line_a_bed_and_an_old_mark(play, monkeypatch):
     assert world.thing(who["player"])["data"]["worn"] == 1
     seen = play.act(who, "The roofs.", "TIME | 1 minute", kind="walk", text=walking.choice(site))
     assert seen["place"]["name"] == site["title"] and seen["country"]["sleep"]
-    play.act(who, "Paid at dusk.", "TIME | 1 minute", kind="local", text="help")
+    play.act(who, "A share at dusk.", "TIME | 1 minute", kind="local", text="help")
+    assert world.thing(who["player"])["data"]["coin"] == 40000
     play.act(who, "A bed above the flood.", "TIME | 1 minute", kind="sleep")
     assert not world.thing(who["player"])["data"]["worn"]
     seen = play.act(who, "The mark.", "TIME | 1 minute", kind="local", text="search 0")
@@ -98,3 +102,57 @@ def test_above_the_flood_line_a_bed_and_an_old_mark(play, monkeypatch):
     way = next(place for place in seen["vast"]["places"] if place["title"] == title)
     seen = play.act(who, "Inside.", "TIME | 1 minute", kind="vast", text=f"{title} / {way['entries'][0][0]}")
     assert seen["vast"]["title"] == title and len(seen["vast"]["rooms"]) == 1
+
+
+def test_a_cold_hearth_keeps_the_last_sighting(play, monkeypatch):
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
+    who, world = disciple(play, land="jungle")
+    scene = gm.Scene(world, who["party"])
+    title = "Reed Bend"
+    with world.saving():
+        stop = jungle.stay(title, world.now // gm.DAY)
+        assert atlas.spot(scene) == stop.ground.at
+        assert not (inns.near(scene) or libraries.nearby(scene) or purse.place(scene) or standing.view(scene)["shelf"])
+        jungle.seen(scene)
+        scene.passes(stop.until * gm.DAY + 9 * gm.HOUR)
+        assert atlas.spot(scene) != stop.ground.at
+        assert stop.ground.name in atlas.camp(scene) and "Show the move" in atlas.camp(scene)
+        jungle.seen(scene)
+        old = jungle.stay(title, stop.until)
+        scene.on_go([], roads.there(world, "jungle", atlas.cities("jungle")["Thread Market"])["name"])
+        assert inns.near(scene) and libraries.nearby(scene) and purse.place(scene)
+        town = crossing._towns(scene)[title]
+        far = atlas.passage(atlas.away(scene, town), atlas.WALKS, region="jungle", scene=scene)[0]
+        day = old.until
+        while jungle.stay(title, day + far).ground == old.ground:
+            day += 1
+        scene.passes(day * gm.DAY + 9 * gm.HOUR)
+        card = next(card for card in crossing.cities(scene) if card["title"] == title)
+        assert card["at"] == old.ground.at and not card["camp"]
+        assert old.ground.name in card["about"] and "ago" in card["about"]
+        crossing.turn(scene, [], crossing._towns(scene)[title], "Thread Market", atlas.WALKS, "turn", "verse")
+        _, told = crossing.steer(scene, [], "SAFE")
+        assert "Cold hearth" in told and atlas.spot(scene) == old.ground.at and scene.party["data"]["passage"]["tracks"]
+        crossing.steer(scene, [], "SAFE")
+        assert lanes.here(scene) == title and "passage" not in scene.party["data"]
+        assert atlas.spot(scene) == jungle.stay(title, world.now // gm.DAY).ground.at
+
+
+def test_each_walking_fire_has_its_own_year_and_work(play, monkeypatch):
+    for title, places in jungle.grounds().items():
+        assert 4 <= len(places) <= 7 and {g.rain for g in places} == {False, True}
+        first, second = jungle.year(title, 0), jungle.year(title, 1)
+        assert first[-1].until == second[0].since
+        assert all(1 <= stop.until - stop.since <= 60 for stop in first)
+        assert all(a.ground != b.ground for a, b in zip(first, first[1:] + second[:1]))
+    who, world = disciple(play, land="jungle", trial="sectless", coin=0)
+    scene = gm.Scene(world, who["party"])
+    with world.saving():
+        start = world.now
+        assert standing.view(scene)["costs"]["pill"] == {"text": "6 hours", "can": True}
+        standing.swallow(scene, [])
+        assert world.now - start == 6 * gm.HOUR + 10
+        assert scene.actor["data"]["coin"] == 0
+        marks = []
+        scene.on_coin(marks, scene.actor["name"], "+1 GT", "for carrying a net")
+        assert scene.actor["data"]["coin"] == 0 and any(i["name"] == "A twist of salt" for i in scene.items(who["player"]))

@@ -46,7 +46,7 @@ World: rumour | yamato | The dead queen is inside a bell and going cheap by the 
 World: custom | ocean, Old Hulls | At the first smell of burning the cook throws a fistful of uncooked peas at the nearest window.
 World: price | empire | bronze 1/2
 Meet: empire, New Quay | Luo Peizhi presses a green handbell to the cheek of a live pig. The pig stops kicking. "He knew her at dinner," she tells {name}. "I need somebody who never met her." She turns the mouth of the bell outwards. Water stands level with the rim however she holds it. | A stranger hears Malli asking a carpenter how long the city can float with all six cuts made. The pig hears her ordering more rice.
-Meet: jungle, any town | The town crier has a bucket over his head. His wife strikes it with a spoon and waits for people to come. "Lost our bell," she tells {name}. "He's got the news written inside. Would you tell him to do the bit about the wages again?" A thin stream of smoke curls up behind the cook shed. | A pay clerk has put the old orders on the fire while the new ones are still singing. One promises wages through any change of hands.
+Meet: jungle, any town | A caller has a bucket over his head. His wife strikes it with a spoon. "Lost our bell," she tells {name}. "He knows the whole song now. Would you ask him to do the bit about the wages again?" Smoke curls up behind the cooks. | A visitor from the fleet has thrown the old orders on the fire while the new ones are still being sung. One promises wages through any change of hands.
 Meet: ocean, Old Hulls | Under a floor of thin boards a man is calling out the names of everyone who walks over him. He misses one. A bare foot comes up through a hole, toes spread wide, a silver ring on each. "Catch that for me," calls the man to {name}. "It's my rent going by." | A diver recognises the step of the landlord who took a year's rent for a room already sold for its copper. The rings buy a witness a month ashore.
 Asks: Has {name} brought the six rights to cut together in public and got the remaining houses to sell theirs outright to the people of Cork? -> B
 Else: 4
@@ -87,7 +87,7 @@ Asks: Has {name} got the dry streets to stay joined until every house has a bott
 Else: 7
 
 ## 7. To my darling boy | 15
-Tells: At Seven Banks Nali unties the cuff. The last will gives Kannan everything down to the saws. Malli's voice goes on after the tune ends. "Now you can shut the door." Kannan shuts it. The pay desks wait a whole morning. When he opens up he offers the fleets to anybody who will take the pumps with them. Valli comes forward with a price. Sellan brings a better one in four coppers from every household, in sacks so heavy the porch begins to dip.
+Tells: At Seven Banks Nali unties the cuff. The last will gives Kannan everything down to the saws. Malli's voice goes on after the tune ends. "Now you can shut the door." Kannan shuts it. Downriver the pay desks wait a whole morning. When he opens up he offers the fleets to anybody who will take the pumps with them. Valli comes forward with a price. Sellan brings a better one in four coppers from every household, in sacks so heavy the porch begins to dip.
 World: goes | Valli Red Palm | ocean, Old Hulls
 World: news | jungle, Seven Banks | The singer got his own voice back halfway through the word darling. You should have heard the end of it.
 World: rumour | empire | A pump man will sell the south for the cost of a kitchen step.

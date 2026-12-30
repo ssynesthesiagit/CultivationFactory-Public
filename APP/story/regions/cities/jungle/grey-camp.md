@@ -1,12 +1,12 @@
 # City
 name: Grey Camp
 size: town
-trades: Trade pasture for a flood trunk delivered straight to the boatyard.
+trades: A cow pushes a log against the current for you. Your turn comes when she wants a thorn out of the soft part of her foot.
 
 # Places
-- Moving Boom | Families lash their sleeping decks to the outside of the timber jam. A copper buys a berth facing away from the spray.
+- Moving Boom | Families lash their sleeping decks to the outside of the timber jam. Take the first watch and you get the dry side.
 - Grass Measure | Lay a blade of grass beside the nose of a log to claim the grazing due. The herd walks the length with you.
-- Cap Pool | Handlers wash tusk caps in a portable hide bath. Hold one end steady for a turn and have a dent beaten out free.
+- Cap Pool | Handlers wash tusk caps in a fold of wet hide. Hold one end steady for a turn and have a dent beaten out free.
 - Saw Saddle | A notched saddle on the largest trunk carries the sawyers over a jam. Passengers must keep their feet up at the turns.
 
 # People
@@ -20,7 +20,7 @@ trades: Trade pasture for a flood trunk delivered straight to the boatyard.
 ## Outside Sleepers
 a household | floating berths | Uru Ful | 2
 They sleep with a knife between the toes to free a deck in a hurry. One grandmother has floated through three changes of camp asleep. The first family awake has to make tea for everyone still attached to its deck.
-Secret: They want the captain to pay rent for his rope on their decks. They are marking how many beds it takes up when coiled dry. They have soaked a short length to show how much worse it gets in rain.
+Secret: They want the captain to leave a log for every rope he lays on their decks. They are marking how many beds it takes up when coiled dry. They have soaked a short length to show how much worse it gets in rain.
 Against: Blade Lengths | Grass walks delay the release of a jam.
 With: Blade Lengths | The walkers find banks where a family can land.
 

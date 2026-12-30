@@ -1,42 +1,42 @@
 # Born on the Step
 Kind: company
 Lands: jungle
-True: When the bank gave way at Fig Step the people had a whole dry season to take their houses down. They took the doorsteps too. By the time the river came through there was only a square of hard yellow earth where the dance floor had been. Everybody born there still owns a foot of that floor. At low water they go back to dance on it. Those who married in have to play the pipes from a boat. This was funny until the best dancer in town married a piper from upriver and drowned him out with her complaints. Now the boat comes right up to the edge and they can dance cheek to cheek.
+True: When the bank gave way at Fig Step the people had an afternoon to unlash their sleeping platforms. They took the flat stones they stepped on to keep their feet clean. By the time the river came through there was only a square of hard yellow earth where the dance floor had been. Everybody born there still owns a foot of that floor. At low water they go back to dance on it. Those who married in have to play the pipes from a boat. This was funny until the best dancer at the fire married a piper from upriver and drowned him out with her complaints. Now the boat comes right up to the edge and they can dance cheek to cheek.
 Flows: A cry goes downriver from Seven Banks when the first corner shows. Within four days a free boat has worked up from the Sunken Ford picking up old neighbours. High water can cost them the whole year.
-Sign: Draw a square on the ground with one heel. The other person scuffs out the downstream corner where the beer shop stood.
-Way in: Stand waist deep holding the piper's boat steady through the last reel. Or carry a doorstep back from a house being pulled down and find the family by the wear under the latch.
+Sign: Draw a square on the ground with one heel. The other person scuffs out the downstream corner where the beer cooled.
+Way in: Stand waist deep holding the piper's boat steady through the last reel. Or carry a flat stone back from a cold hearth and find the family by the wear along the edge.
 Betrayal: The pipes play his part at every dance. Anybody can step into his place and tell the company what he sold them for.
 Broken: Good yellow clay starts coming up in the potters' nets. The old people stop asking the boatmen how far down they can see their toes.
-Does: find | Give them the way a house faced and they can usually find somebody born in it, even one who left before the move.
+Does: find | Give them the way a sling hung and they can usually find somebody born under it, even one who left before the move.
 Does: hide | A guest may sleep among the rolled mats at Reed Bend until the dance boat comes back. Anyone starting a fight goes out on the bank.
 
 ## Lali Tumbu | loft keeper, she, 76 | jungle, Reed Bend | 0 none
-Seen: Every mat in the crowded loft touches another except for a narrow lane that ends at a slab of polished wood.
+Seen: Every mat on the branches touches another except for a narrow lane that ends at a slab of polished wood.
 Seen: An old man gets up in the night and walks down the lane with both arms out. He turns left at the slab.
 Seen: At breakfast she shifts two sleepers a handspan uphill. The old man tries the turn again and gives her a kiss.
 Cover: Mother Luni trusts her to find space for one more body even when the millet sacks come in wet.
-Knot: She lays the old street out in mats for Penu Damal and keeps a dry place by the step for his sister.
-Wants: A visitor to measure the gap between the beer shop and the river next time the yellow ground shows.
-Says: "We had an alley there. Mind your elbows or you'll have a whole family awake."
-Knows: The loft floor lifts over an old grain chute. A person with a bad hip can come up in the millet sling.
+Knot: She lays the old path out in mats for Penu Damal and keeps a dry place by the step for his sister.
+Wants: A visitor to measure the gap between the beer mat and the river next time the yellow ground shows.
+Says: "We had a gap there. Mind your elbows or you'll have a whole family awake."
+Knows: Pull the short end of the cord and the platform tips down. A person with a bad hip can ride up in a millet sling.
 
 ## Penu Damal | pipe maker, he, 68 | jungle, The Sunken Ford | 0 none
 Seen: He sits below the bank smoking fish with a bundle of reeds laid across his knees in order of length.
-Seen: A girl buying supper whistles half a tune. He hands her a reed and takes the fish back off the scales.
+Seen: A girl waiting for fish whistles half a tune. He hands her a reed and takes the fish back off the smoking rack.
 Seen: At dusk the two of them play across a stretch of water. A third pipe answers from under a boat.
-Cover: He gives free fish to anybody who can finish a tune his sister used to play at the beer shop.
+Cover: He gives free fish to anybody who can finish a tune his sister used to play by the beer mat.
 Knot: He brings pipes to Lali Tumbu's guests. His sister Penu Sari wants him to teach the new boat hands her part.
 Wants: A good ear to pick out the low note under the hull. He thinks he has been cutting that pipe too short.
 Says: "You can play it sitting down. You have to stand up for the rude bit."
 Knows: The Bank Cooks sell through a free boat at first light. A passenger willing to gut fish can get upriver before the fighters wake.
 
-## Penu Sari | beer seller, she, 73 | jungle, High Pot | 0 none
+## Penu Sari | brewer, she, 73 | jungle, High Pot | 0 none
 Seen: She keeps a row of cups on a yellow board. The last one hangs over the edge by half its foot.
 Seen: A hunter sets his elbows on the board. She catches the cup without looking up from the hide she is scraping.
-Seen: When the river drops she puts a price on every cup except the last and packs that one in green leaves.
-Cover: She serves the hunters after the winter meat goes up and buys the hides with the takings.
-Knot: She sends her brother Penu Damal the opening tune. Kavi Tolan takes her out to set the last cup on the drowned counter.
-Wants: A swimmer to look for a brass ring below the old counter where the regulars used to tie their dogs.
+Seen: When the river drops she rinses every cup except the last and packs that one in green leaves.
+Cover: She brings the hunters a drink while the meat smokes. They leave her the softest hide to wrap her cups in.
+Knot: She sends her brother Penu Damal the opening tune. Kavi Tolan takes her out to set the last cup on the drowned board.
+Wants: A swimmer to look for a brass ring below the old board where the regulars used to tie their dogs.
 Says: "He's paid for that cup every year since we moved. I ought to let him break it."
 Knows: The hide yard has a covered path to the smoke racks. In the rains even a full beer jar gets there without a drop of water in it.
 

@@ -16,21 +16,21 @@ Raise the bottom row of mats above the new flood mark. Keep the fever patients l
 
 ## Read back the first names
 The Leaf Loft | 4 | 1
-Find the households that fed us through the White Flood. Read the names down to the waiting carriers. We owe each of them a load of seed before we sow.
+Find the households that fed us through the White Flood. Sing their names from the knots to the waiting carriers. We owe each of them a load of seed before we sow.
 - The elephant at the head of the list has come to collect for the whole herd. She can tell a full sack by smell.
-- A reader left out everyone who went to work on the Sun barges. Their families have been waiting under the loft since yesterday.
-- The first bundles list villages by the bends in a river that has since run straight. A blind paddler remembers every turn.
+- A singer left out everyone who went to work on the Sun barges. Their families have been waiting under the loft since yesterday.
+- The first bundles carry knots for camps by the bends in a river that has since run straight. A blind paddler remembers every turn.
 
 ## Skim the bitter pot
 The Pot Shed | 3 | 2
 Esu has boiled enough bitter bark for six hundred doses. Lift the scum while he sings the measures. Stop him tasting it when his shirt begins to steam.
 - The scum sets into a skin with a blue tattoo. An old picker knows the arm it came off and wants to follow the bark carriers back.
-- Buyer Nesari owns the trees. Her clerk wants a thumb mark from every patient before the first cup goes out.
+- Nesari taught us where the trees grow. She wants each patient to promise her a day of picking before the first cup goes out.
 - Esu skipped the verse about cooling the pot. The ladle has melted into the broth and the smith wants everybody out of the shed.
 
 ## Hold the west post
 The Mud Ring | 6 | 3
-The roof over the village pulls west in a gale. Brace the post with Ravi while the roofers change its foot. Lift your heels when he does.
+The roof over the sick pulls west in a gale. Brace the post with Ravi while the roofers change its foot. Lift your heels when he does.
 - Ravi cannot lift his. The mud has closed over his knees and the roofers have already chopped through the post.
 - A thousand fruit bats hang from the far eaves. The instant they leave, the whole roof will swing back across the ring.
 - The post has taken root in a burial tree. A woman underneath is trying to push it back out with both hands.
@@ -51,8 +51,8 @@ Count the ash walkers as they climb. Give each a place to wash before supper. So
 
 ## Mend a guest's leaf
 The Leaf Loft | 2 | 1
-A guide's roof leaked on the record of last year's guests. Match each surviving name to a host. One man has waited at the thread for a whole season to be asked back.
-- His host has died. Her sister will take him in if he brings the ashes he left with a pawnbroker.
+A guide dropped last year's guest cords in a flood. Match each swollen knot to a host by the way the ends twist. One man has waited at the thread for a whole season to be asked back.
+- His host has died. Her sister will take him in if he brings the ashes he left with a salt buyer at Thread Market.
 - Two halves of the same leaf promise shelter to a hunter and the woman he hunts. Both have sent word they are hungry.
 - He is a rope maker who tied his own knot last year. He needs the grove to admit he came before he can testify about the stolen seed.
 
@@ -61,7 +61,7 @@ The Dry Shelf | 6 | 1
 Dry the millet for the second sowing. Turn a tray when its shadow reaches the next one. Keep a path through the middle for the elephant bringing the rest.
 - A single handful from the Scar has eaten a hole through three trays. The grains jump towards the sound of the next load.
 - A widow recognises her family's red strain. It was the last seed of its kind before the grove spread it over both banks.
-- The shade of a tower has fallen across the whole shelf. A climber comes down through the trays with frost on his eyelashes.
+- A shadow has fallen across the whole shelf. A climber comes down through the trays with frost on his eyelashes and asks why the sun has stopped below him.
 
 ## Give the cooks a rest
 The Pot Shed | 8 | 2
@@ -79,16 +79,16 @@ Pull the grove boats up between the stakes. Lay them belly up so the rain runs o
 
 ## Settle the brothers
 The Mud Ring | 3 | 2
-Two brothers claim the same place beside a sick old man. Give them each a brick to stand on and a full bowl to hold. The father will choose who stays.
+Two brothers claim the same place beside a sick old man. Give them each a stone to stand on and a full bowl to hold. The father will choose who stays.
 - The father wants the one who spills first. The other can carry broth without loss to the far end of a famine camp.
 - The brothers feel each other's pulse through the mud. One is swallowing poison in little sips to make the other drop.
-- A moneylender owns the labour of whichever son leaves home. The father has asked for a third brick.
+- Both sons promised to carry their mother when the frogs stop. The frogs have stopped. The father asks for a third stone.
 
 ## Wash a hundred wrists
 The Pool of Steps | 5 | 2
 Wash the wrists of the returning road crew. Look for burns under the bark bracelets. Send anyone who can no longer feel the warm water to the grove healers.
 - Every tenth wrist is cold. Those men carried the poles that sank into the road and can still feel somebody pulling from below.
-- A foreman has paid the men to say the water is warm. The buyers owe a lifetime of meals to anyone hurt on the survey.
+- A foreman has promised each man a knife to say the water is warm. The buyers owe a lifetime of meals to anyone hurt on the survey.
 - Their bracelets have sprouted. Each man who puts a hand into the pool can feel rain falling on a different part of Bitter Hill.
 
 ## Cut out the bad splice
@@ -96,14 +96,14 @@ The Rope Walk | 6 | 3
 Hema has found rot in the line holding up the branch road. Take the weight on a spare rope while she cuts. Three villages are bringing their beds across tonight.
 - Her letter is woven through the rotten length. A fort runner has orders to bring back the whole piece unopened.
 - The spare rope tightens round a sleeping elephant's ankle. She is the only thing holding up the far end.
-- The first people across are dragging doors wide enough to catch the wind. Behind them the trees are going down in a row.
+- The first people across are dragging leaf roofs wide enough to catch the wind. Behind them the trees are going down in a row.
 
 ## Keep the little fire
 The Eating Floor | 3 | 1
 A widow wants to cook her first meal alone since her husband's funeral. Keep a second fire going beside her. Pass what she asks for and let her do the rest.
 - She asks for his spoon. It has been going out in the dinner baskets every day with a fresh bite taken out of the handle.
 - She means to eat a piece of the beast that killed him. Her lodge sister has brought the antidote and refuses to come inside.
-- His voice comes out of the funeral jar asking her to stop. She knows the kiln once caught him saying that to a dog.
+- His voice comes out of the funeral jar asking her to stop. She knows a chip from the Listening Kiln once caught him saying that to a dog.
 
 ## Beat the roof dry
 The High Beds | 4 | 2
@@ -121,7 +121,7 @@ Drive a stake for every household that gave up its field to the common pot. Work
 
 ## Carry the empty dish
 The Egret Trees | 5 | 1
-Take an empty dish to the last house under the birds. The old couple always say they have eaten. Ask them to feed you and see what they have left.
-- They have a whole granary of seed pledged to the grove. The old man has been boiling the string off the sacks.
+Take an empty dish to the last hammock under the birds. The old couple always say they have eaten. Ask them to feed you and see what they have left.
+- They have a whole boat of seed pledged to the grove. The old man has been boiling the string off the sacks.
 - Their daughter sends food by egret from a Sun fort. Yesterday every bird came home with a piece of the same torn coat.
 - They serve a clear soup that tastes of every meal the guest has missed. The wife has gone blind trying to feed the whole bank on it.

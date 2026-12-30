@@ -2,9 +2,9 @@ In Satavana you learn to turn the seven Wheels by taking somebody else's end of 
 
 ## The Apron Full of Eels
 eel sorting | town | dawn | technique tianxia.aspect.vitality
-See: At Reed Bend you can buy an eel by pointing at the lump you fancy in Duli's apron. She fishes it out through a pocket. Her husband stands behind her with a bucket for the ones that work their way up her back.
+See: At Reed Bend you can choose an eel by pointing at the lump you fancy in Duli's apron. She fishes it out through a pocket. Her husband stands behind her with a bucket for the ones that work their way up her back.
 Closer: Ask to mind the apron while she eats. One of the eels lies quite still against your belly. Find out how she knows to put that one back in the running water.
-Way: Take a turn selling or carry the tired ones down to the sluice in your shirt.
+Way: Sort the catch while Duli eats or carry the tired ones down to the current in your shirt. She keeps a grip on the apron strings.
 Inside: A small cold flutter comes up under your ribs. Your Heart Wheel turns towards it and your thumb goes straight to the place where the flutter breaks off. A little push there and the beat runs clean to the tail. The eel gives you a wet slap right across the mouth.
 After: Duli pays you in eels. Her husband has a lemon ready.
 
@@ -26,17 +26,17 @@ After: She throws it a sandal. All evening you hear it hopping away.
 
 ## A Tail for Hire
 basket fare | road | any | technique tianxia.aspect.predator
-See: Halfway to Vanara-Kosha a Vanara in a blue sash offers to lend you his tail for the difficult bit. The difficult bit appears to be getting your purse back from the far end of his tail. Your basket man studies the sky.
+See: Halfway to Vanara-Kosha a Vanara in a blue sash offers to lend you his tail for the difficult bit. The difficult bit appears to be getting your seed bag back from the far end of his tail. Your basket man studies the sky.
 Closer: Watch the basket man when the tail comes round again. He taps the wicker just before the tip slips out of sight. See if you can beat him to it.
-Way: Buy the ride twice or offer the pair a share of your own takings for a morning.
-Inside: Your Eye lets go of the blue sash. A gap opens in the traffic of elbows and you lean into it before the wicker sounds. Your hand comes out of cover exactly where the tail needs to go next. A small purse drops into your lap. It belongs to the basket man.
-After: He gives you the rest of the journey free if you keep quiet.
+Way: Take a turn hauling the basket up twice or offer the pair half the fruit you pick this morning.
+Inside: Your Eye lets go of the blue sash. A gap opens in the traffic of elbows and you lean into it before the wicker sounds. Your hand comes out of cover exactly where the tail needs to go next. A small seed bag drops into your lap. It belongs to the basket man.
+After: He carries you the rest of the way if you keep quiet.
 
 ## The Last Skin Boat at Needle Bank
 hull song | water | summer | version Breath-Seal Only Method
 See: You can see the pilot's knees through the bottom of the boat. He sits above a school of silver fish that turn when he turns. On the beach his daughters saw the ribs of the other boats into chair legs.
 Closer: Ask why he keeps a little brass fish hanging inside the hull. When he hums it opens its mouth. Try his tune against the wood and then against the brass.
-Way: Stay to help strip the fleet or pay for passage all the way to the last toll.
+Way: Stay to help strip the fleet or paddle the whole way to the last bend.
 Inside: Your Throat catches on the high part. The note falls into the brass fish and stays there under your tongue even when you breathe in. You flick its tail. A round mouthful of song blows the wool curtain clear of the bow. The wood under your other hand keeps nothing.
 After: He gives you the fish when they beach her. Tomorrow his knees go under a table.
 
@@ -58,11 +58,11 @@ After: He goes home in one piece for the first time in years. The next faint cal
 
 ## Sela's Spare Sleeves
 sleeve knot | town | any | thought heard what your promise cost the people behind you
-See: At Seven Banks you see a woman go to swear a bargain in a coat with sleeves long enough to reach the back row. People take a fold apiece. The last man has to stand outside the hall in the rain.
+See: At Seven Banks you see a woman go to swear a bargain in a coat with sleeves long enough to reach the back row. People take a fold apiece. The last man has to stand beyond the leaf roof in the rain.
 Closer: Get hold of a fold when the drummer starts. Every time he sings the word fish somebody lets a little cloth slip. Find out who has to take up the slack.
 Way: Stand in the rain through a whole bargain or help Sela wind the sleeves up afterwards.
-Inside: Your elbow lifts to spare the wrist behind you. A dozen tired arms lean back against yours. Through the wet stuff you feel how far a basket of fish has to travel when the near bank fails. The drummer draws breath. You hear yourself ask who pays for the boat.
-After: They shout for the man outside to come in and name his price.
+Inside: Your elbow lifts to spare the wrist behind you. A dozen tired arms lean back against yours. Through the wet stuff you feel how far a basket of fish has to travel when the near bank fails. The drummer draws breath. You hear yourself ask who will lend the boat.
+After: They shout for the man in the rain to come under cover and say who gets his boat home.
 
 ## Salt Wind's Pink Rain
 sky shoal | wild | summer | nothing
@@ -74,7 +74,7 @@ After: The old man has worn out six pairs of rollers. He orders another pair in 
 
 ## A Lid for the Big Pot
 spoon vigil | inn | any | technique tianxia.aspect.drain
-See: In the Long Kitchen a lid walks across the floor on a ring of bare toes. You see the diners shuffle it up against the hearth and sit down round it. The cook serves them through a hole just wide enough for a spoon.
+See: In the Long Kitchen a lid walks across the sand on a ring of bare toes. You see the diners shuffle it up against the hearth and sit down round it. The cook serves them through a hole just wide enough for a spoon.
 Closer: Slide a bare foot under the rim. Somebody underneath is pulling for all they're worth. Ask the cook why he saves the bitter scrapings for whoever sits nearest the handle.
 Way: Hold the lid through supper or take the cook's place feeding the mouth below.
 Inside: The first bitter taste sets your Furnace racing. A great hungry breath sucks at the spoon. Your fist closes round the handle and draws that hunger up against the pull. Heat runs into your belly. The lid falls flat with a sound like a rich man sitting down too fast.
@@ -82,11 +82,11 @@ After: The cook offers you seconds. For once the voice under the lid says it's f
 
 ## Beli's Crooked Fence
 raft rent | water | dawn | body Your toes can tie a wet line into a bow.
-See: At Bitter Hill a rent bucket comes spinning out on a rope. You see Beli put a coin in with her foot while she keeps both hands on the pole. The bucket comes back with a request for smaller change.
-Closer: Ride the outside log where she stands. A loop of wet cord rolls under her heel at every bend. Try keeping it there while you sort the change for her.
+See: At Bitter Hill a bucket comes spinning out on a rope. Beli drops a plum into it with her toes while she keeps both hands on the pole. The bucket comes back with a bite out of the plum.
+Closer: Ride the outside log where she stands. A loop of wet cord rolls under her heel at every bend. Try keeping it there while you pick the stone out for her.
 Way: Work a morning on the raft or sit on the landing dangling your feet in the bucket rope.
-Inside: The log rolls suddenly. Your big toe ducks under the line while the next holds a little bight of it clear. Your heel finishes the turn. There's a neat bow between your feet and the bucket hangs upside down above the water. Beli catches the falling coin in her mouth.
-After: She asks if you can do the other foot. The landlord has bought the next bend.
+Inside: The log rolls suddenly. Your big toe ducks under the line while the next holds a little bight of it clear. Your heel finishes the turn. There's a neat bow between your feet and the bucket hangs upside down above the water. Beli catches the falling plum in her mouth.
+After: She asks if you can do the other foot. Her sister is waiting at the next bend with a bucket of her own.
 
 ## The Green Scarves of High Pot
 game trail | wild | autumn | version Pack-Bound Predator
@@ -101,23 +101,23 @@ flood mark | ruin | storm | thought found the high ground under somebody else's 
 See: You pass a blue door lying flat in a patch of reeds. A brass knocker rises and falls as the water climbs. Every so often a little white mushroom comes up through the keyhole wearing a cap of perfectly dry dust.
 Closer: Knock back. Somebody below shifts a heavy piece of furniture. Follow the line of bubbles to the far end of the old house and listen there for bare scraping feet.
 Way: Help lift the door from above or swim round to the broken wall and push it up.
-Inside: Your knees draw up and your shoulders find a beam. You stand waist deep in a pocket of dry air with half a village of river folk looking up at you. Your hand goes straight to the shelf above your head. The flour there is still warm from the mill.
+Inside: Your knees draw up and your shoulders find a beam. You stand waist deep in a pocket of dry air with half a village of river folk looking up at you. Your hand goes straight to the shelf above your head. The flour there is still warm from the pounding.
 After: They send a bag up for the people camped on the hill.
 
 ## Miri's Thumping Board
 wash beat | town | any | art Group Pulse Rhythm
-See: At the baths in Reed Bend you hear somebody beating a blanket against a board. All along the rail the old men lift their knees out of the hot water in time. One keeps going long after Miri stops to wring it out.
-Closer: Take the wet end. When the blanket strikes you feel a second smack come back through it from the baths. See which knee comes up late and give him room.
-Way: Wash a ward's worth of blankets or sit among the bathers clapping for the man who falls behind.
+See: At the warm shallows beside Reed Bend you hear somebody beating a blanket against a board. All along the rail the old men lift their knees out of the hot water in time. One keeps going long after Miri stops to wring it out.
+Closer: Take the wet end. When the blanket strikes you feel a second smack come back through it from the water. See which knee comes up late and give him room.
+Way: Wash a camp's worth of blankets or sit among the bathers clapping for the man who falls behind.
 Inside: Your palms come together a little wide of the beat. A lagging heart fits into the gap. Your own Heart Wheel turns hard enough to shake the board and the next clap goes out warm. All along the rail quite different pulses catch what they need from the same sound.
 After: Miri hangs the blanket up. The men insist on finishing the tune.
 
 ## The Back of the Tiger's Chair
 reed tuft | inn | night | art Ambush From the Living World
-See: At Lotus Reach a very large guest sits with reeds across his knees. You see the dogs asleep under his chair. Whenever the host turns away a piece of roast disappears from the platter at the far end of the room.
-Closer: Offer to carve. Watch the narrow shadow where the reeds cross the chair back. A stripe goes missing there just before the hot fat starts to run down your knife.
-Way: Serve him through the night or get under the chair with the dogs and keep very still.
-Inside: Your Eye finds a strip of shade the width of a reed. You fold a shoulder into it and your feet gather under you. The smell of roast grows suddenly huge. You're across the room with your hand on the good piece while the dogs still dream against your ankles.
+See: At Lotus Reach a very large guest sits with reeds across his knees. You see the dogs asleep under his sling. Whenever the host turns away a piece of roast disappears from the platter at the far end of the mat.
+Closer: Offer to carve. Watch the narrow shadow where the reeds cross the sling rope. A stripe goes missing there just before the hot fat starts to run down your knife.
+Way: Serve him through the night or get under the sling with the dogs and keep very still.
+Inside: Your Eye finds a strip of shade the width of a reed. You fold a shoulder into it and your feet gather under you. The smell of roast grows suddenly huge. You're across the mat with your hand on the good piece while the dogs still dream against your ankles.
 After: The guest divides the piece with a claw. He leaves you the crisp side.
 
 ## The Crooked Reservoir's Dry Lip
@@ -178,7 +178,7 @@ After: They give you the jar for free. It still has plenty to say.
 
 ## Grey Camp's Little Breakfast
 gravy plate | inn | dawn | thought left a bite for the hand under the world
-See: At Grey Camp you get a plate with a little brass door in the middle. The cook tells you to bolt it before pouring the gravy. At every table somebody has forgotten and is looking down through the hole with interest.
+See: At Grey Camp you get a plate with a little brass door in the middle. The cook tells you to bolt it before pouring the gravy. At every fire somebody has forgotten and is looking down through the hole with interest.
 Closer: Leave the bolt halfway across and wait. A small brown finger works patiently at the catch from underneath. See what it does when you push a scrap of bread through.
 Way: Share your breakfast down the hole or crawl under the long table and offer your plate from there.
 Inside: A palm comes up flat against yours. You feel an enormous weight resting on the other side of it. Your elbow plants itself on the bench to help. For a moment you can feel the whole kitchen balanced there. Then the bread goes and a thumb wipes your palm clean.
@@ -218,11 +218,11 @@ After: The woodcutter walks you home. Neither of you takes the short way through
 
 ## The Upside Down Orchard
 fruit rain | wild | winter | nothing
-See: At Far Orchard you watch heavy yellow fruit fall straight up into a patch of blue sky. High above the trees a little wooden stall hangs upside down. The seller waves a knife at you and cuts a piece for somebody behind the clouds.
-Closer: Wait under the stall with your mouth open. A fine sweet spray comes down after each cut. Try calling out an order in the long pause before the next fruit rises.
-Way: Spend a clear day shouting prices or climb up with the basket the regulars keep on a pole.
-Inside: Your tongue catches a drop of juice so cold it hurts your ears. The clouds part. You see the underside of a market stretching for miles with blue sky between the planks. A coin comes tumbling down through a crack. It goes straight back up before it reaches your nose.
-After: The regulars have been trying to buy breakfast there for forty winters.
+See: At Far Orchard you watch heavy yellow fruit fall straight up into a patch of blue sky. High above the trees a little picking sling hangs upside down. The picker waves a knife at you and cuts a piece for somebody behind the clouds.
+Closer: Wait under the sling with your mouth open. A fine sweet spray comes down after each cut. Try asking for a slice in the long pause before the next fruit rises.
+Way: Spend a clear day calling out where the fruit falls or climb up with the basket the pickers keep on a pole.
+Inside: Your tongue catches a drop of juice so cold it hurts your ears. The clouds part. You see the underside of an orchard stretching for miles with blue sky between the branches. A pip comes tumbling down through a crack. It goes straight back up before it reaches your nose.
+After: The pickers have been trying to bring breakfast down from there for forty winters.
 
 ## The Sour Half
 herd greeting | wild | dawn | thought remembered your own name in a forest full of voices
@@ -234,7 +234,7 @@ After: She opens one eye and asks how long you've been an elephant.
 
 ## The Knot That Goes Home
 guest cord | sect | any | technique tianxia.aspect.vitality
-See: By the thread at Honey Walk you see a guide untying knots with her teeth. Each loose end curls towards a different hearth. A honey seller sits with his arm out waiting for the last blue mark to fade from his wrist.
+See: On the way back to the thread from Honey Walk you see a guide untying knots with her teeth. Each loose end curls towards a different hearth. A honey seller sits with his arm out waiting for the last blue mark to fade from his wrist.
 Closer: Ask him to show you the mark under the cord. It grows faint towards the fingers each time the guide pulls. Trace it the other way while she rests her jaw.
 Way: Walk him all the way back to his hosts or take the guide's end and wait for his hand to warm.
 Inside: Your fingers curl round the cord. A weak tug comes up out of his palm and your Heart answers down the line of your arm. You ease the knot in the same motion. Blue runs back towards his elbow in a quick bright wave and his grip comes back hard.

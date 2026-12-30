@@ -1,13 +1,13 @@
 # City
 name: Ash Meadow
 size: town
-trades: Hire a herd to test a field before putting a plough into it.
+trades: Walk ahead of the elephants with a bowl of cool ash. When a trunk touches your shoulder, turn and let the family say goodbye.
 
 # Places
 - Grass Calendar | A year's grazing stands in strips round a bare circle. Walk a cow along the inside edge to see which household owes tomorrow.
-- Cool Bone | Feel the bottom of a jar before passing it to the waiting trunk. A wet cloth for the journey costs a copper.
+- Cool Bone | Feel the bottom of a jar before passing it to the waiting trunk. If the cloth underneath is still hot, call the family back.
 - Spear Loom | Old soldiers weave pulled spear shafts into hurdles while sitting inside the herd tracks. Take home as much iron as you straighten.
-- Last Furrow | A plough waits here with a dish of rice on its seat. The first person willing to eat there gets the day's wages.
+- Last Furrow | A pole trails behind the last elephant. Put a little rice in the furrow and watch. Sometimes a hand reaches up for it before the birds can land.
 
 # People
 - Falu Ovi | Grass Calendar | At 21 this grass counter has a blue cloth round one knee. He chews a stalk before counting. | He is looking for a guest to walk tomorrow's strip with a cow that walks backwards. The pay is six bundles of hay.

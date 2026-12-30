@@ -2,10 +2,10 @@
 name: Rain-Bone Watchers
 order: watch
 size: great
-line: Their towers rattle before a beast migration, a spirit flood or a storm that leaves a village hungry.
-creed: Watch the birds while the bones talk. Train the Eye on the one bird that stays behind. You have to wake a whole valley on what you see.
-law: Pass a warning before you pack your own bed.
-trial: Tell a hungry storm from a herd coming uphill and warn the right bank.
+line: The Watchers live a shout apart. They are usually right so far ahead of time that somebody has to go back to see.
+creed: Tell us what you saw. Then go out and try to prove yourself a fool. It is a very good day when you can.
+law: Send the second runner to look for a different answer.
+trial: Tell a hungry storm from a herd on the climb and warn the right bank.
 host: a man with a bone fork over his brow
 wears: a little fork of bone
 gives: a warning cord and a fork of bone
@@ -18,29 +18,29 @@ wants: beasts books
 
 # Town
 ## Rattle Ridge
-11 | 71 18 | along the high monsoon track
-Sil | A man of 44 with a bird on his shoulder. | His bird has brought a message tied in his own knots from a tower that fell.
-The Brow Watchers sleep under towers of bone. Two quick gusts now come before the long breath of rain. Omi has ordered every boat off the red river.
-- A row of birds stands facing inland.
-- A runner rubs feeling into his toes.
-- A merchant wants one more crossing.
+11 | 71 18 | where the little bones start rattling
+Sil | A man of 44 with a bird on one shoulder. | His bird brought back a knot he has yet to tie.
+Every watcher hangs a fork of bone where the wind can try it. Two gusts now come before the long breath of rain. Omi wants the boats ashore. Half the runners are still out looking for a herd.
+- The bird makes a good imitation of Omi.
+- A patch of grass leans uphill.
+- A runner comes in with clean feet.
 
 # Places
-- house | Rain-Bone Watchers | Tall ribs rock on stone feet.
-- start | The Runner Hut | Sandals dry by a low fire.
-- gate | The Forked Tower | Two ladders lean apart.
-- market | The Bird Yard | Messengers exchange perches.
-- hall | The Wind Floor | A map of streams covers the boards.
-- mat | The Still Eaves | Thick thatch deadens the wind.
-- books | The Knot Rack | Cords hang in order of flood.
-- chamber | The Narrow View | A slit frames one branch.
-- ring | The Upper Rail | A net hangs under the rail.
+- house | Rain-Bone Watchers | Each sleeper has a different view of the rain.
+- start | The Runner Hut | Sandals dry under a single leaf.
+- gate | The Forked Tower | Two poles tied over a fork rock in the wind.
+- market | The Bird Yard | Birds share a broken limb.
+- hall | The Wind Floor | Omi draws the rivers in mud with a toe.
+- mat | The Still Eaves | Leaves laid thick deaden the wind.
+- books | The Knot Rack | Cords hang in the order of the floods.
+- chamber | The Narrow View | A slit in a leaf frames one branch.
+- ring | The Upper Rail | A net hangs below a swaying pole.
 - yards | The Rain Ledge | Rain cuts tracks in clay.
-- kitchen | The Runner Fire | Rice cooks in tubes.
+- kitchen | The Runner Fire | Roots roast inside green tubes.
 
 # People
-- host | Sil | The Forked Tower | A man of 44 with a bird. | His knots came back.
-- clerk | Neli | The Wind Floor | A woman of 33 with wet hair. | She owns a ferry share.
+- host | Sil | The Forked Tower | A man of 44 with a bird on one shoulder. | His bird brought back a knot he has yet to tie.
+- clerk | Neli | The Wind Floor | A woman of 33 with wet hair. | Her sister steers the ferry.
 - judge | Puro | The Wind Floor | A man of 65 with one eye. | He saw a late call.
 - inn | Aki | The Runner Hut | A woman of 49 with red shoes. | She shelters a runner.
 - mate | Heru | The Still Eaves | A man of 21 with long legs. | He fears heights.
@@ -51,19 +51,19 @@ The Brow Watchers sleep under towers of bone. Two quick gusts now come before th
 
 # Head
 ## Omi
-The Far Watch | 21 | The Wind Floor
-A woman of 58 touches her brow. She counts the cats climbing the far hill through a sheet of rain and gives the colour of the last one's eyes.
-She emptied three valleys before a storm ate the paths between them. She wants every boat tied up till the sky breathes evenly.
-Speaks: She gives distance before direction.
-Wants: She held back a flood call for her sister's ferry to take a double fare. The only survivor of the drowned village has brought the fare back.
-- "Three miles east. Start running."
+The Far Watch | 16 | The Wind Floor
+Omi, 58, counts the cats coming up the far hill in a downpour. She gives the colour of the last one's eyes.
+People followed her out of three valleys before a storm ate the paths. She still goes up alone to see if she was right.
+Speaks: She tells how many sleeps away before she points.
+Wants: She held back a warning for her sister's boat. It was the only one that came through. The passengers know about the wait.
+- "Two sleeps. Run."
 - "Take the bird too."
-- "I counted the coins myself."
+- "I saw her paddle."
 
 # Audience
-## Omi asks {name} to take a wet purse to her sister and bring back the answer.
-- The sister kept every passenger's name.
-- The survivor wants a public warning in his own voice.
+## Omi asks {name} to find out which passenger first heard the warning.
+- Her sister remembers every face.
+- The bird repeats it in a strange voice.
 
 # Ranks
 ## Low Ladder
@@ -72,7 +72,7 @@ They carry a warning.
 Sil knots {name}'s first cord.
 ## Upper Ladder
 a fork with a notch
-They close a path.
+They can turn a whole bank off a path before the first drop falls.
 A runner waits for {name}'s hand.
 ## Sky Watch
 a fork carved with clouds
@@ -82,7 +82,7 @@ Omi gives {name} the high perch.
 # Masters
 ## Leva
 The Rain Ledge | Way of Beastmastery | 15
-She trains the Eye on the space a hunting cat leaves between birds.
+Leva keeps hold of your wrist cord while you watch the gap in a flock. When you see a cat in every gap, she calls you by name.
 Takes: A still watcher.
 Says: "Look where they won't land."
 Forbids: Baiting a path.
@@ -107,7 +107,7 @@ Point out a hunter before the birds fly.
 The Wind Floor | 5 | 2
 Convince a boat owner to turn back.
 - His wife waits downstream.
-- He owes a fare.
+- He owes a family a crossing.
 - His boat carries medicine.
 - His crew have already fled.
 
@@ -122,7 +122,7 @@ Count the beasts that crossed in rain.
 ## The Late Call | Puro | he
 Puro times the delay with a dripping cup.
 - fine: He pays runners twenty-five merit.
-- pain: He orders a barefoot climb.
+- pain: The late caller climbs barefoot to feel how far the warning travels through the bark.
 - work: Five days go to mending ladders.
 - shame: The offender calls the delay.
 - out: He takes the fork.
@@ -138,15 +138,15 @@ Find the bird {master} sent out yesterday.
 The Knot Rack | 3 | 1
 Show {master} who reversed a warning.
 - A pupil copied it backwards.
-- A ferryman bought it.
+- A ferryman swapped a paddle for it.
 - It turns in wet air.
 
 # Duties
 ## Dry the cords
 The Still Eaves | 2 | 1
-Save the flood record.
+Dry the flood cords in the order the water rose. The next watch needs to know when to run.
 - A leak spreads.
-- Ink runs.
+- A wet knot slips past the mark for the ferry.
 - A rat steals fibre.
 ## Carry a storm call
 The Runner Hut | 4 | 2
@@ -156,20 +156,20 @@ Reach the ferries before the water.
 - A bird offers help.
 ## Empty the ridge
 The Forked Tower | 5 | 3
-Bring down the last watch before the tower falls.
+Bring down the last watcher before the fork splits.
 - A rope parts.
 - A watcher refuses.
-- The ribs start to close.
+- The two poles start to close on his leg.
 
 # Trial
-is: reading the tower
+is: reading the grass from two poles lashed high in a fork
 words: rattle|watch|bird|warn|tower
 begins: Sil shows {name} where deer leave grass swinging and hungry rain leaves bare stems.
 dice: BODY
 end: {host}, sends the bird after the warning
 ## The Grass | dawn
 The lower bones shake.
-Read the stems below the tower.
+Read the stems below the fork.
 - Rain flattens a patch.
 - Deer cross higher up.
 + A path leads to {name}'s old home.
@@ -177,7 +177,7 @@ Read the stems below the tower.
 Bare stems run down to the east ferry.
 Send the hungry storm call east.
 - A boat turns west.
-- A trader offers gold for a delay.
+- A trader offers a boatload of salt for a delay.
 + A friend of {name} begs for one more trip.
 
 # Bouts
@@ -192,44 +192,44 @@ between: Leva binds every strain for an hour
 # Sale
 name: The Long Flight
 hour: 17
-about: Bid for the first flight of a trained bird.
+about: Offer to feed a trained bird through the rains for the use of its first flight.
 
 # Rooms
 is: the watch perches
-custom: Find the tenant's hiding place.
+custom: Find where the watcher sleeps before the wind changes and carries the smell of supper away.
 contest: Perception
 ## The Eaves
 1 | Way of Air
 Yana | A woman of 29 with dry hair. | She sleeps outside.
-Wind bends the posts.
+The wind bends the poles until Yana's feet brush the upper leaves.
 Its rule: Face the wind.
 ## The Scent
 3 | Way of Beastmastery
 Duru | A man of 35 with sharp teeth. | He feeds cats.
-Paw prints fill with rain.
-Its rule: Track one.
+Paw prints fill with rain. One set starts at the foot of the bed.
+Its rule: Follow one trail far enough to learn what slept beside you.
 ## The Rattle
 5 | Way of Sound
 Jela | A woman of 56 in grey. | She hears a false call.
-Ribs sound before dawn.
+Bones tied round the sling start rattling before dawn.
 Its rule: Count each stroke.
 ## The High Eye
 8 | Way of the Stars
 Tem | A man of 48 with a silver brow. | He reads stars by day.
-Stars show through the roof.
+Stars show through a pinhole in a folded leaf.
 Its rule: Name the first.
 
 # The first evening
-## A bird drops a cord on {name}.
-- It bears a death notice.
-- It names the wrong bank.
+## Sil's bird drops a cord on {name}'s head. Sil is still tying the far end. He begs for a look at the last knot before he makes it.
+- It marks the day he dies. He wants to know how many more floods he has to watch.
+- It sends the wrong bank running. His sister has already taken the first boat out.
 
 # The sect
-## {who} offers {name} a place on the last ferry.
-- The warning is late.
-- A runner needs the place.
+## {who} offers {name} a place on the last ferry. A runner comes sliding down the bank with both hands over his mouth.
+- The warning is late. Every time he opens his mouth he swallows river water.
+- He needs the place for a bird that can beat him to the far ridge if it starts from midstream.
 
 # Corners
-- A bird knots grass.
+- A bird knots grass round the ankle of a sleeping lookout.
 - A climber oils a knee.
 - A bone taps a roof.

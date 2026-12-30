@@ -355,6 +355,10 @@ def _pay(one: dict) -> int:
     return one["level"] * (PAYS + MORE * min(MOST, one["deeds"]))
 
 
+def _reward(one):
+    return "a twist of salt" if one["land"] == "jungle" else mortal.coins(_pay(one) * mortal.COINS["GT"])
+
+
 def _happens(world, one: dict, words: str, day: int, about=(), reach: str = "region", **names) -> None:
     world.happened(_said(words, **{"beast": one["name"], "town": one["town"], "ground": one["title"], "kind": one["kind"], **names}), place=one["at_town"], region=one["land"], reach=reach, about=(one["beast"], *about), at=day * DAY)
 
@@ -415,7 +419,7 @@ def _stirs(world, one: dict, day: int) -> None:
         deed = mortal.chance.choice([line for line in fit if line not in past] or fit)
         world.set("beasts done", [*past, deed][-30:])
     one = one | {"deeds": one["deeds"] + 1}
-    _happens(world, one, (AGAIN if one["deeds"] > 1 else SPOKEN) + PRICE, day, reach="town" if one["deeds"] > 1 else "region", deed=re.sub(r"^\[\w\] ", "", deed), pay=mortal.coins(_pay(one) * mortal.COINS["GT"]))
+    _happens(world, one, (AGAIN if one["deeds"] > 1 else SPOKEN) + PRICE, day, reach="town" if one["deeds"] > 1 else "region", deed=re.sub(r"^\[\w\] ", "", deed), pay=_reward(one))
     _marked(world, one["title"], told=own, deeds=one["deeds"], stirs=day + _days(STIRS, great(one)), last=re.sub(r"^\[\w\] ", "", deed))
 
 
@@ -552,7 +556,7 @@ def keeps(scene, one: dict, keeper: dict) -> str:
 
 def ends(one: dict) -> dict:
     """How it is told, if they have come through, and if not."""
-    return {how: _said(words, beast=one["name"], town=one["town"], pay=mortal.coins(_pay(one) * mortal.COINS["GT"])) for how, words in OVER.items()}
+    return {how: _said(words, beast=one["name"], town=one["town"], pay=_reward(one)) for how, words in OVER.items()}
 
 
 def swims(key: str) -> bool:
@@ -675,7 +679,7 @@ def page(scene) -> str:
     name, here = scene.actor["name"], every_.pop(atlas.where(scene).get("title"), None)
     has = lambda one: " ".join(_says(one, part) for part in range(_read(one, scene.actor)))
     near = sorted(every_.values(), key=lambda one: atlas.away(scene, one))[:4]
-    tells = [f"{one['title']} ({atlas.long(atlas.away(scene, one), scene.land["key"])}), where {one['name']} is, {one['kind']}, for which the people of {one['town']} pay {mortal.coins(_pay(one) * mortal.COINS['GT'])}" for one in near]
+    tells = [f"{one['title']} ({atlas.long(atlas.away(scene, one), scene.land["key"])}), where {one['name']} is, {one['kind']}, for which the people of {one['town']} pay {_reward(one)}" for one in near]
     local = [f"If asked about {one['name']}, {one['kind']}, let somebody from {one['town']} tell this in their own words. {one['breaks']}" for one in (*every_.values(), *([here] if here else [])) if _local(scene, one)]
     return "\n".join([*local, *([_said(KNOWN, name=name, all="; ".join(tells))] if tells else []),
                       *([_said(EDGE, name=name, ground=here["title"], beast=here["name"], read=f"{name} has read this from its trail: {has(here)}" if has(here) else f"What it is {name} does not know, beyond that people call it {here['kind']}.")] if here else [])])
@@ -686,6 +690,6 @@ def view(scene) -> list[dict]:
     out, who = [], scene.actor
     for one in ways(scene).values():
         many = _read(one, who)
-        out.append({key: one[key] for key in ("title", "about", "by", "at")} | atlas.told(scene, one, 2) | {"beast": {"name": one["name"], "kind": one["kind"], "town": one["town"], "pay": mortal.coins(_pay(one) * mortal.COINS["GT"]), "last": one.get("last", ""), "read": [_says(one, part) for part in range(many)]},
+        out.append({key: one[key] for key in ("title", "about", "by", "at")} | atlas.told(scene, one, 2) | {"beast": {"name": one["name"], "kind": one["kind"], "town": one["town"], "pay": _reward(one), "last": one.get("last", ""), "read": [_says(one, part) for part in range(many)]},
                    **({"trail": _trail(one, who)} if many < len(PARTS) else {}), **({"level": one["level"], "rung": mortal.rung(one["level"]), "hard": roads.hard(one["level"], who), "harm": roads.harm(one["level"], who)} if many else {"level": "?"})})
     return out

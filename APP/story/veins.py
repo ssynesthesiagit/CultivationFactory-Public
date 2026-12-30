@@ -6,7 +6,7 @@ from random import Random
 import json
 import re
 
-from . import atlas, caves, days, great, groves, houses, mortal, pace, roads, standing, treasures, wilds
+from . import atlas, caves, days, great, groves, houses, jungle, mortal, pace, roads, standing, treasures, wilds
 from .world import DAY, HOUR, listed
 
 CONTEST = """Which roll decides this contest for a seat? Answer bout only for a fight between the contestants, wager for betting money, Athletics for a race or a feat of strength, or the skill or ability that most helps somebody do what it asks."""
@@ -196,6 +196,8 @@ def choices(scene):
     if not site or great.busy(scene):
         return {}
     title, who, coin = site["title"], actor["id"], actor["data"]["coin"] // 100
+    if jungle.inside(scene):
+        coin = 0
     row = state(world, title)
     if row.get("visitor"):
         return {"Talk them round": "Persuasion", "Frighten them off": "Intimidation", "Share it": "share", "Fight for it": "bout",

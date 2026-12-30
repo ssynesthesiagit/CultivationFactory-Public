@@ -1,12 +1,12 @@
 # City
 name: The Sunken Ford
 size: town
-trades: A free boat takes smoked fish upriver and brings back news at the price of a meal.
+trades: The first fish goes to whoever swam the ford last. Ask them what they saw on the other bank while they eat.
 
 # Places
 - Smoke Knee | Crawl under the bank on one knee to reach the low smoke racks. Turn a fish for the cook and eat the loose skin.
 - Blind Paddle | Boats nose into a reed tunnel with the paddlers facing outwards. Pass a parcel over your head and keep your eyes on the ford.
-- Pocket Bowl | A bowl set into the bench lets a diner eat one handed. A copper buys sour broth with the fruit served whole.
+- Pocket Bowl | A bowl sits snug in a loop of cord. Slip it over one knee to eat with a hand free for the paddle.
 - Dry End | One paving stone stays dry at high water. Stand on it to bargain for a passage without giving away which bank you came from.
 
 # People

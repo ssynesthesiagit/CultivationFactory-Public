@@ -30,23 +30,23 @@ Wants: A pair of handles low enough for a short naga to pull the screen shut fro
 Says: "You've paid for the view. Take your time."
 Knows: A loose raft at the back of the market catches everything dropped through the honey stalls. The owner lets you look in the sweepings for the price of a new scoop.
 
-## Duli Pattan | leaf loft tenant, she, 45 | jungle, Kadalivana | 0 none
+## Duli Pattan | leaf dryer, she, 45 | jungle, Kadalivana | 0 none
 Seen: She climbs a ladder with a great green leaf over her head. At the top she folds it round a bundle of brown ones.
 Seen: A fruit merchant offers her six sound bunches for the bundle. She takes a bite out of a dry leaf and shakes her head.
-Seen: In the rain the merchant comes back carrying his own roof on his shoulders. This time she lets him into the loft.
-Cover: She buys the brittle bits that break off when the Datta Leaves roof the villages.
-Knot: She has first claim on Ketu Balai's empty baskets. She fixes the discount with Ranu Otal by how many bundles will crack across a knee.
-Wants: A clear run of floor to dry a batch the elephants got at before the roof went up.
+Seen: In the rain the merchant comes back carrying his own roof on his shoulders. This time she lets him under the drying leaves.
+Cover: She gathers the brittle bits that break off when the Datta Leaves roof the villages.
+Knot: She has first claim on Ketu Balai's empty baskets. She settles the share with Ranu Otal by how many bundles will crack across a knee.
+Wants: A clear run of branch to dry a batch the elephants got at before the roof went up.
 Says: "That crunch is worth two baskets of your best."
-Knows: The Leaf Chiefs sell wet roofing cheap at dusk on the last day. It will still turn rain if you lay it double and walk the seams down.
+Knows: The Leaf Chiefs give away wet roofing at dusk on the last day. It will still turn rain if you lay it double and walk the seams down.
 
-## Ranu Otal | earth buyer, he, 67 | jungle, Reed Bend | 0 none
+## Ranu Otal | earth trader, he, 67 | jungle, Reed Bend | 0 none
 Seen: An old man in a millet field draws a line across his knee with a bit of chalk and squats beside a basket.
 Seen: He breaks a bundle of leaves across the line. People nearest him put their heads down to listen.
 Seen: A woman up to her ankles in black earth hears the crack and tips another half basket on his side of the ridge.
-Cover: He buys for the growers on the thin strip of silt beyond the Small Fig Grove.
+Cover: He swaps dry leaves for black earth wherever the Small Fig Grove has stopped to plant.
 Knot: He holds Duli Pattan to one basket of earth for two bundles that break clean. A wet load costs him four. He gets a sample ahead from Mili Daro.
-Wants: Somebody to stand behind the buyers and tell him how far the sound carries. His left ear has begun to let him down.
+Wants: Somebody to stand behind the growers and tell him how far the sound carries. His left ear has begun to let him down.
 Says: "You heard it. Tell her you heard it."
 Knows: The highest patch of silt stays dry because a buried fig root holds the bank up. Dig a planting hole there and you will get a visit from the Grove.
 
@@ -56,7 +56,7 @@ Seen: She calls for a shovel and stands quite still while two men dig down betwe
 Seen: Out comes a sealed pot of river mud. The woman puts her big toe in it and the pot cracks down the side.
 Cover: The Lal Roofers ask her to find warm spots under the fruit before a whole hanging floor goes bad.
 Knot: She opens each year's heap for Bina Talek and sends Ranu Otal a fistful from the cold middle. She can heat a barge clean through and has done it once in anger.
-Wants: A count of the sealed pots sold to a certain fruit crew since the last high river.
+Wants: A count of the sealed pots given to a certain fruit crew since the last high river.
 Says: "A little deeper. There ought to be a husband to that one."
 Knows: The cool end of the ravine lies under the old roof with the bird holes. A crew can save bruised fruit there overnight for a fraction of the high households' rent.
 

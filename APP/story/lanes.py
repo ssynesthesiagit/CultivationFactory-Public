@@ -8,7 +8,7 @@ from . import atlas, bands, houses, jungle, mortal, walls
 from .world import DAY, HOUR
 
 LOSS = {
-    "jungle": " Last night the bank went. The house and all the millet went with it. Show how loud the frogs are when Seli asks who still needs feeding.",
+    "jungle": " They lifted the nets last night and took the fire with them. Show whose load they have been given and where the dogs are pointing.",
     "ocean": " The sea took the ship and all they owned. Show how they came out of the water with only their clothes and the one treasure they held on to.",
     "desert": " The loss came in a single night. Raiders took the herd and everyone else at Rush Well. A bearer found {name} with the cut end of the well rope still in one hand."}
 RECORD = """LANE | town at the end of the road | pupil's name (or guide's for escort) | pilot, other or escort. Only when the whole verse has just been taught (pilot for the agreed price, other for another source or a friend), or somebody who knows it has agreed to guide them once (escort). A name, an offer or a scrap of verse teaches nothing."""
@@ -32,7 +32,10 @@ def every(land: str) -> dict:
         for title, rows, _ in houses.blocks(file.read_text(encoding="utf-8")):
             lane = dict(row.split(": ", 1) for row in rows)
             pilot, looks, secret, town = lane["Pilot"].split(" | ")
-            price = re.search(r"(\w+) (?:GT|gold taels?)", lane["Asks"])[1]
+            if land == "jungle" and town not in jungle.EDGE:
+                price = "0"
+            else:
+                price = re.search(r"(\w+) (?:GT|gold taels?)", lane["Asks"])[1]
             gold = int(price) if price.isdigit() else "zero one two three four five six seven eight nine ten".split().index(price)
             out[title] = lane | {"pilot": pilot, "looks": looks, "secret": secret, "town": town, "price": gold * mortal.COINS["GT"]}
     return out
@@ -88,8 +91,12 @@ def taught(scene, marks, title, pupil, source):
     if source == "pilot":
         if here(scene) != lane["town"] or one["data"]["coin"] < lane["price"]:
             return
-        scene.party["data"]["unrecorded"]["settled"].append("COIN")
-        scene.on_coin(marks, one["name"], f"-{lane['price']} CC", f"to {lane['pilot']} for the road to {title}")
+        if lane["price"]:
+            scene.party["data"]["unrecorded"]["settled"].append("COIN")
+            scene.on_coin(marks, one["name"], f"-{lane['price']} CC", f"to {lane['pilot']} for the road to {title}")
+        else:
+            scene.on_time(marks, "2 hours")
+            marks.append({"type": "done", "text": f"Two hours helping {lane['pilot']} for the song."})
     learn(one, land, title, marks)
 
 
@@ -113,6 +120,8 @@ def page(scene, words: str = "") -> str:
     if words:
         return "\n".join(out)
     known = [title for title in routes if guide(scene, title)]
+    if jungle.inside(scene):
+        return "\n".join(["A song gives the last safe turn. Sing it word for word only after the promised service and two hours helping the singer. Keep other sources and secrets private.", f"They know the turns to {', '.join(known) or 'nowhere yet'}.", *out])
     return "\n".join([LEARN + (" " + SAND if key == "desert" else ""), f"The party can follow the roads to {', '.join(known) or 'nowhere yet'}.", *out])
 
 

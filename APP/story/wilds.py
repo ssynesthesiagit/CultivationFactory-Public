@@ -162,6 +162,8 @@ def cards(scene, towns: list[dict]) -> list[dict]:
             words = _reckon(_chance(risks)) + ", and nobody can say by what" * (unknown and _chance(risks) >= .05) + "."
             many, fare = atlas.passage(road[0], how, region=key, scene=scene)
             if key == "jungle":
+                if not how:
+                    words += " Includes a day working the pole for the boat."
                 words += " Follow the walking song." if guide else " Without a song you risk fever, hungry ground and the wrong bank."
             if key == "desert":
                 words += f" Pack {many + 1} skins of water each, a copper a fill or work at the well."
@@ -559,6 +561,10 @@ def roam(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
     found = next((day for day in range(1, many + 1) if hidden.falls(1 / (3 if roll["passed"] else 4))), 0)
     scene.passes(world.now + (found or many) * DAY)
     earned = YIELDS * wild["bad"] * (found or many) if roll["passed"] and aim in ("hunt", "gather") else 0
+    if earned and land == "jungle":
+        jungle.share(scene, marks, actor, "for sharing the catch")
+        way += " They shared what they gathered for a twist of salt."
+        earned = 0
     if earned:
         scene.on_coin(marks, actor["name"], f"+{earned} CC", f"for what they brought out of {title}")
     met = _find(scene, marks, wild, aim, roll["passed"]) if found else QUIET.format(spot=mortal.chance.choice(wild["spots"]))

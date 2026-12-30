@@ -1,4 +1,4 @@
-In Satavana people put a lesson on jade when the pupil lives a whole rainy season upriver.
+A carrier can go a lifetime in Satavana without seeing jade. When a piece comes past the red thread, ask who carried it and what they gave up to make room.
 
 ## How to Drink a Pot
 art | 6 | 1 | 4 | stall, inn
@@ -110,7 +110,7 @@ Gives: heard a lookout make the case for paying false alarms
 
 ## A Thief’s Good Name
 thought | 3 | - | 67 | clan, auction
-Outside: A receipt curls round a jade tooth. The broker calls it a pardon.
+Outside: A strip of writing from Red Landing curls round a jade tooth. The man who carried it in calls it a pardon.
 Inside: You hire me to rob your vault and I fail. Now I can sell you a lovely account of how hard I tried. Pay the first stranger who brings your fruit back and see how fast I climb.
 Gives: heard a thief argue against paying for effort
 
@@ -122,7 +122,7 @@ Gives: Any wheel can be the first you open.
 
 ## No Need to Undress
 lesson | 5 | 1 | 16 | shrine, person
-Outside: A blue tile shows a shirt on a pole. The bath keeper calls it a doctor’s joke.
+Outside: A blue chip shows a shirt on a pole. The woman washing it calls it a healer’s joke.
 Inside: You watch a living porter across a short pool. The teacher keeps both your hands under water. Tell me how much strength he has left, she says, and what ails him.
 Gives: You can read a nearby living creature’s pulse by sight.
 
@@ -134,7 +134,7 @@ Gives: Spending the last of your chakra leaves you exhausted.
 
 ## Skip My Brother
 lesson | 3 | - | 88 | sect, library
-Outside: Two holes pierce a long green bar. The clerk claims the middle studs fell out.
+Outside: Two holes pierce a long green bar. The drummer claims the middle studs fell out.
 Inside: You plant your heel with Root and call a friend clear with Throat. Step in and slap my palm, says the teacher. His brother at Furnace is still waiting for his turn.
 Gives: Once you know how to rise, you can skip wheels on the way up and still step in and strike.
 
@@ -182,7 +182,7 @@ Gives: spring
 
 ## Orchard on a Rope
 place | 1 | - | 240 | deep, hidden
-Outside: A knotted green rod hangs among climbing fees. The collector says the fruit is all gone.
+Outside: A knotted green rod hangs among the climbing ropes. The picker says the fruit is all gone.
 Inside: You wait for the high road to roll up at noon. Ride the loose end down through a cloud of parrots. Below their nests the branches sag with purple pears.
 Gives: grove
 
@@ -194,9 +194,9 @@ Gives: Savi, she, needle maker, Needle Bank | She wants to hire the flute maker 
 
 ## Keep My Place Dry
 person | 1 | 2 | 17 | hidden, inn
-Outside: An old bed token has a new string. The keeper says the rent is paid.
-Inside: You hear rain on a leaf roof and a man trying to whisper over it. I sell the same bed to the day crew and the night crew. Tell them both before the flood watch changes shifts.
-Gives: Kelu, he, hostel clerk, High Pot | He needs the two crews warned before they come to blows.
+Outside: An old hammock peg has a new string. The man tying it says both crews can sleep dry.
+Inside: Rain drums on leaves. A man tries to whisper over it. I promised the same sling to the day crew and the night crew. Tell them both before the flood brings everyone back at once.
+Gives: Kelu, he, sling keeper, High Pot | He needs the two crews warned before they come to blows.
 
 ## Half a Funeral
 person | 2 | - | 54 | clan, shrine
@@ -236,6 +236,6 @@ Gives: A sharp relish and a way to settle portions.
 
 ## Fetch the Dry Stick
 idle | 2 | - | 61 | person, library
-Outside: A little bone of jade is filed with hunting calls. The clerk says the dog speaks plainly.
+Outside: A little bone of jade is filed with hunting calls. The hunter says the dog speaks plainly.
 Inside: You are nose deep in six hundred wet sticks. Your boy wants the dry one. You fetch him the leg of his bed and his joy is so loud the neighbours come.
 Gives: A fine excuse to bark at bedtime.

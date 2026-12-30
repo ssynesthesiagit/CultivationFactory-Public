@@ -8,7 +8,7 @@ pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExce
 
 def test_whoever_turns_up_has_a_life_and_acts_on_it(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
-    who = play.born("A gate.", "A cart.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | wants his boat back | here")
+    who = play.born("A gate.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | wants his boat back | here")
     before = play.game.world.named("Old Shen", "person")["data"]
     assert len(before["older"]) == 6  # sixty: two years as a child, one young, two grown, and something lately
     lately = [one["data"]["older"][-1].partition(",")[0] for one in play.game.world.things("kind='person' AND json_extract(data,'$.older') IS NOT NULL")]
@@ -68,7 +68,7 @@ def test_whoever_turns_up_has_a_life_and_acts_on_it(play, monkeypatch):
 
 def test_the_world_goes_on_by_itself_and_the_player_sees_only_what_is_talked_about(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
-    who = play.born("A gate.", "A cart.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | | here\nPERSON | Mei | a cook, thirty | | here")
+    who = play.born("A gate.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | | here\nPERSON | Mei | a cook, thirty | | here")
     world = play.game.world
     monkeypatch.setattr(mind, "like", lambda being, score=0: [[0.0] * 4] * 3)
     for way, told in ((3, True), (1, False)):  # what is refused is talked about, what is given way to is not
@@ -112,7 +112,7 @@ def test_the_world_goes_on_by_itself_and_the_player_sees_only_what_is_talked_abo
 
 def test_a_spirit_keeps_to_its_rules_and_the_player_sees_what_it_does(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
-    who = play.born("A gate.", "A cart.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | | here")
+    who = play.born("A gate.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | | here")
     world = play.game.world
     world.change(who["player"], data=world.thing(who["player"])["data"] | {"trial": "refused"})
     there, spirit = world.named("Weigh-Lock Market", "place")["id"], next(one for one in world.things("kind='person'") if "spirit" in one["data"])
@@ -164,7 +164,14 @@ def test_a_matter_ends_and_only_the_player_skips_ahead(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(pace, "left", LEFT)
     who, last = play.born(), "TIME | 3 days\nGO | The Moon | far"
-    behind = play.game.world.thing(who["party"])["data"]["behind"]  # the first evening is a written matter, and so is what is behind it
+    assert not play.game.world.thing(who["party"])["data"].get("scene")  # nothing breaks in on the first evening
+    scene = gm.Scene(play.game.world, who["party"], who["player"])
+    _, evening = pace.evening(scene)  # what is written for it comes when they let it, and so does what is behind it
+    with play.game.world.saving():
+        pace.begins(scene, evening)
+        scene.party["data"]["scene"] = 3
+        scene.keep()
+    behind = evening["behind"]
     play.act(who, "She names a price.", "TIME | 5 minutes")
     assert "is done in this passage, all of it and with its result" in play.asked[-2] and f"does not know: {behind} Keep it back in this passage" in play.asked[-2]
     one = play.game.world.thing(who["player"])
@@ -442,7 +449,7 @@ def test_what_the_powerful_do_is_seen_by_nobody_who_does_not_look_and_changes_wh
 
 def test_a_promise_falls_due_and_is_broken_if_nobody_keeps_it(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
-    who = play.born("A gate.", "A cart.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | | here\nPERSON | a man and a woman of the ferry | wait | | here\nPROMISE | you | bring Old Shen his oar | in a few days\nPROMISE | Old Shen to you | feed you and a friend of yours for a day | in 4 days")
+    who = play.born("A gate.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | | here\nPERSON | a man and a woman of the ferry | wait | | here\nPROMISE | you | bring Old Shen his oar | in a few days\nPROMISE | Old Shen to you | feed you and a friend of yours for a day | in 4 days")
     world, shen = play.game.world, play.game.world.named("Old Shen", "person")
     play.act(who, "Rain.", "TIME | 3 days")
     assert "Time left: 3 days" in play.asked[-2] and "The time is up" not in play.asked[-2]
@@ -579,6 +586,7 @@ def test_a_visit_leaves_a_ruin_and_news_over_the_border(play, monkeypatch, tmp_p
         heaven.go_on(world, visit["day"])
     scene = gm.Scene(world, who["party"])
     assert [fight.level(guest) for guest in scene.people()] == [one["level"]]
+    monkeypatch.setattr(pace, "_when", lambda scene: (scene.world.now + 60, "An hour later"))  # the visitor is still there
     scene_is(play, who, 0)
     play.act(who, "It falls.", "TIME | 1 minute", kind="skip", text="")
     assert "OnTheStreet" in play.asked[-2] and "PrivateVisit" not in play.asked[-2]

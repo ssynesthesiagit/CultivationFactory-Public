@@ -1,11 +1,11 @@
 # City
 name: Underleaf
 size: town
-trades: A family introduction here can buy a dose of root medicine for someone far downstream.
+trades: Bring news of a relative to the banyan fire. Dami may put a living root in your hands for the journey back.
 
 # Places
 - Aunt Fork | Two arms of the banyan hold a kitchen each. A new relative eats half a meal in either one and chooses where to wash up.
-- Tile Well | Lower a tile from home into the hollow stair on a cord. For a copper a diver finds its fellow among the fallen roofs.
+- Tile Well | Each family carries a chip of the same broken tile. Lower yours into the hollow on a cord. A root will tug if it knows you.
 - Fruit Ceiling | Look up between the feeding roots to see the undersides of the Treasury baskets. Pickers pay in split fruit for news of a leak.
 - Bone Porch | At dusk each household sets a little supper above its jars. A stranger earns a bowl by keeping the green pigeons off till dark.
 

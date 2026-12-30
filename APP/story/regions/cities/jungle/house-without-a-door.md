@@ -1,11 +1,11 @@
 # City
 name: The House Without a Door
 size: town
-trades: Send a shirt up the pass and get it back warm enough to sleep in.
+trades: Manu needs a steady hand on the far end of a ribbon of dough. Something inside the stone has learnt to pull.
 
 # Places
 - Sleeve Window | A hand fits through sideways with enough room for a sleeve. Washers take turns feeling which way the air is blowing.
-- Stone Fold | Smooth stones travel inside folded linen from one fire to the next. A copper buys the warmth until the next load arrives.
+- Stone Fold | Smooth stones travel inside folded linen from one fire to the next. Keep one until the next shivering walker arrives.
 - Dough Queue | Hold a ribbon of dough up to the slit and keep hold of your end. The cakes come back at considerable speed.
 - Rain Hem | All the long sheets hang from one line round the walls. Duck under a clean hem to get out of the rain.
 
@@ -25,7 +25,7 @@ Against: Warm Bundles | Hot stones set grease stains.
 With: Warm Bundles | The wrappers dry lace without stretching it.
 
 ## Warm Bundles
-a guild | stone hire | Dilu Mor | 1
+a guild | warming stones | Dilu Mor | 1
 They know each stone by the way it cools. A family can borrow the one that warmed a grandparent's bed on winter nights. A cold stone left on the doorstep tells the neighbours a bed has fallen vacant.
 Secret: They want their oldest stone back from inside the walls. They have been sending in cakes with the shape pressed into the dough. This morning one cake came back with a hot chip of black rock inside.
 Against: Narrow Cuffs | The washers keep stones in their pockets.
@@ -41,7 +41,7 @@ With: Narrow Cuffs | Only their thin sleeves fit through the slit.
 # Schemes
 ## The shirt that stayed
 small | trade | Narrow Cuffs | Warm Bundles
-The washers sew the warm stones into the hems of shirts on hire to the pass. When the wrappers call for their property the shirts are miles away. The washers offer immediate replacements from the river in exchange for collecting all the future hire on the missing stones. The pass carriers take their share in shirts.
+The washers sew warm stones into the hems of shirts going up the pass. When the wrappers ask for their stones, the shirts are miles away. The washers offer to carry fresh ones if the wrappers will help them feed dough into the slit. Nobody wants to stand at the end that goes in first.
 - Shirts drag at the back.
 - Mules sweat under clean linen.
 - The river bank fills with neat hollows.

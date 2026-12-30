@@ -2,10 +2,10 @@
 name: Navel Lodges of the Red Maw
 order: confederation
 size: vast
-line: On stilts above the river a hundred hunters eat the beast that emptied a village. Each has a friend holding the other end of the spoon.
-creed: We fast beside a kill for three days. Learn to cook the poison out and turn the last bitter taste to heat in the Furnace. Your friend gets to say when you have had enough.
-law: Put down the spoon at the first touch of your partner's hand.
-trial: Cut one safe portion from a kill and leave the second bite on the plate.
+line: When the kill is too heavy, High Pot goes to it. Every hunter has a partner with a hand on the other end of the spoon.
+creed: We fast three days beside the beast. The first mouthful tells us how it lived. The second might give it a chance to go on living in us.
+law: Put the spoon down at the first touch from your partner.
+trial: Cut one safe bite after a fast. Leave the next for the fire.
 host: a cook with a red jaw painted under her chin
 wears: a red jaw painted under the chin
 gives: a long spoon with a grip at each end
@@ -18,29 +18,29 @@ wants: beasts books
 
 # Town
 ## High Pot
-13 | 66 54 | up the wet poles of a lodge on stilts
-Sumi | A woman of 46 with two spoons in her belt. | She found a recruiter's purse under her son's mat.
-Smoke rises through the floor. Hunters argue over which end of a six-mouthed boar goes in the pot first. A man from the Bazaar has ordered all six tongues.
-- A jaw snaps shut each time the lid lifts.
-- A hunter has asked to be tied to a post for supper.
-- Two widows split the price of a hide.
+13 | 66 54 | by a trail of smoke and circling birds
+Sumi | A woman of 46 with two spoons in her belt. | She found a recruiter's salt under her son's mat.
+The Red Maw cooks disagree about which end of a six-mouthed boar goes in first. The hunters have been fasting beside it for days. One of them is answering questions with six voices.
+- A jaw snaps as the lid comes off.
+- A hunter asks to be tied up before supper.
+- The gardeners have their own fire downwind.
 
 # Places
-- house | Navel Lodges of the Red Maw | Red jaws cover the high gables.
-- start | The Skin Loft | Rolled skins serve as beds.
-- gate | The Cutting Block | A groove drains into the river.
-- market | The Hide Poles | Skins dry fur side in.
-- hall | The Smoke Floor | A hundred holes let smoke through.
+- house | Navel Lodges of the Red Maw | Each eater paints a second jaw under the chin.
+- start | The Skin Loft | Skins rolled in a fork keep the ticks off.
+- gate | The Cutting Block | A groove in a stump carries blood away.
+- market | The Hide Poles | Skins hang fur side in.
+- hall | The Smoke Floor | Slats let smoke through to the meat.
 - mat | The Twin Mats | Each mat has room for a watcher.
-- books | The Recipe Wall | Cuts in wood show where to cut flesh.
-- chamber | The Hot Pit | Pots of sand hold the day's heat.
-- ring | The Rib Cage | Ribs keep the fighters on the boards.
-- yards | The Fast Posts | Hunters wait within sight of the kill.
-- kitchen | The Tongue Pots | Six cooks lift one lid.
+- books | The Recipe Wall | Old cooks show the cuts on their own ribs.
+- chamber | The Hot Pit | A shallow scoop of sand holds heat.
+- ring | The Rib Cage | Ribs curve round the fighting ground.
+- yards | The Fast Posts | Hunters wait where the kill can see them.
+- kitchen | The Tongue Pots | Six cooks try the broth in turn.
 
 # People
-- host | Sumi | The Cutting Block | A woman of 46 with two spoons. | Her son has taken Bazaar money.
-- clerk | Baran | The Smoke Floor | A man of 38 in a stiff apron. | He records each diner twice.
+- host | Sumi | The Cutting Block | A woman of 46 with two spoons in her belt. | She found a recruiter's salt under her son's mat.
+- clerk | Baran | The Smoke Floor | A man of 38 in a stiff apron. | He feeds the hungriest twice.
 - judge | Oli | The Smoke Floor | A woman of 70 with three teeth. | She lost the others on a spoon.
 - inn | Cheli | The Skin Loft | A man of 29 with a red beard. | He hides runaway cooks.
 - mate | Jini | The Twin Mats | A woman of 23 with a shaved head. | She fears her next meal.
@@ -51,24 +51,24 @@ Smoke rises through the floor. Hunters argue over which end of a six-mouthed boa
 
 # Head
 ## Cook Ketu
-The First Mouth | 28 | The Smoke Floor
-A man of 64 lifts a boiling pot in bare hands. He swallows one drop and his breath dries the wet hides along the whole river.
-He ate beside the dying hunters at every clearing in the last great hunt. He wants the Bazaar out of his lodges.
-Speaks: He waits for the last mouthful to go down.
-Wants: He sold the Bazaar the first pot that keeps a man hungry for life. The buyer has come for a second.
-- "Let me taste yours."
+The First Mouth | 18 | The Smoke Floor
+Ketu, 64, breathes on his wet hands. A line of hides dries stiff behind them.
+He ate beside the last hunters to come back from the great hunt. They gave him the first bite thereafter.
+Speaks: He waits for a mouthful to go down.
+Wants: He gave the Bazaar a taste of a hunger that lasts a lifetime. His own son has come back asking for more.
+- "Try my end."
 - "Take my hand off the lid."
-- "I knew what it did by morning."
+- "By morning I knew."
 
 # Audience
-## Ketu offers {name} a seat at the buyer's table and asks for the first pot back.
-- The buyer wants his appetite back in return.
-- His guard has been eating out of it for a year.
+## Ketu asks {name} to sit beside his son and take the second bite away.
+- The son offers to eat the spoon instead.
+- Sumi recognises the taste of the wood.
 
 # Ranks
 ## First Bite
 a red jaw under the chin
-They share a kill.
+They cut a share for whoever has to carry the fire.
 Sumi passes {name} a spoon.
 ## Bitter Tongue
 two painted red teeth
@@ -89,7 +89,7 @@ Forbids: Running after a wounded beast alone.
 Leaves: He opens the ring of posts.
 ## Tami
 The Tongue Pots | Way of Fire | 19
-She teaches how to feel the Furnace take the bitterness out of one bite.
+Tami ties your spoon hand to hers. She feels the Furnace take the bitterness out of one bite and pulls you clear of the pot before you want another.
 Takes: Somebody who shared a scarce meal.
 Says: "That heat will last you till dawn."
 Forbids: A second taste in secret.
@@ -121,8 +121,8 @@ Lift the blue fat clear before it sinks.
 # Called to account
 ## The Fasting Bench | Oli | she
 Oli sits beside the accused over an empty plate.
-- fine: She buys grain with twenty-five merit.
-- pain: She orders a lap carrying hot stones.
+- fine: She takes twenty-five merit and sends grain to the hungry family.
+- pain: The offender carries hot stones round the kill while Oli feels the heat through a cord.
 - work: Five days go to skinning.
 - shame: She names the bite at dinner.
 - out: She wipes the jaw clean.
@@ -136,7 +136,7 @@ Find who took the spoon of {master}.
 - A stranger claims it.
 ## The hidden purse
 The Skin Loft | 3 | 2
-Follow the man who offered {master} a purse for a recipe.
+Follow the man who offered {master} a pouch of salt for a recipe.
 - He swaps coats outside.
 - He visits Sumi.
 - A hunter follows him too.
@@ -144,7 +144,7 @@ Follow the man who offered {master} a purse for a recipe.
 # Duties
 ## Turn the hides
 The Hide Poles | 2 | 1
-Dry a skin before the buyer comes.
+Dry a skin before the hunters move camp to the next kill.
 - It sheds needles.
 - A cat wants it.
 - Rain is coming.
@@ -156,10 +156,10 @@ Keep a hungry hunter beside his kill till dawn.
 - The kill stands up.
 ## Refuse a sale
 The Smoke Floor | 5 | 3
-Get a recruiter off the boards with his money.
+Get a recruiter and his bag of salt away from the hungry hunters.
 - A chief has invited him.
 - His guards want to stay.
-- His purse has gone.
+- Someone has emptied his bag into the stew.
 
 # Trial
 is: serving a single bite after the fast
@@ -174,7 +174,7 @@ Free a strip without breaking the skin.
 - A breath swells the sac.
 + The meat smells like supper at home.
 ## The Second Bite | nightfall
-A hot spoon goes round the fire.
+A hot spoon goes round the fire. Sumi loops a cord through its handle and winds the other end round her thumb.
 Feel the heat settle and stop at Sumi's touch.
 - The partner shivers.
 - A second mouth opens in the meat.
@@ -192,44 +192,44 @@ between: Tami tends the bruises for an hour
 # Sale
 name: The Dry Hide
 hour: 17
-about: A cured skin goes to the highest bidder with whatever remains in its folds.
+about: Promise a share of the next kill for a cured skin. Whatever stirs in its folds goes with it.
 
 # Rooms
-is: the cooling lofts
-custom: Take the tenant's spoon.
+is: the cool slings above the smoke
+custom: Slip the spoon out of the sleeper's fist before the broth drips off it.
 contest: Sleight of Hand
 ## The Cold Plate
 1 | Way of Water
 Dira | A woman of 32 with blue lips. | She keeps broth here.
-Water beads on a plate.
+A drop of broth gathers on the plate for each hungry person still out hunting.
 Its rule: Empty it at dawn.
 ## The Claw
 3 | Way of Beastmastery
 Nalo | A man of 46 with torn sleeves. | He feeds a cat below.
-A claw scratches the floor.
+A claw scratches through the mat under the sling. It stops when Nalo calls the cat by his own name.
 Its rule: Leave a bone.
 ## The Cinder
 5 | Way of Fire
 Deli | A woman of 28 with singed hair. | She sleeps by day.
-Coals stay hot in the wall.
+Coals stay hot in a shell under the sling.
 Its rule: Turn them at noon.
 ## The Iron Jaw
 8 | Way of Metal
-Juro | A man of 59 with steel teeth. | He bit through a hook.
-The wall grips a knife.
+Juro | A man of 59 with teeth stained black. | He bit through a hook.
+The hide wrapped round the pole grips a knife.
 Its rule: Pull it free by hand.
 
 # The first evening
-## A hunter wants {name} to watch him eat.
-- He fears a second bite.
-- He is looking for a partner.
+## A hunter puts the end of a cord between {name}'s teeth and sits down to eat. "Bite if I reach for more." His sister wants the cord cut now.
+- He has already eaten the spoon. His sister knows how far the heat can run along a wet cord.
+- He wants a partner for the next hunt. His sister has pulled him back from a second bite every night for a year.
 
 # The sect
-## {who} asks {name} to smell a bowl.
-- It smells of a missing cook.
-- A buyer wants it buried.
+## {who} asks {name} to smell a bowl before the cooks pack it. Every dog in camp has its nose pointed uphill.
+- It smells of a missing cook. She took the fire uphill to the kill and never came back.
+- A buyer wants it buried. He rubbed the rim with fat from a beast he swore he never touched.
 
 # Corners
-- A jawbone props up the stair.
+- A jawbone props up a roof of leaves.
 - A cook fans the fire with a hide.
 - A pair of hunters dispute the tail.

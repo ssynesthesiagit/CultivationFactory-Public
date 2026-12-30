@@ -4,13 +4,13 @@ In each room: what one sees, what bars the way, how to get through and what one 
 
 ## The Plaiter's Ferry
 1 | under the mat a stranded dugout has left hanging in a thorn tree
-Aunt Kesri | A woman of 68 has three toes on each foot and plaits with both. | She cut her sister's ferry loose during the White Fruit Flood to keep it from pulling the hospital down. Her sister survived and still wants the fare.
+Aunt Kesri | A woman of 68 has three toes on each foot and plaits with both. | She cut her sister's ferry loose during the White Fruit Flood to keep it from dragging the fever slings into the river. Her sister survived and still wants the fish she was owed.
 Five woven decks hang one below another down the bank. A nurse steps off the top one with a bowl of hot rice. By the time she reaches the sick man at the bottom the bowl has tipped twice. He has burns across his chest.
 - The patient is a ferryman who knows where the missing boat went ashore.
-- A wedding party has hired the top deck and the bride refuses to move until her father wakes below.
+- A wedding party has spread its meal across the top deck and the bride refuses to move until her father wakes below.
 - A buyer offers new rope if his bark goes down before the next stretcher.
 Left there: to plait a ferry deck that stays level under a running crowd
-Who: Kesri's sister made a crossing out of leaf ribs when the flood took the trees. She could feel a passenger stumble through the soles of her feet. She left the ferry to whoever could bring supper down it intact. She wants the first year's fares spent on a dry ward above the flood.
+Who: Kesri's sister made a crossing out of leaf ribs when the flood took the trees. She could feel a passenger stumble through the soles of her feet. She left the ferry to whoever could bring supper down it intact. For the first year each family crossing must give a pole or a length of rope for a fever platform above the flood.
 Rule: Each strip tightens under two equal loads at opposite ends. A single load tips it towards the heavier end.
 ### The Nurse's Landing
 See: A basket of wet washing sits opposite a stone of much the same size. The nurse takes out a sheet. The stone drops a handspan and a line of cups rolls towards it.
@@ -33,9 +33,9 @@ Stop: The rice begins to slide as the water drains. Below it lies a sleeping man
 Through: Feed the cup from the dripping sheets above. Or shift the rice into two folded leaves and lower them together on opposite sides of the bed.
 Take: A spare leaf keeps a meal hot for hours if soaked in clean water first.
 ### The Fare Bed
-See: Kesri's sister lies on the lowest deck. Her feet move under the blanket, tipping each strip to meet the next. She asks for her supper and the price of one crossing.
-Stop: She will sell the strips for firewood tonight unless somebody takes the ferry on. The patients upstairs have nowhere else to go.
-Through: Pay the fare and promise her the new ward. Or show how the nurses can run the decks in pairs and let them take the fares between them.
+See: Kesri's sister lies on the lowest deck. Her feet move under the blanket, tipping each strip to meet the next. She asks for her supper and the fish owed for one crossing.
+Stop: She will cut the strips for firewood tonight unless somebody takes the ferry on. The patients upstairs have nowhere else to go.
+Through: Give her a fish and promise her the new platform. Or show how the nurses can run the decks in pairs and let them share what the families bring.
 Take: She teaches the plait with her feet. The new keeper must carry the sick free for life.
 
 ## The Indigo Sickroom
@@ -67,11 +67,11 @@ Take: She will witness a treatment if somebody pays for the shift she missed.
 See: Five sheets hang from pegs round the old man's bed. His son reaches to pull them all down. A dry corner brushes the patient's ankle and he cries out in pain.
 Stop: The sheets hold five days of fever. Taking them through the hot room below will send it all back into him.
 Through: Soak them in the vat one by one and burn them under wet ash. Or float them down the washing channel to cool in running water.
-Take: Each sheet spoilt costs the laundry a day's wages and frees one of his limbs.
+Take: Each sheet spoilt frees one of his limbs. It takes the washers a day to beat out enough bark to replace it.
 ### The Mother's Apron
 See: The old man opens a chest with his teeth. His wife's apron lies inside, blue on one side and white on the other. He asks who will wear it tomorrow.
-Stop: His wife stitched the sickroom rent inside the hem. Whoever takes the apron owes the landlord two free treatments each week.
-Through: Wear it and claim both beds for the washers. Or show the young witness the rent and ask her hostel to supply a second pair of hands.
+Stop: His wife stitched two little beds inside the hem. The family who lent the beds still expect the wearer to treat two of their sick each week.
+Through: Wear it and claim both beds for the washers. Or show the young witness the stitches and ask her kin to supply a second pair of hands.
 Take: Her stitches show how to lift a fever. Every treatment leaves the washer thirsty until morning.
 
 ## The Grove of Borrowed Knees
@@ -149,12 +149,12 @@ Take: She teaches the leaf twist. Her pupils owe the next thirsty crew all the w
 ## The School Above Thunder
 5 | along the underside of a fallen sky chain at Third Roost Ruins
 Rope Tutor Yavi | A woman of 42 wears a short copper hook on each heel. | She sold the lower chain to pay for a rescue. The people she rescued have come to cut it free.
-Five school yards hang over the gorge like washing on a line. A climber falls out of the first. His shout reaches the far cliff before he does. He lands on his feet against the rock and runs along it until he runs out of breath.
+Five practice yards of planks lashed to nets hang over the gorge like washing on a line. A climber falls out of the first. His shout reaches the far cliff before he does. He lands on his feet against the rock and runs along it until he runs out of breath.
 - Garudanest has sent a claimant who can fly and has never taught a pupil who cannot.
 - A cook needs the chain left up until she has carried a season's rice across.
-- The climber has seen a line of prisoners tied under the last yard with their mouths stopped.
+- The climber has seen a line of prisoners tied under the last net with their mouths stopped.
 Left there: to choose where to land by sending a long breath ahead of a fall
-Who: Yavi's teacher fell with the district and learnt to land against the wind. He gave thirty cliff villages their only crossing and charged each a pupil every year. He died trying to get a deaf pupil to hear his call. His last lesson is written in hand signs across the final yard.
+Who: Yavi's teacher fell with the district and learnt to land against the wind. He taught thirty cliff villages how to cross. Each year each village sent someone to hold the other end of a pupil's cord. He died trying to get a deaf pupil to hear his call. His friends bent copper into the shape of his hands as he tried to call the pupil back. They fixed the hands to the last boards.
 Rule: A steady breath against any surface draws the feet towards it. Break the breath and the gorge takes hold again.
 ### The Chalk Face
 See: Bare footprints cross a vertical slab. A boy of sixteen stands on the level edge blowing chalk off his palm. The dust marks a straight line to the first print.
@@ -162,10 +162,10 @@ Stop: Loose chalk brings on a cough halfway across. A torn catching net hangs a 
 Through: Wet the prints before blowing towards the wall. Or repair the net with a length of climbing rope and take turns falling into it.
 Take: The boy lends his chalk pouch for a promise to show him the last lesson.
 ### The Chain Buyers
-See: Three men hang from the lower chain by their knees. Each has a saw tucked into his belt. Their leader holds up a receipt bearing two little copper hook marks.
+See: Three men hang from the lower chain by their knees. Each has a saw tucked into his belt. Their leader holds up a strip of hide pierced by two little copper hooks.
 Stop: They want their iron before the cliff wind changes. Once the first link parts the lower villages lose their way home.
 Through: Offer the heavy net rings against the price of the chain. Or challenge the leader to cross on foot and collect only when his men are safe.
-Take: His receipt proves who sold the crossing and will cost Yavi her post.
+Take: The holes fit Yavi's heels. Show the hide and the climbers will take their cords out of her hands.
 ### The Wind Kitchen
 See: Air tears through a row of ovens. Flat cakes fly up against the roof and stick there. A cook points at the flour sacks stacked over the open shaft.
 Stop: The sacks keep the wind off the fire. Shift one and a sheet of flame cuts across the upper path.
@@ -199,7 +199,7 @@ Through: Spoon millet into his mouth until his arms come free. Or cut a gap in t
 Take: A thin slice will heat a cooking stone if the bearer misses supper.
 ### The Bone Accounts
 See: Names and prices cover a pile of shoulder blades. A woman scrapes her husband's name off one with a shell. She says he paid for every meal by fighting.
-Stop: The clerk locks the way to the stores and threatens to add the price of the bone to her husband's debt.
+Stop: The buyer's cook bars the way to the stores and threatens to add the price of the bone to her husband's debt.
 Through: Weigh his own lunch before and after he eats to show how the charges grew. Or trade him a clean shoulder blade and keep the scratched one.
 Take: His meal weights could free a dozen fighters if somebody stands up for the widow.
 ### The Hunger Pit
@@ -219,40 +219,40 @@ Through: Give him the clear broth and stand in for him tonight. Or skim both lay
 Take: The dead hands teach the skim. The Bazaar will pay handsomely for the red fat alone.
 
 ## The Test Thief's Orchard
-10 | inside the hollow left by a fallen fruit vault at Vanara-Kosha
-Auditor Bemri | A Vanara woman of 61 has a tail broken in three places. | She paid her best thief to test the city vaults and let him hang for a real theft when the fruit came up short.
-A thousand trees open down the valley. Inside each one a family is counting its winter food. From the top branch of the nearest tree a dead thief drops a fruit stone. It lands in a counting bowl five trees away.
-- The dead man's daughter has come to steal his fee before the auditors divide it.
-- A thousand families have each been charged for the same missing basket.
-- One vault has walked out of the valley carrying the witnesses for tomorrow's hearing.
+10 | follow a fruit stone that keeps falling out of the same fork after the Vanara have gone
+Auditor Bemri | A Vanara woman of 61 has a tail broken in three places. | She sent her best thief to see how much fruit could disappear before the pickers noticed. When the count came up short she let him hang.
+A thousand trees open down the valley. Inside each one a family counts the fruit it left to dry on the last walk through. From the top branch of the nearest tree a dead thief drops a fruit stone. It lands in a counting bowl five trees away.
+- The dead man's daughter has come to steal his share before the pickers divide it.
+- A thousand families have each been told to bring back the same missing basket.
+- One tree has walked out of the valley with everyone who saw the theft still asleep in its forks.
 Left there: to pass a small load through touching branches without shaking a leaf
-Who: The thief could send a purse from tree to tree faster than a runner. He found that the auditors moved fruit ahead of every count to hide a shortage. Before they caught him he planted five trees in the order of their rounds. He left his fee to whoever could steal the same basket twice in public.
+Who: The thief could send a purse from tree to tree faster than a runner. He found that the first pickers moved fruit ahead of every count to hide a shortage. Before they caught him he planted five trees in the order of their rounds. He left his share to whoever could steal the same basket twice in public.
 Rule: A thing dropped through a fork falls out of the next fork touching it, even where two trees meet underground.
 ### The Counting Fork
-See: A clerk drops stones into a bowl under a fork. Each stone comes out behind his back. His assistant scoops them from a nest and sells them back by the handful.
-Stop: The clerk charges a basket for every missing stone. His assistants have tied a porter up by the tail for owing three.
-Through: Move the counting bowl under the nest and drop a marked stone. Or buy the nestful and bargain for the porter's release before the count ends.
-Take: The porter points out the auditors' private path if his name comes off the list.
+See: A picker drops stones into a bowl under a fork. Each stone comes out behind his back. His brother scoops them from a nest and slips them back into the picker's bag.
+Stop: The picker claims a basket for every missing stone. His assistants have tied a porter up by the tail for owing three.
+Through: Move the counting bowl under the nest and drop a marked stone. Or take the nestful and bargain for the porter's release before the count ends.
+Take: The porter points out the pickers' private path if the others hear him cleared.
 ### The Loaded Nursery
 See: Five saplings bend together under a basket of green fruit. A gardener is sawing the smallest free. She wants the other four to get their share of the light.
 Stop: The basket hangs above a fork that leads straight to the sleeping platforms. The first cut sends a heavy fruit through.
-Through: Lash the forks to the receiving tree beside the scales. Or unload each fruit by hand and pay the gardener for a season's lost growth.
-Take: She offers a graft that will carry letters once its branches meet another tree.
+Through: Lash the forks to the receiving tree beside the bowl. Or unload each fruit by hand and tend the gardener's other saplings for a season.
+Take: She offers a graft that will carry a guest knot once its branches meet another tree.
 ### The Hanging Hearing
-See: A judge sits astride a branch above a long drop. Below her a dead man's daughter is trying to push a folded receipt up through a fork with a stick.
-Stop: Everything falls away from the judge. Her guards are gathering the rejected papers to burn before they begin the next case.
-Through: Climb above the judge and drop the receipt into her lap. Or let the guards burn a blank roll while the daughter reads her father's terms aloud.
-Take: The receipt names the auditor who paid him. Reading it costs the daughter her hiding place.
+See: A judge sits astride a branch above a long drop. Below her a dead man's daughter is trying to push a loop of knotted hair up through a fork with a stick.
+Stop: Everything falls away from the judge. Her cousins are gathering the fallen knots for the fire before anyone can smell whose hair it is.
+Through: Climb above the judge and drop the loop into her lap. Or let the cousins burn a twist of grass while the daughter sings the bargain her father made.
+Take: The smell of the hair gives away the picker who hired him. To pass it round the daughter must leave her hiding place.
 ### The Winter Round
-See: A red basket passes under five counting poles in turn. Each clerk chalks up enough fruit for two hundred families. Below the last pole the roots meet the first tree.
-Stop: The last clerk spots strangers and raises an axe. One blow will break the circuit and bury the basket under the valley floor.
-Through: Slip a marked stone into the basket and catch it twice before the crowd. Or wedge the axe with a pole and call all five clerks together.
-Take: Five chalk boards prove the shortage if someone guards the clerks on their way home.
+See: A red basket passes under five counting poles in turn. At each pole a watcher cuts a mark for two hundred families fed. Below the last pole the roots meet the first tree.
+Stop: The last watcher spots strangers and raises an axe. One blow will break the circuit and bury the basket under the valley floor.
+Through: Slip a marked stone into the basket and catch it twice before the crowd. Or wedge the axe with a pole and call all five watchers together.
+Take: Five cut poles prove the shortage if someone guards the watchers on their way home.
 ### The Thief's Dividend
 See: The thief hangs over a fork with a purse in each hand. He opens his fingers. Bemri catches one purse and asks the crowd to let her buy grain before they judge her.
-Stop: The second purse holds the names of every family who took fruit to keep quiet. Angry porters are climbing towards it.
+Stop: In the second purse is a lock of hair from each family that took fruit to keep quiet. Angry porters are climbing towards it.
 Through: Pass it to the judge by the underground fork and let Bemri spend her purse. Or give both to the porters and take charge of the hungry valley.
-Take: His fee includes the path through the branches. Anyone using it must submit to a public count.
+Take: His daughter sings the path through the branches. Walk it and the pickers will count your basket in front of everyone.
 
 ## The Field of Returning Spears
 14 | under the hide of a war elephant pegged out to dry above a ford
@@ -291,40 +291,40 @@ Through: Break the shaft high and plant the jar under a peace mound. Or wait for
 Take: The daughter teaches her mother's defence to whoever keeps the mound through the next flood.
 
 ## The Monsoon Inheritance
-20 | up the hollow leg of a bone tower during the two short breaths before rain
-Tower Wife Cheli | A woman of 84 carries her husband's jaw in a cloth bag. | She gave his last warning to the western bank alone because the east had stopped paying for runners.
-A forest of bone towers rattles from horizon to horizon. Rain falls in a straight line between two valleys. Along that line five platforms rise above the clouds. On the highest a dead man is still opening his mouth to call the flood.
+20 | up the hollow tree that draws two short breaths before rain
+Tower Wife Cheli | A woman of 84 carries her husband's jaw in a cloth bag. | She gave his last warning to the western bank alone because the east had stopped feeding the runners.
+From ridge to ridge the bones hung in the high forks rattle. The trees bow one after another as the sound goes by. Rain falls in a straight line between two valleys. Along that line five platforms rise above the clouds. On the highest a dead man is still opening his mouth to call the flood.
 - A western runner has brought an eastern wife home and wants both families warned.
-- The bone sellers have shaken every third tower to drive farmers away from the harvest.
+- The bone sellers have shaken every third tree to drive farmers away from the harvest.
 - A cloud full of red fish has stopped over the same roof for nine nights.
-Left there: to send a flood warning along a line of towers with a single broken bone
-Who: Cheli's husband could hear the next storm in a live bone. He built a line across two watersheds and died calling the White Fruit Flood through a broken jaw. He left the towers to the bank that first sent help across. Cheli cut out his jaw before either side could hear the terms.
+Left there: to send a flood warning along a line of trees with a single broken bone
+Who: Cheli's husband could hear the next storm in a live bone. He built a line across two watersheds and died calling the White Fruit Flood through a broken jaw. He left the warning bones to the bank that first sent help across. Cheli cut out his jaw before either side could hear the terms.
 Rule: Paired bones carry the same shake over any distance. Wrap one end in wet cloth and both fall still.
 ### The Runner's Shin
-See: A young runner lies at the ladder foot with one leg jumping against the rungs. In a tower across the valley a man beats time on a long white bone.
+See: A young runner lies at the ladder foot with one leg jumping against the rungs. In a fork across the valley a man beats time on a long white bone.
 Stop: The boy wears a splint cut from its other half. His stitches are parting and his boot fills with blood.
 Through: Wrap the splint in a wet sleeve and carry him clear. Or strike back hard enough to knock the bone out of the distant man's hand.
 Take: The runner parts with his splint for a straight length of dry bamboo.
 ### The False Gale
-See: Three towers shake against a clear sky. Below them families flee with bundles on their heads. Men carrying empty grain sacks climb past the families towards the upper fields.
+See: Three treetops shake against a clear sky. Below them families flee with bundles on their heads. Men carrying empty grain sacks climb past the families towards the upper fields.
 Stop: The thieves have tied rattles to a live branch in the wind. Cutting it loose will drop the platform on the runners.
 Through: Muffle the rattles with wet sacks from the thieves. Or climb out along the branch and move their cords to the sheltered side of the trunk.
 Take: The farmers offer rice for the names of the men who knew their warning beat.
 ### The Fish Cloud
 See: A shoal of little red fish swims past the ladder in a bank of rain. Each has a white rib tied behind its gills. A fisherman reaches out with a cast net.
-Stop: His first catch brings a hundred towers down to their knees. The platforms tilt and the people below start running again.
+Stop: His first catch brings a hundred treetops down to the ground. The platforms tilt and the people below start running again.
 Through: Cut the net and let the shoal carry the ribs onwards. Or sort the fish into wet baskets and send them out over the quieter valley.
 Take: A loose rib finds the next rain cloud if carried against bare skin through a storm.
 ### The Two Balconies
 See: East and west runners face each other across a gap in the clouds. Each holds half a thigh bone. Water has risen to the eaves on the eastern bank below.
-Stop: Both want a promise of payment before sounding the flood. The western runner's family has already lost its boat bringing help.
-Through: Send the splint's beat along the lower towers and call for boats in public. Or offer the tower rents as surety and put the halves together.
-Take: The first boat to answer earns the dead man's holding and all its unpaid wages.
+Stop: Both want to know who will bring their families back before they sound the flood. The western runner's family has already lost its boat bringing help.
+Through: Send the splint's beat along the lower branches and call for boats in public. Or pledge your own boat for the return and put the halves together.
+Take: The first boat to answer takes the dead man's place and can call on everyone he brought home.
 ### The Jaw Cradle
 See: A skull rocks in a cradle at the very top. Cheli fits the jaw against it and holds it shut. Her husband's teeth strike hers through the skin of her hand.
 Stop: He is calling the name of an eastern boat. Cheli will drop the jaw if her western runners lose their living.
 Through: Give her the paired bone so she can hear who crewed the boat. Or bind the jaw with wet cloth until both banks agree to keep the runners.
-Take: The dead caller teaches the broken beat. His heir must answer every tower even in a year without pay.
+Take: The dead caller teaches the broken beat. His heir must answer every tree even in a year when nobody feeds him.
 
 ## The Keeper of Small Wants
 28 | through a line of pots standing mouth down in The Soft Clearing
@@ -523,9 +523,9 @@ Through: Wet the painted eyes again and loosen the folds while he lies quiet. Or
 Take: A wick will dry a single face before it burns down to the fingers.
 ### The Unpaid Fare
 See: Two creditors sit at the second spirit's feet. A jar between them promises to pay whatever they ask. Water runs from a tiny hole in the awning onto its painted eyes.
-Stop: Their clerk is writing down every promise as a debt against Kovia. His wet papers block the narrow walk between the boats.
-Through: Patch the awning with a palm leaf and let the real debtor speak. Or buy the first debt for silver and order the clerk to gather his papers.
-Take: The first receipt shows the husband borrowed to buy a boat capable of outrunning the fish.
+Stop: Their drummer beats out each promise in Kovia's name. He has stretched the wet hides of his spare drums across the narrow walk between the boats.
+Through: Patch the awning with a palm leaf and let the real debtor speak. Or take on the first promise yourself and ask the drummer to roll up his hides.
+Take: The first verse tells what the husband borrowed for. He needed a boat fast enough to outrun the fish.
 ### The Second Widow
 See: A third spirit holds two jars side by side. Both have the same mouth. A woman in white wets one face and hears her dead husband call her by a pet name.
 Stop: She will smash the other jar rather than share him. Kovia recognises a batch of mouths she copied to save time.
@@ -655,38 +655,38 @@ Take: The captains leave their masks to the guide. A face worn twice brings its 
 ## The Serpent's Rain Loan
 20 | down a dry well where the bucket comes up full of cloud
 Water Witness Bavri | A woman of 67 spits a drop of water onto each stone before she steps. | She promised Nagapora the rain off her own roof. Her neighbours have since joined every roof in the valley to hers.
-A sheet of rain hangs under the earth, pierced by the roofs of forty villages. Above it the sky has been clear for two seasons. Five serpent clerks paddle along the eaves in little blue boats. They are collecting the next twenty years of rain today.
+A sheet of rain hangs under the earth, pierced by the roofs of forty villages. Above it the sky has been clear for two seasons. Five serpents paddle along the eaves in little blue boats. They are collecting the next twenty years of rain today.
 - A thatcher has nearly finished cutting his house free when his neighbour brings an axe.
-- The well keepers want to borrow the water a second time to fill a fever bath.
-- A serpent clerk has hidden a boatload of rain for a village where his son lives.
+- The well keepers want to borrow the water a second time to fill a fever pool.
+- A serpent has hidden a boatload of rain for a village where his son lives.
 Left there: to take a roof out of a rain pact without breaking the word of its owner
 Who: A serpent lent Bavri enough rain to save the seed crop. Her roof was small then. During the White Fruit Flood the villagers joined their roofs to walk between houses above the water. The lender's heirs now claim every drop. Their own lake is drying up and they have already sold the water downstream.
 Rule: Rain runs to the lender across any unbroken roof. Even a single straw touching both eaves joins two houses in the debt.
 ### The Joined Gables
-See: A thatcher holds a knife over a bridge of straw. His neighbour grips the far end with both hands. Below them the first clerk catches a continuous stream in a blue jar.
+See: A thatcher holds a knife over a bridge of straw. His neighbour grips the far end with both hands. Below them the first serpent catches a continuous stream in a blue jar.
 Stop: The bridge is the neighbour's only path home above a deep shaft. He swings his axe at anyone approaching the straw.
 Through: Rig a rope crossing between the walls before cutting the straw. Or put a break in the roof behind his own kitchen and leave the bridge intact.
-Take: The clerk gives a measured jar of rain for one sound length of roof rope.
+Take: The serpent gives a measured jar of rain for one sound length of roof rope.
 ### The Fever Eaves
-See: A second clerk pours rain into a gutter above a crowded bath. A water witness holds an empty cup to each patient's lips. Their tongues are cracked too badly to speak.
-Stop: The clerk wants a new pledge from every drinker. The witness has begun to join their towels to the gutter with pins.
-Through: Pass the measured jar round before she finishes. Or catch the overflow on bare stone and ask the clerk to show where the stone touches a roof.
+See: A second serpent pours rain into a gutter above a crowded pool. A water witness holds an empty cup to each patient's lips. Their tongues are cracked too badly to speak.
+Stop: The serpent wants a new pledge from every drinker. The witness has begun to join their towels to the gutter with pins.
+Through: Pass the measured jar round before she finishes. Or catch the overflow on bare stone and ask the serpent to show where the stone touches a roof.
 Take: The witness records the first free cup for anyone who stays to carry the next ten.
 ### The Hidden Boat
-See: A third clerk rows behind a hanging screen of roots. His boat spills a little rain with each stroke. Above him a boy of sixteen is watering one stubborn patch of millet.
-Stop: The other clerks have seen the wet trail. They will tip the boat down the shaft and put the boy's house under guard.
+See: A third serpent rows behind a hanging screen of roots. His boat spills a little rain with each stroke. Above him a boy of sixteen is watering one stubborn patch of millet.
+Stop: The other serpents have seen the wet trail. They will tip the boat down the shaft and put the boy's house under guard.
 Through: Lead the trail away with a scrap of thatch to another eave. Or offer the boy's seed crop against the water and ask his father to open the screen.
 Take: The boy shares seed that survived two dry years if allowed to plant first.
 ### The Stranded Rain Clerk
-See: The fourth clerk sits in a boat on cracked clay. A hundred little serpents lie in the last pool. Through the roof above them hang the wet ends of forty village gutters.
+See: The fourth serpent sits in a boat on cracked clay. A hundred little serpents lie in the last pool. Through the roof above them hang the wet ends of forty village gutters.
 Stop: Cutting every roof free now will dry the pool before night. A line of armed water buyers waits on the far bank.
 Through: Leave the largest store roof pledged until the young can swim out. Or divert the buyers' channel to the pool and face their claim for the lost delivery.
-Take: The clerk offers a passage to the upper wells for anyone carrying young serpents in clean water.
+Take: The serpent offers a passage to the upper wells for anyone carrying young serpents in clean water.
 ### The Original Roof
-See: The oldest clerk spreads a palm leaf across two stones. Bavri recognises the shelter she slept under when she took the loan. He asks her to point out her roof today.
-Stop: She sleeps in a public hostel now. Naming it will pledge the last free cistern to the buyers for twenty years.
-Through: Rebuild the leaf shelter round her bed and break the last straw before dawn. Or pledge the hostel by consent in return for cancelling all forty village loans.
-Take: The clerk teaches the proper cut. Whoever makes it owes the lake one roof of their own.
+See: The oldest serpent spreads a palm leaf across two stones. Bavri recognises the shelter she slept under when she took the loan. He asks her to point out her roof today.
+Stop: She now sleeps under the same leaf roof as the sick. Naming it will pledge their last spring to the buyers for twenty years.
+Through: Rebuild the leaf shelter round her bed and break the last straw before dawn. Or ask the sick to pledge their roof in return for cancelling all forty village loans.
+Take: The serpent teaches the proper cut. Whoever makes it owes the lake one roof of their own.
 
 ## The Council Inside Hunger
 28 | into a bite taken from the hillside behind The Long Kitchen
@@ -704,10 +704,10 @@ Stop: The first mouth is sucking the forest back. A family halfway down a rescue
 Through: Knock the shovel into water and haul the family clear. Or cover the burnt rice with sour fruit until the mouth spits out the whole mixed bite.
 Take: The falling pot holds enough crust to bring the forest back once if kept dry.
 ### The Tongue Market
-See: The second mouth carries a market on its tongue. Traders hold up spoons of stew and call the names of villages they can recover. Semul recognises his sister's cracked bowl.
+See: The second mouth carries a whole camp on its tongue. Cooks hold up spoons of stew and call the names of villages they can recover. Semul recognises his sister's cracked bowl.
 Stop: Two buyers bid for the same spoon. Each wants to bring back a different bank of a river that once divided their farms.
-Through: Separate the two seasonings by skimming the oil and let each side try one. Or buy the bowl outright and ask the market cooks who served both banks.
-Take: A cook names the shared landing if given first choice of a stall there.
+Through: Separate the two seasonings by skimming the oil and let each side try one. Or buy the bowl outright and ask the cooks who served both banks.
+Take: A cook names the shared landing if given first choice of a fire site there.
 ### The Drowned Kitchens
 See: A third mouth opens under a lake. Smoke still rises from a hundred hearths below the water. A diver comes up with a coal in a shoe just like Semul's.
 Stop: The mouth wants hot food. Bringing the kitchens up full of water will put out every coal and drown the people beside them.
@@ -727,16 +727,16 @@ Take: The mouths teach the recall. The keeper must remember which meals have alr
 ## The Missing Wedding Verse
 1 | along the side path where a walking song gives the same turn twice
 Guide Hetvi | A girl of 17 has tied five knots in her own hair. | Her grandmother left a village out of the song to keep a violent husband away. Now the old woman is dying and wants to see her sisters.
-Five courtyards stand behind a wall of wet banana leaves. Through each one a wedding party walks singing the same verse. A grey-haired bride sits in the last yard. She has been waiting for her sisters to bring the other half of her marriage mat for fifty years.
+Five old fire grounds lie behind a wall of wet banana leaves. Through each one a wedding party walks singing the same verse. A grey-haired bride sits on the last patch of ash. She has been waiting for her sisters to bring the other half of her marriage mat for fifty years.
 - The husband is dead and his sons have come to claim a bride price paid in iron.
 - The missing half of the mat has turned up wrapped round a fever patient.
 - A singer knows the lost verse and wants a wedding of her own before she gives it back.
 Left there: to find the place left out of a walking song by walking the length of its silence
 Who: Five sisters sang the way to their village in parts. When one fled her husband the others gave up their verses to hide her. Their descendants still walk each part at weddings so the way home stays open. Hetvi's grandmother was the sister outside who changed the song. She has never heard how the marriage ended.
-Rule: The walkers cover one courtyard during each verse. Keep walking through the pause and the path goes on where the song turns back.
+Rule: The walkers cross one fire ground during each verse. Keep walking through the pause and the path goes on where the song turns back.
 ### The Wet Musicians
 See: A pair of flute players walk round a puddle. Their bare prints go straight through it for six more steps after the music stops. A basket of sandals floats against the wall.
-Stop: The players turn so sharply that whoever follows them ends up outside again. The puddle hides a ditch full of broken tiles.
+Stop: The players turn so sharply that whoever follows them ends up outside again. The puddle hides a ditch full of broken snail shells.
 Through: Count the six prints and probe ahead with a flute case. Or tip out the sandals and use the basket to cross while the musicians begin again.
 Take: A flute player gives up his case for a promise to keep the reeds dry.
 ### The Iron Dowry
@@ -746,13 +746,13 @@ Through: Ask the brothers to weigh the chest itself and show them its iron linin
 Take: The younger brother gives his father's death cloth to anyone who tells the bride gently.
 ### The Fever Litter
 See: A man shakes on half a marriage mat. Every time the singers pause his bearers put him down. His wife asks them to keep moving because the wet rises through the weave.
-Stop: The next yard lies beyond a high sill. Neither bearer can lift him that far without letting go of the mat.
+Stop: The next patch of ash lies beyond a high root. Neither bearer can lift him that far without letting go of the mat.
 Through: Slide poles through the rolled edges and lift with four hands at each end. Or ask the musicians to hold one long note while the bearers circle the sill.
 Take: His wife offers the mat when he has a dry bed of his own.
 ### The Sisters' Turn
 See: Four women carrying flowers start the last verse together. At the turn one falls silent and walks on alone. She looks back twice at the empty space beside her.
 Stop: Hetvi tries to sing her grandmother's part. The party turns with her and carries the patient back towards the wet ditch.
-Through: Walk beside the silent woman without singing and count her steps. Or ask the flute players to keep the party in the yard while Hetvi scouts ahead.
+Through: Walk beside the silent woman without singing and count her steps. Or ask the flute players to keep the party circling the ashes while Hetvi scouts ahead.
 Take: The woman ties a knot for each turn in exchange for news of her missing sister.
 ### The Bride's Half
 See: The bride unrolls her half of the mat. In its weave five little paths meet at a bed. She asks Hetvi to bring her sister home before she dies.
@@ -797,7 +797,7 @@ Through: Have the cook account for every meal and sign only for the rice seen. O
 Take: The diggers teach the sap mark. Their witness must return when the fort hears the pay claim.
 
 ## The Closed Needle School
-3 | under the split stone where a smith throws away bent points
+3 | at Needle Bank, follow the bent points under the smith's split stone
 Seamstress Temri | A woman of 71 bites through thread with a chipped front tooth. | She made the cut that closed the school because the master used his pupils' hands after they went to sleep.
 A great folded leaf covers five little workrooms. Under it needles are passing in and out of empty sleeves. On the bank above, a sleeping seamstress works both hands bloody against a stone. Her daughter has tied bundles of grass round the fingers.
 - A surgeon wants the last fine point for an operation that cannot wait until daylight.
@@ -906,13 +906,13 @@ Take: The prisoner teaches the shared meal. Its first guest must feed the next s
 
 ## The Night the Drums Sank
 7 | down the inside of a drum shell washed clean of mud by the rains
-Skin Binder Rovek | A man of 62 has seven blue lines under his beard. | He cut the lashings of a floating school to save his own house when the two struck in the flood.
-A drowned school hangs upside down under a layer of clay. Across five galleries pupils are still beating the water with open hands. Above them the ground jumps in time. Villages a hundred miles apart have begun to march their elephants towards the same broken bridge.
+Skin Binder Rovek | A man of 62 has seven blue lines under his beard. | He cut the lashings of the singers' raft to save his own sleeping platform when the two struck in the flood.
+A raft hangs upside down under a layer of clay. On five rows of benches pupils are still beating the water with open hands. Above them the ground jumps in time. Villages a hundred miles apart have begun to march their elephants towards the same broken bridge.
 - A handler has heard the beat that ends service after one crossing and wants it played in full.
 - The pupils' families have brought ashes to scatter and heard their own names called from below.
-- A grain dealer wants the school kept beating until his last barge sells out.
+- A grain dealer wants the pupils to keep beating until his last barge sells out.
 Left there: to tell the sound of a command from the answer coming back through the ground
-Who: A school of treaty singers went under in the White Fruit Flood. The pupils survived in pockets of air and called for help. Their first call came back through the clay as an order to muster. They have been trying to correct it ever since. The teacher needs someone above to hear the end of the song.
+Who: A raft of treaty singers went under in the White Fruit Flood. The pupils survived in pockets of air and called for help. Their first call came back through the clay as an order to muster. They have been trying to correct it ever since. The teacher needs someone above to hear the end of the song.
 Rule: Clay sends each beat back in reverse order. A hand on the skin feels the first stroke before the ear hears the answer.
 ### The Upturned Benches
 See: A pupil strikes twice fast and once slowly. The benches jump once slowly and twice fast. Between the jumps a bubble of air squeezes out through a split in the floor.
@@ -935,20 +935,20 @@ Stop: A dealer paid him to cut out the ending. Without that stroke the herds wil
 Through: Hold the hide against the shell and play all seven marks backwards. Or offer Rovek witnesses to the wreck in return for the dealer's written order.
 Take: A rubbing of the seventh mark supports the handlers' claim if a living singer confirms it.
 ### The Teacher's Last Breath
-See: The teacher holds a clay lump against her ribs. She has one long breath left. She asks Rovek to carry her call above the school and name the man who cast them off.
+See: The teacher holds a clay lump against her ribs. She has one long breath left. She asks Rovek to carry her call above the raft and name the man who cast them off.
 Stop: He will save the pupils if she drops his name. The families are already digging through clay that holds the last air in.
 Through: Send the rescue call first and keep the teacher alive to testify. Or beat both messages together on separate skins and trust the families to hear the difference.
 Take: She teaches how to feel the first command. Her witness must attend the next gathering of the herds.
 
 ## The Town in the Dressing
 10 | under a strip of serpent skin peeled from the trunk of a bleeding banyan
-Root Nurse Navri | A woman of 54 has a little house drawn on each fingernail. | She covered a wound in the tree to stop a fever and shut her whole home town inside it.
-Five streets run across the underside of a dressing. A thousand tiny people push their shoulders against the skin. Above them a healer is easing it off with hot water. Each time a corner lifts a row of houses tears loose and blows away like chaff.
+Root Nurse Navri | A woman of 54 has a little house drawn on each fingernail. | She covered a wound in the tree to stop a fever and shut all the families camped between its roots inside it.
+Five paths run across the underside of a dressing. A thousand tiny people push their shoulders against the skin. Above them a healer is easing it off with hot water. Each time a corner lifts a row of leaf roofs tears loose and blows away like chaff.
 - A buyer has paid for the skin by length and wants it rolled tight before the rain.
-- The tiny town has elected a new elder who refuses to grow large again.
-- A hunter has brought back one of the loose houses in his eye and can see a family eating.
+- The tiny people have begun following a woman who refuses to grow large again.
+- A hunter has brought back one of the loose shelters in his eye and can see a family eating.
 Left there: to lift a settlement off a living root and lay it down on healthy soil
-Who: The townspeople pledged their homes to the banyan in return for medicine. When the tree took fever they went into its wound to cut the rot away from within. Navri mistook their little lights for sparks and sealed the wound. They saved the tree years ago. It has grown another trunk through their market.
+Who: The families promised a season of work to the banyan in return for medicine. When the tree took fever they went into its wound to cut the rot away from within. Navri mistook their little lights for sparks and sealed the wound. They saved the tree years ago. It has grown another trunk through their cooking fires.
 Rule: Whatever touches fresh sap takes the size of the nearest living root. Dry bark keeps its size even when carried between roots.
 ### The Root Stair
 See: A line of tiny porters passes baskets along a root as fine as hair. A drop of sap falls on a beetle. It shrinks until a porter can push it aside.
@@ -956,24 +956,24 @@ Stop: The next drop hangs above the stair. A visitor who shrinks carrying a dry 
 Through: Set baggage on a flake of bark before stepping into the sap. Or lower a dry bark stair to the porters and let them climb up to talk.
 Take: The porters trade a chip of dry bark for a drop of clean drinking water.
 ### The Flying Row
-See: Six houses flap along a torn edge of the dressing. A hunter's huge eye peers in through the gap. In the dark pupil a family waves a little white cloth.
+See: Six shelters flap along a torn edge of the dressing. A hunter's huge eye peers in through the gap. In the dark pupil a family waves a little white cloth.
 Stop: His tears are washing them towards the corner of his eye. A blink will sweep them into the open wound below.
 Through: Float a bark raft on a tear and tow it with hair. Or have the hunter touch a wet root with his cheek and join the family at their size.
 Take: They offer their roof timbers for a bridge if the hunter gets his sight back.
 ### The Second Trunk
-See: A bright market runs straight into a wall of living wood. Stallholders have cut little steps into the trunk. Sap wells up under each foot and the climbers keep getting taller.
-Stop: The tallest climber is wedged between the trunk and the dressing. His back is lifting the skin off the next street.
-Through: Lay dry bark over the steps and lead him down to a finer root. Or open a slit above his shoulders and sacrifice the empty stalls to the wind.
-Take: A stallholder offers a map of the roots if her scales reach the next street.
+See: A trail of cold hearths runs straight into a wall of living wood. The cooks have cut little steps into the trunk. Sap wells up under each foot and the climbers keep getting taller.
+Stop: The tallest climber is wedged between the trunk and the dressing. His back is lifting the skin off the next path.
+Through: Lay dry bark over the steps and lead him down to a finer root. Or open a slit above his shoulders and sacrifice the empty shelters to the wind.
+Take: A cook will trace the roots on your palm if her fire shell reaches the next path.
 ### The Small Majority
-See: The elder counts hands in a square no larger than a palm. Most go up for staying. Behind him the last healthy root is turning brown under a row of ovens.
-Stop: The town fears the salt debts waiting outside. The elder has ordered the ovens kept hot to dry out every way back.
+See: The woman counts hands in a clearing no larger than a palm. Most go up for staying. Behind her the last healthy root is turning brown under a row of fires.
+Stop: The families fear the salt buyers waiting outside. The woman feeds the fires to dry out every way back.
 Through: Show the voters a dry bark raft that keeps them small elsewhere. Or carry their debt witnesses in on fine roots and let both sides bargain at equal height.
-Take: The elder signs away the ovens for enough living soil to plant a new grove.
+Take: The woman agrees to drown the fires for enough living soil to plant a new grove.
 ### The Nurse's Nail
-See: Navri lays her painted nails against the five streets. The houses fit exactly. She asks which households want to come out before the healer lifts the last piece of skin.
-Stop: Her hands shake whenever the tree's pulse runs up her arm. One clenched fist will grind the streets together.
-Through: Brace her fingers on dry bark and move the streets one by one. Or invite the healer inside and teach him to graft the whole dressing to a sound tree.
+See: Navri lays her painted nails against the five paths. The shelters fit exactly. She asks which households want to come out before the healer lifts the last piece of skin.
+Stop: Her hands shake whenever the tree's pulse runs up her arm. One clenched fist will grind the paths together.
+Through: Brace her fingers on dry bark and move the paths one by one. Or invite the healer inside and teach him to graft the whole dressing to a sound tree.
 Take: Navri teaches the graft. Her pupil must visit the moved households each rainy season to check the roots.
 
 ## The Fort Three Days Early
@@ -1089,9 +1089,9 @@ Take: The bakers teach the travelling fire. Its last keeper must walk out on the
 ## The Bank That Sneezes
 1 | through a hole blown in the bank beside a flute maker's drying rack
 Flute Seller Ivri | A woman of 31 has tied her hair flat with wet cloth. | She plugged a draught to keep her reeds dry and stopped the hillside breathing. Her father went inside to pull the plug out.
-A hill takes two short breaths and a long one. On the long breath five lines of washing disappear into holes in the bank. Out of the lowest hole comes a man's shirt with both sleeves tied round a flute and a note asking for a spade.
+A hill takes two short breaths and a long one. On the long breath five lines of washing disappear into holes in the bank. A man's shirt pops out of the lowest hole. Both sleeves are tied round a flute. It plays the song people sing when they need another hand digging.
 - The flute is playing the call for lost cattle and a herd is pressing against the bank.
-- The note is in the hand of a man buried on the other side of the hill.
+- The flute breaks off to cough just like a man buried on the other side of the hill.
 - A laundress has tied herself to her last sheet and refuses to let go.
 Left there: to find a pocket of good air underground by listening through a hollow reed
 Who: Ivri's family made flutes from reeds that grew in the breathing holes. Her father knew which holes carried air to the people digging clay on the far side. Since she put the plug in he has been trying to reach them through the hill. The clay workers have one lamp left between them.

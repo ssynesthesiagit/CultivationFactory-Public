@@ -8,7 +8,7 @@ from __future__ import annotations
 import json
 import re
 
-from . import cities, mortal, standing
+from . import cities, jungle, mortal, standing
 from .great import NUMBER
 from .world import listed
 
@@ -36,7 +36,7 @@ def pays(sides: list[list[int]]) -> list[float]:
 
 def purse(scene) -> int:
     """What they could lay here."""
-    return int(standing.has(scene)) if standing.of(scene) else 0
+    return int(standing.has(scene)) if standing.of(scene) and not jungle.inside(scene) else 0
 
 
 def view(scene, now: dict, levels: list[list[int]]) -> dict | None:
@@ -88,7 +88,7 @@ LAID = 'root ::= "NOTHING" | ({}) " | " ("ALL" | [0-9]+ " " ("CC" | "ST" | "GT")
 
 
 def tables(scene) -> list[dict]:
-    return [one for one in cities.here(scene).get("tables", ()) if one["at"] == scene.place["name"]]
+    return [] if jungle.inside(scene) else [one for one in cities.here(scene).get("tables", ()) if one["at"] == scene.place["name"]]
 
 
 def page(scene) -> str:

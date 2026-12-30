@@ -154,7 +154,7 @@ Year 3: She has to buy back the right to speak at her own supper table.
 ## Hu Yanchun | Rice Crust | ship's cook, he, 45 | 0 none
 Way: empire, Bare Board 8 > ladder, Haiwei 12 > ocean, Net Haven 7 > yamato, Hakata 14 > yamato, Kumaki 6 > ocean, Split Cape 9 > jungle, Reed Bend 11 > jambudvipa, Chhayapura 18
 Looks: He has a round red face and a flat copper spoon worn thin enough to see daylight through the bowl.
-Does: He signs on for one passage at a time. A crew that gets every last grain out of the pot gives him a share of the shore money. He sells the crisp bottom in sheets to people waiting on the quay.
+Does: He signs on for one passage at a time. A crew that gets every last grain out of the pot gives him a share of the shore money. At Reed Bend he trades the crisp bottom for a turn in a dry sling. At sea he sells the crisp bottom in sheets to people waiting on the quay.
 Trace: A square of toasted millet serves as a letter in the mail bag.
 Trace: Every spoon in the galley has a fresh flat edge.
 Word: His rice stays hot all the way from Hakata. Sailors use it to patch the hull.
@@ -222,7 +222,7 @@ Year 3: He has a bald head and six apprentices. He is very particular about thei
 ## Bo Chuanxi | Lower Away | flag washer, they, 52 | 0 none
 Way: empire, Huangjing 6 > ladder, Haiwei 15 > ocean, Split Cape 8 > ocean, Kindly Bay 4 > yamato, Funazu 12 > yamato, Hakata 6 > jungle, Seven Banks 15 > jambudvipa, Chhayapura 7
 Looks: Their shoulders slope from years under a wet pole. A blue handprint on their neck has almost washed off.
-Does: They wash salt out of flags for shipmasters and mend the hoist for the price of a berth. At Kindly Bay they earn extra getting surrender cloth white again after a captain has tried to dye it.
+Does: They wash salt out of flags for shipmasters and mend the hoist for the price of a berth. At Seven Banks they mend a drum strap for a crossing. At Kindly Bay they earn extra getting surrender cloth white again after a captain has tried to dye it.
 Trace: Blue water drips from the crossbar of the inn sign.
 Trace: A captain stands bareheaded before a pair of drawers drying high above the quay.
 Word: They washed the mark of passage off a Funazu flag and a whole fleet went missing.
@@ -324,7 +324,7 @@ Year 3: They sleep a full night beside the ridge while their pupils take the wat
 ## Zhu Kuanhe | White Elbows | roof hand, he, 21 | 5 body
 Way: ladder, Guaya 12 > ladder, Haiwei 9 > ocean, Toll Island 5 > yamato, Hakata 8 > yamato, Hot Sand 10 > ocean, Net Haven 6 > jungle, High Pot 9 > jambudvipa, Sudarshana 21
 Looks: Two white patches shine through his sleeves. When he leans on a table the bowls slide towards him.
-Does: He works his way down the coast caulking from a rope. At Sudarshana he earns twice a quarry wage hanging under eaves. He can hold his weight by one elbow while both hands spread lime.
+Does: He works his way down the coast caulking from a rope. At High Pot he patches a leaf roof with the fat the cooks skim off his share. At Sudarshana he earns twice a quarry wage hanging under eaves. He can hold his weight by one elbow while both hands spread lime.
 Trace: Two round dents mark the underside of the eaves.
 Trace: A rope ladder goes down the wrong side of a wall.
 Word: He sleeps upside down under a roof. He fell once and knocked the house over.
@@ -426,7 +426,7 @@ Year 3: He has found the last member of the train. She refuses to come down unti
 ## Bailan Tu | The Late Guest | hunter of sleepers, they, 105 | 24 spirit
 Way: steppe, Drum Ring 9 > steppe, Tea Gate 4 > empire, Huangjing 12 > jungle, Underleaf 15 > jungle, Seven Banks 6 > jambudvipa, Chhayapura 10 > ocean, Kindly Bay 5 > yamato, Hakata 11 > ladder, Haiwei 8
 Looks: One side of their face is creased by a pillow. The mark changes from coarse sacking to fine embroidery overnight.
-Does: They follow a dream from bed to bed across whole seas. Houses pay to have a nightmare driven out before a wedding. They can wake everybody who ever slept in the room with one knock on the bedstead.
+Does: They follow a dream from bed to bed across whole seas. Houses pay to have a nightmare driven out before a wedding. At Underleaf they follow the sleeper's hammock from tree to tree. They can wake everybody who ever slept in the room with one knock on the bedstead.
 Trace: Half a dozen guests have dragged their beds out into the rain.
 Trace: A fresh pillow has the print of a brass earring on both sides.
 Word: They caught a nightmare at sea and had to tow it behind the ship.
@@ -528,7 +528,7 @@ Year 3: A bed of reeds marks the place where the water came back of its own acco
 ## He Suoqin | Far Bell | caller of the scattered, she, 204 | 34 spirit
 Way: ladder, Guaya 12 > ladder, Haiwei 7 > ocean, Net Haven 9 > yamato, Hakata 11 > yamato, Funazu 5 > ocean, Toll Island 4 > jambudvipa, Ketu-Market of Red Dust 16 > jungle, Reed Bend 8 > empire, Huangjing 14
 Looks: A tiny silver bell hangs from a hole in her front tooth. When she smiles the nearest dogs lie down.
-Does: Guilds pay her to call home crews scattered by wreck or war. She rings once for each empty place at table. Anyone who hears can answer through the mouth of the person sitting nearest the plate.
+Does: Guilds pay her to call home crews scattered by wreck or war. At a walking fire she asks for a spoon from each missing hand. She rings once for each empty place at table. Anyone who hears can answer through the mouth of the person sitting nearest the plate.
 Trace: A table for six is laid on the beach facing out to sea.
 Trace: The inn dog is asleep with its paws over its ears.
 Word: She rang for a lost fleet and every fish in the bay spoke at once.

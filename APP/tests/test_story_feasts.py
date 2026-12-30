@@ -114,7 +114,7 @@ def test_every_feast_and_game_has_a_home(play, monkeypatch):
             for name, (_, home, _, _) in g["masters"].items():
                 land, town = home.split(", ")
                 assert town in atlas.towns(land) and {land, "everywhere"}.intersection(g["lands"])
-                assert (g, name, True) in games.tables(world, land, town, plain(g["where"]))
+                assert (g["name"], name) in [(one["name"], who) for one, who, _ in games.tables(world, land, town, plain(g["where"]))]
                 person = games.resident(scene, name)
                 assert world.thing(person["place"])["name"] == town
             for move, (_, beats, _) in g["moves"].items():

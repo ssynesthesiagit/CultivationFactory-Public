@@ -120,7 +120,7 @@ def test_walker_routes(play):
     who, world = disciple(play)
     scene = gm.Scene(world, who["party"])
     began = world.setting("began")
-    assert len(walkers.every()) == 64
+    assert len(walkers.every()) == 68
     with world.saving():
         for name, p in walkers.every().items():
             assert p["Cross"].split(" | ")[0] in walkers.every()

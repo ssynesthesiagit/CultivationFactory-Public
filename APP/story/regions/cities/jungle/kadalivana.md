@@ -1,13 +1,13 @@
 # City
 name: Kadalivana
 size: town
-trades: A load of dry jar stoppers buys a much heavier load of green fruit. Hire the elephant before agreeing on the weight.
+trades: Bring Pali a banana with a bat bite in it. She can tell how far the bats flew by how much they left.
 
 # Places
 - The Six Heaps | Each village tips its fodder on a separate patch of the common threshing floor. A cow with a torn ear sleeps beside the largest heap.
 - The Peel Walk | Women twist ropes from long strips of wet peel as they walk away from one another. The oldest rope runs the length of three villages.
 - The Rain Table | A broad platform bears six great leaves. The first singer to fill a leaf with rain chooses where the harvest begins.
-- The Buried Brewhouse | A thousand jar necks stick out of a hillside. Put an ear to a stopper to hear how far the fruit has gone.
+- The Buried Brewhouse | An old stand of bananas has fallen into a hollow. Bubbles break through the leaves. Dip a gourd in before the monkeys wake up.
 
 # People
 - Giri Ma | The Six Heaps | A man of 47 with a forked stick under his arm, he measures fodder before the herd wakes. | He offers a young bull's help for a day to whoever finds why his village loses a foot of fodder every night.
@@ -41,7 +41,7 @@ With: The Green Forks | The herd lends the brewers a trunk to pull any stopper t
 # Schemes
 ## The walking hillside
 small | none | The Hill Brewers | The Green Forks
-Rala has the long peel rope wound round the necks of five hundred jars. She hires a timber crew to pull from beyond the ridge at the sound of the rain song. The jars will slide down a greased ditch into army carts. Giri's heap will drop into the empty trench in front of all six chiefs.
+Rala has the long peel rope wound round the necks of the buried fruit bundles. She asks a timber crew to pull from beyond the ridge at the sound of the rain song. The bundles will slide down a greased ditch into waiting boats. Giri's heap will drop into the empty trench in front of all six chiefs.
 - A timber crew feeds its elephants well before dawn.
 - A woman smears old cooking fat down a dry ditch.
 - Green leaves cover the wheels of carts beyond the ridge.
@@ -50,7 +50,7 @@ Rala has the long peel rope wound round the necks of five hundred jars. She hire
 > The Rain Table | Rala has paid for the shortest song the singers know.
 Done: The carts leave full and the torn ear moves to another heap.
 Failed: The rope parts and five hundred jars roll back against the brewery doors.
-Since: A deep empty ditch divides the threshing floor and the new herd village takes the timber fees.
+Since: A deep empty ditch divides the threshing floor and the new herd village gets first pick of the driftwood.
 
 # Matters
 ## At the Six Heaps a line of elephants has formed behind a man with a single yellow fruit. He has been walking in circles since dawn. At the rope walk {who} offers {name} a month's hauling to get him clear before his knees give out. The first cow once followed that smell through three days of flood water to find her handler.

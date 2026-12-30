@@ -1,11 +1,11 @@
 # City
 name: The Soft Clearing
 size: town
-trades: Bring work for quiet hands and buy a morning off for someone who cares for kin.
+trades: Shell peas beside a listener so the person who knows her best can take a morning off. Learn her name first.
 
 # Places
 - Pea Circle | Shell peas on a mat with a hole in the middle. When the hole fills the whole circle gets up for breakfast.
-- Own End | Each person keeps one end of the long table laid with things they like. A visitor pays a yam to sit opposite.
+- Own End | Each person keeps one end of the breakfast mat laid with things they like. A visitor pays a yam to sit opposite.
 - Soft Move | A hut resting on rolls of grass can be pushed along by its occupants. Two neighbours will help steer for a meal.
 - Name Furrow | Walk along the lip of the fresh trench calling out to people below. A basket goes down for anyone who wants a lift.
 

@@ -1,10 +1,10 @@
 # City
 name: The Shed Skins
 size: town
-trades: Exchange fresh cloth for a dressing that keeps a wound dry through a crossing.
+trades: Bring fresh cloth and take a strip of shed skin to keep a wound dry through the crossing.
 
 # Places
-- See Through Hall | Clear cast sheets divide the waiting families. Anyone wanting to talk unseen can pay a copper to have a sheet breathed on.
+- See Through Hall | Fresh skins divide the waiting families. Anyone wanting to talk unseen asks a friend to fog the sheet with a breath.
 - Pattern Pool | A naga aunt lays a scale against each floating skin. Bring a bowl of water from home to see the family colours.
 - Clean Elbow | Wash up to both elbows under a tipping gourd before carrying cloth. A helper works the cord for a scrap of linen.
 - Walking Line | A line of props advances one place each time a dressing dries. Stand at the far end to get a travelling pole cheap.
@@ -41,7 +41,7 @@ With: Clouded Rooms | The keepers bring patients who can name a lost skin.
 # Schemes
 ## The plain sheet
 small | trade | Clouded Rooms | Pool Kin
-The keepers wash every cast in water mixed from all the family bowls. The colours run together and the aunts cannot assign a single sheet. The keepers offer to pair them by the outlines of the people behind the curtains and take the matching fee at the door. The aunts must pay like everyone else.
+The keepers wash every cast in water mixed from all the family bowls. The colours run together and the aunts cannot assign a single sheet. The keepers offer to pair them by the outlines of the people behind the curtains if each family will carry a drying pole. The aunts get the longest pole between them.
 - Water bowls turn up empty.
 - Sheets take on a common grey.
 - People stand sideways behind curtains.

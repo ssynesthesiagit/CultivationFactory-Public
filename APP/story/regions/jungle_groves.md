@@ -6,7 +6,7 @@ Reed Bend | water | 2 | along the bank to the last patch of cane
 See: A hundred villagers stand waist deep in brown water. Each grips a cane. Behind them families hurry across a bridge made of planks laid on their shoulders.
 Does: Each hour spent holding ground against the current here gives the Root Wheel two hours of practice. While both feet stay planted the cane bears half the weight on the shoulders.
 Asks: Let the cane spring upright before stepping away. A ferryman stepped sideways too soon and the stem broke his jaw.
-Keeps: The bridge mistress needs relief for the front row. She offers first crossing for a cart if its driver takes a turn.
+Keeps: The front row have been standing since dark. A woman offers to take your pack across on her head if you give her brother a turn on dry ground.
 sits
 
 ## The Crooked Pepper Vine
@@ -38,7 +38,7 @@ The Unfinished Stair | height | 2 | across the ledge strewn with walking sticks
 See: A fig root follows the cliff like a handrail. A porter with a twisted foot hangs his whole weight from it while his mates hold out a basket beneath him.
 Does: Walk the length of the root carrying the load that first crippled a leg. At each step the bones return a little closer to the shape they had before the accident.
 Asks: Leave the load in the forks at the far end. A thief took his gold back and his knee bent backwards again on the descent.
-Keeps: The porter fell carrying his dying mother. He asks for help lifting her out of her grave and promises every coin in his belt.
+Keeps: The porter fell carrying his dying mother. He asks for help lifting her out of her grave and offers to carry your load until you reach the river.
 mends
 
 ## The Blue Milk Hedge
@@ -59,10 +59,10 @@ mends
 
 ## The Pale Jackfruit
 Bitter Hill | wood | 1 | through the abandoned rows of bark trees
-See: The whole debt court has come out to watch a jackfruit being cut. A clerk fans away flies while a picker works a knife round the hard middle.
-Does: Press a salt receipt against the cut face. Each seed takes the thumbprint of one person whose debt the buyer has already collected under that receipt, once for each payment.
-Asks: Share the flesh equally among those present. A clerk kept half for his pigs and their prints covered every seed in his case.
-Keeps: Nalin's clerk wants a stranger to buy the fruit before the judge arrives. The pickers say the same valley has paid him seven times.
+See: Two camps have turned back to see one jackfruit opened. A salt carrier fans away flies while a picker works a knife round the hard middle.
+Does: Press the cord from a bundle of salt against the cut face. For every time the buyer took bark for that salt a seed bears the thumbprint of the person who handed it over.
+Asks: Share the flesh equally among those present. A man kept half for his pigs. Every seed showed the same split hoof.
+Keeps: Nalin's nephew wants a stranger to eat the fruit before the salt carriers catch up. The pickers say the same valley has paid him seven times.
 shows
 
 ## The Tailor's Moss
@@ -138,7 +138,7 @@ Keeps: A sailor with a failing voice needs his invitation heard across the threa
 odd
 
 ## The Mourning Lilies
-Saptakunda | water | 3 | down the steps below the pilgrims' baths
+Saptakunda | water | 3 | down the wet footholds below the springs
 See: A hundred white flowers float in a pool no wider than a bed. With each turn of a dancer's ankles one flower closes over a pinch of ash.
 Does: Dance in the pool with the ashes of someone mourned. For every complete turn the dancer can feel one heartbeat through the fingers of everyone else mourning that person.
 Asks: Drink between turns. A widow danced until she could feel a whole army grieving and could no longer swallow a drop.
@@ -186,7 +186,7 @@ Keeps: The scout suspects a wounded cat has slipped into a caravan of 300 sleepe
 sits
 
 ## The Carriers' Bath
-Saptakunda | water | 2 | past the hostel to the waist deep pool
+Saptakunda | water | 2 | follow the poles with shoulder pads left in the forks down to the waist deep pool
 See: Two rows of people carry fever patients through a pool. At the far end the carriers turn round and come back in the arms of the people they carried.
 Does: The water lets each bearer feel the patient's pulse as strongly as their own. Changing places without losing either beat doubles Heart practice for that crossing.
 Asks: Each pair must come back together. A nurse went back for a second patient alone and ran after every beating heart until she collapsed.
@@ -277,8 +277,8 @@ odd
 Third Roost Ruins | height | 3 | along the chain to the three loose steps
 See: A potter steps off the top stair holding a tray of cups. She walks out over the ravine. Her apprentice trots along the bottom of the gorge directly beneath her.
 Does: Anyone leaving the top step stays at that height while another living creature walks directly below them. When the two part company the upper walker drops.
-Asks: Carry something made by the walker below. A sky guard seized a stranger's tray and fell through the roof of the climbing hostel.
-Keeps: The potter wants to carry medicines into a district cut off by a fallen bridge. She needs a runner who can make a cup.
+Asks: Carry something made by the walker below. A sky guard seized a stranger's tray and fell through seven empty hammocks.
+Keeps: The potter wants to carry medicines to a fever camp cut off by a fallen bridge. She needs a runner who can make a cup.
 odd
 
 ## The Green Wedding Well

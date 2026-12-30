@@ -27,7 +27,7 @@ Since: Anyone carrying ashes from {home} can claim a bed and a meal at {town}.
 ## The Price of a Cough
 small | none
 A healer of the {one} needs a dose the {other} keep for their own fever patients. Her father picked bark for them for thirty years. She pays a man of the {under} to borrow the cup when it goes out at {town}. He means to take it at the first cough. Neither knows the serpent measures the dose to one particular pulse.
-- A man at the baths has offered a copper to anyone who can cough without moving their shoulders.
+- A man by the spring has offered a fish to anyone who can cough without moving their shoulders.
 - An old picker has his wrist tied to a younger man's wrist with a strip of wet bark.
 - The cup washer is practising carrying water in her bare hands.
 > The bath steps | The man watches the washer turn her head at every cough. In his sash he has a white cup weighted to feel full.
@@ -78,15 +78,15 @@ Since: The {other} take their own scales and a knife to every exchange with the 
 
 ## A Small Hole for Smoke
 small | none
-The {one} want to know where the {other} shelter people who ran from the Bazaar. A cook at {town} agrees to send a different spice to each suspected kitchen. His sister has a nose sharp enough to tell which smoke carries the spice sent to the refuge. She means to get there before the hunters and bring her husband out.
+The {one} want to know where the {other} shelter people who ran from the hungry lodges. A cook at {town} agrees to send a different spice to each suspected kitchen. His sister has a nose sharp enough to tell which smoke carries the spice sent to the refuge. She means to get there before the hunters and bring her husband out.
 - A cook is giving away pepper in little packets all tied with different knots.
 - A woman on the roof keeps asking the wind to turn and holding up a wet finger.
 - The hunting dogs have been fed so well that two men must lift each into the boat.
-> The spice stall | A list beside the mortar pairs each packet with a kitchen. The one marked for the riverbank holds the bitter seed a lodge cook uses to quiet hunger.
+> The spice mat | Each kitchen has its own knot on a cord beside the mortar. The one marked for the riverbank holds the bitter seed a lodge cook uses to quiet hunger.
 > The roof | The woman has traced the smoke to a bed of reeds. It comes out through hollow stems well away from the fire.
 > The dog boat | Her husband has been feeding the dogs through a hole in the bank. He will come out if the rest of the runaways get a boat first.
 Done: The hunters found the kitchen warm. One boat reached {home} with a couple aboard and another went downriver under a load of reeds.
-Failed: Somebody fried all the spices in the open market. The hunters had to take their dogs home sneezing.
+Failed: Somebody fried all the spices at the shared fire. The hunters had to take their dogs home sneezing.
 Since: At {town} anyone bringing spices to a refuge has to eat a helping first.
 
 ## A Roof for Both Roads
@@ -156,16 +156,16 @@ Since: A visitor from {home} must spend a night alone before touching a vault at
 
 ## The First Bowl of Rain
 small | friends
-The {one} need the {other} to tell them when the hungry storms turn. The watch family at {town} have gone deaf from years under the bone towers. A dancer from {home} offers to teach them to read a storm through their feet. In return she wants a place for her father, who can no longer hear his own flood calls.
-- The watch family are taking the floors out of their houses and laying the boards across bowls of water.
+The {one} need the {other} to tell them when the hungry storms turn. The watch family at {town} have gone deaf from years under the hanging ribs. A dancer from {home} offers to teach them to read a storm through their feet. In return she wants a place for her father, who can no longer hear his own flood calls.
+- The family have unlashed their sleeping platforms and laid the boards across bowls of water.
 - A dancer has asked the potter for a dish wide enough for two people to stand in.
-- An old caller sits under the tower with both feet bare and a string tied to his big toe.
-> The family house | Each bowl comes from a different valley. The first to ripple matches the tower that will rattle next. A loose board makes two bowls answer together.
-> The potter's yard | The big dish has a ridge down the middle. The dancer stands on one side and lets a pupil feel the steps through the clay.
-> The bone tower | The string goes up to the lowest fork. The old man has learnt the two short breaths before a storm and can show the watch family tonight.
-Done: The watch family danced the whole warning on the boards. The old caller has a bed under the tower and a pupil from each bank.
-Failed: Somebody nailed the boards down for the night. The storm took the roof while the family were still waiting for a ripple.
-Since: Watchers from {town} and dancers from {home} take turns under the bone towers.
+- An old caller sits under the rattle with both feet bare and a string tied to his big toe.
+> The sleeping mats | Each bowl comes from a different valley. The first to ripple matches the branch that will rattle next. A loose board makes two bowls answer together.
+> The clay bank | The big dish has a ridge down the middle. The dancer stands on one side and lets a pupil feel the steps through the clay.
+> The bone string | The string goes up to the lowest fork. The old man has learnt the two short breaths before a storm and can show the watch family tonight.
+Done: The watch family danced the whole warning on the boards. The old caller has a bed under the branch and a pupil from each bank.
+Failed: Somebody tied the boards down for the night. The storm took the roof while the family were still waiting for a ripple.
+Since: Watchers from {town} and dancers from {home} take turns under the hanging ribs.
 
 ## A Straight Row of Trees
 great | head
