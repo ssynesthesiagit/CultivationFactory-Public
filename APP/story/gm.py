@@ -51,7 +51,7 @@ First, in a few sentences, who they are, what they left and why they came to the
 Then, in a few sentences, how {name} comes into {place} just now: what kind of place it is, and who is there. {text}"""
 MOMENT = """Show this in 40 to 70 words from where {name} stands: {text}. Explain who is there and why. Stop before {name} acts."""
 
-PLAYER = """Offer distinct, specific first-person moves using only what the player has read or carries. Use their names for things. At least one move needs nobody else. No new facts, motives, memories or outcomes. Make each 5 to 16 words."""
+PLAYER = """Offer distinct, specific first-person moves using only what the player has read or carries. Use their names for things. At least one move needs nobody else. No new facts, motives, memories or outcomes. Make each 5 to 16 words. Answer with the lines asked for and nothing else, each written as they are: the word in capitals, a bar |, then the move beginning with I."""
 
 AWAKES = """This is {name}'s waking. Show the moment the power opens, what they now sense and what they can do with it. {teller}
 The player can read the details beside the story. Use only what matters here:
