@@ -176,9 +176,9 @@ def test_a_house_keeps_count_of_what_its_people_do(play, monkeypatch):
     with monkeypatch.context() as patch:
         patch.setattr(pace, "left", LEFT)
         for _ in range(2):
-            scene_is(play, who, 1)
-            seen = play.act(who, "That is settled.", "Somebody waits.", told[1])
-            calls.append((seen["place"]["name"] == head["at"], head["matter"].format(name=world.thing(who["player"])["name"]) in play.asked[-2], bool(world.thing(who["party"])["data"]["behind"])))
+            scene_is(play, who, 0)
+            seen = play.act(who, "Somebody waits.", told[1], kind="skip", text="")
+            calls.append((seen["place"]["name"] == head["at"], head["matter"].format(name=world.thing(who["player"])["name"]) in play.asked[-2], bool(world.thing(who["party"])["data"].get("behind"))))
     assert calls[0] == (True, True, True) and not calls[1][1]
     with world.saving():  # and it can come with the morning
         world.change(who["player"], data=data() | {"house": {key: kept for key, kept in data()["house"].items() if key != "seen"}})

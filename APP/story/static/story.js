@@ -298,7 +298,7 @@ async function play(player) {
   const mine = ++playing;
   older = []; card = null; painted.clear();
   if (!await see(player, mine)) return;
-  tab = view.standing ? "standing" : "you";
+  tab = "you";
   document.body.dataset.view = "play";
   const box = el("textarea", { id: "say", rows: 1, placeholder: "What do you do?", ariaLabel: "What you do or say", enterKeyHint: "send", oninput: grow, onfocus: () => fold(false),
     onkeydown: event => { if (event.key === "Enter" && !event.shiftKey && !event.isComposing) { event.preventDefault(); send("you"); } } });
@@ -388,7 +388,11 @@ function choices() {
   if (view.game) return document.querySelector("#choices").replaceChildren(el("strong", {}, view.game.score), ...view.game.moves.map(text => button(view.game.beats[text] ? text + " · beats " + view.game.beats[text] : text, () => send("you", text), "choice")));
   const last = view.lines.findLast(line => line.kind === "gm")?.data;
   const offered = last?.who === view.you.id && !document.querySelector("#composer").hidden ? last.choices : [], asked = view.you.question;
-  document.querySelector("#choices").replaceChildren(...(view.offer ? [same(`way ${view.you.id} ${view.offer.ways.map(one => one.name)}`, reading)] : "open" in view.you ? [same(`form ${view.you.id}`, forming)] : [view.great?.lot && bidding(), blind(), signboard(), asked?.number === 1 && el("p", {}, `${view.you.school ? "This is the lesson before the waking." : view.you.way ? "Something in you has opened, and it has the shape of everything you did." : "It is over. Someone has written down everything you did."} What you answer now decides which Ways come to you.`), asked && el("p", {}, `Question ${asked.number} of ${asked.of}. `, el("strong", {}, asked.text)), ...(!view.fight && !document.querySelector("#composer").hidden ? view.search.map(one => button(`Search ${one.name}`, () => send("search", String(one.id)), "choice")) : []), ...offered.map(text => button(text, () => send("you", text), "choice")), offered.length > 0 && !asked && view.lines.findLast(line => line.kind === "gm" || line.kind === "look" && line.who === view.you.id).kind === "gm" && button("Take a good look around", () => send("look", ""), "quiet"), calm() && view.journal?.fight.length && same(`saw ${view.you.id} ${JSON.stringify(view.journal.fight)}`, sights)].filter(Boolean)));
+  const controls = el("div", { className: "act-row" },
+    offered.length > 0 && !asked && view.lines.findLast(line => line.kind === "gm" || line.kind === "look" && line.who === view.you.id).kind === "gm" && button("Take a good look around", () => send("look", ""), "quiet"),
+    view.arts && !view.you.awakened && button("What can I do?", aboutYou, "quiet"),
+    view.skip && button("Let time go by until something happens", () => send("skip", ""), "quiet"));
+  document.querySelector("#choices").replaceChildren(...(view.offer ? [same(`way ${view.you.id} ${view.offer.ways.map(one => one.name)}`, reading)] : "open" in view.you ? [same(`form ${view.you.id}`, forming)] : [view.great?.lot && bidding(), blind(), signboard(), asked?.number === 1 && el("p", {}, `${view.you.school ? "This is the lesson before the waking." : view.you.way ? "Something in you has opened, and it has the shape of everything you did." : "It is over. Someone has written down everything you did."} What you answer now decides which Ways come to you.`), asked && el("p", {}, `Question ${asked.number} of ${asked.of}. `, el("strong", {}, asked.text)), ...(!view.fight && !document.querySelector("#composer").hidden ? view.search.map(one => button(`Search ${one.name}`, () => send("search", String(one.id)), "choice")) : []), ...offered.map(text => button(text, () => send("you", text), "choice")), controls.childElementCount && controls, view.you.awakened && waking(), calm() && view.journal?.fight.length && same(`saw ${view.you.id} ${JSON.stringify(view.journal.fight)}`, sights)].filter(Boolean)));
   document.querySelector("#say").placeholder = asked ? "Or say it in your own words" : offered.length ? "Or do something else" : "What do you do?";
 }
 
@@ -791,6 +795,11 @@ const group = (title, rows, empty) => rows.length || empty ? el("section", { cla
 function lift() { if (!wide.matches && !document.body.classList.contains("side-open")) history.pushState("sheet", ""); document.body.classList.add("side-open"); }
 function lower() { if (history.state === "sheet") history.back(); else document.body.classList.remove("side-open"); }
 
+function aboutYou() {
+  tab = "you"; card = null; side(); lift();
+  document.querySelector("#side .side-page").scrollTop = 0;
+}
+
 function open(id) { card = id; side(); lift(); }
 
 /** The side is drawn anew whenever somebody has moved. What stood open there stays open, and it stays where it was read. */
@@ -798,14 +807,15 @@ function side() {
   const box = document.querySelector("#side");
   if (["standing", "sect"].includes(tab) && !view[tab]) tab = "you";
   const what = `${view.you.id} ${card || tab}`, before = box.dataset.what === what && box.querySelector(".side-page"), down = before ? before.scrollTop : 0;
-  const opened = before ? [...before.querySelectorAll("details[open] > summary")].map(each => each.textContent) : [];
+  const title = each => each.parentElement.dataset.art || each.textContent;
+  const opened = before ? [...before.querySelectorAll("details[open] > summary")].map(title) : [];
   box.dataset.what = what;
   const choose = key => el("button", { type: "button", role: "tab", ariaSelected: String(tab === key && !card), onclick: () => { tab = key; card = null; side(); lift(); } }, { standing: STANDING[view.standing?.kind]?.tab, sect: view.sect && view.sect.order[0].toUpperCase() + view.sect.order.slice(1), you: "You", here: "Here", map: "Map", journal: "Journal" }[key]);
   const one = card && view.known.find(each => each.id === card);
   box.replaceChildren(el("div", { className: "tabs", role: "tablist" }, [...view.standing ? ["standing"] : [], ...view.sect ? ["sect"] : [], "you", "here", "map", "journal"].map(choose),
     el("button", { type: "button", className: "side-close", ariaLabel: "Close", onclick: lower }, icon("close"))),
     el("div", { className: "side-page" }, (one ? about(one) : { standing, sect, you, here, map, journal }[tab]()).filter(Boolean)));
-  for (const each of box.querySelectorAll("details > summary")) if (opened.includes(each.textContent)) each.parentElement.open = true;
+  for (const each of box.querySelectorAll("details > summary")) if (opened.includes(title(each))) each.parentElement.open = true;
   box.querySelector(".side-page").scrollTop = down;
 }
 
@@ -1029,12 +1039,31 @@ function reaching({ level, arts, study = [], many, schools, scores, insights, ve
 
 const lines = text => text.split("\n").filter(Boolean).map(line => el("p", {}, line));
 /** What the character can do with qi, and what they can practise. */
-const art = (one, ...acts) => el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.name), one.cost ? ` ${one.cost} ${paid(one)}` : ""), el("p", {}, one.text), ...acts));
+const art = (one, ...acts) => {
+  const title = el("strong", {}, one.name, one.cost ? " · " + one.cost + " " + paid(one) : "");
+  const rule = el("details", { "data-art": one.key }, el("summary", {}, one.plain ? "The rule" : title), el("p", {}, one.text));
+  if (!one.plain) rule.append(...acts.filter(Boolean));
+  return el("li", { className: "entry" }, one.plain ? [title, ...lines(one.plain), rule, ...acts] : rule);
+};
+const pools = () => view.arts.pools.map(pool => el("p", {}, el("strong", {}, pool.left + " of " + pool.most), " " + pool.name));
+
+/** What somebody can do who has just woken, until they do the first thing with it. */
+function waking() {
+  const own = one => !one.aspect || one.aspect === view.way.record;
+  const list = some => [...Map.groupBy(some, one => one.plain || one.text)].map(([text, same]) => el("li", { className: "entry" }, el("strong", {}, same.map(one => one.name).join(", ")), ...lines(text),
+    el("div", { className: "act-row" }, ...same.map(one => button(same.length > 1 ? `Try ${one.name}` : "Try it", () => suggest(`I try ${one.name} `))))));
+  const home = view.arts.known.filter(one => !own(one));
+  return el("section", { className: "group waking" }, el("h3", {}, "What you can do now"),
+    el("p", {}, el("strong", {}, view.you.aspect + ". "), view.way.does), el("ul", {}, ...list(view.arts.known.filter(own))),
+    home.length > 0 && el("h3", {}, "What you brought from home"), home.length > 0 && el("ul", {}, ...list(home)),
+    pools(), el("p", { className: "muted" }, view.arts.recovery), button("All about you", aboutYou));
+}
+
 const treasure = (one, idle) => el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.label)), ...lines(one.treasure),
   el("div", { className: "act-row" }, one.jade ? idle && button("Read it", () => send("train", "jade " + one.id)) : one.eat ? idle && button("Eat it", () => send("eat", one.name)) : idle || view.standing?.errand ? button("Use it", () => suggest(`I use the ${one.name} `)) : null, idle && view.standing?.buys?.[one.name] ? button(`Sell it, ${view.standing.buys[one.name]}`, () => send("sell", one.name)) : null, button("More", () => open(one.id)))));
 function arts(idle) {
   const { known, versions, practice, lesson, open, insights, method: carried, foundation } = view.arts;
-  return [group("What you can do", known.map(one => art(one, idle || view.standing?.errand ? button("Use it", () => suggest(`I use ${one.name} `)) : null))),
+  return [
     el("section", { className: "group" }, el("h3", {}, `Your scripture: ${carried.name}`), ...method(carried)),
     ...versions.map(one => el("section", { className: "group" }, el("h3", {}, `${one.group}: ${one.name}`), ...lines(one.line))),
     foundation && el("section", { className: "group" }, el("h3", {}, `Foundation: ${foundation.name}`), el("p", {}, foundation.about),
@@ -1243,6 +1272,9 @@ function you() {
   });
   return [box, el("header", { className: "plate" }, el("span", { className: "hanzi", lang: "zh-Hant", ariaHidden: "true" }, signs(one.hanzi)),
     el("div", {}, el("h2", {}, one.name), el("p", {}, `${one.background}, ${one.age}`), el("p", {}, one.level ? view.standing?.paths.map(each => `${each.name}, level ${each.level}`).join("; ") || `${one.path}, level ${one.level}` : one.path ? `${one.path}, only just awake` : "Mortal, level 0"))),
+  view.arts && group("What you can do", view.arts.known.map(one => art(one, idle || view.standing?.errand ? button("Use it", () => suggest(`I use ${one.name} `)) : null))),
+  ...view.arts ? pools() : [],
+  view.arts && el("p", { className: "muted" }, view.arts.recovery),
   view.standing ? null : trades(upright()),
   view.way ? el("section", { className: "group" }, el("h3", {}, view.way.name), el("p", { className: "muted" }, view.way.principle),
     view.way.name === one.aspect ? null : el("p", {}, `You woke to the ${one.aspect}. This is the Way that leads you now. It decides how well your scripture suits you, and what Heaven finds in you.`),
@@ -1251,7 +1283,6 @@ function you() {
   self(idle), ...accounts(idle),
   el("div", { className: "life-points" }, el("p", {}, el("strong", {}, `${one.hp} of ${one.max_hp}`), " hit points"),
     el("p", { className: "pips", ariaHidden: "true" }, Array.from({ length: one.max_hp }, (_, index) => el("i", { className: index < one.hp ? "" : "lost" }))),
-    ...view.arts ? view.arts.pools.map(pool => el("p", {}, el("strong", {}, `${pool.left} of ${pool.most}`), ` ${pool.name}`)) : [],
     view.arts?.used.length ? el("p", {}, el("strong", {}, "Used up: "), view.arts.used.join(", ")) : null),
   el("ul", { className: "scores" }, Object.entries(one.mods).map(([key, bonus]) => el("li", {}, el("span", {}, key), el("strong", {}, bonus.replace("-", "−"))))),
   idle && view.wall.text ? el("p", {}, view.wall.text) : null,

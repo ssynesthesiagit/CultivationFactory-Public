@@ -234,7 +234,7 @@ def _look(world, live, survivor=None):
         near = live if survivor else [one for one in live if one["land"] == data["region"] or one["way"] == data.get("leads", data.get("aspect"))]
         if near:
             one = mortal.chance.choice(near)
-            world.set(key, {"name": one["name"], "ask": one["look"], "side": one["side"]})
+            world.set(key, {"name": one["name"], "ask": one["look"], "side": one["side"], "noticed": bool(survivor)})
             break
 
 
@@ -341,15 +341,15 @@ def page(scene):
     return " ".join([*facts, "These things are facts. Nobody knows any more."]) if facts else ""
 
 
-def passage(scene):
+def passage(scene, strangers=False):
     """One passage only. The table keeps the mark with the passage, so a failed request loses nothing."""
     world, data = scene.world, scene.party["data"]
-    if (visit := world.setting("visit")) and visit["land"] == scene.land["key"] and data.get("saw") != visit["day"]:
+    if strangers and (visit := world.setting("visit")) and visit["land"] == scene.land["key"] and data.get("saw") != visit["day"]:
         if "warning" in visit or _near(scene, visit):
             data["saw"] = visit["day"]
             text = visit.get("warning") or visit["seen"]
             return f"(Give the whole passage to what they see now. {text} Nobody knows why. Leave time to act.)"
-    if (look := world.setting(f"look {scene.actor['id']}")) and "heard" not in look:
+    if (look := world.setting(f"look {scene.actor['id']}")) and "heard" not in look and (strangers or look.get("noticed")):
         return f"(This passage is about this alone: {look['ask']} Nobody knows who is asking. Stop before the answer.)"
     return ""
 

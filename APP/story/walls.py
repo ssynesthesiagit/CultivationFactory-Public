@@ -137,13 +137,6 @@ def night(scene, marks: list[dict]) -> tuple[dict | None, str]:
     return roll, text
 
 
-def dawn(scene) -> dict:
-    """The way on for whoever has spent the time before the gate with other things than waiting: it opens, and they go in without having slept."""
-    this, now = barred(scene), scene.world.now
-    return {"at": opens(this, now), "night": False, "place": {"name": this["title"], "about": ""}, "head": f"◇ At {this['opens']}, the gate of {this['title']}",
-            "ask": f"That is over. The bar comes off the gate of {this['title']} at {this['opens']}. {_in(scene)} 120 to 180 words, in short paragraphs. Stop when {scene.actor['name']}, who is \"you\", stands inside."}
-
-
 def page(scene) -> str:
     """What the game master always has before them of the wall they are behind, or before."""
     if scene.city.get("title") in scene.world.setting("ruins", []):

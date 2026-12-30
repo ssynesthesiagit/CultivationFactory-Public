@@ -278,7 +278,11 @@ def four(scene, line: int, counts: bool, free: bool) -> tuple[str, str]:
     draw.shuffle(kinds)
     every = kinds + ["AWAY"] * free
     return ("\n".join(f"{kind} | I ..." for kind in every) + CHOICES.format(ways=". ".join(f"{way} {WAYS[way][1]}" for way in kinds)) + AWAY.format(name=scene.actor["name"]) * free,
-            "root ::= " + ' "\\n" '.join(f'"{kind} | I " deed' for kind in every) + "\ndeed ::= [^\\n.;:—]+ [.]")
+            shape(every))
+
+
+def shape(every) -> str:
+    return "root ::= " + ' "\\n" '.join(f'"{kind} | I " deed' for kind in every) + "\ndeed ::= [^\\n.;:—]+ [.]"
 
 
 def answers(scene, text: str, ask) -> dict:

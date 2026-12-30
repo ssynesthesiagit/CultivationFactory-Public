@@ -126,11 +126,13 @@ def _town(scene) -> str:
     return scene.land["map"]["town"] if sect.home(scene) else scene.world.thing(scene.world.town(scene.place["id"]))["name"]
 
 
-def _lesson(scene) -> str:
+def morning(scene, day=None) -> str:
     """What the beginners are taught today: each house goes through the lessons in an order of its own, and a tale may have one for the day."""
     if not sect.home(scene):
         return ""
-    (tale, own), day = of(scene.world), scene.world.now // DAY
+    tale, own = of(scene.world)
+    if day is None:
+        day = scene.world.now // DAY
     if tale and (at := day - own["began"]) < len(tale["lessons"]):
         lesson = tale["lessons"][at]
         return f"{lesson['name']}, with {lesson['who']}, {lesson['where']}. {lesson['lesson']}"
@@ -152,14 +154,14 @@ def afternoon(scene, words: str, ask) -> str:
 
 def attends(scene, words: str, ask) -> dict:
     """What this passage is if they go to the lesson of the day: whatever else goes on has as many moves left as before."""
-    if not re.search(r"\b(lessons?|class)\b", words, re.I) or not (lesson := _lesson(scene)) or ask(ATTENDS, f"What they do: {words}\nAnswer:", SHAPE) != "YES":
+    if not re.search(r"\b(lessons?|class)\b", words, re.I) or not (lesson := morning(scene)) or ask(ATTENDS, f"What they do: {words}\nAnswer:", SHAPE) != "YES":
         return {}
     return {"order": LESSON.format(name=scene.actor["name"], lesson=lesson), "left": scene.party["data"].get("scene", 0)}
 
 
 def page(scene) -> str:
     tale, own = of(scene.world)
-    lesson = (today := _lesson(scene)) and f"Today's lesson for the beginners, in the morning, if they go to it or pass by: {today}"
+    lesson = (today := morning(scene)) and f"Today's lesson for the beginners, in the morning, if they go to it or pass by: {today}"
     if not tale:
         return lesson
     out, town = [f"THE TALE THEY ARE IN, for you alone. {tale['page']}"], _town(scene)

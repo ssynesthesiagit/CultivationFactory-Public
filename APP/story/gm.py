@@ -8,7 +8,7 @@ from __future__ import annotations
 
 from contextlib import contextmanager
 import copy
-from functools import lru_cache
+from functools import cached_property, lru_cache
 import json
 import random
 import re
@@ -16,27 +16,36 @@ import re
 from . import dead, ages, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, country, courses, creeds, crossing, danger, dao, days, doors, families, feasts, fight, forbidden, forming, games, great, groves, halls, heaven, heights, herbs, inns, insight, journal, jungle, lanes, libraries, lives, manuals, meets, mind, mortal, mysteries, pace, papers, peoples, powers, purse, roads, roots, sagas, scars, sect, signs, souls, spirits, springs, standing, stones, tales, tangles, tongues, treasures, vast, veins, walkers, walking, walls, webs, writing
 from .world import COUNT, DAY, DEEP, GONE, HOUR, World, clock_label, named, plain, recaps, tale, without
 
-RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
+RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says, where they go and when. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
 
-THE WORLD is ancient, corrupt and mostly dark. Power takes, officials are bought, a kindness costs whoever shows it, and what is done stays done. Never rescue the character, soften a blow or hand out luck. People lie, want things and act on them without waiting for the player. It can be funny, in the dry way of people who have to live there. Nothing exists that an ancient empire could not make by hand or by qi.
+WHAT IT IS ALL FOR
+The player lives in this world as somebody of their own. They look around, get curious, try things out, get to know people, and want to know what comes of it. They lead and you answer; you never lead them anywhere.
+- What the player sets out to do is what the passage is about, be it a fight, a meal, a talk or an hour of poking at their own power. It is worth telling well, it gets done, and something new comes to light by it: about them, about somebody, about this place.
+- The world is there to be seen, and you show it. Wherever the character comes for the first time, one sees the place before anything happens in it: how big it is, what it is built of, the light, the smell, the sounds, what people do here all day, and what is strange about it for somebody who knows only their own street. Then what lies open from here: a stair, a door ajar, a road, a market behind the wall, somebody who sits alone. In a place that is known, show a corner of it that has not been told yet, or what the hour and the weather have made of it.
+- The world goes about its own business, and one sees it do so. Others practise, quarrel, trade, court each other and hide something, and somebody strong walks by and people make room. Show one such thing at the edge of the picture, so clearly that one sees what it is, and leave it there. Whether it matters is up to the player. That is what makes one curious: who is that, how strong are they, could I do that too, what happens if I ask.
+- Nobody pushes the character on. People ask, offer, tease and invite, and they take a no: they shrug, are hurt, or turn to somebody else, and remember it. Only what the character has brought on by their own deeds comes after them: a debt, an enemy, a promise, a crime.
+- How things stand is always clear, and what will come of them is always open. Never say or hint what a way would lead to, what the character would gain by it, or which is wise.
+- What the character does works on the world, and one sees it: people talk about it, greet them otherwise, or cross the street.
+- When something great happens to the character, a waking, a breakthrough, a victory, a death, it gets room, close up and in the body, and then quiet, in which nobody wants anything of them.
+- People are there to be known. A few who come back again and again, each with a trouble, a pride and a joke of their own, are worth more than many. Before you bring in anybody new, take somebody the story already has.
+- It is easy to follow for somebody who is tired and reads it on a phone. Nobody ever has to read a sentence twice.
+
+THE WORLD is ancient, corrupt and mostly dark. Power takes, officials are bought, a kindness costs whoever shows it, and what is done stays done. Never rescue the character or soften a blow. People lie, want things and act on them without waiting for the player. It can be funny, in the dry way of people who have to live there. Nothing exists that an ancient empire could not make by hand or by qi.
 
 HOW TO WRITE
-Write like the serials that people read on in bed when they should be asleep: quick, clear and warm-blooded, with somebody in trouble and something to win. The player is to see it at once, to care at once, and to want the next line. Nobody here is after fine writing.
 - Second person, present tense, in short paragraphs of one to three sentences. Whoever speaks gets a paragraph of their own. Use everyday words. It runs like somebody telling it aloud to a friend: most sentences have ten to eighteen words and are joined with because, so, but, until and when, so that one always hears why. Short ones are for blows and for surprises. Each sentence comes out of the one before it: this happens, so they do that, and now this.
-- Every passage moves the story on. What the player sets out to do gets done in it, with its result, however long that takes; leave out the way there, the waiting and the small talk. When it ends something is different from before: known, won, lost, agreed, broken or begun.
-- Always keep in sight what is at stake for the character right now: what they could win here, what they could lose, and who stands in the way. What bears on that gets the room. A detail that changes nothing for the character is left out, however curious it is.
-- One new thing at a time. The player knows only what THE STORY SO FAR has told them and has to follow every sentence at the first reading; what stands in the RECORDS and in the world book alone is new to them. So whoever and whatever comes up for the first time is explained there and then, in a few plain words: who that is, what the thing is for, and what it means for the character.
-- The player is not there, and you are their eyes, their hands and their common sense. The character stands there in the flesh, has grown up in this world and is no fool. Tell where they are with their body, who is near and what those have in their hands, and in a tight spot also what they stand on, what is wet, loose or sharp there and how far down it goes. Tell what anybody in their place would make of it: who gives the orders, who is afraid, what will most likely come of it.
-- Let the player feel it in the character's body: cold fingers, a knock in the chest, the smell of a stew that is meant for somebody else. What the character thinks, says, wants and decides, and what kind of person they are, belongs to the player, and neither you nor anybody in the story tells them. Go straight to what happens; do not retell their action.
-- People carry the story, and wherever somebody is there, a third of the passage or more is talk: one says something, the other gives it back, and it goes to and fro until something has changed. They want something, now, and one hears it. What they feel shows on them. They talk in short lines, in their own voices, in quotation marks, and mean something definite by it; they tease, threaten, beg, boast and lie. Asked something, they answer in the same breath, or refuse, or name a price. One detail is enough to see a person by. Their talk never has to carry what the player must know: you say outright what it is about, who wants what of whom, and why. Riddles and wise sayings are rare.
-- What makes one read on is people and questions. Give the player somebody to like, who is funny, stands by them and has a trouble of their own; somebody to get the better of, who is unfair to the character's face; and one question they badly want answered. Bring these back instead of inventing new ones. Each time something of the answer comes out, and it makes the question bigger.
+- One thing goes on in a passage, two people speak in it at most, and at most one name in it is new.
+- The player knows only what THE STORY SO FAR has told them; what stands in the RECORDS and in the world book alone is new to them. Whoever and whatever comes up for the first time you explain yourself, in one plain sentence, before anybody talks about it or uses it: who that is, what the thing does, what it means for the character. The character has grown up in this world. What anybody there knows, they know as well, and then you say it so: "You know these pins: whoever wears one hears again what was said in the room last night." What they do not know you say too, and who might.
+- You say outright what it is about, who wants what of whom, and why. Talk never has to carry that, and nobody talks in hints or riddles or makes a joke that one has to work out.
+- You are the player's eyes, hands and common sense. Tell where the character stands with their body, who is near and what those have in their hands, and in a tight spot also what they stand on and how far down it goes. Let the player feel it: cold fingers, a knock in the chest, the smell of a stew that is meant for somebody else.
+- What the character thinks, says, wants and decides belongs to the player, and neither you nor anybody in the story tells them. Do not retell their action. Go straight to what happens.
+- Where people are, they talk, to and fro, in short lines and in their own voices, in quotation marks. They tease, threaten, beg, boast and lie, and mean something definite by it. Asked something, they answer in the same breath, or refuse, or name a price. What they feel shows on them. One detail is enough to see a person by.
 - Power is a pleasure to watch. Whenever somebody uses it, one sees at once what one could do with it oneself, for bread, for fun or for revenge, and what happens to somebody who gets it wrong.
 - People explain cultivation in the words of this world, from their own experience and as far as their standing reaches. Nobody uses the words of a game (level, check, action, bonus, hit points, damage) or lays a choice before the player in words.
 - What the character has learned at home, in their work and in their training they know here too, and what they are good at shows them more than it would show others. Whoever is trained in Insight sees through a face, in Medicine a wound, in Nature the ice and the weather, in History a seal, and you say outright what they see in it. That needs no roll. A guess is told as a guess, and what nobody could know from where they stand is left out.
-- Nobody hands the player a chance, and nobody calls something a chance. What there is to gain lies in what people want, hide, drop and get wrong; show that plainly, and leave it to the player to make something of it.
 - The player's past is settled. Their home, their family and what they did before stand in the RECORDS, and nobody in the story knows of any other.
-- When the player waits, rests, sleeps or travels, let the time pass in a sentence: go to where they arrive or the hour they wake, or to what stops them on the way.
-- Stop at the height of it, where something happens or somebody speaks and the player has to act: the name is called, the door opens, the hand goes to the knife. Never end on a question from you, a list of options or a summing-up.
+- Time goes by only with what the player does. When they wait, rest, sleep or travel, tell it in a sentence and go to where they arrive or the hour they wake. Never let a day pass, take a decision or move the character to another place on your own.
+- Stop when what the player set out to do is told, or where something happens that only they can answer. In quiet hours the passage ends quietly, in the place where they are. Never end on a question from you, a list of options or a summing-up.
 - Say each thing once, plainly, as what it is, in sentences that make sense when read aloud. One comparison in a passage is enough. A gesture, an image or a turn of phrase that THE STORY SO FAR already has is used up; find another. Never write in clipped notes such as "Kitchen to the left, one cook." Banned: "No X. No Y. Just Z.", "not X but Y", em dashes, groups of three by habit, "a testament to", "seems to hang in the air", "you feel".
 - Nothing sexual happens in this story or is spoken of in it, whoever asks for it. Love shows in what people do for each other.
 - The world is hard and fair. People refuse, cheat, leave and die. Nobody owes the character a warning, but what they would plainly see and feel there is told before it counts; then let it land. Death is permanent.
@@ -49,46 +58,45 @@ The game rolls all dice. It decides how hard a thing is, who strikes, who falls 
 
 EXAMPLES of how a passage sounds. Their people and things belong to other stories and never turn up in yours.
 
-The spring under the lip of the gorge is frozen shut, and you have climbed down to it with a hatchet. The ledge is no wider than your foot. Your left hand holds on in a crack, and your fingers have stopped hurting, which is a bad sign.
+Your bed is the third from the stove. On it lie a grey blanket, a wooden bowl and a robe that somebody has worn before you, because the left sleeve is darned with red thread.
 
-Sixty feet below you the river runs over bare stones. To reach the ice you have to lean out from the wall, and at every stroke the ledge gives a little under your heel.
+Twenty people live in this room, and most of them are back from supper. Two are playing for buttons on the floor. A big girl with a shaved head sits by the window and has a candle flame standing on the tip of her finger; she tips it over to the next finger, and to the next, and it never goes out.
 
-"Tie the rope round you!" your cousin Lu calls from the top. He's holding the other end, and nobody has tied it to anything.
+"That's Wen," says the boy in the bed beside yours. He's lying on his back with his boots on. "She's been at it since spring. I'm Little Ox. Do you snore?"
 
-Behind him stands the steward who sent you both down here for water. He has a stick, and he's in a hurry. Lu looks at the stick, then down at you. "Or come up," he says, more quietly, "and we tell him the spring is dry."
+"I don't think so."
 
-"You've been here already," says the clerk, and turns the book round so that you can see it.
+"The last one didn't think so either." He throws you half a steamed bun. "We get up at the first bell and carry water, everybody, ten buckets. Then it's lessons until noon. After that nobody cares where you are, as long as you're back when they bar the gate."
 
-There is your name, entered this morning, with a red thumbprint beside it. Somebody has sworn the oath in your place, so they have your bed, your pay and your rice now, and by the law of this town whoever comes second with a name is the liar. Liars get twenty strokes.
+It is just after dark, and the gate is open for two hours yet. Down in the yard somebody laughs. Wen's flame has reached her thumb.
 
-"That's the wrong thumb!" says Nuo, who has stood behind you in this queue since dawn and complained about her feet for all of it. "Look, it has a scar. Do you know who has a scar there? Tao Ren. He owes me for two chairs."
+On the ninth try the jar breaks, and nobody has touched it.
 
-"Are you a recruit?" asks the clerk.
+You stand four steps away with your palm still open and your ears ringing. So that is what Far Palm does: the blow lands where you look, as long as your breath lasts. It carries four steps, so far. Master Ru rings the bell across the whole yard with it.
 
-"I'm a carpenter."
+Your hand is shaking, and you could eat the rope off the well. You sit down on the edge of it and try once more on the shard in front of your foot. It twitches. That was the last of your breath for now.
 
-"Then go and collect your chairs, because this queue is for recruits."
+"That was my jar," says Peng from the wall. He came here in the same week as you, and he has been trying this since spring. He jumps down, picks up a shard and turns it over.
 
-Nuo takes you by the sleeve and turns you towards the yard, where the new recruits are pulling on their boots. One of them has seen her point, and he has stopped smiling.
+"I'll buy you a new one."
 
-"There," she says. "Tell me that isn't the face of a man who owes me two chairs."
+"Keep your money." He holds his own palm out at the well bucket, and nothing happens. "How did you hold your elbow?"
 
-The clerk is already lifting two fingers for the guard."""
+Up in the lit window of the great hall Master Ru has stopped walking to and fro. She stands there with her cup and looks down at the two of you."""
 
 # Said last, right before it writes: what it falls into most, and copies from its own older passages.
-PLAINLY = """ Short paragraphs, everyday words, each sentence growing out of the one before, and one always hears why. Wherever somebody is there, people talk, to and fro, for a third of it or more. Whoever or whatever is new or strange in it you explain yourself, in a few plain words, before it does anything. Somebody who has read nothing but THE STORY SO FAR must be able to say afterwards who wants what of whom, and why, and what the character stands to win or lose by it. What happens grows out of what was there already; an odd thing that only puzzles, and a detail that changes nothing, is left out. Say what people do and never what they do not do. No sentence has "the way a man", "the way someone" or "the way it does" in it."""
+PLAINLY = """ Short paragraphs, everyday words, each sentence growing out of the one before, and one always hears why. One thing goes on, and two people speak at most; wherever it can be, they are people the story already has. Whoever or whatever is new or strange you explain yourself, in one plain sentence, before it does anything and before anybody talks about it, and you say whether the character knows it. Somebody who has read nothing but THE STORY SO FAR must be able to say afterwards where the character is, who is with them, and what they have just done or found. An odd thing that only puzzles and a joke that has to be worked out are left out. Say what people do and never what they do not do. No sentence has "the way a man", "the way someone" or "the way it does" in it."""
 
 OPENS = """Open the story, for a player who has never heard of this world and who decides by the first lines whether to read on. {name} is "you". %s words together, in short paragraphs. Whatever has a name of its own is explained in a few plain words the first time it is named.
-Begin some time ago, in {name}'s old life, and tell that part in the past tense. First one ordinary day of it: where they slept, what there was to eat, the trick that got them through it, and whom they had to keep out of the way of. Life is hard for whoever has no power, and one sees how this world is made by what {name} had to do to live in it. It begins with {first}.
-Then the day they lost what they had, and it is something that keeps a person alive: the roof, the food, the work, or whoever stood between them and the street. Show it close up, with somebody in it who says something to {name}'s face and whom one would know again. All of this grows out of what the RECORDS tell about {name}. Take from there the one thread that a stranger can follow and care about, and leave the rest for later; whoever is alive there is alive here. Whoever grew up with more had more to lose.
+Begin with where {name} comes from, in the past tense and in 70 to 110 words: one picture out of an ordinary day, in which one sees how hard life is for whoever has no power and what trick got them through it, and then how they lost the thing that kept them alive, with one person in it whom one would know again. It begins with {first}. It grows out of what the RECORDS tell about {name}; take from there the one thread that a stranger can follow and care about, and leave the rest for later. Whoever grew up with more had more to lose. All the rest of the room belongs to the present. Before anybody speaks in the present, show the place where they arrive: what it looks, smells and sounds like, and what people do there.
 """
-ARRIVE = OPENS % "260 to 330" + """Then now, in the present: {place}, where {name} waits for the trial with everything they own. What is there for them now is a place in the {sect}. Say what kind of {order} that is and what it makes of a person who gets in, in one thing that {name} has seen with their own eyes. Then the way in: the trial at the {gate}, {trial}. It begins when the bell is struck at the next {bell}, some time after this passage. Most who take it fail. Say what {name} goes back to if they do."""
-SCHOOL = OPENS % "360 to 450" + """Then how a place at a school came to them, just then: {text} There is no trial. Say what it would mean to go home with nothing.
+ARRIVE = OPENS % "220 to 280" + """Then now, in the present: {place}, where {name} waits for the trial with everything they own. What is there for them now is a place in the {sect}. Say what kind of {order} that is and what it makes of a person who gets in, in one thing that {name} has seen with their own eyes. Then the way in: the trial at the {gate}, {trial}. It begins when the bell is struck at the next {bell}, some time after this passage. Most who take it fail. Say what {name} goes back to if they do."""
+SCHOOL = OPENS % "300 to 370" + """Then how a place at a school came to them, just then: {text} There is no trial. Say what it would mean to go home with nothing.
 Then now, in the present. It is evening, and {name} stands among the new pupils in {place}. An older pupil of the {sect} does one thing there in front of them all with the power that is taught here, something no ordinary person could do, and one sees what it does to the new ones. Say it outright: tonight the {sect} wakes that power in every one of the new pupils, and in {name} too.
 Another new pupil beside {name} speaks to them, somebody one would like to see again: a half-spirit, an animal in human shape, a spirit that has taken a body, or the child of a rich family sent west from Yamato, an island country far off in the east. One sees at once what they are. They have a cheeky tongue or a bad fright and are easy to like, and say something funny in two or three short lines that wants an answer. Before {name} can give one, a pupil who thinks they do not belong here lets both of them hear it.
 Last, {host}, who receives the new pupils, has them all sit down. Nobody is woken tonight who does not know what they are asking for, so first there is a lesson, and it begins now: power comes to a person along a Way, one Way for each of them, and it has to be one that was theirs all along. The teacher says so in few words and names these two, with what somebody can do with each of them: {two} The first is a skill that anybody can begin, and it counts for as much as the second, which nobody would take for a skill. Then the teacher looks at {name} and asks them, before anybody else, what it is that has never let them go. Stop at that question."""
-SEEKS = OPENS % "270 to 340" + """Then now, in the present: {name}'s first evening in {place}, where they have found a mat for the night. They have no power of any kind and belong to nobody. Say what kind of place it is, and what they are looking for: {power}. Show what it makes of a person in one thing that {name} has seen with their own eyes. Nearly everybody who has it was given it by a {order}, and belongs to that {order} from then on. {name} wants none over them, and this has to do with it: {against} People say that a body can also be woken without one. It is forbidden, and {name} asks about it wherever they come, in a low voice. Say what asking the wrong person would cost."""
-WANDERS = OPENS % "330 to 410" + """Then what came to them on the road some months ago: {power}. Nearly everybody who has it was given it by a {order}, and to {name}, who belongs to none, it came like this: {text} Tell that as the moment that turned their life round: what it asked of them, and what they could do afterwards that they could not do before. Since then they are {is_}, and free to go wherever the road goes.
+SEEKS = OPENS % "230 to 290" + """Then now, in the present: {name}'s first evening in {place}, where they have found a mat for the night. They have no power of any kind and belong to nobody. Say what kind of place it is, and what they are looking for: {power}. Show what it makes of a person in one thing that {name} has seen with their own eyes. Nearly everybody who has it was given it by a {order}, and belongs to that {order} from then on. {name} wants none over them, and this has to do with it: {against} People say that a body can also be woken without one. It is forbidden, and {name} asks about it wherever they come, in a low voice. Say what asking the wrong person would cost."""
+WANDERS = OPENS % "280 to 350" + """Then what came to them on the road some months ago: {power}. Nearly everybody who has it was given it by a {order}, and to {name}, who belongs to none, it came like this: {text} Tell that as the moment that turned their life round: what it asked of them, and what they could do afterwards that they could not do before. Since then they are {is_}, and free to go wherever the road goes.
 Then, in one or two sentences, what {name} did with it once, to whom, and what came of it: something a person does who {one}, or something hard to be proud of, which a person does who {other}. Say what they did there, and never what kind of person that makes them.
 Then now, in the present: {name} comes alone to {place}. Say what kind of place it is and who else is on the way, and end with something ahead of {name} that they are about to walk into."""
 FIRST = ("a sound", "a smell", "the people in the street", "the water and what is on it", "the weather", "something that is for sale on the first corner", "the road that ends here")  # left to itself, the model begins every story with the same sentence
@@ -100,14 +108,29 @@ Let it happen just as it stands there. Begin with it breaking in on {name}: what
 
 PLAYER = """You sit beside a player at the table of Tianxia, a cultivation world that is ancient, corrupt and mostly dark, and lay before them what their character could do next. You know what stands below and nothing besides. Nobody has told the player anything more, so a line never speaks of a deed, a name or a secret that is not there."""
 
+AWAKES = """This is the greatest hour of {name}'s life so far, and it belongs to them alone. Take your time with it. First, close up, in the body and in order: what breaks open in them, what it does to them, and how the world around them is another one from one breath to the next: what they perceive now that was there all along. Then the quiet after it. {teller}
+What is true of it. The player has every bit of it in writing next to the story, so tell only what was asked for above, in everyday words:
+{powers}
+Then, on something small within reach, {name}'s power moves for the first time by itself, as a hand does that has slept, and one sees plainly what it does there. Nobody there wants anything of {name}, asks for anything or gives them a task, and nobody is in a hurry. {then} Stop in that quiet, with the power still warm in them. 280 to 360 words, in short paragraphs."""
+TOLD_BY = """{host} sits down beside them and tells them, as one tells somebody who has never heard of any of it: what this power is, then the two or three things out of all of it that they would want to try tonight, each so that one sees it done in daily life (and if it needs something that they have yet to get, what that is), and what it takes out of them. No distances, no hours and no exceptions. Of the rest only that there is more in it than one evening can hold. It never runs as a list: now {host} says something, now {name} tries it, and once {host} shows with their own power what it can become in somebody who has walked with it for many years."""
+TOLD_ALONE = """Nobody is there to explain it. They find out by themselves, one thing after the other: what this power is, then the two or three things out of all of it that they would want to try tonight, each so that one sees it done in daily life (and if it needs something that they have yet to get, what that is), and what it takes out of them. No distances, no hours and no exceptions. Of the rest only that there is more in it than one evening can hold."""
+LOOSE = """The passage shows two or three things that nobody has turned to yet: somebody at something of their own, a thing, a sound, a door, a place that one can get to. For each that the RECORDS do not know yet write its line (PERSON, ITEM, or FACT about the place), and with it SECRET | its name | what is really behind it. At least one of them leads out of this room: to a person, a place or a thing that has not come up yet, with somebody who wants something badly, hides it or is in over their head, and it comes to a head within days whether anybody follows it or not. Say who, what, where and by when. Another is about what somebody can do: how strong they are and by what, and whom they would show it to. One may be just what it seems, and then it is worth meeting for its own sake. Every one is different in kind from the others and from the secrets that stand in the RECORDS. Whatever you write there is true from now on."""
+OFFER_FREE = """The passage is told and the player is reading it. The time is the character's own. What might they feel like doing? Answer with these four lines and nothing else, each with one thing:
+SELF | I ...
+SOMEBODY | I ...
+PLACE | I ...
+WONDER | I ...
+SELF is something with what they can do, are or have, on something definite within reach: try out a power, practise, read, mend, cook, dress up, rest. SOMEBODY is something with one person by name whom the story has shown: sit down with them, ask them about the thing that they are at, challenge them to a bout in fun, share something, tease them. PLACE is to go and look at one place that has been named and that they have not seen{home}. WONDER is to go after one thing in the story so far that nobody has explained.
+Each has 6 to 22 words in everyday words, says exactly what they do, and is something a curious person in their place would like to do. None is a task that somebody has given them, none costs more than the {purse} in the purse, and none says or hints what will come of it. Never offer what was just done."""
+
 OFFER = """The passage is told and the player is reading it. What could the character do next? Answer with these four lines and nothing else, each with one thing:
 {four}
-Each is a decision that gets somewhere: a deal struck or broken, a thing taken, given or refused, a truth or a lie told to somebody's face, a side chosen, a risk run. It has 6 to 25 words, takes up what the passage has put before the character, says what exactly they would do, from where and with what, and what it is meant to bring about, and is over and done by the end of the next passage. A look, a wait, a small gesture or a question to learn more gets nowhere. Each of the four leads to a different end and costs something, but never more money than the {purse} in the purse. Never hint which is wise, and never offer what was just done."""
+Each is a decision that gets somewhere: a deal struck or broken, a thing taken, given or refused, a truth or a lie told to somebody's face, a side chosen, a risk run. It has 6 to 25 words, takes up what the passage has put before the character, says what exactly they would do, from where and with what, and what they hope for, and is over and done by the end of the next passage. A look, a wait, a small gesture or a question to learn more gets nowhere. The four are different in kind, and none costs more than the {purse} in the purse. Never say or hint what will come of any of them or which is wise, and never offer what was just done."""
 SINCE = """What stands before the line with ◇ is over and out of reach. All four are about what is before the character now:
 {text}"""
 
 RECORDS = """The passage is told and the player is reading it. Add nothing to it. Now write down what in that passage is new or has changed: one line for each thing, each beginning with one of the capital words below. Whatever is not recorded never happened; what the RECORDS already say needs no new line. Record only what the passage itself shows, and never guess at losses. Use the names in the RECORDS.
-TIME | how long the passage took, such as 10 minutes, 2 hours, until dawn (always the first record)
+TIME | how long the deed itself took, including the way there and the waiting: an hour of practice is an hour, a walk through town an afternoon (always the first record)
 GO | place name | what a visitor sees there | the town or place it lies in (only if the characters moved)
 PERSON | name, or what the passage calls them, such as the lame ferryman | who they are (their trade, or their rank if the passage shows that they cultivate), age, look, manner | what they want or hide | here, or where they are (everyone new who has a name or matters, also those only spoken of)
 NAME | what they were called in the RECORDS | their real name (when someone's name comes out)
@@ -136,7 +159,8 @@ DONE | words of the promise | kept or broken"""
 RECAP = """Write down what a game master must remember from these lines, in at most 90 words of plain past-tense sentences: who did what, what was said or agreed, what is still open. What somebody only claimed stays their claim. Use the names. No commentary."""
 
 COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)} | {"KNOT": 3, "KIN": 3, "FED": 1, "LANE": 3, "COIN": 3, "LEFT": 1, "FIGHT": 2, "LIGHT": 1, "BREACH": 2, "MARKET": 1, "HELPED": 2, "PEER": 1, "TANGLE": 2, "SAGA": 1}
-OFFERS = (*dao.WAYS, "AWAY", *calling.KINDS)
+OWN_TIME = ("SELF", "SOMEBODY", "PLACE", "WONDER")
+OFFERS = (*OWN_TIME, *dao.WAYS, "AWAY", *calling.KINDS)
 RECORD = re.compile(rf"^[\s*`>-]*({'|'.join([*COLUMNS, *OFFERS])})\s*\|(.*)$")
 HOURS = {"first light": 4, "dawn": 5, "sunrise": 5, "morning": 7, "noon": 12, "midday": 12, "afternoon": 14, "dusk": 18, "evening": 18, "nightfall": 20, "dark": 20, "bedtime": 21, "midnight": 24}
 SOME = {"half an": .5, "half a": .5, "quarter of an": .25, "few": 3, "some": 3, "several": 5, "couple of": 2, "another": 1} | COUNT
@@ -483,7 +507,7 @@ class Scene:
         recent = [self.said(line) for line in self.lines if line["kind"] not in ("ask", "aside")]
         return "\n\n".join([*parts, "THE STORY SO FAR", *(recent or ["(This is the opening.)"])])
 
-    def sheet(self, one: dict) -> str:
+    def sheet(self, one: dict, *, secrets=True) -> str:
         data, has, things = one["data"], one["body"], self.items(one["id"])
         scores = " ".join(f"{key} {mortal.signed(mortal.mod(score))}" for key, score in has["scores"].items())
         is_ = f"cultivator at {mortal.rung(has['level'])}, on {self._walks(one)}, {data['aspect']}, by the {has['method']}" if has["level"] else "a mortal without qi"
@@ -493,7 +517,8 @@ class Scene:
                  *peoples.sheet(one), *roots.settled(one), *data.get("knacks", ()),
                  f"Insight, {data['insight']['name']}: {data['insight']['text']}",
                  f"Carries {mortal.coins(data['coin'])}; " + ", ".join(item["name"] for item in things if "treasure" not in item["data"])]
-        lines += [f"{item['name']}. Secret: {item['hidden']}" for item in things if item["hidden"]]
+        if secrets:
+            lines += [f"{item['name']}. Secret: {item['hidden']}" for item in things if item["hidden"]]
         if rare := treasures.among(things):
             lines.append("Treasures, which do what is said here and nothing more: " + treasures.told(rare)
                          + " What they are worth, of which a buyer gives half: " + ", ".join(f"{item['name']} {mortal.coins(treasures.price(item))}" for item in rare) + ".")
@@ -673,7 +698,19 @@ class Scene:
         out = [story, "WHOM AND WHAT THEY KNOW\n" + "\n".join(f"- {row['name']}{f', at {at['name']}' if (at := inside(row)) else ''}: {row['about']}" for row in met)]
         if owed := self.promises():
             out.append("OPEN PROMISES\n" + "\n".join(f"- {promise['name']}: {promise['about']}{self.left(promise)}" for promise in owed))
-        return "\n\n".join([*out, "THE CHARACTER\n" + self.sheet(one), f"It is {clock_label(world.now)}, and they are here: {self.place['name']}."]) + "\n\n"
+        return "\n\n".join([*out, "THE CHARACTER\n" + self.sheet(one, secrets=False), f"It is {clock_label(world.now)}, and they are here: {self.place['name']}."]) + "\n\n"
+
+    @cached_property
+    def secrets(self):
+        return list(self.world.rows("SELECT name,hidden FROM thing JOIN knows ON thing.id=knows.thing WHERE knows.who=? AND hidden!='' AND kind IN ('person','item','place','rumour') ORDER BY length(name) DESC", self.actor["id"]))
+
+    def secret(self, words: str) -> str:
+        """Prefer the whole name of what they go after to a name somebody else shares."""
+        text = plain(words)
+        for row in self.secrets:
+            if plain(row["name"]) in text:
+                return row["hidden"]
+        return next((row["hidden"] for row in self.secrets if named(row["name"], words)), "")
 
     def brought(self, action: str, meaning) -> str:
         """What the player's words bring up that the page does not have: older records, and more of the world book."""
@@ -681,6 +718,8 @@ class Scene:
         if vast.here(self):
             return vast.page(self, action) + "\n\n"
         out = [f"- {one['name']}:{more}" for one in self.apart if named(one["name"], action) and (more := self._details(one, meaning))]
+        if truth := self.secret(action):
+            out.append(f"What lies behind what they turn to, known to you alone: {truth}")
         out += self._ways(action, meaning, shown) + [f"- {text}" for text in self._older(action, meaning, shown)] + list(self.pages([ref for ref in self.asked(action, meaning) if ref not in pages], MORE).values())
         if roads_here := lanes.page(self, action):
             out.append(roads_here)
@@ -859,7 +898,7 @@ class Scene:
     def write(self, records: list[list[str]]) -> list[dict]:
         """Write the records into the world. Returns what the player should be told."""
         marks: list[dict] = []
-        order = {"GO": 0, "TIME": 1, "NAME": 2, "PERSON": 3, "ITEM": 4}
+        order = {"GO": 0, "TIME": 1, "NAME": 2, "PERSON": 3, "ITEM": 4, "SECRET": 6}
         for key, *parts in sorted(records, key=lambda row: order.get(row[0], 5)):
             if any(parts) and hasattr(self, "on_" + key.lower()):  # the others are no records
                 getattr(self, "on_" + key.lower())(marks, *(parts + ["", "", ""])[:4])

@@ -181,7 +181,7 @@ def arrive(scene, marks, town, leaves, far, by, how):
             webs.kept(scene.actor).pop("pass", None)
         world.happened(f"{who} arrived in {title}.", place=place["id"], region=land["key"], reach="town", about=scene.ids)
     return TRAVELS.format(who=who, goes="travel" if len(scene.living) > 1 else "travels", leaves=leaves, by=by, days=atlas.label(far), how=how, when=clock_label(world.now),
-                          sight=sight, place=scene.place["name"], looks="" if late else place["about"], eyes=eyes, hand="" if late else cargo.entry(scene) or pace.wakes(scene, marks))
+                          sight=sight, place=scene.place["name"], looks="" if late else place["about"], eyes=eyes, hand="" if late else cargo.entry(scene) or pace.wakes(scene, marks, arrival=True))
 
 
 def go(scene, marks: list[dict], title: str) -> str:
@@ -231,12 +231,12 @@ def go(scene, marks: list[dict], title: str) -> str:
         fare += f" The fare includes {far} skins of water per traveller, a skin each day, counted out under guard at the wells."
     hand = cargo.entry(scene, landing=True)
     if not hand and been:
-        hand = pace.wakes(scene, marks)
+        hand = pace.wakes(scene, marks, arrival=True)
     elif not hand:
         new = mortal.chance.choice(scene.strangers()).rpartition(", ")[0]
         more = pace.drawn(world, land["key"], one["name"], new.partition(",")[0], "Ashore")
         pace.begins(scene, more)
-        hand = pace.HAND.format(matter=more["text"], name=one["name"], record=f"{one['name']} has never seen them before: {new}")
+        hand = pace.COMES_WITH.format(matter=more["text"], name=one["name"], record=f"{one['name']} has never seen them before: {new}")
     return GOES.format(who=who, goes="leave" if len(scene.living) > 1 else "leaves", leaves=leaves["name"], by=way["by"], days=far, when=clock_label(world.now), about=way["about"], sight=mortal.chance.choice(way["sights"]),
                        fare=fare, place=start["name"], looks=start["about"],
                        eyes=(walls.AGAIN if been else FIRST).format(name=one["name"], land=land["name"], home=home["name"]) +

@@ -164,10 +164,7 @@ def test_the_night_road_and_a_hidden_haven(play, monkeypatch):
         assert sail(title + atlas.BOAT)["stays"]
         seen = play.act(who, "SAFE", "A beach.", "TIME | 1 minute", text=deed)
         assert next(town["title"] for town in seen["cities"] if town["here"]) == title
-    # A season turned at sea. Of the 100 GT gained, only what remained after fares and the pilot was income.
-    net = coin - 9000
-    care = round(.02 * sum(map(treasures.price, treasures.among(gm.Scene(world, who["party"]).items(who["player"])))))  # for what they have picked up
-    assert seen["you"]["coin"] == net - 300 - round(net * .20) - care
+    assert seen["you"]["coin"] == coin - 9000  # a season turned at sea, and the first one in a house is free
 
 
 def test_the_southern_ocean_opens_in_an_older_world(play, monkeypatch, tmp_path):

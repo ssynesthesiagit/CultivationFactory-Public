@@ -255,7 +255,7 @@ def _people(scene, crew: dict, cover: bool) -> str:
             world.learns(scene.ids, each)
         if not crew["force"]:
             pace.begins(scene, {"who": threat["who"]})
-            return pace.HAND.format(matter=wants, name=name, record=f"{crew['title']}: {looks} {', '.join(names)}")
+            return pace.COMES_WITH.format(matter=wants, name=name, record=f"{crew['title']}: {looks} {', '.join(names)}")
     if not cover:
         scene.party["data"]["threat"] = threat
     who = "; ".join(f"{who}, {danger.stands(level)}" for who, level in zip(names, levels))
@@ -274,7 +274,7 @@ def _matter(scene, part, *ends):
     name = scene.actor["name"]
     more = pace.drawn(scene.world, scene.land["key"], name, who.partition(",")[0], part, near={*ends} | atlas.near(scene))
     pace.begins(scene, more)
-    return pace.HAND.format(matter=more["text"], name=name, record=f"{name} has never seen them before: {who}")
+    return pace.COMES_WITH.format(matter=more["text"], name=name, record=f"{name} has never seen them before: {who}")
 
 
 def _wayside(scene, town, leaves, at):
@@ -425,7 +425,7 @@ def arrives(scene, marks, camp, far, by, how):
     elif crew["force"] and crew in _strangers(scene) and not any(scene.world.bond(row["boss"], one["id"]) > 0 for one in scene.living):
         met = _people(scene, crew, False)
     else:
-        met = crew["they"] + " " + pace.wakes(scene, marks)
+        met = crew["they"] + " " + pace.wakes(scene, marks, arrival=True)
     return ARRIVE.format(who=listed(scene.living), camp=camp["title"], title=camp["band"], days=atlas.label(far), by=by, how=how, about=camp["about"], met=met)
 
 

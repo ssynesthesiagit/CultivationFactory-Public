@@ -166,6 +166,9 @@ button.master[aria-pressed="true"] { border-color: transparent; background: var(
 .lines, .now { display: grid; gap: var(--space-4); }
 .now:not(:empty) { margin-top: var(--space-4); }
 .choices { display: grid; gap: var(--space-2); }
+.waking { min-width: 0; padding: var(--space-4); border: 1px solid var(--cf-line); border-radius: var(--cf-radius); overflow-wrap: anywhere; }
+.waking .entry, .choices .act-row button { min-width: 0; white-space: normal; text-align: left; }
+.waking button { justify-self: start; }
 .choices:not(:empty) { margin-top: var(--space-5); }
 .choice { justify-content: start; padding: var(--space-3) var(--space-4); font-weight: 500; font-size: var(--text-md); line-height: 1.4; text-align: left; }
 .turning { display: grid; gap: var(--space-2); padding-block: var(--space-4); }

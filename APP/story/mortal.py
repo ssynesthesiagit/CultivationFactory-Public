@@ -93,29 +93,10 @@ def lands(key: str) -> list[str]:
 
 
 @lru_cache(maxsize=None)
-def _births(key: str, own: str = "") -> dict[str, dict[str, list[list[str]]]]:
-    """``own``: the house whose name no reason may have, because they go to another one."""
-    text, out = (REGIONS / f"{key}_births.md").read_text(encoding="utf-8"), {}
-    for title, body in re.findall(r"^## (.+)\n((?:.+\n?)+)", text, re.M):
-        for line in body.splitlines():
-            part, _, words = line.partition(" | ")
-            if not (own and part == "reason" and own in words):
-                out.setdefault(title, {}).setdefault(part, []).append(words.split(" || "))
-    return out
-
-
-def births(key: str, background: str) -> dict[str, list[list[str]]]:
-    """The homes, the reasons to take the trial and the families that fit a background. A home or a reason that tells of kin has them behind it."""
-    own, common, land = {}, {}, region(key)
-    for every in (_births(each, "" if land["house"] == land["key"] else region(land["key"])["sect"].split()[-1]) for each in lands(key)):  # what a land within another says of anybody goes before what the other says of a background
-        common |= every["Anybody"]
-        own = {part: rows for part, rows in own.items() if part not in every["Anybody"]} | every.get(background, {})
-    return {**common, **own, **({"reason": [one for one in common["reason"] if len(one) == 1]} if "kin" in own and "reason" not in own else {})}
-
-
-def plain(rows: list[list[str]]) -> str:
-    """One of them that leaves the kin open."""
-    return chance.choice([one[0] for one in rows if len(one) == 1])
+def births(key: str) -> dict[str, list[dict]]:
+    """The lives that begin in a land, by background. Each is one piece: a home, a reason to leave it, what speaks against having a master, and everybody they have."""
+    text = (REGIONS / f"{key}_births.md").read_text(encoding="utf-8")
+    return {title: [dict(line.split(" | ", 1) for line in life.splitlines()) for life in body.strip().split("\n\n")] for title, body in re.findall(r"^## (.+)\n((?:(?!## ).*\n?)+)", text, re.M)}
 
 
 def outside(land: dict) -> list[str]:
@@ -157,7 +138,7 @@ def draw(region_key: str, background: str | None = None, taken=()) -> dict:
     printed = re.search(r"purse.*?\((\S+) (\w+)\)", "; ".join(past["equipment"]))  # two backgrounds bring a purse of their own
     return {
         "region": land["key"], "sect": land["house"], "name": name["name"], "hanzi": name["hanzi"], "meaning": name["meaning"], "lean": lean,
-        "age": chance.randint(16, 20), **_born(land, births(region_key, past["name"]), name["name"].split()[-1]),
+        "age": chance.randint(16, 20), **_born(land, chance.choice(births(land["key"])[past["name"]]), name["name"].split()[-1]),
         "background": past["name"], "wealth": past["wealth"], "abilities": scores,
         "bought": bought, "rise": first[0], "rises": past["abilities"],  # what the birth page needs to spend the points anew
         "trained": list(dict.fromkeys(trained)),
@@ -173,15 +154,12 @@ def called(land: dict, dice: random.Random, lean: str, taken=(), styles=("double
     return {key: join.join((house[at], given[at])) for at, (key, join) in enumerate((("name", " "), ("hanzi", ""), ("meaning", ", ")))}
 
 
-def _born(land: dict, fits: dict, own: str) -> dict:
-    """Where they come from, why they came for the trial, what would keep them from it, and everybody they have, alive or dead, by name, so that nobody has to make them up later."""
-    home, *here = chance.choice(fits["home"])
-    reason, *told = chance.choice([one for one in fits["reason"] if not here or len(one) == 1])
-    text = chance.choice(told or here or [one for one, in fits["kin"]])
+def _born(land: dict, life: dict, own: str) -> dict:
+    """The life, with a name for everybody in it, alive or dead, so that nobody has to make them up later."""
     given = {}
     for key, lean in (("man", "m"), ("woman", "f"), ("boy", "m"), ("girl", "f")):  # no two of a family have the same
         given[key] = next(name for name in iter(lambda: called(land, chance, lean)["name"].split()[-1], None) if name not in (own, *given.values()))
-    return {"home": home, "reason": reason, **({"place": plain(fits["place"])} if "place" in fits else {}), "kin": text.format(**given), "kin_names": [name for key, name in given.items() if f"{{{key}}}" in text], "against": chance.choice(fits["against"])[0]}
+    return {**life, "kin": life["kin"].format(**given), "kin_names": [name for key, name in given.items() if f"{{{key}}}" in life["kin"]]}
 
 
 @lru_cache(maxsize=1)

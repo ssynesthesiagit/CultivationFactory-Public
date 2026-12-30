@@ -183,16 +183,18 @@ def test_whoever_would_use_force_has_their_way_or_strikes_and_hate_comes_back(pl
     threat = lambda: world.thing(who["party"])["data"].get("threat")
 
     def settled(*told, **does):
-        """The matter is over, and others come until one of them would use force."""
-        seen, first = None, len(play.asked)
-        while not (seen and threat()):
-            scene_is(play, who, 1)
-            seen, told = play.act(who, *told, "It is settled.", "Somebody comes.", "TIME | 1 minute", **does), ()
-        assert "Nobody strikes yet" in play.asked[-2]
-        return seen, next(one for one in play.asked[first:] if "Write the passage now" in one)
+        """Settle the matter, then ask for the next encounter on the road."""
+        scene_is(play, who, 1)
+        play.act(who, *told, "It is settled.", "TIME | 1 minute", **does)
+        answer = play.asked[-2]
+        assert not threat()
+        seen = play.act(who, "Somebody comes.", "TIME | 1 minute", kind="skip", text="")
+        assert threat() and "Nobody strikes yet" in play.asked[-2]
+        return seen, answer
 
     with world.saving():
         world.change(who["player"], data=world.thing(who["player"])["data"] | {"trial": "refused"})
+    monkeypatch.setattr(gm.Scene, "out", property(lambda self: True))
     strong(0)
     settled()
     first = threat()["who"]
@@ -226,7 +228,7 @@ def test_whoever_would_use_force_has_their_way_or_strikes_and_hate_comes_back(pl
     assert play.act(who, "They laugh.", "TIME | 1 minute", text="I look at the sky.")["fight"]["sides"] == seen["fight"]["sides"]  # nobody gets away by talking on
     luck(True)
     scene_is(play, who, 1)
-    assert not play.act(who, "You are over the wall.", "Rain.", "TIME | 1 minute", text="I climb the wall.")["fight"]
+    assert not play.act(who, "You are over the wall.", "TIME | 1 minute", text="I climb the wall.")["fight"]
     with world.saving():
         world.feels(foe["id"], me, danger.fight.HATE, "got away from them")
         world.change(foe["id"], data=world.thing(foe["id"])["data"] | {"fought": 0})
