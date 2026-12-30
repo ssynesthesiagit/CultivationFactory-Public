@@ -1,6 +1,6 @@
 """Things worth stopping for."""
 import json
-from story import atlas, gm, lessons, manuals, mortal, tongues, writing
+from story import atlas, gm, lessons, manuals, mortal, papers, tongues, webs, writing
 from story.world import DAY, HOUR
 from tests.story_play import disciple, play
 
@@ -16,6 +16,8 @@ def test_in_passing_only_at_dawn(play, monkeypatch):
     name, row = next((n, r) for n, r in lessons.every().items() if r["land"] == "empire" and r["when"] == "dawn")
     monkeypatch.setattr(lessons, "homes", lambda *_: {name: lessons.town(scene)})
     monkeypatch.setattr(tongues, "overheard", lambda scene: "")
+    monkeypatch.setattr(papers, "find", lambda *_: "")
+    monkeypatch.setattr(webs, "glimpse", lambda *_: "")
     dice = mortal.chance.randrange
     monkeypatch.setattr(mortal.chance, "randrange", lambda *args: 0 if args == (2,) else dice(*args))
     scene.party["data"]["scene"] = 0

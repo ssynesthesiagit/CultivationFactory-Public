@@ -127,3 +127,133 @@ The {other} owe the return of six hostages to the {one} before snow shuts the pa
 Done: The snow came in the night. Six people have winter lodgings and the {other} have sworn to follow the {one} in all their quarrels.
 Failed: The six slept in the tea shed under a pile of saddlecloths. The last of them got over with snow on one shoulder.
 Since: The {other} must muster their fighting disciples in {town} whenever the {one} send for them.
+
+## A Floor for the Eyes
+small | friends
+The best basket men of the {other} have lost their nerve since a fall. The {one} need them on the high road out of {town}. They get a scene painter to stretch painted canvas just under the planks. He lowers his picture of solid earth a hand each day. By the time the men see the bottom both houses have agreed to keep a rescue crew below.
+- A man on his belly is putting daisies into a crack.
+- The basket men have started taking both hands off the rail to peel their eggs.
+- A goat fell through the road and stood there eating the road.
+> The paint pot | The man mixes real dust from the approach into the paint so a porter sees no break at the edge.
+> The windlass | The handle has a fresh chalk mark for each morning. Below the cloth a crew from {home} practises catching sacks.
+> The pay bench | The {other} have offered half the hire of the crew in exchange for a share of every high load the {one} send out.
+Done: They rolled up the meadow today. The first man over threw down a daisy for the catchers.
+Failed: A gust sent the meadow straight up. The men took the low road. The daisies went over the pass.
+Since: The {one} and the {other} keep a joint crew under the high walk at {town}.
+
+## A Turn With Father's Lamp
+small | none
+A salt cutter from Baikeng died owing the {other} a season of work. They keep his watch lantern at {town} as a pledge until his widow pays. His mates among the {one} each hire the lantern for a minute of mourning. They pass it hand to hand through a whole shift so his widow can take the last turn and walk away with it.
+- Men in salt coats are changing a silver piece into the smallest money going.
+- A queue for a lamp runs right round the cookshop.
+- A widow has brought her husband's old coat to work.
+> The money board | The changer has cut a minute's rent for each man from the burial purse of the {one}.
+> The lamp bench | The keeper must stay to collect from each new hand. He has been drinking tea all morning and is hopping on one foot.
+> The privy steps | The widow waits here in her husband's coat. The last man in line has shown her how to lift the lamp clear of its chain.
+Done: Father got home for supper. His lamp smells a little of the privy.
+Failed: The keeper sent for a pot. The line gave up about dinner.
+Since: The salt cutters at {town} light their dead mate's lantern at every change of shift.
+
+## A Link as Big as a Stool
+great | head
+The head of the {other} buys cheap charcoal and keeps the difference on every chain hung at {town}. The {one} lost a caravan to a broken link. They send a Heitan smith to forge a seat of honour from the next delivery. He leaves the cold join under the cushion and invites the chain inspectors to watch the ruler sit down.
+- The smith has ordered a cushion with a hole in the middle.
+- A chair is cooling in the street. Four men are keeping it upright.
+- Chain inspectors have borrowed the front bench at a feast.
+> The forge | A cut through the old link shows a grey heart. The smith has saved a lump of the new fuel beside it for comparison.
+> The chair legs | The legs slide apart under a load unless the ring round them holds. Its ends came out of the fire barely red.
+> The feast bench | The {one} have laid the full Heitan bill under each bowl. The delivery man beside the ruler has the receipt for half.
+Done: The head of the {other} went down hard. The new one took office standing up.
+Failed: The ruler sat on the floor with the smiths and fed the bills to the fire.
+Since: The new head at {town} sits on the first link of each order before paying.
+
+## Love Letters by the Pound
+small | foes
+A clerk of the {other} sells the courtship letters of their allies the {one} to a comic singer at {town}. To find the buyers the {one} hire a fence keeper from Fengkou. He lets a fresh letter blow loose at every copy desk. Each gives a different weight for the beloved. They bring the offended families to the song.
+- A clerk is climbing a thorn hedge with his sleeves rolled up.
+- A singer keeps breaking off to ask how much a mule weighs.
+- A whole row of aunties has paid to sit close enough to spit.
+> The hedge | The keeper has a list of desks and weights. He has crossed off the lightest lady after fishing her out of the thorns.
+> The rehearsal | The singer's copy says the beloved weighs as much as two pack mules. The clerk has priced the next verse underneath.
+> The front row | The {one} have seated the clerk's own aunts beside the lady's kin. His seal is on their old letters too.
+Done: The singer got as far as the second mule. The two houses now send each other blank paper.
+Failed: The singer sang about his own weight. Everybody agreed he was a little on the light side.
+Since: At {town} even a wedding invitation from {home} goes back unopened by the {other}.
+
+## How Far a Cough Can Go
+great | serves
+The {one} want command of the scattered guards of the {other}. They hire a breath teacher to link the listening holes above {town} with lengths of reed. She times a call for help to the evening in-breath. Her own pupils answer from every post before the guard captain gets his boots on. The frightened elders put the whole watch under her house.
+- Reed sellers have sold out of straight lengths.
+- Somebody high up is coughing into a funnel. A dog far below answers every time.
+- The captain has had his boots split down the back.
+> The listening hole | Fresh reed joints lead from the funnel to the guard posts. Little flaps hang open only when the mountain draws in.
+> The dog pen | A pupil of the {one} feeds the dog each time he hears a practice call. He has a bundle of watch coats here.
+> The captain's stool | The captain must run the whole stair to sound the alarm. The elders have promised command to whoever can wake every post in one breath.
+Done: We had help before we knew we needed it. The guards now take orders from {home}.
+Failed: The dog answered the call for help half a breath early. The captain made the elders look down.
+Since: The {other} send their guards to the breath teacher of the {one} for orders at dusk.
+
+## A Key in the Wedding Cake
+small | none
+A smith of the {other} at {town} jilted the woman who taught him his trade. Now he sells copies of her marriage locks. The {one} hire her to bake his old practice keys into the cakes for his biggest order. At the wedding each couple tries a key on the next couple's lock. The {one} have her good locks ready.
+- A baker has chipped his best knife cutting a sample.
+- The wedding party has been asked to sit in pairs facing strangers.
+- A woman from Tiesuo has come with a very heavy cake stand.
+> The oven lip | Every cake has the same little iron tooth sticking out. The baker says to pull it by the ribbon.
+> The smith's apron | His old teacher has picked out the pattern he used to practise. It fits every lock on the apron.
+> The cake stand | Inside are locks with different cuts paid for by the {one}. The teacher gets the smith's stall if she can make the guests change locks.
+Done: Forty couples opened each other's locks before dinner. The smith went home with the cake stand.
+Failed: The smith recognised his teacher's baking and served pears. Nobody would eat a thing she brought.
+Since: Wedding guests at {town} try the neighbour's key before they cheer.
+
+## Flour on the Window Sill
+small | friends
+The {other} have grain for a month at {town} and the mill shaft has split. They dare tell nobody how little meal is left. The {one} send round toy copies of the roof mills of Fengkou. They fit a real stone into each and collect a spoonful from every sill for the public oven. The {other} open the grain store to their new partners.
+- A toy seller has taken to measuring windows.
+- The doll mills are wearing out their little wooden teeth.
+- People are getting a hot roll apiece at a shuttered bakery.
+> The mill loft | The shaft is bound in wet hide. Under it the miller is sweeping flour out of old mouse runs.
+> The toy bench | The {one} pay for each pair of stones that can grind a fistful before noon. The toys stand facing into the evening draught.
+> The oven door | The {other} have sent the grain keys down in a roll basket. The baker has promised a share to every working window.
+Done: The mill stands idle. The town ate hot bread and the toy seller has a seat on the grain board.
+Failed: The miller pawned his share for a new shaft. The toys are back to grinding chalk.
+Since: The {one} and the {other} send grain round to the window mills of {town} together.
+
+## Something Knocks Back Twice
+great | war
+The {one} want the timber train held by the {other} at {town}. They find a trunk at Linbian with a hungry thing inside. They teach it to knock twice for meat and slip it among the seized logs. When the guards hear the supper knock and split it open the {one} rush the yard behind it.
+- A listener has put both hands over his ears and gone home without his fee.
+- A butcher pushes strips of lung into a knot hole with a rod.
+- The timber guards have brought out their long axes.
+> The raft lashings | A trunk rides high among the green ones. The listener has scratched a mouthful of teeth on its underside.
+> The meat stall | The butcher taps twice before each feed. The hollow trunk answers even when he strikes the supper board across the yard.
+> The wood stacks | Spearmen of the {one} lie between the stacks with wedges for the gate. Their orders say to wait for the first scream.
+Done: It ate the axe head first. By the time the guards drew steel the yard was full of men from {home}.
+Failed: The listener came back with a live pig. The log rolled after it all the way out of town.
+Since: The {other} fight to recover the timber yard from the {one}. Both sides pay listeners double.
+
+## The Bottom of the Bargain
+small | none
+The {other} owe the {one} for a load of herring from Haiwei. They mean to leave {town} with the money at dawn. A caulker in the pay of the {one} buys up their empty fish tubs for a song. He knocks the bottoms out and lays them under the wheels of their carts. The first load down drives a wheel into each hoop. His mates offer to lift for the sum owed.
+- An old sailor is trying barrel hoops round a cart wheel.
+- A man has paved the muddy part of the yard with round wooden lids.
+- Six men with lifting poles have turned their beds to face the yard and ordered breakfast.
+> The cooper's bench | The hoops still hold a hand's breadth of tub. The sailor has chosen the ones just wider than a wheel rim.
+> The mud | A lid tips under a heel. Under it an open hoop sits deep enough to catch the iron tyre.
+> The inn window | The lifters have the herring bill of the {one} between them. The caulker gets the tubs back when the bill is paid.
+Done: The fish money came up out of the mud before the wheels did.
+Failed: The drover laid planks over the lids. The lifters are still in bed.
+Since: At {town} the {one} get their fish money before the last tub is emptied.
+
+## The Thumb Under the Table
+small | foes
+The {other} boast that they can read any bargain struck inside a Lingjiao sleeve. Their partners the {one} suspect a broker of selling the price. At {town} they put a man with a wooden thumb inside the sleeve. He offers a ruinous price with it and makes his real offer against the seller's ankle. The {other} try to beat the high bid in public.
+- A carver is painting a thumbnail the colour of a bad plum.
+- Two dealers have kicked off their shoes in the cold.
+- A mule owner is asking for a witness with good ears.
+> The sleeve rack | A pinhole opens on the broker's side. He has a clear view of the purple nail.
+> The foot rail | The seller has chalked the true sum under the rail with his toe. It comes to a tenth of the finger price.
+> The witness stool | The broker has whispered the higher sum to the {other}. The man of the {one} wants the witness to repeat it before the sleeve comes off.
+Done: They paid the price of a string for a mule with wind. The old partners parted on foot.
+Failed: The mule bit the false thumb off before the bidding. The broker gave back the sleeve money.
+Since: The {one} and the {other} bid against each other barehanded at {town}.

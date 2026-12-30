@@ -13,7 +13,7 @@ import json
 import random
 import re
 
-from . import dead, ages, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, country, courses, crossing, danger, dao, days, doors, families, fight, forbidden, forming, great, groves, halls, heaven, heights, herbs, inns, insight, journal, jungle, lanes, libraries, manuals, meets, mind, mortal, mysteries, pace, peoples, powers, purse, roads, roots, sagas, scars, sect, signs, souls, spirits, springs, standing, stones, tales, tangles, tongues, treasures, vast, veins, walking, walls, webs, writing
+from . import dead, ages, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, country, courses, creeds, crossing, danger, dao, days, doors, families, feasts, fight, forbidden, forming, games, great, groves, halls, heaven, heights, herbs, inns, insight, journal, jungle, lanes, libraries, lives, manuals, meets, mind, mortal, mysteries, pace, papers, peoples, powers, purse, roads, roots, sagas, scars, sect, signs, souls, spirits, springs, standing, stones, tales, tangles, tongues, treasures, vast, veins, walkers, walking, walls, webs, writing
 from .world import COUNT, DAY, DEEP, GONE, HOUR, World, clock_label, named, plain, recaps, tale, without
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -368,6 +368,7 @@ class Scene:
         self.place = world.thing(self.party["place"])
         self.listening, self.speech = world.now, self.land["speech"][0]
         self.lines = self._lines()
+        lives.elapsed(self)
         self.away = (world.now - self.party["data"].get("last", world.now)) // DAY  # the days that others have lived through since this character's last passage
         self.back = world.now // purse.SEASON if self.away and "unrecorded" not in self.party["data"] else 0  # the season they are played again in
         self.began = self.place  # where the passage began that is being written down; it may have gone on to another place
@@ -564,6 +565,7 @@ class Scene:
             text += f" A cultivator at {mortal.rung(level)}" + (f", {one['data']['dao']}, on the path of {one['data']['path']}." if "path" in one["data"] else ".")
             text += f" They follow a version of it, {dao.versions()[own]['name']}: {arts.gist(arts.art(own)['text'])}" if "dao" in one["data"] and (own := dao.follows(one)) in dao.versions() else ""
         text += f" One of {one['data']['circle']}." if "circle" in one["data"] else ""
+        text += creeds.voice(self, one) if fully else ""
         text += spirits.speaks(world, one)
         if one["data"].get("lies", 0) > world.now:
             text += " Was beaten to the ground in a fight today, and can hardly stand."
@@ -647,7 +649,8 @@ class Scene:
                 f"{clock_label(world.now)}, in the reign called {world.reign}. {place['name']}{', in ' + inside['name'] if inside else ''}: {place['about']}", signs.shape(self)]
         if not vast.here(self):
             here += filter(None, [tangles.page(self), walking.page(self), atlas.camp(self)])
-        here += filter(None, [sagas.here(self), sagas.page(self), webs.page(self)])
+        here += filter(None, [sagas.here(self), sagas.page(self), webs.page(self), lives.page(self), walkers.page(self), feasts.page(self), games.page(self)])
+        here += ["This stays posted on the wall for anyone to read: " + papers.first(papers.every()[name]) for name in papers.posted(self)]
         here += [f"- {fact}" for fact in world.notes(place["id"], "fact", 6)]
         if self.away:
             here.append(f"{self.away} days have passed since this character was last seen. Say in a sentence how they got by, then go on.")
@@ -681,6 +684,7 @@ class Scene:
         out += self._ways(action, meaning, shown) + [f"- {text}" for text in self._older(action, meaning, shown)] + list(self.pages([ref for ref in self.asked(action, meaning) if ref not in pages], MORE).values())
         if roads_here := lanes.page(self, action):
             out.append(roads_here)
+        out += filter(None, (creeds.voice(self, one) for one in self.apart if named(one["name"], action)))
         out += families.asked(self, action)
         out += courses.here(self, action)
         out.append(forbidden.page(self, self.last + " " + action))
@@ -761,6 +765,8 @@ class Scene:
     @property
     def stays(self) -> str:
         """Why nobody takes those who are here along on a journey of days: a friend is in the middle of something."""
+        if "game" in self.party["data"]:
+            return "Finish the game or concede before setting out."
         if vast.here(self):
             return "First find a way out."
         if "passage" in self.party["data"]:
@@ -933,7 +939,7 @@ class Scene:
         world = self.world
         name, inside = (one[:1].upper() + one[1:] for one in (name.partition(",")[0], inside))  # the town it lies in has a cell of its own
         found = inns.room(self, name) or self._known(name, "place")
-        if vast.here(self) or found and "vast" in found["data"]:
+        if vast.here(self) or found and "vast" in found["data"] or feasts.shut(self, name):
             return
         heard = found and found["kind"] == "rumour"  # nobody has said yet where it lies
         town = world.thing(world.town(found["id"]))["name"] if found and not heard else inside
@@ -1006,7 +1012,7 @@ class Scene:
         if spot and world.thing(world.town(spot["id"]))["state"] == "ruin":
             return
         families.met(self, name)
-        if resident := webs.resident(self, name):
+        if resident := next(filter(None, (kind.resident(self, name) for kind in (lives, walkers, webs, games))), None):
             world.learns(self.ids, resident["id"])
             return
         found = self._known(name, "person")
@@ -1066,6 +1072,8 @@ class Scene:
 
     def on_leaves(self, marks, name, where="", *_) -> None:
         if found := self.world.named(name, "person", near=self.place["id"]):
+            if walkers.sent(self, found, where):
+                return
             spot = self.world.named(where, "place", land=self.land["key"]) if where else None
             self.world.change(found["id"], f"Left {self.place['name']}: {where}", place=spot["id"] if spot else None)
 
@@ -1254,6 +1262,8 @@ class Scene:
         self.world.change(one["id"], f"Died: {what}", state="dead", place=self.place["id"])
         self.world.happened(f"{one['name']} died at {self.place['name']}: {what}.", place=self.place["id"], region=self.party["region"],
                             reach="town", about=[*self.ids, *(person["id"] for person in self.people())])
+        if one["id"] in (game := self.party["data"].get("game", {"players": ()}))["players"]:
+            games.finish(self, self.marks, game, 1 - game["players"].index(one["id"]))
         writing.inherit(self, one)
         forbidden.lost(self, one)
         standing.alone(self, one)

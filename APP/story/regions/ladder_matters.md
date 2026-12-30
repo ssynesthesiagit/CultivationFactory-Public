@@ -52,6 +52,26 @@ drawn, and comes out when the matter turns. What may happen anywhere is that of 
 - The cook taught a landlord the dinner call and promised it the first person to cut a cord. It has been practising for a month to get the tune right.
 - A landlord learnt the call from the cook to warn him when the floor nails work loose. It is pulling the cups towards the beam that will hold.
 
+## At the Nine Hooks a mason has paid for a proper dinner for the poorest candidate. Nobody will go up for it. The gravy has a skin on it already. Hook-Mother Fang puts a spoon in {name}'s hand. "Go on. Once somebody starts we can all have a bit." The mason wants the first eater to stand up and say where the money came from.
+- He got through the Low Mouth on a stranger's dinner. He wants the story to reach the old woman who fed him. She is clearing the bowls.
+- He stole nine coppers from the man asleep beside the stove. He needs a roomful of people to swear he spent his own money.
+
+## A candidate has stretched the neck of a shirt over a hoop and asks {name} to hold it while he practises squeezing through. He offers his new gloves for one clean try. His head is through already. At the sight of the drop through the collar he has bitten down hard on the hem.
+- He has been through the Low Mouth once. The crack followed him out and waits in every tight thing he puts on. He can get free by turning the shirt inside out.
+- His sisters are watching from the rail. He promised to come home if he could show them he was too broad. He needs the hoop bent before his shoulders go through.
+
+## The man going from hammock to hammock with a fine comb has found one louse with a spot of gold on its back. He asks {name} to keep a finger on it while he fetches the owner. There is a copper in it. Across the planks a woman is already coming at it with a hot spoon.
+- The woman works gold leaf. The speck will tell the comb man which hammock holds the wages she took from his bench. He means to cut the purse loose in the night.
+- The comb man dabs on the gold himself. He charges a silver piece to clear a hammock of a rich man's lice. The hot spoon will melt his little pot of wax.
+
+## A bowl has cracked in half on the stove chain. The two candidates who shared it each take a half and ask {name} which one gets the luck. The one with the unlucky half goes back down tonight. Their mother sits between them holding a single fare home.
+- Both halves have a little hole drilled through the foot. Mother split it herself. She will sell her coat for another fare if {name} can make them see how it was done.
+- One half holds soup up to the broken edge. Whoever gets it will have to feed the mouth in the crack all the way through the trial.
+
+## A letter writer at the rail offers {name} a bun to lend him a last line. A customer has paid for a farewell to be sent home if she fails to come out on top. He cannot bring himself to finish it. She is waiting with the wax melting down her thumb.
+- He recognised his own address halfway through. His wife has been sending money for a sister he thought was dead. He will take the letter home himself tonight.
+- He sells the endings to gamblers as a guide to a candidate's nerve. A bold line will put every copper in the room on a woman who plans to leave by the back plank.
+
 # A town
 
 ## Something is falling, and it is whistling, and {who} has pulled {name} under a beam by the sleeve. It was a cooking pot, and it has gone through the roof of the house below. Voices come up from there. The pot was {who}'s. They want {name} to go down and be the stranger who dropped it, because a stranger only pays for a roof, and a neighbour here pays with a rung of his house. They will make it good, they say, and they have begun to cry.
@@ -121,6 +141,46 @@ drawn, and comes out when the matter turns. What may happen anywhere is that of 
 ## Somebody has come out of a wet crack in the ceiling of the water cellar, has looked about and has said politely that this is the first sensible place they have seen here. Now they are sitting under the ceiling with a line round one ankle and will not come down, because down there nothing is holding the floor. {who} has the key to the cellar and the evening's water to draw. They have tried bread. "They want to know what all of this is tied to, {name}. I said, to nothing. They have gone quite grey. Tell them something! It need not be true."
 - They have come after a boat that has been caught here for eleven years. It is hanging in the shaft behind the cellar, and somebody has been living in it and paying {who} for that.
 - The crack closes when the mountain breathes out, and there are three more of them in it.
+
+## A landed man at the Blind Mouth has put four coppers down for a jar of mushroom spirit. Nobody will take his money. He offers {name} half the jar to buy it for him. He wants a receipt before his wife gets here with the whole family in tow.
+- His wife counts every free drink as a fresh debt to the net that caught him. She has begun giving the net his clothes. A paid drink will get him his trousers back.
+- He is giving his first wages to the woman who pulled him out. She works behind the bar and refuses gifts. The receipt goes to her husband to prove she earned the money.
+
+## On the Toll Landing a woman has stood on one leg through a long charge of theft. Now she has a cramp. {who} begs {name} to get up and speak for as long as it takes her to rub it out. The fee is a hard hat. The accused has just put his own foot down on the hem of her skirt.
+- She saw him steal the hat off a sleeping digger. He wants her to point to its new owner in front of the whole landing.
+- His foot hides a line of writing she sewed into the hem. He cannot read it upside down. It gives the name of the man she means to accuse next.
+
+## The widows' box at the Basket House has started giving change. A porter puts in a copper and two roll out. {who} asks {name} to sit on the slot till Tall Deng arrives. The porters at the back are borrowing silver to put in and the lid has begun to lift.
+- A widow inside feeds back the money her husband put away for her. She heard his knock in a shaft this morning and wants the men to go after him before they spend it.
+- A loose board joins the box to the day's hoist takings. One more good shove will send both funds down the basket hole.
+
+## The last bite of bread on a ledge has been spread with far too much mustard. {who} offers {name} a hot bun to swap it for a plain bite before dusk. The baker stands over the ledge with a broom. He says that tonight he means to find out who has the run of his kitchen.
+- His old mother takes the bread to feed a nest of bright little mice. The mustard will make them sneeze inside the flour sacks. She has a better place for them if given the time.
+- The baker has eaten it himself every night for years. He wants to be caught tonight so the family will finally believe how little is left after he pays the rent.
+
+## A bride's mother in her best jacket has asked {name} to stand in for the groom under a new hook while she tests it. She offers six coppers. The groom is here. He is on the other end of the wedding rope and his bride has gone through a doorway just wide enough for one.
+- The bride is holding up the beam from the far side. Mother felt it give at the first touch. She wants someone strong below her while the groom fetches a prop.
+- Mother promised her sister a look at the man who would stand under her full weight for six coppers. Her sister has a carrying business and a good post going.
+
+## A man with a very sorrowful face has arrived backwards at {name}'s feet. He has been apologising in a cave for an hour and only just made it out. He offers half his silver for {name} to go to the lip and say whose fault it was. His customer is trying to clap a hand over his mouth.
+- The landlord wanted the name of the man who taught it a rude tune. The customer is the only person who can teach it the last line and it wants him back for that.
+- The man went into the wrong cave. His apologies have stirred up a dispute over which of two landlords owns the threshold. The first name given gets the job of measuring it.
+
+## A digger has fallen asleep against the wall of the cookshop. His head keeps hitting it in a steady slow beat. Outside the Loose Stones are taking the shutters down for props. {who} offers {name} the day's soup money to wake him before they start digging through the kitchen.
+- There is an answer between the snores. A woman bricked up behind the oven has been beating time with his head to save her strength.
+- His helmet is full of silver chips. His mates put him here to empty the next shop while the cook gathers a rescue party. Wake him and he will run straight to their cart.
+
+## Two net families in the Lower Rungs have caught opposite ends of a very long saw. Each says they were lying lowest. {who} asks {name} to lie down in the middle with a cup of water to show which way it runs. The owner is coming with half the price in his teeth and the saw is already eating the cord.
+- The saw bends towards a vein of iron in the wall. The cup will tip sideways. The owner knows what that means and has a digging licence tucked into his sleeve.
+- One family has put a sick man in the net for the extra weight. His fever breaks while the water is being poured. He sits up asking why his bed is full of teeth.
+
+## In the Salt Cellar a seamstress has cut a clean collar to fit a woman dead eighty years. It is too tight. She offers {name} a pair of gloves to keep Salt-Keeper Yu talking while she lets it out. The top button has just bounced off the wall.
+- A peach stone under the dead woman's tongue has put down roots. A green tip comes through the cloth and the family will pay handsomely to see it flower.
+- The seamstress used her own neck for haste. Inside the old collar is a string of pearls she will have to hand back if Yu sees her unpick it.
+
+## After a cup of breath wine {who} has climbed onto a bench and begun a song that makes the oldest men in the Blind Mouth crawl under the tables. The singer holds out the cup to {name} for the next verse. The landlord offers a week's drink to get them both outside before the chorus.
+- The old men recognise the call to lie flat before a blast in a mine. They can hear the charge being tamped behind the back wall. The chorus is the count.
+- It is a wedding song in the tongue of the people inside the mountain. The old men all know the steps and are down on their knees looking for partners' feet.
 
 # The sect
 
@@ -236,6 +296,46 @@ drawn, and comes out when the matter turns. What may happen anywhere is that of 
 - The pipe carries talk from the room where Sima pairs the fighters. This morning a mason has been up there reversing the bend.
 - The adviser is saving up for a better address. It has picked a little hollow under the mat where {name} sleeps.
 
+## Cousin Draught has taken one sock from every mat except {name}'s. At the foot of the Long Draught {who} is handing out pebbles for a vote on what to do about it. They offer {name} first pick of the dry places if they can show the trick before the wind changes.
+- The socks have been darned with a thread from the net under the Narrow Bridge. It catches the wind by the fingers. Somebody will have to go down there and free it.
+- The wind thinks {name} is a guest leaving in the morning. A whole row of mats lies rolled by the door with farewell presents tied to them. The vote turns into a scramble to see who is being sent away.
+
+## Slate-Cutter Yao puts a wet finger on a line in the Drip Library. In another dozen drops a stroke will be gone. She offers {name} a lesson in cutting if they will go under the water and feel the same line on the old shelf. The stroke decides whether a pupil should breathe in or out with a broken rib.
+- The old line has a hollow for a thumb. Cover it and a spout shows how to draw the breath out of somebody else's chest. A patient is waiting upstairs.
+- The first cutter scratched a little rib beside the line for a joke about the supper. Yao will have to call back every copy sent to the infirmary.
+
+## A new disciple has brought a whole steaming dinner to the Mushroom Terraces in a covered pot. He wants {name} to help bury it before the Mushroom-Mother comes round with her ladle. He offers the crisp part from the bottom. Through the lid somebody asks him how he is getting on.
+- His mother taught the soil in his pocket to ask each evening. He has been feeding it his share for a month. Dig it up and there is enough good earth for a new row.
+- He stole the pot from the supper offered to a disciple who lost a cave. The loser is speaking through the steam. He wants a witness to what the winner put in his food.
+
+## At the Lamp Bench a woman has just moved from the right end to the left after seven years of waiting. {who} offers {name} a full lamp to sit in the gap and keep her talking until her son gets here. She says she is going in after him. He came out at a wrong mouth this morning.
+- He is older than she is now. He wants time to tell her one bit of their life together that she will have to believe.
+- He came back with another candidate's face and very good manners. The woman recognises the manners. She wants to catch the thief's own mother still waiting at the other end.
+
+## A disciple in a blindfold has taken the whole Narrow Bridge for a lesson in standing still. His opponent has sat down to wait. Bridge-Warden Sima hands {name} a blunt spade and offers a lesson in catching falls for getting either man to move. The net is coming undone one loop at a time.
+- The blindfolded man has heard a strand go at every stamp of a foot. He is drawing the net up by a thread round his finger to get at the creature chewing it.
+- His opponent is unpicking the net from above with a hook in his heel. He means to leave a hole directly under the spot where he has agreed to fall for money.
+
+## {who} has a bucket of cold water ready at the Hall of Ears. A senior disciple on the fourth day of a very broad smile is going inside to offer the elders all his worldly goods. {who} promises {name} a day free of chores to tip the bucket. The senior has just added his cave to the offer.
+- He has mountain sickness. He gave away his clothes an hour ago and the robe smiling at them now is full of warm air. His wet footprints go towards the deepest stair.
+- He is quite well. He practised the smile to lure out the disciple who stole his spade. That person is holding the bucket and hopes a wet robe will hide the sound of the theft.
+
+## A good blow on the Narrow Bridge has drawn a hum from the caves. The bout ended at noon. It is supper time and one thin voice is still at it. {who} puts a hot dumpling in {name}'s hand and asks them to find the singer before the elders take away the next day of bouts.
+- A junior lent the fighter a breath and cannot get it back until the man lets go of his guard. He is still holding it in his sleep.
+- The blow cracked a hollow vein. The hum is the last of the air slipping out of a pocket where two spectators took shelter from a quarrel. They can be reached through the kitchen.
+
+## At the sleeping examination a pupil has woken with frost in the shape of a fine pair of eyebrows. The examiner wants to see them. {who} offers {name} half the merit of the night's work to wipe one away before he comes. The pupil has been bald since a furnace accident and is touching them in wonder.
+- The frost shows the face of the elder whose sleep the pupil has learnt to enter. Let the examiner see both brows and he will recognise the man who marks his own pupils highest.
+- The pupil grew the brows honestly. {who} has a bet on the first hair coming back white. Under the frost it is black as the stove.
+
+## The flame of a borrowed lamp leans against the breath at a bend. Everybody has gone back as they should. Now {who} wants {name} to go round by the other side and meet them in the middle. They offer a fresh jar of tallow. From round the bend comes the sound of a spade being sharpened.
+- A rival has set a second wick behind the glass to throw a crooked light. He needs the passage to himself long enough to plant his spade before a cave.
+- A sharp edge of folded ground divides the bend. The sound comes from the lamp owner sharpening his spade yesterday. He can still be warned about the fall that cost him his hand.
+
+## The new holder of the Low Cough has invited the loser to supper. The rule spoken at the door was "Let the tired one rest." Both have fallen asleep with their foreheads together over the soup. {who} begs {name} to choose which one to wake before the bowls fill up with hair. There is a place at supper for whoever gets it right.
+- The landlord is a tired little cough that has spent all day passing between the two. Give it a warm cup to settle in and both diners can wake.
+- The loser fought two bouts today under different names. Wake him and the landlord will keep the winner here to see that he gets a full season's sleep.
+
 # Ashore
 
 ## The rail ends here, and {name} has stepped out on a plank for the first time, and everybody on the gallery has stopped to watch, because people from the flat country always do the same thing: they look down. {who} has the bets. It is four to one for being sick and nine to one for going back. {who} has a kind face and whispers to {name} what they would pay them for which of the two. A child is standing at the far end of the plank and eats a pear, and does not hold on to anything.
@@ -265,6 +365,26 @@ drawn, and comes out when the matter turns. What may happen anywhere is that of 
 ## Visitors to the cliff are queuing up to have their ears boxed. Each gets a slap on one side at the foot of the steps and another on the far side of the first gallery. In between, a boy asks how many bells they hear. When it comes to {name}, {who} steps out of the queue. They show a smear of blood on a fingertip and hold up five fingers behind the boy's back. Four bells hang above him. A wrong answer means a two-day detour.
 - A landlord pays the boy to send anyone who says five up a passage that ends in its kitchen. It has cut the bell rope to catch people who take advice.
 - The boy's father robs travellers sent the long way round for saying four. He tied a rag round the fifth bell under the steps.
+
+## A porter with a full basket has backed all the way down to let {name} step onto the gallery. Behind him a string of goats is backing down too. {who} offers {name} a copper to find out what load the porter sees before the last goat sits on the egg man's stock.
+- The porter sees a stone figure riding on the pack. It climbs off at the first bare rock and holds out a little plate for its fare.
+- A friend below is sliding a big chest across the landing without paying the hoist. The porter needs the goats in the way until the chest is indoors.
+
+## The first greeting {name} gets comes out of a brass tube. {who} asks for the answer down the tube at once and offers a dry bunk for saying it exactly as people say it at home. Below the landing a crowd is waiting with hats off.
+- A woman whose husband let go wants to hear his country voice once more before his hook goes up. She will ask for one private word after the others leave.
+- The tube feeds an inn full of paying guests. They have been promised the cry of a stranger taking a first look down. A calm answer costs the showman his supper.
+
+## A whole wheel of cheese is coming up to meet {name} on a cushion. {who} wants help pushing it under cover before the men above see it. They offer a wedge thick as a wrist. The men above have begun calling down the names of all the people on the landing.
+- The cheese fell fair into a net. Its maker has come down to ask after the copper wedding ring that slipped into the curd. She will give up the wheel for the ring.
+- A net family has been sending the same cheese up again to teach a deaf daughter to feel the impact in her soles. Tonight she felt a second fall. Somebody is still in the mist.
+
+## The woman selling breath by the first stair has just tried a jar on {name}'s sleeve. Now the cloth is stiff with hoar frost. She begs {name} to keep the arm straight while she gets a basin. She offers the whole five silver back to whoever owns the jar. An old man has come up to claim it with both hands wrapped in straw.
+- He trapped a little landlord of rime while filling the jar. It asks for a basin to skate in and will free the sleeve for a turn round the rim.
+- He needs the cold to carry a severed hand up to a healer. The woman sold his jar a second time. She must wrap the frozen sleeve round the hand and send {name} running with it.
+
+## A tired woman at the Office of Weights Upward offers {name} her place at the front for a copper. She says she has been coming up to this spot for nine days. The clerk calls her figure without looking and everybody behind steps forward together. She is still holding out her hand.
+- She earns her dinner selling places. The clerk calls the weight of the stone she leaves on the scale. Today someone has taken it home and the clerk will have to explain.
+- She is trying to lose the weight of a promise made on the plain. It passes with the copper. The next person up will hear the clerk call out the weight of a grown man in chains.
 
 # The road
 
@@ -684,6 +804,26 @@ drawn, and comes out when the matter turns. What may happen anywhere is that of 
 - The light burns skin through any cloth and the woman has spent both palms finding the men.
 - The light is cold and shows only old cracks because the woman filled the bowl before last night's slide.
 
+## On the way out of Shuangjing a carter is turning a whole load of pressed turnip cakes on edge. He offers {name} a taste of his best if they can tell him which cake has a stone in it before the inn buyer puts the load on the scales. A thin tapping goes along the row as each cake tips up.
+- His deaf wife has slipped her best pressing stone into the load to keep him from selling it with the yard. It taps back when its broad face points home.
+- An inn apprentice has hidden a little hammer under the cart. Each tap costs the carter another slice to prove the cake is sound. The apprentice has a pot of goat waiting for the turnips.
+
+## A mast train from Linbian has stopped at a bend. The lead log is answering the listener half a word before he speaks. {who} offers {name} a day's pay to ask it a question he could never think of. The crew have their axes out and the current is swinging the whole train across the river.
+- His twin has been walking ahead along the bank calling down a hollow branch. They want the crew to abandon the best mast. A strange question leaves the twin shouting the wrong half of a joke.
+- The tree heard the whole trip while it was still growing. Asked how the trip ends it spits out a mouthful of river gravel and the listener's front tooth. The crew can still cut the lashings.
+
+## At a roadside kitchen below Heitan the cook has set a bowl of goat beside an empty pair of boots. A charcoal burner asks {name} to eat it before his mates arrive. He will pay the four coppers himself. Each time he turns his back one of the boots takes a step towards the bowl.
+- The boots are on a man who learnt to hide in smoke and cannot come clear of it. He has worked a month without pay. The burner needs someone to swear the place was empty at dinner.
+- The cook put a pair of hungry pups in the boots to warm them. The burner promised his mates a good guard dog each and wants the pups to follow the smell of meat out to the cart.
+
+## On the climb to Tiesuo a smith is dragging a length of red hot chain uphill by the cold end. He offers {name} a silver tael to take his place while he goes back to say he is sorry. A woman below is calling out the number of links she can still see.
+- He condemned a sound chain for scrap and sold the replacement twice. The woman knows the count. He is going down to pay her before the temple weighs what is left.
+- He told his wife he would carry every hot word of their quarrel up the hill. Each apology cools a link. The woman is shouting fresh insults to keep him from reaching the top.
+
+## An old coin has rolled out of an arrow slit in the wall that faces the Empire. A hand comes out after it with a whole month's pay. {who} begs {name} to take the money and run for the inn at Lingjiao. The hand is going blue where the stone grips it. A cup of something hot is wanted here at once.
+- A paymaster put his arm through to feel whether it was winter yet. The wall has closed for the season. Pour hot wine on the stone and a whole watch will come out for dinner.
+- A deserter is holding the hand up from inside. Its owner died waiting for relief. The innkeeper will know the coin and send a fresh uniform to get the living man past the sentry.
+
 # The wild
 
 ## Deep in the northern firs a bear has backed into a hollow trunk and put both paws over its ears. {who} offers {name} a winter pelt to climb above it and cut down a singing branch. They say the bear will tear the tree open soon and their winter store of nuts lies inside.
@@ -1101,3 +1241,23 @@ drawn, and comes out when the matter turns. What may happen anywhere is that of 
 ## Deep in a shaft of blue stone an old man is putting lumps of ice on the eyelids of a dead master. Each time the lids lift a fresh hole opens in the roof. {who} offers {name} the master's jade belt to climb up for more ice before the last strip of roof gives way.
 - The master's gaze still cuts stone and a strip of jade over the eyes will stop it for good.
 - A pupil is drilling down from above to recover the body and each blow jolts the eyelids open.
+
+## In a slipping orchard a woman has lashed her father's chair to a pear tree. He is still in it and waving a broad hat. She offers {name} the autumn crop to get him out before the bank goes. He offers the same crop to whoever puts his feet back on the ground without undoing a knot.
+- He promised the orchard to the daughter who could keep him on his own soil till he died. The other daughter is coming up with a sack of it.
+- He can feel the shelf moving through his heels. His hat tells the pickers below when to run. Lift him clear and the next slide will catch them with their backs turned.
+
+## A squall has stripped the weed curtains off a row of holes in the reef. A pale tenant hands {name} a dry pillow and asks for the guest who belongs on it. The reward is a lump of amber. The tenant says that with the tide this high the guest will soon wake up in the wrong bed.
+- A caulker is asleep on the beacon dreaming of a split hull. Put the pillow under him and he will wake knowing where to drive the wedge that saves his own boat.
+- The guest is a wave that paid to spend a night ashore. Its hollow in the pillow is filling fast. Unless it gets its bed the wave will take the nearest roof off to sleep under.
+
+## In snow warm enough to sink to the knee a trapper is following the tracks of a roast goose. There is a little pool of fat in every print. He offers {name} the breast to head it off before it gets to a patch of bare earth. He has a carving knife in one fist and a fork in the other.
+- A fox has its head stuck inside the bird and is running blind. The trapper recognises his wife's stuffing. His lost camp lies a short walk back along the fox's own tracks.
+- The sleeper under the snow dreams of a feast. Each cut into the goose opens a cut in the hand holding the knife. On bare earth the dream goes out and leaves the bones of earlier guests.
+
+## At a spring above a salt hollow two scale fishers are taking turns spitting into the only cup. {who} begs {name} to make them drink first and offers a double handful of scales. An hour ago both swore the water was poisoned. They are fighting hard to get at it now.
+- Each has a little sweet water left under the tongue. They are trying to keep a single live scale wet until it grows back into a fish. A drink from the spring will salt it dead.
+- They found a drowned man in the spring and told the lie to keep their rivals off his purse. The dead man's lips have begun to move. He wants the water sucked out of his throat.
+
+## A sword hilt is turning in the wall of a round room deep in the mountain. A cook clings to it by both hands. She offers {name} a year of dinners to turn it back half a turn. A smell of cabbage comes through the stone and a man's voice says that will do nicely.
+- Her husband has the blade through his apron on the kitchen side. Half a turn will wind him tight against the stove. He thinks she asked how much pepper to put in.
+- She has served the same dinner for eleven years each time the room rolls past. Half a turn takes her back to the evening she first took hold. Her husband has kept a bowl hot for her.

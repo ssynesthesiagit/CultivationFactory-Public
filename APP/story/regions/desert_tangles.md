@@ -540,3 +540,183 @@ Ends:
 - The long drive. | Lead Zhu's herds away to distant grazing and leave the whole well to the singers. | The walkers have built houses by the well. The six camps buy milk in little cups from passing trains. | Zhu asks for a hearing on the price of a year's grazing.
 - Water by hand. | Break the pipe early while the herd is strong. Load the milch camels with skins and send Sheng back up the pass. | The ridge has a line of water sellers. The walkers who got through support the families of the ones the train missed. | A guide offers a share of his tolls for a potter who can mend a singing pipe.
 - The last answer. | Leave Hui to drive the plug when the herd comes in. | The trough is full. The callers walk the white flats looking for people who never got to the fair. | A man in one shoe brings in a list of the people who turned back towards the fire.
+
+## Enough Felt for Everyone
+Ground: sand plain | Level: 2 7 | Days: 21
+Seats: parting tent fair, bucket parliament, salt mile exchange, night flour ring, surrender orchard, name deposit
+Seen: Say "Come in" at the flap of the great tent and another room opens behind you for your guest. At the fair a blind host stood at the flap all day inviting in a caravan he could hear coming. By dark he had nine thousand rooms. Nobody saw a single guest go in. Now every room wants its supper. At {ring} a baker who refused to send bread was folded up inside his own coat. The chief of {house} has fed the tent for a week. Today she is taking the felt off the poor to sell for flour.
+Truth A: The caravan is under the ground. The People of the Mats made the tent for neighbours buried alive when the roofs of the Three Cities fell in. Each invitation opens a room at the far end of a buried street. A company digging out the old streets struck a whole quarter still living on dates grown by lamplight. The diggers have blocked the doors with their spoil. The guests can get a hand through for bread. Take the spoil back out and they can come to the flap to say goodbye.
+Truth B: Every echo of an invitation gives the host himself another room. A salt dealer has hung nine thousand sheets of hard salt round the fair to keep the blowing sand off his beasts. The host heard his own feet coming back at him. Somewhere in the tent he is still walking towards himself. He has to get to the end and invite himself out. The dealer is grinding the sheets for sale from the wrong end. Every broken sheet gives back several little steps.
+Truth C: The tent admits anyone wearing a guest coat from the old deposit. A commander dressed her dead porters in the coats to keep the sun from splitting their backs. They marched in by the little flaps sewn inside the collars. Inside they eat for the living hands who raised them. Outside the keepers have stopped feeling hungry. The commander means to take a force across the dry basin without a grain of food. Her men have orders to burn the coats when they get there.
+People:
+### Tuo Yanshi
+host of the fair | fair | 0 none | he, 70
+Wants: To meet whoever ate his helping. Knows: The sound a guest makes taking off a belt. Hides: He was paid by the head for everyone he called in. Says to a stranger: "There's a dry patch on my left." If pressed: He gives you one end of his belt and goes on ahead.
+### Sa Lumei
+keeper of the first draw | parliament | 10 qi | she, 41
+Wants: The tent empty before her turn at the well ends. Knows: The house has flour for six more days. Hides: She signed away the winter wool of her own camp first. Says to a stranger: "The bucket's still wet. Say your piece." If pressed: She gives you the last cup and an hour of law.
+### Ge Ruitang
+seller of salt walls | exchange | 3 body | he, 39
+Wants: The drovers to stay another week. Knows: Where the first hoof struck salt. Hides: He takes a fee for each beast that dies behind his walls. Says to a stranger: "Feel how warm it is in here." If pressed: He breaks a sheet with his forehead.
+### Zhai Lianqiao
+bakers' speaker | ring | 0 none | she, 26
+Wants: A guest to come out for the funeral. Knows: A loaf goes through the wall wherever a hand pats twice. Hides: She has stopped putting salt in the dough to make the guests come looking for it. Says to a stranger: "Put your ear where the crust went." If pressed: She sews a ribbon through a batch.
+### An Qirong
+captain of the long file | orchard | 12 spirit | she, 57
+Wants: A road clear across the basin. Knows: How to call a dead porter to heel. Hides: Her orders leave no room for taking the sick along. Says to a stranger: "Show me your back teeth." If pressed: She will kill to keep the file moving.
+### Bi Zhongtai
+keeper of coats | deposit | 0 none | he, 48
+Wants: His good cloth returned before the next cold night. Knows: Which coats came out of the buried streets. Hides: He let the diggers pay in buttons. Says to a stranger: "A collar lasts longer than a man." If pressed: He unpicks his own.
+Strands:
+- fair | A belt runs under the flap. | A: A hand at the far end shakes off yellow brick dust. B: The host finds his own buckle coming towards him. C: Hooded men step over it one by one inside the cloth. | deposit, ring
+- parliament | The first bucket is lowered through a hole in the felt. | A: It comes up with fresh dates tied to the handle. B: The splash of one drop comes back by the thousand. C: A keeper at the well tastes the drink taken inside. | orchard, exchange
+- exchange | A drover strikes the wall with his stick. | A: Brick gives way under his feet and a room shows below. B: The host takes a step for each knock that comes back. C: The sound brings a file of empty coats to attention. | fair, orchard
+- ring | A ribbon trails out of the wall. | A: Pull it and a strip of a digger's sack comes with it. B: Every end leads back to the host's plate. C: The ribbon goes tight when a keeper swallows. | exchange, parliament
+- orchard | A row of keepers turns down a free meal. | A: They have baskets of dates bought through a crack. B: A hundred voices offer each man his own meal again. C: Crumbs come out between their teeth. | ring, deposit
+- deposit | A guest coat is laid inside out. | A: A street plan in the lining gives the far door of each room. B: Hard salt in the hem gives back the host's welcome. C: Inside the collar a dead hand reaches for a belt. | parliament, fair
+Clock:
+- 2 | The poor bring their roofs to the mill. | price flour 3
+- 3 | A cold night drives the last sellers into the tent. | empty 1
+- 4 | The bakers set a hot pan against the felt. Their own roof catches. | burnt ring
+- 5 | The host goes in after a supper and his belt comes out cut. | dead Tuo Yanshi
+- 7 | The captain takes the first draw for {foe} at spear point. | ruler
+Ends:
+- Goodnight at the flap. | Pay for the missing roofs. Clear the doors, lead the host back past muffled salt or bring the coats home. Stand at the flap till every guest goes out. | The fair has one room again. You still buy flour for the people whose trade you stopped. | A guest has left a belt with a map of the basin inside.
+- A house on the march. | Give the captain the whole tent and enough carts to keep it open on the way. | Her army eats on the move. Every well it passes loses its bakers. | A cook offers the army's route to {foe}.
+- A little hospitality. | Cut the rooms apart and give one to each camp with a loaf to spare. | Strangers get a dry bed. A poor host sometimes vanishes into his coat. | A camp at {town} has received a room full of armed men.
+- The long supper. | Leave the keepers to supply the tent. | A cook rules the well for as long as it takes to fill a pot. People sleep under empty sacks. | A man in a felt coat offers a copper for each invitation you can get him.
+
+## Thirst by the Jar
+Ground: plain sand | Level: 10 16 | Days: 18
+Seats: clay onion vaults, jar file yard, bucket parliament, earth hire bank, ash pear grafts, empty fire bargain
+Seen: Spit into a soft clay jar and have it fired. You can go without drinking till the jar breaks. Then you need all the water you missed at once. Six thousand diggers crossed the dry stretch to {bank} on the strength of a single firing. The potters have shut themselves in with the jars. They ask for a cup apiece each day. The master who hired the diggers says he can hear them breaking pots to hurry him up. Yesterday forty men drank the well down to the mud and died with their mouths open. This morning a potter threw out a wet rag with teeth in it.
+Truth A: The pots sweat out as much water as their owners would have drunk. Every pot a root splits sends its whole thirst home at once. A kiln master found he could grow pears on the run off. He packed earth round the pots and put in a cutting for every man. The roots are going through the clay. The potters need the cups to wet the earth so they can ease the roots out. The teeth belong to the master. His men caught him knocking pots together to make the diggers think they were under attack.
+Truth B: A firing makes one great jar of all the pots that touch in the kiln. Break off a piece and the nearest row of men get their thirst back. The diggers' master put forty of his own jars in the door to stop it falling in. Every time he takes one out to sell he tears a hole in the side of the great jar. The potters have been plugging the holes with their own mouths. The cups buy enough fresh clay from the earth sellers to patch a row a day. The master has promised his buyer the whole door.
+Truth C: The pots hold thirst for as long as the mouth that spat can be recognised by its teeth. The potters of the Three Cities took a bite in the rim to make sure a man got his own jar back. The diggers are opening purses of hard earth with their teeth to keep both hands on the ropes. A broken tooth leaves a man with no jar. A potter has worked out how to put a chip of fired clay in its place. She needs water to wash the grit from the gums.
+People:
+### Bai Ningsu
+speaker behind the door | vaults | 19 qi | she, 52
+Wants: A day's water passed in before a single man enters. Knows: Where the first break ran. Hides: She barred the door on two men still outside. Says to a stranger: "One cup through. Now pull your arm back." If pressed: She rolls a sound pot down a plank for you.
+### Duan Zhenlu
+hirer of the digging crews | bank | 21 body | he, 47
+Wants: The last load of blind stones on the road before his lease runs out. Knows: How far a man can run from the pit to water. Hides: He has taken the ladders out between shifts. Says to a stranger: "Slide down. I'll see you get up." If pressed: He will kill the first man who stops a load.
+### Yu Peishan
+kiln master | yard | 8 qi | he, 68
+Wants: To get through the crowd with his face covered. Knows: How to cool a wall of pots without a crack. Hides: He charged for a second firing he never made. Says to a stranger: "I'll write it down." If pressed: He draws the order of loading in ash.
+### Ke Suying
+keeper of the dipping cups | parliament | 0 none | she, 30
+Wants: A draw set aside for the return journey. Knows: What each dying man asked for first. Hides: She sold the last clean bucket to a fruit grower. Says to a stranger: "You may lick the rope." If pressed: She tips out the mud for you to feel.
+### Lei Huanzhi
+pear grower | grafts | 0 none | she, 63
+Wants: A living shoot to take home to the hills. Knows: How much water leaves a pot overnight. Hides: She has paid the kiln boys for the sweepings for years. Says to a stranger: "Try the little black one. Mind your teeth." If pressed: She splits a root down the middle.
+### Wu Donglai
+rope hand | bargain | 4 body | he, 25
+Wants: A fire where the shift can meet without the master. Knows: Who worked beside each dead man. Hides: He gave his place at the well to a friend and took it back by force. Says to a stranger: "Hold the bag while I pull." If pressed: He brings a crew up by the hauling ropes.
+Strands:
+- vaults | A wet rag hangs out of the door. | A: Fine roots lace the teeth of the kiln master. B: A potter's lip has dried on a plug of clay. C: Each tooth fits a gap in a different rim. | yard, parliament
+- yard | A boy brushes ash off the floor. | A: Furrows carry drops from each pot to a planting bed. B: The ash shows a single foot running under forty pots. C: Little bites run round the trial pieces. | grafts, bank
+- parliament | A dead man has both fists full of mud. | A: In it a root has grown through a red shard. B: Forty men began to drink when a buyer loaded his cart. C: A fresh tooth stump has cut the dead man's cheek. | bargain, yard
+- bank | The master has a cart waiting under the ropes. | A: A wet root runs out through the floor of a fruit box. B: A door jar aboard has torn feet on both sides. C: Men bite the hard knots till a tooth flies out and a man starts screaming for water. | vaults, bargain
+- grafts | The grower sets a pot on dry sand. | A: A day's drink gathers under it by dawn. B: Water poured into it fills the pot joined to it first. C: A bite in the rim fits her mouth down to a crooked tooth. | parliament, vaults
+- bargain | A worker lays out what came up in the last bag. | A: A receipt gives the kiln master half the first crop. B: A buyer has paid for forty places in the kiln door. C: A clay tooth on a string stops a man's thirst the moment it goes in. | bank, grafts
+Clock:
+- 2 | A cup buys a man's whole day's digging. | price water 4
+- 3 | The diggers lash the water carts across the road. | shut
+- 3 | The kiln master tries to leave in a sack. The crowd feels him move. | dead Yu Peishan
+- 4 | Men looking for damp earth tear out the orchard. | empty 1
+- 6 | The door gives way under the hauling ropes. The living flee the pit. | empty 3
+Ends:
+- A mouthful at a time. | Supply the cups from your own train. Free the roots, mend the great jar or fit the teeth. Walk the crews home in small parties and pay for each day's draw. | The diggers have a well of their own. The lease you bought to get them out is a pit full of bones. | A crew digging deeper finds a second kiln still warm.
+- The closed yard. | Give the potters the lease in return for keeping the pots sound. | The crews draw a wage in water. Anyone wanting to leave must buy back a jar. | A hundred men have saved enough for one and want to choose by lot.
+- The open well. | Seize the carts and take as many men as they can carry straight to the river before opening the door. | The survivors farm the bank. Their old friends' names run the length of the towpath. | A pot floats down with a fresh name on it.
+- The dry pit. | Let the diggers break in. | Men make a living lifting blind stones out of open mouths. | A buyer has found his own tooth in one.
+
+## A Champion at Each Fire
+Ground: hills sand | Level: 17 23 | Days: 14
+Seats: wrist school, strike glass scar, rib brace colony, hood muster, spent battlefield, salt mile exchange
+Seen: At sunset on the black glass a man's shadow can get up and fight for him. Every bruise comes home when the fires go out. The judges put out the losers' fires at the end of each bout. The schools have settled their quarrels this way for two hundred years. Last night a washerman beat all nine champions at once. Nine bodies lie under the bench. The washerman has been washing his hands since dawn. There is a shadow standing at every fire from here to {town} with its fists up. The elder of {house} says the man may have any school he wants if he calls them off. He asks for a stool to stand on.
+Truth A: The washerman is too short to see over the rim of the great basin. Inside it the champions' shadows are still fighting under a film of oil. He poured their wash water together after the bout. Every fire reflected in the oil gives a fighter another way out. The washerman wants to skim the oil into separate bowls before a school sees whose hands held the first head under. His own shadow has a thumb missing.
+Truth B: A master buried under the glass can step into any shadow that falls across his bare bones. His pupils spread a layer of salt over him each year to keep the light off. The schools spent the salt money on a stand for the rich. The washerman stood on the master's chest last night. He can feel a second pair of feet under his own. A stool will break the touch. The master is trying to get the schools to give back the ground where his pupils camped.
+Truth C: The shadows are those of the crowd. A hundred years ago the judges gave every spectator one blow to use against a champion who cheated. A raised fist in the firelight casts the vote. The washerman showed the crowd a fist to tell them how much soap a champion had put inside his wrist bands to slip a hold. The spectators answered him. Now word has gone round that a clenched fist will keep a shadow away. He wants to get up high enough to show them an open hand.
+People:
+### He Shouquan
+washerman | school | 0 none | he, 37
+Wants: One good look from above. Knows: A man gets his bruises only after the last light goes. Hides: He bet a lifetime of washing on himself. Says to a stranger: "A stool. Even a tall dog will do." If pressed: He unwraps the stump on his hand.
+### Wei Jinlan
+elder of the losing school | scar | 27 body | she, 69
+Wants: Her dead pupils carried home as champions. Knows: The first hold in every bout. Hides: She taught a pupil to grease his wrists. Says to a stranger: "Try keeping hold of me." If pressed: She will kill to stop a public stripping of the dead.
+### Chai Fulin
+builder of the stands | colony | 5 qi | he, 54
+Wants: The high seats sold again tonight. Knows: How far a fire can throw a shadow. Hides: The front row hangs from a single rib. Says to a stranger: "Lean back when you cheer." If pressed: He lowers the whole row into the ring.
+### Ren Shaoying
+keeper of the white hoods | muster | 24 spirit | she, 43
+Wants: The old fighting dead left under cover. Knows: A dead master's step by the mark of the heel. Hides: She has hired out her best grave hands as seconds. Says to a stranger: "Walk in the ash for me." If pressed: She calls the seconds in to face their teachers.
+### Guo Lichun
+camp cook | battlefield | 0 none | she, 51
+Wants: A hot meal for a thousand frightened pupils. Knows: Which fire first showed a fist. Hides: She kept it alight all night to spare one badly hurt boy of nineteen. Says to a stranger: "He's still got his looks till I finish frying." If pressed: She lends a coal in a pierced spoon.
+### Qin Maocheng
+seller of white salt | exchange | 7 body | he, 28
+Wants: His share of the gate. Knows: What went into each wash tub. Hides: He has taken more in bets than the schools are worth. Says to a stranger: "I'll give you odds against sunrise." If pressed: He sells a page from his book.
+Strands:
+- school | A stool stands upside down in the basin. | A: Nine pairs of hands under the oil have hold of a hand with a missing thumb. B: Lift the man onto it and the fists fall still. C: Seen from the stool each fist belongs to somebody in the stands. | scar, exchange
+- scar | A champion's wrist band lies on the glass. | A: An oily reflection punches through the band from below. B: Salt has worn away over a bare breastbone. C: A fist of soap slips out to a roar from the crowd. | muster, colony
+- colony | A whole row of seats swings out over the ring. | A: The fists move with the reflection of the lamps. B: The builder used sacks of grave salt as weights. C: The fists swing out at precisely the same speed. | school, battlefield
+- muster | The seconds walk in fresh ash. | A: Oil on their heels shows little fights in each print. B: A master's split heel shows under the washerman's shoe. C: One second opens a hand to wave and a fist opens across the ring. | exchange, scar
+- battlefield | A cook carries a coal between two fires. | A: A dark arm reaches from a pan of fat towards the coal. B: The fist over a covered grave cannot rise. C: The first fist stands over the seat of a man who saw the soap. | colony, muster
+- exchange | A page of wagers gives the price of a blow. | A: The washerman backed his short thumb against nine grips. B: A stake of salt went straight to the builder. C: On the back a judge has copied the old vote in full. | battlefield, school
+Clock:
+- 1 | The camp buys every drop of lamp oil to keep the bruises off. | price oil 4
+- 2 | The front row comes down on a brazier. | burnt colony
+- 3 | The cook falls asleep. Her last coal goes out and the blows she took defending it come home. | dead Guo Lichun
+- 3 | The schools send pupils to put out each other's fires. | war
+- 5 | Nobody will light a fire in the camps. The cold does the rest. | empty 3
+Ends:
+- The high stool. | Get the washerman up. Sort the oil, cover the master or open the hands. Take the blame for the betting and work off the wager in his place. | The schools wash in separate tubs. You owe the salt man half your earnings. Nine families still demand a bout. | A tenth champion comes for his clean bands.
+- An unbeaten man. | Let the washerman demonstrate his hold on the camps and take the schools for him. | Pupils learn to fight in daylight. The washerman eats off gold and sleeps under a wet blanket. | His first pupil has gone out to challenge the sun.
+- No more bouts. | Empty the stands and break the glass under a cover of felt. | The camps are safe. The next quarrel costs sixty men in broad daylight. | The schools want a judge who can stand between two armies.
+- Last light. | Leave the camps to guard their own fires. | Winter travellers find rings of bodies with both hands held to the ashes. | A shadow at the inn door is taking bets.
+
+## The Sitting Road
+Ground: sand plain | Level: 5 10 | Days: 30
+Seats: jar file yard, moving reed floor, severed sling descent, hood muster, salt mile exchange, bucket parliament
+Seen: When a dead porter sits down here the ground takes him home. It carries a round patch of earth as wide as he could reach with both arms. A keeper at {yard} gave his file a rest after a hundred years on their feet. Now a road of little round holes runs over the flats. On the far ridge a thousand seated men are going up the wall of a fort. Behind them the well has started moving. Eight people have fallen down it looking for the rope. The governor has ordered the legs cut off every porter still standing. At {muster} the saws lie ready.
+Truth A: The porters all come from the same village. Their people were sent out to dig a well inside a fort and died before the first draw. Each man had a share in that well. Their descendants brought the well stones here after the fort fell. The porters are taking the stones back with every bit of ground that touches them. The keeper wants to put the stones on sledges ahead of the file. His own people will lose the right to the first draw.
+Truth B: A porter goes to the place where his funeral sling was woven. A company of weavers used to move camp on round reed mats. Their last mat is rolled round the great drum that winds the well rope. A dealer from the fort has bought the drum. His men roll it up the slope at night with the well hanging like a bucket underneath. The porters are following. Spread the mat flat and there is room for all of them to sit down together.
+Truth C: Home for these dead is wherever their keeper last slept a full night. The fort took the keeper prisoner a year ago. His men bought him out three nights ago. They have kept him awake in turns ever since so the dead could take the wall. He sat down with his feet in the well yesterday and dozed off for half a watch. Half the file turned round. The two halves have the well between them like men pulling on a skin. He wants one night at home. His men want their old fort back first.
+People:
+### Luo Shoumin
+keeper of the resting file | yard | 13 spirit | he, 61
+Wants: A bed where he can hear his own hens. Knows: The order the men sat down in. Hides: He told the guards the dead would stop in the shade. Says to a stranger: "Wake me if I start counting." If pressed: He gives you the white cord of command.
+### Kang Feiyan
+governor of the wall | muster | 15 body | she, 50
+Wants: The file stopped below the armoury. Knows: There is a dry shaft through the wall. Hides: Her own guards left the gate open for their dead kin. Says to a stranger: "You can still get out on your belly." If pressed: She will kill the first keeper to reach the gate.
+### Shen Luyu
+maker of round mats | floor | 0 none | she, 73
+Wants: A seat beside the man who taught her. Knows: Each household's way of turning a corner in reed. Hides: She showed the file men how to tie a seated corpse upright. Says to a stranger: "My old master always sat like a lord." If pressed: She unwinds the edge of her bed.
+### Cao Yongnian
+buyer of well tackle | exchange | 5 qi | he, 36
+Wants: His purchase through the gate before the governor sees it. Knows: What a team can roll uphill in the dark. Hides: He has paid the gate men with the governor's own salt. Says to a stranger: "Take an end. You'll be inside by breakfast." If pressed: He shows where the tackle lay last night.
+### Ji Hongtao
+guard of the descent | descent | 3 body | he, 29
+Wants: A place on the wall for the old garrison. Knows: Who stood watch over the keeper. Hides: He tied his own father to a patch of ground to ride home. Says to a stranger: "He wanted to see the view." If pressed: He lets a rope down the dry shaft.
+### Pei Wanzhen
+owner of the first bucket | parliament | 0 none | she, 45
+Wants: Enough ground left to stand a bucket on. Knows: Where every stone in the lip came from. Hides: She has sold tomorrow's law to both sides. Says to a stranger: "The rope comes past here about noon." If pressed: She takes the bucket off and lets you ride the hook.
+Strands:
+- yard | A seated man has left a perfect circle in the paving. | A: At the bottom is a well share cut into a brick. B: Reed ends round the rim match the weave of his sling. C: A half circle turns back towards a wet footprint. | descent, parliament
+- floor | A woman unrolls a mat in the path of the file. | A: The men lift the stones off it as they pass. B: A man in a matching sling settles on it at once. C: The keeper's head drops and a hundred men turn his way. | muster, yard
+- descent | From the shaft the road looks like a string of coins. | A: It ends at a round hole lined with the mates of the well stones. B: Two wheel tracks run ahead of it up the wall. C: The last coin sits exactly under the prison bed. | exchange, floor
+- muster | Men tie a white hood over each saw. | A: Inside each hood the same village has stitched a claim to water. B: The weave runs on into the mat round the drum. C: A list of watches names the men who kept the keeper awake. | yard, exchange
+- exchange | A buyer has marked the night's gain with salt. | A: Each stone moves a man's reach ahead of the rest. B: The salt lies in the teeth of the great drum. C: Half the marks double back at the hour of the nap. | parliament, descent
+- parliament | The hook comes up with a man's belt on it. | A: A bronze share on the buckle fits the lip of the well. B: The rope goes up through reeds to a drum on the ridge. C: The keeper's belt is wet up to the buckle. | floor, muster
+Clock:
+- 4 | Men sell a drink at a run beside the well. | price water 3
+- 5 | The first row of holes joins across the salt road. | shut
+- 6 | A guard riding a patch of wall falls through the armoury roof. | dead Ji Hongtao
+- 7 | The governor sends the saw men against the file guards. | war
+- 8 | The well tips into the dry shaft. The flats empty. | empty 4
+Ends:
+- Rest at last. | Carry the stones ahead, spread the right mat or stand guard over a full night's sleep. Buy a new shaft for the flats and give up your claim to its first draw. | The dead sit in a ring under a roof of reed. You pay for water beside your own well. | A seated stranger arrives with a piece of another fort.
+- The upper well. | Bring the file through the gate with the well intact and put the old garrison in charge. | The fort sells water down a rope. A broken pot costs a family a day's walk. | The potters have dug a tunnel to the bottom of the rope.
+- Standing orders. | Give the governor the cord and brace every knee with a stave before the saws come out. | The flats have water. The file has another hundred years of walking ahead. | A stave maker has started cutting halfway through each stick.
+- Down the shaft. | Let the wall fill up with seated men. | There is a round lake at the bottom of the fort and no way to reach it. | A keeper offers a share of the water to anyone who can teach a corpse to swim.

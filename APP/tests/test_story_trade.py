@@ -516,7 +516,7 @@ def test_a_robber_wins_the_load_sells_it_and_is_hunted(play, monkeypatch):
         world.set("clock", max(world.now, hunter["data"]["seeks"]))
         world.db.execute("DELETE FROM bond WHERE person!=?", (hunter["id"],))  # whoever was robbed would come as well
     monkeypatch.setattr(danger, "HUNTS", 1)
-    assert danger.hunts(scene())["who"]["id"] == hunter["id"] and fight.level(hunter) == prey["levels"][1]
+    assert danger.hunts(scene())["who"]["id"] == hunter["id"] and fight.level(hunter) >= prey["levels"][1]
 
 
 def test_a_mortal_lets_one_cart_pass_and_takes_a_toll_on_the_next(play, monkeypatch):

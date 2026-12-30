@@ -113,3 +113,81 @@ After: A man in a green cap waits where the mist lifts. His shoes slip on the st
 - A basket woven from a drowned ladder rope | recover a ferryman's hook | It drifts towards the deepest water.
 - A diver's lesson in breathing mountain mist | warm her hands first | She chokes in dry air.
 - A place on the private buyer's boat | bring a full catch | The crew searches passengers before landing.
+
+## The Wives of One Key
+Tiesuo | 8 | 2 8 | on the repair cradle below the marriage locks
+Keeper: Qu Brass Plait | a lean smith with wire braided into her hair | She has married the same traveller under two names and wants to see which half he comes to buy.
+See: Former couples sit back to back filing the joins out of old locks. A new sweetheart may bid for the filings on either side.
+Heard: Ask a smith how much iron comes back from a wedding. Ride the scrap basket down with a file between your teeth.
+Rules: Speak to the back you know. Turn round to look and both parties go up together in the narrow basket.
+After: A collector has padlocked the top of the hoist. He charges the price of a wedding to let a single person through.
+- A paper twist of warm brass | 4 CC | It melts in the presence of either spouse.
+- A key with two bows | 2 ST | Each end opens a different room at the same inn.
+- A year of peace in a wax seal | take the smith's side at a hearing | It binds only the first person to break it.
+- A file that cuts along a promise | 7 ST | It stops where the promise was kept.
+- Half a lock from a honeymoon trunk | fetch the other half from Ma | A travelling coat inside has two marriage papers in the hem.
+
+## The Guest With Two Left Feet
+Hedu | 3 | 1 5 | along the boot racks above the shallows
+Keeper: Yan Tall Sock | a bald inn servant in stockings up to his hips | He put a magistrate's foot in a thief's boot last winter. The thief is coming back for the warrant in the toe.
+See: Boots hang heel up over hot tiles. Sellers fish out what the guests hoped to take through the shallows dry. Downstairs a man keeps ringing for his shoes.
+Heard: Ask for a left boot twice. Go up behind the servant who brings you a right.
+Rules: Try everything on behind the drying sheet. A bare foot in view buys a round of foot washing for the room.
+After: A barefoot man has greased the stair. He checks the soles of everyone who comes down sitting.
+- A roll of dry warrants | 1 ST | The top one gives the buyer leave to search the magistrate.
+- A heel with a little door | 6 CC | Behind it is a live pearl that needs river water.
+- A pair of soles that float | 3 ST | They turn toe up in a strong current.
+- A packet of blue powder for foot rot | 2 CC | It leaves a trail visible to the inn cat for a month.
+- The magistrate's old footprint in clay | bring a basin from his room | His missing toe appears in the print.
+
+## The Fence Reads First
+Fengkou | 5 | 1 7 | at the lee end of the letter fence
+Keeper: Shi Paste Thumb | a small woman with squares of paper over her bad eye | She has kept every refusal sent to her brother. He is about to set off to claim a job he never got.
+See: A gust fills the wire with letters. Sellers hold a lamp behind each one. Buyers pay extra to see the side with the address.
+Heard: Give a fence keeper a blank sheet to post uphill. Duck under the wire where the sheet sticks.
+Rules: Use the lamp at arm's length. A scorch on the paper puts the buyer in charge of delivering the news in person.
+After: A job hunter waits behind the flour bins with a flour scoop. He means to blind whoever carries the last letter out.
+- A post in a roof mill | work the first gale for nothing | The mill lost its roof last week.
+- A stamp cut from a wind knot | 6 ST | Press it and the letter goes back against the wind.
+- An apology in a fine official hand | 5 CC | Hold it over steam to read the threat underneath.
+- A map of kitchen vents | 1 ST | The warmest one opens into a locked cell.
+- A packet of unopened refusals | give a strong man a start | One contains the fare to come for an interview.
+
+## A Watchman by the Inch
+Muzhai | 11 | 4 14 | on the inner walk behind the outward faces
+Keeper: Du Pine Gum | a scarred carver with a strip of bark over his nose | His own face has started looking inwards. He needs someone else to wear it when the fort makes its count.
+See: Trappers stand in slots in the wall with their chins on little shelves. Buyers on the walk bid by how far an approaching wolf backs away.
+Heard: Sell a paw for a finger of tallow. Rub it under your chin and show the shine at the last slot.
+Rules: Keep your eyes outside while a bid stands. Look in and the watch nails a copy of what frightened you above your bunk.
+After: A guard walks backwards holding a mirror at eye level. He wants to turn a face before its buyer gets clear.
+- A pine cheek full of old winters | 3 ST | Frost settles here first when a storm comes.
+- A chin rest with teeth underneath | 8 CC | The teeth count the living on the walk.
+- The face that drove back a bear | stand watch in the carver's place | The bear has brought its mate to look.
+- A sable paw with a man's palm lines | 9 ST | The lines belong to a guard asleep in the gate.
+- A lesson in looking through wood | let the teacher copy one eye | She can see through every copy.
+
+## A Bargain Up to the Shoulder
+Lingjiao | 4 | 2 9 | in the long sleeve stretched between two mule stalls
+Keeper: Lu Blue Cuff | a broad broker with a purple wooden thumb | He has lost the use of his fingers and pays a washerwoman to make his bids from below.
+See: A silk tube runs the length of the yard. Arms go in at slits on either side. In the middle a hot dumpling changes hands at a furious rate.
+Heard: Ask for room to bargain over a whole train. Follow the seam until a hand reaches out for yours.
+Rules: Squeeze once to buy. A tickle puts the whole row of purchases on the joker's account.
+After: A jealous broker has hired a wrestler to hold the last hand in the silk until its owner tells him who else bid.
+- A thumb stained plum purple | 7 CC | Twist the nail to find the last price scratched on bone.
+- A dumpling with the day's lowest bid inside | 2 CC | It has been round the yard since noon.
+- A sleeve lined with a buyer's pulse | 5 ST | It races whenever the seller tells the truth.
+- A mule train for one night | return it before the buyers wake | The lead mule knows the road to a private mint.
+- A lesson in counting with another hand | wash the broker's cuffs | The washerwoman can call the pupil's fingers back in her sleep.
+
+## The Load a Mule Chooses
+Shiqiao | 6 | 1 6 | on a practice plank laid flat in the soft yard
+Keeper: Cao Bean Jaw | an old driver with a bean tucked in each hollow cheek | He owes his life to a mule that can no longer stand. He is buying things to show her the roads again.
+See: Retired mules nose through baskets of keepsakes. A seller can ask any price once a mule carries a basket to the far end.
+Heard: Ask who pays freight on a memory. Offer your empty palms to the oldest beast still standing.
+Rules: Let the beast put its own load down. Lift a strap and you carry the driver across on your back.
+After: A harness dealer has set a loop for a bad leg. He means to drag the oldest beast off for hide and will rope anyone leading her.
+- A plank end polished by a thousand crossings | 4 CC | It rocks underfoot a moment before a bridge gives way.
+- A bag of smells from the coast | 1 ST | A mule will follow the herring all the way to Haiwei.
+- A picture of the road seen from a saddle | sit with a sick beast till dawn | The view moves a step at each breath.
+- A bean that grows a mouthful of hay | 2 ST | It takes root between the teeth.
+- A little cart with a bed of straps | find four willing pullers | The driver has kept the downhill brake in his pocket.

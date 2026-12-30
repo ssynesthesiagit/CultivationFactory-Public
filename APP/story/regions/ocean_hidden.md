@@ -707,3 +707,408 @@ The mat climbs the side of a wreck and draws a split keel shut with a wet smack.
 - One shoe has stuck to the wreck. The mat will stretch to reach it if somebody stands still.
 - He's gone to cool his feet. The tar is peeling back and the men underneath ask for a little sun.
 Left there: a black counter that seals a thumb sized hole and calls for help in a feverish voice
+
+## A Back Against the Pile
+1 | between the wash tubs at Net Haven
+Scrubber Yelu | A round woman of 58 has a red stripe down her nose. | She wants the first dry shirts made bearable for people burnt by salt.
+A single wooden post under the floor wears a fine coat of hair. Lean back on it and the hair gets in under the shirt and scratches exactly the right place.
+- Someone has nailed a notice through the best patch.
+- A bald spot the size of a sailor has appeared overnight.
+- An old man has been saying a little lower since breakfast.
+Left there: to raise a soft nap on stiff linen with the back of a shell
+
+## The Curl House
+1 | through a sack hung open at First House
+Hinge Boy Peki | A youth of 19 peers out of a wooden collar. | He means to pay for his whole door in scraps.
+Every shaving from the planes above falls into a little room of curls. One long ribbon goes right round the wall. There's a keyhole in it.
+- The ribbon fits the lock of a house just let.
+- The sweep is selling the floor for kindling by the armful.
+- A bride wants the room as it stands. She likes the smell.
+Left there: to cut a working key from the curl inside a lock
+
+## Two Men to a Throat
+2 | round the lip of a blowhole below Dry Sound
+Caller Neshu | A man of 32 wears a plug in one ear. | He has bet his brother he can sing both parts of their father's rowing song.
+A low cave forks at a tooth of rock. Hum down one side and a much deeper voice comes up the other. A loose tooth rattles in the wall.
+- The deep voice is a beat ahead today.
+- A deaf pilot down below can feel a third part through her heels.
+- The brothers have forgotten different bits and neither will sing first.
+Left there: to pitch a call to carry round a headland
+
+## The Easy Way Down for Oxen
+1 | through a chalk ring on the cattle float off Kindly Bay
+Drover Vasi Lu | A small woman of 46 stands in a sling up to her chin. | She wants an old plough ox spared when the captured herd goes to sale.
+A canvas slope runs into a pool just deep enough to float a frightened beast. A pair of horns pokes out at the far end. Little fish pick the ticks off.
+- The ox will only go ashore behind a plough.
+- A cook has paid for its tongue and comes to hear what else is on offer.
+- The sling shrinks as it dries. Vasi Lu has been in it since dawn.
+Left there: to take the weight off a lame beast with two loops of sail
+
+## Where the Noses Dry
+2 | behind a sheet of silver paper at Glass Beach
+Face Painter Chomu | A man of 67 has two brushes stuck in his beard. | He wants to see how handsome he was before a boom caught him.
+A dozen clay noses dry on a sunny sill. Through a curved pane each fits neatly over the nose of whoever sits outside. A captain sits for a coin with his eyes shut.
+- Two widows recognise the same nose and want quite different chins under it.
+- A fly has walked down the captain's portrait. He rather likes the scar.
+- The only pane that shows age backwards has been cut for spectacles.
+Left there: to fit a likeness over a face at a distance
+
+## The Ransom Pits
+3 | down the chain in a tide hole off Split Cape
+Chain Wife Moro Si | A woman of 40 keeps her left fist shut. | Her brother took a ransom and drowned his captive. She wants the family paid twice over.
+At low water fists of rock open in the pools. Silver shows between the fingers. A man's arm sticks out of one up to the elbow and the fingers still move.
+- The prisoner begs for a knife before the tide turns.
+- A Three Flags crew is beating the fists shut with poles to keep the money safe.
+- The hand holding most of the silver has begun to crawl away.
+Left there: to make a clenched hand let go by touching the right cord
+
+## A Roof of Ruined Meals
+1 | up the pole inside a drying rack at Easting
+Rack Auntie Tefu | A woman of 50 smells strongly of sweet wine. | She wants the Lookouts to buy back food that went damp at sea.
+In a hot little loft round cakes of rice wear white fur. Under each cake sits a cup. A drop falls and the man asleep below opens his mouth.
+- A whole watch is due up the ladder for its share.
+- One cup has gone sour enough to take the rust off a hook.
+- A captain demands half price for the same meal every time it drips.
+Left there: to turn damp rice into sharp vinegar on a voyage
+
+## The Foot That Stayed Awake
+2 | under the moving plank by a Sweetwater pipe
+Pump Hand Jao Fen | A young man of 24 has tied his big toes together. | He needs a night off to sit with his dying friend.
+In a box just big enough to crouch in, a wooden foot works the pump alone. Its heel is worn down to the peg. When it misses a stroke somebody upstairs kicks the lid.
+- The foot starts to dance to a wedding on the quay.
+- A Well House clerk has counted one more shift than there are hands.
+- New leather for the heel would cost the sole of a good shoe.
+Left there: to keep a treadle going on the weight of the water it lifts
+
+## Supper on the Lee Side
+3 | by the greasy thread of smoke off Long Oven
+Crust Hunter Baila | A lean woman of 38 carries a plate on a stick. | She wants to feed the men turned away when the ovens close.
+A crack under the bake room opens on a bench of warm stone. The smell of bread lies on it thick enough to scrape. Tooth marks go halfway through the stone.
+- A rock eel has swallowed the hot end of the bench.
+- Men who ate here yesterday have come back thin as sail needles.
+- The Hearth Kin send down a hook to draw back the smell before a big sale.
+Left there: to catch the smell of a meal in fat and keep a hound on it
+
+## The Cheap End of the Lesson
+4 | inside a hollow chalk knob off Chalk Isle
+Dunce Raku Wen | A man of 29 has neat writing all over his scalp. | He longs to hear a master tell the rich pupils they are wrong.
+Chalk dust drops from the roof with each word spoken on the platform above. At a sharp correction it falls like a knife. The bench is cut clean through in six places.
+- A pupil upstairs has just asked the same question for the seventh time.
+- An Ash School tutor comes down with a wet sponge to wipe a lesson out of Raku Wen's head.
+- The dust has drawn a door round a man who failed to come back from class.
+Left there: to see the sharp turn in a lesson by the way dust settles
+
+## The Jar in the Ice
+5 | along a white split in the ice south of Seal Inlet
+Ice Buyer Suvi Ko | A woman of 53 has eyelashes thick with frost. | She wants to bring a whole winter back to the Jar Makers.
+A blue jar big enough for a boat lies on its side in the split. At the lip a wave stands frozen in mid curl. A whale calf breathes through a hole the size of a coin.
+- A second breath comes up under the floor and lifts it.
+- The buyer's men start chopping with the calf still inside.
+- A white bear has worked out where the next breath will break through.
+Left there: to keep a hole open in new ice with a turning cup
+
+## The Hound's Short Cut
+2 | through the gap a dog slips through at Sternfield
+Kennel Hand Ponu Fei | A man of 60 holds a leash patched with hair. | He wants a ship's dog to choose him now its master is dead.
+Six cabins cut from one prize have been let along the shore. Under their beds the old passage still runs straight. A dog goes snarling from bunk to bunk with a boot in its mouth.
+- The boot is full of toes and one has a costly ring.
+- A thief on hands and knees has got between the dog and its old bed.
+- Somebody in the last cabin gives the whistle that used to mean attack.
+Left there: to follow a house dog through the rooms a ship has lost
+
+## The Bad Throw Club
+1 | beneath a loose square of mat at White Mat
+Cup Shaker Fenu | A woman of 72 wears a necklace of little lead cubes. | She wants to use up her son's bad luck before he sails.
+A table knee high has a gutter all round it. The dice go down the gutter into the sea. Everyone cheers a poor throw and the winner has to crawl out backwards.
+- A man has won nine times and will pay to be taught worse.
+- The gutter spits up a die with a familiar tooth in it.
+- A Mat Keeper wants to charge for the length of floor the losers crawl over.
+Left there: to hear a loaded die land inside a cup
+
+## One Stitch Still Open
+1 | behind the funeral sail airing off Palm Stair
+Hemmer Ari Po | A woman of 81 holds the end of a thread between her lips. | She wants one more look at her wife's face without troubling the Ferrymen for passage.
+A hand's breadth of light comes through a seam into a little tent. On the cloth a face takes shape where the sun strikes it. The cheeks fill out in the wind.
+- A cousin has come with the last needle and sits waiting to be asked.
+- The sail is wanted for another burial by sunset.
+- A patch of old embroidery puts a fine moustache on the face. Someone outside begins to laugh and cannot stop.
+Left there: to bring up the print of a face in cloth with slanting light
+
+## The Blister Under the Sea
+12 | through a bubble caught between two wrecks off Hook Roads
+Skin Tender Mavai | A broad man of 44 has both ears flat against his skull. | He wants to raise his own ship before the Deep Hooks find out what sank her.
+A bubble the size of a town swells under the wrecks. On its bright skin anchors flatten like flies under a thumb. Far below a man walks about pushing dents out with his head.
+- A swordfish as long as a street backs away for a run at the skin.
+- A crew trapped in a dent has begun cutting towards air.
+- The walker takes a second step straight up and both wrecks rise with his foot.
+Left there: to spread a crushing weight over the whole skin of a breath
+
+## The Fright Booth
+1 | behind a stack of empty pots at Little Bream
+Cure Man Bosi Tu | A man of 36 crouches in a paper shark. | He wants to cure a cook whose hiccups make the fish jump out of the pot.
+Two stools face each other in a dark booth. A string opens a shutter on a mouth of very white teeth. One tooth has a little gold cap.
+- The cook has fallen asleep inside the shark's mouth.
+- The teeth belong to a paying customer due back for supper.
+- Word has got round. A queue of sailors wants to see the shark get a fright.
+Left there: to break a spasm of the throat by catching a breath in surprise
+
+## The List to Port
+2 | by the low end of a grain barge off Narrow Gate
+Stone Packer Meki | A thickset woman of 49 walks with one knee bent. | She wants a tax officer's old cabin to stink of bilge for as long as he lives.
+At the foot of a sloping alley a stack of stones slides on greased rails. A shove would put the cabin windows under. A guard with a boat hook stands on the brake.
+- A field deed floats out through the nearest window.
+- The guard goes through a rotten plank still holding the brake rope.
+- A red outrigger comes alongside on the low side and hooks on.
+Left there: to shift a load with the roll of a boat
+
+## The Wet Alphabet
+1 | up through the floor of a disused shrimp pen at Underbank
+Writing Uncle Yavo | An old naga wears a slate round his neck. | He wants his adopted sister to write the family stroke before their mother loses her sight.
+Water runs down a slant of black stone. Draw with a finger and the line stays dry a moment. Hundreds of attempts at the same hook shine in the sun.
+- A left hand makes the hook perfectly from below.
+- Their mother has come early. She can still read with her tongue.
+- The shrimp buyers have brought enough lime to whiten the whole pen.
+Left there: to leave a line of dry writing on a wet board
+
+## The Skin on Deposit
+4 | through the loose jaw of a shed skin near Fan Bay
+Pledge Keeper Omai Jin | A woman of 31 holds the jaw apart with a fork. | She wants to lend against the pearl a debtor has yet to dive for.
+A hollow coil of scales leads down past rows of little hooks. Each carries a pearl in a bag of skin. At the bend one bag pulses and a hook tears free.
+- A Shell Bank diver has been caught by his eyelid.
+- A young sea snake hatches round a pearl and strikes at every light.
+- The old owner comes to take her skin back. She fills the passage from side to side.
+Left there: to slip out of a grip leaving a thin skin of qi behind
+
+## The Downhill Mast
+2 | under the greased runners above Toll Island
+Slider Ketu Bai | A man of 22 with pitch on his heels hugs a pole. | He means to step a second mast after the escorts have counted.
+A chute drops the length of the cliff into a socket in a waiting deck. A spar halfway down has gone through both sides of a shed.
+- The deck below moves off under yellow sail.
+- A fee man cuts loose the next spar with a rider still on it.
+- Two brothers at the bottom are trying to catch a mast each for the same boat.
+Left there: to land a long pole upright from a running start
+
+## Orders Through the Floor
+3 | down the speaking tube of a beached prize at Copper Fort
+Drill Wife Hena Ko | A woman of 54 has a row of whistle dents in her lip. | Her friends will seize the next ship if they can get the rowers to sit still.
+A low deck holds forty oar handles sawn off at the wall. A lash snakes through a slot at the smallest squeak of wood. The benches are slick with sweat.
+- An officer calls for ramming speed from the other side of the slot.
+- Someone has switched the seat of the informer. The lash keeps missing him.
+- A blade comes in at every oar hole on the order to rest.
+Left there: to pass an order down a bench by flexing the wood
+
+## The Round Patch of Night
+1 | beneath a great leaf trailing from Many Roofs
+Gardener Rumi Sa | A woman of 62 wears a crown of radish tops. | She wants to grow mushrooms in the shadow of a single leaf and retire on the proceeds.
+One leaf keeps a circle of deck dark at noon. Pale caps crowd up through a sailor's old straw hat. Turn the hat and every cap leans away from the sun.
+- The leaf has begun to fold for the night with supper still inside.
+- A baker offers a season's bread for the hat if it will grow on his head.
+- An albino crab has eaten the numbers off the little sticks that say which caps are safe.
+Left there: to turn a living leaf to keep a patch of earth cool
+
+## The Dew Herd
+2 | along a line of damp hoofprints in the calms
+Goat Girl Nuo Li | A goatherd of 20 has salt up to her elbows. | She wants to get her herd home alive after the captain sold their water.
+On a raft goats in woollen coats stand in a little mist. A wringer runs the length of the rail. The buck has punched two holes through its copper pan.
+- A thirsty crew boards with skinning knives.
+- The buck charges every time a coat goes through the rollers.
+- A dead calm ends and the tow rope takes a man's foot with it.
+Left there: to draw a cup of dew from wool before dawn
+
+## The Five Tongues of Oil
+1 | behind a curtain of fish skins at Red Shoal
+Oil Judge Tavi Mu | A blind woman of 47 holds a spoon with both hands. | She hopes to settle which shoal to follow by taste alone.
+Five long tongues of pottery dip into pots in the dark. At the end of each a little flame burns. Only one makes the mouth water.
+- The Net Mothers' daughters have each sent oil from the same fish.
+- The sweetest flame burns on grease from the judge's own supper.
+- A drop of the bitter sort stops the shaking in her hands. She wants the whole pot.
+Left there: to tell by the aftertaste of smoke how long lamp oil will keep
+
+## The Knee Road
+5 | up the barnacled steps inside a rock off Palm Stair
+Step Sweeper Lai Hoku | A grey man of 68 has shells growing on his kneecaps. | He wants the pilgrims to turn back before they kneel their way out of this life.
+Each step has two round hollows. In the highest pair a man kneels with the sea washing through his ribs. He still has the strength to drag himself up a step.
+- A pilgrim ahead is growing shells over her mouth.
+- The kneeling man hooks his fingers into a living knee to climb.
+- A wave strips the shells away. A hundred bare knees begin to move under the stone.
+Left there: to put the weight of a vow into a single step uphill
+
+## Where the Jackets Swim
+3 | through a cuff caught on the boom at Copper Fort
+Sleeve Turner Sumi Gao | A man of 27 has a sailor's braid sewn to his hat. | He wants the patrol to swear they saw him drown while he swims ashore in his shirt.
+Blue jackets swim round a fenced pool in pairs. When one falters its mate gets an arm round the neck. A coat on the fence is still choking a post.
+- An empty officer's coat orders a search of the bottom.
+- A deserter takes his arms out too soon. Both sleeves knot round his throat.
+- The patrol throw a weighted net over jackets and swimmers alike.
+Left there: to teach a coat to finish the last stroke its wearer made
+
+## A Fortune in the Sweepings
+2 | through a hatch under the scales at Black Steps
+Dust Buyer Pei No | A wiry man of 41 has black lines in his gums. | He means to buy out a smith a grain of iron at a time.
+A fine cloth trembles over a pit. Iron filings stand on end in little rows. A rat crosses on tiptoe and leaves red tracks.
+- The Foot Divers tip in a whole boot full of sharp ends.
+- A smith holds a great lodestone over the hatch and calls for his iron.
+- A man with a knife in his boot cuts the cloth from below.
+Left there: to gather iron dust into a point between finger and thumb
+
+## A Straight Line for the Sick
+1 | in the gap between two swinging bunks off High Rain
+Sick Mate Chai Nu | A greenish man of 33 stares at a hair. | He wants to go a whole crossing without his pupils seeing him sick.
+A black hair stretches across a white box. No matter how the ship rolls the hair stays level. Someone has drawn a pleasant little coast under it.
+- The coast painter has put in a hill where the sick mate's home should be.
+- A Sister of Rain needs that very hair to close a seam.
+- A mouse has nested in the swinging weight. Each time she turns over the coast tips.
+Left there: to hang a steady horizon in a shut cabin
+
+## The Cut That Would Take a Boat
+8 | between the lips of a scar on a reef by Far Tooth
+Reef Surgeon Nari Te | A woman of 59 carries a needle long as a lance. | She cut the reef for amber and wants to close it before the next wake.
+A split in red coral opens and shuts like a mouth in pain. A boat wedged across it has been bitten down to the width of a bed. Blood runs uphill to the cut.
+- The man who sold the amber has come back with a wedge of iron.
+- The first stitch pulls tight round a living diver deep in the flesh.
+- A reef shark has learnt to open the cut by biting one soft spot.
+Left there: to stitch living stone while the blood runs towards the wound
+
+## The Silver Climb
+18 | behind a fall of fish in the open sea
+Roe Mother Yani So | A naga with silver brows carries a leaking bowl against her ribs. | She wants the last eggs of a lost river to taste fresh water.
+A river stands on end in the sea. Silver fish rush up it so fast that a bronze anchor dipped in comes out a bright stump. At the top a forest hangs with its roots in cloud.
+- A bird drops from the forest and takes a war boat whole for its nest.
+- The river tips towards a line of ships as the fish all turn for home.
+- Something with a mouth as wide as the river starts up after the eggs.
+Left there: to find the road to fresh water in the blood of a returning fish
+
+## The Eggshell Stage
+1 | inside the hollow under the voting stone at Spare Rock
+Player Bosu Mai | A woman of 39 has a gull egg on each thumb. | She wants one laugh out of a man who has spent nine years waiting to go home.
+A slit lets light onto a stage a hand wide. Little eggs in paper hats act out the election of the cook. The fat one keeps rolling off.
+- The cook is in the audience and wants a taller egg.
+- The villain starts to hatch just as the knife comes down.
+- The waiting man's boat has come. He asks to stay for the end.
+Left there: to throw a voice into a hollow shell
+
+## A Copper for the Stove
+1 | through the ash flap by the rendering fires at Seal Inlet
+Fire Aunt Mevi Ru | A widow of 66 wears a mitten big enough for two hands. | She wants to buy a warm place for every soul lost on her husband's boat.
+A row of little seats faces the back of the stove. Each has a copper sunk in the ash. Snow on the last seat shows a very small bottom.
+- A living man comes in to give back the money for his place.
+- The Oil Guild is raking out the winter's ash a day early.
+- The smallest seat belongs to the ship's monkey. Its keeper insists they always sat together.
+Left there: to bank a coal in ash to warm a seat till morning
+
+## The Ear Under the Mat
+2 | down the reed that whistles at Sedge End
+Pipe Fitter Aro Ni | A man of 45 has a reed splint on his nose. | He wants to hear his mother call from her sickbed while he works.
+A giant shell lies on its side under the looms. Each hollow reed brings a different room up to the ear. One carries the sound of a knife being sharpened very fast.
+- The knife cuts the lines one by one from above.
+- A robber has heard the Reed Guild count the pay and is coming down the widest pipe.
+- A crab inside the shell snaps at the loudest sound. A woman starts to scream.
+Left there: to pick one voice out of a crowded floor by listening through a reed
+
+## A Hole Through a Week of Bread
+3 | down a clean round shaft in the bread stores at Long Oven
+Borer Ki Mau | A youth of 21 has flour packed in both ears. | He wants to see what cooks the bread from below.
+A hole through a hundred hard loaves ends at a red stone hot enough to light a stick. Something underneath is drilling up. A ring of sparks widens on the stone.
+- The first thing through is a drill turning in a man's bare hands.
+- A jet of hot meal knocks the ladder out.
+- A blind rock worm follows the smell of butter up the shaft.
+Left there: to bore a clean hole through a brittle thing from both ends
+
+## The Brand in the Breakers
+4 | through the steam under a moored tax ship off Narrow Gate
+Stamp Man Falu Shen | A farmer of 56 has a square scar on his palm. | He wants the collector to carry the mark that cost him his field.
+Under a shelf of rock a copper seal swings in and out of a fire with each wave. Its face covers the whole of a man's back. The last stroke is still red on the wall.
+- A captive in a collector's coat shouts the names of farms he once ploughed.
+- An imperial guard cuts the chain on the upswing.
+- The sea boils up through the mark and begins to brand the hull overhead.
+Left there: to lift the whole print of a hot seal with damp clay
+
+## The Bed Across the Line
+1 | through the clothes chest of a sawn cabin at Sternfield
+Landlady Misu Te | A woman of 70 has a folded rule in her apron. | She wants half a vote in each of the two streets that own her room.
+Two sets of floorboards meet under one bed. On one side the tenant pays at dawn. On the other the money goes into a jar at dusk. A fellow sleeps across the middle with a foot in each street.
+- Both streets cast off at noon.
+- The Saw Court has awarded the bed to whoever can get it through their door.
+- One street has voted for a day of rest. The sleeper works on the other.
+Left there: to hang a floor between two hulls that move apart
+
+## The Softest Nest on Spare Rock
+2 | up a plait of hair behind the egg cliffs of Spare Rock
+Barber Guni Po | A bald man of 51 wears a hat with a drawstring. | He wants to recover the fine head of hair he made for the cook's wedding.
+A nest of black braids fills a niche in the cliff. The gull on it has a parting down the middle. A hooked beak has taken the nose off a wooden head beside it.
+- The bride climbs in with a pair of shears and the gull calls its mate.
+- An egg rolls over and a braid pulls tight round the climber's wrist.
+- The gull makes for the first uncovered head. A whole wedding party waits below.
+Left there: to weave a cap of hair that stays on in a gale
+
+## The Yellow Hammock
+3 | through a slit in an oilcloth screen off Net Haven
+Fever Hand Luma Jin | A woman of 37 has a cloth of bitter leaves tied over her mouth. | She wants to break a fever before the sick man's boat is burnt.
+A single hammock swings between two hot rocks. At each end of its swing a man's shadow gets up and tries to leave. Scorch marks reach the screen.
+- The shadow gets hold of a cold wrist and the man in the hammock stops sweating.
+- A boat keeper thrusts a torch through the slit.
+- The rope burns through. The patient grips the first neck he can reach.
+Left there: to draw the heat of a fever into a wet cloth without taking it into the hand
+
+## My Street at Low Water
+1 | under a tilted garden frame on Many Roofs
+Model Maker Pehu | A man of 76 walks two fingers along a little lane. | He wants to remember the way to his house before his street comes round again.
+A whole street of tiny houses floats in a tub. Each has a real door on a pin. One has a light in the window so small it takes a lens to see the kettle boil.
+- A gardener wants the tub for a crop that will feed six families.
+- A visitor recognises the light and asks to put a finger through the door.
+- The little street has voted to leave. Half the houses are sailing down the drain.
+Left there: to make a working model of a street from the way its gutters run
+
+## The Letter That Needs Two Men
+2 | along a taut line through cloud over Kite Hill
+Post Runner Tano Kei | A wiry man of 26 has a wheel buckled to his waist. | He wants to fly a load of black iron past the Foot Divers' scales.
+A pair of kites holds a narrow cradle between them. A sealed letter bends the boards. Under it a little saw works against the line as the wind blows.
+- A messenger comes sliding down with a knife between her teeth.
+- The letter drops a corner and iron needles rain on the Post House.
+- A second cradle runs up the line with a boarding party flat on its belly.
+Left there: to trim a kite for a load that keeps shifting
+
+## The Race in a Barrel
+2 | under a row of hoops at Little Bream
+Race Master Senu Ho | A fisherman of 64 wears a sash made of prize ribbons. | He wants his old fish to beat the Six Boats' best before it goes to broth.
+A ring of barrels joined by pipes makes a racecourse. A blue fin comes round so fast it splits the water to the bottom. The starter has a fork strapped over his missing fingers.
+- Someone has entered a hungry pike under a coat of blue scales.
+- Two losing owners knock out the plugs and wait with clubs at the only wet end.
+- The old fish leaps for the bright ribbons with a hook trailing from its jaw.
+Left there: to turn at speed in water barely wider than the shoulders
+
+## The Heavy End of Mercy
+6 | down the back of a lifting frame off Hook Roads
+Balance Man Ruvo | A diver of 43 swings from a hook by his belt. | He wants to lift the wreck far enough for his trapped crew to swim out.
+A flight of iron cages goes down into green water. Stand in one and a wreck below stirs. Inside its hold a dozen men slide helplessly towards a lip of broken iron.
+- The ballast cage opens and drops a shower of stone.
+- An armoured man climbs up the chain cutting off every weight he passes.
+- A trapped hand pulls the wrong release. The empty cages shoot up through the deck.
+Left there: to lend a lifting rope the weight of everything hanging below it
+
+## The Marrow Room
+10 | through a soft knot in a beam at Breastbone
+Bone Heir Vara Mei | A young woman of 25 holds a chisel wrapped in a will. | She wants the part of the whale her father left her while it still knows his hand.
+A red passage inside the rib expands with a slow breath. In the wall a row of builders stands sealed to the eyes in new bone. One eye follows the chisel.
+- The builders' hands break out together and swing their mallets.
+- A cousin opens a vein to drain the inheritance into his boat.
+- A great breath draws in the saws from the yard. The passage shrinks to the width of a wrist.
+Left there: to read the last year's growth of a bone with the palm
+
+## The Shadow That Took the Watch
+23 | behind the black edge of dawn off Easting
+Watch Chief Lio Tan | A woman with white lashes holds an unlit firebrand. | She wants a stand-in to look over the true drop for her. She has seen enough.
+A man's shadow stands upright on the water with the sun in its fist. In the dark behind it a fleet has gone grey with age. A sailor blinks and his hair falls out.
+- The fist opens a crack. A line of ships goes up in white fire.
+- The oldest captain orders every bow turned against the hand before another winter passes.
+- The shadow stoops to put its eye to a living face. Night falls all the way to Easting.
+Left there: to set a shadow to keep watch and feel the instant it flinches
+
+## When the Sea Gives Up Its Dead
+30 | down the dry side of a wave beyond the last eastern islands
+Finder Ume Kai | A woman in a wet bridal coat carries a pair of men's shoes worn through at the toes. | She wants to forget one of the two people she promised to fetch when the sea draws back.
+An ocean hangs over a road of bare mud. Lost ships stand on their keels as far as the eye can see. A drop falls from the roof and drives a mountain of mud up through a fleet.
+- Two men come running in the same pair of footprints. Behind each the sea falls in.
+- A crew hauls its ship towards daylight by ropes tied round the hearts of the living.
+- A mountain of mud opens its eyes. All along the road the dead run for high ground.
+Left there: to keep hold of one living hand when a sea falls between the two of you

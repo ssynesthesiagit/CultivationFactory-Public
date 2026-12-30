@@ -541,3 +541,183 @@ Ends:
 - A master for hire. | Turn the next challenge towards the private stair of {house} with a row of armed men carrying bright shields. Clear the common ground while he goes up. | The schools are open. Nobody can enter the house above them without going a round with its new guard. The family sends down for food by rope. | An heir offers you the house if you can get her out of it.
 - The richest blow. | Let Qin get behind his ear while you take the first rush. Drive the stone clear with Qiu's spade stroke before the clay man can turn. | The schools share a fortune in crystal. Each has a handful of clay that can close round a finger hard enough to break it. | Cheng wants to buy enough fingers to make a hand.
 - The mountain school. | Send the champions in and leave the stairs open. | The survivors practise with wooden sticks on the plain. Every dawn nine strokes go through the clouds above the empty caves. | A man on the far side of the range has found the first master's spade and pulled it out an inch.
+
+## Leave a Room Empty
+Ground: m h | Level: 6 11 | Days: 27
+Seats: first knock households, fungus dark rooms, blind hearth breach, one leg hearing ground, upright salt kin, nineteen day fork
+Seen: "Leave a room empty for me." A landlord said it once at the first letting. For twelve hundred years the tenants have kept a bare room at the back. Last night the room came out through the front door. Wherever it goes it leaves a roomful of empty air. At {breach} you can lean out of a hole cut square through thirty walls and watch it taking the middle out of a stair. Twenty men fell with their suppers still in their hands. The letting agent for {house} has two thousand keys on a hoop. She wants to know which door to open.
+Truth A: The landlord has come to stay. He is as big as the space his people have left him. Every time the agents let a house the new tenant kept a room for him too. He has two thousand rooms to his name. What is coming through the wall is the space for his little toe. He is trying to get comfortable without putting a foot on anybody. Open all the doors between the empty rooms at once and he can lie down along the whole street.
+Truth B: The room goes after the last thing taken out of it until that thing comes back. The Better Seats put a black stool just inside the door so the landlord could sit down when he came. A tenant took the stool out yesterday to stand on at a hearing. The judges sawed an inch off the long leg to make it stand level. The room followed the stool until the sweepers carried out the dust. Now it goes wherever the wind takes the last shaving.
+Truth C: The landlord meant a room empty of air. He keeps things there that would go bad in a breath. The room was sealed with rock salt. The families who seat their dead in salt cut a niche too deep and let the mountain breathe in. The empty space is passing from lung to lung through a crowd of people who came to hear the rule. Hold a breath inside a sealed room till the mountain takes its own back and the space will stay there. The first man to try took a lamp in with him. His friends broke the seal when the light went out.
+People:
+### Ran Xiufang
+letting agent | households | 14 spirit | she, 53
+Wants: One lease the landlord will honour for everybody. Knows: Which doors share a lock. Hides: She let the front half of every empty room to a sleeper by the hour. Says to a stranger: "You can have the half nearest the door." If pressed: She lets you count the keys off the hoop.
+### Fan Guiren
+keeper of the warm beds | rooms | 0 none | he, 67
+Wants: His sleepers out before the hole turns. Knows: The draught that comes before a wall goes. Hides: He barred the far end to keep his customers from leaving without paying. Says to a stranger: "Knock twice if you've paid already." If pressed: He takes a hammer to the bar.
+### Liu Qiaozhen
+finder of lost hearths | breach | 9 qi | she, 34
+Wants: A straight passage to the rooms nobody has reached in years. Knows: How to tell where a hole will come out. Hides: She keeps moving the warning flags ahead to get the best rooms cleared. Says to a stranger: "You can see my old kitchen from here." If pressed: She crawls along the lip with a cord.
+### Dou Shengfu
+judge on one leg | ground | 16 body | he, 58
+Wants: His hearing finished before the witnesses scatter. Knows: The exact words of the first letting. Hides: He stood on both feet to hear a rich man finish. Says to a stranger: "Leave out the bit about your mother." If pressed: He will kill to keep a claimant from taking his place on the stone.
+### Tang Huimei
+cutter of seats | kin | 0 none | she, 40
+Wants: Her dead left upright with their faces out. Knows: Where the wall was last patched. Hides: She cuts a second niche behind the first for half price. Says to a stranger: "They get on very well." If pressed: She lifts a tenant out for a look behind him.
+### Fei Zhongan
+sweeper of the fork | fork | 4 qi | he, 23
+Wants: A day's pay for every room cleared. Knows: Where the mountain takes the lightest rubbish. Hides: He keeps the good wood for his own stove. Says to a stranger: "You'd be amazed at the things that fit up there." If pressed: He upends his sack over a sheet.
+Strands:
+- households | The hoop hangs flat against the wall. | A: Each key turns a little as a great joint bends behind it. B: One key has fresh black curls of wood in its teeth. C: The metal runs cold each time a witness draws breath. | ground, rooms
+- rooms | Mushrooms have fallen over in a line. | A: Five broad prints end at the smallest hole. B: A shaving at the head of the line moves against the draught towards the stove. C: The caps stand back up when a sleeper breathes out. | fork, breach
+- breach | A woman lowers a lamp through the stair. | A: A nail the width of a door shows under the flame. B: The hole turns with a curl of black wood in the lamp smoke. C: The flame goes out inside an unbroken glass. | kin, households
+- ground | A witness stands on a little black stool. | A: His lease gives the whole back room to one toe by name. B: Fresh saw marks on one leg match a cut through the stair. C: The space moves down the queue one chest at a time. | breach, fork
+- kin | A seat has a thin back of clear salt. | A: A great bent knee presses against it. B: A square hole follows the path of the sweepers' chute. C: Through a crack a row of fresh pears turns brown at the first breath. | rooms, ground
+- fork | The sweeper holds a sheet up to the wind. | A: The cloth takes the print of a foot feeling for a way in. B: Trap the last shaving and the hole stops dead. C: The cloth sticks to a witness's mouth till the mountain turns. | households, kin
+Clock:
+- 3 | Sleepers outside pay twice as much for bread brought up the cliff. | price bread 2
+- 4 | The hole takes the turn out of the stair. | shut
+- 5 | The judge holds his place till the stone goes. | dead Dou Shengfu
+- 7 | A hot stove drops through the mushroom beds. | burnt rooms
+- 8 | The agents hand the keys to {foe} in exchange for tents. | ruler
+Ends:
+- Room for one. | Join the rooms, put back the last shaving or sit through the turn in a sealed chamber. Take the lease for the whole street and make good every missing floor yourself. | The tenants sleep inside. Your rent falls due on two thousand doors at once. | One key has begun turning in your pocket.
+- A straight passage. | Help the finder steer the hole through the old hearths by opening a line of doors ahead of it. | A level road runs through the mountain. The people whose bedrooms it crosses collect a toll in their night clothes. | A toll keeper has heard knocking under the road.
+- Open air. | Take the keys outside and give the landlord the whole inside undisturbed. | The cliff is thick with hanging rooms. A good hook costs a year's rent. | A man in a basket offers to let the sky above your roof.
+- A vacant street. | Let the court sit till the tenants flee. | A stranger owns the doors. You can walk past them all through the holes. | The new agent wants somebody to go inside and collect.
+
+## The Hook That Held
+Ground: m h | Level: 13 19 | Days: 15
+Seats: hook proof beam, chain wedding forge, catch galleries, mule passing school, last silver rib, wind letter fence
+Seen: A hook forged here will hold whatever load it has held once before. At the yearly proof a smith hung the whole weight of the south face from a hook the size of a bent finger. For a moment every chain on the face hung slack. Then the smith slipped out of his belt and fell a mile. His hook is still in the beam. The apprentice who took his place has just lifted the hook out with two fingers. The whole face came up with it. She is standing on tiptoe now. Below her forty thousand people are cutting holes in their roofs to get out.
+Truth A: At its first proof the hook held the smith alone. He had spent his life marrying chains above the gorge. At every wedding he linked one hair of his beard into the lock for luck. His beard caught in the hook when he fell. The old wedding iron draws the two halves of a lock together however far apart they go. The beard is pulling on every chain he ever joined. His apprentices have razors ready. The couples on the face believe a cut will end their marriages. A hundred of them are climbing up with bows.
+Truth B: The smith proved the hook on a model of the south face made from a single piece of silver. The last diggers left a thin thread of the vein running back into the mountain. Pull any part of the vein and the whole comes with it like a stitch in a stocking. The smith tried to break the thread with his weight. The mine owners are paying men to keep the hook up while they draw the silver out from below. Every yard they pull leaves a yard of loose rock over the houses.
+Truth C: The hook took the weight of the face once when the smith was a pupil. A master of the Binders of Falls tied the fall of the face in a knot round it during a great slip. The smith kept it in his belt for fifty years. At the proof he saw the knot coming loose and jumped to pull it tight. The other end of the knot is down in the catch nets. The knot will hold as long as someone keeps the hook raised. A crew has been untying old falls to get at the goods inside. They are one turn from the end.
+People:
+### Cui Baolan
+apprentice at the beam | beam | 7 body | she, 24
+Wants: A block under each heel before her calves give out. Knows: Which way the hook turned as her master went over. Hides: She challenged him to better her proof in front of the guild. Says to a stranger: "Scratch my nose first." If pressed: She lets you put a finger inside the bend beside hers.
+### Zhong Peiyu
+mistress of the wedding fire | forge | 22 qi | she, 62
+Wants: Every lock on the face left whole. Knows: How to heat one link in a long chain. Hides: She married a second couple on each of the rich locks for a fee. Says to a stranger: "There was room on the back." If pressed: She will kill a man for raising a hammer over a lock.
+### He Renshu
+buyer of old falls | galleries | 0 none | he, 41
+Wants: His men paid before they look up. Knows: A laden knot has a warm side. Hides: He has bought the smith's body in advance from the lowest net. Says to a stranger: "His boots alone will do me." If pressed: He puts your hand on the rope.
+### Shi Caixia
+teacher of passing | school | 20 body | she, 49
+Wants: A way down for the laden mules before the light goes. Knows: How to change places on a beam without shifting the load. Hides: Her lead mule has gone blind on the cliff side. Says to a stranger: "He likes a song from that side." If pressed: She goes up with a basket of blocks.
+### Geng Fuwang
+owner of the last cut | rib | 11 spirit | he, 57
+Wants: A last dividend for the men who sank the shaft. Knows: Which pillars carry a street apiece. Hides: He sold the props last spring and put the money into wedding iron. Says to a stranger: "It's a good marriage that keeps a roof up." If pressed: He opens the model case.
+### Min Ziqiu
+letter catcher | fence | 0 none | he, 28
+Wants: A buyer for the smith's last instructions. Knows: Where the proof weights were sent. Hides: He reads by cutting a slit under the seal. Says to a stranger: "I'll sell you the first line alone." If pressed: He lets a letter go on the rising wind.
+Strands:
+- beam | A fine line runs over the apprentice's knuckle. | A: A white hair forks into a hundred dark ones. B: A bead of silver runs along it towards the mine. C: There is a loop in the air that stays when her hand moves. | rib, forge
+- forge | A wedding lock dances on the anvil. | A: A hair inside pulls towards its cut end. B: A silver inlay peels out through the floor. C: The lock drops a finger each time a knot below is eased. | school, galleries
+- galleries | A net rises empty past the houses. | A: The smith's chin is bare where the net caught him. B: A coil of silver has been drawn through the mesh. C: A warm rope runs straight up from the last turn to the beam. | fence, beam
+- school | A mule carries a proof weight on one side. | A: The load rises only when the wedding chain touches it. B: A little silver street in the load tugs at its twin above. C: A loop round the load has the smith's name and a date fifty years back. | galleries, rib
+- rib | The model case has a hole in the bottom. | A: A bundle of letters from newly married couples asks for the smith's beard. B: A bright thread runs from the model through the hole into the rock. C: Inside lies a drawing of a knot round a falling cliff. | forge, fence
+- fence | A strip of paper catches on a split cane. | A: The smith asks his pupils for a razor each. B: A tally pays the drawers by the yard of vein. C: The bottom net is marked in red with one turn left. | beam, school
+Clock:
+- 1 | The apprentices bring up blocks on their heads. The stairs clear below them. | shut
+- 2 | Men buy every mule to take goods down the back way. Bread comes up on foot at triple the price. | price bread 3
+- 3 | A chain tears the roof off the wedding fire. | burnt forge
+- 4 | The last net comes up through the buyer's chest. | dead He Renshu
+- 5 | The hook turns over in a sleeping hand. A whole street goes into the valley. | empty 4
+Ends:
+- Two fingers. | Take her place. Lower the face onto new props before cutting the hairs, parting the vein or binding the fall afresh. Stay till the last chain takes its share. | The houses hold. You cannot straighten the two fingers that did the work. The guild has given the proof to the dead man. | His apprentice wants a witness when she challenges the guild.
+- Wedding iron. | Hold the hook up till the smiths chain the face to the far side of the gorge. | The houses hang from the marriage locks. A couple must get the leave of a whole street to part. | Two runaways ask you to file through a link at night.
+- The last dividend. | Clear the houses on mule back and let the owners strip the cliff before it drops. | The miners have money and nowhere to live. A room on the far side costs a bar of silver. | A man offers an empty mountain for a handful of hooks.
+- A slip of the hand. | Leave the apprentice to wait for relief. | The catch crews walk on roofs to get at their nets. A proof now takes place over a grave. | A hook under a mile of rubble is tugging at a searcher's sleeve.
+
+## Butter on the High Side
+Ground: m h | Level: 2 7 | Days: 22
+Seats: sour curd throat, smile meadow, turnip pressure beds, rain undersides, mule passing school, cold bay salt drop
+Seen: The goats here can stand on anything they have licked. A hundred years ago the cheese makers taught them to graze the grass under the ledges. Yesterday the goats licked the mist. Six thousand head now stand on a cloud drifting out towards the cold bay. The milkers went up on ladders. A warm breath from the mountain took the mist away under a dozen of them. The rest are up there still. Each morning they lower a tub of butter to the head of {house}. Today the tub came down with a man's boot sticking out of it. His foot is still inside.
+Truth A: The milkers have been fighting over the ladders. They can lead the goats down a trail of salt butter on the rungs. The owners sent up a written order to bring the milk goats first and leave the old ones for the bay. The old goats belong to the milkers. A man trying to kick the first old goat off the ladder caught his foot in a tightening sling. The milkers have cut the ladders into lengths and are building a pen in the thickest part of the cloud.
+Truth B: A great mouth in the cliff is drawing the mist back into itself a little at a time. Every time it shuts it bites a piece out of the cloud. The man's foot went with the first bite. The milkers put it in butter to keep it cold for a surgeon. They have worked out that a mouthful of sour curd makes the mountain spit. They are keeping all the sour milk up there till the wind turns inland. Below them the owners have sent men up to fetch it by force.
+Truth C: The cloud is steam from a salt pan on the shore. The goats have licked a crust on it as hard as rock. The milkers are cutting through the crust to get to a second flock they hear on the other side. A man stepped into the cut just as the salt closed up. The second flock is the winter herd lost a generation ago. It lives on the underside of the same cloud. The old bells still ring the call to come down to a fold that now stands under the sea.
+People:
+### Ma Jinshao
+chief milker | throat | 0 none | she, 43
+Wants: A strip of dry ground for every animal she took up. Knows: How to turn a herd with one old nanny. Hides: She told the owners she had half as many old goats. Says to a stranger: "I counted the horns and divided too often." If pressed: She lets a rope down with a loop for your knee.
+### Zou Hanping
+buyer of the winter cheese | drop | 11 qi | he, 55
+Wants: The milk goats back before his boats sail. Knows: What the bay wind does after a warm breath. Hides: He owes the crews their pay in cheese. Says to a stranger: "You get the rind for the trip back." If pressed: He will kill to stop a boat sailing empty.
+### Gan Lihua
+dresser of broken limbs | meadow | 9 body | she, 61
+Wants: The owner of the foot alive on her table. Knows: How to tell a cut from a crush. Hides: She has promised a cure to a family that cannot pay. Says to a stranger: "Fetch the rest. He's got the easier end." If pressed: She goes up in a tub with her tools.
+### Xu Dengke
+presser of cakes | beds | 0 none | he, 32
+Wants: His press back before the turnips rot. Knows: Which tubs hold butter all the way down. Hides: He sends up little saws under the false bottoms. Says to a stranger: "Hit the side with a knuckle." If pressed: He opens the next tub himself.
+### Ding Ailan
+rain catcher | undersides | 3 spirit | she, 26
+Wants: A line to the people overhead before the mist moves. Knows: The bell calls of the lost folds. Hides: She has been milking stray goats from below. Says to a stranger: "Hold the jug higher. She likes a warm hand." If pressed: She calls the oldest flock by name.
+### Feng Shouli
+master of ladders | school | 0 none | he, 70
+Wants: His sons off the cloud before the goats. Knows: Which rung can carry a man and a beast. Hides: He greased the upper ends to stop a rival climbing. Says to a stranger: "Use the middle of your foot." If pressed: He gives you his own hooked boots.
+Strands:
+- throat | A milker lowers a spoon for a taste. | A: It holds a lump of salt butter with a rung pressed into it. B: A sour drop makes the cliff blow hard enough to bend the spoon. C: The spoon rings against a hard white floor. | beds, undersides
+- meadow | The dresser opens the boot. | A: Rope fibres run deep round the ankle. B: Two flat teeth have left grit in the leather. C: A wedge of clear salt fills a straight cut. | school, drop
+- beds | A false bottom comes loose. | A: Under it is an order to leave the old animals behind. B: A milker asks for sour starter enough to fill a cave. C: The saw inside has wool of two colours caught on opposite edges. | meadow, throat
+- undersides | Milk spatters the catch cloth. | A: An old nanny follows a smear of butter down a pole. B: The spray stops at every bite out of the mist. C: Below the crust an old bell answers and a whole flock turns upside down. | drop, school
+- school | A ladder end comes down on a rope. | A: The rails are cut to the length of a pen wall. B: A bite has taken the middle out of three rungs at once. C: The bottom rung bears the mark of the drowned fold. | throat, beds
+- drop | A pan boils under the cloud. | A: A note from the buyer offers salt for the first young goats down. B: The steam draws the outline of a closing jaw. C: Take the pan off the fire and a hole opens between the flocks. | undersides, meadow
+Clock:
+- 3 | The last cheese in the sheds goes aboard under guard. | price cheese 4
+- 4 | A ladder falls across the mule path. | shut
+- 4 | The presser reaches into a tub as the rope goes tight. | dead Xu Dengke
+- 5 | The boat crews burn the empty sheds for warmth. | burnt throat
+- 6 | The mist goes out over the bay. The milking villages follow on foot. | empty 3
+Ends:
+- The slow ones first. | Buy the cheese debt. Lay a butter trail, time a sour mouthful for the turn or open the crust above pasture. Carry the wounded down while the old nannies lead. | There is milk for every house. You own a hold full of cheese the crews have eaten. | The dresser wants you to take a walking patient back to the cloud.
+- A high dairy. | Give the milkers the ladders and tie the cloud to the coldest vents with wet ropes for ice to grow on. | Butter comes down dear. The milkers need permission from the owners to come down at all. | A ladder with bloody rungs turns up on a boat.
+- Straight to the boats. | Put the fleet under the cloud and bring down what the holds can take in slings. | The buyer sells fresh milk all along the coast. A handful of old goats still walk overhead. | A sailor wants a share for every animal born at sea.
+- The white bay. | Let the last ladders fall. | In winter the shore is lined with tubs. A hungry family can live a week on what sticks to the sides. | The lost bells are coming in on a bank of fog.
+
+## Winter by the Hour
+Ground: m ^ | Level: 20 26 | Days: 36
+Seats: breath bottlers, turn of the breath, sideways snow cut, listening timber reach, wind letter fence, coal root cut
+Seen: Break a jar of winter breath in a shut room and the room has an hour of winter. Open the door and the rest of the hour comes out at a run. In summer the fish carriers keep a jar under each seat. Yesterday the head of {house} opened the door of the public cold store for the summer sale. Now there is a winter a mile wide coming down the pass at walking pace. A pine at the front went through forty years of snow in a morning. The first hundred people to come out were old. The next came out on sledges with their hands folded.
+Truth A: A jar gives back the very hour it was filled in. The bottlers have been storing up the same last hour of winter for forty years. A merchant wanted to buy the thaw in a single lot and float his timber all the way to the plain. The last hour ends as soon as the ice breaks on the stream at {reach}. The merchant has kept a dam of logs across it to wait for a better price. Forty winters are taking turns trying to break the same piece of ice.
+Truth B: Each winter hour was taken out of a room on the warm side of a fold. The people inside have had forty years of summer. They grow fruit for the high monasteries. Their master has been sending a cart of jars out every morning and taking the empty ones back at dusk. The hours are going home along the wheel tracks. The master has ordered the road turned through the mining camps. He would lose forty crops of fruit if the cold found the door.
+Truth C: A master of breath can put an hour of his own life into a jar to hold the cold in for a long journey. A school bought the last hours of dying people for a silver tael each. The hours run to their end in whoever breathes them first. Each takes a year off the life a person has left. A man who takes one breath may have to die a hundred times before he gets another. The school has sent its best pupils out to draw the hours into their own lungs in turns. They can keep the hours apart for as long as they can hear their teacher counting. Somebody has stuffed her mouth with wool.
+People:
+### Lu Zhaoning
+keeper of the cold store | bottlers | 12 qi | she, 45
+Wants: A tally of everyone who came out before she gives back the key. Knows: Which shelves broke first. Hides: She let a company store jars under the public floor for a private fee. Says to a stranger: "You can still read the bottom row on your belly." If pressed: She goes in on a sled with a long hook.
+### Yan Wenju
+master of the warm door | turn | 29 spirit | he, 76
+Wants: His gardens left open to the sun. Knows: How long an hour lasts on either side of the door. Hides: He has a room full of people paying to wait out the cold at ten silver a head. Says to a stranger: "Stand here. You'll feel the peaches ripening." If pressed: He will kill the guide who points out the door.
+### Gu Xuelan
+teacher of the long count | snow | 30 qi | she, 68
+Wants: Every pupil back before the snow hardens. Knows: How to keep a breath in the mouth without taking it down. Hides: She taught the bottlers to stretch a little cold over a long road. Says to a stranger: "Watch the ends of my fingers." If pressed: She counts for you by tapping on your teeth.
+### Peng Laifu
+owner of the log drive | reach | 8 body | he, 50
+Wants: A clean run to the plain while timber is dear. Knows: Which tree at the front was a sapling this morning. Hides: His men tied the teacher up after she tried to put them to work in the cold. Says to a stranger: "You'll want the axe with the long handle." If pressed: He lends his fastest raft for a chase.
+### Meng Qiaoyun
+reader of wet letters | fence | 0 none | she, 29
+Wants: To get a letter to her husband before he grows any older. Knows: How to send a scrap of paper through a moving wall of snow. Hides: He went into the store to steal a fish. Says to a stranger: "He was twenty when I saw him last." If pressed: She gives you his answer to read.
+### Sun Dinghai
+master of the coal shift | cut | 16 body | he, 54
+Wants: A warm way out for the men below. Knows: Where a whole camp can shelter in a dry flue. Hides: The flue comes up under the fruit beds. Says to a stranger: "We get the stones down here when they eat." If pressed: He pulls the grate out of the roof.
+Strands:
+- bottlers | The bottom jars have little paper jackets. | A: Forty different years give the same hour before the ice breaks. B: Peach stones weigh the paper down on the warm side. C: Each jacket gives a name and the price of a last hour. | fence, turn
+- turn | A peach drops into the snow. | A: It freezes and thaws at the same crack in the river ice over and over. B: A wheel rut fills with snow running uphill towards the garden. C: It lies fresh among dead men with frost inside their mouths. | cut, reach
+- snow | The teacher taps out a count with one heel. | A: At the last beat the same twig snaps on the same tree again. B: A cart passes her at every first beat with a load of empty jars. C: The line of frost stops at each pupil who keeps time. | bottlers, fence
+- reach | A log turns slowly under the ice. | A: The same end strikes the dam forty times without a chip coming off. B: The snow leaves the river to follow a freshly turned road. C: A man on the log holds his breath and stays young among grey heads. | snow, cut
+- fence | A wet answer sticks to the tallest picket. | A: The husband has watched the sun reach the same notch forty times. B: He sends a cart bill signed by the gardener for a summer without end. C: He has written six different men's last words in a line. | reach, bottlers
+- cut | Miners hold a lamp under the grate. | A: Each flare comes with the crack of ice trying to break above the dam. B: A warm wheel track overhead turns down into the camp. C: A pupil breathes out and the flame dips once for every name on a jar. | turn, snow
+Clock:
+- 4 | The householders buy up the last dry coal. | price coal 4
+- 5 | The leading edge of winter reaches the mule road. | shut
+- 6 | The letter reader runs into the snow after a familiar hand. | dead Meng Qiaoyun
+- 9 | The miners open the flue. A shower of sparks takes the timber camp. | burnt reach
+- 12 | The pass fills to the roof with old snow. The surviving pupils go down the far side. | empty 5
+Ends:
+- An hour apiece. | Break the ice, turn the carts home or free the teacher and take your turn in the line. Go through the cold yourself to bring out the last shift. | Your hair has gone white. The pass is open and the fish comes up salted. The people on the warm side send no fruit. | A pupil brings a jar marked with a year still to come.
+- A cold road. | Lead the winter down the empty bed of the old river and shut it in with timber gates. | The merchants have a road of ice all summer. A gate keeper lasts a season before his knees go. | A company of old gate keepers wants to break the lower gate.
+- Summer above. | Take the miners out through the grate and seal the cold in the workings. | Peaches grow over a mine full of ice. The coal hands live by selling their tools. | A hammer is tapping out a count under the fruit beds.
+- The long season. | Let the winter find its own way down. | A line of grey heads sits in the sun below the pass. Most are waiting for parents younger than they are. | A young woman wants help getting her pension from a son of eighty.

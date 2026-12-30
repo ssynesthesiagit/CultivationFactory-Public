@@ -210,3 +210,171 @@ Live: Drink from the forest beck, roast chestnuts and sleep in the bark huts abo
 - The Scalp Stitcher: A bald soldier pays in good pelts for fine hair to practise sewing onto a piece of hide.
 - Supper Trail: A runaway lays a trail of broth back towards the fort because he wants company at the evening count.
 - The Spring Pole: A bent sapling has hauled two trappers up by the ankles and each blames the other for setting it.
+
+## The Pears Come Down Alone
+Shuangjing | open | 1 | along the ditch that carries pear leaves past the bitter fields
+See: Whole shelves of yellow earth slip downhill a finger at a time. The oldest pears have reached the bottom with the picking ladders still in them.
+Said: The growers gave up chasing their trees after a family went to sleep in the high orchard and woke with the river coming in under the bed. Go for the little hard pears that keep till spring.
+Live: Fill jars where the ditch springs clear. Bake pears in clay and pitch a bed on the bare ribs of rock. Innkeepers buy the juice for tough meat.
+- Auntie's Pace: an old woman moves a stool back an inch each morning to keep her feet in the shade.
+- The Sweet Sink: wasps crawl out of a bubbling hole drunk enough to walk on their backs.
+- Two Halves of a Bridal Arch: half a wedding arch stands on either side of a new gully.
+- The Windfall Judge: a tame pig sorts rotten fruit from sound with a grunt and eats the evidence.
+- The Yellow Library: deeds to vanished plots dry on a line in the care of a landless clerk.
+- The High Handle: a pump still lifts clear water though its well has slipped ten yards away.
+- Pearskin Ford: strips of peel catch on a row of iron teeth just below the surface.
+- The Patient Ladder: a picker has left his boots on the top rung for the tree to bring down.
+
+## Water for the Eyes
+Baikeng | stone | 3 | past the abandoned salt barrows towards the shine of a long lake
+See: Each white hollow shows the sky in a sheet of water. Close up the water lies another hundred steps away. The fish keep pace with a walker.
+Said: Cutters come for scales that take ink on both sides. A Foundation master ran after a carp till his tongue split. A blind woman caught it by waiting for the splash.
+Live: Carry water in waxed skins and sleep under the overhangs where swifts nest. Their eggs are good boiled. Keep the scales between wet leaves.
+- The Deaf Pool: a real puddle lies under a stone lid too thick to hear a pebble drop through.
+- The White Ferry Tip: an old boatman rows a sled through salt dust with two long spoons.
+- The Gills in the Bank: a seam opens red and shuts on a slow breath.
+- The Ink Buyer's Knees: two black dents show where a merchant kneels to test scales against the light.
+- The Thirst Cairn: a fan of cracked gourds points back to the last drinking place.
+- A Good Cast Inland: a fisher pulls a bent hook out of the clear sky and curses a big one.
+- The Lying Depth: the reflection of a drowned mule has a full water skin tied under its belly.
+- The Scab of Rain: under a crust of fresh salt a patch of grass is still wet from last spring.
+
+## The Wood That Rings After Rain
+Heitan | wood | 3 | up the burnt ridge by the path of black beads
+See: Lightning runs down the wet pines into sand. The rain washes the sand away and leaves a second forest of glass hanging by the roots.
+Said: The furnace men buy the long hollow roots to look into a fire from the side. In a storm the whole wood lights up below one's feet. A crew once walked home carrying their captain in a charcoal sack.
+Live: Catch rain on bark and dig lily bulbs by the brook. Sleep beyond the last black trunk. Wrap glass in moss before the climb out.
+- The Bell Foundling: a young stag with a glass fork caught in its antlers makes music at every jump.
+- The Eye of the Kiln: through a bent tube a burner watches a fire working under the hill.
+- The Spark in the Stump: a bald hunter holds a comb above his head and sparks jump to the teeth where a trunk lies across the trail.
+- The Clear Gallows: a noose has turned to glass round a branch and a wren has built inside it.
+- The Glazier's Meal: a widow cuts sheets of cold bean jelly on a slab and takes payment in splinters.
+- The Pinched Brook: two roots squeeze the water into a jet strong enough to strip bark.
+- The Black Bead Seam: round drops of iron lie in a row under the melted remains of a sword.
+- The Rain Rehearsal: disciples beat wet hides overhead while their master practises stepping between flashes.
+
+## The Wages Under Water
+Hedu | water | 2 | up the backwater past the last stall on legs
+See: Flood water fills an old stone yard. Square blocks show through the green at every depth. The hoist still turns when the river rises.
+Said: A pay clerk locked the wages in the lowest shed when the bank broke. Divers go down on a stone and come up with their pockets turned out. A woman brought up a handful of coppers once and spent them all on breath.
+Live: Dip water from the feeder spring. Trap crayfish in split baskets and bunk on the crane beam. Masons buy the bronze dogs that grip the blocks.
+- The Counting Hatch: a hand inside a barred window pushes a slate out whenever a shadow crosses it.
+- The Floating Shift: a gang of old cutters takes its noon rest on a raft of doors.
+- The Scarlet Corner: a red scarf tied to a sunken post streams against the current.
+- The Foreman's Delight: a rock frog calls exactly like the whistle for work.
+- The Dry Wage: a silver piece sits inside a bubble at the bottom of a clear shaft.
+- The Brake Tree: a sapling has grown through the handle of a brake and bends with every turn.
+- The Air Seller's Garden: a diver grows hollow reeds long enough to reach the shed.
+- The Last Cut Straight: a line across the submerged wall continues through a shoal of motionless fish.
+
+## The Red Ledges of the Spoonbills
+Tiesuo | height | 4 | across the gorge at the first place where birds pass under both feet
+See: White birds with bills as wide as paddles line the cliff. They dip into the red mist that rises out of the gorge and turn their heads to feed the wall.
+Said: The temple sends climbers for the paste the birds make. A dab holds a bolt in rotten stone. One year the birds fed a whole climbing party into the cracks and built over them.
+Live: Hang a bed under a clean lip. Catch dew on silk and boil the fern curls that get through the paste. Carry it out in wet bamboo.
+- The Wet Rivet: an iron peg has grown a pink tongue and licks the mist off passing sleeves.
+- The Brooding Uncle: a monk sits on a warm egg while the hen hunts for his lost partner.
+- The White Outcrop: thousands of shed bills slide a little further towards the edge at each landing.
+- The Paste Thief's Wrist: a live hand sticks out of the wall and writes prices in the dust.
+- The Supper Crack: small mouths open one above the next all the way up a crack.
+- The Red Umbrella Roost: a torn canopy spins on a thermal with a sleeping chick in it.
+- The Sound Bolt: a smith swings his whole weight on the one peg the birds refuse to touch.
+- The Feather Census: a temple clerk crosses a name off a roll each time a white feather comes up stained red.
+
+## The Valley of Shed Loads
+Shiqiao | open | 2 | through the break in the hills at the height of a laden mule
+See: Wild mules walk backwards between two smooth stones to scrape their loads off. The grass beyond is strewn with things people paid to send over the mountain.
+Said: Drivers hunt for missing freight in pairs. The herd lets a man walk in with his arms wide. A driver tried to leave with a silk bale and they rolled him downhill inside it.
+Live: Drink from the narrow falls and eat the peas gone wild from split sacks. Make a bed of old saddle pads. Whole buckles will pay the walk home.
+- The Polished Squeeze: a mule stands halfway through the stones waiting for someone to undo one last knot.
+- The Tea Bog: a hot spring runs brown through a buried load of bricks and keeps the frogs awake.
+- The Runaway's Desk: a skinny clerk writes letters home for deserters on the backs of freight bills.
+- The Silk Maze: a mare has unwound a bolt between thorn trees at the height of a man's eyes.
+- The Bent Crown Parcel: a battered box addressed to a king contains a cook's cap with a gold tassel.
+- The Bareback School: an old jack teaches young ones to roll at the first touch of a leaf.
+- The Hungry Buckle: brass teeth snap shut on every strap brought near a mound of leather.
+- The Lame Man's Way Out: a trail of discarded crutches ends at a litter with four good wheels.
+
+## The Reef That Lets Rooms
+Haiwei | sea | 3 | by a shallow boat through the gap that whistles on the ebb
+See: At low water a row of square holes shows in the reef. Each has a curtain of weed. Pale tenants come to their doors to tip the sea out.
+Said: Caulkers pay to sleep here for the dreams of ships with holes in them. One dream led a crew straight to a leaking salt boat. Another kept a skipper patching his own lungs till he drowned.
+Live: Bring fresh water in corked jars. Eat limpets off the doors and sling a bed high on the beacon. The tenants pay in amber for dry bedding.
+- The Limpet Latch: a door shut tight by shells opens a crack at the smell of frying onions.
+- The Drowned Rent Roll: a crab with an ink black claw puts a stroke beside each occupied hole.
+- The Skipper's Rocking Bed: half a cabin rocks on a ledge with the captain's slippers nailed down.
+- The Saltman's Window: through a round pane a sailor watches his wife go about her work far inland.
+- The Guest Reef Bell: a copper pot hangs upside down with a pocket of sweet air inside.
+- The Narrow Divorce: two tenants are sawing a boat in half while the tide fills it.
+- The Whale Oil Pantry: pale lumps on a shelf show the marks of a very small human bite.
+- The Highest Deposit: each wave adds another coin to a pile balanced on a needle of stone.
+
+## The Lake Over the Pass
+Fengkou | height | 4 | into the teeth of the wind where the roof mills disappear below
+See: A gale holds the water of a mountain lake against one wall. Fish swim above the road. At a lull the bottom falls out a bucket at a time.
+Said: Millers climb for flat stones worn perfectly round in the spinning water. Once a master of Weather made a still place to eat his lunch. They found his bowl in a tree two valleys down.
+Live: Hold a cup out when the wind dips. Pick stranded perch off the slopes and sleep in side cracks above the stain. Grindstones go down packed in wool.
+- The Upright Shore: sand runs up a wall in little waves round a pair of bare feet.
+- The Casting Kite: a woman pays out a line with a live worm dangling above her head.
+- The Shoal Shadow: moving shade keeps a strip of blue flowers in bloom through summer.
+- The Gulp in the Road: a spring shoots up to meet the lake and takes loose stones along.
+- The Last Still Place: a bronze lunch box has been beaten paper thin against the rock.
+- The Miller's Elbow: a pivot of horn lets a one-armed climber roll stones straight into his basket.
+- The Sleet Pen: six shaggy goats crowd under the only patch of falling water warm enough for a wash.
+- The Widow's Vane: whenever the painted man points down a woman on the ridge sets fire to a bale of straw.
+
+## The Sleep Beneath the Thaw
+Muzhai | snow | 5 | over the soft white humps beyond the last trap line
+See: Snow rises and settles for miles with the breathing of something curled up under the firs. At the warm end whole trees have put out spring buds in winter.
+Said: Even the fort's oldest master takes off his iron shoes here. The last time the sleeper rolled over a ridge changed sides. Trappers still find their grandfathers' snares high in the trees.
+Live: Melt clean snow in the hot hollows. Gather early shoots and keep a bed on bare granite. Fur shed through cracks buys a winter of grain.
+- The Ear Full of Firs: a spiral of trees bends towards a pit where the faintest whisper comes back loud enough to fell a stag.
+- The Summer Fleck: ripe berries steam in a patch of sun the size of a cook's hand.
+- The Upturned Watch: the underside of a fort platform bears a row of names cut in fresh wood.
+- The Felt Procession: trappers on padded knees are passing a single iron trap backwards out of the valley.
+- A Dream of Deer: transparent hinds run through the trees and vanish between two enormous teeth.
+- The Warm Stitch: an old wound sewn with ships' cables has opened wide enough for a sledge.
+- The Missing Ridge Pole: a surveyor's flag comes up through the snow and slowly sinks out of sight.
+- The Great Toe Drift: a claw black as coal has curled round the roof of an abandoned shrine.
+
+## The Post Road Under the Peas
+Lingjiao | sand | 1 | down the wash where the wild peas grow in a straight line
+See: Fine sand has buried an old post road right up to the crossbars of the gates. Pea vines mark the places where the feed bags brushed the walls.
+Said: Mule boys dig for the old brass post horns. A girl blew one last summer and a courier came up out of the sand asking how many reigns he was behind.
+Live: Dig beside the greenest roots for water. Boil young peas and sleep under a gate top. Sell the fat pods to the mule yards.
+- The Shallow Courtyard: a roof tile pokes through the sand with a dumpling left on it for the people below.
+- The Brass Throat Patch: a breeze over six buried horns gives the call to change mounts.
+- The Dwarf Milestone: two inches of stone show the distance to a town rubbed out by passing thumbs.
+- The Pod Robber's Seat: a fat marmot sits in a saddle and shells peas into the saddlebags.
+- The Thirsty Stamp: a clerk dampens an old seal with his tongue and prints safe conduct on leaves.
+- The Sifted Inn: a family shakes sand through a bed frame for the coppers lost by sleeping guests.
+- The Heel High Gate: a toll arm sweeps just above the ground each time a cloud passes.
+- The Late Mount: a saddled mule made of packed sand waits under a bush with real sweat on its nose.
+
+## The Islands of Soft Wood
+Linbian | wood | 2 | across the jam of rotten spars above the timber bends
+See: Rafts of punk wood have grown gardens on their backs. Alder roots knit them together for a season. When a root gives way a whole little wood sails off.
+Said: Listeners come here to learn the sound of a hollow trunk with water in it. A deaf man made a fortune tipping the logs up and seeing what fell out.
+Live: Boil river water and roast hazelnuts in clay. Choose a bed where a live trunk goes through to the bank. Dyers buy the orange fungus by the hatful.
+- The Leaking Orchard: a pear tree sheds one fruit each time a bubble breaks under its roots.
+- The Log Doctor's Basin: a copper basin on the water magnifies the chewing of teeth deep inside a log.
+- The Stump Regatta: two grandmothers on separate stumps are betting which will reach the far bend first.
+- The Rust Hand: a dyer holds a bright palm out of a hollow alder to show the colour in daylight.
+- The Dry Fish Hole: a kingfisher has stocked a split trunk with minnows still flapping in the shade.
+- The Widow's Rudder: a cooking paddle sticks through a root mat beside a cold stove with the dinner still in it.
+- The Mushroom Tear: little white mushrooms spring up in the widening gap between two halves of a raft.
+- The Price of Sound Timber: a mast buyer pays a silver piece to anyone who can stand still while he saws round their feet.
+
+## The Travelling Blind Hole
+Guaya | stone | 5 | through the fault that shuts behind the last breath of morning
+See: A round room rolls through the mountain at walking pace. Passages open in front and close behind it. The dust on the floor lies perfectly still.
+Said: The Spade Rack has bought the same room on seven maps. A Core elder tried to pin it down with his sword. For a month the point came out in a different kitchen each evening.
+Live: Fill a skin at passing drips and take dried meat. Tie a sleeping place to the middle stone. Scraps of wall with two kinds of rock on the same face fetch gold from masons.
+- The Moving Doorpost: a woman chalks her height on the edge of every passage in hopes of finding a mark again.
+- The Elder's Hilt: a sword grip turns slowly in the wall trailing a strand of boiled cabbage.
+- The Halfway Feast: a dinner table sticks halfway through the rock and diners on the far side keep asking for the salt.
+- The Dust Mariners: tiny boats tack across the still grey floor leaving wakes of crushed pearl.
+- The Unpaid Passage: a toll keeper's arm follows the room for a hundred paces with its palm held up.
+- The Lamp That Stayed: a flame hangs where a lantern went through the wall and lights a flight of descending steps.
+- The Narrow Reunion: a crack brings two ends of a broken bone together in a climber's old wound.
+- The Room's First Bed: under the middle stone a dent in the shape of a curled man is getting deeper.

@@ -218,3 +218,107 @@ In {town} there is somebody who stands, and as long as they stand there the {oth
 Done: There is a garrison in {town} now, and it is paid by the month. The house by the trees is quiet, and people leave rice there and go away on tiptoe.
 Failed: The whole village went up to the temple with a request of its own, and each of them carried a stone. The priest is said to be building a wall.
 Since: The {one} have forty spears on the road at {town}, and nobody goes out to meet what comes down from the trees.
+
+## The Empty Place Eats Slowly
+small | friends
+A retainer of the {other} died saving a boat of the {one}. His mother at {town} refuses their blood money. They commission a wooden dinner guest at Glue and Hair in his likeness. Each night they send a survivor to work its chopsticks and tell her one thing her son did aboard. By the last night she has a crew to put her own boat back to sea under both flags.
+- A wig maker wants hair that curls up in salt air.
+- The same man has eaten at the widow's for a week. His laugh changes every night.
+- A fishing boat has come off the blocks after ten years in the weeds.
+> The wig box | The widow kept a lock of her son's hair with the refused purse. The wig maker has taken one curl against a receipt from {home}.
+> The dinner screen | A hole lets a sailor put his hand inside the wooden sleeve. The floor behind is wet with his tears.
+> The fishing boat | Every survivor has signed on for a season without pay. The widow has stitched the flags of the {other} and the {one} along one edge.
+Done: Mother launched her boat today. The wooden man sits aft where he can see them all.
+Failed: She caught a sailor feeding the dog under the screen. Her son hated that dog. She sent the lot away.
+Since: The two houses crew the widow's boat together at {town}.
+
+## The Siege Has Eaten the Floor
+great | head
+The ruler of the {other} at {town} sells the strips of sweet potato woven into the siege mats and spends the money on fine dinners. The {one} fear losing the harbour in a siege. They pay a Kumaki mat maker to enter the ruler's kitchen contest with a soup made from one mat chosen by the guests. She brings an old mat for a second pot.
+- A cook is sharpening a pair of garden shears.
+- The steward wants everybody to sit on the same patch of floor.
+- Two pots have boiled all morning. Only one has drawn flies.
+> The mat chest | The new mats are stuffed with plain rushes. The steward has laid the last good one under the guests of honour.
+> The kitchen drain | A dealer buys dry potato strips here by the bale. His last payment was a basket of live lobsters for the ruler.
+> The tasting bench | The {one} have seated the garrison captains beside the old pot. The mat maker will let them cut their own portions from the new floor.
+Done: The captains ate well out of one old mat. Their first order to the new ruler was to eat the other soup.
+Failed: The steward moved the contest to the garden. The mat maker went home with a prize for lobster.
+Since: The new head of the {other} eats a square of the garrison floor at each inspection.
+
+## A Mountain for One Eye
+small | foes
+The {other} have bought the first view of a famous Kyoto stone on loan at {town}. A poet of the {one} wants the opening line for herself. She hires a gardener to float a basin of ink under the carrying poles. She sees the underside reflected and sends her verse out on the wrapping of hot cakes before the stone is set down. The {other} demand a public apology. Her house prints that too.
+- A gardener keeps fishing pine needles out of black water.
+- A woman lies flat among the bearers' feet with a brush in her teeth.
+- People outside are buying cakes and handing them straight back unwrapped.
+> The carrying poles | The basin slides on rails exactly under the stone. A white vein below it looks like a crooked nose.
+> The cake iron | The verse about a nose has been cut backwards into a wooden stamp. The cutter has left room for a reply.
+> The poet's seat | The {one} have paid for a second run. The demand from the {other} bears the seal the cutter is copying.
+Done: The first view went for a copper. The quarrel went for two and is still selling.
+Failed: The gardener sat in the ink. The poet got a fine view of his belt.
+Since: The {other} refuse to appear on the same page as the {one} at {town}.
+
+## A Ring for the Man in the Water
+great | serves
+The {one} need the fleet of the {other} to escort their rice. A captain at {town} claims he once saved the whole crew of their flagship. They track down his old oarsmen and bring a reader to feel the rescue cuts together. It was the captain who went overboard. To keep his sworn account out of court the {other} put their ships under the orders of the people who hauled him in.
+- Old oarsmen are soaking their arms in warm tea.
+- A captain has sent a fruit basket to a reader who eats alone.
+- The escort boats are scraping the paint off their signal boards.
+> The bath bench | On every oarsman's arm the cut for the rescue sits on the same side. They all pulled on one rope.
+> The reader's step | The basket holds the captain's sworn account under the fruit. He wants it read before anyone touches his own arm.
+> The flagship rail | The crew of the {one} kept the rope. The captain's belt buckle is still caught in the eye. The {other} have sent blank boards for fresh orders.
+Done: The captain got his fruit back. His fleet sails when the rice boats tell it to.
+Failed: The captain owned up on the quay and jumped in for a second rescue. The crews voted him a rope of his own.
+Since: At {town} the flagship of the {one} gives the sailing orders to the {other}.
+
+## The Orange That Went Round Again
+small | none
+The {other} count every pilgrim fed at {town} towards a gift of rice from the {one}. The rice is running short. A pilgrim from Minashio in the service of the {one} slips a bitter orange into the offering tray and scratches a face on it at each stop. She means to show how many kitchens claim the same meal before anyone gets to eat it.
+- A woman has been practising little noses on her thumbnail.
+- A line of pilgrims follows a tray down the lane with both hands out.
+- A cook has begun peeling fruit under his apron.
+> The first kitchen | The rice tally goes up as soon as the tray passes the door. The cook sends it straight on full.
+> The last kitchen | An orange with nine faces lies under the apron. The peel has caught in the cook's ring.
+> The rice shed | The woman has the matching row of noses on her nail. The {one} have sent bowls to count meals at the mouth from now on.
+Done: Nine kitchens fed one man a sour orange. We all got rice to take the taste away.
+Failed: The last cook made marmalade for the whole line. Every kitchen claimed the credit.
+Since: At {town} a pilgrim must hand back an empty bowl before the {one} release the rice.
+
+## The Glaze Below the Water
+small | friends
+In a dry summer the {other} accuse the {one} of dipping into their spring at night. The {one} sink a stack of flawed cups from Small Cups under the lip at {town}. A potter reads the white lines left by falling water. Each drop comes at low tide. Both houses send divers to plug a crack that opens to the sea.
+- A potter is buying back cups with blisters in the blue.
+- People sit up all night watching a bowl without a fish in it.
+- A diver has ordered a ball of wet clay as big as his head.
+> The spring lip | A scratch on each cup marks the hour it went under. The chalky bands stop halfway down two cups a tide apart.
+> The tide stair | The same shells stuck in the potter's clay live in a seam that sucks at a hand when the tide falls.
+> The divers' fire | The {one} have bought the clay. A diver of the {other} has agreed to hold the potter's son down while he packs the seam.
+Done: The spring stayed up through the ebb. The two houses drank together out of very ugly cups.
+Failed: Somebody took the best blue cup home. A dipper would fit the gap and the shouting has started again.
+Since: The {one} and the {other} share the cost of a spring diver at {town}.
+
+## A Fleet in the Laundry
+great | war
+The {one} want the war boats of the {other} out of the harbour at {town} for one tide. They hire roof boys from Sakaitsu to pass a warning along the coast in the order used for a sudden rise in rice. At the last roof a washerwoman turns the signs into a report of enemy sails offshore. While the boats give chase the {one} row in and cut the harbour chain.
+- The price of rice has gone up a little further on every roof.
+- Sheets on the headland come down in pairs.
+- A fishing crew is wrapping its oars in old stockings.
+> The price roof | The boys get a copper for each rise even if no rice sells. The last boy watches for the wash to come down before he stops.
+> The clothes line | From the watch post two sheets together look like a single broad sail. The washerwoman has a sketch of the alarm for a fleet.
+> The fishing boat | Under the stockings lie cold chisels and a chain link worn thin by practice. The orders of the {one} give them one ebb to get inside.
+Done: The fleet chased the washing round the point. The first boat back ran into a harbour full of enemy spears.
+Failed: The wind wrapped the fleet round a pole. The watch caught the rowers with their stockings on.
+Since: The {other} fight the {one} for the broken chain at {town}.
+
+## A Road With a Sore Heel
+small | none
+The {other} alone know a dry way to the store caves at {town}. The {one} buy the worn soles of a retired porter and pay a Needle Street artist to prick the walk into a pupil's feet. He keeps turning aside at the same spot. They find the porter's old sweetheart there and pay her to walk him through the last stretch.
+- An old man has sold one sandal for more than he earned in it.
+- A pupil keeps arriving at a pickle stall in tears.
+- The pickle woman has put on her best walking skirt.
+> The sandal bench | The right heel wore through where the porter used to pivot with a load. The artist has copied the turn down to the sore.
+> The pickle stall | The old man stopped here on every trip. The woman walked beside him from here and took half the weight.
+> The cave path | The pupil's steps come right as soon as she lifts one strap. The {one} have ordered double harness for all their carriers.
+Done: The first dry load came through smelling of pickles. The old man has started walking again.
+Failed: The woman took him straight to the old man's door. They made him scrub the yard for wearing out a good memory.
+Since: The {one} take loads to the caves of {town} two to a strap.

@@ -113,3 +113,81 @@ After: Two sisters in spotless white are moving through the flock asking for Mud
 - A coat that sheds bloodstains | a white fleece | The stains appear on the shirt beneath.
 - A chance to plead before saddling | wash six coats | The eldest sister saddles before dressing.
 - A place among the remounts | lead a blind pony | It neighs at the scent of its old master.
+
+## Yesterday's Wheel Track
+Sixty Wheels | 3 | 1 6 | on a low sledge in the left rut behind the city
+Keeper: Half a Hub | a little man with a wheel burn round his belly | He dropped the pin that cost a carter her leg. He buys every pin brought in until he can find his own.
+See: Walkers tip the day's finds down a sloping hide. A buyer has until a thing reaches the grease pot to stop it with a toe.
+Heard: Ask at the Grease Yard who buys a single boot. Walk back along the left rut and whistle when a light passes between your knees.
+Rules: Keep both hands on the tow rope. A grab costs the buyer a turn pulling the sledge alone.
+After: A carter stretches a rawhide thong across the rut at shin height. She searches fallen walkers for a pin with a bent head.
+- A brass pin bent like a finger | 3 CC | It fits the brake of the sledge.
+- A boot with a heel full of road dust | 1 ST | Shake it out and the last mile lies clear on the felt.
+- A purse of stiff grease | fetch the carter a new crutch | Her wages are folded into the middle.
+- A copper eye from a cart god | 4 ST | It sees everything rolling away from it.
+- A list of loads due to fall tomorrow | walk a night in the right rut | The writer loosens the ropes at breakfast.
+
+## The Warm Side Out
+Yak Stair | 7 | 2 9 | between the kneeling yaks come back from the pass
+Keeper: Salt in One Sleeve | a salt cutter with one arm lost in a tremendous sleeve | Her brother is still up there. She feels for his fever in each coat that comes down.
+See: Coats stand up by themselves in the frost. Buyers slip inside from below. A good one still has a little climb left in it.
+Heard: Give a coat keeper a pinch of salt for the cold. Follow the yak with a mitten on each horn.
+Rules: Leave a little warmth in the sleeves for the next pair of hands. A coat frozen stiff on a buyer travels uphill with them inside.
+After: Two pass guides are testing breath with polished knives. They mean to take the warmest traveller back up to a sick man.
+- A hood with a patch of noon inside | 6 ST | The sun in it sets on the pass.
+- A pair of mittens sewn palm to palm | break them apart by hand | The hands inside belong to different climbers.
+- A salt map of the last shelter | a hot brick | A wet thumb opens a shorter way.
+- A strip of fever sweat in wool | 2 CC | A soul reader can still hear the patient counting steps.
+- A coat that climbs in its sleep | take a letter to the high pass | It goes by the route its dead owner took down.
+
+## The Price of a Pause
+Nine Cairns | 9 | 1 8 | in the lee of the moving stone cart
+Keeper: Short Throat | a square woman who breathes through a silver pipe | She lost her voice arguing a case for a man she now knows killed her sister.
+See: Advocates walk backwards beside the wheel selling the bits cut out of long pleas. A man in mourning buys every mention of a certain grey mare.
+Heard: Ask for the part after judgement. Take the spoke held out to you and keep up.
+Rules: Speak only while the spoke goes down. Go over and the next speaker may finish your sentence any way they please.
+After: A hired tongue follows in the dark repeating the buyer's last words as a confession. His employer rides just close enough to hear.
+- A dead woman's last objection | 2 ST | It names the man in mourning by his childhood name.
+- A pause long enough to change horses | give up your next turn | The listener keeps getting older in it.
+- A grey mare's tooth capped in silver | 4 CC | The pipe maker did the work and remembers who paid.
+- A plea that fits one breath | carry a widow's case first | The last word leaves the speaker coughing blood.
+- A place on the sheltered side at judgement | 8 ST | The cart turns at the first angry shout.
+
+## How Much a Camel Will Forgive
+Camel Rest | 4 | 1 5 | down among the folded knees of the baggage string
+Keeper: Cabbage Beard | an old shearer with green teeth and a clean chin | He is trying to buy back a load of books his favourite camel ate.
+See: A camel takes parcels one at a time. When she gets up the last seller must eat supper off the ground with her. Everybody watches her lip.
+Heard: Tell a shearer you have a load lighter than paper. Bring a cabbage leaf folded like a letter.
+Rules: She gets the first taste of every sample. Keep it back and the drivers empty the whole bale into her manger.
+After: A book dealer holds out a cabbage leaf. His men have orders to cut open any pack that rustles.
+- A page of the Empire's horse tax | 1 CC | The bottom row excuses camels in very fine writing.
+- A cud wrapped in gold leaf | 3 ST | A whole lesson on Hunger comes up as it softens.
+- A loop of bale rope that knows its load | a mouthful of your supper | It tightens at the first missing ounce.
+- A wooden copy of a camel's back tooth | 5 CC | The bite stamps a release used by one freight company.
+- A sack of things she spat out | read the wet pages aloud | One page gives the dealer's price for the shearer's head.
+
+## The Water Between Two Mares
+Reed Landing | 6 | 3 11 | in hide boats slung between swimming horses
+Keeper: Wet Withers | a thickset woman with a white plait trailing in the lake | She is keeping a third horse under water until the men who stole it have gone.
+See: Each pair of riders holds one end of a stall. The wares rise and dip. A fish splitter bails with a pan full of money.
+Heard: Ask which mare takes the shore side. Wade out holding a dried tail high till a rider takes the other end.
+Rules: Pay half into each palm. Short one rider and the horses part with the buyer between them.
+After: Men with long fish spears prod the reeds for a submerged bridle. They want the last buyers to dive for it.
+- A bladder of a mare's spare breath | 3 ST | It lasts until the mare comes up for air.
+- A net woven to pass silver fish | 8 CC | It holds silver money beautifully.
+- A bridle with the bit worn through | bring both riders ashore dry | Its horse can bite through a spear shaft.
+- A lake crossing under the reeds | lend a long hollow bone | The guide has lungs for one way only.
+- A pan of coins from a sunken purse | 6 ST | The drowned owner follows the clink of the pan.
+
+## The Verse That Gets You Home
+Long Reins' Rest | 12 | 2 10 | inside a ring of tether ropes laid out like a day's ride
+Keeper: Four Teeth Short | a tall singer with a gap where four teeth went | He sold the last verse of his own wedding journey twice. Two families are riding to claim the same herd.
+See: Blindfolded buyers walk the roads of rope. At a wrong turn a guide sings the price of getting back. At the well somebody pours real water down a boot.
+Heard: Ask a guide to sing a road backwards. Tie a cloth over your eyes when the first well comes into the song.
+Rules: Hum while another traveller feels for a turn. Give away a word and the guides leave you blindfolded among the actual herds.
+After: Mounted cousins wait on either side of the ring. Each side intends to take a singer along by the hair.
+- A refrain for turning a tired herd | 5 ST | It also turns every beast within hearing behind the singer.
+- A bootful of water from the far well | 2 CC | The taste settles which family dug it.
+- A bone flute with a missing note | find four teeth | The plug inside is the tip of a wedding arrow.
+- A song to find a bride's mother | take her a sound ewe | She has been travelling with the other family.
+- The last verse on a strip of bridal felt | sing it before both claimants | It gives the herd to whoever brings the couple home together.

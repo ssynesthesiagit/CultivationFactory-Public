@@ -62,6 +62,54 @@ What people ask of {name} in Aras. The game chooses the person called {who}. Dra
 - He taught her to read in a prison below a spring. She left him there when she bought her climb out.
 - He is looking for his last living relative. She fears the house will send her away once she has a family again.
 
+## The innkeeper puts a blanket over the front door and asks {name} to choose which guest gets the bed behind it. The other sleeps with the goats. Both old men insist on the goats. The innkeeper offers supper to get one indoors before the wind rises.
+- They took turns for years keeping a sick friend company in that bed. Tonight is the first empty night.
+- A goat has just coughed up a gold collar stud. Both men fed it their laundry by mistake.
+
+## A candidate at the next table begs {name} to ask the first question a master might ask tomorrow. A good question earns half a roast onion. The candidate has bitten through the wooden spoon waiting for one.
+- The candidate has practised every answer in song and needs to know if the tune shows.
+- A teacher who lost his memory on the road is trying to find out which trial he came to give.
+
+## Outside the sleeping room a boot goes skipping down the lane. Its owner asks {name} to catch it for a copper before the others see the foot inside.
+- He has carved a wooden foot with a spring in it to keep up on long marches. He would like to try out for guard duty.
+- A thief has put his hand through the floor and wears the boot to walk two fingers among the purses.
+
+## The cook lends {name} a dipper. "Ten bowls out of that and you get the bottom." Nine candidates hold out bowls. Under the lid a man is already eating straight from the pot.
+- The man paid for the meat and agreed to share only the broth. The cook has boiled it all off.
+- He is feeling for the little clay ball that keeps his jaw in place. It fell in when he tasted the salt.
+
+## A woman at the door offers {name} her fine lamp for a little light all the way to bed. She covers the flame with her palm each time somebody passes. The keeper of the house is reaching for the shutters.
+- Her eyes have just healed. She wants to see her sister asleep before her sister can see the scars.
+- A debt collector knows her outline from a painted hide. He is watching the wall.
+
+## "Give me a grand entrance." A dusty rider holds a copper out to {name} behind the curtain. Inside, the candidates are taking bets on who will be first to bow. The rider gestures at the beams for a clue.
+- He learnt his welcome speech at the inn across the road and the two schools are feuding.
+- He built the hall as a hired hand. The master promised him the first bow on his return.
+
+## A thin fellow bets {name} a night's board that he can swallow the whole supper before it touches the table. The kitchen door opens. He begs for a loan of a hat.
+- The supper is one date apiece. He needs the hat to catch the stones he spits up as proof.
+- The cook has promised him a place if he can get the flies out of the air above the dish. He means to catch the flies in the hat and claim they were his supper.
+
+## A porter asks {name} to keep a bag on one knee till the lamps go out in exchange for a padded seat. Something inside begins to write on the knee. The porter is edging out with the other guests' bags.
+- He has packed a post clerk's trained lizard with the mail. It scratches out the address when warmed.
+- A tiny hand is picking the seam. The porter gets a fee for each candidate caught with a crib for the trial.
+
+## There is a place beside the master and a place beside the slop pail. An aunt begs {name} to put her son in the right one before he comes in. She will mend a coat for it. Everyone else has sat down.
+- He empties the pail for his board. His mother has come too late to tell him she paid his fees.
+- He has to lip read the master's welcome. The pail stands at the only spot with a clear view.
+
+## The last watchman offers {name} his pillow to wake him at the first snore. He falls asleep standing up. From the long room comes a noise like a mill starting up.
+- The watch takes turns sleeping on its feet. A snore means somebody has fallen across the door bar.
+- He promised to roll his sick friend over before the man's breath stops. Half the room snores in sympathy.
+
+## A gate boy asks {name} to vouch for the woman with the blue apron before he shuts up. He will let both in free. A candidate has counted the ties twice and begun to shout for a keeper.
+- The woman sews Water Court aprons. She has pinned the seventh tie on herself to get it past a buyer of stolen cloth.
+- A keeper behind the queue is trying to bring his dead porter in on a living woman's supper ticket.
+
+## A basin of dark water comes round. The novice carrying it offers {name} a clean towel to go first. Every older pupil has tucked both hands away. The master is coming to see who has washed.
+- The basin takes a print of the first hand. That pupil gets the kitchen keys for the year.
+- The bottom is mirror glass from Hara. A pupil saw his face in it wearing the shroud he buried his brother in this morning.
+
 # A town
 
 ## At Golden Forge a smith has stamped the mark of a sound camel on forty bars of iron. Now every bar splits across the knees of the beast when it cools. {who} has paid for the lot in good Steppe wool. They offer {name} a saddle blanket to get one hot bar under the hammer before the smith melts the whole batch down again.
@@ -155,6 +203,66 @@ What people ask of {name} in Aras. The game chooses the person called {who}. Dra
 ## A mourner at Far Bell has heard a man in the ravine call out the price of onions between the names of the dead. {who} offers {name} a week's provisions to lower a market basket to him. The mourners charge for each name they have to sing again. The basket comes up with a wet knot in the rope and a gold tael inside.
 - A southern caravan took the wrong turn and ran out of fresh food. Its master fears the mourners will charge him for every passenger.
 - The man sells onions at the far end of a flooded passage. He tied the knot to show how deep the water runs over the road.
+
+## At Brass Mile a buyer calls {name} over to weigh a dead porter before the keeper unloads him. The buyer pays four coppers for the loan of a back of much the same size. Salt is trickling out of the porter's trousers.
+- The keeper packs salt inside the clothes to earn a private fee on every trip.
+- The man's bones have turned to salt. His family can finish his miles in one load if the buyer will take him.
+
+## A line at Seven Jars has turned into a ring. The last woman keeps finding herself behind her own bucket. She promises {name} a dipperful to get her to the front while the well still runs.
+- The clerk moves the front peg whenever his cousins arrive. A row of fresh holes leads right round the square.
+- She gave away her turn to a thirsty stranger and the neighbours have taken to passing her bucket forward full.
+
+## At Kite Hollow six women each give {name} one word to send for a copper between them. A seventh comes running with a whole copper to leave out the word for husband. The kite is lifting.
+- They are announcing a death to a man who left town to get married again.
+- The word is the signal to cut the far line. A family is trying to drop a load of medicine on a ledge.
+
+## A brace at Under the Ribs has gone through a dining table between courses. The landlord offers {name} a week's shade to get the diners out. They keep passing the salt round the post.
+- The street has already moved. They are waiting for somebody to put a floor back outside the door.
+- Rent ends with the meal under an old agreement. The youngest diner has brought a sack of nuts and no hammer.
+
+## Backs are going cheap at The Low Steps. A carrier lying across the stair offers {name} six coppers to step on him in front of the owners. The whole flight below him lies down in turn.
+- The owners charge for every tread. The carriers mean to lay a road of their own for one free trip.
+- A healer set the man's spine with a heel yesterday. The others saw him get up straight for the first time in years.
+
+## A cheese seller at The Long Fair has a wedge for {name} to taste before the chief drover gets here. "Tell me which end to offer him and keep the rest." One end has a bite out of it the size of a shovel.
+- The chief's camel chose the winning cheese last year and has just been round again.
+- The seller pressed two families' curds together to save a day. One family buried a little silver bride in theirs.
+
+## At Far Bell a mourner offers {name} the second fee to answer from below. Her voice breaks on the first syllable. A family at the rail is already leaning forward to hear its dead.
+- She can hear her father warming up in the ravine. He promised her the business when he died.
+- The family drove a man over the edge at dawn. She heard him answer once and wants time to lower a rope.
+
+## A strip of onion field slides into the next village at Silt End. Both villages rush to put feet on it. A grower will fill {name}'s bag for holding one end of a measuring cord before the mud sets.
+- They share the harvest by the foot of ground each can keep dry. A buried mat has caught the whole crop.
+- The moving strip is the roof of a tunnel. A raider's lance pokes up beside the cord.
+
+## Outside a booth at Eren an old beggar asks {name} to buy back a blue sleeve for two coppers. He gives over four and says to keep the change. The dealer has put a match to the unsold rags.
+- Every winter he buys sleeves for men who lost an arm so they can pin one up for the feast.
+- A clerk's hand is still in this one. The ring can open a room the beggar has been paying for since youth.
+
+## People run out of Ash Orchard carrying ladders sideways. A picker begs {name} to catch a falling pear in a coat for a share of the sale. She points straight up at an empty sky.
+- A bolt threw it so high the last one came down cold enough to break stone.
+- She wants a coat stretched over her while she runs. The gardeners can see the stolen pear bulging in her shirt.
+
+## At Copper Shade a man in a wet shirt asks {name} to wring him out in public for a copper. The Roof Families have just posted the day's price. He wants a crowd before he dries.
+- He is afraid to admit how much he sweats. He means to show his wife he got a good soaking for her money.
+- He found a way to get two shirts wet for the price of one. A row of dry customers waits behind him.
+
+## The potters at Blue Clay have gone home with a kiln still red. A woman hands {name} a long hook and offers the first jar out for pulling the door open now. Somebody knocks from inside.
+- Her deaf partner went in through the cold end to mend a vent. The fire has drawn the wrong way.
+- She made a clay woodpecker to tap when the jars are done. Nobody has stayed to see it work.
+
+## A veiled judge at White Bench presses a copper into {name}'s hand. "Find out who paid me." Coins are still falling out of the hem as the court rises to give judgement.
+- A tailor weighted the veils with the day's takings to keep the wind off. He has the empty till to show for it.
+- Each witness slipped one in at rehearsal. The number buys that many breaths of hesitation before the judge names the buyer.
+
+## A cloud of wool comes down from Cloud Comb Peak. A climber wants {name} to grab the black tuft for a flask of mist water. A dozen hands reach out from the ledge below.
+- A thief stole a whole season's combings. The black tuft is his beard caught in the bale.
+- The ledge families race scraps down the wind to choose who gets the highest hook. Someone has tied a stone in this one.
+
+## At The Sunken Yard two neighbours have paid to look into each other's buried houses. One offers {name} a copper to stand in a window and wave before the diggers seal it up. The other goes white at the sight of the sill.
+- A man has spent his life claiming a window too high for a thief to reach. His neighbour did time for that theft.
+- The window opens into the room where they grew up together. A mark on the sill shows how high a sister grew before the sand came in.
 
 # The sect
 
@@ -294,6 +402,54 @@ What people ask of {name} in Aras. The game chooses the person called {who}. Dra
 - A reader has brought back a paving chip that repeats the blows. She counted a whole hour between the last two.
 - A digger under the table is showing how little room there is to swing a hammer. He wants the party to take a short iron wedge instead.
 
+## A bearer at Tamar Well needs {name} to take the other end for just the length of the yard. The pay is a new shoulder pad. Her partner still grips the pole and begs to be carried in with it.
+- He took a vow to bring both bearers back. His feet gave out at the gate.
+- His hand has grown into the wood around an old splinter. He felt the tree put down roots at the last halt.
+
+## Two pupils at Heel Crag are racing to find a buried coin. {who} asks {name} to drop a second copper before either calls out and offers a lesson in listening for the trouble.
+- The first coin fell into a pocket below. The teacher wants to know how fast the pickpocket can move.
+- They are sisters who have always shared first place. Their aunt sold the prize twice.
+
+## At the school gate a novice coughs white dust into a bowl. The senior offers {name} his own room to sit with her while he fetches a healer. The other pupils are bricking up the door.
+- She practised a stone breath with a mouthful of plaster. A mason knows how to ease it out before it sets.
+- The dust drifts uphill to her lips from a grave the school built over. The senior has gone for the man who laid the floor.
+
+## At Lamp Pass a pilgrim offers {name} his sandals to walk his gift up the aisle before the lamps are lit. His gift is a little house on wheels. Two tenants hang on to the chimney.
+- The model stands for their real house and he promised them the roof for life. The deed is rolled inside the chimney.
+- They live in the cart under the model. He has been pulling them all the way for a joke on his rich uncle.
+
+## A pupil digs used plugs out of a big crock and begs {name} to help sort them by ear before inspection. There is fresh wax in it for both. Every plug has a little crescent bitten out.
+- The master bites a mark to tell how far the wax went in. Half the class wore theirs in their nostrils to hear the answers.
+- A mouse has been making a nest of the missing bits. The only warm place here is inside the inspection bell.
+
+## At The Empty Pens a senior ties a roast to a novice's back. The novice asks {name} to loose the buckle for half the meat. The hunt master has begun counting down on his fingers.
+- The senior wants a slow runner for his first kill from horseback. He has tied the novice's shoes together.
+- The pack will follow whoever smells of gravy. The novice sloshed it over the senior's saddle and wants a good seat to watch.
+
+## A smith's pupil at Golden Forge needs {name} to keep a bar steady with a boot till the examiner comes. She will shoe a mount for free. The iron keeps bending up towards the sole.
+- She copied the spring in a wooden foot to make a stirrup that helps an old rider up.
+- Her master is under the floor pushing with a rod. He has a purse riding on how long she can hide it.
+
+## A red coat hangs from a lance in the yard at The Split Fort. {who} wants {name} to get it down for a place at the officers' meal. A line of veterans stands ready to salute the first person to put it on.
+- Their captain is too ill to stand. He wants the salute sent back to his bed in the ears of a friend.
+- A widow challenged whoever commands the file to meet her with steel. The veterans have cleared a circle.
+
+## The master has wiped a whole lesson off the wall and gone to lunch. A pupil offers {name} the use of his ink stone to help put back the bit about breathing out. Four pupils are still holding their breath.
+- The lesson is on the backs of their coats in wet chalk. They were leaning against the wall.
+- The master drew it in steam. The pupils who breathed out first saw it come back and went to lunch too.
+
+## A green band comes up on a pick at Spear Bed. A digger calls {name} to witness the next stroke for a cut of the find. His teacher orders the hole filled before the cloth dries.
+- The band is tied to a bundle of pay for a company still owed its last day. The teacher was its clerk.
+- There is a living keeper at the other end breathing through the hollow pick shaft. His pupils are about to break it.
+
+## A pupil sets a stool before {name} and offers a week of errands for a leg up. The master's place above the door is vacant for as long as the old woman takes to cross the yard.
+- Whoever can take her seat unseen earns the right to teach. She has sewn eyes of mirror glass on her cap.
+- The pupil saw a scorpion climb into the cushion. Last time he warned her she made him sit on it.
+
+## The kitchen pupils push a bowl of coppers at {name}. They need one more name on a request for shorter hours before the gong. The paper weighs as much as a sack of grain.
+- Each signer has put a day's work into the paper by a trick learnt carrying water. A tear lets it all out at once.
+- The cook tucked a lead plate under the sheet to take the marks of the hands that sign. He knows his pupils by their burns.
+
 # Their own past
 
 ## At the Sunken Yard a digger unrolls a strip of hide covered in family names. {who} puts a finger on the name by which {name} was called at home. They will pay for a second look if {name} will read the next line aloud. The digger charges by the width of hide uncovered and has just put his thumb over the date.
@@ -332,6 +488,46 @@ What people ask of {name} in Aras. The game chooses the person called {who}. Dra
 - The cook promised the first customer a hot meal on every return. She has kept count through six years of service under the hood.
 - The first customer left money for strangers each winter. The cook wants a living witness before the keeper takes the balance for the guards.
 
+## A cook recognises the way {name} holds a spoon. "Come taste before I salt it." A pot of the soup served at home is about to go to the Home Bearers. The cook offers a seat at the family table for the missing ingredient.
+- A bearer described the spoon grip to every cook on the road. A lost kinsman can only move one hand.
+- A rival has challenged the cook to make a stranger cry into the soup. The stake is a kitchen of her own.
+
+## A man shows {name} a debt scratched on a bit of bowl from home. He offers to strike it out for a word with the keeper loading his mother with salt. The file leaves on the next bell.
+- He stole the bowl to eat from on the journey. The debt is his and he can pay in miles if somebody will speak up.
+- The debt bought a place in a grave shared by both families. The keeper thinks every bone in it goes to work.
+
+## A toy sled bumps against {name}'s ankle at Cold Hearth. Its owner asks for the little rhyme that sent such sleds racing at home. The coal men are lighting the fire with the losers. A win pays a warm bunk.
+- The rhyme tells when to let go. The owner has put the runners on backwards.
+- A familiar voice under the ice has been singing all but the last word. The toy follows the sound even up a bank.
+
+## A scar seller rolls out a strip of skin with a mark {name} remembers from a familiar face. She will give up the buyer's name for a fresh drawing before she cuts it to fit a stranger.
+- The buyer wants to get through the coat room at Eren as a man who never came back.
+- A healer is fitting a new cheek to an old friend. The friend asked to keep the mark so the dog at home would know where to lick.
+
+## A stranger calls {name} by an old nickname and ducks. "Still angry?" He offers a copper for each yard he can walk beside {name} before the drovers catch up.
+- He used the name to get credit on the road. The drovers have brought the bill to the wrong old friend.
+- He was paid to draw an answer out of the dunes. For a week something has answered in the voice he remembers.
+
+## At the roadside a cobbler asks {name} to try on a boot made on the very block used at home. The matching boot goes free if the two can be brought together before the auction ends.
+- The other boot is on a dead porter. His keeper will swap for one that fits him better.
+- An old neighbour paid for a pair every year against the day of a return. The cobbler has a cartload to clear.
+
+## A woman in a patched riding coat hands {name} a twig from a tree once climbed at home. She asks where to plant it before the root dries. She will give up her own draw to water it.
+- She promised to carry a cutting as far as the first friend she met. She has passed four friends who pretended to sleep.
+- The twig takes root wherever a promise was broken. It is already putting out white threads towards her saddle.
+
+## A post rider holds out a letter for {name} so worn the folds have parted. He will refund the fare for the date of the last night under the old roof. His relief is saddling up to take it back.
+- He arrived one morning too late and wants the family to know he rode all night.
+- He kept the letter for the road song inside. The last line has changed since he sang it yesterday.
+
+## A tool sharpener has set aside the little knife {name} learnt to eat with. She offers it back for sharpening a much larger blade at once. The handle is still warm from a familiar grip.
+- The big blade belongs to a friend who has lost the use of one arm and wants to eat at table again.
+- The sharpener won the small knife off a man who gambled away the clothes he came in. He waits round the corner with a club.
+
+## At a bend in the road somebody whistles half an old signal. {who} begs {name} to finish it in return for a ride home. A raised whip trembles above the lead beast.
+- The driver once left a companion behind at that signal. He has come back every year hoping to be called a coward to his face.
+- The beast learnt the signal before it was sold away from home. It will run straight to the old yard and take the cart with it.
+
 # Ashore
 
 ## Before {name} has gone ten paces into Aras a stranger takes hold of one wrist and presses a lump of wax into the other hand. Somebody a street away is calling for a teacher. {who} points to the wax in their own ears and offers a second lump for a copper. The stranger's grip slackens. One foot has already slid off the firm road into pouring sand.
@@ -369,6 +565,46 @@ What people ask of {name} in Aras. The game chooses the person called {who}. Dra
 ## A funeral party meets {name} on the way in. The bearers ask for news of the road behind and lay their burden down to listen. {who} offers {name} a place at supper to put a finger on the last bit of firm ground on a painted hide. The dead man's ghost leans over the map and begs for a different answer.
 - He promised his family a safe crossing. He can see their tent pitched on the very stretch that gave way this morning.
 - The bearers agreed to carry him as far as the firm road goes. He wants another night beside a fire before they lay him to rest.
+
+## At the first money cloth in Aras a changer asks {name} to pick the coin that will buy a drink. He offers the rest for a correct guess. The water seller is already packing up.
+- Only one has a hole wide enough for the seller's string. The changer has a little file in his fist.
+- Every coin buys a drink. The one still wet came out of the seller's mouth when he saw his runaway clerk at the cloth.
+
+## Two guides greet {name} with the same well song sung in opposite directions. A new arrival offers half a flask to get the party moving before the shadow leaves the road post.
+- One guide learnt it walking home. The verse about a dead mule tells which way the head lay.
+- They each know half the route and meet at this post to swap passengers. Today the post has come in on a cart.
+
+## An officer at the crossing asks {name} to take the light end of a pole for a free passage. The porter on the far end lets go as soon as a boot touches Aras. The load starts to tip.
+- The porter has carried the pole alone since his partner died on the road. He has held out just long enough to get the body home.
+- A keeper waiting on this side has just recognised the body in the load as his own old teacher. He has ordered the dead porter to put the load down so he can see the face.
+
+## The first cup in Aras costs a copper. A man offers {name} two to take the first sip and pass it back. His lips have split and he has a full skin over his shoulder.
+- His skin holds a drink made of qi for a lesson. It vanishes as soon as he tries to swallow.
+- He tests each new well for a merchant with a weak stomach. He needs a stranger to take the first risk. The full skin is for washing out the cup.
+
+## A traveller at the first halt asks {name} to pull the wax out of his good ear for a silver stud. He has pushed the stud in with it. The wind is getting up and his companions have him by the belt.
+- He heard a price called in his own tongue and is certain it was for the missing stud.
+- His companions put the plug in while he slept. Through the bad ear he could just hear them selling his place on the return train.
+
+## A caravan chief wants {name} to walk round the newcomers with a white cord before the escort takes them on. The fare goes free for counting one more head than the chief can find.
+- A small rider sleeps inside the load on a mule. His family paid a full fare for a sickbed.
+- A well buyer is trying to make the new arrivals witnesses at White Bench. He needs one more witness and has his eye on {name}.
+
+## A woman at the edge of Aras holds a smoking pan under {name}'s coat. She will pay for a wash if allowed to finish before the dogs arrive. The smoke smells of another country's kitchens.
+- She wants a lost dog to follow the smell of its old home out of the pack.
+- She cooks for the red coats and a dead guard has been turning towards the smell on her sleeves. She needs another trail to the gate.
+
+## "Sit there and look delighted." A host presses a hot dish into {name}'s hands at the first camp. A free meal hangs on keeping the lid on till his brother rides in. The lid rises a little.
+- His brother swore nobody from abroad would eat a whole boiled onion. The host put a small one on a very large springy loaf.
+- The dish holds a live pigeon carrying news from home. The brothers agreed the first to hear it must turn back.
+
+## A trader greets {name} in the speech of home and begs for what the local word for free means here before a thumb goes down on wet clay. A roll of cloth is the fee. A keeper is guiding the trader's thumb.
+- The bargain frees a dead aunt from hauling salt today. The keeper has left the year blank.
+- The trader offered free carriage to a line of pilgrims and has just seen how far the line goes. The clay is a tally of mounts.
+
+## At the last patch of grass a drover offers {name} a camel for leading a horse ten steps into Aras. The horse stands with its nose pressed to the ground. Its rider is sliding out of the saddle.
+- The horse has smelt a buried feed bag. The rider has gone faint trying to haul its head up.
+- A loop of hair runs from the bit under the grass to a robber's wrist. The drover spotted it after his own knife went missing.
 
 # The road
 
@@ -518,6 +754,50 @@ What people ask of {name} in Aras. The game chooses the person called {who}. Dra
 - The potter packed dry seed in that jar and the lid is held on with flour paste.
 - A ferryman tied a stone to the jar to sink the rope and win back the potter's trade.
 
+## A Sen reader asks {name} to count hooves in the dust for a share of the road money. A carter has put the entire team on the cart and is rolling it down to the toll stone by hand.
+- The reader guaranteed firm ground by the hoof. The carter wants him to see what one wheel can do to a buried roof.
+- Every animal has sore feet from a hot patch the reader missed. The driver will settle for enough felt to get them home.
+
+## A coal sled comes skidding down the road on bare rock. The driver yells to {name} to throw a sack under the runners and take as much as spills. A second sled is gaining on him.
+- The buyers greased the runners to weigh in more coal before dawn. They forgot the bend above the refuge.
+- The second sled is a brake dragged backwards. Somebody sitting on it has cut the tow rope.
+
+## A driver squats beside a fine heap of camel dung with a spoon. He offers {name} a copper to keep a straight face and announce him when the judges ride by. The heap is steaming in the cold.
+- He has won the fuel prize six years running and his wife has just found the hot coal under the heap.
+- The judge swallowed a pearl in a cup of milk and blamed the camel. The driver has called the whole camp to see the search.
+
+## On the way to Tamar Well a family is digging a grave across the road. They offer {name} a place on their cart for turning the next train aside until the last stone goes in.
+- The dead man spent his life mending this rut. His last wish was to feel every wheel that crossed it.
+- They have heard a trapped bearer knocking under the paving. The stones hold up the sides of the hole.
+
+## A guard waves a red scarf at {name} from a ridge. A tenant below offers a silver buckle to wave back with the left hand before the riders come round the bend. His own hands are tied.
+- The left hand calls the riders of Red Slope down to hear a complaint against their own guard.
+- He was caught robbing the train. The guard is his partner asking which side carries the silver.
+
+## A wheelwright flags down {name} beside a broken cart. She will mend anything in the pack for a look at the underside of the next passing axle. She has a saw ready.
+- The broken ends fit together like a pair of jaws. She wants to see how far the marks of a sand cat go up the line.
+- She sold her last good axle to a driver who paid in salt painted silver. She knows her work by a nail hammered flat.
+
+## Two post runners come abreast of {name}. One begs for a word to carry ahead for nothing. The other offers a copper for the same word a breath later. The finishing cord is drawn tight across the road.
+- The race is for the last place in a relay. The winner will be the one who can say the word without panting. The second runner needs a breath to spare.
+- They are passing a warning down a road where mounted men stop anyone shouting. The cord is high enough to take a rider across the throat.
+
+## A row of guests eats outside an empty inn. The landlord offers {name} a warm bed to bring one bowl indoors before the stew cools. The guests start handing their bowls to the dogs.
+- He charged them for the smoke that flavoured their meat. They have each paid him with the sound of a copper.
+- The guests saw a keeper take a file in through the kitchen. The dogs can smell the wolf waiting just inside the other door.
+
+## A white rag blows across the road in front of a wedding party. An aunt offers {name} the best seat at supper to get it back over the road without touching it. Both spouses have turned their mounts round.
+- It is the cloth they stood on at their first parting. The witnesses are laughing too hard to help.
+- A salt hauler's sleeve is still in the rag. His keeper has lost the rest of him in the wind.
+
+## The shade of a moving cart is full of walking men. A woman offers {name} her place in it for stopping the driver till her husband catches up. A dark patch keeps gaining on the wheels.
+- The husband is crawling under the cart to fix a loose pin. The patch is grease from his hair.
+- A strip of shade bought on black glass has come loose. He is riding it belly down and cannot steer.
+
+## An arrow pins a water skin to the road. The escort offers {name} the skin and all that is left in it for reading the writing on the shaft before the next shot. Nobody will lean out of cover.
+- A hunter marks his range in paces. The next arrow will fall short if the train stands still.
+- A captive wrote the number of bowmen in his own blood. A second hand added the price of passage.
+
 # The wild
 
 ## In a hollow three days beyond the last wheel rut a camel is kneeling on a man's shadow. {who} offers {name} a silver tael to crawl under its belly and undo the girth. The man has been lying still for hours and the shade is slipping off his face.
@@ -665,3 +945,43 @@ What people ask of {name} in Aras. The game chooses the person called {who}. Dra
 ## In a ring of low hills a woman is teaching a funeral song to a ghost that keeps getting the last line wrong. {who} asks {name} to spend the night singing the living part. The woman leaves at dawn and the ghost must know the whole song to be welcomed at the family fire.
 - The ghost died before a marriage joined two households and still sings the name of the old family.
 - The ghost knows every word and keeps making mistakes because the woman promised to stay until the lesson ends.
+
+## A man buried up to the armpits holds out a rolled mat to {name}. "Walk it round me and it's yours." His elbows go under as he speaks. A row of reeds is coming fast over the sand.
+- He is standing on his partner's shoulders. The partner can still breathe through the hollow edge of the mat.
+- He has tied his waist to a pot full of flat fish. The lake will lift him free if the pot can fill with air.
+
+## A glass cutter begs {name} to turn a polished shard till the woman inside looks away. He offers his best wheel. A real woman on the next ridge is walking straight at a drop.
+- The cutter uses the shine to guide his wife across the furrows. A second sheet has turned his signal round.
+- The woman in the glass is keeping pace with a thief who took her eyes of cut stone. She can change places at the lip.
+
+## A hunter crawls up beside {name} with a felt bell in his teeth. He wants it rung out on the flat for half a kill. High above, a cat's tail twitches over a shelf of rock.
+- The hunter wants the cat to jump clear of the goats crouching under it. A tug on the felt cover will free the clapper.
+- The tail is stitched to a pole. A pack of men waits below to see how many shadows move out onto the flat.
+
+## Far from any lamp a guide asks {name} to cover one star with a thumb and walk towards him. He will show the short way to water if the thumb can keep up. His friends are packing to leave him.
+- He has gone blind in one eye and needs a second line of sight to judge how far off a watch fire stands.
+- The star is caught on the horn of a beast crossing the night sky. It dips to drink just once before morning.
+
+## A pear picker with hair standing on end offers {name} her whole basket for burying the handle of her hook. The nearest tree has begun to whistle. She cannot make her hand open.
+- The hook has taken a stroke already. Her fingers have melted into the silver wire wound round it.
+- She stole the hook from a master who calls it home through the air. The whistle comes from the last man it dragged through the branches.
+
+## A man in a hollow asks {name} to argue with him till sunset for a hot meal. He has drawn a line down the middle of the fire. A pot boils on each side and the sun is low.
+- He has spent so long alone he wants to practise losing his temper safely before going home.
+- His ghost sits opposite him insisting it owns the better pot. At sunset the body will lie down for good.
+
+## A potter runs along a dry bed kicking holes in jars. She flings {name} a hammer and offers the sound jars on the bank for smashing the biggest one before the brown line of flood reaches it.
+- Her partner climbed in to sleep out of the wind and rolled onto his good ear.
+- She sees a crack in the bank behind the jar. One clean rush of water through the gap will spare the tents downstream.
+
+## A digger has uncovered a great stone ear. He calls {name} over to put a mouth to it for a share of the silver rings. Sand is pouring back over the lobe faster than he can shovel.
+- A reader is wedged in the passage inside. He can follow a voice if it speaks against the bone.
+- The rings are handles on a door that opens at a whisper. The digger lost his voice shouting for somebody to come.
+
+## A woman with a purse of bounty money offers {name} half to put a bare foot beside a track before the wind takes it. She holds a cutout of the sole in one hand and a knife in the other.
+- She is hunting a man who wears his shoes on his hands. She needs to show the judge how far a thumb sticks out.
+- A robber sent her to find a foot that fits the print he left by a body. The knife is for trimming the cutout.
+
+## A sleeper walks out across the dunes carrying a lit lamp in the crook of an arm. {who} begs {name} to put out the light for a fresh skin of water. A second flame keeps pace under the sand.
+- The sleeper follows the light below through closed lids. His own flame is the only way his friends have of tracking him.
+- Hot oil drips through the sand onto a trapped pilgrim's lamp. Each time it flares he can see where to dig.

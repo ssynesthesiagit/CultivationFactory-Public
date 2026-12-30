@@ -169,3 +169,55 @@ After: Senior pupils challenge departing buyers to friendly bouts beneath the sc
 - A place among the master's seconds | tend a wounded pupil | The next duel uses steel.
 - A strip of cloth that records a blow | take one stroke | It delivers the blow when wrung out.
 - A lesson from the only victor | carry him upstairs | He won by bringing the gallery down.
+
+## The Paw on the Price
+Fish Bones | 4 | 1 7 | underneath the guarded mackerel racks
+Keeper: Neko Sumiha | a fish wife with a white streak down her nose | Her cat has learnt to press a paw on an empty board. She is selling tomorrow's catch to buy him back from a cook.
+See: Buyers lie on their backs under the fish. A tail through a gap gives them time to make one offer before the cat turns round.
+Heard: Show the guard a fish without its head. Crawl in after the head when he tosses it under the rack.
+Rules: The cat gets the first refusal. Bid over a growl and the guards rub your sleeves with fish oil before the walk home.
+After: A cook trails a string of little bells across the path. He wants the animal that comes running and carries a sack big enough for its owner.
+- A paw print on cedar | 2 ST | The fish it promises is still swimming under the cook's boat.
+- A dried tail that points at theft | 8 CC | It curls round the nearest cat.
+- A basket with a warm false bottom | keep a kitten through winter | Its lining bears the cook's family mark.
+- A pinch of salt from a cat's whisker | 4 ST | It brings back the taste of the last meal eaten here.
+- A whistle too high for a man to hear | bring the guard a whole fish | Every rat in the drying sheds hears it too.
+
+## The Corner of the Garrison
+Kumaki | 7 | 1 5 | in the mat shed below the crater farms
+Keeper: Iwa Toseki | a limping mat maker with yellow teeth | She saved a company in the last siege and wants her share of the officers' pensions.
+See: Veterans boil scraps of floor mat on their helmets. A good strip of potato unrolls to the length of a sword. The officers eat in a corner behind a screen.
+Heard: Ask for a bowl of the floor. Lift the corner of the mat under the server's feet and go down the steps.
+Rules: Sit on what you buy until it goes in the pot. Change places and the oldest soldier present gets both portions.
+After: A pension clerk waits with a hot branding iron for the shed mark on a mat. He intends to burn it out before the next hearing.
+- A square of the officers' floor | 6 CC | The rushes have been soaked in stolen spirit.
+- A muster sewn in straw | stand up for the maker in court | Eleven living men draw death pay.
+- A sweet potato with a red eye | 1 ST | It sprouts in the presence of deep heat.
+- A helmet that keeps soup hot | 3 ST | It remembers the blow that split its owner's head.
+- A spoon cut from a castle gate | bring a veteran to dinner | He can show where the wood was cut to let food in.
+
+## The Family Under the Table
+Glue and Hair | 6 | 2 9 | beneath the long table where wooden guests learn to dine
+Keeper: Ogi Kazune | a narrow woman with glue shining on both knees | She has played her father for so long that the household spirit now brings his debts to her.
+See: Kneeling buyers work the jaws above them by string. Every so often a mouth says something that makes all the hands let go.
+Heard: Order a wig that parts underneath. Follow the dresser on hands and knees when the first course goes up.
+Rules: Pay through the mouth you worked. A coin found in a sleeve earns its owner the rest of the night as a chair.
+After: A household collector follows the sound of wooden knees. His men have brought a saw to open a guest on the road.
+- A jaw that knows the family toast | 1 ST | It adds a verse for a son cut from the line.
+- A bowl of glue that sets in a lie | 4 ST | The seller has to write the price down.
+- A wig from a drowned uncle | dry it without fire | The parting shows where his boat went down.
+- A place at the head of a wedding table | work the mother through supper | Her living daughter plans to ask for the family shop.
+- A packet of wooden rice | 3 CC | It swells into hard little fists inside a wet mouth.
+
+## A Chip of the Right Blue
+Small Cups | 9 | 3 12 | inside a cooling kiln behind the supper rooms
+Keeper: Suzu Mihane | a potter with one blue eyelid and a shaved crown | Her sister won the court order with a glaze made from their father's ashes. She wants enough chips to bury him.
+See: Sellers tap broken rims against a hanging cup. A true match sets the whole kiln ringing. Outside a servant keeps dropping plates to cover the noise.
+Heard: Ask a supper servant for the piece that went under the cupboard. Hold it to your ear and follow the ringing.
+Rules: Touch a rim only with the broken edge. A finger mark costs the buyer a turn reaching into the hot flue for scraps.
+After: A rival setter has a wet blanket spread across the exit. He means to smother the ringing and carry off the whole bundle.
+- A chip the colour of a shut eye | 8 ST | A face appears in it above hot tea.
+- A pot of blue washed off the kiln wall | 3 ST | It fades as soon as a court taster lifts the cup.
+- A supper place beside the clumsiest guest | promise to catch what falls | His hands shake only when his wife pours.
+- A clay thumb for lifting hot rims | 1 ST | Its print matches the winning potter's.
+- A bowl made up of court rejects | give a stranger a place in a family grave | The pieces call each other by childhood names.

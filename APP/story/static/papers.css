@@ -1,0 +1,12 @@
+.loose-paper {
+  width: min(100%, 38rem);
+  margin: 1em auto;
+  padding: clamp(1rem, 5%, 2rem);
+  background: #f5ecd4;
+  color: #32271a;
+  box-shadow: 0 2px 7px #1f160f33;
+  font: 1.055rem/1.6 Georgia, serif;
+  overflow-wrap: anywhere;
+}
+.loose-paper small { display: block; margin: .5em 0 1em; color: #66513a; font-style: italic; }
+.loose-paper div { white-space: pre-wrap; }

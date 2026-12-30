@@ -206,6 +206,9 @@ class World:
         return self.setting("sagas", {})
 
     def set(self, key: str, value) -> None:
+        if key == "clock":
+            from . import walkers
+            walkers.advance(self, value)
         self.db.execute("INSERT OR REPLACE INTO setting VALUES(?,?)", (key, json.dumps(value)))
         if key == "clock":
             from . import webs

@@ -224,3 +224,87 @@ Live: Drink the water caught in leaf stems, bake green bananas and sleep under a
 - The Fort Stack: A sentry uses the top bundle to keep the rest of the pile dry.
 - The Short Cutters: Old thatchers trim the eaves to save the weight of a passenger.
 - The First Dry Room: A midwife has claimed the smallest roof for a fever ward on a raft.
+
+## The Vale of Stray Calls
+Little Reed | open | 1 | along the fence with a flute tied to every post
+See: Wind blows across a mile of cut cane. A cow trots out of the grass at a familiar tune. A little farther on she hears it again and breaks into a run. By dusk the valley is full of other people's cattle.
+Said: A carver threw all his failures out of a basket here. His best work fetches a pot of milk. His worst has called a bull across two rivers.
+Live: Share the milk for finding a cow and fill a flask at the stone trough. A high hay bed stays dry. Carvers buy cane that gives two notes through one hole.
+- The Mistake With Horns: A bull blows through a hollow cane. Each time a rival answers he backs up a little farther behind the cow.
+- The Butter Toll: Two sisters churn on opposite sides of a gate. Travellers have to judge between them before they get the latch.
+- The Grass Mouthpiece: A strip of flattened grass points into the wind when the low note sounds.
+- The Counting Hide: A herder has drawn a dot for every missing cow on a hide much too small for the job.
+- The Unclaimed Stool: Milk still squirts into a pail under a cow with nobody beside her.
+- The Thorn in the Tune: A sharp squeal at the end of a call brings dogs snapping at the heels of the herd.
+- The Toe Bench: A carver with no hands can fit a whistle between any two toes. He wants to hear a tune from overseas.
+- The Last Fence Hole: Beyond a gap at knee height the grass grows thick over a trail of little bells.
+
+## The Fields That Remember Boots
+Ash Meadow | open | 3 | past the grass stacks where the ash herd turns for home
+See: Across a wide plain the rice grows in ranks. Every few hundred paces there is a bare square where men once ate. When the wind turns, the crop wheels about and a person between the rows has to run.
+Said: The elephants carried off the dead. Nobody thought to take their boots. The oldest cow comes back at planting time to stamp on a certain patch of mud.
+Live: Take water from the round prints and roast field mice in clay. Sleep in the bare squares. A bundle of straw that stands to attention sells well to a drill master.
+- The Marching Acre: One square of rice has marched right out of the wet and a farmer runs beside it with a bucket.
+- The General's Puddle: Medals come up in the mud under the old cow's heel. She throws the same one away each year.
+- The Missing Lefts: A row of right boots hangs on a pole outside a cobbler's tent. His price for a pair is one left.
+- The Bow Below the Grain: Bend at the waist here and a flight of arrows shows in the grain just above the head.
+- The Truce Pumpkin: Two old enemies meet every morning to turn over a pumpkin too big for either to steal.
+- The Rice Wife's Ford: A widow has pegged a line of empty uniforms across the water to show the safe crossing.
+- The Knuckle Crop: A plough has turned up clenched fists. The fingers ease when the farmer walks backwards.
+- The Retreating Hillock: A little rise moves away underfoot. Its wake smells of fresh bread from a field oven.
+
+## The Reach of Bare Knees
+Thread Market | water | 2 | by a line of red floats on the clear river
+See: Bare knees glide along the water in pairs. Now and then somebody stands up to pole and a whole family seems to rise from the river. A long shoal of clear fish has settled here among the boats made of their skins.
+Said: The fish take a boat for a very sick cousin. They carry it to a quiet creek and wait for it to get well. Some of the crews have planted gardens.
+Live: The creek runs sweet above the boats. Boil water chestnuts in a shell and sleep in a hull drawn well up the bank. Toll wives pay for red wool combed out of the shoal.
+- The Knee High Wedding: Two families sit packed together above the water. A groom feels about for the edge of the right boat.
+- The Nursery Ripple: Hundreds of tiny wakes follow a punt. The rower feeds them millet from the end of his paddle.
+- The Bell Diver's Perch: A diver hangs from a bent pole with a mouthful of bells. His partner has gone off to sell the ladder.
+- The Creek of Convalescents: Four gardens on rafts grow beans up the masts of boats the fish keep bringing back.
+- The Visible Nail: A single iron nail races upstream against the current at the height of a standing man's chest.
+- The Painter's Ambush: A toll crew has a pot of red wash ready to throw over the first clear war boat to pass.
+- The Empty Skin Clinic: A woman slides a lamp under a basking fish to show pupils where a hook can come out clean.
+- The Reed Crash: Two unseen bows have locked together. A long crack is running through the view of the river bed.
+
+## The Quarry of Falling Rainbows
+Third Roost Ruins | height | 4 | along a chain sunk into a cliff of coloured glass
+See: The cliff sheds sheets of colour when the sun comes up. Red falls hard enough to split a helmet. Blue drifts sideways for miles. Down in the gorge a row of workers turns vast frames to catch the right light.
+Said: A roof broke up above the clouds. The Chain Families pay by the pane for a view of the rooms that stood under it. The last pane showed a man looking down through a hole.
+Live: Catch rain on the blue sheets. Roast cliff eggs where the yellow light gathers and sleep behind an overhang with a stone lip. Sell scraps wrapped in thick felt.
+- The Red Apron Ledge: A cutter shakes glass dust out of her apron. Below her a red path appears across a gap.
+- The Backward View: A pane wedged in the cliff shows the back of whoever looks through it and a hand coming down towards their pack.
+- The Plumb Line Roost: A pair of broad birds has made a nest in the hanging weight. The cliff measure changes every time one flies out.
+- The Noon Blister: Yellow light boils a pocket of rain behind the rock. A thin jet cuts a swinging chain link by link.
+- The Frame Runners: A crew racing a blue shadow offers a share to anyone who can take the place of a limping man.
+- The Old Ceiling Fan: A wheel big as a rice field turns once in the gorge and sends a day's spoil back up.
+- The Refund Crack: A merchant drops faulty panes into a slit. A small cross voice below asks to see the receipt.
+- The Man in the Missing Square: A face peers through a hole overhead. He lets down a rope short by the height of a house.
+
+## The Four Harvest Mile
+The Old Builder Gate | wood | 3 | between two leaning stones on the carriers' path
+See: A mile of forest wears a different season at each bend. Go in behind a man carrying green fruit and he comes round the next turn with a jar of strong drink. Birds fly straight across and fall asleep in midair.
+Said: A carrier once got home four harvests ahead of his wages. His wife has kept him on this stretch ever since to run the fruit back to the price she likes.
+Live: Fill up at the bend where it rains. Dig yams in the dry stretch and bed down beside the new shoots. The Pan Yard pays well for a load of fruit brought out ripe together.
+- The Haircut Turn: A barber charges on the way in. On the way out he has to recognise his customers by their ears.
+- The One Day Granary: A farmer piles sacks against a stone where nothing ages. A mouse has sat with its jaws open against the lowest sack for years.
+- The Upstream Autumn: Dead leaves swim up a brook and fasten to the ends of bare twigs.
+- The Two Lunches Rock: A carrier eating cold cakes watches a younger version of himself sit down opposite with the same cakes hot.
+- The Nest Catchers: A net full of sleeping birds sags across the road. The oldest catcher has begun to nod.
+- The Debt Blossom: A tree flowers each time a promised day comes round. One branch has broken under the weight.
+- The Bone Bend: A hunter fasted for three days on one side of the path. On the other his kill is already clean bone.
+- The Rain Seam: Put a hand through the hanging water and pull it back with a season's work worn into the palm.
+
+## The Wood of the Common Wound
+Underleaf | wood | 5 | through a curtain of roots wrapped in clean cloth
+See: A cut on one trunk opens on every trunk as far as the eye can see. A woodpecker strikes once and a red mist fills the valley. On the high slopes thousands of people lift a hand to the same place on the neck.
+Said: A family took in everyone who came after the White Flood. A cutting of their burial tree grew wild here. Now a single bad tooth can keep a whole hillside up all night.
+Live: Drink from stone hollows beyond the roots. Eat fallen figs and sleep in a sling with wide soft ties. Healers will cross the river for a strip of cloth that has closed a wound here.
+- The Dentist's Ridge: A woman with pincers has a hundred mouths open before her. She needs to find the one with the bad tooth.
+- The Velvet Axe Camp: Men wrap their blades in velvet to pass the watchers. A loose head has fallen edge down in the moss.
+- The Valley Pulse: A pool rises with each beat. A swimmer diving between beats has seen a great knot of red roots coming loose.
+- The Fig That Felt Better: A monkey rubs a split fruit against its belly. All along the slope people stop scratching.
+- The Bowl of the Unclaimed: One cutting bowl stands on a bare rock. No matter who lifts it, someone else feels the weight.
+- The Cloth Bridge: A dressing runs from bank to bank across a gorge. A wounded man is winding it in to bind his leg.
+- The Widow's Little Fire: An old woman burns one dead twig at a time and listens for a cry before she adds another.
+- The First Bad Cut: At the centre of a ring of fallen trees a knife hangs in the air. Fresh hands grow out of the handle and fight for a grip.

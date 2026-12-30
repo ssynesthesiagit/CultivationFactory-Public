@@ -63,6 +63,54 @@ The game chooses {who}. Draw one of the accounts under each matter when the trut
 - His wife died on the way home. Her voice has followed the heat from fire to fire. A shell full of hot ash would get her the last mile.
 - He can make a voice come out of anything he has eaten half of. Look under the egg. His wife is alive and wants her silver back.
 
+## An old woman pushes a hot brick into {name}'s hands. “Keep it off the boards till I get back. You can sleep on it after.” Where it stood on the Dry Shelf a neat square of frost is spreading under the sleepers.
+- The brick came from the last hearth in her street. The frost draws the plan of each house as it goes under. She is out looking for one with a boat in the yard.
+- A fever patient under the boards has learnt to push the cold out of his bones. He needs the brick on his chest before the next shaking fit.
+
+## A man offers {name} a dry shirt to rub his height mark off a post before Old Seli comes round. The mark is a good head above him. He has been standing on a cooking pot. Its owner is coming with the stew.
+- The tallest have to wade out with supper. He wanted a place until he saw what was swimming round the legs of the first pair.
+- He is trying to pass for the man who hired him to stand in line. The shirt has the real man's pay sewn into the collar.
+
+## Each time a new hand tries to say “Small Fig Grove” a hiccup lifts him off the Shelf. He begs {name} to frighten him before his turn comes. For a good scare he will show where the flood left a basket of eggs.
+- He swallowed a mouthful of air from an elephant's trunk. A good shout brings the whole blast out across the supper fire.
+- He can say it quite well alone. His old teacher is under the boards poking him with a reed to keep him out of a rival grove.
+
+## A widow hands {name} the little knife she uses for fish. She wants her braid cut off before the rescue boat lands and offers the copper rings in it. On the boat a man with the same rings in his beard is waving both arms.
+- They agreed to mourn each other if parted by a flood. He has already given her share of the house to his brothers.
+- The braid is caught in a net still fast to a sinking roof. He has been trying to show her where to cut the net instead.
+
+## The ladle stands up by itself in a pot of thin broth. A cook gives {name} a bowl and asks for a hard pull before the hungry people at the back see. He promises whatever comes up with it.
+- A snapping turtle has the handle. It has kept the cook's missing thumb safe in its mouth since noon.
+- The bottom has gone soft. Pull and the ladle comes up with a scoop of rich stew from the officers' boat moored underneath.
+
+## Two sisters want {name} to call the start of a race round the Shelf. The winner carries the family spoon tomorrow. The loser will mend {name}'s roof for nothing when there is a roof again. Both have tied their skirts to the same peg.
+- They mean to see which seam holds. Their mother stitched a strip of strong cloth into just one skirt before she went out in the rain.
+- Each thinks the other can swim. The turn at the far end went under while they were tying up.
+
+## “Put your wet hand here.” A dyke man offers {name} two coppers for a print on the wall above his head. Six shorter people have made a ladder of prints below it. A boat full of families is turning back at the sight.
+- The prints mark the water he claims his dyke held off. The families are going home to fields still six feet under.
+- He has been measuring how far the Shelf sinks with each new arrival. He needs one more mark before he can persuade Seli to clear it.
+
+## A guest has eaten the leaf his supper came on. Now he is eyeing the mat. His guide offers {name} a place by the fire to tell him where supper ends without bringing shame on either house.
+- His host swore he could eat everything set before him. A creditor has just set down a box of unpaid bills.
+- He knows six words here. The one his guide uses for “welcome” means “another bite” at home.
+
+## An indigo seller begs {name} to trade shirts before her mother steps off the elephant. Hers is worth six of any on the Shelf. The rain has brought out a great blue hand on the back, pointing down.
+- It points to the pocket where she hid her mother's savings. The seam is coming loose over a crack in the boards.
+- She modelled for a painter of road signs. A line of lost people has followed her all the way here and more are coming.
+
+## A watchman gives {name} his supper to take one look through his bamboo tube. “Is that still my wife?” Downriver a woman stands on a roof waving a pan. He has watched without blinking since noon.
+- He has burnt the shape into his sight. The roof is bare now. A pan knocks against a post just below his feet.
+- His wife taught the whole street to signal with a pan. The woman on the roof is calling for him by rank and ordering the Shelf cleared.
+
+## A wet parrot asks {name} in Old Seli's voice to open a basket before the owner gets back. It offers to repeat the part of tomorrow's lesson everyone missed. Something inside says very distinctly, “Let her try.”
+- The bird has locked its trainer in his own folding cage. He knows how to get out and wants to see who takes the lesson.
+- A second parrot knows the answer to the first. Together they can call a working elephant off the rescue line.
+
+## A cobbler kneels to fit {name} with one fine sandal for nothing. He wants a single walk across the crowded Shelf before the leather dries. A trail of little red flowers springs up in the wet prints.
+- He stitched seed into the sole so people walking home would replant the banks. A farmer knows the flowers that choke his millet.
+- The leather came from a beast that always found its mate. The prints run on ahead to a bundle somebody is trying to push into the water.
+
 # A town
 
 ## Every raft at Thread Market has turned broadside to the current. A thousand people are hauling on the ropes and the trees are coming out by the roots. {who} offers {name} a pick of the stranded goods to swim out and free the little raft with the scales. Beli has lashed herself to the scales and keeps pointing down.
@@ -156,6 +204,62 @@ The game chooses {who}. Draw one of the accounts under each matter when the trut
 ## The Long Kitchen has stopped moving. From the first fire to the last, a walk of half a day, the cooks have all bent over to listen to the earth. {who} hands {name} a bag of rice to scatter ahead of them. Whatever stays on the ground is theirs to share. The first handful flies back up cooked, with a little meat and a sprig of mint.
 - A camp below is sending up its best meal to get somebody to dig. A cook recognises the way her brother ties the mint. He went through the ground last rains.
 - The earth gives back the last thing it ate whenever it finds something better. One more bag might bring back the missing cooks. The head cook wants to try a live pig.
+
+## At Salt Wind a fishwife puts a copper in {name}'s mouth and tells them to lick it quick. She will pay five more for a true answer. The whole catch lies open in the sun while the pan owners wait to hear if the coin tastes salty.
+- The owners paid the crews in coins pressed out of the first crystals. A wet mouth is enough to break a week's wages.
+- The fishwife has lost her taste. Her sons have been buying fresh water with the packing salt and filling the tubs with sand.
+
+## An old man at Underleaf asks {name} to lend him a small voice. His cutting bowl is ready. His throat has gone hard as wood. The family are putting the bowls away and he can offer only a bed in the house if they take him.
+- He is the father who turned the head of this house away years ago. She knows his cough and has kept a place.
+- A root has grown up through his jaw. It speaks through the first person to eat from his bowl and wants a share of the cure for the tree.
+
+## A falling pupil sails past a window at Vanara-Kosha for the fourth time. A teacher offers {name} a free lesson to catch him on the next rise. He had two shoes when he went down. Now he has four.
+- A net full of stolen footwear keeps bouncing him back. The thief is coming down with a knife to empty it.
+- He has learnt to take a step on the way up. People at the windows are paying him to break in new shoes. His knees have begun to swell.
+
+## A Vanara clerk has shut the shutters on a long tail. He begs {name} to count the rings before the owner pulls free. Each ring is worth a copper to the counter. Outside a whole queue has begun to howl.
+- The rings are days of paid storage. The clerk has let the hollow twice and needs to know how long to hide the second tenant.
+- The owner is a striped snake in a borrowed coat. Every ring past the shutter puts another coil round the clerk.
+
+## A fruit seller at Kadalivana pushes a green banana across to {name}. “Peel it from the wrong end and half that pig is yours.” A butcher has his knife at the rope. Twenty men are standing on their heads to watch.
+- The stake is which end the flower grew on. A graft has left a flower at both ends. The butcher gets the pig if nobody wins.
+- They are testing a cure for dizziness. The first man to stand upright sees the room turn over and a pig walk on the ceiling.
+
+## At Seven Banks a drummer offers {name} a silver to cough over one word of a treaty. A hundred farmers are waiting with sickles raised. He taps out the exact moment on {name}'s wrist.
+- A cough is how the dead man's name has been sung since his widow forbade it. That name gives the farmers leave to cut.
+- The word is “half.” Without it the men across the river owe the whole harvest. Their own singer has heard the rehearsal.
+
+## A bride at Lotus Reach wants a stripe down her cheek to match her husband's. She hands {name} a brush and offers the wedding fish. His mother has come through the reeds on all fours to inspect the work.
+- The mother can smell the tiger whose whiskers made the brush. She wants his killer brought to the feast.
+- The stripe on the groom washes off in the first rain. His mother is crawling about looking for the pot he dropped.
+
+## At Milk Steps a healer asks {name} to choose which of two men gets the last cup before the fever takes hold. Either family will pay the boat home. One man begs for it. The other is pouring milk down his sleeve.
+- A little snake in the sleeve lent the venom. Feed her well and she can spare a second drop by dusk.
+- The milk runs clear out through a wound. The quiet man needs a stitch now. The loud one has been trying to tell the healer for an hour.
+
+## A roofer at Green Roof offers {name} a day's wages to sit on a nest until a man with feathers on his arms has measured the ravine. Something taps on the shell under the biggest egg. The man is already taking off his coat.
+- A nest in use earns the thatchers rent. Under the egg a paid knocker has got his head stuck between two poles.
+- The egg belongs to the visitor. He will take the whole roof away if his first sight of it is a stranger sitting on his heir.
+
+## The morning half of a hostel bed at Saptakunda has arrived early. The evening half cannot be woken. The keeper offers {name} a place in the bath queue for getting the two to agree. They are snoring the two parts of a marching song.
+- They served on opposite banks. The next verse is the order to draw knives.
+- They are one sleeper seen from either end of a bath that took a day off his life. His wife wants the day put back before he wakes.
+
+## A wedding raft has room for one last aunt. Both banks push an aunt forward. The couple offer {name} a jar of honey to pick before the rope parts. The women are wearing opposite ends of a single long scarf.
+- The scarf is the towline. The aunts mean to haul the raft back until the couple agree to live near them.
+- They tied sleeves years ago to go everywhere together. The aunt left on shore can demand the whole wedding come to her.
+
+## A potter at The Listening Kiln offers {name} a voice jar to drown out a dead councillor with a song. His family are coming to collect him. He has got as far as “I took the money” six times since breakfast.
+- His clerk broke the lid with the rest of the speech on it. Fit the pieces and he names the families he paid to get out before the flood.
+- He is rehearsing a play he loved. The potter took the money for a better jar and spent it on seats.
+
+## A smith at Needle Bank holds a red needle out to {name} on long tongs. She offers the whole day's work for a safe place to cool it. Every water jar in the lane has just cracked down the middle.
+- A pupil drove the heat through the ground instead of into the point. The lane will split next unless he draws it back.
+- The jars came from one cheap firing. A midwife recognises the mark on the cup she is about to put to a patient's lips.
+
+## At Mahanadi Watch two platforms fly the same flood flag. A ferryman offers {name} the tiller and all today's fares to pick which one to obey. The crews are hauling the platforms apart and his boat is tied to both.
+- The first caller fell in. Each crew has hold of one end of the rope round her waist.
+- A flag painted on clear fish skin shows through on the second platform. The apparent gap between them is the side of a war boat.
 
 # The sect
 
@@ -296,6 +400,53 @@ The game chooses {who}. Draw one of the accounts under each matter when the trut
 - A village that lost its orchards has taught the bird to carry trees. Its keeper opens them in running water. Rain is starting to fall on the trail behind him.
 - Luni fed the bird fruit from a tree that grows inside a much larger fruit. She needs it to eat the rest before the skin closes over the grove. The red curve is visible above the hills.
 
+## A pupil has been told to pick the spilled millet out of the Mud Ring before the next bout. She offers {name} her turn on the dry brick for help. Each grain dives when a finger comes near.
+- She spilt the seed set aside for the first rain. It has put down roots through the feet of both fighters.
+- Tiny fish are wearing the husks. The pupil has found a way to feed the grove through the lean month if the bout can wait.
+
+## Someone has left a fine rain cape on every mat in the High Beds except one. {who} asks {name} to take the bare place for a silver. The giver is climbing the ladder to see who needs a cape most.
+- He will take that one as a pupil. He wants somebody who knows how it feels to be passed over.
+- The capes are old levy coats turned inside out. The one without a coat gets to tell the families where their men went.
+
+## A teacher claps once. Every fig in the grove claps back. He takes {name} aside and offers a private lesson to stop the applause before Mother Luni comes home. It has gone on long enough to bruise the fruit.
+- His best pupil is up there trying to pass a beat from tree to tree. She cannot find the first tree to take it back.
+- An army is crossing a rope bridge above the leaves. The teacher knows the sound of a shield knocked against a knee.
+
+## A cook has sawn the legs off the elders' bench. She wants {name} to sit on it with her before the meeting and promises a say in who takes the Pot Shed. The cut ends are wet with red sap.
+- She wants the elders low enough to see the smoke the cooks breathe. Half a morning down here leaves them spitting black.
+- She cut through a living prop. Sitting down holds the floor steady while her friends run a rope round the roof.
+
+## A stack of clean bowls starts coughing on the Eating Floor. {who} offers {name} a week off washing up to find the sick one before the bowls go out. A guest is already reaching for the top.
+- One was fired at The Listening Kiln beside a dying singer's jar. He clears his throat before every verse.
+- The washer blew a fever out through a reed into the rinse water. A wet ring on the floor is creeping towards the well.
+
+## An elder puts a grinding stone in {name}'s lap. “Tell me when I get too old for this.” She begins turning it with one finger. Her son offers his best knife for an answer before the husks catch fire.
+- She cannot feel the heat any more. He wants her to teach him the turn before her hand burns through.
+- He promised the mill to his wife's people today. His mother has seen the deed and plans to turn till midnight.
+
+## Two pupils come up from the Pool of Steps breathing together. One asks {name} to tell a dirty lie for a copper. The other doubles it for the truth. They have fingers on each other's wrists and one face is going blue.
+- They are trying to tell a lie by the pulse. One has been holding his breath to win.
+- They came up with only one breath between them. At the sound of a lie the one who believes it gets the lot.
+
+## The oldest leaf in the Leaf Loft is walking away on little feet. A clerk gives {name} a basket and offers a look at the first household if it comes back whole. It has reached the lamp.
+- A family of mice has made a roof of it. Their nest holds the missing leaves from a year of poor harvests.
+- The elephant at the head of the list has stepped out of the ink. It remembers where the first store stood and wants feeding.
+
+## Rain comes through the roof above just one mat. Its owner asks {name} to swap for ten breaths and offers a dry shirt. The other pupils have gathered round with cups.
+- A pupil who learnt to call rain over one thirsty person has forgotten how to stop. Giving the man a drink ends it.
+- The roofers sell a private bath for a copper. They have drilled through a jar of bitter medicine meant for the whole grove.
+
+## A carrier at the Pole Roof has put down his end. His partner keeps walking uphill with the pole sticking straight back. {who} offers {name} the free man's wages to get under it before the turn.
+- The front man has set his shoulders hard enough to carry both loads. At the turn the pole will sweep the waiting workers off the bank.
+- The rear man left his strength in the wood. He cannot lift his head until somebody else feels how heavy it is.
+
+## A Sun guest has asked to see the pupil who can eat a whole river fish in one breath. A cook gives {name} an apron and promises half the guest money to bring the dish in now. The fish pokes its head out to see who came.
+- The pupil is a young elephant. The guest has brought an army collar and a contract for whoever finishes the fish.
+- A boast went wrong in the telling. The pupil can breathe inside a fish. Her hand is waving through the gills.
+
+## A clerk asks {name} to put one white bean into a closed pot for the next Hearth Elder. In return he will strike out a household's debt. A hard little voice inside asks which household.
+- The last elder left his vote in the pot before he died. He will follow the bean home to ask how the debt arose.
+- A Vanara creditor has a listening reed through the floor. She will buy the debt before the clerk can cross it out.
 
 # Their own past
 
@@ -335,6 +486,46 @@ The game chooses {who}. Draw one of the accounts under each matter when the trut
 - She came back from a night in the forest with the memories of a whole district. The keeper is trying to find one dislike that belongs to her alone. She has kept a fourth dish under the table.
 - She took {name}'s place on a list of people entitled to land after the White Flood. She has fed sixty families there. The other claimants are waiting for her to make a mistake.
 
+## A stranger laughs exactly as {name} used to laugh before the house went under. {who} offers a copper for a joke that will set them both off together. A blind woman has her arms open to the sound.
+- She brought up two households on opposite shifts at the same mill. She wants to know if they ever met.
+- A trader caught the laugh in a jar and taught it to his beggars. The woman can pick out the one who took her purse by the breath he draws first.
+
+## A man lays a patched fish trap at {name}'s feet. “Show me which bit you mended and I'll take your word for the rest.” He offers the catch. A hand inside is feeling along the repairs.
+- A thief has his wrist stuck in a clever knot. He wants the name of the person who taught it.
+- A neighbour is trying to prove which side of the old channel the trap stood on. The hand has a fistful of millet growing there still.
+
+## A cook begs {name} to spit into a spoon before the sauce thickens. She will hand over a pot that came out of the ruined house. She says the family always finished the dish this way.
+- She wants the taste of a bitter leaf chewed at home. A scrap of it still grows in the crack below the handle.
+- She has to feed a household spirit that knows its own people by taste. It has eaten the handles off every other pot.
+
+## A dog brings {name} the end of a rope chewed through on the night of the flood. Its new owner offers a silver for a walk back to the place it was tied. The dog pulls away from the water so hard its feet bleed.
+- It chewed a boat loose to save itself. The boat is up a tree with a hungry crew waiting for the river to come back.
+- It led a thief uphill with a load from the house. The man holding the rope now smells of the same oil.
+
+## Two quick taps and a scrape come out of a sealed grain bin. Someone remembers the signal {name} once used to get in after dark. {who} holds out the key and offers to stand watch till the clerk comes.
+- An old friend hid here to catch the man who shortens the measure. The clerk is bringing a live snake for the rats.
+- The bin was made from the old front door. Knock back and it opens onto the last evening the house stood.
+
+## A raft builder asks {name} to stand against a post salvaged from home. He offers a ride wherever the raft goes if the top nick fits. The saw is already halfway through the lowest one.
+- Each nick shows how high the water rose in a different year. His raft will sit below the lowest with all the passengers aboard.
+- A neighbour used to measure both families there. A line of little cuts up the back tells where she hid the fare for her last trip.
+
+## A scribe has a list of all the things {name} ever borrowed from one neighbour. He offers to burn it for a single wet thumbprint before the ink dries. The last line is still writing itself.
+- The neighbour is dying. She wants the word “returned” beside everything so her sons cannot collect twice.
+- The brush writes down whatever its owner misses most. The last line asks for a whole afternoon sitting on a wall.
+
+## An old playmate holds out the shell that always won when {name} played on the bank. One more throw for the right to keep it. Behind her a dozen boatmen have staked their boats on the way it lands.
+- She packed the lip with wax as a girl. The wax is melting down her wrist.
+- The shell always opens towards deep water. A new channel is cutting under the players' feet.
+
+## A man who shared a roof with {name} for one wet night has brought a painted screen. He offers a month's shelter to stand behind it and make the noise that woke them. The paying seats are full.
+- He has made a good living telling how he fought off a beast. The real sound was his knees knocking against a jar.
+- He paints what people see in dreams. A long claw has come through the cloth on the audience side and is feeling for the latch.
+
+## A woman carries a fold of smoke in a damp cloth. She offers {name} first claim on a heap of flood timber for naming the hearth it came from before the cloth dries. It smells like breakfast at home.
+- The timber belongs to everyone whose fire fed that smoke. A whole lane used the same chimney.
+- She has followed the smell to a raft where a lost relative still gets up early to make breakfast for two.
+
 # Ashore
 
 ## The guide with {name}'s cord calls the name once. A thousand voices answer from behind the red thread. The guide sits down and begins untying the knot with shaking hands. {who} offers {name} a whole cake of salt to keep it tied long enough to ask the people inside what they had for breakfast. A row of bowls is coming out hand to hand.
@@ -372,6 +563,46 @@ The game chooses {who}. Draw one of the accounts under each matter when the trut
 ## The guide asks {name} to hold the guest's knot against an ear. From a long way off comes the noise of people eating. Then a spoon falls and every voice stops at once. {who} offers {name} a full purse to keep listening and repeat the next words exactly. Other guides are running up with their cords. The silence has reached both ends of the valley.
 - The households agreed to put down their spoons together when the first kitchen lost a meal to the ground. The next voice will name the place. The purse belongs to a buyer who wants to get there first.
 - A woman has been feeding every guest along the river out of one store. She has just found the bottom. She wants the first stranger to hear her ask the chiefs for the grain they owe.
+
+## An axe wrapped for the crossing has cut its way through seven layers of cloth. The guide offers {name} the iron if it can be got back under cover before the patrol reaches the red thread. The handle is still tied to the pack.
+- The blade turns towards the stump it was driven into at a murder. The stump is on the patrol boat.
+- The cloth came from a sword school. It parts at a touch and draws together again when the owner lets go.
+
+## The interpreter gives {name}'s name as a short whistle. Six calves come down to the water. He offers a jar of butter for help getting them back before the guide ties the knot. The guide has already picked a favourite.
+- At Little Reed the tune calls a family herd. The family inside have been expecting a cattle doctor.
+- The interpreter has sold the calves across the thread. He needs a stranger to take the rope in full view of the owners.
+
+## A host sends out an enormous leaf plate with a single grain of rice in the middle. The guide begs {name} to eat before the wind takes it. He offers his own supper in exchange. Half the landing is waiting with mouths open.
+- It is the seed of a rice that grows on salt flats. The host wants the sale witnessed as a meal so the pan owners cannot claim it.
+- A pupil has put a whole feast into one grain. The first bite leaves a diner too heavy for the planks.
+
+## A line of sick passengers stands just out of reach of the thread. A midwife asks {name} to carry a cold cup down the line for a silver. A guard has orders to break it if the outside clouds over.
+- The cup sweats beside fever. It goes white beside the guard and clears as it passes the sick.
+- The passengers are all breathing out the same dream. A face forms on the cup and asks to be carried back aboard.
+
+## A honey seller shows {name} blue marks up to the elbows and offers a comb to rub one clean before her next sale. A buyer on the far side has matched every mark with a bead on a string.
+- He buys only from cutters who reach twice a year. Her sister stood in last time and wants her share.
+- The marks run together under a wet thumb to show a path. The buyer has men waiting with axes at the first turn.
+
+## An empty jar comes back across the thread weighing as much as a man. A raft owner offers {name} the return hire to tip it out on the landing. A voice inside asks how deep the water is.
+- A diver curled himself up for a cheap passage. His legs have gone numb and the jar is beginning to roll.
+- The jar holds the weight a drowning man gave up to float. Pour it out here and the whole landing goes under.
+
+## The guide has lost the use of both feet halfway off the boat. She offers {name} the day's guide money for a lift to the one hearth on the cord. With every step inland she gets lighter and her prints sink deeper into the mud behind.
+- She left a promise to come back on board. The captain will let her feet go for a share of the fare.
+- A porter under the landing is taking the load through the boards. He is trying to get a message to his sister at that hearth.
+
+## A salt buyer sets {name}'s bundle on one pan and a live hen on the other. He offers the hen for leave to cut one stitch. The scale goes level whenever the bird lays its head under its wing.
+- A stone in the seam takes the weight of whatever sleeps beside it. The buyer has a boatload of elephants to move.
+- A chick answers every cluck from the lining. The buyer wants the eggs his partner swore were all spoiled.
+
+## The tree at one end of the red thread topples into the river. A hundred people on a sandbar grab the line. Beli offers {name} a raft to take the end before the current swings it past the armed men on shore.
+- The men have cut the tree to get their families onto the safe side. Their own knots are tied to the stump.
+- The sandbar is a beast's back. The first pull wakes it and the people need the line to climb off.
+
+## A host passes a sleeve across to {name} and promises a bed till the rain stops. A woman with shears offers a dry room now for the right to cut in before the words are repeated. It has been raining on his side of the thread for eight years.
+- She is his wife. Every guest they put up brings another cup of rain to a leaking roof.
+- She sells water downriver. The last time a guest slept under his roof the rain followed them home.
 
 # The road
 
@@ -567,6 +798,50 @@ The game chooses {who}. Draw one of the accounts under each matter when the trut
 - The guide has left his own valley off the roll for years. The basin counts every grain put in by an outsider twice.
 - A buyer has hidden callers under the floor. He needs the stores emptied before his salt caravan arrives with cheap grain.
 
+## A ferryman offers {name} a silver to knit faster than his boat can go. Red wool is pouring over the bow and the toll wives are counting the bells coming off it. He wants a long narrow sock before the next bend.
+- His clear hull has split along the keel. He needs the sock to pull over the nose of the boat.
+- His lame mother stands at the next toll. She lets a load through free for something warm that fits over her splint.
+
+## The high road rolls up for noon with a passenger basket still on it. A runner offers {name} a place in the shade for a climb along the roll to see which end is calling for water. The other end is laughing.
+- A pair of newlyweds are in the basket. One is laughing at a fine wedding joke. The other has just seen the oil lamp tip over.
+- A water seller has burst a skin inside the roll. The patient is choking and a laughing bird has learnt the sound.
+
+## The hill ahead moves sideways across the road. A surveyor wants {name} to hold his sighting pole still for ten breaths and offers the brass cap. The men who were holding it are running downhill with blood coming out of their ears.
+- A hunger storm is chewing the rock underneath. The cap rings just before each bite.
+- The hill stands fast. The road is sliding into a gorge and the pole is the last peg in a line to solid ground.
+
+## At a fork a cook begs {name} to take the left path with a pan of onions. Keep them frying to the next stream and the pack train will pay for a week of meals. All the mules are staring right.
+- The scent leads a hungry pack away from the lame animals. The cook has forgotten to mention how well they swim.
+- The mules remember a feast at the old ford. The left path has a new bridge and the cook needs one animal to lead the rest.
+
+## A red barge springs a neat square leak. A tow crew throws {name} a line and offers half the salvage for a knot before the rival crew arrives. A carpenter is swimming after the boat with a square of wood between his teeth.
+- He cut the plug on orders from both crews. He will put it back for a third share.
+- It is a hatch for a naga pilot. She has gone down to clear a snag and the tow will pull her under the keel.
+
+## A pilgrim has put his teeth in a bag for the walk to The Unfinished Stair. He offers {name} a climbing weight to carry them past a row of monkeys. One monkey holds out a bag of its own.
+- The teeth chatter at a height and give away his fear. The monkeys trade them for fruit at the top.
+- The bag holds a key cut from a tusk. The monkey has the lock still round its neck.
+
+## A woman comes running back through The Old Builder Gate with a plate of hot cakes. She begs {name} to stop the next carrier crossing and offers his breakfast as payment. His footprints are already in the butter.
+- He stepped on the plate tomorrow when the kitchen roof fell. She wants him here to help brace it.
+- The carrier wears soles cut with the Pan Yard mark. He has been stamping cheap cakes for sale on the far side.
+
+## A patient gets out of a litter and asks {name} to lie down for the last mile. He offers the fee his bearers refused. Both men keep walking in place while he talks. Their heels have worn holes in the road.
+- They swore to carry a sick man home. He got well at noon and the road will let them go if someone admits to an ache.
+- They are drilling through a crust of dry mud to reach a buried boat. The patient wants somebody heavy enough to finish the job.
+
+## At Grey Camp a row of elephants sits down across the track. A handler gives {name} a measuring cord and offers a ride to settle how much grass a forked tree earns. A timber buyer is sawing off the shorter arm.
+- The herd hauled both arms round opposite sides of a hill. The cows have laid out the route in dung for anyone to measure.
+- The shorter arm has taken root. A village claims the whole tree as standing timber and the buyer is cutting through a planted boundary.
+
+## An ash walker asks {name} to walk backwards in his tracks for the length of a field. He offers a little bag of clean earth. Behind him the first plough has turned up a row of clenched fists.
+- He missed a line of fallen soldiers. The fists open for a retreat and each holds a seed the farmers can sow.
+- The ploughman has cut across a living company's hiding place. The walker wants the tracks to show twice as many guards arriving.
+
+## A map seller holds a leaf to the sun and a bright road falls across {name}'s knees. She offers the leaf for a quick answer. Which way is the little man on it running? A spear point has just come through the leaf.
+- The man is a scout under the road. Prick the leaf ahead of him and daylight shows him where to dig out.
+- The seller has stolen a captain's marching orders. The little man runs towards whoever has the leaf and the whole column follows.
+
 # The wild
 
 ## Deep in a drowned forest the new White Flood stands upright between two trees like a wall of glass. {who} asks {name} to swim through with a coil of rope to fetch a woman beating on the far side. A hundred miles of dry riverbed lie below, full of people planting beans.
@@ -760,3 +1035,47 @@ The game chooses {who}. Draw one of the accounts under each matter when the trut
 ## In a clearing where even the frogs are quiet a circle of tired people is passing round a bowl of plain rice. {who} asks {name} to sit among them and say one thing worth going home for. Each person who takes too long gets up and walks into a tree, leaving sandals and clothes behind.
 - The Crown-Touched from the Soft Clearing are holding a door open for lost kin. A wish spoken aloud brings one walker back.
 - The trees have offered to feed the entire valley for the price of everyone in the circle. The bowl still lacks one willing hand.
+
+## A hunter dangles by one ankle over a game trail. He offers {name} his bow to take the knife out of his reach before the bait comes. A fat little pig walks up carrying a coil of rope.
+- The pig is the hunter's teacher. If he can bear to hang till she unties him she will show him how to slip a snare.
+- A beast has learnt to set traps with live men. The hunter cuts himself down each time and wakes up higher in the tree.
+
+## In a pool left by the travelling shade a fisher asks {name} to keep the sun off a patch of eggs with a coat. Half the hatch for one hour's shade. Under the clear skins the little fish have begun to open human eyes.
+- They copy the first thing they see. The fisher sells them to families who want to keep a likeness through a long voyage.
+- The eyes belong to blind fish that swallowed the sight of a missing crew. Each egg looks towards a different survivor.
+
+## Lightning comes up through a root and strikes the same cloud again. A watcher offers {name} a dry camp for getting her copper anklet off before the next flash. The clasp has sunk into the wood.
+- Her brother is sending a tower warning through the roots. The anklet closes the gap and the last flash will tell which valley to clear.
+- A storm has taken root under her heel. Free her and the tree will walk after the nearest piece of metal.
+
+## A cast skin stretches across a forest path with a woman's face still in it. A midwife offers {name} a roll of dressing to turn the face inside out before it dries. From the bushes a woman begs to keep her nose.
+- She paid for a new face to escape a blood feud. Her own dog walked straight past her and she has changed her mind.
+- The skin is a mould for a wounded singer. A rival wants the nose pinched shut so she will never hit the high note again.
+
+## A thirsty party finds a well with a ladder of wet handprints going down the air above it. {who} promises {name} the first full skin to climb up with an empty one. A rope tied to the bucket is fraying against the sky.
+- A strip of water from The Crooked Reservoir has caught in a fork of wind. The bucket is all that keeps it over the well.
+- A clear river boat is wedged high in the branches after a flood. The crew have been lowering their last mouthfuls to the people below.
+
+## A whole orchard comes floating down a gully with a man picking fruit on the run. He throws {name} a hooked pole and offers every lime still green to catch the last tree. Its branches are tied up in a bedsheet.
+- His wife went to sleep in the fork before the bank broke. He has been keeping pace to tell her where to jump.
+- The sheet holds the pips the crews paid to have taken out. The man planted the orchard on stolen ground and wants the next one somewhere safe.
+
+## A singer lost in a cave asks {name} to shout a wrong note down a crack. She will share the pale mushrooms in her basket. Every right note has brought the ceiling down a hand's breadth.
+- The cave is the throat of a sleeping beast. A sour note makes it gag and throw up everyone it swallowed.
+- Miners have been answering a work song from the far side. One missed beat means drop the hammers and listen for survivors.
+
+## Deep in the reeds a tiger's coat hangs on a peg. A striped paw reaches out for it. {who} offers {name} a string of lotus roots to check the pockets first. A pack of dogs is almost here.
+- A tuft from the host's knees will get the tiger past the dogs. The host's hand is still closed round it in the pocket.
+- The hunter who wore the coat left a steel trap sewn into the lining. The paw belongs to the tiger he took it from.
+
+## A pole walker at the edge of hungry ground asks {name} to smell his foot. He will pay a silver to hear it smells bad. The other pickers are edging away with their poles held crosswise.
+- Rot means a plain wound the camp can dress. A sweet smell means the bark in his pack has begun to grow through him.
+- He is trying to win a bet about how long a pair of borrowed feet will last. Their owner is hopping up the trail on his hands.
+
+## A climber asleep on a loose tile is drifting up past the trees. Her partner offers {name} the rope in his pack to wake her without touching the tile. He has just thrown a stone and watched it fall up after her.
+- She has to roll over to bring the flat side towards the earth. The last time she woke in a fright she tipped a whole roof over.
+- Her partner cut the tile free to get at a room below. A man in that room is hauling the sky down hand over hand.
+
+## At the rim of a great moving shadow a runner asks {name} to drag a sunlit log across the line. She offers a basket of mushrooms and her place on the next boat. A hundred people in the dark have put their hands out for it.
+- They have been cold for nine days. The wood holds enough heat for one fire if it gets there before the light goes.
+- They are trying to lever up a toe. Under it the last runner is still beating out the direction of the next step.

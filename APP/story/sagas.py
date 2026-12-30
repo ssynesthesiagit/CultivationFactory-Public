@@ -4,7 +4,7 @@ from pathlib import Path
 from random import Random
 import re
 
-from . import atlas, dao, mortal, powers
+from . import atlas, dao, feasts, mortal, powers
 from .world import DAY
 
 SHELF = Path(__file__).with_name("sagas")
@@ -67,15 +67,25 @@ def _place(world, where):
     return powers._place(world, land, town)
 
 
-def _people(world, key, at):
+def people(world, key, at, cast):
     paths = {name.split()[0].lower(): name for name in dao.PATHS}
     people = {}
-    for name, (who, place, level, path, wants, hidden) in book()[key]["people"].items():
+    for name, (who, place, level, path, wants, hidden) in cast.items():
         data = dict(level=level, age=int(who.rsplit(", ", 1)[1]), wants=wants)
         if level:
             data.update(path=paths[path], dao=Random(f"{world.seed} {key} {name}").choice(list(dao.aspects())))
         people[name] = world.add("person", name, who + ".", hidden=hidden, data=data, region=place.split(", ")[0], place=_place(world, place), at=at)
     return people
+
+
+def _people(world, key, at):
+    return people(world, key, at, book()[key]["people"])
+
+
+def mark(world, key, verb, place, value=""):
+    state = world.sagas or _start(world, world.now // DAY)
+    _mark(world, state, key, {}, world.now, verb, place, value)
+    world.set("sagas", state)
 
 
 def _mark(world, state, key, people, at, verb, place, value=""):
@@ -121,8 +131,8 @@ def _enter(world, state, key, label, at):
         state["prices"].pop(key, None)
         state["ended"][key] = state["live"].pop(key)
         del story["due"]
-    for mark in act["marks"]:
-        _mark(world, state, key, story["people"], at, *mark)
+    for change in act["marks"]:
+        _mark(world, state, key, story["people"], at, *change)
     if not act["days"]:
         for place in sorted(act["towns"]):
             state["customs"].setdefault(place, []).append([story["since"] + atlas.SEASON * atlas.YEAR, act["Later"]])
@@ -184,7 +194,9 @@ def _rates(state, land):
 
 def prices(scene):
     """One local price list for a whole counter. A free bed or a barter stays free of coin."""
-    rates = _rates(scene.world.sagas, scene.land["key"])
+    if hasattr(scene, "local_prices"):
+        return scene.local_prices
+    rates = _rates(scene.world.sagas, scene.land["key"]) | _rates(feasts.now(scene), scene.land["key"])
 
     def price(name, copper):
         if not rates or not copper:
@@ -202,9 +214,11 @@ def here(scene):
     world, land, town = scene.world, scene.land["key"], _town(scene)
     state = world.sagas
     lines = customs(state, land, town, world.now // DAY)
+    today = feasts.now(scene)
+    lines += customs(today, land, town, world.now // DAY)
     if town and powers.shut(world, land, town):
         lines.append(f"The way into {town} is shut.")
-    if rates := _rates(state, land):
+    if rates := _rates(state, land) | _rates(today, land):
         lines.append("Local prices as a share of the usual price: " + ", ".join(f"{ware} × {factor}" for ware, factor in rates.items()) + ".")
     return " ".join(lines)
 

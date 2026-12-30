@@ -540,3 +540,228 @@ Ends:
 - The company stays together. | Get the pairs to enlist for wages as a rescue company. Teach them how to break a shell before they lift a sleeper. | The company can carry a village over a pass in a night. The families who waited seven years are waiting still. | A castle has sent for the company to lift a whole roof without waking anyone under it.
 - One farm and two shifts. | Let Akane and Chizu organise the work. Boil the siege mats and plant the castle gardens for food. | The old farms yield twice as much. The castle sits on bare boards and the new farms have gone to grass. | A lord across the ridge has put his horses out on the empty plots.
 - Nobody can choose. | Wait for the reader to find a difference in the old scars. | People on both sides of the ridge eat roots. Half the barley rotted before anyone could agree who had earned it. | Two men have come down to sell a single farm. A third man is already there with a buyer.
+
+## The Sleeve That Would Not Burn
+Ground: hills plain forest | Level: 4 12 | Days: 36
+Seats: last night debt ground, return loan muster, ash broom fields, return gift lofts, bamboo blade coppice, hot mud recovery pits
+Seen: On the old castle farms a man can harden his skin till it turns a blade. This week the rice has grown the skin of the men who planted it. A sickle slides off. At {fields} a farmer holds his left arm beside a stalk to show you the same seven debts. Six reapers died trying to burn a path through the crop. {house} has called in two thousand planters from the army. The castle granary has nine days of rice.
+Truth A: The seed took root in the calluses the planters rubbed off their hands in the spring mud. Whatever a planter does with his body the rice does too. The men have been holding hard against a hail of stones on the castle road for six days. Relieve them in small parties and their rows will soften with them. A captain has kept the relief column home to get in his private crop.
+Truth B: The rice took the skin of the last person to touch each seed before it went into the sack. Six women sorted all the seed in the winter room. They belong to a school that hardens for a hundred days at a stretch. The farmer with seven debts is one sorter's twin. They took the same seven loans to buy her place. The stalk has a little ring for service on the other side that he has never earned.
+Truth C: The farms lie on a practice yard where a master once taught pupils to shed their hard skin at harvest. The skin goes into the first thing they touch when the drill ends. The returning soldiers laid their arms on the rice to cool them. Now their own skin is soft. They dare not tell the castle. A second drill in the field will let them take it back if the rice can be made to touch them first.
+People:
+### Sugihama Iku
+reader of arms | ground | 8 spirit | she, 54
+Wants: The debts read before any stalk is cut. Knows: Which cuts go right round to the back. Hides: She lent the twins their seventh silver. Says to a stranger: "Roll it between two cold fingers." If pressed: She reads behind a screen with the names covered.
+### Kogure Shinpei
+captain of the relief | muster | 13 body | he, 42
+Wants: His own barns full before the levy. Knows: Who walked the rows after drill. Hides: His company has been threshing for him on army rice. Says to a stranger: "The men are on the road." If pressed: He kills to keep a runner from the castle.
+### Natsui Tomoe
+head of the winter room | lofts | 11 body | she, 39
+Wants: A full hundred days for her pupils. Knows: The cost of breaking their stance early. Hides: She kept a bowl of the best seed for a test. Says to a stranger: "Try the point of a needle." If pressed: She lets one pupil relax a little finger.
+### Morisue Bunji
+farmer with seven debts | fields | 2 body | he, 31
+Wants: The first cut sold to pay his sister's way. Knows: His sister helped in the winter room before she joined him in the fields. Hides: He tried selling a sheaf as armour. Says to a stranger: "I have a buyer for the sleeve." If pressed: He brings out the armourer's pattern.
+### Okishima Sayo
+maker of work grips | coppice | 0 none | she, 63
+Wants: Reapers paid for the days they wait. Knows: What hard hands do to green bamboo. Hides: She made soft grips for men who ordered hard ones. Says to a stranger: "Squeeze this till it cracks." If pressed: She names the hands that failed.
+### Hasudo Tetsuya
+mud boy grown old | pits | 3 qi | he, 70
+Wants: A winter free of burnt men. Knows: Where the yard ends under the farm. Hides: He sold spring mud to the sowers twice. Says to a stranger: "Look at what floats." If pressed: He drains his oldest pit to the practice marks.
+Strands:
+- fields | A straw sleeve has seven straight cuts down the front. | A: A fresh nick on Bunji's thumb opens on the cuff. B: Inside is the service ring earned by his twin. C: The cuff has the broken edge of a layer peeled off whole after drill. | ground, muster
+- lofts | Six little bowls of rice stand on a shelf. | A: Seed grown apart from the spring mud stays soft. B: One bowl bends when a pupil lets her finger go slack. C: Only the bowl brushed by a returning soldier has a hard rim. | pits, fields
+- muster | A man takes his helmet off with his teeth. | A: His hands are locked in guard. A runner can match his brief rest to a soft row. B: His hands are hard yet his own patch bends with a woman's drill. C: A buckle has cut his bare wrist to the bone. | coppice, lofts
+- ground | The reader sorts stalks behind a screen. | A: She finds a different arm in every row and the order of planting. B: Only six arms turn up in a thousand stalks. C: Each hard patch fits the reach of an arm from a path home. | lofts, pits
+- coppice | Split handles fill the waste ditch. | A: The deepest splits date from the call to hold the castle road. B: Six grips have the same small scars as the stalks. C: New grips show soft prints where last year's grips shattered. | fields, ground
+- pits | Pale flakes rise as the water falls. | A: Each has a sprout with a matching thumb mark. B: The flakes are soft. The seed stuck to a sorter's apron cuts glass. C: The yard shows pupils brushing reeds against bare arms on the return stroke. | muster, coppice
+Clock:
+- 3 | Reapers sell their sickles for supper. | price rice 2
+- 6 | The castle empties the public stores and bars the road. | shut
+- 5 | A second fire takes the sheds at {fields}. | burnt fields
+- 8 | The relief marches home to find empty kitchens. | empty 3
+- 14 | {foe} comes in with cooked rice and takes the castle keys. | ruler
+Ends:
+- A soft hour. | Prove whose skin it is and arrange relief, a break in the stance or the return drill. Feed the reapers from your own purse until the last grain is in. Take the captain's place under the stones for a season. | The barns are full. Your hands close slowly. Six pupils owe a further year at school. | The reapers want their waiting days counted as service.
+- Armour by the acre. | Pull up the crop by the roots and sell it to the castle by the sleeve. | The garrison can sleep under arrows. The farm families work for their rice across the ridge. | An armourer brings seed to a school for spearmen.
+- A creditor's harvest. | Give the reader the standing crop as payment and bring grain from {foe} on credit. | The twins have clean arms. A thousand neighbours have a fresh notch each. | Readers begin taking an interest in the roots.
+- The rice stands. | Let the garrison eat through its stores. | A new flag hangs above a field of hard yellow straw. The old lord's men live by cutting out little plates with chisels. | A patrol finds a service ring on a dead man's shield.
+
+## An Apology Six Miles Deep
+Ground: hills mountain forest | Level: 5 13 | Days: 28
+Seats: empty lantern slope, crater potato banks, hot mud recovery pits, shrine rope walks, ash broom fields, last night debt ground
+Seen: At the old ash court the ground bows as low as the man who apologises on it. It used to come straight up again. The steward of {house} has had his forehead in the ash for two days. Six miles of farms hang on a slope so steep that the potato sellers lower dinner to their own kitchens on strings. Twenty people fell into the hot pits in the first hour. The steward's offended guest has said it was nothing till his voice gave out.
+Truth A: The ground comes up when the injured party bows back. The steward apologised for taking hot sand from under the public baths. The sand belongs to a little kami who goes about in a straw sandal. The guest owns the buckets. Every time he bows the buckets come upright on the slope. The sandal has gone down a drain in the lowest pit. The bath women have heard it asking for its mate.
+Truth B: The old court follows the deepest bow still being made on any part of its floor. The steward got up yesterday and went straight down again when the hill stayed put. Far below, a row of prisoners kneels with foreheads in ash on a buried piece of the court. The guest keeps them there till they confess to stealing a season of potatoes. His own men dried the missing crop into castle mats.
+Truth C: An apology here lasts as long as the weight of the return gift stays on the ground. A former lord put the rule in to make a cheap apology easy to bear. The steward offered a hillside of hot sand. The guest accepted and sold it by the basket before the bow. A basket lifted anywhere on the hill brings up a strip of farm the same width. The whole gift must be lifted together to free the steward.
+People:
+### Nirehara Juzo
+steward | ground | 12 body | he, 56
+Wants: To get up without insulting his lord. Knows: Every word of the offer. Hides: He practised the bow before he knew the damage. Says to a stranger: "Speak into the ash." If pressed: He raises one eyebrow and risks the extra inch.
+### Tsumori Kana
+mistress of the baths | pits | 9 qi | she, 45
+Wants: The lower pit emptied before the next slide. Knows: Which drain talks back. Hides: She leased out the bottom sand. Says to a stranger: "Tie your bucket to your belt." If pressed: She goes under with a reed in her teeth.
+### Hozawa Mitsunari
+guest from the castle | slope | 14 body | he, 61
+Wants: The whole loss charged to the steward. Knows: Who owns the dried crop. Hides: He took prisoners before asking for the accounts. Says to a stranger: "It was nothing." If pressed: He will kill to keep the lower cells shut.
+### Ikesue Fusa
+seller of baked potatoes | banks | 0 none | she, 33
+Wants: Her brothers out of the cells. Knows: How to boil the food out of a mat. Hides: She sold sand in their names. Says to a stranger: "Pull twice for salt." If pressed: She sends a meal down with a file inside.
+### Makiura Ryoji
+maker of shrine ropes | walks | 5 spirit | he, 29
+Wants: The holy trees secured before their roots tear out. Knows: Where to hang a load clear of the earth. Hides: He cut the rope round the court for a hauling line. Says to a stranger: "Keep off the pale end." If pressed: He lends the whole coil for one lift.
+### Shibane Kirie
+ash sweeper | fields | 1 body | she, 72
+Wants: A flat place to bury the dead. Knows: Where the old court ran before the last fall of ash. Hides: She watched the steward through a crack all night. Says to a stranger: "I know his ears by now." If pressed: She draws the court on the back of a door.
+Strands:
+- ground | A row of buckets stands square on a slant. | A: They tip with each nod of the guest and straighten at his bow. B: A crack beneath them carries the sound of men reciting a confession. C: Each rests on a level patch the size of the sand load hanging over it. | slope, fields
+- pits | A sandal sticks out of the drain. | A: It asks for the left foot and a formal introduction. B: The strap bears a prison number. The drain runs along a floor of court tiles. C: A sand buyer has jammed it under a rope holding up a basket. Lower it and the floor tips. | banks, ground
+- walks | A rope goes tight and slack by turns. | A: A small voice below pulls in answer to the name on the sand shrine. B: The line leads to a vent above a row of bowed backs. C: The slope follows the lift of a sample sack tied to the far end. | pits, slope
+- banks | Dinner stops halfway down the string. | A: A little bare foot has caught it beside the lost sandal's mate. B: A prisoner catches it through a grate without lifting his forehead. C: A strip of ground rises to meet it as a buyer hoists his sand. | fields, walks
+- fields | The sweeper scratches a curve in the ash. | A: It runs round a sandal print where the owner stood to receive rent. B: It takes in the cells. She saw the steward stand while the ground stayed down. C: Every basket sold has a patch marked off inside the curve. | ground, pits
+- slope | The guest has lost his voice. He writes in dust. | A: His receipt says buckets only and bears a little footprint. B: He orders the gaolers to allow no rest between confessions. C: He writes out the sale of the whole slope down to the last scoop. | walks, banks
+Clock:
+- 2 | The bath road slides away. | shut
+- 3 | The dinner strings fetch more than the food. | price rope 5
+- 4 | The lower kitchens go into the pits. | empty 2
+- 7 | Hot ash sets the sheds at {banks} alight. | burnt banks
+- 12 | The upper court tears loose and lands face down on the farms. The fall breaks the steward's neck. | dead Nirehara Juzo
+Ends:
+- Everybody stands. | Find what keeps the bow down. Bring the owner to court, free the prisoners or sling the sand clear. Accept the blame in writing and spend your next seven harvests rebuilding the baths. | People walk to dinner. The steward has your place at every feast and you clean the drains. | A guest sends back a gift still in its sling.
+- A smaller court. | Have Kirie mark the old edge and cut the court loose from the farms. | The farms lie level round a sheer pit. The apology still goes on below. | A clan pays well for men who can climb down with letters.
+- Sell the slope. | Rope the kitchens fast and let Fusa rent out the hot face to the bathers. | The poor sleep tied to poles. A good strip of hot sand buys a house on level ground. | The guest demands a share of every bath.
+- Face down. | Let the last strength go out of the steward. | The upper farms lie upside down on the lower ones. The survivors dig sideways for potatoes. | A new steward arrives with a gift and nowhere to set it down.
+
+## The Strike of the Little Feet
+Ground: forest plain hills | Level: 2 10 | Days: 32
+Seats: hundredth year shed, return gift lofts, ancestor board wood, bamboo blade coppice, board challenge clearing, return loan muster
+Seen: In their hundredth year the wooden feet under the floors of this district get up and walk off with the houses. The first ones used to go round to the sunny side of the hill and settle there. Now eight hundred buildings stand ankle deep in the castle ditch. The rice store tried to climb the wall last night and fell on the watch. {house} lost nineteen men. A carpenter at {shed} holds up a little wooden clog worn through at the toe. He says the houses have walked four hundred miles inside the ditch.
+Truth A: The feet have come to retire. Each has a promise of a dry mat in the castle after a hundred years of service. The promise is cut on the top where a tenant never sees it. The new keeper turned the rest hall into a fencing school. Each house goes round till it sees a free mat through the window. A single mat laid outside will bring one foot out from under a house.
+Truth B: The houses are following the little front step of the first castle. A hundred years ago its carpenter taught every foot to follow that step out of a fire. The step woke up last week and went to work carrying the night watch round the ditch. It likes the work. At home its whole view for a century was the bottom of a door. It will take a different road for the chance to see a play.
+Truth C: The houses want to put down the loads hidden under their floors. A defeated clan hid its armour in the crawl spaces and told the feet to deliver it to the castle when they came of age. The gate captain has been taking one sword from each load and waving the carrier on. A foot can go home as soon as the last piece comes off. One house carries a single glove caught on a nail.
+People:
+### Umenishi Sakuta
+fitter of legs | shed | 0 none | he, 64
+Wants: The houses off their feet before the joints split. Knows: How to tickle a foot up for a look. Hides: He sold a hundred pairs of clogs at siege prices. Says to a stranger: "Start with the little toe." If pressed: He crawls under the rice store with a feather.
+### Omizawa Chika
+keeper of the rest hall | clearing | 12 body | she, 48
+Wants: A school big enough to challenge the castle guard. Knows: How many mats the hall held. Hides: Her pupils practise against passing walls. Says to a stranger: "We always leave a window open." If pressed: She clears one bay for a trial.
+### Kasugae Noboru
+gate captain | muster | 11 body | he, 36
+Wants: A siege to put on his right arm. Knows: The order in which the buildings pass. Hides: His men take a fee from every load. Says to a stranger: "We held them all night." If pressed: He kills anyone carrying his tally out of the ditch.
+### Enokida Mie
+packer of returns | lofts | 1 qi | she, 27
+Wants: A safe place to put down her bedridden guests. Knows: Which house can kneel. Hides: She slipped a package under a passing floor. Says to a stranger: "Jump when the cups come up." If pressed: She opens the trap by the stove.
+### Takihara Gensuke
+carver of boards | wood | 6 spirit | he, 73
+Wants: To finish a board for the first carpenter. Knows: The old man's way of giving orders in wood. Hides: He shaved the date off a beam to get it cheap. Says to a stranger: "Read along the grain." If pressed: He takes a rubbing from the top of a foot.
+### Fuyusato Nao
+player of sword parts | coppice | 3 body | she, 22
+Wants: A stage that stays put for the last act. Knows: Which way the watch walks. Hides: She taught the watch a comic march. Says to a stranger: "Listen for the extra step." If pressed: She plays to an audience at ankle height.
+Strands:
+- shed | The worn clog has a scrap of straw inside. | A: It matches a mat sample pegged to the top of the foot beside a promise. B: It comes from a small step's broom skirt. All the wear is on the side facing the leader. C: The straw wraps an iron finger joint with a clan mark. | wood, muster
+- clearing | A pupil shakes a mat out of the window. | A: A foot puts up its toes and begs him to hold still. B: The houses turn together as a step carrying a guard dodges the dust. C: A glove falls on the mat. One cottage sits down at once. | lofts, coppice
+- muster | The watch changes on the move. | A: Every foot pauses to look in the same window whatever the watch does. B: Two men exchange places on a walking step. Stop it and the whole line stops. C: A guard reaches under each floor and comes out with a sword. | clearing, shed
+- lofts | A pot jumps on the stove at every corner. | A: Underneath a tired foot is trying to lie down on the kitchen mat. B: Through the trap Mie can see the feet copying a comic skip a step ahead. C: A breastplate knocks the floor from below. Its tag gives the castle as the place of delivery. | muster, wood
+- wood | A carving shows a house in flames. | A: At the far end the feet lie safe in a hall on numbered mats. B: A little step leads a file of houses away from the fire. C: Men pack armour under the floors while the next house burns. | coppice, clearing
+- coppice | Nao dies beautifully under a hedge. | A: A foot asks to borrow her death mat. B: The step leaves the path for a better view and eight hundred roofs turn. C: A house offers her a real sword if she will take the rest of the suit. | shed, lofts
+Clock:
+- 2 | The houses wear the approach down to a trench. | shut
+- 5 | The last dry floor goes to the sick. | price timber 3
+- 6 | A cooking fire gets loose in {lofts}. | burnt lofts
+- 8 | The guard catches Sakuta under the store and drops the jacks. | dead Umenishi Sakuta
+- 11 | The castle fills the ditch with water. Families flee on doors. | empty 5
+Ends:
+- The last house kneels. | Learn what the feet came for. Supply the mats, lead the step home or unload the armour. Pay for new posts and carry a corner on your own shoulder till the last one sets. | Families sleep level again. You walk with one shoulder high. The guard still calls it a victory. | The first retired foot asks for work as a dancing teacher.
+- A walking fort. | Fit fighting rails to the roofs and give the captain command of the ditch. | The castle has a second moving wall. Families have a room apiece in the old stables. | A rival wants to buy the schoolhouse.
+- Cut them free. | Jack up the houses and saw through the joints above the ankles. | The buildings stand where they stopped. A crowd of unemployed feet begs for mats at every gate. | A clog maker starts paying by the pair.
+- High water. | Wait for the order to flood the ditch. | Roofs stick out like stepping stones. The homeless can tell which one is theirs by the way it walks under water. | Divers offer to bring up a whole street.
+
+## The First Boat to Fall
+Ground: ~ | Level: 5 14 | Days: 16
+Seats: pine sight islands, strait chain benches, drowned shell street, paired breath rocks, surf rank kitchen, whale share steps
+Seen: Every boat in the bay now floats at the height of the tide that launched it. The water goes out from under a high tide boat and leaves it hanging in the air. Yesterday the first hull dropped. It cut a soup boat in half and killed both ranks of men eating beside it. A hundred ships hang over the only way out. {house} has offered a castle wage for a pilot who can tell which one will fall next.
+Truth A: The boats rest on the backs of clear flat fish that rise under a keel at launching and hold that height till they eat. The Hosts of the Whales fed them at high water with strips of blubber. A soup cook tipped a pot of whale fat overboard yesterday. One fish turned over for it. The fleet can come down together at the next full tide if nobody feeds the fish before then.
+Truth B: Each ship hangs by its reflection in the polished shells on the drowned street. The shell takes a picture through still water as a hull goes by for the first time. The divers have begun lifting the shells for a castle ceiling. The first one broke on the steps. The buyer glued the rest face up on a board. It held the little black ferry. A wet shell tipped slowly on edge will lower a boat at the speed of a falling drop.
+Truth C: The boats are caught in the practice of a master who can hold a whole rank at the height of its first breath. He used the art on his pupils as they pushed the fleet off. Each pupil still has a hand on a painter. The first man let go to take his soup. The master died in the crush. The pupils have been awake for two nights and know no way to come down together.
+People:
+### Shiosaka Hina
+pilot in the pines | islands | 4 qi | she, 34
+Wants: A lane wide enough for the medicine boats. Knows: Where the black ferry first touched water. Hides: She waved the soup boat through. Says to a stranger: "You can see the bottoms from here." If pressed: She lends her place in the highest fork.
+### Oritani Yasumasa
+master of the chain | benches | 15 body | he, 52
+Wants: The warships out before the enemy hears. Knows: A way to drag one hull down with the chain. Hides: The pull will take both towers with it. Says to a stranger: "Choose the ship you like best." If pressed: He kills to stop a signal to {foe}.
+### Funakoshi Ritsu
+buyer of shell | street | 0 none | she, 41
+Wants: Her ceiling delivered whole. Knows: Where every panel lay. Hides: She bought broken pieces off the books. Says to a stranger: "Put it back wet." If pressed: She sets the first pieces in a dish.
+### Itsuhara Koji
+diver on the lower ledge | rocks | 9 body | he, 24
+Wants: His partner down from the ferry line. Knows: What brushes the reeds at low water. Hides: He cut a rope to save a man yesterday. Says to a stranger: "Keep the end in your mouth." If pressed: He swims under the lowest ship with a lamp.
+### Hamase Tsugi
+cook to the ranks | kitchen | 2 body | she, 67
+Wants: To feed the men overhead before another faints. Knows: What was in the lost pot. Hides: She skimmed the guard's oil for the broth. Says to a stranger: "Tie the bowl on with both strings." If pressed: She cooks the same soup again.
+### Iwafune Eita
+cutter of shares | steps | 12 body | he, 46
+Wants: The whale divided before it turns. Knows: The feeding cuts of the old crews. Hides: He took a share for the dead master this morning. Says to a stranger: "A mouth that big leaves a mark." If pressed: He lets down a strip on a long hook from a house with worn wooden feet.
+Strands:
+- islands | A pilot looks straight through a gap under the fleet. | A: A row of transparent tails breaks the light at regular intervals. B: Each ship stands over a bright square even when the wind shifts. C: A single rope runs tight from each bow to a man's hand. | rocks, benches
+- benches | A coil of chain comes up wet above the water. | A: Clear scales cling to the links beside tooth marks. B: The wet links reflect a shell street with a ferry missing from one square. C: A pupil has tied his wrist to it to stay awake. His grip slips when he nods and the bow dips. | kitchen, street
+- street | A dish of broken shell rocks in the swell. | A: A little flat fish noses the grease on the rim and lifts the dish clear. B: Fit the pieces together under water and the wreck rises a hand span. C: Through the bright pieces a diver can see the whole rank holding fast overhead. | steps, islands
+- rocks | An air reed bends above the diver. | A: A wide belly presses it flat against the keel. B: Its tip crosses a shaft of reflected light and the ship tilts till it passes. C: A man above is trying to hook his painter round it to rest his fingers. | street, kitchen
+- kitchen | A bowl swings out over clear air. | A: The air opens a mouth underneath it at the smell of fat. B: The bowl shades a shining square and a hull shudders. C: A pupil begs to be fed with a spoon. His boat jerks when he shifts hands. | islands, steps
+- steps | A strip of blubber hangs beside a broken rail. | A: A clear head turns and the rail starts to drop. B: The wet rail rises with the angle of a chip of shell stuck to the fat. C: The first man's handprint ends in grease where he reached for the bowl. | benches, rocks
+Clock:
+- 1 | The chain master shuts the passage under the ships. | shut
+- 2 | Medicine boats sell their cargo on the far side. | price medicine 4
+- 3 | A falling mast kills Hina in her pine. | dead Shiosaka Hina
+- 4 | The towers come down across the lower houses. | empty 2
+- 6 | Ships fall across the channel. {foe} boards the stranded fleet and claims the bay. | ruler
+Ends:
+- All hands afloat. | Test a single hull over deep water. Time the feeding, turn the shells or give the pupils one signal at full tide. Sink your own ship or buy one to sink as a breakwater for the small boats. | The medicine comes through again. Your wreck takes a toll in torn nets. | The divers ask for title to the wreck.
+- The warship goes first. | Haul the flagship down by the chain and tow her clear over the fallen towers. | The lord has a ship. The pilots take paying guests round the wrecks in tubs. | A tower crew hires a lawyer to count the dead.
+- A harbour upstairs. | Prop the ships on piles and run ladders up from the street. | Merchants rent dry cabins by the night. The poor row six miles for fresh fish. | The cabin owners ask to be counted as an island.
+- Rain of boats. | Leave the fleet hanging over the passage. | Enemy flags fly on the broken masts. At low tide one can walk across the bay on ribs. | A boat builder starts buying them back by the pair.
+
+## The Snow Inside the Bell
+Ground: mountain forest hills | Level: 7 15 | Days: 49
+Seats: guardian bell approach, snow roof street, ancestor board wood, empty lantern slope, shrine rope walks, paper envoy pools
+Seen: A winter shut inside a temple bell falls out when the bronze cracks. At {approach} an offering party saw a flake the size of a mat come through a hairline split. By evening men were digging streets over the roofs. Forty woodcutters froze at their summer work. {house} has ordered every smith up to mend the bell. The smiths have found a palm pressed against the crack from inside. Each time they bring the edges together the hand pushes them apart.
+Truth A: A bell founder climbed inside to file down a seam before the first winter went in. Inside he has lived through one cold afternoon. He thinks the smiths outside mean to bury him alive. He will come out if somebody passes him the wooden tally that gives him his day's pay. His master broke it over a bad casting and used the halves to label two trees.
+Truth B: The hand is a glove of folded paper. The lord's own envoy put it in through the split to let out snow for a summer hunt. His orders say to hold the bell open till a white stag comes down. The stag was caught in a rope long ago. Its antlers hang over the envoy's bed. The glove can feel the points if they are pressed against its palm.
+Truth C: The hand belongs to the winter. The bell was cast round a mountain kami who agreed to stay till every house below had put away a season of fuel. Each household used to hang its last bundle up where she could see it. The wood buyers now send every last bundle to the castle. The kami wants the people out before she comes down to look in the sheds herself.
+People:
+### Kitanobe Mina
+guide to the last stone | approach | 6 spirit | she, 51
+Wants: The offering party home before the upper path goes. Knows: Which bells ordinary people may touch. Hides: She let a hunter bring a file past the stone. Says to a stranger: "This one belongs to the temple." If pressed: She takes a message right up to the crack.
+### Asakurae Zenji
+chief smith | street | 16 body | he, 60
+Wants: To close the split while he can still feel his fingers. Knows: The old founder's pay marks. Hides: He tested a hot iron on the palm. Says to a stranger: "It pulled away." If pressed: He will kill anyone who drives a wedge into the split.
+### Kurosegi Aya
+buyer of winter wood | wood | 0 none | she, 37
+Wants: The castle contract renewed. Knows: Which trees have tally tags. Hides: She has bought wood already promised to the villages. Says to a stranger: "Look above the axe cut." If pressed: She lets the cutters open the castle stacks.
+### Sawanaka Heizo
+keeper of the hunt | slope | 13 qi | he, 44
+Wants: A white hide to put before his lord. Knows: Where the last stag fell. Hides: His licence bears the seal of a dead man. Says to a stranger: "The tracks are fresh every morning." If pressed: He sends dogs to his own quarters.
+### Tomisaki Kae
+maker of paper hands | pools | 8 qi | she, 26
+Wants: Her folded servants back before the pulp freezes. Knows: A wet fold opens at a touch of oil. Hides: She took a hunter's order without asking the lord. Says to a stranger: "Count the joints." If pressed: She folds a finger to answer the hand.
+### Yukihata Senzo
+rope walker | walks | 1 body | he, 68
+Wants: A clear route for the families on the roofs. Knows: How high a bundle can be seen from the bell. Hides: He kept a piece of a stag's skull. Says to a stranger: "Pull yourself along on the knots." If pressed: He cuts a path to the old drying poles.
+Strands:
+- approach | The palm opens to catch a copper. | A: A file has worn a groove across the thumb. The fingers ask for a matching half tally. B: Oil from the coin opens a paper fold on the thumb. C: The palm has a map of the slopes with a bare spot for every empty shed. | pools, wood
+- street | A smith packs snow round the mark of a hot iron. | A: Melt water carries fresh bronze filings from inside. B: In the mark lies a burnt strip of a hunting order. C: The mark shows up on the roofs of the houses without fuel. | slope, walks
+- wood | Two trees have half a wooden fish apiece. | A: Join them to read a day's pay for filing the inner seam. B: The halves mark a drive for white deer and carry the envoy's seal. C: They are the first and last marks of a winter fuel count. | street, approach
+- slope | Dogs scratch at the wall behind a bed. | A: They hear a man inside the bell calling down a flue for his wages. B: The antlers on the wall have a paper order tied between the points. C: A hidden stack behind the wall bears the house marks missing from the palm. | wood, pools
+- walks | A bundle swings on a high pole. | A: A man at the split calls out the number on its tally and asks for his own. B: A folded thumb turns towards the piece of antler on the rope. C: A patch on the palm fills in. Snow stops over the house that put the bundle up. | approach, slope
+- pools | Kae holds a folded finger to the falling flakes. | A: It writes a founder's name backwards in the wet pulp. B: It repeats the order to wait for the stag down to the number of points. C: It points from the castle stacks to the empty drying poles in turn. | walks, street
+Clock:
+- 3 | The roof crews burn their ladders at night. | price timber 5
+- 6 | Snow takes the pass above the last stone. | shut
+- 9 | Families dig down to find the lower houses full to the beams. | empty 3
+- 12 | The smith's brazier falls through the roof at {street}. | burnt street
+- 19 | The bell splits from lip to crown. The wood vanishes under a field of ice. | empty 6
+Ends:
+- A hand comes out. | Learn what the hand is waiting for and meet the demand. Hold the bronze together through the pour at the cost of the use of one hand. | Summer reaches the farms again. The smith fits you a hook each spring. A dozen families still live on the roofs. | A founder wants to buy the print you left in the bronze.
+- An early thaw. | Pile the castle wood against the split and fire it all at once. | The melt took the lower road. The upper farms sell early greens at a fortune. | A village downstream sends a boat to collect damages.
+- Keep the snow. | Shore up the crack at a finger's width and sell the summer ice to the castle. | Porters earn twice a soldier's wage. The last trees go for packing cases. | The ice buyers ask for another finger.
+- A winter loose. | Leave the hand to push till the bell breaks. | The new road goes over the tops of the pines. Forty families search for their dead by cutting shafts at random. | A shaft strikes bronze and the crew walks off.

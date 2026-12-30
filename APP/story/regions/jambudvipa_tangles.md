@@ -541,3 +541,228 @@ Ends:
 - The master holds the keys. | Pay by the tooth and give his pupils the gate work. | Every cart passes under a pupil's hand. The old gate crews live on what the pupils let fall. | Yatin offers a little king a gate that can take the head off a single rider in a file.
 - The two schools meet. | Hold the gates on wedges. Prove the cause in a blind trial. Clean the sockets, plane the marks or expose the master's hand. Give up your own weapons as surety and work a return passage to Yamato to teach the smiths the trial in person. | Both shores pay for a test before a strip leaves the floor. The smith still has your weapons against the first year's claims. The drivers' kin get the test fees. | An island pupil comes west with a bow that bites even after it passes the trial.
 - The gate crews take the bone. | Get Tejas to cover the openings. Break the jaws up for sale and spend the money on timber. | The trail trades again. Every big charge costs a new gate and another stand of trees. | The woodcutters have reached a grove where every trunk has a sleeping shelf cut into it.
+
+## The Laugh on the Flat Stone
+Ground: plain hills | Level: 3 10 | Days: 21
+Seats: witness roost, half day drum ring, flour line mills, invitation ground, refuge stake field, garland race beds
+Seen: Here a lie that gets a laugh on the debate stone comes true till the speaker lowers the raised arm. Yesterday a monkey with a brass licence said he had bought the whole district for a mango. The crowd laughed. Every rent box opened at his touch. He took out a copper and paid a porter to hold his elbow. Eight rent men died trying to get through the crowd. {house} has offered the monkey his weight in gold to scratch his nose. He says he would like to hear the other side.
+Truth A: The old stone takes laughter from the mouths of the judges alone. The white crow who keeps score has a cough that sounds exactly like a laugh. She sits up half the night coughing. The other judges have gone home. A second speaker can take over by raising an arm and winning a cough for a better claim. He wants the porters to say they own the road. They fear a year in service if they lose.
+Truth B: The stone grants the lie to whoever made the crowd laugh. The monkey got a polite clap. A flower girl behind him did an excellent turn as the tax man biting into a mango and finding a copper inside. She still has one arm up inside a hollow garland pole. The monkey rented his licence to her for the day. Under the terms of the hire he may open the boxes for her. She wants the eight men's widows to collect in future.
+Truth C: Every laughing listener makes the lie good on the property that listener owns. The rent boxes belong to a club of collectors. All eight partners laughed. The ninth share belonged to a dead woman whose heirs have yet to meet. Her box is shut. The monkey needs one living heir on the stone to find out where the club hid ten years of road money. He has been paying the porters himself.
+People:
+### Mohan Chikane
+licenced monkey | ring | 8 spirit | he, 32
+Wants: A road safe to walk after a debate. Knows: The collectors paid for a new bridge every spring. Hides: He can reach his nose with either foot. Says to a stranger: "Start with the price of a plank." If pressed: He calls for the box nobody has tried.
+### Ranjuli Kavate
+white crow judge | roost | 11 qi | she, 69
+Wants: A verdict before her deputy takes the perch. Knows: The old judges wore beak ties. Hides: The deputy can mimic her down to the cough. Says to a stranger: "Stand where I can see the hand." If pressed: She sends the deputy out beyond earshot.
+### Tanuja Borade
+flower runner | beds | 0 none | she, 24
+Wants: The widows paid before the accounts go to court. Knows: Who laughed first. Hides: She has done the tax man at paid dinners for {foe}. Says to a stranger: "It takes a very ripe one." If pressed: She plays the whole dinner with one hand.
+### Hemant Kurle
+captain of collections | field | 12 body | he, 47
+Wants: The unopened accounts burnt. Knows: The bridge money bought his command. Hides: He sent the eight in with knives. Says to a stranger: "They went to catch him if he fell." If pressed: He kills the first porter to ask for his commission.
+### Jasvi Nalge
+carrier of flour | mills | 2 body | she, 52
+Wants: The road in the hands of those who mend it. Knows: Who bought the last real planks. Hides: The dead partner was her mother. Says to a stranger: "A sack gives you a good seat." If pressed: She opens the family purse for a second debate.
+### Nandu Kirtane
+maker of rubbing paper | ground | 0 none | he, 38
+Wants: To sell the true words by the sheet. Knows: Where the underside of the stone shows through a cellar ceiling. Hides: He scraped off a line to make room for his mark. Says to a stranger: "Read it lying down." If pressed: He finds his first impression.
+Strands:
+- ground | A man lies on a shelf with black paper on his face. | A: The first print shows a judge opening her beak over a deed. B: A jester holds the deed behind a speaker's back. C: Each laughing man has one finger on his own field. | roost, beds
+- ring | A porter asks for a little lie about his lunch. | A: His rice turns sweet at the first cough from the perch. B: It sweetens when the flower girl pulls a face and earns a laugh. C: Only those who laughed get sweet rice in their bowls. | mills, roost
+- field | The captain pays a wit to go among the guards. | A: Nothing he says takes till the judge comes down for water. B: His first good joke gives him the captain's hat. C: Two guards laugh at a tale of bare feet and lose their sandals. | ring, ground
+- beds | A pole has hand holes up one side. | A: From the top one can see the crow double up before each box opens. B: Inside is a hand holding a licence and the key of the road chest. C: From here the runner can point out every partner who laughed. | field, mills
+- mills | One box has a skin of flour over the seam. | A: A small lie about flour gets it open when the judge chokes. B: It opens for the flower girl's free hand. C: Its mark matches the purse. Let the heir laugh at a fresh sale and try again. | beds, ring
+- roost | The deputy has a little row of fruit stones for the score. | A: Each marks a fit of coughing. B: Each marks a turn by the girl behind the speaker. C: Each bears a different collector's house mark in wet ink. | ground, field
+Clock:
+- 2 | All carts must wait for a ruling on the toll. | shut
+- 3 | The porters eat the last of the offerings. | price rice 3
+- 4 | The captain sets fire to the paper loft at {ground}. | burnt ground
+- 5 | The widows go to {foe} for spears. Two settlements follow them. | empty 2
+- 7 | The relief of the stone begins with a volley from each house. | war
+Ends:
+- A road for a mango. | Show whose laugh or joke counts. Win the road for the carriers in open debate and stake your own next ten years of work on the missing bridges. | You sleep in a plank shed. Eight widows keep the books in public and even the lame get through by dusk. | The bridge crews demand a hearing about the price of timber.
+- The boxes go upstairs. | Help the captain get the arm down and take the accounts to {house}. | The club has a new name. Porters may cross free with a soldier on their backs. | The monkey opens a school for soldiers.
+- Everybody gets a handful. | Empty the chests into the crowd while the claim holds. | A copper from the road buys a fine dinner in the lanes. The last bridge has fallen in. | Ferrymen bid for the debate stone.
+- The judges fly. | Leave the claim up till the armies meet. | The road has a fort at either end and eight miles of pickets between. A laugh can get a man shot. | Both forts send for the same comic to cheer up the men.
+
+## The River Takes Off Its Skin
+Ground: river plain | Level: 5 13 | Days: 30
+Seats: shed skin ford, elephant council bath, vow ballast yard, garland race beds, flour line mills, dome spill gardens
+Seen: Once in a hundred rains the river sheds a clear skin. Water runs along the inside even when the skin is hung up to dry. At {ford} a thousand naga have come to help peel it off. Halfway through the work the river went dry. The whole flow is pouring out of a little tear above the rice flats. Thirty farmers have drowned. The elephants of {house} have orders to tread the skin flat at noon tomorrow. A naga surgeon has laid herself across the fold.
+Truth A: A river grows a new skin in the shelter of the old one. The peelers took both together. A line of silver eggs lies between them. The surgeon can part the two along that line with a blunt spoon. A tread will burst the eggs and stick the layers together for good. The peelers started early because the council promised the first clear length to a prince for a roof over his baths.
+Truth B: The old skin comes away with every stream that fed the river in its first year. One of those streams now runs under the floors of six hundred houses. The new mills draw on it. Each turn of a millstone winds another length round the shaft and pulls the tear wider. Flatten the skin here and the water will come out under the houses. The head miller has a plan of the buried course on his wall.
+Truth C: The river has a head at either end. In the last shedding the elephants held one end shut while the naga turned the other downstream. This time the elephants at the far end are on strike for dry beds. Water from both ends meets at the tear. Give either crew a dry place to lie and they will hold one end for a day. The council has been letting the sleeping banks to gardeners.
+People:
+### Nalini Khopade
+naga surgeon | ford | 13 spirit | she, 78
+Wants: Time to put a hand inside the fold. Knows: A broad foot will seal wet edges. Hides: She certified the crew from the comfort of a litter. Says to a stranger: "Give me the spoon you eat with." If pressed: She takes a swimmer in along her back.
+### Bheru Kapase
+elephant with the noon order | bath | 14 body | he, 57
+Wants: The flood off his patients' beds. Knows: A whole line can tread together at his call. Hides: He has orders to kill whoever holds the fold. Says to a stranger: "I can stand on one foot till then." If pressed: He lends a tusk to raise an edge.
+### Revati Nimbale
+keeper of heavy vows | yard | 7 qi | she, 61
+Wants: To anchor the tear over an empty tank. Knows: Six of her people can hold the pull for an hour. Hides: She promised them a share of the first length. Says to a stranger: "Put the rope round my middle." If pressed: She weighs the pull at either end.
+### Keshav Pansare
+head miller | mills | 0 none | he, 42
+Wants: Flour at the gates before sunrise. Knows: The course of every buried branch. Hides: He has run a shaft through a public drain. Says to a stranger: "Stop me and draw your lines with mud." If pressed: He takes the upper stone off for one turn.
+### Madri Gawate
+tenant of the banks | gardens | 0 none | she, 35
+Wants: One more crop to pay her rent. Knows: Which banks stay dry in a high flood. Hides: She paid the council in cucumbers for the judge's table. Says to a stranger: "Look at the height of my beds." If pressed: She gives up the driest half for a receipt.
+### Ratan Murkute
+buyer for the prince | beds | 4 body | he, 26
+Wants: A roof a guest can swim in. Knows: Where the early crew put the offcuts. Hides: The prince has already paid him twice. Says to a stranger: "A narrow strip will do for a stair." If pressed: He brings out a wet bundle.
+Strands:
+- ford | The surgeon holds a spoon to the light. | A: There are two clear films on it with a silver dot between. B: A twist of skin carries fresh flour in a spiral. C: Water pushes the bowl first one way and then the other. | mills, bath
+- bath | A bull has drawn the old shedding in the mud with his trunk. | A: A fine inner line stays on the bed all through the drawing. B: Little branches run up to the sites of the mills. C: At either end a row of elephants sleeps on a rolled lip. | gardens, yard
+- mills | The shaft squeaks once a turn. | A: Silver eggs in the bearing each come wrapped in two coats. B: Lift the stone. A clear rope unwinds and the jet falls short of the fields. C: The wheel tries to run backwards between turns even with the stone off. | beds, ford
+- yard | The vow keepers have worn trenches with their heels. | A: Divide the ropes between layers and the inner one pulls towards the bed. B: The pull comes in little jumps at the speed of the mill. C: Two equal gangs lean outwards from the tear. | bath, mills
+- beds | A wet bundle has soaked a prince's pillow. | A: The offcut parts easily along a row of eggs. B: A side tube in the scrap fits the plan of the public drain. C: Pinch either end of the scrap and the middle stops leaking. | yard, gardens
+- gardens | Six elephants stand asleep against a fence. | A: They brought spoonfuls of eggs from a second film still on the bank. B: Their feet feel a branch pulling tight under the houses. C: Their foreman has the last shedding order and six hundred cancelled bed tickets. | ford, beds
+Clock:
+- 1 | The first tread at the outer edge sends water across the cart road. | shut
+- 2 | Tenants abandon the low banks. | empty 3
+- 4 | The mills run out of dry grain. | price flour 5
+- 8 | A fight over the last dry mound ends with Ratan under a tusk. | dead Ratan Murkute
+- 15 | The full line treads. The river cuts a channel through the rice flats and takes the houses along it. | empty 6
+Ends:
+- The old bed fills. | Prove what holds the water up. Part the films, unwind the branch or hire the sleepers as needed. Give your own weight by vow to hold the join for twelve rains. | Boats pass above your shoulders. The flats bear rice again. The prince takes the surgeon's house in payment. | The boatmen ask for a second living post upriver.
+- The prince swims. | Turn the tear into the palace tanks and cut his roof free. | Courtiers dive from the eaves. Farmers buy back their water by the jar. | The palace fish demand a seat on the council.
+- The tank holds. | Help Revati drag the tear over the tank and wall it in with millstones. | The high farms prosper. Six hundred houses have a public pond where their yards stood. | Tank guards start charging for the shade.
+- The water chooses. | Let the elephants finish the tread. | There is a ferry at the roof of the old rent office. The survivors sleep in shifts on the banks. | A prince sends divers to collect his advance.
+
+## A God with a Good Reference
+Ground: plain hills | Level: 2 9 | Days: 40
+Seats: garland race beds, invitation ground, hinge sounders' pit, dome spill gardens, witness roost, half day drum ring
+Seen: A street god dismissed here leaves all the trouble he kept off in a heap on his cushion. For years the dealers took the cushions away at dawn. Now a man at {beds} is selling them for a copper each. Sit on one and a year's worth of blocked drains may burst under your house. Eleven streets have burnt since the cheap seats went into the theatre. {house} has ordered every street to keep its present god for life. At {ring} six hundred gods are waiting to resign.
+Truth A: The cushions used to go to a pit where a turn of a bronze hinge tipped each load into a deserted street under the city. People now live there. Their elected god has come up to sell the seats to the people whose names are sewn underneath. He thinks the upper streets will take back their own troubles. The dealer has picked out the cheapest buyers instead.
+Truth B: A god who finds new work can sit on the old cushion and put the trouble back under him. A dealer has been hiring out the same excellent god to a fresh street every day. His references fill a cart. Every night the street behind him gets another full cushion. He is too proud to admit that he can sit in only one place. The six hundred want a turn at his wages.
+Truth C: The cushion sheds its load a day at a time under a seated god. The old dealers kept retired gods on a pension till the last bad day had gone by. The pension fund bought the theatre. Its manager kept the pensioners on as ushers and sold their seats. Most still come to work and stand through two shows. Each can tell by touch how much is left on a seat.
+People:
+### Paru Nirgude
+dresser of street gods | beds | 0 none | she, 46
+Wants: Her customers free to change jobs. Knows: Which gods have gone thin round the back. Hides: She cut up six references for flower wrappers. Says to a stranger: "A cushion tells you how he sits." If pressed: She fits the scraps together.
+### Shridhar Lokre
+seller of seats | ring | 10 spirit | he, 39
+Wants: A clean stall before inspection. Knows: His best buyer furnishes public halls. Hides: He put his own mark over the old stitches. Says to a stranger: "Try the wicker one." If pressed: He kills to keep the inspectors from the sack under his bench.
+### Manda Karpe
+god of a lane of cooks | gardens | 9 qi | she, 74
+Wants: A holiday with her feet up. Knows: Who takes the worst seats away. Hides: She sent a whole season of sour milk to the dealers yesterday. Says to a stranger: "Bring a jug if you find mine." If pressed: She sits for a trial on a saucer of curd.
+### Vithal Bawane
+pit hand | pit | 3 body | he, 53
+Wants: The lower street kept open. Knows: Where the old loads went each morning. Hides: He rents beds by the hinge. Says to a stranger: "Mind the people coming off nights." If pressed: He turns the hinge a finger wide.
+### Sarika Kadve
+crow who reads references | roost | 5 spirit | she, 28
+Wants: A place on the hiring bench. Knows: The difference between a god's thumb and a printer's block. Hides: She sold the printer her own claw mark. Says to a stranger: "I can read through grease." If pressed: She calls the last employers in order.
+### Dattu Morekar
+theatre doorman | ground | 0 none | he, 62
+Wants: The stalls safe for the cheap show. Knows: Who can stand for six hours. Hides: He locked a side door to keep out friends of the cast. Says to a stranger: "The funny part starts late." If pressed: He opens the pay cupboard.
+Strands:
+- beds | A flower wrapper recommends a very patient god. | A: The signature belongs to a street below the hinge. B: Six wrappers praise the same thumb on six successive days. C: The back bears a pension rate that falls a copper a day. | pit, roost
+- ring | A sack moves under the bench as if full of cats. | A: Each cushion bears an upper address and the lower god's return mark. B: All bear the same deep hollow for a crooked hip. C: Usher numbers run down the seams in order of retirement. | gardens, ground
+- gardens | Manda sits on a little pad spattered with curd. | A: The lower god comes to claim it with a list of kitchens overhead. B: A second appointment lets her draw the sourness back in one sitting. C: After one day exactly one jug in a row of twelve tastes sweet. | beds, pit
+- ground | The ushers lean against the wall to eat. | A: They live below and know the seller by his election garland. B: One points out the same limping god in every street scene on the playbill. C: Their pay book shows a seat each till the theatre opened. | roost, gardens
+- roost | Four employers arrive carrying lunch for a god. | A: Each brings a demand for old damages from the lane below. B: All four lunches suit one very particular stomach. The god comes for all four. C: They bring soft food for pensioners who have lost their teeth. | ring, beds
+- pit | A child's chalk game covers the bronze lid. | A: Below it a whole street sleeps under shields made of doors. Their god's desk holds the sales book. B: The hinge log records a hundred loads from a single god this season. C: The old rest room has a calendar sewn to every chair. | ground, ring
+Clock:
+- 4 | The streets bid against one another for wicker. | price straw 4
+- 6 | A load of kitchen fires goes off at {beds}. | burnt beds
+- 7 | The gods walk out. Rats come up in daylight. | beasts 2
+- 9 | Dattu dies trying to clear a hall through one door. | dead Dattu Morekar
+- 14 | The council dumps the seats on the lower street. Trouble breaks through the paving for miles. | empty 5
+Ends:
+- A paid rest. | Trace the trade to its source. Recover the seats and give the gods your own house or buy them a hall of equal size. Serve as their relief for seven years while they work off the loads. | The streets hire freely. Your morning begins with a bucket in each hand. The theatre is a ruin. | The cooks want holidays on the same terms.
+- The best seat in town. | Give the full cushions to the bench that signed the order and lock the doors through a sitting. | A new council meets standing up. Half the old quarter still smells of drains. | The survivors hire a crow to find the key holder.
+- A cart goes out at dawn. | Pay Shridhar to carry the loads across the lands of {foe}. | Local seats are soft again. A refugee camp grows along the road. | A carter returns with a load of enemy bedding.
+- The cheap show ends. | Leave the council to clear the stalls. | Whole streets lie open to the weather below. Men queue for a god who can keep out the rain. | The dealers offer a special rate for a whole district.
+
+## How Far Up Does It Hurt
+Ground: grass hills | Level: 6 14 | Days: 18
+Seats: backwood landing, marrow cutting floor, footprint root ground, gall tasting house, smoke colour station, nameless stake fort
+Seen: The great beast lying across the western trail feels a cut anywhere in the wood on its back. A single axe stroke makes it kick a trench a mile long. Nine hundred woodcutters live up there. Somebody is chopping steadily through the night. At {fort} men sleep with their boots on and a mouthful of dry rice. The last kick buried forty of them. {house} has sent up a surgeon with enough gall to put the beast to sleep for good. Its weight will close the trail for a generation.
+Truth A: The cutters have braced a falling tree over their village. They take a chip out of the trunk each time the beast breathes out so the tree will fall clear. The chips drop down a hollow root into a pool of gall. A rope from the landing could swing the crown away. The landing master cut the long ropes to sell as short ones when the wood went dear.
+Truth B: The noise comes from inside the beast. The Grass Surgeons left a row of men in a deep sleep in a rib to wake if the bone broke again. The break came yesterday. They are chopping splints out of living roots and driving them into the gap. They need a long strip of dead bone. The fort has a roof made of just such strips. The men below take the tapping for a demand to surrender.
+Truth C: The beast chops its own wood. It has a little hard beak at the end of its tail. A bitter root growing through the hide will make it turn on its back to rub unless it gets the root out. The root diggers have kept it alive with buckets of dung. A finger of it pays for a year's work. The kick comes when the beak bites too deep.
+People:
+### Indu Khasne
+surgeon for {house} | gall | 14 qi | she, 58
+Wants: The trail quiet before the wounded come west. Knows: A sleeping beast settles twice its depth in soft ground. Hides: She has never given this much gall. Says to a stranger: "I count breaths by the trees." If pressed: She offers one breath to show her a cure.
+### Pandu Shelke
+master of hooks | landing | 11 body | he, 41
+Wants: A share of the timber before it rots. Knows: How to reach the crown in a basket. Hides: He has sold the rescue gear. Says to a stranger: "Bring your own line." If pressed: He kills to keep his crew from leaving with the last hook.
+### Leela Ghadge
+chief root digger | ground | 0 none | she, 37
+Wants: One live cutting for the pill shops. Knows: A bitter root curls away from salt. Hides: Her women have been up there by night. Says to a stranger: "Feel the sole of your shoe." If pressed: She hands over a route scratched on a heel.
+### Mihir Rautel
+roof carpenter | fort | 5 body | he, 66
+Wants: Shelter for the next column. Knows: How to take out every other beam. Hides: He can read the old surgeons' cuts. Says to a stranger: "It will hold if nobody jumps." If pressed: He climbs up with a mallet to answer.
+### Sonali Palkar
+watch on the high fire | station | 0 none | she, 23
+Wants: A sign the cutters can see through the leaves. Knows: Where the tree tops part at each kick. Hides: She told the fort the high village was gone. Says to a stranger: "Climb on my shoulders." If pressed: She burns a day's pay in blue salt.
+### Bhiku Dalve
+splitter of ribs | floor | 4 body | he, 49
+Wants: A living beast to lead the next herd past. Knows: Which ribs carry weight. Hides: He sharpened tools for a night party. Says to a stranger: "Lie on the bone with your good ear down." If pressed: He lends a hollow shin to listen through.
+Strands:
+- landing | Chips fall into the hook baskets. | A: All have the same slant and smell of one split trunk. B: The chips carry bone dust on the underside and come up from below. C: Each bears two curved dents that fit together like a beak. | station, floor
+- floor | A rib sings under a wet finger. | A: A long strain eases at each outward breath. The slope above carries a leaning tree. B: Between chops a voice calls the length of a splint through the crack. C: The sound runs along the ribs from the tail and back. | fort, ground
+- ground | A path of spilled dung climbs the hide. | A: It leads to a village under a roof of crossed props. B: It falls through a break where old men are working by fat light. C: A white root thick as a tower twists away from a salt bag. | landing, gall
+- gall | A taster strains the pool through linen. | A: Fresh chips come down a root in time with the breaths. B: The cloth catches splinters of a rib with old stitching holes. C: The gall tastes of the root. Salt brings a hooked tail tip down to lick the spot. | floor, station
+- station | Blue smoke hangs in a gap. | A: Hands up there wave a short length of rope towards the crown. B: Smoke draws down into a split and comes out of the beast's side. C: A beak cuts a clean path across the smoke. | ground, fort
+- fort | The carpenter taps a question against the roof. | A: Cutters answer from high up with the sign for a hauling crew. B: A reply from below gives the width of the missing bone in hand spans. C: A tail rises at the noise with a mouthful of white fibres. | gall, landing
+Clock:
+- 1 | One kick scatters the escort beasts among the tents. | beasts 2
+- 2 | The cutters' buyers strip the fort of spare planks. | price timber 4
+- 3 | A swinging basket takes Pandu off the landing. | dead Pandu Shelke
+- 4 | The high fire falls into the store at {station}. | burnt station
+- 8 | The surgeon pours in the last jar. The trail sinks under a mountain of meat. | shut
+Ends:
+- The herd moves on. | Find the wound. Swing the tree, fit the bone or salt the root clear. Spend your fortune on a new roof and carry the wounded through the first crossing yourself. | The high village sends down a basket of fruit each morning. The fort takes half for passage. | A second beast arrives with a ladder tied round one leg.
+- A trail over the top. | Give the dose early and cut steps up the flank while it settles. | The fort sells climbing rights. The woodcutters have to haul water up the steps each night. | A king offers gold for a stair down the other side.
+- A turn to the south. | Use the pain of a cut to steer the kicks away from the fort until the beast rolls clear. | The trail runs straight. The root camps lie under the wood. | The families of the diggers send a bill in bitter pills.
+- The long way round. | Let the whole dose go in on soft ground. | A cart takes forty extra days to get home. Nine hundred people live by selling strips of the beast they lived on. | The first strip reaches a royal kitchen still twitching.
+
+## One More Mouth at the Gate
+Ground: plain hills | Level: 4 12 | Days: 25
+Seats: marching formation yard, half day drum ring, invitation ground, refuge stake field, flour line mills, tub pairing court
+Seen: An invitation spoken through the old brass knocker gives the guest a mouth in the wall to ask for food. Feed it once and it closes. The builders used it for travellers caught outside after dark. At {ground} a cook ladles lentils into a mile of mouths. Every one asks for the same last meal. Yesterday the mouths bit through the gate bar and fourteen guards died in the rush. {house} has given the cook the keys to the district stores. She says she has already fed this man twice.
+Truth A: A dying captain invited his company to supper under his own name. Each man on the Long File learnt the captain's words by heart to get past foreign guards. There are twelve thousand men lying under the parade stones with dry rations still tied to their belts. The hot meal due to a man who died on the march includes a pinch of his own salt. The cooks have been using fresh salt. Each mouth closes and opens again for the missing pinch.
+Truth B: The cook feeds one guest. The brass founders made a practice wall at {yard} with a mouth for every recruit to try. A captain joined the practice wall to the gate to get a second issue of grain for his men. Each meal closes a practice mouth. The one real mouth opens on the back of a stone now lying face down under the weighing bench. A hungry carter outside has been trying to tell them for days.
+Truth C: A guest may invite another before the last bite goes down. A company of debtors in the refuge lanes is passing supper along under the name of the man who guaranteed their meals. The guarantee runs out when the last man eats his fill. The creditors have put a small ladle in every pot. They collect a day's interest each time a borrower asks again. The cook's brother holds the biggest share. He bought it with the proceeds of a sale of theatre cushions.
+People:
+### Kaveri Waghule
+keeper of the big pot | ground | 3 qi | she, 44
+Wants: To hear one good belch and go home. Knows: The exact words between bites. Hides: Her brother gave her the ladles. Says to a stranger: "Hold the bowl close. He spits." If pressed: She lets a guest season a pot.
+### Harish Tanpure
+captain of exercises | yard | 12 body | he, 55
+Wants: The recruits fed before inspection. Knows: Where the old company lay down. Hides: He moved stones without leave. Says to a stranger: "The drill is the same in any tongue." If pressed: He kills to prevent a count of his stores.
+### Madhuli Savle
+dealer in supper debts | field | 10 spirit | she, 60
+Wants: To keep the refuge lanes open to borrowers. Knows: A man's name can feed a whole file. Hides: She takes a share of every extension. Says to a stranger: "Give me the name you eat under." If pressed: She lets one line eat free to see who calls next.
+### Anil Thorve
+weigher of tubs | court | 0 none | he, 31
+Wants: A quiet bench for the salt auction. Knows: Which stones came from the yard. Hides: He has been answering a voice under his stool. Says to a stranger: "Put your cup down and watch the tea." If pressed: He rolls the bench aside with a full tub.
+### Jui Pathare
+sifter of flour | mills | 1 body | she, 22
+Wants: Her doorstep ration back. Knows: Which kitchen gets the sweepings. Hides: She sent a sack of chalk to the soldiers. Says to a stranger: "Taste the white stuff first." If pressed: She makes flat cakes marked by street.
+### Deepak Korde
+cart guard | ring | 0 none | he, 48
+Wants: Admission for the line outside. Knows: Which men have eaten by their breath. Hides: He invited a stranger through a crack for money. Says to a stranger: "I can smell onions a cart away." If pressed: He puts the stranger to the crack again.
+Strands:
+- ground | The cook holds a bowl against a row of lips. | A: Every tongue searches the rim where soldiers tie their salt. B: Each mouth repeats even the cook's sneeze at the same instant. C: A new name slips out under the last word of thanks. | court, field
+- yard | A recruit trips over a loose stone. | A: A whole file lies below with little twists of salt at their belts. B: A brass strip joins the drill stones to the gate. Lift it and the practice mouths go slack. C: The men below the wall pass little loan slips along the rank. | mills, ring
+- ring | A carter calls through a crack for supper. | A: His words differ from the old challenge by a single word for salt. B: He can make the whole wall whistle a tune of his choosing. C: He has a list of the next hundred diners sewn into his cuff. | ground, court
+- court | Tea ripples on the weighing bench. | A: A pinch from a dead man's ration stills one voice for good. B: Turn the slab. One mouth with a broken tooth begs to be fed here. C: The voice reads interest due on the bowls still out. | field, yard
+- field | A queue forms near the last refuge stake. | A: Families bring belt knots to match the graves. B: They can see one thin carter making every mouth lick its lips. C: Each receives a debtor's name from the diner ahead. A full bowl breaks the line. | ring, mills
+- mills | Jui stamps a little wheel on a cake. | A: It comes back dry round the hollow meant for salt. B: The same wheel appears in flour on every practice lip. C: The marked crumbs fall from the coat of the next borrower. | yard, ground
+Clock:
+- 2 | The last public pot goes to the wall. | price lentils 4
+- 3 | Families without doorstep flour move into the barracks. | empty 2
+- 5 | Guards bar the road against the hungry. | shut
+- 6 | Harish catches Jui marking the army issue and breaks her neck. | dead Jui Pathare
+- 9 | The mouths eat through the last brace. Beasts follow the supper carts in. | beasts 5
+Ends:
+- Supper is over. | Trace the voice. Supply the old salt, turn the slab or settle the line with full bowls. Buy back the district's flour with everything you carry and stand the gate till the new bar is cast. | The gates hold. The cook still owes her brother and you have one change of clothes. | A brass founder comes to offer breakfast at a hundred other gates.
+- The army eats. | Give Harish the keys and brick up every lip within reach. | Soldiers grow stout. Hungry voices send cracks up the wall between the bricks. | The masons ask for army pay.
+- An open kitchen. | Pull down the speaking stones and build a ring round the pots outside. | A thousand travellers eat together at dusk. Half the guards live outside with them and their families pay two rents. | The ring elects a captain of its own.
+- The guests come through. | Leave the cook to feed the wall till it gives way. | A mile of kitchens stands empty. Beasts come to the ruins at the sound of a ladle. | Hunters put a price on the cook's old pot.

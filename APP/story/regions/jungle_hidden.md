@@ -783,3 +783,408 @@ A paw dents the underside of a leaf. Above it four deep furrows open all the way
 - A second scout swears the trail goes the other way. The two offer a reward for taking sides.
 - He's out checking prints. A wet paw is feeling along the stitches and the only loose pin is under its pad.
 Left there: a leaf sewn shut round a print that draws a hunting cat one turning off the trail each time it opens
+
+## The Pickle Knee
+1 | on hands and knees behind a row of lime tubs at Far Orchard
+Pavvelli Sourthumb | A woman of 54 sucks a wooden button. | She lost her taste last rains and wants to win one more fair by the sound people make.
+Six men kneel round a saucer in a space meant for two. One has both eyes shut. The next has bitten the end off his spoon.
+- They have to agree which lime came off the tree the sea washed away.
+- The youngest likes his mother's best. He has just found her button in another woman's tub.
+- One taste brings back the last meal eaten with a friend. A sailor wants another go at the soup.
+Left there: to tell by the squeak against a tooth how long a pickle will keep
+
+## A Heel of One's Own
+1 | feet first into the gap between two hostel floors at Saptakunda
+Nimru Bedfoot | A man of 29 has a quilt rolled under each arm. | He means to spend his first night alone since he married into a family of twenty.
+A pair of heels sticks through the ceiling. A pair of soles comes up through the floor. There is just room to sleep between them if nobody turns over.
+- Both pairs belong to a very long naga. She wants help getting a cramp out of the middle.
+- The upper sleeper walks in his sleep. The lower one has taught him to tread the washing.
+- A cool breeze comes through when the feet part. The hostel keeper is trying to buy it by the hour.
+Left there: to turn over in bed without stirring the mat
+
+## The Pawn in the Magnet
+2 | through the iron sweepings under a bench at Needle Bank
+Kelumri Eyehand | A smith of 41 wears a patch on her good eye. | She pledged the needle that stitched her father's heart and wants it back before his next fit.
+A black stone the size of a pumpkin bristles like a boar. A pawnbroker has his cheek tight against it. His iron tooth is coming out.
+- A thief with bamboo tongs is picking off the fattest pledges.
+- The broker begs to have the tooth knocked out. His wife lent half the street money on it.
+- Heat loosens the needles. A cup of tea sends a dozen into the roof.
+Left there: to draw steel filings out of a cut
+
+## A Fork for a Limp
+3 | along a drag mark inside the uncut strip at Lotus Reach
+Aunt Veddri | A woman of 60 has a saw tied flat to her back. | She wants a lame tiger fit to walk before the chiefs divide his stretch of reeds.
+A tiger in a man's coat has wedged his hind leg in a fork of wood. A hunter crouches on the far side with a spear. His reflection in the pool has already thrown it.
+- The hunter needs the fork for his own leg. They fell in the same pit.
+- A second tiger keeps reaching up out of the pool for the spear.
+- The coat has caught on a barb. Its owner comes to claim it with all his dogs.
+Left there: to set a joint by letting the patient pull away
+
+## The Tailor's Last Inch
+1 | through a bolt of cloth hanging clear of the road to Vanara-Kosha
+Sompi Ninepins | A Vanara of 33 has a measuring cord down his tail. | He wants the judge's old seat cushion to prove she pads hers too.
+Behind the cloth a dozen stuffed tails hang off one pair of trousers. A little old man turns his back to a mirror and asks which makes him look stern.
+- His own tail gives a friendly wave whenever he frowns.
+- The shortest has a pocket full of the fruit stones used to test vaults. A guard reaches through the cloth with a hooked knife.
+- His wife has ordered a matching pair. She arrives with a drawing of an elephant.
+Left there: to cut a pocket that hangs level upside down
+
+## The Chalk Lung
+4 | down a white puffing hole beside the pans at Salt Wind
+Ruddu Panheel | A man of 38 has a wet sack over his head. | He sold the crust as building land and needs one sound patch for a show house.
+Forty feet down a roof of salt lifts with each swell. Men underneath run bent double between the props. One wave in six lays them flat.
+- The last crew down took the ladder to prop up the pay office.
+- A ray trapped below beats the roof with its tail when the men tread on it.
+- A creditor is chopping out his share by weight. The sea shows green through the cut.
+Left there: to hear how much rock lies between a foot and the sea
+
+## The Back of the Address
+1 | round the inside lip of a hollow message tree
+Mail Runner Tispu | A woman of 24 has red wool round one ankle. | She wants a letter sent back unopened so she can go home to ask in person.
+In a nook at elbow height a blind man feels the backs of letters. He hands one to a squirrel. It runs as far as his other hand.
+- The whole bag is addressed to people who lived here before the road went up.
+- A pressed leaf still turns towards the tree it grew on. The blind man asks for a turn in the sun.
+- A cook has sent a hot cake to herself every morning for a year. Today she sends directions for sharing it.
+Left there: to fold a leaf so the smell of home stays in it
+
+## The Scrape Beneath the Block
+2 | sideways under a butcher's slab at High Pot
+Lodgeman Pukkar | A hunter of 45 spits into his hat. | He wants to know what his teeth do while he sleeps through a fast.
+A jaw walks on its teeth round the foot of the block. The floor is bare to the stone. A cook holds it off with a marrow bone worn thin as a flute.
+- Tongue marks lead back into the mouth of a sleeping hunter.
+- The cook has been feeding it the gristle from every kill. It can call the pack now.
+- A hound dives for the bone. The jaw jumps straight for the dog's empty collar.
+Left there: to wake the instant the teeth close on food
+
+## The Short Way Down the Rattle
+5 | inside a split tower leg at Rattle Ridge
+Runner Deshni | A woman of 27 has toes bound in pairs. | She hopes to beat her sister's best flood time with a drop straight to the boats.
+A bamboo chute falls through four hundred feet of branches. Halfway down a runner hangs by his belt. Below his boots men with bows are turning the mouth towards a ravine.
+- His belt carries the warning that will cost the bowmen their ferry.
+- A cloud of teeth is chewing its way down the chute behind him.
+- The boats have moved. One bowman shoots a line across to the new landing and his captain cuts it.
+Left there: to slow a long slide with the flat of a foot
+
+## Where the Bass Goes
+2 | behind the loose hide on a practice drum at Seven Banks
+Girru Low Ear | A singer of 52 has a reed between his teeth. | He wants to hear his wife's part alone once to find out why people applaud before he comes in.
+Two people fit in the drum. A woman's voice comes up through a crack. A man's voice goes down it several beats late. A mouse has learnt to fill the gap.
+- The mouse knows a verse about rent that the village left out.
+- A deaf drummer feels the right beat through his seat. He wants the mouse for his next tour.
+- The couple sang their wedding here. The tune has kept the voices they had then.
+Left there: to find the lower part of a song by resting a jaw on wood
+
+## The Pension Stump
+3 | through a screen of chewed leaves in the wake of Grey Camp
+Handler Abburri | A man of 69 sits on a folded ear cloth. | He needs an old cow to choose him for her last keeper so his sons will let him stay.
+A grey cow tries out walking sticks against a stump. One breaks. She throws the pieces hard enough to drive them through a tree where two young handlers cling.
+- The young men have rubbed the sticks with the oil used on hauling chains.
+- She wants a stick short enough for the man who rode her before he lost his legs.
+- A timber buyer has driven his mark into the stump. She is digging up the whole tree to take away.
+Left there: to feel through a stick where a tired knee will give
+
+## The Dry Side of the Fish
+6 | under a patch of clear river that wrinkles against the current
+Weaver Jollavi | A woman of 39 has red wool caught in her lashes. | She means to get her workshop out before the toll wives see how she unpicks their bells.
+A whole boatyard hangs under a sheet of fish skin. Above the workers a patrol poles slowly past. Each pole pushes the roof down to the points of the drawn swords below.
+- A swordsman recognises his brother's bare foot overhead and raises his point.
+- A seam gives way. The men who can sew are chained to their benches.
+- The patrol drops a curtain of hooks. One catches the skin and starts to peel the yard open.
+Left there: to stitch a wet hull from the dry side
+
+## The Spout for Sorry
+1 | through a warm flue at The Listening Kiln
+Potter Burumi | A woman of 81 cups a broken spout against her neck. | She wants to hear the end of an apology she cut short forty years ago.
+A shelf holds the spouts knocked off funeral jars. Blow across one and it finishes a sentence. A man has spent all morning getting as far as “and another thing.”
+- He has been blowing into the wrong end. The words belong to whoever last poured him a drink.
+- Two pieces fit. The quarrel goes on until somebody pours tea.
+- A widow wants the plain little whistle her husband used to call her in from the yard.
+Left there: to join broken clay by matching the notes it gives
+
+## A Rudder Made of Wrists
+14 | below a raft of locked arms in a blind bend of the red river
+Captain Chavrek | A man of 56 wears a sleeve knotted round an empty shoulder. | He promised the drowned men their officer and hopes his old uniform will do.
+A thousand dead soldiers swim in step under the raft. A twitch of the wrists sends the whole bend crashing against the bank. A fort wall lies on its side with men still firing from the top.
+- A laundress has put on the officer's coat to keep the rain off. The wrists turn inland.
+- The last rank is alive. They beg to be cut loose before the next dive.
+- The officer calls the turn from the wall. The dead still obey him.
+Left there: to steer a heavy raft with the pull of many swimmers
+
+## The Thirst Above the Rain
+32 | up the inside of a falling drop wide enough to swallow a rice field
+Mother Orvani | A woman of 93 has little fish swimming under the skin of her arms. | She wants to drink the cloud that took her valley so she can carry everybody home.
+Whole rivers hang by their mouths from the belly of a woman in the sky. Down below, boats tip on their sides for days of travel in every direction. Her first cough drives a mountain flat.
+- A fleet climbs a river with harpoons. Each wound opens over a different valley.
+- The woman has swallowed a hunger storm. It has eaten through to daylight under her ribs.
+- A thousand drummers call the waters down together. The first river to let go has a town caught across its teeth.
+Left there: to carry a living pool in the hollow of an arm
+
+## The Glove with Two Palms
+1 | through a curl of cast skin at The Shed Skins
+Dresser Nevumi | A woman of 36 wears a glove inside out. | She means to give her sister the use of both hands at the loom again.
+A plaster hand lies open on a little shelf. Lay a finger on it and a finger curls on the far side.
+- A weaver wants a thumb on the other edge for left-handed work.
+- The hand keeps finishing a pattern its owner forgot.
+- A midwife knows the whorl on the thumb. She asks to kiss it.
+Left there: to fit a shed skin to a hand that can hardly open
+
+## The Scratching Post Office
+2 | under a roll of bark outside Bitter Hill
+Foreman Kettalu | A man of 49 rubs his back against a stump. | He wants his old crew to itch through the feast he paid for and missed.
+A dozen backs rub up and down a pole in a narrow trench. At the far end a man with a switch makes sure nobody gets off early.
+- The switch is the only wood here that soothes the itch.
+- A scraper has caught the foreman thinning the live strip. His men push her towards the pole.
+- The pole flowers. A boar comes plunging down the trench for the fruit.
+Left there: to lift stinging hairs with the sticky side of bark
+
+## The Guest in the Knot
+1 | through a loop in a discarded guide cord
+Hostess Yembri | A woman of 57 has tied a spoon to her wrist. | She wants the guest who praised her cooking to come back and teach her husband some manners.
+A little hearth fits inside the knot. A little man sits before a mountain of rice. He waves the spoon away with both arms.
+- He gave the guide his pet name. Only that much of him came in.
+- Each grain holds a separate invitation. He needs help declining politely.
+- He has had enough. His host knows no way of ending a visit except to be asked for the recipe.
+Left there: to tie a knot that fits a name one cannot pronounce
+
+## The Snorer at the Winch
+1 | along a cord running under the loft at Reed Bend
+Uncle Porrin | A man of 66 rocks on his heels. | He wants a whole night awake to see the flower his wife planted open.
+A rope winds round a little winch and works a row of fans in a low crawl space. A sleeper at one end snores them round. When he draws breath everyone upstairs rolls over.
+- A mosquito has spoilt the beat. A flute player offers to take a turn.
+- The sleeper's dog has learnt the trick and likes a much stiffer breeze.
+- The rope runs over a flower bud. Tonight it has begun to lift the loft floor.
+Left there: to fan a room with the rise and fall of a sleeping chest
+
+## The Barber's Dangerous Ear
+3 | behind a mirror at the foot of The Unfinished Stair
+Barber Tivrak | A man of 32 wears a necklace of bent razors. | He bets he can shave a body refiner clean before the man feels the first stroke.
+A chin rests on a ledge. A beard hangs down to the floor in coils of wire. One ear twitches and a curl cuts a stool in half.
+- An old enemy has paid to be next in the chair. He brings shears fit for a hedge.
+- The beard has grown through a pilgrim's pack. Inside it something pulls back.
+- The refiner sneezes whenever he smells soap. A rival barber starts a lather.
+Left there: to find the soft direction of a hair that turns steel
+
+## The Bowl That Paid the Dyke
+2 | through a round drain in the silt at Reed Bend
+Widow Hombri | A woman of 50 holds a bowl missing its foot. | She wants the dyke crew to count a lifetime of dredging towards her son's share.
+A woman scoops mud out of a pipe by the bowl. A second woman packs it round the outside. Between them a thin spout of brown water climbs steadily higher.
+- A millet store on the far side has sprouted. The roots hold the plug together.
+- A man with a mattock wants the water turned into his pond before his fish cook.
+- A fat eel blocks the pipe. Its mate takes a finger off anyone who reaches in.
+Left there: to close a running leak with a twist of wet straw
+
+## The Leopard's Noon
+6 | into a patch of shade with spots of sun that move against the wind
+Scout Ulpani | A woman of 22 has white paint on her eyelids. | She hopes to scare her own shadow back onto her feet before her watch begins.
+Across an acre of pale mushrooms shadows race up the trunks. A spotted one pulls a man's shadow down. High above, a man falls screaming out of a tree.
+- The pickers have laid lamps round the clearing. Each lamp gives the cat another body.
+- A scout's shadow stands its ground with a spear twice as long as the tree is tall.
+- The cat is cornered by the shade of a passing foot big enough to cover the clearing.
+Left there: to hide a shadow in the spots of light under leaves
+
+## The Rent Under the Armpit
+2 | up a sleeve of living wood at Vanara-Kosha
+Collector Nimmek | A Vanara of 40 has a padlock in each ear. | He means to catch the tenant who has been letting out the cool side of his own bed.
+A narrow bunk swings out of a hollow. A thief lies strapped to its underside picking a lock with his teeth. Two guards sit on top.
+- He has a receipt for testing the lock. The guards want it swallowed.
+- A tenant has locked herself inside with a fortune in melting ice.
+- The bunk swings over open air when the lock comes free. Somebody has sold the net.
+Left there: to open a stiff lock by cooling one side
+
+## The Weight of a Prayer Mat
+1 | down a stair that sinks when a pilgrim kneels
+Pilgrim Davuli | A woman of 74 has calluses on her knees. | She wants to finish her late friend's climb beside her own.
+A stone mat rests on little rollers. Kneel on the near edge and the far edge climbs a step. One snail has nearly reached the top.
+- A keeper wants to know how much climbing weight to charge the snail.
+- The mat has worn through in two places. A pair of round stones fits the holes exactly.
+- At the top a pilgrim waits for help coming down backwards.
+Left there: to move a heavy slab a finger's width with a shift of the knees
+
+## The Monsoon Buttonhole
+7 | through a rip in the thatch at Green Roof
+Wing Mender Pevri | A woman of 43 has one feather stitched to her cuff. | She wants her brother grounded until his wing heals straight.
+A gale pours through a hole no wider than a fist. Four men cling to the rafters by their elbows. Over the ravine a winged hunter circles with a knife to cut the hole wider.
+- His partner is pinned under the roof. A second gust might lift it clear.
+- A landing crew has caught the wind in a sail and is hauling the roof towards the cliff.
+- The hole follows the needle. A thatcher tries to run it down the back of the hunter's coat.
+Left there: to sew a vent that opens only to the wind from below
+
+## The Trail in a Cake of Wax
+3 | up a ladder with wax instead of rungs near Honey Walk
+Cutter Maluppi | A man of 28 has his nose wrapped in a leaf. | He wants to lose the smell of the kill he took from a pack.
+At the top a wick burns down a line of wax. Below, lean dogs run the same crooked course. The last turn leads up the ladder.
+- A hunter cuts off a thumb of wax and throws it into a crowded boat.
+- The lead dog has a broken spear in its ribs. It knows the smell of the shaft.
+- Rain puts the wick out. All the dogs turn their noses up at once.
+Left there: to lay a scent along a wick and send it running
+
+## The Smokehouse Salute
+4 | belly down under a rack of fish at The Sunken Ford
+Sergeant Borruvi | A woman of 55 wears fish bones for rank. | She wants her old company to march past her once of their own free will.
+Six runaway fighters stand knee deep in a smoke pit. Through the slats a row of spear tips follows them from end to end. A fish drops and is pinned before it lands.
+- The spears belong to other runaways. They want the man who sold their boat.
+- The fighters have one sword between them. Every time it changes hands the smoke blows outwards.
+- A cook opens the pit for the noon catch. The old order to charge rings out.
+Left there: to read the drill of a company by the spacing of its spears
+
+## The Glass Belly Lesson
+2 | under a clear scale on a bank of hot sand
+Student Koyyem | A man of 20 draws on his stomach in charcoal. | He means to settle a bet about where a swallowed pip first gets warm.
+Through the skin of a basking fish one can watch a meal go round. A silver ring catches on a fold. A fisher slips a hook under the scale.
+- The ring is still on a moving finger. A healer rushes in with a knife.
+- The hook wakes the fish. Its tail sweeps the bank clean.
+- A rival pupil has swallowed the other ring. The two draw together hard enough to crack a rib.
+Left there: to follow the turn of a meal with a fingertip
+
+## The Cousin on the Underside
+9 | beneath a burial root lifted by rain at Underleaf
+Root Aunt Vannumi | A woman of 62 carries a cutting bowl big enough to sit in. | She wants the family to take back a man they buried under the wrong tree.
+Below the root a whole street hangs head down. People hold bowls up to the earth. Each cut above opens a wound in a waiting palm below.
+- The people below have learnt to cut back. A hundred sick people upstairs drop their cups.
+- A stranger is chopping his way down to a woman who calls him brother.
+- The street swings upright as a storm fells the next tree. The dead reach for beds in the houses above.
+Left there: to feel which branch of a family a root feeds
+
+## The Herd Inside the Footprint
+21 | down a stair of pressed grass in a single elephant track
+Walker Geshru | A man of 77 holds a grey palm out flat. | He wants to lead the herd round the battlefield where he ran away.
+A plain rolls like hide under thousands of fleeing elephants. The hills ahead are the toes of one much larger foot. It has begun to come down.
+- An army drives the herd with fire to crush the camp beyond the heel.
+- The lead cow turns to face the sole. Every beast behind her is going too fast to stop.
+- A walker spreads ash across the plain. The fallen soldiers rise under the herd with pikes set.
+Left there: to hear a stampede through the sole of a raised foot
+
+## The Soap End Press
+1 | between warm stones behind The House Without a Door
+Washer Pindri | A woman of 44 has a pale blue moustache of suds. | She wants to make one cake of soap big enough to sit on for her day off.
+A tiny press squeezes scraps of soap together. Every mark washed out of a shirt comes up on the new cake.
+- A laundry girl reads the missing half of a love letter aloud. Someone outside begs her to turn it over.
+- The mark of a runaway company comes up in black. Two bounty men break through the line with clubs.
+- A pass cook can pick out the spice his father used by the colour of the grease.
+Left there: to lift a stain whole onto soap
+
+## The Banana Jury
+1 | under a skirt of green fruit at Kadalivana
+Brewer Ossem | A man of 58 has a black front tooth. | He wants a witness when his wife's prize bunch laughs at her singing.
+In a space just big enough to stand in, a bunch of bananas splits into broad yellow grins. A woman tries a high note. One falls off.
+- A low note seals the skins again. The green fruit buyers begin to sing.
+- The brewer's false tooth whistles when he smiles. The fruit answers in kind.
+- Each ripe banana has a copper inside. A wedding guest remembers the game his grandmother played here.
+Left there: to bring one banana ripe while its neighbours stay green
+
+## The Far Player's Elbow
+1 | under a board of counting holes on a disused raft
+Raft Aunt Jembuli | A woman of 72 rolls a bean across her knuckles. | She hopes her old opponent still plays somewhere upriver.
+Two elbows rest on the underside of the board. One is made of water. When a bean falls through a hole the wet elbow shifts to make room.
+- The hand at the far end plays the losing move that used to mean tea is ready.
+- The river takes one bean at every turn. A green line of shoots points to the other player.
+- A fish swallows the last piece. Both players claim the catch under different rules.
+Left there: to send a small thing upstream inside an eddy
+
+## A Whistle for the Toes
+1 | through a heap of flute ends at Little Reed
+Carver Tholpi | A man of 47 has a stump below each elbow. | He wants to call his best cow home himself before his neighbour buys her.
+Six reeds lie across a warm brick. Curl a toe and a note comes out. A cow's nose fills the only window.
+- The wrong calf answers. It has walked a long way on sore feet.
+- A cracked reed gives the sound of milk hitting a pail. The cow settles down to listen.
+- The neighbour brings a stool and offers to work the high notes.
+Left there: to play a herding call with one foot
+
+## The Dish Under Supper
+2 | through a hatch below a cold hearth of The Long Kitchen
+Cook Ruppali | A woman of 64 keeps a thumb in the gravy. | She wants to see who sends the plate back before she risks washing it clean.
+One hand comes up through the floor of a shallow pit. It holds a plate out flat. A second hand tries to wipe the last smear away.
+- Both belong to a man trying to settle a bet about the end of the world.
+- A dog licks the plate. The hand turns it over and offers the dog a bone.
+- A finger writes a recipe in the grease. The cook upstairs has been waiting years for the last line.
+Left there: to stretch a spoonful of gravy round a whole table
+
+## The Bell in the Scapegoat
+3 | through a gap in a toll curtain at low water
+Toll Wife Veshmi | A woman of 31 has a pair of shears in her sash. | She wants the blame for a missing fleet laid on her uncle's goat.
+A goat stands in a pocket of river mud. Its belly rings with every kick. Men with boat hooks are closing the gap behind it.
+- The goat has eaten the wool off a dozen clear hulls. The crews are coming back for the bells.
+- A toll man is throwing his voice. His hook is already under the woman's sash.
+- A great bell fish comes up looking for a mate. Its open mouth fills the gap.
+Left there: to muffle a bell by tying the wool above it
+
+## The Spare Shoulder Parade
+5 | through a row of empty coats at Red Landing
+Bargeman Tirruk | A man of 26 wears a plank across his shoulders. | He means to send his broadest coat to serve out his term on the towpath.
+Coats stuffed with river grass haul a war barge along a buried stretch of bank. An officer lashes the slow ones. Fresh stripes rise on the backs of men asleep in the shade.
+- A sleeper has turned round. His coat is dragging the line into deep water.
+- A deserter sets fire to his cuff. The wind blows down the ranks.
+- The officer wears two coats. A bargeman has slipped a hook through the outer one.
+Left there: to take the pull of a towrope across an empty coat
+
+## The Sweet Fang Seat
+4 | up a run of warm water beneath Milk Steps
+Healer Ombru | A man of 51 has a split lip glazed with honey. | He wants one more bite before his family take him home.
+A talking snake sits coiled round a stool. A man holds out a swollen wrist. The snake keeps its jaws shut while two men with wedges try to open them.
+- The man sold his next dose to a fever boat and spent the money. Its crew have come to collect.
+- The snake has a sore tooth. Its mate comes up the run fast enough to lift the floor.
+- A drop on the stool sends a rat into a rage. It bites straight through a wedge.
+Left there: to catch a drop of venom on a rim of honey
+
+## The Hill Sold by the Spoon
+3 | into the hollow behind a survey peg
+Broker Yalluk | A man of 42 carries a spoon with a level edge. | He wants the hill small enough to buy with his last silver.
+Diggers fill little bags under a roof of loose earth. Two buyers lean over a scale with their knives out. A tree is sinking roots first between them.
+- The tree bears a village boundary mark. A buyer wants it planted on the other bank.
+- The scale weighs only the worms. The soil is dead where the peg went in.
+- A digger hits a buried dinner gong. Hungry earth takes a bite out of the crowd.
+Left there: to tell living soil by the warmth left on a spoon
+
+## The Cool Place in the Argument
+1 | between two hot walls in the shade of a fruit store
+Store Wife Keshti | A woman of 48 fans herself with a bill. | She wants her brothers to keep quarrelling till the limes leave for sea.
+Two old men face each other across a shelf of fruit. Every sharp word brings a puff of cold air out of the wall. One has begun to chuckle.
+- They are down to the last insult either remembers. A washer offers fresh ones for a lime.
+- The breeze comes from a crack that opens when they lean on the shelf together.
+- The younger wants to make peace. He has a boat leaving early with room for half the fruit.
+Left there: to cool a travelling basket with two wet tiles
+
+## The Duel at Finger Width
+8 | along a sword cut in a stone beside The Old Builder Gate
+Second Dhumri | A woman of 37 has a white cord round one finger. | She wants a draw so she can marry into either house without moving her kitchen.
+Two tiny swordsmen bow inside the cut. One draws. A line opens across the hillside and the upper half slides the width of a finger towards the waiting carriers.
+- A cook drops a lid over the cut. The next stroke goes down through the road.
+- One fighter yields. His second steps in with an axe.
+- The men outside have been betting on the length of the fight. They shove the hill back for another round.
+Left there: to read the reach of a blade from the first nick in stone
+
+## The Last Warm Step
+2 | under a loose bathing step at Saptakunda
+Attendant Nuvveli | A woman of 59 dries the same patch of stone over and over. | She wants to remember where she went after her first bath.
+Two footprints hold warm water in a low room. Stand in one and the other fills with the mud of a road once walked.
+- A bather recognises the white dust of a house since pulled down. She asks for enough to mark a hearth.
+- Both prints are left feet. Two old friends have to stand arm in arm.
+- A traveller pours in water from his flask. The prints set off home across the ceiling.
+Left there: to recall a road by the feel of its mud between the toes
+
+## The Galloping Oven
+6 | down a trail of hot bricks behind The Long Kitchen
+Fire Tender Raggem | A man of 34 wears a wet mat round his waist. | He wants to catch the oven before anyone tastes the bread he baked with stolen flour.
+An oven runs on four red legs round a clearing. A dozen cooks dodge each pass. Where it stops to graze, the ground opens a mouth full of black stumps.
+- A cook is inside pulling the legs with hooks. He cannot reach the latch.
+- A hungry patch has learnt to follow the oven. It comes up under the flour carts.
+- A lodge hunter has roped a leg. His end is tied to the main line of tents.
+Left there: to walk a hot hearthstone along on two sticks
+
+## The Seat Between Beats
+16 | through the gap between two strokes of a drum at Seven Banks
+Caller Pelvani | A woman of 67 has a stripe of blood down her chin. | She wants her dead teacher to release her from the promise to take his seat.
+Seven fleets hang motionless on a wave. On a stool between them a dead man raises a stick. With each inch it falls a hundred rowers buckle at the ribs.
+- His pupil has to take the stroke on her own chest. A rival ties her arms behind her.
+- One fleet rows backwards through the beat with blades set for the callers.
+- A widow has cut the skin of the drum. The wave pours through into a crowded mourning yard.
+Left there: to slip a warning into the breath before a thousand voices answer
+
+## The Supper That Ate Its Way Home
+35 | between two rows of trees bending like teeth at The Ravening Scar
+Picker Huvvari | A woman of 80 has bark growing over her lips. | She wants to call her village out of the first bundle of wood she ever sold.
+Every tree to the horizon has a village screaming in its branches. A strip of daylight vanishes as the far hills bite together. The next bite takes a river clean off the plain.
+- The voices beg to be cut free. The first opened trunk spills a flood of tongues that strip the pickers to bone.
+- A kitchen marches towards the jaws feeding them whole herds. The cooks have begun drawing lots.
+- One village still eats together. Wherever a spoon comes to rest the jaws stick fast. The oldest diner is falling asleep.
+Left there: to hold back a hunger shared by many until the last mouthful goes cold

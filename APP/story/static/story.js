@@ -1,3 +1,4 @@
+import { paper } from "/story/static/papers.js";
 import { checkBuild, ownBuild } from "/static/tabletop/build-check.js";
 import { openPictureDialog } from "/static/tabletop/portrait.js";
 import { createViewerStore } from "/static/tabletop/viewer-identity.js";
@@ -384,6 +385,7 @@ function show() {
 
 /** What the game master offers after the last passage. Typing something else always works. */
 function choices() {
+  if (view.game) return document.querySelector("#choices").replaceChildren(el("strong", {}, view.game.score), ...view.game.moves.map(text => button(view.game.beats[text] ? text + " · beats " + view.game.beats[text] : text, () => send("you", text), "choice")));
   const last = view.lines.findLast(line => line.kind === "gm")?.data;
   const offered = last?.who === view.you.id && !document.querySelector("#composer").hidden ? last.choices : [], asked = view.you.question;
   document.querySelector("#choices").replaceChildren(...(view.offer ? [same(`way ${view.you.id} ${view.offer.ways.map(one => one.name)}`, reading)] : "open" in view.you ? [same(`form ${view.you.id}`, forming)] : [view.great?.lot && bidding(), blind(), signboard(), asked?.number === 1 && el("p", {}, `${view.you.school ? "This is the lesson before the waking." : view.you.way ? "Something in you has opened, and it has the shape of everything you did." : "It is over. Someone has written down everything you did."} What you answer now decides which Ways come to you.`), asked && el("p", {}, `Question ${asked.number} of ${asked.of}. `, el("strong", {}, asked.text)), ...(!view.fight && !document.querySelector("#composer").hidden ? view.search.map(one => button(`Search ${one.name}`, () => send("search", String(one.id)), "choice")) : []), ...offered.map(text => button(text, () => send("you", text), "choice")), offered.length > 0 && !asked && view.lines.findLast(line => line.kind === "gm" || line.kind === "look" && line.who === view.you.id).kind === "gm" && button("Take a good look around", () => send("look", ""), "quiet"), calm() && view.journal?.fight.length && same(`saw ${view.you.id} ${JSON.stringify(view.journal.fight)}`, sights)].filter(Boolean)));
@@ -597,6 +599,7 @@ function drawn(lines) {
     else if (line.kind === "you") out.push(said(line.by, line.text));
     else if (line.kind === "ask") out.push(el("p", { className: "said aside" }, line.text));
     else if (line.kind === "aside") out.push(el("div", { className: "aside-answer" }, el("p", { className: "muted" }, "The game master, outside the story"), ...prose(line.text)));
+    else if (line.data?.paper) out.push(paper(el, line.data.paper));
     else if (line.kind === "roll") out.push(rolled(line.data));
     else if (line.data?.type === "dao") out.push(el("div", { className: "turning" }, el("p", {}, line.text.split(":")[0]), el("p", { className: "dao" }, line.data.dao)));
     else if (line.data?.type === "refused") out.push(el("div", { className: "refused" }, el("p", {}, `${line.text}. There are other ways to wake, and you find them under Ways. Or you leave this life here.`), button("Begin another life", () => { location.hash = ""; })));
@@ -882,6 +885,11 @@ function library(idle) {
       }), "The shelves are empty."))), nearby];
 }
 
+function trades(free) {
+  return view.livelihood.length ? el("section", { className: "group" }, el("h3", {}, "How you earn your keep"),
+    ...view.livelihood.flatMap(({ line, work }) => [el("p", {}, line), free && work ? button(work, () => send("you", work)) : null])) : null;
+}
+
 function standing() {
   const { kind, merit, heat, paths, shares, works, ripe, home, city, camp, errand, board, costs, shelf, wants, books, chamber } = view.standing, { dc, bonus, astray } = view.standing.wall || {}, { purse, light = [] } = view.you, dice = light.map(one => one.die), words = STANDING[kind], fed = paths.filter(one => one.fed && one.needed);
   const still = !errand && upright(), rises = still || errand?.depth && upright(), free = home && still, door = view.door, crew = view.crew, member = camp && crew?.title === camp;
@@ -896,7 +904,7 @@ function standing() {
     kind === "sectless" ? el("p", { className: "muted" }, HEAT.findLast(([from]) => heat >= from)[1]) : null),
   crew && el("section", { className: "group" }, el("h3", {}, `${crew.title}, ${crew.rank}`), el("p", {}, `${crew.jobs} jobs done. Your share: ${crew.share} times the pay. ${crew.next}`),
     still && member && crew.rival && button("Challenge the boss", () => send("challenge", ""))),
-  view.great?.what ? greatDay(free) : null,
+  trades(still), view.great?.what ? greatDay(free) : null,
   errand?.depth ? depth(errand) : errand ? el("section", { className: "group" }, el("h3", {}, `${errand.far ? "Far from home" : errand.own ? errand.own.head : given.on}: ${errand.title}`), el("p", {}, errand.about), errand.law ? el("p", {}, `What holds for everybody in here: ${errand.law}`) : null,
     errand.room && el("p", {}, el("strong", {}, `Room ${errand.room.number}: ${errand.room.title}.`), errand.room.behind.length ? ` Behind you: ${errand.room.behind.join(", ")}.` : ""),
     el("p", { className: "muted" }, errand.room ? `With ${[errand.lead, errand.mate].filter(Boolean).join(" and ")}. Going on takes a roll, and if it fails you are still in this room. Looking around takes an hour and no roll.` : errand.lead ? `${errand.lead} has taken this on, and ${errand.mate} came along.` : errand.far ? `${errand.mate} went with you. Every move here is a roll. Fail two of the three, and you go home with nothing.` : errand.own ? `${errand.mate} went with you. Walk away from it or fail two rolls, and ${errand.own.else}.` : given.with(errand.mate)),
@@ -1235,9 +1243,11 @@ function you() {
   });
   return [box, el("header", { className: "plate" }, el("span", { className: "hanzi", lang: "zh-Hant", ariaHidden: "true" }, signs(one.hanzi)),
     el("div", {}, el("h2", {}, one.name), el("p", {}, `${one.background}, ${one.age}`), el("p", {}, one.level ? view.standing?.paths.map(each => `${each.name}, level ${each.level}`).join("; ") || `${one.path}, level ${one.level}` : one.path ? `${one.path}, only just awake` : "Mortal, level 0"))),
+  view.standing ? null : trades(upright()),
   view.way ? el("section", { className: "group" }, el("h3", {}, view.way.name), el("p", { className: "muted" }, view.way.principle),
     view.way.name === one.aspect ? null : el("p", {}, `You woke to the ${one.aspect}. This is the Way that leads you now. It decides how well your scripture suits you, and what Heaven finds in you.`),
     idle ? view.way.even.map(name => el("p", {}, `You have learned as much of the ${name}. `, button("Let that one lead", () => send("lead", name)))) : null) : null,
+  ...Object.entries(one.creeds || {}).map(([name, words]) => el("p", {}, el("strong", {}, name + " · "), words)),
   self(idle), ...accounts(idle),
   el("div", { className: "life-points" }, el("p", {}, el("strong", {}, `${one.hp} of ${one.max_hp}`), " hit points"),
     el("p", { className: "pips", ariaHidden: "true" }, Array.from({ length: one.max_hp }, (_, index) => el("i", { className: index < one.hp ? "" : "lost" }))),
@@ -1318,7 +1328,7 @@ function streets(free) {
 function here() {
   const all = view.known.filter(one => one.here), idle = upright(), free = idle && !view.standing?.errand;
   const town = [streets(free), library(free)];
-  return [el("h2", {}, view.place.name), el("p", {}, view.place.about), ...(view.library.title ? town.reverse() : town).flat(), ...languages(free),
+  return [el("h2", {}, view.place.name), el("p", {}, view.place.about), view.daily && el("p", {}, view.daily), ...(view.library.title ? town.reverse() : town).flat(), ...languages(free),
     group("People", all.filter(one => one.kind === "person").map(one => row(one, toward(one.bond) ? `${one.about.replace(/\.$/, "")}. ${toward(one.bond)}.` : one.about)), "Nobody you know by name."),
     free && view.stones?.at ? button(`Go to ${the(view.stones.at)}`, () => send("yard", "")) : null,
     group("Beside you", view.others.map(other => el("li", { className: "row" }, el("strong", {}, other.name), el("span", {}, other.state === "dead" ? "Dead" : `${other.hp} of ${other.max_hp} hit points`)))),
@@ -1572,6 +1582,8 @@ function journal() {
     const of = kind => view.known.filter(one => one.kind === kind && !carried.has(one.id) && match(one));
     const note = one => one.state || where(one);
     list.replaceChildren(...[
+      group("The year", Object.entries(view.you.year || {}).filter(([name, about]) => match({name, about})).map(([name, date]) => el("li", { className: "entry" }, name + " · " + date))),
+      group("Papers", view.papers.filter(one => match(one) || match({ name: one.place })).map(one => paper(el, one, true))),
       group("Things that stuck in my mind", view.memories.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name), el("p", {}, one.about)))),
       ...view.journal ? cultivation(match) : [],
       group("What you found", view.country.findings.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name), el("p", {}, one.about)))),

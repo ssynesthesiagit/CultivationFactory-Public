@@ -541,3 +541,228 @@ Ends:
 - Cut where the rock shows. | Haul the yaks up and lead Tulgat's cut across the face before the next turn. | Three Tents go back to their own grass. The roll stands at the edge of the rock. People who made the top in time lower baskets for food. | A basket comes down full of silver for the first person to cut steps.
 - A country on its side. | Stop the turn at its source and drive the broken lances through both roots to hold the roll upright. | The runners have cut shelves to live on. The reindeer people trade milk for a place on the high shelves where the moss still grows. The poor work the ropes below. | The highest shelf sends down the first green ears of a crop nobody sowed.
 - The flight south. | Ride for the southern wells without looking back. | On a clear day the white ends show above the hills. The reindeer people follow the three Tents south, selling their sledges for tent poles as the moss gives way to dust. The last tooth buyers now sell grass by the armful. | A woman wearing one boot rides into {town} to raise a company to go north.
+
+## The Horse Gives Evidence
+Ground: grass plain | Level: 3 11 | Days: 24
+Seats: braid muster, foal string, spare horse night, empty hitch circle, crossing of grazing roads, well turn
+Seen: On this stretch of cold grass the breath of a horse called to give evidence shows the last killing it saw. The little figures move about in the white air till the horse breathes in. Yesterday nine hundred mares showed the same rider shooting a man in a yellow coat. Everybody knows the coat. The man wearing it sat on the bench for {house} and watched himself die nine hundred times. His guard killed six people who laughed. He has ordered the mares slaughtered before the next hearing.
+Truth A: The coat belonged to a line of singers who took turns at the bench. The judge's predecessor died in it years ago. The mares saw the killing through the eyes of their dam. The Keepers of the Outer Flock bred that gift into a line so foals would know a wolf by sight. The judge was the young rider with the bow. He can still sing the case he stole from the dying man's lips.
+Truth B: The mares saw a killing yesterday. The judge lends his coat to a poor man to sit in his place when people come to ask for blood money. The rider was the stand-in's wife. She thought the judge was in the coat. She shot at the yellow coat from a long way off after the bench refused her claim for nine horses for her mother. She is still waiting at the well for her husband to come off duty.
+Truth C: The mares saw a play at the crossing. A company acts out the cases of the Grass for people who cannot spare four evenings to hear the law. The actor in yellow died of a real arrow from behind the audience. The rider on stage had a blunt shaft. The judge hired the second bow to stop the next scene. It showed how a singer could be put off the bench by the people who fed him.
+People:
+### Borjinsukh
+singer in yellow | muster | 12 spirit | he, 58
+Wants: The hearing ended before the wind drops. Knows: Who wore his coat last. Hides: He bought the guard's loyalty with horses pledged as payment for murder. Says to a stranger: "Watch the man's face." If pressed: He orders a second killing to give the mares fresh evidence.
+### Salkhimaa
+keeper of the milk line | string | 0 none | she, 46
+Wants: Her mares alive to feed a thousand tents. Knows: Every dam back to the old grey. Hides: She gave the actors milk on credit. Says to a stranger: "Try one that never left the rope." If pressed: She brings out a foal born this morning.
+### Tumerbileg
+keeper of spare bows | night | 10 body | he, 35
+Wants: The riders cleared before anyone takes a red bead. Knows: How a blunt shaft flies. Hides: His own bow has been out on hire. Says to a stranger: "The string tells you when to look." If pressed: He shoots both kinds through steam.
+### Enkhsuvd
+woman with a claim | turn | 4 qi | she, 39
+Wants: Nine horses for her mother's death. Knows: How far a yellow coat can be seen. Hides: She practises on a yellow saddle cloth. Says to a stranger: "My husband will speak for me." If pressed: She shows where she stood yesterday.
+### Odonbayas
+player of old cases | crossing | 1 body | he, 29
+Wants: The last scene heard by every tent. Knows: How to die in a coat without dirtying it. Hides: He sold seats behind the players to the guard. Says to a stranger: "You get a better view of the horses there." If pressed: He lays out the stage in reins.
+### Khulanbai
+finder of old halts | circle | 6 spirit | she, 67
+Wants: To give the dead man a name before the birds finish. Knows: The years when the grazing road ran west. Hides: She buried a yellow cuff without calling a singer. Says to a stranger: "Look past the man to the hill." If pressed: She digs up the cuff.
+Strands:
+- string | A foal breathes against a dark blanket. | A: The old killing plays out before the foal has seen a bow. B: Its breath is clear. Its dam shows a man wearing a well rope for a belt. C: The dam's breath shows a row of spectators clapping behind the rider. | circle, crossing
+- muster | The judge puts a thumb over a patch on his coat. | A: The cloth in the breath has yet to be patched. The rider wears the judge's first braid. B: The patch has fresh blood under it and a poor man's pay knot inside. C: The patch is square. The actor's round patch bears a painted sun. | turn, string
+- night | A bowyer holds a wet string beside the little rider. | A: The old horn tips match a bow the judge gave him to bury. B: A yellow thread on the grip matches the practice cloth at the well. C: The stage string still bends when the killing shaft comes in from behind. | crossing, muster
+- circle | A cuff comes out of the earth wrapped in hair. | A: Its old seam fits the coat. A dead singer's braid carries the judge's debt bead. B: Fresh well mud fills the cuff and a husband's ring lies in it. C: Paint comes off the cuff on a wet hand. A second arrow lies beside it. | night, turn
+- turn | A woman draws a bow with an empty hand. | A: The hill in the breath has a peak that fell before she was born. B: Her sight line ends at the place her husband tied his bucket. C: From here she saw a guard kneel to shoot behind the crowd. | string, night
+- crossing | An actor falls on a folded coat. | A: The old song names the rider as the next singer and gives his first braid. B: The actor recognises the man who took a day's pay to hear claims yesterday. C: Stand where the guard sat. Two shafts line up as one. | muster, circle
+Clock:
+- 2 | The milkers drive their strings away from the bench. | price milk 3
+- 3 | The guard closes the crossing to all but singers. | shut
+- 4 | A volley scatters the tents at the well. | empty 2
+- 6 | The judge has Odonbayas shot in front of the first string. | dead Odonbayas
+- 9 | The slaughter begins. Wolves follow the blood carts to the camps. | beasts 4
+Ends:
+- A fifth evening. | Name the dead and prove the shot from two places. Give your own herd or buy nine horses for each family the guard bereaved. Sit through the new hearing as surety for the killer. | The mares feed the district. You go on foot and the singer's kin claim a debt from you. | The players ask to add an evening to the law.
+- A new picture. | Let the guard overwrite the evidence with a public execution and drive the mares out. | Milk is cheap. Every horse knows the face of the guard captain. | His own mount is called in a case over wages.
+- The coat goes round. | Put the actors on the bench and divide the guard's horses among the claimants. | A hearing costs a seat at a play. The poor listen from behind the horses. | The actors quarrel over who dies next.
+- No more witnesses. | Leave the mares to the slaughter party. | Tents trade their last good mounts for milk. The judge wears a white coat now. | A distant cousin brings a foal to court.
+
+## The Flock with No Middle
+Ground: grass hills | Level: 4 12 | Days: 27
+Seats: wolf share, crossing of grazing roads, marmot smoke, pocket pasture airing, eagle moult, winter dung bank
+Seen: A wolf may take a sheep from the edge as rent. Here a man can stand among ten thousand sheep and touch open grass on either side of every ewe. From a hill the flock looks packed tight. Down among the legs there is an empty strip beside each animal wide enough for a wolf. The wolves have taken a thousand in a week. Nine riders who tried to collect for an insult are dead. {house} has offered a hundred horses for a single sheep proved to be in the middle.
+Truth A: The open strips are the insides of long thin pasture bags. A bag maker cut one great valley into ribbons to give each poor tent a day's grazing. The ribbons are still joined at the spring. Wolves go in there and can come out beside any sheep. The poor will starve if the ribbons are sewn up before the flock reaches new grass. A broad common mouth would give them a single edge again.
+Truth B: Each ewe stands at the end of a different path from the same wolf den. The old she wolf can stretch the last pace home as far as her nose can follow a scent. A cook has rubbed every fleece with marmot fat to keep off the cold. The old wolf has been eating at his fire for years. She thinks the whole flock has come to her door. Wash a strip of backs and the paths end there.
+Truth C: The flock is walking round the rim of a hole in the grass. The rim has been folded into tight pleats by a line of men banking winter dung on it. From high up the folds look like rows of sheep. Below is the lower pasture. Its shepherds have been pushing the lost sheep back up every night. The rent riders sold each one again at the crossing and gave the wolves credit for the loss.
+People:
+### Arslantuya
+speaker at the dens | share | 12 spirit | she, 55
+Wants: Peace on the old terms before the packs join up. Knows: Where a wolf thinks his door begins. Hides: She promised the old one a winter at the cook fire. Says to a stranger: "Go in sideways. She likes room." If pressed: She takes a ewe to the den for judgement.
+### Buyandelgerel
+buyer of returned stock | crossing | 11 body | he, 41
+Wants: A hundred horses and the right to collect rent. Knows: Which ear cuts he has seen twice. Hides: He sells the riders fresh marks by the knife stroke. Says to a stranger: "Find me a fat one in the middle." If pressed: He kills to keep a second count from reaching the khan.
+### Tsetsegdalai
+maker of valley bags | airing | 5 qi | she, 63
+Wants: A day's green grass for the tents without horses. Knows: How to join two mouths with wet sinew. Hides: She cut a common pasture without asking. Says to a stranger: "Put a finger inside and feel the slope." If pressed: She unpicks the first seam.
+### Khuderbat
+cook of hot stones | smoke | 0 none | he, 36
+Wants: The wolves kept clear of his customers. Knows: What draws an old nose through smoke. Hides: He sold cooking fat as winter dressing. Says to a stranger: "Rub your hands on the grass before she comes." If pressed: He brings out his washing trough.
+### Altansondor
+keeper of moulting birds | moult | 7 body | she, 28
+Wants: The riders' bodies found before her birds feed. Knows: How a flock looks from straight above. Hides: She took a horse to say the wolves killed all nine. Says to a stranger: "I saw men with knives as well." If pressed: She flies a white line across the flock.
+### Bilegtor
+banker of fuel | bank | 0 none | he, 59
+Wants: Enough dry dung to last through the iron snow. Knows: Where the ground gives under a stack. Hides: He heard singing under his heels and piled on more. Says to a stranger: "Walk the long way round." If pressed: He takes the end stack down.
+Strands:
+- share | A wolf noses between two ewes and comes out dry beyond a wet ditch. | A: She has red valley thread in her teeth and wet spring mud on one foot. B: Her hind feet stay on the den sill while her nose passes the ditch. C: She runs along a high fold above the water. | airing, smoke
+- crossing | A buyer pares a fresh notch out of an ear. | A: A thread from the ear leads back inside a strip of valley. B: Clean skin round the notch leaves a little gap in the path. C: The old cut belongs to a ewe sold here twice since her death. | bank, share
+- smoke | A washed ewe shakes herself beside the trough. | A: A wet seam shrinks and pulls the next ewe closer. B: The wolf path ends at the last greasy tuft on her tail. C: The wash runs over a lip and a shepherd below complains of dirty rain. | moult, crossing
+- airing | A woman draws a needle through green turf. | A: One stitch joins two strips and two sheep stand shoulder to shoulder. B: The path turns to follow the grease on her hand. C: The needle comes up through the same piece of turf four folds away. | smoke, bank
+- moult | A white line lies over the backs of a hundred sheep. | A: Each strip narrows towards a single spring outside the flock. B: All the paths meet at a den where the old wolf lies sniffing. C: Seen end on the line crosses a row of deep green pleats. | share, airing
+- bank | A stack sinks as the banker removes the top. | A: Under it lies the mouth of a bag full of running water and ribbon ends. B: A trail opens to a greasy glove and shuts when the glove burns. C: A fold springs flat. Two men below hand up a ewe with a fresh ear cut. | crossing, moult
+Clock:
+- 3 | The tents sell breeding stock for wool to patch the roofs. | price wool 3
+- 4 | New packs arrive to take their share. | beasts 3
+- 5 | The riders set fire to the first stacks at {bank}. | burnt bank
+- 6 | Arslantuya dies between a hunting line and the dens. | dead Arslantuya
+- 9 | The last flocks go in opposite directions. The poor follow on foot. | empty 5
+Ends:
+- One outside row. | Show the wolves where the strips begin. Join the mouths, wash the flock or level the rim. Pay the winter rent out of stock you own or buy and walk the edge yourself through the cold. | The poor have milk again. The old wolf eats at your fire and takes the warm side. | A pack beyond the hill asks for the same bargain.
+- A hundred horses. | Close a ring round one ewe long enough to win the prize and ride away with the buyer. | The winners live well. The camp has a song about a sheep that cost ten thousand others. | Nine families ride after the prize herd.
+- Move the dens. | Drive the packs towards the grazing road of {foe} with fire and a line of hunters. | The grass grows deep over the old dens. The neighbours send back wolf heads with the names of local tents attached. | A rent dispute goes before two khans.
+- All edge. | Let the riders hunt until the packs join. | The old camps keep goats on ropes inside the tents. Wolves sleep in the folds of the best grass. | A goatherd offers a fortune for a dog that can count.
+
+## Wait for the Ox to Finish
+Ground: grass hills | Level: 5 14 | Days: 45
+Seats: pension herd, tail fat train, braid muster, empty hitch circle, winter dung bank, well turn
+Seen: While the blue ox at {herd} is answering a question every wheel he ever pulled stands still. He began with "Well" nine days ago. He spent sixty years hauling the little supply carts that run beside the City That Walks. The City has gone on ahead. Two thousand carts stand axle deep in their own spilled grease. A team trying to pull one free tore the pole through a row of drivers and killed five. {house} wants the ox dead. His pension keeper says the last answer took him eleven years.
+Truth A: A driver asked which of the six thousand oxen had earned a pension. The old ox is thinking of them in order of service. Each time he reaches a name he waits for the owner to say good morning. The first on his list died forty years ago. A caller who wears the old neck bell can answer for a dead ox. The pension keeper sold the bells to the men who weigh fat.
+Truth B: The ox has finished. His answer was "Well". A rider asked where to find the missing pay of the retired teams. The ox holds the wheels till his answer has been heard by the one who asked. The paymaster pushed the rider down a dry well before the word came out. She lives on the milk that the well hands lower at night. The pay lies under the stones she sleeps on.
+Truth C: The old ox is answering a question about distance. A grease buyer asked how far a wheel could go on a pound of his fat. The ox counts by walking the distance in his head. He starts again at every fresh smell of grease. The buyer keeps pouring more under the wheels to get them going. The old trial road of the Churn Riders has a clean stretch upwind where the count could finish in an afternoon.
+People:
+### Ulaansaruul
+keeper of pension beasts | herd | 9 spirit | she, 62
+Wants: The blue ox alive to enjoy his first summer free. Knows: His way of pausing for a greeting. Hides: She sold the brass off the dead to feed the living. Says to a stranger: "He knows you're there. Give him time." If pressed: She puts an ear against his jaw and counts.
+### Dorjider
+buyer of tail fat | train | 0 none | he, 33
+Wants: A fair trial of his cheapest grease. Knows: How much a cart ought to take. Hides: He stretched the last batch with fish oil. Says to a stranger: "You can smell your way home." If pressed: He lends a clean cart that the ox never pulled.
+### Erdenishar
+paymaster for {house} | muster | 15 body | he, 50
+Wants: The teams cut loose before the next pay day. Knows: Who came asking about pensions. Hides: He drew rations for dead oxen through two winters. Says to a stranger: "An ox eats more in retirement." If pressed: He kills to keep the pension braid out of a singer's hands.
+### Tungalagjin
+finder of the City's track | circle | 6 qi | she, 26
+Wants: The supply line moving before the wheel marks fade. Knows: Where the trial road runs. Hides: She took rival money to mark the route for {foe}. Says to a stranger: "We can still catch the cooks." If pressed: She rides the road with a strip of cloth for the wind.
+### Batsuldai
+burner of slow fires | bank | 11 qi | he, 47
+Wants: The fuel carts sent first. Knows: How to clear a smell with dung smoke. Hides: He broke a wheel to see whether the pieces would turn. Says to a stranger: "Mind that spoke. It kicks." If pressed: He builds a smoke wall round the ox.
+### Naranbulag
+drawer of water | turn | 0 none | she, 54
+Wants: A fresh team to draw for the walkers left behind. Knows: Which wells have steps. Hides: She feeds outlaws after dark. Says to a stranger: "Milk goes down in the small bucket." If pressed: She lends the long line and looks away.
+Strands:
+- herd | A muscle jumps under the blue jaw. | A: It shapes an old team name and waits. A bell gets the next name started. B: The jaw is chewing cud. One ear stays turned to the dry well. C: Each jump is a pace. A whiff of fat brings back the first long stride. | train, turn
+- train | A brass weight on the scales has a hole in the top. | A: Hang it up and strike it. The ox greets the first team by name. B: Inside is a rolled demand for pay signed by a missing rider. C: The weight holds a pound. The buyer wrote his question on the scales beside it. | muster, bank
+- muster | A long braid lies across the paymaster's knees. | A: The beads give the order of service down to the bell marks. B: The last knot binds a rider to bring the pay back from a well. C: A wager tied in fresh hair names the trial road and a pound of fat. | circle, herd
+- circle | A wheel track ends at a patch of bare stones. | A: The stones carry a greeting for each dead leader in order. B: A rider's boot marks go down the old well path beside two heavier pairs. C: The first long gap and the short gaps after it match the jumps of the jaw. | bank, turn
+- bank | A broken spoke twitches in the smoke. | A: It jerks once at each good morning in the voice of a team driver. B: It points at the well when the old word is called downwind. C: Behind the smoke the jerks settle into a steady walk for the first time. | herd, muster
+- turn | A small bucket goes down full. | A: An old bell comes up washed clean with the first name on it. B: A rider calls up to ask what the ox said. Silver shows between the stones below her. C: The milk tastes of the last spill. Carry it past the ox and his count starts over. | train, circle
+Clock:
+- 4 | The City buys fresh grease from the far side of the circuit. | price grease 4
+- 6 | The last loose teams leave with the walking sick. | empty 2
+- 8 | Grease runs into the fires at {bank}. | burnt bank
+- 12 | The paymaster breaks Ulaansaruul's back across the yoke. | dead Ulaansaruul
+- 15 | The guard kills the ox. The wheels stand fast under his last word and the road fills with abandoned carts. | shut
+Ends:
+- A proper answer. | Work out what was asked. Answer the bells, carry the word down or finish the trial upwind. Replace the missing pensions from your own wealth and take the last cart round the full circuit. | The ox grazes knee deep in good grass. The supply crews have named the slowest cart after you. | The pension beasts ask for a singer of their own.
+- New wheels. | Strip the carts on the spot and buy wheels the ox has never drawn from {foe}. | The supplies arrive late. The rival drivers take half the haulage and the old wheels stand in rows like fences. | A clan starts charging for passage between the spokes.
+- Wait in comfort. | Turn the loads into a camp and trade the grease for winter food. | A busy fair has grown round the ox. The City gets its fuel from people who charge twice as much. | The fair wants a second ox to settle disputes.
+- The last word. | Let the guard kill the speaker before the answer is heard out. | A day's ride of carts stands rotting. Widows cut a spoke each morning for fuel. | The first free wheel rolls into a gathering of the drivers' kin.
+
+## The Price of a Clear Day
+Ground: grass hills | Level: 6 15 | Days: 19
+Seats: storm lance fall, camel knee fair, eagle moult, spare horse night, crossing of grazing roads, braid muster
+Seen: A strip of blue sky comes down with every lance dipped in the eye of this storm. Hold it over a gathering and the Eye can see what is sworn there even in thick cloud. At {fair} a man sells a clear day by the arm span. Overhead the strips have left holes. Hail as big as saddles falls through them in the same places every afternoon. Sixty riders are dead. {house} has bought all the blue for a gathering of ten thousand oath takers. The first tents are going up under the holes.
+Truth A: The lance crews cut the sky out of the reflection in a great pool on the storm road. The pool lies a mile up. Each hole drains a load of frozen water at the hour when the road passes overhead. Lay the blue on still water facing up and it floats back into its old place. The seller keeps his stock rolled round dry camel hair because he lost the first day's catch to a cup of tea.
+Truth B: The blue is the summer coat of a great bird that broods the storms. The lance crews took strips from under her wings while she slept. Each afternoon she drops a crop of hard white eggs through the bare places. The young break out at the first sound of an oath. The seller knows. He has promised a buyer from the wall a thousand young birds trained to fly towards a man's voice.
+Truth C: The strips are clear passages all the way up through the storm. Turn one face down and the hail comes out at the other end, high over the place where it was cut. The riders stack the strips face down on their saddle cloths to keep the Eye off their bargains. A single turn will put the hail on the buyers instead. Rolled tight on edge the passages take nothing through.
+People:
+### Khasarzul
+leader of the high run | fall | 16 body | she, 43
+Wants: One clear lane to bring the fallen lances down. Knows: When the storm road passes nearest the grass. Hides: She took the first cut before her riders were tied on. Says to a stranger: "Let go when I kneel." If pressed: She takes one passenger behind her up the road.
+### Chuluuner
+seller of blue | fair | 8 qi | he, 38
+Wants: The oath buyers to unroll the whole lot together. Knows: Which side he wrapped in hair. Hides: A buyer at the wall paid him before the first run. Says to a stranger: "Keep the tea well back." If pressed: He opens a damaged roll for half price.
+### Eregmaa
+mender of eagle wings | moult | 4 spirit | she, 60
+Wants: A day without hail for her grounded birds. Knows: The sound a live egg makes against a tooth. Hides: She has kept six white lumps warm under a hen. Says to a stranger: "Hold one up to your ear." If pressed: She lets the hen off its nest.
+### Temurbuyan
+captain of fresh mounts | night | 13 body | he, 32
+Wants: Ten thousand riders sworn before the next raid. Knows: The hail misses one narrow strip. Hides: He has kept it for his own kin. Says to a stranger: "The rest have helmets." If pressed: He kills to hold that strip against the crowd.
+### Solongotuya
+keeper of the grazing road | crossing | 0 none | she, 49
+Wants: A way through for the camel trains at noon. Knows: Which dents in the grass fill with water. Hides: She shifted the gathering stakes to save a herd. Says to a stranger: "Walk where the dung is old." If pressed: She marks the last falls with white hair.
+### Bayarochir
+witness who holds the ends | muster | 5 qi | he, 71
+Wants: Oaths sworn where both sides can see the Eye. Knows: Which bargain brought the first strip here. Hides: He has been testing knots under a scrap of blue. Says to a stranger: "Sit down. I have a small matter to put to you." If pressed: He offers a harmless oath over an empty bowl.
+Strands:
+- fall | A lance comes down dripping in clear weather. | A: Weed from a high pool hangs round the point. Look up through a drop to see the cut edges floating. B: The wet shaft carries long blue down and a smear of yolk. C: One drop goes straight up through a strip folded over the tip. | moult, crossing
+- fair | A roll jumps in its camel hair case. | A: Spilled tea lifts a corner towards the storm road. B: A little beak works at a bit of shell caught inside. C: A stone tipped into one end falls out high above the old cut. | muster, fall
+- moult | A hen sits very high on her nest. | A: The lumps melt into water that takes a blue scrap up with it. B: A promise spoken close brings six taps from within. C: They stay cold on a lining of blue. Turn it sideways and the cold draught stops. | night, fair
+- night | A row of saddles rests belly up. | A: The only safe lane runs below a cut already patched by a wet saddle cloth. B: A broad wing shelters the lane while a bird picks lice from the bare patch. C: The safe strip belongs to a rider who rolls his blue tight on edge. | crossing, muster
+- crossing | White hair lies in circles on the grass. | A: The circles trace the moving edge of a pool as the road swings over. B: Each circle holds a nest of eggs that never melt. C: A fresh circle forms when a rider turns a roll face down. Turn it back and ice falls at his feet. | fair, night
+- muster | A witness spreads blue above a bowl. | A: Fill the bowl and the scrap sails up to close a little hole. B: At the first sworn word a wet bird gets up out of the hail beside him. C: A bead dropped through the cloth lands high on the storm road. | fall, moult
+Clock:
+- 1 | The hail closes the grazing road at the first bend. | shut
+- 2 | Riders buy every spare hide for a second roof. | price hides 4
+- 3 | A white lump breaks the neck of the witness at his bowl. | dead Bayarochir
+- 5 | The captain clears the safe strip at spear point. | empty 3
+- 8 | The gathering breaks under the fall. Survivors ride against {foe} for selling them the ground. | war
+Ends:
+- A cloudy gathering. | Prove what comes through the cuts. Float the strips back, dress the wing or roll the passages shut. Buy out both contracts yourself and stay to witness ten thousand oaths one by one in clear weather. | The grazing road is safe. You know more private business than anyone alive and two captains want you dead. | A witness asks for a guard of his own.
+- Helmets first. | Put the whole war band on the safe strip and drive the camp followers clear of it. | The army rides under blue in any weather. The followers camp a day behind and charge for every bowl. | The cooks refuse to swear without a strip of their own.
+- Take it to the wall. | Sell the rolls unopened to the waiting buyer and move the gathering before the next fall. | The fair is rich. A stretch of the grazing road stays empty each afternoon. | A wall officer sends back a cart full of broken tiles.
+- Hail at the muster. | Leave the tents under the holes through the last afternoon. | Riders fight over who sold the ground. A helmet with a deep dent passes for proof of service. | Smiths buy the white lumps to make the dents.
+
+## A Drink for the Road
+Ground: grass plain | Level: 2 9 | Days: 33
+Seats: camel knee fair, well turn, foal string, tail fat train, empty hitch circle, spare horse night
+Seen: Drink the new brick tea here and you cannot stop walking till you reach the place you named in your toast. At a farewell supper the host handed out cups with a different stamp on each. Eight hundred guests drank to the health of friends beyond the wall. They have walked for six days. The cooks go beside them on carts and hold out spoons. Twenty walkers have died with their feet still going. A messenger of {house} rode up this morning with orders to give the same tea to every man who carries the post.
+Truth A: The tea takes the drinker to the place stamped on the brick that supplied the last crumb. The guests bought bricks stamped with the names of their friends' home towns to send as presents. The cook broke a corner off each gift for its owner to taste. One little office just across the wall pressed all the town marks. Its own stamp sits on the back of every brick and that is where the walkers are going. A fresh cup from a local brick will bring the walkers back to the local stamping table.
+Truth B: The walkers are following the people who answered the toast. The old post riders put a pinch of hair from the tail of a relay mare in the pot to keep a tired runner on the heels of the rider ahead. A company of singers answered for the absent friends and left next morning for the wall. Catch the singers and bring them back along the line. Each walker can stop as soon as the right voice answers close enough to touch.
+Truth C: The road itself went into the tea. Cooks boiled the bricks with salt scraped off the white track the Churn Riders laid for their winter post. A grain lasts a mile. Each drinker will walk the whole length of road in the cup in the direction faced at the toast. The host seats guests facing the homes they miss. Give the walkers plain sour milk and the salt comes up in little lengths of white road.
+People:
+### Tuvshinzaya
+keeper of the farewell pot | fair | 0 none | she, 52
+Wants: Every guest home before the third empty kettle comes back. Knows: The order of the seats down to the last stranger. Hides: She used the gift tea and kept the common bricks to sell. Says to a stranger: "Eat as you go. Small bites." If pressed: She gives up the crust on the bottom of the pot.
+### Khoroldai
+master of the post | night | 12 body | he, 44
+Wants: A packet across the wall before his rival buys the fresh mounts. Knows: The old recipe for keeping a runner going. Hides: He tried the tea on his escort first. Says to a stranger: "They have never been so prompt." If pressed: He kills to keep the walking men from turning round with his packet.
+### Odontungalag
+milker on the march | string | 3 qi | she, 30
+Wants: The walkers off their feet before the mares run dry. Knows: Which drink comes straight back up. Hides: She sold tail hair to the post cooks. Says to a stranger: "Lean out over the wheel." If pressed: She gives a sick man the oldest milk in the skin.
+### Galtbayar
+cart cook | train | 10 body | he, 57
+Wants: The cooks paid as riders for the whole journey. Knows: Which guests have walked farther than their horses. Hides: He has a boot full of salt from the track. Says to a stranger: "I can feed six abreast at a trot." If pressed: He sorts the spoons by the places they served.
+### Saranbileg
+caller after late guests | circle | 7 spirit | she, 66
+Wants: A voice loud enough to turn the line. Knows: Every singer who stood in for a friend. Hides: She took a second fee to send them off early. Says to a stranger: "Call from in front. Save your breath behind." If pressed: She sings one answer in her own voice.
+### Khuviar
+water carrier | turn | 1 body | he, 23
+Wants: To get his walking father to recognise him. Knows: Which kettle the old man drank from. Hides: He swapped places with a guest who wanted the sun in his eyes. Says to a stranger: "I have been beside him since the first well." If pressed: He brings out the broken brick his father meant to send.
+Strands:
+- fair | A woman sets out bowls on the bare rings left by the tents. | A: Each bowl fits a broken corner with a different town stamp. B: Between the guest places sit little stools for the answering singers. A long hair winds round the ladle. C: Lines drawn from the seats through the bowls give the exact courses of the walkers. | circle, train
+- turn | A man walks a wide curve round the well. | A: His brick bears the mark of a little office due south of the turn. He keeps its door ahead. B: His path follows the tracks of the singer who stopped here to wash. C: His feet turn straight back to the line of his seat after the detour. | night, fair
+- string | A walker spits into a milking pail. | A: The leaves settle into the stamp of a distant office. A local stamped crumb turns his head. B: A horse hair twists towards a song on the wind. C: A white track unrolls over the rim and the man sits down hard. | turn, circle
+- train | Six spoons hang in order of size. Each has a little wheel on the handle from the carts that waited for the blue ox. | A: The cooks who shared a single brick walk towards the same office whatever they toasted. B: Men fed from one spoon separate when their singers part company. C: Each spoonful of salty tea adds the same distance to a short walk round the cart. | string, night
+- circle | A caller tries an answer from the farewell song. | A: Her brother passes her to reach a stamp she carries in her bag. B: One guest stops at her shoulder. She answered him at supper before the company took over. C: Only the guests who sat facing her come near. They march straight past. | fair, turn
+- night | A packet hangs from the neck of a walking guard. | A: A fresh cup from the local post brick takes him straight to the stamping bench. B: He follows the singer hired to carry the reply even when she rides back towards him. C: The guard who got the thin first pouring stops miles before the others with salt round his lips. | train, string
+Clock:
+- 3 | The supply carts buy the milk of every mare along the line. | price milk 4
+- 4 | Families pull up camp to keep pace with the walkers. | empty 3
+- 6 | The post takes the spare horses and bars the way back. | shut
+- 8 | Khuviar falls under a wheel trying to lift his father aboard. | dead Khuviar
+- 12 | The wall guard looses into the approaching line. The riders of {house} call it an attack bought by {foe}. | war
+Ends:
+- A sit down supper. | Test the cause on the short route of the escort. Get the local bricks, bring back the singers or serve the sour milk. Spend your riding stock on carts for the survivors and carry the dead home on foot. | The guests dine together again. You have worn through seven pairs of boots. The post has your description at every halt. | The cooks ask you to collect their back pay.
+- The post gets through. | Give the master the recipe and lead his escort through a gap ahead of the guests. | A letter costs half a brick. Runners wear their destination on their backs so strangers can feed them. | A runner arrives with orders for his own arrest.
+- A fair on wheels. | Take over the supply train and sell places beside the walkers to traders going south. | A busy market follows the survivors. Families without a fare have lost sight of their kin. | A khan sends a tax rider to catch the market.
+- The last mile. | Leave the line to reach the guarded wall. | Two hosts fight over a road lined with empty boots. Nobody stands to give a toast. | A tea buyer brings a peace offering in a covered bowl.

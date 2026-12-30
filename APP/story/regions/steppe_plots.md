@@ -127,3 +127,133 @@ The {one} need milk for their riders before they leave {town} at dawn. The {othe
 Done: The riders got their breakfast. The brewer says the second milking makes a better drink and would like another day to prove it.
 Failed: The mares came at the first note and drove the fiddler out of the pen. He has offered the brewer a tune for a drink.
 Since: The first mare's milk of the day in {town} goes to the riders of the {one}.
+
+## The Shirt Goes On Ahead
+small | friends
+A soul from {home} keeps waking in the wrong tent at {town}. The {other} want to drive it out with whips. The {one} borrow its shirt from a coat minder at Drum Ring. They rub it on the packs of riders leaving one by one for home. To get their own lost people back the {other} join the two camps by a regular change of shirts.
+- A sleeper has woken up asking for his old dog. He has been afraid of dogs all his life.
+- A woman keeps smelling the armpits of a shirt between riders.
+- A little dog has gone tearing off across the grass after an empty saddle.
+> The sick tent | The sleeper scratched the ear cut of the {one} in the dirt. Under his bed lie the whips for tonight.
+> The pack line | The minder keeps a tuft of the dog's hair in the shirt. The bundles smell stronger the nearer the rider is to {home}.
+> The last rider | He carries a spare shirt for the return trip. A woman of the {other} has sewn her lost husband's whiskers into it.
+Done: The old dog came back with a man who knew where to scratch him. Two camps have taken up washing for each other.
+Failed: The sleeper took a whip away and chased everybody out. The shirt went home clean.
+Since: Riders between {home} and {town} carry the washing of the lost next to the skin.
+
+## The Heavy Side of a Cheer
+small | none
+The champion of the {other} likes to stand in the stirrups for applause. The {one} want the prize bull at {town}. They scatter admirers along the uphill stretch and teach their own rider to save her mare for the last rise.
+- A singer is giving lessons in whistling through the teeth.
+- The champion has had a silver sun sewn across his back.
+- A girl rides up the hill with an egg between her seat and the saddle.
+> The tea fire | The singer pays a strip of tea brick for each whistle loud enough to turn the champion's head.
+> The rise | His groom can show where the hooves dig deep each time he stands. The gaps get shorter uphill.
+> The bull rope | The rider of the {one} has promised the singer his pick of the bull's first calves if his people keep the champion on his feet.
+Done: The champion got up to bow. By the time he sat down the bull belonged to a girl eating a raw egg.
+Failed: His mother rode alongside with a stick. He stayed sitting all the way.
+Since: At races in {town} the champion's mother rides between him and his admirers.
+
+## A Clean Cuff for the Killer
+great | friends
+The {other} mean to take a drover's life at {town} for a killing done in the service of the {one}. His old captain buys a clean copy of the debt at Red Threshold. It says the bereaved may name a price. She brings the dead man's blind father a trained lead horse and lets him ride it before he hears who sent it. He asks for a string of them to bind the camps in peace.
+- A tailor has let out one white coat very wide at the elbows.
+- An old man went for a ride alone today. His sons ran after him in bare feet.
+- Somebody is spoiling good horses by teaching them to stop at a string laid on the grass.
+> The tailor's roll | The wide sleeves cover a captain's iron cuffs. She paid for the copy folded inside with her last bit of silver.
+> The father's hitching rope | The horse stops at tent ropes and backs away from fires. The old man has asked if it can teach another.
+> The remounts | The captain of the {one} has put the drover to training a string. The father has pressed his thumb beside the price on her copy.
+Done: The old man has gone visiting by himself. He has given the killer a year to see to the rest of us.
+Failed: The sons read out the giver's name before the ride. Their father had them lead him to the judgement instead.
+Since: The {one} send a trained horse to the blind of {town} each spring under the peace.
+
+## A Belly Full of Winter
+small | foes
+The {other} promised the {one} dry dung for the winter march. Their drovers have burnt most of it. To shame them out of the spring trade the {one} invite buyers at {town} to eat a sheep cooked on what remains. They choose the biggest wether they can find.
+- A cook is measuring a sheep round the middle with his belt.
+- Every sack of fuel coming in has a guest riding beside it.
+- The guests have sent for their knives and a good deal of salt.
+> The fuel cart | The bottom half of each sack is wet sweepings. The guests saw the men of the {other} tie them shut.
+> The spit | The cook has orders to burn the last handful in full view and cut straight to the bone.
+> The buyers' felt | The {one} have laid out spring bargains beside the plates. Each begins with leave to break a promise for short fuel.
+Done: We had the outside hot. By the time we got to the pink the two camps had given back each other's gifts.
+Failed: A grandmother split the beast into thin strips and fed the lot of us. They gave her the belt.
+Since: At {town} the {one} and the {other} will lend each other fire only at spear point.
+
+## The Letters on the Cheese
+small | none
+The {other} pay a reader at Tea Gate to tell them what the wall buyers offer. He charges the {one} double to listen. A cheese maker from {home} gets him to scratch the price on each cake at {town}. She buys the cakes back in order and teaches her sisters to read the figures.
+- The reader has a new little knife with a very sharp heel.
+- A woman at the tea cart knows just how much cheese each buyer took.
+- Six grandmothers sit in a row at dusk licking their fingers.
+> The knife seller | The reader wanted a heel that would cut the square figures used across the wall. His fee comes out of each cake.
+> The cheese cloth | Each cake lies on its own little pile of coppers. The cheapest has a single cut.
+> The lesson felt | A sister of the {one} can already set out the price on a fresh offer. The teacher eats the mistakes.
+Done: The reader asked for double. Six women told him exactly how much that was in wall money.
+Failed: The reader grated his fee off the marked side. Supper was thick as mud.
+Since: The {one} read the wall prices for anyone at {town} who brings a little cheese.
+
+## The Birds Know His Sleeve
+great | war
+The {one} lost a party under safe conduct to the {other}. They buy young eagles at Sky Eagle and have them taught to stoop at the colour of the escort's sleeve. At {town} their hunters wait for the escort to ride clear of the tents. When the men lift their arms against the birds the avengers loose at their ribs.
+- A hood maker has been asking how blue looks against snow.
+- A sleeve stuffed with grass is going by at a gallop on the end of a pole.
+- The new hunters carry bows too heavy for foxes.
+> The hood cart | The maker has the torn coat of a man killed under escort. He matched the blue to the scrap in its fist.
+> The practice run | The sleeve is full of talon holes. A rider beneath it has a raw patch where he keeps lifting his elbow.
+> The hollow | Bowmen of the {one} lie level with a line of ribs painted on a hide. The escort of the {other} must pass broadside to them.
+Done: The birds came in low. The survivors rode back with a red arrow for {home}.
+Failed: The escort rolled up their sleeves. An eagle took the hood maker's best cap and gave the game away.
+Since: Riders of the {other} go to war against {home} with bare arms.
+
+## Who Gets the First Swallow
+small | friends
+Two herds have lost their dams to a late frost. The {other} keep the surviving milk cows for their own calves. At {town} the {one} have their milkers rub the orphans with the first milk stripped from each cow. Once she takes a pair the two owners have to travel together until weaning. The elders make a summer pact of it.
+- A milker has asked for a bowl too shallow to drink from.
+- The calves are shining like wrestlers.
+- Two men who fought yesterday have gone to sleep leaning against the same cow.
+> The shallow bowl | It fits beneath a calf's chin. The milker catches the dribble while the cow licks her own calf.
+> The calf ropes | Every second calf wears the cut of the {one}. Each has milk rubbed into the crown where the cow begins to lick.
+> The herders' fire | The elders of the {other} have divided the summer watch between the two camps. Each pair of owners gets one blanket.
+Done: The cows took the orphans. The men have agreed to share the march if somebody finds more blankets.
+Failed: The first cow washed the strange calf clean and pushed it back under the rope. The others followed her lead.
+Since: The two camps at {town} count calves in pairs and share the summer watch.
+
+## The Well Goes West
+great | serves
+A long dry stretch lies ahead of the {other}. They have promised to follow the banner of anyone who can get their herds across alive. The {one} send scouts out from {town} with empty felt rolls. They wrap ice from a shaded ravine and bury loads a day's march apart. They keep the diggers with the banner.
+- A camel came back with icicles under its tail in warm weather.
+- A scout keeps time by how far an old cow can go before lying down.
+- Men have been digging at night and putting the turf back green side up.
+> The ravine | Long cuts run through the ice. A discarded roll has the freight mark of the {one}.
+> The first cut turf | Under the felt lies enough ice for a herd. From here the old cow's tracks lead straight to another patch.
+> The banner cart | Each digger knows one halt. The captain has the promise of the {other} to ride under his colours even after the last watering.
+Done: We drank a ravine all the way across the dry grass. We owe our next ride to {home}.
+Failed: The scouts of the {other} followed the old cow right to the ice. They have sent back the banner with a wet fringe.
+Since: The {other} muster behind the ice diggers of the {one}.
+
+## A Hammer for Each Limp
+great | head
+The head of the {other} drives the camp lame to catch the traders ahead. The {one} want time to reach the traders first. They bring farriers from Iron Hoof to {town} and offer free shoeing for every beast a rider will take out of the march. The farriers strike up together during the order to move. An aunt who called for a day's rest takes command when nobody stirs.
+- The farriers have set up so far apart one has to ride between them.
+- Auntie is standing over a kettle big enough to boil a saddle.
+- The herald has asked for a horn.
+> The last anvil | The farriers can see one another's hammers all round the camp. Each has been told to wait for the herald's first breath.
+> The kettle | Auntie has willow bark steeping for sore feet. Captains have left their whips with her until she gives the word.
+> The smith's purse | The {one} paid for a whole day's work. A rider has brought them word that the traders are one morning away.
+Done: We heard the order to ride at sundown when the hammers stopped. By then Auntie was giving it.
+Failed: The herald held up a saddle. Every rider understood and the farriers had to run to catch their own horses.
+Since: At {town} the first order of the new head each morning goes to the farriers.
+
+## The Fat End of the Net
+small | none
+At {town} the {other} take the head end of every fish for lending nets. The {one} need oil for their lamps. They hire splitters from Reed Landing to teach them to draw the guts out through the tail and save the rich livers before the division.
+- A fish splitter has bought up every bent hairpin in camp.
+- The dogs have left the head pile and gone to sit by the tails.
+- A tent full of women is still sewing well past midnight.
+> The splitting felt | A bent pin slips up beside the backbone. The splitter can bring out a liver whole in one pull.
+> The head pile | The collector of the {other} takes everything above the gills. He has left the old gut baskets behind empty.
+> The sewing tent | The {one} pay the splitters a wick's length of oil per pot. The rest lights the winter sewing.
+Done: The net owners got their heads. We can see to thread a needle at midnight and so can every cat for miles.
+Failed: The collector brought his mother. She took her share while the fish were still jumping.
+Since: At {town} fish liver lights the tents of the {one}.

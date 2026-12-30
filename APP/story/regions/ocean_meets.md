@@ -85,3 +85,87 @@ After: A boat without lights follows by the creak of the lashings. The pilots wi
 - A pilot's last crossing in a strip of knotted skin | A burial beyond the cliff | Each knot comes undone as the boat passes the place where he tied it.
 - Two drops of oil that stop sound reaching bone | 2 GT | For a day the wearer cannot feel a deck shudder underfoot either.
 - A promise to signal a fleet into the wrong channel | Safe passage for a whole household | The pilot's wife serves on the first ship and expects a sign of her own.
+
+## A Bite for the Seller
+Little Bream | 4 | 1 5 | round the live pots after the last kitchen shuts
+Keeper: Yemi Bu | A stout woman of 42 wears a spoon on a string through one ear. | Her tongue has gone numb from tasting for the Six Boats. She needs someone to tell her which pot did it.
+See: A fish leaps out of the dark into a waiting pan. The buyer and seller sit cheek to cheek on a low stool. A cook runs a knife down the backbone and offers each a side.
+Heard: Order broth with the head facing out to sea. The cook will tell you at which pot to wait if you eat the eyes.
+Rules: The seller takes the first bite and the buyer chooses the side. Spit it out and the cook tips the pan into your lap.
+After: A rich man's taster waits outside with a clean spoon. He pays a copper to smell a breath and a silver tael to follow a sick buyer home.
+- A jar of roe that hatches in the mouth | 3 ST | Swallow too soon and the fry will spend a week swimming up the throat.
+- A cook's lesson in keeping a heart going on ice | Your pulse under her thumb till dawn | She can pick that pulse out through a ship's bottom afterwards.
+- A blue fin from the Race in a Barrel | A public apology to the losing boats | The fin still beats faster at the sound of a starting fork.
+- Broth from a fish that fed on fever | 6 CC | The first sweat brings the fever back out. Anyone sharing the bed takes it.
+- A pot with a cold bottom and a hot rim | Its weight in fresh butter | A little live ice from Blue Kilns needs feeding every morning.
+- A place at the admiral's tasting table | A fish nobody there has eaten | The last guest is still there trying to finish a growing tail.
+
+## The Sale Before the Saw
+Sternfield | 9 | 2 6 | in a condemned cabin hung clear of the water between two cranes
+Keeper: Tevo Lin | A man of 61 has a square of carpet tied to each foot. | He lost the cabin at cards. He intends to sell it down to the last nail before the winner wakes.
+See: The bed goes out through the roof on a hook. A saw comes up through the floor to cut out the patch where it stood. The bidders draw their feet a little closer together.
+Heard: A man who measures cabins by moonlight buys old door keys. Show him one with sawdust in the teeth and he gives the hour of the first cut.
+Rules: Stand on what you bid for. A foot on two boards buys both. The sawyers cut along the chalk even if it goes across a toe.
+After: The last bidders go down with the floor. A boatman buys brass fittings from people who need both hands to swim.
+- The square where a master sat to break through | 2 GT | Under the carpet his heel has worn a path round the place he feared to sit.
+- A bunk with the Hound's Short Cut under it | A dog's leave to move it | The dog comes through each night to look for a boot.
+- A strip of wallpaper that peels off in bank notes | 8 ST | The Shell Bank will honour the notes if the buyer can bring in the wall.
+- A porthole that opens on yesterday's anchorage | The anchor left there | Water comes in at yesterday's height.
+- A washstand full of a captain's loose teeth | A good lie for his widow | One tooth speaks whenever the captain lies and he is still alive.
+- The use of the second crane till light | Half of whatever comes up | Its hook is through the roof of an occupied cabin below.
+
+## Fog by the Elbow
+Toll Island | 6 | 3 8 | along the rope walk behind the yellow escort berths
+Keeper: Rinu Bao | A little woman of 49 trails one long yellow sleeve. | She has a fleet of her own to bring through without paying and needs a fog that will fool a blind pilot.
+See: Men walk backwards twisting white strands together. At every arm's length a knot swells and the lamps on the far side go out of sight. A woman offers a knife to cut off as much night as a buyer needs.
+Heard: The rope sellers keep a short end for wiping spectacles. Breathe on a clean glass and ask for the kind that leaves it worse.
+Rules: Keep an elbow against the next buyer. Whoever breaks the line has to go back into the fog and fetch everyone who went astray that night.
+After: Safe Conduct sends a dog down each row of berths. A boat that smells of wet hemp gets a second count of its masts.
+- A coil of mist that smells of land | 5 ST | Tired birds settle on the nearest deck until the rail goes under.
+- A pilot's trick of counting ships by the pull on a rope | The use of a good wrist for an hour | His pupils on the other end are practising how to hide a ship.
+- A knot tied in a bank of thunder | 1 GT | A metal blade through the knot gives the first stroke a way down.
+- A yard of clear air from a lookout's mouth | Two sound front teeth | The lookout can see down it too.
+- A yellow mast pennant cut short by half | A mast of the missing length | The two pieces cast one long shadow at dawn.
+- A blind passage for a boatload of runaways | The call of a homecoming bird | The seller lets the families follow for a second fee.
+
+## The Master's Wastepaper
+Chalk Isle | 8 | 1 7 | on the grey sail spread out to mend after evening class
+Keeper: Bemu Shi | A scholar of 34 keeps a brush tucked in the crook of each elbow. | He can write with either arm since his hands went stiff. He wants the page on which his teacher first noticed the stiffness.
+See: Pupils kneel on a sail covered with corrections in red. A little lamp shines up through each patch. In the light one can see what the teacher wrote first.
+Heard: Ask the last pupil out of class how much a mistake costs. A good one earns a seat by a lamp.
+Rules: Read out the mistake and let the whole company laugh before offering a correction. A pupil caught passing off a master's blunder as his own gets sewn into the next patch.
+After: An Ash School tutor asks each buyer the same easy question on the way down. He knows which answer came from which lamp.
+- A breath drawn the wrong way round a burn | 4 ST | It saved the first pupil's hand and put the heat into his teacher's elbows.
+- A scrap of the Cheap End of the Lesson in a box | A question worth a pearl | The dust falls into the shape of the last person to ask it.
+- A pen that crosses out a false name | 7 ST | It has crossed out every name in the seller's family book.
+- The missing foot of a sword drawing | A rubbing of a master's bare sole | A left foot makes the stroke land behind the swordsman.
+- A seat in a class that ended forty years ago | A school coat of that year | The old pupils are sitting their final trial and need an opponent.
+- A roll of blank paper that remembers the brush | One night copying bills | Warm it and the school accounts show through the lesson.
+
+## The Run with the Red Ladle
+Red Shoal | 5 | 2 9 | aboard the string of boats carrying supper from one shoal to the other
+Keeper: Noma Li | A woman of 55 wears one red boot and hops across the gaps. | She wants to see which daughter will give up the lead to pick up a fallen cook.
+See: Two lines of boats race in the dark. A ladle bright with burning oil passes from hand to hand. A seller has just the time it takes the light to cross the deck to show a piece of work.
+Heard: Bring sand to the cooks at dusk. Whoever can put out a spill with one bare foot gets a place in the line.
+Rules: A bargain holds if the next hand gets the ladle alight. Drop it and every cook behind you comes looking for the price of a cold supper.
+After: The lines part for different shoals. Changing sides means a swim across a lane of fish so thick a man can lose the skin off his legs.
+- A spoonful of oil from before the split | 9 ST | On water it runs towards the older fish even through a net.
+- A boot lined with fire sand | The other boot to make a pair | The keeper has been trying to buy this one back for years.
+- A turn calling the pace for the front boat | A song both daughters know | The rowers used to mutiny to the tune the seller suggests.
+- A red scale as big as a dinner plate | 3 GT | Its owner has followed the boats for days rubbing a raw patch against the hulls.
+- A strip of sail that drinks burning oil | A pot of cold ash | Once dry it gives the fire back at the first fold.
+- The recipe for a cook fire at sea without sand | A wedding invitation from either family | The cook wants to get close enough to spit in the wedding pot.
+
+## A Wrong for a Wrong
+Palm Stair | 20 | 6 16 | on the steps left bare when the Ferrymen take their boats out after dark
+Keeper: Joru An | A spare man of 73 sits with a child's slate on his knees. | He sent his brother away in anger. He wants to buy the right to keep asking for him in the name of a better man.
+See: A buyer faces the sea and tells it one shameful thing. Behind each back a row of hands goes up. The keeper writes down the number willing to take it on.
+Heard: Listen for the man who asks after passengers without using a name. Tell him something you wish you had said before a boat left.
+Rules: Turn round only when the slate squeaks. Anyone who sees a raised hand must settle every wrong that hand has done before setting foot on a ferry.
+After: Families on the upper steps recognise a familiar stoop on a stranger. Some have waited all their lives to forgive it. One has a hatchet under her shawl.
+- A ferryman's right to refuse a fare | A refusal of your own to live with | His boat leaves without him each time he says yes.
+- A last apology sewn in a funeral hem | 6 ST | Unpick it and the dead man gets to answer in the buyer's voice.
+- A cup that divides a broken water oath | Someone willing to drink half | The thirst falls on whoever empties it first.
+- A year's asking after a missing sailor | A day in the place of the one who asks | The old woman spends that day every year swimming after the boat.
+- The knack of putting a fault into a shadow | A walk home at noon with the teacher | She plans to stand so close that the shadows meet.
+- One name struck off a pirate's list of victims | A true account of how the ship went down | The pirate needs one living witness to recover the price of the ship.
