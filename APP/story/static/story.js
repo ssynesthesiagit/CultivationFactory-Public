@@ -862,7 +862,7 @@ function accounts(idle) {
   const { season, orders, beds, hand, smith, dealers, trade } = view.money, { pay_merit } = view.you;
   return [el("p", { className: "muted" }, season),
     trade ? el("p", {}, `In trade here · ${trade}`) : null,
-    idle && view.sect && button(pay_merit ? "Pay dues in coin instead" : "Use merit for dues first", () => send("dues", pay_merit ? "coin" : "merit")),
+    idle && view.sect && !view.money.inside && button(pay_merit ? "Pay dues in coin instead" : "Use merit for dues first", () => send("dues", pay_merit ? "coin" : "merit")),
     idle && hand && el("section", { className: "group" }, el("h3", {}, hand), el("div", { className: "act-row" },
       ["Pay", "Bargain", "Refuse", "Trick", "Run", "Fight"].map(how => button(how, () => send("claim", how))))),
     group("Laid aside", orders.map(row => {
@@ -908,7 +908,7 @@ function standing() {
   const reach = ripe && rises && !ripe.gate && same(`next ${view.you.id} ${JSON.stringify(ripe)}`, () => reaching(ripe)), goes = where => send("rise", `${where} | ${reach ? reach.text() : ""}`);
   const rooms = view.caves.rooms.toSorted((a, b) => b.mine - a.mine), mine = rooms.find(one => one.mine);
   const question = el("input", { id: "question", required: true, autocomplete: "off", placeholder: "Who shut the old gate, and why?" });
-  return [kind === "refused" ? el("p", {}, "A body can be woken without a sect. It is against the law, and nobody will help you if it goes wrong.") : el("div", { className: "ledger" }, el("p", {}, el("strong", {}, kind === "disciple" ? merit : purse), kind === "disciple" ? " merit" : ""),
+  return [kind === "refused" ? el("p", {}, "A body can be woken without a sect. It is against the law, and nobody will help you if it goes wrong.") : el("div", { className: "ledger" }, el("p", {}, el("strong", {}, kind === "disciple" ? merit : view.money.inside ? "Carry your share" : purse), kind === "disciple" ? " merit" : ""),
     ...paths.length ? paths.flatMap(one => climbs(one, paths.length > 1)) : [el("p", {}, "Your qi is settling.")], shares && el("p", { className: "muted" }, shares),
     ...works ? paths.filter(one => one.fed && one.name !== works).map(one => el("p", {}, `You work on ${works}. `, button(`Work on ${one.name}`, () => send("works", one.name)))) : [],
     view.scars.shuts && fed.some(one => one.attained >= one.needed) ? el("p", { className: "at-odds" }, `You have gathered enough, and nothing moves. ${view.scars.shuts} has to heal first, and that takes days of treatment. It stands under "You".`) : null,
@@ -935,9 +935,9 @@ function standing() {
   errand ? null : group(given.board, board.map(one => el("li", { className: "entry" }, el("strong", {}, one.title), el("p", {}, one.about),
     el("p", { className: "muted" }, `${one.place}, ${one.hours} hours. ${one.pay && `${one.pay}. `}${["", "Quiet work.", "It may turn ugly.", "People have died of it."][one.danger]}`),
     still && button(given.take, () => send("errand", one.title)))), camp ? "They have no work for you today." : words.empty(view.standing)),
-  free && costs.pill ? el("section", { className: "group" }, el("h3", {}, words.buys),
-    el("form", { className: "entry", onsubmit: event => { event.preventDefault(); send("study", question.value.trim()); } }, el("label", { htmlFor: "question" }, `Two hours in ${the(books)}, to find out`), question,
-      el("button", { disabled: !costs.reading.can }, `Read, ${costs.reading.text}`)),
+  free && costs.pill ? el("section", { className: "group" }, el("h3", {}, view.money.inside ? "Ask at the fire" : words.buys),
+    el("form", { className: "entry", onsubmit: event => { event.preventDefault(); send("study", question.value.trim()); } }, el("label", { htmlFor: "question" }, `Two hours ${view.money.inside ? "with a teller at" : "in"} ${the(books)}, to find out`), question,
+      el("button", { disabled: !costs.reading.can }, `${view.money.inside ? "Listen" : "Read"}, ${costs.reading.text}`)),
     fed.length ? el("div", { className: "entry" }, el("p", {}, "A cultivation pill, for 50 attainment"), bought("Swallow one", costs.pill, () => send("pill", ""))) : null) : null,
   view.riddles.length ? group("What nobody can explain", view.riddles.map(one => riddle(one, still && one.here))) : null,
   view.schemes.length ? group("What you are looking into", view.schemes.map(one => scheme(one, still && one.here))) : null,
@@ -1602,7 +1602,7 @@ function map() {
   const local = el("div", {}, ...caveBoard(), nearby(busy || on || stays));
   if (sheet.charted) return [which, chart(region.key, sheet.size, sheet.spot, [...countryside(), ...stops, ...every.map(one => laid(marks.get(one), one.at))]), local, about,
     el("p", { className: "muted" }, `A large red seal marks a forbidden land. 泉 marks a place rich in qi. A diamond is a spring where you are welcome, a star a place with a power of its own. A filled triangle is wild country, a hollow one a crew’s camp. A dot is a town, and a square is one that lives by a ${view.region.tribe}. A number is a dangerous place and says its level, which stays what it is, however far you come. Gold is above you. Red is a whole realm above you.`), roads.some(one => one.level === "?") ? el("p", { className: "muted" }, "A question mark is a place that is on nobody's map but yours, or the ground of a beast. Nobody can tell you how dangerous it is.") : null, roads.some(one => one.plant) ? el("p", { className: "muted" }, "A leaf is a plant that holds qi, for eating or for selling.") : null, halls.length ? el("p", { className: "muted" }, "A stamp that hangs from a beam is a school with a signboard.") : null];
-  const rows = (title, some) => group(title, some.sort((one, two) => (one.days ?? 0) - (two.days ?? 0)).map(one => el("li", { className: "heard" }, marks.get(one), el("button", { type: "button", className: "quiet", onclick: () => { choose(one); about.scrollIntoView({ behavior: "smooth", block: "nearest" }); } }, el("span", {}, el("strong", {}, one.title), one.house && el("small", {}, one.house.sect)), el("span", {}, one.here ? "You are here" : one.grove || one.rich ? one.walk || one.town : !one.days ? "Right before you" : sea ? days(one.days) : `${days(one.days)}, or ${one.walk} on foot`)))));
+  const rows = (title, some) => group(title, some.sort((one, two) => (one.days ?? 0) - (two.days ?? 0)).map(one => el("li", { className: "heard" }, marks.get(one), el("button", { type: "button", className: "quiet", onclick: () => { choose(one); about.scrollIntoView({ behavior: "smooth", block: "nearest" }); } }, el("span", {}, el("strong", {}, one.title), one.house && el("small", {}, one.house.sect), one.report && el("small", {}, one.report)), el("span", {}, one.here ? "You are here" : one.grove || one.rich ? one.walk || one.town : !one.days ? "Right before you" : sea ? days(one.days) : `${days(one.days)}, or ${one.walk} on foot`)))));
   return [which, el("p", {}, `You have no map of this land, only the names that you have heard. ${sheet.none}`), local, about, rows("Towns", cities), rows("Vast places", view.vast.places), rows("Forbidden lands", forbidden), rows("Springs", springs), rows("Places rich in qi", veins), rows("Groves", groves), rows("Wild country", wilds), rows("Crews’ camps", camps), rows("Dangerous places", roads.filter(one => !one.plant)), rows("Plants that hold qi", roads.filter(one => one.plant)), rows("Schools with a signboard", halls)];
 }
 

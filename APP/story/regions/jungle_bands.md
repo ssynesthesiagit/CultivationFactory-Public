@@ -7,7 +7,7 @@ salt gatherers | word | Bitter Hill | wood | 0 5 | 12 body
 Boss: Aunt Devani | A woman of 62 wears half a coconut under each heel. | She sold the last dry ridge to a salt buyer to pay for her sister's rescue.
 Second: Uncle Mosal | A man of 59 carries a bundle of soles cut from bark. | His sister died within sight of home because he took the dry way round to save the salt.
 They: Two women step backwards into each other's tracks while a man brushes leaves over their prints.
-Camp: The Raised Kitchens | A hundred hearths stand on posts. Children learn the song of the first expedition by hopping along the beams. Their grandparents still wear the iron collars of exiles.
+Camp: The Raised Kitchens | Each family carries a forked stick. Set two together and a cook can hang a pot above the salt water. Their grandparents still wear the iron collars of exiles.
 Known: They bring out salt in the shape of feet. They can tell whose bones lie under a tree by the way its branches bend.
 Road: {who} asks {name} to walk on a leaf and lift it up by the stalk. There is salt underneath. A buyer has brought a cartload of leaves like this to prove he owns the path ahead.
 In: Carry a sick aunt across the white patch without putting a foot on soil. If {name} breaks a branch the family makes another bed beside hers.
@@ -49,7 +49,7 @@ ferry folk | word | Far Orchard | water | 1 6 | 14 spirit
 Boss: Pilot Renika | A woman of 48 has a net sewn into her skirt. | She cut the wedding fleet loose to keep the tide from taking the bank with it.
 Second: Weaver Jomun | A man of 36 wears a bronze ring on each thumb. | He has found his husband alive among the drowned and means to take the fleet back upstream.
 They: Three paddlers raise a net between their boats and listen to the drops falling through it.
-Camp: The Empty Berths | Six hundred mooring ropes run out into the bay. Children who have never seen a street draw the lost procession on the decks from a painted marriage roll.
+Camp: The Empty Berths | Six hundred short cords trail from a single boat. Each widow pulls in the one she tied herself to see what the bay has given her today.
 Known: The law put them out for abandoning their passengers. Every year they take a wedding meal to sea and bring back dishes washed clean.
 Road: A wet hand reaches through the bottom of the boat beside {name}. It holds a lime. {who} offers a day's passage for help finding which of the six hundred kitchens sent it up.
 In: At low water {name} must lay a meal for two on a submerged deck and bring the plates back separately. A broken plate means another year ashore.
@@ -91,7 +91,7 @@ cliff guides | word | Green Roof | height | 1 7 | 16 spirit
 Boss: Mother Hesani | A woman of 71 wears a roll of wet felt round her throat. | She sang the high note that brought down the eastern watch and let her brothers escape the levy.
 Second: Climber Borun | A man of 28 carries his father's jaw in a felt bag. | He wants to hear his father give the order again so he can clear the family of desertion.
 They: A climber puts two fingers on a companion's throat before letting her go round the bend.
-Camp: The Cliff Slings | Families sleep in slings under the cliff. Children read the expedition's painted orders upside down from bed. Their first sight of town is usually from a prison cart.
+Camp: The Cliff Slings | Singers sleep under the lip of the cliff. If one starts humming in a dream, the whole line of slings vibrates. Nobody sleeps below the loud uncle twice.
 Known: Their grandparents deserted the cliff watch. They sing so low a cup of milk barely shakes. Their felt fetches more than silk among the high passes.
 Road: {who} lays a hand on the ribs of {name} and points to a split in the rock. A mule driver beyond it is drawing breath to shout down to his wife. A roll of felt lies within reach.
 In: With a full cup resting on the breastbone, {name} must sing the names of the lost watch to a deaf elder. If she feels every name and stays dry, she makes up a bed.
@@ -133,7 +133,7 @@ potters | force | The Sunken Ford | water | 0 6 | 11 body
 Boss: Kiln Wife Temari | A woman of 54 wears a little fired hand on a string. | She lets fugitives take the faces of her dead relations because the hunters never look twice at family.
 Second: Potter Noshu | A man of 43 has the same dent in his cheek as every cup he makes. | He sold his own face to a fugitive and now his wife is being tried for harbouring him.
 They: Two men with exactly the same nose turn a stranger's bowl over to look at the bottom.
-Camp: The Open Ovens | Long ovens warm rows of sleeping mats. Children make whole streets out of clay from descriptions in the fugitives' songs. Nobody here has papers a town will take.
+Camp: The Open Ovens | A cook lifts a slab of hot clay and waves the family over. The bed underneath stays warm until dawn. When they leave, they break the slab for the next river crossing.
 Known: They stop strangers and smash portraits. Their grandmothers walked out of the clay beds with the faces of a hunting party that never came home.
 Road: {who} tips the pack of {name} into a fishing net and holds up a painted cup. A woman in the next boat has the same face as the portrait. She has just put a foot over the side.
 In: A cousin lets {name} mould a sleeping face by touch in the dark. Find the sitter among twenty waking cousins before the clay dries or lose the night's firing fee.
@@ -159,13 +159,13 @@ The sun is out. Our dead will set hard before their kin can come to claim them. 
 - An ash walker has orders to let the whole beach bake.
 ### A Hand in Court
 the ferry court | 6 | 2
-My wife can prove I made the face on that fugitive. Bring her the clay hand from the kiln rack and get the judge to fit its thumb to the mark inside his ear. I will give you my oven.
+My wife can prove I made the face on that fugitive. Bring her the clay hand from the drying mat and get the judge to fit its thumb to the mark inside his ear. I will give you my oven.
 - The thumb broke off in the last firing and a pupil mended it backwards.
 - The judge has a mark inside his own ear.
 - The fugitive offers to confess if his pursuers will let him keep his face.
 ### The Hungry Firing
 the west oven | 2 | 3
-A cook from the Bazaar has packed beast fat round the new bowls. The last people who ate from his dishes bit through the rims. Get the pots out before they take the grease. Keep whatever comes out clean.
+A cook from the hungry lodges has packed beast fat round the new bowls. The last people who ate from his dishes bit through the rims. Get the pots out before they take the grease. Keep whatever comes out clean.
 - The cook's own son is eating from the first bowl and begs for another.
 - The grease has run into the clay reserved for faces.
 - The fire tender wants the bowls ruined so the order goes to her cousins.
@@ -175,7 +175,7 @@ salvagers | word | Reed Bend | water | 0 3 | 6 body
 Boss: Mira Talven | A woman of 62 with a roof nail through each ear. | She cut the village loose in the White Flood to save the grove below.
 Second: Odan Pe | A man of 38 who swims with a mallet in his teeth. | He found the cut ropes and sold one to a widow who lost her house.
 They: Two swimmers tow a kitchen with a hen still brooding in the rafters.
-Camp: The Drifting Parish | Three hundred houses float together under the figs. People step from roof to roof looking for their own front door. A drummer keeps the paddles going all night.
+Camp: The Drifting Parish | Every raft carries a family under a single leaf roof. When two families quarrel the paddlers let a little water in between. A drummer keeps them together at night.
 Known: They bring houses home for a share of the roof. Since the White Flood a whole village has been going round in the same bend.
 Road: A door opens at water level and {who} asks {name} to come in through the roof. A grandmother has planted her heels against the current inside. Nobody can lift her and the house is beginning to sink.
 In: From a moving canoe {name} must put a loop round a floating ridge pole and turn the house door first into a gap between two figs.
@@ -195,7 +195,7 @@ Buy the line of kitchens before the salt men break them up. Bid with our spare t
 - One family has come to bid against us with borrowed salt.
 ### Pull on the Fig
 the inside bend | 6 | 3
-We need the whole village out of that eddy. Take our thickest rope round the standing fig and get the herd to pull when the drummer draws breath. Every house that clears earns you a copper.
+We need the whole village out of that eddy. Take our thickest rope round the standing fig and get the herd to pull when the drummer draws breath. Each raft you free owes you a crossing.
 - The fig lifts a little at every pull.
 - A second drummer calls from a house facing the wrong way.
 - The lead elephant remembers the rope that burnt her ear.
@@ -207,7 +207,7 @@ Set the widow's pots back where she says they stood. Match their feet to the bur
 - A burn beneath the cupboard fits the widow's missing lamp.
 ### The Unlit Windows
 the far end of the flotilla | 5 | 2
-Find out who paddles the dark houses back upstream each night. Dust the paddles with yellow meal and look for handprints at breakfast. I'll pay a silver tael for a name I can use.
+Find out who paddles the dark houses back upstream each night. Dust the paddles with yellow meal and look for handprints at breakfast. I'll give you my dry paddle for a name I can use.
 - Hungry swimmers lick the meal off before the watch begins.
 - The prints run up the inside of a locked door.
 - A village upstream still pays its dead to bring the houses home.
@@ -256,45 +256,45 @@ Kesav's bank is sliding towards us. Set the spare anchors in the channel and pul
 
 ## The Bath Companions
 attendants | word | Saptakunda | stone | 0 2 | 5 spirit
-Boss: Sumi Vel | A woman of 54 who rolls her sleeves to different heights. | She took a dying pilgrim through the baths backwards and he woke knowing her childhood songs.
+Boss: Sumi Vel | A woman of 54 who rolls her sleeves to different heights. | She took a dying pilgrim through the springs backwards and he woke knowing her childhood songs.
 Second: Ratan Ilo | A man of 22 with a towel sewn into his coat. | He tried the same order on his father and now remembers two different mothers.
 They: A couple carry a wet man between them and ask him what he had for breakfast.
-Camp: The Hostel of Painted Beds | Every bed has a picture of a meal on the headboard. A patient who points to the wrong supper gets a companion for the night.
-Known: They sit with bathers until they know their own families again. Last week a hundred strangers walked out together to attend the same wedding.
+Camp: The Hostel of Painted Beds | Sumi unrolls her bundle of slings at whichever spring is speaking today. Each has a meal painted on the hem. Point to the wrong supper and someone will sit up with you.
+Known: They sit with listeners until they know their own families again. Last week a hundred strangers walked out together to attend the same wedding.
 Road: A drenched bridegroom puts his arms round {name} and weeps for joy. Behind him {who} holds out six portraits of the man he calls father. All six have come to take him home.
 In: After watching three pilgrims eat, {name} must guide them through the steam by touch and return each to the right bed without help from the pictures.
-Law: The companion gets half the fee and the hostel keeps half. Ask before taking a wrist. Never supply a name to a confused bather. Break either rule and wash sheets until the patient leaves.
+Law: Carry the sling of anyone who carried yours. Ask before taking a wrist. Never supply a name to a confused listener. Break either rule and wash sheets until the patient leaves.
 Now: Sumi wants to let the wedding go ahead to see who turns up. Ratan has locked the clothes away. The companions have started remembering a feast none of them attended.
 ### The Bride's Breakfast
-the kitchen of the Initiate Hostels | 2 | 1
-Cook the breakfast the groom keeps asking for. Set out seven little bowls and see which one he salts. His sister will pay us for a sign that he remembers her cooking.
+the cooking fire above the first spring | 2 | 1
+Cook the breakfast the groom keeps asking for. Set out seven little bowls and see which one he salts. His sister will give us her best pot for a sign that he remembers her cooking.
 - The sister salts everything now because fever took her taste.
-- One bowl brings every sleeper in the hostel downstairs.
+- One bowl brings every sleeper down from the branches.
 - A second groom arrives carrying the missing breakfast spoon.
 ### Water on the Stairs
 the drain below the third well | 4 | 2
-Walk up the drain with a dry towel round each knee. Tell me where the water first smells of wedding flowers. The witnesses will pay for the leak if it comes from their bath.
-- The chain from the Naga Gallery blocks the narrowest turn.
+Walk up the drain with a dry towel round each knee. Tell me where the water first smells of wedding flowers. The witnesses will mend the leak if it comes from their spring.
+- The rope from the lookout blocks the narrowest turn.
 - A washer tips flower water down here after every ceremony.
 - The steps run slick with oil from a pilgrim's lamp.
 ### The Guest Who Stayed
-a room above the baths | 3 | 2
-Sit with the man who thinks he raised me. Let him feel your pulse while you turn the pages of my mother's picture book. Find the face that frightens him and earn a private bath.
+a sling above the runnel | 3 | 2
+Sit with the man who thinks he raised me. Let him feel your pulse while you unroll my mother's painted cloth. Find the face that frightens him and take a turn alone at the spring.
 - His pulse slows until the companion starts to faint.
 - Somebody has cut the groom out of every picture.
-- The man knows where my mother hid her savings.
+- The man knows where my mother hid her wedding beads.
 ### Six Fathers' Fees
-the paving outside the witness houses | 5 | 1
-Get the six fathers to agree which household will feed the groom until he recovers. Spread their sleeping mats by the right doors. Take the spare hostel bed for as long as you need it.
-- Three fathers have already paid the same attendant in advance.
-- The groom earns more than all six households together.
+the rock where the witnesses eat | 5 | 1
+Get the six fathers to agree which household will feed the groom until he recovers. Spread their sleeping mats beside the right fires. Take the spare sling for as long as you need it.
+- Three fathers have already promised the same attendant a boat.
+- The groom catches more than all six households together.
 - One father has brought a funeral mat and a witness.
 ### The Backward Bath
-the seven flights after closing | 7 | 3
-Take me down the baths in reverse order. Keep my head up and pull me out when I start singing. If I remember where that wedding took place I'll give you my share of the hostel.
-- The last witness takes the gate key home at dusk.
+the seven springs after dusk | 7 | 3
+Take me to the springs in reverse order. Keep my head up and pull me out when I start singing. If I remember where that wedding took place I'll give you my painted sling.
+- The last witness takes the guide rope home at dusk.
 - I know the whole song with my mouth under water.
-- The first man we cured is waiting in the lowest bath.
+- The first man we cured is waiting in the lowest pool.
 
 ## The Plantain Levy
 raiders | force | Kadalivana | wood | 1 4 | 7 body
@@ -435,7 +435,7 @@ Law: Set aside half the bark for the fever boats and share the sale of the rest 
 Now: Lata wants to scatter the rows before the earth reaches them. Hesu has tied an acre together for the survey. The pickers there have begun hauling up their relatives on the measuring ropes.
 ### A Yard of Air
 beneath the lowest row | 3 | 3
-Measure the gap below each bed with a strip of raw hide. Mark the strip where the teeth begin. I'll pay a silver tael for every row we can leave up another night.
+Measure the gap below each bed with a strip of raw hide. Mark the strip where the teeth begin. I'll carry a basket down for every row we can leave up another night.
 - The soil climbs the hide faster than a hand can pull.
 - The lowest bed has a fever patient asleep underneath.
 - Roots have sewn two rows together across the gap.
@@ -466,15 +466,15 @@ Get the orchard swinging west on the flood wind. Drop the old lines one by one w
 
 ## The Downhill Tenants
 squatters | force | Third Roost Ruins | height | 2 7 | 11 spirit
-Boss: Kiran Vos | A man of 66 with feathers on the backs of his fingers. | He rented the fallen street to 400 families knowing the yearly wind could lift it again.
+Boss: Kiran Vos | A man of 66 with feathers on the backs of his fingers. | He led 400 families onto the fallen street knowing the yearly wind could lift it again.
 Second: Neli Bar | A woman of 32 who wears a mason's square round her neck. | She sold Garudanest the right to any room that rises clear of the trees.
-They: Three climbers shake loose stones out of a visitor's pack and weigh them against a rent book.
-Camp: The Sideways Ward | People cook in window recesses along a street standing on end. Every family keeps a basket of rocks beside the bed. The top rooms have risen above the clouds.
-Known: They take stone from climbers to keep their homes down. The sky patrol has begun serving eviction notices through the windows overhead.
+They: Three climbers shake loose stones out of a visitor's pack and weigh them against a basket of fruit.
+Camp: The Sideways Ward | Climbers eat in a row on a rope below the fallen street. A stone basket hangs from each belt. Before the wind turns they all slide down to a fire beyond the reach of falling glass.
+Known: They borrow stones to keep the street down while the slowest climber gets across. The sky patrol has begun cutting the baskets loose.
 Road: A rope drops round the pack of {name} and {who} demands a stone for every step up. A woman leans out below and offers twice its weight in honey for one stone taken away.
 In: Carrying a basket of rocks, {name} must cross a room as it turns into the wind and tip the load into the lowest window without losing a stone.
-Law: Give the heaviest stones to the highest rooms. Share rent by the number of chains each household tends. Anyone who throws ballast out without calling below must spend the windy season under the street.
-Now: Kiran has ordered everyone into the lower rooms. Neli offers free rent to anyone who rides up and stakes a claim. A hundred families have packed food for the ascent.
+Law: Give the heaviest stones to the highest climbers. Call before you drop ballast. If you forget, you get to stand below tomorrow.
+Now: Kiran wants the lower windows cleared. Neli will lend her best rope to anyone who rides up to see what has caught the chain. A hundred people have packed food for the ascent.
 ### Rent by Weight
 the pilgrims' weighing shelf | 3 | 1
 Collect a day's ballast from the breath pilgrims. Offer a lighter load on the climb in exchange for the stones in their training belts. You get the copper buckles if they agree.
@@ -503,7 +503,7 @@ Find out why our wall joints go soft just before breakfast. Watch the steam from
 the great chain cradle | 8 | 3
 Free the lower chain while the wind holds the street up. Let it roll a quarter turn so the floors lie flat again. Every household with a level bed will pay a silver tael.
 - The top families have built their kitchens on the walls.
-- One link holds the climbing hostel by its roof.
+- One link holds the resting gutter by one end.
 - Someone has tied the patrol's landing ropes to the cradle.
 
 ## The Sleeve Post
@@ -511,7 +511,7 @@ launderers | word | The House Without a Door | stone | 0 2 | 4 spirit
 Boss: Mena Tor | A woman of 46 with a shirt cuff buttoned round her wrist. | She sent her husband's shirt through the slit and got it back with a hand still in it.
 Second: Jagan Pel | A man of 35 whose arms are blue to the elbows. | He taught the hand to sign for clean laundry so the fort would pay for missing men.
 They: Two washers hold a shirt between them while the sleeves fold themselves neatly across the breast.
-Camp: The Button Yard | A hundred shirts hang against the hot wall. At noon their cuffs reach out for buttons. A washer reads the names on the collars to a waiting crowd.
+Camp: The Button Yard | A hundred shirts hang between the trees. At noon their cuffs reach out for buttons. A washer smells the collars to a waiting crowd.
 Known: They do the washing for three Sun forts. Thirty lost soldiers now answer their families in signs through the sleeves of their uniforms.
 Road: A wet cuff takes hold of {name} and points towards the wall. Carrying a basket of spare sleeves, {who} asks for help telling a man's wife that his shirt has begun asking for food.
 In: With a dozen shirts moving on the line, {name} must button the right cuffs together so that each pair of hands can finish signing its own name.
@@ -553,7 +553,7 @@ water thieves | force | The Crooked Reservoir | water | 1 5 | 9 body
 Boss: Sovan Tir | A man of 58 with rice shoots tucked in his waistband. | He opened the uphill channel to drown an army collecting rent and lost the army somewhere above the fields.
 Second: Rani Udo | A woman of 39 who takes soundings with a spear. | She has been selling cooked rice to the missing soldiers through a hole in the high bank.
 They: Three farmers in a punt drag a gate across a channel and demand a sack of seedlings.
-Camp: The Tilted Navy | A dozen punts lie against the high wall with their bows pointing down. From the lowest field the men on deck look close enough to touch.
+Camp: The Tilted Navy | A dozen punts lie against the high wall with their bows pointing down. From the low bank the men on deck look close enough to touch.
 Known: They steal uphill water for two valleys. Now a thousand bronze helmets float in the high corner and the farmers hear marching under their paddies.
 Road: A spear comes through the bottom of a punt. As {who} stops the hole with a heel, two farmers seize the pack of {name} to plug the next one. A man's voice below demands rent.
 In: Taking a full punt uphill, {name} must slip a gate out of its grooves and turn the bow downhill before the water carries the boat over the lip.
@@ -567,7 +567,7 @@ Walk the bunds with your ear to a hollow reed. Mark where the marching sounds cl
 - The owner will flood the field to save his crop.
 ### Helmets by the Dozen
 the high corner | 5 | 3
-Hook twelve helmets out of the uphill water. Check the marks inside for the company that collected our rent. I'll pay a silver tael for the one that belonged to their captain.
+Hook twelve helmets out of the uphill water. Check the marks inside for the company that took our catch. I'll give you the other eleven for the one that belonged to their captain.
 - One helmet still has a chin strap pulled tight.
 - A hooked helmet takes the punt straight up the wall.
 - The company used its helmets as bowls during the siege.
@@ -595,24 +595,24 @@ funeral singers | word | The Listening Kiln | wood | 0 4 | 7 spirit
 Boss: Dipa Mor | A woman of 69 who tests a jar by singing into her fist. | She recorded her own funeral to spare her daughters the expense and heard a stranger confess to killing her.
 Second: Loran Kes | A man of 27 with a strip of clay across his throat. | He hired the stranger to frighten Dipa into retiring before she sings herself to death.
 They: Two singers carry an open jar and clap a lid on it whenever a mourner passes.
-Camp: The Yard of Soft Lids | Rows of cooling jars stand under a low roof of wet leaves. A singer sleeps beside each row with a lump of soft clay in reach.
-Known: They sell a last song to families too far away to come home. Since the kiln repeated tomorrow's prices the singers have had orders for their own funerals.
+Camp: The Yard of Soft Lids | The singers lay wet leaves over the mouths of jars while they listen at the stone. At the first long shadow they stop the mouths with clay and take the voices away.
+Known: They carry a last song to families too far away to come home. Since the red mouth sang tomorrow's farewells, the singers have been walking faster.
 Road: A jar calls {name} by name and a singer drops it. Kneeling among the pieces, {who} asks for help finding the bit that said when. Someone has already stepped on the part that said how.
 In: While three jars sing different funeral songs, {name} must stop the right mouths with clay and let one whole verse reach the family on the other side of the yard.
-Law: Keep a third for clay and divide the rest among the voices heard. Never sell the same farewell twice. A singer who names a living customer in public must pay for that person's burial.
-Now: Dipa means to sing her funeral in the market to draw out her killer. Loran has hired every drummer he can find. The choir wants to hear the end before deciding who leads.
+Law: Keep clay for the walk back. Never give the same farewell twice. A singer who names a living mourner in public must carry that person's ashes.
+Now: Dipa means to sing her funeral at the next meeting of the fires to draw out her killer. Loran has sent for every drummer he can find. The choir wants to hear the end before deciding who leads.
 ### The Hour in Pieces
-the sweepings beside the oven | 2 | 1
+the sweepings beside the red mouth | 2 | 1
 Find the shard with the time of my death on it. Tap the pieces against a wet tooth and listen through your jaw. Bring it to me alone for a new set of supper bowls.
-- The potters sell sweepings by the basket at noon.
+- The listeners share sweepings by the basket at noon.
 - A chipped tooth makes every piece sound like a bell.
 - One shard gives the hour in the listener's own voice.
 ### The Hired Bass Singer
-the clay sellers' drinking shed | 4 | 2
-Find the man who said he'd kill me. Buy him sour beer until he sings the low part of the ferry song. If his voice cracks on the crossing verse I'll pay his bill and yours.
+the shade of the drinking tree | 4 | 2
+Find the man who said he'd kill me. Bring him sour beer until he sings the low part of the ferry song. If his voice cracks on the crossing verse I'll pay his bill and yours.
 - Half the men here learnt that song from my second.
 - The man with the lowest voice has brought a knife.
-- A jar behind the counter repeats every offer of money.
+- A jar beside the tree repeats every promise.
 ### The Missing Breath
 the covered cooling racks | 3 | 2
 My best singer has held the same note since dawn. Lift the lids one by one until a jar takes the note off him. Save his throat and you can have his share tonight.
@@ -626,7 +626,7 @@ Match these thirty songs to the ash boat's thirty families. Use the little tunes
 - A potter has given one jar a second bottom.
 - The boatman recognises a song meant for his living wife.
 ### Singing Past the Drums
-the market firing pit | 5 | 3
+the red mouth at dusk | 5 | 3
 Set my jar mouth down on the long bench. Let the crowd feel the words through their elbows when the drums begin. Point out whoever tries to leave and take the gate money.
 - The bench stretches over a pit of hot broken pots.
 - A drummer has learnt to shake the nails out of wood.
@@ -634,15 +634,15 @@ Set my jar mouth down on the long bench. Let the crowd feel the words through th
 
 ## The Shade Collectors
 toll keepers | force | The Unfinished Stair | height | 2 6 | 10 spirit
-Boss: Uren Hal | A man of 55 who wears a hat wider than his shoulders. | He leased the tower's shadow to hill farmers before he knew what lived in it.
+Boss: Uren Hal | A man of 55 who wears a hat wider than his shoulders. | He promised the stair's shadow to hill farmers before he knew what lived in it.
 Second: Vasa Min | A woman of 31 with pale squares across her cheeks. | She opened a shutter in the shadow and saw her valley hanging above her by its trees.
 They: Three climbers draw a dark cloth over a pilgrim and measure the patch of ground it covers.
-Camp: The Five Shaded Ridges | A tower's shadow runs over five ridges. Inside its outline whole fields stand brown at noon. At a square of sunlight a crowd waits with trays of shoots.
-Known: They charge for a turn in the patches of sun that move across the shadow. Nine villages have gone a season without a ripe fruit.
-Road: A dark bar sweeps across the path. As {who} collects a copper from everyone in the light, a hand reaches out of the shadow and offers {name} a fistful of ripe fruit to stay still.
+Camp: The Five Shaded Ridges | The stair's shadow runs over five ridges. Inside its outline whole fields stand brown at noon. At a square of sunlight a crowd waits with trays of shoots.
+Known: They take turns in the patches of sun that move across the shadow. Nine villages have gone a season without a ripe fruit.
+Road: A dark bar sweeps across the path. As {who} asks for a seed from everyone in the light, a hand reaches out of the shadow and offers {name} a fistful of ripe fruit to stay still.
 In: With a tray of green shoots on each arm, {name} must keep both trays in the moving patch of sun until the shadow crosses the first flight of steps.
-Law: Half the toll buys grain for the shaded farms. Split the rest by hours on the stair. Give a sick pilgrim light for free. Anyone who sells that turn loses a place in the sun.
-Now: Uren wants to sell the last sunny hour to a city nursery. Vasa has cut handles into the dark shutters. The farmers are bringing axes to open the whole tower at midday.
+Law: Half the grain goes to families in the shade. Split the rest by hours on the stair. Give a sick walker first turn. Anyone who takes that turn loses a place in the sun.
+Now: Uren wants to sell the last sunny hour to a city nursery. Vasa has cut handles into the dark shutters. The farmers are bringing axes to cut the shadow loose at midday.
 ### The Price of High Sun
 the seedling queue | 2 | 1
 Find a rate the farmers can pay in seed. Count the shoots that turn green in one passage of the light. Keep a tenth of the first tray if you can quiet the queue.
@@ -657,7 +657,7 @@ Take a basket to the square under the mango tree. Offer the hand a green fruit i
 - The things overhead want the whole tree by its roots.
 ### A Window on Grass
 the third ridge | 6 | 3
-Lift the dark shutter by its grass handles. Prop it with a pilgrim's staff and let the lower valley get an hour of sun. The growers have offered a silver tael a minute.
+Lift the dark shutter by its grass handles. Prop it with a pilgrim's staff and let the lower valley get an hour of sun. The growers have offered a ripe mango for every minute you hold it.
 - The staff begins to sprout branches on the other side.
 - A farmer looking up sees his house coming down.
 - The light strikes a dry hillside piled with cut thatch.
@@ -763,7 +763,7 @@ debt collectors | force | Bitter Hill | wood | 1 4 | 6 body
 Boss: Pavi Lor | A woman of 44 with bark stains round her mouth. | She bought her own family's debt with money collected from the other growers for a common defence.
 Second: Taren Ish | A man of 60 whose hands shake until he starts peeling bark. | He kept the common purse's tally on the handle of Pavi's knife so she would carry the proof.
 They: Three pickers block a slope with baskets and take a shaving off every bundle that passes.
-Camp: The Scraped Orchard | White trunks stand in rows above a trench full of peelings. A hundred growers tip a pinch apiece into a pot where their creditor lies sweating in a sling.
+Camp: The Scraped Orchard | White trunks stand in rows above a trench full of peelings. A hundred growers tip a pinch apiece into a pot where their visitor from the salt rafts lies sweating in a sling.
 Known: They collect enough bark to keep the valley's new owner alive. His sons have promised to sell the farms separately the moment he dies.
 Road: A knife goes through the lashings of a bundle beside {name}. Holding out a cup, {who} demands the bitter share. The carrier opens his mouth to show the last strip keeping his fever down.
 In: On a tree already stripped once, {name} must lift enough inner bark to cover a copper without joining the two cuts or making the sap run clear.
@@ -813,7 +813,7 @@ Law: Midwives choose the next bed. Share the ferry takings with patients who can
 Now: Giri wants to unwrap the ferryman and let him grow old. Mina says the serpent has already paid for his next six years. The patients live on the fares and want a vote.
 ### A Fare in Scales
 the unattended ferry | 3 | 2
-Ride the empty boat across and count the scales in the fare bowl before anyone steps off. Find out who pays for the return trip and keep a day's takings in copper.
+Ride the empty boat across and count the scales in the fare bowl before anyone steps off. Find out who pays for the return trip and take the boat home tonight.
 - The boat sinks lower with each invisible passenger.
 - A scale in the bowl carries the ferryman's thumbprint.
 - The last passenger asks to be put off halfway.
@@ -928,18 +928,18 @@ Lay the fruit in a circle round the captain while we dance for the drowned. Watc
 
 ## The Plain Broth Men
 fugitive cooks | word | The Sunken Ford | water | 1 6 | 9 body
-Boss: Tavi Sor | A man of 38 who cooks with his eyes shut. | He devised a broth that lets a fighter miss one Bazaar meal and sold the recipe to both sides.
+Boss: Tavi Sor | A man of 38 who cooks with his eyes shut. | He devised a broth that lets a fighter miss one lodge meal and sold the recipe to both sides.
 Second: Lela Mur | A woman of 52 with a ladle cut short at the bowl. | She left the sour root out of the copy sent to the recruiters so their tasters would stay hungry.
 They: Two cooks carry a covered pot between them and feed a man walking backwards away from the smell.
 Camp: The Underbank Tables | Six tables hang beneath a shelf of earth. Each has a bowl nailed to it and a padded rail for a diner to grip until the hunger passes.
-Known: Their thin broth buys a few hours free of the Bazaar's appetite. A hundred fighters have asked for it on the same night as the great hiring feast.
+Known: Their thin broth buys a few hours free of the lodge's appetite. A hundred fighters have asked for it on the same night as the great hiring feast.
 Road: A man in a fighting coat offers {name} his whole purse for the smell of supper. Behind him {who} holds out a spoon and asks for a steady hand to take it away after one taste.
 In: While a hungry lodge hunter eats, {name} must keep time with his breathing and lift the bowl before his teeth close on the rim without spilling the broth.
 Law: Feed runaways before paying guests. Divide gifts among those who missed work to sit with diners. Give no hunter a name. A cook who sells a guest's whereabouts must go out and warn them in person.
 Now: Tavi wants to serve the hiring feast himself. Lela has discovered the recruiters tasting every pot. Half the cooks want to spend the last sour root getting their own families away.
 ### A Root Without Smell
 the spice rafts | 3 | 1
-Buy the sour root under a layer of crushed lime peel. Get it past the men who sniff every basket for the Bazaar. Bring back enough for six tables and take a bowl for a friend.
+Buy the sour root under a layer of crushed lime peel. Get it past the men who sniff every basket for the lodge. Bring back enough for six tables and take a bowl for a friend.
 - The seller has started grating the roots to prove their strength.
 - A hound trained on lime peel guards the spice rafts.
 - The last root has been promised to a fever cook.
@@ -951,7 +951,7 @@ Walk beside the hungry man facing away from our pot. Keep him talking about his 
 - His favourite meal is the one that first bound him.
 ### A Copy for the Cook
 the hiring kitchen | 5 | 2
-Slip into the hiring kitchen as a pot washer. Find the recipe hanging over the tasting fire and bring back the bottom half. I'll pay a gold tael to know which version they bought.
+Slip into the hiring kitchen as a pot washer. Find the recipe hanging over the tasting fire and bring back the bottom half. I'll stand your watch for a week to know which version they bought.
 - The head cook has learnt the last lines by heart.
 - A taster recognises the brand on a washer's wrist.
 - The paper is wrapped round a knife inside the firewood.
@@ -973,9 +973,9 @@ cliff roofers | word | Green Roof | height | 1 5 | 8 body
 Boss: Asha Tol | A woman of 36 who holds a bundle of reeds between her knees. | She took money to roof the ravine after seeing a flight of wounded garuda kin shelter there.
 Second: Puran Jes | A man of 61 with flight feathers cut level with his wrists. | He left a long seam loose so his people could fly out when their wings healed.
 They: Three roofers hanging from a branch pass a needle the length of a man's arm between them.
-Camp: The Leaf Ceiling | A roof stretches from cliff to cliff for half a day's walk. Rain runs along its ridge into a hundred bamboo pipes. Below it people light lamps at noon.
+Camp: The Leaf Ceiling | A sheet of leaves hangs over a crack in the cliff. Rain runs into bamboo pipes while the smoke creeps out below the ferns. Tila can roll the roof round one arm.
 Known: They hid a valley from the sky. The farms below are dry now and the water running off the roof has swept two villages off the opposite slope.
-Road: A pipe bursts above {name} and a stream pours out full of roof nails. With both hands on a sagging seam, {who} offers a copper a nail for every one recovered before the people below start climbing.
+Road: A pipe bursts above {name} and a stream pours out full of wooden pegs. With both hands on a sagging seam, {who} offers a strip of dried fruit for every one recovered before the people below start climbing.
 In: Hanging by the knees over running water, {name} must sew two sheets of fresh leaf together and keep a bowl beneath the joint dry through a full downpour.
 Law: Share wages by spans sewn and give a span free above every sick bed. Always lower a rope to a fallen worker. Whoever looks under a private roof must give the money back in person.
 Now: Asha wants to pierce the roof above the fields. Puran needs the whole seam open tonight. The drowned villages have sent climbers to cut the roof loose at both ends.
@@ -1015,7 +1015,7 @@ herd thieves | force | Little Reed | open | 1 4 | 7 spirit
 Boss: Pelu Aran | A man of 46 with a flute tucked into his beard. | He called the first herd underground to keep it from the tax men and cannot call it out.
 Second: Anvi Kol | A woman of 24 who puts her ear to the earth before sitting. | She has been milking the buried cows through hoofprints and feeding the milk to the buyers' calves.
 They: Two drovers take the bells off passing oxen and put an ear to each hollow clapper.
-Camp: The Pasture Floor | A fence surrounds a square mile of bare ground. Grass grows down into cracks. At dusk a thousand cattle lie down underneath and the whole pasture sinks a hand.
+Camp: The Pasture Floor | Grass grows down into cracks. At dusk the cattle lie down underneath and the whole pasture sinks a hand. The herders move their fire to whichever side comes up.
 Known: They steal the bells of animals sold twice. A bell rung on the right patch of earth brings an answer from the herd below.
 Road: The earth lifts under {name} and a low bellow shakes the grass. Reaching for a pack beast's bell, {who} demands silence. A farmer runs from the opposite fence ringing a whole string of them.
 In: With one flute hole stopped, {name} must lead a calf across the bare pasture by following its mother's answering steps and get both to stop at the same gate.
@@ -1183,7 +1183,7 @@ hearth carriers | word | The Long Kitchen | wood | 0 5 | 8 body
 Boss: Bela Korin | A woman of 58 with a baking brick tied across her back. | She kept a fire alive on the brick after the hungry ground took her whole village during supper.
 Second: Isan Tor | A man of 23 whose eyebrows are singed white. | He fed the fire a scrap of his father's mat and heard his father ask for the salt.
 They: Two runners pass a burning brick between them while a third sweeps up every fallen spark.
-Camp: The Moving Ovens | A line of hot bricks runs from the creek to the horizon. Each has a cook beside it. Far behind the last cook another line of fires keeps pace.
+Camp: The Moving Ovens | A line of hot stones runs from the creek to the horizon. Each has a cook beside it. Far behind the last cook another line of fires keeps pace.
 Known: They carry a thousand household fires ahead of the hungry ground. Now the families lost behind them are calling out what they want for supper.
 Road: A runner hands {name} a brick wrapped in wet leaves and drops to his knees. As {who} opens the bundle a voice inside asks for the burnt rice from the bottom of a familiar pot.
 In: At a running pace {name} must take a live coal from the first cook to the last in a folded leaf and come back with the leaf still green outside.
@@ -1225,12 +1225,12 @@ test thieves | word | Thread Market | height | 1 6 | 10 spirit
 Boss: Kavi Dem | A Vanara man of 49 with a counting cord wound round his tail. | He accepted a test theft against a vault where his family keeps the salt for its winter trade.
 Second: Nisa Vell | A human woman of 35 who wears her sandals on a neck string. | She paid a root doctor to put the vault to sleep so the theft would leave no scars.
 They: Two climbers drop out of a tree into a waiting cloth and count the fruit caught beside them.
-Camp: The Falling Ledger | High above the rafts a line of catch cloths stretches between living vaults. A clerk hangs under each cloth entering every fruit that falls on the account of its branch.
-Known: The Rope Courts hire them to rob a vault and give everything back. Last night the vault dropped all its fruit and three hundred families lost their savings.
-Road: A man lands in a cloth above {name} and a shower of fruit stones follows. Hanging upside down, {who} offers a silver tael for the one with a tooth mark before the clerks come down.
-In: From the underside of a swaying cloth {name} must lift a sealed purse off the top and replace it with the same weight of fruit before the clerk looks up.
-Law: Show the receipt before dividing a test fee. Give back everything that belonged inside the vault. A thief who pockets even a pip must climb to court carrying the whole crew's weight in stones.
-Now: Kavi wants to charge the losses to the court that hired him. Nisa thinks the fruit rolled into the sleeping roots. The clerks have started auctioning the catch cloths to pay the first claims.
+Camp: The Falling Ledger | Catch cloths stretch between the trees above the rafts. A climber hangs under each one. Ask her what fell and she can name the branch by the sound it made.
+Known: Seni asks them to steal a fruit and put it back before the picker notices. Last night a whole tree shook itself bare and three hundred families lost their next meal.
+Road: A man lands in a cloth above {name} and a shower of fruit stones follows. Hanging upside down, {who} offers a silver tael for the one with a tooth mark before the climbers come down.
+In: From the underside of a swaying cloth {name} must lift a sealed purse off the top and replace it with the same weight of fruit before the climber looks up.
+Law: Name the person who asked for the test. Give back everything the tree dropped. Pocket even a pip and you climb back carrying the whole crew's weight in stones.
+Now: Kavi wants Seni to feed the families. Nisa thinks the fruit rolled into the sleeping roots. The climbers have started cutting up the catch cloths to make digging bags.
 ### The Bitten Seal
 the market awnings | 3 | 1
 Find the stone with two square tooth marks. Fit it to the cracked wax on our receipt before the clerks melt it down. Prove who hired us and I'll split the test fee with you.
@@ -1393,8 +1393,8 @@ water raiders | force | Saptakunda | water | 2 6 | 10 body
 Boss: Madu Ler | A naga man of 57 with a white cup hanging from a blue belt. | He signed away his family's right to running water so a fever ward could keep its channel open.
 Second: Isha Toren | A woman of 48 with a midwife's cloth round her hair. | She diverted the channel through his sleeping room after finding him dry and scarcely breathing.
 They: Two raiders stop a water seller and pour his cups into a channel lined with blue cloth.
-Camp: The Running Rooms | Water runs through a row of reed rooms and out beneath a fever ward. In the last room a naga family sleeps in a trickle barely deep enough to wet the floor.
-Known: They empty every private water cart into the public run. Nagapora has threatened to close the supply to eleven villages until it gets the third well.
+Camp: The Running Rooms | Water runs down a row of folded leaves and drips through the fever slings. At the end a naga family sleeps in a trickle barely deep enough to wet their scales.
+Known: They empty every hoarded water gourd into the shared run. Nagapora has threatened to close the supply to eleven villages until it gets the third well.
 Road: A wet cloth drops over the yoke of a water carrier beside {name}. As {who} tips the first jar a midwife catches the stream in her cup. She says the second jar holds one patient's dose.
 In: At the cart ford {name} must take the drinking jars off a moving yoke and send the marked dose on to its patient without letting a drop enter the run.
 Law: Each room takes water to the first blue mark and passes the rest along. Leave prepared doses alone. Anyone who sells a cup from the run must carry water to the last room till the rains.
@@ -1418,13 +1418,13 @@ Put clean blue cloth under the floor and see where the water goes. Lift only one
 - A root beneath the room squeezes the cloth dry.
 - The missing water runs to a fever bed outside the ward.
 ### Closing the Chain
-the third well pavement | 5 | 3
+the flat rock at the third well | 5 | 3
 Loop the cart yokes through the gallery chain before the guards can lower it. Hold the well open for one round of cups. The waiting villages have promised a sack of rice apiece.
-- The chain lifts the paving as it goes down.
+- The chain lifts the rock as it goes down.
 - A water witness orders the first three cups thrown away.
 - The guards bring a cartload of their own sick.
 ### The Eleventh Village
-the delegates' bathing house | 7 | 2
+the meeting of the water carriers | 7 | 2
 Put eleven equal cups on the floor and let each delegate pour back what the village can spare. Get enough for the running rooms without pledging the well. You can keep the tribute silver if they agree.
 - The last delegate has brought an empty cup and a dying relative.
 - A lender claims every drop returned belongs to Nagapora.
@@ -1479,7 +1479,7 @@ Second: Tara Jhen | A woman of 39 with three wooden spoons tied to her elbow. | 
 They: Three fasting hunters take meat from a pack and lay it on the path to see which way it slides.
 Camp: The Flank Fires | Cooking fires stretch for a day's walk along a wooded hill. Every few hours the hill rolls on its side and the cooks carry their pots round to the top again.
 Known: They keep meat away from a sleeping beast big enough to carry a forest. Last night every missing hunter inside it called for a different dish from home.
-Road: A strip of dried meat slides from a stall towards {name}. Pinning it down with a spear, {who} demands every scrap in reach. Underfoot a man calls out that he's had nothing for three years.
+Road: A strip of dried meat slides from a rack towards {name}. Pinning it down with a spear, {who} demands every scrap in reach. Underfoot a man calls out that he's had nothing for three years.
 In: Beside a fresh kill {name} must fast until the meat begins sliding uphill, then follow it to the first opening in the flank and peg it down outside the lips.
 Law: Share the hides with the missing hunters' households. Eat only when a companion holds the spoon. Never feed a mouth in the hill. Anyone who does must stand the next watch against the teeth.
 Now: Rohin wants to send a rescue party in with supper. Tara wants to cook one rib and see who stops calling. The families have already started laying out their own favourite dishes.
@@ -1503,7 +1503,7 @@ Sit with Tara while she tastes the shaving she took from the rib. Take the spoon
 - A voice goes quiet when she swallows and starts again inside her.
 ### Hides for the Hungry
 the buyers' clearing | 5 | 1
-Trade the season's hides for plain rice before the Bazaar cooks arrive. Let the families weigh it on our hunting scales. Get them fed without beast meat and keep the finest spotted skin.
+Trade the season's hides for plain rice before the lodge cooks arrive. Let the families weigh it on our hunting scales. Get them fed without beast meat and keep the finest spotted skin.
 - The buyer offers twice the price in hot dinners.
 - A hide has grown a row of little mouths along its edge.
 - The families want to send the rice into the hill.

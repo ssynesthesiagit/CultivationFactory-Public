@@ -391,7 +391,7 @@ Look: A charcoal map under the plate shows a narrow gap between the teeth of the
 See: A tree stands knee deep in a spring behind a gate thick with iron fruit. Roots work in every hole. High in the fork a man's hands open and shut. When somebody takes one, a root draws back and a new bud begins to choke the flow.
 Wants: Tsunagi wants to see what delayed his sister. His relief must keep water running through a swelling of buds.
 End: Take his place | The tree walks to the sea. Roots start through the new keeper's heels. The beach keeps its water. | The keeper feels blockages anywhere along the run.
-End: Break the gate open | The spring tears out the orchard and buries the lower bridges in iron. The beach gets a flood of sweet water and then a trickle. | The flood bears up a fortune in fruit and a pair of wooden hands.
+End: Break the gate open | The spring tears out the orchard and buries the lower bridges in iron. The beach gets a flood of sweet water and then a trickle. | The flood bears up a fortune in fruit and a pair of wooden hands. | A pair of wooden hands
 End: Show him where his sister lies | He stays and grows a branch above her wreck. It drinks half the wash water, costing poorer washers their jobs. | He sends a pear for her grave.
 
 ### Missions
@@ -402,7 +402,7 @@ End: Show him where his sister lies | He stays and grows a branch above her wrec
 - Mutsuna the iron buyer | "Get to the Freight Office before my partners. Mark what still hangs there." | floor 3 | reach The Freight Office | 1 GT | She can collect passage money from descendants of the pickers if she gets the tags.
 - Yorito the fruit seller | "Clear the monkeys off my stall. They have started giving credit." | floor 3 | clear macaque | a jar of vinegar | His own mother taught them to sell while he slept and takes the takings.
 - Chiyoka the armourer | "Find Tamekichi. Tell him his shoulders are broad enough already." | floor 4 | find Tamekichi | a fitted breastplate | She made the collar to keep him upright after an injury and has been practising how to undo it on herself.
-- Kanezumi the wrestling judge | "I left my fan under the champions. Bring it before they come up." | floor 5 | bring folded fan | a season at the bouts | He took money from both and wrote the sums inside.
+- Kanezumi the wrestling judge | "I left my fan under the champions. Bring it before they come up." | floor 5 | bring folded fan | owed a season at the bouts | He took money from both and wrote the sums inside.
 - Kumeno the shrine carpenter | "Please draw the course of the roots. I have a grave to build where the tree can reach it." | floor 5 | chart | a cedar chest | Her family took Koyori to sea and has kept a place for her ever since.
 - Kikumi the knife grinder | "Bring me a boot that can walk. I can sell its mate by supper." | floor 4 | bring walking boot | a fine whetstone | Her customer wants to send a boot to kick his brother without breaking a promise to stay home.
 
@@ -799,18 +799,18 @@ Look: The other eye has been painted looking inward.
 ### The Heart: The Walk Around the Lamp
 See: Every time the heron stoops, a little door in its breast swings open. Inside, black water rushes from side to side below a lamp on a hook. A woman's sandals have worn hollows in the ledge. The bird sets down its foot wherever the lamp points.
 Wants: The heron wants to drink clean water and put its foot down for good. It will follow a steady light anywhere. If the beak opens over the town's spring the poison will run back into it.
-End: Carry the lamp out towards the sea | The bird walks through the towpath and empties itself offshore. The spring clears. Fishing families must leave the poisoned inlet. | A white feather shelters a whole boat from rain.
+End: Carry the lamp out towards the sea | The bird walks through the towpath and empties itself offshore. The spring clears. Fishing families must leave the poisoned inlet. | A white feather shelters a whole boat from rain. | A white feather that keeps rain off a boat
 End: Quench the lamp inside | The bird kneels over the spring and sets into a hill of porcelain. The poison stays sealed inside. Small Cups must buy water from passing boats. | Asayo's lamp gives its last steady light to a traveller's wick.
 End: Lead the bird to empty its belly on the hot quarry floor | The bitter steam drives everyone out of the lower caves. The bird stays awake to keep strangers off the poisonous salt. | The grateful potters offer a share in the new salt trade with clan tasters.
 
 ### Missions
 - Mizueha the wig dresser | "Bring me the barber's little roof. My customers keep losing their hair in the rinse." | floor 1 | bring paper roof | a box of hair oil | She wants a shower gentle enough to leave hired hair in place through a bow.
-- Tomikura the groom | "Draw me the ground under the horses. I need to know where the roof is thin." | floor 1 | chart | a ride home | He plans to drop a rival's prize cart through the clay during a sale.
-- Ibukino the soap cutter | "Please find Masuna. Say her girl can taste the difference now." | floor 2 | find Masuna | a winter of washing | Her daughter can tell clean water from bitter by smell and need never risk a swallow.
+- Tomikura the groom | "Draw me the ground under the horses. I need to know where the roof is thin." | floor 1 | chart | owed a ride home | He plans to drop a rival's prize cart through the clay during a sale.
+- Ibukino the soap cutter | "Please find Masuna. Say her girl can taste the difference now." | floor 2 | find Masuna | owed a winter of washing | Her daughter can tell clean water from bitter by smell and need never risk a swallow.
 - Seimaru the court cook | "Bring me a slice of blue soap with a wrist on it." | floor 2 | bring printed soap | a silver ladle | He means to charge the disguised visitor for keeping quiet.
 - Mitsukane the bed maker | "Clear the singers out of my pillows. The patients are starting to answer." | floor 3 | clear cicada | a folding bed | His cheap green bed legs have taken root and he hopes to sell the fruit.
 - Toshiharu the lens grinder | "Watch my sister while she takes down the hot glass. She has only the use of one eye." | floor 3 | guard 4 | a burning lens | He sold the other lens she needed to work safely and is afraid to tell her.
-- Hayase the boat broker | "Find Sukeyori. Tell him I shall accept the pan in lieu of my boat." | floor 4 | find Sukeyori | a canal passage | The pan belongs to the clan and will fetch far more than a wrecked boat.
-- Shigefusa of the Shrine of Dregs | "Trace the fresh water for me. The shrine has begun asking for more than I can carry." | floor 4 | chart | a place at the shrine well | He has been giving his own drinking water to the spirit and has a fever.
-- Ayagiri of the Lip School | "Reach The Song Doctor before the potters do. Ask him to keep the pauses in." | floor 5 | reach The Song Doctor | a lesson in silent pouring | She recognises her mother's old work song and wants to hear where she stopped for breath.
+- Hayase the boat broker | "Find Sukeyori. Tell him I shall accept the pan in lieu of my boat." | floor 4 | find Sukeyori | owed a canal passage | The pan belongs to the clan and will fetch far more than a wrecked boat.
+- Shigefusa of the Shrine of Dregs | "Trace the fresh water for me. The shrine has begun asking for more than I can carry." | floor 4 | chart | owed a place at the shrine well | He has been giving his own drinking water to the spirit and has a fever.
+- Ayagiri of the Lip School | "Reach The Song Doctor before the potters do. Ask him to keep the pauses in." | floor 5 | reach The Song Doctor | owed a lesson in silent pouring | She recognises her mother's old work song and wants to hear where she stopped for breath.
 - Mitsukinu the shard sorter | "Bring me a chip of the white knee. A guest is waiting with the other half." | floor 5 | bring knee chip | a matched porcelain service | A joker has brought a piece as big as a cart. She intends to make him pay for the whole repair.

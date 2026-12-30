@@ -332,7 +332,7 @@ def stranger(world: World, land: dict, what: str, level: int, age: int, place: i
         words = f"{what[0].upper()}{what[1:].removesuffix(', cultivator').rstrip('.')}. One of the dead of the {court['sect']}, in {wear}. Dry skin drawn tight across the teeth. Silent, following the living keeper, defending itself if left without orders."
         return world.thing(world.add("person", name, words, hidden=hidden, place=place, region=land["key"], data={"is": "salted_dead", "file": court["sect"], "level": level, "dao": "Way of Death", **more}))
     if land["key"] == "jambudvipa" and "jungle" in mortal.LANDS and town in ("Saptakunda", "Vanara-Kosha", "Kadalivana", "Mahanadi Watch") and level:
-        more.setdefault("path", dao.walks({"region": "jungle"}))
+        more = {"path": dao.walks({"region": "jungle"}), "dao": mortal.chance.choice(dao.common(land["key"])), **more}
     name, words = mortal.stranger(mortal.chance, land, taken, age, town)
     if (kin := words.partition(" ")[0]) in peoples.beast.PEOPLES:
         more["is"] = kin
@@ -344,6 +344,8 @@ def stranger(world: World, land: dict, what: str, level: int, age: int, place: i
 def _held(world: World, land: dict, day: int) -> None:
     """A great day that no player had a part in: somebody won, somebody bought, somebody came back with something."""
     if not (what := great(day * DAY)):
+        return
+    if land["key"] == "jungle" and what == "sale":
         return
     lives = {one["data"]["sect"] for one in world.things("kind='player' AND state='' AND region=? AND json_extract(data,'$.house') IS NOT NULL", land["key"])}
     others = [mortal.region(house) for house in houses.every(land["key"]) if house in lives]

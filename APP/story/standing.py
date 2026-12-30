@@ -163,6 +163,12 @@ def of(scene) -> dict | None:
         kind |= sect.stands(scene.actor) | {"pay": PAY | kind["pay"]}
     if "pay" in kind:
         kind["pay"] = purse.wages(scene.actor["body"]["level"], kind["pay"])
+    if "pay" in kind and jungle.inside(scene):
+        kind.update(offers="Work that {clerk} needs a hand with at {at}", took="has agreed to help {clerk}",
+                    won="{clerk} remembers what {name} did and returns the favour with {pay}",
+                    lost="{clerk} asks {name} where the work went wrong")
+        if rank == "sectless":
+            kind.update(unit="hours", costs=dict(pill=6, reading=2, chamber=4))
     return kind
 
 
@@ -173,12 +179,14 @@ def gives(scene, town: str = "", crew: dict | None = None) -> dict:
         title, has = crew["title"], scene.actor["data"].get("crew")
         boss = scene.world.thing(bands.heads(scene.world, title)["boss"])
         share = bands.SHARES[has["rank"]] if has and has["title"] == title else 0
-        return CREW | {"unit": "GT", "band": title, "clerk": boss and boss["name"], "at": crew["camp"].partition(" | ")[0], "errands": title,
+        return CREW | {"unit": "hours" if jungle.inside(scene) else "GT", "band": title, "clerk": boss and boss["name"], "at": crew["camp"].partition(" | ")[0], "errands": title,
                                    "pay": {danger: pay * share for danger, pay in purse.wages(crew["levels"][-1], PAY).items()}, "offers": "JOBS FOR {band}" if share else "HOW TO JOIN {band}"}
     if not town or "pay" not in of(scene):
         return of(scene) | ({"at": town} if town else {})
     keeper = atlas.cities(scene.land["house"])[town]["keeper"].partition(" | ")[0]
     gone = (scene.world.named(keeper, "person") or {"state": ""})["state"]
+    if jungle.inside(scene):
+        return of(scene) | dict(unit="hours", at=town, town=town, clerk=keeper)
     return {**KINDS["sectless"], "pay": purse.wages(scene.actor["body"]["level"], PAY), "at": town, "town": town, "clerk": f"whoever has taken over from {keeper}" if gone else keeper}
 
 
@@ -331,7 +339,7 @@ def offers(scene) -> str:
     kind, every = gives(scene, away(scene)), board(scene)
     rows = [f"- {one['title']} ({one['place']}{', ' * ('pay' in kind and 'own' not in one) + _worth(kind, one)}): {one['about']}" for one in every]
     counter = inns.here(scene, "shops")
-    if every and "unit" in kind and "town" not in kind and "band" not in kind and not counter:
+    if every and purse.place(scene) and "unit" in kind and "town" not in kind and "band" not in kind and not counter:
         if mine := list(filter(treasures.tradable, treasures.among(scene.items(scene.actor["id"])))):
             rows.append(f"{kind['clerk']} buys what {scene.actor['name']} has: " + ", ".join(f"{item['name']} ({_brings(scene, item)})" for item in mine))
         rows.append(f"{kind['clerk']} is out of {(want := herbs.wanted(scene))['plant']} this week, which grows near {want['town']}, and gives {_brings(scene, herbs.lot(want))} to whoever brings one.")
@@ -627,6 +635,8 @@ def _done(scene, on: dict, more: int = 0) -> bool:
 
 
 def _worth(kind: dict, errand: dict) -> str:
+    if kind.get("unit") == "hours":
+        return "a twist of salt"
     return f"{kind['pay'][errand['danger']]:g} {kind['unit']}" if "pay" in kind and "at" not in errand and "own" not in errand else ""
 
 
@@ -816,12 +826,18 @@ def rid(scene, road: dict) -> list[dict]:
 def has(scene) -> int | float:
     """What the character can pay with here."""
     data, unit = scene.actor["data"], of(scene).get("unit")
-    return 0 if not unit else data.get("merit", 0) if unit == "merit" else data["coin"] / mortal.COINS[unit]
+    return 0 if not unit or unit == "hours" else data.get("merit", 0) if unit == "merit" else data["coin"] / mortal.COINS[unit]
 
 
 def pay(scene, marks: list[dict], amount: int | float, what: str, unit: str = "") -> None:
     """Merit for a disciple, coin for anybody else and for work in another town; what they pay is below 0."""
     unit = unit or of(scene)["unit"]
+    if unit == "hours" and amount < 0:
+        scene.on_time(marks, f"{-amount} hours")
+        marks.append({"type": "done", "text": f"{-amount} hours carrying water for {what}"})
+        return
+    if unit == "hours":
+        return jungle.share(scene, marks, scene.actor, f"for {what}")
     (scene.on_merit if unit == "merit" else scene.on_coin)(marks, scene.actor["name"], f"{amount:+g} {unit}", f"for {what}")
 
 
@@ -840,12 +856,14 @@ def digest(one, marks, points):
 def swallow(scene, marks: list[dict]) -> tuple[dict | None, str]:
     """A cultivation pill. The first at a level goes through a body and out of it; every other finds the dregs of the last, and may stay as well."""
     one, kind, way = scene.actor, of(scene), dao.every()[dao.leads(scene.actor)]
-    if has(scene) < kind["costs"]["pill"]:
+    if kind["unit"] != "hours" and has(scene) < kind["costs"]["pill"]:
         return None, ""
     pay(scene, marks, -kind["costs"]["pill"], "a cultivation pill")
     roll = digest(one, marks, PILL_GAIN)
     scene.on_time(marks, "10 minutes")
     came = " The dregs stay in the body." if roll and not roll["passed"] else ""
+    if jungle.inside(scene):
+        return roll, f"({kind['clerk']} chewed a bitter root into a pill for {one['name']} in return for service. Show what ten minutes of it does under the tongue.{came})"
     return roll, (f"({one['name']} bought a cultivation pill at {kind['at']} for {kind['costs']['pill']} {kind['unit']}, found a quiet corner, swallowed it and meditated on it for ten minutes. It is {clock_label(scene.world.now)}. "
                   f"Write what it tastes of, what it does in the body, in the image of {way['nature']}, and who has been watching.{came})")
 
@@ -980,10 +998,14 @@ def study(scene, marks: list[dict], question: str, meaning) -> str:
         pay(scene, marks, -paid, f"two hours in {kind['books']}: {question}")
     else:
         sect.of(scene.actor)["reads"] -= 1
-    scene.on_go(marks, kind["books"])
+    if not jungle.inside(scene):
+        scene.on_go(marks, kind["books"])
     scene.on_time(marks, "2 hours")
     from . import ages
-    if past := ages.study(scene, question):
+    past = ages.study(scene, question)
+    if jungle.inside(scene):
+        return f"({kind['clerk']} takes two hours over this question while they work together. {question} Give one relevant answer in a remembered voice, even a Secret. Name who heard it. If nobody knows, say who died with the missing verse. {past or held or pages[0]})"
+    if past:
         return f"({scene.actor['name']} spent two hours in {kind['books']}. Here is what they learned. {past})"
     found = (f"This is what there is to find:\n{held}\nTake the one page that answers the question, and pass over the others as if they were not here. This once what follows Secret: on that page comes out as well, "
              "as a fact. Write where it stands, in an old ledger, a margin, a letter filed in the wrong year, and quote it, plain enough to act on. If none of them has anything to do with the question, write instead what has been cut out or burned, and who had it last." if held else
@@ -1236,7 +1258,7 @@ def cultivate(scene, marks: list[dict], chosen: str, answer: str = "") -> tuple[
     sits = f"found a quiet place at {scene.place['name']}"
     if where == "chamber":
         pay(scene, marks, -kind["costs"]["chamber"], f"{many(hours)} in {kind['chamber']}")
-        sits = f"shut the door of {kind['chamber']} behind them"
+        sits = "had a friend keep watch" if jungle.inside(scene) else f"shut the door of {kind['chamber']} behind them"
     elif cave:
         sits = f"sat down in a room of their own, {cave}"
     if where == "chamber" or cave:
@@ -1288,7 +1310,10 @@ def prepare(scene, marks: list[dict], how: str) -> tuple[dict | None, str]:
         return None, f"({name} asked {friend['name']} to stand guard when they go for the {mortal.REALMS[mortal.realm(one['body']['level'] + 1)]}, and {friend['name']} has said yes. Whoever stands between Heaven and somebody else is struck in their place, once, and both know it. An hour has passed. Write how it was asked, and what {friend['name']} said to it and wants in return.)"
     skill = max(READIES[how]["by"], key=lambda skill: mortal.able(one, skill)[2])
     if how == "ward":
-        scene.on_coin(marks, name, f"-{WARD} CC", "for what a ward is laid with")
+        if jungle.inside(scene):
+            scene.on_time(marks, "2 hours")
+        else:
+            scene.on_coin(marks, name, f"-{WARD} CC", "for what a ward is laid with")
     scene.on_time(marks, READIES[how]["takes"])
     roll = mortal.check(one, skill, 13)
     if roll["passed"]:
@@ -1349,7 +1374,7 @@ def _readies(scene) -> list[dict]:
     ready, friend, mine, guard = scene.actor["data"].get("ready", {}), scene.friend(), scene.actor["data"]["coin"], realm.guard(scene)
     return [{"how": "guard", "text": f"{guard['name']} will stand guard and take the first blow that is meant for you." if guard else f"{friend['name']} could stand guard. They take the first blow that is meant for you, and every later one is heavier." if friend else
              f"{ready['guard']['name']} has said yes, and {'has died since' if scene.world.thing(ready['guard']['id'])['state'] else 'is too far away now'}." if "guard" in ready else "Nobody is here who would stand between you and Heaven.", "act": "" if guard or not friend else f"Ask {friend['name']}", "can": True},
-            {"how": "ward", "text": "A ward lies ready. It takes half of the first blow." if "ward" in ready else "A ward takes half of the first blow. Laying it takes eight hours, and Arcana or Cultivation against 13.", "act": "" if "ward" in ready else f"Lay it, {mortal.coins(WARD)}", "can": mine >= WARD},
+            {"how": "ward", "text": "A ward lies ready. It takes half of the first blow." if "ward" in ready else "A ward takes half of the first blow. Laying it takes eight hours, and Arcana or Cultivation against 13.", "act": "" if "ward" in ready else "Gather the materials for two hours and lay it" if jungle.inside(scene) else f"Lay it, {mortal.coins(WARD)}", "can": jungle.inside(scene) or mine >= WARD},
             {"how": "read", "text": f"You have read the sky. It will come as {realm.said(ready['read']['forms'])}, and the first answer is easier." if "read" in ready else "Two hours under the open sky show what is coming, and make the first answer easier: Nature, Religion or Perception against 13.",
              "act": "" if "read" in ready else "Read the sky", "can": True}]
 
@@ -1378,7 +1403,7 @@ def view(scene) -> dict | None:
             "shares": SHARES[(how := dao.method(one))["shares"]].format(**how) if len(fed) > 1 else "", "works": fed[0] if len(fed) > 1 and how["shares"] == "OWNER_DISTRIBUTED" else "",
             "camp": giver.get("band"), "city": town and unit and {"name": town, "clerk": giver["clerk"]}, "errand": forbidden.status(scene, on, room) if on and "price" in on["is"] else on and {"title": on["title"], "room": room, "about": on["is"]["about"], "law": on["part"] > 1 and on["is"].get("law"), "mate": scene.world.thing(on["mate"])["name"], "lead": lead is not one and lead["name"], "far": "level" in on, "alone": "own" in on["is"], "own": lead is one and "own" in on["is"] and {key: OWN[on["is"]["own"]][key].format(what=on["is"]["what"]) for key in ("head", "else")}},
             "board": [] if on or "market" in scene.party["data"] else [shown(errand) for errand in board(scene)], "books": kind.get("books"), "chamber": kind.get("chamber"),
-            "costs": {what: {"text": f"{cost} {unit}" if cost else "for nothing", "can": mine >= cost} for what, cost in kind.get("costs", {}).items()},
+            "costs": {what: {"text": f"{cost} {unit}" if cost else "for nothing", "can": unit == "hours" or mine >= cost} for what, cost in kind.get("costs", {}).items()},
             "shelf": [{"name": each["name"], "use": each.get("use"), "text": treasures.text(each), "cost": {"text": _says(money, each["cost"]), "can": funds >= (each["cost"] if money == "merit" else each["worth"])}} for each in wares],
-            "wants": {"sorts": kind.get("wants", []), "plant": (want := herbs.wanted(scene))["plant"], "town": want["town"], "title": want["title"], "worth": _brings(scene, herbs.lot(want))} if here and unit else None,
+            "wants": {"sorts": kind.get("wants", []), "plant": (want := herbs.wanted(scene))["plant"], "town": want["town"], "title": want["title"], "worth": _brings(scene, herbs.lot(want))} if here and selling else None,
             "buys": {item["name"]: _brings(scene, item) for item in treasures.among(scene.items(one["id"])) if treasures.tradable(item)} if selling else {}}

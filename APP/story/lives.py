@@ -4,7 +4,7 @@ from pathlib import Path
 from random import Random
 import re
 
-from . import danger, families, great, lessons, mortal, purse, sagas
+from . import danger, families, great, jungle, lessons, mortal, purse, sagas
 from .world import DAY
 
 JUDGE = """Which of these deeds does the player actually do? NO if unrelated, just asking or considering.
@@ -256,7 +256,8 @@ def act(scene, marks, choice):
         roll = mortal.staked(scene.check(ability, danger.EASE[ease], edge, words=words), step["name"])
         scene.passes(world.now + 3 * DAY)
         pay = purse.earned(scene, marks, state, step["pay"], 3, step["name"])
-        result = f"Three days pass. Pay settled, {pay} copper. {good if roll['passed'] else bad}"
+        wages = "They shared salt." if jungle.inside(scene) else f"Pay settled, {pay} copper."
+        result = f"Three days pass. {wages} {good if roll['passed'] else bad}"
         if not roll["passed"]:
             gain = 0
     else:

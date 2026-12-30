@@ -263,7 +263,7 @@ def _ways(scene, one, state, name):
     passed = hero["data"].get("passed", {}).get(str(state["places"][name])) == state["sides"].get(side, 0)
     trusted = bond >= 2 or bond > 0 and side in state["friends"]
     for to, how in one["rooms"][name]["ways"].items():
-        price, low = _price(how), how.lower()
+        price, low = 0 if one["land"] == "jungle" else _price(how), how.lower()
         if re.search(r"hour of (the )?fall|during the fall", low):
             shut = high and hour == 12
         elif re.search(r"only at night|after dusk|by night", low):
@@ -309,6 +309,9 @@ def _enter(scene, marks, choice):
     name, hint = one["entries"][gate]
     hint = _local(one, hint)
     price, town = _price(hint), _district(one["land"], title)["town"]
+    if one["land"] == "jungle" and price:
+        scene.on_time(marks, "2 hours")
+        price = 0
     poor = price > scene.actor["data"]["coin"]  # the road is open to them, only the door is not
     if price and not poor:
         scene.on_coin(marks, scene.actor["name"], f"-{price} CC", title)
@@ -350,6 +353,9 @@ def _live(scene, marks, one, room, state, choice):
         return roll, f"(They find and keep {item['name']}. Show where it was hidden. {_local(one, room['Worth'])})"
     if choice == WORK:
         world.feels(state["sides"][side], hero["id"], 1, "worked a full shift")
+        if one["land"] == "jungle":
+            mortal.heal(hero, 1)
+            return None, f"({hero['name']} worked eight hours with {side}. They shared supper and tended a wound. They remember the name.)"
         scene.on_coin(marks, hero["name"], f"+{one['wage']} CC", side)
         return None, f"({hero['name']} worked eight hours for {side}, earning {one['wage']} CC. They remember the name.)"
     if choice == MEAL:
@@ -410,6 +416,9 @@ def _offers(scene, one, state, room):
         yield TAKE, "", "search for an hour"
     side = state["holds"][name]
     if side in state["sides"] and any(p["data"].get("side_of") == state["sides"][side] for p in scene.people()):
+        if one["land"] == "jungle":
+            yield WORK, "", f"eight hours with {side} for supper and care"
+            return
         yield WORK, "", f"eight hours for {side}, {one['wage']} CC"
         cost = sagas.prices(scene)("food meal", one["meal"])
         if hero["data"]["coin"] >= cost:

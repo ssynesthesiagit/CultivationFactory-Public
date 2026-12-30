@@ -34,10 +34,10 @@ Left there: to dry a handful of spice in one breath
 ## The Brides' Hidden Quay
 5 | down the back of a waterfall that parts for an empty punt
 Boatman Vasu | A man of 35 wears a wedding wreath gone brown. | He promised both banks the first crossing for their brides and has kept the two parties apart for nine days.
-Two hundred wedding boats lie packed under the falls. Beyond them the channel runs between cliffs hung with broken paddles. For thirty years the bank that lands a bride first has had the right to collect the toll on every load of salt.
+Two hundred wedding boats lie packed under the falls. Beyond them the channel runs between cliffs hung with broken paddles. For thirty years the bank that lands a bride first has taken the first pinch from every load of salt.
 - The brides have hired one punt between them. Both fathers offer cattle to whoever cuts it in half.
 - A grandmother recognises the paddle that killed her son. She wants its owner brought aboard before she will sing.
-- The toll pays for the flood drums. The drummers will sink any boat that tries to land for free.
+- The drummers need that salt to keep their hides from rotting. They have stretched a spare hide across the landing.
 Left there: to turn a punt in its own length under falling water
 
 ## The Blue Hem
@@ -53,7 +53,7 @@ Left there: to undo a wet seam with a thumbnail
 18 | up a charred root through a hole left by a fallen hearthstone
 Grandfather Hema | A man of 88 picks soot out of his rice. | He grafted a twig from each burnt village onto a single fig so the dead could find their way home.
 There are cooking fires on every branch as far as the rain allows one to see. The dead of six valleys are making supper. Where a family has died out the branch drops low enough to put its fire to the roofs below.
-- Hema offers a whole village's land to anyone willing to eat with its last dead woman every evening.
+- Hema offers the way to a garden that feeds a whole village to anyone willing to eat with its last dead woman every evening.
 - An army has burnt its way upriver. A thousand new fires bend the crown towards the dry grass.
 - One branch bears the kitchens of people still alive. A girl of 19 recognises the pot she broke this morning.
 Left there: to tell by the smoke how many eat at a fire
@@ -99,7 +99,7 @@ Left there: to spread weight over grass too soft to stand on
 Potter Binu | A boy of 17 holds a bowl against his ear. | He sealed his master's last breath in the bowl to prove the old man asked to be carried home.
 Inside the elephant there is room for two people and a stack of bowls. A voice in each gives a different village as home. Outside, the ash walkers are loading the master's bones for the long walk south.
 - Binu knows his master's laugh. He needs somebody who can make a dead man laugh before the herd leaves.
-- His master's widow offers the shop for the bowl that says she can bury him beside her first husband.
+- His master's widow offers the last of his red clay for the bowl that says she can bury him beside her first husband.
 - A bowl cracks and a living potter outside falls gasping. His breath is caught in the next one down.
 Left there: to tell two voices apart through a clay wall
 
@@ -144,7 +144,7 @@ Left there: to tie off a ladder with one knee
 Sailmaker Giri | A man of 38 bites through thread with filed teeth. | He planted the torn sail of a Sun barge to grow cloth for the widows who sew for him.
 A forest of red canvas stretches out past the mouth of the river. Each new sail fills with the same wind as its parent. The barge turns at anchor. Along the shore a thousand roots wrench sideways in the mud.
 - The captain is setting out to sea. Giri needs a swimmer to take the parent sail down before the bank tears loose.
-- The widows want to cut their wages off the trees. A patrol can see every cut appear on the barge.
+- The widows want to cut their share off the trees. A patrol can see every cut appear on the barge.
 - A river clan has sewn a steering rope through the forest. They offer a fortune for a turn towards the forts.
 Left there: to stitch a sail while it draws wind
 
@@ -212,13 +212,13 @@ Inside the fork a canoe hangs above a patch of clear water. A man asleep in the 
 Left there: to slip a hook free by pushing it a hair deeper
 
 ## The Court Beneath the Purses
-18 | down the inside of a hollow pillar where a fruit stone falls for a long time
-Court Usher Pati | A man of 49 catches falling stones in a net. | He sold a creditor the right to speak first in every case heard below and spent the fee on a bridge.
-Beneath the Rope Courts of Vanara-Kosha the roots form a second court. A million little hands reach out of the wood for the stones that seal the purses above. With each verdict a living vault opens somewhere in the canopy and drops its contents.
-- A thief has brought a receipt for a test theft of the entire city. The roots are trying to lift it clear.
-- The creditor demands every tree on the western bank. Pati will give up his net if the bridge families get safe passage.
-- A woman appeals in the hand signs of the deaf. A million hands answer and the vaults begin to shut on the clerks.
-Left there: to catch a falling coin in a fold of cloth without a sound
+18 | drop a fruit stone through the rope floor and climb down after the sound
+Court Usher Pati | A man of 49 catches falling stones in a net. | He promised a bridge maker first pick of every tree the Vanara visit. He needed a way to get his father across.
+The Vanara call the net they sit on to hear quarrels the Rope Courts. They took it away yesterday. A million little hands in the roots below still pass fruit stones from palm to palm. Say who ought to eat first and a tree empties its whole crop on their head.
+- A thief has said his own name. He is up to his chin in fruit and the hard nuts have yet to fall.
+- The bridge maker demands every tree on the western bank. Pati will give up his net if the bridge families get safe passage.
+- A woman appeals in the hand signs of the deaf. A million hands answer and the men who spoke against her lose their grip on the branches.
+Left there: to catch a falling seed in a fold of cloth without a sound
 
 ## The Accused Man's Bunk
 2 | under a curl of bark where a sleeping mat slides out at dusk
@@ -231,9 +231,9 @@ Left there: to roll a sleeping person onto a narrow ledge
 
 ## The Narrow Monsoon
 8 | through a band of rain no wider than a man's shoulders
-Bone Turner Sovan | A man of 57 has a fork of bone stuck through his ear. | He turned six warning towers towards his dry fields and drew the rain off the rest of the watershed.
+Bone Turner Sovan | A man of 57 has a fork of bone stuck through his ear. | He turned six rain bones in their forks towards his dry rice and drew the rain off the rest of the watershed.
 Inside the rain a straight wet road runs from the mountains to the sea. Every stream it crosses runs along it. On either side people dig in dry gravel for drinking water. A buffalo swept in at the bend comes past in pieces.
-- Sovan will turn the towers back when his rice flowers. A line of thirsty elephants has reached his first tower.
+- Sovan will turn the bones back when his rice flowers. A line of thirsty elephants has reached the tree that holds the first bone.
 - A boat full of healers needs to cross. A fallen trunk spans the rain for as long as its roots hold.
 - The sky takes two short breaths. The rain runs uphill and carries the coast's salt pans with it.
 Left there: to hear a change in the rain through a strip of bone
@@ -280,7 +280,7 @@ Stick Maker Jori | A man of 39 has a blue stripe across his lower lip. | He holl
 In the middle of the pile a drummer blows on his hands. There is frost on the stick and a little heap of dead frogs beneath it. Outside, men are waiting for the beat that tells them which bank to attack.
 - The drummer needs warm hands to sound the truce. Jori has used up all his dry kindling keeping him alive.
 - Jori's brothers have changed banks in the night. Both sides have sent a runner for the stick.
-- A live frog in the hollow gives the missing beat that sends the elephants home. A handler offers his wages for it.
+- A live frog in the hollow gives the missing beat that sends the elephants home. A handler offers the only whistle his cow will follow for it.
 Left there: to deaden a drumstick with a palmful of sand
 
 ## The Sleeping Vein
@@ -401,8 +401,8 @@ Below the net a green valley hangs over white water. Each house rests in a separ
 Left there: to mend a loaded net one loop at a time
 
 ## The Tin Mirror Bed
-3 | behind a sheet of polished tin at the back of a bathing stall in Saptakunda
-Bath Maid Renu | A woman of 20 holds a cup against the mirror. | She gave her own dose to a pilgrim who could not pay and put plain water in the cup for inspection.
+3 | follow a flash under the water at Saptakunda to a sheet of tin caught in the roots
+Bath Maid Renu | A woman of 20 holds a cup against the mirror. | She gave her own dose to a swimmer who had come alone and filled her cup with water to fool her sister.
 Behind the tin lies a dry bed. A man on it is drowning in mouthfuls of clear water. In the mirror he is still in the third well, swimming hard towards a rope that somebody keeps pulling away.
 - The witness can pull him out by his reflection. She needs a swimmer willing to go under the bed in his place.
 - Renu recognises her own hands on the rope. Every time she lifts the cup the man slips further down.
@@ -502,10 +502,10 @@ Left there: to sign a drumbeat with two fingers
 ## The Country Under Canvas
 8 | under the torn corner of a rain sheet caught high in the canopy
 Rope Walker Somu | A man of 33 has a little brass weight on each ankle. | He stretched the sheet over a ravine to hide the villages from the air and let his cousins build on top.
-A town of light bamboo houses rides the folds of the sheet. Through the tear one can see cooking fires a long way below. Rain has pooled in the middle to the depth of a tall tree and the houses are drifting together.
-- The upper families want to cut a drain. The water will fall straight onto the lower village's only granary.
+A camp of light bamboo shelters rides the folds of the sheet. Through the tear one can see cooking fires a long way below. Rain has pooled in the middle to the depth of a tall tree and the houses are drifting together.
+- The upper families want to cut a drain. The water will fall straight onto the seed the lower camp has just spread out to dry.
 - A patrol from the heights offers strong new ropes for a clear view of the fires below.
-- Somu's cousins have tied the houses to a passing herd of sky beasts. The first beasts are rising for the night.
+- Somu's cousins have tied the shelters to a passing herd of sky beasts. The first beasts are rising for the night.
 Left there: to walk a slack line by swinging a small weight
 
 ## The Burnt Heel
@@ -523,7 +523,7 @@ Head Cook Daman | A man of 58 carries a tasting spoon as long as a spear. | He j
 Forty valleys open off a round hearth. A woman in each is lifting the lid off the same pot. Inside, an army sits along the rim of a second pot, lowering bowls on ropes to a third so far down that the soup looks black.
 - The soldiers have been eating for three generations. A granddaughter at the rim wants a rope long enough to bring her grandfather up.
 - Daman cannot stop tasting. His belly has heated every hearth in the valleys and the thatch has begun to smoke.
-- The lowest cooks ask for wages in salt. They will tip the pot if another empty bowl comes down.
+- The lowest cooks ask for the first pinch of salt. They will tip the pot if another empty bowl comes down.
 Left there: to taste a boiling broth without burning the tongue
 
 ## The Bird Seller's Stair
@@ -766,11 +766,11 @@ Left there: a split eggshell that carries a whispered order to the far bank once
 
 ## The Patient in the Crocodile's Smile
 24 | across a sandbar to pull a thorn from a very still green foot
-Dhanori | A grey haired healer sitting between the open jaws of a crocodile. | Her Heart Wheel let her feel a fever through a carrying pole. She passed fevers into healthy neighbours and took payment at both doors. Now she eats the heat of a sick river beast and sleeps against its tongue. Offer a wrist and she'll give you its whole illness to see what survives. She loves arguments about fees. A fair division of one copper buys a cure and a lesson in following a pulse through wood. She'll leave if the beast ever closes its mouth in sleep.
-A pulse runs through the sand. Trees on both banks shake ripe fruit loose with every beat. She props the jaw with stacks of old fee boards. The numbers have worn off on her back.
-- A neighbour comes for his money. She says he can have it if he takes his fever too.
+Dhanori | A grey haired healer sitting between the open jaws of a crocodile. | Her Heart Wheel let her feel a fever through a carrying pole. She passed fevers into healthy neighbours and let both families feed her. Now she eats the heat of a sick river beast and sleeps against its tongue. Offer a wrist and she'll give you its whole illness to see what survives. Ask who should carry whom home. If both agree to your answer she gives a cure and a lesson in following a pulse through wood. She'll leave if the beast ever closes its mouth in sleep.
+A pulse runs through the sand. Trees on both banks shake ripe fruit loose with every beat. She props the jaw with the boards of broken litters. The grain of the wood runs across her back.
+- A neighbour comes for his litter. She says he can have it if he takes his fever too.
 - The beast wants the thorn left in. It points with one eye to the hollow where her head goes.
-- A boatload of sick men asks her price. Each has brought a healthy friend.
+- A boatload of sick men asks who must carry them back. Each has brought a healthy friend.
 - She's out gathering bark. The beast is falling asleep and a board under its back tooth is splitting.
 Left there: a short piece of carrying pole that tells which end of a litter hurts more by beating against the palm
 
@@ -794,12 +794,12 @@ Six men kneel round a saucer in a space meant for two. One has both eyes shut. T
 Left there: to tell by the squeak against a tooth how long a pickle will keep
 
 ## A Heel of One's Own
-1 | feet first into the gap between two hostel floors at Saptakunda
+1 | feel for a cold draught between two sleeping mats hung one above the other at Saptakunda
 Nimru Bedfoot | A man of 29 has a quilt rolled under each arm. | He means to spend his first night alone since he married into a family of twenty.
-A pair of heels sticks through the ceiling. A pair of soles comes up through the floor. There is just room to sleep between them if nobody turns over.
+A pair of heels sticks through the upper mat. A pair of soles comes up through the lower one. There is just room to sleep between them if nobody turns over.
 - Both pairs belong to a very long naga. She wants help getting a cramp out of the middle.
 - The upper sleeper walks in his sleep. The lower one has taught him to tread the washing.
-- A cool breeze comes through when the feet part. The hostel keeper is trying to buy it by the hour.
+- A cool breeze comes through when the feet part. A fever nurse is trying to catch it in a bag.
 Left there: to turn over in bed without stirring the mat
 
 ## The Pawn in the Magnet
@@ -857,7 +857,7 @@ A jaw walks on its teeth round the foot of the block. The floor is bare to the s
 Left there: to wake the instant the teeth close on food
 
 ## The Short Way Down the Rattle
-5 | inside a split tower leg at Rattle Ridge
+5 | at Rattle Ridge, follow the sound of a pebble rattling down the inside of a split cane
 Runner Deshni | A woman of 27 has toes bound in pairs. | She hopes to beat her sister's best flood time with a drop straight to the boats.
 A bamboo chute falls through four hundred feet of branches. Halfway down a runner hangs by his belt. Below his boots men with bows are turning the mouth towards a ravine.
 - His belt carries the warning that will cost the bowmen their ferry.
@@ -869,7 +869,7 @@ Left there: to slow a long slide with the flat of a foot
 2 | behind the loose hide on a practice drum at Seven Banks
 Girru Low Ear | A singer of 52 has a reed between his teeth. | He wants to hear his wife's part alone once to find out why people applaud before he comes in.
 Two people fit in the drum. A woman's voice comes up through a crack. A man's voice goes down it several beats late. A mouse has learnt to fill the gap.
-- The mouse knows a verse about rent that the village left out.
+- The mouse knows a verse promising the last fish to the singer that the village left out.
 - A deaf drummer feels the right beat through his seat. He wants the mouse for his next tour.
 - The couple sang their wedding here. The tune has kept the voices they had then.
 Left there: to find the lower part of a song by resting a jaw on wood
@@ -929,7 +929,7 @@ A plaster hand lies open on a little shelf. Lay a finger on it and a finger curl
 Left there: to fit a shed skin to a hand that can hardly open
 
 ## The Scratching Post Office
-2 | under a roll of bark outside Bitter Hill
+2 | under a roll of bark that keeps scratching itself on the stump where Bitter Hill last camped
 Foreman Kettalu | A man of 49 rubs his back against a stump. | He wants his old crew to itch through the feast he paid for and missed.
 A dozen backs rub up and down a pole in a narrow trench. At the far end a man with a switch makes sure nobody gets off early.
 - The switch is the only wood here that soothes the itch.
@@ -984,11 +984,11 @@ Left there: to hide a shadow in the spots of light under leaves
 
 ## The Rent Under the Armpit
 2 | up a sleeve of living wood at Vanara-Kosha
-Collector Nimmek | A Vanara of 40 has a padlock in each ear. | He means to catch the tenant who has been letting out the cool side of his own bed.
+Collector Nimmek | A Vanara of 40 wears a wooden lock through each ear. | He means to catch the cousin who offers the cool side of his bed to every passing fruit picker.
 A narrow bunk swings out of a hollow. A thief lies strapped to its underside picking a lock with his teeth. Two guards sit on top.
-- He has a receipt for testing the lock. The guards want it swallowed.
-- A tenant has locked herself inside with a fortune in melting ice.
-- The bunk swings over open air when the lock comes free. Somebody has sold the net.
+- He holds a strip of peel between his teeth. The guards promised him a whole fruit if he could open it before the peel went dry.
+- A picker has locked herself inside with the last ice for the fever camp. Meltwater runs down the trunk.
+- The bunk swings over open air when the lock comes free. The net went on ahead with the fruit.
 Left there: to open a stiff lock by cooling one side
 
 ## The Weight of a Prayer Mat
@@ -1039,10 +1039,10 @@ Left there: to follow the turn of a meal with a fingertip
 ## The Cousin on the Underside
 9 | beneath a burial root lifted by rain at Underleaf
 Root Aunt Vannumi | A woman of 62 carries a cutting bowl big enough to sit in. | She wants the family to take back a man they buried under the wrong tree.
-Below the root a whole street hangs head down. People hold bowls up to the earth. Each cut above opens a wound in a waiting palm below.
+Below the root a whole camp hangs head down. People hold bowls up to the earth. Each cut above opens a wound in a waiting palm below.
 - The people below have learnt to cut back. A hundred sick people upstairs drop their cups.
 - A stranger is chopping his way down to a woman who calls him brother.
-- The street swings upright as a storm fells the next tree. The dead reach for beds in the houses above.
+- The camp swings upright as a storm fells the next tree. The dead reach for the warm hollows in the hammocks above.
 Left there: to feel which branch of a family a root feeds
 
 ## The Herd Inside the Footprint

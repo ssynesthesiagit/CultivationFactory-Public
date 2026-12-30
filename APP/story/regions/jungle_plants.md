@@ -6,9 +6,9 @@ Chew it while poling and the Root holds steady through a longer pull.
 
 ## Bather's Lace
 1 | Saptakunda | mends
-White fans grow across the cracks between the seven baths. Each has a hole where an aching knee would rest.
+White fans grow in the cracks between the seven springs. Each has a hole where an aching knee would rest.
 Lay a bent knee in the hole and straighten it slowly. The fan rolls up round the joint. A straight stick put through instead comes out bent double.
-Steep the lace in bath water and an old twist comes out of the knee.
+Steep the lace in warm spring water and an old twist comes out of the knee.
 
 ## Bull's Button
 1 | Kadalivana | closes
@@ -174,8 +174,8 @@ Drink the juice while mourning and a chest tight since the flood opens again.
 
 ## Toll Orchid
 6 | The Old Builder Gate | closes
-A white orchid fills the crack where the three roads meet. Its roots wear coins from caravans still a week's march away.
-Stand a coin on edge and spin it between the roots. Cut the flower reflected on its face. Touch the real bloom and the hand arrives three days late.
+A white orchid fills the crack where the three roads meet. Its roots wear little round shells. The same shells still hang from the packs of walkers a week's march away.
+Stand a shell on edge and spin it between the roots. Cut the flower reflected on its face. Touch the real bloom and the hand arrives three days late.
 Fold the reflected petals against a sword cut and it closes in a breath.
 
 ## The Hungry Yam
@@ -252,7 +252,7 @@ Paint the juice across a torn belly and the muscles draw together under the skin
 
 ## Fugitive Rice
 8 | The Sunken Ford | sits
-Under the bank a crop of rice runs on small brown feet whenever the Bazaar trackers come within a day's walk.
+Under the bank a crop of rice runs on small brown feet whenever the buyers' trackers come within a day's walk.
 Lay an open sack beyond the last set of human prints and walk backwards away from it. Chase the grains and they lead the hunters straight to the refuge.
 Eat a handful before tracking and the Eye learns to read a trail through smoke.
 
@@ -306,8 +306,8 @@ Bind a wound with the marked side inwards and even a severed artery closes.
 
 ## Pilgrim Tide
 13 | Saptakunda | sits
-Once in a generation a blue lotus opens across all seven wells. Its petals lift the bathers clear above the hostel roofs.
-Pass a cup from well to well without spilling a drop. Pour it into the centre from the highest roof. A broken circuit sends the raised water crashing through the hostels.
+Once in a generation a blue lotus opens across all seven wells. Its petals lift the bathers high enough to see the dry path their grandparents cut above the flood.
+Pass a cup from well to well without spilling a drop. Pour it into the centre from the highest fork. A broken circuit sends the raised water down on the people waiting in their slings.
 Drink the nectar while descending and two open Wheels learn to turn together.
 
 ## Elephant Cradle
@@ -337,7 +337,7 @@ Taste the scraping and a mouth burnt senseless by beast poison knows food again.
 ## Sky Keel
 17 | Third Roost Ruins | closes
 An ironwood tree runs through the fallen ward like a keel. Its resin holds a thousand broken floors level in the wind.
-Have the climbers swing their weights together until the ward rides level unaided. Catch one falling drop in a stone cup. Tap the trunk and the upper streets slide off into the ravine.
+Have the climbers swing their weights together until the ward rides level unaided. Catch one falling drop in a stone cup. Tap the trunk and the upper floors slide off into the ravine.
 One warm drop joins the edges of a wound large enough to show the beating heart.
 
 ## Window Supper Tree

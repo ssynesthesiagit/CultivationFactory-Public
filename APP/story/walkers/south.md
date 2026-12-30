@@ -120,7 +120,7 @@ Year 3: He has reached the steps of his old house. The family inside asks him to
 ## Maveli Soru | Second Opinion | pulse reader, she, 59 | 14 spirit
 Way: jambudvipa, Patalakupa 6 > jambudvipa, Jalasreni 6 > jambudvipa, Kundavana 8 > jungle, Reed Bend 4 > jungle, Milk Steps 5
 Looks: The pads of her first two fingers have little cotton bonnets. She takes them off with her teeth.
-Does: She listens for the name a sick person answers to in sleep. Sometimes a dead relation answers first. For a share of the household rice she makes the relation sit up in bed and explain what hurts.
+Does: She listens for the name a sick person answers to in sleep. Sometimes a dead relation answers first. At Milk Steps she waits for the snakes to lift their heads. For a share of the household rice she makes the relation sit up in bed and explain what hurts.
 Trace: Someone has set a bowl beside the bed on the floor.
 Trace: An old man calls his wrist Auntie and waits for a reply.
 Word: She can make the dead sit up and finish a week's chores.
@@ -409,7 +409,7 @@ Year 3: He buys a hearth on wheels. At the end of every hour he walks round to t
 ## Boru Wick | Low Branch | Vanara basket hand, he, 26 | 0 none
 Way: jungle, Vanara-Kosha 8 > jungle, Thread Market 4 > jungle, Reed Bend 5 > jungle, Underleaf 4
 Looks: He hangs by a thick russet tail. The soles of his feet are as pink and soft as the insides of his ears.
-Does: He hires out the underside of his basket on the high road. A passenger gets a fine view straight down and pulls the basket along by the lower rope. He takes half the usual fare and a nap.
+Does: He lends passengers the underside of his basket on the high road. They get a fine view straight down and pull the basket along by the lower rope. He gets a nap.
 Trace: A second seat swings under a basket with a pillow upstairs.
 Trace: Someone has greased the lower rope with cooking fat.
 Word: He crossed the canopy asleep and charged his passenger for the dream.
@@ -426,7 +426,7 @@ Year 3: He walks beside a new basket all day to give the old man the top bunk.
 ## Lilu and Madu | The Split Bowl | twin spoon carvers, they, 41 | 0 none
 Way: jungle, Reed Bend 7 > jungle, High Pot 4 > jungle, Thread Market 8 > jungle, Milk Steps 5
 Looks: Two women walk shoulder to shoulder under one broad hat. One has a lip curled up and the other a lip curled down.
-Does: Lilu hollows a spoon left handed. Madu finishes it right handed. They hate each other enough to sleep facing out. Their mother bound them by a witnessed oath. A pace apart and both sets of knees lock. They sell by the dozen.
+Does: Lilu hollows a spoon left handed. Madu finishes it right handed. They hate each other enough to sleep facing out. Their mother bound them by a witnessed oath. A pace apart and both sets of knees lock. They trade a dozen at a time so neither can walk off with an extra spoon.
 Trace: A double seat has a board up the middle.
 Trace: Every spoon in the cookhouse bears two little cuts facing away from each other.
 Word: They share a pair of knees and haven't spoken since they learnt to walk.
@@ -434,24 +434,24 @@ Wants: For the other twin to beg first for release.
 Hides: Their mother released them years ago. Each then swore to stay within a pace until the other begged to go.
 Says: "Tell that woman under my hat she's got my ear in her teeth."
 Gives: sell | a dozen spoons for a length of hat reed paid to each
-Road: Two women stand on opposite sides of a sapling with their knees locked. Each tells {name} to shove the other backwards. Their hat has caught in a fork overhead. A honey seller coming up the bank offers to buy the tree if anybody can get it out whole.
+Road: Two women stand on opposite sides of a sapling with their knees locked. Each tells {name} to shove the other backwards. Their hat has caught in a fork overhead. A honey cutter coming up the bank offers to trade a comb for the tree if anybody can get it out whole.
 Again: They have cut a third place in the brim for a referee.
-Cross: Vanu Clayfoot | He buys a spoon from each and sets them fighting over which one makes the soup taste thin.
+Cross: Vanu Clayfoot | He takes a spoon from each and sets them fighting over which one makes the soup taste thin.
 Year 1: They can run sideways together fast enough to win a pair of ducks.
 Year 3: They live at opposite ends of a bench one pace long. Neither has asked.
 
 ## Ketti Downbranch | High Water | flood caller, she, 57 | 0 none
 Way: jungle, Rattle Ridge 8 > jungle, Reed Bend 6 > jungle, Vanara-Kosha 3 > jungle, Lotus Reach 5
 Looks: A woman in a skirt of pale fig leaves wears a long hollow horn across her shoulders like a yoke.
-Does: She climbs the towers of the Rain-Bone Watchers to judge how far a warning carries. Villages feed her to stand at the last house and blow an answer. She charges extra to climb back and tell the tower what she heard.
+Does: She climbs the Watchers' forked poles to hear a warning. Families feed her to stand by the last fire and blow an answer. To get her to climb back and say what she heard, somebody has to carry the geese.
 Trace: A pale leaf is pinned at ear height on the last house.
 Trace: The geese answer every long note from the hill.
 Word: She can blow a flood back upriver if the geese join in.
 Wants: To get the warning all the way to her deaf brother's field.
-Hides: He feels the geese running across the boards. She has been buying more every visit.
+Hides: He feels the geese running across the boards. She has been bringing more every visit.
 Says: "Can you feel that through your seat? Good. Sit there."
 Gives: tell | how far a horn carries in rain for a dry place to sleep
-Road: A horn sounds from above. A woman runs out of the last house and puts the mouthpiece of another into the hand of {name}. She needs both arms to drag a plank over a ditch. On the far bank the geese are running inland and the tower is calling again.
+Road: A horn sounds from above. A woman runs out of the last shelter and puts the mouthpiece of another into the hand of {name}. She needs both arms to drag a plank over a ditch. On the far bank the geese are running inland and the lookout is calling again.
 Again: She brings a short horn cut to the length of their breath.
 Cross: Boru Wick | He lends her a hanging seat. From it she can feel the warning a full bend sooner.
 Year 1: Her brother lays boards between the goose pen and his sleeping mat.
@@ -460,7 +460,7 @@ Year 3: Six villages keep geese for the warning. She travels with a bag of apolo
 ## Vanu Clayfoot | Fat Thumb | pot scraper, he, 33 | 0 none
 Way: jungle, High Pot 7 > jungle, Lotus Reach 5 > jungle, Reed Bend 4 > jungle, Thread Market 6
 Looks: One wide thumb shines with grease. A flat blade of horn hangs on his chest beside a very small wooden bowl.
-Does: At High Pot he buys the crust from the kettles after a great hunt. He scrapes it off in whole brown sheets and sells a finger's width to make a poor pot of millet taste rich.
+Does: At High Pot he cleans the kettles after a great hunt. He lifts the crust off in whole brown sheets. For a handful of millet he tears off a strip that will make the poorest pot taste rich.
 Trace: A kettle shines except for a little square under one handle.
 Trace: The millet queue smells strongly of roast meat.
 Word: He can feed a village on what he keeps under his thumbnail.
@@ -471,7 +471,7 @@ Gives: sell | a strip of roast crust for a handful of millet
 Road: A brown sheet as broad as a sail flaps across the trail. Behind it a man begs {name} to catch the dry corner. Two dogs already have the wet one. From the trees a very deep voice asks what sort of beast went into that pot.
 Again: He shares the square from under the handle and watches their face as they chew.
 Cross: Lilu and Madu | He serves the twins from opposite sides of the pot. They both like the burnt part.
-Year 1: He rents the bottoms of six kettles before the hunt goes out.
+Year 1: He promises to scour six kettles before the hunt goes out.
 Year 3: He takes his grandmother on the road. She says the taste he wants came from a dirty spoon.
 
 ## Toma Reedbelly | Uncle Stripe | kin caller, they, 76 | 19 spirit
@@ -506,7 +506,7 @@ Road: A note hangs over the water. A raft drifts between two crowded banks. The 
 Again: She gives them the first breath and turns her back on both chiefs.
 Cross: Lilu and Madu | The twins sing opposite parts under one hat. She has to take a breath to laugh.
 Year 1: The raft hands get a refrain long enough to name their dead.
-Year 3: She sells her boat to pay for a drum that carries to both banks from midstream.
+Year 3: She trades her boat for a drum that carries to both banks from midstream.
 
 ## Piri Seedcoat | Pip Boat | nursery hand, she, 20 | 1 chakra
 Way: jungle, Thread Market 5 > jungle, Reed Bend 8 > jungle, Milk Steps 4 > jungle, Underleaf 7
@@ -519,16 +519,16 @@ Wants: To see whether a cutting remembers the bend where its parent first tasted
 Hides: She mixed up the pots on the first night. She has been taking the whole lot back to start again.
 Says: "Would you mind spitting that into my hand?"
 Gives: sell | a live lime shoot in its own mud for a pinch of salt
-Road: A young woman wades out to the boat holding a little tree above her head. She asks {name} to taste a leaf before she tells which bank it grew on. A salt hand leans over with a pinch ready. He has a week's wages riding on the answer.
+Road: A young woman wades out to the boat holding a little tree above her head. She asks {name} to taste a leaf before she tells which bank it grew on. A salt hand leans over with a pinch ready. He has a week's salt riding on the answer.
 Again: She offers a leaf from the same stem and has their first answer sewn inside her cuff.
 Cross: Boru Wick | He carries a pot to the high road. Its roots take hold while he sleeps.
 Year 1: She can tell the two banks apart by the salt on the pots.
 Year 3: She sends cuttings downriver with crews who swear to spit every pip into the right pot.
 
 ## Dulu Halfmoon | Soft Foot | battlefield walker, he, 303 | 36 chakra
-Way: jungle, Ash Meadow 14 > jungle, Rattle Ridge 5 > jungle, Thread Market 6 > jambudvipa, Jalasreni 8 > ladder, Guaya 5 > ladder, Baikeng 7 > ladder, Heitan 5 > empire, Brushwater 4 > jungle, Reed Bend 8
+Way: jungle, Ash Meadow 1 > jungle, Rattle Ridge 1 > jungle, Thread Market 1 > jambudvipa, Jalasreni 8 > ladder, Guaya 5 > ladder, Baikeng 7 > ladder, Heitan 5 > empire, Brushwater 4 > jungle, Reed Bend 1
 Looks: A broad old man walks under a little white parasol of ash. His bare soles leave clean patches on a dirty floor.
-Does: The Elephant-Ash Houses send him ahead of a herd where the ground still hungers after battle. He turns the wheel low in his belly. Every living thing nearby feels full enough to lie down and die. Survivors pasture the herd.
+Does: Biran leaves burnt ends out for him a day's walk ahead of the herd. Dulu pinches a coal between finger and thumb. As it cools, everything living for a mile around feels full enough to lie down and die. He keeps chewing until the hungry ground shuts its mouth and the elephants can cross.
 Trace: A pot of supper stands cold with the ladle still upright.
 Trace: Grass is cropped in a wide ring round a patch of untouched green.
 Word: He can feed an army on ashes and make it sleep till the next war.

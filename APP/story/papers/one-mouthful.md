@@ -6,7 +6,7 @@ Ends: jungle, The Long Kitchen | Ask which cook takes her pepper one grain at a 
 
 ## Soft rice for a sore mouth | recipes
 Lies: jungle, The Soft Clearing | house
-Looks: A polished leaf has been folded lengthwise to pour the rice out.
+Looks: A polished leaf has been folded lengthwise to pour the rice out. Ask the woman feeding the old man to sing the instructions as she pours.
 Text:
 Wash it till you can see the cracks in the bottom of the bowl. Put it on before the sick wake and keep it going till a grain will give up if you look at it hard. Set a dish out for the cook to copy. She only needs a taste.
 
@@ -14,17 +14,17 @@ If it comes in little heaps instead of all at once keep count on your fingers. Y
 
 ## What to look for under a kitchen | a map in words
 Lies: jungle, Reed Bend | wall
-Looks: White grease fills the grooves cut in the back of a loose slab.
+Looks: A cook traces the grooves in a loose slab with a greasy finger. He remembers the way down from the last time the camp passed here.
 Text:
-Go down where the foot holes are worn deepest. At the bottom get on your hands and feel for paving warm enough to make the fat on your palm run. Follow the little white tails uphill. You will knock your head once. After that keep it down.
+Go down where the foot holes are worn deepest. At the bottom get on your hands and feel for stone warm enough to make the fat on your palm run. Follow the little white tails uphill. You will knock your head once. After that keep it down.
 
-Under the serving shelf run a finger along the wood ends. Every end you feel is the handle of a spoon somebody left in when they went away. Push up gently. If you get one with a split down it bring it up for me. My mother bound hers with wire.
+Under the serving shelf run a finger along the wood ends. Every end you feel is the handle of a spoon somebody left in when they went away. Push up gently. If you get one with a split down it bring it up for me. My mother bound hers with fibre.
 
 ## How we spoke to the other bank | kitchen testimony
 Lies: jungle, The Ravening Scar | inn
-Looks: A blackened paddle bears a neat account in the small space above the burnt end.
+Looks: A blackened paddle has a notch for every time the owner stops his story to ask if the listener has had enough pepper.
 Text:
-She came borrowing a spoon a house and found everybody out picking. I lent her the lot from our wedding chest. We had a laugh about how many people had thought we would want a spoon.
+She came borrowing a spoon from each fire and found everybody out picking. I lent her the lot from our wedding bundle. We had a laugh about how many people had thought we would want a spoon.
 
 At noon the rice in our pot began to go down in little bites. We called across till we were hoarse. My wife put a pepper on the very spot where the next bite was due. It went. She put another. It went too.
 

@@ -5,8 +5,8 @@ and what they ask of somebody they trust.
 ## The Chandan Washers
 The House Without a Door | 0 4 | spirit | They wash the linen of the eastern pass.
 Head: Meera Chandan | She is 49 and wears a shirt with seven cuffs. | She kept the first shirt that came back from inside. Her husband was buried in it.
-Other: Udit Chandan | Her brother of 44 has a flat iron burn on his cheek. | He sells the warmth of the inner stove to pilgrims by the stone.
-House: A sheet runs in through one window and out through the next. Six women pull at it while a man lying on his back stitches on fresh cloth.
+Other: Udit Chandan | Her brother of 44 has a flat iron burn on his cheek. | He warms stones under his shirt and tells visitors they came through the slit.
+House: Six women stretch a sheet between two poles while a man lying on his back stitches on fresh cloth. At dusk they take the whole thing down and walk out under it.
 Holds: Their grandmother fed a winding sheet through the slit to wipe a dying man's face. Ever since, the far end comes back bearing the last thing a dead relative wrote.
 Presses: A Sun paymaster wants the last orders of a whole buried army. His men have taken every clean sheet in the pass. By next rain the washers will be washing for him alone.
 Wants: Feed the general's own handkerchief through first. If he ordered a retreat, Meera will find the last words of anyone the bearer names.
@@ -14,29 +14,29 @@ Wants: Feed the general's own handkerchief through first. If he ordered a retrea
 ## The Kori Seed Boats
 The Crooked Reservoir | 0 8 | body | They sow rice for the lower valley.
 Head: Bimal Kori | He is 65 with a seed scoop strapped to each wrist. | He tipped his eldest son's ashes into the high corner and has been watching the shallows for a boy.
-Other: Tara Kori | His daughter of 36 has rice shoots plaited into her hair. | She sold the upper landing to pay a thousand sowers after the White Flood.
-House: Their boats lie upside down on stilts. At dawn the family lift a floorboard and drop into a boat each. By supper the house stands over green water.
+Other: Tara Kori | His daughter of 36 has rice shoots plaited into her hair. | She promised the first catch to a thousand sowers after the White Flood.
+House: A pair of overturned boats keeps the rain off the seed. When the water starts to climb, Tara kicks out the props and everyone scrambles aboard.
 Holds: They learnt to walk a boat up the slope by planting their heels and letting the water climb their legs. They can fetch seed from last year's drowned fields before it sprouts.
-Presses: The new owner charges by the grain coming down. A year's toll will cost the valley two sowings. People have begun eating the seed they kept for the second.
+Presses: The sowers have come for fish. A second run of empty nets will cost the valley two sowings. People have begun eating the seed they kept for the second.
 Wants: Take a boat up with Tara and try the old cattle ramp beyond the landing. She offers seed for a village and a pair of scoops.
 
 ## The House of Tilak
 The Listening Kiln | 0 6 | spirit | They take the voices of the dying.
 Head: Sarita Tilak | She is 71 and wears a plug of soft clay in her left ear. | She put her own laugh in a rich man's jar to comfort his widow.
-Other: Mohan Tilak | Her son of 41 talks with his lips against a cup. | He heard his mother ask for help in a jar still on the wheel.
-House: Each bed has a pipe down to the firing floor. When a sleeper begins to speak somebody below holds a jar up to the pipe and scratches the date underneath.
-Holds: Their first potter learnt the delay of each patch of floor by dropping pebbles. The family can arrange for a dead singer to join a wedding song on the right word.
-Presses: A war caller has ordered forty years of marching songs to sound together next rains. The firing floor will be full all year and the dying are already going elsewhere.
-Wants: Find which pot carries Sarita's cry and what comes just before it. Mohan offers a place in the next firing for a whole family's voices.
+Other: Mohan Tilak | Her son of 41 talks with his lips against a cup. | He heard his mother ask for help in an empty shell.
+House: The family spread a mat just within earshot of the red mouth. When a voice comes through, Mohan holds a cup against the rock. Before dusk he wraps each cup in grass for the walk out.
+Holds: Their first listener learnt the delay of each patch of rock by dropping pebbles. The family can arrange for a dead singer to join a wedding song on the right word.
+Presses: A war caller has ordered forty years of marching songs to sound together next rains. The rock will be deaf all year and the dying are already going elsewhere.
+Wants: Find which pot carries Sarita's cry and what comes just before it. Mohan offers a place in the next listening circle for a whole family's voices.
 
 ## The Balai Ropes
 The Unfinished Stair | 1 9 | body | They bring down the climbers who go too far.
 Head: Ganesh Balai | He is a wiry man of 52 who sleeps standing in a loop. | He reached a landing above the clouds and left his partner there to hold the line.
 Other: Leela Balai | His sister of 50 has a white streak across both palms. | She feels the partner tugging when her brother tells a lie.
-House: A rope thick as a thigh runs through every room. The family walk beside it at meals, shifting their grip one hand at a time to let a dish go past.
-Holds: Their father caught the shadow of the tower in a running noose. At noon they can haul on it and bring the next hundred steps within reach of a ladder.
-Presses: Garudanest wants the tower lowered all the way. Each trial brings another street into the sky over the hill. By year's end its foundations will come down on the kitchens.
-Wants: Climb with Leela and relieve the man on the landing for one night. He will show the way into the highest street still inhabited.
+House: A rope thick as a thigh runs through the loops of every sling. The family walk beside it at meals, shifting their grip one hand at a time to let a dish go past.
+Holds: Their father caught the shadow of the stair in a running noose. At noon they can haul on it and bring the next hundred steps within reach of a ladder.
+Presses: Garudanest wants the stair lowered all the way. Each trial brings another flight into the sky over the hill. By year's end its foundations will come down on the kitchens.
+Wants: Climb with Leela and relieve the man on the landing until dusk. He will show the way into the highest step anyone has touched.
 
 ## The Two Sheds of Roy
 Needle Bank | 0 5 | body | They make the needles used to close a serpent dressing.
@@ -60,10 +60,10 @@ Wants: Follow Gauri to the first tree that hurts and catch the overseer giving t
 Kadalivana | 0 3 | body | They roof the six villages in a single day.
 Head: Indu Datta | She is 59 with a green measuring strip round her waist. | She promised her best leaves to both sons-in-law because each claimed to speak for Pali.
 Other: Biren Datta | Her son of 30 wears a hat wide enough for two. | He has taught the elephants to take the roof off the brewers' shed for fodder.
-House: A roof grows over the yard on living stalks. The family eat on the tips of leaves that will be carried inland for somebody else to sleep under tomorrow.
+House: A roof grows over the cooking mats on living stalks. The family eat on the tips of leaves that will be carried inland for somebody else to sleep under tomorrow.
 Holds: An aunt learnt to fold a leaf round a breath as she sang the rain in. Open a bundle on a ridge and the wind spreads the whole roof before the first drop.
 Presses: The brewers need shade for their jars and the handlers need green feed. Both hold claims on the same grove. Next rains six villages will sleep under bare poles.
-Wants: Try feeding a bundle of spent brewing pulp to the lead cow in front of both buyers. Indu will roof a hall wherever the cow follows.
+Wants: Try feeding a bundle of spent brewing pulp to the lead cow in front of both herders. Indu will put up shade wherever the cow follows.
 
 ## The Sen Watch
 Mahanadi Watch | 0 10 | spirit | They count the crests of a flood.
@@ -77,19 +77,19 @@ Wants: Take Anila through the dry channel to mark the height on the fort wall. S
 ## The Naik Cauldrons
 The Long Kitchen | 0 8 | body | They feed the people who have given up lodge meat.
 Head: Shaila Naik | She is a cook of 48 with a burn the shape of a bowl. | She once kept her brother hungry for a year to make him stay home.
-Other: Madhu Naik | Her brother of 45 carries a little sack of spoons he has bitten through. | He recognises the taste of her broth in the Bazaar rations.
+Other: Madhu Naik | Her brother of 45 carries a little sack of spoons he has bitten through. | He recognises the taste of her broth in the hungry lodges rations.
 House: A diner sits between two relatives facing the cook. Every time the diner reaches for a second helping the relatives put their own dishes within reach as well.
-Holds: Madhu learnt to turn the anger of going hungry into heat enough to cook a yam. His family takes people through the first three nights away from the Bazaar.
+Holds: Madhu learnt to turn the anger of going hungry into heat enough to cook a yam. His family takes people through the first three nights away from the hungry lodges.
 Presses: A recruiter offers free suppers outside the door. Six men went back last night. In another year the family will owe him the price of a lodge full of empty beds.
 Wants: Have the recruiter eat his own supper beside Madhu for three nights. Shaila will keep a place at her fire for anyone he releases.
 
 ## The Dey Courtyard
 The Shed Skins | 0 6 | spirit | They foster the serpents that give venom to the midwives.
 Head: Samar Dey | He is a man of 54 with a white cup sewn to his sleeve. | He gave a lame serpent his father's place at the hearth and his vote in family affairs.
-Other: Lalita Dey | His sister of 58 walks with a stick wrapped in shed skin. | She voted to sell the courtyard while the serpent was asleep.
+Other: Lalita Dey | His sister of 58 walks with a stick wrapped in shed skin. | She voted to give away the circle of stones while the serpent was asleep.
 House: Each household has a warm stone by the fire. At supper a family member rubs the stone with oil until a length of patterned back slides out from underneath.
 Holds: A serpent once followed their father home from a sickbed. Its descendants give a different dose for each patient's pulse when a Dey carries the beat home on a wrist.
-Presses: A naga house has bought the warm stones along with the courtyard. By the next shedding every serpent must move and a valley of healers will have to buy their doses.
+Presses: A naga family is coming for the warm stones. By the next shedding every serpent must move. A valley of healers may have to carry the sick after them.
 Wants: Bring the lame serpent to the hearing and find a drummer who can count its vote. Samar offers the next dose it freely gives.
 
 ## The Bose Ferrymen
@@ -98,7 +98,7 @@ Head: Jaya Bose | She is 43 and wears a fisher's basket as a hood. | She ferried
 Other: Kiran Bose | Her husband of 47 has a white jaw where the lodge paint came off. | He put the hunters on her trail so his sister could slip away.
 House: The family sleep by day on shelves cut into the bank. Smoke goes out through reed stems a hundred yards away. A dog keeps watch with its nose underwater.
 Holds: Jaya learnt to pole a boat from below by standing firm on the drowned road. Her family can move a load past the hunters without showing a head above water.
-Presses: The hunters are laying hooks across the road at knee height. The fish money pays for millet. One more season of empty boats will drive the runaways back to the Bazaar.
+Presses: The hunters are laying hooks across the road at knee height. The millet growers are waiting for fish. One more season of empty boats will drive the runaways back to the lodges.
 Wants: Take the dog down the road and find where the hunters keep the ends of the lines. Jaya offers passage for a household.
 
 ## The Lal Roofers
@@ -113,11 +113,11 @@ Wants: Take Hari up to graft the loose edge on the next cloud before the wind tu
 ## The Paul Pipers
 Little Reed | 0 5 | spirit | They teach a herd to come home.
 Head: Rekha Paul | She is 35 and has a flute case down each trouser leg. | She played her late mother's call to sell a neighbour's cattle as her own.
-Other: Naren Paul | Her father of 72 has a gap between his teeth wide enough for a reed. | He heard his wife's answer coming from a well and lowered all the sale money down it.
-House: At dusk the family play through the wall of the byre. A row of calves outside noses each hole in turn till the right one plays its name.
+Other: Naren Paul | Her father of 72 has a gap between his teeth wide enough for a reed. | He heard his wife's answer coming from a well and lowered all the salt he carried down it.
+House: At dusk the family play through the screen of cut reeds. A row of calves outside noses each hole in turn till the right one plays its name.
 Holds: Rekha's mother split a reed that had grown through a dead cow's jaw. A tune played on either half can call the herd across the boundary of death.
 Presses: The neighbours want the cattle back. Each night another hundred hooves sound under the floor. By next rains the whole grazing plain will have been trodden hollow underneath.
-Wants: Take the other half down the well and lead the dead herd towards open ground. Rekha offers the sale money if it is still there.
+Wants: Take the other half down the well and lead the dead herd towards open ground. Rekha offers the salt he carried if it is still there.
 
 ## The Mitra Beds
 The Soft Clearing | 0 12 | spirit | They find small work for people who have lost their names.

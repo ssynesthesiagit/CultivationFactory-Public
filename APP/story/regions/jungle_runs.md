@@ -1,4 +1,4 @@
-From where to where, what is carried, danger and pay in gold taels.
+From where to where, what is carried, danger and value in gold taels at the edge. Inland the bearer takes salt or a service.
 Who gives it, who waits for it, what they say, how it is hidden and who looks for it.
 One of the last three things goes wrong.
 
@@ -14,10 +14,10 @@ Looks: Kes pays boys to count bundles at the ford. His raft men knock the bottom
 - One ring bears the stamp of a smith drowned in the White Flood.
 
 ## The Men's Share
-The Listening Kiln | Grey Camp | two fired clay drum skins | 4 | 180
-Who: Udan | A potter of 72 has clay in both ears. | He sat on the first skin for fear it would sound in court.
+The Listening Kiln | Grey Camp | two pressed clay drum skins | 4 | 180
+Who: Udan | A listener of 72 has clay in both ears. | He sat on the first skin for fear it would sound at the fire.
 To: Niri | A herd cook of 35 walks with a ladle tucked down her back. | She promised the drivers a vote even if the elephants refuse.
-What: "We fired these while the drummers sang the terms for the crossing," says {who}. "Strike one, {name}, and hear how soon the herds can go home. The singers forbid copies. Three thousand drivers have been waiting on the far bank for somebody to remember the ending."
+What: "We pressed these while the drummers sang the terms for the crossing," says {who}. "Strike one, {name}, and hear how soon the herds can go home. The singers forbid copies. Three thousand drivers have been waiting on the far bank for somebody to remember the ending."
 Hide: Each disc serves as the base of a basket of lentils. A shake brings out a man's intake of breath.
 Looks: Singers listen under the bridges. At camp their pupils run damp fingers over every pot. The youngest wants proof that his father's voice once led the seven.
 - A potter's cough covers the very beat the drivers need.
@@ -27,11 +27,11 @@ Looks: Singers listen under the bridges. At camp their pupils run damp fingers o
 ## The Fifth Bath
 The Shed Skins | Saptakunda | nine rolls of spotted skin | 1 | 16
 Who: Eri | A midwife of 56 ties her hair with blue wool. | She lost a patient testing a second wrapping.
-To: Jaman | A bath attendant of 24 carries his sister on his back. | He stole her place in the queue from a dying stranger.
-What: "The witnesses allow bare skin alone in the fifth bath, {name}," says {who}. "Jaman's sister comes out with her wounds clean and every one open again. Send him these. The serpent shed them swimming and they let the water through as slowly as sweat."
+To: Jaman | A spring listener of 24 carries his sister on his back. | He stole her place in the queue from a dying stranger.
+What: "The witnesses allow bare skin alone in the fifth spring, {name}," says {who}. "Jaman's sister comes out with her wounds clean and every one open again. Send him these. The serpent shed them swimming and they let the water through as slowly as sweat."
 Hide: The skins line nine cheap bathing caps. Each cap turns spotted where a wet thumb presses the cloth.
-Looks: Hostel servants shake out bedding beside the road. A clerk counts towels at the steps. He will go and mind a place for anyone paying a silver tael.
-- The serpent wants to watch the bath through the eyes on the skins.
+Looks: Listeners shake out bedding beside the path. A man counts towels at the steps. He will leave his place for anyone willing to carry his brother.
+- The serpent wants to watch the spring through the eyes on the skins.
 - Jaman's sister has sold eight caps to pay the stranger's board.
 - A witness recognises the spots from a burial wrapping he signed yesterday.
 
@@ -59,8 +59,8 @@ Looks: Soldiers prod funeral loads on the towpath. A widow at the landing undres
 
 ## How Deep the Rice Stands
 The Crooked Reservoir | Bitter Hill | seven lengths of knotted silk | 3 | 90
-Who: Puran | A surveyor of 66 squints along his walking stick. | He took silver to put the first knot too low.
-To: Dina | A rice seller of 42 tips grain between her palms. | She can afford to feed the hill for just six days.
+Who: Puran | A surveyor of 66 squints along his walking stick. | He accepted a full net to put the first knot too low.
+To: Dina | A seed keeper of 42 tips grain between her palms. | She can afford to feed the hill for just six days.
 What: "Kes forbids private measures since he bought the lower channels," says {who}. "He says the drought leaves him nothing to send uphill. Stretch these across Dina's field, {name}. Every knot rises to the depth of water behind his dam. Forty villages will see what he's keeping for his own rice."
 Hide: The silk forms the fringe of a litter canopy. All seven ends stand up when the bearers cross a ditch.
 Looks: Kes keeps an Eye hunter beside the culvert to spot moving threads. His gate women comb every fringe. One has an allotment above the dry channel.
@@ -72,7 +72,7 @@ Looks: Kes keeps an Eye hunter beside the culvert to spot moving threads. His ga
 Honey Walk | The Long Kitchen | four combs of sour honey | 2 | 40
 Who: Ajli | A cutter of 22 wears a patched climbing belt. | She wants her father sober enough to recognise her.
 To: Benu | A travelling lodge cook of 53 eats with little wooden tongs. | He sells the meat that makes diners beg for more.
-What: "Chew this after a lodge meal and you can put the spoon down," says {who}. "The Bazaar men throw sour comb on the fire. They've got my father working for his dinner till he dies. Give Benu three for his trouble, {name}. Watch him serve the fourth."
+What: "Chew this after a lodge meal and you can put the spoon down," says {who}. "The lodge cooks throw sour comb on the fire. They've got my father working for his dinner till he dies. Give Benu three for his trouble, {name}. Watch him serve the fourth."
 Hide: A layer of fresh wax covers each comb in a parcel of candle ends. Ants gather along the joins.
 Looks: Recruiters taste sweets at the path forks. A kitchen porter melts a shaving from each parcel. He lets funeral candles pass for a share of the wick.
 - Benu offers to seat the carrier at the missing cutter's table in exchange for silence.
@@ -81,11 +81,11 @@ Looks: Recruiters taste sweets at the path forks. A kitchen porter melts a shavi
 
 ## Rent for the Upper Air
 Green Roof | Third Roost Ruins | thirty folded rush roofs | 4 | 225
-Who: Tuvan | A thatcher of 47 carries a nail between his teeth. | His family collects rent from both sides of the ravine.
+Who: Tuvan | A thatcher of 47 carries a nail between his teeth. | His family claims the first fruit from both sides of the ravine.
 To: Mira | A Vanara innkeeper of 58 wears a brass ankle bell. | She wants to keep a sky chamber for her dying mother.
 What: "Garudanest tears down any roof on the fallen wards," says {who}. "A roof makes a dwelling and the people in it get a hearing before eviction. Get these up, {name}. Twelve hundred climbers are sleeping under the sky and the judges fly over at dawn."
 Hide: Rolled round climbing poles the roofs pass for hand grips. The outer reeds still have loops for ridge ropes.
-Looks: Winged surveyors count bundles from above. At the hostel their servants try to bend every pole. One surveyor owes Mira a winter's rent for his grounded uncle.
+Looks: Winged surveyors count bundles from above. At the resting rope their servants try to bend every pole. One surveyor owes Mira a winter's rent for his grounded uncle.
 - A covered chamber turns upright and starts to tug at its broken chain.
 - The judges have offered hearings to anyone already living below the floor.
 - A rush seller has sewn Garudanest colours into the undersides of all thirty roofs.
@@ -105,10 +105,10 @@ Looks: Herders listen to passing loads at the shallows. The apprentice at the ca
 The Unfinished Stair | The Old Builder Gate | three bolts of shaded cotton | 5 | 420
 Who: Basi | A climber of 52 has sunburn down one side. | He sold the last shadow to a Sun commander.
 To: Hema | A meal seller of 40 wears a child's sun hat. | She has a brother serving in the column she means to delay.
-What: "Spread this where the tower's shadow falls and roll it up again," says {who}. "Lay it under a gate and everyone crossing walks up a stair all day. The Suns hang whoever carries it. Hema needs a day, {name}. Nine villages are still carrying their dead out ahead of the army."
+What: "Spread this where the stair's shadow falls and roll it up again," says {who}. "Lay it under a gate and everyone crossing walks up a stair all day. The Suns hang whoever carries it. Hema needs a day, {name}. Nine villages are still carrying their dead out ahead of the army."
 Hide: White cotton covers the dark folds on a laundry pole. The pole casts a long square shadow even at noon.
 Looks: Sun riders compare shadows at every clearing. Archers above the frames order loads spread out. Their captain will come down alone to buy a strip for his retreat.
-- The tower's windows show light through the second bolt and somebody waves from one.
+- The gaps between steps show light through the second bolt and somebody waves from one.
 - Hema needs the road herself because the ash elephants turned back.
 - The advance party is marching backwards to keep its eyes on the pursuing dead.
 
@@ -129,7 +129,7 @@ Who: Jori | A woodworker of 76 sings each greeting. | He remembers his daughter 
 To: Nemi | A cook of 49 wears fig stalks. | She barred her father after he called her by the forest's name.
 What: "They burn furniture from our clearing after a bed took root in a sick man's back," says {who}. "Nemi won't come here. Let her sit on this, {name}. I cut the seat from our old door. She'll hear me asking her to take me home."
 Hide: A grain sack covers the upturned stool. Three feet poke through where cooks expect two handles.
-Looks: A carpenter counts legs at the ford while travellers rest. The gate clerk waves cooks through for a hot millet cake and a little honey.
+Looks: A carpenter counts legs at the ford while travellers rest. The cook at the frame waves cooks through for a hot millet cake and a little honey.
 - The stool repeats their last argument instead of the plea.
 - Nemi has room if Jori can eat a meal alone.
 - A root grows towards the crowded sleeping loft.
@@ -206,7 +206,7 @@ Who: Raji | A witness of 41 wears white. | She deserted her post for a wedding.
 To: Tolu | A cook of 38 chews his ladle. | He feeds his rations to the ground.
 What: "Keepers forbid taking mud since Nagapora claimed the third well," says {who}. "Tolu eats till his teeth break. Stir this into his rice, {name}. It'll taste of everything he's eaten since sunrise. That's how we got him to stop last time."
 Hide: The cup supports a potted fern. Lift the plant and its blue rim comes away clean.
-Looks: Naga observers follow wet tracks from the baths. Hunters probe soil at camp. One trades a pass for a private bath after closing time.
+Looks: Naga observers follow wet tracks from the springs. Hunters probe soil at camp. One trades his turn at the spring for news of his brother.
 - The rice tastes of three missing mules and a bell.
 - Tolu insists his kitchen hands get some as well.
 - A root drank half the mud and started chewing leaves.
@@ -270,9 +270,9 @@ Looks: Watchers strike bells along the path. At the clearing they clap behind gu
 Thread Market | The Sunken Ford | one box of ivory teeth | 4 | 155
 Who: Roni | A Vanara broker of 54 grins gold. | She spent the fugitives' savings.
 To: Padu | A smoker of 47 covers his mouth. | He once identified fugitives by bite.
-What: "The Bazaar takes a bite in wax from every man owing meals," says {who}. "Hunters seize false teeth because they fool the wax. Take these to Padu, {name}. A hundred men want to go home and hunters test every mouth on the road."
+What: "The lodge takes a bite in wax from every man owing meals," says {who}. "Hunters seize false teeth because they fool the wax. Take these to Padu, {name}. A hundred men want to go home and hunters test every mouth on the road."
 Hide: Each tooth sits inside wax fruit as a pip. The fruits sink in water.
-Looks: Bazaar cooks offer sticky sweets at the rafts. Trackers slice fruit on smoke boats. One signs clean bills for teeth that fit him.
+Looks: Lodge cooks offer sticky sweets at the rafts. Trackers slice fruit on smoke boats. One signs clean bills for teeth that fit him.
 - The teeth leave the bite of a wanted dead man.
 - Padu recognises his own work in the wax fruit.
 - A cook knows the men by their favourite dishes.
@@ -303,7 +303,7 @@ Looks: Boatmen sniff new ropes at the bends. The landing guard wipes posts with 
 Green Roof | The Unfinished Stair | one pair of feather sleeves | 3 | 70
 Who: Koru | A thatcher of 46 lacks an arm. | He cut the sleeves from a dead claimant's coat.
 To: Daya | A climber of 39 has a white braid. | She means to bring her brother down by force.
-What: "Garudanest forbids ground folk to wear flight feathers," says {who}. "Daya's brother walked past the last step and he's still climbing. Give her these, {name}. The sleeves catch a falling wind. She can get above him when the tower's shadow comes over."
+What: "Garudanest forbids ground folk to wear flight feathers," says {who}. "Daya's brother walked past the last step and he's still climbing. Give her these, {name}. The sleeves catch a falling wind. She can get above him when the stair's shadow comes over."
 Hide: Fold the sleeves into a pillow for a pilgrim. The pillow rises when squeezed.
 Looks: Winged pupils pluck loose feathers along the ridge. At the kitchen they inspect bedding. One longs for a feather bearing his father's mark.
 - The empty sleeve reaches for Koru whenever the wind drops.
@@ -367,7 +367,7 @@ Looks: Singers test echoes beneath each bridge. Their pupils blow over drying bo
 
 ## The Widow's Own Ashes
 The Listening Kiln | Salt Wind | one sealed jar of grey ash | 1 | 19
-Who: Sanu | A potter of 78 wears a soot stripe. | She sold her funeral in advance to pay rent.
+Who: Sanu | A listener of 78 wears a soot stripe. | She promised her own funeral ash to a stranger for a ride home.
 To: Hari | A salt raker of 65 has peeling shoulders. | He buried his sister's empty jar to claim her pan.
 What: "Boilers bar ash because the dead come looking for it," says {who}. "Hari says I'm dead and he's got my pan. Break this at his feet, {name}. My voice inside will call me down to the water. He'll have to give me work or explain the funeral."
 Hide: The jar wears a crust of wet salt. A little cough comes through the lid.
@@ -380,9 +380,9 @@ Looks: Rakers wet suspicious jars on the beach. A widow listens at the pan gate 
 Red Landing | The Sunken Ford | two rolls of red bridge silk | 5 | 750
 Who: Kuni | A sailmaker of 31 has a crooked smile. | He measured the ford for the army.
 To: Rena | A ferry pilot of 49 ties knots one handed. | She will cut the bridge behind her family.
-What: "The Suns shoot anyone taking this silk off a war barge," says {who}. "Stretch it wet across a river and it carries elephants till it dries. Rena has six hundred families trapped between the Bazaar hunters and rising water, {name}. Bring both rolls. The river doubled overnight."
+What: "The Suns shoot anyone taking this silk off a war barge," says {who}. "Stretch it wet across a river and it carries elephants till it dries. Rena has six hundred families trapped between the lodge hunters and rising water, {name}. Bring both rolls. The river doubled overnight."
 Hide: Wind it wet round a spare mast. The wood bends under the weight of passing birds.
-Looks: Soldiers scrape spars at the dock. Bazaar men test loose threads with weights at the ford. Their captain wants safe passage for his sick wife.
+Looks: Soldiers scrape spars at the dock. lodge men test loose threads with weights at the ford. Their captain wants safe passage for his sick wife.
 - The first families across have begun lighting fires to dry the bridge.
 - A troop of Sun horse waits under cover on the far bank.
 - One roll still carries footprints that march against the crossing.
@@ -391,7 +391,7 @@ Looks: Soldiers scrape spars at the dock. Bazaar men test loose threads with wei
 Bitter Hill | Reed Bend | twelve horn feeding spoons | 2 | 28
 Who: Teri | A peeler of 33 has twelve little burns. | She carved the spoons from a lodge trophy.
 To: Palu | A foster father of 58 wears a patched bib. | He fears the brothers will recognise their old cook.
-What: "The grove bans lodge horn because the smell brings hunger back," says {who}. "My brothers came home from the Bazaar unable to eat from wood. Give Palu these, {name}. He can shave a little horn away each meal till they're eating like the rest of us."
+What: "The grove bans lodge horn because the smell brings hunger back," says {who}. "My brothers came home from the lodge unable to eat from wood. Give Palu these, {name}. He can shave a little horn away each meal till they're eating like the rest of us."
 Hide: The bowls lie cupped over eggs in straw. Warm eggs bring out a meaty smell.
 Looks: Grove carriers inspect kitchen packs at noon. A nurse taps eggs outside the loft. She wants a dozen sound ones for her evening stew.
 - The brothers insist the youngest adult taste each portion first.
@@ -404,7 +404,7 @@ Who: Danuvi | A witness of 62 wears fishbone pins. | She let the carp drink from
 To: Keshu | A rice farmer of 40 has webbed toes. | He drained his neighbour's field to raise the fish.
 What: "Nagapora forbids taking fish that have tasted its water," says {who}. "This one swallowed the keys to the lower channels. Swim it uphill, {name}. When it turns back to roe Keshu can pick the keys out. A hundred harvests are drying on the stalk."
 Hide: Carry the carp inside a wet coil of lotus stems. The whole bundle gasps together.
-Looks: Naga servants feel wet bundles at the baths. Their divers search baskets under the dam. One wants proof the third well feeds the channel.
+Looks: Naga servants feel wet bundles at the springs. Their divers search baskets under the dam. One wants proof the third well feeds the channel.
 - The carp has learnt to swim downhill in its sleep.
 - Each egg holds a full set of tiny keys.
 - Keshu's neighbour has bought every lock from the water sellers.
@@ -413,11 +413,11 @@ Looks: Naga servants feel wet bundles at the baths. Their divers search baskets 
 The Old Builder Gate | Third Roost Ruins | one double lined climbing coat | 3 | 54
 Who: Rana Das | A tailor of 68 folds his hands backwards. | He stitched his twin's shadow into the lining.
 To: Yali | A guide of 28 keeps two ropes ready. | She saw the twin fall into a wind shaft.
-What: "The hostel bars double coats since a climber paid for one bed and filled six," says {who}. "My twin is falling in a shaft where the wind keeps blowing him back up. Let Yali wear this, {name}. He can climb inside it when they pass."
+What: "The climbers barred double coats after six men came down on one rope," says {who}. "My twin is falling in a shaft where the wind keeps blowing him back up. Let Yali wear this, {name}. He can climb inside it when they pass."
 Hide: Button it round a pack as a rain cover. Both collars turn towards a shout.
 Looks: Guides count sleeves on the approach. A Vanara host checks seams above the ladder. He lets tailors through to mend his mother's climbing trousers.
 - The twin refuses to leave a third man falling below.
-- A bed bill for six falls from the lining.
+- Six worn wrist cords tumble from the lining.
 - The shadow has started climbing out through a buttonhole.
 
 ## The Milk Debt
@@ -435,20 +435,20 @@ Looks: Kes pays stool porters to weigh furniture on the slope. His clerk turns s
 The Ravening Scar | Green Roof | a basket of rooting pegs | 5 | 380
 Who: Aju | A picker of 42 wears iron soles. | He planted the first peg beneath a debtor's house.
 To: Tuni | A thatcher of 74 walks with two sticks. | She means to leave the debt court behind.
-What: "Drive these through a floor and the house walks to sound ground," says {who}. "The buyers hang anyone moving pledged houses. The Scar has eaten a mile of our ridge since yesterday, {name}. Tuni can take the whole street out if you reach her before supper."
+What: "Drive these through a sleeping mat and it walks to sound ground," says {who}. "The buyers cut the feet off any mat that takes a picker away. The Scar has eaten a mile of our ridge since yesterday, {name}. Tuni can get the sick out if you reach her before supper."
 Hide: Push the pegs into boiled roots as handles. Fine white feet keep testing the basket.
 Looks: Buyers follow tracks round the Scar. Their archers split roots at the ridge. One has a pledged house standing over the first fresh hole.
-- The street turns downhill towards the sound of boiling rice.
+- The line of shelters turns downhill towards the sound of boiling rice.
 - A peg has rooted in the floor of the buyers' cart.
 - Tuni's last house is tied to a cliff by marriage ropes.
 
 ## The Lost Verse of the Bath
 Little Reed | Saptakunda | one flute with seven stops | 1 | 17
-Who: Mala | A musician of 90 breathes in short bursts. | She shortened the bath song to finish work early.
+Who: Mala | A musician of 90 breathes in short bursts. | She shortened the water song to finish work early.
 To: Tiru | A washer of 56 wears a soaked turban. | He has been keeping his wife upright all night.
-What: "The witnesses ban pipes because bathers follow them instead of breathing in their own time," says {who}. "Tiru's wife keeps dancing for a dead man till she can't drink. Play her the ending on this, {name}. She never learnt how to come out of the water."
+What: "The witnesses ban pipes because listeners follow them instead of breathing in their own time," says {who}. "Tiru's wife keeps dancing for a dead man till she can't drink. Play her the ending on this, {name}. She never learnt how to come out of the water."
 Hide: Slide it inside a hollow washing stick. Seven dark circles show through the wet wood.
-Looks: Pilgrims surrender instruments at the hostel. A clerk rolls sticks across the bath steps. He will fetch a towel for a generous guest.
+Looks: Visitors leave their pipes at the first spring. A boy rolls walking sticks over a flat stone to hear which ones are hollow. He will look away for a turn at the flute.
 - The dancer stops only while somebody else keeps dancing.
 - The dead man comes up the steps for his turn.
 - Tiru knows the verse and refuses to hear it sung.
@@ -477,11 +477,11 @@ Looks: Climbers check ballast on the descent. Laundry hands wring sheets beside 
 
 ## A Red Mark on the Catch
 The Sunken Ford | Salt Wind | twelve bundles of branded fish | 4 | 135
-Who: Puni | A smoker of 51 has red eyes. | He marked the fish while serving the Bazaar.
+Who: Puni | A smoker of 51 has red eyes. | He marked the fish while serving the lodge.
 To: Lira | A salter of 36 carries brass scales. | She sold the first marked catch to the forts.
-What: "The Bazaar cuts its brand off fish before anyone can see where they came from," says {who}. "These carry the names of thirty camps where runaways still owe meals. Let Lira lay them out, {name}. The coast won't sell another pinch to the hunters once it sees who's working there."
+What: "The lodge cuts its brand off fish before anyone can see where they came from," says {who}. "These carry the names of thirty camps where runaways still owe meals. Let Lira lay them out, {name}. The coast won't sell another pinch to the hunters once it sees who's working there."
 Hide: Tie the fish belly to belly. Smoke darkens the skin except where a name crosses the gills.
-Looks: Bazaar boats buy loose fish at the bends. Their cooks skin samples on the salt flats. One will save any fish bearing his brother's name.
+Looks: Lodge boats buy loose fish at the bends. Their cooks skin samples on the salt flats. One will save any fish bearing his brother's name.
 - Lira's scales show each fish weighs as much as a man.
 - The hunters have bought every drying rack on the beach.
 - One brand names a camp lost in the White Flood.
@@ -506,11 +506,11 @@ Hide: Pack wet clay round a kiln prop. A faint splash answers every knock agains
 Looks: Sun officers sound horns on the towpath. Their guards break hollow props at the kiln. One officer's parents still live aboard a captured ferry.
 - The ferries have been lashed to the war barges.
 - Ravi called from a bank now deep under water.
-- A kiln full of funeral jars answers in the voices of drowned pilots.
+- The old red mouth answers in the voices of drowned pilots.
 
 ## A Bag of Small Appetites
 The Long Kitchen | Honey Walk | nine gourds of bitter yeast | 2 | 31
-Who: Meni | A brewer of 48 has floury hair. | She watered the last batch to pay rent.
+Who: Meni | A brewer of 48 has floury hair. | She watered the last batch to keep a little back for the walk.
 To: Jalu | A cutter of 26 holds his stomach. | He ate the queen's winter honey on a dare.
 What: "The cutters forbid yeast because it can turn a cliff of honey to drink," says {who}. "Jalu swallowed comb that keeps filling up inside him. Bring him this, {name}. A sip makes the honey rise as froth and he can spit it over the edge."
 Hide: Seal the gourds with wax and carry them as floats. Bubbles lift the plugs in sunshine.

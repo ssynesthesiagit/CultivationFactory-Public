@@ -15,7 +15,7 @@ from functools import lru_cache
 import random
 import re
 
-from . import book, great, mortal, pace, treasures
+from . import book, great, jungle, mortal, pace, treasures
 from .world import DAY, clock_label
 
 INSIDE = ("thing", "alive", "light", "grey")
@@ -86,13 +86,13 @@ def _sold(world, day: int) -> list[str]:
 
 
 def _here(scene) -> bool:
-    return scene.place["name"] == scene.land.get("stones", {}).get("at")
+    return not jungle.inside(scene) and scene.place["name"] == scene.land.get("stones", {}).get("at")
 
 
 def _near(scene) -> bool:
     """Is the yard in the same town, for somebody who has nothing else to do?"""
     world = scene.world
-    return "stones" in scene.land and not scene.leads and world.town(scene.place["id"]) == world.town(world.named(scene.land["stones"]["at"], "place")["id"])
+    return not jungle.inside(scene) and "stones" in scene.land and not scene.leads and world.town(scene.place["id"]) == world.town(world.named(scene.land["stones"]["at"], "place")["id"])
 
 
 def _folk(scene) -> list[dict]:

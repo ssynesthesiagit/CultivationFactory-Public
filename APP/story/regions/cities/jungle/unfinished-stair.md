@@ -1,18 +1,18 @@
 # City
 name: The Unfinished Stair
 size: town
-trades: Rent enough weight to keep your feet on the way back down.
+trades: Carry a yam up for somebody who went ahead. Bring down enough stone to keep your feet on the steps.
 
 # Places
 - Shadow Supper | Eat a yam where the shadow of the highest step falls. The kitchen moves its benches every time the shadow climbs a tree.
-- Ankle Garden | Stone weights hang like bunches of fruit from a frame. Try a pair over the sand pit before paying a copper.
+- Ankle Garden | Stone weights hang like bunches of fruit from a frame. Try a pair over the sand pit before you trust them on the climb.
 - Hundredth Heel | Pilgrims leave a heel print in wet chalk at the end of a vow. A washer clears the step between parties.
-- Flag Belly | The great flag lies folded into a tent below the climb. A bed costs two coppers until a wind gets underneath.
+- Flag Belly | Spread the great flag below the climb. Catch what falls out of the climbers' packs. One woman caught her own lunch tomorrow.
 
 # People
 - Falu Hek | Shadow Supper | The yam porter is 24, with a thick plait worn under the chin. She keeps lunch inside a hat. | She needs a hand to carry a hot pot along the moving shade and can pay a week's dinners on the spot.
 - Havi Sur | Ankle Garden | The weight cutter is 21, with a laugh like a barking deer. He tests weights on one leg. | He offers a pair of stone cuffs to anyone who can balance a pilgrim with one heavy foot before the next meal.
-- Bero Bel | Hundredth Heel | At 60 this chalk washer has a trick of making one eyebrow dance. She leaves white prints on everything. | She needs a hand to copy a heel before the next party arrives and can pay a vow receipt on the spot.
+- Bero Bel | Hundredth Heel | At 60 this chalk washer has a trick of making one eyebrow dance. She leaves white prints on everything. | She needs a hand to copy a heel before the next party arrives and will take a vow in front of the climbers.
 - Mavi Mor | Flag Belly | The flag sleeper is 22, with a little beard of tattooed dots. He sleeps through a gale. | He needs a hand to hold down a corner in a rising wind and can pay a silk blanket on the spot.
 - Niro Iru | Shadow Supper | The step herald is 31, with a twist of hair tied in bark. She counts aloud in dreams. | She has put aside a brass horn for the first person willing to count an ascent from above the last visible tread.
 
@@ -41,7 +41,7 @@ With: Travelling Shade | The porters bring back abandoned weights.
 # Schemes
 ## A lighter lunch
 great | trade | Travelling Shade | Stone Grapes
-The porters stuff the hollow stones with yam paste and sell them as travelling meals. Climbers eat their burdens on the way up and return the shells to the kitchen for filling. When the cutters cannot produce a single pledged pair the pilgrims award the hire to the cooks. The cooks promise free refills at the top.
+The porters fill hollow stones with yam paste. Hungry climbers eat their weights on the way up. When the first pair float past the last step, the cooks will be waiting with a rope and a question for the cutters about who should pack tomorrow's lunch.
 - Ankle cords smell sweet.
 - Spoons go up in pairs.
 - Shoes pile up unclaimed.
@@ -59,4 +59,4 @@ Since: Stones are weighed on return.
 
 ## A bowl left on the shadow line came back with a whole mountain of tiny steps pressed into the rice. At Shadow Supper {who} asks {name} to make a second cast before the shade moves. They offer a pilgrim's tent for the trouble. The hungry party coming down has paid for every grain in the pot. The cook will lend a shallow tray if every grain comes back in time for supper.
 - A cook carved the steps into the serving paddle to advertise a shorter route for tired guests.
-- The shadow itself has weight at noon and the rice shows the true shape of the missing tower.
+- The shadow itself has weight at noon and the rice shows the true shape of the missing flight.

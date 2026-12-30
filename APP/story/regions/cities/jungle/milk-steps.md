@@ -4,7 +4,7 @@ size: town
 trades: Trade a morning at the oars for a fever visit from a midwife.
 
 # Places
-- Cup Turn | Dancers change places on a shelf of white rock under water. A copper buys a cup with two handles for hands that shake.
+- Cup Turn | Two dancers turn on a shelf of white rock under water. Take the cup from either one when they surface. The one you choose can go ashore.
 - Cool Sleeve | Water runs through the sleeves of the naga sickrooms. Sit beside a patient and keep the floating lamp away from the bedding.
 - Tongue Rest | Talking snakes rest their heads on cushions between consultations. A saucer of milk buys a second opinion if the first snake stays awake.
 - Oar Kitchen | A cook pushes fish cakes along a row of crossed oars. At the far end boat workers settle the day's debts in bites.
@@ -32,7 +32,7 @@ Against: Twin Handles | Dancers rock the lamps into the beds.
 With: Twin Handles | Cup turners hollow the little wooden floats.
 
 # Goings
-- A snake requests its fee in warm towels.
+- A snake asks to be carried in warm towels.
 - Two mourners dance with the same cup between their teeth.
 - A lamp goes round a patient's elbow twice.
 - An oarsman eats his debt down to the handle.

@@ -33,11 +33,11 @@ A river took the bank between two villages and left their wedding floor standing
 - An elephant has arrived with wedding cords on her ankles. Two families claim the calf.
 
 ## The Bark Exchange
-5 | 36 36 | by the smell of wet bark steeping in vats
-Hema Tir | A woman of 34 who measures strips against her forearm. | She soaked the buyer's bark to make it weigh enough to clear her neighbours' loans.
-The bark of a valley comes here in shoulder loads. A brass balance hangs from a tree that sheds its own bark once a year. The growers get whatever falls on their side of the scales.
+5 | 36 36 | past the last fresh cut on a trunk, following a trail of red drips
+Hema Tir | A woman of 34 who measures strips against her forearm. | She dipped the bark in the creek every night to get enough salt for the families who stayed behind with the sick.
+The bark of a valley comes here in shoulder loads. A skin of bark big enough to roof a camp hangs loose on the oldest tree. Each family spreads a mat to catch a share when the wind tears it free.
 - The whole trunk has slipped out of its skin. The balance hangs from a hollow sleeve.
-- Fever has reached the weighers. Their new clerk counts every strip twice and has a long list of friends.
+- Fever has reached the cutters. They blame the last guest. He is the only one who knows where the well families went.
 - An offer to pay in needles has brought every sewing family down from the hills with empty baskets.
 
 ## The Backward Pool
@@ -58,19 +58,19 @@ A tusk as tall as a tower comes through the grass. When it moves, the bell sends
 
 ## The Orchard Ferry
 8 | 69 71 | aboard a mat of lime roots with a sail tied to the trunk
-Oren Jai | A man of 26 with a sour smell about his sleeves. | He cut the roots loose so a ship could take the fruit without paying the wardens.
-Every wet season a strip of orchard floats out into the bay. Sailors pick their fruit from the rigging. This year the trees have brought a quarter of a mile of road and an inn along with them.
-- The innkeeper wants to drop anchor. Six hundred trees are paddling with their roots towards open sea.
-- A ship's cook finds a little brass road toll in every lime he cuts.
+Oren Jai | A man of 26 with a sour smell about his sleeves. | He cut the roots loose so a ship could take the fruit before the planters came back.
+Every wet season a strip of orchard floats out into the bay. Sailors pick their fruit from the rigging. This year the trees have brought a quarter of a mile of path with them. A dog still waits at the last bend.
+- The dog hears its people calling from the beach. Six hundred trees are paddling with their roots towards open sea.
+- A ship's cook finds a fresh knot of guest cord in every lime he cuts.
 - The last stretch of root still holds the village well. The sailors will tow it back for a season's free fruit.
 
 ## The Seven Dry Beds
 9 | 64 51 | up a river bed paved with red mussel shells
-Savi Tan | A woman of 81 who carries a wet reed under her tongue. | She sold the gravel that kept the seven streams in their beds to a road builder.
+Savi Tan | A woman of 81 who carries a wet reed under her tongue. | She showed the nest diggers where to take the gravel that kept the seven streams in their beds.
 For thirty years two banks fought over a crossing. During the last battle all seven streams went underground. The ferrymen now carry travellers on their backs over shells sharp enough to cut a sandal in half.
-- A toll collector hears boats knocking underneath. His grandfather's boat answers to its name.
+- A shell gatherer hears boats knocking underneath. His grandfather's boat answers to its name.
 - The shells all open at noon. A regiment's worth of brass buttons lies inside them.
-- Water has reached the old toll house from below. A thousand people sleep in the dry beds tonight.
+- Water has reached the ashes of last night's fire from below. A thousand people sleep in the dry beds tonight.
 
 ## The Wind Lodging
 11 | 52 22 | on a cliff ledge where the rain comes up from below
@@ -113,8 +113,8 @@ A line of mule bells runs for miles along the rock. Each belongs to a train that
 - The Sun army has sent its baggage through first. The bells give the defenders three days to empty the pass.
 
 ## The Hollow Monsoon
-23 | 68 21 | between bone towers laid flat by a wind from above
-Lehi Ran | A woman of 70 with a fork of bone sewn into her cap. | She took down the tallest tower to keep a storm over the enemy side of the ridge.
+23 | 68 21 | along a line of trees bent double under the weight of the bones in their forks
+Lehi Ran | A woman of 70 with a fork of bone sewn into her cap. | She cut the forks out of the tallest tree to keep a storm over the enemy side of the ridge.
 A wall of rain stands across five valleys. On the dry side a runner can put an arm through and feel the roofs of houses miles away. On the wet side the people have been climbing to their roofs for a year.
 - A thousand hands hold the hem of the rain up. The first row of people can stand no longer.
 - A hunter pulls back an arm wearing the blue marks of a family he has been tracking for the Bazaar.

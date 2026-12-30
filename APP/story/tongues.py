@@ -6,7 +6,7 @@ from math import ceil
 from random import Random
 import re
 
-from . import families, mind, mortal, peoples, spirits, treasures
+from . import families, jungle, mind, mortal, peoples, spirits, treasures
 from .world import DAY, HOUR, clock_label
 
 TRADE, COURT, SEA = "Canal dialect", "Court speech", "Harbour pidgin"
@@ -195,6 +195,8 @@ def view(scene):
     if spirit(one):
         return {}
     mine, pack, town = known(one), books(scene, one), families.town(scene)
+    if jungle.inside(scene):
+        town = ""
     rows, school, friends = [], [], []
     for name, days in (dict.fromkeys([local, *pack], 0) | mine).items():
         source, step = pages()[name], bisect(STEPS, days)

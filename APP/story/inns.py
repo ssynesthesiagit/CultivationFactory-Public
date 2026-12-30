@@ -5,7 +5,7 @@ from functools import lru_cache
 from random import Random
 import re
 
-from . import atlas, families, mortal, purse, roads, tongues, treasures
+from . import atlas, families, jungle, mortal, purse, roads, tongues, treasures
 from .world import DAY
 
 PRICES = (0, .8, 1, 1.25)
@@ -59,6 +59,8 @@ def streets(reign, land):
             continue
         dice, left = Random(f"{reign} {land} {kind}"), []
         for town, spot in towns.items():
+            if land == "jungle" and town not in jungle.EDGE:
+                continue
             size = {"small": 2, "middling": 3, "great": 4, "vast": 5}.get(spot.get("size"), min(5, 2 + spot["level"] // 3))
             where = "village" if size == 2 else "city" if size >= 4 else "town"
             choices = result[town]
@@ -74,7 +76,7 @@ def streets(reign, land):
 
 
 def near(scene):
-    if "market" not in scene.party["data"] and (town := families.town(scene)):
+    if "market" not in scene.party["data"] and not jungle.inside(scene) and (town := families.town(scene)):
         doors = streets(scene.world.reign, scene.land["key"])[town]
         bought = scene.actor["data"].get("estate", {})
         return doors | {name: dict(kind="deed", name=name, about="Their own place, bought at the sale.") for name, at in bought.items() if at == town}

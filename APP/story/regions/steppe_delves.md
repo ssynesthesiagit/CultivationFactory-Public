@@ -390,21 +390,21 @@ Look: The clapper of her bell is a little wheel that turns as she runs.
 ### The Heart: Cold Feet
 See: The hill lifts a blanket with a finger. A man small enough to fit under its nail lies in a bed on wheels. His feet are bare. Behind the hill's teeth the wool of whole winters strains to get out.
 Wants: It wants a guest to feel warmth in Borchiq's feet before it shuts its mouth. It has kept a place beside him for whoever comes.
-End: Warm his feet at a fire and tell the hill what the hand feels. | The mouth shuts. The great banks settle and the beds go cold. The flock crowds up into the spring pastures ahead of the herds. | The hill gives its last warm bed stone to the guest.
+End: Warm his feet at a fire and tell the hill what the hand feels. | The mouth shuts. The great banks settle and the beds go cold. The flock crowds up into the spring pastures ahead of the herds. | The hill gives its last warm bed stone to the guest. | A warm bed stone
 End: Show the hill how the dead lie under the Eye and wheel Borchiq out. | The hill rolls over to follow him. It breaks the old chambers open to snow and leaves a deep ditch across the grazing road. | The chair carries its passenger over the roughest ground. His kin expect a visit.
 End: Take the empty place and teach the hill to tend a living sleeper. | The hill draws only a little wool while a guest sleeps there. Whoever takes the watch must find another willing sleeper before leaving or the great choking tide begins again. | The flock feeds the keeper's household through winter. The keeper's bed stays here.
 
 ### Missions
 - Keregui the cap maker | Bring me the brass button the bird trades. My best customer keeps pointing to the hole in his coat. | floor 1 | bring brass button | a fox cap | He has sold the guard's coat twice and needs to make the copies match.
-- Cholbek the supper caller | See how far a hare will jump for a dumpling. I have a vacancy at my fire. | floor 1 | reach Supper on a Stick | a week of suppers | His last performer was his uncle. The uncle insists on competing.
+- Cholbek the supper caller | See how far a hare will jump for a dumpling. I have a vacancy at my fire. | floor 1 | reach Supper on a Stick | owed a week of suppers | His last performer was his uncle. The uncle insists on competing.
 - Orchima the bed carrier | Walk the plank ways and tell me where a broad bed fits. My father wants to visit his old room. | floor 2 | chart | a folding bed | Her father built the room and still thinks somebody will have kept it for him.
 - Dulger the clip buyer | Find Enkhesu before the Mothers send a buyer. I owe her for last spring. | floor 2 | find Enkhesu | a fleece | He wants her to accept a lamb for a debt of a whole flock.
 - Tebshi the moss cutter | Keep the cats off my pickers till the baskets fill. They work best on their knees. | floor 3 | guard 3 | a pouch of fever medicine | The pickers are his old wrestling rivals. He has invited their wives to watch him stand guard.
-- Mergetei the horse minder | Get to the lamb in the hat before the mare changes hands. Tell me which way it nods. | floor 3 | reach A Very Small Khan | a riding lesson | He taught the lamb to nod and has been asked to give evidence against it.
-- Baldun the jaw setter | Find Suldun. Tell him I have learnt how to fix what I did. | floor 4 | find Suldun | free treatment this winter | Suldun paid for his sister's training by letting her practise on his old break.
+- Mergetei the horse minder | Get to the lamb in the hat before the mare changes hands. Tell me which way it nods. | floor 3 | reach A Very Small Khan | owed a riding lesson | He taught the lamb to nod and has been asked to give evidence against it.
+- Baldun the jaw setter | Find Suldun. Tell him I have learnt how to fix what I did. | floor 4 | find Suldun | owed free treatment this winter | Suldun paid for his sister's training by letting her practise on his old break.
 - Chogsu the raft owner | Bring me a breathing tube from the ford. I want to see how wide they make them now. | floor 4 | bring breathing tube | a skin boat | He means to make the next lot too narrow to share.
 - Altugai the bowyer | Get me a feather from the high nest. My mother wants to come down once more. | floor 5 | bring flight feather | a horn bow | His mother can still jump down. She needs the lift to get home.
-- Narsun the chair maker | Find where the flock turns. See if the old bell still rings. | floor 5 | reach Where the Flock Turns | a cart built to order | His family has sung the bell's note at every winter meal. His sister says he has gone flat.
+- Narsun the chair maker | Find where the flock turns. See if the old bell still rings. | floor 5 | reach Where the Flock Turns | owed a cart built to order | His family has sung the bell's note at every winter meal. His sister says he has gone flat.
 
 ## The Long Throw
 Iron Hoof | nobody | 6 | 2
@@ -804,12 +804,12 @@ End: Take the forge apart in flight and carry it off piece by piece under cover.
 
 ### Missions
 - Khurmei the boot peg seller | Bring me a wooden peg from the woman who takes nails out. Mine keep splitting. | floor 1 | bring wooden peg | a pair of winter soles | He plans to stamp her mark on the next bad batch.
-- Gantsar the horse doctor | Go see the big teeth before my pupils do. Tell me which way the jaw opens. | floor 1 | reach The Bad Tooth | a free visit to a sick horse | He agreed to demonstrate his famous blindfold pull and has forgotten which end of the jaw he built upside down.
+- Gantsar the horse doctor | Go see the big teeth before my pupils do. Tell me which way the jaw opens. | floor 1 | reach The Bad Tooth | owed a free visit to a sick horse | He agreed to demonstrate his famous blindfold pull and has forgotten which end of the jaw he built upside down.
 - Eldeg the oil carrier | Find Ongchai and ask him what colour my coat is. He made it for me. | floor 2 | find Ongchai | a full oil skin | She hopes her brother can still see enough to ride beside her this spring.
 - Noyoto the lamp buyer | Draw me the wick beds and mark where the keepers sleep. I buy before dawn. | floor 2 | chart | a shuttered lamp | He cuts his own wicks while the keepers sleep and sells them back at noon.
-- Burgasu the bath keeper | Watch the bathers while I fetch more fuel. Wake anyone who asks for breakfast. | floor 3 | guard 2 | a month of hot baths | Her husband talks in his sleep. The workers have been taking orders from him for expensive meals.
+- Burgasu the bath keeper | Watch the bathers while I fetch more fuel. Wake anyone who asks for breakfast. | floor 3 | guard 2 | owed a month of hot baths | Her husband talks in his sleep. The workers have been taking orders from him for expensive meals.
 - Arshun the shield maker | Bring back the singing rivet. I want to hear the last verse myself. | floor 3 | bring singing rivet | a hide shield | His father died under a charge of theft. The name in the song belongs to his mother.
 - Tagulai the remount seller | Find Jelgu before she cuts up the old iron. I bought the first cartload. | floor 4 | find Jelgu | a surefooted pony | He needs the marks gone before the smiths can name the families who cut the stage.
-- Khoshei the bridge tender | Get to the goat with the purse. See if it takes my pass. | floor 4 | reach A Modest Toll | a season of free crossings | The goat used to work for him. He still sends it wages and wants to know whether it has changed employers.
+- Khoshei the bridge tender | Get to the goat with the purse. See if it takes my pass. | floor 4 | reach A Modest Toll | owed a season of free crossings | The goat used to work for him. He still sends it wages and wants to know whether it has changed employers.
 - Yuldug the rope maker | Find Temsik. Tell her the rope held all the way home on my side. | floor 5 | find Temsik | a coil of climbing rope | They measured from opposite sides. He cut his end to save himself and has come back with enough rope for both.
 - Chilbur the onion cook | Reach the moving forge and look in the kettle. My family has a bet on what went in last. | floor 5 | reach The Floating Forge | a winter's supply of onions | His grandmother claimed she got supper on before the retreat. Her brothers said the kettle held their missing boots.

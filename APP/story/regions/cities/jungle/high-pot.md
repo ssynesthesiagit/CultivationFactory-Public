@@ -1,13 +1,13 @@
 # City
 name: High Pot
 size: town
-trades: Buy enough dried meat for a voyage and sell the hide before the smell gets into your clothes.
+trades: Take a strip of meat as long as your arm. Ketu wants the hide clear by morning so the hunters can roll it up and leave.
 
 # Places
 - Jaw Seat | A hunter sits inside the jaws of the kill and tells how it died. The first listener to catch a lie gets the tongue.
-- Drip Orchard | Little pots hang like fruit under the smoke floor. Pay a copper for all the fat you can catch before the next log goes on.
-- Stretch Poles | A hide stretched between four white poles makes a whole room. Buyers sleep inside for two coppers to judge the smell in the morning.
-- Last Spoon | A line of people coming off Bazaar food sit facing the rock. Each gets a thinner broth than the person to the left.
+- Drip Orchard | Little gourds hang like fruit under the smoking rack. Catch enough fat to cover the meat and you can take it through a week of rain.
+- Stretch Poles | A hide stretched between four white poles makes a whole room. Families take turns sleeping inside to judge the smell in the morning.
+- Last Spoon | A line of people coming off the lodge broth sit facing the rock. Each gets a thinner broth than the person to the left.
 
 # People
 - Zeni Chur | Jaw Seat | The fat buyer is 50, with a blue cloth round one knee. He licks the rim first. | He needs a hand to carry a pot past the hungry lodge dogs and can pay a jar of dripping on the spot.
@@ -20,7 +20,7 @@ trades: Buy enough dried meat for a voyage and sell the hide before the smell ge
 ## Yellow Pots
 a family | rendered fat | Zeni Chur | 2
 At a feast they pour a spoonful on the rice of every widow before anybody gets meat. Widowers bring their own spoons. At the back of the line people sell a better place for a pinch of salt.
-Secret: A Red Maw cook has asked what it would cost to buy her husband out of the Bazaar. They are saving the clearest fat for lamp oil to raise it. Her husband has eaten through the price of two good lamps since breakfast.
+Secret: A Red Maw cook has asked what it would cost to buy her husband out of the hungry lodge. They are saving the clearest fat for lamp oil to raise it. Her husband has eaten through the price of two good lamps since breakfast.
 Against: White Heels | Scraping hides fills the pots with hair.
 With: White Heels | Only the stretchers can supply whole skins for carrying oil.
 
@@ -41,7 +41,7 @@ With: Yellow Pots | Fat keeps a hard skin from splitting on the poles.
 # Schemes
 ## The fourth foot
 small | head Dilu Nel | Yellow Pots | White Heels
-The fat buyers invite the judges to measure a great hide on the smoke floor. They warm one end until it shrinks between measures. When the chief judge gives two prices in front of the lodge they call for the jaw teller to settle all future measures on oath. The lodge has already sent for witnesses.
+The fat keepers invite the hide cutters to measure a great skin beside the fire. They warm one end until it shrinks between measures. When the same cutter gives two answers in front of the lodge they ask the jaw teller to decide how many families can sleep under it.
 - One end of a hide curls.
 - Visitors get a free turn at measuring.
 - The jaw seat comes upstairs.

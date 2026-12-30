@@ -4,18 +4,18 @@ In each room: what one sees, what bars the way, how to get through and what one 
 
 ## The Rice Underfoot
 1 | down the gap where a floor mat has sprouted ears of rice
-Granny Piloma | A woman of 83 walks on her hands with a basket between her ankles. | She needs a neighbour to carry seed to the houses the flood moved across the river.
-Rice stands waist high under the granary. A mouse runs over a fallen stalk and six grains come up behind it. Below the roots a second crop hangs head down. A woman calls up to ask how many feet are coming.
-- The miller has brought his whole wedding party down to dance before the seed is ripe.
+Granny Piloma | A woman of 83 walks on her hands with a basket between her ankles. | She needs a neighbour to carry seed to the families the flood drove across the river.
+Rice stands waist high under the platform where the last camp dried its seed. A mouse runs over a fallen stalk and six grains come up behind it. Below the roots a second crop hangs head down. A woman calls up to ask how many feet are coming.
+- A man with a drum has brought his whole wedding party down to dance before the seed is ripe.
 - A widow recognises the mat her husband was buried in.
 - The mice have learnt to run in circles round the last sound post.
 Left there: to raise a handful of rice from a footprint in wet earth
-Who: Piloma saved a single grain in the crease of her heel during the Double Rise. She walked it into the warm bed below her ruined house. For sixty harvests she has fed the families who helped her dig. The last of them left yesterday with the roof on a raft.
+Who: Piloma saved a single grain in the crease of her heel during the Double Rise. She walked it into the warm ash of the old fire. Every time her people came back there was rice along the path she took. For sixty harvests she has fed the families who helped her dig. The last of them left yesterday with the roof on a raft.
 Rule: Every footfall ripens one buried grain directly underneath it. The new stalk comes up through whatever the foot was resting on.
 Breath: body | Hot dew rises from the first grain. Stamp it into the soles till the heels settle. Piloma's brother stamped all morning and still grows straw between his toes.
 Peace: Bring a dry seed basket and count the mouths on both banks before each harvest. Piloma turns away anyone who sells the first measure of seed.
 Grows: Little red mice nest in the hanging crop. A guest may comb a cup of sweet grain from their abandoned nests when the young leave at dusk.
-Found: A miller who sees rice with a mat pattern on the husk will buy the floor above and set his oxen walking circles till the house falls.
+Found: A herder who sees the weave of a mat on a grain will walk his buffalo round the post till the floor gives way.
 ### The Mended Mat
 See: A new green patch crosses a mat of brown reeds. A woman under it is trying to catch the grains in her apron. The fringe runs through a crack in the floor.
 Stop: Each step pins more of the mat to the earth. The woman has sewn her apron to it to keep both hands free.
@@ -38,14 +38,14 @@ Through: Reach her on your hands and take the empty basket across the river. Bui
 Take: Piloma teaches the heel stroke in return for delivering seed before you sow your own.
 
 ## The Well of Plaits
-1 | down a rope of hair behind the cold bath
+1 | pull on the plait that keeps snagging your paddle and climb down it behind the cold spring
 Bathman Kesorin | A man of 68 has a white plait wound round each forearm. | His wife died upstream. He wants her sisters to let him wash her hair one last time.
 Wet hair hangs from the lip of the well in ropes of every colour. A woman combs the shortest one. Far below a sleeping man smiles as the teeth pass over his scalp. There are three more floors of sleepers underneath him.
 - A barber has cut the rope that led to a fever patient.
 - The sisters have sent down a wedding comb wrapped in a refusal.
 - A soldier recognises the red thread he tied in a prisoner's hair.
 Left there: to ease a distant sleeper's pain by combing a lock of their hair
-Who: Kesorin's wife grew a white water lily in the bottom bath. She found she could tend the heads of a whole fever ward from her stool. After her death he kept the flower alive with his own bath water. Her sisters blame him for sleeping while she called.
+Who: Kesorin's wife grew a white water lily in the lowest pool. She found she could tend the heads of a whole camp of sick swimmers from her stool. After her death he kept the flower alive with his own bath water. Her sisters blame him for sleeping while she called.
 Rule: A hair wet with lily water carries every touch to the head it grew on, even after cutting or death.
 Breath: spirit | Cool mist comes off the lily cup. Breathe it while combing another's hair to feel their pulse. Too long and your hands go on combing through meals.
 Peace: Wash the combs before work and wake each sleeper gently before leaving. Kesorin cuts the rope behind anyone who pulls a lock to punish its owner.
@@ -75,7 +75,7 @@ Take: He teaches the gentle stroke to whoever stays to dry the dead woman's hair
 ## The Hollow Tusk Mine
 2 | through a salt lick where the picks have struck ivory
 Forewoman Dulasi | A woman of 46 carries a pick with a padded head. | She needs the mine emptied before the herd comes back to rub its tusks on the hill.
-A curved white tunnel goes down through the salt. A miner taps the wall and a trumpet sounds miles away. Dust falls from the roof in a long curve. At the bottom of the curve a whole street of lamps swings sideways.
+A curved white tunnel goes down through the salt. A miner taps the wall and a trumpet sounds miles away. Dust falls from the roof in a long curve. At the bottom of the curve a long line of lamps swings sideways.
 - A buyer has paid the night shift to cut out a room for his own use.
 - The lead cow has come back a season early with a broken tusk.
 - A miner's widow hears her husband's tapping under a white patch laid yesterday.
@@ -92,19 +92,19 @@ Stop: His mates are brushing harder to find the edge. The lip is climbing his sh
 Through: Brush back towards the daylight to draw the lip away. Cut the boot open or push a padded pick across the grain to stop their hands.
 Take: The boot has a silver heel. The miner wants a replacement before his next shift.
 ### The Street on Rollers
-See: Lamps swing above a street of salt houses inside the tusk. The last house has come level with a side shaft. People are passing their beds out through a window.
+See: Lamps swing above a row of salt hollows inside the tusk. The last hollow has come level with a side shaft. People are passing their beds out through a window.
 Stop: A long rubbing sound comes from above. The window moves past the shaft with a bed half through and a man on it.
 Through: Stroke the floor back just far enough to line them up. Saw the bed in half or catch the man in a sling under the window.
 Take: His bed ropes will lower a family down the shaft if he goes first.
 ### The Cow's Scratch
 See: A split in the roof shows a grey cheek pressed against the hill. Blood runs down a broken tusk. The cow rubs the sore end along the white wall for relief.
-Stop: Every stroke drives the street closer to the river. Water is spurting through the joints of the last six houses.
+Stop: Every stroke drives the sleepers closer to the river. Water is spurting through cracks in the last six beds.
 Through: Pack the broken end with soft mushroom caps. Bring salt to lead her away or set a line of sweepers to match her strokes in reverse.
-Take: A fallen ivory splinter will pay for a house. The herd knows its smell.
+Take: A fallen ivory splinter will get a whole family a place on a salt boat. The herd knows its smell.
 ### The Root Shift
-See: Dulasi stands in warm marrow up to her ankles. Behind her the last homes pass a narrow shaft. A row of miners holds brushes ready to draw the whole street back.
-Stop: Drawing back will seal the shaft on the night shift. Keeping it open leaves the lowest houses under the river by dusk.
-Through: Get the night shift out through the cow's split. Turn the street a house at a time with short strokes or persuade the low families to abandon their homes.
+See: Dulasi stands in warm marrow up to her ankles. Behind her the last sleeping hollows pass a narrow shaft. A row of miners holds brushes ready to draw the whole row back.
+Stop: Drawing back will seal the shaft on the night shift. Keeping it open leaves the lowest beds under the river by dusk.
+Through: Get the night shift out through the cow's split. Turn the row a hollow at a time with short strokes or persuade the low families to leave their bedding.
 Take: Dulasi teaches the grain by touch. She expects you back whenever the herd returns.
 
 ## The Lime Cellars
@@ -146,7 +146,7 @@ Take: Menavu gives a cutting to whoever will take a turn feeding his brother eac
 3 | down the dry spillway under the last field of red rice
 Water Aunt Soviri | A woman of 57 wears a string of clay frogs at her waist. | She wants the new owners to see whose drinking water fills their rice fields.
 Stone paddies descend under the hill as far as lamps will carry. A farmer tips a cup of water into the top one. From the dark below comes the scrape of a thousand empty cups being set down together.
-- The salt buyer Pelan has brought a deed giving him every field that takes water.
+- The salt buyer Pelan brought the last jars of water. He says the families who drank from them promised him the first crop.
 - A woman from the lowest terrace has walked uphill for three days to wash her father.
 - The rain callers have agreed to fill the top field before anyone sees the cups.
 Left there: to follow a stolen drink through a hillside by the sound of clay
@@ -163,8 +163,8 @@ Through: Wipe a dry stripe across the furrow with a sleeve. Give the old man you
 Take: The old man's scoop finds the deepest mud. He needs it back before planting.
 ### The Frog Wall
 See: Hundreds of clay frogs sit in little holes along a wall. Their throats swell in turn. A mason has laid a shining band of fresh clay across the only gap.
-Stop: His new band joins the terraces to the burial baths. The water has fallen below the faces of the waiting dead.
-Through: Pay him to build a dry stone arch instead. Let the frogs burrow through the band by wetting one side or climb the wall to call the bath attendants.
+Stop: His new band joins the terraces to the pools where families wash the dead. The water has fallen below the faces of the waiting dead.
+Through: Pay him to build a dry stone arch instead. Let the frogs burrow through the band by wetting one side or climb the wall to call the mourners.
 Take: An egg case gives a night's warning of rain. The mason claims it as wages.
 ### The Joined Fields
 See: A lake of red rice covers the upper valley. The tops of the old dividing walls show in lines beneath the water. Men in little boats are scraping them level.
@@ -248,39 +248,39 @@ Through: Smother the human prints with ferns before lowering the paw. Lead the h
 Take: Risala teaches the crossing step if you will help her sister mend the torn reed strip.
 
 ## The Weaver's Pit
-9 | through the loom hole below a deserted rope court
+9 | tug the vine that moves a bridge across the river and follow it down through the abandoned loom
 Master Javolu | A man of 52 has six different colours of thread running through his beard. | He wants his apprentices cut loose from the bridges before a judge orders the ropes burnt.
-A loom stretches across a pit wider than a market. Every thread goes down through a different floor. One twitches and a man on the far side falls off his stool. A second twitch pulls him back up by his beard.
-- A thief has tied a vault door to the judge's hammock.
+A loom stretches across a pit wider than the river in flood. Every thread goes down through a different floor. One twitches and a man on the far side falls off his stool. A second twitch pulls him back up by his beard.
+- A thief has tied the lid of a fruit basket to the judge's hammock.
 - A widow wants the line to her husband's grave left in the cloth.
-- A dry season fire has reached the far end of a hundred hanging streets.
+- A dry season fire has reached the far end of a hundred hanging paths.
 Left there: to send the pull of a single finger along a mile of rope
-Who: Javolu wove a living vine into the first bridge above a flooded valley. From his pit one crew could lift every bridge out of reach of raiders. His apprentices tied themselves in to warn the streets of attack. The judge wants to cut off the lower wards before the fire spreads.
+Who: Javolu wove a living vine into the first bridge above a flooded valley. From his pit one crew could lift every bridge out of reach of raiders. His apprentices tied themselves in to warn the camps of attack. The judge wants to cut off the lower paths before the fire spreads.
 Rule: Whatever distance one end of a living thread moves, its other end moves the same distance in the same direction, regardless of the weight attached.
 Breath: body | Sap sprays from the vine when pulled. Breathe across it while hauling to feel the far weight in the shoulders. Too many pulls leave the arms swinging together in sleep.
 Peace: Test both ends before moving a line and mend one bridge on every visit. Javolu refuses the loom to anyone who ties a sleeper to a working thread.
 Grows: Copper birds weave nests from the loose ends and feed on sap. Guests may take a yard of fallen thread after the last bird flies for the rains.
-Found: A vault thief who sees the thread move will offer to rescue the apprentices in exchange for the strands beneath the fruit stores of every upper ward.
+Found: A thief who sees the thread move will offer to rescue the apprentices for the strands tied to the ripest fruit in the high forks.
 ### The Beard Shuttle
 See: A weaver sits with his chin tied to a green thread. At every nod a trapdoor opens under the next stool. Somebody below is pushing up a tray of food.
 Stop: The weaver is falling asleep. One deep nod will tip the tray of boiling soup over the hands holding it up.
 Through: Prop his chin on a roll of cloth. Cut the beard close and hold the thread steady or take the tray yourself through the neighbouring hole.
 Take: A shuttle wound with living fibre is yours for finishing his watch.
 ### The Weightless Ward
-See: Model houses hang on threads above a map. A woman lifts one with a finger. Through a slit in the wall a real house rises above a line of burning roofs.
-Stop: Her own family is inside. Each house she lifts knocks another against the cliff and the street below is full of falling tiles.
-Through: Move the whole row together on a weaving sword. Guide her by calling the gaps from the slit or climb out and catch the houses with mooring ropes.
-Take: The map shows a hidden street into the vaults. Taking it leaves her working blind.
+See: Little leaf shelters hang on threads above a map scratched on bark. A woman lifts one with a finger. Through a slit in the wall a real shelter rises above a line of burning roofs.
+Stop: Her own family is inside. Each shelter she lifts knocks another against the cliff. Hot coals spill from the cooking shells onto the path below.
+Through: Move the whole row together on a weaving sword. Guide her by calling the gaps from the slit or climb out and catch the shelters with mooring ropes.
+Take: The map shows where the old fruit path goes under the cliff. Taking it leaves her working blind.
 ### The Apprentices' Knots
 See: Young men and women hang in pairs over the pit. Each has a bridge line knotted to one ankle. Smoke rises between their feet and a judge stands above with a brand.
 Stop: Burning one pair loose will drop a bridge crowded with fugitives. The judge has already set the first knot smoking.
-Through: Tie the lines to a fixed beam before cutting the knots. Offer the judge a clear street for her own ward or haul the bridges up together through the smoke.
+Through: Tie the lines to a fixed beam before cutting the knots. Offer the judge a clear path for her own kin or haul the bridges up together through the smoke.
 Take: The apprentices offer a private bridge to anyone willing to carry a burned weaver home.
 ### The Vine Basket
 See: Javolu has coiled the mother vine in a basket on his lap. A hundred coloured lines cross his beard. Behind him the cliff is red with fire from end to end.
-Stop: The only clear ground is a mile east. Moving the basket that far will drag every tied house through the burning trees.
-Through: Lift the houses above the crowns before walking the basket east. Lower the streets into the river instead or cut the lower wards loose after clearing their bridges.
-Take: Javolu teaches the long pull in return for a hand rebuilding the streets left behind.
+Stop: The only clear ground is a mile east. Moving the basket that far will drag every tied shelter through the burning trees.
+Through: Lift the shelters above the crowns before walking the basket east. Lower the paths into the river instead or cut the lower camps loose after clearing their bridges.
+Take: Javolu teaches the long pull in return for a hand stringing a path back to the old gardens.
 
 ## The Sleeping Harvest
 14 | down a root cellar where the yams snore in their bins
@@ -355,17 +355,17 @@ Take: Kelavu teaches the rain pull. Each dry season the valleys will come to you
 ## The Ferry Apron
 1 | behind the hanging washing on a ferry that never leaves its rope
 Washer Jolani | A woman of 41 wears a blue apron with a boat sewn on it. | She needs a dry place to land her father before the fever takes him.
-A little painted ferry moves across a wet apron. Somebody aboard waves a scrap of red cloth. Beyond the washing line four courtyards stand on the deck of a boat with room for six passengers at a pinch.
+A little painted ferry moves across a wet apron. Somebody aboard waves a scrap of red cloth. Beyond the washing line four camps stand on the deck of a boat with room for six passengers at a pinch.
 - A customer has come for the sheet that carries the only landing.
-- The ferryman has painted a toll house across the channel.
+- The ferryman has painted a net right across the channel.
 - The passenger waving the red cloth has just fallen overboard into the rinse tub.
 Left there: to ferry a sick person across running water on a wet cloth
-Who: Jolani's father painted a boat on living blue flax to take fever patients past a closed crossing. He made each courtyard from another length of the cloth. Yesterday he boarded his own ferry. His daughter can wash a sail in a storm but she has never drawn a landing.
+Who: Jolani's father painted a boat on living blue flax to take fever patients past a closed crossing. He made each camp from another length of the cloth. Yesterday he boarded his own ferry. His daughter can wash a sail in a storm but she has never drawn a landing.
 Rule: A boat painted on wet blue flax carries real passengers between painted banks. Where the cloth dries the boat stops and everyone aboard steps out full size.
 Breath: spirit | The flax gives off cool blue mist when beaten. Sing through it while washing to feel a passenger's pulse. A second song leaves blue water running from the nose.
 Peace: Scrub one length of cloth and leave a dry mat at the landing. Jolani will turn away anyone who wrings out a boat while it carries passengers.
 Grows: Blue flax grows in the bilge among little white snails. Guests may take one stem after the snails have stripped it and moved to the next.
-Found: A toll keeper who sees a blue stain on a patient will buy up the drying grounds and demand the fare from every family that hangs out washing.
+Found: A ferryman who spots blue on a patient will follow the wet footprints back to the laundry. He wants a way to fetch his sister from the far bank.
 ### The Apron Rail
 See: A painted ferry noses against a fold in the apron. A red rag hangs over the side. Below the fold a woman holds a tub ready to catch the drips.
 Stop: The fold is drying over open water. The first passenger to step out will land in the current under the ferry.
@@ -461,8 +461,8 @@ Take: Sanori teaches the feeding turn if you take the first lonely watch at the 
 2 | behind the shadow of a watchtower on an empty hill
 Shade Man Doravi | A man of 49 wears a broad hat with a square hole in it. | He wants to give his wife back the shadow he hired out to pay for her medicine.
 A tower shadow runs uphill from a patch of bare rock. Men unload baskets from its windows onto the grass. At the top a woman stands in full sun with her feet on the shadow of a bird that is trying to fly away.
-- The tower guards have found a way to collect tolls on both sides of the hill.
-- A patient has paid a year's earnings for a patch of cool sleep.
+- The men carrying the shade are taking a piece for each of their own families. The gaps show at noon.
+- A patient gave up his place in the last boat for a patch of cool sleep.
 - The bird's owner has come with a hood and a sharp knife.
 Left there: to carry a patch of shade under one bare heel
 Who: Doravi roofed a fever camp with shadows cut from the tower that once stood here. When the tower fell he hired out human shade to mend the holes. His wife has been walking in the sun ever since. The last buyer needs her shadow to keep a ward alive till the rains.
@@ -485,7 +485,7 @@ Take: The woman cuts a hat to measure for whoever carries her patient out.
 See: A woman stands tiptoe on a bird's shadow. Each wingbeat lifts her heel. A man below waves a strip of meat to draw the bird towards a cage beside the cliff.
 Stop: The woman will follow the bird over the edge. She has gone too long without shade to give it up willingly.
 Through: Offer the shadow of a hat before washing her foot. Lure the bird inland with meat of your own or hold her steady until the sun sets.
-Take: The cage holds a deed to a shadow. The owner will trade for his bird.
+Take: The shadow of a sleeping woman curls round the perch. The owner will trade it for his bird.
 ### The Ward Roof
 See: Doravi holds a stream of water back with his foot. His wife's shadow stretches from his other heel across six beds. The first rain cloud is breaking up over the ridge.
 Stop: His leg is failing. The stream will wash the shade off before the nurses can move six patients down the hill.
@@ -530,7 +530,7 @@ Take: She teaches the missing beat. Both sides will demand you sing the whole ag
 ## The Snake's Laundry
 4 | through a curtain of cast skins on a warm island
 Dresser Halomu | A man of 47 has a white cup sewn into his sleeve. | He wants to free a serpent from a dressing that has grown round its last patient.
-A row of empty sleeves writhes on a washing line. One bends at the elbow when a man on the beach lifts his cup. Across the island a serpent the length of a street tries to turn over without waking a sleeping woman.
+A row of empty sleeves writhes on a washing line. One bends at the elbow when a man on the beach lifts his cup. Across the island a serpent as long as a day on foot tries to turn over without waking a sleeping woman.
 - A hunter has paid for the skin his quarry shed while escaping him.
 - A sick woman refuses to leave the only bed in which she can walk.
 - The midwives have closed the landing until somebody brings back a missing sleeve.
@@ -587,10 +587,10 @@ Stop: His wedding fire is going out. The sick people who eat his food will fall 
 Through: Taste the soups and separate them by the smoke that takes your weight. Call the bride to watch or build him a new fire from the bed frames.
 Take: The nurse gives a travelling bowl for a promise to carry one patient across the river.
 ### The Charcoal Shore
-See: Black heaps stand by the river. Men have laid their axes across the last sacks. High above them wedding guests are throwing silver down through the smoke in handfuls.
-Stop: The silver falls into hungry soil and vanishes. The men will let the fires die before they work another night without pay.
+See: Black heaps stand by the river. Men have laid their axes across the last sacks. High above them wedding guests are throwing handfuls of salt down through the smoke.
+Stop: The salt falls into hungry soil and vanishes. The men will let the fires die before they work another night without their share.
 Through: Spread the catch cloth under the guests for the next throw. Buy the sacks with the gold clasp or carry a pot across on a raft of green wood.
-Take: A sack of slow charcoal keeps one family aloft till dawn. The men charge a day's wages.
+Take: A sack of slow charcoal keeps one family aloft till dawn. The men ask for a day on the axes in return.
 ### Coals on the Crossing
 See: Perali reaches across the water with her tongs. A little island of hot coals floats in a pan. Above it the last wedding table stretches from one bank to the other.
 Stop: The ground is eating the near bank faster than she can move the fires. The bridegroom has ordered another thousand plates.
@@ -598,38 +598,38 @@ Through: Serve everyone from the floating pan and tow it across. Bring the table
 Take: Perali teaches the smoke catch. She needs someone below whenever the kitchen moves.
 
 ## The Wall of Baskets
-9 | along the outside of a fallen sky wall past the last nests
-Porter Ravonu | A man of 67 has a basket mark sunk deep into his forehead. | He wants to bring his sister's district down before the sky claimants take it away.
+9 | past the last nests on the fallen sky wall, following the birds that fly up with bricks
+Porter Ravonu | A man of 67 has a basket mark sunk deep into his forehead. | He wants to bring the ruins under his sister's feet down before the sky claimants take it away.
 A wall stands on end above the clouds. Baskets hang from thousands of hooks on its face. A porter puts a brick in one and a house on the far side slips down by the height of a brick. People lean out to thank him.
-- A party from Garudanest has brought enough empty baskets to lift a whole street.
+- A party from Garudanest has brought enough empty baskets to lift a whole row of ruins.
 - A thief has stolen the corner bricks from the granary to get at the grain.
-- The lowest houses have come down on top of a climbing hostel.
+- The lowest houses have come down on the climbers' shelter.
 Left there: to lower a building one course at a time without breaking a cup inside
-Who: Ravonu carried bricks for the people trapped above Third Roost Ruins. They meant to lower every surviving house to earth. The last district holds the sky chains that keep the wall upright. His sister has refused to descend until the climbers below can find another way to hold it up.
+Who: Ravonu carried bricks for the people trapped above Third Roost Ruins. They meant to lower every surviving house to earth. The last row of ruins holds the sky chains that keep the wall upright. His sister has refused to descend until the climbers below can find another way to hold it up.
 Rule: Put a piece of a building in its hanging basket and the building descends by that piece's height. Take it out and the building rises as far.
 Breath: body | Wind pours through the first brick hole. Carry a load against it to feel the shoulders widen. A second load before resting leaves the head drawn down between them.
-Peace: Label each brick with the house it came from and haul water to the highest family. Ravonu cuts off trade with anyone who empties an occupied basket for sport.
+Peace: Match each brick to its house by breaking a twig in two and leaving half in each place and haul water to the highest family. Ravonu cuts off trade with anyone who empties an occupied basket for sport.
 Grows: Hook vines bear hollow nuts that flying squirrels carry up the wall. Guests may take the split shells after a litter leaves to make light climbing cups.
-Found: A collector who sees a marked brick will buy the houses at ground level and empty their baskets at night to take the owners beyond the reach of local law.
+Found: A collector who finds half a twig will look for its mate and empty the basket while the climbers are inside. He wants to know how far up they can go.
 ### The Hostel Eaves
-See: A row of houses rests on a thatched roof. Someone inside the hostel is pushing a bedpost through the thatch. Above the nearest door a basket overflows with red brick.
-Stop: The roof beams are splitting. Emptying the whole basket will lift the houses with the hostel ropes still caught under their doors.
-Through: Remove one thin tile and work the ropes free. Brace the roof with spare bedposts or climb through a window and ask the household to cut its own floor away.
-Take: The hostel offers a season of beds to whoever saves the roof and patches the holes.
+See: A row of houses rests on a thatched roof. A climber underneath is pushing a carrying pole through the thatch. Above the nearest door a basket overflows with red brick.
+Stop: The roof beams are splitting. Emptying the whole basket will lift the houses with the shelter ropes still caught under their doors.
+Through: Remove one thin tile and work the ropes free. Brace the roof with spare poles or climb through a window and ask the trapped climbers to cut the floor away.
+Take: Save the roof and patch the holes and the climbers will take you along for a season.
 ### The Grain Hooks
 See: A granary hangs over a torn basket. Bricks spill out one by one. A thief in the doorway throws sacks down to a growing crowd with open arms and empty bowls.
 Stop: Each lost brick carries him higher. The sacks are falling hard enough to break the boards on which the crowd stands.
 Through: Catch the bricks in a second basket slung inside the first. Rig a cloth chute for the grain or climb the hooks and bar the door on the thief.
-Take: One sack holds the purchase deeds to the granary. The crowd will want them read.
+Take: One sack holds a handful of the red seed that vanished in the flood. The crowd will want it planted where they can come back for it.
 ### The Sky Claim
-See: Men in feathered coats are taking bricks out of a long row of baskets. A whole street rises beside them. Its residents are climbing down bedsheets with their meals in their hands.
-Stop: The claimants say anything above the cloud belongs to them. The sheets are pulling loose as the street passes the last hooks.
-Through: Put the residents' tall doorposts in their baskets to lower the street quickly. Bargain for the grain deeds or ferry the residents sideways on a spare chain.
+See: Men in feathered coats are taking bricks out of a long row of baskets. A row of ruins rises beside them. Egg gatherers climb down knotted slings with their meals in their hands.
+Stop: The claimants say anything above the cloud belongs to them. The slings are pulling loose as the row passes the last hooks.
+Through: Put the tall doorposts in their baskets to lower the row quickly. Bargain for the red seed or ferry the gatherers sideways on a spare chain.
 Take: A claimant offers a sky pass if you let one empty house rise for his report.
 ### The Sister's District
 See: Ravonu's sister stands on the last roof under three taut chains. Her basket holds a single roof tile. Below her the whole wall tips forward whenever the wind comes through the holes.
-Stop: Lowering the district slackens the chains. Ten thousand people have built their new homes in the strip where the wall will fall.
-Through: Carry the chains to fresh anchors above the hooks. Raise an empty street to take the strain or empty the strip and lower the wall onto beds of thatch.
+Stop: Lowering the district slackens the chains. Ten thousand people have gathered for the first fruit in the strip where the wall will fall.
+Through: Carry the chains to fresh anchors above the hooks. Raise an empty row of houses to take the strain or empty the strip and lower the wall onto beds of thatch.
 Take: Ravonu teaches the basket lowering. His sister wants the last journey down in your company.
 
 ## The Reed Crown
@@ -695,7 +695,7 @@ Take: A dream house holds the voice of a dead relative until the last reed takes
 See: A chief stands on the nose beside a painted paw print as wide as a threshing floor. His hunters have driven stakes through the corners. Each short breath lifts the stakes higher.
 Stop: The next long breath will draw the loose stakes into the nostrils. A sneeze will fling the whole upper country into the ravine.
 Through: Pull the stakes and plant their weight ashore. Tie them across the nostrils with ferry ropes or get the chief to roll his precious print up round them.
-Take: The underside bears the hunter's receipt for a bought paw. Showing it will split the chiefdom.
+Take: The underside bears the knot the hunter tied when he traded salt for the paw. Showing it will split the chiefdom.
 ### The Strip Reckoning
 See: Marosu lays his reed along a whisker stretching over the plain. Beyond it a green line of planting parties reaches the horizon. One great eye opens on a country still crowded with sleeping people.
 Stop: The dream is heavier than the waking country. The tiger must stand to shake it off before the hungry soil reaches her belly.

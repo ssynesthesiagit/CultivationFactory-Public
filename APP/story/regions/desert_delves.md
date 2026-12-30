@@ -392,19 +392,19 @@ Look: A fresh wreath has caught halfway up.
 See: A long iron coffin slides in a leather collar. Warm water surges up a pipe behind it. Beshke swings a white lamp over the box and nods towards a square of daylight high above a lifting rail.
 Wants: She wants someone to carry the lamp up the rail and draw her brother into the sun. She asks how many people are sleeping over the outlet tonight before she lets go.
 End: Lift the coffin whole | The spring falls back into its bed. The lower works cool enough to settle and the refuge spends its winter coal melting snow. | Beshke walks beside the bearers and teaches them to bring a load home by fire.
-End: Open the box between strokes and take the bones | The patched lid leaks pitch into the baths. The hosts keep their hot water and Beshke goes on swinging the lamp over an empty box. | Oltun's bones come up wrapped in the first plan of the pump.
+End: Open the box between strokes and take the bones | The patched lid leaks pitch into the baths. The hosts keep their hot water and Beshke goes on swinging the lamp over an empty box. | Oltun's bones come up wrapped in the first plan of the pump. | The first plan of the pump
 End: Give up the iron sledges to make a new piston | The refuge keeps its spring and Oltun gets his burial. Poor families must carry their dead on their backs until the smiths can replace the runners. | The hosts grant a winter bed to whoever brought the iron.
 
 ### Missions
 - Munek the boot fitter | "Fetch my smiling head. It earns more than I do." | floor 1 | bring clay head | 4 CC | He owes the apprentices every penny in the box.
 - Elgur the drover's sister | "My brother went down sewn up for burial. Bring me his drinking tube if he has finished with it." | floor 1 | bring drinking tube | a wool coat | She intends to enter him in a contest for staying under bath water.
-- Dursi the pie seller | "Find Kelchi. Tell him his daughter has set out a plate." | floor 2 | find Kelchi | a week's hot meals | His daughter sets it every night and has almost forgotten his face.
+- Dursi the pie seller | "Find Kelchi. Tell him his daughter has set out a plate." | floor 2 | find Kelchi | owed a week's hot meals | His daughter sets it every night and has almost forgotten his face.
 - Kishun the barber | "Draw me the stalls where a man can eat in private." | floor 2 | chart | 8 CC | He means to sell the map to the owner of the privy.
 - Orbel the wreath maker | "Get the foxes off the funeral road before my next delivery." | floor 3 | clear fox | winter mint | She hides rancid fat in the wreaths to bring the foxes back after each sale.
 - Tashki the runner smith | "Get to the gouge before the scrap men take the last hook." | floor 3 | reach The Gouge | a fitted pair of runners | His father took the blame for driving drunk that night.
 - Suvai the bath hand | "Stay with our pipe crew till the plugs are out." | floor 4 | guard 3 | a copper tub | The crew want to drown the sound of their card game for one last afternoon.
 - Kumri the seal cutter | "Bring me the square pattern my mother used." | floor 4 | bring square pattern | a watertight pack | She wants to make a replacement before the hosts find out what is pumping their water.
-- Berchu the night host | "Bring up the deed before the winter tenants see it." | floor 5 | bring refuge deed | a share in a stove | He charges families whose grandparents bought their beds forever.
+- Berchu the night host | "Bring up the deed before the winter tenants see it." | floor 5 | bring refuge deed | owed a share in a stove | He charges families whose grandparents bought their beds forever.
 - Bolti the old driver | "Find the daylight under the road. My father used to draw the sun on everything he owned." | floor 5 | reach A Crack of Day | his best sledge | He wants to lower a wreath far enough to reach the prow this year.
 
 ## The Field of Hands
@@ -801,18 +801,18 @@ Look: Green silk wraps fresh clay stamps aboard.
 ### The Heart: The Door Going Round
 See: Tirsa leans from a bed lodged in the bank. A stone bears down on a clay sheaf beside her. Out on the brown water a door goes by with two bandaged soldiers strapped to it. Their ghosts still take turns holding the other's head up.
 Wants: She wants both men ashore together. Lifting the stone will shut the gates and stop the whirl. The river is all that holds up the soft roof under the farms.
-End: Lift the stone and let the door ground | The ghosts walk ashore together. The field settles into a broad hollow and farmers dig their houses out of the barley. Dry ways open among the ranks. | Tirsa gives up the stamp that works the surviving sluices.
+End: Lift the stone and let the door ground | The ghosts walk ashore together. The field settles into a broad hollow and farmers dig their houses out of the barley. Dry ways open among the ranks. | Tirsa gives up the stamp that works the surviving sluices. | Tirsa's sluice stamp
 End: Tow the door out against the current | The rescuers leave a stout boat wrecked in the turn. Tirsa takes her guests home while the river keeps eating the field from below. | Both soldiers offer to speak for the rescuers before their captains' kin.
-End: Break the door and use its timbers to prop the gates partway open | The whirl slackens enough to save the farms for now. The soldiers wash up on opposite banks and Tirsa poles between them every night. | The two flags come loose from under the boards with their promises still legible.
+End: Break the door and use its timbers to prop the gates partway open | The whirl slackens enough to save the farms for now. The soldiers wash up on opposite banks and Tirsa poles between them every night. | The two flags come loose from under the boards with their promises still legible. | Two old flags with their promises
 
 ### Missions
 - Yuldu the nut seller | "Bring the clay cheek off the table. My sister needs to practise smiling." | floor 1 | bring clay cheek | 6 CC | His sister plans to slap customers who ask for credit.
 - Kordai the seed grower | "Find Sulun. Tell her the barley took." | floor 1 | find Sulun | a sack of seed | She gave him the last seed from her mother's strip and has been afraid to ask.
-- Heshu the inn porter | "Clear the big rats out before we weigh the guests." | floor 2 | clear giant_rat | a dry bed for a month | Rats have been gnawing through the hollow weights that hold his tips.
+- Heshu the inn porter | "Clear the big rats out before we weigh the guests." | floor 2 | clear giant_rat | owed a dry bed for a month | Rats have been gnawing through the hollow weights that hold his tips.
 - Beyin the badge buyer | "Find Temshi before she sells that officer's slap." | floor 2 | find Temshi | a silver clasp | He wants to give his retiring captain a farewell the entire company can feel.
 - Tolgai the flag cutter | "Bring me a strip with the slots still in it." | floor 3 | bring slotted silk | a fine sword belt | He sells the slots as proof his grandfather fought from the front.
-- Ildem the tenant | "Mark the thin places under my barley. I have to choose where to put the house." | floor 3 | chart | the first harvest | Her neighbours have pooled their grain to move her house while she sleeps.
-- Tukel the horn maker | "Find Kezra. Ask whether he still wants the wide mouthpiece." | floor 4 | find Kezra | a lesson in breath | He has made a new one every spring since his brother went missing.
+- Ildem the tenant | "Mark the thin places under my barley. I have to choose where to put the house." | floor 3 | chart | owed the first harvest | Her neighbours have pooled their grain to move her house while she sleeps.
+- Tukel the horn maker | "Find Kezra. Ask whether he still wants the wide mouthpiece." | floor 4 | find Kezra | owed a lesson in breath | He has made a new one every spring since his brother went missing.
 - Marsu the miller | "Keep my millers safe while we cut the next stretch." | floor 4 | guard 2 | a cart of flour | He wants a keeper blamed if the cut crosses a marked family grave.
 - Saruk the model maker | "Get to the little general before the officers do. Look under his coat." | floor 5 | reach The Little General | a toy army | His aunt insists the general dressed that way in life and has wagered her shop on it.
-- Tebri the well digger | "Bring me the peg from the bottom of the well." | floor 5 | bring green measuring peg | a share of every draw | He wants the court to pay for moving the farms before the field falls in.
+- Tebri the well digger | "Bring me the peg from the bottom of the well." | floor 5 | bring green measuring peg | owed a share of every draw | He wants the court to pay for moving the farms before the field falls in.

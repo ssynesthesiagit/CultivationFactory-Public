@@ -397,14 +397,14 @@ End: Take turns carrying the street with the spirit | Nallavi goes home. The ten
 
 ### Missions
 - Kadalamma, cook at the yard | "Fetch my monkey's crown. His lordship has taken to receiving guests in it." | floor 1 | bring brass crown | 6 CC | She hired it for a birthday and has been paying royal wardrobe fees ever since.
-- Muttarai, gate porter | "Find the receipt with a fish on it. I want to hear the Bench say what sort of feet a fish has." | floor 1 | bring fish receipt | A week of packed lunches | He collected the toll himself and hopes to get his fine charged to the fish.
+- Muttarai, gate porter | "Find the receipt with a fish on it. I want to hear the Bench say what sort of feet a fish has." | floor 1 | bring fish receipt | owed a week of packed lunches | He collected the toll himself and hopes to get his fine charged to the fish.
 - Ilampon, sawyer | "My wages went down a grate. Bring the purse shut." | floor 2 | bring bright purse | 1 ST | His partner's pay is inside too. He means to leave before she wakes.
-- Ollavai, bath attendant | "Mark a way my father can walk without lifting his knees. He misses the arguments in the tubs." | floor 3 | chart | A winter of baths | He used to settle those arguments and fears nobody remembers him.
+- Ollavai, bath attendant | "Mark a way my father can walk without lifting his knees. He misses the arguments in the tubs." | floor 3 | chart | owed a winter of baths | He used to settle those arguments and fears nobody remembers him.
 - Koppilan, spice seller | "Get the otters out of the kitchen before my delivery." | floor 3 | clear otter | A tin of pepper | He sold the cook cork stuffed with meal and hopes to blame the holes on teeth.
 - Vennari, cane cutter | "Stand by my sisters while they cut handles. They say the saw has opinions." | floor 2 | guard 3 | A fitted staff | The saw knows the sisters' best insults and has begun selling them.
 - Pattuli, shirt maker | "Find Tiruvanil. I sent him to collect a debt in his wedding shirt." | floor 4 | find Tiruvanil | A silk coat | She wants him home before their anniversary even if he forgives the debt again.
 - Muravai, scrap broker | "Get to the dealer before the white mittens do. See what his hand holds." | floor 4 | reach The Rest of the Price | 4 ST | She plans to release other people's goods with his stamp.
-- Kettayi, night nurse | "Find Ponnachi and tell her I can cover the dawn rounds again." | floor 5 | find Ponnachi | A lesson in waking sleepers gently | Her sight is failing. She knows the beds by touch and wants a last month of work.
+- Kettayi, night nurse | "Find Ponnachi and tell her I can cover the dawn rounds again." | floor 5 | find Ponnachi | owed a lesson in waking sleepers gently | Her sight is failing. She knows the beds by touch and wants a last month of work.
 - Nerilan, street carpenter | "Keep my men alive while they measure the houses. Include the privies in the count." | floor 5 | guard 2 | A folding shelter | His rent depends on proving the landlord lives in a converted privy.
 
 ## The River with a Hundred Mouths
@@ -805,16 +805,16 @@ End: Lead the water away through small clay mouths | Villages below get wells an
 End: Give the spirit a body of fired clay around the whole river | The river folk keep their sheltered country. She can never move again. Each crack brings a flood. | The potters offer a kiln and a lifelong duty to mend the vessel.
 
 ### Missions
-- Ottiri, feast cook | "Bring me the yam with the letter inside. Keep it well away from the soup." | floor 1 | bring long yam | A week of dinners | He has changed his mind about marriage since learning whose feast he is cooking.
+- Ottiri, feast cook | "Bring me the yam with the letter inside. Keep it well away from the soup." | floor 1 | bring long yam | owed a week of dinners | He has changed his mind about marriage since learning whose feast he is cooking.
 - Tekkali, toll clerk | "Fetch the bracelet that takes my tolls. My boss has asked me to demonstrate it at supper." | floor 1 | bring clay bracelet | 8 CC | He hopes to pocket the table stakes during the demonstration.
 - Pavutti, apprentice potter | "Get to my teacher while he can still sing. Please remember the high bit for me." | floor 2 | reach The Last Spoonful | A set of tuning jars | She can feel the low notes through the table and has never heard the rest.
 - Kumatti, apron cutter | "Keep the pay clerks safe while they count. They have begun jumping at the sound of frogs." | floor 2 | guard 2 | A waterproof apron | She pays the clerks to delay wages until her shop has raised its prices.
-- Elunthi, boat captain | "Find Mannali. He took my good hat to a job indoors." | floor 3 | find Mannali | Passage for a season | She lent him the hat to look taller at an interview and has been worrying since.
-- Varakili, flute judge | "Get the cobras out before the examination. I want a morning of music I can sit down for." | floor 3 | clear cobra | A breath lesson | Her favourite pupil can charm an audience provided the snakes stay away.
+- Elunthi, boat captain | "Find Mannali. He took my good hat to a job indoors." | floor 3 | find Mannali | owed passage for a season | She lent him the hat to look taller at an interview and has been worrying since.
+- Varakili, flute judge | "Get the cobras out before the examination. I want a morning of music I can sit down for." | floor 3 | clear cobra | owed a breath lesson | Her favourite pupil can charm an audience provided the snakes stay away.
 - Malluru, salvage buyer | "Mark the loose bars for me. My men are tired of fishing with their feet." | floor 4 | chart | 5 ST | He means to sell the iron while the prisoners sleep.
-- Vatturi, letter carrier | "Find Nilappan and tell him how a clear sky looks just before rain." | floor 4 | find Nilappan | A letter carried free each month | His mother taught her to swim. She wants to meet her at the surface before the rains.
-- Mellavan, ferry hand | "Stand watch while we get the little boats away. Mind the nail." | floor 5 | guard 3 | A share in a ferry | They promised passage to every household and have room for only the smallest.
-- Kodimel, bean seller | "Bring me the bottom bowl. I have a gecko in town who says he will eat his hat if it exists." | floor 5 | bring bottom bowl | A year of beans | The cook has baked a hat of bean flour for the occasion.
+- Vatturi, letter carrier | "Find Nilappan and tell him how a clear sky looks just before rain." | floor 4 | find Nilappan | owed a letter carried free each month | His mother taught her to swim. She wants to meet her at the surface before the rains.
+- Mellavan, ferry hand | "Stand watch while we get the little boats away. Mind the nail." | floor 5 | guard 3 | owed a share in a ferry | They promised passage to every household and have room for only the smallest.
+- Kodimel, bean seller | "Bring me the bottom bowl. I have a gecko in town who says he will eat his hat if it exists." | floor 5 | bring bottom bowl | owed a year of beans | The cook has baked a hat of bean flour for the occasion.
 
 ## The Hill on a Hen's Foot
 Hastinapura Minor | nobody | 2 | 2
@@ -1219,7 +1219,7 @@ End: Build piers through the inhabited galleries below | Pavutti walks free and 
 - Mettaya, yard surveyor | "Draw me the cuts under the street. Leave room on the sheet for prices." | floor 2 | chart | 2 ST | He means to sell the last supports as paving before the tenants hear of the survey.
 - Chirumi, funeral cook | "Keep the procession safe till the bowl comes off. They paid me in advance." | floor 3 | guard 2 | a sack of rice | She accepted a mouse's idea of a sack and is trying to make up the difference out of her wedding business.
 - Perunkai, cloth dealer | "Get my velvet out from under those bats. I have a lord waiting for a coat." | floor 3 | clear bat | 3 ST | The lord asked for a coat that would turn heads. The dealer intends to leave the smell in.
-- Amminai, flour seller | "Find Vayakkal and tell him I can lift my end again." | floor 4 | find Vayakkal | free grinding for a year | They carried the mill together until her stroke. She has been practising with a sack of sand.
+- Amminai, flour seller | "Find Vayakkal and tell him I can lift my end again." | floor 4 | find Vayakkal | owed free grinding for a year | They carried the mill together until her stroke. She has been practising with a sack of sand.
 - Vellura, rent collector | "Fetch the little purse under the money sack. I'll see the owner gets his due." | floor 4 | bring the private purse | 5 ST | He wants the clipped coins back in circulation before his partner can weigh them.
 - Nerukki, bath keeper | "Get as far as the drinking pipe and call down it. She used to answer me." | floor 5 | reach The Thirst of a Street | a silver bathing bowl | She has kept the deep end empty for Pavutti since her own hair was black.
 - Kolambi, feed contractor | "Watch my cutters through a full turn of the wheel. I pay from the moment you arrive." | floor 5 | guard 4 | 1 GT | He suspects a cutter of stealing wages. The men hide their pay in the feed because he searches their pockets at closing time.
@@ -1631,4 +1631,4 @@ End: Keep the supper call and move the camp | The old workings stay open under t
 - Manjoli, core tester | "Find Uppari. Tell him his sister can play the tune now." | floor 4 | find Uppari | a small tested core | She learned the raised notes on his stick while he slept and wants to play him home.
 - Torumi Bal, root grader | "Reach the doctor's tray and ask him what a dancing ear costs." | floor 4 | reach The Ear Doctor | a fine grading lens | Her tent mate snores through every alarm. She wants the little man to kick him awake.
 - Enniya Lor, strap mender | "Show me where the air pipes run under the trail. I need a place to lead the walkers." | floor 5 | chart | 2 GT | She heard a whole crew turn at a sound from underground and fears the running rope will lead them under a foot.
-- Kaladu Sir, cook | "Bring me a spoon from that supper table. I owe the old company a meal." | floor 5 | bring a ghost's spoon | meals for a season | His grandfather left the cutters hungry to save rice for the return journey. The cook sets a place for them every night.
+- Kaladu Sir, cook | "Bring me a spoon from that supper table. I owe the old company a meal." | floor 5 | bring a ghost's spoon | owed meals for a season | His grandfather left the cutters hungry to save rice for the return journey. The cook sets a place for them every night.

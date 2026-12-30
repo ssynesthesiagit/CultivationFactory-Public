@@ -51,10 +51,10 @@ def test_what_the_player_says_about_a_life_changes_the_slip_and_reaches_the_game
     assert "stands: Bao Three-Fingers, a man of 61" in play.asked[-1] and "there is nobody else: Two sons, both dead at the ford." in play.asked[-1]
     assert (bao["name"], bao["lean"], bao["age"], bao["background"], bao["home"]) == ("Bao Three-Fingers", "m", 61, "War Refugee", "Iron Ferry")
     assert {"Survival", "Perception"} <= set(bao["trained"]) and bao["rise"] in bao["rises"]
-    began, seen = play._run(("A gate.", "A cart.", "TIME | 5 minutes"), lambda: play.game.begin(bao)), len(play.asked)
+    began, seen = play._run(("A gate.", "TIME | 5 minutes"), lambda: play.game.begin(bao)), len(play.asked)
     you = play.game.view(began["party"], began["player"])["you"]
-    assert "One of his eyes is white." in play.asked[seen - 3] and you["who"] == "One of his eyes is white."
-    assert [(one["name"], one["treasure"]) for one in you["items"] if "treasure" in one] == [tuple(drawn["keepsake"].values())] and drawn["keepsake"]["name"] in play.asked[seen - 3]
+    assert "One of his eyes is white." in play.asked[seen - 2] and you["who"] == "One of his eyes is white."
+    assert [(one["name"], one["treasure"]) for one in you["items"] if "treasure" in one] == [tuple(drawn["keepsake"].values())] and drawn["keepsake"]["name"] in play.asked[seen - 2]
 
 
 def test_the_face_on_the_slip_goes_onto_the_sheet_when_they_wake(play, monkeypatch, tmp_path):
@@ -96,7 +96,7 @@ def test_a_hero_of_another_people_is_one_on_the_slip_for_the_game_master_and_on_
         return slip.written({}, life, text, world)
 
     def lives(life):
-        who = play._run(("A gate.", "A cart.", "TIME | 5 minutes"), lambda: play.game.begin(life))
+        who = play._run(("A gate.", "TIME | 5 minutes"), lambda: play.game.begin(life))
         return play.asked[-2], play.game.view(who["party"], who["player"])
 
     crane = says(drawn, "Her grandmother was a crane, and her breath is white in summer.", f"PEOPLE | Half-Spirit\nSHOWS | Her breath is white in summer.\nLIKENESS | {wants}")
@@ -215,10 +215,10 @@ def test_a_world_settles_its_mysteries_once_and_only_the_game_master_is_told(pla
 
 
 def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play, monkeypatch):
-    who = play.born("A gate.", "A bunk is nine merit.", "RUSH | I knock.\nBEND | I climb the wall.", "TIME | 5 minutes")
+    who = play.born("A gate.\n\nA bunk is nine merit.", "RUSH | I knock.\nBEND | I climb the wall.", "TIME | 5 minutes")
     play.game.world.change(who["player"], data=play.game.world.thing(who["player"])["data"] | {"coin": 5})
     seen = play.game.view(who["party"], who["player"])
-    assert seen["lines"][0]["text"] == "A gate.\n\nA bunk is nine merit."  # the scene, and then what happens in it
+    assert seen["lines"][0]["text"] == "A gate.\n\nA bunk is nine merit."
     assert seen["lines"][0]["data"] == {"who": who["player"], "choices": ["I knock.", "I climb the wall."], "ways": {"I knock.": "RUSH", "I climb the wall.": "BEND"}}
     assert not [line for line in seen["lines"] if line["kind"] == "mark"]  # a price is not yet a payment
     purse = seen["you"]["coin"]

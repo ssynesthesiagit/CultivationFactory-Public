@@ -5,12 +5,12 @@ import re
 
 from . import atlas, bands, beasts, danger, hidden, insight, mortal, roads, standing, treasures
 
-BACK, LOOK, ON = "Back the way you came", "Search the chamber", "Try to get through"
+BACK, OUT, LOOK, ON = "Back the way you came", "All the way out", "Search the chamber", "Try to get through"
 OIL, SIDE = "Buy lamp oil", "Follow the thin draught"
 GOES = re.compile(r"\b(in|into|inside|enter|under|down|through|go|follow|descend|climb)\b", re.I)
 WAYS = "They stay in this chamber as long as the passage lasts. The ways on from it, as one sees them, and there are no others: {ways}"
 STEPS = """A player says what their character does at or in a cave. Which of the listed steps do they take with it, however they put it?
-"Deeper", "on" or "further" is the first way that is not walked yet. "Out" or "back" is the way they came.
+"Deeper", "on" or "further" is the first way that is not walked yet. "Back" is the way they came, one chamber. "Out" is all the way out where that is listed, and otherwise the way they came.
 Whoever only looks at something, asks, talks, waits, fights, works on something or uses a power where they stand takes none of them. Answer with the letter alone, or NONE."""
 HOW = """Somebody tries to get past what bars the way in a cave. Which one skill does their way of doing it call for most? For directing qi itself say Cultivation.
 After it write FITS if it is one of the ways that work or another good use of what is there, and PLAIN if they just push on."""
@@ -142,6 +142,16 @@ class Crawl:
             hour = -hour - 1 - self.state["end"]
         return route[hour % len(route)]
 
+    def hunted(self, name):
+        """Whether a beast that eats people comes by there within this hour."""
+        return any(one["animal"] and beasts.kind(one["animal"])["eats"] == "m" and key not in self.state["dead"] and self.position(key, self.world.now // 60) == name
+                   for key, one in self.rounds.items())
+
+    def walked(self, *who):
+        """The chambers that these people, or those who are here, have seen themselves."""
+        met = {row["thing"] for row in self.world.rows("SELECT thing FROM knows WHERE who IN (SELECT value FROM json_each(?))", str(list(who) or self.scene.ids))}
+        return [name for name, place in self.state["places"].items() if place in met]
+
     def paths(self, name):
         return {to: way for to, way in self.rooms[name]["ways"].items()
                 if way[3] != "secret" or name in self.state["searched"] or to in self.state["searched"]}
@@ -229,7 +239,7 @@ class Crawl:
             if verb == "guard":
                 job.setdefault("guard", now)
             if (verb == "reach" and self.name == what
-                or verb == "chart" and all(x in s["places"] for x, r in self.rooms.items() if r["floor"] == n and "Stop" in r)
+                or verb == "chart" and all(x in self.walked(job["hero"]) for x, r in self.rooms.items() if r["floor"] == n and "Stop" in r)
                 or verb == "guard" and now - job["guard"] >= int(what) * 60
                 or verb == "find" and any(p["name"] == what for p in self.scene.people())
                 or verb == "clear" and all(k in s["dead"] or k in s["moved"] for k, p in self.rounds.items() if p["floor"] == n and p["animal"] == what)
@@ -260,9 +270,11 @@ class Crawl:
             bands.served(recipient, marks, who)
         if re.search(r"\d+\s*(CC|ST|GT)", pay):
             recipient.on_coin(marks, recipient.actor["name"], pay, who)
+        elif pay.startswith("owed "):
+            recipient.on_promise(marks, f"{who} to {recipient.actor['name']}", pay[5:])
         else:
             recipient.on_item(marks, pay, who, recipient.actor["name"])
-        return f"{who} pays them. {pay} Secret: {why}"
+        return f"{who} pays them: {pay}. Secret: {why}"
 
     def choices(self):
         if not self.room:
@@ -274,7 +286,8 @@ class Crawl:
             out[ON] = ""
         if lamps(self.scene) and "Look" in self.room and self.name not in self.state["searched"]:
             out[LOOK] = ""
-        return out | {BACK: self.world.thing(self.scene.party["data"]["returning"][-1])["name"]}
+        way = [self.world.thing(each)["name"] for each in self.scene.party["data"]["returning"]]
+        return out | {BACK: way[-1]} | ({OUT: way[0]} if len(way) > 1 else {})
 
     def act(self, marks, choice):
         scene, s, r, name = self.scene, self.state, self.room, self.name
@@ -285,12 +298,18 @@ class Crawl:
             data["returning"] = [scene.place["id"]]
             self.arrive(marks, next(iter(self.rooms)))
             return self.cave["Mouth"] + " They enter together."
-        if choice == BACK:
-            previous = self.world.thing(data["returning"].pop())
-            climb = previous["name"] in self.rooms and previous["name"] not in r["ways"]
-            scene.place = previous
-            marks.append(dict(type="go", text=scene.place["name"]))
-            return ("The shaft is sheer. They take the long slope round to " if climb else "They retrace their steps to ") + scene.place["name"]
+        if choice in (BACK, OUT):
+            passed = []
+            while True:
+                there = self.world.thing(data["returning"].pop())
+                way, inside = self.rooms[name]["ways"].get(there["name"]), there["name"] in self.rooms
+                scene.on_time(marks, f"{way[2] if way else 30 if inside else 5} minutes")
+                scene.place, name = there, there["name"]
+                passed.append(name if way or not inside else f"by the long slope round the shaft {name}")
+                if choice == BACK or not inside or self.hunted(name):
+                    break
+            marks.append(dict(type="go", text=name))
+            return f"They go back the way they know: {', '.join(passed)}. " + ("They are out in the open." if not inside else "")
         if choice == LOOK:
             if not lamps(scene) or "Look" not in r:
                 return "They listen and feel their way here."
@@ -304,12 +323,15 @@ class Crawl:
             return hidden.LOOK + " " + clue
         if choice.startswith("End ") and "end" not in s:
             s["end"] = int(choice[4:])
-            _, after, gift = self.cave["ends"][s["end"]]
+            _, after, gift, *thing = self.cave["ends"][s["end"]]
             self.world.happened(after, region=self.land, place=data["returning"][0], reach="region", about=scene.ids)
-            scene.on_item(marks, gift, name, hero["name"])
-            return after + " They leave with " + gift
+            if thing:
+                scene.on_item(marks, thing[0], gift, hero["name"])
+            else:
+                scene.on_promise(marks, f"{self.cave['title']} to {hero['name']}", gift)
+            return after + " " + gift
         told = ""
-        if "Stop" in r and name not in s["opened"] and self.choices().get(choice) not in s["places"]:
+        if "Stop" in r and name not in s["opened"] and self.choices().get(choice) not in self.walked():
             skill, _, fits = (choice.partition(ON + ": ")[2] or "Survival PLAIN").rpartition(" ")
             roll, _ = danger.rolled(scene, [skill, "hard", "scratch", "nobody", "advantage" if fits == "FITS" else "plain", "to get through", self.floor["level"], False])
             marks.append(dict(type="odds", text=roll["text"]))
@@ -347,12 +369,12 @@ def view(scene):
     oil = sum(item["data"]["oil"] for item in lamps(scene))
     if title := here(scene):
         crawl = Crawl(scene, title)
-        s, rooms = crawl.state, []
-        for name in s["places"]:
+        s, rooms, walked = crawl.state, [], crawl.walked()
+        for name in walked:
             paths, depth = crawl.paths(name), crawl.rooms[name]["floor"]
-            ways = {to: "open" if sorted([name, to]) in s["trails"] else "untried" for to in paths if to in s["places"]}
+            ways = {to: "open" if sorted([name, to]) in s["trails"] else "untried" for to in paths if to in walked}
             rooms.append(dict(name=name, depth=depth, side=crawl.cave["floors"][depth-1]["name"], ways=ways, unknown=len(paths)-len(ways)))
-        return dict(title=title, here=crawl.name, rooms=rooms, oil=oil, ways={k: to if k == BACK or to in s["places"] else "" for k, to in crawl.choices().items() if k != ON})  # whoever goes on tries what bars the way
+        return dict(title=title, here=crawl.name, rooms=rooms, oil=oil, ways={k: to if k in (BACK, OUT) or to in walked else "" for k, to in crawl.choices().items() if k != ON})  # whoever goes on tries what bars the way
     sites = {c["title"]: Crawl(scene, c["title"]).choices() for c in nearby(scene)}
     guide = hidden.SHORT if sites and not scene.out and atlas.read(scene.land["key"], "deep").keys() - scene.world.setting("found", {}).keys() else ""
     return dict(sites=sites, oil=oil, guide=guide, buy=bool(sites and not scene.out and scene.actor["data"]["coin"] >= 5))
@@ -369,8 +391,8 @@ def _step(scene, words, steps, ask):
 def meant(scene, words, ask):
     if title := here(scene):
         crawl = Crawl(scene, title)
-        choices = crawl.choices()
-        if move := _step(scene, words, {k: k + " (walked before)" * (to in crawl.state["places"]) for k, to in choices.items() if k != ON}, ask):
+        choices, walked = crawl.choices(), crawl.walked()
+        if move := _step(scene, words, {k: k + " (walked before)" * (to in walked) for k, to in choices.items() if k != ON}, ask):
             return move
         r = crawl.room
         if "threat" in scene.party["data"]:

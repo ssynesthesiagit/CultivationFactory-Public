@@ -36,6 +36,8 @@ def every():
 @lru_cache(None)
 def _spots(kind, land):
     from . import forbidden, libraries, vast, wilds
+    if land == "jungle" and kind in ("clan", "library", "auction"):
+        return []
     if kind == "ruler":
         who, town = ruler(land)
         return [(who["name"], town)]

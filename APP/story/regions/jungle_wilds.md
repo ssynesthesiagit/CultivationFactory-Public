@@ -16,17 +16,17 @@ Live: Catch rain in the mats and roast the snails under the bows. Sleep in a for
 - The Long Snag: Three elephants strain to hold back a floating wood while the last ferry passes.
 
 ## The Hanging Rice Country
-Green Roof | height | 3 | up the cliff behind the thatchers' sheds
+Green Roof | height | 3 | up the cliff where loose straw keeps blowing out of a crack
 See: Hundreds of tiny fields hang in slings between the cliffs. Water spills from one into the next. Far below, the roofs of the valley look like chips of bark.
-Said: The sky people want rent for the air under the rice. Their collectors took the lowest field away last night. Its weight held the whole row steady. The growers need climbers to hang stones in its place before the afternoon wind.
-Live: Drink from the upper spouts, boil fallen grain and sleep under an empty sling. The long straw fetches twice the usual price for thatch.
+Said: A family leaving for the fig harvest took the lowest field along last night. They had planted it in their biggest net. Its weight held the whole row steady. The growers need climbers to hang stones in its place before the afternoon wind.
+Live: Drink from the upper spouts, boil fallen grain and sleep under an empty sling. A twist of long straw round your ankle tells the climbers where to catch you.
 - The Swaying Nursery: Seedlings slide to one end of a tray as wide as a courtyard.
 - The Wind Wife: A climber sings her husband across a gap until blood spots her collar.
 - The Knotted Acre: A Vanara family will give up their harvest to get their grandmother down.
-- The Collector's Chair: Four strong men have left their passenger strapped in while they argue about wages.
+- The Collector's Chair: Four strong men have left their passenger strapped in while they argue over whose aunt she is.
 - The High Puddles: Clear water stands in the air where the missing field used to hang.
 - The Grey Counterweight: A stone elephant has a hole for a rope through each foot.
-- The Sparrow Loft: Birds pick the stitches out of a granary to get at the millet.
+- The Sparrow Loft: Birds pick the stitches out of a hanging grain bag to get at the millet.
 - The Far Peg: The last rope runs into a cave full of men hauling it in.
 
 ## The Bitter Bark Belt
@@ -80,23 +80,23 @@ Live: Drink rain from folded leaves. Carry roasted roots and sleep in slings bet
 - The Lean Mile: A row of laden carts tips towards the same patch of ground.
 - The Salted Circle: A picker has kept his mat afloat all night on a layer of salt.
 - The Hungry Furrow: A ploughshare travels alone towards the smell of a burnt supper.
-- The High Cooks: Six women on stilts offer to move their fires for a share of the toll.
+- The High Cooks: Six women on stilts offer to move their fires if someone takes the pots.
 - The Road Feast: A driver finds the day's grain sacks packed with husks and river sand.
-- The Grass Letters: Green shoots spell the names a clerk wrote in spilled broth yesterday.
+- The Grass Letters: Green shoots trace every turn a lost cook took yesterday with a leaking pot.
 - The Far Sling: A rope tightens under the weight of somebody climbing out of the soil.
 
 ## The Wintering Chains
 Third Roost Ruins | height | 3 | up the lee face on iron links
-See: Each peak has a chain round its neck. In the gaps between peaks entire streets swing in the wind. Washing hangs out on both sides of the widest street.
-Said: Every dry season the streets rise towards the sky. This year the people above have hauled up the ladders with the market still full. A climber will pay for help to get her father down. He took a bad fall and cannot feel his hands.
-Live: Tap the rain barrels and eat the pigeons that nest in the links. Sleep in an empty shop. Sky smiths buy the loose pins.
-- The Turning Butcher: A meat stall turns upside down and the hooks all keep their loads.
+See: Each peak has a chain round its neck. The chains carry the broken floors of the old city. A wet shirt on the highest one snaps tight a breath before the floor turns over.
+Said: Every dry season the chains rise towards the sky. This year the last ladder went up while a family was still gathering eggs. A climber needs help to get her father down. He took a bad fall and cannot feel his hands.
+Live: Tap the rain barrels and eat the pigeons that nest in the links. Get back to the cliff to sleep. A loose pin rattles just before it shoots out.
+- The Turning Butcher: A drying rack turns upside down and the hooks all keep their loads.
 - The Palm Test: A nurse touches a hot cup to the fingers of a man in a sling.
 - The Locked Rung: A bronze jaw grips the ladder until somebody stands on its tongue.
-- The Rent Window: A sky clerk offers permanent rooms to anyone who will swear the street belongs above.
-- The Long Drop Shop: A trader weighs brass on scales with one pan hanging below the clouds.
+- The Rent Window: A climber lends his window ledge for the length of a song. He sings faster as the chain goes up.
+- The Long Drop Shop: A man lets a basket of eggs down through the clouds. It comes up full of hot cakes.
 - The Second Neck: A crack in the peak opens wide enough to see another chain inside.
-- The Wind Buyers: Pilgrims pay to breathe through a pipe that leads high above the market.
+- The Wind Buyers: A man blowing through a pipe high above the eggs can smell them cooking below.
 - The Last Balcony: A rope of knotted washing falls short of the cliff by one shirt.
 
 ## The Reeds of the Truce
@@ -278,14 +278,14 @@ Live: Catch rain on the blue sheets. Roast cliff eggs where the yellow light gat
 - The Noon Blister: Yellow light boils a pocket of rain behind the rock. A thin jet cuts a swinging chain link by link.
 - The Frame Runners: A crew racing a blue shadow offers a share to anyone who can take the place of a limping man.
 - The Old Ceiling Fan: A wheel big as a rice field turns once in the gorge and sends a day's spoil back up.
-- The Refund Crack: A merchant drops faulty panes into a slit. A small cross voice below asks to see the receipt.
+- The Refund Crack: A cutter drops a cracked pane into a slit. A small cross voice below asks him to stop mending the roof.
 - The Man in the Missing Square: A face peers through a hole overhead. He lets down a rope short by the height of a house.
 
 ## The Four Harvest Mile
 The Old Builder Gate | wood | 3 | between two leaning stones on the carriers' path
 See: A mile of forest wears a different season at each bend. Go in behind a man carrying green fruit and he comes round the next turn with a jar of strong drink. Birds fly straight across and fall asleep in midair.
-Said: A carrier once got home four harvests ahead of his wages. His wife has kept him on this stretch ever since to run the fruit back to the price she likes.
-Live: Fill up at the bend where it rains. Dig yams in the dry stretch and bed down beside the new shoots. The Pan Yard pays well for a load of fruit brought out ripe together.
+Said: A carrier once got home four harvests before he left. His wife sends him back for green fruit every time his older self eats the last of it.
+Live: Fill up at the bend where it rains. Dig yams in the dry stretch and bed down beside the new shoots. Listen for your own feet behind you. Let them pass before you turn.
 - The Haircut Turn: A barber charges on the way in. On the way out he has to recognise his customers by their ears.
 - The One Day Granary: A farmer piles sacks against a stone where nothing ages. A mouse has sat with its jaws open against the lowest sack for years.
 - The Upstream Autumn: Dead leaves swim up a brook and fasten to the ends of bare twigs.

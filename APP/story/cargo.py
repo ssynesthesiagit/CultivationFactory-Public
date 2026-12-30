@@ -5,7 +5,7 @@ from functools import lru_cache
 from random import Random
 import re
 
-from . import atlas, bands, danger, days, families, fight, houses, mortal, powers, sagas, standing
+from . import atlas, bands, danger, days, families, fight, houses, jungle, mortal, powers, sagas, standing
 from .world import DAY, HOUR, named
 
 LEVEL = (0, 0, 2, 5, 10, 18)
@@ -64,10 +64,14 @@ def _pay(scene, run):
     return run["pay"] * (110 if run["town"] in scene.actor["data"].get("friends_below", []) else 100)
 
 
+def _reward(run, pay):
+    return "a twist of salt" if run["there"] == "jungle" and run["end"] not in jungle.EDGE else mortal.coins(pay)
+
+
 def _offer(scene, run):
     who, looks, secret = run["who"]
     says = run["what"].format(who=who, name=scene.actor["name"])
-    return f"{who}. {looks} Secret: {secret} The offer: {says} Take {run['goods']} to {run['to'][0]} in {run['end']} for {mortal.coins(_pay(scene, run))}. {run['hide']}"
+    return f"{who}. {looks} Secret: {secret} The offer: {says} Take {run['goods']} to {run['to'][0]} in {run['end']} for {_reward(run, _pay(scene, run))}. {run['hide']}"
 
 
 def _person(scene, parts, title, **data):
@@ -169,7 +173,7 @@ def _load(scene, marks, name, about, title, worth, **more):
 def _take(scene, marks, run):
     world, one, who, to = scene.world, scene.actor, run["who"][0], run["to"][0]
     pay, name = _pay(scene, run), run["goods"]
-    about = f"Forbidden in {run['end']}. Take it to {to} there for {mortal.coins(pay)}."
+    about = f"Forbidden in {run['end']}. Take it to {to} there for {_reward(run, pay)}."
     promise = world.add("promise", f"{one['name']} to {who}", f"Take {name} to {to} in {run['end']}", holder=one["id"], region=run["land"])
     marks.append({"type": "promise", "text": f"To {who}: {about}"})
     sender = _person(scene, run["who"], run["title"])
@@ -199,7 +203,8 @@ def _finish(scene, marks, item, kept):
     friends = one["data"].setdefault("friends_below", [])
     friends.extend(town for town in (run["town"], run["end"]) if town not in friends)
     scene.on_coin(marks, one["name"], f"+{data['worth']} CC", f"for bringing {item['name']}")
-    return f"{one['name']} gives {item['name']} to {run['to'][0]} and receives {mortal.coins(data['worth'])}. Show what came of this: {data['wrong']} In both towns the smugglers owe them an introduction and will pay more next time."
+    more = "" if jungle.inside(scene) else " and will pay more next time"
+    return f"{one['name']} gives {item['name']} to {run['to'][0]} and receives {_reward(run, data['worth'])}. Show what came of this: {data['wrong']} In both towns the smugglers owe them an introduction{more}."
 
 
 def act(scene, marks, choice):
@@ -274,7 +279,10 @@ def caught(scene, roll, threat, foe):
         return danger.strikes(scene, roll, foe)
     scene.party["data"].pop("threat")
     if bad == 1:
-        if "run" not in item["data"] and scene.actor["data"]["coin"] < 100:
+        if jungle.inside(scene):
+            roll["work"] = True
+            roll["text"] += ". They spend a day carrying packs"
+        elif "run" not in item["data"] and scene.actor["data"]["coin"] < 100:
             roll["gaol"] = True
             roll["text"] += ". They spend a day in gaol"
         else:
@@ -294,7 +302,7 @@ def seized(scene, roll):
     if "run" in item["data"]:
         days.settled(scene.world, scene.world.thing(item["data"]["run"]), "broken")
         standing._heat(scene, run_of(item)["danger"])
-    elif roll.get("gaol"):
+    if roll.get("gaol") or roll.get("work"):
         scene.on_time(scene.marks, "1 day")
     if fine := roll.get("fine"):
         scene.on_coin(scene.marks, scene.actor["name"], f"-{fine} CC", "in fines")
@@ -402,6 +410,11 @@ def sell(scene, marks, item, openly, contact=""):
         scene.party["data"]["threat"] = {"who": foe["id"], "wants": f"the return of {item['name']}", "now": True}
         return roll, f"(The dealer recognises stolen goods and calls {foe['name']}, who demands them back. No sale. Stop for an answer.)"
     broke = _finish(scene, marks, item, False) if "run" in data else ""
+    if jungle.inside(scene):
+        jungle.share(scene, marks, one, f"for {item['name']}")
+        world.change(item["id"], f"Given to {buyer}", state="gone")
+        marks.append({"type": "gave", "text": f"{item['name']} given to {buyer}"})
+        return roll, f"({buyer} takes {item['name']} and passes a twist of salt to {one['name']}. {broke})"
     office = powers.holds(world, scene.land["key"], town) if town else None
     rules = town and any(house.lower() in data["owner"].lower() for house in (ruler["house"], *([office[1]] if office else [])))
     price = data["worth"] * 4 // 5 if contact else data["worth"] // 3 if rules else data["worth"] * 2 // 3 if crooked else data["worth"] // 2

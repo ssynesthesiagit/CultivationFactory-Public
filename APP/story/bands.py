@@ -5,7 +5,7 @@ from functools import lru_cache
 from random import Random
 import re
 
-from . import atlas, houses, mortal
+from . import atlas, houses, jungle, mortal
 from .world import DAY
 
 AGAIN = 10
@@ -228,7 +228,9 @@ def shares(scene) -> list[dict]:
         crew = every(row["land"])[title]
         pay = purse.wages(crew["levels"][-1], purse.PAY)
         gold = weeks * sum(pay[job["danger"]] for job in crew["jobs"].values()) / 10  # each of their jobs once a week
-        if boss["id"] in scene.ids:
+        if row["land"] == "jungle":
+            jungle.share(scene, marks, boss, f"as leader of {title}")
+        elif boss["id"] in scene.ids:
             scene.on_coin(marks, boss["name"], f"+{gold:g} GT", f"as boss of {title}")
         else:
             boss["data"]["coin"] += round(gold * mortal.COINS["GT"])

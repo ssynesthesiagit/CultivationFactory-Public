@@ -52,14 +52,14 @@ Says: "You can have the honey back. I need the little bit of air underneath."
 Knows: The Moot settles breakage by the sound of the two halves knocked together. Keep both pieces to claim the hire on a cracked jar.
 
 ## Rupi Loft Aunt | mat keeper, she, 62 | jungle, Reed Bend | 0 none
-Seen: She steps between the sleepers in the crowded loft carrying a bowl of millet and a saucer of clean water.
+Seen: She steps between the sleepers on the low branches carrying a bowl of millet and a saucer of clean water.
 Seen: A man wakes laughing. She waits until he has eaten before she wets her finger and holds out an empty jar.
 Seen: On the mat beside him a woman sleeps through the breakfast call. Rupi puts the water away and leaves two bowls at her head.
-Cover: She takes the tenth bowl for the Small Fig Grove and can find room for a late boat even at harvest.
-Knot: She sells Kelu the dreams of the loft. She has asked Banu to feed the sleepers who have lost interest in getting up.
+Cover: She can rig a bed for a late boat crew with the rope they used to tie up.
+Knot: She trades the sleepers' dreams for dry jars from Kelu. She has asked Banu to feed the sleepers who have lost interest in getting up.
 Wants: Spend a morning telling a former boatman where his own boat went yesterday. He used to ask before he opened his eyes.
 Says: "Eat while you still know what a good morning you've had."
-Knows: The loft boards run straight to the landing. A sleeper with an ear down can tell a full millet boat from an empty one before the pole strikes.
+Knows: Tie the sling to a mooring pole. A sleeper with an ear to the rope can tell a full millet boat from an empty one before it touches the bank.
 
 ## Banu Hearth Side | supper caller, he, 45 | jungle, The Long Kitchen | 0 none
 Seen: He walks along the line of cooking pots calling out the names of distant towns. A woman raises her bowl at the sound of Brass Belly.
@@ -67,6 +67,6 @@ Seen: She gives him a handful of grain and a silver ring. He puts the grain in t
 Seen: After supper she dozes against a sack. Her feet lift a little off the ground and he catches the bowl before it falls.
 Cover: He calls displaced households to their supper and remembers which handful came out of which sack when a family moves on.
 Knot: He feeds Rupi's spent sellers and takes orders from wealthy raft owners for a night above the town they had to leave.
-Wants: Find a buyer willing to pay for a whole table of former porters to eat before she takes her next flight.
-Says: "Everybody here gets a bowl. For a ring I can get you the view from your old kitchen."
+Wants: Find a raft owner who will feed the whole carrying crew before she takes her next flight.
+Says: "Everybody here gets a bowl. For a sack of millet I can get you the view from your old kitchen."
 Knows: The Fire Line keeps a pinch of each household's grain until the next stop. A family following a day behind can tell who has already eaten.

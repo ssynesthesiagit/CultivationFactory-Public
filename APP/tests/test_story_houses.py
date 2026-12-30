@@ -54,7 +54,7 @@ def test_whoever_belongs_to_no_house_gets_into_one_at_its_gate(play, monkeypatch
     monkeypatch.setattr(danger, "presses", lambda *_: None)  # or would use force
     land, look = mortal.region("empire/bells"), lambda who: play.game.view(who["party"], who["player"])
     goes = lambda who: play.act(who, "The way there.", "TIME | 1 hour", kind="travel", text=f"{land['map']['town']}, on foot")
-    mortal_, world = play._run(("An inn.", "Somebody knows.", "TIME | 5 minutes"), lambda: play.game.begin({**slip.drawn(play.game.world, "empire"), "start": "town"})), play.game.world
+    mortal_, world = play._run(("An inn.", "TIME | 5 minutes"), lambda: play.game.begin({**slip.drawn(play.game.world, "empire"), "start": "town"})), play.game.world
     assert not look(mortal_)["door"] and goes(mortal_)["door"]["trial"] == land["starts"]["trial"]
     seen = play.act(mortal_, "A brush.", "TIME | 1 hour", kind="door", text="")
     assert (seen["you"]["trial"], seen["you"]["sect"], seen["door"]) == ("waiting", "empire/bells", None) and land["law"] in play.asked[-2]
@@ -408,14 +408,14 @@ def test_a_house_of_its_own_has_duties_bouts_rooms_and_enemies_of_its_own(play, 
 
 
 def test_every_town_can_read_and_only_one_reader_finds_the_odd_thing(play, monkeypatch):
-    from story import atlas
+    from story import atlas, jungle
     who, world = disciple(play)
     scene = gm.Scene(world, who["party"], who["player"])
     for land in mortal.LANDS:
         places = list(libraries.every(land, world.seed).values())
         cities = {lib["town"] for lib in places if lib["kind"] == "city"}
         shelves = [lib for lib in places if lib["kind"] == "shelf"]
-        assert {lib["town"] for lib in shelves} == atlas.towns(land).keys() - cities
+        assert {lib["town"] for lib in shelves} == (jungle.EDGE if land == "jungle" else atlas.towns(land).keys()) - cities
         for lib in shelves:
             assert libraries._up(scene.actor, lib, world.now) == len(lib["floors"]) == 1
             books = libraries.shelf(world, lib, 1)

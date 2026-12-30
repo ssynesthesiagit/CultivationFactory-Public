@@ -1,10 +1,10 @@
 # City
 name: The Crooked Reservoir
 size: town
-trades: Buy rice by the lower channels and rent a view of fish climbing the bank.
+trades: Carry the empty baskets uphill. When the water turns, throw the full ones in and race them down.
 
 # Places
-- Sky Creel | Visitors lower a fish from a basket into the high corner. A copper buys another try if it swims back into the basket.
+- Sky Creel | Drop a fish into the high corner. If it beats you back to the boat, take your net to the next bend.
 - Sunken Eaves | Half buried houses serve as threshing sheds. Step down through the smoke hole and stamp until the roof stops rattling.
 - Roe String | A cord across the downward drift catches eggs for the nursery. Pick out the white ones for a breakfast of fried rice.
 - Level Tooth | An old tooth set in the wall marks the height of sweet water. Surveyors charge a fish to let you sight along it.
@@ -41,7 +41,7 @@ With: High Baskets | Fish manure feeds the low fields.
 # Schemes
 ## A roof full of rain
 small | none | High Baskets | Roof Feet
-The lifters empty baskets of water down the chimneys as the beaters dance. Wet grain swells against the old doors and wedges them shut. With no way to open the houses even at low water the beaters lose their reason to press for a release before the wedding. The wedding guests have paid in advance.
+The lifters empty baskets of water down the chimneys as the beaters dance. Wet grain swells against the old doors and wedges them shut. With no way to open the houses even at low water the beaters lose their reason to press for a release before the wedding. The wedding guests have already brought their catch.
 - Baskets come back dripping.
 - Dancers hear a slosh.
 - Door pegs bend outwards.

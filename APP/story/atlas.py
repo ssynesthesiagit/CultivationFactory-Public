@@ -34,7 +34,7 @@ WAYS = {
     CARAVAN: ("With a caravan", r"caravan", lambda far: ceil(days(far) * 5 / 4), 1.5, .25, 1),
     WALKS: ("On foot", r"walk\w*|hik\w*|trek\w*|trudg\w*|(on|by) foot", lambda far: days(far, FOOT), 0, 1, 1),
     "": ("Riding", r"ride|riding", lambda far: days(far), 1, 1, 1)}
-RIVERS = {WALKS: WAYS[WALKS], "": ("On foot and by dugout", r"dugout|canoe|paddle", lambda far: days(far, 48), 1, 1, 1)}
+RIVERS = {WALKS: WAYS[WALKS], "": ("On foot and by dugout", r"dugout|canoe|paddle", lambda far: days(far, 48) + bool(far), 0, 1, 1)}
 CAMEL, TRAIN = 64, 42
 DUNES = {
     CARAVAN: ("With a caravan", r"caravan|train", lambda far: days(far, TRAIN), 1.5, .25, 1),
@@ -55,7 +55,13 @@ RULES = "It is ruled by the {house}, {kind}, and at their head stands {head}, {r
 def read(region: str, kind: str) -> dict[str, dict]:
     """The roads, cities and places on no map of a land."""
     file = mortal.REGIONS / f"{region}_{kind}.md"
-    return {} if kind in ("deep", "springs") and not file.exists() else _read(file.read_text(encoding="utf-8"))
+    if kind in ("deep", "springs") and not file.exists():
+        return {}
+    places = _read(file.read_text(encoding="utf-8"))
+    if region == "jungle" and kind == "cities":
+        for title, place in places.items():
+            place["wanders"] = title in jungle.grounds()
+    return places
 
 
 def _read(text: str) -> dict[str, dict]:
@@ -96,6 +102,8 @@ def seats(key: str) -> dict[str, dict]:
     home = {"title": sheet["town"], "level": 1, "by": sheet["by"], "keeper": f"{clerk['name']} | {clerk['about']} | {clerk['hidden']}", "about": about["about"], "lines": land["corners"][:3], "gate": "", "grounds": sheet.get("grounds", ""), "at": sheet["home"]}
     for house, town in ((land, home),
                         *((mortal.region(each), *_read(houses.seat(each)).values()) for each in houses.every(key))):
+        if key == "jungle":
+            town["wanders"] = True
         out[town["title"]] = town | {key: house[key] for key in ("house", "sect", "order", "size", "known")}
     return out
 
@@ -113,7 +121,7 @@ def towns(region: str) -> dict[str, dict]:
             house, kind, head, level, how = said["Rule"].split(" | ")
             rule = {"house": house.removeprefix("The "), "kind": kind[0].lower() + kind[1:], "head": head, "level": int(level), "how": how, "wants": said["Wants"], "page": ""}
         under, crimes, behind = said["Under"].split(" | ")
-        out[title] = rule | {"title": title, "at": spot["at"], "lives": said["Lives"], "under": under.removeprefix("The "), "crimes": crimes, "behind": behind, "office": said.get("Office", "").split(" | "), **{kind.lower(): said[kind].split(" | ") for kind in ("Friend", "Foe")}}
+        out[title] = rule | {"title": title, "at": spot["at"], "wanders": spot.get("wanders", False), "lives": said["Lives"], "under": under.removeprefix("The "), "crimes": crimes, "behind": behind, "office": said.get("Office", "").split(" | "), **{kind.lower(): said[kind].split(" | ") for kind in ("Friend", "Foe")}}
     return out
 
 
@@ -183,7 +191,7 @@ def label(many: int) -> str:
 def long(far: float, region: str = "") -> str:
     """The days by the ordinary ways in this land."""
     if region == "jungle" and far:
-        return f"{label(days(far, 48))} by dugout and trail, {label(days(far, FOOT))} on foot"
+        return f"{label(days(far, 48) + 1)} by dugout and trail, including a day on the pole, {label(days(far, FOOT))} on foot"
     if region == "desert" and far:
         return f"{label(days(far, CAMEL))} by camel, {label(days(far, TRAIN))} with a caravan, {label(days(far, FOOT))} on foot"
     if region == "ocean" and far:
@@ -237,13 +245,15 @@ def where(scene) -> dict:
 
 def spot(scene) -> list:
     """Where on the map they are."""
-    return position(scene.world, where(scene) or {"at": scene.land["map"]["home"]})
+    return position(scene.world, where(scene) or seats(scene.land["key"])[scene.land["map"]["town"]])
 
 
 def position(world, town, now=None):
     now = world.now if now is None else now
     if town.get("title") == jungle.SCAR:
         return jungle.scar(world, now)
+    if town.get("wanders"):
+        return jungle.stay(town["title"], now // DAY).ground.at
     return stands(town["at"], now)
 
 
@@ -269,12 +279,11 @@ def near(scene, at: list | None = None) -> set[str]:
 def camp(scene) -> str:
     """What the game master is told in a town that goes from place to place: since when it stands here, and what these grounds are."""
     town, day = where(scene) or seats(scene.land["key"]).get(scene.land["map"]["town"], {}), scene.world.now // DAY
+    if scene.land["key"] == "jungle":
+        return jungle.camp(scene, town["title"], day)
     if not town.get("grounds"):
         return ""
     season = day // SEASON % YEAR
-    if scene.land["key"] == "jungle":
-        stage = 0 if season < 5 or season >= 18 else 1 if season < 7 else 2 if season < 12 else 3
-        return town["title"] + ". " + town["grounds"].split(" | ")[stage]
     quarter = season // (YEAR // 4)
     return (DRIFT if scene.land["key"] == "ocean" else CAMP).format(town=town["title"], last=f"the last time was {label(day % SEASON)} ago" if day % SEASON else "today is such a day",
                        quarter=("spring", "summer", "autumn", "winter")[quarter], text=dict(zip((3, 0, 1, 2), town["grounds"].split(" | ")))[quarter])
@@ -315,7 +324,7 @@ def told(scene, one: dict, ways: int = 1) -> dict:
 
 def _told(scene, far: float, ways: int) -> dict:
     many, fare = passage(far, "", ways, scene.land["key"], scene)
-    return {"days": many, "walk": days(far, 48 if scene.land["key"] == "ocean" else FOOT), "fare": mortal.coins(fare), "poor": any(each["data"]["coin"] < fare for each in scene.living)}
+    return {"days": many, "walk": days(far, 48 if scene.land["key"] == "ocean" else FOOT), "fare": "a day on the pole" if scene.land["key"] == "jungle" else mortal.coins(fare), "poor": any(each["data"]["coin"] < fare for each in scene.living)}
 
 
 def sets_out(scene, marks: list[dict], one: dict, how: str, ways: int = 1, planned: int = 0) -> tuple[int, str, str]:
@@ -324,12 +333,8 @@ def sets_out(scene, marks: list[dict], one: dict, how: str, ways: int = 1, plann
     many, fare = passage(far, how, ways, scene.land["key"], scene)
     poor = [each for each in scene.living if each["data"]["coin"] < fare]
     if scene.land["key"] == "jungle":
-        if poor:
-            how, many, fare = WALKS, days(far, FOOT), 0
-        if fare:
-            for each in scene.living:
-                scene.on_coin(marks, each["name"], f"-{fare} CC", "for the dugout")
-        return many, RIVERS[how][0].lower(), jungle.RAIN if jungle.wet(scene.world) else jungle.DRY
+        work = "They worked a day on the pole for the use of the boat. " if many and not how else ""
+        return many, RIVERS[how][0].lower(), work + (jungle.RAIN if jungle.wet(scene.world) else jungle.DRY)
     if scene.land["key"] == "ocean":
         if how in (OPEN, BOAT):
             return many, SEA[how][0].lower().replace("your", "their"), "They took the oars themselves."
@@ -364,7 +369,7 @@ def nearest(scene, every: dict[str, dict], many: int) -> str:
     city, at, now = here(scene), spot(scene), scene.world.now
     rows = sorted((way(scene.land["key"], position(scene.world, one, now), at), title) for title, one in every.items() if one is not city)
     if scene.land["key"] in ("ocean", "desert", "jungle"):
-        return ", ".join(f"{title} ({long(far, scene.land['key'])})" for far, title in rows[:many])
+        return ", ".join(f"{title} ({long(far, scene.land['key'])})" + (" " + every[title]["report"] if "report" in every[title] else "") for far, title in rows[:many])
     return ", ".join(f"{title} ({f'{days(far)} or {days(far, FOOT)}' if far else 'right here'})" for far, title in rows[:many])
 
 
@@ -385,6 +390,9 @@ def known(scene, every: dict[str, dict], ways: int = 1) -> list[dict]:
     routes = lanes.every(scene.land["key"])
     heard = "" if charted and not routes else " ".join(row["text"] for row in world.rows(f"SELECT text FROM line WHERE {tale(scene.actor)} AND kind='gm'")).lower()
     at, now = spot(scene), world.now
+    if scene.land["key"] == "jungle":
+        here = lanes.here(scene)
+        every = {name: jungle.sight(scene, town, here) for name, town in every.items()}
     rows = [one | _told(scene, way(scene.land["key"], position(scene.world, one, now), at), ways) for one in every.values()]
     told_of = lambda one: any(re.search(rf"\b{re.escape(name.lower())}\b", heard) for name in (one["title"], one.get("sect", one["title"])))
     def known_here(one):
@@ -419,7 +427,7 @@ def pages(region: str) -> list[tuple[str, str]]:
 
     def goes(town: dict) -> str:
         """What a camp does in the course of the year."""
-        seasons = ("the dry months", "the first showers", "the rains", "the falling water") if region == "jungle" else ("winter", "spring", "summer", "autumn")
+        seasons = ("winter", "spring", "summer", "autumn")
         return "".join(f" In {quarter}: {text}" for quarter, text in zip(seasons, town["grounds"].split(" | "))) if town["grounds"] else ""
 
     return [(title, f"{one['about']} {far(one)}") for title, one in read(region, "roads").items()] + [

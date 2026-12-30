@@ -11,7 +11,7 @@ from __future__ import annotations
 
 import re
 
-from . import caves, days, doors, halls, mind, mortal, sales, standing, treasures, war, wilds
+from . import caves, days, doors, halls, jungle, mind, mortal, sales, standing, treasures, war, wilds
 from .world import DAY, HOUR, clock_label, counted
 
 STEPS = ("war", "hall", "cave", "door", "seat")  # what a character may be in the middle of, each under its name in their record
@@ -69,6 +69,8 @@ def coming(scene) -> dict | None:
             return {"what": what, "left": left, "name": opens["title"], "at": opens["place"], "about": opens["about"], "talk": opens["about"], "prize": None}
         if what == "war" and (world.setting("held") or {}).get((this := war.breaks(world, scene.land, at))["place"]) != at // DAY:
             return {"what": what, "left": left, "name": this["event"], "at": this["place"], "about": this["about"], "talk": this["before" if left else "about"], "prize": None}
+        if what == "sale" and jungle.inside(scene):
+            continue
         if what in kind and (world.setting("held") or {}).get(kind[what]["at"]) != at // DAY:
             event = sales.event(world, scene.land["key"], kind[what], at) if what == "sale" else kind[what]
             known = set().union(*(wilds._heard(scene, hero) for hero in scene.living)) if "hall" in event else ()

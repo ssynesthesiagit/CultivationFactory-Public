@@ -1,10 +1,10 @@
 # City
 name: Seven Banks
 size: town
-trades: Buy a hearing for an old river claim with as much rice as the singers can eat.
+trades: Feed the singers until they reach the verse about your family. Your grandfather may have promised more than you thought.
 
 # Places
-- Listening Belly | Lie under a ferry plank with an ear to the grain. A copper buys the whole hearing above and a miserable view of the verdict.
+- Listening Belly | Lie under a ferry plank with an ear to the grain. A drummer taps out the promise on top. You can feel where the wood has heard it before.
 - Rice Pause | Singers stop here between verses for sticky rice. Anyone may lengthen the pause by putting another leaf on the fire.
 - White Wade | Seven white stones mark the last crossing. Stand on the sixth for free advice from both sides about the seventh.
 - Widow Drum | A skin wide enough to shelter a wedding hangs over the bench where surviving partners ask to hear the terms again.

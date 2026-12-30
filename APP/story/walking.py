@@ -111,6 +111,10 @@ def offers(scene, site):
     out = ages.ways(scene, site)
     if site["souls"]:
         data = scene.world.thing(site["id"])["data"]
+        if site["land"] == "jungle":
+            if not site.get("helped"):
+                out["help"] = f"Help them get {site['lacks']} for a share of their stores"
+            return out
         if not site.get("helped"):
             out["help"] = f"Help them get {site['lacks']} for {mortal.coins(pay(site))}"
         item = scene.world.thing(data["goods"])
@@ -127,7 +131,7 @@ def page(scene):
     if not (site := country.here(scene)):
         return ""
     actions = offers(scene, site)
-    if "help" in actions:
+    if "help" in actions and site["land"] != "jungle":
         actions["help"] = f"Pay for the work: {mortal.coins(pay(site))}"
     speaker = None
     if site["souls"]:
@@ -308,6 +312,11 @@ def local(scene, marks, action):
         roll = mortal.staked(scene.check(skill, 10 + site["danger"]), f"to help the people of {site['title']}")
         scene.on_time(marks, "4 hours")
         if roll["passed"]:
+            if site["land"] == "jungle":
+                item = scene.world.thing(scene.world.thing(site["id"])["data"]["goods"])
+                scene.hand(marks, item, hero)
+                country.changes(scene.world, site["land"], *site["site"], {"helped": True})
+                return roll, WORK.format(**site, name=hero["name"], result=f"They give {item['name']} in thanks")
             scene.on_coin(marks, hero["name"], f"+{fee} CC", "for the work")
             country.changes(scene.world, site["land"], *site["site"], {"helped": True})
         return roll, WORK.format(**site, name=hero["name"], result=f"They got it and paid {mortal.coins(fee)}." if roll["passed"] else "They still lack it. No pay.")

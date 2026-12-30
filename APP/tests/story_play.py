@@ -231,7 +231,10 @@ def play(tmp_path, monkeypatch):
         asked, left = prompts, script
 
         def born(self, *answers, party=None, past=None, land="empire"):
-            return self._run(answers or ("A gate.", "A cart.", "TIME | 5 minutes"), lambda: self.game.begin(slip.drawn(self.game.world, land), party, past))
+            who = self._run(answers or ("A gate.", *["A cart."] * bool(past), "TIME | 5 minutes"), lambda: self.game.begin(slip.drawn(self.game.world, land), party, past))
+            with self.game.world.saving():  # the matter written for the first evening has a test of its own
+                self.game.world.change(who["player"], data={key: value for key, value in self.game.world.thing(who["player"])["data"].items() if key != "evening"})
+            return who
 
         def act(self, who, *answers, kind="you", text="I act."):
             self._run(answers, lambda: self.game.play(who["party"], who["player"], text, kind))

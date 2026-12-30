@@ -1,7 +1,7 @@
 # City
 name: Honey Walk
 size: town
-trades: Sell a dry ladder for comb and sleep above the reach of striped paws.
+trades: Carry the bottom of the ladder until the flowers change colour. The next comb is yours to cut.
 
 # Places
 - Wax Elbow | Two ladders meet round a blind corner of cliff. Wait for the other climber to pass a lump of wax before rounding it.
@@ -18,9 +18,9 @@ trades: Sell a dry ladder for comb and sleep above the reach of striped paws.
 
 # Powers
 ## Blind Turn
-a guild | ladder traffic | Havi Jat | 1
+a climbing family | ladder traffic | Havi Jat | 1
 Their caller judges the weight on the far side by the bend in a rung. A heavy load gets the inside of the turn. On a quiet day the callers can pass a full dinner round without spilling the soup.
-Secret: They want a second corner open before the first rain. They are paying a runner to drop flowers where the rock will take a peg. The runner will need twice the usual wage to get back before the rain.
+Secret: They need another way round the cliff before the rain. A runner drops flowers wherever the rock will take a peg. He has dropped his last flower and still has half the cliff to go.
 Against: Chin Straps | Baskets block the passing places.
 With: Chin Straps | The hosts shelter climbers caught at the turn after dark.
 
@@ -41,7 +41,7 @@ With: Blind Turn | The callers bring the baskets round blind rock.
 # Schemes
 ## The early move
 small | trade | Blind Turn | Chin Straps
-The callers drop a rain flower before the weather turns and send the runners off with the sleeping baskets. They rig spare ladders flat between pegs and let the stranded guests sleep on them. By morning every guest has paid the callers for a whole season of ladder beds. The first sleepers get a blanket apiece.
+The callers drop a rain flower before the weather turns and send the runners off with the sleeping baskets. They rig spare ladders flat between pegs and let the stranded guests sleep on them. By morning every guest has promised to carry the callers' ropes for a whole season of ladder beds. The first sleepers get a blanket apiece.
 - A wet flower falls in sunshine.
 - Empty baskets leave first.
 - Ladders turn sideways.

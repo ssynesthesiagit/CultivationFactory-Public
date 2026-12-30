@@ -2,10 +2,10 @@
 name: Throat Drummers
 order: seasonal alliance
 size: great
-line: One drum calls a ferry. Seven call thousands to the banks. When the danger passes the Seven Drum Confederacy goes home.
-creed: Learn a promise with your ribs and your feet. Your Throat must give it back exactly when both people who made it are dead.
-law: Keep every rest in a promise.
-trial: Carry a ferry promise through a crowd and give it back with the silence in the right place.
+line: Seven Banks is wherever the seventh drum catches up with the first. A promise can wait seven lives for that sound.
+creed: When I sing a promise your ribs move too. Put a hand there. Listen for the moment they are yours again.
+law: Leave room for the answer.
+trial: Carry a ferry promise through a crowd with the rest in the right place.
 host: a woman with seven blue bars across her throat
 wears: a blue line across the throat
 gives: a hollow stick for calling boats
@@ -18,32 +18,32 @@ wants: books beasts
 
 # Town
 ## Seven Banks
-10 | 60 54 | across seven plank bridges
-Yali | A woman of 45 with a stick under her arm. | Her father taught her a longer pause than Haru allows.
-Seven rivers meet between the drum sheds. Six banks have sounded the call over the new road. The seventh has taken its drum indoors.
-- People bring rice enough for a week.
-- A merchant buys every spare drum skin.
-- An elephant keeps time with one foot.
+10 | 60 54 | by the beat under the paddles
+Yali | A woman of 45 with a stick tucked under one arm. | Her father taught her a longer rest than Haru allows.
+Six circles have called for another crossing. The seventh drummer has put her skin out to dry. She says she will pick it up when the elephants have had their say.
+- An apprentice strikes a damp knee.
+- A cow tests the current.
+- A singer tries to keep a cough out of a promise.
 
 # Places
-- house | Throat Drummers | Seven roofs face the water.
-- start | The Ferry Bench | Voices carry across the stream.
+- house | Throat Drummers | The seven drums sleep on their sides like boats.
+- start | The Ferry Bench | A log rolls a little each time somebody sits down.
 - gate | The First Plank | A hollow plank calls a boat.
-- market | The Skin Fair | Buyers test skins with a flick.
-- hall | The Seventh Shed | A drum fills the doorway.
-- mat | The Quiet Bank | Sleepers lie behind a clay bank.
-- books | The Song Steps | Elders sing one treaty per step.
-- chamber | The Low Drum | A floor shakes underfoot.
-- ring | The March Floor | Boards spring under the heels.
-- yards | The Echo Bank | Calls come back across water.
-- kitchen | The Rice Line | Seven fires share one lid.
+- market | The Skin Fair | Stretch a skin between two knees to hear how far it will carry.
+- hall | The Seventh Shed | A leaf over a drum keeps a space dry for the last caller.
+- mat | The Quiet Bank | A fold of the bank swallows sound.
+- books | The Song Steps | Walk a treaty one step to a verse.
+- chamber | The Low Drum | Press a cheek against the wood.
+- ring | The March Floor | A line of feet packs a little earth flat.
+- yards | The Echo Bank | The far bank gives a very late answer.
+- kitchen | The Rice Line | Seven fires share a lid.
 
 # People
-- host | Yali | The First Plank | A woman of 45 with a stick. | She knows a missing rest.
-- clerk | Diro | The Seventh Shed | A man of 26 with blue nails. | He sells grain news.
+- host | Yali | The First Plank | A woman of 45 with a stick tucked under one arm. | Her father taught her a longer rest than Haru allows.
+- clerk | Diro | The Seventh Shed | A man of 26 with blue nails. | He gives the first warning to his sister.
 - judge | Lami | The Seventh Shed | A woman of 75 with a deep voice. | She remembers the first call.
 - inn | Geli | The Ferry Bench | A man of 55 in red. | He hides a drummer.
-- mate | Nari | The Quiet Bank | A woman of 21 with bare feet. | She hears through walls.
+- mate | Nari | The Quiet Bank | A woman of 21 with bare feet. | She hears through her heels.
 - mate | Kalo | The Quiet Bank | A man of 30 with a bass voice. | He fears crowds.
 - mate | Ura | The Quiet Bank | A woman of 29 in white. | She owes a ferry.
 - master | Vir | The Echo Bank | A man of 64 with scarred ribs. | He lost a verse.
@@ -51,28 +51,28 @@ Seven rivers meet between the drum sheds. Six banks have sounded the call over t
 
 # Head
 ## Haru
-The Seventh Caller | 23 | The Seventh Shed
-A man of 57 breathes in. On seven banks a thousand people draw breath with him. He calls a halt and even the stampeding oxen stand.
-He turned back a flood of fleeing families to lift a village bodily to safety. He wants the seven drums sounded before the road opens.
-Speaks: He repeats the last words he hears.
-Wants: He struck through the rest that released Biran's herd after one crossing. He needs a second journey to move the sick.
+The Seventh Caller | 18 | The Seventh Shed
+Haru, 57, takes a breath. A thousand paddles rise. A woman beside him closes his mouth for him.
+He called a village back into a flood to lift the sleepers out. Now people listen to see when he will stop.
+Speaks: He gives back the last words he hears.
+Wants: He swallowed the rest that released Biran's herd after one crossing. His sister was still on the far bank.
 - "How many can walk?"
-- "Give me another breath."
+- "Wait until you feel it here."
 - "I heard the gap too."
 
 # Audience
-## Haru asks {name} to stand where Biran stood and count his beats.
-- A loose board sounds twice.
-- An old handler keeps the lost rest with her foot.
+## Haru asks {name} to stand where Biran stood and count the beats.
+- A hollow root answers twice.
+- An old handler keeps the missing rest with her foot.
 
 # Ranks
 ## Plank Hand
 one blue bar
-They call boats.
+They can call a boat out of the rain by tapping its name on a hollow root.
 A ferry answers {name}.
 ## Skin Hand
 three blue bars
-They call one bank.
+They can wake a whole bank with a warning.
 Yali steadies {name}'s wrist.
 ## River Voice
 seven blue bars
@@ -82,7 +82,7 @@ Haru gives {name} the first beat.
 # Masters
 ## Vir
 The Echo Bank | Way of Sound | 16
-He teaches Throat by sending a name through rain.
+Vir loops a cord round both your wrists. Call a name through the rain. When he tugs, stop long enough to hear the answer.
 Takes: A clear caller.
 Says: "Use the space below your ribs."
 Forbids: Calling a false flood.
@@ -122,7 +122,7 @@ Tune the wet hide to a voice.
 ## The Long Rest | Lami | she
 Lami lets each witness tap out the fault.
 - fine: She takes twenty-five merit for skins.
-- pain: She orders a long march.
+- pain: She walks the offender downriver until the last family to hear the false call has heard the truth.
 - work: Five days go to hauling rice.
 - shame: The offender sings the fault.
 - out: She breaks the stick.
@@ -152,8 +152,8 @@ Call a boat for six elders.
 The Skin Fair | 4 | 2
 Bring home a pledged drum.
 - A trader owns half.
-- The skin bears a deed.
-- A buyer doubles the price.
+- The skin still hums with the promise of a crossing.
+- A boatman offers two crossings to keep it.
 ## Halt the march
 The March Floor | 5 | 3
 Turn armed men back before the ford.
@@ -168,13 +168,13 @@ begins: Yali taps twice, waits a breath and taps once for {name}.
 dice: WORD
 end: {host}, lets the ferry take {name} across
 ## The Loud Bank | morning
-Sellers shout for custom.
+The crews shout over each other for the one boat still tied up.
 Keep two beats and a gap through the noise.
-- A cart rattles past.
-- A seller grabs the stick.
+- A basket of loose gourds rattles past.
+- A hungry paddler grabs the stick.
 + A friend calls {name}.
 ## The Waiting Boat | noon
-A ferryman holds a rope.
+The ferryman holds the rope in his teeth to free one hand for his bowl.
 Give the last beat after the rest that lets him eat.
 - A chief demands haste.
 - The rope frays.
@@ -192,44 +192,44 @@ between: Peli tends strained voices for an hour
 # Sale
 name: The Spare Skin
 hour: 18
-about: A singer demonstrates each skin before bidding.
+about: Each singer offers a verse for a skin. The family listens for a voice that will carry in rain.
 
 # Rooms
-is: the practice sheds
-custom: Hold a note longer than the tenant.
+is: the hollows behind the drums
+custom: Sing across the hollow log until one voice gives out. The other singer gets the bed.
 contest: Performance
 ## The Call
 1 | Way of Sound
 Beliya | A woman of 27 with big ears. | She hates echoes.
-Words carry far.
+A whisper in the sling reaches the opposite bank.
 Its rule: Call once.
 ## The String
 3 | Way of Music
 Taru | A man of 40 in blue. | He broke a lute.
-A string sings in rain.
+A string stretched across the hollow sings in the rain. Slack lets the water in.
 Its rule: Keep it taut.
 ## The Breath
 5 | Way of Air
 Seliya | A woman of 45 with wide nostrils. | She fears smoke.
-Wind lifts the floor.
+Wind lifts the mat clear of its poles.
 Its rule: Breathe slowly.
 ## The March
 8 | Way of the Warleader
 Varo | A man of 63 in boots. | He deserted twice.
-Feet follow a single step.
+One step on the log sets every sleeping foot marching.
 Its rule: Lead at dawn.
 
 # The first evening
-## Someone sings {name}'s arrival.
-- The verse ends in a fight.
-- A buyer paid for it.
+## Someone sings {name}'s arrival from the far bank, right down to the mud on one knee. The next verse starts with a fight. Yali offers the stick to change the ending.
+- The singer is a sleep ahead of the boats. He has seen the fight and wants help stopping it.
+- A buyer taught him the verse to keep both crews on shore till her salt got through.
 
 # The sect
-## {who} offers {name} the seventh stick.
-- It is split.
-- A chief wants it burnt.
+## {who} offers {name} the seventh stick. Six drummers are waiting to finish a promise made before their grandmothers were born.
+- The stick has split. Strike once and the crews will hear two trips promised.
+- A chief wants it burnt. His people still owe the far bank half of every catch.
 
 # Corners
-- A pot keeps time.
+- A cook taps the pot to tell the drummer to leave a gap for supper.
 - A singer gargles brine.
 - An elder counts breaths.

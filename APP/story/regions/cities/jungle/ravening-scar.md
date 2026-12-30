@@ -1,10 +1,10 @@
 # City
 name: The Ravening Scar
 size: town
-trades: Trade pottery for fever bark before the ground eats your carrying pole.
+trades: Badu needs long poles and people willing to pull them up behind the last picker. Give away your meal here and the ground may leave you alone for a season.
 
 # Places
-- Moving Bed | A bed rope pays out round a growing branch as you sleep. A copper extra buys a neighbour to loosen the knot.
+- Moving Bed | A bed rope pays out round a growing branch as you sleep. Ask a friend to cut you loose if the branch starts to bend towards the ground.
 - Cup Feet | Walk on upside down bowls across the last strip of feeding soil. A potter replaces the bottoms for a pinch of bark.
 - Evening Tree | Morning cuts stand at shoulder height by supper. Pickers hire out a long mirror to see whether the far side has healed.
 - Rain Throat | Catch rain in a funnel of stitched leaves above the poles. The first cup goes to the person holding the seam shut.

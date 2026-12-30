@@ -1,12 +1,12 @@
 # City
 name: The Long Kitchen
 size: town
-trades: A handful of grain here buys a hot meal several camps further on.
+trades: Carry a coal to the next hungry camp. Someone will run ahead of you with a pot and a fistful of grain.
 
 # Places
 - First Coal | A runner sets down a live coal and calls for the next fire. Get there with dry tinder and eat before the pots move on.
 - Shouting Bowl | Two cooks at the limit of earshot repeat the orders between them. Stand halfway to correct a mistake for a spoon of stew.
-- Bottom School | Beginners learn to scrape a pot without taking the metal off. Keep the brown crust if the cook can see a face in the bottom.
+- Bottom School | Beginners learn to scrape a pot without taking the lining off. Keep the brown crust if the cook can see a face in the bottom.
 - Cold Address | A ring of stones marks where each household last ate. Leave a message under the stone nearest the way the fires went.
 
 # People

@@ -10,10 +10,10 @@ Trouble: Piya wants the fibres to mend her only net. Three coppers will buy her 
 
 ## The Picker's Apron
 1 | chakra | hidden
-Bitter Hill | 8 | below the racks where the buyers weigh wet bark
-Signs: A shred of apron sticks to your heel. | A strip of bark curls round its pocket. | Lift the pocket and follow the white root down into the weighing pit.
-About: The buyers moved their weighing shed uphill yesterday to escape the mud. Under the abandoned pan a root has grown broad enough to stand on. Breathe through your nose and your heels settle as firmly as the iron weights did.
-Trouble: Lal wants to weigh his crop on the old scales to prove the buyer cheats. Bring the village weights and help him set the beam up again.
+Bitter Hill | 8 | under the poles where the scrapers left their wet aprons
+Signs: A shred of apron sticks to your heel. | A strip of bark curls round its pocket. | Lift the pocket and follow the white root down into a hollow lined with bark.
+About: The scrapers followed the sap uphill. Where they stood last season a white root has grown two bare heels. Set your feet on them and breathe through your nose. Try lifting a toe when the wind bends the tree.
+Trouble: Lal knows those heels. His brother went missing in the rains. Hold the other end of Lal's cord while he tries the prints.
 
 ## The Bull's Audience
 1 | body | hidden
@@ -45,10 +45,10 @@ Trouble: Hari needs the family ladder to prove he has a share in the honey. Take
 
 ## The Buffalo Arch
 1 | chakra | hidden
-Saptakunda | 5 | along the ditch that takes the bath water out to the fields
+Saptakunda | 5 | following the trail of warm foam below the springs
 Signs: Six white streaks cross the mud. | A seventh runs under a line of sleeping buffalo. | Wait for milking and crawl through the arch their bellies have worn in the bank.
-About: The herd moved here when the bathing queue took over its pond. Under the warm arch all seven streams meet. Dip your wrists and breathe out slowly. You feel the blood leave your hands and come back to the tips of your fingers.
-Trouble: Nanda wants his buffalo clean for a sale. Offer to take the muddy end of the washing rope and he'll keep the arch clear till noon.
+About: The herd moved here when the sick came down to soak in its pond. Under the warm arch all seven streams meet. Dip your wrists and breathe out slowly. You feel the blood leave your hands and come back to the tips of your fingers.
+Trouble: Nanda wants his buffalo clean for the walk to his sister's camp. Offer to take the muddy end of the washing rope and he'll keep the arch clear till noon.
 
 ## The Road at Noon
 2 | chakra | hidden
@@ -166,15 +166,15 @@ Trouble: Jaya wants the column turned round for a village left behind. Offer to 
 3 | chakra | held
 Third Roost Ruins | 42 | along the broken sky chain to the span still carrying houses
 Host: Rupa | sect | 15 | Her feathered sentries fly beneath the span and look up through the floors.
-Seat: rent 600 GT a day | Pay to replace a link. Sentries haul trespassers down to the climbing hostel by their ankles.
-About: A mile of houses swings from one link while the smiths replace its neighbour. Plant your feet over the join. Each time you draw breath the swinging slows until a cup of tea will stand on a windowsill.
-Trouble: Mani wants the span to swing far enough for his family to jump to the cliff. Get the smiths to hang a rescue net first and he'll give you the rent collected from his whole street.
+Seat: rent 600 GT a day | Carry fibre up for a new link. Sentries lower trespassers by their ankles to the first fork.
+About: A mile of empty houses swings from one link while the climbers braid a rope round its neighbour. Plant your feet over the join. Each time you draw breath the swinging slows until a cup of tea will stand on a windowsill.
+Trouble: Mani wants the span to swing far enough for his family to jump to the cliff. Hang a rescue net first and he'll sing you the way down in fog.
 
 ## The Herd That Holds the River
 4 | chakra | held
 Grey Camp | 51 | upstream along the timber jam to the backs of the lead elephants
 Host: Bina | clan | 24 | She rides the oldest cow. Three hundred elephants close ranks when she raises a hand.
-Seat: rent 20000 GT a day | Buy the herd a valley of standing grass. The cows lift intruders clear and drop them among the rolling logs.
+Seat: rent 20000 GT a day | Walk ahead of the herd and find a valley of standing grass. The cows lift intruders clear and drop them among the rolling logs.
 About: A hundred thousand trees press against the herd. Brace a shoulder beside the lead cow and breathe. You feel three hundred spines take the strain together. A day's march downstream the river falls by the width of your hand.
 Trouble: Commander Lu wants the jam released tonight to sweep the clan boats away. Offer Bina a crew to cut a side channel and she can put the timber straight through his riverside stockade.
 

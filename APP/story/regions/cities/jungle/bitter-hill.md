@@ -1,7 +1,7 @@
 # City
 name: Bitter Hill
 size: town
-trades: A sound carrying sling buys more here today than a promise of next year's bark.
+trades: Jasu scrapes a little bark onto your palm. If it sticks, take a sling uphill. The sap has started running and so has the fever.
 
 # Places
 - Live Ladder | The uncut strips run up the bare hill like ladder rails. Climbers pay a spoon of oil to have their knives tied shut.
@@ -14,7 +14,7 @@ trades: A sound carrying sling buys more here today than a promise of next year'
 - Mavi Ful | Basket Shade | Mavi is a basket bearer of 53 with a green stone in one ear. He leans sideways even when empty. | He has put aside a woven sling for the first person willing to change shoulders under a sleeping creditor. A partner gets the same again.
 - Uru Kel | Salt Mouth | Uru is a sack witness of 43 with a band of freckles across the cheeks. She saves every knot intact. | She needs a hand to match a cord to a closed sack by touch and can pay a salt brick on the spot.
 - Pavi Ful | Thin Spring | Pavi is a water minder of 74 with a surprisingly high singing voice. He rations water by the swallow. | He has put aside a copper ladle for the first person willing to fetch cold water past a queue of kettles.
-- Chavi Kel | Live Ladder | Chavi is a hill reader of 74 with a copper ring through one ear. She reads very softly indeed. | She needs a hand to read a deed aloud without waking the buyer and can pay a writing case on the spot.
+- Chavi Kel | Live Ladder | Chavi is a hill reader of 74 with a copper ring through one ear. She can hear sap rise through a thumbnail. | She needs another ear on the far side of the trunk and offers the first strip that comes away.
 
 # Powers
 ## Oiled Rails
@@ -33,7 +33,7 @@ With: Oiled Rails | The dressers keep poles from splitting under weight.
 
 # Goings
 - A kettle gets a place under the awning.
-- The deed tube rolls downhill faster than its owner.
+- A tube of bark rolls downhill faster than its owner.
 - A sack string measures exactly one sleeping man.
 - A bearer sells the shadow of his hat.
 - A scraper oils the handle of a locked knife.
@@ -41,9 +41,9 @@ With: Oiled Rails | The dressers keep poles from splitting under weight.
 # Schemes
 ## The downhill price
 small | head Uru Kel | Oiled Rails | Shade Carriers
-The dressers ask for a price to carry the buyer back down. They pay it in the old sacks specified on his deed. When the bearers open them to find only a handful of salt apiece the dressers call for the sack witness to set all fares and lead the company.
+The dressers ask the bearers how much salt they need to carry the sick buyer downhill. They bring the sacks he left last visit. Each holds barely a handful. When he asks for a bigger sling they ask who should carry him and who should walk back to the coast for the rest.
 - Tiny sacks hang from a pole.
-- The clerk measures a knot.
+- The buyer measures a knot.
 - Bearers practise walking empty.
 > Live Ladder | Oil spots mark the smallest sacks.
 > Basket Shade | The buyer has signed for the outward trip alone.
@@ -57,6 +57,6 @@ Since: A fare hangs in full view beside the basket.
 - A hidden cut runs under the bark and sap leaks out where a thief pressed the strip back down.
 - The bark is unbroken and a buried spring is forcing water up through the wood from below.
 
-## The city clerk has asked for a clean shirt to be boiled in the same pot as the medicine. At Salt Mouth {who} asks {name} to find out what comes off the cloth. They offer a pack of good salt for the trouble. The healer will pour the first cup as soon as the water moves. The clerk keeps asking how much water a good shirt can hold in the sleeves.
+## The visitor from Thread Market has asked for a clean shirt to be boiled in the same pot as the medicine. At Salt Mouth {who} asks {name} to find out what comes off the cloth. They offer a pack of good salt for the trouble. The healer will pour the first cup as soon as the water moves. The clerk keeps asking how much water a good shirt can hold in the sleeves.
 - The shirt carries the original salt bargain written in a dye that comes away in hot water.
-- The shirt is blank and the clerk hopes to catch a little medicine in it for his sick wife.
+- The shirt is blank and the visitor hopes to catch a little medicine in it for his sick wife.
