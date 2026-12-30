@@ -44,8 +44,7 @@
     "begins": "{name} starts up the Cloud Stair with the others. Reach the top before the last stroke of the bell.",
     "left": ["three hundred", "two hundred", "a hundred and ten", "sixty", "thirty", "fourteen"],
     "count": "Of three hundred starters, {left} are still climbing.",
-    "along": {"lot": "Those on the stair", "count": 3, "is": "Beside {name} here: {along}",
-      "ahead": "Somebody got to it before {name}: {ahead} Say in one plain sentence what this one has just done here, or tried and spoiled, that has left it as it is now, and put them into it in the place of a nameless person."},
+    "others": {"lot": "Those on the stair", "count": 3},
     "end": "the last of the four thousand steps, the bronze bell overhead, the weight of the qi lifting. At dawn {host} meets {name} there with brush and paper",
     "stages": [
       {"place": "The Four Thousand Steps", "about": "The broad lower stair rises past the sheds and gardens above the court. The summit bell is a glint of brass over the cloud.", "work": "Each step drives the weight deeper into the shoulders.", "hour": "morning", "events": 2},

@@ -130,7 +130,6 @@
     "count": "The cook looks up, with {left}.",
     "along": {
       "lot": "The Pots",
-      "count": 1,
       "is": "{name} has {along} within reach. Let Seli hold one end of a cord. She asks what name to call if a Wheel takes them too far."
     },
     "end": "{host}, ties a fig leaf round the spoon. Someone has moved over to give {name} a dry place in a net. A second wrist lies against theirs",

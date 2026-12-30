@@ -23,9 +23,9 @@
 - The voices stop. The partner loosens a plug to hear the family's answer. Sand starts running in towards the basin. The step can take both bearers heel to toe if the family takes the sling now.
 
 ## The other bearers
-- {woman}, twenty, who used to draw water for a street of forty houses and knows how to take a load on one hip
-- {man}, a widower of fifty who has walked this far twice and answered both times when his wife called
-- {woman}, eighteen, who learnt the signals from her deaf father and can hold a wrist very still
-- {man}, a former camel driver with one stiff knee, who kneels with the good one whenever he has to wait
-- {woman}, sixty, who bought her own husband's last mile and wants to learn to bring him home
-- {man}, a potter's son, who makes a little hollow in the wax so the plug will come out cleanly
+- {woman}, twenty, drew water for a street of forty houses and laughs at the wrong moment. She sold a dying man his last cup and wants to carry somebody home for it. She knows how to share out a weight and finds a reason to be cheerful in the worst places.
+- {man}, a widower of fifty, has walked this far twice and answered both times when his wife called. He wants to get past her voice once, so that he can stop looking for her. He knows this road and what it did to him, and gives his advice a moment too late.
+- {woman}, eighteen, learnt the signals from her deaf father and is bored by people who talk. She wants the bearers to come for him too when his time is there. She sees with her hands what others miss, and thinks most people slow.
+- {man}, a former camel driver with one stiff knee, curses the road and begs the dead's pardon for it. He left a passenger behind in a storm and wants to make that good. He knows beasts, ropes and weather, and trusts them above people.
+- {woman}, sixty, bought her own husband's last mile and has haggled over everything since. She wants to learn to bring him home herself. She is in no hurry and has a price in mind for everything they meet.
+- {man}, a potter's son, is afraid and says so. He wants a trade in which nothing breaks. He is clever with his hands and has an idea for every hindrance, one in three of them good.
