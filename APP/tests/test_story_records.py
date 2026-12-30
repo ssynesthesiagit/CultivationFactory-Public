@@ -332,7 +332,8 @@ def test_everybody_reads_the_story_through_their_own_eyes_and_has_choices_of_the
         return "Lin waves."
 
     assert eyes.notice({"name": "Lin"}, {"name": "Wei"}, 'I think "my house" and wave, calling “Hold on!”', hear) == 'Lin waves. “Hold on!”'
-    assert eyes.notice({"name": "Lin"}, {"name": "Wei"}, 'I nod. "Will you come?"', hear) == 'Lin waves. “Will you come?”'
+    for move in ('I nod. "Will you come?"', 'I nod, "Will you come?"'):
+        assert eyes.notice({"name": "Lin"}, {"name": "Wei"}, move, hear) == 'Lin waves. “Will you come?”'
     who = play.born()
     party, me = who["party"], who["player"]
     lines = lambda player: play.game.view(party, player)["lines"]

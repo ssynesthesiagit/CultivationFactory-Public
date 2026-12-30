@@ -106,8 +106,9 @@ def answered(scene, does: str, ask) -> list[dict]:
     rolls = []
     if answer == "STILL":
         return rolls
-    if answer == "REST" and pay(climb, "hours"):
-        climb["strength"] = min(3, climb["strength"] + 2)
+    if answer == "REST":
+        if climb["hours"]:
+            climb.update(hours=climb["hours"] - 1, strength=min(3, climb["strength"] + 2))
         return rolls
     if answer == "GAMBLE":
         skill, edge, risk, stake = what
@@ -164,7 +165,7 @@ def rule(scene, rolls: list[dict]) -> tuple[str, str]:
         return frame + f"Still here: {crossed} Show what they learn, why it cannot work or how they rest. No passage through yet. 40 to 70 words.", ""
     came = CAME.format(**stage(climb, at), obstacle=crossed, result=("Missed, through the hard way. " if failed(rolls) else "") + climb["went"][-1]) if at else FIRST
     if last(one):
-        return frame + came + LAST.format(end=held["end"].format(name=name, host=land["host"]), question=calling.QUESTIONS[0][0]), ""
+        return frame + came + LAST.format(end=held["end"].format(name=name, host=land["host"]), question=calling.QUESTIONS[0]), ""
     order = frame + came + NEXT.format(name=name, **stage(climb, at + 1))
     event = climb["events"][at].format(name=name)
     if land["house"] == "empire":  # here the obstacles are written for the player

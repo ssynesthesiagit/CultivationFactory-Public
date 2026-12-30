@@ -11,19 +11,20 @@ from . import dao, houses, mortal
 
 MANY = 4  # the Ways that come to somebody
 
-# What is asked, as the page shows it, and how it is put to them.
-QUESTIONS = (("What do you like doing enough to keep practising?", "What does {name} like doing enough to keep practising?"),
-             ("When someone is in trouble, what do you do first?", "When someone is in trouble, what does {name} do first?"),
-             ("What would you refuse to do, even for good pay?", "What would {name} refuse to do, even for good pay?"),
-             ("What do you want to be able to do one day?", "What does {name} want to be able to do one day?"))
+# What is asked, on the page and by whoever teaches
+QUESTIONS = ("What do you like doing enough to keep practising?", "When someone is in trouble, what do you do first?",
+             "What would you refuse to do, even for good pay?", "What do you want to be able to do one day?")
 
 LESSON = """({where} {name} says or does this: {text}
 Follow that move first. If they turn to someone, let that person answer. If they turn away from the lesson, stay with what interests them here. If they ask about a Way, {answers} If they ask to try one, {tries} Otherwise let the move stand on its own. Only explain a Way when it bears on what they did, with one concrete example.
 These are the limits of the Ways open to {name}. A plain skill can grow as far as any other.
 {ways}
 {others}{passed}Before this, {name} has said: {before}
-{next} The player can already see the question. Never answer it for them. No Way is chosen yet.)"""
-NEXT = ("The player has other business. The question is on the page and it still stands: {question} Leave it there without asking again.", "That was an answer. The next question for {name} is: {question}")
+No Way is chosen yet, and only {name} can answer the question.
+{next})"""
+NEXT = ("The question on the page still stands: {question} Leave it there without asking again.",
+        "That was an answer. Nothing else happens and nobody comes. {teacher} takes it up in a sentence and then asks {name} the next question. The passage ends with {teacher} saying: \"{question}\"",
+        "That was an answer. Nothing else happens and nobody comes. It leads {name} to the next question, and the passage ends with it: {question}")
 OPEN = "These Ways have come to {name}, and {name} is still to say which of them it is, or that it is none of them: {came}. At the end that stands open again."
 LAST = """({where} {name} says or does this: {text}
 That answers the last of the four questions. All that {name} has said, in this order:
@@ -51,7 +52,7 @@ Answer: ANSWER
 Question: What do you want to be able to do one day? They: How did you get the girl her mouth back?
 Answer: ASK"""
 CLASS = "{teacher} teaches the new pupils. The others can talk and the lesson can wait."
-ALONE = "{name} is finding their own Way. There is no teacher. The questions on the page are for the player, not spoken by people here."
+ALONE = "{name} is finding their own Way. There is no teacher. Nobody here asks them anything."
 ANSWERS = ("the teacher can show what a beginner can do.", "let them discover how it works through their senses.")
 TRIES = ("a pupil can lend them a little power for one breath. Show exactly what they manage in that breath.",
          "show what happens for one breath and where their power runs out.")
@@ -125,7 +126,7 @@ def two(scene) -> str:
 def asked(data: dict) -> dict:
     """The question before them. When none of the Ways that came was theirs, it is the last one again."""
     number = min(data.get("answered", 0), len(QUESTIONS) - 1) + 1
-    return {"number": number, "of": len(QUESTIONS), "text": QUESTIONS[number - 1][0]}
+    return {"number": number, "of": len(QUESTIONS), "text": QUESTIONS[number - 1]}
 
 
 def _passed(data: dict) -> list[str]:
@@ -162,7 +163,7 @@ def answers(scene, text: str, answered: bool, came: list[dict]) -> str:
     if came:
         return LAST.format(**who, text=text, where=where, before="\n".join(f"- {each}" for each in data["calls"]), passed=turned, closes=CLOSES[alone].format(**who),
                            came="\n".join(f"{_listed([way['name']], register)} It has called them because: {way['why']}" for way in came))
-    ends = OPEN.format(**who, came=", ".join(way["name"] for way in data["offer"]["ways"])) if "offer" in data else NEXT[answered].format(**who, question=QUESTIONS[asked(data)["number"] - 1][1].format(**who))
+    ends = OPEN.format(**who, came=", ".join(way["name"] for way in data["offer"]["ways"])) if "offer" in data else NEXT[answered * (1 + alone)].format(**who, question=asked(data)["text"])
     return LESSON.format(**who, text=text, where=where, answers=ANSWERS[alone].format(**who), tries=TRIES[alone], ways=_listed(names, register, lesson=True), before=" / ".join(before) or "nothing yet", passed=turned, next=ends,
                          others=_others(scene.land, names, one["name"]) if not alone else "")
 

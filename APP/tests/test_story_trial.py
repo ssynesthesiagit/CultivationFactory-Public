@@ -121,18 +121,18 @@ def test_who_is_to_be_woken_hears_what_the_ways_are_and_takes_one_that_is_theirs
     who = play._run(("What has never let you go?", "TIME | 5 minutes"), lambda: play.game.begin({**slip.drawn(play.game.world, land["house"]), "start": "school"}))
     seen = play.game.view(who["party"], who["player"])
     began, stands = seen["clock"], lambda seen: seen["you"]["question"] and seen["you"]["question"]["number"]
-    assert all(any(play.asked[0].count(one["does"]) for one in calling.told().values() if one["kind"] == kind) for kind in ("plain", "power")) and seen["you"]["question"] == {"number": 1, "of": 4, "text": calling.QUESTIONS[0][0]}
+    assert all(any(play.asked[0].count(one["does"]) for one in calling.told().values() if one["kind"] == kind) for kind in ("plain", "power")) and seen["you"]["question"] == {"number": 1, "of": 4, "text": calling.QUESTIONS[0]}
     offers = "TELL | I once caught a hare.\nASK | I ask what it costs.\n"
     seen = play.act(who, "ASK", "She shows you a snare.", offers, "TIME | 2 hours\nGO | Reed Lane", text="What can the Way of Traps do?")  # asking uses up no question
-    assert f"Way of Traps (a plain skill): {calling.told()['Way of Traps']['does']}" in play.asked[-3] and "it still stands" in play.asked[-3] and land["host"] in play.asked[-3] and f"has been asked: {calling.QUESTIONS[0][0]}" in play.asked[-2]
+    assert f"Way of Traps (a plain skill): {calling.told()['Way of Traps']['does']}" in play.asked[-3] and "still stands" in play.asked[-3] and land["host"] in play.asked[-3] and f"has been asked: {calling.QUESTIONS[0]}" in play.asked[-2]
     assert (stands(seen), seen["you"]["trial"], seen["clock"], seen["place"]["name"], seen["lines"][-1]["data"]["choices"]) == (1, "weighing", began, land["start"], ["I once caught a hare.", "I ask what it costs."])
     purse, seen = seen["you"]["coin"], play.act(who, "An hour a day. She pays you two copper for the snare.", "TIME | 1 minute", "got for the snare | +2 CC", text="I ask what it costs.")
     assert (stands(seen), seen["you"]["coin"]) == (1, purse + 2)  # what the game has offered as a question is one, and what they earn on the way is theirs
     for number in (2, 3, 4):
         seen = play.act(who, f"Question {number}.", "TIME | 1 minute", text=f"Answer {number - 1}.")
-        assert stands(seen) == number and "That was an answer." in play.asked[-2] and calling.QUESTIONS[number - 1][1].partition("{name}")[2][:30] in play.asked[-2]
+        assert stands(seen) == number and "That was an answer." in play.asked[-2] and calling.QUESTIONS[number - 1] in play.asked[-2]
     seen = play.act(who, "Way of Traps | You asked for it.\nWay of Nowhere | No.\nWay of Music | You hum.", "These two.", "TIME | 1 minute", text="I hum.")  # the last answer brings the Ways, and nobody has to ask for them
-    assert "- What can the Way of Traps do?" in play.asked[-3] and f"- {calling.QUESTIONS[1][0]} Answer 2." in play.asked[-3] and "called them because: You hum." in play.asked[-2] and ([way["name"] for way in seen["offer"]["ways"]], stands(seen)) == (["Way of Traps", "Way of Music"], None)
+    assert "- What can the Way of Traps do?" in play.asked[-3] and f"- {calling.QUESTIONS[1]} Answer 2." in play.asked[-3] and "called them because: You hum." in play.asked[-2] and ([way["name"] for way in seen["offer"]["ways"]], stands(seen)) == (["Way of Traps", "Way of Music"], None)
     seen = play.act(who, "ASK", "She hums it.", "TIME | 1 minute", text="What does the Way of Music cost?")
     assert "none of them: Way of Traps, Way of Music." in play.asked[-2] and [way["name"] for way in seen["offer"]["ways"]] == ["Way of Traps", "Way of Music"]
     seen = play.act(who, "Way of Death | You speak for them.", "She nods.", "TIME | 1 minute", text="Neither. I speak for the dead.")

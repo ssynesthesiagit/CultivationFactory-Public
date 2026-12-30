@@ -15,7 +15,7 @@ ASK = """Bystander: {reader}
 Keep the exact gesture. Begin with {name}, or NONE."""
 ACT = r'''root ::= ("NONE" | %s " " word (" " word){0,15}) "."
 word ::= [A-Za-zÀ-ž0-9\-’',]+'''
-QUOTE = re.compile(r'(^|(?<=[.!?…]\s)|(?:(?:\bI |\band |\bthen )(?:say|ask|tell|call|cry|shout|speak|whisper|reply|answer|mutter|yell|warn)|\b(?:saying|asking|calling|shouting|whispering))\b[^"“.!?]*?)?["“]([^"”]+)["”]', re.I)
+QUOTE = re.compile(r'(^|(?<=[.!?…,]\s)|(?:(?:\bI |\band |\bthen )(?:say|ask|tell|call|cry|shout|speak|whisper|reply|answer|mutter|yell|warn)|\b(?:saying|asking|calling|shouting|whispering))\b[^"“.!?]*?)?["“]([^"”]+)["”]', re.I)
 
 
 def notice(one: dict, reader: dict, words: str, say) -> str:
