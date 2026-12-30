@@ -1,4 +1,4 @@
-"""The game master models: local servers first, an account of one's own as an option for playing alone.
+"""The game masters a world can choose from.
 
 The list can be changed in ``story/models.json`` in the data folder. A row has ``url`` (an OpenAI-style server, which is a
 local one if it needs no ``key``, a file in that folder; it is sent the ``options``, and the ``prose`` ones with every passage), ``chatgpt`` (a model of a ChatGPT plan, whose sign-in is the ``key``,
@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 import shutil
 from urllib.request import Request, urlopen
+from uuid import uuid4
 
 from . import chatgpt
 
@@ -26,8 +27,10 @@ DEFAULTS = [
     {"id": "glimmer", "name": "Muse Glimmer", "about": "Local, on Swarmlord. While it runs, there are no new pictures", "url": "http://127.0.0.1:8193/v1", "model": "muse-glimmer-1.5-30b",
      "prose": FRESH},  # in what it writes down, it would misspell names and turn facts around to say them differently
     {"id": "sundance", "name": "Sundance", "about": "Local, on Tabik, made for role-playing", "url": "http://127.0.0.1:8197/v1", "model": "sundance-26b-dpo"},
+    {"id": "deepseek-friends", "name": "DeepSeek", "about": "Your Command Code plan, for playing with friends", "url": "https://api.commandcode.ai/provider/v1", "model": "deepseek/deepseek-v4.1-flash-fast",
+     "key": "commandcode.key", "headers": {"CommandCode-Session-Id": str(uuid4())}, "options": {"reasoning_effort": "off"}},
     {"id": "deepseek", "name": "DeepSeek", "about": "Your own OpenCode plan, for playing alone", "url": "https://opencode.ai/inference/go/openai/v1", "model": "deepseek-v4.1-flash-fast",
-     "key": "opencode.key", "options": {"thinking": {"type": "disabled"}}},
+     "key": "opencode.key", "headers": {"x-opencode-session": "story"}, "options": {"thinking": {"type": "disabled"}}},
     {"id": "claude", "name": "Claude", "about": "Your own account, for playing alone", "account": "claude"},
     *({"id": name.lower(), "name": name, "about": "Your own ChatGPT plan, for playing alone" + more, "chatgpt": model, "key": "codex/auth.json"} for name, model, more in (
         ("Luna", "gpt-6-luna", ""), ("Terra", "gpt-6.1-terra", ". Uses up more of it than Luna"), ("Astra", "gpt-6.3-astra", ". The best writer and the slowest, and it uses up the most"))),
@@ -46,10 +49,15 @@ def local(row: dict) -> bool:
     return "url" in row and "key" not in row
 
 
-def chosen(folder: Path) -> dict:
-    """The game master of all worlds. Until someone chooses, the first local one that is running."""
-    rows, choice = listed(folder), folder / "master"
-    named = choice.read_text(encoding="utf-8") if choice.exists() else ""
+def starting(folder: Path) -> str | None:
+    """The game master new worlds begin with."""
+    choice = folder / "master"
+    return choice.read_text(encoding="utf-8") if choice.exists() else None
+
+
+def chosen(folder: Path, named: str | None = None) -> dict:
+    """The world's choice, otherwise the one for new worlds. Until someone chooses, the first local one running."""
+    rows, named = listed(folder), named or starting(folder)
     return next((row for row in rows if row["id"] == named), None) or next((row for row in rows if local(row) and ready(row)), rows[0])
 
 
@@ -79,9 +87,8 @@ def helper(folder: Path) -> dict:
     return next((row for row in DEFAULTS[:2] if ready(row)), None) or chosen(folder)
 
 
-def writer(folder: Path) -> dict | None:
-    """Who writes new events while the story is read. A local model has its hands full with the story, so another one does it for it, if there is one."""
-    now = chosen(folder)
+def writer(folder: Path, now: dict) -> dict | None:
+    """Who writes new events while the story is read: this world's game master ``now``. A local model has its hands full with the story, so another one does it for it, if there is one."""
     return next((row for row in listed(folder) if row.get("key") and ready(row)), None) if local(now) else now
 
 
@@ -124,7 +131,7 @@ def ask(row: dict, system: str, talk: list[str], on_text=lambda text: None, *, l
     if local(row):
         body["grammar"] = shape
     else:
-        headers |= {"Authorization": "Bearer " + row["key"].read_text().strip(), "User-Agent": "story/1.0", "x-opencode-session": "story"}
+        headers |= {"Authorization": "Bearer " + row["key"].read_text().strip(), "User-Agent": "story/1.0", **row.get("headers", {})}
     request = Request(row["url"] + "/chat/completions", data=json.dumps(body).encode(), headers=headers)
     if local(row):
         return _written(request, on_text, 240)

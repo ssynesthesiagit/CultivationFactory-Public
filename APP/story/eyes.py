@@ -1,28 +1,30 @@
 """Everybody reads the story through the eyes of their own character.
 
 A passage is written for whoever has acted, who is "you" in it. Each of the others who are there reads the same moment told anew, with themselves as "you": what they see and hear of it, and nothing that only the first can know.
-What a friend has typed, and the friend's dice, stay on the friend's own page. A line keeps the tellings under ``eyes``, by player, and under ``offers`` what each of them could do next."""
+What a friend has typed, and the friend's dice, stand on the friend's own page alone; what the friend does and says in it is retold with the passage. A line keeps the tellings under ``eyes``, by player, and under ``offers`` what each of them could do next."""
 import json
+import re
 
 from . import peoples
 from .world import tale
 
-TELLS = """You retell one passage of a story for another reader. Several people play in this story together, and each reads it through the eyes of their own character, who is "you" on their page. You get the passage as it was written for one of them, and you write the same moment as another one of them lives through it.
+TELLS = """You retell one passage of a story for another reader. Several people play in this story together, and each reads it through the eyes of their own character, who is "you" on their page. You get the passage as it was written for one of them, with the name of that one wherever "you" stood, and you write the same moment as another one of them lives through it.
 Everything that a bystander sees and hears stays: what is done, by whom, to whom, and what is said, word for word. Everything that only the first one can know goes: what they think, feel, notice, remember, want or plan, where they come from, what they carry unseen, what somebody whispers to them. Where that leaves a gap, the story just goes on, and nothing hints that something was left out.
-What tells the reader what a thing or a person is, or what a sign means, stays too, said outright in the story's own voice, so that the new reader can follow just as well: "You know these bells: they ring when a boat goes down" becomes "Such bells ring when a boat goes down."
-You add nothing: no deed, no word, no person, no thing that the passage does not have. You answer with the passage alone, in the plain words and short paragraphs of the original."""
+What tells the reader what a thing or a person is, or what a sign means, stays too, said outright in the story's own voice, so that the new reader can follow just as well: "Ann know these bells: they ring when a boat goes down" becomes "Such bells ring when a boat goes down."
+You add nothing: every deed, word, person and thing comes from what you are given. You answer with the passage alone, in the plain words and short paragraphs of the original."""
 
 ASK = """THE READER, who is "you" on the new page: {reader}
-THE ONE FOR WHOM IT WAS WRITTEN, who is "you" there: {actor}
+THE ONE FOR WHOM IT WAS WRITTEN: {actor}
 {others}
-WHAT THE READER HAS READ LAST
+WHAT THE READER HAS READ LAST, which is not told again
 {last}
 
-{did}THE PASSAGE, WRITTEN FOR {NAME}
+THE PASSAGE, WRITTEN FOR {NAME}, who stands in it by name
 {passage}
 
-Now write this moment for {read}. "You" is {read} and nobody else, also where the passage speaks of {read} by name or as a stranger. {name} is always called {name}, {he}, or {his} name again where it could be misunderstood. Tell first what {name} does or says there, as {read} sees and hears it, then what comes of it. At most as long as the passage. {read} does and says only what stands in the passage.{since}"""
+Now write this moment for {read}, all of it and nothing from before it, in good sentences and in the present tense. {read} [YOU] is the reader: the name becomes "you", and so does every "he" or "she" that means {read}, and a stranger who is {read}. Nobody else is "you".{own} {read} does and says only what stands in the passage. Begin with the name of {name}.{since}"""
 
+OWN = " Its first lines are what {name} does and says, and {read} has not been told of them yet: they come first, each spoken word as it stands there, in quotation marks. What {name} thinks, plans or hides in them is not told, nor whether the words are true. Where the rest tells it differently, it went like that."
 SINCE = " The line that begins with ◇ stays as it is."
 ARRIVES = """THE READER, who is "you" on the page: {reader}
 WHO COMES IN: {actor}, in {wears}
@@ -44,10 +46,12 @@ def _is(one: dict) -> str:
 def question(one: dict, reader: dict, others: list[dict], last: str, passage: str, words: str = "", arrives: bool = False) -> str:
     """What the storyteller is asked, so that ``reader`` reads what was written for ``one``, who has done it with these ``words`` or comes in with it."""
     he, him, his = {"f": ("she", "her", "her"), "m": ("he", "him", "his")}.get(one["data"]["lean"], ("it", "it", "its"))
-    names = dict(name=one["name"], read=reader["name"], he=he, him=him, his=his, reader=_is(reader), actor=_is(one), others=f"ALSO THERE: {'; '.join(map(_is, others))}\n" if others else "", last=last or "(nothing yet)")
+    names = dict(NAME=one["name"].upper(), name=one["name"], read=reader["name"], he=he, him=him, his=his, reader=_is(reader), actor=_is(one), others=f"ALSO THERE: {'; '.join(map(_is, others))}\n" if others else "", last=last or "(nothing yet)")
     if arrives:
         return ARRIVES.format(wears=one["data"]["wears"], **names)
-    return ASK.format(did=f"WHAT {one['name'].upper()} SET OUT TO DO\n{words}\n\n" if words else "", NAME=one["name"].upper(), passage=passage, since=SINCE if "◇" in passage else "", **names)
+    marks = {reader["name"]: f"{reader['name']} [YOU]"} | dict.fromkeys(("you", "i", "me"), one["name"]) | dict.fromkeys(("your", "yours", "my"), f"{one['name']}'s") | dict.fromkeys(("yourself", "myself"), f"{him}self")  # "mine" stays: most often it is a place where people dig
+    passage = re.sub(rf'["“][^"“”]*["”]|\b(?:{"|".join(marks)})\b', lambda found: marks.get(found[0]) or marks.get(found[0].lower(), found[0]), f"{words}\n\n{passage}".strip(), flags=re.I)
+    return ASK.format(own=OWN.format(**names) if words else "", passage=passage, since=SINCE if "◇" in passage else "", **names)
 
 
 def reads(line: dict, player: int, name: str) -> dict | None:

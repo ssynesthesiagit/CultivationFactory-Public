@@ -77,13 +77,19 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
                 "backgrounds": [row["name"] for row in mortal.backgrounds()], "born": peoples.choices()}
 
     @app.get("/api/story/masters")
-    def masters() -> dict:
-        return {"chosen": models.chosen(folder)["id"], "masters": [
+    def masters(world: int | None = None) -> dict:
+        model = models.chosen(folder) if world is None else worlds()[world].model()
+        return {"chosen": model["id"], "masters": [
             {"id": row["id"], "name": row["name"], "about": row["about"], "local": models.local(row), "ready": models.ready(row)} for row in models.listed(folder)]}
 
     @app.put("/api/story/masters")
     def choose(body: dict = Body()) -> dict:
-        models.choose(folder, body["id"])
+        if "world" in body:
+            world = worlds()[body["world"]].world
+            with world.saving():
+                world.set("master", body["id"])
+        else:
+            models.choose(folder, body["id"])
         return {"chosen": body["id"]}
 
     @app.get("/api/story/draw")
@@ -93,10 +99,11 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
 
     @app.post("/api/story/who")
     def describe(body: dict = Body()) -> dict:
-        model = models.chosen(folder)
+        game = worlds()[body["world"]]
+        model = game.model()
         try:
             with busy():
-                return slip.written(model, body["life"], body["text"], worlds()[body["world"]].world)
+                return slip.written(model, body["life"], body["text"], game.world)
         except OSError as problem:
             raise HTTPException(503, models.silent(model, problem)) from problem
 
