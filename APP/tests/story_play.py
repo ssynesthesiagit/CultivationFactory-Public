@@ -167,10 +167,10 @@ class Sheets:
 LEFT, GOES_ON = pace.left, powers.goes_on
 
 
-def begun():
-    """What a table does by itself when it opens is over: it writes into the world, and draws from the same luck."""
+def begun(*names):
+    """What a table does by itself, when it opens and after a passage, is over: it writes into the world, and draws from the same luck."""
     for thread in threading.enumerate():
-        if "_wake" in thread.name:
+        if any(name in thread.name for name in names or ("_wake",)):
             thread.join()
 
 
@@ -251,9 +251,8 @@ def play(tmp_path, monkeypatch):
             out = start()
             with self.game.changed:
                 self.game.changed.wait_for(lambda: not any(one["busy"] for one in self.game.live.values()))
-            with self.game.world.turn:
-                away = self.game.away.submit(lambda: None)
-            away.result()  # what is fought where no player is has been fought as well
+            begun("_turn", "_goes")
+            self.game.away.submit(lambda: None).result()  # what is fought where no player is has been fought as well
             with self.game.world.turn:
                 assert not script, f"the turn asked fewer times than expected: {[one['error'] for one in self.game.live.values()]}"
             return out
