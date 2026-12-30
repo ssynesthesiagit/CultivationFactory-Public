@@ -316,46 +316,33 @@ def display_cells(engine, zone):
     return zone.affected_cells
 
 
-def difficult_at(engine, actor, destination):
-    """Volumetric difficult areas affect flying movement; ground paint does not.
-
-    Route searches price many edges entering the same cell. Reuse its boolean
-    only in the existing read frame, keyed by state version/event sequence in
-    read_queries.memo and by actor object, actual origin and destination here.
-    Outside a read query (including execution), always compute afresh.
-    """
-    return memo(engine, ('area_difficult', id(actor), point(actor.position), point(destination)),
-                lambda: (actor, _difficult_at(engine, actor, destination)))[1]
-
-
-def rough_areas(engine, actor):
-    """The areas whose ground is difficult for this creature, and the squares it is excused on. An area with a height of
-    its own may judge the creature by where it stands, so those are asked again at each square."""
+def difficult_at(engine, actor):
+    """Prepare the difficult terrain test once for all destinations of a route search."""
     from . import zones
     from .motion import exempt_cells, ignores_area_difficult
+    from .typed_executor import _area_test, _Cell
 
-    def collect():
-        if ignores_area_difficult(engine, actor):
-            return actor, (), ()
-        areas = [zone for zone in zones.typed_zones(engine)
-                 if zone.trigger_profile.get('shape') and zone.owner_id != zones.MAP_OWNER]
-        # These are ground an ability made, so only a benefit that ignores ALL difficult terrain reaches it (the
-        # "magical" scope); Death's Court of the Ninth Grave says "nonmagical" and does not (combat/motion.py exempt_cells).
-        return (actor, exempt_cells(engine, actor, terrain="magical"),
-                [zone for zone in areas if zone.trigger_profile.get('footprint_height_ft') is not None
-                 or zones.zone_is_difficult(engine, zone, actor)])
-    return memo(engine, ('rough_areas', id(actor), point(actor.position)), collect)[1:]
+    def test(zone):
+        spec = _grown(zone)
+        if spec.get('footprint_height_ft') is not None:
+            return lambda at: zone_contains(engine, actor, zone, at=at) and zones.zone_is_difficult(
+                engine, zone, actor.model_copy(update={'position': at}))
+        if uses_shape(zone) and not (spec.get('spreads') or spec.get('footprint_is_authoritative') or spec.get('suppressed')):
+            vertex = position(spec.get('area_vertex', point(zone.center)))
+            inside = _area_test(engine, vertex, zone.center, spec)
+            return lambda at: any(inside(_Cell(*cell)) for cell in engine._actor_volume(actor, at))
+        return lambda at: zone_contains(engine, actor, zone, at=at)
 
-
-def _difficult_at(engine, actor, destination):
-    from . import zones
-    excused, areas = rough_areas(engine, actor)
-    if (destination.x, destination.y) in excused:
-        return False
-    return any(zone_contains(engine, actor, zone, at=destination)
-               and (zone.trigger_profile.get('footprint_height_ft') is None
-                    or zones.zone_is_difficult(engine, zone, actor.model_copy(update={'position': destination})))
-               for zone in areas)
+    if ignores_area_difficult(engine, actor):
+        return None
+    tests = [test(zone) for zone in zones.typed_zones(engine)
+             if zone.trigger_profile.get('shape') and zone.owner_id != zones.MAP_OWNER
+             and (zone.trigger_profile.get('footprint_height_ft') is not None or zones.zone_is_difficult(engine, zone, actor))]
+    if not tests:
+        return None
+    # An ability made this ground, so a benefit for nonmagical terrain does not reach it.
+    excused = exempt_cells(engine, actor, terrain="magical")
+    return lambda at: (at.x, at.y) not in excused and any(check(at) for check in tests)
 
 
 # Shared bounds-safe positions for extension placement and movement scans.

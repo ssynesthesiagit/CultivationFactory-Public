@@ -37,6 +37,19 @@ def yard(tmp_path, disconnected=False):
     return combat, table, mid
 
 
+def test_flyer_searches_down_from_above_the_yard(tmp_path):
+    from tests.test_lock10_flight_movement import grant
+
+    combat, _, mid = yard(tmp_path)
+    engine = combat._load_session(mid).engine
+    actor = engine.state.actors[LEFT]
+    grant(engine, actor)
+    actor.position = actor.position.model_copy(update={"z": 2})
+    decision = context(engine)
+    move = next(c for c in decision.legal_candidates if c.candidate_id == decision.search_move_candidate_id)
+    assert move.destination.z == 0
+
+
 def test_search_commits_and_reloads_then_normal_combat_resumes(tmp_path):
     combat, table, mid = yard(tmp_path)
     e = combat._load_session(mid).engine

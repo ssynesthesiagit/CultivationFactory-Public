@@ -19,7 +19,7 @@ from .movement_costs import approach_surcharge, elevation_surcharge, nearness_pr
 from .movement_speeds import grant_basis, has_swim_speed
 from .posture import walking_extra
 from .roof_movement import Climber, profile as climbing_profile, step_allowed as climb_step
-from .spatial_areas import difficult_at, rough_areas
+from .spatial_areas import difficult_at
 from .swimming import in_water, surcharge as swimming_surcharge
 from .zones import current_inside_grants
 
@@ -446,7 +446,7 @@ class Steps:
 
     @cached_property
     def areas(self):
-        return rough_areas(self.engine, self.actor)[1]
+        return difficult_at(self.engine, self.actor)
 
     @cached_property
     def ground(self):
@@ -487,7 +487,7 @@ class Steps:
         found = self.rough.get(destination)
         if found is None:
             engine, actor = self.engine, self.actor
-            found = self.rough[destination] = bool(self.areas and difficult_at(engine, actor, destination)
+            found = self.rough[destination] = bool(self.areas and self.areas(destination)
                 or self.passage_difficult and self.crowded(destination)
                 or self.phases and phasing.solid(engine, actor, destination))
         return found
