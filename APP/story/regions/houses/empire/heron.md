@@ -220,26 +220,22 @@ A flat fish wider than the street is sliding through the mud towards Stilt End. 
 is: the whole turn of a tide on the bare head of a post, standing on one leg while the marsh comes up to the mouth and goes down again
 words: stand\w*|posts?|tide\w*|one leg|ebb\w*|balance\w*|step up
 begins: {name} steps out of a pair of shoes into cold mud and puts one bare foot on the head of a post.
-dice: BODY
 end: a black ring of mud shows round each post, and {host}, holds out a cup with a live eel in it
 ## The Last of the Ebb | morning
 The mud shines like the inside of a mussel. There are little clicks all over it. A cold rim of water closes round the foot of the post and a small muscle begins to jump on the inside of the knee.
 Choose one leg and keep it on the post until the tide comes in and goes out again. Touch the wood with the other foot and the trial ends. The post records each blow aimed at a nuisance in the water. Strike twice at the same thing, even if the first blow missed, and the post splits.
 - A woman on the next post has a deep split in the heel she stands on. She asks to lean on {name}'s shoulder while she dresses it. Her weight could pull them both off. The water is rising round the little pot of grease she left within reach on the mud.
 - A white crab tries the skin between {name}'s toes with a claw. A boy in a punt offers a fork and half a season's wages if they can pin the shell without breaking a leg. A collector in Wanghai wants it whole. Miss and the crab can climb as high as it pleases.
-+ A fisher below calls up the name of the person who once waited all night for {name} to come home. That person has sent a letter. The fisher offers to read it aloud now or pass it up on a pole. The letter is just beyond easy reach and the others are listening.
 ## The Full Tide | noon
 The houses have sunk to their eaves. A straw floats past at the height of the lips and for a little while it is possible to see the whole underside of a wave coming up out of the bay.
 Hold the free foot off the wood and the mouth above water. Here the tide sends each movement back with equal force. An open palm comes up under the chin to help a swimmer breathe. A fist comes back hard enough to break teeth. A deep channel carries anyone swept off the posts straight out to sea.
 - A long boat is drifting across the posts. The steersman begs {name} to duck under the keel. He has a wounded man aboard and cannot risk tipping him into the current. The man in the bow offers a hook to hold the boat off instead. A push that hard will come back at {name} through the water.
 - A woman on the next post has sent a hand of water under {name}'s chin to lift their mouth clear of the waves. She wants the same kindness back. Her own mouth goes under each time she raises her hand. To reach her with an open palm {name} must turn sideways to the next wave.
-+ Through the water {name} sees the face of the person whose anger they feared most at home. The tide is copying a gesture they remember well, a hand cupped round the mouth to call them back. They could dip an ear under to hear the words. The longest wave of the day is almost on them.
 ## The Drawing Off | evening
 At first the water goes away very slowly. Then the reeds all lean towards the sea and the channels fill with streaks of yellow foam. The raised foot feels bigger and heavier than the rest of the body.
 Stay up until mud shows round the post. The ebb carries everything struck at earlier past the posts again. A second blow at the same target splits the wood under the striker. The bank crew can cast a line only once to each swimmer. If it misses, someone must go in after them.
 - A white crab floats past with {name}'s entry paper in its claw. Without the paper the clerk will refuse them a mat. A fisherman offers to spear the crab for the price of their first week's catch. The crab is near enough to grab by hand if they bend down over the fast water.
 - A man's post has split. He caught a rescue spear from the bank but pulled it out of the crew's hands. He begs {name} to catch the shaft as he sweeps by. He weighs twice what they do. The crew have used their one cast and the channel to the sea is just ahead.
-+ The ebb uncovers a knife in the mud below {name}. It has the initials of a friend who once took the blame when they lost it. A shell gatherer will give it back if they tell the whole bank who really lost the knife. Otherwise it goes into her basket for the morning market.
 
 # Bouts
 custom: ring_out

@@ -178,7 +178,7 @@ def attend(scene, marks: list[dict], name: str) -> tuple[list, str]:
     lesson, rolls, review = lessons[at], [], []
     scene.on_go(marks, master["place"])
     world.change(teacher["id"], place=scene.place["id"])
-    world.learns(scene.ids, teacher["id"])
+    scene.learns(teacher["id"])
     world.set("clock", max(world.now, world.now // DAY * DAY + 13 * HOUR) + HOUR)
     for one in pupils:
         had = one["data"].setdefault("courses", {}).setdefault(name, {"had": 0})

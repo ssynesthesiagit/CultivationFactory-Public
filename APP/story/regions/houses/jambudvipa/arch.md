@@ -214,26 +214,22 @@ A finger in the dust ahead of the flour carts is writing the word for a pit. Get
 is: a day to let a baker out by adding one word to SHUT on his shop, leaving the till locked and the oven fire safely behind its door
 words: bak\w*|shut|add\w*|sign\w*|paint\w*|word\w*|writ\w*|free\w*|open\w*
 begins: {name} takes the offered brush and reads the word above the baker's head.
-dice: WORD
 end: the baker walks out with his money safe and the fire still in the oven, and {host}, puts a loaf in the new cousin's hands
 ## The Bread Counter | morning
 Behind the counter a man in a floury apron opens his mouth to greet the candidates. Aunt Kshamali finishes the last stroke of SHUT over the shop and his teeth come together with a snap.
 Each candidate has a shop to free. SHUT closes the shop door and every lid within, even the baker's mouth. Find out which things must stay shut and what they have in common. A nod from the baker means yes. He can breathe through his nose. The fire behind the iron oven door must stay in until the bread comes out.
 - From inside the shop the baker's wife passes {name} a loaf through the bars of the counter. Her husband baked her last gold piece into it to save it from his creditors. She asks them to keep it for her. The clerk is coming along the street testing each loaf with a needle. He takes a thief's weight in flour as a fine.
 - The man behind the shutter has begun to claw at his nose. The flour boy tells {name} that his master has a cold and asks them to wipe away the last stroke of SHUT at once. That will end the trial and throw the oven door wide on the heap of shavings the boy has just brought in.
-+ The baker taps out on the counter a call that {name} learnt at a door they once had the right to enter. He points to a woman waiting for an answer in the crowd. She asks {name} to give the answering knock if they still claim that right. The aunt beside her will take the answer down for the people living there now.
 ## The Scales in the Arcade | noon
 The baker's wife has put a spare till lid in one pan and an oven hinge in the other. A money changer tests both with a little black stone that takes hold of iron.
 The till lid and oven door are iron. The shop door turns on wooden pins. The bakers lend out a model on which to try a word aloud. Saying IRON before SHUT will hold the iron fast and free everything else. Allow any word that works. What is promised to get a turn at the model holds after the trial.
 - A man in a clerk's wrap asks {name} to say whether the hinges of the wooden door will be bound by the word they mean to try. He can show them how to tell the pins are wood without lifting the door if they promise him the winning word. He collects debts by shutting people in and has always had trouble with the windows.
 - A candidate ahead of {name} has had her turn at the model. Her word worked, but she cannot see which way to face the letter that goes under the line. She offers to speak the word again for {name} if they will guide her brush. The aunt will send home both candidates if she sees two hands on one handle.
-+ The money changer names a debt {name} once paid for somebody else. He was a witness and says the sum is owing to them still. He offers his turn at the model to try the word they have in mind if they will release the debtor in front of the bakers. The debtor is here with a purse and says nothing.
 ## The Baker's Lintel | afternoon
 The dough has risen to the edge of the last tray. In the street the bakers have cleared a space for the hot door to swing into if anybody gets the word wrong.
 Paint one word and read the addition to everyone who sleeps in the shop. As the sound dies the sign takes effect. If the till opens, the creditors outside can seize the day's takings. If the oven opens, the draught drives the fire across the floor. The aunt will stop it once. The candidate gets one reading.
 - The baker's wife tells {name} that a poor cousin sleeps in the loft without the landlord's leave. She has come for the reading and the landlord is asking each listener where they sleep. If the cousin speaks she loses her bed tonight. If she stands too far back to hear, the watch can strip the whole sign off the shop.
 - A woman under the ladder asks {name} to wait until her son comes off the barges to see the till open if the word fails. He must be present to claim a year's wages before the creditors take the rest. The bread has begun to smoke. The baker's family will have to replace every loaf that burns before they can sell one of their own.
-+ The aunt asks {name} to name the person whose hand they first tried to copy. She has recognised a stroke she last saw in a case that put an innocent man out of his home. If they give her the name she will take his case up again. If they refuse she will keep the sign intact and call them to give evidence in his place.
 
 # Bouts
 custom: no_weapons

@@ -220,26 +220,22 @@ Our cooks must travel to supper at Hoshigura as prisoners unless we get the envo
 is: service at a supper for four guests and their host, with one cup to be sent back to the kitchen on the word of the server
 words: serve\w*|supper|cups?|take the tray|pour\w*
 begins: {name} leaves their shoes for brushing and takes the black tray from the hands at the end of the path.
-dice: WORD
 end: the host drinks safely from the four remaining cups and {host}, asks the kitchen to lay one more place
 ## The Private Calls | afternoon
 The guests wait in separate recesses along a walk of pleached pear trees. A chair mistress has come straight from the towpath. The potter still has clay on him. A widow and a court taster sit further on.
 One cup steals the drinker's voice for life. Hear the four guests separately. The chair mistress saw mud on its foot, the potter heard a low note, the widow saw a chip and the court taster found it perfect. Allow one return visit. Anyone whose confidence the server breaks at supper may have a debt cut into the server's arm.
 - The chair mistress saw who brought the dangerous cup up the wet path last night. She will tell {name} if they swear to keep her bearer's name out of it. He needs the work to support his mother. The steward has already said he wants the name of every person who carried the cup.
 - The potter can teach {name} to hear the low note of a mended crack. He asks them to spend their one return visit bringing the widow to hear it too. She is his daughter. She has refused to see him since he sold her husband's cups, and says she will leave if he comes near her.
-+ The court taster names somebody with whom {name} once shared a secret meal. He knows the house where they met and wants proof that the two were close. If {name} tells him what the other person confided over supper he will name the owner of the dangerous cup. A court clerk is taking down the answer.
 ## The Five Places | evening
 The cups stand upside down on the lacquer. One has a brown foot, one a nick in the rim. A pair are smooth and very white. The fifth stands in a little pool that has come through the tray.
 The wet cup belonged to the widow's husband. It changes in each guest's hand to match what they described. Only his marriage mark inside the foot stays the same. The server can prove which cup steals speech by passing it round or asking the widow to identify the mark. The host must taste every cup left on the tray.
 - The widow asks {name} for the chipped cup. She can show how her husband marked his porcelain, but her hands shake so badly that the last cup she held shattered. The potter says the whole service is pledged against his house. One break and the lender takes possession tonight.
 - The leaking cup leaves a wet ring on {name}'s sleeve. A bearer accused of breaking it on the way here offers a year's wages for the sleeve. His wife mended it yesterday and can show the court the old glue in the stain. Without the sleeve {name} must show every debt on their arm at supper.
-+ A servant offers {name} the cloth used to wrap a parting gift they once had to sell. They remember the giver's name stitched across it. The widow will recognise the name and can tell them where the giver lives now. She also knows who bought the gift and is bound to tell the giver of the sale if she sees the cloth.
 ## The First Mouthful | nightfall
 The wine comes warm in a long white neck. The host offers both hands for the chosen cup. At the far end a kitchen door opens just wide enough for the return of a single saucer.
 Send one cup back before the host drinks. The server must explain why the witnesses disagreed and show the change or identify the marriage mark. An accusation of lying gives the accused guest the right to replace the server. If the wrong cup goes back, the host loses his voice and the server goes home.
 - The host has picked up the dangerous cup to honour the potter. He asks {name} to pour. A refusal in front of the court taster will cost the potter his trade unless the server can lay the fault elsewhere. The old man's daughter is standing beside him counting out what they owe on the kiln.
 - The court taster offers {name} his service ring and a place at court if they slip him the dangerous cup without telling the host why. His brother is to give evidence against their father tomorrow. He wants one quiet day to get the old man out of the city before the guards come.
-+ The widow reminds {name} of the person who once took the blame for their mistake at a crowded supper. It cost that person a place in service. The host was there. He offers to take them back tonight if {name} will admit what they did before these guests. The court taster knows their family.
 
 # Bouts
 custom: no_weapons

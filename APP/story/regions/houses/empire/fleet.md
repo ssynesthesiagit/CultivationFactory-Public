@@ -219,26 +219,22 @@ A navy boat followed a supply boat from Keel Up and sank over the Bent Lady. Use
 is: a turn at the line for another diver and one dive of one's own, down to the Bent Lady for a ship's nail and back on the same breath
 words: div\w*|nails?|wreck|take the line|go down|swim\w*
 begins: {name} steps over the rail into the flat boat and takes a tub between their knees.
-dice: BODY
 end: the nail strikes the bottom of the brass pan, and {host}, takes the slack in both hands and calls for a lime
 ## The Outward Boat | morning
 The coxswain rows facing the reef. A line runs through his toes to the tiller. The candidates have the smell of hot tar in their noses and a long view of the rocks going backwards.
 Each pays out a coil behind the boat, swims out along it to the last knot and comes back towing a bundle of cork in a navy coat. A false knot slips under a load. A swimmer who loses the coat has to go back alone through a lane of stinging weed. The white pits it leaves on the face stay white.
 - A navy sailor escaping his captors has slipped inside the coat on {name}'s bundle of cork. He begs to be towed under the stern past the man who put him in irons. That man is steering the boat. He has promised to put any candidate caught helping the prisoner ashore for good.
 - Two lines have tangled. The other swimmer has both round her wrist and the rope is cutting into the flesh. She begs {name} to cut their own line so she can get free. The coxswain has warned everyone that whoever loses a line must swim the whole course again before noon.
-+ The coxswain names the person who once trusted {name} with a job they were afraid to take. He has a letter from that person addressed to {name}. He will hand it over now if {name} tells the company how that job ended. Otherwise he means to send it back unopened on the boat leaving for home.
 ## The Tending Thwart | noon
 The flat boat rides over a white patch in the green. The diving line runs over a wooden roller worn into deep grooves. Whenever a head breaks water everybody on the thwart gets a slap of spray.
 Each candidate tends the one before them. One pull asks for slack, two to come up. A frightened hand feels two in every jerk of the boat. Haul early and the diver loses their only try. Leave it too late and the first breath they draw on deck may be their last. Whoever drops the line goes in after it.
 - Two pulls come up the line. A rival under the next bench has hooked a foot into a loose coil and is giving it another sharp jerk. He offers {name} his place at the front of the diving queue to haul now and spoil the woman's trial. Under the boat the line has gone quite still.
 - A diver went down with a knife to prise the navy badge off the bow for his father. Now his brother tells {name} that the badge holds the split bow together. He offers a gold piece to haul early. His brother will lose his only try, but the next diver may have a wreck to dive to.
-+ Before going down the diver offered to pay off an old debt that once drove {name} from home. He wants time to prise a silver plate off the wreck even if he panics and signals to come up. Two hard pulls strike {name}'s palm. His wife leans over the side to watch for him.
 ## The Lady's Lap | afternoon
 There is a short drop through warm water and a much longer one through cold. Green hair floats clear of the lady's forehead. Her apron lies open under the ribs of the bow, full of rust.
 Dive once with a line round the waist. Bring up a nail on one breath. The easiest nails lie in the carved lady's lap, where the ribs of the bow can catch a jacket. Two sharp pulls bring a diver straight up. Taking air from a wreck saves a life and ends that person's trial.
 - A sailor caught by his jacket loop on a spike holds out a nail to {name}. He wants to climb on their back for the ride up. The red thread in the line means it can carry only one. Cutting his jacket free will take both hands and the last of a breath.
 - A passing ray sweeps the loose nails into a crack. A man under the bow offers {name} a breath from his pocket of air to stay and help lift a beam off his legs. Taking it ends the trial. He points up at the boat and shakes his head when he sees how far it is.
-+ The mark on a plank is the one {name} used to burn into timber at home. Behind it someone is tapping out the signal for help they learnt there. The last nail holds the plank over a pocket of air. Pull it and the air will escape. Swim up for help and the nail stays behind.
 
 # Bouts
 custom: ring_out

@@ -214,26 +214,22 @@ Rain has frozen on the snow and the last flock has wandered off in search of gra
 is: a run beside the camels drawing out the great roll, to cut one bride's tent from the moving felt by ear so the ends of her wedding song meet at the door
 words: cut\w*|hear\w*|listen\w*|felt|shears?|roll\w*|camel\w*|wed\w*|run\w*|bride
 begins: {name} warms the blades inside their coat and kneels at the end of the roll to hear the bride's voice.
-dice: BODY
 end: the bride opens her door and {host}, comes round the tent with a white coat over her arm
 ## The End of the Roll | morning
 The camels lean into their breastbands. The wet roll begins to turn and a great sheet of felt comes sliding off it. Wherever the women slap it flat a voice comes up through the wool.
 All the wedding tents of a season come off one roll. The wool keeps what was sung over it when it was beaten wet. Each candidate must hear one bride sing, then find that voice in the moving sheet and cut across at her first note. A hand caught under the roll will never hold shears again. A late cut costs the bride the beginning of her song.
 - Two sisters have sung their weddings to the same tune, one after the other. Their father joined the songs with a line blessing both his daughters. The first bride asks {name} to cut after that blessing so she can keep it. The second bride says it is the only line in which her father sings her name.
 - A camel driver drops to one knee beside {name}. The pin is coming out of the end of the axle. He wants them to hold it in while he fetches a hammer. The first bars of their bride's tune are coming through the felt and both his hands are holding the pin in place.
-+ The bride has the singing voice of somebody whose company once made a hard day's work easy for {name}. She asks what song the two of them used to sing at work. If {name} gives her the first line she can sing it back in that voice. The roll is beginning to turn and she has yet to teach them her wedding tune.
 ## The Camel Track | noon
 The team is up to a brisk walk. The great sheet goes past with the bottom edge dragging in the dirt. There is a taste of wool in the mouth and the shears have grown hot.
 Each candidate runs with one hand under the moving edge and the other working the shears. The high notes lie along the top of the felt. Cut the curve of the roof just above them. The lower voices will go round the sides of the tent. Cut too deep and somebody will be missing from the wedding every time the bride strokes her roof.
 - A hired singer runs up beside {name}. He put his highest note a hand too far up the roll. To save it they must cut across the strip the drivers keep for their own bedding. A driver has seen where the shears are going. He wants the singer's fee, a ewe, for what he stands to lose.
 - A side wind lifts the wet sheet and two cutters stumble. The nearest calls to {name} to leave the roof line and sit on the edge with him until the others can get clear. The camels are still walking. Every step they take adds a yard that will have to be cut at a run.
-+ Among the high notes comes a verse somebody once sang to comfort {name}. A woman keeping pace on the other side asks for the piece it comes from. She has been seeking that singer for years and wants to play the verse at every camp until somebody knows the voice. The verse runs across the middle of the roof. She offers a piece of plain felt to fill the hole.
 ## The Bride's Door | evening
 The bride's brothers carry the cut end round a frame to meet the length still coming off the roll. The bride stands in the empty doorway and holds the first note against her cheek.
 The candidate must pull the wet felt tight round the frame and make the last cut while the camels still draw out the roll. When the edges meet over the door, one stroke of the bride's hand should take the last note into the first without a break. A short tent lets the wind in. A long one carries the beginning of the next marriage into this one.
 - The bride's oldest brother braces his back against the frame and tells {name} to pull harder. He wants another hand's breadth of felt left over to make a cap with their mother's voice in it. The bride has heard a pole begin to split. If the pole goes she must wait for another frame before she can marry.
 - The groom hears the last note and recognises the man his bride was to marry before him. He asks {name} to cut the voice off and offers his own coat to fill the gap. The bride has told her family that both men are at peace. Her brothers are waiting to hear them sing together over the door.
-+ The bride tells {name} she has heard what happened the last time somebody trusted them with something that could never be replaced. She offers to put her own hand over theirs for the last cut and take the blame for any gap. The guard Mother is close enough to see whose fingers close on the blades. Only the cutter can win a coat tonight.
 
 # Bouts
 custom: no_weapons

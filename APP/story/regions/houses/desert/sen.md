@@ -222,7 +222,6 @@ A village has lost its tenth draw down a crack. Bring the wet map to the hearing
 is: the crossing of a buried roof
 words: mule|roof|listen|cross
 begins: Mera puts a loaded mule's reins into the hands of {name}.
-dice: BODY
 end: {host}, binds grey felt round the candidate's legs
 
 ## The Hollow | dawn
@@ -230,21 +229,18 @@ One heel strike rings long and one dies at once. A curl of smoke comes out betwe
 Trace the solid wall by its short sound. The long ring means a room. A loaded hoof will go through. Find two short sounds the width of the animal apart and move one foot at a time. Mera lets the candidates tap with the ends of the reins before they put their heels down.
 - A tile slips. A corner goes down and a face looks up through the hole. The cook wants {name} to pass him the tile before it falls into his fat. The mule has put one hoof on the high corner and is feeling ahead with the other.
 - The mule stamps over the sound. She knows the sound of a breakfast pan. A man offers {name} a bit of cake to keep her still. He's standing on a tile with a long clear ring to it and holds the cake just short of her nose.
-+ A tread beneath matches that of a friend of {name}. The friend used to scuff a heel when they wanted company on a long walk. At every halt the foot below waits for an answer. Mera wants {name} to tell the class how much weight they would put on a road that walks along with them.
 
 ## A bed in the way | morning
 An old reader sleeps on a door laid across the good wall. One hand hangs over the edge. The fingers begin to work in the dust and little rolls of grit come up under the nails.
 Get the reader clear of the stone as soon as the digging starts. There are loops on the door for a sling. The loaded mule can take the strain if all four feet are on the wall. Make room for her to come by without setting the reader down on the roof again.
 - The reader catches the sleeve of {name} and points under the door. A live coal has fallen out of a foot warmer and burnt halfway through the loop at his head. His fingers go on digging with a grip full of cloth.
 - A woman above offers {name} a line. It is the one that holds her own bed up. Her husband is still asleep in it and will roll against the wall when the line takes a strain. He too has started to dig.
-+ From the door the reader names the first place {name} ever slept alone. He can feel a little hollow underneath it. Give him one more moment with a hand in the dust and he will tell them who put it there.
 
 ## The Far Edge | noon
 The last span narrows to a ridge. On the left a bit of wall still bears the painted height of a boy who grew very fast one summer. On the right the tiles give way to open sky.
 Get both panniers over without hitting the wall. A pannier can be carried in the hand if its mate stays level. The mule must have the sound wall under her back feet as well as her front ones. Mera waits on the far stone for the weight of the reins. Give them over only when the last hoof is across.
 - One sack swings wide. A strap has slid into the painted grooves. A woman below asks {name} to leave the paint whole. The sack is pulling the mule sideways and the only place to stand to lift it is on the far side of the animal.
 - The mule backs up. Something has blown up through the crack into her eye. Mera offers {name} a wet corner of felt on the end of a cane. To take it they must let the reins run through one hand while the mule feels behind for the last safe step.
-+ A familiar cup rolls from the load. It has a little lump of glaze where {name} used to rest a thumb. Someone went a long way to put it in the sack. A voice from the street below asks them to let it fall through. It gives the name of the person who last drank from it.
 
 # Bouts
 custom: ring_out

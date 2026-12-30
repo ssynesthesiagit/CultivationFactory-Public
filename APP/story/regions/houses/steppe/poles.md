@@ -211,26 +211,22 @@ A fire in the night has driven a thousand horses against the fair rope. Ride acr
 is: the purchase of a stolen mare by finger signs inside the dealer's sleeve and the getting of his seller's name before the night riders close in
 words: buy\w*|bid\w*|mare|sleeves?|fingers?|deal\w*|bargain\w*|offe\w*|coil|haggl\w*
 begins: {name} takes a purse from the kin at the First Coil and walks down the line to the dealer with the stolen mare.
-dice: WORD
 end: a rider goes off at a gallop after the man who sold the mare, and {host}, comes out from among the buyers with a bone comb
 ## The Dealer's Elbow | morning
 The dealer's sleeve is lined with silk, cool on the forearm. Beneath it his fingers are feeling for the callus that tells him how long the buyer has been riding. The mare puts her muzzle into the crook of his other arm.
 The kin have tracked a stolen mare to this dealer. He believes he bought honestly. Each candidate must get him to accept a bid inside his sleeve. A finger laid across his palm means one sheep, a squeeze means ten. A spoken number ends the sale. The kin lend the price of ten sheep. Anything more comes out of the buyer's own pocket.
 - The dealer counts out twelve sheep on the palm of {name} and says the mare is worth every one. He will settle for ten if they can persuade his wife the mare is going to a good home. His wife has just ridden in beside the woman who reported the mare stolen. The two women greet each other by the name of sister.
 - The man's other customer slips a hand inside the same sleeve. His fingers offer {name} two sheep to drop out. He needs a mare before sunset to carry his father home from the fair. He says he will sell her on to {name} tomorrow for the price he paid today. His thumb is already closing over the dealer's palm.
-+ The dealer asks {name} to name the first person who trusted them with something valuable. He believes he knows that person and will give them credit for half the price on the strength of the name. His daughter is mounted beside him with a spare horse. He says she can be on her way to collect before the sale is over.
 ## The Warm Palm | noon
 The dealer has rolled his cuff back to the elbow. He offers a comb with the teeth cleaned and spread apart for drawing out a single long hair. Between his thumb and forefinger the very end of it is almost white.
 Before the buyer pays the agreed price, the seller must draw a tail hair in full view of the buyer. A hair in the buyer's purse was taken before the theft. The two will twist together if they come from one tail. Show the dealer too soon and he may bolt with the money. The night riders are coming down the line as ordinary customers.
 - The mare's owner puts her hand out to {name} for the hair from the purse. She wants to make the match in front of everyone before the dealer cuts the tail short and sells the mare again. The dealer wants money before he lets anyone near the mare. His little horse is saddled, facing away from the fair.
 - The dealer's daughter tells {name} that her father cannot see the end of a hair any more. If his wife finds out she will bring him home for good. The girl offers to do the taking for him inside her sleeve. A rider beside the mare has heard her. He asks how {name} expects him to swear they saw the hair come out.
-+ The dealer once lent a horse to somebody who rode a long way with {name}. He asks them to tell him where the two parted company. The horse came home with blood on the saddle. He will tell them who brought the mare here if they give his son a place to begin the search. His son is carrying a drawn bow.
 ## The Narrow End of the Line | afternoon
 One by one the other horses are led away. The line shortens until only a single loop of rope hangs between the dealer's hip and the mare's neck. From either side comes the smell of leather newly dressed for night work.
 Get the dealer to name the man he bought from in the hearing of two witnesses. The night riders will lay hands on his shoulders when they reach him. After that his word is a prisoner's and the next seller can deny the sale. If he speaks freely now they can recover the mare and claim the price from the thief.
 - The dealer has named his father to {name} so quietly that only the mare heard it as well. The riders need to hear it before they touch him. His father is minding the rope ten paces away. He calls to his son to remember who paid for the wedding and who can demand the cattle back from his wife.
 - The dealer points out a man with a grey hat and begs {name} to get him out of earshot before he speaks. The man holds a green bead for the dealer's debt and can take the whole family herd at a word. One of the night riders is reaching for the dealer. The man in the hat asks {name} to introduce them.
-+ A man {name} once vouched for steps out from the buyers. He sold the mare to the dealer. If the dealer says his name he means to ask {name} for that same favour again in front of all the riders. He will tell them what it cost the last time. He begs {name} to send the dealer away before he can speak.
 
 # Bouts
 custom: plain

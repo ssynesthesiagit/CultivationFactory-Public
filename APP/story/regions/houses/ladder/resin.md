@@ -215,26 +215,22 @@ Floodwater has lifted a hundred trunks off their chocks. They are straining on a
 is: a conversation through a knothole with the tenant of a pine, and a resin mark to guide the shipwright's auger through the mast between the rooms inside
 words: knock\w*|knot\w*|listen\w*|speak\w*|ask\w*|tenant\w*|resin|pine\w*|mast\w*|mark\w*|auger|bore\w*
 begins: {name} kneels by a felled pine in the mast yard and knocks beside the largest knot.
-dice: WORD
 end: the shipwright looks through the hole for daylight and {host}, comes to the end of the mast with a plug of resin
 ## The Door in the Bark | morning
 Every pine lies with the stump end towards the river. A round patch of bark has been peeled away at the thickest part. From some of the holes comes the smell of breakfast.
 Each candidate has until noon to get the tenant to describe the house inside. There may be an acre of rooms behind an inch of bark. Unless the tenant says the words "Come in", anybody who puts even a fingertip through the door can be kept for life as a lodger. A proper knock brings a chair to the other side of the hole.
 - A woman inside the pine tells {name} she cannot hear through a door. She will open it if they slide back the bolt just inside the hole. Her husband calls out that she has wanted a lodger to help with the washing for years. He offers to describe the rooms himself if {name} will keep her locked in until the mast goes downriver.
 - The tenant of {name}'s pine has let the spare room to a young man who owes him a year's rent. He will show {name} the plan of the house if they call the timber guard to have him turned out. The lodger is a deserter from Muzhai. The guard would gladly trade him for a captive crew. He offers to draw the plan from memory if they let him slip away.
-+ The tenant asks {name} to describe a room they miss from a house they once lived in. She wants to build one just like it. In return she will bring out a model of her own house. She needs the names of the people who lived there too. A listener warns {name} that she can call those people here by name to live in the copy.
 ## The Span of the Auger | noon
 The shipwright ties a string round each trunk to show how far up it the rigging must be fixed. On either side of the string there is a hand's breadth of choice.
 The candidate must take directions through the knot and draw the rooms on the bark with charcoal. The shipwright needs a straight passage through the trunk. A tenant who loses so much as a cupboard to the iron can claim an equal space in the candidate's own house. The candidate has until the resin boils to agree the passage.
 - An old man asks {name} to mark a course through his wife's garden, the only clear ground between rooms. She says it took her sixty years to grow the pear tree that stands there. She offers to take the roof off his study and move the walls before the resin boils. He says one drop of rain will ruin his books.
 - A tenant tells {name} that a second house has been built against her kitchen wall since the pine came down. She knows a way between the houses if the neighbour will move his stairs. He wants the width of a stair in the kitchen in exchange. She will agree if {name} can find her room for the stove before the resin boils.
-+ The tenant hears {name} give the length of a room in paces and asks who taught them to measure things. He knows that person's step from a visit long ago. They left a parcel with him for safekeeping. He offers to push it through the knothole for {name} if they will let him keep the little strip of clear ground where it stood. It is the straightest way through.
 ## The Shipwright's Bench | afternoon
 The men turn the pine with hooks until the drawing lies uppermost. Warm resin runs like honey off the brush. The shipwright sets his shoulder against the crosspiece of the auger and waits.
 The candidate paints the entry and exit marks in resin and tells the shipwright when to bore. Until the first turn the marks can be wiped off. After that only the candidate's word can stop the iron. A clean passage wins the jacket. A candidate who lets the point enter any room must give up the trial and pay for the repairs.
 - As the point bites, a tenant calls to {name} to stop. Her son went out between the houses to see what an auger looks like and she has lost sight of him. A man on the far side says he can see a grown fellow trying to push the point back with a fork. The shipwright says that if he stops now the iron may stick for good.
 - The shipwright offers {name} his own place aboard the new ship if they let him shift the mark a thumb's breadth. There is a knot under it that broke the last auger and nearly cost him a hand. The tenant has promised a clear passage only where the mark stands. She calls out that she has already started putting her kitchen back together.
-+ Somebody who once trusted {name} with a secret has come to the bench. The tenant heard it through a wooden wall. He calls out that he will tell the yard as soon as the point comes through unless {name} agrees to take him home instead of sending him to sea. The visitor asks them to stop the trial. The shipwright has half a turn left.
 
 # Bouts
 custom: ring_out

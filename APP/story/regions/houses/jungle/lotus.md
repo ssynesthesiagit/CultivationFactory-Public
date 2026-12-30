@@ -165,20 +165,17 @@ Keep the ring clear for the deciding bout.
 is: sharing a path with a tiger
 words: reed|tiger|lotus|pass|dance
 begins: Vala gives {name} a flower with a stem as long as the path is wide.
-dice: BODY
 end: {host}, floats the flower on the pool
 ## The Bent Reeds | dawn
 Reeds bend against the breeze.
 Find the crossing before the cat arrives.
 - A farmer cuts nearby.
 - A thorn catches cloth.
-+ A voice calls {name} from the field.
 ## The Narrow Step | morning
 A tiger faces the flower.
 Turn sideways and leave the full strip clear.
 - The stem catches.
 - A second cat comes.
-+ The spirit brushes {name}'s hand.
 
 # Bouts
 custom: ring_out

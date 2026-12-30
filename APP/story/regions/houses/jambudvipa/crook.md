@@ -214,26 +214,22 @@ A pair of night walkers has come over the fields on stilts. Their spare poles ha
 is: a day's work across the irrigation ditch, ending with a catch that must lift a veteran clear of a sweep without letting her partner pull you in
 words: hook\w*|catch\w*|crooks?|ditch|sluice|lift\w*|sweep\w*|bank
 begins: {name} steps down from the sluice beam and reaches across the water with a borrowed crook.
-dice: BODY
 end: the sluice keeper lets the water out, and {host}, walks along the dry bed looking up at those who kept their feet
 ## The Duck Sluice | morning
 The water comes up cold from under the gate. Each candidate has a strip of dry bank as wide as a foot. An old soldier on the other side rolls up her cloth to show the belt to catch.
 Catch the loop in the veteran's belt and hold her as she leans out. She can take her own weight back through the stick at a word. Anyone who lets go before she does must fish her out and leave. A candidate pulled in leaves too. A hook in the ribs instead of the belt can cripple her.
 - The veteran opposite {name} has only one sound hand. She asks them to hook her on the wrong side so that she can reach the cane to take her weight back. From there the point presses hard under her ribs. If she calls for a change of partner she loses the day's pay she needs for her room.
 - A candidate one place below {name} has dropped his crook. It is drifting past now. He begs them to pin it with theirs before it goes under the sluice or he must pay for it with his ox. Across the ditch the veteran has already begun to lean out and is waiting for the hook.
-+ Ketaki asks {name} to tell the file about the first person who taught them to keep their feet in a fight. She will let them use that person's hold instead of hers if they show the others exactly how it works. A candidate bound for the same teacher's enemies is watching from the next place. The bank is beginning to give under one heel.
 ## The Weed Bend | noon
 The file has come round a bend into full sun. A second veteran has joined the first on the far bank. He trails a black hook through the weed just out of sight.
 Hold the first veteran out over the ditch for ten breaths while her partner tries to hook the candidate in by the knee. A helper may brace the candidate from behind. Both lose their places if either falls. The black hook takes a piece out of the bank each time it misses, so there is less ground with every attempt.
 - A woman offers to brace {name} if they will take the same chance for her afterwards. She has stood firm for four people already. Now blood is running down into her sandal and the hook has bitten so far into her own strip that she will have to stand on one foot.
 - The second veteran has caught a duck by the leg under the weed. He cannot see it and is about to jerk his hook back. The first begs {name} to lift it free with the point of their own crook. She will have to hang from the bend by her fingers until they get the belt back on.
-+ The man with the black hook calls out a name {name} used to answer to at home. Somebody from that time has paid him to find them. He offers news of home if they answer before he sweeps. A man collecting debts from former lives waits on the bank with that old name on his list.
 ## The Last Dry Yard | evening
 Two officers stretch a cane between them behind the veteran on the far side. They run it along the bank at ankle height. Her partner has rinsed the weed off his black hook.
 From the near bank lift the veteran by her belt as the cane sweeps past and set her back on her feet. Her partner tries to hook the candidate into the water at the instant of the lift. A fall on either side ends the trial. Anybody caught winding a loop round a wrist to hold on may lose the hand.
 - The veteran tells {name} that the buckle has torn through the leather. She wants the hook under her arm instead. An old shoulder break makes that a painful lift. If she asks the officers to stop, the gate shuts before they can begin again and all five waiting candidates must pay for another night. The cane is coming.
 - The partner tells {name} he will miss them with his hook if they let the veteran come down on her knees. He needs her place on the paid drill for his wife. The judge cannot see behind the cane, but a veteran who lands badly loses her post. The veteran has heard him and asks {name} to pull hard.
-+ A voice behind {name} belongs to somebody they once failed to help. The speaker offers to put a foot behind their slipping heel if {name} promises before the whole file to come back and put that old matter right. The black hook is already behind their knee. A promise made here binds them from tonight.
 
 # Bouts
 custom: no_qi

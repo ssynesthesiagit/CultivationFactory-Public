@@ -214,26 +214,22 @@ Khan Jirgal withdrew his escort after Sorkhag kept the Great Khan's buckle on th
 is: a day's service to an envoy whose country has changed its name twice, finding his grandfather's gift and sending him home with a promise of one's own
 words: receiv\w*|envoys?|greet\w*|kneel\w*|gifts?|petitions?|promis\w*|red felt
 begins: {name} kneels on the red felt to receive the envoy and asks him in whose name he comes.
-dice: WORD
 end: the envoy mounts from the red felt, and {host}, comes to hear what each candidate has promised him
 ## The Dismounting Felt | morning
 The envoy rides ahead of his party on a borrowed horse. The coat on his back is a map of his country embroidered in blue and gold. Along the hem a river has been unpicked and sewn in again.
 The envoy's grandfather gave the Great Khan a copper horn in return for the carriage of one letter each year to any place on the grass. The country has changed its name twice. Each candidate must learn all three names to trace the gift. Shijir makes the introductions in whatever words the candidate gives him. An insult in the greeting can cost a family its welcome here for good.
 - The interpreter offers {name} all three names in return for an introduction as the eldest son of the first ambassador. That will give him a pension for life. The envoy understands enough of the court tongue to object. "My father was the eldest. His widow buys her winter food with that pension."
 - The envoy gives {name} the name his country took when it won its freedom. A woman on the guest cart offers to trace the two older names on his coat. First she wants him presented as a subject of her father, the king his people drove out. The envoy puts a foot back in the stirrup.
-+ A driver who knows the name by which people used to call {name} at home offers to make the introductions. He remembers how {name} came by that name and tells a good story of it. If he can tell it before the whole embassy he will tell the story of the three names of the envoy's country as well. Shijir beckons for the speaker.
 ## The Gift Carts | noon
 Forty chests lie open and the carpets are out in the sun. Before each roll of gifts a driver squats on his heels with a dish of hot curds, waiting to hear a country named.
 The last keeper entered the copper horn under the name the country bore when he mended it. Find the entry and have the right driver bring the horn to the cushion before the afternoon airing ends. Anybody can ask to see a gift. Whoever takes one without the driver has until evening to bring the man as a witness or pay for the gift in full.
 - A driver shows {name} the entry and the copper horn. He needs both hands to hold his cart up while his brother replaces a split wheel. He begs them to take the horn ahead. He will vouch for them when the wheel is on. His brother is still at the market asking what a wheel costs.
 - The keeper's widow has the horn to her ear. For twenty years he spoke down it to her when she could no longer hear him across the fire. She will give it up if {name} can get the envoy to promise she may keep it afterwards. The envoy has already asked to see the gift put back under guard.
-+ The driver of the right cart has a gift in his hands that {name} last saw in the possession of somebody they trusted. He gives the date and the place where it was taken in a raid. He will go through the spoils with {name} now to tell them what became of its owner, or take the horn to court before the carpets come in.
 ## The Tent of the Empty Cushion | evening
 A horn with a patch of bright copper on the bend lies across the yellow cushion. The envoy takes a letter out of his coat. The folds have almost worn through.
 The horn bought the carriage of one letter a year. The court's last courier left with the Dun escort. Each candidate must offer a way of getting this year's letter to the envoy's sister at their own expense. A promise accepted here goes into the hair under the eye of a witness and binds the speaker even if they leave the court. Speaking for the Khan ends the trial.
 - The envoy's sister is a servant of the Dun captain who called the escort home. She needs this letter of freedom before he sells her service for another year. The captain's man will take {name} straight to her for the name of the guard who has the Great Khan's bridle in his keeping tonight.
 - The envoy says that his sister has married against their father's wishes. She has paid a driver to find {name} before the audience. If they will promise to bring the letter alone she will meet them close by tonight. Her brother wants two witnesses to hear her answer, and the two he has chosen are waiting with their horses saddled.
-+ The envoy names the last place he heard from his sister. It is a place {name} once had good reason to leave. A rider from there offers to take them back under his protection if they will let him announce their return in advance. He is writing to the very person {name} would least like to have waiting for them.
 
 # Bouts
 custom: ring_out

@@ -211,26 +211,22 @@ Two forts bid for the same hundred horses and the losing captain has posted arch
 is: one mare's price of forty bricks caught in quick succession, with the brick made of spent leaves sent back whole before the next reaches the hand
 words: catch\w*|bricks?|throws?|tea|chalk|mare|stamp\w*|forty|mark
 begins: {name} steps on the red felt at the Thrower's Mark with a mare's reins tucked into their belt.
-dice: BODY
 end: the last good brick lands on the pile and {host}, comes out with a brush and a stick of chalk
 ## The Weighing of the Tea | morning
 A man from the fort sets a brick on the scales and lays his forefinger across the stamp in the middle. The spaces between the letters are full of fine black dust. It smells faintly of smoke.
 The price of a sound mare is forty bricks of tea. The fort throws them one after another. A candidate has until noon to learn the weight in either hand and recognise a brick of spent leaves under a good stamp. The bad one is lighter at the edges and turns over sooner in flight. The catchers charge a brick for every broken sample.
 - The man with his finger on the stamp offers to cut a little notch in the false brick so {name} can find it by touch this afternoon. The other candidate practising with the same pile tells them a private mark will give the judge grounds to throw them both out. The man holds a little knife against the tea.
 - The woman who owns the mare begs {name} to check a scale weight for her under their cuff. She thinks the fort has brought a lighter pound than it agreed to. An interpreter says the last catcher to hide a weight in a sleeve spent a winter riding to every fort on the wall to clear his name. The throwers are packing up the weights.
-+ A thrower claims he knows the first person who ever paid {name} for a day's work. That person sent their last wages here in silver pressed into a tea brick. He points out the mark on the sample and offers a knife. In a moment the samples go back to the fort. A brick cut open costs a day's pay in its own right.
 ## The Short Flight | noon
 The practice bricks come so close together that a catcher can feel the little gust of the next one on the back of a hand still closing on the last. Butter runs inside both sleeves from the meal eaten standing up.
 Take the practice throws in either hand without stepping off the felt. Send a false brick back across the line with the stamp still on it before the next throw lands. The throwers will teach a candidate how to keep the brick flat on the return. They want to be paid from the crumbs that fall on the catcher's side. Every crumb on the chalk belongs to the common kettle.
 - A soldier has been throwing wide of {name} to make the bricks break on their side. Now he asks for his share of the crumbs before his officer comes to take over. Every piece has landed on the line. The soldier offers one more round of easy throws if {name} will let him sweep the chalk into his cap.
 - The candidate beside {name} has a swelling at the wrist the size of an egg. She wants to trade places so she can take the last throws on her good side. From her place {name} will be looking straight into the sun and will have to judge the flight of the tea by ear. The officer calls for the last basket.
-+ The thrower used to stand guard on a road {name} once took in a great hurry. He recognises them after the third catch and asks what became of the person he let through on their word. He offers to put a little extra air under every throw this afternoon if {name} will answer now. His captain is close enough to hear what he did.
 ## The Price of the Mare | afternoon
 The mare stands behind the red felt, breathing into the small of the catcher's back. A line of men stretches away on the far side with a black brick in each hand. The first man has begun his swing.
 Forty bricks come in quick succession, including one false brick with spent tea under the stamp. Catch them all from the red felt. Send the false one back whole before the next catch to earn a sound brick in exchange. A helper stacks the rest. A miss or a foot off the felt costs the candidate the place and the owner a brick.
 - The false brick is turning early in the air. The last good one is stuck fast to the leather of {name}'s cuff with a smear of wet pitch. Their helper offers to cut the cuff away with his belt knife. The blade has to pass between arm and leather while they catch with their free hand.
 - At the tenth throw the strap breaks round the stack beside {name}. Their helper dives across the red felt to get his shoulder under it. He is directly in the path of the next brick and too close for {name} to step in front of him without stepping off the felt. The thrower has already let go.
-+ The woman who once taught somebody dear to {name} how to make a living is standing across the chalk. She begs them to throw the false brick to her. The stamp on it will prove who cheated that person of their wages. The fort clerk calls for the brick to come straight to him or he will strike the whole price off the slate. It is in the air.
 
 # Bouts
 custom: ring_out

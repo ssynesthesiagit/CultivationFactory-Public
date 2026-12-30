@@ -214,26 +214,22 @@ The families of the feud have sent champions to supper. Every wound they give ea
 is: a hearing at the Measured Feast to win a drover a share of the price of his own injury before the paving collects it for a buyer
 words: feast\w*|drover\w*|claim\w*|speak\w*|plead\w*|bargain\w*|price\w*|stairs?
 begins: {name} joins a drover on the Carvers' Stair and takes the hand he can still offer.
-dice: WORD
 end: the paving gives up the drover's share into his good hand and {host}, sets down a dish between him and his advocate
 ## The Carvers' Stair | morning
 A string player lays a hand on the step. The teacher counts the concerts he would lose for each finger. Beside him a drover with his arm in a sling is trying to open his breakfast leaf with his teeth.
 The drover's employer sold a broker the right to collect damages if anyone hurt his men. Yesterday a guard broke the drover's wrist. At supper the stones will take an ox's price from the guard and pay the broker. Learn what the drover has lost and get him to name the share he will take. Spoken terms heard by three hold.
 - The drover offers {name} half of anything they win to open his breakfast and speak for him. Three witnesses are close enough to hear. His wife says they need every copper to hire a man for the next drive or they will lose the herd. The teacher says a paid advocate gets the first hearing of the day.
 - A butcher brings the drover a slice of liver and asks {name} to take it for him. He says the broker paid for breakfast. The drover thinks it came out of his damages and wants the butcher to say which before he eats. The man has other candidates to feed and is already folding the leaf shut.
-+ The drover wants to know what {name} was paid the first time they were hurt in someone else's service. He will ask for the same share if they tell him the truth. The teacher knows how to call up the witnesses to a bargain on these stones and offers to have the old account settled today. The drover's employer is listening from the top step.
 ## Red Canopy Market | afternoon
 At the broker's call three worn patches of paving grow warm. A woman in a white mask sets out chairs on them. Under the nearest chair the drover recognises the boots of the guard who struck him.
 The stones remember who heard the original sale. Bring a witness to say what part of the injury was sold. A man can sell his own loss of a driver's labour. Only the driver can sell the pain he felt. If a witness can separate the two before the Feast the judge may divide the price. Each witness earns a sitting fee.
 - The guard saw the sale and knows the drover never spoke. He asks {name} to get him taken on as the drover's replacement in lieu of paying cash. In return he will testify. The drover says he wakes every night when he hears those boots go past his bed. The broker has offered the guard a seat at his own table.
 - The woman setting out the chairs heard every word. She wants {name} to sit in her place while she fetches her mask of that day from the counter. Under that name she owes a season on the western road. The officer waiting to collect her says he can take a willing substitute and has brought a second coat.
-+ The broker names someone who once spoke up for {name} when nobody else would. He has bought the right to collect that person's next injury too. He offers to give the right back if {name} will let him choose which witness speaks first. The drover says the first speaker will set the price for every driver who comes after him.
 ## The Measured Feast | evening
 The drover's plate stands empty between two dishes of peppered liver. The guard lays a knotted cloth of silver before the judge to be weighed. Beneath his stool the joints in the paving are opening wide enough for a coin.
 Speak for the drover. Get the judge to name his share for pain and the broker's for lost work, or persuade the broker to yield part of his claim. The drover must accept aloud before the guard rises. Then the stones collect any shortage from the guard's body. Once the joints close the buyer can keep everything the court awarded.
 - The guard is short by the price of two fingers. The broker wants revenge on the guard. He offers {name} the whole claim for the drover if they demand full payment now. The drover could buy his own ox and work for himself. His wife calls down the table that the guard is her brother and supports their mother by playing strings at weddings.
 - The broker offers the drover his share in silver if {name} accepts a slice from the broker's dish. The carver says whoever eats it sells the broker the price of their next injury. Refuse it and the broker will call for a second hearing tomorrow. The drover must hire his replacement before the herd sets out tonight.
-+ The judge asks {name} to name the person whose hurt they would most willingly have taken upon themselves in days gone by. She offers the drover that same protection at her expense if {name} will take the old hurt now. The stones under their feet are warm. The guard has begun to draw his stool back from the table.
 
 # Bouts
 custom: no_weapons

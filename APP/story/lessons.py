@@ -8,6 +8,7 @@ from .world import DAY, HOUR
 
 OUT = {"road", "wild", "water", "forbidden"}
 COMMON = set("that this with them they from what when where then have your into over there their about some will look back down just like here want would could around take make more goes tell asks away before after hand hands ".split())
+FOLLOW = re.compile(r"\b(ask about|look closer|(ask|approach|follow|greet|help|speak to|talk to|go over to) (him|her|them|it))\b", re.I)
 JUDGE = """Does the player attend to one of these sights? Answer NO for an unrelated deed or just passing by.
 Answer LOOK and its number for staying, asking about it, looking closer, trying or helping there.
 Only where a Way is given, accept any deed that meets it in spirit. Answer DO and its number, the ability the deed uses,
@@ -72,7 +73,7 @@ def nearby(scene, road=()):
 
 
 def page(scene, road, room):
-    world, data = scene.world, scene.party["data"]
+    world, data = scene.world, scene.actor["data"]
     near = nearby(scene, [scene.departed] if road else ())
     changed = world.setting("changed places", {})
     lines = [f"(Since somebody's deed, for whoever comes by there: {changed[name]})" for name in near if name in changed]
@@ -80,7 +81,7 @@ def page(scene, road, room):
         data["wayside"] = [scene.place["id"], [n for n in near if every()[n]["where"] in OUT]]
     elif "wayside" in data and data["wayside"][0] != scene.place["id"]:
         del data["wayside"]
-    if not room or scene.leads or great.busy(scene) or {"fight", "threat", "market", "prey"} & data.keys():
+    if not room or scene.leads or great.busy(scene) or {"fight", "threat", "market", "prey"} & scene.party["data"].keys():
         return lines
     if world.now - data.get("glimpsed", -7 * DAY) < 7 * DAY or mortal.chance.randrange(2):
         return lines
@@ -91,7 +92,7 @@ def page(scene, road, room):
         name = mortal.chance.choices(list(pool), list(pool.values()))[0]
         data.setdefault("noticed", []).append(name)
         data["glimpsed"] = world.now
-        lines.append("Put this in passing among other things. Give no hint that anything can be had here. Never offer it as a choice. " + every()[name]["See"])
+        lines.append("Give this one sentence in passing. Give no hint that anything can be had here. Never offer it as a choice. " + every()[name]["See"])
     return lines
 
 
@@ -100,17 +101,17 @@ def _nouns(text):
 
 
 def meant(scene, words, ask):
-    data, one, world = scene.party["data"], scene.actor["data"], scene.world
+    data, world = scene.actor["data"], scene.world
     if not data.get("noticed"):
         return
     place, road = data.get("wayside", (None, []))
     near = set(nearby(scene)) | (set(road) if place == scene.place["id"] else set())
     now, changed = times(scene.land, world.now), world.setting("changed places", {})
-    choices, said, fresh = [], _nouns(words), world.now - data["glimpsed"] < DAY  # nobody is asked about a sight that the words have nothing to do with
+    choices, said, fresh = [], _nouns(words), world.now - data["glimpsed"] < DAY and FOLLOW.search(words)
     for name in reversed(data["noticed"]):
         row = every()[name]
-        if name in near and row["when"] in now and name not in one.get("lived_here", ()) and not (row["when"] == "once" and name in changed) and (
-                fresh or name in one.get("closer", ()) or said & _nouns(row["See"] + row["Closer"])):
+        if name in near and row["when"] in now and name not in data.get("lived_here", ()) and not (row["when"] == "once" and name in changed) and (
+                fresh or said & _nouns(row["See"] + " " + row["Closer"])):
             choices.append(name)
         fresh = False
     if not choices:
@@ -118,7 +119,7 @@ def meant(scene, words, ask):
     sights = []
     for i, name in enumerate(choices):
         row = every()[name]
-        more = f" {row['Closer']} Way: {row['Way']}" if name in one.get("closer", ()) else ""
+        more = f" {row['Closer']} Way: {row['Way']}" if name in data.get("closer", ()) else ""
         sights.append(f"{i}: {row['See']}{more}")
     numbers = " | ".join(f'"{i}"' for i in range(len(choices)))
     skills = " | ".join(f'"{s}"' for s in mortal.ABILITIES)
@@ -186,7 +187,7 @@ def attend(scene, marks, choice):
     if not cost or name not in closer:
         if name not in closer:
             closer.append(name)
-        return None, f"(Show this: {row['Closer']} For your judgement alone, never say or offer it outright: {row['Way']})"
+        return None, f"(Show this and leave what could be done there to {scene.actor['name']}: {row['Closer']} For your judgement alone, never say or offer it outright: {row['Way']})"
     skill, hours, dc = cost
     scene.on_time(marks, hours + " hours")
     roll = mortal.staked(mortal.check(scene.actor, skill, int(dc)), "to see it through")

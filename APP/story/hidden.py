@@ -85,7 +85,7 @@ def deeper(scene, key):
 def commission(scene):
     if one := deeper(scene, scene.place["name"]):
         place = lies(scene, one, atlas.spot(scene))
-        scene.world.learns(scene.ids, place)
+        scene.learns(place)
         return one["title"]
     return ""
 
@@ -94,7 +94,7 @@ def corner(scene) -> tuple[str, dict, dict] | None:
     """Once in a great while the next matter is one of them: the text for the game master, the place, and what the world has to keep of it (pace._matter)."""
     if standing.of(scene) and falls(CORNER):
         one = new(scene)
-        return mouth(scene, one), {"name": one["title"], "about": ""}, {"hidden": one}
+        return f"In one sentence in passing show a way in nearby, {one['title']}: {one['about']} They can go there or leave it.", scene.place, {"hidden": one, "unasked": True}
     return None
 
 

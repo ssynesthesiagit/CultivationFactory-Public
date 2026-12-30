@@ -15,7 +15,7 @@ from threading import Lock
 from typing import NamedTuple
 
 from .houses import blocks as _blocks
-from . import atlas, bands, book, mortal, powers, trial, war
+from . import atlas, bands, book, mortal, powers, war
 
 LOW, MANY = 4, 4  # when fewer than so many of a kind are waiting, so many are written
 NAME = 80  # so many letters of a text tell it from every other
@@ -61,18 +61,6 @@ ERRANDS = {
     "jobs": "a job for people with a little qi and no papers, paid in gold and never spoken of",
     "town": "a job in some town of this land for a stranger with a little qi. It may be any of the towns, so the town has no name",
     "openings": "something that opens or can be reached for a single day and then for nobody again, and everybody with qi and a rope is on the way there"}
-EVENT = """An event is what this part of the trial puts in front of a candidate, called {{name}}, in 45 to 75 words. The place comes first: the event could happen nowhere else, and uses what is there and what the place does to people. Somebody or something in it wants one thing of {{name}}, now, and a listener could say at once who wants what, what it costs {{name}} to give it, and who pays if {{name}} does not. It can be met in very different ways, each at its own price, so that it shows who they are. It ends before {{name}} has done anything. Write {{name}} for the candidate, in curly brackets, and nothing about them that could be wrong."""
-TRIAL = """The trial of the {sect} is {is_}. This is about one part of it: {place}. {about} {work}
-""" + EVENT
-PART = """The trial of the {sect} is {is_}. It begins at {place}: {about}
-What comes later is another place for everybody who takes the trial, and you write such places. Behind each number stands what the place is; build it as this land would, and so that it lies on the way of this trial. When the candidates come to it, it is {hour}. Whoever is in it is another candidate, serves there or lives there.
-First its name as on a map: The, and one to three more words.
-Then one line of 25 to 45 words: what one sees, hears and feels on coming in.
-Then one line of 40 to 70 words that only the game master reads, as plain as house rules: what everybody has to do there and for how long, what happens there to whoever lies, owes, helps somebody or is afraid, and what can be lost in it for good. Nobody from the sect explains it or helps.
-Then three lines with a dash, each of them an event. """ + EVENT + """ The third of them begins with "OWN PAST:" and brings up something of {{name}}'s own life; leave open what it is, for the game knows."""
-ALONG = """The trial of the {sect} is {is_}. One thing goes with a candidate, called {{name}}, through all of it, and this is how the game master reads of it, with what you write in the place of {{along}}: {along}
-What you write is one line of 10 to 35 words that can stand there. It gives the game master something to play with in every part of the trial, and it can be a help and a trouble."""
-OWN = " Those marked OWN PAST bring up something of {name}'s own life, and leave open what it is: the game knows."
 HIDDEN = """There are places on no map. Somebody stumbles on one on a long way, and nobody has ever spoken of it. One can go in, and what lives in there may be far beyond whoever does.
 First its name, three to six words, plain and odd. Then in one line how one gets in, as a piece of a sentence that begins with a small letter. Then who keeps the place, in three parts with | between them: the name that is given, what one sees of them, and what only the game master knows about them. Then what one sees at the mouth of it, in two or three sentences, which tell the truth about how deep it goes. Then three lines, each one thing that may be wrong there. At last a line that begins with "Left there: to" and says what somebody has left in there to be learnt, a thing that no master teaches, in at most ten words."""
 
@@ -114,7 +102,6 @@ class Kind(NamedTuple):
     shows: Callable[[object], str]  # one of them as it is written down
     rolls: Callable[[], dict]  # what the next one is made of
     reads: Callable[[dict, str, list[str], list[str]], object]  # out of that, its first line, the other lines and those with a dash: what the game keeps, or None if it is not what was asked for
-    form: list = []  # others in the books that show the form, where there are too few of its own
 
 
 roll = mortal.any_of
@@ -188,36 +175,6 @@ def kinds(key: str) -> dict[str, Kind]:
                     lambda rolled, head, rows, ways: {"title": head.rstrip("."), **{part: rolled[part] for part in ("place", "hours", "danger")}, "who": "", "about": " ".join(rows), "wrongs": ways}
                     if rows and len(ways) == 3 and "{" not in " ".join((head, *rows, *ways)) else None)
 
-    def event(stage: dict) -> Kind:
-        lot = trial.events(key)[stage.get("lot", stage["place"])]
-        return Kind(TRIAL.format(is_=land["trial"]["is"], **said, **{part: stage[part] for part in ("place", "about", "work")}) + (OWN if any(mark == "+" for mark, _ in lot) else ""), {"name"}, lot,
-                    lambda one: f"## {'OWN PAST: ' * (one[0] == '+')}{one[1]}",
-                    lambda: (own := any(mark == "+" for mark, _ in lot) and chance.random() < 1 / 3) and {"mark": "+", "made": f"OWN PAST: {roll('Troubles')}"} or {"mark": "-", "made": roll(*chance.sample(("Troubles", "Strange", "People", "Things", "Turns"), 2))},
-                    lambda rolled, head, rows, ways: [rolled["mark"], text] if _holds(text := head.removeprefix("OWN PAST:").strip(), {"name"}) else None)
-
-    def room(stage: dict) -> Kind:
-        """A whole place of the trial, with what happens in it."""
-        own = lambda spot: {"place": spot["place"], "about": spot["about"], "work": spot["work"], "lot": trial.events(key)[spot["place"]]}
-        events = lambda lot: sorted(lot, key=lambda one: one[0] == "+")
-
-        def reads(rolled: dict, head: str, rows: list[str], ways: list[str]) -> dict | None:
-            lot = [["+" if way.startswith("OWN PAST:") else "-", way.removeprefix("OWN PAST:").strip()] for way in ways]
-            if len(rows) != 2 or len(lot) != 3 or not _holds(" ".join((head, *rows)), set()) or not _holds(" ".join(text for _, text in lot), {"name"}):
-                return None
-            return {"place": head, "about": rows[0], "work": rows[1], "lot": lot}
-
-        return Kind(PART.format(is_=land["trial"]["is"], **said, hour=stage["hour"], **{part: stages[0][part] for part in ("place", "about")}), {"name"}, [own(stage)],
-                    lambda one: "\n".join((f"## {one['place']}", one["about"], one["work"], _dashed([f"{'OWN PAST: ' * (mark == '+')}{text}" for mark, text in (*events(one["lot"])[:2], events(one["lot"])[-1])]))),
-                    lambda: {"made": f"{roll('Places')}. What comes to light there: {roll('Trials')}. Somebody whom one meets there: {roll('People')}"}, reads, [own(spot) for spot in stages if "changes" in spot])
-
-    def goes_along() -> Kind:
-        along = land["trial"]["along"]
-        lot = trial.events(key)[along["lot"]]
-        people = "man}" in lot[0][1]
-        return Kind(ALONG.format(is_=land["trial"]["is"], sect=land["sect"], along=along["is"]) + " Write {man} or {woman} for who they are, in curly brackets, and nothing else for a name." * people, set(), lot, lambda one: f"## {one[1]}",
-                    lambda: {"made": roll(*(("People", "Quirks") if people else ("Turns", "Motives") if "question" in along["is"] else ("Quirks", "Strange")))},
-                    lambda rolled, head, rows, ways: ["-", head] if _holds(head, set(), {"name", "man", "woman"}) and ("man}" in head) == people else None)
-
     def place() -> Kind:
         def rolls() -> dict:
             level, lean = atlas.deep(), chance.choice("fm")
@@ -275,13 +232,6 @@ def kinds(key: str) -> dict[str, Kind]:
 
         return Kind(WAR.format(**said), set(), war.wars(key), lambda one: "\n".join((f"## {one['event']}", f"{one['kind']} | {one['leads']}", f"Before: {one['before']}", one["about"], _dashed(one["whys"]), f"Held: {one['ends'][1]}", f"Lost: {one['ends'][0]}")), rolls, reads)
 
-    stages = land["trial"]["stages"]
-    for stage in (spot for spot in stages if "changes" in spot):
-        out[f"place at {stage['hour']}"] = room(stage)
-    for stage in (spot for spot in stages if "changes" not in spot):
-        out[f"trial {stage.get('lot', stage['place'])}"] = event(stage)
-    if "along" in land["trial"]:
-        out[f"trial {land['trial']['along']['lot']}"] = goes_along()
     for part, (where, who) in MATTERS.items():
         if (part in book.OWN or "/" not in key) and any(row[0] == part for row in book.matters(key)) and (part != "In a stone" or "stones" in land):
             out[part] = matter(part, where, who)
@@ -351,7 +301,7 @@ class Shelf:
 def made(key: str, kind: str, ask) -> Iterator:
     this, land = kinds(key)[kind], mortal.region(key)
     rolled = [this.rolls() for _ in range(MANY)]
-    whole = [text for one in this.form or this.books if this.marks <= set(re.findall(r"\{(.*?)\}", text := this.shows(one)))]  # what the examples leave out, the writer leaves out
+    whole = [text for one in this.books if this.marks <= set(re.findall(r"\{(.*?)\}", text := this.shows(one)))]  # what the examples leave out, the writer leaves out
     shown = "\n\n".join(mortal.chance.sample(whole, min(3, len(whole))))
     answer = ask(WRITER.format(name=land["name"], primer="\n".join(land["primer"][:4 + ("/" in key)])), ASK.format(what=this.ask, shown=shown, many=MANY, marks=this.marks and f"\n\nIn each of the {MANY} stands, letter for letter and with its brackets: {' and '.join('{' + mark + '}' for mark in sorted(this.marks))}. The game puts the names there." or "", rolled="\n".join(f"{number}. {one['made']}" for number, one in enumerate(rolled, 1))))
     for one, block in zip(rolled, _blocks(answer)):

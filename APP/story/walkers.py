@@ -217,7 +217,7 @@ def meet(scene, p):
     who = people(world).get(p["name"]) or person(world, p, scene.place["id"], scene.land["key"], world.now // DAY)
     if who["place"] != scene.place["id"]:
         world.change(who["id"], place=scene.place["id"], region=scene.land["key"])
-    world.learns(scene.ids, who["id"])
+    scene.learns(who["id"])
     if str(scene.party["id"]) not in who["data"].setdefault("met", {}):
         who["data"]["met"][str(scene.party["id"])] = ""
         world.change(who["id"], data=who["data"])
@@ -399,10 +399,10 @@ def act(scene, marks, p, trip, words, verb, subject="", destination="", payment=
                 scene.on_coin(marks, one["name"], f"+{(cost or purse.PAY[1]) * hours} CC", name)
             else:
                 pay = what.rsplit(" for ", 1)[-1]
-                world.learns(scene.ids, world.add("item", pay, f"Earned on the way with {name}.", holder=one["id"], region=land))
+                scene.learns(world.add("item", pay, f"Earned on the way with {name}.", holder=one["id"], region=land))
         return what + " " + result
     if verb == "sell":
-        world.learns(scene.ids, treasures.lay(world, goods, one["id"], scene.land["key"]))
+        scene.learns(treasures.lay(world, goods, one["id"], scene.land["key"]))
         return f"{name} sold them {goods['name']}. {what}"
     if verb == "carry":
         parcel = world.add("item", "Letter", subject[7:].strip(), region=scene.land["key"]) if subject.startswith("Letter:") else item["id"]
@@ -433,5 +433,5 @@ def act(scene, marks, p, trip, words, verb, subject="", destination="", payment=
     land, town = trip.there.split(", ", 1)
     truth = f"{town}: {atlas.towns(land)[town]['lives']}"
     world.note(one["id"], truth)
-    world.learns(scene.ids, sagas._place(world, trip.there))
+    scene.learns(sagas._place(world, trip.there))
     return what + " " + truth

@@ -208,26 +208,22 @@ A cry for hands has brought people rushing up both sides of the mast. The foot i
 is: the winning of three promises for a voyage
 words: flags|promise|borrow|bargain|voyage
 begins: {name} takes an empty purse up the Loan Steps. Two hands looking for a voyage follow at a distance. Each puts a foot on the next step only when the purse goes up.
-dice: WORD
 end: {host}, watches all three flags rise and hands over the tiller
 ## The First Two Steps | morning
 Min offers a hull and Yun a sail. Their runners have laid a small wooden fish on the step between them. A third of its tail comes away on a peg.
 Agree one price with both sisters through their runners. Use the fish to show exactly when the sisters take their share. A runner will carry home only what will fit in a closed fist.
 - Min wants a third of the fish before they spoil. Her cook has gone down with a basket. He has been told to bring back enough for the guests as well.
 - Yun wants a third after sale. She knows a buyer who pays twice the market rate in lengths of good sailcloth. Min's runner has orders to come home with supper.
-+ A runner recognises {name} and offers to lie for them. The last time they did business together a lie kept somebody fed all winter. The other runner asks how they met.
 ## The Turn on the Stairs | noon
 A man with a tray of hot fish comes down through the queue. Both runners have a hand out for the same fish. On the landing a clerk has opened the book for the voyage and the ink is drying on the first price.
 Show the two hands who came up with you what they will eat on the way home. Keep the first bargain good when the price of a hot fish is called out.
 - The tray tips towards {name}. Under the fish lies a bill for cooking every one of them. The runners have orders to leave that expense to the crew.
 - A hand offers {name} the use of a cold jar from Blue Kilns. A fish kept in it till the fair will fetch enough to pay them all. The jar takes up one hand's place.
-+ A voice from the queue calls out what {name} once earned in a day. One of the hands knows how much of that went straight home and wants the same terms.
 ## The Top Step | afternoon
 Ren Yu holds the rudder across her knees. She is scraping the blisters off its handle with a table knife. From here the boat looks scarcely longer than the knife.
 Get her to accept the same terms and put out to sea. One good shove will put the boat past the point where a runner can catch it. The hands look up for the word.
 - She insists on choosing the crew. Her choice is a man who can cook at sea. He brings a pan big enough to cover the hatch.
 - A waiting lender claims the hull. A wet mark on the bow backs him up. It is coming off on the coat of the hand holding the boat.
-+ She offers an extra share for the name of a friend of {name}. She knows what it cost that friend to see somebody off once before. She leaves a blank for the answer and offers the knife to scrape it clean afterwards.
 
 # Bouts
 custom: no_qi

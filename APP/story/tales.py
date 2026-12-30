@@ -27,14 +27,10 @@ from .world import DAY, HOUR, named
 
 AGAIN, OPEN, NEAR = .4, 3, 6  # how often a night brings a dream, how many may be waiting for an answer, and how far above their level a find may lie before it is seldom dreamt of
 
-OPENING = """Open the story, for players who have never heard of this world. {name} is "you". {others} there as well, played by somebody else at this table: say how they look and what they are busy with, never what they say or think. 330 to 420 words together, in short paragraphs. Whatever has a name of its own is explained in a few plain words the first time it is named.
-Begin some time ago, in the life {name} had before, and tell that part in the past tense. First one ordinary day of it: where they slept, what they lived on, who was there, and what they had to be careful of. It begins with {first}. Then the day it was lost, close up, with what somebody said on it. All of this stands in the RECORDS. Take from there the one thread that a stranger can follow and care about, and leave the rest for later.
-Then how a place here came to them, and what they have come for.
-Then now, in the present: this morning in {place}. Say what kind of place it is, and in two or three sentences how it stands with {there}.
-Last, one thing that an older pupil does before their eyes, which no ordinary person can do, and that today is their own first lesson in it."""
-DREAM = " In this night {name} dreamt, and the players have read the dream already, word for word: {dream} Go on with the waking. Nobody explains the dream."
+OPENING = """In 110 words, show {name}, who is "you", one thing an older pupil does that you have come to learn. Begin with {first} in {place} this morning. The player knows their slip. Say what kind of place this is. {others} here too. Mention only what you see them doing."""
+DREAM = " {name} has just read their own dream: {dream} Go on with the waking. Nobody explains it."
 LESSON = """This passage is the lesson of today, from its beginning to its end, and nothing else comes into it: {lesson}
-Leave out the way there. First, in two or three sentences, where it is held, who teaches it, and who else sits there. Then how it goes, with {name} in the middle of it: what they have to do, and how they get on with it. Last the teacher says outright what there is to understand in it, so plainly that {name} could make use of it tomorrow, and answers what {name} has asked, if they have. Nobody picks a quarrel, and nobody wants anything of {name}. 150 to 200 words, in short paragraphs."""
+Leave out the way there. First, in two or three sentences, where it is held, who teaches it, and who else sits there. Then how it goes, with {name} in the middle of it: what they have to do, and how they get on with it. Last the teacher says outright what there is to understand in it, so plainly that {name} could make use of it tomorrow, and answers what {name} has asked, if they have. Nobody picks a quarrel, and nobody wants anything of {name}. 90 to 120 words, in short paragraphs."""
 ATTENDS = """You read what a pupil at a school does and answer one question: are they at the lesson with that, YES or NO?
 
 """ + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
@@ -165,28 +161,30 @@ def page(scene) -> str:
     if not tale:
         return lesson
     out, town = [f"THE TALE THEY ARE IN, for you alone. {tale['page']}"], _town(scene)
-    if truth := [text for finds, text in tale["truth"] if finds <= len(own["found"])]:
+    finds = {find["town"]: find for find in tale["finds"]}
+    known = {item["name"] for item in scene.world.things("kind='item' AND id IN (SELECT thing FROM knows WHERE who=?)", scene.actor["id"])}
+    found = [town for town in own["found"] if finds[town]["name"] in known]
+    if truth := [text for count, text in tale["truth"] if count <= len(found)]:
         out.append("What lies behind it, as far as anybody could have found out by now. There is more, and as long as it does not stand here you do not know it either: say so, if somebody would have to tell it.\n" + "\n".join(f"- {text}" for text in truth))
     if lesson:
         out.append(lesson)
-    finds = {find["town"]: find for find in tale["finds"]}
-    if waits := [finds[name] for name in own["dreamt"] if name not in own["found"]]:
+    if scene.actor["id"] == own["heroes"][tale["dreamer"]] and (waits := [finds[name] for name in own["dreamt"] if name not in own["found"]]):
         out.append(f"Dreams of {tale['dreamer']} that still wait for an answer. Each is about a town. {tale['dreamer']} does not know which, and somebody who has been there knows it again by what is in the dream, if they are told of it:\n"
                    + "\n".join(f"- {find['town']}{'' if find['land'] == scene.land['key'] else f', in {mortal.region(find['land'])['name']}'}: {find['dream']}" for find in waits))
     if (here := finds.get(town)) and town not in own["found"]:
         out.append(f"Hidden in this town, and known to you alone until you are told that it is found: {here['name']}, {here['spot']}. Nobody here knows of it. What lies around it can be seen like anything else, and nobody is led there.")
-    if own["found"]:
-        out.append("Found so far: " + "; ".join(f"{finds[name]['name']}, in {name} ({finds[name]['clue']})" for name in own["found"]))
+    if found:
+        out.append("Found so far: " + "; ".join(f"{finds[name]['name']}, in {name} ({finds[name]['clue']})" for name in found))
     return "\n".join(out)
 
 
 # Nights
 
 def dreams(scene) -> dict | None:
-    """What the dreamer dreams in the night that goes by now, if it is anything: the players read it as it stands on the page, and the game master goes on from there."""
+    """What the dreamer dreams in the night that goes by now, if it is anything: only the dreamer reads it, and the game master goes on from there."""
     tale, own = of(scene.world)
-    one = next((one for one in scene.living if one["id"] == own.get("heroes", {}).get(tale.get("dreamer"))), None)
-    if not one:
+    one = scene.actor
+    if one["id"] != own.get("heroes", {}).get(tale.get("dreamer")):
         return None
     if not own["met"]:
         dream = {"text": tale["companion"]["dream"]}
@@ -232,7 +230,7 @@ def reached(scene, words: str, ask) -> str:
     if not find or "YES" not in ask(REACHES, f"The spot: {find['spot']}\nWhat they do: {words}\nAnswer:", SHAPE):
         return ""
     scene.find = find
-    feels = any(one["id"] == own["heroes"][tale["dreamer"]] for one in scene.living)
+    feels = scene.actor["id"] == own["heroes"][tale["dreamer"]]
     return FOUND.format(actor=scene.actor["name"], spot=find["spot"], name=find["name"], look=find["look"], clue=find["clue"], feeling=FEELING.format(dreamer=tale["dreamer"], feeling=find["feeling"]) * feels)
 
 
@@ -241,7 +239,7 @@ def keeps(scene) -> list[dict]:
     if not (find := scene.find):
         return []
     world, own = scene.world, scene.world.setting("tale")
-    world.learns(scene.ids, world.add("item", find["name"], f"{find['look']} {find['clue']}", holder=scene.actor["id"], region=scene.party["region"]))
+    scene.learns(world.add("item", find["name"], f"{find['look']} {find['clue']}", holder=scene.actor["id"], region=scene.party["region"]))
     world.set("tale", {**own, "found": [*own["found"], find["town"]]})
     return [{"type": "got", "text": f"{scene.actor['name']} now carries: {find['name']}"}]
 
@@ -249,8 +247,8 @@ def keeps(scene) -> list[dict]:
 def draws(scene, words: str) -> str:
     """The cards that come when the player's words turn to the deck: one if they ask for one, else three."""
     tale, _ = of(scene.world)
-    deck = tale.get("cards", {})
-    if not deck or not re.search(rf"\b{TURNS}\b[^.!?]*\b(cards?|deck|{re.escape(deck['name'])})\b|\b(cards?|deck)\b[^.!?]*\b{TURNS}\b", words, re.I) or not (holder := next((one for one in scene.living if any(item["name"] == deck["name"] for item in scene.items(one["id"]))), None)):
+    deck, holder = tale.get("cards", {}), scene.actor
+    if not deck or not re.search(rf"\b{TURNS}\b[^.!?]*\b(cards?|deck|{re.escape(deck['name'])})\b|\b(cards?|deck)\b[^.!?]*\b{TURNS}\b", words, re.I) or not any(item["name"] == deck["name"] for item in scene.items(holder["id"])):
         return ""
     cards = mortal.chance.sample(deck["cards"], 1 if re.search(r"\b(a|one|single) (single )?card\b", words, re.I) else 3)
     scene.marks.append({"type": "done", "text": "Drawn: " + ", ".join(card["name"] for card in cards)})

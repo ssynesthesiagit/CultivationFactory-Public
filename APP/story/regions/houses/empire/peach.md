@@ -219,26 +219,22 @@ A troop of black apes approaches the narrow ledge where their old master sits. C
 is: a day in the branches above the pass getting one's own hat back from a troop of monkeys with the right to collect a toll
 words: hats?|peach\w*|monkey\w*|toll|climb\w*|take it back|get it back|weigh\w*
 begins: {name} steps onto the Weighing Stone in a hat and a cool patch of air settles on the top of their head.
-dice: BODY
 end: the shadows of the trees reach the mule track, and {host}, comes along at the height of the brims to see whose ears stick out underneath
 ## The First Branch | morning
 The hat goes up with a squeal of delight. A tail curls round the branch above the stone and the rest of its owner regards the shape of the head underneath from a distance of two inches.
 Climb onto the first branch without accepting a helping hand. Here even a hand offered to a climber counts as a gift. Take it and the judges send the candidate home. When the troop laughs the branch bends low enough to reach. Anybody who makes them laugh may take one thing from the stone free of toll.
 - A monkey with a bald pink scalp holds {name}'s hat between his feet. He offers both hands to pull them up. Another has put a knife against the crown. The branch is just beyond reach and the judges are watching for anyone who accepts help. A torn hat will take a week's wages to mend.
 - A porter beside {name} knows how to make the judges laugh. He wants to stand on their head to steal a magistrate's boot with his toes. If he succeeds the branch will bend within reach of both of them. His last partner is still sitting on the steps with a wet cloth round his neck.
-+ A monkey copies the way {name} used to stand before somebody they feared at home, even to the curl of the toes. It points at them to finish the scene with the old bow. The troop is ready to laugh. The very person who used to demand that bow has stepped out of the queue to watch.
 ## The Hat Tree | noon
 A hundred hats in a great green tree turn their brims to the light. Inside each one a little monkey fans itself with a leaf. The bark is slick with spat plum skins and the air smells of hot straw.
 Climb out along the limbs to find the right hat. Touch a wrong one and the monkey inside learns one of the climber's tricks for life. Two people can bend a limb low enough to see the linings. Set any bribe on the branch. A gift passed from hand to hand ends the trial.
 - A woman points out two hats alike in every stitch. She offers to climb on {name}'s shoulders and read the names inside. Hers is one of the two. A needle threaded in red sticks out of her sleeve and {name} can see that the name in the nearer hat has already been unpicked.
 - A monkey under the nearest brim has laid down a string of merit nuts long enough to buy a season of lessons. It wants {name} to touch the hat that covers it. The hat belongs to a porter. The monkey has been watching {name} climb and is copying the way they grip the bark.
-+ Under {name}'s hat lies the purse they left with somebody at home to pay a debt when they went away. It is still full. The monkey has one nail under the seam. It points to another candidate's hat farther along the branch and offers to spare the purse if {name} knocks the hat down.
 ## The Way Down | afternoon
 The troop is busy shelling peas over the road. Each empty pod hits a face. Far below, the judges are settling on the stone with the biggest hats at the back, and the mules have drawn up to watch.
 Reach the Weighing Stone before sundown wearing the same hat the monkeys took in the morning. Anyone on the way down may steal it again. Nobody may lift another candidate down by the hand. The judges send both home if they do. A branch bent low for somebody to take hold of is fair play.
 - A climber hangs by one ankle below {name}. His hat has caught on a twig and the string under his chin is choking him. He begs them to bite it through. The instant the string parts his hat will fall between the feet of six mules. He needs it to pass the trial.
 - An old monkey needs {name}'s hat to scoop peas into a pannier on a mule below. She promises half the winter fruit the porter will pay for the work. The pannier already holds six hats and the porter is about to leave. If she keeps this hat too, {name} goes home without a place.
-+ The relative who once tried to buy {name} an apprenticeship calls out a price for their hat. It is the exact sum they lacked when the master turned them away. The relative lays the coins on the stone and promises another introduction. To take the money {name} must leave the hat and give up the Toll.
 
 # Bouts
 custom: no_weapons

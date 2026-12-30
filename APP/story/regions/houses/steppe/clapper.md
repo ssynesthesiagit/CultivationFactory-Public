@@ -214,26 +214,22 @@ An imperial officer has come to seize the last hundred camels for carrying deser
 is: a hearing for the dead man in the unpaid row and a search for a living guarantor to wear a green bead for the two sheep it will cost to send him home
 words: hear\w*|ask\w*|listen\w*|claim\w*|dead|guarant\w*|stand surety|freight|beads?|sheep|second row
 begins: {name} slips a hand under the dead man's chin so he can speak and asks him where he would like to go.
-dice: WORD
 end: the drivers hear the terms from the mouth of the dead man, and {host}, comes down the row with a spindle and a handful of camel hair
 ## The Second Row of Bales | morning
 All down the row the porters are shaking the dust off unpaid bales. They have brushed the dead man's good coat. His feet hang a little clear of the ground so that his boots will last.
 At each halt the porters stand him up until somebody settles his freight. The Red Door Kin guarantee carriage for people who die at the wall. He died out on the grass. He can speak while a living hand supports his jaw. Hear his claim and get the name of a household that will receive him before the porters go to eat.
 - The dead man tells {name} to send him to his mother. His wife comes round a bale. She wants the neighbours to see that her husband died on the road and never deserted her. He asks {name} to tell her the name of the woman he set out to join. If she hears it she may leave him standing here.
 - The porter beside {name} says he saw the dead man pay for his passage in advance. If he says it before the drivers, the dead man's family can claim the price back after the journey. The porter's father collected the money and will lose his place. The porter asks whether {name} will call him as a witness now, while the dead man can still speak.
-+ The dead man names a place where {name} was once taken in for nothing. He wants the same welcome. The driver knows that household turned away a body only last year. He asks {name} to say why the family took them in and whether they could put in a word for the dead man. Without a favourable answer he will refuse the load.
 ## The Price-Mother's Carpet | noon
 Bolormaa sits at the shaded end of the carpet with her eyes half shut. Two sheep are tethered in the sun beyond it to show the candidates exactly how much the dead man weighs in freight.
 The Price-Mother will send the dead man home for two sheep on delivery. A living person must stand surety. If the family refuses to pay, the guarantor owes both animals. The green bead in their hair marks the debt and their eldest child inherits it if they die. Find a willing guarantor and bring them to the carpet before the driver starts loading.
 - A shearer offers to stand surety if {name} will give him the right to buy the hair of their first camel for a copper. He says a driver can always buy it back for rope. The Price-Mother tells them quietly that the spring clipping of a good beast will buy the coat they will wear all winter. The shearer has his spindle out.
 - The dead man's sister has come to {name} with her own green bead. She can promise two sheep because her son owns six. Her son is holding the lead camel's nose rope. He says his mother has promised his flock to so many people already that he has come to sell it before she swears again. She begs {name} to bring her before Bolormaa first.
-+ A driver recognises {name} from a time somebody stood up for them when it cost a great deal to do it. She will stand for the dead man if they tell the whole carpet what became of their own guarantor afterwards. She has heard one account and wants to know whether she ought to be afraid of taking the green bead herself.
 ## The String Bound for Home | evening
 The first bundles are up between the humps. A knot reader holds the guarantor's hair apart with two bone needles. The dead man lies across a saddle, face up, so that he can watch.
 Say the terms within hearing of both parties. Ask for the green bead to be tied only when the guarantor can repeat what they will owe and the dead man names his destination again. Once the knot is tight the debt is binding. If the camel gets to its feet without the oath the porters carry him back to the unpaid row for another fifteen days.
 - A man with a clapper round his neck brings {name} a second bill for all the nights the dead man has spent standing up in the yard. He will let the camel go for a promise of the first month's wages of a new hand. The guarantor says that if the knot reader hears of another charge the bargain is off.
 - A letter arrives for the dead man. The carrier asks {name} to read it to him while somebody can still hold his jaw. His family have driven their flocks away for fear of a raid. The man beside the kneeling camel says he can still find them, but he will have to leave now. The guarantor wants time to ask how far he means to go.
-+ The knot reader asks {name} to identify the mark on a green bead sent as a gift for the next poor traveller. They last saw it in the hair of somebody they once disappointed. The guarantor suspects who sent it and says they will never wear anything that person has touched. It is the reader's last green bead and the camel is beginning to rise.
 
 # Bouts
 custom: no_qi

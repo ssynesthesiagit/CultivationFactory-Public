@@ -219,26 +219,22 @@ Great vultures are following wounded riders towards Clean Plate. The ramp there 
 is: a day with a dead stranger in which to learn enough from the body to make a true speech before the birds and bring them down to feed
 words: speak\w*|speech\w*|read\w*|bod(?:y|ies)|stranger\w*|birds?|vultures?
 begins: {name} takes the next barrow by the shafts and wheels it out from under the swallows.
-dice: WORD
 end: the first great shadow comes to rest across the linen and {host}, bends down with an egg in his hand
 ## The washing stool | morning
 The stranger sits upright in a tub on a low stool. A broad band across the forehead holds the head up. The water comes in hot by the bucket and the soap smells of marrow.
 Before the washing takes the marks away, identify a trade and a habit from the stranger's skin. Tell the washer what proves each. She writes both on a strip of linen for the funeral speech. Anyone who guesses wrong must admit it to the family before going up the ramp.
 - The washer shows {name} flakes of gold caught in her sieve. They came from the thumbs of a gilder. She asks them to call the flakes fish scales so she can keep the gold. The house owes her for six washings. If {name} tells the truth the gold goes to the family. A lie costs them their best proof of the stranger's trade.
 - The washer at the next tub points to a black stripe across the toes of both bodies. Prison shoes leave that mark. He offers {name} half the bounty for identifying two escaped prisoners before the water takes the dye away. The stranger's widow says dyers wear the same shoes. A prisoner's family loses its home.
-+ A deep stain under the stranger's arm brings back the day {name} saw someone lose a job because that same colour was taken for a sign of disease. The washer offers to scrub it away before the family see it. To save the mark as proof of a trade, {name} must tell her what really happened that day.
 ## The turn in the ramp | noon
 Here the bearers prop the poles on a pair of forks. The head comes level with the candidates' faces. A small tent stands inside the bend with a pot of tea and some very good chairs.
 Read the teeth and nails for signs of the stranger's last meal. Tell the family what they show and hear one request for a change to the speech. The family can refuse a speaker work for life. A lie will keep the vultures circling until the speaker takes it back in public.
 - An old man shows {name} a gold tooth with a bean skin under the rim. He asks them to slip it into the stranger's jaw and swear the last meal was beans. His son cooked that meal and faces a flogging for serving meat on a fast day. There is no gap among the stranger's teeth.
 - Six sisters want {name} to say their brother sent every good bite home. If he supported them, the army must keep paying them his wages. His teeth are full of the costly shellfish he used to buy for himself. One sister offers six packets of silver. The vultures overhead will know if the claim is false.
-+ The crest on the teapot brings back the household that fed {name} when they had nowhere to go. Its steward pours a cup. He wants them to say the stranger ate well in that house too. The worn teeth tell of years of chewing husks. Unless {name} agrees, the steward will turn away the next hungry traveller.
 ## Before the forks | afternoon
 The wind brings the smell of hot wool up from the valley. The fork nearest the head is bending under a bird so large that its tail touches the linen when it settles.
 Tell the mourners who the stranger was and offer the body to the birds. The vultures step down from their perches only when every claim is true. At a lie they wheel above the speaker until it is withdrawn. If the family leaves before the birds feed the candidate fails and the bearers pay for another funeral.
 - A vulture catches its tongue in the red cord tied round the dead man's wrist. The mourners think it is stealing his bracelet and draw bows. Uncle Pretty begs {name} to put a hand inside the beak and cut the cord before the family shoots. The bird can crush a hand with one bite.
 - The stranger's dog climbs onto the cloth and lays down a crust. The widow tells {name} that the dog shared its food with her husband all winter. She wants it thanked and fed first. The lead vulture spreads both wings. If another animal takes the first bite the flock will leave until tomorrow.
-+ Someone in the crowd starts the mocking little cough that followed {name} the last time they stumbled through a speech in public. A vulture copies it perfectly. The family take it for an insult to their dead and stand to leave. The steward asks {name} to tell them who was laughed at that day and why.
 
 # Bouts
 custom: plain

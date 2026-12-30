@@ -211,26 +211,22 @@ The roofers are taking the pilgrims' shed back from a merchant by untying one kn
 is: a voyage in the rain unfolding a whole roof from a single pole over a sleeping counter with a sheet of dry paper under his back
 words: roof\w*|fold\w*|unroll\w*|unfold\w*|boat\w*|pole\w*|thatch\w*|sail\w*|launch\w*|counter\w*
 begins: {name} steps off the Roll Wharf with a roof under one arm as the boatman pushes away from the last of the shelter.
-dice: BODY
 end: the counter gets up and shows the dry sheet to the waiting crews, and {host}, brings the boat alongside with one foot on the gunwale
 ## The Last Eave | morning
 A counter lies asleep on his side in the boat. A sheet of white paper sticks out a little beyond his back. The rain strikes the water a yard beyond his heels.
 While the boat slides out from under the wharf, fix the pole upright in the bow and open the first fold over the counter's feet. Draw the fold right up over his head before it clears the eave. A split leaf lets the rain straight through. If the counter wakes or the paper takes a spot the boatman puts the candidate ashore.
 - The boatman has put his fare for the day in the socket meant for the pole. He asks {name} to fish the coins out for him before setting the pole. A day's food for five will go into the bilge if the pole goes straight in. His hand is on the far side of the counter and the boat is moving fast.
 - A woman on the wharf grips the first leaf before {name} can open it. She recognises the stitch across the grain that the Little Eaves use when they sell stolen thatch. She wants the leaf for her case before the judge today. She offers a fresh one in exchange. It still needs folding round a marked post and the last one is passing now.
-+ A passenger waiting to board recognises {name} as somebody who once had to ask for a roof at night. They name the house that took them in. Now the owner is asleep on the wharf and the rain is reaching the bed. The passenger asks {name} to throw back the loose end of the roll for shelter. It is the part meant to cover the stern.
 ## The Bend of the Pens | noon
 Half the roof is up. The boatman turns the bow into the wind to let the next fold open. Water from the ridge runs down the candidate's sleeves and collects at the elbows.
 Walk the two free corners aft along the gunwales and tie them low against the gust at the bend. Keep the boat moving and the counter asleep. The wind lifts a loose corner hard enough to turn the boat over. A hand on the marked posts along the bend will steady the boat but leaves only one hand for both corners.
 - A young hand in the next boat has lost a corner. The two roofs are blowing together. She begs {name} to tie them to each other long enough for her to get a fresh hold. The boats are about to pass on opposite sides of a post. Unless one boatman changes course both roofs will come off together.
 - A man stands waist deep at the bend with one arm through a loop of the mooring rope. It has tightened as the water rose. He holds up his free hand for {name}'s knife. He can catch it if they come within reach, but that will put the open side of the half-built roof straight into the wind.
-+ A voice from a boat under the bank calls for {name} to pay back a kindness they were once too poor to return. The speaker names the kindness and the place. Their boat has sprung a leak. One good pull on the stern rope will get them to the bank, but the extra weight will put the edge of the paper level with the water.
 ## The Run to the Hall | evening
 A row of counters stands on the landing holding their mats against the last light. Under the roof the sleeper rolls onto his back. The paper crackles and one white corner slips out over the side.
 Open the last fold over the stern and carry the drip clear of the gunwale. The boatman will let go his pole to catch the landing. Until then no hand may touch the counter or the paper. The last knot must come loose at a pull so that the boatman can roll the roof up again by himself.
 - A woman on the landing asks {name} to draw alongside her first. She points to the counter's heel. It is wet already. She offers to dry it with a twist of cloth before the clerk sees, for half the first week's pay. One drop running down his ankle will spoil the paper. A cold touch on the heel could wake the man within a yard of home.
 - The boatman begs {name} to tie the last knot fast. His hands shake too badly to put this roof up again, and his wife sleeps aboard all season. He offers a place on his boat for life if the guild turns them away. The examiner on the landing is already reaching out to try the loose end.
-+ Among the people on the landing {name} sees somebody who once waited in vain for them to come home. That person calls out where they waited and asks {name} to look up and say whether they remember. The counter stirs at the sound. If there is no answer the caller will take the boat now pushing off for the other bank.
 
 # Bouts
 custom: first_blood

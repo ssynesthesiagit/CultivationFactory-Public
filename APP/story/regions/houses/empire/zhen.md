@@ -207,26 +207,22 @@ A post beneath the cellar has collapsed and the sea is pouring in. Carry the bow
 is: a night sitting before a covered bowl with a stranger looking out from under the cloth, followed by a true account of that stranger given to their face
 words: sit\w*|wait\w*|bowl\w*|cloth|cover\w*|reflect\w*|basin\w*|look\w*
 begins: {name} washes at the Basin Steps and takes a seat in the boat beside a bowl under black silk.
-dice: WORD
 end: the cloths are lifted clear of the water and {host}, brings the wet register along the line
 ## The Boat at the Basin Steps | evening
 Each boat has one low bench and a bowl set between the passenger's knees. The silk cover hangs a finger above the water. From underneath it a single eye looks out.
 Each candidate must keep the bowl covered until dawn. The person in it can see out under the hem and can speak. To see them a candidate must persuade them to come to the edge. A bare hand put into the water can be taken for good in exchange for the one that reaches out.
 - The man in {name}'s bowl has lost a ring in the water. He will bring his whole face to the edge if {name} will feel along the bottom for it. He holds up an empty sleeve and says he knows very well what it costs to put a hand in here.
 - A woman in the next boat begs {name} to ask the man in their bowl where he was married. She knows his voice and her husband has been missing for nine years. The man says that if she knows where to find him he will go to the bottom and stay there until daylight.
-+ The eye under the silk is the colour of the eyes of somebody {name} once trusted with a secret. The voice asks for the secret again to prove who is sitting by the bowl. A boatman leans down to cast off. He will hear the answer if it comes before the boat moves.
 ## The Covered Walk | midnight
 The boats lie close under the boards of the walk. Above them the families of the people kept in the bowls have come to listen. Now and then a knee goes down on the planks.
 At midnight each candidate must get the person in the bowl to show both hands. The family know their dead by the marks their work left on them. A missing hand counts if the candidate can describe the loss. A candidate who cannot see them may ask a relative above for help. At dawn every borrowed detail must be owned as such or the water will take the speaker's reflection.
 - A pair of hands rises in {name}'s bowl with a wedding thread still tied round the wrists. The woman above offers to describe every mark beneath it if {name} will tell her whether the man below wears her ring. He begs them to keep quiet. If she knows he kept it she will wait for him instead of marrying again.
 - The person in the bowl will show one hand for each of two questions answered about the town. The first is whether his son still keeps the ferry. The second is where his son sleeps. Overhead a man tells {name} that his father can reach out of any basin of water in the house.
-+ The hands at the rim are doing a piece of work {name} learnt at home. The person asks them to name the one who taught it to them. If the names agree the stranger will hold still for a long look. A marriage clerk above is writing down every family that knows the work for the levy at the shipyard.
 ## The White Bank | first light
 The boats ground on a bank of white shells. In the light reflected up from below the faces at the edge of the bowls are clear for the first time.
 Each candidate describes the person who looked out before the cloth comes off. They must say what they saw and what they had to take on trust. A lie costs them their reflection. An honest mistake costs them the place. The person under the silk hears the whole account and may answer it before the family sees them.
 - The woman in {name}'s bowl has the mark of the main line in one eye. Her father stands on the bank beside the son who inherited her share. She begs {name} to leave her eyes out of the account. The brother has cared for her children for twenty years on the income from that land.
 - A sailor under the cloth has a scar where the fleet brands deserters. He asks {name} to describe it as a burn. The captain listening on shore has sworn to break the bowls of deserters. The sailor's wife says she will take him away now if {name} gives up the trial and hands her the bowl.
-+ The face looking out bears the very expression {name} last saw on someone they left behind. The person in the bowl asks them to tell the family what that look meant then. A true answer may help the stranger find words to explain why they left their own people. The family of {name} will receive a copy of everything said here.
 
 # Bouts
 custom: first_blood

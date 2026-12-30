@@ -165,20 +165,17 @@ Get Seni across a cut bridge to hear two families claim the same crop.
 is: stealing and returning a marked fruit
 words: steal|fruit|bridge|return|court
 begins: Jilu shows {name} a yellow fruit with two thumbnail cuts and slips over the rail.
-dice: BODY
 end: {host}, receives the fruit in front of the witnesses
 ## The Guarded Bough | afternoon
 A guard looks up at each shake.
 Take the fruit with two marks.
 - A branch sags.
 - A decoy splits.
-+ The guard offers {name} a share.
 ## The Last Swing | dusk
 The witnesses swing past the bridge in a net.
 Bring the fruit back before the count.
 - A rope slips.
 - A thief reaches out.
-+ A buyer offers {name} a lifetime of salt for the song that leads here.
 
 # Bouts
 custom: no_qi

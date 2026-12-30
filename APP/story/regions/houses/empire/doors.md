@@ -219,26 +219,22 @@ A pot of hot oil has tipped over. Open one of the nine yard doors straight into 
 is: a walk from the front door of a farmhouse to the back door by nightfall, shutting every door behind one in a house with more rooms than walls
 words: front (step|door)|knock\w*|enter\w*|go in|cross\w*|back door|through the door
 begins: {name} puts both feet in the hollows and lets the brass knocker drop.
-dice: BODY
 end: both heels come down in the kitchen garden, the latch falls into place, and {host}, leans out of the rain barrel with a heel of bread
 ## The Front Hall | morning
 There is a white square of sunshine on the floor. A cat stretches one paw into it from a footstool. Beyond the cat a man with a great armful of bedding is feeling about for the latch with his chin.
 Reach the stairs before the sun touches the carpet. To shut each door you must get your whole weight across the sill, down to the last fold of your coat. Anything caught in the gap stays behind for good. The bedding man will carry a load through if asked. He expects a ride on your back in return.
 - The cat hooks its claws into {name}'s shoe and settles down on the sill. The man with the bedding offers to take it, shoe and all, if {name} carries his blankets up the stairs. A barefoot candidate ahead is picking splinters out of a heel. The patch of sun is almost at the carpet.
 - A candidate in red runs out of the room {name} needs to enter. The boards inside are lifting in a wave. His mother is stranded on a footstool and he begs {name} to hold the door until he can carry her out. The latch is already closing on his sleeve. Both will lose the trial if the sun reaches the stair first.
-+ From inside the bedding comes the cough of the person who once gave {name} a bed when they had nowhere to sleep. The porter has carried them for miles and can go no further. He offers {name} the short way to the stairs if they take over. The bundle is wider than the doorway and there is no time to untie it.
 ## The Long Way Round | afternoon
 On the half landing a round window gives a good view of the back step. It is close enough to touch. The flight down to it goes out of sight into the weather and comes back with snow on the rail.
 Get down the stair by the doors on the turns. A person who looks back finds their feet going up. A person who rides the banister has to catch the right knob at speed with both hands. Each time somebody holds a door open for a friend a flight comes away at the top and both have to outrun it.
 - A man asks {name} to hold one end of a plank while he crosses a gap in the stairs. He promises to brace it for them from the far side. A candidate clings to the underside by the nails. The man says the plank will take two people. The first stair behind {name} breaks away.
 - A woman comes sliding down the rail towards {name}. She offers a ride round the broken flight if they climb on behind her. Her hands are full of the wooden knobs she has torn loose trying to stop. Ahead, the rail divides and the branch nearest the garden has just one knob left.
-+ At a turn {name} sees the road they once took to get away from a fight. The person they left to face it alone holds the door open and offers a way straight to the garden step. They want {name} to carry them the distance they had to crawl that day. The top flight begins to fall.
 ## The Room Before the Garden | evening
 Outside a black hen picks at a cabbage. The door in front of it has a handle with the shape of many hands worn into the brass. As the light goes the handle begins to turn very slowly by itself.
 Pull the back door open against the weight of air trapped in the room. Each person holding their breath makes it heavier. Get out and shut it before the black hen roosts at nightfall. Anyone left inside must spend the night looking for a way back to the lane and start again another day.
 - A gardener outside begs {name} to pull him in before the dog reaches him. He can lift the latch from his side if they promise to take him through first. He has been running hard and needs to catch his breath. Every moment he holds it inside will make the door heavier for {name}.
 - A candidate outside begs {name} to pull her back by the handkerchiefs she knotted together for a rope. Her foot has gone through a rotten board on the step. Pulling her in will clear the way but cost her the trial if the hen roosts before she can try again. She says her ankle is breaking.
-+ The person who once hid {name} from pursuers calls from the garden. Now the same men are after them. They beg {name} to let them in and bolt the door from inside for one night. The first pursuer can see the step. If {name} goes out now the man will see exactly where to knock.
 
 # Bouts
 custom: no_qi

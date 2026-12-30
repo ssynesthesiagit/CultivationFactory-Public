@@ -159,14 +159,14 @@ def _ask(scene, marks, runs):
             return roll, f"({one['name']} spent an hour asking the wrong people. The watch in {town} has heard who is looking for the {under}. Show how word got out. Nobody offers work.)"
     for run in runs:
         who = _person(scene, run["who"], run["title"], under=under)
-        world.learns(scene.ids, who)
+        scene.learns(who)
     one["data"]["heard_runs"] = [run["title"] for run in runs]
     return roll, f"(An hour among the {under} brings this work. Tell the first offer in full and mention the other if there is one. Stop for an answer. {' '.join(_offer(scene, run) for run in runs)})"
 
 
 def _load(scene, marks, name, about, title, worth, **more):
     item = scene.world.add("item", name, about, region=scene.land["key"], holder=scene.actor["id"], data={"cargo": title, "worth": worth, **more})
-    scene.world.learns(scene.ids, item)
+    scene.learns(item)
     marks.append({"type": "got", "text": f"{name}. {about}"})
 
 
@@ -195,7 +195,7 @@ def _finish(scene, marks, item, kept):
         world.change(item["id"], data=data, about=f"Stolen from {who['name']}. {BUYERS}")
         return f"{run['who'][0]} will come after {scene.actor['name']} for it."
     to = _person(scene, run["to"], run["title"], under=atlas.towns(run["there"])[run["end"]]["under"])
-    world.learns(scene.ids, to)
+    scene.learns(to)
     world.change(item["id"], holder=to, state="delivered", data=data)
     world.feels(to, scene.actor["id"], 2, f"brought {item['name']}")
     one = scene.actor

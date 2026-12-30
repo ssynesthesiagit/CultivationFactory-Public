@@ -13,7 +13,7 @@ SHARES = {"new hand": .5, "hand": 1, "old hand": 1.5, "second": 2, "boss": 3}
 NEXT = {"new hand": (3, "hand"), "hand": (8, "old hand"), "old hand": (15, "second")}
 PAGE = """THE CAMP OF {title}, {kind}. {they} Their law: {law}
 {heads}{secret}"""
-BREWS = "{boss} and {second} have come to words before the whole crew. {now} They want to know which side {name} is on."
+BREWS = "After the work {name} has done for the crew, {boss} and {second} have come to words before the whole crew. {now} They want to know which side {name} is on."
 BOUT = "({name} calls {boss} out before all of {title}. They agree to one bout until one of them goes down. Whoever wins leads the crew. {fight})"
 LEFT = "({name} has left {title}. Tell how the others hear of it and what they make of it.{enemy})"
 

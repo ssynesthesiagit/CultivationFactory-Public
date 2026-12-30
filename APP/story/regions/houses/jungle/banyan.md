@@ -165,20 +165,17 @@ Stop a root breaking open a grave.
 is: taking a roof on the shoulders
 words: roof|beam|hold|brace|family
 begins: Neru slides a pad under the beam for {name}.
-dice: BODY
 end: {host}, brings the family's chair round beside {name}
 ## The Sinking Post | noon
 A beam drops a finger at a time.
 Take the weight before the post splits.
 - The pad slips.
 - The mud shifts.
-+ A familiar hand steadies {name}.
 ## The Family Vote | afternoon
 The family put their hands under the beam beside yours. One pair of hands is missing.
 Keep the roof level and ask to join.
 - A woman starts packing her sling instead of answering.
 - A second post cracks.
-+ A woman asks {name} to take the place beside her fire that belonged to her brother.
 
 # Bouts
 custom: ring_out

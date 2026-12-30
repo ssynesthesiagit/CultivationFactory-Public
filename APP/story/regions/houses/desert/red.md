@@ -222,7 +222,6 @@ A dealer has come to collect on a bond. As he wipes a mark off the painted mare 
 is: a theft in full view
 words: chest|box|train|tenant
 begins: Sari shows {name} the tenant's mark on a brass box.
-dice: BODY
 end: {host}, wraps a red scarf round the new rider
 
 ## The Moving Train | afternoon
@@ -230,21 +229,18 @@ The box rides between two guards. A living man rides close behind eating a cake.
 Get it clear before the guards turn. The dead will defend themselves if touched. Wait for the sand to cut the keeper off or get him to drop back out of reach. The bells ring if the box tips. At the sound both guards will turn in. The lid has to reach the tenant locked.
 - One guard turns early. His sleeve is caught on the end of the pole and the box swings with him. A rider offers {name} a crop to hook the cloth loose. The keeper can still see the tip above the sand and calls to know who's there.
 - A bell slips loose. It drops into the fold of a scarf on the rail. A tug will free the scarf and start it ringing. The rider beside {name} has a mouthful of dates and holds out a sticky hand for the bell.
-+ A guard walks like an old neighbour. The same little hitch when the road leans left. A woman on the bank calls to {name} to turn his face into the light. She has been following that walk for years and will give them her horse for one good look.
 
 ## The White Rider | dusk
 A man comes over the crest waving his rent book. Two tenants have cut in behind him with their hooks out. Across his saddle a white cord lifts and falls with every stride.
 The man owns the train. He has a right to reach the hearing safely. Get him and the locked box across the run. The wall has a narrow gate at one end. A horse can jump the low place at the other if the rider can give her both hands for the landing.
 - He asks {name} to take the book. A hook has caught the cover and he's losing his seat. As he holds it out a key drops from the pages. A tenant calls that it belongs to the box and brings her cart across the gate.
 - One pursuer goes down with her foot in the trace. The landlord has the only knife long enough to reach it from the saddle. He asks {name} to ride behind him and hold him in the seat while he leans out.
-+ Behind the white cord {name} sees the mark of a house where they once had a place at table. The man says the family still owes for that meal. He offers to cross it out if they will say who sat at the head.
 
 ## The Claim | nightfall
 Three tenants hold out their hands. Asha puts the stool in the shade of the box. Each tenant has brought a little square of leather with a mark on one face and a thumb print on the other.
 Find the right mark and hand over the box. Fit the cut edge of the right slip against the leather left under the handle. It was cut with the box locked. The right owner can tell how the blade slipped. Hear the others out before letting go. The judge will ask for the sound of the lock at the end.
 - Two slips match. One is a rubbing stuck to a fresh piece of hide. The man holding it offers {name} a look at the back if they'll let him speak out of reach of his sister. She has the knife that cut both pieces.
 - A guard offers gold. He has been riding behind {name} waiting for the box to change hands. He wants the name of the person who gets it. The poorest tenant has brought a hood to go home in and keeps asking where the guard is standing.
-+ One hand bears the callus of the well rope. A hand like that once held {name} above deep water till someone got the rope down. The tenant asks if the old debt will buy a few minutes alone with the box. It has begun to tick under the lid.
 
 # Bouts
 custom: ring_out

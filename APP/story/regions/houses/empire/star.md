@@ -220,26 +220,22 @@ The crater usually sinks one hand each spring. This year it has sunk two already
 is: a walk into the crater at dusk and up the other side before sunrise with a piece of fallen iron that grows heavier with everything one regrets
 words: iron|crater|carry\w*|go down|descend\w*|weigh\w*|star\w*
 begins: {name} sits on the leather end of the scale while the surveyor picks a piece out of the iron in the other pan.
-dice: BODY
 end: the iron goes over the lip into the morning grass and {host}, leans over to see whether anything else has come up
 ## The Seated Descent | evening
 The very first step over the lip shows how small the buildings are on the far side. The slope falls away under the toes. In the palm the iron feels light and brittle as a little cake of burnt bread.
 Go down facing the sky and reach the bottom before midnight. Each regret adds weight to the iron. Pretending to be content makes it burn. Drop it and the weight settles on the heart until the hand closes on it again. Anyone who turns away from the sky for more than one breath is sent home.
 - A woman just below {name} has a piece as heavy as a sheep on her lap. She says there is just one regret in it. If {name} hears her story she can break the iron in half and carry on. The surveyor calls down that the listener must carry the other half all the way back up.
 - A rider offers to lower {name} on a horsehair line. He wants the first flake of star iron for a bit to help him control a difficult horse. The surveyor reminds them that the Assembly weighs each piece before and after the walk. Anyone who gives iron away must pay the smith for a whole piece.
-+ A woman sliding down beside {name} calls out the name of somebody they once abandoned on a dangerous journey. She is looking for the place where they parted. She will carry half the load if {name} can show her the way when the trial ends. To take her there means making the journey they once turned back from.
 ## Between the Prints | midnight
 Down here the grass is white on the underside. The sky fills the hole exactly. In the black wedge at the centre two thumbs have left their marks facing one another and a little frost lies in the whorls.
 At midnight touch the iron to one of the thumb marks in the great peg. Name a regret and press it into the soft metal to lighten the load. The peg takes every memory of the occasion, good and bad, for ever. Keep facing upwards. The law allows one breath to look down at the print.
 - A man beside the deeper print has just given up the memory of his wife's death. He cannot remember her last laugh. He begs {name} to ask him what else he stands to lose before he gives up their wedding day too. His iron is still too heavy to lift and the other candidates are leaving.
 - A candidate's braid is caught under the lip of the peg. She begs {name} to press her head down a little further so she can pull free. She has already faced the ground for one breath. The surveyor is counting aloud. She offers her knife but says it was her mother who plaited her hair just before she died.
-+ The print shows {name} the last time somebody begged them to stay and they went away. It shows the good hours they spent together that day too. The iron is digging into their palm. One push into the soft print will lift that weight and leave {name} unable to remember a word of their last conversation.
 ## The Last Hand | first light
 The lip is just out of reach, a thin black line with morning underneath it. All along the line people sit in a row with their legs dangling. The soles of their boots have the new grass stuck to them.
 Face out over the hole and climb backwards. Bring the iron over the lip in one hand before sunrise. The weight of any regret about this climb joins the rest. A hand offered freely can help lift the load. Anyone who turns to face the slope for a second breath loses their place.
 - A woman on the rim lowers a boot to {name} and offers a lift for a copper. Nine other climbers are already hanging from the laces in a long line down the slope. The woman cannot pull them up. She begs {name} to swing the line towards a ledge. The turf is crumbling under her seat.
 - The iron has begun to go up of itself. At the top a dealer holds a red square of felt spread wide and calls to {name} to let it go. He will buy it from the Assembly at any price. Across the way two candidates have risen off the slope still holding their pieces and are calling down for help.
-+ From the rim {name} hears the familiar call that used to bring them in from work for breakfast. It is the voice of the person who taught them their first trade. There is a place at home again if they put the iron down before sunrise. The voice promises to pay the fare and the lip is one hand away.
 
 # Bouts
 custom: plain

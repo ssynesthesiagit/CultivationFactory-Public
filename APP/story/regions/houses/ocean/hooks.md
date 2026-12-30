@@ -208,26 +208,22 @@ A ship hanging over the wharf has begun to shed her deck load of grinding stones
 is: listening for a living sailor in three sunken holds
 words: rope|tap|listen|hold|lift
 begins: {name} lays three ropes across a bare knee. The wet comes through the smock. Jun puts one finger to the copper ear and the people round the rim sit down.
-dice: BODY
 end: {host}, wraps the rescued hand in a dry shirt and hands over a hook
 ## The Three Ropes | morning
 A man waits inside one wreck with a pocket of air. From the bank the curve of the water makes him seem close enough to touch. The end of a long pole goes past his head and keeps going down.
 Listen for a rhythm that changes in reply to a knock. Let the ropes lie loose enough to move. The people on the bank have learnt to hold their own breath when a knee begins to shake.
 - An anchor knocks at every wave. When {name} knocks twice it catches on the fluke and gives a very good answer. A rusty streak spreads over the water.
 - A fish tugs on the middle rope. Its jaw opens to the beat of a heart. The tail has gone through a hole in the hull and something inside has taken hold.
-+ The tapping matches a tune {name} used to sing. The last part used to be sung under the breath for fear of who would hear. The man below seems to know it too.
 ## The Hard Lift | noon
 A rope draws tight across a wooden horn. A wet knot as big as a head comes up over the lip and will go no farther. Below it the hatch stands a finger open.
 Bring the hatch clear without tipping the air out. The little silver patch under the deck has to stay level with the man's mouth as the line comes in.
 - A bronze chest slides across the hatch. Its corner catches in the ring. A hand inside the hold has got two fingers through the same ring.
 - The man asks for more slack. He is trying to get a tube into the seam for a second breath. The first bubbles are already coming out round his chin.
-+ A familiar bracelet rises past {name} on a thread. A bit of skin still shows under the clasp where it used to pinch. It turns with the pull and the old mark comes into view.
 ## The Walk Inside the Rope | afternoon
 The man's hand comes up in a bight of rope. His fingers stay curved round it when the pull stops. There is a good stretch of water between his head and the dry shirts on the bank.
 Take his weight a little at a time and bring him all the way out. Keep the line speaking to the people on the horn until both feet are on the bank.
 - A knock goes back down past {name}'s hands. The crew have taken the first touch of a foot on the slope for the signal to drop the load.
 - The man laughs out the last of his breath against the shoulder of {name}. The slope is loose with shells. He has lost a shoe and keeps feeling for it with his toes.
-+ The wet head against {name} smells of the same hair oil as someone who once carried them a long way. The man asks to be put down in the very words they used then.
 
 # Bouts
 custom: no_qi

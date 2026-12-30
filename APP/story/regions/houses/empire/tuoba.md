@@ -218,26 +218,22 @@ Both armies have come to bury their dead at the same hour. Ride the length of th
 is: a run from sunrise with the grey pack until the hounds turn and show whether they count you a hunter or a hare
 words: run\w*|pack|hounds?|race\w*|hunt\w*|dogs?|hare|slip field
 begins: {name} steps out on the grass at sunrise as the kennel hands lift the bars and let the grey pack go.
-dice: BODY
 end: the pack parts to let the hunters through, and {host}, rides up with meat for the hounds that chose them
 ## The Open Grass | morning
 The hounds come past shoulder to shoulder, each as tall as a pony. The warmth of their breath lasts for a moment after they have gone. Then the wind comes through the gap in the wall.
 The candidates must run with the pack until it chooses sides. Anyone who falls behind the last hound can take a hand from a rider and go home. A hound that takes food from a runner will stay close. Each runner carries enough meat for one dog and must feed it before eating.
 - A brindled bitch has chosen to run on {name}'s left, where she breaks the wind for them. A lad on her other side offers his own meat if {name} will send her over to him. He is coughing blood into his sleeve. The last hound is nearly level with him and the rider behind it has a hand out.
 - A runner has opened her ration and found a strip of rotten flesh. She asks {name} to share theirs before the dogs smell it and turn on her. The kennel man who issued the meat is riding alongside. He says a runner who cannot keep a whole ration for one hound will have to feed it out of their own supper.
-+ A rider on the ridge calls out the name of somebody who once shared their last meal with {name}. He says that person is hungry again and he will carry back whatever {name} can spare. His road turns south at the next rise. The grey dog at {name}'s heel has begun nosing their pocket.
 ## The Last Well | noon
 The well stands in a hollow out of the wind. Men on the rim let long leather buckets down to the runners. The dogs can reach over the stone lip of the trough without breaking stride.
 Each candidate must go round the well at a run and come out beside a hound. A runner who loses their dog in the crush smells of fear to the pack and risks being taken for a hare. A dog that has had its fill will turn back for the hand that watered it.
 - A hound falls into the trough and wedges its foreleg between two stones. Its keeper begs {name} to lift its hindquarters while he works the paw free. The pack is half way round already. If {name} stops, the only dog left to run out of the hollow with them may be too lame to follow.
 - The man lowering the bucket to {name} offers to swing it across the path of the fastest runner. She broke his son's jaw in a fight and he wants her out of the race. A pull on the rope will bring the bucket straight down instead. The rope runs through his bare hands and the bucket is full.
-+ In the hollow {name} hears the same cry for help that once made them turn back on a journey. A rider says the wind brings voices here from miles away. He can carry them to the caller now, at the cost of the trial. The dog running beside them has heard it too and is pulling away from the pack.
 ## The Turn for Home | afternoon
 The low sun throws the shadows of the hounds far ahead of them. On the ridge before the gate the leaders wheel together. The runners have a few breaths to choose where to stand.
 A hound that counts a runner a hunter turns its back to them and faces the open grass. To a hare it shows its teeth. Those left facing the teeth have until the pack charges to climb behind a rider. Anyone who stays on foot can still win a hound over, or be pulled down and killed.
 - The hound in front of {name} turns its back. A young man facing a dozen sets of teeth asks to stand with them, shoulder to shoulder, before the pack charges. His father promised to sell the flock if he failed again. The hound looks round at the sound of his voice and the hair rises on its neck.
 - A rider offers {name} a hand up. His other arm hangs loose after a fall and he can take only one runner with him. A woman with a twisted foot is crawling towards his stirrup. The two grey heads facing {name} are still low over their paws. The first hound has started down the slope.
-+ The oldest hound in the pack comes up to {name} carrying something they left in another person's keeping long ago. That person's scent is fresh on it. The dog turns towards the far ridge and waits for them to follow. The kennel hands are closing the gate. They call that anybody still outside when it shuts has chosen the grass over service.
 
 # Bouts
 custom: no_qi

@@ -219,26 +219,22 @@ If the great bell called Ninth Uncle rings even once, the snow could come down a
 is: a climb up nine ropes with a bronze clapper, nine strokes inside a bell and a night of silence on a floor that carries the smallest sound
 words: climb\w*|ropes?|clappers?|go up
 begins: {name} chooses a clapper out of the straw, ties it on, and takes hold of the first rope.
-dice: BODY
 end: the morning bell is struck, everybody in the hall breathes out, and {host}, comes along the row with a mallet
 ## The Nine Ropes | morning
 Nine ropes one above the other, each as high as a house, with a ledge between them no deeper than a bed. The wind comes from the side, the bronze pulls backwards, and below the village has set out benches.
 Each candidate must bring their own clapper up all nine ropes before noon. Carrying a second lightens both, though it leaves only one hand free to climb. The monks on each ledge will tie a safety line to anyone who asks in signs. Bare fingers freeze to bronze and can be lost in a single pull.
 - A young farmer on the third ledge has torn his shoulder. He asks {name} to carry his clapper too. Both will weigh less together, but {name} will have only one hand for the rope. Eleven people climb directly below them. If the farmer waits for help he will miss the noon bell.
 - The woman above {name} has frozen her sleeve to the rope. She asks for their knife to cut herself free before the climbers below shake her loose. It is the only knife on this stretch. If she drops it, the next person whose sleeve freezes will have to climb out of their coat.
-+ On the sixth ledge an old monk warms a pair of gloves over a pan of coals. He asks {name} to tell the others what they left behind when they first set out from home and why they still miss it. One true answer buys the gloves. The next climber is reaching for the ledge and {name}'s fingers are going numb.
 ## The Mouth of Fourth Aunt | afternoon
 Inside a bell as wide as a threshing floor, black, cold and smelling of coins. There is a mark on the ground to stand on, polished by feet, and a little daylight comes in under the rim. Outside somebody spits into their hands.
 Six candidates stand inside for nine strokes. Each stroke shakes every old injury awake. Holding somebody's hand means sharing their pain. Covering the ears can cost a person their hearing for good. After each stroke the monks lift the rim high enough for anyone who wants to leave. Leaving ends the trial.
 - After the fourth stroke a man catches {name} by the wrist. The bell has opened an old burn across his back and he begs them to share the pain until the ninth. His knees are buckling. If {name} pulls free he will have to crawl out now. Already their own coat burns against their skin.
 - A crack of light runs up the side of the bell, a finger longer with every stroke, and only {name} is standing where it can be seen. If they call out the ringing stops, the bell is saved, and all six begin again tomorrow with the ropes. There are three strokes to come.
-+ The seventh stroke brings back the voice of somebody {name} once walked away from without giving them an answer. The bell repeats the last question they asked. A spoken answer will stop the voice, but all five companions will hear it. Otherwise the next stroke will carry that question out to the benches.
 ## The Night Without a Word | midnight
 The cedar floor over the nine jars, one lamp, and those who are left sitting in a ring with their backs to one another. Every heartbeat can be heard in the boards. Outside it has begun to snow.
 Until the morning bell any sound made with the mouth costs a candidate their place. The monks try to provoke a laugh or a cry. After midnight the echo of a dead novice joins the ring. In life he failed on this very floor. If somebody answers him aloud he can leave with their voice and keep it for good.
 - Through the window {name} sees flames on the roof of the Quiet Yak. The monk beside the alarm rope is blind. He holds out a slate asking which house to send the bucket line to. He cannot read an answer in chalk. A shout will save the inn at the cost of a place here.
 - The candidate at {name}'s left has stopped breathing. Their back grows heavier and heavier against {name}'s shoulder. A cry would bring the physician in ten steps, and end the trial for the one who cried. Across the ring two others have noticed it as well, and look at {name}.
-+ A cold hand writes a question in {name}'s palm. It is the question a person they loved asked the last time they parted. The dead novice beside them offers to carry an answer to that person tonight. He needs to borrow {name}'s voice to do it. A single spoken word will give it to him for good.
 
 # Bouts
 custom: first_blood

@@ -212,26 +212,22 @@ A class lies asleep on the benches. Each pupil has a second heartbeat running ba
 is: a lesson given through a brass speaking tube to a dead examiner who must learn to draw breath again and live through the corrections of the hall
 words: teach\w*|breath\w*|tubes?|examin\w*|brass|speak\w*|lesson\w*|correct\w*
 begins: {name} climbs the Fee Stairs and puts an ear to the brass to hear the examiner give the date of her death.
-dice: WORD
 end: the examiner breathes out across the desks without a hand being laid on her, and {host}, opens the roll of Listeners
 ## The Tube at the Stair Head | morning
 A brass tube goes down through the stair to the room where the dead sit waiting for a class. A woman's voice gives a date. The registrar puts a feather across the mouth of the tube.
 The examiner remembers the words of her last lesson. She has lost the knack of breathing. Teach her in words simple enough for her to follow until the feather bends inwards. Anyone quoting a master must give the date of death first. The registrar sends offenders home and the examiner may keep the offending voice to teach with.
 - A man behind {name} recognises his mother's voice in the tube. She died before he got home from the pass. He wants one word with her before she draws breath. The registrar counts every voice at the mouthpiece as a teacher and will divide the time between them. The feather has hardly moved.
 - The examiner remembers how her own master taught her to breathe. She asks {name} to repeat the first sentence of his lesson and offers to finish it herself. The registrar holds out two leaves bearing different dates for the man's death. His widow is pointing to one and the clerk who paid her pension to the other.
-+ The examiner asks {name} for the words somebody once used to quiet them when they were too frightened to breathe. Those words will give her a rhythm she can follow. The registrar is ready to enter them as a lesson belonging to the colleges. To use them again at home the speaker will have to buy a copy.
 ## The Bench of the Returned | noon
 The examiner sits on a bench at the far end of the lecture hall. Her hands are blue with cold. As the breath comes down the tube her chest rises and the bench begins to take her weight.
 Tell the examiner when to breathe out. The hall forces each returning teacher into their last posture here. This woman died here, flat on her back with the air pressed out of her lungs. A candidate can draw the correction onto a willing stand-in by describing that person's posture more exactly than the examiner's.
 - A porter offers {name} his back for the correction. He has done this for nine candidates already and he gets a clinic bed for ten. His wife has brought the cup he tried to drink from after the ninth. There is blood on the rim. The examiner's shoulders have begun to bend.
 - The examiner wants {name} to describe the registrar. He has offered to stand in for any candidate who cannot pay a porter. He is halfway up a ladder putting away the morning fees. The bench is tipping backwards and he says he needs another moment to get down before the hall takes him.
-+ A candidate at the next desk knows the way {name} used to stand before someone whose good opinion mattered very much to them. She will take that pose and let {name} describe her to the hall for the correction. She wants {name} to tell her what they did to win that opinion. Her tutor is listening with a piece of chalk ready.
 ## The Raised Desk | evening
 A full breath comes up the tube now. The examiner has enough weight to leave a print in the chalk dust. The hall draws her heels together and her arms lie straight down her sides.
 Convince the examiner to give the hall a new lesson before it puts her back in her grave. If she teaches it how a living woman stands to draw breath and gets one pupil to demonstrate, the hall will copy that posture instead. A wrong lesson stays in force for every pupil who enters until another examiner can replace it.
 - The examiner will teach the new breath if {name} promises to demonstrate it. She learnt it from the seven deans. A student with a hand pressed to his chest begs them to use Bhanga's lesson instead. He says the deans' breath gave him two heartbeats. The registrar says anyone teaching for Bhanga goes out with her.
 - A woman on the benches rises to demonstrate for {name}. She asks to stand on her knees because she lost the use of her legs in this hall. It will teach every new class to kneel to breathe. The men of the mountain guard take their first lessons here before they learn to climb.
-+ The examiner asks {name} to remember a time they disobeyed a teacher and to show the class exactly how they stood up to the order. If she can teach the hall that posture a pupil will be able to refuse a correction here for the first time. The registrar is waiting to take down the teacher's name for an inquiry.
 
 # Bouts
 custom: no_weapons

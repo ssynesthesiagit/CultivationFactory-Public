@@ -214,26 +214,22 @@ Cen's surveyor has condemned the floor under the wage store. Half the clerks hav
 is: a day cutting a niche for a dead watchman from the back of a salt pillar until his widow can read by his lantern through the face you leave
 words: cut\w*|chis\w*|carv\w*|niches?|widows?|lanterns?|wring\w*|pillars?|watchm[ae]n
 begins: {name} wrings both cuffs over the Widows' Grate, turns out their pockets and follows a widow down to her husband's pillar.
-dice: BODY
 end: the last widow folds her paper, and {host}, comes along the back walk to feel the salt for a break
 ## The Back Walk | morning
 The dead man stands propped against the wall in his feast coat. The widow has measured him with a piece of string. One knot gives the height of his elbow when he holds the light.
 Cut from the back of the pillar. Leave room for the watchman to stand upright and lift the lantern to his face. A hand's breadth too deep and the chisel will go through to the front walk. The family loses the grave, the candidate loses the trial and the spirit of the pillar keeps the offending hand at work until the hole is filled.
 - There is a man's boot sticking into the place {name} must cut for the watchman's feet. The widow next door admits she bought a narrow grave for a man who always stood with his feet apart. She begs {name} to raise the floor on this side. Then the lantern will hang above the thin part of the salt and the widow will have no light to read by.
 - A cutter offers {name} a fresh iron chisel. It will do the morning's work in half the time. In return he wants every clear chip thrown into his sack before the widow comes round. She has laid out a clean cloth to catch them. The sale of the chips pays for a poor family's first year of watch oil.
-+ The widow recognises the way {name} sets a hand to the work. She asks who first showed them how to use a tool and whether that person was paid for the lesson. If there is still a debt she will pay it with the salt from the cutting. Her own hands are red from taking in washing to pay for this burial.
 ## The Lantern Shelf | afternoon
 From inside the niche the daylight on the front walk shows as a little square of milk in the salt. The widow puts her palm against it. As the chisel goes on the lines of her hand come clear.
 Cut a shelf to take the watchman's elbow and scrape the salt thin in front of the lantern. The widow can feel the blade through the salt and warn of a deep cut. If it breaks through, the spirit of the pillar takes the cutting hand into service. Any water used to clear the dust eats on into the salt long after the cutting stops.
 - The widow has felt a crack spreading under her palm. She asks {name} to pack it with wax before the keeper sees it and makes her buy a second grave. Wax holds well in the cold. Tonight the watch lantern will burn a finger's breadth away and the keeper will know who put it there.
 - In the next pillar a candidate has cut through to the front. His hand keeps working against his will. The spirit offers to give him back his hand if {name} will cut a channel between the two niches so they can share a light. The two families work opposite ends of the pit and need a watchman at each.
-+ The little square of salt is clear enough to see somebody behind the widow. It is a person who once stood up for {name} when nobody else would. They beg {name} to cut deeper and uncover the mark they put on this seam years ago. It will prove their claim to a fortune in salt. The widow will lose the grave.
 ## The Reading on the Front Walk | evening
 The stair is given over to the salt spirits for the evening breath. Everyone who came for the reading stays below. Along the walk, one after another, the dead take the lantern in their hands.
 Stand the watchman in the niche and give him the lantern. His widow draws a strip of writing from the keeper's bag. She must read it aloud through to the last word by that light alone. A candidate may go on scraping from behind until she finishes. A break in the face costs both the trial and the grave even on the last word.
 - The widow tells {name} she has never learnt to read. Her daughter can stand behind her and say the words into her ear if {name} holds the watchman's cloak across the end of the walk to hide her. The keeper has already caught one family at it. He took away their right to a lantern for life.
 - As the widow begins, the dead man turns his lantern away to look down a working. A cutter on the bench begs {name} to let him finish looking. His two sons went down there this afternoon and he thinks the roof is giving way. The widow has a single line left to read before the keeper goes on to the next grave.
-+ The strip is a scrap of an old petition signed by somebody who once asked {name} for help. The widow stops before the name. She knows what it cost that person to ask. She offers to leave the name unread and spare them the shame of having the whole walk know it. The keeper insists on every word.
 
 # Bouts
 custom: first_blood

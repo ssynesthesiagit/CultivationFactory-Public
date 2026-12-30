@@ -473,7 +473,7 @@ def drawn(scene, at, strangers=True):
         return
     row = mortal.chance.choice(pool)
     cost = max(1, spare // (0, 10, 5, 3)[row["share"]])
-    found = f" They recognise {lost['owner']}'s {lost['item']}." if known else ""
+    found = f" They recognise {lost['owner']}'s {lost['item']}." if known else " They have heard of the coin you have to spare."
     return {"text": f"{row['who']}. {row['asks']}{found} The sum is {mortal.coins(cost)}. Stop for the answer. Secret: {row['True']} A clue: {row['Trick']}",
             "hand": {"title": row["title"], "cost": cost, "who": row["who"].split(" | ")[0], "land": land, "owner": scene.actor["id"]}}
 

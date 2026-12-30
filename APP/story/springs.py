@@ -79,10 +79,10 @@ def receive(scene, one: dict) -> None:
 
 def _welcome(scene, one: dict) -> None:
     host = scene.place["data"]["keeper"]
-    guests = [each["id"] for each in scene.living]
-    scene.world.learns(guests, host)
-    roads.marked(scene, one, welcome=sorted(set(one.get("welcome", ())) | set(guests)), visits=one.get("visits", 0) + 1, host=host)
-    scene.world.happened(f"{listed(scene.living)} came to {one['title']} and were received under its peace.", place=scene.place["id"], region=one["land"], about=[host, *guests])
+    guest = scene.actor["id"]
+    scene.learns(host)
+    roads.marked(scene, one, welcome=sorted(set(one.get("welcome", ())) | {guest}), visits=one.get("visits", 0) + 1, host=host)
+    scene.world.happened(f"{scene.actor['name']} came to {one['title']} and was received under its peace.", place=scene.place["id"], region=one["land"], about=[host, guest])
 
 
 def visit(scene, marks, one, far, by, how):

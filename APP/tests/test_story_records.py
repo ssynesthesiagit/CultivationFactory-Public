@@ -10,7 +10,7 @@ from types import SimpleNamespace
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
-from story import atlas, book, days, fresh, gm, models, mortal, pace, peoples, pictures, powers, purse, roots, routes, slip, table, voice
+from story import atlas, book, days, eyes, fresh, friends, gm, models, mortal, pace, peoples, pictures, powers, purse, roots, routes, slip, table, voice
 
 from tests.story_play import LEFT, QI, Sheets, begun, every_house, play, vow
 
@@ -170,7 +170,7 @@ def test_one_characters_deed_reaches_another_later(play):
     with play.game.world.saving():
         play.game.world.set("clock", play.game.world.now + 120)
     assert play.act(soon, "People talk.", "TIME | 5 minutes\nGO | Cai Mo's lane | narrow | Baizha")["place"]["name"] == "Cai Mo's lane"  # not what is known of Cai Mo
-    assert "burned the west granary" in play.asked[-2] and "elsewhere right now: " + play.game.world.thing(first["player"])["name"] in play.asked[-2]
+    assert "burned the west granary" in play.asked[-2] and play.game.world.thing(first["player"])["name"] not in play.asked[-2]
     play.game.delete(first["player"])
     with play.game.world.saving():
         play.game.world.set("clock", play.game.world.now + 30 * 1440)
@@ -178,7 +178,7 @@ def test_one_characters_deed_reaches_another_later(play):
     assert "30 days have passed since this character was last seen" in play.asked[-2] and "The 30 days that went by before this passage are counted already" in play.asked[-1]
     more = play.asked[-2].partition("MORE RECORDS")[2].partition("\n\n")[0]
     assert all(more.count(text) == 1 for text in ("Cai Mo (rumour)", "counts coins by touch", "owes for a coat"))  # one record, with all that is known of him
-    assert "elsewhere right now" not in play.asked[-2] and [one["id"] for one in play.game.lives()] == [soon["player"]]
+    assert [one["id"] for one in play.game.lives()] == [soon["player"]]
 
 
 def test_the_night_and_the_bell_are_kept_by_the_game(play):
@@ -189,7 +189,7 @@ def test_the_night_and_the_bell_are_kept_by_the_game(play):
     assert seen["clock"] == "Day 2, early morning" and seen["gate"] and "Then the bell is struck" in play.asked[-2]
     play.act(who, "The bell.", "TIME | 1 hour", text="I climb onto the wall.")
     assert not play.game.view(who["party"], who["player"])["you"].get("climb")
-    seen = play.act(who, "BEGINS", "The first step.", "TIME | 3 days", text="I climb.")
+    seen = play.act(who, "BEGINS", "The first step.", text="I climb.")
     assert seen["you"]["climb"]["event"] == 1 and seen["clock"] == "Day 2, early morning"
     who, world = play.born(), play.game.world  # who has gone to friends far away sleeps there, and no bell fetches them
     with world.saving():
@@ -213,6 +213,16 @@ def test_a_world_settles_its_mysteries_once_and_only_the_game_master_is_told(pla
     assert truth not in str(again.view(who["party"], who["player"]))
     asked = scene.brought("I ask the innkeeper how far it is to changping, what it is like there and what people live from.", None)
     assert "\n- Changping. " in asked  # a place comes by its name, however little else the words share with its page
+
+
+def test_the_opening_and_choices_leave_unseen_details_for_the_player_to_find(play):
+    who = play.born("Wen Su is mending a boot.", "SELF | I stretch.\nPLACE | I look around.\nSOMEBODY | I ask Wen Su about the boot.",
+                    "TIME | 1 minute\nPERSON | Wen Su | delivers the night mail | | here")
+    opening, choices = play.asked[:2]
+    scene = gm.Scene(play.game.world, who["party"], who["player"])
+    assert list(scene.offered()["ways"])[-1] == pace.BEGIN and pace.climbs(scene, pace.BEGIN, None) == ("climb", "")
+    assert scene.place["name"] in opening and "NEARBY\n" not in opening and "MORE RECORDS AND PAGES" not in opening
+    assert "Wen Su is mending a boot." in choices and "night mail" in scene.page(None) and "night mail" not in scene.seen()
 
 
 def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play, monkeypatch):
@@ -239,7 +249,7 @@ def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play, mo
     seen = play.act(who, "The others look round.", "HOLD | I nod.", "TIME | 1 minute", text="I ask her who she is.")
     passage, *four = play.asked[-4:-1]  # everybody there has choices of their own, and only hers answer what she was asked
     assert seen["lines"][-1]["data"] == {"to": friend, "choices": ["I nod."], "ways": {"I nod.": "HOLD"}} and f"Stop before {name} has answered" in passage and left() == 6
-    back = [one for one in four if "I ask her who she is." in one.rpartition("What could the character do next?")[2]]
+    back = [one for one in four if "asks who you are." in one.rpartition("What could the character do next?")[2]]
     assert len(back) == 1 and "AWAY" not in back[0].rpartition("What could the character do next?")[2]
     assert "Secret:" in passage and "Secret:" not in "".join(four)  # the choices know what the player knows
     play.act(who, "The clerk yawns.", "TIME | 1 minute")
@@ -253,7 +263,7 @@ def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play, mo
     play.act(who, "The clerk sleeps.", "TIME | 1 minute")
     assert f"Since that passage {name} has gone" in play.asked[-2]
     seen = play.act(now(), "The ferry leaves.", "TIME | 1 minute", text="I wait.")
-    assert "The clerk yawns." in play.asked[-2] and "The clerk yawns." in told(now()) and "The clerk sleeps." not in play.asked[-2] and not seen["others"]
+    assert "The clerk yawns." not in play.asked[-2] and "The clerk yawns." not in told(now()) and "The clerk sleeps." not in play.asked[-2] and not seen["others"]
     assert [(one["id"], one["near"]) for one in seen["elsewhere"]] == [(who["player"], True)]
 
     def goes():
@@ -262,9 +272,9 @@ def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play, mo
             with pytest.raises(ValueError, match="still answering"):
                 play.game.play(alone, friend, str(who["player"]), "join")
     play._run(("You find them asleep.", "TIME | 1 minute"), goes)
-    assert now()["party"] == who["party"] and all(text in play.asked[-2] for text in ("The ferry leaves.", "The clerk sleeps.", f'"You" in it is {world.thing(who["player"])["name"]}', "whom they know well"))
+    assert now()["party"] == who["party"] and "The clerk sleeps." not in play.asked[-2] and all(text in play.asked[-2] for text in ("The ferry leaves.", "whom they know well"))
     assert "The ferry leaves. " in (mine := told(now())) and "You find them asleep." in mine and "The clerk sleeps." not in mine
-    assert "The clerk sleeps. " in (theirs := told(who)) and f"{name} find them asleep." in theirs and "The ferry leaves." not in theirs and f"{name} goes to " not in mine and "You come to " in mine and "comes to " not in theirs
+    assert "The clerk sleeps. " in (theirs := told(who)) and f"{name} comes in" in theirs and "find them asleep" not in theirs and "The ferry leaves." not in theirs and f"{name} goes to " not in mine and "You come to " in mine and "comes to " not in theirs
     with monkeypatch.context() as soon:
         soon.setattr(gm, "ENOUGH", 9), soon.setattr(gm, "KEEP", 1)
         play.act(who, "They sit up.", "TIME | 1 minute", "The clerk slept until a friend came.", text="I wake her.")  # the "you" of the last passage is whoever it was told to
@@ -273,7 +283,56 @@ def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play, mo
     assert "The clerk slept until" not in play.asked[-2] and all(text in play.asked[-2] for text in ("The ferry leaves.", "You find them asleep."))
 
 
+def test_a_walk_and_a_spoken_start_leave_the_others_where_they_were(play, monkeypatch):
+    monkeypatch.setattr(gm, "ENOUGH", 99)
+    one = play.born()
+    friend = play.born(party=one["party"])["player"]
+    now = lambda player: play.game.view(play.game.world.thing(player)["data"]["party"], player)
+    before = now(friend)
+    play.act(one, "You walk to the mill.", "TIME | 2 hours\nGO | Mill | a turning wheel | Baizha", text="I walk to the mill.")
+    assert now(one["player"])["place"]["name"] == "Mill" and now(friend)["place"] == before["place"]
+    assert now(friend)["elapsed"] == "2 hours have passed." and not now(one["player"])["elapsed"]
+    two = play.born()
+    stays = play.born(party=two["party"])["player"]
+    play._run(("BEGINS", "The stair."), lambda: play.game.play(two["party"], two["player"], "I begin the trial."))
+    assert now(two["player"])["you"]["trial"] == "climbing" and now(stays)["you"]["trial"] == "waiting"
+    assert now(stays)["gate"] and not now(stays)["others"]
+
+
+def test_a_model_moves_only_after_a_person_and_reads_only_its_own_page(play, monkeypatch):
+    game, queue = play.game, []
+    monkeypatch.setattr(game.friends, "submit", lambda fn, *args: queue.append(lambda: fn(*args)))
+    monkeypatch.setattr(models, "ready", lambda row: True)
+    me = play.born("You hide your money.", "TIME | 5 minutes")
+    friend = play._run(("A quiet carter.", "You arrive.", "HOLD | I nod.", "TIME | 1 minute"), lambda: friends.add(game, me["player"], "glimmer"))
+    who = friend["player"]
+    assert not queue and game.world.thing(who)["data"]["played_by"] == "glimmer"
+    play.act(me, "You wave.", "HOLD | I sit.", "TIME | 1 minute", text="I wave.")
+    assert len(queue) == 1
+    at = len(play.asked)
+    play._run(("1.", "You nod.", "TIME | 1 minute"), queue.pop())
+    assert "You hide your money." not in play.asked[at] and "1. I nod." in play.asked[at] and "I sit." not in play.asked[at]
+    assert not queue and game.world.one("SELECT text FROM line WHERE who=? AND kind='you'", who)["text"] == "I nod."
+    friends.control(game, who, "rest")
+    play.act(me, "The rain stops.", "TIME | 1 minute")
+    assert not queue
+    friends.control(game, who, "play")
+    play.act(me, "You stand up.", "TIME | 1 minute")
+    assert len(queue) == 1
+    friends.control(game, who, "take")
+    queue.pop()()
+    assert not game.world.thing(who)["data"].get("played_by")
+    play.act(friend, "You walk on.", "TIME | 1 minute")
+    assert not queue
+
+
 def test_everybody_reads_the_story_through_their_own_eyes_and_has_choices_of_their_own(play):
+    def hear(system, question, shape):
+        assert "house" not in question and "Hold on" not in question
+        return "Lin waves."
+
+    assert eyes.notice({"name": "Lin"}, {"name": "Wei"}, 'I think "my house" and wave, calling “Hold on!”', hear) == 'Lin waves. “Hold on!”'
+    assert eyes.notice({"name": "Lin"}, {"name": "Wei"}, 'I nod. "Will you come?"', hear) == 'Lin waves. “Will you come?”'
     who = play.born()
     party, me = who["party"], who["player"]
     lines = lambda player: play.game.view(party, player)["lines"]
@@ -283,18 +342,22 @@ def test_everybody_reads_the_story_through_their_own_eyes_and_has_choices_of_the
     play.act(who, "You knock.", "TIME | 1 minute", text="I knock, and think of my debts.")
     other = play.born("You have left the goose farm.", "TIME | 1 minute", party=party)["player"]
     assert texts(other) == [f"You come to {mine}", "You have left the goose farm."]  # what was told before they came is not theirs
-    comes = f"{mine} reads: {named(other)}"  # who somebody was before stays theirs to tell
+    comes = texts(me)[-1]
+    assert comes.startswith(f"{named(other)} comes in") and "goose farm" not in comes
     assert texts(me)[-2:] == ["You knock.", comes]
-    play.act({"party": party, "player": other}, "You wave.", "HOLD | I nod.", "TIME | 1 minute", text="I wave, and think of geese.")
-    assert texts(other)[-2:] == ["I wave, and think of geese.", "You wave."] and texts(me)[-2:] == [comes, f"{mine} reads: {named(other)} wave, and think of geese.\n\n{named(other)} wave."]  # the storyteller gets it with the name of whoever did it, and what they said
-    assert lines(me)[-1]["data"]["choices"] == lines(other)[-1]["data"]["choices"] == ["I nod."]  # whoever has acted last
+    play.act({"party": party, "player": other}, "You wave.", "HOLD | I nod.", "TIME | 1 minute\nFACT | Honeypot | holds the lost ring", text="I wave, and think of geese.")
+    knows = lambda player: [row["name"] for row in play.game.view(party, player)["known"]]
+    assert "Honeypot" in knows(other) and "Honeypot" not in knows(me)
+    assert texts(other)[-2:] == ["I wave, and think of geese.", "You wave."] and texts(me)[-2:] == [comes, f"{named(other)} waves."]
+    assert lines(me)[-1]["data"] == {"type": "sight"} and lines(other)[-1]["data"]["choices"] == ["I nod."]
     before = texts(me)
     play.act({"party": party, "player": other}, "No.", kind="ask", text="Can I fly?")
     assert texts(me) == before and texts(other)[-2:] == ["Can I fly?", "No."]
     with play.game.world.saving():  # as it was kept when they shared one page
-        play.game.world.db.execute("UPDATE line SET data=? WHERE kind='gm' AND who=?", (json.dumps({"who": me, "choices": ["I bow."], "ways": {"I bow.": "BEND"}}), other))
+        play.game.world.db.execute("UPDATE line SET data=? WHERE kind='gm' AND who=?", (json.dumps({"who": other, "choices": ["I bow."], "ways": {"I bow.": "BEND"}}), other))
     play.game._begun()
-    assert "You have left the goose farm." not in texts(me) and lines(me)[-1]["data"] == {"choices": ["I bow."], "ways": {"I bow.": "BEND"}}
+    assert "You have left the goose farm." not in texts(me) and "I bow." not in str(lines(me))
+    assert next(row for row in reversed(lines(other)) if row["kind"] == "gm")["data"] == {"choices": ["I bow."], "ways": {"I bow.": "BEND"}}
     now = lambda player: play.game._now(party, player)
     with play.game.changed:
         play.game._takes(party, other, "I sing.", "you")

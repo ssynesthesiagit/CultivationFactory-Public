@@ -33,6 +33,8 @@ def test_living_on_three_days_pay(play, monkeypatch):
     number = _number(scene, SLEEVE)
     monkeypatch.setattr(lives, "Random", lambda seed: SimpleNamespace(randrange=lambda n: 0, choice=lambda rows: rows[0]))
     assert not lives.meant(scene, "I nap.", lambda *_: 1 / 0)
+    for words in ("I ask a senior pupil where a beginner should start.", "I ask if the job pays.", "I work on my balance.", "How do I join?"):
+        assert not lives.meant(scene, words, None)
     seen = play.act(who, f"LIFE {number} JOIN", "She nods.", "TIME | 2 hours", text="I want to join and take the umbrella.")
     assert not seen["you"]["level"] and step["name"] in seen["livelihood"][0]["line"]
     assert "lives" not in seen["you"] and life["True"] not in json.dumps(seen, ensure_ascii=False)

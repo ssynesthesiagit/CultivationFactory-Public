@@ -205,26 +205,22 @@ Two armies follow the pieces on the board. Keep the ford clear of players until 
 is: a day as a piece on the great board, to be offered to Black and to White and still have a square under one's feet at nightfall
 words: board|piece\w*|black|white|square\w*|walks?|offer\w*
 begins: {name} climbs onto the stool between the walks and holds up an empty hand to each side.
-dice: WORD
 end: the last file sits down where it stands and {host}, comes over the bridge with a little wooden man and a splitting knife
 ## The Stool Between the Walks | morning
 From the stool the river looks narrow enough to step across. Then a boat goes under the bridge with six people rowing. Two files come down the walks keeping exactly out of step with each other.
 Each captain must say what the candidate could do to earn a place. Get both offers before accepting either. A nod counts as agreement to the last words spoken. Every promise binds the speaker, and a candidate promised to both sides must stay on the stool until one releases them.
 - Black offers the last place in a file to the first person who promises to follow its captain. A man on crutches is making his way down the walk to claim it. The captain tells {name} that she will wait for him only if they agree to carry him through the river at noon.
 - The White speaker offers {name} a place beside her if they swear to keep pace on foot with her brother. He stands by the stool leaning on a stick. A stable boy tugs at {name}'s sleeve and points to the fine horse he has just saddled for the brother.
-+ The White speaker repeats the promise {name} once made to someone they left behind at home. She wants to know whether it still binds them before she offers a place. Black will take them without an answer if they repeat that promise here and give the same right to Black's captain.
 ## The Square in the River | noon
 A single square of oak stands up out of the current between the bridges. The grain is rough underfoot. On either bank a row of people have their coats rolled up to the waist and their arms out.
 Offer the piece to each side in turn. Each captain names a use for it and reaches out a hand. Whoever touches the piece has to move it, even a friend who reaches to steady it. The candidate can bargain over the landing square until the fingers close. A piece taken on landing goes out for a year in the clothes it stands in.
 - Black offers {name} a safe square beside the kitchen in return for kneeling in the current to let six people cross on their shoulders. The first carries a basket heavy enough to need two men to lift it. If either knee slips outside the square, White can take them both.
 - A White player offers {name} a place beside her and holds out a hand. With the other she is keeping a rival under water by his collar. If {name} takes her hand she must let him go to lift them. He comes up long enough to promise to take whoever lands on his square.
-+ A Black Foot holds up a keepsake that {name} once lost crossing a river. He found it caught in his fishing net that morning and will give it back if they let him choose their landing square. He points to a thin strip of oak between two waiting White players.
 ## The Last Whole File | nightfall
 The corners of the board go dark first. Lamps come out along the rail and every piece throws a long shadow into the next square. Somewhere under the planks a tired man is taking his boots off.
 Set the candidate down in the colour they chose. They must name their final square and persuade their file to get them there before the lamps go out. If they miss it or the other side takes them they leave for a year. If they hold it they join the sect.
 - The only gap in the line is behind a man asleep on his feet. He has to turn sideways to let {name} through. His neighbour offers to wake him for a promise to stand his watch tonight. The first lamp has gone out and the man opposite has begun to step into the gap.
 - A hand comes down from the gallery and touches the top of {name}'s head. The owner, quite out of sight, asks very civilly where they would like to go. One captain offers a safe square if {name} will push out the Foot on it. The other offers to let them stand together for as long as one can carry the other.
-+ A player blocking the last safe square is the person {name} once watched leave home after a quarrel. They offer to step aside if {name} will say before both colours what started the quarrel. Otherwise they will keep the square and let the captains decide which of them spends a year away.
 
 # Bouts
 custom: no_qi

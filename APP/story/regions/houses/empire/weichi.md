@@ -219,26 +219,22 @@ On his one day at home Weichi Ding stops to greet every family on the road. A bo
 is: a watch from noon to noon at a door in the village, with orders to let nobody cross the threshold in either direction
 words: stand\w*|watch\w*|guard\w*|door\w*|porch|post|sill|threshold
 begins: {name} takes up a staff in the Petitioners' Porch at noon and stands with their back to an open door.
-dice: BODY
 end: the second noon drum sounds, the people waiting in the passage stand aside, and {host}, brings the keys of the family gate
 ## The Open Door | noon
 The door opens into an occupied house. Across the passage a family sits on its luggage in the heat. The eldest man stands up as the retiring guard hands over the staff.
 The Weichi pay householders to lend their front doors for a day. Some people are still inside when the watch begins. Each candidate must keep both feet on the sill until noon tomorrow. One person through in either direction costs them the post. Looking round to see who is coming from within bars them from the house for life.
 - The old man tells {name} he has sold this house to pay a debt. The buyer has come to walk through it before handing over the money. If the sale falls through, the lender will take the house for half the price and his sons must work off the rest. The buyer has put a foot on the sill.
 - A woman in a wedding gown asks {name} to let her into her mother's house. She ran away from the bridal chair when she saw the man her brothers had chosen for her. A hand reaches from inside to take hers. The brothers are coming down the passage carrying the empty chair between them.
-+ A person who once opened a door to {name} when it was dangerous to take them in has come to claim the same favour. They name the place and say exactly what it cost them. Two officers are stopping people at the mouth of the passage. They offer {name} a purse to hold the fugitive until they get there.
 ## The Lamp in the Passage | midnight
 For twelve hours the weight of the staff has rested in the same hand. The household lamp burns low in its niche across the passage. Boot soles sound suddenly very loud on the flags.
 The watch continues. At midnight the Weichi send an armed relief to each door. Its orders are to get inside by any means short of killing the candidate. The candidate may take food from a visitor and call on others to help. Whoever accepts relief before noon goes home. A hand caught between the closing door and the jamb can lose its fingers.
 - The relief captain shows {name} a written order to search the house for his missing wife. He says she is ill and has gone wandering in her sleep again. A woman behind {name} asks them to keep him talking until she can climb out through the roof. The captain lifts his sword and calls her by name.
 - A guard with a bandaged knee offers {name} his supper. He must cross one threshold tonight to keep his place in the relief. His captain has ordered him to take the next door by force if this one holds. At the next door a candidate is propping herself up with a staff and can barely raise her head.
-+ The relief captain knows the order that {name} most regrets carrying out. He tells them when and where he heard about it. Somebody inside the house has spent years trying to find out who gave it. The captain offers to lead his men away if {name} calls that person's name through the door. His scribe is ready to take it down.
 ## The Last Six Hours | first light
 The first shops have opened. Through the passage comes the smell of hot bread. A line of neighbours forms outside each door, leaving a narrow lane for the stretchers to come through.
 The armed relief withdraws at first light. For the six hours until noon the people who live here may try to force their way home. The guard must turn them away without striking a householder. Anyone who falls asleep or takes a foot off the sill loses the watch. Turning to look inside still costs the right to try again.
 - Two women carry a dying man up to {name}. He has lived here all his life and his family will lose the lease if he dies away from home. They ask to lay just his head inside. Their landlord steps out of the queue and offers to pay for the funeral if the guard holds firm.
 - A woman inside has been called to the bedside of her sister across the street. She takes hold of the back of {name}'s coat and starts to pull them off the sill. The watching neighbours offer to pull the other way. The collar is tight against their throat and the woman has both feet against the wall.
-+ A voice at the back of {name}'s neck says the last words they heard from somebody they still miss. The speaker asks for one look at their face before the noon change of guard. A neighbour in the passage recognises the voice and begins to cry. If {name} turns now the Weichi will never let them stand here again.
 
 # Bouts
 custom: hold_ten

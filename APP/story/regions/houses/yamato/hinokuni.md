@@ -219,26 +219,22 @@ The mountain has learnt that the enemy made peace years ago and nobody told him.
 is: a walk on hot coals beside a person with whom one has a quarrel, from the first taking of hands to the settlement before sundown
 words: coals?|walk\w*|quarrel\w*|take (a |their |the )?hand|hold hands
 begins: {name} takes a seat on the warm stone and waits for the person opposite to finish saying exactly what they have against them.
-dice: BODY
 end: the last two heels come off the coals and {host}, takes a potato out of the embers and opens it along the middle with his thumbs
 ## The Place of Meeting | morning
 There is a warm hollow in each seat. The cold charcoal in the middle is being broken up with rakes. At every crack a woman in a travelling hat calls out a price for the larger pieces.
 Bring an opponent or hire one from Renge. Even a hired pair must find a real cause for anger. Each says what they want the other to take back. The mountain feels the quarrel and heats the charcoal. Once the pair take hands they must stay joined until they settle it. Let go early and both go home.
 - A woman sits down opposite {name} holding half the bun she took from their plate. She broke a gold tooth on a stone in it and wants {name} to pay for the tooth. She offers to walk the coals with them if they will hear her claim. The baker is leaving and he is the only other witness.
 - A man has sold his services as an opponent twice. Both {name} and the woman at his left have paid for a hand. She offers {name} a day's pay to come back tomorrow. The marshal of the walk has just announced the last pair of the day and she has already taken the man's left hand.
-+ Renge repeats the cruel remark somebody once made about {name} in private. They remember who told them and how dearly that person wanted their part kept secret. The speaker has come to walk with them and offers a public apology if {name} will say who carried the tale. Renge has another customer waiting for the same opponent.
 ## The Red Walk | afternoon
 The coals go up the village street in two long red runs with a narrow strip of swept paving between them. Potato skins curl up on the edges. A gust comes and all the grey dust lifts at once.
 Walk hand in hand at the slower person's pace. At each doorway tell a little more of the quarrel. Each honest admission earns a shovelful of cool ash under the next step. One walker may use the swept paving if the other agrees to walk with both feet on the coals. Part hands and both fail.
 - The other walker stops outside the house of a man who owes them an apology. He is eating a melon at the window. He offers {name} a tray of cool ash for their feet if they will tell their partner to forgive his debt. The partner says the debt is a winter's rent and refuses to move until he pays.
 - A gust drives a live coal between the joined palms. The other walker asks {name} to squeeze hard enough to put it out. Daizaburo offers to slip a corner of his wet towel between their hands instead. They will have to hold on by their little fingers. If they lose their grip both fail the walk.
-+ A voice at a doorway counts down from ten. {name} remembers the last time somebody gave them ten breaths to apologise and what happened when they refused. Their partner offers to take the full heat if they tell that story before the count runs out. The person who demanded the apology is listening in the doorway.
 ## The Turn for Home | evening
 At the bend the two red runs come together on a heap of wood ends. The sun touches the rim and the shadow comes running up the street. A cook at the far end has his knife in a potato.
 Cross the heap before the mountain's shadow catches the joined hands. Each walker must say what the other will get and agree to the terms aloud. The clerk writes down their words and the family will collect any debt they promise to pay. If either steps onto cold stone before the agreement, both lose their places.
 - A man offers to pay whatever it costs to settle the quarrel before the shadow reaches {name}. Their partner agrees at once. Then he explains how he collects his money. The eldest in each household must work in his potato fields until he has been repaid. The clerk asks for the two names.
 - The other walker's knees buckle. They beg {name} to tell the clerk that the money between them was a loan and they can repay it after harvest. The clerk calls back that he has heard the word for a gift. He can change it if they both stand on the heap until he finishes writing again.
-+ The other walker demands the same promise {name} once made to keep a roof over somebody's head. They remember who had to take them in when they could no longer pay the rent. The clerk asks whether that person will stand surety this time. Without a name the other walker demands a year's rent in hand.
 
 # Bouts
 custom: plain

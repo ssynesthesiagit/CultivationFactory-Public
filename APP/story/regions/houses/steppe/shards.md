@@ -215,26 +215,22 @@ Lightning has jumped from the line of people practising together to the iron rim
 is: a day's speaking for a maker of locks just in from the wall, to get him work today and have somebody ask for him again at the next halt
 words: work\w*|locks?|smith\w*|hir\w*|speak\w*|ask\w*|find\w*|offer\w*|jobs?|kettles?
 begins: {name} takes the seat beside the maker of locks at the Hiring Pot and asks him what he can do.
-dice: WORD
 end: a cook asks to have the maker of locks at her cart when the camp stands again, and {host}, brings out a new wooden bowl
 ## The Hiring Pot | morning
 A man in the padded blue coat of the forts has set out a row of little iron locks beside his bowl. He has been watching people lift the flaps of tents and go in.
 Find out what else he can do with those hands. Win him a day's trial at a kettle by showing the cook how he can help her. A cook who takes him on has to feed him. The candidate must answer for anything he spoils. A cook may take a tool in pledge. Taking a braid costs the candidate the trial.
 - One of the cooks has been lifting her glue pot with a crooked hook. She will hire the man for the day if {name} can persuade him to cut up his biggest lock to make a new one. He keeps running his finger over the name on the lock. His old master gave it to him the day he finished his learning.
 - A young cook offers the man a day making little iron clasps for the bags of knives. She wants {name} to leave a coat against the cost of the iron. The man says he can do it easily. Another cook at his elbow asks how long he has had that shake in his hand. The two cooks are waiting for an answer.
-+ The cook asks {name} what they said to the first person who paid them for work and whether they could do half of what they promised. A true account will get the lock maker a day with her. The man himself says that if {name} ever had to lie for work he will try his luck elsewhere. They have one cook left to ask.
 ## The Side of the Kettle Cart | noon
 The maker of locks has turned his blue coat inside out to keep the sparks off the good cloth. He has made himself a little hearth out of the iron pan in which the cook carries hot ashes.
 The man has work till supper. Now get the cook to agree what it is worth before he finishes. The usual pay is a meal and a place by the wheel. If the cook finds a fault she can charge the candidate for the whole day's iron. A false account of what he can do will go with him from kettle to kettle for good.
 - The lock maker has worked so fast that the cook can let two old helpers go. She asks {name} to break the news to the two, who are sisters, while she counts out his pay. He will take a bed outside if the sisters can stay. His cough is bad enough to wake everybody under the guest boat.
 - A guard from the wall recognises the man in blue and tells the cook he ran away with the iron he works in. She asks {name} to settle with the guard. He will leave them the iron if he can have the man's tools. Without them the maker of locks will have no trade at the next halt.
-+ The cook remembers a time when {name} did a day's work for someone and never got their pay. She can spare a bed for the lock maker if she gets that money for his keep. She asks {name} to name the debtor. Her sons take a horse for each debt they collect, whatever the sum. They have the halters ready.
 ## The Supper Bench | evening
 On the bench a cook lays a spoon across the bowl of each worker she wants at the next halt. The man from the wall has washed his face for supper. There is a ring of soot about each eye.
 Before the bowls are cleared get a cook to ask for the man again by name and lay a spoon across his bowl. A promise to do the work oneself in his place wins nothing. He must agree to come. If nobody wants him he still has the rest of his three days as a guest, but the candidate goes away without an apron.
 - A cook has a spoon ready. She wants {name} to tell the lock maker that his first job at the next halt will be to fit a lock to her son's saddlebag. Her son needs the silver inside to pay his gambling debts that evening. He begs {name} to get him a second key before his mother can lock him out.
 - The man has been offered another job. A driver needs locks on the boxes in which he takes silver to the forts. He offers twice the cooks' pay and a horse of his own. The lock maker wants {name} to choose for him. If he takes the road to the wall he will pass the very guard he ran away from.
-+ The cook remembers her first night among strangers. She told them the story of her life for a place by the fire. She wants {name} to tell the lock maker about their own first night away from home. She will put down the spoon at the end of the story. The whole bench is listening. He touches their sleeve and says he would sooner hear it from them alone.
 
 # Bouts
 custom: no_qi

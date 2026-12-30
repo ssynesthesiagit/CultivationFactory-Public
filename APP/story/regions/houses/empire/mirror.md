@@ -219,26 +219,22 @@ The spring is running backwards and acid from the crater lake is eating through 
 is: a long sitting with five others in the hottest pool on the crater wall, until all six have said before company what they told the copper in private
 words: soak\w*|bathe?\w*|mouthpiece|pool|get in|sit in|steam
 begins: {name} puts their mouth to the broad end of a copper flower and the man on the stool rolls a fresh sheet of paper into the little end.
-dice: WORD
 end: the last bubble breaks, six pairs of clogs come skidding across the flags and {host}, holds out a cool wet cloth on the end of a black thumb
 ## The Mouthpiece | afternoon
 Five others wait in white robes. A general is trying to get a better knot into his towel. A woman with a knife scar exactly the length of her smile leans over and does it for him.
 Speak every secret into the trumpet in private. The paper catches the words in ash, which the house sells by weight even if the speaker leaves. The heaviest secret prints a second copy for the trial. Each speaker must repeat that one before the other five in the pool. A lie comes out loud at the next trumpet.
 - The general has got his beard caught in the joint of the trumpet. With a very slight movement of the lips he asks {name} to pull the copper apart. His paper will fall out where five people can read it. The woman with the scar has produced a short knife and is offering to do something about the beard.
 - The salt porter has filled his paper. The attendant asks {name} to spare half of theirs or the porter must come back another day. He offers to carry their luggage for a week. If {name} runs out of paper in turn, they will have to pay for another night at the inn.
-+ A scrap of old paper falls out of the trumpet. On it {name} recognises the first words of the conversation that ended when they walked into a room at home. The attendant offers to find the rest in the ash store. In payment he wants leave to listen while {name} finishes reading what their family kept from them.
 ## The Six Chins | evening
 The water comes up hot under the ribs. Across the pool the general and the knife woman are sitting knee to knee. A salt porter, a music teacher and a man in a mourning cap fill the other hollows.
 Each bather must repeat the secret on their second paper for all five others to hear. The paper clears up to the last inch and cool water flows in at the speaker's back. Anyone climbing out before all six papers clear fails the trial. The house reads unfinished papers aloud on Towel Street.
 - The music teacher admits she wrote the marching song the general claims as his own. She asks {name} to read her paper to prove it. The general says he will dismiss her son from his guard if anyone repeats the charge. The son feeds the whole family. One black line remains on the teacher's paper.
 - The man in mourning asks {name} to cover the porter's ears while he confesses that he buried his brother alive. The porter carried that coffin and heard knocking. He has been blamed for ignoring it ever since. If he misses the confession the paper stays black. He has begun to climb across the pool.
-+ One of the five admits to starting a fight for which {name} took the blame years ago. The paper clears halfway. The bather asks {name} to name the guard who struck the first blow. It would clear {name} at last and cost an old friend a post in the general's guard.
 ## The Last Inch | nightfall
 Through a gap in the steam the six can see their older faces in the crater lake below. Each mouth moves a little ahead of the words being spoken in the pool.
 Before the last inch of paper clears, another bather must repeat what they heard to show they understood. A frightened speaker can let their older self in the lake finish the confession for a year of their life. If a second person admits a share of the blame, the lake takes a day from each instead. Six clear papers earn six robes.
 - The scarred woman admits that somebody paid her to kill the general tonight. She begs {name} to repeat the confession before he can ask who paid. His hand closes on her wrist. He promises her freedom if she names the buyer now. She says the buyer holds her brother as surety for the killing.
 - The porter's older self offers to finish his confession. He carried stolen salt for a winter to feed his family. He asks {name} to share the blame and save him a year of life. The general has orders to arrest salt thieves. He reaches over to turn the porter's paper towards the light.
-+ In the lake {name} sees a friend beside them in old age. Years ago that friend betrayed a secret and the two have never spoken since. The last line on the paper names the friend. The general offers to have them punished if {name} reads it. Leave it there and the whole street will hear it tomorrow.
 
 # Bouts
 custom: no_weapons

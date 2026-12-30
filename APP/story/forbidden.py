@@ -348,7 +348,7 @@ def act(scene, marks, choice):
         if roll["passed"]:
             lot = treasures.made({"kind": "lot", "name": one["find"], "text": one["grows"], "value_gt": herbs.WORTH * scene.far, "level": scene.far, "plant": on["title"], "core": False})
             item = treasures.lay(world, lot, who["id"], scene.land["key"])
-            world.learns(scene.ids, item)
+            scene.learns(item)
             marks.append({"type": "got", "text": f"{who['name']} has gathered {one['find']}"})
             if on["part"] < 3:
                 world.set("picked " + on["title"], world.now + MONTH * DAY)

@@ -218,26 +218,22 @@ The sea has lifted one side of the bronze gate off its bottom hinge. Hold it upr
 is: a spring tide in the gap of the outer wall, holding a caisson full of wet mortar against the sea until the mortar sets hard
 words: caissons?|hold\w*|brace\w*|stand\w*|gap|tide|wall|chest\w*|slip
 begins: {name} steps onto the Caisson Slip and tries a shoulder against the smooth timber side of a chest.
-dice: BODY
 end: the masons strike the hardened mortar with their hammers and {host}, comes down into the gap with the blue coats over her arm
 ## The Caisson Slip | morning
 In the early light each oak chest casts a long shadow across the slip. Beyond the chests the whole outer wall lies dry to its foot, black with mussels.
 Each candidate takes a chest down the greased slip with a rope round a post to check its speed. The chest must reach its place between the stones before the tide comes in. A chest that runs free can break the legs of the crew below. A candidate who misses the gap must wait for the next spring tide.
 - The man below {name} has wound his rope the wrong way round the post. His chest begins to run and he begs for another turn of rope from their coil. If the ropes catch, the two chests will go down together into a gap that has room for only one. His crew are still on the slip.
 - An old woman sits on the rim of the chest assigned to {name}. She laid the stones at the foot of the gap and wants to ride down to see her work once more before it disappears. She offers to show them where the bottom slopes away. The rope is frayed where it bears against the post.
-+ The mason checking the knots taught somebody who once worked beside {name}. He asks what came of the promise they made each other when that work was done. He has a letter to send to the other worker and will put in an answer. The next chest is ready and the whole line must wait if {name} stops to dictate.
 ## The Outer Gap | noon
 The masons pour mortar into the open chests. As the sea comes up to the candidates' waists the little shells in the mortar turn over and settle with a sound like rain.
 Each candidate stands on the landward side with a shoulder against the timber. At high water the load is heaviest. A hand lifted above the head brings a sworn builder to take the weight and ends that candidate's trial. If a chest moves the people on the dry side have only the length of the gap to get clear.
 - The builder standing ready to relieve {name} has gone white. He points to his chest and mouths that his heart is failing. The only signal the watch can see from here is a hand above the head. The next builder along is watching the water come through a crack at his own feet.
 - The woman at the next chest has a shell embedded in her heel. She begs {name} to put a foot against her timber long enough for her to pull it out. It will take a long stride on the wet stone. With every wave her end of the line comes a little further inland.
-+ As the weight comes on, {name} remembers a load somebody once took off their shoulders when they could go no further. The Slow Lord walks above them now and offers the same kindness. He asks them to name that person so he can send his thanks. The clerk beside him strikes out every candidate who accepts relief.
 ## The Foot of the Wall | evening
 The falling sea uncovers the faces of the chests. A thin stream of milky water runs from the foot of each down over the stones where the crabs come out to feed.
 Keep the shoulder in place until a mason sounds the mortar with a hammer. A clear note means it is safe to step away. A dull one means another wait, perhaps through a second tide. A candidate who leaves wet mortar to wash out must pay the crew to take the chest up and fill it again.
 - The mason strikes the chest of {name} and the note rings clear. A boy on the dry side holds up a handful of wet mortar from a split in the back. The mason has a boat to catch and offers to swear the chest is sound if they step away now. The boy sleeps in the house below.
 - The last crew boat is pulling away with a man still under the end of the wall. He went down to look for a lost tool. He calls to {name} to catch the rope trailing from the stern. It lies a full pace beyond their reach and the hammer is still six chests away.
-+ A builder offers to cut the name of somebody who once gave {name} a home into the new work. That person's household will have the right to shelter inside the wall in any storm. The builder has room for one name only. The family who lent the candidates their tools have come down with their bedding to ask for the same place.
 
 # Bouts
 custom: no_qi

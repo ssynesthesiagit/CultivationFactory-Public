@@ -214,26 +214,22 @@ Wolf's Side demanded nine horses for a wolf wounded by a Flint arrowhead. Sil re
 is: a day holding flint under a cutter's hammer and turning it by the signs against your palm until you have a pair of matching points from one seam
 words: hold\w*|turn\w*|flints?|stones?|cores?|kneel\w*|hammers?|points?|palms?|knee hide
 begins: {name} steps onto the Knee Hide and offers an open palm to the cutter sitting opposite.
-dice: BODY
 end: the last pair lies edge to edge on the hide, and {host}, comes down the line with the boots over her shoulder
 ## The Knee Hide | morning
 A cutter puts two fingers against your palm and moves them apart. Then she sets a heavy lump of flint on the same spot. You can still feel the line the fingers took.
 Each cutter shows her Holder by touch where the good seam runs through the core of flint. The Holder must find it with a thumb and turn it uppermost for the first blow. A Holder can ask for the sign again by opening their hand. They have until noon to split off a piece broad enough for two points. A wrong blow can cost a thumb.
 - The woman next to {name} has opened her hand six times. The old cutter opposite has stiff fingers and the woman still cannot feel the sign. She asks {name} to put their own hand between the two and pass it on. The cutter facing {name} has a long seam for them to learn and the first pairs are already finishing.
 - The cutter shows {name} a crack that goes right through their stone. She offers a fresh one if they will carry the bad piece back to the cart and say who handed it out. The man who did is on his last warning for wasting stone. He holds up his own thumb to show where to strike the cracked piece.
-+ The cutter takes the hand of {name} exactly as the first person who taught them to work with their hands used to do. She recognises the grip they learnt and offers to cut that teacher's mark on the pair if {name} gives her the name now. At Arrowstone the teacher so honoured must pay for any flint the pupil spoils today.
 ## The Hide between Two Horses | noon
 The cutting hide hangs in a long fold between two saddles. When the horses walk in step the flint chips slide to the middle. When one strides out they run up against your wrists.
 Riding beside the cutter, the Holder has to turn the piece split off this morning until she can strike two long flakes off the same seam. A tap against the heel of the hand means turn towards her. A stroke along the thumb means turn away. She brings the hammer down each time the horses' near forefeet touch ground together. A frightened hand that closes takes the blow.
 - The cutter feels a horse stumbling and asks {name} to drop the hide so that she can pull her mare clear of the other horse. A dozen sharp flakes will go under the feet of the pair behind them. The other Holder is calling for one more stride to get out of the way. The mare's near knee is bending.
 - A broad strip of pale blue stone runs through the flint. The cutter asks {name} to turn it away from the hammer. She can sell it whole to make a bride's comb and pay the nine sheep her son owes for his wedding. The turn she asks for will leave just room for two very narrow points. The broad side is under the hammer now.
-+ Among the Dun escort a rider calls out the name of somebody {name} once let down. There is still time to make amends. The rider will carry a message straight there if {name} will reach across and take his hand on it. He turns his horse for home at the end of this circuit. The cutter is signing for a turn.
 ## The White Picking Cloth | evening
 The cutters have lit little lamps behind the cloth. Each finished pair of arrowheads goes up against the light, one laid on the other. Beyond the shadow of the smaller one a thin bright rim of stone shows how much to trim off the larger.
 The Holder turns first one flake and then the other against the cutter's little trimming hammer. She must get them to match before the last lamp goes out. One point is hers, one the Holder's. They may keep trying as long as both points will span the width of the Holder's thumb. If one breaks now they lose the pair and the Holder's place in the Line.
 - One point lies smooth against the thumb of {name}. The other has a hook. The cutter trusts herself to take it off in one blow. Her husband signs to {name} to turn the smooth one instead and make a second hook. He can see a crack that will take the tip off with the first hook. The lamp is nearly out.
 - A rival's point snaps and a sliver lands in the boot of the cutter opposite {name}. She wants to go on till the points match. Her foot is already bleeding through the leather. The bone-setter offers to take her place under the lamp while she pulls it out. He made his last pair of points thirty years ago.
-+ Under the little hammer the flint begins to repeat the last words of somebody {name} loved and lost. The sound comes from a thin edge of stone. The cutter tells them how to set the edge against an ear to hear the whole of it. She needs that edge off before the lamp goes out. Her hand is open for the point.
 
 # Bouts
 custom: first_blood

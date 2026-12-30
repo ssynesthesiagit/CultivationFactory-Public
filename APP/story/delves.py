@@ -191,7 +191,7 @@ class Crawl:
             places[name] = self.world.add("place", name, self.rooms[name]["See"], region=self.land,
                 data=dict(delve=self.cave["title"], at=atlas.spot(scene), by=self.cave["town"]))
         scene.place = self.world.thing(places[name])
-        self.world.learns(scene.ids, places[name])
+        scene.learns(places[name])
         marks.append(dict(type="go", text=name))
 
     def page(self):
@@ -350,7 +350,7 @@ class Crawl:
             if one := hidden.deeper(scene, name):
                 s["side"] = hidden.lies(scene, one, atlas.spot(scene))
                 scene.place = self.world.thing(s["side"])
-                self.world.learns(scene.ids, s["side"])
+                scene.learns(s["side"])
                 return told + hidden.mouth(scene, one)
             return told + "The draught dies away."
         to = self.choices()[choice]

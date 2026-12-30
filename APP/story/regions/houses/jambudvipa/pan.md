@@ -211,26 +211,22 @@ The stone that frightened a young scout has walked back to the bare patch where 
 is: a barefoot run over the upturned bowls to drop a patrol badge through the air hole of the right bowl, knowing the captain inside only by the shadow of her tail
 words: run\w*|bowls?|barefoot|badge|shadow\w*|step\w*|drill\w*|climb\w*
 begins: {name} leaves their shoes at the Shadow Step and takes a little round patrol badge between two fingers.
-dice: BODY
 end: a sting comes through the air hole wearing the badge like a ring, and {host}, calls the new patrol together
 ## The Shadow Step | morning
 A white step runs along the foot of the fort. On a strip of linen stretched across it the tails of the captains pass in shadow, one after another. Each candidate gets one look.
 At the tap of their badge the candidate must memorise the curve on the cloth. Then they run barefoot across the first row of bowls in time with their captain's tread. A missed beat lets a tail through the hole underfoot. Anyone who comes off the bowls loses their place. A stung foot can go numb for life.
 - A recruit's badge slips between two bowls. He begs {name} to catch him by the belt while he reaches down for it. Both will have to take the first row at twice the pace to catch up. His sister sold her loom to pay for his journey here. She is watching from the step.
 - The candidate beside {name} sees two tails at his signal. His father, a captain who wants him home to run the shop, has slipped behind the cloth. He begs {name} to pull the linen down to prove it. The next four runners will lose their one look at their captains.
-+ The tapping on the first bowl is the very sound somebody once made at a door when {name} needed help. A scout recognises the signal too. He offers to say where that person went afterwards if {name} will let him feel their captain's beat through their wrist. They have the same captain. He has lost the beat and his weight is tipping the bowl.
 ## The Narrow Rows | noon
 On the highest part of the court the heat comes through the gum on the heels. The bowls stand a stride apart. Between them little squares of cloth give the waiting scorpions shade.
 Cross the narrow rows on the beat. The candidates may move a cloth to cover a hot bowl, tapping twice on the ground first to warn the sleeper underneath. The only way to reach the ground is to hang head down from a partner's grip. A sleeper woken by a sudden glare strikes at the nearest hand.
 - A runner ahead has left a square of cloth over a cracked bowl. The woman at {name}'s shoulder saw the crack. She wants to hang down from their hands to tap before she pulls the cover clear. Her brother is two strides from putting his foot through it. A third runner is coming fast at their backs.
 - A gust has blown the cloth off a mother with her brood on her back. She calls for {name} to stand over her until she can get all of them under the rim. The metal is hot enough now to blister a foot that stays down for two beats. The smallest scorpion keeps losing its grip.
-+ A runner from home saw {name} do something they have kept secret ever since. He needs a steady grip to reach down and move a cloth off his lost badge. He offers silence in return and begins to tell the story to the company behind them while the bowls rock underfoot.
 ## The Low Sun Row | afternoon
 At the western end a strip of sun shines under the raised rims. Long black tails lie across the sand in shadow. Under each bowl somebody waits with the point of a sting against the air hole.
 Keep moving from bowl to bowl until the right tail shows, then drop the badge edge first into the hole. The captain will put it on her sting and lift it out. A wrong choice binds the runner to serve that household for a season without patrol pay. At the last drum anyone still holding a badge fails.
 - A captain's shadow matches the one {name} saw this morning. She says a young scorpion is trapped under the next bowl with a hunting spider and begs them to lift it first. They must tap twice before lifting the shade. The final drummer has one hand up and a runner coming from behind has seen the same shadow.
 - A gaoler calls to {name} from the rail. He put his family's quiet scorpion under a captain's bowl by mistake. He offers a season's pay to drop the badge there anyway and keep him his post. The sting in the hole is big enough to lift the badge. His family gets the service of anyone who chooses wrongly.
-+ A voice under the last bowl speaks of the first person who taught {name} to stand their ground. The speaker knows what that lesson cost and offers to tell it all before the fort as proof that {name} deserves a place. She wants the badge now. Her tail has yet to come into the sun and the drum is about to sound.
 
 # Bouts
 custom: no_weapons

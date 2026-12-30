@@ -212,26 +212,22 @@ A thief has carried three cargoes through Qiong's net, so she sewed hooks into a
 is: the guidance of a stretcher crew by the shutters of one lamp, out to a wreck and back between two arms of the rising tide
 words: lamp\w*|shutters?|signal\w*|lantern\w*|stair\w*|wreck\w*|guid\w*|stretchers?|light\w*
 begins: {name} climbs the lantern stair at low water and opens the shutters for the four bearers waiting on the mud.
-dice: WORD
 end: the last stretcher comes up the steps, the crews turn to see who brought them home, and {host}, takes the lamp down from its bracket
 ## The High Landing | evening
 The harbour wall casts a shadow half a mile long over the mud. Beyond its tip an upturned boat shows the red keel of a wreck. A man on top has tied his leg to a broken oar.
 Each candidate has one shuttered lamp and four bearers. Open both shutters to send them straight on. Open the shutter towards the sea or the one towards the harbour to turn them that way. Close both to stop them. Only the candidate can see both arms of the incoming tide. A wrong turn will let the water get behind the crew.
 - A caulker comes up to {name} with tar on both hands. His wife is working under the boat halfway to the wreck. He begs for a turn towards the harbour so the bearers can tell her to get out. Her keel lamp is still alight. The turn will take them round a bank of soft mud just as the first water comes into it.
 - A sister with a lame foot stands in the front pair of bearers. She lifts a hand to ask {name} for the straight road over the hard sand. The sister in charge wants her sent through the mud to see whether she can still do the work. She will put both of them off the rescue boats if {name} takes the easy way.
-+ One of the four once refused an order from {name} and was proved right. Now the bearer plants both feet and points towards the shorter road by the sea. The others wait for {name} to agree. Only from the stair can one see the water coming into that road behind them. The bearer offers to run ahead alone to prove the way safe.
 ## The Lamp Bracket | nightfall
 The red keel has gone black. Four little squares of white cloth on the bearers' backs move round it. The nearest arm of the tide has reached the hollow where their footprints are deepest.
 Keep the crew stopped while they strap the hurt man to the stretcher. A bearer lifts a white cloth to ask leave to move. The sea road is shorter and fills first. The harbour road crosses deep mud where a loaded crew must stop to change shoulders. Once the bearers go round the wreck they will lose sight of the lamp for fifty paces.
 - A fifth patch of white comes up beside the keel. The skipper at the bracket tells {name} his mate is still aboard. He begs them to hold the bearers there while the mate crawls out. The crew has one stretcher. The injured man's head has fallen back and the water is running over the last stretch of hard sand.
 - A bearer lifts his cloth for the harbour road. His sister beside {name} says a splinter of mast went through his foot last winter and he cannot feel where he puts it. She begs them to send him by the sea. A streak of foam has come across that road. The skipper says they can beat it at a run if the lamp opens now.
-+ A voice at the bracket repeats the words {name} once used to ask for help when they were frightened. The person who came to their aid has a boat aground close to the wreck. They want the lamp turned on the mast to show their men the way down. The bearers have lifted their cloth. They will stand there until they get a light.
 ## The Turn for Home | midnight
 The two arms are silver under the moon. Between them runs a neck of mud the width of the stretcher. The last of the shore party are in up to their thighs with a line between them.
 Bring the crew along the neck to the line. The rear bearers are walking backwards to keep the stretcher level on the climb. The front pair must call each turn back to them. Give them time. Once the arms meet, the current can sweep the whole party out of the bay. The shore party can haul in whoever has a hand on the line.
 - The shore party has let the line sag into the water. One of the rear bearers takes a step towards the place he last saw it. The woman holding the end beside {name} calls for a halt. She needs ten breaths to get the line tight. The tide is already washing over the front pair's ankles and the stretcher is beginning to swing.
 - The lady of the flats asks {name} to stop the crew. The price of a life saved on her mud is a left boot. She will take the injured man's now or one from {name} at once. His boot holds the splint on his leg. The sister at the lamp says the last candidate who gave up a boot went home barefoot over the oyster beds.
-+ A little boat comes round the wall, rowed by somebody {name} once trusted with their life. The rower calls for one flash towards the sea to bring the stretcher straight aboard. They can save the hurt man now. The four bearers would have to step off the narrow road together to let the boat in. The rower swears they can get them all in on the next lift of the tide.
 
 # Bouts
 custom: no_qi

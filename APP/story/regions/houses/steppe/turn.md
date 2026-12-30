@@ -214,26 +214,22 @@ A rider sent to count the teeth on a little cairn near the summer court has come
 is: three circuits with a Flint cutter whose bandaged hands cannot make the signs of her people, to learn what she saw and plead it with one's own fingers
 words: walk\w*|hear\w*|plead\w*|sign\w*|cutter|circuit\w*|turns?|flint|fingers?
 begins: {name} takes the windy side beside a woman from Arrowstone and waits for the first blue rag to fall still.
-dice: WORD
 end: the third circuit ends at the shafts, the cutter gives her verdict with a movement of the head and {host}, comes forward with a roll of thick felt
 ## The First Turn of the Saddle Cart | morning
 A cutter from the Flint stands holding her bandaged hands against her heart. Each time the wind drops she tries out a word or two. At home she does a day's work in silence.
 Each candidate walks a separate turn with the cutter while the others wait out of earshot. She saw a driver cut a strap and spill a load of flint to free somebody trapped underneath. The owner wants the driver's horses for the loss. Only in the lee may she speak. Once past the wheel the candidate must rely on signs for the rest of the case.
 - The cutter tells {name} that she was the one caught under the load. She wants to explain how the strap came round her wrists so the driver can keep his team. An usher offers to stretch the ground for her. In return he wants the name of the man who tied the load, his rival for the job of taking the stone carts south.
 - The owner is close behind. The cutter begs {name} to get him out of earshot before she names the passenger who saw it all. He can dismiss any cutter who gives evidence against him. There is just time to stop and demand that he fall back or to hear the rest of her story before they reach the wheel.
-+ The cutter knows somebody who once took the blame for something {name} did. She asks whether that person was ever repaid and offers to carry a message home. The usher beside the wheel says that in four more paces the wind will take their voices. She has yet to say why the driver cut the strap.
 ## The Second Turn of the Saddle Cart | noon
 The other cases have gone round once each. On this turn the owner of the flint walks in the shelter opposite the cutter, showing with both fists how the stone fell.
 The owner says the driver cut a strap to steal flint. The candidate may question him in signs and must learn enough to answer him on the last turn. The cutter can answer by turning her head. Red Braid Undral teaches any missing sign on request, but each lesson takes a pace of the twelve left in shelter. Beyond it the owner rides off to collect his witnesses.
 - The owner shows {name} a flint point found in the driver's purse. He offers to drop the theft charge if the cutter will let him unwrap her hands to see whether she has the cuts she claims. She looks to {name} for advice. The healer says that if the dressings come away today the wounds will open again.
 - A passenger on the cart steps in front of {name} and makes the sign for a fall. He is willing to show how a person got caught under the load. The owner agrees to watch provided the witness does it under a full load of flint. The witness looks up at the sharp stones and holds his hands out for help.
-+ The owner gives the sign of a trade by which {name} once earned a meal. He wants them to tell the judges how a person in that trade would hide a theft. In exchange he will show whether he was near enough to see the driver cut the strap. A truthful demonstration would teach the court something about {name} as well.
 ## The Third Turn of the Saddle Cart | evening
 First Walker Chulutai is here to hear the case in the signs the Flint taught her. She has taken off her gloves. The cutter rests her bandaged hands on a saddle.
 Each candidate pleads alone with their fingers. Chulutai will hear the Flint in a gale, so they have the entire last circuit. The cutter must nod to say that her account is complete before they pass the shafts. The judge will use the account she accepts to decide whether the driver keeps his horses. A candidate caught adding to the evidence can never speak for the Flint again.
 - At the last wheel the driver signs to {name} that he did take a little stone after the fall. It was his pay for saving a life, he says. The owner has just offered to withdraw the whole claim if the driver took nothing. The cutter cannot see the driver from her side of the cart. She is watching {name}'s hands.
 - The cutter keeps shaking her head at the sign {name} learnt for cutting a strap. Her mother comes running along the cart and offers to guide their fingers. "That sign means he had time to choose," she says. An usher raises a hand to warn {name} that a plea made with another's help earns the helper the coat.
-+ Chulutai recognises a gesture {name} learnt from a person they once trusted. She signs that this person gave evidence against the same driver years ago. If {name} doubts their honesty she will reopen that case and summon them to answer for their words. The driver sees the question and shows with his fingers how many horses the first hearing cost him. The shafts are a stride away.
 
 # Bouts
 custom: hold_ten

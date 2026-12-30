@@ -220,26 +220,22 @@ Families are still aboard the boats tied to the mast and lightning has struck th
 is: a stand on the blue roof at the end of the cape with a copper pole in both hands from the first sea wind to the last clap of thunder
 words: roof\w*|poles?|storm\w*|stand\w*|climb\w*|lightning
 begins: {name} sets the butt of a copper pole on the lowest peg and climbs out through the thatch to the walk.
-dice: BODY
 end: the last thunder goes inland over the barley and {host}, comes down the wet tiles with a pot of pickled plums
 ## The Blue Pitch | noon
 A slope of blue tiles goes down to a bright line of sea. Out at the end of that line there is a little black smudge. The copper leaves a taste on the teeth before the wind even starts.
 Stand with both hands on the upright pole. The tallest poles go nearest the edge so the tips stand level. Each pole has a painted stripe. If a candidate takes shelter even under another's coat the stripe washes away and they fail. Keep it until the last thunder and the Hall will take them in.
 - A girl beside {name} has got a pole the length of a mast and a place with her heels over the gutter. She offers to change poles before the clerk finishes measuring, and to give {name} whatever the first farmer pays her. The man with the measuring cord has seen the offer and holds out a hand for his share.
 - A farmer brings a model of his barn made of clean straw. He offers {name} a purse of silver to fix it to the pole so the bolt meant for his farm will strike here instead. His winter grain is inside the barn. The model's eaves would shelter the bearer and cost them their stripe.
-+ On the copper {name} sees the outline of the one thing they most wanted back after a storm destroyed their home. Ji says the sea sometimes returns what it took. He can turn their pole towards it for one breath. To catch anything that comes over the edge they must let go with one hand just as the wind rises.
 ## The White Water | afternoon
 The sea is coming in sideways. The rain comes the other way and the two meet in a white line at knee height. There is a painful little spot of cold at the root of every hair.
 Hold through the hail and the first flash. At each clap the lowest row of tiles slides into the sea. Move up towards the ridge without taking shelter. A hand held out to steady another candidate carries a share of their strike and leaves a permanent branching scar on both people.
 - A net comes flying over the ridge with the catch still alive inside. One end hooks on {name}'s pole. The other tightens round a man's face two places down. He begs them to lower the pole so he can breathe. Ji shouts that the first flash is coming and a lowered pole will send the bolt through the whole row.
 - The hailstones have frozen together round the ankles of the people on the high side. The nearest woman wants {name} to swing the butt at her feet and break her out. She offers both hands to steady them afterwards. The pole will hardly reach unless {name} steps on a tile already coming loose.
-+ In the instant before the first thunder {name} hears the last words somebody called across the water as their boat drew away from home. This time the question at the end is clear. Aunt Hook can send an answer back on the thunder if {name} pays her a whole round of sitting money. She needs the words before the roof shakes.
 ## The Hot Fork | evening
 The sea below has gone the colour of beaten tin. A little smoke comes off the wet copper at each breath. Everybody's hair leans towards the same place on the ridge and the crow there is sidling away.
 Stand through the last strikes and wait for the thunder after the light. Guide each bolt whole through the pole into the tiles. A split bolt jumps to the next person and can cost both their hearing for life. A scar from a whole bolt shows where it would have fallen and can be read to warn the farms.
 - A broad fellow beside {name} begs them to touch the tips of their poles. The last three bolts have missed him. He needs a scar to show his father before he can go home to guard the family barn. He will give {name} his first season's pay for a share of the next strike. He puts a finger to his good ear.
 - A white hen flaps out of the rain pipe with a cord round one leg. The clerk sent it up to test the tiles. She is tangled in the other end and the wind is pulling her off the gable. She calls for {name} to tread on the cord. Blue sparks are already running down it towards her.
-+ The scar on {name}'s arm branches towards the farm where somebody once hid them from their pursuers. Dame Ge recognises the roof. If she traces the scar she can warn the family about the next strike. The tracing will hang in the public court where the men still looking for that family can read it too. She holds out her linen.
 
 # Bouts
 custom: no_weapons

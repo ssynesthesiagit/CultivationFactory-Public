@@ -57,7 +57,7 @@ def asks(scene, marks: list[dict], _) -> str:
         return WRITES.format(**words)
     scene.on_go(marks, words["ring"])
     foe = scene.stranger(land["standing"]["disciple"]["bouts"]["comer"], one["body"]["level"], mortal.chance.randrange(17, 30))
-    world.learns(scene.ids, foe["id"])
+    scene.learns(foe["id"])
     one["data"]["door"] = {"event": f"The bout at the {land['sect']}", "house": land["house"], "at": scene.place["id"], "until": world.now + DAY}
     scene.party["data"]["fight"] = {"who": one["id"], "sides": [[one["id"]], [foe["id"]]], "bout": True}
     return ASKS.format(**words, foe=foe["name"], known=foe["about"].rstrip("."))

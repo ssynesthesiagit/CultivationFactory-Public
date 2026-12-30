@@ -219,26 +219,22 @@ An old general is to be executed when the last red camellia falls. A pardon is c
 is: one branch to choose and arrange for a person who will die tomorrow, one visit to make before dark and something to say when they open the door
 words: branch\w*|arrang\w*|boughs?|flowers?|choose a stem|cutting\w*|take the shears
 begins: {name} stands in the shadow of the pole while the keeper draws a hand along the wet ends of the branches.
-dice: WORD
 end: the door closes with the branch on the inside, and {host}, takes the empty carrying basket and looks in the bottom for petals
 ## The Cut End | morning
 The trough smells of split wood. Behind the stall sits a woman making a neat stack of visiting cards, black edge down. On each is the name of a person who will die tomorrow.
 Take the top card and ask the growers about the person named on it. Each knew them in a different year. Persuade one grower to part with a single branch that will please the dying person. If the candidate shows grief before noon the cut seals over for good. The branch will die before delivery.
 - A woman offers {name} a quince branch with two yellow fruit. Her husband, the man on the card, used to like them baked. She wants the larger one back with his answer to her letter. His brother says the old man believes she died years ago. He begs {name} to leave him that comfort and take a different branch.
 - A thin strip of paper covers the name on {name}'s card. The clerk has promised the only flowering plum to the woman named on top. A man beside the trough begs {name} to wet the paper and read the name beneath. He paid for his wife's place. The clerk says she will turn away anyone with a spoiled card.
-+ A grower offers {name} a branch from the very tree under which they buried someone they loved. They recognise the old scar at the fork. She asks what the dead person meant to them. If they can tell her without showing grief the branch is theirs. She needs to be back at her stall before noon.
 ## The Potter's Bench | noon
 A row of shallow dishes stands on a stone bench in the garden. From the far side of the wall comes a long intake of breath and then the noise of several households being given their letters at once.
 Arrange the branch in a shallow dish. The first person to look into the water sees the room where the branch will stand tomorrow, just once. Explain to the family what their loved one will see from bed. A candidate who lies must spend the whole of tomorrow at the bedside to hear the truth from the dying person.
 - A servant slides a cracked saucer under {name}'s hand. The dying woman has taken tea from it for fifty years and asked to have her flowers in it. Her son offers a fine new dish instead. Water is already seeping through the crack. If the saucer runs dry before the visit the branch will wilt.
 - A younger candidate has let a visitor look first. The visitor saw her mother lying alone tomorrow and wants another look to see whether her ship comes in before the old woman dies. She asks to put her branch in {name}'s unused dish. That will cost {name} their only glimpse of the room they must describe.
-+ The water shows {name} the room where they last said goodbye to somebody they meant to see again. The same person is making up tomorrow's bed. A relative asks where to find this stranger so the family can send them away. They promise to recommend {name} to the house if the room is empty by evening.
 ## The Last Call | evening
 A servant lifts a bamboo blind just high enough for the dish to go under. Somewhere in the room a spoon goes round and round the inside of a cup. A pair of good outdoor shoes stands ready.
 The dying person must accept the branch before finishing one cup of tea. Each promise made at the bedside puts out a fine root in the dish. Break a promise and the root splits, leaving a split in the speaker's tongue that everybody will hear for the rest of their life. An empty dish earns no place.
 - The man behind the blind begs {name} to give his branch to his wife outside. They quarrelled and she will come in only if he sends her flowers. He offers to keep the empty dish and swear he received it full. The servant who will report to the keeper is standing by the blind.
 - A hand reaches for the branch. The dying woman offers {name} a garden in the country if they will promise her son she has plenty of time. He is waiting outside to leave on a long journey. The servant tilts the dish so that even the finest new root will show against the light.
-+ The patient asks {name} to promise to stay to the end. They remember the last time somebody asked them to sit through a death and the reason they left before morning. That same duty calls them away tonight. The patient takes the last mouthful of tea and waits, hand on the stem.
 
 # Bouts
 custom: plain

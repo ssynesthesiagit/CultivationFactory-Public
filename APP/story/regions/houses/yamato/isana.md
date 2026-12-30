@@ -220,26 +220,22 @@ Three oil boats are frozen in the anchorage. Cut a channel before the ice crushe
 is: a day at the line in an open boat off the ice, holding fast until the great weight on the other end tires and turns
 words: line\w*|grip\w*|boat\w*|hold\w*|take the rope|put out
 begins: {name} steps over the spirals and into the bows with a piece of leather across the palm.
-dice: BODY
 end: the line hangs down straight into the sea for a hundred strokes of an oar, and {host}, turns the candidate's hand over in his
 ## The Outer Pan | morning
 The island drops below the gunwale. Pieces of ice the size of a dinner bowl knock at the sides. A line runs out through a fork of polished bone and a low back shines black beyond it.
 The crew hooks the line to a float trailing from an old harpoon in a whale's back. Pay the rope out through both hands a little at a time. A loop round a wrist can take off the hand. Cry out for the axe and the crew will cut the line, ending the trial. If the whale dies the hunter must answer for every part.
 - The first coil catches the axeman's boot. He asks {name} to slow the rope while he works his foot free. The line has begun to smoke at the fork. Let it run and it will take him over the side. Hold it still and the hot rope will burn through the leather on their palms.
 - An old hunter on the ice has a second line to the same float. He offers to take half the weight for {name} if they give him first claim on the whale. The pilot says he cuts out the ivory and leaves the rest to rot. The weight of the wasted body will fall on the arm of whoever struck the first blow.
-+ Inside the leather against their palm {name} recognises a picture of the first animal they ever saw die. They remember what they called it and who killed it. The man beside them offers to cut the name beneath the picture while the line is slack. He will call out the killer's name too, so the whole crew can remember the debt.
 ## The Mile of Steam | noon
 The boat is going fast enough to throw a wall of water up on either side. Every so often a cloud of warm breath blows back from ahead, with the smell of a hundred barrels of herring.
 The rowers draw in their oars and the whale tows the boat. Pull to either side of the fork to steer. A hard pull slows the boat and drives the iron deeper. A relative of anyone named for this whale may help for one stroke. The candidate must keep a hand on the line throughout or lose the trial.
 - A woman at the second seat knows the notch in the fin. Her sister was named for this cow and she asks {name} for her one stroke. She has wound the line round the handle of a knife. She can cut the whale free and end the trial. Only {name} can see the reef that the boat must turn to miss.
 - A sledge dog drifts past on a loose cake of ice, still in harness. A hard pull now will bring the boat close enough for {name} to catch the traces but drive the iron deeper into the whale. At the other end of the traces a man's hands beat on the underside of the ice.
-+ The crew sing to keep warm. One verse gives another sailor the credit for a life {name} once saved. They remember why the survivor asked them never to say where it happened. The singer offers to put {name} into the song if they give him the place now. The pilot adds every place in the song to the chart the hunters use.
 ## The Breathing Hole | evening
 A blue wall of ice fills the sky. The rope goes straight down beside it, gives a little jerk and lies on the water. A crack opens across the shelf with a sound like a splitting mast.
 Hold on until the line stays slack through a count of a hundred oar strokes. The smallest tug begins the count again. A tired whale will come back for air at the nearest hole. Keep it clear with the boat hook. Under the shelf a line can freeze into the ice and give a boat a false finish, followed by a pull straight down.
 - At eighty strokes the axeman feels the line begin to move and plants a boot on the coil. He begs {name} to let him hold it there until the count is done. Two of his fingers are black with cold. If the whale dives again the coil will take his foot and the axe will go with him.
 - A great white chin rises in the hole with a second iron through the lip. An oarswoman recognises her father's name on it. She begs {name} to wrench it out before the wound tears wider. The whale could pull the boat under if it turns while they work. The count has only ten strokes to run.
-+ The pilot asks {name} for the private name of somebody they lost. They remember the last time they used it indoors with that person still alive. She offers to sing it into the homeward course so that every boat will bring the name home. The crew will hear the story of the loss as well. The last verse is beginning.
 
 # Bouts
 custom: first_blood

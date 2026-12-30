@@ -156,7 +156,7 @@ def sit(scene, marks, g, master, friend, stake):
     why = ""
     if master:
         person = resident(scene, master)
-        scene.world.learns(scene.ids, person["id"])
+        scene.learns(person["id"])
         m.update(master=person["id"], edge=g["masters"][master][2])
         why = person["about"] + " " + " ".join(scene.world.notes(person["id"], "fact", 1))
     m["temper"] = mortal.chance.randrange(len(g["Tell"]))

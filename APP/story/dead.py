@@ -64,7 +64,7 @@ def meets(scene, low, high, cover=False):
     key = mortal.chance.choice([k for k, row in DESERT.items() if low <= row["level"] <= high])
     world, place = scene.world, scene.place["id"]
     foe = raise_one(world, court(scene, True), key, place)
-    world.learns(scene.ids, foe["id"])
+    scene.learns(foe["id"])
     if key in DISTANT:
         world.happened(DISTANT[key], place=place, region="desert", reach="region", about=[foe["id"]])
     if not cover:

@@ -164,7 +164,7 @@ def page(scene):
 
 def overheard(scene):
     """Two people near them speak between themselves, sure that nobody follows. What a tongue is worth to whoever has learned it."""
-    party, one, local = scene.party["data"], scene.actor, scene.land["speech"][0]
+    one, local = scene.actor, scene.land["speech"][0]
     dice, mine = Random(f"{scene.world.reign} {scene.party['id']} {scene.lines[-1]['id'] if scene.lines else 0}"), known(one)
     if dice.randrange(10) or not families.town(scene):
         return ""
@@ -172,15 +172,15 @@ def overheard(scene):
     names = [name for name in others if spirit(one) or mine.get(name, 0) >= STEPS[1]]
     name = local if not spirit(one) and mine.get(local, 0) < STEPS[2] else dice.choice(names if names and dice.randrange(3) else others)
     rows = pages()[name]
-    used = party.get("overheard", {}).get(name, [])
+    used = one["data"].get("overheard", {}).get(name, [])
     left = [n for n in range(len(rows["Overheard"])) if n not in used]
     who, what = rows["Overheard"][n := dice.choice(left or [0])].split(" | ")
-    start = f"(If strangers can be near them now: {who[0].lower()}{who[1:]} speak {name} between themselves, sure that nobody follows them. "
+    start = f"(One sentence in passing if strangers are nearby: {who[0].lower()}{who[1:]} speak {name} between themselves, sure that nobody follows them. "
     if not spirit(one) and mine.get(name, 0) < STEPS[1]:
         return start + f"{one['name']} does not follow it. Show only how it sounds and one gesture that makes them curious. {rows['Sound']})"
     if not left:
         return ""
-    party.setdefault("overheard", {}).setdefault(name, []).append(n)
+    one["data"].setdefault("overheard", {}).setdefault(name, []).append(n)
     return start + (f"{one['name']} feels what it is about: {what})" if spirit(one) else f"{one['name']} follows every word. Let them say this: {what})")
 
 
@@ -257,7 +257,7 @@ def act(scene, marks, choice):
         who = mortal.called(scene.land, dice, dice.choice("fm"))["name"]
         old = world.one("SELECT id FROM thing WHERE kind='person' AND name=? AND about=? AND place=? AND state=''", who, about, scene.place["id"])
         person = old["id"] if old else world.add("person", who, about, hidden=secret, region=scene.land["key"], place=scene.place["id"])
-        world.learns(scene.ids, person)
+        scene.learns(person)
         until = world.now + (18 * HOUR - world.now - 1) % DAY + 1 + (days - 1) * DAY
         scene.party["data"]["interpreter"] = dict(id=person, home=scene.place["id"], pair=[local, mortal.region(one["data"]["region"])["speech"][0]], until=until)
         return f"({who}, {about}, goes along with {one['name']} to interpret until {clock_label(until)}.)"

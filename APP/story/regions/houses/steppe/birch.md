@@ -214,26 +214,22 @@ A drummer went out to bring a sick woman's soul across a river in the dark. The 
 is: a day spent talking a frightened shoulder soul down from the roof ring onto the right one of two men who wore each other's coats all winter
 words: talk\w*|call\w*|speak\w*|coats?|soul\w*|roof|listen\w*|persuad\w*|enter\w*
 begins: {name} steps over the threshold of the trial tent and takes a seat between two men in each other's coats.
-dice: WORD
 end: the little creature settles into the hollow above a collarbone and {host}, comes in under the ring with a bell in his hand
 ## The Low Smoke Hole | morning
 Two brothers sit with their backs to the fire, one in a long black coat and one in a short red one. A little white hare lies along the roof ring with its ears flat against the wood.
 A runaway horse frightened a soul off one brother's shoulder. It has taken the shape of a hare. At the first snow the elder gave the younger his long coat in exchange for the short red one. Now the soul knows both smells. Get it to lift its head and speak. A promise made to it has to be kept or it will run off for good.
 - The elder brother has come back to camp after a year of drinking. His wife calls to {name} to promise the hare that there will be no more drink in their tent. At the word drink it lifts one ear. The elder brother opens his coat just far enough to show them the neck of a bottle.
 - The younger man asks {name} to let his hound in. It runs to him at the sound of his voice and snarls at strangers. They could have the hare call it. The dog has been scratching at the flap since dawn and the hare has edged as far round the ring as it can go.
-+ A voice comes from the smoke hole in the very words somebody used to bring {name} out of hiding once. The hare asks whether it was safe to come out that day. It wants the truth before it will show its face. Among the people looking down through the ring is somebody who has only heard the story the other person told.
 ## The Coats beneath the Ring | noon
 The brothers have taken off their coats. Chuluut lays them one on top of the other under the smoke hole. In the patch of light the red wool is black with little hairs from the longer coat.
 Learn something that the soul remembers doing in the company of one brother alone. It can tell a story in either voice. The brothers must hear it and agree to let it settle where the candidate directs. The men can still work and talk with a soul missing. Ask them about the people they love and one has to think a long time.
 - The hare tells {name} about riding a stolen mare for three days and nights with a broken wrist. Both brothers deny the theft. The woman who set the bone is looking in through the roof. She offers to name her patient if {name} promises to take her to the mare's owner for the reward. A horse thief caught here gets a beating.
 - The brothers' mother asks {name} to sing a verse about the son who found her lost wedding ring. She taught it to the finder alone and the soul should be able to finish it. The younger man begs them to wait. He found it in the purse of the woman his brother is about to marry.
-+ The little hare describes a kindness {name} once did when they believed themselves alone. Both brothers claim to have seen it. The younger offers to tell what happened next if {name} will clear the tent first. The other brother says he has heard enough stories told behind his back. If he has to leave now he will take his coat and go home.
 ## The Shoulders by the Fire | evening
 The hare hangs by its forefeet from the roof ring. The fur on its belly parts with each breath. Below it the two brothers kneel so close together that their bare shoulders touch.
 The candidate must name the right man and talk the soul down before the fire goes out. It will jump once. On its own shoulder it sinks in like snow on a warm sleeve. On the wrong one it will cling for life, leaving the other man to be told each morning which people he loves. Either brother may still turn away.
 - The man {name} means to call has started to cry. He remembers how his little sister used to laugh and how badly he missed her when she died. He wants one more night without the weight of it. His brother has begun to move under the hare. He says he can carry the grief for both of them.
 - A horse breaks loose outside and the hare hauls itself up again. It begs {name} to swear it will never have to ride a runaway horse again. Its owner makes his living breaking horses. The last flame in the fire is burning blue and low.
-+ The soul wants {name} to tell it in front of both men about somebody they dearly wanted to come back and what they would have offered for one more day with that person. It believes nobody wants it that badly. The elder brother takes a breath to make an offer of his own. His wife is begging him to leave the herd out of it.
 
 # Bouts
 custom: no_weapons

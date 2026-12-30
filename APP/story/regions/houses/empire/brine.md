@@ -219,26 +219,22 @@ The miners on the dinner shift at Nine are trapped under a sagging roof. The coo
 is: a descent into shaft Nine with four companions to find the miner waiting below and bring all six back on one chain
 words: descend\w*|chain\w*|stirrups?|go down|salt well|shaft|wind me down
 begins: {name} takes the folded stirrup under one arm and puts a foot in the nearest of the five hanging over the hole.
-dice: BODY
 end: the last pair of feet touches the boards, the cover comes off the table and {host}, cuts the loaf with a hook knife
 ## The Neck of Nine | morning
 For a while the square of sky fits exactly over the square of water underfoot. Then the chain starts to turn. The wall comes in close, studded with the sawn ends of props, each wet on the underside.
 Five descend together. At each narrow place one must take the weight of the person below until their stirrup clears the rock. The last candidate carries the spare stirrup. A bare hand sticks fast to cold salt until somebody breathes on it. The winders stop on a call, but each stop leaves less daylight for the search.
 - The tallest candidate catches his hat beneath a prop. The chin strap tightens as the chain goes down. He begs {name} to kick the prop loose before it chokes him. A white wedge marks the timber that supports the platform where the spare crew stand. A halt might give him time to cut the strap.
 - A woman on the next iron has seen a leather bag wedged in the wall. She says it holds the wages of the men who sank Nine and offers {name} a half share for a push out towards it. The swing will carry the lowest hand right through a jet of hot brine.
-+ A miner calls through the speaking tube for the exact sum somebody once lent {name} to get them out of trouble. He is that person's son. He will cancel the debt if {name} pulls the chain that signals a death. His father is hiding from creditors and needs the whole Hollow to believe he died below. A false signal ends the trial.
 ## The Salt Drive | noon
 The floor cuts through straw soles. Light from the tube falls on a row of hollows in the salt where people have sat for years to mend tools. A little further along somebody is beating time with a heel.
 The last shift chose one miner to wait here for rescue. Sing the call down each tunnel and feel for the answering tug on the chain. The voice below can sing every answer but cannot pull iron. Anyone who offers it a ride must carry it in their chest. It can keep their voice for good.
 - A miner in a white smock pulls the chain and begs {name} to fasten the spare stirrup to his belt. From the dark behind him a woman calls out that he deserted his post a year ago and she is the one chosen. There is room for one more. The water is rising round both pairs of boots.
 - The answering tug comes through a wall of clear salt. A miner behind it beats the salt with a pick, water up to his elbow. The others ask {name} to put an ear to the seam and tell them where to hit. The seam runs beneath their feet. A wrong blow could drop all five into the water.
-+ Two chains lead into different tunnels. The singer begins a verse about the last time {name} had to choose who went first to safety. It stops just before the name of the person left behind. Sing that name before the other candidates and the voice promises to show the right tunnel. Try both and the daylight may run out.
 ## The Lift Through the Spray | afternoon
 Water comes off the ledges in sheets on the way up. The new weight brings the links tight together and there is barely room for a hand between a neighbour's wet chin and the iron.
 All six must clear the rim on one lift. The winders haul to the song from below. Whoever sings for a breathless neighbour bears that person's weight too. At the narrowest point the sixth stirrup must fold and its rider must come through in somebody's arms. A knee caught against the rock can be crushed.
 - The sixth miner's legs have cramped straight across the shaft. Another candidate will take his head if {name} takes his feet. They will have to turn sideways together to get him through the narrow gap. He is already singing the order to lower away. If the winders hear him first the team will lose its one lift.
 - A link opens at {name}'s shoulder. An iron pin through it would hold until the top. The miner above offers the pin from the knee of her wooden leg if {name} will carry her the rest of the way. Without the pin she cannot stand. Unless the link holds the last two riders will fall.
-+ Six feet from the top {name} hears a song from a place they once slept. The person who used to sing them to sleep always came in too early. So does the voice beneath their arm. It asks for a ride the last six feet. If it really is that person they are leaving them behind. If it is the singer below, it can take their voice for good.
 
 # Bouts
 custom: no_weapons

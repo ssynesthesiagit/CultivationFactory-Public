@@ -219,26 +219,22 @@ Eleven walls have vanished here as soon as they were finished. The masons need t
 is: a watch from dusk to dawn with nine strangers, holding the width of a broken gateway against whatever the fort will enter in its report as sheep
 words: hold\w*|gap|watch|stand\w*|take my post|line
 begins: {name} takes the end of the red string from the peg and goes out with nine others to stretch it across the break.
-dice: BODY
 end: ten fresh shields come up in the light, and {host}, goes along the back of the line touching shoulders
 ## The Broken Gateway | evening
 Both gateposts stand, with the holes for the bar still square in them. The grass comes level with the lower hinge. Behind, in a little depression in the ground, the villagers are settling down to supper.
 Snap the string against the ground to mark a red line. By dusk all ten must stand with their heels in front of it, shields over their knees. Together they must support the oak gate bar at chest height until dawn. Step back across the line and lose your place. Drop the bar and the village lies open.
 - The woman beside {name} is a head shorter than the others. She needs a second brick to stand on or the men on either side will have to carry her share of the bar all night. The only loose brick holds the lower hinge in place. She reaches for it and waits for {name} to nod.
 - A rider wants to drive six mares through before the beasts come. His sister waits behind {name} with a halter. If they lift the bar for him now he will brace it with his lance until dark. The other nine have barely got the oak up to their chests and two are already red in the face.
-+ Qiu asks {name} to remember the last house where they felt safe and how wide its doorway was. She can give them just that much of the line to hold. It is less than a full share. The two strangers at the ends will have to bear the rest of the weight until dawn.
 ## The Low Ground | midnight
 The grass has gone flat in a wide swathe coming towards the bar. The moon shows the wet backs of things moving below the heads of the grass. One of them has wool caught between its teeth.
 Keep the oak in its sockets. The red string now binds a split in one end. The beasts the fort calls sheep hunt in the low grass and bite at the first boot they can reach. A single bite leaves a leg useless until spring. A guard who crosses the red mark even on one good foot fails.
 - A mouth has closed on the boot of the end man. He wants {name} to pass the word to lift the oak together and let the whole head through where he can hit it. A second mouth has come up under {name}'s place, small enough to go through a stirrup, and is feeling along the seam.
 - A mason comes out of the grass carrying a stone big enough to block the hole under the bar at {name}'s feet. He wants the red string to pull it into place. That string is the only thing holding the split end of the bar together. A muzzle pushes through the hole beside his hand.
-+ A rider calls out the name of somebody {name} once left to face danger alone. They remember where it happened and why they went away. The rider says that person is lying wounded in the grass and begs them to come and help carry the stretcher. The other nine can barely hold the bar now.
 ## The Sunward Post | first light
 A blade of daylight comes through the eastern hinge and lies across ten pairs of legs. From the hollow behind the gate comes the scrape of shields being lifted off a cart.
 Hold the bar until a living member of the relief touches your shoulder. Some of the beasts can grow a human hand. Let one relieve you and it will take your coat and walk into your home. Turn to look and the people on either side must carry your weight. Those who hold until Qiu relieves them join the house.
 - The first hand down on {name}'s shoulder is warm, with a patch of callus from the trowel. The woman beside them has a hand on hers too. She says under her breath that both belong to the same arm. From behind comes Qiu's voice asking for the bar at once, before the socket goes.
 - The end man has fallen forward across the oak, fast asleep. The people coming up say to let him fall the rest of the way and take the weight between nine. His foot is hooked through {name}'s sling. If he goes over he goes with the shield, and the grass is standing up round him.
-+ From the hollow comes a sound {name} remembers waiting for every night before they could sleep. They remember who made it and why it meant they were safe. The woman beside them offers to take their weight so they can turn and look. Her knees are shaking. If she steps back she loses her place.
 
 # Bouts
 custom: ring_out

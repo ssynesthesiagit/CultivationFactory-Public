@@ -215,26 +215,22 @@ The carriers can't move into the sealed floor above, so Atapini has offered them
 is: a climb with a petition and a pot of water through nine ranks of living and dead kin to get the noon queen's answer before the pot comes down
 words: petition\w*|pot\w*|climb\w*|water|speak\w*|carry\w*|stairs?|landings?
 begins: {name} takes a full pot on a pad of wet grass and asks the first of the nine ranks for time to speak.
-dice: WORD
 end: the queen gives her answer, the waiting carriers lift down the pots, and {host}, winds a yellow cloth round each new cousin
 ## The Three Lower Landings | morning
 People who have slept on the steps are rolling their mats under their arms. Three ranks of living kin sit across the stair, with a space as wide as a pot between their knees.
 Every candidate carries a petition for a roof to shade the water carriers on their climb. At each landing persuade the kin sitting there to give up a little of their own time before the queen. A promise heard by three binds the candidate whether they pass or fail. Putting the pot down gives the floor to the next speaker and ends the trial.
 - A fruit seller on the first landing wants {name} to say that the shade will end at her stall. Customers will have to buy a melon to sit out the rest of the heat. She offers the time of all six people in her house. The carriers need the shade most on the stretch above her stall.
 - A father on the second landing is going up to ask the queen to let his daughter marry a man she knew in another life. He will give {name} his turn if they put her case with the carriers'. The daughter comes up the steps behind him and says she has only just got free of the man.
-+ A woman at the third landing knows the person who first gave {name} a place to sleep away from home. She offers her time for the story of how that kindness was repaid. The woman buys old debts. She has three witnesses beside her and will collect whatever part of the debt is still owing.
 ## The Three Jar Landings | noon
 Sunlight reaches the mouths of the funeral jars. Water runs down the insides in threads. At the fourth landing an old woman's chin appears on the rim and she calls for the next speaker.
 For the next three ranks the candidate must address the dead. Win a hearing at each mouth by explaining what the shade will do for the people in the jars. The dead have an hour together and can spend all of it in argument. Each time a pot is set down the speaker loses the rest of their time for good.
 - A dead mason wants {name} to ask for a roof of stone over the stair. He will give them the whole of his turn if they name his sons to build it. A carrier points to the cracks in the stair and says the weight of another storey will put the roof in her kitchen.
 - A dead queen at the fifth landing will grant {name} time if they promise to carry her down into the new shade each morning. She says the heat bakes the water out of her jar. The bearers show the candidate the marks of her weight on their shoulders. She has outlived four men who took that vow.
-+ An aunt in a yellow jar remembers what {name} once said about a person who had died. She asks them to say it again in the hearing of the dead. If they will, she will speak for the shade at the sixth landing too. The family of that dead person is listening. They ask for a full name so that they can bring a charge if they hear a slander.
 ## The Three Royal Landings | afternoon
 The sun has just passed the edge of the roof. On the seventh and eighth landings the living bearers have their hands on the jar lids. Above them the noon queen is sinking slowly out of sight.
 The last three ranks are the queen's bearers, her daughters and the noon queen herself. Win a pause from each so the queen can give her answer about the shaded stair. Either answer earns a place. If the pot slips or the queen goes under before the last word the candidate loses, and the carriers wait another season for a hearing.
 - The queen's bearers will hold off closing the jars if {name} asks for the shaded stair to be kept clear of sleepers. They want to bring their queens down it on feast days. Six carrier families have laid their mats there already. One mother points out the wet patch on the roof where they slept last night.
 - The youngest daughter tells {name} she can keep her mother up a little longer by pouring her own water into the royal jar. In return she wants the candidate to say that she alone spoke for the carriers. Her elder sister is listening. She commands the guard who will have to clear the stair for the builders.
-+ The queen asks {name} about a time somebody carried a burden for them without asking a price. If they name the person she will order that person paid out of the money set aside for shade. There is just enough time to tell her the name or to put the carriers' case once more.
 
 # Bouts
 custom: ring_out

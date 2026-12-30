@@ -219,26 +219,22 @@ The last man on the Lady's list sold captives after the fire. Today he rides pas
 is: a day in which the candidate has their own name ruled out of the village register and must tell the family at evening who remains
 words: strik\w*|struck|cross\w*|eras\w*|register\w*|rolls?|name|clerk|sign\w*
 begins: {name} steps under the white awning at the Last Mile Stone and finds the open book of their own village.
-dice: WORD
 end: the kin rise on the black steps to answer for the people they have heard, and {host}, comes down with the two halves of each slip
 ## The Registrar's Awning | morning
 Under the awning a clerk sits at each book with a brush wet with red ink. The people who came to see the candidates off are standing close to them while the clerks read.
 Each candidate names their village and asks the clerk to rule out their entry. The red stroke takes effect in the book at home at the same instant. A person crossed out loses the right to wages and a grave. Over the coming weeks most neighbours will cease to remember them. Once the stroke falls even the clerk will look past them.
 - A woman has come from home to ask {name} to take her debt on their shoulders before the stroke falls. The lender can never collect from a person the law cannot find. The clerk warns that the debt will pass to the next household on the page. Its owner has come along to wish {name} well.
 - A man in a good coat offers {name} a year's wages to let his own name be written in their place when the clerk rules theirs out. He needs a new birthplace to escape the levy. The clerk says the man will inherit every right that {name} had at home, including a share of the land when the next relative dies.
-+ The clerk finds the mark of the person who first answered for {name} when a magistrate asked whose child they were. He can spare that person the pain of remembering by drawing the stroke through both marks. They will forget {name} by evening. If the mark stands they will remember every day and have no right to claim them.
 ## The Bend in the Road | noon
 The morning crowd has gone. A file of tax men comes down the road and divides in two to pass the candidates. A dog runs out from the village and greets each of them in turn.
 Each candidate must find a living person willing to walk beside them to the house and say how they knew them before the red stroke. Officials can no longer see them. Ordinary people still can, though some already hesitate over the name. Without a witness a candidate must go on alone into the Empire without papers or protection.
 - The only person here who knows {name} is a man they saw selling another candidate's belongings while she stood at the book. He offers to walk up with them if they tell her the tax men took her bundle. She has come back for the coat her mother made and he has it under his arm.
 - A woman who shared the road with {name} agrees to speak for them. Her husband catches her by the hand. She must catch the last boat home to nurse her father. He begs {name} to take him instead. He has never met them and will need a story before they reach the steps.
-+ Somebody who knew {name} before they first had to earn their bread comes down the road. They offer to speak for them if {name} agrees to tell the family how that first wage was earned and who received it. The person who took the money is walking a few paces behind and calls out that they will pay twice the sum for silence.
 ## The Black Steps | evening
 The old families sit in order of descent on the steps where their halls once stood. They have set out bowls for the candidates and their witnesses. The rice steams in the cool air.
 The Lady asks each candidate who they are. Their witness must recognise the person in the answer. The family will take in somebody who admits to a hanging offence and turn away somebody who invents a kind act. A witness who disputes the answer must say why. A rejected candidate leaves tonight and the red stroke stands.
 - A candidate ahead of {name} describes pulling a woman alive out of a burning house. His witness says the rescuer died in the fire. He turns to {name} and asks them to tell the Lady what he admitted at the inn last night. He was the man who set the fire. The dead man's brothers are sitting on the lowest step.
 - The witness beside {name} has begun to forget them. He knows their face and nothing else. The Lady asks {name} to let the witness trace it with a finger to bring back the rest. The witness begs them to refuse. The last person he remembered that way was his wife and he has walked the roads looking for her ever since.
-+ The Lady asks {name} to speak of the person at home whose good opinion mattered most to them. Their witness knows one thing they kept from that person. The witness offers to keep it still if {name} will say before the whole family that they never want to go home again. The Lady waits with a bowl in her hands.
 
 # Bouts
 custom: ring_out

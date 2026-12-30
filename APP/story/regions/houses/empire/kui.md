@@ -218,26 +218,22 @@ Kui Dezong is crossing a raised road and one of its supports has cracked. He's t
 is: a descent to the dead miners to ask the price of one stone, settle its use and bargain for leave to carry it up
 words: bargain\w*|stone\w*|descend\w*|miners?|go down|climb down|weigh\w*|bid\w*
 begins: {name} steps off the guests' balance with a lamp and takes the stair down to the dead miners.
-dice: WORD
 end: the pan comes level, the dead call up the price they agreed to, and {host}, comes forward to witness the payment
 ## The Mouth of the Claim | morning
 The miners' lamps stand in niches above their heads. Each dead man wears the clothes he went to work in. They move along the chests to make room for the candidates to sit down.
 Every candidate must persuade one of the dead to offer a stone from his own claim. First the miner asks whom it will serve. He can hear a false use in the sound of the word against the rock. Anyone caught lying must work a year on his ground before trying again.
 - A dead man offers {name} a piece of the purest salt if they will take it to his wife. She must taste it to know he died finding the seam he promised her. A woman beside {name} says she is his wife and has married again. If she accepts a gift from him his brothers can reclaim her dowry.
 - Two miners ask {name} to choose which of them owns a stone lying across the line between their claims. The owner can sell it and send the price up to his people. One man sank the shaft. The other died widening it to bring the first man out. Their sons sit on opposite sides of {name} waiting to hear.
-+ A miner asks {name} what became of the first money they ever earned. He offers them a stone worth a hundred times that sum if they will put it to the very same use. He will send his son along to see it done. The last other miner with stones to sell is closing his chest.
 ## The Price Below | noon
 A shaft of daylight reaches the white floor for just long enough to see the colour of each stone. Across the gallery the waiting miners open their hands and the bargaining begins.
 Each miner names a price in money or service. A candidate may offer something else until the daylight leaves the floor. An agreement spoken twice binds both parties. If a candidate promises work they cannot do, the miner may take that much work from the people who raised them. Those who walk away empty may go home free.
 - The miner asks {name} for one day above ground in their body to see his daughter married. He says he will give it back before the feast is over. His daughter has come down with the guests. She begs {name} to refuse him. The man she means to marry was the foreman who ordered her father into a falling gallery.
 - A dead woman asks {name} for the price of a good coffin. The man who sells them has followed the candidates down. He offers to meet the price himself if {name} will bring him the next ten families who lose somebody in the mine. His plainest coffin costs a labourer a year's pay.
-+ The miner knows the name of somebody who once paid a debt for {name}. He will take that person's promise to stand surety again instead of silver. He wants an answer now and there is no time to go up and ask. If the person refuses, the miner will have a year of {name}'s own labour.
 ## The Pan at the Top | evening
 The candidates step up out of the last dark stair into the red light of the setting sun. The pan in which each stood this morning hangs above the street. The whole town can see the beam.
 Each candidate must name the use and price of the stone before the keeper weighs them again. Every grain they cannot account for stays on their shoulders for life with the weight of the whole rock it came from. They can give the stone back before the beam settles and lose only their place.
 - A porter has collapsed under a load beside the pan. The keeper tells {name} there is just enough salt in their stone to bring him round if they put it under his tongue now. The miner below agreed to a different use. He will hear a new offer if somebody can shout all the way down the shaft.
 - A woman waiting at the balance asks {name} to claim the dust on her husband's coat as part of their stone. He came up from a shift unable to stand straight and will never work again unless somebody finds a use for the dust. The miner below will want a second payment. The beam is slowing.
-+ Someone in the crowd calls out the use {name} once made of something entrusted to them by a friend. The keeper asks whether the friend ever learnt the truth. She will take their answer on oath before the town or let them walk away without the stone. A runner is waiting to carry their exact words to the friend.
 
 # Bouts
 custom: no_qi

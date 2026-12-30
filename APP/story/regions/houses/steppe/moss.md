@@ -214,26 +214,22 @@ Saivi has heard the ice walking south under the grazing herd. The does are still
 is: a drive into the larches with a tooth the length of a tent, a turn between the trunks and a run out again with the long outer curve still white with frost
 words: driv\w*|hitch\w*|sledg\w*|deer|larch\w*|tooth|tusks?|take the reins|turn\w*
 begins: {name} takes the plaited reins and steps up behind a tooth so long that the team is already among the trees.
-dice: BODY
 end: the last of the ivory clears the larches, the buyers bend over the frosted curve, and {host}, comes to run a finger along the underside
 ## The First Two Trunks | morning
 The growers have drawn tall larches out of the saplings they brought on sledges. The first pair stand just far enough apart for the load. The ivory curves out over the left runner and back again.
 The frost drivers have put a skin of hoarfrost on the outer curve of each tooth. A rub against bark shows dark and costs the candidate their place. Keep the team at a walk to the first stopping place. Somebody on foot may guide a deer. The candidate must stay on the runners with the reins in hand.
 - A young doe in the traces of {name} keeps turning towards a man beside the first trunk. He says he raised her from a calf and offers to take her head through the narrow place. The owner calls from the back that the man took a pair of deer away with him last time. He will hold the driver responsible for this one.
 - The driver ahead has come off the runners. Her team stands still at a word from her and the tip of her load lies across the track of {name}. She begs them to push it clear with the nose of their sledge before the judge sees her on the ground. Both teeth are white all the way to the tip.
-+ A guide by the first tree calls the greeting {name} used to hear when they came home tired. Somebody who once said it to them has sent a parcel to be put into their hands alone. The guide leaves with the buyers at noon. He must squeeze between the ivory and the tree to reach {name} and the deer are gathering speed.
 ## The Deep Turn | noon
 In the middle of the stand the track doubles back round a larch with two stems. At the turn the lead deer must pass so close to the back of the sledge that the driver can touch her nose.
 Turn the team without stopping in the bend. A deer that stops here will start to graze on the moss round the roots and pull the others in after her. The driver can get a slower turn by dragging a boot. A heel caught under the runner can leave them lame for life. A bare patch on the outer curve ends the trial.
 - The driver behind {name} has lost a rein. The lead deer comes up alongside with the end dragging close enough to catch. The driver begs them to hold it until she gets her team round the turn. The extra pull will take both sledges towards the same trunk. If the rein goes by it will slip under the runner of {name}.
 - A carver who bought the tooth on the sledge of {name} sees a pale join in it as the point comes round. He begs them to hold the load still while he scrapes at the seam with a nail. The seller is about to ride away with his money. The first deer has already put her nose down to the moss.
-+ On the forked larch {name} sees a letter fastened with the mark of someone they once failed to meet. A guide calls from the other side of the track that the letter gives another time and place. He promised to burn it if {name} rode past. They can just reach it by leaning over the ivory as the outside runner begins to lift.
 ## The Last Reach of Shade | afternoon
 A thin line of sun lies across the way out. Ahead of it the teeth that have come through stand in a row on their sledges. Each has a long dark streak where the host has tested it.
 Drive out before the frost goes in the sun. The wind under the trees keeps it white up to the last trunk. From there a team at a trot can reach the shade of the waiting line in time. A dark patch even on the underside of the curve costs the driver their place and the hire of the team.
 - The team ahead of {name} has stopped in the last shade. An old deer has gone down and the driver begs for a push to get the sledge off her hind foot. There is room to pass on the sunny side if {name} takes the slope at a gallop. The driver has both hands under the runner and cannot hold it up much longer.
 - A woman runs up with a hide she offers to hold over the tooth of {name} on the last stretch. In exchange she wants to ride on the back of the sledge past the men waiting outside the wood. They have come to take her home to a marriage she has refused. She is carrying a pack heavy enough to slow the deer to a walk.
-+ The last gap opens onto a party of buyers. One of them calls out what {name} was once willing to do for the price of a meal. He offers to buy this tooth at twice its price if they will stop long enough for him to tell his friends how it turned out. The owner of the tooth promises half the extra money to {name}. The shade ends at the buyers' feet.
 
 # Bouts
 custom: no_weapons

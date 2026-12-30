@@ -219,26 +219,22 @@ The tiger tattoo that guards the house leapt onto a visiting wrestler during his
 is: a night on the long bed dictating a true picture of oneself to the master of the needles, one line at a time
 words: needles?|lie down|picture|tattoo\w*|ink|long bed
 begins: {name} lies down on the long bed and tells the woman with the wren where the picture is to begin.
-dice: WORD
 end: the shutters come open all along the street and {host}, holds up a piece of clean linen for the first print
 ## The First Stroke | nightfall
 The bed runs right up to the window. Outside people are taking the last of the dry shirts off the line. A square of warm skin is washed clean and the first needle taps on the rim of the pot.
 Ask the candidate what the picture should show. For every line they must name the deed that earned it. Truth takes black. Claim somebody else's deed and the line rises in a white scar. They can start again on fresh skin but the scar must stay visible for life. Everyone at the window can hear what they say.
 - A fisherman offers {name} a line from the great catch tattooed on his arm. He will tell Tazumi they hauled the net together. All he asks is the space below the picture for the name of his new shop. The other candidates are watching to see whether a witness can make a false line take black.
 - The wren on Tazumi's lip runs down the needle onto {name}'s skin. Tazumi offers to leave it there as the first line of a true account of tonight. A man at the shutter calls the bird by name. It belonged to his condemned brother and he needs it to name the man who hired him before the sentence is carried out.
-+ The ink spreads into the shape of a tool {name} once borrowed to do a job they could never have finished alone. Tazumi asks who taught them to use it. Naming the teacher will give that person a claim on half the wages. Leaving them out means claiming the whole job before a needle that leaves a scar for every lie.
 ## The Turn of the Body | midnight
 The pillow goes round to the other end. The flesh round each line has come up in a bank and the cloth under the cheek is gritty with dried black. There is a fresh listener on the sill.
 Ask how each creature in the picture moves and what makes it stop. The needle follows those words exactly. A beast given leave to bite can bite its wearer. For a still picture ask what holds it in place. A line fixed across a joint will stiffen it for life unless the wearer leaves room for it to bend.
 - A dog tattoo sniffs along Tazumi's hand towards {name}'s picture. She asks permission to draw a fence before it strays across. The only place for a straight fence runs across the nearest joint. She can leave a gap so the joint will bend freely, but the dog is already trying to squeeze through.
 - A quarryman at the window offers to turn {name}'s pillow. On the other side is the wet print of his own trial. He asks Tazumi to join the pictures at the hands. On alternate days each wearer could borrow the strength of the other's right hand. He needs both hands at dawn. Tomorrow {name} would have to work with one.
-+ Someone outside repeats the very words a visitor used the night {name} had to decide whether to open a door to them. Tazumi offers to draw the door with a bolt in memory of that choice. She asks {name} to say which side they stood on and who had the bolt. The visitor is listening for the name of the person who shut them out.
 ## The Name Underneath | first light
 Tazumi changes to a finer needle for the last line. People stand on the opposite bank with polished mirrors to catch the morning light and throw it into the shop. Every hair on the new work stands up separately.
 Ask for the final stroke and the names of those who earned it. A deed claimed goes on the right arm. A debt of help acknowledged goes on the left. Tazumi presses linen to the work. A complete black print that matches the account heard at the shutter wins a place. Anyone sent home keeps the picture and every debt they admitted.
 - A washerwoman recognises a stroke in {name}'s picture. A dead carpenter used it to sign his work. His daughter asks to hang both prints together in the window to prove his school still has a pupil. She offers half his tools. Tazumi asks when {name} studied under him and waits with the needle poised.
 - A pupil who has spent the night mixing ink for {name} asks to make the last stroke. She needs a customer to speak for her before she can open a shop at home. She offers {name} her first year's work for nothing. The needle in her hand is shaking. Tazumi says a broken line will spoil the print whoever made it.
-+ There is room below the picture for the person who taught {name} to bear pain. It brings back the first wound they had to endure under that person's eye. Tazumi asks whether to show the hand that dressed it or the hand that gave it. The washerwomen know the face. One has promised to bring any accusation straight to the judge.
 
 # Bouts
 custom: no_weapons

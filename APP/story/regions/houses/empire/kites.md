@@ -219,26 +219,22 @@ A black kite with a spotter aboard hangs fast above the Peg. Take the centipede 
 is: a journey up on the belly of a silk kite, over the two streets of Long Tether and down again inside a white furrow
 words: kites?|fly\w*|flight|go up|take off|launch\w*|string\w*
 begins: {name} lies face down on a strip of canvas between two paper eyes and feels the men at the wing tips start to run.
-dice: BODY
 end: the plough comes round to see on which side of the furrow the feet have come to earth, and {host}, trots behind it with a roll of blue cotton
 ## The Run | morning
 Through a hole under the chin the grass comes past in little jumps. The seat smells of tallow. At the first long pull the whole weight of the body comes to rest on a strap the width of two fingers.
 Fasten the seat with one hand and give the word to run. Every pound the flier hid at the weighing drags ten times as hard on the heels once the kite starts moving. A runner may take the extra load and keep it. At the furrow the runners let go even if the nose is still down.
 - A runner offers {name} the loop of cord round his waist. He wants a ride high enough to see where his company is posted before he joins the levy. He promises to haul for them all summer. His weight was never counted at the weighing. His big brother on the other wing is getting out a knife.
 - A long splinter starts out of the spar beside {name}'s cheek. The runner there offers to put her thumb over it till they are up. The last person to call a halt for a new spar paid for a whole length of mountain cane, she says, and she can manage very well with the other thumb.
-+ At the weighing {name} kept back a keepsake from the home they once left in haste. Now it drags their heels through the grass. The woman running beside them recognises it and offers to take it. She will be entitled to keep it for good. The white furrow is only a few strides ahead.
 ## The View Over the Wall | noon
 The wall is a scratch across the grass. A little way below, the man who has been telling everybody that the wind is excellent is being very sick into the pocket of his coat. There is room to turn over.
 Climb out of the sling above the highest pennant and sit astride the spine. At this height anything a flier watches closely comes near enough to touch. Two fliers watching the same thing draw together. Stare down in panic and the kite dives into the turf before the crew can haul it back.
 - A man stealing a piebald horse looks straight up at {name} and holds a finger to his lips. A rope still hangs round his neck. The owner on a kite nearby offers half his herd if {name} will keep looking at the thief until he comes close enough to catch.
 - A woman astride a white moth kite calls to {name} to watch the kitchen smoke with her. Her seat is slipping and she needs another kite close enough to climb onto. The edges of her wings are set with the little glass teeth used to cut enemy lines. The first teeth are level with {name}'s strap.
-+ Across the grass {name} recognises the house where somebody once hid them from pursuit. The same family still lives there. A map maker on a green kite begs them to keep looking till he can draw the way in. He offers a share of the price. His buyers are the men who came looking that night.
 ## The White Furrow | evening
 A red rag travels up the string and sticks against the buckle of the seat. The earth smells of turned sods even up here. At the end of the turf the innkeeper has climbed onto his roof with a fork.
 The red rag gives leave to cut. Bring both feet down in the white furrow or inside it. Cut early and the upper wind can carry the kite over the village. Cut late and it dives nose first. Passengers can drop into the inn's straw. A flier who lands still tied to the reel fails.
 - Below {name} the reel has broken loose and is rolling downhill with a man clinging to the rim. His mates signal for an immediate cut to save his hands. The wind is still blowing away from the field. To reach the furrow from here {name} would have to skim the roofs of both streets.
 - The ox lies down on the only turf inside the furrow that {name} can reach. Its driver waves them towards the bare earth outside the line. He holds up a bag of silver to pay for another trial. Behind him his son is trying to drag the ox away by the horns.
-+ A voice calls from the crew below. It belongs to the person who begged {name} to stay the last time they left home. They make the same promise now, to take care of everything if {name} will just hold on. The line draws the kite straight towards them. The nose begins to dip.
 
 # Bouts
 custom: plain

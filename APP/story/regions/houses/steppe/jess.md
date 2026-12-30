@@ -211,26 +211,22 @@ An eagle took a fort's offer for horses off a courier. A second letter in the sa
 is: a young eagle's first flight at two couriers who change coats in a hollow, to take the fox tail off the plain sleeve and spare the blue
 words: fl(?:y|ies|own|ight)\w*|eagles?|birds?|gloves?|couriers?|sleeves?|tails?|hood\w*|lure
 begins: {name} pulls on the long glove at the Bare Glove and holds a wrist out for a young eagle.
-dice: BODY
 end: the young eagle comes to the glove with the fox tail and {host}, steps between the two horses with the hood maker beside him
 ## At the Last Perch | morning
 The eagle stands a little taller than the rest on the last perch. Her pale feet close and open round the leather. The hood maker has left the last stitch loose so the knot inside will come out easily.
 Take the eagle onto the glove and ride with her hooded to the practice line. A jess is a short strap tied to a bird's leg. Hold both between two fingers until she has settled her weight. A sharp pull frightens her. If she refuses the wrist twice the hood maker takes the owner's knot out and the candidate goes home.
 - The bird steps onto the glove and immediately leans towards the woman behind {name}. She fed the eagle all spring and says she will come along for the first mile to quiet her. Chimedbat warns that a bird who sees the hand that raised her when she first comes off the perch may go back to it at the end of the trial.
 - A bell has slipped down between the eagle's foot and the glove. The man who made it asks {name} to give him time to work it out. He has to lift her weight off the glove to do it. The hood maker will count a lift as one refusal. The edge of the bell is already cutting through the leather.
-+ The hood maker recognises a knot {name} learnt from somebody who once took them in. She asks if she should put it inside the hood in place of the camp knot. The person whose sign goes there will hear of every good flight the bird makes and be liable for every purse she takes. The woman has the needle threaded.
 ## The Hollow | noon
 The two couriers ride abreast with a fox tail pinned to each right sleeve. One wears a blue coat and one undyed felt. For an instant at the lip of the hollow the eagle can see both horses from the glove.
 Let the bird see the blue of safe conduct, then cover her eyes with a hand until the riders go down into the hollow. They will exchange coats there. Ride after them fast enough to see both come up. Lose sight of either and the bird may follow the horse she first saw under the plain coat. A touch on blue ends the trial.
 - The courier in blue is riding a grey that will bolt at the sound of a bell. He asks {name} to stop and wrap the bird's bell in wool before he changes coats. In the hollow the horse will belong to the plain sleeve. If it bolts when the eagle comes down there will be an empty saddle under the fox tail.
 - One courier drops a coat in the hollow and the other shouts for {name} to ride down and pick it up. The cloth lies under a horse's feet. The rider has a bad knee and will be out of work if the company learns he cannot get down. The eagle is pushing hard at the hand over her eyes.
-+ The courier who comes up in blue has the face of somebody {name} once had good reason to follow. He recognises them too. He asks them to ride up level so he can explain why he took the road he did that day. The plain sleeve is already half a field ahead and the bird has begun to spread her wings.
 ## The Long Stoop | afternoon
 Both riders are coming round into the wind. The tails lift straight out behind them. The little silver bell on the bird's leg rings once against the glove and her weight begins to come off the arm.
 Free both jesses, raise the wrist and send the eagle down on the fox tail pinned to the plain sleeve. The two riders changed coats in the hollow. Follow the cloth. A bird called back in time can try again before the couriers reach the last perch. A torn blue sleeve costs the hunting family the year's pay for teaching the birds safe conduct.
 - A fox breaks cover just below the couriers. The eagle turns in the air to follow it. A beater calls to {name} to throw out the liver to bring her back. It is the only reward they have for getting the tail and a bird that has eaten her fill may sit for the rest of the day.
 - As the eagle folds her wings the rider in plain felt shouts to {name} to call her off. His coat has caught on the high back of his saddle. A pull on his sleeve will bring him down under his own horse. The rider in blue has a knife ready if he can get close enough. The two tails are almost touching.
-+ As the bird comes down, somebody in the ring calls {name} by the name they were given when they first tried to earn a place among other people. It is the voice of the one who sent them away. The eagle knows that voice well enough to turn her head. The caller holds out a glove and offers to bring her in for them, once more in their old service.
 
 # Bouts
 custom: ring_out

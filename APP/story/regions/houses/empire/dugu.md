@@ -218,26 +218,22 @@ An army in retreat wants to break the bridge behind it. Hundreds of families are
 is: the passage from the foot to the head of the long table in a single evening, through the hands of every guest who sits at it
 words: tabl\w*|sit\w*|eat\w*|wrestl\w*|walk\w*|climb\w*|bench\w*|dine|supper
 begins: {name} eats a hot cake at the foot of the table and steps between the first two benches.
-dice: BODY
 end: the Host sets down his cup and {host}, leads the survivors of the last embrace up to his chair to swear
 ## The Benches in the Yard | afternoon
 The evening meal begins with the last sun still on the yard. The table goes up the stair in broad wooden steps. On either side a hundred diners roll back their sleeves.
 Candidates must pass between the facing rows of diners at each break in the table. At each step the diners link arms across the way. Wrestle through or persuade them to part. A candidate pulled down to sit on a bench joins the diners for the rest of the evening and can try again next year.
 - A man with his arms linked through his sons' elbows calls {name} close. He will open the way if they can get his youngest son out with them. The young man wants to try for a place and his elder brothers need him at home to work their father's land. Both brothers have their feet braced against the table.
 - A woman at the first bench has put out a hand to {name}. She has lost her footing on the step and the whole weight of the bench is pulling her down. If they take her hand and she falls backwards they will land in her seat. The paving below the step is bare stone.
-+ A guest knows {name} by the way they turn sideways to get past a larger person. He learnt that move in the very place where they did. He asks them to tell the whole bench who first gave them cause to use it. He will break the line for an answer. Someone at the far end has risen to listen.
 ## The Tables of the Seventeen | evening
 Under the great roof the seventeen families sit in the order in which they gave up their toll houses. A strip of floor just wide enough for one foot runs behind each bench.
 Each family may send one wrestler to bar the strip. Candidates can take the wrestler by any hold they please. To set a foot outside the strip is to owe that family a season carrying loads up the pass, even if the candidate wins a place. A wrestler who touches the floor outside must do the carrying instead. Landing on a bench is safe.
 - The wrestler barring the way for {name} is an old porter in a coat patched at both shoulders. He says another season on the road will finish him. If they let him step aside without a fight he must surrender the coat and the pension that comes with it. He asks them to throw him towards the bench.
 - The next family offer {name} safe passage if they drive the wrestler before them over the line. They want his labour for the harvest. His wife is sitting above the strip with a purse open on her knee. She will pay twice the wage for him to come home tonight.
-+ A porter calls out the name of somebody whose burden {name} once refused to share. That person has since had to sell a season's work on this very road. The porter offers to give them their freedom if {name} steps off the strip and takes their place. His employer holds out the contract across the bench.
 ## The Host's End of the Table | nightfall
 There are chairs here for the main line. One stands empty beside the Host. The sound of the evening song comes up to this end of the hall a little after the mouths have opened.
 The last three diners stand to embrace each candidate in turn. A candidate must get free of each embrace with both feet still on the floor and touch the Host's chair before the song ends. Anyone lifted clear is carried back to the yard. Anyone who claims the empty chair beside him must answer to his sons for sitting in their sister's place.
 - A cousin embraces {name} and says into their ear that the man behind him has a knife for the Host. He wants them to throw him across the table onto the man before the last verse. If he is mistaken the two of them will have laid hands on a guest of the house in front of all his kin.
 - The woman who takes {name} in her arms is shaking with the effort of keeping her feet. She says this is the last evening her sons will let her stand here if anyone gets past her. She offers them a year's private teaching to let her lift them in front of the family. The last verse has begun.
-+ The last embrace brings back the parting at which {name} most wanted to be asked to stay. The Host sees the change in their face and offers to send for the person they left. His riders leave at the end of the song. To give them the name {name} must turn back towards the stair and risk missing the last chance to touch the chair.
 
 # Bouts
 custom: no_weapons

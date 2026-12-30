@@ -217,26 +217,22 @@ Three burning ships are riding the incoming tide towards the palace deck where t
 is: a day on the quay to sell a shipload of sailcloth for enough to cover every expense, telling the whole truth about the cloth
 words: sell\w*|sale\w*|cargo|cloth|quay|ship\w*|bid\w*|bargain\w*
 begins: {name} goes down between the Ivory Bollards and breaks the seal on the first bale of sailcloth.
-dice: WORD
 end: the last ferry casts off and {host}, walks down the quay to settle with the crew
 ## The Open Hold | morning
 A little trading ship lies between the tusks. The sailcloth in her hold smells of warm flax on top. Lower down, where the bales have rested against the hull, there is a smell of salt.
 Each candidate has a ship of ten bales to sell by evening. A hundred silver covers the cloth and voyage. The crew must receive at least that much. The candidate may name an asking price but must keep the crew's figure private. A sailor goes round with each buyer to hear the faults declared. Conceal one and the buyer may return the entire purchase at sunset.
 - A sailor shows {name} a salt line halfway up the bottom bale. He will wash the cloth and hang it out so buyers can see how much strength it has lost. He needs the quay for the whole morning to do it. A buyer sailing at noon offers twelve silver a bale for every dry bale laid out here now.
 - The crew's youngest hand has sewn her wedding dress from the end of a roll. She offers {name} a bolt of finer cloth from her own chest to make up the length before inspection. Her mother says the bolt is her whole dowry. The first buyer is coming down with a measuring cord and has offered full price for uncut rolls.
-+ The mark on a bale brings back the first place where {name} earned something by their own labour. A merchant knows the mark too. He offers to buy half the cargo at a handsome profit if {name} will tell the crowd how workers there were treated. The person who gave them that first chance is here buying cloth for the same workers.
 ## Under the Long Awning | noon
 The buyers sit in the shade while candidates hold the cloth up to the sun. Through the finest sailcloth one can just make out the flags hanging from the Duke's balcony.
 At noon candidates can sell on a promise to pay. The Duke advances the silver at once and takes the buyer's name. If the buyer fails to pay, the candidate who vouched for them must serve aboard a ducal ship without wages until the debt is clear. The crew's hundred silver must be covered by evening. Speaking that sum aloud ends the trial.
 - A widow needs three sails to take her late husband's boat out tomorrow. She asks {name} to accept her promise to pay after the catch. The men who sailed with him are going aboard another boat at the end of this meal unless she can show them the cloth. Her husband's last three voyages earned nothing.
 - A merchant offers {name} enough for the remaining cloth to settle with the crew. He wants to be the only man here with canvas when the fishing fleet comes in for repairs. Across the way a girl is taking small coins from every fishing family to buy one bale between them. She needs another ten minutes.
-+ A buyer who knew {name} before they came here tells the sailors of a promise {name} once made and what came of it. He wants them to tell their side before he will take their word about the cloth. He has silver for every bale left. Behind him a rival begins offering his crew cheaper sails.
 ## The Evening Settlement | evening
 The crew sit along the edge of the quay, each with an open purse. The last customers come back from their sailmakers carrying the pieces they have cut from the corners of their purchases.
 Every buyer has until the ferry casts off to return cloth for a fault the candidate failed to name. A lie proved before the crew ends the trial and the candidate's right to trade here. An honest mistake can still be put right by finding another buyer. All ten bales must be sold and a hundred silver lie before the crew.
 - A captain brings back a bale with a long cut through it. His sailmaker tells {name} privately that his own knife slipped. The apprentice who stood beside him will lose his place if the master is blamed because they are father and son and must leave together. The crew are counting out the money for a refund.
 - A woman offers double for the last bale if {name} will carry it aboard the ferry. The ferryman calls out that he has room for the cloth or the litter of a sailor going home to die. The woman needs the canvas tonight to put a roof over a crew whose lodging burnt down this morning.
-+ The last buyer asks for the name of somebody who once took a risk for {name}. The buyer will take the last bale now if {name} signs that person's name as guarantor. If the cloth fails at sea that person will have to answer for the lost ship. The ferryman has lifted the first rope off its tusk.
 
 # Bouts
 custom: no_qi

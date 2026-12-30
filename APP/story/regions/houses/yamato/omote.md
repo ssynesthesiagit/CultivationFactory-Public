@@ -219,26 +219,22 @@ Every year we dance the fall of the castle with real blades. The dancer who hold
 is: one night wearing a dead ferry captain's mask, answering every call of her name and persuading her to give back the use of your body at dawn
 words: mask\w*|put on|wear\w*|dead stranger|take the face|fitting stool
 begins: {name} sits down on the stool and feels a cool brush go round each eye.
-dice: WORD
 end: the last knot slips over the ear and {host}, holds out a square of white silk for the face
 ## The captain's landing | evening
 A low stage in a pool has a boat drawn up against it. The face smells of the oil men put on oars. The inside of the lip is worn into little scallops by a woman's teeth.
 The mask belongs to Toba Tsugumi, who ferried twelve people out of a flood. Tonight the survivors act out the crossing on a stage. Give the candidate her name alone. They must answer every call of it in her voice. Silence lets her take control of one limb until dawn. The passengers will hold the living wearer to any promise the captain makes.
 - An old potter calls to Captain Tsugumi. He paid for a seat that went to a richer passenger and survived by clinging to a roof. He wants {name} to refund the fare in front of the others so they will know he had a right to board. It comes to the whole of a new retainer's first pay.
 - A woman calls to Captain Tsugumi with one foot on the boat. She wants {name} to let her take a roll of bedding aboard. The boat will sink under the extra weight even in this shallow pool. A duck puts its head out of the folds. She says it was all she saved and begs them to find something else to leave behind.
-+ The man holding the bow rope once saved {name} from a fatal fall. He recognises their hands. He calls to the captain to admit that he held the ferry steady while she boarded the last passenger. His neighbours have called him a coward since the flood. He will say who is behind the mask if {name} refuses to clear his name.
 ## The twelve at supper | midnight
 A small table stands for each passenger. The eaters lift the lids together and a wall of steam goes up between them and the place of honour. The face has warmed to the skin all along the jaw.
 At supper each passenger names something they lost. Choose one thing the captain threw overboard to make room. Let the mask show the candidate the moment it hit the water. The owner wants an admission before witnesses. The clerk tattoos any promise of repayment on the wearer's living arm and the debt stands after the mask comes off.
 - A joiner calls on {name} to replace his tools. His right hand is bent for good round the shape of a handle. The value of his chest would feed him for a year. The clerk has the chest under the table and will open it if {name} asks. The joiner begs them to spare him the shame of showing whose mark is on the tools.
 - A woman with an empty bowl asks {name} to say why she has no rice. She paid her fare with the rice for her father's funeral. She wants it back so she can bury him at last. At the far table the man who ate it offers to pay {name} a silver to say it went overboard.
-+ The clerk unwraps an object just like one {name} once had to sell to get by. It bears the very mark they put on it before the sale. The buyer asks the captain to name the thief who brought it aboard. The mask remembers picking it up on an empty quay. Telling both stories would clear the captain and give away the name beneath the mask.
 ## The dry side of the face | first light
 The pool has drained through a grate. On the boards where the boat lay is the print of a keel in black slime. Akinari has set down a basin of warm water with a cloth floating on it.
 Ask the captain to dismiss the crew for the night and say her full name one last time. Akinari then asks who is beneath the mask. Answer with the wearer's name and return the wood to win a place. Answer as Tsugumi again and lose the place and the sight of one eye. The captain will see through it for life.
 - A young oarsman kneels in the mud and asks {name} to release him from the oath to serve the captain tattooed over his heart. He wants to go home and marry. His intended shows the matching oath over her heart. She promised to work out his years if he left early and has three winters of towing ahead of her if he goes.
 - Tsugumi asks {name} to hand her mask to the man on shore. He is her brother and has promised to burn it so she can rest. Akinari says only a mask returned intact to the house earns a place. The brother holds out both hands. The captain has begun to close the wearer's eyes.
-+ In the basin {name} sees their own face at the age when they first wished to be somebody else. The person who made them feel that way is in the crowd. Tsugumi offers to speak to that person for them and say everything they could not say then. To let her speak they must answer once more as the captain and surrender an eye.
 
 # Bouts
 custom: ring_out

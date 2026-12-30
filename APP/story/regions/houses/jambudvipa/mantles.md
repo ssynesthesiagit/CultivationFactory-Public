@@ -211,26 +211,22 @@ The highest grain store has climbed clear of three posts. A crew of packers is t
 is: a fight through the change of government to launch the first wagon of the grain caravan on its wheels and tie it to a rising warehouse before the musicians stop
 words: wagon\w*|float\w*|launch\w*|moor\w*|brawl\w*|ramp|caravan|climb\w*
 begins: {name} takes a place at the first grain wagon as the musicians strike up and the two sets of captains fall upon one another.
-dice: BODY
 end: the last drum falls silent, the captains dust each other down, and {host}, comes aboard to see how the grain has travelled
 ## The Foot of the Exchange Ramp | morning
 In the clear sun above the closed land gates a flute player takes a breath. At his first note the drivers swing their belts and the sailors come down the ramp behind a wall of round shields.
 The ships have called the brawl because the land gates shut. If Varuni calls rain, exchange the carter's tally for a ship token before climbing. Until then only sailors carry tokens. Take the first wagon up the ramp through both fighting parties with its load sealed. A hand caught stowing loose goods gets put off for the year. Nobody stops the team.
 - A sailor knocked down in front of the team catches at {name}'s ankle. He can crawl clear if they give him a moment. The drivers behind have lowered their wagon poles to push the load uphill. If {name} blocks a wheel the next pole will go through the wagon's watertight belly. The near mule lifts a hoof over his face.
 - A woman on the customs stair has just spotted her husband riding on the grain. He has taken a blow to the head and cannot hear her. She begs {name} to pull him off before the sailors use their hooks. The driver shouts that the man is the only one up there holding the load on. The back rope has parted.
-+ The clerk calls out the name of somebody who once paid for {name} to make a journey. A fee for that journey is still owing. He will strike it out if {name} gives him their carter's tally now. Otherwise he will collect it from the person who helped them. Without a tally there will be nothing to exchange when Varuni calls the rain.
 ## The End of the Road | afternoon
 The road goes straight into green water. A drummer walks backwards down the slope until only the red top of his turban shows above the drum. The sailors have got behind the wheels to push.
 Pull the pins that free the team and drive the wagon into the channel with all four wheels on. The tarred wagon body will float if the grain stays level. Unpin too late and the mules go under. With a ship token one may call for a tow. Without one the storm ropes come up out of the water and catch the nearest ankles.
 - A mule has caught her bit in the next bridle and both heads are going down together. The driver begs {name} to cut through the cheek strap. The only blade within reach is the one a sailor holds across the line keeping the grain level. He wants {name}'s place aboard for his brother in exchange for the knife.
 - The rear wheel rides over a stone and the grain shifts to the left. A heavy sailor offers to climb on the right to balance it if {name} will swear him half their first season's wages. He can swim away as soon as the wagon floats. The lower edge of the wagon is already taking water.
-+ A voice from the crowd calls out the name of the first person who ever taught {name} a trade. The speaker learnt from the same hands. He begs {name} to show the old grip that will get him out of a storm rope before the wagon pulls away. To reach his ankle they must leave the front of the wagon to a driver who cannot swim.
 ## The Posts of the Grain Store | evening
 The warehouse floor rises past the level of the wagon. The last musicians have climbed onto the roof to keep playing. Hands covered in tar reach down through the widening gaps between the floorboards.
 Get a rope through a ring under the moving floor and back aboard before the last verse ends. Every hand still on the wagon who has made fast a line wins a place. A short rope will stand the wagon on end as the floor rises. Anyone in the water between the floor and a post can lose an arm.
 - The woman at the next ring has a rope a yard too short. She asks {name} to splice theirs to hers so the two can make one safe line. Harini counts a line only once. The woman offers to give {name} the place if they swear to send half the wages to her father until the next rains.
 - A boy on the roof has dropped his father's flute into the wagon. His father offers {name} a silver piece to throw it up before the drum starts. Without the flute the last verse will take twice as long on the drums alone. A candidate trying to get her arm out from between the boards begs {name} to keep it just a little longer.
-+ The diver holding out the last free ring knows {name} from a time when they let somebody else take the blame. She wants to hear them own up before the crew while the musicians still play. If they do, she will hold the ring steady. If they refuse she will let it swing back beneath the rising floor.
 
 # Bouts
 custom: ring_out

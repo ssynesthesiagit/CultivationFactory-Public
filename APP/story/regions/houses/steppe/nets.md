@@ -214,26 +214,22 @@ The whole camp can hear someone crying out in the fog behind the fish racks. The
 is: a swim out to two horses with a capsized hide boat between them, to turn the boat right side up and bring it ashore with the net still full of fish
 words: swim\w*|wade\w*|div\w*|boats?|horses?|right\w*|nets?|rope|water|push off
 begins: {name} goes down the Wet Rope into the water until the last knot slips through their fingers and they have to swim.
-dice: BODY
 end: the keel touches ground, the splitters run down with their baskets, and {host}, takes the wet end of the net
 ## The Ends of the Ropes | morning
 The swimmers have drawn a long arm of water up to camp, deep enough to swim a horse even over winter ice. Beyond the ropes two black ears go under and two white ones come up.
 Each candidate must swim to a pair of horses towing an overturned boat. The horses will take a swimmer on their backs to rest once touched. Anybody who takes a line from a rescue crew is out of the trial. Helping another swimmer is allowed. The cold can take the use of the hands for good.
 - A candidate ahead of {name} has lost the feeling in her hands. She begs them to put her arms over their shoulders for the last few strokes to her team. Her father says she can come home only as a fisher. The crew watching from a boat has begun to throw a line. If she takes it she goes back alone.
 - The white horse ahead of {name} has swum out of her breast strap. The horse on the other side is towing the boat in circles. A rider calls to leave the mare to him and make for the black. He means to sell her tonight if she will come to his call. A swimmer who brings her back must take her place in the traces till she settles.
-+ A rider keeping pace with {name} on the bank calls out the name of the person who first taught them to keep going when they were frightened. He wants news for that person's family and offers to carry a message back without charge. He is turning inland at the next bend. Talking costs breath and the team is getting further away.
 ## The Belly of the Boat | noon
 The teams stand belly deep in a shallow stretch where the horses rest until noon. The upturned hide drums against their flanks. Under it a net full of fish pulls the boat down.
 At the signal the horses swim off the bank. Each candidate must dive for the free edge of the net, draw it tight and turn the boat by pulling down on one side. The far side comes over hard enough to break a jaw. A cut mesh loses the catch and the place in the clan.
 - A man comes up for air beside {name} with a hand caught in the net. He was diving for an earring under his wife's boat when the trial crews tipped it over. He begs them to leave the mesh slack while he works free. The fish are already nosing out over the slack edge.
 - The horses start at a cry in the fog. A boat has gone over beyond the black horse and the rider swimming out to help wants {name} to turn theirs under his drowning brother. The man is within reach of the rising edge. If he catches hold he could drag the whole net out with him.
-+ As the boat tips, {name} sees something they once gave away in the hope of being forgiven. It lies caught in a fold of the hide. The fisher on the bank calls out that he bought it yesterday. If {name} can reach it before the boat goes over, he will take it back to the seller with a message. The net is slipping.
 ## The Shallow Run Home | afternoon
 A smell of hot butter comes down from the racks. The horses are blowing hard and the fish have all gone to the low side of the boat. The near edge is level with the water.
 Keep the net full until the keel grounds. Swimming beside the boat eases the load but leaves a cold hand to keep the net shut. Climbing in means bailing with the other hand all the way. Fish over the side belong to the watching crews. A candidate who loses the catch must buy another before trying again.
 - A rider wades out beside {name} and begs for the one large pike in the net. His mother needs the oil from its liver for her eyes. He offers a string of small perch to make up the weight. To get the pike out they must open the net on the low side, where all the fish are pressing to get out.
 - At the first touch of fog a cry comes from beyond the bend. The rescue boat beside {name} turns back at once and its captain asks for their black horse to tow a boatful of tired swimmers. With only one horse the catch must go the last stretch under oars. There is one oar in the bottom of the boat and the blade is split.
-+ A face that {name} remembers from the last place they slept hungry looks down from a cart at the water's edge. The driver remembers too. They ask {name} to say who got the last of the food that night, loud enough for the others on the cart to hear. If the answer clears the driver of theft they will wade in and steady the boat. The horses are stumbling.
 
 # Bouts
 custom: first_blood

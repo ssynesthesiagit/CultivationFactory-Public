@@ -219,26 +219,22 @@ The puppet who plays the villain in The Landlord of the Rain has missed his firs
 is: a night's employment as the bearer of the Landlord's umbrella, from the lighting of the first lamp at dusk to the putting out of the last at dawn
 words: take\w* (the |a )?part|role\w*|umbrella\w*|play\w*|act\w*
 begins: {name} takes the umbrella bearer off the peg and Green Pip puts a little wet paper umbrella into their free hand.
-dice: WORD
 end: the last lamp goes out in a curl of black smoke, and {host}, comes round to the front to ask for the player's name
 ## The Bill of Parts | evening
 Rain has just started off the eaves in thick drops. A little man in a black silk hat stands on the ledge under the board. His coat is dry down to the tips of the tails.
 Keep the little Landlord dry and answer everyone as his servant until dawn, even when he blames the servant for the rain. Each time the player breaks character the leather puppet gains control of one of their joints for life. A player whose puppet can walk without help has lost the part.
 - The Landlord tells his tenants that {name} sent the rain that ruined their grain. The tenants have brought a sack of it. If the bearer names the man who really ordered the rain they can go free. Otherwise the tenants mean to send them up the hill with the sack. The Landlord orders his servant to take the blame.
 - A tailor catches the umbrella over {name}'s hand. Seven bearers have worn his coat without paying. He offers to mend the leak above the Landlord's hat if {name} will give him their first night's wages. Otherwise he will take back the coat now. The Landlord has begun to feel the rain.
-+ The puppet on the next peg is the person who once ordered {name} to hurt a friend. It gives that order again, using the friend's own name. The Landlord says he will dismiss any servant who works for two masters. The puppet offers to tell the audience what {name} did the first time unless they obey it now.
 ## The Interval | nightfall
 Behind the cloth the players sit about in their own voices eating rice out of paper twists. The little wet umbrella has grown to the size of a cartwheel. The last of the audience has gone out for tea.
 Keep playing the bearer whilst the others eat. The last line of the play is written on a rib of the umbrella. Only a paying spectator seated to watch counts as an audience. Say the line before the actors alone and the troupe will turn the bearer out for good.
 - An old actor has lost his place just before the last line. If he cannot finish the play tonight he will lose his part on tour. He asks {name} to read the words aloud for him. He has a copper ready to pay for a seat but the empty front bench is across the stage and his cue has come.
 - A cook brings {name} a bowl of hot rice from the inn. The Landlord says his bearer eats only what falls from the master's chopsticks. The cook has gone hungry to bring this supper and asks for the bowl back empty before he leaves. The Landlord is watching from his place by the fire.
-+ Behind the umbrella somebody calls {name} by the name they used on the night they ran away from home. It is the person who took them in. They ask for shelter again tonight, this time for themselves. The Landlord orders the bearer to keep the umbrella over him alone. Water is running down the visitor's face.
 ## The Empty Theatre | midnight
 The benches smell of orange peel and wet coats. The lamps are going out one by one along the rail. In the last circle of light a little servant with one knee bent is waiting for the rain to stop.
 Keep the Landlord dry until dawn. If he goes inside, guard the umbrella. The little servant can take over the part by getting under it and answering in the player's voice. Once it takes the part it takes the player's knees for good and goes on tour at first light.
 - The Landlord has shut himself in the lamp box and calls for {name} to pull the latch. The little servant is at the foot of the umbrella waiting for the bearer to let go. It takes both hands to lift the latch. Oil has begun to leak from the box onto the Landlord's shoes.
 - A woman in a wet cloak has paid to sit on the last bench till dawn. She asks {name} to speak the last line now so she can catch the last wagon home. The line dismisses the bearer on the spot. If she misses her wagon she will have to walk the mountain road alone.
-+ The Landlord brings out a puppet of {name} on the day they first earned money of their own. He asks the bearer to show the little servant how they did the work. If it learns another trade it can leave them their knees. To teach it means speaking of a life the bearer never lived.
 
 # Bouts
 custom: plain

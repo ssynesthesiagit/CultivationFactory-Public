@@ -165,20 +165,17 @@ Bring down the last watcher before the fork splits.
 is: reading the grass from two poles lashed high in a fork
 words: rattle|watch|bird|warn|tower
 begins: Sil shows {name} where deer leave grass swinging and hungry rain leaves bare stems.
-dice: BODY
 end: {host}, sends the bird after the warning
 ## The Grass | dawn
 The lower bones shake.
 Read the stems below the fork.
 - Rain flattens a patch.
 - Deer cross higher up.
-+ A path leads to {name}'s old home.
 ## The Two Banks | morning
 Bare stems run down to the east ferry.
 Send the hungry storm call east.
 - A boat turns west.
 - A trader offers a boatload of salt for a delay.
-+ A friend of {name} begs for one more trip.
 
 # Bouts
 custom: ring_out

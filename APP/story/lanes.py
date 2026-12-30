@@ -206,7 +206,7 @@ def water(scene, marks, many, planned, how):
             scene.world.change(item["id"], **fields, state="" if left else "gone")
         elif left:
             who = scene.world.add("item", f"Water skins of {one['name']}", holder=one["id"], region="desert", **fields)
-            scene.world.learns(scene.ids, who)
+            scene.learns(who)
         used = min(many, held + need)
         out.append(f"{one['name']} drank {used} {'skin' if used == 1 else 'skins'} of water and has {left} left." if used else f"{one['name']} had no water.")
         if many > held + need:

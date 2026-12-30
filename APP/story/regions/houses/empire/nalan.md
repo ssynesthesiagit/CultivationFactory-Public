@@ -207,26 +207,22 @@ Officers loyal to the Duke's exiled son have flown the old ducal banner over the
 is: an evening under glass as the guest of a family that can give a person a summer in a dream and take the very memory of home in payment
 words: guest\w*|visit\w*|accept\w*|porch|carriage|entertain\w*|sup\w*|dance\w*|enter\w*
 begins: {name} steps onto the carpet at the Carriage Porch and gives the footmen an account of what they have brought.
-dice: WORD
 end: the last carriage draws away and {host}, unfolds the apricot coats over his arm
 ## The Carriage Porch | evening
 A footman kneels to shake the road dust out of each hem. His companion reads aloud what he has written about each arrival, down to the last copper in a purse.
 The footmen take an account of everything each guest brings, including the name they answer to and the memories they hold dearest. A guest may ask to have anything sealed in the strong room. The footmen hand it back at the last dance. Anything given up during the entertainment has to be won back by then.
 - A candidate surrendered his pearl to hire a coat after the footmen counted his things. The tailor will return the pearl only if he buys the coat. The candidate asks {name} for enough money to buy the coat outright. He can repay them tomorrow. The footman has already counted their money.
 - A young woman came on her father's horse and the footmen entered it against her name. A groom needs it to fetch a physician for her father. To keep the horse here she asks {name} to give him their place in the carriage going back to town. Those who give up a seat must walk home through a crowd of creditors at midnight.
-+ The footman asks which memory of home {name} would most hate to lose. He can keep it safe through the dancing. To do it he must tell the whole story back to them, here before the other guests. The dancing master is coming down the steps to take the first party inside.
 ## The Floor of Inlaid Birds | nightfall
 The ladies of the house stand up for the first dance. Behind each stands the servant who carried her in infancy, dressed this evening in silk as fine as her own.
 Every guest must dance once. A partner may ask for a gift while the music lasts and the musicians can be paid to go on all evening. A guest who answers a request with a better offer may leave the floor at the next turn. Walking off alone forfeits the invitation to swear.
 - An old lady asks {name} for their next dance as well. She is afraid to go back to her seat where her sons are waiting for her to divide the estate. The footman with the keys to the strong room has called for anyone who left valuables there to come and claim them before he locks up for the night.
 - A dancing master turns {name} towards a guest whose stolen jade clasp lies open in his palm. He needs somebody to put it back on her belt before she misses it and dismisses her maid. He offers to end the dance at once. The guest has already begun to search her maid's sleeves.
-+ The partner in {name}'s arms asks to be taught the first song somebody sang to comfort them when they were small. Her own son is leaving for the border at dawn and she wants to give him a song for the road. She can take it straight out of their memory, or they can sing it here before the court.
 ## The Last Landing | midnight
 The barge lies level with the white stone landing. Sleepers lie in pairs under the silk awning. One by one they sit up and reach for the person who was beside them in the dream.
 Each guest must wake from a dream of their own choosing and give the footmen the same account they gave on arrival. The people in the dream may offer to keep a memory in return for something the guest wants more. If the guest agrees, even the Duke cannot get it back once the barge casts off.
 - A fellow guest wakes weeping because he gave the boatman the memory of his daughter's face for an hour with his dead wife. The boatman will return it if {name} gives up an hour of their own dream. In that hour the person {name} came here to see is due to arrive.
 - The footman counts a silver piece short in a sleeping woman's purse. He asks {name} to wake her before the barge leaves so she can ask her partner for it back. She paid the silver to finish saying goodbye to her husband. He has just begun to answer her.
-+ Someone {name} once wronged is sitting beside them in the dream. They will give {name} the words of forgiveness they longed for at the time if they may keep the memory of what happened. The footman on shore is reading that very passage of the account aloud. The rope slips through his hand.
 
 # Bouts
 custom: ring_out

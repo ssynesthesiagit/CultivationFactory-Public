@@ -224,7 +224,6 @@ A wall of bone raised across the plain to stop a charge has cut off the last gra
 is: the run under truce
 words: flag|breach|surrender|spear
 begins: Orun puts a white flag into the hands of {name}.
-dice: BODY
 end: {host}, fastens a red coat over the candidate's shoulders
 
 ## The Oven Yard | dawn
@@ -232,21 +231,18 @@ A baker lays two little armies out in flour beside a row of cakes. The men on th
 Learn the offer well enough to give it in one breath. The men will lay down arms where they stand if their wounded can leave first. Choose a clear lane for the stretchers and show the baker how the rear rank will know to stop when the front has seen the flag.
 - A driver has already set his cart across the lane to load bread. He tells {name} the men at the rear haven't eaten since yesterday. Move him now and they'll be climbing hungry again. His horse can take a stretcher either side.
 - The baker folds the white cloth and shows {name} a second hand on the back. It's the bloody print of a man too weak to come down a ladder. The captain wants his name before anyone promises to carry him.
-+ The little wall has a gate just like one {name} once got through by giving a false name. A man at the fire remembers the name. He offers to carry it up as a word the enemy will know if they can tell him who else got out that day.
 
 ## The Ditch Run | morning
 Two lines throw blunted spears. There is a wet slap every time one catches a runner in the coat. Orun shows the candidates the mark a blunt head left in his throat before he gets them down behind the lip.
 Carry the flag high through the ditch. A raised white flag stops the men who see it. There is a blind turn under the wall. Get word round it before the first spear goes through the breach. You may call on a runner from either side. A man who has yielded is under your care from the instant you hear him.
 - A spear pins the hem. A man on the far bank sees {name} pull and puts his foot on the shaft to help. His own captain takes the movement for the start of a charge. A white scrap will do if it can be seen above the lip.
 - A runner falls across the path. He has the breath knocked out of him. His hand closes on the ankle of {name} and he starts making the sign for terms. The next man over the lip has his head down under a shield. He can't see either of them.
-+ A call from home comes from the wrong line. It's the call a friend of {name} used to get them out of a tight place. Somebody in the opposing file has the answer wrong. Orun asks if the voice is good enough to send his own men round the turn on its word.
 
 ## The Climb to Terms | noon
 A woman on the wall holds out her empty hands. She has left her sword on the parapet. A pair of hands in the next slit is feeling along the stone for the hilt.
 Bring her down before the horn. Get the empty hands seen and the flag over her before the first spear enters the gap. The moment she gives up the wall she is safe under the law even if the horn goes while she is still above. Bring her all the way to the foot of the ladder to claim the coat.
 - She has a broken knee. She can slide with a belt under the bad leg. The only belt long enough belongs to the man holding the ladder against the wall. He needs {name} to get a foot behind the rail before he unbuckles it.
 - The ladder loses a rung. It drops past the ear of {name} and strikes a helmet below. The climber on the other side thinks the woman threw it and reaches for the sword. He will listen if somebody can show him the pale break in the wood.
-+ She wears a coat patched like the one {name} once wore. She knows who did the sewing. The last letter she got from them is inside the lining and she asks {name} to put a hand in and take it before the guards search her. From below it will look very much like reaching for a weapon.
 
 # Bouts
 custom: no_weapons

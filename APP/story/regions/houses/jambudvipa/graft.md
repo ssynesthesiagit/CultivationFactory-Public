@@ -211,26 +211,22 @@ A tree has drawn the cord tied to its long life fruit so tight that the sleeping
 is: a hearing before the tree judges for a plum still hanging from its mother's bough, with a root across the wall in the next garden
 words: plum\w*|argu\w*|hear\w*|plead\w*|inherit\w*|claim\w*|wall|root\w*|tag\w*
 begins: {name} steps up to the Plum Wall and asks to speak for the fruit.
-dice: WORD
 end: the judges give the plum its share of ground, and {host}, sets out the little boards for the new patches
 ## The Plum Wall | morning
 The purple skin has split. Out of it a white root goes down into the onion bed on the other side. Both gardeners have brought their families and the onion grower has brought a spade.
 Each candidate must get a copper tag round the new shoot and persuade three witnesses to hear it named before the onion grower digs. Until it has a name he can grub it up as a weed. Whoever names it before the tag goes on loses their chance to speak for it again.
 - The onion grower offers to put the spade away if {name} calls the plum by his mother's name. She left her onion bed to the next girl in the family to bear it. His daughter of twenty is standing behind him. She says very distinctly that it is her name too and this bed is all she has.
 - A tree judge offers {name} an old copper tag already bent to the right size. The onion grower has begun to dig and the new wire needs filing before it can safely go round a shoot. The number on the old tag belongs to a living tree whose keeper will be charged with selling the same tree twice.
-+ A woman at the wall knows the name of somebody who once gave {name} shelter. She will call her two sisters over to make up the three witnesses if the plum is named for that person. The clerk warns that the court will send for the namesake to stand surety for any damage the roots do.
 ## The Onion Bed | noon
 The sun is on the wall now. The leaves of the mother tree hang down on either side of it. The onion grower has pulled the earth away far enough to show a second white root.
 Candidates must win the plum the right to inherit ground in both gardens. The tree judges let each speaker call one witness to say whether the plum fed on both sides before the rains. Only then can it inherit both plots. A witness caught lying forfeits their own garden to the injured party. Each gardener may interrupt at will.
 - A woman who weeds both gardens tells {name} that she put a bowl of water under the plum to coax it across last summer. She can prove how long the roots have been there. Her master the onion grower has promised to turn out whoever helped the tree across. She asks for a place to sleep before she speaks.
 - A crow offers to swear for {name} that he saw the root go down last summer. He was a man then. The judges will take his word if {name} can get him to give his former name. He owes a year of hard labour under it and begs them to let him fly away instead.
-+ The onion grower recognises {name} from an occasion when they took somebody else's side in a quarrel. He has brought the person who lost. He offers to concede a strip of ground if {name} spends their only call on that person so the judges can hear what it cost to lose. That leaves nobody to prove the plum took root in time to inherit the other half.
 ## The Court of Two Soils | evening
 Each gardener stands barefoot in a box of his own earth. Between them the judges have put a third box with a little of each soil in it. There is room for one pair of feet.
 Whoever stands in the third box speaks for the plum. To finish, name an heir who will tend both plots when the plum dies and get their assent before the judges close their leaves. A candidate who offers their own name must do the work in person for life, even if the court sends them home.
 - The onion grower's daughter will take both plots if {name} gets her father to release her from a marriage agreed this morning. He has already spent the wedding money on a new sluice. The groom offers to release her himself if the judges will let him take the sluice away tonight. The onion beds will go under water.
 - A man with a coil of copper wire volunteers. The clerk tells {name} that the Spare Heirs report plants dead and sell the offspring, and this is the third time today he has seen the man. The volunteer offers to put his own house up against the plum's survival. A woman on the path says that he rents it from her.
-+ A judge asks {name} to think of someone who once trusted them to keep something alive. A relative of that person has a garden here and stands at the back of the court. They will take the inheritance if {name} tells the judges what became of their charge. They have waited a long time to hear it, and the leaves are folding up.
 
 # Bouts
 custom: ring_out

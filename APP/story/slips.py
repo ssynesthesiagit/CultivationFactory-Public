@@ -95,7 +95,7 @@ def card(one, item):
 
 
 def meant(scene):
-    return {f"Read {item['name']}": ("train", f"read jade slip {item['name']}", "qi at the brow") for item in held(scene)}
+    return {f"Read {item['name']}": ("train", "read study decipher brow", "qi at the brow") for item in held(scene)}
 
 
 def _place(scene, kind):
@@ -142,7 +142,7 @@ def read(scene, marks, item):
     kind, gives, data = row["kind"], row["gives"], one["data"]
     reader = one["name"]
     if not one["body"]["level"]:
-        helper = next((p for p in [*scene.living, *scene.people()] if p is not one and (p["body"]["level"] if "body" in p else mind.level(p))), None)
+        helper = next((p for p in [*scene.living, *scene.in_view()] if p is not one and (p["body"]["level"] if "body" in p else mind.level(p))), None)
         if not helper or kind not in WORDS:
             return None, "(It takes qi to read jade.)"
         reader = helper["name"]

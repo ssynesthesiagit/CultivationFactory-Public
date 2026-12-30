@@ -209,26 +209,22 @@ The bank above the harbour has slipped on a bed of wet clay. A whole ripe crop i
 is: a raid on the tax boat for the empire's silver alone
 words: steal|tax|boat|silver|board
 begins: {name} slips over the rail of the cutter as the patrol turns. Something soft brushes the sole of one foot and gives a little hiss of surprise.
-dice: BODY
 end: {host}, checks the wages and ties on a red sash
 ## The Guard Walk | evening
 A sentry walks the deck every thirty breaths. He counts them on his fingers behind his back. At the end he stands a moment with his face to the high fields.
 Cross to the pay hatch without raising a cry. The boards over the pay room have a hollow sound. A worn strip of carpet runs along the way the clerk goes when he wants to get past the sleeping men.
 - A dog wakes under the rail. Its teeth have closed on the end of a line looped round a little brass bell. It offers the free end to {name} for a pull.
 - A sailor hangs a wet coat over the hatch. A hard square of copper in the pocket rests on the catch. Below the rail a swimmer puts a hand up for it.
-+ The guard sings a song {name} learnt at home. He hesitates at the very place where someone at home always put in a verse of their own. His fingers keep counting.
 ## The Two Purses | midnight
 Two purses bear the same imperial seal. One has a damp ring under it. The other lies on a scrap of cloth meant to keep silver from knocking against the boards.
 Find the wage list. Leave every sailor what they earned. The stamp goes on both before the pay is handed out. A mark beside a name shows who has been to the table already.
 - A sailor has taken an advance. He gave the coin back for a seat on the next boat home. The clerk has put a seat against the name of another man.
 - The list is pinned beneath a sleeping hand. A dark line from the little finger to the wrist is all that shows of the last sum. The finger moves down a line when a man calls out in his sleep.
-+ A familiar name on the list owes {name} money. The sum beside it would settle the debt to the last copper. A little drawing shows what the wages are going home to buy.
 ## The Silver Going Out | first light
 The patrol has turned towards the sound of a boat rubbing against the cutter. There is room under the rail to pass one purse through. Below it a rower holds up his cap to keep the silver from sounding when it falls.
 Get the empire's share off the cutter. Leave the pay where each sailor can find it when the hatch comes up. The watch changes as soon as the tops of the fields turn red.
 - The cap has a hole. A coin rolls down the oar towards {name} with a fresh bite in it and a rower's mark on the rim.
 - A hand comes up beside {name} with the copper from under the rudder. The swimmer wants the price of the next inspection out of the purse before the boat moves.
-+ The man taking the purse has the same scar across his palm that {name} once watched somebody stitch by lamplight. He whispers the price they agreed on that night.
 
 # Bouts
 custom: no_weapons

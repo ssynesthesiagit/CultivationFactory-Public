@@ -219,26 +219,22 @@ The unclaimed candle has burnt down to one bead of fire after eighty years. Feed
 is: a day to spend in Dripping Lane, a candle to pour for oneself and an account to give to the stranger whose flame will light it
 words: pour\w*|candle\w*|wicks?|light mine|take a mould|dip\w*|tell my day
 begins: {name} takes a hollow reed from the rack and a dry length of cotton from the woman under the hooks.
-dice: WORD
 end: the two flames part and hold steady, and {host}, opens a little packet she has been keeping warm on her knee
 ## The Empty Mould | morning
 The women on the porch are running white cotton between their palms. A long wick hangs from every hook. One has a little knot at the lower end for the bit of the day already spent getting here.
 Set a cotton wick straight in a hollow reed. Find a worker willing to pay a full mould of wax for an hour's help. Each promise puts a knot in the wick. Break a promise and the wick bends at the knot. When the flame reaches that bend it burns through the side and dies.
 - A night nurse offers {name} a mouldful of wax in advance to read to a sick man while she gets an hour's sleep. He catches {name}'s sleeve and begs them to promise to stay until his daughter comes. She is already a day late. If {name} waits past noon the workers will close the pouring house before they arrive.
 - A maker of wax doubles offers a full mould for a morning of sitting still with a pleasant look on {name}'s face. Yesterday's sitter lowers a cloth to show a smile she can no longer relax. Unless {name} agrees to sit now, the maker will use her face again and the smile will last another day.
-+ A worker reminds {name} of the hour of help they promised somebody before they left home. That broken promise has bent their wick and the flame will die at the bend. Her son goes that way tomorrow. He will make the promise good if {name} does his work this morning. That leaves only the noon hour to earn their wax.
 ## The Lip of the Pan | afternoon
 The wax in the shallow pan is clear enough to see the pattern of the brick beneath. A small flame moves under the lip. The woman beside it has a wet rag round each of her thumbs.
 Explain how the wax was earned, pour it down the inside of the reed and split the reed away when cool. A boast leaves a hollow in the candle. The first flame to reach it will go out. A truthful second telling lets the worker melt the wax for another try, if time remains.
 - The woman beside {name} burns her hand and drops her pan. She begs them to catch the wax in their empty mould. There is just enough to fill it. If they help, she will have a candle but {name} will have to find a new reed and set another wick before the wax in their pan cools.
 - A man's wick catches fire while it is still wound round his wrist. He begs {name} to pinch out the flame with wet fingers. The worker offers a knife instead. Cutting the wick costs him the whole morning's work. Pinching it will leave {name} with blistered fingers for the pour.
-+ A little figure floats up in the wax in the very posture of somebody {name} once kept waiting while they spent an hour on themselves. The worker offers to lift it out if they tell her how they spent that hour. Leave it there and the stranger who lights the candle will see the waiting face.
 ## The Borrowed Flame | nightfall
 On stools in the lane sit people with their evening work on their knees and a light apiece. A girl turning a cuff inside out has her needle stuck upright in the wax. At the far end the stone deer are black.
 Ask a stranger for a light and tell them how the day was spent while the wicks touch. A lie uses up the stranger's candle instead of the candidate's. The stranger may part the wicks at any time. Unless they agree the day was well spent and let both flames stand apart, the candidate fails.
 - A warden offers {name} a light. A pin in his candle will fall into a brass dish when the wax melts that far. The sound will wake a prisoner for his execution. His wife is running up the lane to say goodbye. She begs {name} to hold the hot pin in place while they speak. If they let it fall now she will be too late.
 - A woman reading a book of medicines offers {name} half her stool. She wants to hear only what part of the day they would gladly spend again. Her finger is halfway down the page. Unless the answer fits in one sentence the light will fail before she can read how much medicine to give her husband.
-+ The stranger names somebody who knew {name} before the journey here. That person told her about a day when {name} promised to sit with a sick friend and spent it elsewhere. She asks whether they have kept such a promise since. Her fingers are ready to part the wicks. A lie will cost her the light she needs to get home.
 
 # Bouts
 custom: ring_out

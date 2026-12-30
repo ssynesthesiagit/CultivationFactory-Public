@@ -219,26 +219,22 @@ The Emperor orders the Levy home every year. Read his order aloud from the hillt
 is: a forced march under full pack from one morning to the next, with a share of the company baggage and a hill to take before breakfast
 words: march\w*|pack\w*|fall in|hill|enlist\w*|join the column
 begins: {name} steps into the two boot prints burnt into the recruiting table and takes the straps of a full pack over both shoulders.
-dice: BODY
 end: the blue cloth runs up the staff and {host}, calls everyone who reached the crest to collect a day's back pay
 ## The Remount Road | morning
 The road is still cool through the soles. There is a pack on every back and a piece of the camp between every two packs. In front a blue plume goes up and down above the dust.
 Reach the ford by noon. Each pack holds the weight its owner claimed to be able to carry, rounded up to the next sack of millet. Help a neighbour carry their load and earn the right to set their pace. Anyone given an order may demand that the giver do it first. Stragglers get their fare home in millet.
 - The sergeant orders the file to run uphill. He took the top sack off his pack at the first bend. The pair carrying a marriage bed ask {name} to make him run with his full load first. His sack is under a limping recruit on the cart, keeping a broken leg still.
 - A recruit offers {name} a seat on the baggage cart for the last mile if they carry his half of the tent pole till noon. His brother drives it and will honour the bargain. Sergeant Pan is taking the names of everyone who rides. They will carry the sick through the night.
-+ The bootmaker runs up with a letter from the person who asked {name} to stay home the day they left to enlist. They remember the promise they made at the door. He can read the answer aloud at marching pace or lend them his bench to read it alone. The last file has just passed the bench.
 ## The Long Verse | midnight
 A hundred throats are singing about a duck on a pond and have been for the last two miles. It is the verse with a rest in it. Men are sleeping on their feet in the rest.
 Keep step through the third ford. Whoever sings the next line leads until somebody answers. When everybody breathes together each marcher has the strength of the whole column. A break in the song leaves each with only their own strength in deep water. Get all the baggage to the foot of the hill together or turn back.
 - An answer to the duck song comes from the wrong bank. The front file turns towards it and steps into water six feet deep. The woman ahead of {name} can sing them back to the shallows if {name} takes the lead halfway across. Her pack is already afloat and the current is pulling them apart.
 - The cook on the near mule sleeps with a ladle in his hand. At every step boiling fat tips towards a recruit's neck. The recruit begs {name} to call a halt. The last person who called one had to sing the column back into step alone for a mile with a full pack on.
-+ The bass behind {name} sings about the time they were ordered to leave somebody behind. He gets every word of the order right. Now he is out of breath and the file is marking time in the mud. They need {name} to finish the verse by telling them whether they went back.
 ## The Lost Hill | first light
 The flag at the top is a pair of blue drawers turning gently on a long pole. The slope is slippery with trampled millet. Somebody has laid a good breakfast just beyond the crest, to windward.
 Take the crest from the File Mothers and raise the blue pack cloth. Everyone must carry their full pack and share of baggage to the top. The mothers obey any order the giver carries out first. The last marcher can still pass. Anyone below the crest when the flag rises goes home.
 - Two file mothers have taken the tent pole and sit on it across the path. The man at the other end from {name} wants an order to drop everything and charge. He says he can get the packs up afterwards. On the crest the fastest pair in the file have the cloth in the rings already and are hauling away.
 - An old File Mother with a red knot offers {name} a bargain. Carry her to the top and the other mothers will carry the sick. She has taken off her boots to save weight. The recruit beside her cannot get up under his pack. On the crest the first pair are tying the flag on.
-+ The last straggler falls to his knees below the crest. {name} remembers the day they fell behind and waited for somebody in front to order a halt. Fei offers to pass that order down the whole line if {name} will go back first. A File Mother has her foot on the flag rope. She is about to lift it.
 
 # Bouts
 custom: plain

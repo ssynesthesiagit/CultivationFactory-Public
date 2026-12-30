@@ -219,26 +219,22 @@ The lowest iron hoop holding the crater together is tearing. Carry a new length 
 is: a day and a night with five other candidates over the open crater, working the bellows and hammering an iron tyre for a cart wheel
 words: bellow\w*|hammer\w*|forge\w*|take a seat|weigh\w*|tyres?|join the team
 begins: {name} puts a leg over the last empty saddle and the foreman kicks the prop away.
-dice: BODY
 end: the tyre slides down the measuring post, tight enough to peel a fine curl off the wood, and {host}, holds out a cake on his hammer
 ## The First Heat | morning
 Six hands carry the candidates uphill on the weighing beam and fit it across the bellows. Heat comes through the saddles so fast that a man goes along the row wetting them with a bucket.
 All six ride the beam up and down to get the fire high enough to take the iron. The first team to turn in a sound tyre gets the choicest shift for a year. A rider who takes weight off a sore place gives the next rider twice the kick. A hard kick can put a hip out for good.
 - The woman behind {name} has put her hip out. She begs {name} to push it back on the upstroke so the team can keep riding. A slip could cripple her. Calling the foreman gets her a surgeon and the whole team a rest, but the crew next door already have their bar in the fire.
 - A seam in the bellows is opening. The first rider asks {name} to jump off and hold the leather together while he sews it. Five riders can keep the fire going, but the beam will come down within a hand's breadth of {name}'s head. Stopping to mend it will cost them their lead.
-+ The man with the bucket reminds {name} of something that broke in their hands long ago and the person left to pay for it. He wants to hear before the whole crew who made good the loss. Until he hears it he will leave their saddle dry. The hot wood is beginning to burn through their clothes.
 ## The Long Bar | evening
 The bar comes out white in the middle. Nine pairs of tongs lie open on the floor with the names of previous owners down the shanks. There is room for one pair of heels between the block and the drop.
 Each candidate must take a turn holding the bar with the tongs and a turn hammering it round. When the colour fades they must risk losing time to heat it again or strike cold iron and risk a flying scale in the eye. The first team to bring the ends together gets an hour's sleep.
 - The woman holding the bar has burnt her palm through the glove. She asks {name} to take the tongs until she can bind it. The clerk is watching to see that each candidate holds for a full turn. If they change now she may fail. If they wait she may lose the use of that hand.
 - A hammer head flies off and lodges in the soft bar. The next striker urges {name} to beat the good steel in before the bar cools. An old smith below calls up that the hammer was his wife's. He offers to work a whole shift for {name} if they will stop and prise it out.
-+ A smith on the next platform is making the very thing {name} once wanted badly and could never afford. The sight brings back the day they had to go home without it. He will make them one in nine strokes if they give him the end of their bar now. Their crew may have too little iron left to close the ring.
 ## The Shut | first light
 Ash lies on everybody's eyelashes. One bright spot remains in the ring of iron where the ends cross. Out on the last tooth somebody has started to cheer and been stopped with a wet sack.
 Each of the six has one blow to weld the ends before the iron cools. Two then roll the tyre down to the measuring post while four run ahead to clear the road. A weak join flies open on the way down. The six owe repairs for everything it hits, including anyone it cripples.
 - The fifth striker's glove has stuck to the hot haft. He begs {name} to knock his hands loose with the flat of the last hammer before the weld cools. He earns his living copying books and wants a promise of support if his wrists break. The others are shouting to cut the glove and give up first place.
 - The leading crew's tyre flies open on the slope. Its loose end lashes across the road where two runners have fallen. The foreman orders {name} to send their own tyre across its path and drive it into the sand. The other five want to roll straight to the post. They have a clear road to first place.
-+ As the foreman asks who will stand surety for the weld, {name} remembers a promise they once came very near to breaking and who relied on them. The foreman can bind the join to that very promise. It will hold as long as they keep their word. Otherwise he must test it with a sledge while another team catches up.
 
 # Bouts
 custom: plain

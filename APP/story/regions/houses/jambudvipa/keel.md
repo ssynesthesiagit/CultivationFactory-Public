@@ -214,26 +214,22 @@ Tonight the flies that spread the fever will hatch under the beds. The First Pil
 is: a passage with a fever cot from a stranded punt to the wards, changing ends with the turtle under the foot while the lotus leaves sink behind you
 words: cot\w*|carry\w*|punt\w*|turtle\w*|lotus|leaves|lift\w*|change places
 begins: {name} climbs into the grounded punt and takes the head of the fever cot against their shoulder.
-dice: BODY
 end: the nurses slide the cot up onto the ward without a check, and {host}, comes up beside the bearers with a strand of waterweed in her beak
 ## The Stranded Bow | morning
 A sick woman lies in a cot of woven reed. The end by her feet is already lifting on a black shell. The boat rolls on the sand every time the turtle takes a breath.
 Take the head of the cot off the punt and walk it onto the lotus leaves. A leaf will bear one step before it sinks. From the first lift until the nurses take her, the patient must keep moving. If the cot stops, the pilots take over and the candidate fails. A fall into the water can drown the sleeper.
 - The woman's husband has tied his wrist to hers. He begs {name} to let him step onto each leaf beside them because she wakes in terror when he leaves her. A leaf will go under at once with the weight of two. The boatman offers a knife. The turtle is lifting already.
 - A clerk sees that the woman has no date of arrival tied to her wrist. He asks {name} to hold her arm out for him as they pass. Without the cord the family pays from the year the bed was made, eleven years ago. With only one hand on the frame the bearer must trust the turtle to keep the cot level.
-+ The woman wakes fighting the hands at the rails. To {name} she looks just like somebody they once nursed on a bad night. The very words that soothed that person come back to them, including a name they used only in private. The turtle begs them to try it. The whole crew is listening.
 ## The Crossing of the Leaf Streets | noon
 The leaves in the main street are hot enough to sting. People coming the other way hop sideways into the shade of the cot for the one step it takes to pass.
 At the crossing the bearers must change ends. The turtle swims forward under the bed as the candidate goes down the outside edge from leaf to leaf. Until the turtle gets under the head, both must take the middle on their backs. A human has a wicker shell for the purpose. A single halt sends the cot down between the leaves.
 - The turtle tells {name} there is a fish hook caught in the wicker where her eye must pass. Pulling it free means letting go of the rail for two steps. She can close that eye instead, but she will have to take the weight of the head without seeing the signal from the other side.
 - A porter coming the other way has stepped through a rotten leaf. He can hold on to the next one until {name} reaches it. Then he must let go or they both go in. He begs for a grip on the cot. His pack is still on and the frame is bending under the patient alone.
-+ The boatman who once took somebody dear to {name} away from home is coming up the crossing. He has a message from that person which he has kept all this time. To hear it over the slap of the leaves {name} must take the outside row beside his boat. That adds six steps to the change of ends. He is already going by.
 ## The Lip of the Ward | afternoon
 From under the foot of the bed one sees the nurses up to the knee. They have run two boards out over the water. The turtle's shell is scraping on the first.
 The pilot dives away from the head as soon as the first nurse has a grip. Keep the foot up until the second nurse has the full weight. A bearer who lets the feet drop can tip the sleeper into the gap under the ward. A bearer who hangs on too long goes under the boards with the wicker caught on a nail.
 - The second nurse shows {name} a hand wrapped in a rag. She can take the bed only if they push it a whole arm's length further than the mark. A nail is scraping their wicker already. If she calls for help she will have to tell the matron that she has hidden a sore to keep her wages.
 - The woman's husband runs down the next slip shouting that this is the paying ward. He wants {name} to swing the foot across so the head will go up the free ramp beside it. The nurses there have their hands full. On this side a clerk has begun to tell him how much of his land the first year will cost.
-+ A voice under the boards asks {name} to look down. Somebody who once went hungry to feed them lies on a narrow float waiting for a bed. The clerk will hold the next vacancy if {name} calls out a promise to pay before the cot goes up. A year here costs a boatman's whole earnings. Three nurses can hear.
 
 # Bouts
 custom: no_weapons

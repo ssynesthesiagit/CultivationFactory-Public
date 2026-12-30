@@ -23,7 +23,7 @@ AWAY = "I turn away from {foe} and leave it at that."
 
 ASKED = "Who: {who}\nThere: {there}\nBefore: {before}\nWhat they do: {does}\nAnswer:"
 JUDGE = """You keep the dice for a story in a hard, corrupt and dangerous world. You read who is there, what has just been told and what somebody does, and answer with NO or with one line for a roll. You are neither kind nor cruel. You say what is so.
-NO: it simply happens, and what others make of it is theirs to say. They ask, answer, tell the truth, say what they think, offer, agree, refuse, help, give, pay the price that was named, take what lies there for them, sign, promise, set out for a place, look, listen, wait, eat, rest, or do work that they know.
+NO: it simply happens, and what others make of it is theirs to say. They ask, answer, tell the truth, say what they think, offer, agree, refuse, help, give, pay the price that was named, take what lies there for them, sign, promise, set out for a place, climb a stair or a path that anybody walks, look, listen, wait, eat, rest, or do work that they know.
 A roll: they try something that could go wrong here, and it would cost them something if it did. They slip past, hide, steal, climb, jump, run, fight, force, carry or hold on, bear pain or fear, treat a wound, search for what is hidden, read what is hard to read, use qi on what resists it, or bring somebody by a lie, a threat, a plea or haggling to what that one does not want. The line has six parts:
 skill | fair, hard or desperate | what a failure costs | who it is done against, or nobody | plain, advantage or disadvantage | what is at stake, in three to ten words
 Skills: Athletics, Acrobatics, Sleight of Hand, Stealth, Arcana, History, Investigation, Nature, Religion, Animal Handling, Insight, Medicine, Perception, Survival, Deception, Intimidation, Performance, Persuasion; Cultivation for an art of qi used against somebody or on something that resists; Strength for a brawl, Constitution to endure.
@@ -79,7 +79,7 @@ def asked(scene, does: str, ask, sure: bool = False) -> list[str] | None:
     is_ = lambda each: f"a cultivator, level {fight.level(each)}" if fight.level(each) else "a mortal"
     gives = [item for item in treasures.among(scene.items(one["id"])) if "advantage" in item["about"].lower()]
     question = ASKED.format(who=f"{one['name']}, {is_(one)}" + f". Carries {treasures.told(gives)}" * bool(gives),
-                            there=("; ".join(f"{each['name']}, {each['about'].partition(',')[0]}, {is_(each)}" for each in scene.people()[:8]) or "nobody") + (f". The law of this place: {law}" if (law := standing.law(scene, on := scene.leads["data"]["errand"]["is"] if scene.leads else {})) else f". What breaks {on['name']}: {on['breaks']}" if "beast" in on else ""), before=" ".join(" ".join(line["text"] for line in scene.lines if line["kind"] in ("gm", "look")).split()[-260:]), does=does)
+                            there=("; ".join(f"{each['name']}, {each['about'].partition(',')[0]}, {is_(each)}" for each in scene.in_view(does)[:8]) or "nobody") + (f". The law of this place: {law}" if (law := standing.law(scene, on := scene.leads["data"]["errand"]["is"] if scene.leads else {})) else f". What breaks {on['name']}: {on['breaks']}" if "beast" in on else ""), before=" ".join(" ".join(line["text"] for line in scene.lines if line["kind"] in ("gm", "look")).split()[-260:]), does=does)
     said = ask(JUDGE, question.removesuffix("Answer:") + ANY[1:] + "\nAnswer:" if sure else question, "root ::= " + '"NO" | ' * (not sure) + LINE)
     if said.startswith("NO") and not sure:
         return None
@@ -102,9 +102,9 @@ def hard(scene, skill: str, ease: str, foe: dict | None, far: int) -> int:
 def rolled(scene, kind: list, threat: dict | None = None, does: str = "") -> tuple[dict, str]:
     """The roll, with everything that comes of it, and if somebody strikes now, what the game master is told of that. With a ``threat`` it is about getting away from it.
     Nothing is written into the world before the passage is there; ``booked`` does that."""
-    one, name, tried = scene.actor, scene.actor["name"], scene.actor["data"]["trial"] == "climbing"
+    one, name = scene.actor, scene.actor["name"]
     skill, ease, cost, whom, edge, stake, far, breaks = kind
-    foe = scene.world.thing(threat["who"]) if threat else None if tried or scene.far else next((each for each in scene.people() if named(each["name"], whom)), None)
+    foe = scene.world.thing(threat["who"]) if threat else None if scene.far else next((each for each in scene.in_view(does) if named(each["name"], whom)), None)
     stake = stake.rstrip(".") or "how it goes"
     if threat and threat.get("guarded") or forbidden.taught(scene):
         edge = "advantage"
@@ -137,8 +137,6 @@ def rolled(scene, kind: list, threat: dict | None = None, does: str = "") -> tup
         dice, sides = HARM.get(cost, HARM["scratch"])
         _hurt(scene, roll, far and roads.harm(far, one) or f"{dice + (fight.level(foe) if foe else 0)}d{sides}")
         scene.cause = f"failed at this: {stake}"
-    elif tried:
-        pass  # there a failed word costs a step towards being turned away, and nothing else
     elif cost == "money" and (coin := one["data"]["coin"]):
         lost = -(-coin * mortal.chance.randint(20, 60) // 100)
         scene.on_coin(scene.marks, name, f"-{lost} CC", "for nothing")

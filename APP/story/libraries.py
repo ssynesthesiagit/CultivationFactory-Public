@@ -385,9 +385,9 @@ def _offers(scene) -> dict[str, tuple[str, str, str]]:
     return out
 
 
-def meant(scene) -> dict[str, tuple[str, str, str]]:
+def meant(scene, words: str) -> dict[str, tuple[str, str, str]]:
     """What the player's own words can take up in a library or on the way into one."""
-    return {said: ("library", words, asks) for said, (_, words, asks) in _offers(scene).items()}
+    return {said: ("library", f"{name * roads.called(name, words)} library" if act.startswith("visit") else name, asks) for said, (act, name, asks) in _offers(scene).items()}
 
 
 def _visit(scene, marks, lib):

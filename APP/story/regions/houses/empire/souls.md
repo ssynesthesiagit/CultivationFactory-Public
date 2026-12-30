@@ -219,26 +219,22 @@ A pepper ship went down with forty aboard. Take the raft to meet the ghosts and 
 is: a night in a room with one unclaimed ghost, a division of the household goods and an agreement about how the two of you will live together
 words: rent\w*|ghost\w*|room\w*|share\w*|terms|lodg\w*
 begins: {name} lifts the flap of tin beside the little door and reads the name inside.
-dice: WORD
 end: the shutters go back on a sea the colour of a boiled prawn and {host}, comes ankle deep through the wash with the keys
 ## At the sill | evening
 A bowl of clear water stands just inside a high sill. In it a face has come to the surface upside down. The mouth keeps opening a little in anticipation of hearing its own name.
 Read the slip and greet the ghost by name before crossing the sill. Wait for an invitation. A mistake calls up another ghost with a similar name. If the stranger hears an invitation to stay it can claim the room for good and both the candidate and the rightful tenant lose their beds.
 - A flower seller tells {name} the name under the flap is the one the dead woman used when she begged on the street. Her family will take her home if anyone can give them her true name. The seller offers it for the price of the whole bunch. The face in the water shakes its head and points to the slip.
 - A voice out of the bowl asks {name} to add "elder brother" to the name on the slip. The ghost needs a living relative to claim his unpaid wages from the boats. A clerk on the landing enters anyone who uses that greeting as a relation and divides the family debts between them.
-+ The ghost greets {name} first, using the pet name they last heard on the day they left home. It asks for the answer their family always gave. A visitor on the landing knows the family is looking for them. He offers to keep quiet if {name} gives him the room for his own dead sister.
 ## A fair division | nightfall
 The room holds a cane bed and a little table with a ring burnt into it. The ghost nudges the only chair towards the window to catch the breeze.
 Agree who gets the use of each piece of furniture and which visitor may sit where. The ghost has a prior claim to everything it can move. A gift made in the course of the division stays given even if the agreement fails. Nothing here can be shared until the two have used it together once.
 - The ghost wants the bed for its mother, who calls once a year. She has arrived early and is rubbing oil into her knees. The ghost offers {name} the table to sleep on and promises to teach them to hear through walls. Its mother says she has come to live here for good.
 - A collector comes for the only chair. The ghost bought it on credit and has never paid a coin. It offers {name} the bed outright for taking on the chair and the debt. The collector says the bed will do just as well and puts a hand on the frame.
-+ On the table lies a little drawing of the gift {name} once gave away to make up for hurting somebody. The ghost wants the thing itself to furnish the room. It offers to give up the bed in exchange. It knows where the owner lives and has paper ready for a letter asking for the gift back.
 ## The terms of waking | midnight
 The tide has climbed into the bowl at the door. Someone on the other side of the partition is snoring on the inward breath. On the outward breath a second sleeper takes up the tune.
 Before the bowl runs over at dawn agree on one promise each about waking up together. A ghost can borrow a sleeper's limbs or senses only with their leave. The bowl shows what the promises allow. Once signed the agreement lasts for life unless both agree to part. Without it the candidate goes home.
 - The ghost asks for the use of {name}'s left arm each morning to comb its hair. In return it promises to take the first blow in any quarrel. In the water the borrowed hand is already reaching for a long pin. The ghost admits the man who drowned it lives just across the landing.
 - A heavy tread stops outside. The ghost asks {name} to promise to turn away every caller before breakfast. It will pay the rent for both in full. Under the door comes the house agreement. One line gives the old landlord a place at breakfast every morning. Turn him away and the room goes back to his family.
-+ The water shows {name} the first thing they used to see on waking in the home they miss most. The ghost offers that sight every morning in exchange for one memory a day of the people who lived there. It warns them that once a memory is given they will have to ask the ghost to hear it again.
 
 # Bouts
 custom: plain

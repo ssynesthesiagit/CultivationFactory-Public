@@ -219,26 +219,22 @@ A keeper left the chest open a finger's width. The lamp inside holds the house's
 is: a crossing of the whole length of the house in the dark, on a cord held at the other end by somebody whose step you have yet to learn
 words: cross\w*|cord\w*|dark\w*|take .*end|thread\w*
 begins: {name} puts a hand in the hole in the plank and the fingers inside close it on the end of a soft cord.
-dice: BODY
 end: two feet come down on the boards of the far porch just behind the first two and {host}, takes the slack out of the cord
 ## The brush door | afternoon
 Stiff bristles close over the back of the neck. There is a last warm patch of sun on one ankle and a cool draught on the other. Six feet back along the cord a hand gives a tentative pull.
 Lead a stranger through a curtain of stiff brushes. The first three knots on the cord mean bend, turn and step down. Pass each warning on with a tug. If either lets go the brushes sweep both back out and the trial ends. Anything dropped between the boards is lost among the roots.
 - The follower's hair catches in the brush. Every pull on the cord draws {name} back into the bristles. A guide offers a knife to cut the hair free. One of {name}'s hands is trapped against the wall and the other holds the cord. The follower begs them to pull hard and get it over with.
 - A hot coal from a traveller's brazier rolls against {name}'s boot. Their partner is about to step on it in stocking feet. A kick will send it down among the dry roots. To stamp it out here means stopping short just as the follower takes the step down.
-+ From the porch comes the voice of somebody {name} once hid from in fear. They remember standing very still while that person searched for them. Now the voice calls their name and warns of a broken board ahead. The follower asks if they know who it is before trusting the warning.
 ## The yielding floor | evening
 Long boards belly under the feet and spring up behind with a sound like somebody sucking a tooth. The air has gone still. Through the soles comes the steady movement of a great many people in an adjoining hall.
 Cross the hall where the boards of the fan meet. Keep the cord high or it will catch as they rise. Stiff knees send a wave back along the wood that can throw the follower into the gap below. A broken cord costs both a place.
 - A man crawling on his stomach touches {name}'s ankle. He fell at the last hearing and cannot stand without help. He begs for the middle of the cord to pull himself up. At the other end their partner cries out that one foot has gone through a gap and the cord alone holds them upright.
 - Heavy feet stamp on either side of {name}. A heel cracks the plank where their partner must step next. A guide offers to count the beats between stamps so they can cross safely. In return he wants them to take his place under the stamping pupils tomorrow, teaching them where the floor gives way.
-+ Through the boards {name} feels the step of the person who used to come and sit beside them when they woke afraid at night. That person calls for help from below. The cord begins to slip through a gap. Kneeling to reach them will put all of {name}'s weight on one bending plank.
 ## The breathing wicket | nightfall
 A cool draught blows through the last narrow gate. The padded posts open and close with each breath of wind. Beyond the sill water pours over a ledge into the stream far below.
 Bring both people through in one opening. Feel for the narrow ledge with a bare foot and keep the cord tight. The posts catch a loose loop and drag both holders back inside. A spark will show the footing, but making light indoors costs both candidates their places.
 - A guide presses a flint into {name}'s free hand. He says the ledge broke away in last night's flood and offers a steel on the sill for one quick look. Their partner says they can hear another pair walking safely outside. Water pours through the gap between {name}'s toes.
 - The follower winds the cord round {name}'s waist. They twisted an ankle on the boards and beg to be carried across the sill. The weight is manageable until the posts start closing. A guide outside offers to lift the injured partner clear if {name} will let go and forfeit the trial.
-+ A finger traces on {name}'s palm the private sign they once used to promise somebody dear that they would never leave them behind. The follower begs for the answering sign before stepping out. It takes both hands. The gap is narrowing and one hand still holds the cord.
 
 # Bouts
 custom: no_qi

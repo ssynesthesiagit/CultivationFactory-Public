@@ -220,26 +220,22 @@ A barge from Chiyang is covered in bees. Draw them off the crew before the bend 
 is: a descent on a ladder of rope past the open ends of the coffins to ask the bees for one comb to carry home
 words: climb\w*|ladders?|bees?|comb\w*|ask\w*|go down|descend\w*|honey
 begins: {name} steps backwards over the Lip and feels the weight of the ladder below come onto the two loops of root.
-dice: BODY
 end: the loops take the last swing of the ladder, and {host}, bends over the edge with her beard hanging down to meet the first bees home
 ## The Family Row | morning
 The stone is still cool enough to lean a cheek against. On either hand a row of black boards comes out of it at the height of the shoulders. A little sun has got in at the end of one.
 Descend with the basket between your teeth and both hands on the ropes. Bees gather at the lips of anyone who has lied since waking. Tell them the lie and they disperse. Open your mouth without securing the basket and it drops into the forest. The family tending the nearest coffin can lend another if you meet their price.
 - The climber above {name} has dropped his basket. He reaches for it with both hands and the ladder swings out over the forest. There is time to catch the handle with a foot or pin the ladder against the wall with a knee. Without the basket he must turn back. Without a steady ladder he may fall.
 - A woman kneeling on a coffin asks {name} to help shade the wax at its foot before the sun melts the seal. A board the width of a hand would do it. She offers her last jar of honey for a rung from their ladder. Two more candidates are climbing down behind them.
-+ A voice inside a coffin repeats the story {name} once told to explain why they had left home. It includes the lie they told to protect someone who stayed behind. The bees settle on their lips to hear the correction. They must find somewhere to hang the basket first. A relative of the dead is listening from the next ledge.
 ## The Asking | noon
 A thick curtain of bees hangs in front of the comb. Through the thin wax at the edges one can see the white grubs curled in their cells. The ladder sways with every breath.
 Stand on the last rung, hang the basket on one knee and ask for a comb. The bees part to show where to cut. Take more than they offer and they sting away as much flesh as the missing wax. A promise made here leaves a white line on the tongue until it is kept.
 - The bees leave {name} a narrow strip of comb under a heavy nest of young bees. A nurse on the next ladder begs them to ask for another piece. She will steady the basket if they wait. The bees are already closing the gap and the next patch of comb is beyond the last rung.
 - A woman has cut more than the bees offered. She asks {name} to lend her a piece of their own comb to fill the gap before the bees sting her. She will carry both baskets up in return. The examiners at the top will want to know why a piece is missing.
-+ The bees dance the way to the last shelter where {name} hid a friend from pursuers. They stop just short of the hiding place and wait for {name} to complete the steps before allowing a cut. A hunter on the next ladder is copying each turn. He wears the colours of the people who came looking.
 ## The Climb with the Comb | afternoon
 The cliff has taken the full heat of the day. The basket handle sticks to the palm. Below, a bear has smelt the honey and climbed out onto a branch within reach of the ladder.
 Carry the comb back in the shape the bees gave it. A broken comb costs the candidate a place unless the bees mend it. They will repair the wax in return for the memory of a happy day. Tell them a false story and a fresh bee stings at every rung.
 - A bear hooks a claw through the rung below {name}'s heel. A hunter on the next ladder says a little honey will keep it busy while they climb past. He holds out a knife for a corner of the comb. The examiners above are turning away everyone who comes back with a piece missing.
 - An old woman has slipped one loop of {name}'s ladder off the root to lower a coffin by herself. She begs them to hold their weight on the other rope until her husband is safely on the ledge. The rope is fraying. If she gives the loop back now his coffin will fall into the trees.
-+ A crack runs across the comb. A drop of honey tastes exactly like the last meal {name} shared with their family before they parted. The bees offer to mend the crack for that memory. They will take even the sound of the voices at the table. Above, a candidate with a broken comb is being sent home.
 
 # Bouts
 custom: no_weapons

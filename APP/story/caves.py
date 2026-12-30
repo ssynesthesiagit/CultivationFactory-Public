@@ -137,7 +137,7 @@ def goes(scene, marks: list[dict], title: str) -> tuple[dict | None, str]:
     foe = _holder(scene, room)
     scene.on_go(marks, title)
     world.change(foe["id"], place=scene.place["id"])
-    world.learns(scene.ids, foe["id"])
+    scene.learns(foe["id"])
     words = _words(scene, title, foe)
     if how == "bout":
         _faces(scene, title, scene.place["id"], foe, False)
@@ -207,7 +207,7 @@ def called(scene, marks: list[dict]) -> tuple[dict | None, str]:
         return None, ""
     how, level = ways(scene.land["house"])["how"], max(1, every(scene.land["house"])[title]["level"] + mortal.chance.choice((-1, 0, 0, 1)))
     foe = _comer(scene, level)
-    scene.world.learns(scene.ids, foe["id"])
+    scene.learns(foe["id"])
     words = _words(scene, title, foe)
     if how == "bout":
         _faces(scene, title, scene.place["id"], foe, True)

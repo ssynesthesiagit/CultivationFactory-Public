@@ -165,20 +165,17 @@ Keep the spring open while armed strangers try to drive the sick away.
 is: finding the turn of a fever
 words: cup|fever|pulse|stair|water
 begins: Rili puts a cup in {name}'s hand and taps a racing beat that eases under the thumb.
-dice: BODY
 end: {host}, steadies the patient's hand round the cup
 ## The Full Stair | dawn
 Hands reach down from every branch above the spring.
 Carry fresh water past your own kin to the sickest first.
 - A thirsty snake puts its head in the cup.
 - A hand catches the belt.
-+ Someone offers to clear a debt for {name}.
 ## The Two Wrists | morning
 Two patients lie sweating.
 Find the racing pulse that eases and offer the cup.
 - One patient sings.
 - The other trembles.
-+ A patient knows {name}'s family.
 
 # Bouts
 custom: no_weapons

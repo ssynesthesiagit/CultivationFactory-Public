@@ -212,26 +212,22 @@ Jiang has led a crowd onto the ford before the guards could count them. The rive
 is: a day in the shallows with a pole and two wicker hurdles to turn the current under a flour cart sunk to its hubs in sand
 words: cart\w*|hurdles?|poles?|flour|wash\w*|wad\w*|ford|wheels?|current|sand|steps
 begins: {name} takes a pole and two hurdles down the Flour Steps to a loaded cart standing axle deep in the shoal.
-dice: BODY
 end: the last horses reach the steps, the bakers turn the sacks over for inspection, and {host}, calls the new hands up to the table
 ## The Flour Steps | morning
 The river comes nearly to the knee here. One cart for each candidate stands facing upstream with the shafts resting on trestles. The horses watch from the bank. Under the tailboards a hand's breadth of daylight shows above the water.
 The first hurdle goes upstream at a slant to send water against the buried wheel on the left. Drive its feet in with the iron shoe of the pole. Too steep a slant sends the water over the cart bed. One streak of paste on a bottom sack ends the trial. Each baker must still deliver a full load to the mountain.
 - The carter shows {name} a split in the axle. If the left wheel comes free first, the weight of the flour on the right will snap it. He begs them to drive in both hurdles at once. He will hold the second one. Qiao warns them that the man who tried it yesterday went downstream between his own wheels.
 - The woman just upstream of {name} has set her hurdle backwards. Her wheel is sinking and the water she has turned aside is scouring the sand from theirs very neatly. She begs them to lend her the pole to prise her hurdle up before the first sack goes in. The help she needs will turn the stream back to her cart and leave theirs high in the sand.
-+ A baker recognises {name} as somebody he once fed on the road when they had little to spare. He points to the fine white flour on his cart. It is for a wedding, and he begs them to shoulder the bottom sack until the danger is over. They will have to set the first hurdle with one hand. He remembers exactly how much bread they ate.
 ## Between the Wheels | noon
 A dark tongue of water runs under the bed of the cart. The first wheel rocks in its hole and the spokes knock against the loose peg that holds it on. In the sun the iron tyre is hot enough to sting.
 Plant the second hurdle opposite the first to narrow the stream and wash the sand out from under the right hub. The current runs faster through a narrow gap. A foot put into it can go under the wheel. A guard stands ready to haul out anyone who calls, at the cost of their place. The flour must stay dry.
 - A wheelwright has come to drive the peg home on the first wheel. His sleeve catches between two spokes as the wheel turns. He asks {name} to let the second hurdle go so that the stream will slacken. It will wash away down the ford. He has a knife in his belt but it is on the far side of the wheel.
 - The spirit of the shoal takes hold of the second hurdle and asks {name} to shift it a pace. The new stream is carrying his bed away grain by grain. He offers to pack sand under their feet so they can stand against the rush. A pace farther over, the full stream will strike the wheel of the next cart broadside.
-+ A traveller {name} once failed to help comes wading down with an old man on his back. He asks for the way round the hurdles before the rush takes his feet from under him. The guard may send people only over ground they have walked that day. To try the way for him {name} must let go of the second hurdle.
 ## The Tail of the Shoal | afternoon
 The water behind the wheels is brown with sand. The horses have come down to the shafts and the bakers are feeling under the sacks. The wet line has reached the last finger joint on Qiao's measuring hand.
 Both hubs must come clear before the driver may put the horse to the cart. Walk round to check them, then wrench the hurdles out to let the water fall. Whoever gets the flour through dry passes. A hurdle left in the current can cut a deep pit in the road before the next crossing and the guard charges its owner for any losses.
 - The driver tells {name} his horse is blind on the left and will bolt if a hurdle comes out on that side. He begs them to leave it until he has the cart on the steps. A file of mules is already coming up behind. The little lead mare is testing the edge of the hole with her hoof.
 - One corner of a flour sack has dipped into the river. The baker asks {name} to slit the sack and let the wet lump fall into his hand before the guard sees it. He needs this load through by nightfall. Qiao weighs every sack that has been opened. If any flour is missing he takes it out of the driver's wages.
-+ A voice calls {name} by a name they used to answer to at home. Somebody who once asked them to stay has come to watch. The last horse going home is the one between the shafts. The visitor offers them a ride back and the place they once gave up if they will leave the cart where it stands. Qiao is coming to inspect the flour.
 
 # Bouts
 custom: no_weapons

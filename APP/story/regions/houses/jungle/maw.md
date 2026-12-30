@@ -165,20 +165,17 @@ Get a recruiter and his bag of salt away from the hungry hunters.
 is: serving a single bite after the fast
 words: meat|cut|cook|bite|spoon
 begins: Sumi hands {name} the knife and holds the far end of the spoon.
-dice: BODY
 end: {host}, tips the second bite into the fire
 ## The Blue Gland | dusk
 A blue sac hangs against the meat.
 Free a strip without breaking the skin.
 - The knife catches on a hook.
 - A breath swells the sac.
-+ The meat smells like supper at home.
 ## The Second Bite | nightfall
 A hot spoon goes round the fire. Sumi loops a cord through its handle and winds the other end round her thumb.
 Feel the heat settle and stop at Sumi's touch.
 - The partner shivers.
 - A second mouth opens in the meat.
-+ Someone offers {name} a meal for a year.
 
 # Bouts
 custom: first_blood

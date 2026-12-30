@@ -209,26 +209,22 @@ A ball of rain over the chair has started to sink. Get the people waiting for ju
 is: the escort of a little clay boat through the breakers
 words: boat|wave|shield|clay|escort
 begins: {name} sets a clay boat on the pool and counts six sailors made of silver. Each bears a tiny belt bell with a grain of sand inside. Fan Hui has a towel folded across her lap.
-dice: BODY
 end: {host}, dries the little sailors and gives the candidate a yellow coat
 ## The First Breaker | morning
 A board rises and a wall of water rolls down the pool. The sound of the bells is lost in the slap of the first water against the side. A hand on the pole can feel six little knocks.
 Keep the boat upright with a pole from the bank. The silver men slip on wet clay. The nearer end of the board is still coming up. Its shadow runs along the gunwale.
 - A sailor slides to the stern. The bow catches the wind. He has a grip on the tiller. The little rudder turns hard towards the end of the pole.
 - A rival's pole breaks across the bow. A splinter goes into the clay and holds. On the other bank the rival begins to pull the broken end back.
-+ A face on one little sailor reminds {name} of home. There is even a little dent in the chin. The face tips up in just the way it did the last time somebody needed lifting out of bed.
 ## The Second Mast | noon
 A second mast springs out of a hole in the deck. The little boat takes off across the pool at twice the speed of a running hand. A strip of black edged yellow streams behind her within reach of the pole.
 Stay beside the ship through the turn. Catch her when the board goes down again without letting the cloth drag any of the crew over the side.
 - The pole bends back towards {name}. A bell is ringing under the cloth where the little man with the shortest legs has fallen on his back.
 - A keeper calls to {name} for the second mast fee. He steps into the path with a brass plate held out and water already coming over his boots.
-+ One of the silver men ties a knot in the cloth that {name} learnt on a day they had to leave in a hurry. The loose end points to a way out under the board.
 ## The Landing Stones | afternoon
 A crack opens in the hull as the boat touches shore. A fine wet line runs straight across the painted name. The men in the bow have their hands on the shoulders of the ones behind them.
 Get all six out before the backwash takes them. The landing rises in little ledges the height of a silver man's knee. The last ledge is dry.
 - A silver foot sticks in the crack. The boat is closing round it. A little arm reaches up towards {name} with the foot still planted and the rest of the body turning.
 - The last man goes under the landing. His bell rings once on the underside. A second sound answers from a hollow in the lowest stone.
-+ One calls {name} by a name only family use. He wants to be carried in a pocket the way a tired traveller once carried a little thing all the way home for them.
 
 # Bouts
 custom: first_blood

@@ -19,13 +19,11 @@ ENOUGH = 2  # how much somebody has to have found out before anybody listens to 
 FIRST, NEXT = 10, 2  # what it takes to find out the first thing without being noticed, and how much more each one after it
 PAYS = 5  # gold taels from the town, and as much again for every level of whoever did it
 WARNED = 5  # days that are left at most, once the wrong one has been accused
-BRINGS = 1 / 4  # how often the next matter is that one of those whom people suspect asks for help
 LOOKS = re.compile(r"\b(investigat\w*|clues?|traces?|myster(?:y|ies)|look into|find out|get to the bottom)\b", re.I)
 SAYS = re.compile(r"\b(accus\w+|it was|did (?:it|this|that)|guilty|murderer|killer|thief|culprit|behind (?:it|this|that|all)|confess\w*)\b", re.I)
 
 PAGE = """WHAT NOBODY HERE CAN EXPLAIN, and people talk of it every day: {title}, for {since} now. {about} The town pays {pays} to whoever finds out.
 Three are suspected. {who} {knows} Whoever is asked about it speaks out of fear or for their own good, each something else. You do not know who it was either, and only the game says what else comes to light: nobody confesses, and nobody else has seen anything."""
-ASKS = "{who} is one of the three whom people suspect of this: {title}. {about} {who} says to have had nothing to do with it, and wants {name} to find out who it was before somebody comes with a rope. The town pays {pays} for that. {who} knows where one would have to begin: {where}."
 FINDS = """({name} looks into what nobody here can explain, {title}: {about} After {hours} it is {when}. Write how {name} gets to the bottom of one thing in it, at this place: {place}. What it is like there, whom they have to talk to or get past, and then what they find out. This is it, and the reader has to learn all of it, plainly enough to draw a conclusion of their own: {clue}
 Whoever left this behind is "somebody" and "they" to everybody who speaks of it, for nobody can say whether it was a man or a woman. Nobody says what it means or who did it, and neither do you.{more} Stop before {name}, who is "you", says or does anything about it.)"""
 NOTICED = " But somebody has heard of all the questions. Outside waits {who}, {is_}, who has been paid not to say by whom. {name} is to swear that they will leave it alone, or be made to. It is plain how strong this one is. Nobody strikes yet."
@@ -124,18 +122,6 @@ def page(scene) -> str:
     return "\n".join(PAGE.format(title=one["name"], about=one["about"], since=atlas.label(max(1, (world.now - one["data"]["since"]) // DAY)), pays=_pays(one),
                                  who=" ".join(f"{each['name']}: {each['about']}." for each in map(world.thing, one["data"]["who"])),
                                  knows=f"{name} has found out this so far. {so_far}" if (so_far := known(scene, one)) else f"{name} has found out nothing yet.") for one in near(scene))
-
-
-def brings(scene) -> tuple[dict, dict] | None:
-    """Now and then one of the three comes to the character by themselves: who it is, and the matter (pace._matter)."""
-    for one in near(scene):
-        there = [each for each in map(scene.world.thing, one["data"]["who"]) if not each["state"] and "being" in each["data"]]
-        if there and not found(scene.actor, one) and mortal.chance.random() < BRINGS:
-            who = mortal.chance.choice(there)
-            did = who["id"] == one["data"]["did"]
-            return who, {"text": ASKS.format(who=who["name"], title=one["name"], about=one["about"], name=scene.actor["name"], pays=_pays(one), where=one["data"]["clues"][0][0]), "own": False,
-                         "behind": f"{who['name']} {'has to hear how much can be found out, and asks after it once too often' if did else 'is afraid of being taken for whoever did it, and sleeps in another house every night'}"}
-    return None
 
 
 def meant(scene, words: str) -> dict[str, tuple[str, str, str]]:

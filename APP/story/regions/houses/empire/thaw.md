@@ -219,26 +219,22 @@ Families in the huts below the herb beds are in the path of a flood. Water trapp
 is: two nights and the day between them sitting on river ice beside a sleeper, with a lump of hard blue ice to melt by hand into one cup of water
 words: sit\w*|ice|sleepers?|melt\w*|cup\w*|two nights
 begins: {name} steps off the scraper in stocking feet and takes a place by a low mound on the ice.
-dice: BODY
 end: a little sun comes through the cups held up along the row and {host}, comes out with her collar undone
 ## The near bank | morning
 Under a cap of ice lies somebody asleep in travelling clothes. There is a hollow for a sitter beside the head. The low morning sun lies in the hollow and a dipper of horn sticks up in it.
 Sit before the sun clears the bank. Melt the ice in the horn cup between bare hands, leaving some for tomorrow. Stay seated for two nights. Your warmth keeps the sleeper alive. If you rise, the river draws it away and the sleeper can lose their sight before you sit again.
 - A woman two seats along has trapped her cup under her skirt. She offers {name} her good fur boots to pull the hem free. She cannot begin the trial without the cup. To reach it {name} must lean so far across the ice that their weight begins to lift off the seat.
 - A poisonous red berry is frozen in the ice in {name}'s cup. The sleeper must drink from it at dawn after the second night. The man who handed it out offers a clean lump twice the size. He warns that the last person who melted that much ice lost the ends of two fingers.
-+ The cold brings back a night when {name} lay awake for want of warmth and somebody shared a covering with them. That person is sitting beside them now. They ask for the same kindness before the wind gets up. The covering will reach both shoulders if {name} leaves their legs bare.
 ## The following day in the hollow | noon
 The sun has been up six hours. The dipper has a lip of white fur where the breath falls. Through the clear bottom of the seat little silver fish can be seen taking shelter in its shade.
 At noon feel for the last piece of ice in the cup. It has stored the warmth of your hands all night. Rub it against the sleeper's temples to pass that warmth on before dark. Otherwise both sitter and sleeper will lose the use of one hand in the night.
 - The next sitter needs both hands to hold her cracked cup together. She begs {name} to warm her sleeper's temples too. There is little daylight left. If either sleeper goes into the second night cold, that sleeper and the person sitting beside them will each lose the use of a hand.
 - The sleeper turns his head to follow a fish beneath the ice. The edge of his bed cuts his cheek. His daughter calls to {name} to cool their palms in the snow and cover his eyes so he will lie still. It took all morning to gather enough warmth to keep his hands alive.
-+ {name} recognises the smell of a meal somebody once bought them when they had nothing. The cook on the bank is that person's daughter. Her father has died and she wants to hear what he did for {name}. She offers a bowl in exchange. Everyone on the ice will hear how poor {name} was.
 ## The second night on the river | midnight
 The river knocks under the seat. Half the people have laid their heads against the mounds beside them. A man goes down the bank in a sheepskin with the wool outside, gathering up empty dippers.
 By first light the cup must be full to the mark and free of ice. Give the sleeper one drop through the seam at the lips. Replace any water lost before dawn by melting ice shaved from above the sleeper's face. Each shaving gives the sitter a little of the sleeper's illness for life.
 - The woman beside {name} is shaking so hard that water is spilling from her cup. She asks to link arms. If she spills any more she must melt ice from her sleeper's face and take on his illness. One jerk of her elbow could put {name} in the same danger.
 - The man gathering cups has scalded his hand on a warming pan. He asks {name} to pour a mouthful of cold water over the burn so he can go on working. He will vouch for the loss, but Mother Nuo has never accepted a cup short of the mark.
-+ {name} recognises the sleeper as somebody they once kept waiting and remembers why they were late. The sleeper wakes for a moment and asks for a drop of water so they can speak. They want to tell {name} what happened while they waited. The cup is exactly full and dawn is an hour away.
 
 # Bouts
 custom: plain

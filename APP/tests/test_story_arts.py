@@ -567,6 +567,10 @@ def test_jade_speaks_only_to_its_reader_and_breaks_on_the_last_use(play, monkeyp
         assert row["inside"] not in treasures.told([item]) and "hair crack" in item["about"]
         with world.saving():
             key = treasures.lay(world, item, one["id"], "empire")
+            if kind == "thought":
+                moves = slips.meant(scene)
+                assert not standing._means("I trace the crack in my jade slip.", None, moves)
+                assert standing._means("I read my jade slip.", lambda *_: next(iter(moves)), moves)[0] == "train"
             if kind in manuals.KINDS:
                 spec = slips.book(item["data"]["treasure"])
                 data.setdefault("unsealed", []).append(manuals.name(spec))

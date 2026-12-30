@@ -211,26 +211,22 @@ Twelve widows must show Hua Twice where their farms stood or Hedu keeps the isla
 is: a judgement on how much land a man who rented the noon shadow of an inn may claim now that the inn stands a storey higher
 words: judg\w*|shadow\w*|pebbles?|inn|goose|field|measur\w*|wells?|boundar\w*|mark\w*
 begins: {name} takes a basket of white pebbles from Gu Fen and follows the farmer and the innkeeper out into the field.
-dice: WORD
 end: Hua Twice calls the last finding across the square, and {host}, comes to collect the stones and lead the new hands to the seed store
 ## The Goose Yard | noon
 The noon shadow cuts the field in two. At its edge a row of beehives stands open to the warmth. Halfway back to the inn the stumps of an old hedge run close to the line of the old shadow.
 Shen's wife let her brother the land in the noon shadow of the inn. She died, Shen added a storey and her brother claimed the longer shadow. Lay a line of white pebbles for the land he may keep at the old rent. Each candidate must defend their line at both wells. The mayors will choose one finding to settle the case tonight.
 - Shen's brother-in-law paid for the timber for the new roof. He shows {name} the bill and asks for the longer shadow in return. Shen admits he owes the money. He has already spent the rent from the extra strip on his wife's burial and the man who paid it is coming with a plough.
 - The old hedge stood a pace beyond the old shadow. Shen points out the holes where the old boundary posts stood and asks {name} to follow those instead of the stumps. The farmer begs them to follow the hedge. His wife lies buried in that last pace and Shen has promised the ground to a man who digs clay.
-+ A porter who knew {name} before they set out reminds them of a time when somebody let them stay for less than the room was worth. He keeps the hives along the edge. He asks them to carry that kindness forward and leave him a cartway to his bees. It will cost the farmer his one row of pear trees.
 ## The Sweet Well | afternoon
 The sweet water sellers have left their jars in a row to save their places. A clerk brings a cord for each candidate, knotted to show how far their pebbles lie from the inn wall.
 Each candidate explains their line to the ward that lives by selling water to the inn. Anyone may offer to make good a loss for the sake of a fair settlement. Hua Twice writes down each offer and it becomes a debt the moment the speaker drinks. A dry mouth is allowed. A change of line ends the trial.
 - Shen gave his daughter the extra strip as a dowry. Now her intended fears that she will lose it to her uncle. She begs {name} to promise to buy a jar of sweet water from her every day for a year instead. Her intended has begun to pack the saddlebags on the mule he brought her for a wedding gift.
 - A water seller holds up the first lease and asks {name} to read it to the crowd. Shen's wife promised to pay her brother for every foot of land he gave up. At the price she named Shen will have to sell the inn if the farmer loses even a strip. The seller has brought the money.
-+ A woman who once stood up for {name} when other people were against them steps out of the crowd. Her son is the clerk who set the knots. She begs them to let his mistake pass. He has put their knot a pace too far along the cord. If they correct him he loses his first day's pay. If they let it stand they must defend a line they never drew.
 ## The Bitter Well | evening
 The bitter well has a long wooden dipper on a chain. Beyond it the men waiting to swear sit knee to knee on the bench. As the light goes the lamps all lean towards the mountain.
 Candidates must drink, defend the same line before the farmers' ward and name who will lose by it. The spirit below owns the water. If she hears a lie she pulls the rope for an appeal. Until the judge comes back up in the bucket the speaker may take the lie back. After that she keeps their taste for sweet water for life.
 - The farmer asks {name} to say that only he and Shen stand to lose. His sister kept six old field hands in bread out of the rent. If the men are named, the ward will make him feed them from his crop. He has brought his own supper to the bench, half a turnip in a wet cloth.
 - From the bucket the landlady asks {name} to name her as a loser. She let Shen draw water for the new baths in return for the extra strip. If he lets it to the farmer she will cut off the water. If she gets it she will want seven years of rent from whoever has already planted it.
-+ The bitter mouthful brings back to {name} the exact words of a promise they made to somebody who never came to collect. The landlady knows where that person is. She offers to bring them to the inn tonight if {name} will swear before both wards to make good the promise. At the end of the hearing she leaves for the winter.
 
 # Bouts
 custom: ring_out

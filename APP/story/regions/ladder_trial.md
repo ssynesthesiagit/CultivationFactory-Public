@@ -1,4 +1,4 @@
-What the trial puts in front of a candidate, by the place it happens in, and at the end who or what goes along with them through all of it. How many of each there are stands in the land's own file, and only the game master reads this. What begins with + is about the candidate's own past, and the game says beside it what is true of that; whoever stands in the others is a stranger to them.
+What the trial puts in front of a candidate, by the place it happens in, and at the end who or what goes along with them through all of it. How many of each there are stands in the land's own file, and only the game master reads this.
 
 ## The Crawl
 - The soles in front of {name} have stopped. The man they belong to is stuck at the hips, breathes fast and swells with it, and the stone has noticed. He begs {name} to pull him back by the ankles. The woman behind {name} says to push, and she has already set her shoulder against {name}'s feet.
@@ -11,8 +11,6 @@ What the trial puts in front of a candidate, by the place it happens in, and at 
 - The water in the Crawl has risen to the elbows. The next piece lies wholly under it: ten breaths long, says a voice in front that has gone through. It said twelve to the last one. The lamp cannot come along burning, unless somebody thinks of something.
 - A boy lies across the Crawl with his ear to the stone. The floor rings hollow ahead. His teacher told him never to put weight on a roof without asking first. He's been knocking all night. Now the people behind want to crawl over him and try their luck.
 - Cold feet settle inside {name}'s collar. The woman behind recognises the little tenant who counts guests for this crack. She begs {name} to put it back before it counts the whole file as lodgers.
-+ The scratches in the roof are a hand's breadth above {name}'s nose, and one cannot help reading them. Among names and arrows there stands a sentence that was only ever said at {name}'s home, at the table, and by one person. The strokes are fresh, and there is stone dust on the eyelashes from them.
-+ It gets so narrow that everything has to be pushed ahead of one: lamp, bread, bundle. In the bundle is the one thing from home that {name} has never shown to anybody, and it is what will not go through. The woman behind asks kindly what is the matter.
 
 ## The Drowned Hall
 - The stepping stones go out over the black water in a neat curve. Eleven people have stopped before the seventh. It is dry, unlike the others, and it is warm, and when one holds the lamp low one sees that it has an eyelid. The next one is too far for a jump from the sixth.
@@ -25,8 +23,6 @@ What the trial puts in front of a candidate, by the place it happens in, and at 
 - A big man has put down his lamp and announced that he will carry people over, for a finger's breadth of oil each. He is as strong as he says. He has carried four, and has very good light by now, and he has not told the fourth that he put him down on an island.
 - The water has gone, from one moment to the next. The floor of the hall lies there, wet, with weed and a great many shoes on it, and the far side is a hundred steps off. Everybody runs. An old candidate beside {name} has stayed where she is, holds {name}'s sleeve, and says that it is breathing in.
 - A lamp bows to {name} across the water. A porter grabs {name}'s cuff. His village bows back to send a light home. His wife's village follows it. Both learnt the rule here. His wife is on the far bank waving him over.
-+ The water gives {name} something back. It lies there on the edge, wet and quite whole, and it was lost at home, years ago, in another water, and somebody was beaten for it. The hall is quiet, and wants something for it that is worth as much.
-+ The one who holds the second lamp down there, under {name}'s feet, has aged. It looks as {name} will look, or as somebody in the family did look. It is shaking its head very slowly, and points back to the Crawl.
 
 ## The Let Rooms
 - A door stands open. In the room behind it a table is laid for two, and a man as thin as paper, with a ladle, says good evening. The meal is a present. The rule is that nothing is left on the plate. He has already put on a third helping, and he is beaming, and there are six more pots.
@@ -40,15 +36,8 @@ What the trial puts in front of a candidate, by the place it happens in, and at 
 - A silver spoon slips into {name}'s sleeve. The third landlord shuts every door and counts to thirty. His rule says the thief stays to wash up. The candidate beside {name} points to a thread on the handle. It runs under the kitchen door and somebody there is hauling it in.
 - A gentleman in a very old hat offers {name} a bet, over his garden gate, here, under the mountain. If {name} guesses what he keeps in his box he will give them the oil for the whole night. If they do not he will keep their shadow, only until the morning. The box is making a noise like somebody who is laughing with a hand over the mouth.
 - Warm coats hang inside a door marked TAKE ONE. The landlady says each guest must finish the errand in the pocket. She recommends the brown one. A hand in its sleeve shows the note sewn to the cuff. It asks for one warm coat to be brought back here.
-+ One of the landladies knows {name}. She has had a lodger with the same ears, she says, and the same way of standing in a doorway, thirty years ago or last week. That one left without paying. She has the bill here. It is quite reasonable, and it is long, and the last line on it is a promise.
 
 ## The Singing Gallery
-+ The wind goes over the holes, and out of ten thousand small notes comes one voice. It is somebody from {name}'s home, and they are not angry at all. They are talking to somebody else, in the next room, about {name}, and do not know that they are being heard. The gallery is long, and one would have to go on in order not to hear the end of it.
-+ The gallery sings in {name}'s voice from an evening they kept to themselves. Where the other one answered, air draws in through a little hole. A candidate tries to help by supplying the missing words. The wall sings his answer back in the voice from home.
-+ A voice {name} knows calls from behind. They were ill or old or gone when {name} left home. They ask for help getting a foot out of a crack. A miner offers his line. He wants {name} to ask which foot before he ties on. The last voice said both and pulled his boots off.
-+ There are three of them singing now, who never in their life sat together in one room, and each has something to say about why {name} has come here. The first one is right. The second one is kind. The third says only the name, over and over, as one calls a child in for supper.
-+ The gallery sings the news of {name}'s disappearance in the voice of the person who would have to tell it at home. At each bend another neighbour offers to join the search. The last voice asks who will hold the rope. The draught stops for an answer.
-+ A voice from home offers {name} something. It can be made good, it says. It would only have to be sung differently, from here, and it would always have been like that. It wants the one memory that belongs to it for that. Along the wall sit the ones who have accepted, smiling, and none of them could say why.
 - A woman sits against the wall with her lamp out and is smiling. Her daughter is telling her something, she says. She has eaten nothing for days. If somebody took her under the arms she would walk, and she would hate them for it. She asks {name} quite calmly to be a little quieter.
 - Two brothers hear their mother asking for the stronger of the two to come home. Each insists the other go on to the summit. They have two lamps and only one light left. While they argue the flame leans towards a side door that smells of their mother's kitchen.
 - One sour note stops the voices. A pebble lodged in the hole makes it. A woman who has waited all night for one more word from home wants it out. One exhausted climber sleeps beside the hole with a hand cupped over the stone.
@@ -65,7 +54,6 @@ What the trial puts in front of a candidate, by the place it happens in, and at 
 - The old woman up there is counting the lamps. She has got to eleven, and says so. Then she says that there are twelve people in the shaft. It gets very quiet. Each of them looks at the one next to them, and the one next to {name} is standing on no peg at all.
 - A falling stone knocks a climber senseless below {name}. His boot catches on a peg. The woman above holds a second stone. She dropped the first to sound the net in the dark. She wants to hear it land before she risks lowering herself to him.
 - The oil is gone. All of them have none, one after the other, and it is dark, and the star up there is too small to climb by. Somebody begins to say which peg comes next, aloud, for those who come after: left hand, two feet up, loose. Then he does not know any further, and waits whether anybody goes on.
-+ The hand reaching down to {name} belongs to somebody nineteen days from here. Even the worn nail is right. {name} knows the grip to expect. The hand closes on the loose end of a sleeve instead and waits for permission to take the weight. Dawn is showing between the fingers.
 
 ## The lamps
 - a flat clay lamp whose thumbprint fills with oil when a stranger takes a turn holding the rope

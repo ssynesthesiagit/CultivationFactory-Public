@@ -97,31 +97,29 @@ def glimpse(scene, road, room):
     world, party, dice = scene.world, scene.party["data"], mortal.chance
     if not room or scene.leads or great.busy(scene) or {"fight", "threat", "market", "prey"} & party.keys():
         return ""
-    if any(world.now - kept(one).get("at", -purse.WEEK) < purse.WEEK for one in scene.living):
+    if world.now - kept(scene.actor).get("at", -purse.WEEK) < purse.WEEK:
         return ""
     land, town = scene.land["key"], families.town(scene)
     rare = every().get("conspiracy")
     choices = []
     if rare and not world.setting("ending") and "conspiracy" not in world.setting("torn", []) and not dice.randrange(12):
         fits = {f"{land}, road"} if road or not town else {f"{land}, {town}", f"{land}, any town"}
-        seen = {m["index"] for one in scene.living for m in kept(one).get("memories", [])}
+        seen = {m["index"] for m in kept(scene.actor).get("memories", [])}
         choices = [("", i, row[2]) for i, row in enumerate(rare["Marks"]) if row[0] in fits and i not in seen]
     if not choices and town and not road and not dice.randrange(5):
         choices = [(p["name"], i, text) for key, p in here(scene)
-                   for i, text in enumerate(p["Seen"]) if all(i not in kept(one).get("seen", {}).get(p["name"], []) for one in scene.living)]
+                   for i, text in enumerate(p["Seen"]) if i not in kept(scene.actor).get("seen", {}).get(p["name"], [])]
     if not choices:
         return ""
     name, index, text = dice.choice(choices)
-    for one in scene.living:
-        state = one["data"].setdefault("webs", {})
-        state["at"] = world.now
-        if name:
-            state.setdefault("seen", {}).setdefault(name, []).append(index)
-        else:
-            state.setdefault("memories", []).append(dict(index=index, day=world.now // DAY + 1, place=scene.place["name"], text=text))
-    if not name:
-        party["remember"] = text
-    return "Put this in passing as one detail among others. Give no hint that it means anything. Never offer it as a choice. " + text
+    state = scene.actor["data"].setdefault("webs", {})
+    state["at"] = world.now
+    if name:
+        state.setdefault("seen", {}).setdefault(name, []).append(index)
+    else:
+        state.setdefault("memories", []).append(dict(index=index, day=world.now // DAY + 1, place=scene.place["name"], text=text))
+        state["remember"] = text
+    return "Give this one sentence in passing. Give no hint that it means anything. Never offer it as a choice. " + text
 
 
 def understood(state):
@@ -167,15 +165,15 @@ def meant(scene, words, ask):
     state = kept(scene.actor)
     if not state.get("seen") and not state.get("trust"):
         return
-    choices, lines = [], []
+    choices, lines, terms = [], [], set(plain(words).split())
     for key, p in here(scene):
         name, web = p["name"], every()[key]
         seen = [p["Seen"][i] for i in state.get("seen", {}).get(name, [])]
         trusted = key in state.get("trust", [])
         if key in state.get("sold", []) or not trusted and not seen:
             continue
-        fresh = not trusted and (name in state.get("met", []) or scene.world.now - state["at"] < DAY)
-        if not fresh and not _near(words, [*seen, *(web["Does"].values() if trusted else ())], 1) and not re.search("|".join([*name.split(), *(web["Does"] if trusted else ())]), words, re.I):
+        fresh = not trusted and scene.world.now - state["at"] < DAY and lessons.FOLLOW.search(words)
+        if not fresh and not _near(words, [*seen, *(web["Does"].values() if trusted else ())], 1) and not terms.intersection(plain(name).split()) and not (trusted and web["Does"].keys() & terms):
             continue
         lines.append(f"{len(choices)}. {name}: {' '.join(seen)} " + (str(web["Does"]) if trusted else ""))
         choices.append((key, p))
@@ -198,7 +196,7 @@ def contact(scene, marks, choice):
     (key, p, words, service, args), state, world = choice, scene.actor["data"].setdefault("webs", {}), scene.world
     name, web = p["name"], every()[key]
     person = meet(scene, key, p)
-    world.learns(scene.ids, person)
+    scene.learns(person)
     met = state.setdefault("met", [])
     if name not in met:
         met.append(name)
@@ -228,11 +226,8 @@ def contact(scene, marks, choice):
 
 def judge(scene, ask):
     state, world = kept(scene.actor), scene.world
-    if sight := scene.party["data"].pop("remember", ""):
-        note = ask(NOTE, sight, r'root ::= [^\n]+')
-        for one in scene.living:
-            if mine := kept(one).get("memories"):  # not whoever has joined them since
-                mine[-1]["text"] = note
+    if sight := state.pop("remember", ""):
+        state["memories"][-1]["text"] = ask(NOTE, sight, r'root ::= [^\n]+')
     if not state:
         return
     cases, said = [], scene.before()[1]
@@ -323,7 +318,7 @@ def favour(scene, marks, key, word, subject="", destination=""):
         item = treasures.made(dict(kind="lot", name=subject, text=web["Does"]["buy"], value_gt=1, core=False))
         price = purse.asking(scene, item)
         if purse.charge(scene, marks, price, "CC", subject):
-            world.learns(scene.ids, treasures.lay(world, item, one["id"], land))
+            scene.learns(treasures.lay(world, item, one["id"], land))
             return f"{subject} for {mortal.coins(price)}."
     if word == "sell" and subject:
         from . import slips

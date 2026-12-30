@@ -100,7 +100,7 @@ def _close(scene, war: dict) -> list[dict]:
     knots[:] = [knot for knot in knots if all(knot)]
     for each in new:
         world.change(each["id"], place=scene.place["id"])
-        world.learns(scene.ids, each["id"])
+        scene.learns(each["id"])
     for each in sum((foes + ("mine" in war) * ours for ours, foes in knots[1:]), []):  # they are in the crowd, and nobody whom the character could speak to
         world.change(each, place=None)
     war["until"] = world.now + STAYS

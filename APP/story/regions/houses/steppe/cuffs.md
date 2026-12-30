@@ -214,26 +214,22 @@ Two families are exchanging nine horses for a death. A second avenger has just a
 is: three marriages and a refused inheritance to trace a black bead that binds one of two brothers to ride at dawn and greet the man he must kill
 words: read\w*|trace\w*|greet\w*|brothers?|bead\w*|marriage\w*|inherit\w*|cuff\w*|book\w*
 begins: {name} kneels at the Brothers' Bench and asks the two men waiting there whose black bead they have brought to the book.
-dice: WORD
 end: the brother chosen repeats the greeting from memory, the family look up from their pages and {host}, brings soap and a brush case
 ## The Brothers' Bench | morning
 Two grown men sit with a dead woman's braid laid across their knees. In the black bead at the end one can see the small round hole where a strand of hair has worn through.
 A black bead binds its wearer to take a life. The dead woman promised to kill her brother's murderer. Her children were born to three husbands in turn: a daughter to a herdsman, Zaan to a singer and Idertu to a smith. Question the sons to get the marriages in order. The eldest child takes the whole inheritance unless they refused it before the coffin shut.
 - Zaan asks {name} to leave the first marriage out when reading back the names. Their sister has just come home after a long illness and he wants her kept out of the saddle even if the promise fell to her. Idertu lays a finger on the herdsman's name. He says his sister will lose her share of the cattle as well if the marriage goes.
 - The smith who raised both boys sits down beside {name}. He married their mother after the singer died. He wants the day of his wedding read out to show that she went to him freely. The younger son begs them to pass over it. The singer was laid out that very morning and his brothers have come to hear how long she mourned.
-+ The herdsman's family used to take meals with somebody {name} once called kin. An old aunt on the bench knows what ended that custom. She offers to tell the family her account of it while {name} looks for the first marriage. She has the page tucked inside her coat and wants to hear {name}'s side of the quarrel before she gives it up.
 ## The Mother's Bag | noon
 A copyist unfastens the bag holding the mother's quarrel. Both sons stand close to watch. There is a narrow space between the last line of her entry and the first of the next.
 Read the funeral entry aloud with a cuff over its neighbour. The eldest daughter refused her mother's whole head of braids before the coffin shut. The next eldest, Zaan, therefore inherits the black bead. Idertu wants the ride himself. The copyist will stop the reading and send away any candidate who shows either brother the neighbouring entry. The daughter may still dispute the time of her refusal.
 - Idertu tells {name} that the neighbour on the page is his sister's husband. He says that man was paid to make her refuse and the payment is written down under their cuff. He wants one look while the copyist turns the bag round. If he can show that money changed hands the judge will hear the whole family again before anybody rides.
 - The sister has brought the carpenter who shut the coffin. He says she refused her mother's braids a breath too late. He wants {name} to feel the hand that signed the funeral entry and say whether it was still holding the lid up. The copyist warns that only kin may lend the use of a hand. The carpenter's own thumb is quite flat.
-+ At the end of the refusal {name} sees the signature of somebody who once witnessed a promise of theirs. The daughter asks how much that person's word is worth. If {name} stands by the witness she will accept the refusal and give up the cattle for good. If they speak against the witness she will ask the court to read out that other promise as well.
 ## The White Cloth at the Red Door | evening
 Zaan and Idertu have washed and put on white coats. Between them a woman sits taking up the last inch of a sleeve. Her needle goes in and out through the cloth against a man's wrist.
 Have Zaan take the black bead and teach him to say, "Good morning, keeper of my uncle's last horse. I am his sister's son and I have come for his life." The killer still rides that horse. A greeting given to the wrong man starts a new blood claim. The judge must hear the right brother repeat the words without help before the last coat is pressed.
 - Zaan tells {name} that the killer has given the horse to a groom. If he speaks of the horse in his greeting he will have to answer for the groom's blood. He asks for the man's name instead. Nandin has it under her cuff on the next entry and says she will part with it only if the man comes to read his page himself.
 - Idertu asks {name} to teach him the words while Zaan is out washing his hands. His brother has nine horses ready to fall in with the killer's herd at dawn in settlement. Idertu wants to get there first. He offers the use of his father's forge for life and holds out his hand for the bead.
-+ One of the waiting escorts greets {name} in the very words somebody once used to welcome them home. Zaan sees their face change. He asks whether the man he is going to meet ever welcomed them that way and whether they want him spared. He will take horses instead if {name} stands beside him in the morning to explain it to his mother's people.
 
 # Bouts
 custom: plain

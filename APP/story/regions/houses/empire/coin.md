@@ -205,26 +205,22 @@ The sailors who lent the harbour a year of safe arrivals need their luck back wh
 is: a day and a night on Counting Street to turn one copper cash into something the bank will want to keep when the sun comes up again
 words: cash|copper\w*|trad\w*|bargain\w*|change window|coin\w*
 begins: {name} puts a palm under the brass tongue of the change window and agrees to spend the day trading for the bank in return for one copper.
-dice: WORD
 end: the sun comes over the outer wall and {host}, lifts the little brass shutter to hear what the house is buying
 ## The Brass Tongue | morning
 A copper rolls out of the change window on a brass tongue. The crowd leans in to see who gets the first coin of the morning. Travellers pay well for it because it makes a difficult journey easy.
 Trade the copper before noon. Both parties must get something, even if it is only a good morning in return for a bow. Anything given away sticks to the brass tongue, and the giver may claim it back with all it has earned. A hungry candidate can buy breakfast and trade the bowl afterwards if they remembered to bargain for it.
 - A man offers {name} two cash for the first copper of the morning. It makes any passage easy, he says, and his wife has been in labour all night. A midwife behind him says he comes every morning and sells it to travellers. She offers three for a woman in her care. He says that woman is his wife and the midwife has already charged him for the coin.
 - A honey jar breaks at {name}'s feet. The driver offers the spill for a copper. Cake sellers hurrying up the steps will pay a copper a pan for clean honey. Only the bank's brass scoop can lift it clear of the dirt and the cashier wants two pans for the loan. There are five pans on the ground and the gutter is taking a pan a minute.
-+ The copper bears the face of someone {name} once had dealings with over money. A dealer offers a night's lodging for the coin and the person's name. He hangs these portraits outside his shop for debt collectors. The cashier can rub off the face in exchange for the story of what happened between them. Then the coin will buy no more than a bun.
 ## The Barrow at the Turn | afternoon
 At the bend in the street the carter stops to let the candidates buy luck. On each twist of paper he has written what the luck is good for and who sold it to him.
 Buy a packet of luck with the morning's earnings and sell it before the carter turns for home. Tell the truth about where it came from and the buyer may try a pinch. Lie about a roofer's luck, for instance, and the buyer gets the seller's own sure footing for life. Whoever helps push the cart gets first choice of packets.
 - A man stranded on a scaffold wants to buy good balance from {name}. His mates say the carter sold him an empty packet this morning and he nearly fell to his death. The carter offers half his day's takings to deliver a fresh packet and say it came from another stall. Lying about the packet would cost {name} their own balance for life. The man's grip is slipping.
 - A laundress offers {name} a packet of luck at finding money in other people's clothes for the price of a clean shift. A line of washerwomen stands ready to bid for it. A magistrate's clerk is coming down the line. A purse went missing in the wash this morning and he has orders to arrest whoever owns that particular piece of luck.
-+ A buyer offers {name} twice the asking price for today's packet if they tell him who shared a particular stroke of luck with them long ago. He describes the very moment it happened. He means to buy the other person's share before they learn what it is worth. The carter is turning for home and the other buyers have gone.
 ## The Night Deposit | midnight
 A drawer stands open in the shutters of the change window. Beside it the night porter measures a strip of plum silk for each candidate. He asks them what they have made of their copper.
 Lay the proceeds in the drawer before dawn and say why the bank should keep them. The night porter bids for himself. Anyone who accepts must replace what they sold or fail. A written promise counts if everyone bound by it signs before dawn. The bank sews the value of a winning offer into the disciple's collar as the ransom it will pay for them.
 - The night porter offers {name} a silver to take home and a copper to put back in the drawer if they let him keep everything they earned today. A silver is a clerk's pay for a day. He claims he got in with just one copper himself. The cashier calls through the shutters that she has heard that story twice tonight and turned both candidates away.
 - A woman in a carrying chair offers {name} a jade buckle worth a place in the house. Her bearers have blocked the street with their poles and are tying her to the chair for ransom. She begs {name} to sign over the bank's promise to ransom new disciples. The bank would buy her freedom at dawn, leaving {name} without protection for a year.
-+ On the strip of silk the porter has sewn the exact sum it would take to put one particular thing right in {name}'s old life. He can send the money this very night. He will leave the contents of the drawer for the bank to judge, but he wants all of {name}'s wages for the first year. The last messenger before dawn is pulling on his shoes.
 
 # Bouts
 custom: plain

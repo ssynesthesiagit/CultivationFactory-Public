@@ -165,20 +165,17 @@ Keep the digging sticks out until the dead lie still.
 is: walking a jar home
 words: ash|jar|name|door|herd
 begins: Mero asks {name} for a favourite meal to call out if the dead get too loud. He hands over a jar.
-dice: BODY
 end: {host}, repeats the meal and brings a plate for {name}
 ## The Familiar Door | dusk
 Two families have laid out the mats they hang over their sleeping places like doors. Both mats bear the same knot.
 Follow the cow to the mat she knows by smell.
 - Both mats lift in the wind.
 - A relative waves.
-+ One smells of home to {name}.
 ## The Borrowed Walk | nightfall
 A thousand dead take a step inside your head. Mero starts naming the things you like to eat.
 Name your own supper and set the jar down.
 - A soldier calls for orders.
 - A cook names a feast.
-+ Someone dead remembers {name}.
 
 # Bouts
 custom: plain

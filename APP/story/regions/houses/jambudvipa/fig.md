@@ -211,26 +211,22 @@ The next tree to the empty pit has begun to lean across the crowded Lower Exchan
 is: a paid theft of one fruit from an insured basket on the living bridge and a fall into the net exactly under the plank that felt the loss
 words: steal\w*|take\w*|fall\w*|climb\w*|bridge|beads?|fruit|net
 begins: {name} takes a blue wage bead from the mortal clerk and puts a bare foot on the living bridge.
-dice: BODY
 end: the clerk below names the board and counts the fruit in the net, and {host}, swings down with a new loop
 ## The Bead Clerk's Stool | morning
 From the stool the living bridge looks steep enough to climb with the teeth. A string of porters goes up it with baskets on their heads. Red Nelli tests the fit of each human candidate's waist loop.
 Each candidate takes a thief's blue bead and climbs after the basket the clerk points out. The grower has paid to have the bridge tested. A theft from another basket is ordinary theft and can cost a year's service. A monkey uses its tail for balance. A human must slip the loop from peg to peg without breaking stride.
 - A human runner ahead of {name} has snagged her loop on a splinter. She wants them to take her weight while she pulls it clear. Her basket and theirs are side by side. If the loads pass the first fork before the candidates catch up, both will have to chase them out along the narrow branch over the road.
 - Another thief has shown the porter a blue bead for the same basket. Only one fruit is insured. The porter offers {name} a lift up the steep part if they will catch the other thief and take his bead away. The man is twice their size and climbing with a knife between his teeth.
-+ The clerk recognises {name} from a place where somebody once went short so they could eat. He is still owed for that meal. He offers to cancel that debt if {name} surrenders the blue bead and tries again next season. The ropes are being lifted clear of the stalls behind the last candidates.
 ## Where the Board Bends | noon
 The baskets slow at the crown of the bridge. The first plank curls round a porter's toes and he stands very still. A monkey hangs by her knees below him clutching a mango, calling out a number.
 Take one fruit and call the new count. The board under the lightened basket grips the porter's foot until the keeper hears the count. Mark the board by a knot in its grain. To fall over the right patch of net at the afternoon signal the thief must still be able to find it after the whole bridge has moved in the wind.
 - The porter has a bandage round his foot. He begs {name} to take the fruit on the next board where his good foot will be down. That board stands above a join in the nets. A woman below is working a needle along the join and still has an arm's length to close.
 - A dealer walking beside {name} has seen a rotten pear at the bottom of the basket. He offers a silver piece for taking that one so the clerk below will see what the grower sold him. The porter says the bottom is held together by that pear and a single turn of grass.
-+ A face cut into the plank is the very one {name} once marked on something of their own. The porter knows the carver and will give an address in exchange for the fruit now in reach. The next basket is within jumping distance, but the blue bead only covers a theft from this one.
 ## Under the Living Bridge | afternoon
 The signal comes from below. Half the troop hang by their feet to see who falls straight. In the middle net a clerk walks to and fro, calling each thief in turn.
 Fall with the fruit into the patch of net under the plank that gripped the porter. The keeper calls the plank from above and the clerk checks the landing. A hand on the rope after the signal ends the trial. A fall past the net can cost a leg. A falling thief may catch another and both keep their wages if both land right.
 - A monkey who took his fruit on the same plank has lost his nerve and hooked a foot in {name}'s loop. He begs them to take him down with them. The clerk points out the narrow patch they must hit together. The monkey weighs twice as much as the sack they practised with.
 - A woman below calls up to {name} to wait. Her husband is still mending the patch where they must fall. He is deaf and has his back turned. The signal has sounded. A moment's hold on the rope will save his neck and cost {name} the bead.
-+ The clerk holding the net is somebody {name} let down once when that person counted on them. He holds out a hand and asks them to trust him this time. He can pull the torn net tight enough for a safe landing. He wants an apology before the whole troop first. The keeper overhead is drawing breath to call their number.
 
 # Bouts
 custom: ring_out

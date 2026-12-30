@@ -219,26 +219,22 @@ The only living letter in the office needs its yearly run or it will chew throug
 is: a day and a night over the hills with a letter in a race of twenty for the one opening in the Inward Slot
 words: race\w*|run\w*|letters?|carry\w*|post\w*|start\w*|comb
 begins: {name} puts a shoulder to a board of the Starting Comb and feels nineteen other shoulders settle against the wood.
-dice: BODY
 end: the bronze lip snaps shut on the winning letter and {host}, runs beside the winner until they can stop
 ## Out of the Comb | morning
 Each lane has room for one foot in front of the other. Goose grease on the boards catches at the sleeve. Just beyond the blue letters twenty white stones go in a line straight up the hill.
 Each of the twenty takes a blue letter over the high saddle and back before dawn. The first clean letter through the Inward Slot with the saddle stamp and the seal intact wins the only post. Nobody may ask what a letter says. A question costs the runner their breath for the next mile. A broken seal costs them the race.
 - The man on {name}'s right has got his great toe through a crack in the board. He presses a new shoe into the gap above it. One stamp on the board would open the crack. One foot out of lane before the start would put {name} at the back of the Comb for twenty breaths.
 - The clerk setting out the letters has put them too high for the shortest runners. She offers to lower the cane for {name} if they carry a second letter to the first stone. It is marked STOLEN in red. An Imperial rider is comparing every bag he sees with a list of missing letters.
-+ The old address under the fresh one on {name}'s letter is where somebody waited in vain for a reply they promised to send. A clerk offers to take a message there today if {name} gives him one shoe for postage. The first stretch out of the Comb is paved with sharp flint.
 ## The High Saddle | evening
 The last sun lies along a ridge worn down to the width of a shoulder. On one side the marsh is full of white wings. On the other the returning runners have cut steps in the clay with their heels.
 Press the back of the letter against the red pad on the turning post. The stripe proves the runner climbed the hill. The path is too narrow for two abreast. Anyone who misses the stamp must turn back against the oncoming runners. A hand on the rail is allowed. A hand on another runner's wallet means expulsion.
 - A runner has caught his coat on an iron hook driven through the post. The hook has gone through his wallet too. He offers {name} the inside turn if they lift him by the belt. The next six runners are almost on him and the inspector is watching for any hand that touches another runner's wallet.
 - The leader has knocked the red pad loose and gone down the other side with it stuck to her letter. She holds it out to {name} at the bend below. The rest shout for it to be thrown back. If it goes over the edge the nearest spare hangs in a shed a mile along the ridge.
-+ A runner calls out the name of the person who once sent {name} running for help. They remember arriving too late. The same person has fallen on the far side of the ridge today. This runner will fetch a litter if {name} goes back to sit with them. The leaders have already disappeared downhill.
 ## The Return Mile | midnight
 The road doubles back on itself so often that the same lamp comes past on the left seven times. The hollows behind the knees are full of hot grit. Far below, a goose complains about an early arrival.
 Put the stamped letter through the bronze slot behind the Starting Comb before first light. The first accepted letter shuts the slot for the rest of the race. It spits out a muddy letter and stays open. Carry it all the way. Throw it ahead and the judges give the place to the next runner.
 - A runner beside {name} slips on wet clay and starts to slide towards the drop. He catches their ankle and holds up his free hand. One of {name}'s hands is locked round the rail and the other holds the clean letter. The road below is ankle deep in mud.
 - A boy at the last lamp holds up a bronze slot and calls to {name} that the road below has flooded and the finish has moved. The runner ahead has put her stamped letter through. The lip is still open. She has stopped to demand her letter back and the boy is edging towards an Imperial horse.
-+ The runner level with {name} uses the greeting of the household that took them in when they had nowhere to go. Somebody there paid him to find out whether {name} is well. He has news of the family and enough breath to tell it once. He asks them to slow to a walk for the next bend. Two runners are gaining.
 
 # Bouts
 custom: no_qi

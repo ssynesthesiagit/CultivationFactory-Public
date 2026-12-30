@@ -214,26 +214,22 @@ The tavern gave the palm family rule of Talapur while one of them remains standi
 is: a plea for a palm's share of a pot of wine at the standing bench, where each round of argument costs another judge the use of his legs
 words: argu\w*|plea\w*|claim\w*|wine|palm\w*|pot\w*|bench|court
 begins: {name} takes a pot at the side window and puts an ear to the cut on the palm that filled it.
-dice: WORD
 end: the last standing judge names the tree's share, a boy pours it out over the roots, and {host}, comes round the end of the bench with a fresh leaf
 ## The Tree at the Window | morning
 A thin strip of bark lifts beside the fresh cut and a little ear opens. The tapper sits high above with his knife across his knees. Inside the window nine judges stand with cups out.
 Tell the tree what its pot will fetch and ask what share it wants. The palm answers by tapping a root against the sill once for each cup. The pot holds twelve. Promise aloud to ask for that many and repeat the promise to the same ears at dusk. The judges drink from a separate jar. Whoever promises more than the tree asked pays the difference for life.
 - The tapper above {name} calls down that the sixth knock came from his heel. He begs them to promise five cups. The tavern keeps six, so a sixth for the tree will leave him nothing for the climb. He offers to get down and knock again to show how alike the sounds are if the judges will wait another round.
 - A widow at the window asks {name} to let her hear the price before they say it to the palm. Her husband died owing the tavern twelve pots and she can clear his account today if she sells at that price first. The buyer has money for just one cart. Without his offer the tree must take yesterday's lower price.
-+ A familiar voice from the benches reminds {name} of a promise they once made in the morning and wished by night they could take back. One judge asks them to repeat it now to show how they will speak for the tree. The person who heard it the first time is in the crowd and will be entitled to call for it to be kept.
 ## The Row of Empty Stools | noon
 Four judges have sat down. A pot boy walks the length of the five still standing, holding each full cup against the light. The smell of the wine is sourer every time he passes.
 Prove how many cups the tavern can spare by hearing what the tapper and the seller each paid to get the pot to the window. Each fresh witness costs a round. A judge who sits loses the right to rule today. A candidate caught passing off a paid witness as a willing one will be barred from speaking for a tree again.
 - The pot boy tells {name} the seller charged the tapper twice for the same clay pot. He will say it aloud if they promise him a place to sleep tonight. He sleeps over the seller's shop and she will turn him out. The boy points to the judge who checked the price. She is already feeling behind her for the stool.
 - An advocate offers {name} a split ladle. One side holds wine and the other sweet sap. If they give it to the boy with the right side out, the judge who favours the palm can stand all day. That judge has promised to hear the salt workers next. If caught taking sap she will lose both cases and her place on the bench.
-+ The seller knows of a day when {name} worked for less than they were promised. He asks them to tell the court exactly how little they took and still lived. He means to offer the tapper the same wages and spare the rest for the palm. The tapper says his whole family eats from his share. Another judge sits down.
 ## The Last Pair of Feet | evening
 The last judge stands at the open window with one heel raised. The boy behind him has both hands on the stool. Through the shutters the tree puts out its ear again to hear the evening words.
 Repeat the morning promise to the tree before the same witnesses. Then ask for a ruling while the judge stands. He may give the tree less than it asked for. The candidate must get it at least one cup from the sale. If the judge sits first the tavern takes the disputed share and the candidate goes home with the empty pot.
 - One of the three who heard {name} promise the tree its share has gone to the gate to see his wife off. His brother offers to call him back by shouting that their shop is on fire. A false alarm will bring every tapper down from the trees and the man who ordered it must pay for the lost cutting.
 - The judge asks {name} to uncover the damp earth beside the window for his raised heel. A palm spirit can stand another hour once his roots take hold. The tapper paid to keep that patch wet for his ailing father, who must stand through his own hearing next. The judge's roots will drink the ground dry.
-+ The last judge offers the tree every cup it asked for if {name} will say before the whole tavern who once went hungry so that they could eat. He means to ask that person to feed the tapper too, since the ruling will cost him his supper. Behind the judge the boy begins to slide the stool under him.
 
 # Bouts
 custom: plain

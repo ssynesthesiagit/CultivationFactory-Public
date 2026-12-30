@@ -219,26 +219,22 @@ A fever agreed to spare a village for a comfortable bed here. On its worst night
 is: one night on the ward of the seven fans with a beak over the face and three blue lozenges to give out before the day hands come
 words: ward|take (?:the )?(?:night|watch|round)|mask\w*|sit up|lozenges?|patients?|nurs\w*
 begins: {name} sits in the Receiving Chair while a pair of hands at the back draws the white beak down over their face.
-dice: WORD
 end: the day hands come down the passage with the clean things and {host}, sits on the end of the nearest bed to hear how the night went
 ## The First Round | evening
 Seven fans are going at seven speeds. The air smells of stewed plums. A woman in the end bed has been waiting with a spoon poised over her bowl for somebody to come in.
 Hear all seven patients. Three blue lozenges each buy one night free of pain. Promising somebody an easy night binds one dose to them. It crumbles if given to another. Nobody may be told their chances of recovery. A lie tears a hole in the mask, and the wearer must own it before dawn or lose their place.
 - The woman with the spoon asks {name} to promise her an easy night. Her husband in the next bed asks for exactly the words she gets. They have shared everything for thirty-seven years. Two such promises will leave one dose for the other five. She lowers the spoon and asks for his share alone. He shakes his head.
 - An old carrier wants {name} to tell his mates outside how small his chances are, so that they can divide up the hire and go home. They have a litter to pay for by the hour. Through the slats in the shutter one of the men shows the back of his purse turned inside out.
-+ A patient rehearses telling his family he is going to die. {name} remembers hearing the very same words when somebody they loved was dying. He asks them to carry the message before the lamps are lit. The news will bring his family here in time to say goodbye, but he has guessed at his illness and the doctor has told him no such thing.
 ## The Hottest Hour | midnight
 The cords rasp on the pole. In the lamplight the beak casts a great narrow shadow across the quilts. Under each fan a little patch of sheet has dried in the shape of an open hand.
 Give the promised doses first, then decide who gets any left. A blue tongue shows who has had one. The others must get through the hottest hour with wet cloths and company. The matron counts the still fans at midnight to decide which ward gets the spare nurse.
 - A man spits a promised lozenge intact into his palm. He asks {name} to give it to the woman at the end whose cries keep him awake. It will crumble at the change of hands. He says he will throw it away unless {name} can tell him how she is to get through the night.
 - Two patients have crossed their fan cords and lost the strength to pull them apart. They ask {name} to work the fans for them until the heat passes. The matron is coming to count the still fans. If she sees both moving she will send the spare nurse to another ward.
-+ A patient asks {name} to hold her hand through a fit of shivering. The grip brings back the night {name} was too frightened to sleep until somebody held theirs. She begs for a promise to stay until morning. Across the aisle a man who cannot lift his head is trying to reach his cup.
 ## The Handing Over | first light
 The night soil carts rattle under the boards. At the head of each bed the damp has come through the paper, and on the other side a relative leans close enough to make a print of an ear.
 Tell the day hand what each patient took and what each still needs. Families listen through the paper wall. A promise of relief left unfulfilled costs the candidate a place unless the patient freely releases them. A hole in the mask closes when the candidate admits the lie to the person who heard it. The day hand examines every mask.
 - A woman behind the paper begs {name} to say her father slept well. He spent the night crying out. If her brothers hear how ill he is they will hurry in with a deed for him to sign away her share of the farm. He has opened his eyes and is waiting to hear the report.
 - The day hand tells {name} that the matron needs three beds for a cart of sick travellers. She means to discharge everyone whose blue tongue shows they had an easy night. The oldest patient can barely sit up. His wife offers {name} a rag wet with plum juice to rub the colour off before the inspection.
-+ A slip under the last quilt names somebody who once paid for {name}'s care when they had no money. They have paid again, this time for the next bed for themselves. The day hand asks {name} to read out the name. A family outside has waited all night for that bed and will hear who bought their place.
 
 # Bouts
 custom: no_weapons

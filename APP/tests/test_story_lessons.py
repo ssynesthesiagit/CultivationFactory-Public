@@ -32,7 +32,8 @@ def test_in_passing_only_at_dawn(play, monkeypatch):
     line = next(p for p in play.asked if row["See"] in p)
     assert "no hint" in line and name not in line and row["Closer"] not in line
     scene = _scene(world, who)
-    assert name in scene.party["data"]["noticed"]
+    assert name in scene.actor["data"]["noticed"] and "noticed" not in scene.party["data"]
+    assert not lessons.meant(scene, "I practise my stance.", None)
     with world.saving():
         world.set("clock", 7 * DAY + 5 * HOUR)
         assert not lessons.page(scene, False, True)
@@ -48,8 +49,8 @@ def test_a_strangers_bundle_goes_home_only_once(play, monkeypatch):
     for player in (who, other):
         scene = _scene(world, player)
         with world.saving():
-            scene.party["data"]["noticed"] = [name]
-            scene.party["data"]["glimpsed"] = world.now
+            scene.actor["data"]["noticed"] = [name]
+            scene.actor["data"]["glimpsed"] = world.now
             scene.keep()
     play.act(who, "LOOK 0", "He looks at you.", "TIME | 1 minute", text="I stay and ask him about the washing.")
     assert any(row["Closer"] in p and row["Way"] in p for p in play.asked)

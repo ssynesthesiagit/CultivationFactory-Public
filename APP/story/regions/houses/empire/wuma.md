@@ -207,26 +207,22 @@ A fisherman is to hang on the ice for leading a rising. The Queen has sent a rep
 is: a winter feast spent within arm's reach of a stranger who must go home unaware of the three attempts on their life
 words: follow\w*|guard\w*|feast\w*|protect\w*|shadow\w*|guest\w*|descend\w*|stairs?
 begins: {name} takes the step immediately above a stranger on the Guests' Descent and falls into step behind them.
-dice: BODY
 end: the guests drive away talking of the food and {host}, comes up the stair with a spoon for each survivor
 ## The Guests' Descent | afternoon
 Guests shake the snow off their coats beneath the canopy. At the foot of the steps the musicians strike up a march loud enough to cover the crack of a bow.
 The first attack comes from above. Each candidate must stay within reach of the stranger allotted to them and take the shaft out of its course without letting the stranger see it. The bowmen are masters of the house. They aim to kill. A master below will save an abandoned guest and dismiss the candidate who left them.
 - A woman beside {name} slips on the ice and seizes their sleeve. Her guest walks on down the steps. The bowman has drawn on him already. She begs {name} to pull her upright. Their own guest has stopped to admire the view and the second bowman is bringing his shaft round.
 - A great fur cloak opens in the wind and hides {name}'s charge from the bowman. He shifts his aim to the bare throat of a bearer lower down. The bearer sees him and dares not drop the chair. To cover him {name} must reach across the very face of the guest they guard.
-+ The guest greets somebody who once sheltered {name} on a bad night. That person recognises {name} and comes up the stair with both arms open. A shaft is on its way through the space between those arms. A raised sleeve would hide the catch. Their friend has a bad shoulder and the weight of the blow may put it out again.
 ## The Lakeside Tables | evening
 Fifty guests sit along one side of the table to watch the skaters. The servers come up behind them in pairs, carrying the covered dishes shoulder high between them.
 The second death is in the food. The tasters tell the candidates which course carries poison just before it arrives. They must keep the tainted portion from their charge without interrupting the meal. Whatever they set aside is all they may eat tonight. A taster can save a stricken guest at the cost of the guard's place.
 - The guest hands the first piece of poisoned fish to the old servant at {name}'s elbow in thanks for a lifetime of service. He sees the warning on their face and stops chewing. The guest turns to ask how it tastes. The taster is three tables away with the antidote.
 - A hungry candidate has already eaten the dumpling she took from her guest. Her fingers close on {name}'s belt as her knees give way. The only way to reach the taster unseen is to crawl under the long table. At the far end a server uncovers a second dish of dumplings for {name}'s charge.
-+ The guest offers {name} a piece of the food they most missed on their first journey away from home. They want to hear where {name} first tasted it. The taster has just signalled that this course is poisoned. The guest is holding the other half to their own lips and waiting for the story.
 ## The Sledges on the Ice | nightfall
 The guests come out into blue dusk with warm bricks in their sleeves. The teams stand ready in the shafts. Each driver has left the place at the passenger's left clear for a guard.
 The last death is built into the sledge. A candidate must find and disable the trap while helping the guest aboard, then ride to the far bank beside them. Once the dogs start nobody on shore can help. At the far bank Suhe asks the passenger what the guard did for them. She accepts an account of ordinary courtesies.
 - The first pull of the traces will draw a knife across the passenger's ankles. The cord runs under the seat on which {name}'s guest has already settled. The driver offers to delay the start if {name} lets him take the blame for a lame dog. He says it will cost him his winter place.
 - The runners have been sawn almost through. A driver offers {name} the sound sledge beside it before their passenger notices the cut. A pair of newlyweds are coming down for that sledge. The driver says the ice is breaking up and there is time for only one more crossing.
-+ The knot holding the passenger's seat above a bed of spikes is one {name} learnt to tie from somebody they trusted. The same hand has tied a message into it asking them to let this guest die for what happened at home. The dogs lean forward. One pull of the loose end will drop the seat.
 
 # Bouts
 custom: first_blood

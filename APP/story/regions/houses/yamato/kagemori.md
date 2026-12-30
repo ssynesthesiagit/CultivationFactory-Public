@@ -219,26 +219,22 @@ Tonight servants from eleven castles trade posts in secret. A lord who suspects 
 is: a day of being nobody in the market, from the first load of roots to the last bucket carried down the length of the stalls in full view of the customers
 words: market\w*|bucket\w*|be nobody|blend in|take the handle|carry water
 begins: {name} puts a shoulder under the well pole and walks it down until the first bucket comes up wet.
-dice: BODY
 end: the water goes into the common tub and {host}, comes up behind the carriers with a basket of peeled roots
 ## The unloading end | morning
 The market slopes steeply down from the well. Carts come in backwards, each with a man's back against it for a brake. Loose radishes roll the length of the alley.
 Every candidate works the length of the alley taking a little of the weight of each cart. The carters know to a pound how much help they get. Too much and they turn to see who it was. Too little and somebody gets a broken leg. A carter who can point out a helper at evening takes that person's place on the farm.
 - A carter with a bandage over both eyes is feeling along the line of shoulders. He wants {name} on his wheel all morning. He knows a way into the alley where nobody will see their face. His hand is going down the arm now, to find a mark by which he can ask for them again.
 - Two carts have come in abreast and the ends of their axles are about to meet in a man's belly. He has his back to one and is bowing to the owner of the other. There is room for {name} to put a foot between the ends. A dozen men would have to lift the cart to get it out.
-+ A knot in a cart rope brings back the day somebody at home taught {name} to tie it. A woman on the cart is looking for that very person to pay them money she owes. She will leave with the load unless somebody tells her the way. She wants a name and an address to give the driver as proof.
 ## The gap under the counter | noon
 The sun is up over the awnings and the strip of shade under the counter is full of bare knees. Money goes along one side of the boards and an occasional copper comes down between the cracks.
 Keep the front piled high with roots from the alley behind. Crawl under the counter with a basket on the back. A helper can push it through, but gets a good look at the soles of the carrier's shoes. Anybody the helper can pick out at evening loses their place.
 - A stallholder has caught a woman taking coins from his till. He grips her wrist through the gap and orders {name} to fetch the watch. She shows a tally of unpaid wages and begs them to fetch the other workers first. Either errand means crawling into the sunlight where the stallholder can see their face.
 - A great root has wedged the basket under the counter. The man behind keeps pushing and the boards are lifting under a pot of boiling broth. The grower begs {name} to spare his prize root. Cutting it will free the basket at once. To save it whole somebody must stand up in front of the customers and lift the pot.
-+ Overhead a singer tells how somebody once went hungry to feed {name}. He gives the credit to the very person who turned them away. A customer offers to pay him to sing it at court tonight. He calls down through the boards for a witness who can put him right and stand beside him when he sings it.
 ## The way to the pickle tub | evening
 There is a ring of pale wood round the inside of each bucket where the water must stand. The alley looks very long from the well. The stallholders sit out to air their feet and watch the water go by.
 Carry one full bucket to the tub. The weight pulls the body into its own familiar walk. Let the carriers find a new one or borrow the gait of somebody in front. At the tub Hozue asks the market who brought the water. A name or a pointing finger that finds its owner loses the day. A description of a bucket will do nicely.
 - A young man is helping his bride move her wedding chest. His end slips and his bride's foot is under it. He begs {name} to get a knee under the chest before he loses his grip. There is water to spare to the depth of a grain. A spill means another trip through the watching crowd.
 - A stallholder has promised his son a place if he can get another candidate turned away. He offers a silver for the name of the next carrier. A guest from the inn recognises {name} and offers to shield them for half as much. His open hand is just under the bucket. The stallholder is reaching for his purse.
-+ The weight of the bucket brings back the long walk home after a day when {name} could barely stand. The person who helped them home is in the alley, calling the same encouragement. They have gone blind since then and ask {name} to guide them across before the carts start up. Hozue is listening for a name.
 
 # Bouts
 custom: ring_out

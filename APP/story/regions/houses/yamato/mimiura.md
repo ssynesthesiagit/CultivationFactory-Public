@@ -220,26 +220,22 @@ The musicians have played for nine nights because their guest has never asked th
 is: an audience under the tide wall, to play or tell the last part of the battle in the hearing of the people who were there
 words: play\w*|sing\w*|tell\w*|battle|audience|recite\w*|take the stage
 begins: {name} kneels on the upper step and puts a hand on the stone for leave to begin.
-dice: WORD
 end: the train of the last robe slips down the steps into the water, and {host}, offers her ear for the name to put on the wrist
 ## Before the Footstool | evening
 A footstool of red lacquer stands on the stone with a wet print at either end. The stage smells of opened shells. From the front row comes a little rustle of silk being pulled out from under knees.
 The court drowned when the ships turned too close together at the white post off Funazu. Seat the dead in the order they boarded and give each a proper title. Correct a slight on both knees. Any guest left standing when the water reaches the stage goes ashore in the candidate's place and leaves the candidate here for good.
 - A dripping woman asks {name} to announce her as first aboard. Her servant saved her life that morning by carrying her on to the ship. He asks for the first seat so his family will hear what he did. She begs {name} to spare her the shame of telling her court that she was too drunk to walk.
 - A rower kneels in the admiral's place and asks {name} to call the crew before their officers. They boarded first to bring the ship alongside. The admiral says he will withdraw the pensions of every family whose name he hears before his own. The water has reached the last row of cushions.
-+ The usher holds up a letter {name} once wrote in anger and never sent. A drowned messenger found it among the papers he was meant to deliver. He asks {name} to name the person it was meant for so he can finish his work. If they refuse he must read it aloud to find the owner before the tide comes in.
 ## The Turn of the Ships | nightfall
 On the last day the court boats turned at the white post off Funazu. The post is here among the listeners, with the steering rope still wound round it. On the wall above them a thousand small claws scrape for a better hold.
 Tell or play how the first ship turned across the bows of the rest and dragged them down by the ropes that bound the fleet together. A false stroke numbs the fingers. A lie locks the jaw. A witness will fill an honest gap but insists on starting again from the moment they joined the battle. The water keeps rising.
 - A young officer asks {name} to tell how he cut the rope that saved the last ship. His father holds up his sword for the court to see. The blade is painted bamboo. A deckhand offers to show the knife that did the work if {name} will name him instead. The father pays the deckhand's widow a pension.
 - A rower begs {name} to give his crew one more stroke in the telling so they can reach the landing and go home. The woman who steered the next boat says her bow would have hit them. She wants the truth told before her own crew lose their chance of reaching shore.
-+ A sailor gives the order to cut the rope in the very voice of a person {name} once obeyed against their better judgement. The memory of what that obedience cost them returns. The sailor wants {name} to repeat the order now. The last ship can get away if they do, but the men still crossing by the rope will fall.
 ## The Last Landing | midnight
 Water lies across the whole stage. The footstool has gone afloat and knocks very gently at the wall. In the company every face has turned towards the place where the boats ought to come in.
 Give the ending and take every request it brings until the listeners have a way home. One true detail can put a landing under a man's feet. A borrowed ending takes the memory of an arrival from its teller for good. If the company ask for more at the last step the player must stay, even after the water has gone over their head.
 - A sailor is pinned to the wall by a spar through his coat. He asks {name} to tell how he pulled it out so he can go home. Another survivor clings to the far end. He says that if the spar comes loose he will go back under the ship and asks to be brought ashore first. The tide is at their mouths.
 - A lady asks {name} to give the ending again for her husband. She will pay a silver piece for each telling. The usher says her husband has been asking for music in the pavilion for nine nights. If {name} agrees to take the request the other musicians can go home. The lady cannot say when her husband will be satisfied.
-+ A boatman calls {name} by the name they used at home. They remember leaving somebody for the last time without making peace. He offers to carry a message to that person if {name} will tell the whole court what they wish they had said. If they decline, he will take the last boat away empty.
 
 # Bouts
 custom: plain

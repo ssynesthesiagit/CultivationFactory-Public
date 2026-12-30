@@ -218,26 +218,22 @@ Wallow will flood unless you cut through the second dyke at the old spillway bef
 is: a day in the brown water of the Drowning Pool, digging a drowned buffalo free of the river bed and bringing it ashore alive before the evening bell
 words: dig\w*|dug|wade\w*|buffalo\w*|pool|spade|mud|river|dive\w*
 begins: {name} wades down the slip and takes hold of the two horns nearest the bank.
-dice: BODY
 end: the evening bell sounds over the wet backs of the herd, and {host}, walks along the bank with the tiles for the oath
 ## The Heads in the Pool | morning
 The water comes to the waist at the end of the slip. Below it the broad black heads lie buried to the eyes. The horns are cold enough to hurt the hands.
 Each candidate digs down to one muzzle. The good mud keeps the last breath of anything that drowns in it. Press the mud into both nostrils and the beast can draw that breath again. Let the current wash the mud away first and the buffalo is dead for good. The Ni send its digger home.
 - A herdsman recognises his only cow by the split in her horn. She lies one place beyond the last candidate. He begs {name} to leave their own beast long enough to press the mud into her nose. He will give them her first calf. The water is already running clear over the lip of the hole {name} has dug.
 - A candidate beside {name} has found a halter tied tight round her buffalo's muzzle. She needs both hands to get it off. Will {name} hold the mud over its nose while she cuts? They would have to kneel with their face under water. She has only a blunt knife and the hemp has swollen thick as a wrist.
-+ The man handing out spades knows {name} from a time when somebody else had to finish their work. He offers a broad steel blade that will cut the digging time in half if {name} tells the other candidates who did it and why. The wooden spades are going quickly. He means to give the steel to the next person who asks.
 ## The Pit under the Bank | noon
 Warm breath comes in fits against the digger's cheek. With each breath a little more of the bank softens and slips down over the shoulders of the buffalo. Its eyes follow every movement.
 Dig a trench down either flank until the forelegs can bend. A beast with one leg free will kick sideways to free the other. The kick can break a knee. A pair of diggers can hold the leg still between them, but the river fills an unattended trench in the time it takes to dig one.
 - The woman working upstream has got one leg loose. Her buffalo has kicked a hole through the thin wall between her trench and the one {name} is standing in. She begs them to help hold the hoof while she packs the wall. If they climb out instead they can save their knees, but both trenches will fill with mud.
 - A boy on the bank calls down that his father is coming with a sling to lift the beast for {name}. The Ni allow help from other candidates alone. The boy says his father will lose his job if this bull dies. His father is already lowering the sling and the overseer is coming along the bank.
-+ A candidate who once learnt the same hard lesson as {name} calls across the pool. They remember who taught it and how. If {name} will tell them what became of that person, they will come and brace the kicking leg. Two men looking for the teacher have stopped digging to listen. The hoof is beginning to stir.
 ## The Last Furrow | afternoon
 The sun is low behind the kiln roofs. Along the wet slope to the slip, the deep furrows left by the first beasts to come out are filling slowly with brown water.
 Get behind the buffalo and dig its hind feet clear. Then put a shoulder under the rump and drive it up the slip until it can stand on dry ground without help. A beast that falls back can pin its digger under water. At the evening bell the herdsmen take over and those still in the pool lose their places.
 - The cow in front has fallen back on her digger. He calls to {name} to drive their bull up alongside so he can pull himself out by its tail. His head goes under between words. The slip is barely wide enough for two and the bull has begun to lower its horns at the cow.
 - An old woman steps onto the slip with a deed. The bull that {name} is bringing up belonged to her husband. Once it reaches dry land the Ni will claim it for saving its life. She wants them to lead it sideways into her punt instead. She offers half her farm. The bell ringer has climbed the steps.
-+ From the top of the slip somebody calls {name} by the name they were given at home. The caller brings an offer from the person who most wanted them to stay there. Whatever drove them away has been put right. The caller asks them to step aside and let the herdsmen finish. Beyond the bell the Ni are setting out the tiles on which successful hands surrender their family names.
 
 # Bouts
 custom: ring_out

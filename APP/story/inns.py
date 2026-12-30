@@ -84,7 +84,7 @@ def near(scene):
 
 
 def meant(scene, words):
-    """The doors of the street, by their name or by what one goes there for. Whoever stands in a shop means that one, unless they name another or want what it has not got."""
+    """The doors of the street, by most of their name or by what one goes there for. Whoever stands in a shop means that one, unless they name another or want what it has not got."""
     out, inside = {}, here(scene)
     for name, row in near(scene).items():
         if name == scene.place["name"]:
@@ -94,7 +94,7 @@ def meant(scene, words):
             if sort == CALLED[inside.get("trade") or inside["kind"]][0]:
                 continue
             calls = re.sub(r"\b(shop|sell)\b", "", calls)
-        out[name] = ("visit", f"{name} {calls}", " ".join(filter(None, (("", "cheap", "good", "dear")[row.get("band", 0)], sort, "with a quiet chamber" * (row.get("quiet", "-") != "-")))))
+        out[name] = ("visit", f"{name * roads.called(name, words)} {calls}", " ".join(filter(None, (("", "cheap", "good", "dear")[row.get("band", 0)], sort, "with a quiet chamber" * (row.get("quiet", "-") != "-")))))
     return out | {choice: ("doorway", f"{choice} {'keys lease month season' if choice.startswith('rent') else 'own' if choice.startswith('buy') else 'add build better'}", f"costs {mortal.coins(cost)}") for choice, cost in deals(scene).items()}
 
 
@@ -213,7 +213,7 @@ def room(scene, name):
             world.change(key, data={"host": host})
     room = world.thing(key)
     if host := room["data"].get("host"):
-        world.learns(scene.ids, host)
+        scene.learns(host)
     return room
 
 

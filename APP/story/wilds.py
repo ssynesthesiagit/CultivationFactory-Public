@@ -7,7 +7,7 @@ from random import Random
 import re
 
 from . import dead, atlas, bands, beasts, cargo, cities, crossing, danger, dao, groves, hidden, houses, jungle, lanes, mortal, pace, roads, standing, walking
-from .world import COUNT, DAY, HOUR, clock_label, counted, listed
+from .world import COUNT, DAY, HOUR, clock_label, counted, listed, named
 
 ROAD, PASSER = 1 / 100, 1 / 25  # on a day of travel, a hidden place and a matter on the road
 SOME, SPANS = {"few": 3, "some": 3, "several": 5, "couple of": 2, "another": 1}, {"day": 1, "week": 7, "fortnight": 14, "month": 30}
@@ -254,7 +254,7 @@ def _people(scene, crew: dict, cover: bool) -> str:
             treasures.lay(world, jade, threat["who"], land)
     if crew:
         for each in (threat["who"], *threat["with"]):
-            world.learns(scene.ids, each)
+            scene.learns(each)
         if not crew["force"]:
             pace.begins(scene, {"who": threat["who"]})
             return pace.COMES_WITH.format(matter=wants, name=name, record=f"{crew['title']}: {looks} {', '.join(names)}")
@@ -390,17 +390,20 @@ def cards_of_camps(scene) -> list[dict]:
     return out
 
 
-def guides(scene) -> dict:
+def guides(scene, words: str) -> dict:
     crews = scene.world.setting("crews", {})
     if not crews or not crossing._towns(scene):
         return {}
     threat = scene.party["data"].get("threat")
+    text = f"{scene.last} {words}"
     return {f"Go with {title}": ("camp", f"{title} come take along follow join boss camp leader chief bring meet work them you", "they take you to their boss, a day away")
-            for one in scene.people() if (title := one["data"].get("band")) and crews[title]["boss"] and (not threat or one["id"] == threat["who"]) and (threat or not (camp := bands.here(scene)) or camp["title"] != title)}
+            for one in scene.people() if (title := one["data"].get("band")) and crews[title]["boss"]
+            and (one["id"] == threat["who"] if threat else title.casefold() in text.casefold() or named(one["name"], text))
+            and (threat or not (camp := bands.here(scene)) or camp["title"] != title)}
 
 
 def brought(scene, marks: list[dict], choice: str) -> str:
-    if choice not in guides(scene):
+    if choice not in guides(scene, choice):
         return ""
     title, world = choice.removeprefix("Go with "), scene.world
     row = bands.heads(world, title)
@@ -472,7 +475,7 @@ def meant(scene, words: str) -> dict:
 
 def _beast(scene, marks, one, passed):
     name = scene.actor["name"]
-    scene.world.learns(scene.ids, one["beast"])
+    scene.learns(one["beast"])
     if passed:
         says = beasts.reads(scene, marks, one, 0)
         return f"They stand at the edge of {one['title']}. {one['about']} {one['name']} has not noticed them. Show what they read from its trail: {says} They have not seen the beast itself. {STOP.format(name=name)}"

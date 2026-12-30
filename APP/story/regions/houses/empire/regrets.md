@@ -220,26 +220,22 @@ Tonight a purchaser who has bought his own death will dine amongst the partners.
 is: the delivery of a letter to a very bad sleeper who must find it on the breast on waking and nobody in the room
 words: lett\w*|deliv\w*|sleep\w*|creep\w*|slip\w*|bedside
 begins: {name} steps out of their shoes on to the carpet and takes a letter by the two edges left clear of writing.
-dice: BODY
 end: the sleeper sits up with the letter in both hands and {host}, is waiting outside the screen with the shoes
 ## The Floor of Husks | evening
 The edge of the carpet gives on to a floor deep in the pearly insides of pea pods. A hand hangs out of the bed curtains. Every now and then it catches at the air.
 Cross the husks with the seal intact. The hired sleeper wakes at a dry crackle and sleeps through a long rustling. Each candidate has a bed to reach. Whoever wakes their sleeper goes home and the sleeper loses the extra pay for a whole night's sleep. The garden stays open to spectators.
 - A little dog comes out from under the curtain with the sleeper's slipper. It drops it at the feet of {name} and waits for a throw. The dog has swept a clear path through the husks with its tail. Its master stirs whenever it stops wagging. Beyond the bed an old woman is holding out her hands for the slipper.
 - The candidate beside {name} has fallen on both knees across a dry pod. It will split when he rises. He asks {name} to hold his letter so he can lift himself clear with both hands. The Secretary is watching. He has warned them that anyone caught carrying two letters will be sent home with the cheat.
-+ From behind the curtain comes the step of somebody {name} once waited up for night after night. The same pause at the door brings back the last night they came home. Now that familiar voice asks for help getting across the husks. The Secretary points to the bed. The sleeper has begun to stir at the sound.
 ## The Rise of the Quilt | midnight
 A little lamp burns low in a cup of water. On the pillow a mouth opens at long intervals and takes in just enough air to move a white thread on the face of the quilt.
 Lay the letter on the sleeper's breast and withdraw both hands within two breaths. After that he catches the nearest hand in his sleep and holds it till morning. Anyone caught loses the trial. He reads writing aloud in his sleep and wakes if he comes to a mistake. The Office has spelt his name two ways on the envelope.
 - A woman beside the bed points out the wrong name on the envelope and offers to cover it with her thumb. She wants the family seal in the sleeper's fist in exchange. His thumb lifts with every breath. She tells {name} she needs the seal to sell the house before her husband wakes and gambles it away.
 - The sleeper begs in his sleep for {name} to lay the letter over his heart. The right side of his chest is close at hand. To reach the left means leaning right across him. His shirt has fallen open and a long row of fresh stitches runs down the right side, just where the wax would rest.
-+ A letter lies open on the quilt. It is the last appeal for help that {name} left unanswered, in the very hand they remember. The sleeper draws breath to read it aloud to the garden. His mouth is already forming the first word. To snatch it away means bringing a hand within his reach before the trial letter is down.
 ## The Space behind the Screen | first light
 Daylight comes through the paper screen at the foot of the bed. Outside, the Secretary raises one foot for the slow step that will wake the sleeper when his heel comes down.
 Get out before the Secretary takes that step. The paper catches the shadow of each person who passes between it and the bed. Peel it off on the way out or the Office keeps it for good and can send it through a locked door to kill in its owner's name.
 - Another candidate has caught her shadow on a spar of the screen. She asks {name} to stand between her and the light so that she can peel it free. She will pull them both through the door afterwards. The Secretary's heel is already level with the skirting and her shadow is tearing down the middle.
 - The sleeper's wife is bringing him breakfast. If she reaches the bed she will wake him and {name} will fail. She offers to step aside if {name} will let her cut their shadow free for the Office. She says the partners give her enough for each shadow to pay a season's rent.
-+ On the screen {name} recognises the shadow of the person who once helped them escape punishment. The Office has sent it to the bedside with a needle and the sleeper is defenceless. It would take both hands to pull the shadow off him. The Secretary's foot is coming down and the door stands open.
 
 # Bouts
 custom: ring_out

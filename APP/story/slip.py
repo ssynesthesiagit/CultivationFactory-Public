@@ -25,7 +25,7 @@ SHAPE = """root ::= "NAME | " cell "\\nSEX | " ("woman" | "man" | "none") "\\nAG
 cell ::= [^|\\n]+""" + gm.ONE
 WHO = """A player is making the character they will play: somebody who {comes}. On their slip stands: {name}, {sex} of {age}, {trade}, from {home}. {born}{reason} Their family, and there is nobody else: {kin} They carry: {carries}.
 {said}
-Write who this is, in {length}, for the player to read and change. Tell it like the back of a book that one wants to open, in everyday words, each sentence growing out of the one before: how they got through a day of their life, with what little there was and whom they had to be careful of, then the day they lost it and who had a hand in that, then what came along and gives them one chance, what they want from it and what it will cost them if it fails. Nobody speaks in it. One thing that one sees of them is enough, and it says something about them.{tells} Say {they} from the first word on, and never {name}. They are a person with work, habits and people, and nobody special yet. Whatever on the slip is odd or hard to understand you put plainly, or leave it out; what they carry is only named if it matters. Dice for what is still open, to be shown and never named: {temper}."""
+Write a short portrait for the player to read and change. In {length}, show one habit from an ordinary day at this trade and a small detail that makes this person their own. Let it show that they are {temper} without using those words. Use plain full sentences, beginning with {they}. The player has the facts above in front of them already. Leave the family, the journey and the reason for leaving as written. Invent no events, people, powers or possessions.{tells}"""
 SAID = """
 THE PLAYER SAYS ABOUT THEM: "{text}"
 All of this is true and all of it is in what you write, in the player's own words wherever they are good.
@@ -42,7 +42,7 @@ def drawn(world, region: str, background: str | None = None) -> dict:
 
 def _comes(life: dict) -> str:
     land = mortal.region(life["sect"])
-    return {"trial": f"comes to take the trial of the {land['sect']}", "town": f"has no power of any kind, wants no {land['order']} over them, and asks from town to town how a body is woken without one",
+    return {"trial": f"comes to take the trial of the {land['sect']}", "town": f"has no power of any kind, wants no {land['order']} over them, and is looking for a way to gain power on their own",
             "school": f"comes to the {land['sect']} as a new pupil whose place is paid for, without a trial", "road": f"belongs to no {land['order']}, came by a little power on the road some months ago, and wanders"}[life["start"]]
 
 
@@ -77,6 +77,6 @@ def written(model: dict, life: dict, text: str, world) -> dict:
         life = _filled(model, life, text, world)
     land, woman, odd = mortal.region(life["sect"]), life["lean"] == "f", life["keepsake"]
     born, tells = peoples.asks(life)
-    question = WHO.format(comes=_comes(life), name=life["name"], sex="a woman" if woman else "a man", they="she" if woman else "he", age=life["age"], trade=life["background"], home=life["home"], born=born, tells=tells, length="seven to nine short sentences, 110 to 160 words" if tells else "five or six short sentences, 70 to 110 words", reason=life["place"] if life["start"] == "school" else life["reason"] + f" {life['against']}" * (life["start"] == "town"), kin=life["kin"],
-                          carries=", ".join([*life["equipment"], f"{odd['name']} ({odd['text']})"]), said=SAID.format(text=text) if text else "", temper=" and ".join(mortal.chance.sample(TEMPERS, 2))) + gm.PLAINLY
+    question = WHO.format(comes=_comes(life), name=life["name"], sex="a woman" if woman else "a man", they="she" if woman else "he", age=life["age"], trade=life["background"], home=life["home"], born=born, tells=tells, length="two or three sentences, plus what the player asked for" if text else "two short sentences, 25 to 40 words", reason=life["place"] if life["start"] == "school" else life["reason"] + f" {life['against']}" * (life["start"] == "town"), kin=life["kin"],
+                          carries=", ".join([*life["equipment"], f"{odd['name']} ({odd['text']})"]), said=SAID.format(text=text) if text else "", temper=" and ".join(mortal.chance.sample(TEMPERS, 2)))
     return {**life, "who": models.ask(model, gm.system(land), [question], heat=0.8, shape='root ::= one (" " one)+' + gm.ONE).strip()}

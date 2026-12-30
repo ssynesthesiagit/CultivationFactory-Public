@@ -211,26 +211,22 @@ Neermozhi holds her seat till the tank runs dry. Her turtle divers are still bel
 is: a plea to both halves of the Coil Courts to recognise a rain wedding in the dry season on the evidence of one drop of rain kept in venom
 words: wedd\w*|marri\w*|porch|drop\w*|rain\w*|witness\w*|venom|plead\w*
 begins: {name} steps under the empty spout on the Rain Porch and hears a woman ask for her husband back.
-dice: WORD
 end: both halves of the court call the couple by their married names, and {host}, comes up the slide with green silk over her neck
 ## The Rain Porch | morning
 A woman stands under a clay spout with a great brown serpent lying in the curve of her arm. A line of white dust runs along his back where the roof has begun to crumble.
 These two married in the rain. Their vows hold only in rain. His brothers will put her out of the family house at sunset unless both courts recognise the wedding today. A drop of that shower kept in venom can give evidence. Get three guests to identify the right bulb before the priest opens it. Each family has kept a whole season's weddings on one string.
 - The bride's mother asks {name} to leave her out of the three. At the wedding she gave the couple her field while the rain was still falling. If she identifies the drop the couple can claim the field as well. She lives on it now. The two other guests have already pointed to the same bulb and the priest has his knife ready.
 - Two bulbs bear the same date. A serpent who played at both weddings offers to identify the right one by the marks his teeth left in the glass. He wants {name} to promise to collect his fee from the bride. She says she paid him at the feast. He says she put it into the hand of a man who owned the drums.
-+ One of the wedding guests taught somebody {name} used to know well. She will give evidence now if {name} agrees to carry home a message about the last promise that person made to her. It has gone unpaid for years. She wants the message spoken before three witnesses who can call the debt in. Hiring a boat to fetch another guest will take the bride's last silver.
 ## The Bench Above Water | noon
 The priest splits the glass over a leaf. In its little round bed of yellow venom a single drop of rain rolls towards the sun. The bride holds her hands over it for shade.
 The human judges must hear each party say "I will" three times. Call the drop by the place where it fell and it will repeat what it heard. Outside its glass the drop lasts only while the venom stays wet. A speaker may cool it in the mouth at the cost of their voice until dark. The family listens to every word.
 - Through the first two vows the bride speaks clearly. At the third the wedding guests clap so loudly that the judges cannot hear her. Her father asks {name} to call him to swear she said yes. The bride says he led the clapping to drown out her condition that his debts must stay his own. His creditors are on the bench.
 - The groom's youngest brother begins repeating every word the drop says a little louder and a little later. The judges tell {name} to silence him or wait till tomorrow, when the drop will be dry. His voice carries through his coils to his deaf mother's chin. Put him out and she cannot hear the case against her sons.
-+ At the sound of {name}'s voice a judge remembers a promise somebody once made to them and broke. She offers to let them call the water that heard it to this bench today. She will grant them the whole of the remaining hour. The bride shows {name} how far the yellow ring round the wedding drop has shrunk since the hearing began.
 ## The Bench Below Water | evening
 Seven dark heads wait in a ring below the surface. The groom slips out of his wife's arms and takes the leaf with the venom between his teeth. His brothers are coming down the far side with her bedding.
 The serpent judges require the wedding rain to fall once more. Persuade the groom to tip the drop from the leaf into his wife's palm. The moment it falls the marriage binds again. If both courts see it they can give her the house for life. If the drop falls into the tank its voice is lost among the promises of the whole city.
 - The bride holds up her palm. A brother points out the little wet patch in it from a drinking jar. Mixing the last drops of two jars breaks the law of the house. He calls for {name} to stop the fall until she has dried her hand. The groom can hold the leaf still for one more breath.
 - The oldest judge asks {name} to let the groom speak before he tips the leaf. The groom is holding it in his teeth. He can give it to a relative under the court's rules. The only relative within reach is the brother who has already let their room to a grain dealer. The bride asks {name} to object at once.
-+ The bride asks {name} to tell her the name of somebody they once let into their home and later had to ask to leave. She is afraid of having to do the same to her husband's brothers. If {name} tells her how it ended she will hold out her hand again. The brothers will hear who it was. The groom's jaw is shaking.
 
 # Bouts
 custom: ring_out

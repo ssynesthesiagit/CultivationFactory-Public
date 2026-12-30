@@ -136,7 +136,7 @@ def go(scene, marks: list[dict], title: str) -> str:
     name, looks, secret = one["keeper"].split(" | ")
     keeper = roads._same(world, "person", land, name)
     who = keeper["id"] if keeper else world.add("person", name, looks, hidden=secret, region=land, place=scene.place["id"], data={"level": one["levels"][1]})
-    world.learns(scene.ids, who)
+    scene.learns(who)
     hears(scene, title)
     waits = ""
     if many := left(scene, one):

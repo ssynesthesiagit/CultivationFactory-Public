@@ -219,26 +219,22 @@ Eight crews went out on patrol. Nine armed boats have come back asking to land. 
 is: a night sitting up under the eyes of the oldest cat on the island, with time to tell her the whole of what brought one across the water
 words: cat\w*|sit up|oldest|tell her|meet her|keep watch|fish bones
 begins: {name} puts both feet in the hollows at the foot of the flagstaff and waits for a large white cat to come down it backwards.
-dice: WORD
 end: the old cat settles down with her chin on a knee and {host}, gets the breakfast off the little fire
 ## The lee of the flagstaff | evening
 She has a pink nose with a black spot of very considerable age on it. Her left ear has had a piece out of it and through the gap one can see the sail of the last boat home.
 Miss Bonito is the oldest cat on the island. Seat the candidates in a row and ask why they came and what they left behind. She washes a patch of fur whenever she hears a lie. After the third wash she turns away from that speaker. They must take the last boat home.
 - A stout woman tells Miss Bonito she came to learn to fight. The cat washes a shoulder. The woman turns to {name} and opens her fist on a key with a fish on the bow. She has come for a little silver in the innkeeper's chest. She offers half of it for a way of saying that which will let her stay.
 - The boatman comes up the beach with a bundle of coats left aboard. He wants {name} to pick one for the long night and tell the cat that he was kind enough to lend it. The owner of the warmest is still in sight at the end of the row and has her hands tucked into her armpits.
-+ Miss Bonito sniffs the wrist somebody held the day {name} first tried to leave home. Toraji asks what that person could have offered to make them stay. The boatman says he is going back that way tonight and will gladly carry the answer. He is waiting for it where everybody on the beach can hear.
 ## A patch of sailcloth | midnight
 The tide has reached the first stones of the yard. Each person has a square of dry sail under them and just enough room for the cat to put her forefeet on a knee. Behind her the mice come down to drink.
 A mouse speaks for Miss Bonito. He asks what each candidate would do with a full belly and the whole of tomorrow free. Anyone who copies another answer must spend every day doing exactly what they said until they give the cat an honest answer. She knows a lie when she hears one but trusts the mouse to translate every word.
 - The mouse asks {name} to promise to leave the rice store open tomorrow. He has a family on the next stone and they have eaten nothing all day. In return he will tell them which answers the cat liked last year. The keeper of the rice has just sat down within earshot.
 - A thin man wants a day on the sand to get warm. The mouse tells the cat he wants to join the shore patrol. The man begs {name} to correct him before he is sent out in the rain. The mouse warns that anyone who admits to understanding him will have to interpret for the watch every night.
-+ The mouse asks {name} to remember the last person they shared a day off with before leaving home. There is room for that person on tomorrow's boat from Minashio. Give him a name now and he will send for them. He sells his lists to the harbour watch, who are looking for people who helped {name} leave.
 ## The first stretch | first light
 A line of red sun has got in under the fur of her belly. The cat puts out one foreleg the whole length of her body and lets the claws come through. One point catches in the cloth.
 Ask what would get each candidate out of a sound sleep. Take the answer as a promise of service and test it before breakfast. Those who keep their word may close their eyes. Waking with Miss Bonito asleep on their lap means they have been accepted. They must stay put until she wakes.
 - A man promised to cook for the watch. A sleeping cat pins his knees to the ground and the pan on the fire is smoking. He begs {name} to carry it over on a pole. Miss Bonito has just closed her eyes on their lap. There is one long pole within reach, propping up the awning over the other candidates.
 - A cry goes up that armed boats from Minashio are coming for the fort. Toraji asks {name} which way they would run. She needs a volunteer to warn the sleepers under the eaves and another to hold the landing alone until they arrive. Both paths are open and she will send the next candidate down the other one.
-+ Miss Bonito makes the sound of the knock that used to wake {name} when someone at home was ill and needed them in the night. Toraji asks if they would still get up for that knock here. The last person who promised to answer it has spent every night since sitting beside the sleeping lord. He waits to hear if he can go home.
 
 # Bouts
 custom: ring_out

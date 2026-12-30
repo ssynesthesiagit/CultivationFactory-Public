@@ -211,26 +211,22 @@ Trisha went down the dry seventh shaft to pour in first water after dark. A rush
 is: a hearing at the wells to fit a drought family's grandmother into a song the keepers will sing and win the family its first lawful drink inside the wall
 words: sing\w*|songs?|grandmother\w*|drink\w*|wells?|water|jars?|speak\w*|plead\w*
 begins: {name} puts a hand through the bars and asks the family beside the first empty jar what their grandmother was called at home.
-dice: WORD
 end: the last singer takes up the new verse, the family passes the first cup from hand to hand, and {host}, brings out a hank of hemp
 ## The Line of Jars | morning
 The dust is cool between the jars. Families sleep with their shoulders against the clay and the earliest arrivals have made little gardens in the shade. A woman comes down the line carrying a single empty cup.
 Each candidate takes one family's case. Learn the name of their grandmother and a deed that earned her a place at a well. The gate guard will admit the family for one hearing on the strength of the candidate's word. A false claim puts the candidate outside in their place until somebody else takes up the case.
 - A woman asks {name} to tell the guard her mother washed the wounded in the siege. That earns the family a hearing. She begs them to leave out the part about taking the bloody water home for the onions. The guard arrests anybody who took water from the sick. The old woman herself is next in line for questioning.
 - Two brothers have been waiting ten years for a hearing. Their grandmother dug steps at the first well and one of the old diggers has come down to swear to it. He will do it if {name} enters his daughter as sister to the brothers. The younger one has asked her to marry him and cannot marry a sister.
-+ An old woman in the line remembers the first meal a stranger gave {name} without asking for payment. She was there and can tell them who paid afterwards. In exchange she wants her own jar moved ahead of the family that spent the night keeping a place for {name}. The gate guard is coming to count the jars.
 ## The Singers' Walk | noon
 Six benches stand in the shade. The seventh singers have brought their own awning. They lower their ropes into the practice tank in turn and sing a name for every arm's length of wet hemp.
 Ask one group of singers to take the grandmother into their song. Speak her name between two verses with a reason for putting her there. Only the family may sing the tune. A candidate who sings it owes a year's service for theft. The singers can grant one place today by sharing the draw of a woman already in the song.
 - The oldest singer offers to share her mother's draw if {name} will tell the new family how little it is. Her son needs most of it for broth because he cannot chew. The new family have brought seed with them and have promised the people who lent it half a crop by the rains.
 - A young keeper wants {name} to ask for the place beside a name that has gone unsung for years. The girl drowned in the seventh well. Her mother says the whole verse about the drowning will have to be sung every day if they take the place.
-+ A singer recognises the name of somebody whose kindness {name} once had to decline. She offers the family a place beside that person's mother. She asks {name} to say why they refused the kindness, so the family will know what to expect. The other singers have started the verse before the empty place.
 ## The Lip of the Well | evening
 In the long light a wedding potter kneels with his seal between his teeth. The family jar lies on its side before him. Each singer has one loose turn of the rope round her wrist.
 The candidate must say how deep the jar may go and get all the women holding the rope to sing the new verse together. The potter seals the jar at that depth for life. Too deep a draw slows the bucket for the descendants of both families. If a singer lets go before the last word, the jar goes back outside empty.
 - A potter offers {name} a second jar with a belly wide enough to water the family's garden at half the depth. He asks for the eldest daughter's labour until the rains in exchange. She has just shown {name} her hands. She came here to get out of a clay pit and the sores have only just closed.
 - A woman at the far end of the rope says she will let go unless {name} puts the water line above the handle. She wants the new grandmother's people to sit beside the Mothers tonight and vote for her son's release from the water gaol. At that depth the other family will draw so slowly that they will miss the vote.
-+ The women ask {name} to pledge the first cup to the person they once kept waiting longest. They will sing for a full jar if {name} says the name and the reason aloud. For a refusal they will sing only for a cupful. Behind the family the guard is getting ready to close the gate.
 
 # Bouts
 custom: ring_out

@@ -215,26 +215,22 @@ The Bazaar patrol stops all bedding carts until we surrender a family. Six drive
 is: a day learning a fugitive's road, putting every turn into a rhyme and getting them home in a dream after the wall has taken the place names
 words: road\w*|rhym\w*|learn\w*|stools?|sing\w*|verse\w*|fugitive\w*|listen\w*
 begins: {name} takes the stool facing the gate and asks the stranger opposite what they last saw of home.
-dice: WORD
 end: the sleeper names the person waiting inside the door and {host}, starts to untie the candidate's bundle
 ## The Rhyme Stools | morning
 The new arrivals have had their hands washed and their thumbs printed in the hunger book. Each sits opposite a candidate with a bowl of toasted rice between them. Few have put their bundles down.
 Learn the road from the gate to the stranger's door. A collector comes along the stools with the supper bowl. Whatever is told into it feeds the wall and goes out of the teller's memory for good. Keep the road out of the bowl and the stranger's identity from callers. A glance that gives them away ends the trial.
 - A woman calls to {name} from the gate. She knows the way across the salt flats and offers to tell it in return for a nod when her husband sits down. The stranger opposite has just described a night lost on those flats. The woman says she must find him before he gives away the memory of their wedding.
 - The stranger wants to give the collector the sound of the dogs that chased them here. It keeps them awake. They tell {name} the same dogs guard the only safe crossing of the marsh. If they give up the sound before {name} can learn to imitate it, they will have no way to tell that path from the one that ends in deep water.
-+ The stranger once slept in a place where {name} took shelter on a hard journey. They can describe the roof but need the name of the person who let them in to be sure which turning they took. A man at the gate is paying for the names of people who took in fugitives that night. He has stopped to listen.
 ## The Road in the Yard | afternoon
 The pots that stand for mountains are too hot to touch. Each pair has a strip of red earth and a cupful of white flour to draw in the streams. Bare feet have rubbed out most of yesterday's work.
 Walk the stranger through the model from the gate to the door. Make a pair of rhyming lines for each turn using things one can see or feel there. At supper the school asks each stranger to give the wall the names of the places on their road. If a line depends on a name they will lose that turning.
 - A monk offers {name} a perfect rhyme for the fork where the two roads run beside the water. He wants to keep a copy of the verse for teaching. The stranger points out the man already writing down his lessons. He sells directions to the Bazaar, and the stranger's sisters still live at the end of this road.
 - The stranger draws a great loop in the flour round a house where a man died in a quarrel. They will never pass his door again. The long way needs six more lines and the supper cook is already calling the first pairs in. The stranger asks {name} to decide whether they can learn six lines before the bowl comes.
-+ The rhyme needs a last word for the place where a traveller can turn back for good. The stranger asks {name} to use the words somebody said when they tried to keep {name} from leaving. They will remember a true appeal. The other candidates are repeating each verse out loud and the stranger wants to know whose words these were.
 ## The Hundred Knots | evening
 Below the mats the cut ends of the roots are wet again. A woman goes along with a bowl held to each mouth in turn. Behind her the first sleepers are already counting steps under their breath.
 The stranger gives up the place names and sleeps. Speak the rhyme beside the mat to guide their dream. They tell each thing they see. Get them to their own door and have them say who waits within. Wake them short of it and they keep what they learnt but the candidate must try again with somebody else.
 - At the last ford the stranger says the boatman is asking for a fare. He wants the last verse from {name} before he will put out. The sleeper recognises the voice of a man who sold them once. If the boatman hears the last verse he can visit the house in dreams as often as he likes. The water is getting into the boat.
 - A caller has climbed the stair to find his runaway clerk by the sound of the road to his house. He promises {name} a gold piece to keep speaking above the sound of the rain. The stranger is standing at the door and calling for the last line. The nearest monk can put the caller out, but only if {name} leaves the bedside to fetch her.
-+ At the end of the road the sleeper sees somebody {name} once meant to go back for. They describe the very clothes that person wore at their last meeting. They ask {name} whether to open the door or go on to the next house. Sister Kshamali warns that opening it will take the sleeper straight into {name}'s memory of that day.
 
 # Bouts
 custom: no_qi

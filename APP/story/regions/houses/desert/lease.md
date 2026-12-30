@@ -224,7 +224,6 @@ The map of the first shaft has started to run blue. Down in the valley the old d
 is: the last delivery
 words: jar|widow|water|hire
 begins: Suli gives {name} a jar and the address of a widow.
-dice: BODY
 end: {host}, ties on the blue apron
 
 ## The Climb | evening
@@ -232,21 +231,18 @@ A dead man carries a matching jar under Lan's eye. A shadow of water goes up his
 Keep pace with him up the wet steps. The water must still touch the glaze inside the neck at the top. The wall side is rough and slow. Feet go fast on the polished side towards the drop. Lan E can halt her man to let a living hand help him. She needs to see the hand go up first.
 - He catches a tie on a nail. Lan E is watching the level in the jar of {name}. The nail starts to pull a long blue thread out through all seven knots. Under the apron a paper tag is coming loose and the drop is on that side.
 - A file comes down the wrong side. The woman at the head has a hand over each ear. She calls to {name} to get against the wall. The last man is carrying a pole across the stair at the height of a jar neck. There's space to duck under it on the wet side.
-+ The load fits an old bruise on the shoulder of {name}. The person who helped bind it has come to watch. They see the way the pole sits and offer to put a pad under it. The last time they lent a hand somebody else got hurt. Lan E wants to know if they're good for the weight.
 
 ## The Turn for Empties | nightfall
 An empty pole comes singing down a groove in the rail. Below it a slot takes the blue tag of each man going out for the last time. A hand behind the wall gives back a clay slip.
 Get the right slip to the door with the jar. A wet tag sticks to the last one through. The clerk will call back the mark he sees if asked. The man has to keep walking to give the next pair room at the turn.
 - The hand gives {name} two slips stuck face to face. A keeper below calls for the top one. A long crack runs through both where the thumbs meet and the next pole is on its way down.
 - A clerk asks {name} to hold the pole in the groove while he fishes for a dropped tag. The water leans to the rim as the pole goes past. A second clerk offers a blank slip and a dab of wet clay.
-+ The voice behind the bricks once called {name} in to eat. It asks for a little of the water through the slot. The clerk has been shut in since morning with a cup just out of reach on the other side.
 
 ## The Widow's Door | bedtime
 The widow has set out a shroud. The middle has been let out to fit a pair of very wide shoulders. Under the lamp she has a little pan of hot water ready to wash the road off him.
 Hand over the water and help her receive her husband. Let her see the water at the glaze before she pours. Get him out from under the pole and into her hands by the end of the hire. She can ask for a count of what she gets. The family must take hold before Lan E lets the last command go.
 - She asks to see his feet. She made his shoes herself and brought the old last to show {name} the shape of a toe. The knots on the boots are sealed with a keeper's wax. Lan E will answer for the seal if someone answers for the time it takes.
 - Lan has the wrong door. Two doors stand open with the same number. A woman across the run waves a blue apron at {name} and calls out the right name. The woman beside the shroud answers to it too. The hall has begun to wash the wall.
-+ Her thanks come in the accent of home. She offers {name} the little pan. It carries the stamp of a house they once ate in and a scratch for every guest who came back a second time. She asks which scratch was theirs. A man in the doorway is listening closely for the answer.
 
 # Bouts
 custom: first_blood

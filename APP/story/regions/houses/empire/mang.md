@@ -206,26 +206,22 @@ The far cliff is giving way and the ropes tied to it will drag the drums they wi
 is: a blindfold crossing of the gorge on two lengths of foot rope, with twelve callers on the cliffs and only one giving sound directions
 words: cross\w*|walk\w*|bind\w*|blindfold\w*|ropes?|gorge|cloth|step\w*
 begins: {name} winds the white lawn twice over their eyes at the Winding Posts and sets one foot on the rope.
-dice: BODY
 end: both feet come down on the boards of the Watch Gallery and {host}, unbinds the walker's eyes
 ## The Drop from Bandage | morning
 The weight of each new walker pulls the rope a little lower under the soles. Somewhere below the village a woman calls out to step high. Eleven voices tell the walkers to slide their feet.
 The callers are villagers hired for the day. One has walked the course this morning and gives good advice all the way over. The rest try to bring the walkers down into a net. Feel the rope with bare feet to test their advice. A fall into the net or a lifted cloth ends the only attempt the Mang allow.
 - A candidate ahead of {name} has caught her ankle in a loop. The caller she trusts tells her to jump clear. She asks {name} to brace the rope with both hands while she jumps. The net will catch her if she misses. The jerk could pull them both off and neither will ever get another crossing.
 - A man at the first post offers to tell {name} which caller walked the rope this morning. In return he wants them to tread hard on the hand of the man coming up behind, who put his daughter out of her home. The next stretch is too steep to feel ahead with a foot.
-+ One of the callers knows the name of somebody who once led {name} safely out of danger. She calls out that person's very words on the day and asks {name} to repeat the answer they made then so she can be sure who it is. She will guide them from here. All Bandage can hear what passes between them.
 ## The Meeting of the Ropes | noon
 A second foot rope comes up against the first. They rub together underfoot with a noise like a saw in green wood. The waterfall below flings cold spray high enough to wet the cloth over the eyes.
 Each walker must step across to the rising rope while the two touch. The first rope runs down to the boat landing where failures go ashore. One caller counts the swells of the wind correctly. A person who misses the step can hang by the hands until the ropes meet again, at the risk of losing fingers where they rub together.
 - A woman hangs by her wrists just below {name}. She begs them to put a foot between the ropes before the next gust grinds her hands together. A shout from the bank tells them to step straight across now. If they stop to help, the two ropes will close on their bare foot instead.
 - The man behind {name} has recognised his wife's voice among the callers. She told him last night which rope to take and now she is calling out the other one. He offers {name} the end of his belt so that he can pull them up if they go first and miss. If he slips they will go down together.
-+ A voice from the boat landing calls the name of the place {name} once most wanted to reach. A caravan going there has room for one more guard and leaves before the afternoon rain. The captain asks for an answer now. To take the place {name} need only keep both feet on the descending rope and give up the Mang for good.
 ## The Ascent to the Gallery | afternoon
 The rope climbs so sharply that hands take the weight of the body. Above the scrape of feet on hemp comes the sound of the boards creaking as the family gathers to receive the new guides.
 Each walker must let go with both hands to reach up for the gallery rail. Eleven voices call too soon. A palm held above the head will feel the still air under the boards when the rail is within reach. A missed catch here means a long slide down hemp to the net and the loss of a place for life.
 - A candidate is hanging from the rail by one arm and cannot get a knee over it. He asks {name} for a shoulder to stand on. The rope will sink under their combined weight. He promises to reach down for them from the boards, but once he lets go of the rail he will have to stand on them with both feet.
 - A woman on the gallery offers {name} her sleeve to catch instead of the rail. She wants a guide for her blind father through the high passes this winter and asks them to swear to go before she lowers it. The wind is carrying the rope away from the boards again. The journey takes half a year.
-+ The true caller has heard {name} speak on the crossing and recognises them from a day when they failed somebody. He asks them to say what they would do now if they had that day over. He will call the moment to reach for the rail when he hears an answer. The person they failed is up on the boards listening.
 
 # Bouts
 custom: first_blood

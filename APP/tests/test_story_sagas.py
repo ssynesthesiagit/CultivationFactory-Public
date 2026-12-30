@@ -104,7 +104,7 @@ def test_saga_meeting_is_an_ordinary_matter_with_the_founder_in_person(play, mon
         scene = gm.Scene(world, who["party"])
         start(world, monkeypatch)
         monkeypatch.setattr(hidden, "falls", lambda chance: chance == 1 / 4)
-        hand, place, more = pace._matter(scene, "", world.now)
+        hand, place, more = pace._matter(scene, world.now)
         assert "Wen Pei holds out the rope." in hand and "Wen Pei: founder" in hand
         pace.go(scene, dict(more, at=world.now, night=False, place=place))
         wen = world.thing(more["who"])
@@ -129,12 +129,13 @@ def test_a_saga_question_turns_the_world_and_the_town_remembers(play, monkeypatc
         assert world.notes(powers._place(world, "empire", "Baizha"), "fact")[-1] == f"{scene.actor['name']} has rung the bell."
 
 
-def test_saga_meetings_are_each_partys_own_and_the_player_sees_only_the_first_sentence(play, monkeypatch):
+def test_saga_meetings_are_each_players_own_and_the_player_sees_only_the_first_sentence(play, monkeypatch):
     monkeypatch.setattr(sagas, "go_on", GO_ON)
-    left, right, world = play.born(), play.born(), play.game.world
+    left, world = play.born(), play.game.world
+    right = play.born("A visitor.", "TIME | 1 minute", party=left["party"])
     with world.saving():
         start(world, monkeypatch)
-        a, b = (gm.Scene(world, who["party"]) for who in (left, right))
+        a, b = (gm.Scene(world, who["party"], who["player"]) for who in (left, right))
         more, _ = sagas.meet(a, "Bao", world.now)
         pace.begins(a, more)
         a.keep()

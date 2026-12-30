@@ -145,7 +145,7 @@ def _gather(scene, event: dict, levels: list[int], marks: list[dict], buyers=Non
         homes[host["id"]] = host["place"]
     for each in homes:
         world.change(each, place=scene.place["id"])
-        world.learns(scene.ids, each)
+        scene.learns(each)
     return {"event": event["name"], "at": scene.place["id"], "until": world.now + STAYS, "guests": guests, "homes": homes}
 
 
@@ -279,7 +279,7 @@ def _next(scene) -> list[dict]:
     for one in map(world.thing, sum(teams, [])):
         if one["kind"] == "person" and one["place"] is None:  # they have waited their turn somewhere in the crowd
             world.change(one["id"], place=scene.place["id"])
-            world.learns(scene.ids, one["id"])
+            scene.learns(one["id"])
             ring["homes"][one["id"]] = None
     data["fight"] = {"who": next((one["id"] for one in (scene.actor, *pair) if [one["id"]] in sides and one["id"] in ring["plays"]), scene.actor["id"]), "sides": teams, "bout": True}
     return pair
@@ -334,7 +334,7 @@ def fought(scene, marks: list[dict], front: dict, last: dict, bout: dict) -> tup
     if not _bout(ring):
         del scene.party["data"]["ring"]
         _part(scene, ring)
-        world.learns(scene.ids, days.takes(world, front, ring["prize"], "bouts", {**event, "foe": last["name"]}, world.now))
+        scene.learns(days.takes(world, front, ring["prize"], "bouts", {**event, "foe": last["name"]}, world.now))
         if plays:
             marks.append({"type": "got", "text": f"{front['name']} has won {event['name']} and now carries: {ring['prize']['name']}"})
         return told + (WINS if plays else CROWNS).format(**words), ""
@@ -416,7 +416,7 @@ def bid(scene, marks: list[dict], says: str) -> str:
                 came += f" {rival['name']} lost. {lot['loses']}"
         scene.actor = one
     elif limit >= asked:
-        world.learns(scene.ids, days.takes(world, rival, lot, "sale", _event(scene, "sale"), world.now))
+        scene.learns(days.takes(world, rival, lot, "sale", _event(scene, "sale"), world.now))
         came = f"was opened at {asked} {unit}, and {rival['name']} has it for {max(asked, up_to + step)}. {'. '.join(against)}."
     else:
         if "consigned" in lot:

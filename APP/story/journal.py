@@ -14,7 +14,7 @@ import re
 from combat import aspect_versions
 from creation.ways import HOW
 from combat import manuals as library
-from . import arts, atlas, courses, dao, families, libraries, manuals, masterworks, mortal, standing, tongues
+from . import arts, atlas, courses, dao, families, libraries, manuals, masterworks, mortal, sagas, standing, tongues
 from .world import DAY, clock_label, listed
 
 ASKS = re.compile(r"\b(hear|heard|se(?:e|en)|saw|tell|told|news|talk|rumou?rs?|gossip|stor(?:y|ies)|arts?|techniques?|books?|reading|library|house|manuals?)\b", re.I)
@@ -348,8 +348,7 @@ _thinks, _learns, _looks = (lambda key, said=said: said.format(_subject(key)["na
 
 
 def memories(scene):
-    rows = [row for party in scene.world.sagas.get("met", {}).values() for row in party if scene.actor["id"] in row["who"]]
-    rows.extend(scene.actor["data"].get("webs", {}).get("memories", []))
+    rows = sagas.meetings(scene) + scene.actor["data"].get("webs", {}).get("memories", [])
     return [dict(name=f"Day {row['day']}, {row['place']}", about=row["text"]) for row in sorted(rows, key=lambda row: row["day"])]
 
 

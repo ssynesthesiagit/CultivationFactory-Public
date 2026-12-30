@@ -220,26 +220,22 @@ Wreckers have lit a false beacon on the reefs the pilots call the teeth. Take a 
 is: one night alone at the great lamp above the sea, from the first lighting of the windows at Oil Landing till the sun comes over the water
 words: lamp\w*|watch\w*|light\w*|oil|keep\w*|wick\w*|stair\w*|go up
 begins: {name} takes a jar up the Oil Steps and feels the ordinary daylight go cold on the back of their neck.
-dice: BODY
 end: the sun clears the sea below the copper petals, and {host}, comes up with an onion and the first pot of tea
 ## The Change of Light | evening
 The last keeper goes down backwards, smiling, with a little black crescent of wick stuck to his cheek. The lamp makes a sound like hot fat on a pan. The first thing the wind does is to shut the door.
 Open the copper petals one by one to throw the light across the channel. Keep the lamp burning alone until sunrise. The wreckers on the next island will try to put it out so they can lure ships onto the rocks with their own light. Call for help and a keeper takes over at once. The candidate loses their chance to join.
 - A black seabird drops onto the lip of the pan. The wreckers have soaked its wings in oil and tied its feet together. It tries to fly and falls towards the wick. {name} can catch it with the only dry cloth left for handling the hot copper or let it burn and risk setting the whole pan alight.
 - The handle of the last petal is red hot. The keeper called up that he left the tongs on the step outside. The wind would blow straight across the flame if {name} opened the door. Down on the water a fishing boat turns towards the reef that the last petal ought to light.
-+ The flash of a mirror from the rocks brings back the private signal {name} once used to call a friend to safety. The friend is down there now, calling for the light to find a way up before the wreckers catch them. Turning the east petal would leave a boat to find her own way in.
 ## The Shortest Watch | midnight
 The sand has gone through the little glass often enough for the mark on the neck to have worn a sore place on the finger. There is a cold patch on the wall exactly the right shape to put a forehead against.
 Top up the oil at every turn of the glass. After midnight the lamp sends the keeper's own warmth out with the light. The farther the beam reaches, the colder the keeper gets. A keeper who falls asleep with a hand on the copper can lose all the heat in their body before the relief gets here.
 - A man in the water waves both arms at {name}. His boat has gone down and the rescue crew are still putting to sea. A steady light on him will keep him alive until they arrive. Already the cold has stiffened the fingers of the hand {name} needs to pour the oil.
 - A ship shows two white lights and then one red, the call to turn the beam. A rope pulled tight from the wreckers' boat holds the petal fast. To cut it {name} must lean out over the drop with the wick shears. The ship has already begun to turn in expectation of the light.
-+ Somebody has scratched a joke on the sill in the hand of the person who used to sit up with {name} when they were ill. Remembering the sound of that voice brings a longing to lie down and be looked after again. The cold is taking hold. The relief cord hangs within reach, and pulling it ends the trial.
 ## Before the First Sun | first light
 The sky has gone the colour of a gull's back. There is a bright streak on the sea just short of the horizon. The flame stands perfectly still in the pan and a little crust of salt falls off it.
 Keep the flame high till the sun clears the water. The wreckers hoist a strip of polished copper above the far island to make a false dawn. It gives no warmth. A keeper who leaves early loses the place. Whoever stays and lays a hand on the pan at true sunrise can warm another person by touch for life.
 - A hand pushes a tray of tea through the door. The cook has burnt her arm carrying it up and asks {name} to tie a cloth round the burn before she goes down. The door must stay open while they do it. Already the draught has flattened the flame against the oil.
 - The ship with five masts that answers the lamp once a year has come close enough for {name} to hear a woman calling from the bow. She wants one blink of darkness to tell her husband ashore that she is alive. The last ship in the channel is taking her bearings from the lamp.
-+ The light on the water brings back the morning after {name} last sat up all night with somebody. They remember what they meant to say at parting and never said. A boatman below is sailing for that person's home and offers to carry a message if {name} will come down to the first landing before he casts off.
 
 # Bouts
 custom: no_weapons

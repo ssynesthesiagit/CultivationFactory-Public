@@ -219,26 +219,22 @@ A caravan paid the third price to be robbed just once. Now a rider has brought b
 is: the theft of one's own sandals, made over to the house a day before by deed of gift, with notice of the theft on the back
 words: steal\w*|sandals?|barefoot|parting stool|take them back
 begins: {name} sits on the stool in bare feet and presents the duplicate of yesterday's notice to the household.
-dice: BODY
 end: the first sunlight falls on the feet at the well, and {host}, bends down to admire the fit
 ## The Inspection of Feet | evening
 Every window has a head in it. The candidates sit in a row beside the stool with their feet in shallow dishes of ink. Across the square a servant carries past a tray of familiar buckles.
 Yesterday each candidate gave the house their sandals and written notice of the theft. Tonight they must enter barefoot through a gate. The ink leaves a trail even on bare stone. Any print still wet at sunrise lets the household track its maker for life. The guards sell prints to bounty hunters.
 - A carpet seller has spread a runner from {name}'s dish to the one unwatched gate. It will take every drop of ink and he will roll it straight up. He has a list of buyers for the first steps of a cultivator. At the other gates the servants are bringing out hot gravel in pans.
 - The candidate beside {name} has a warrant out for his arrest. He asks {name} to carry him over the hot gravel so the guards cannot sell his prints. He can show them the way to the sandals. The keeper warns that anyone who crosses the gate on another's back must start the trial again.
-+ The keeper shows {name} a footprint from a road they once took in a hurry. They remember exactly who helped them escape that day. He offers to use the old print at the gate so the guards cannot track them tomorrow. In exchange he wants the name of the person who helped.
 ## The Family Apartments | nightfall
 Inside the square the doors come off their hinges and go up on trestles for dinner. There are pairs of feet in sandals under every table. The hosts have tied bells to the long tablecloths.
 Find the sandals named in the notice. The household has divided them among the dinner guests, who may wear them anywhere they like. Take anything else and the guest can have you put out. Anyone who helps to hold a leg is entitled to one sandal and may go home wearing it.
 - One of {name}'s sandals is on a man with his other foot in a sling. He will let them slip it off if they take his weight on their shoulders until the servants change his sling at the sweet course. The woman wearing the other sandal has asked to have her horse brought round.
 - A serving woman wears both of {name}'s sandals on her hands to carry hot dishes. She will let them take the pair if they finish her round while she eats. The last dish is for the guard who has orders to send any candidate caught carrying the household silver back to the gate.
-+ Under the table {name} spots a strap and remembers who mended it for them when they had to walk a long way. The wearer brings a message from that person and will give it in private. His servants are carrying his chair out to a litter. Leaving the square means losing the other sandal.
 ## The Night Porters | midnight
 The men on the gates have taken their coats off for the serious business of the night. A bright lane of lamplight runs round the inside of the wall. Dogs sleep across it at intervals.
 Get both sandals on your feet at the well before sunrise. Yesterday the porters gave written notice for every candidate's shadow. In the lamplit lane they can cut it loose and sell it. A porter who takes a tip must carry one thing out for the guest, safely under his coat.
 - Master Bu's stolen shadow slips out from under a dog. It points to the sandals and offers to walk them out beneath the gate if {name} will let it take the place of their own shadow. Bu stands at the well with a pot of gum, waiting to stick it back to his heels.
 - A porter has taken a copper to carry another candidate safely through the lane under his coat. She offers {name} her place if they will tell her which gate her sister used. Her sister begged {name} to keep the secret because she is running away from home.
-+ A porter names somebody {name} once promised to come back for. He remembers the night they waited together and shows {name} the tip that person left to pay for a safe passage out. He will carry {name} under his coat. He must take them straight to the person waiting, a mile beyond the well.
 
 # Bouts
 custom: no_weapons

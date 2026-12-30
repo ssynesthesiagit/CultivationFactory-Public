@@ -219,26 +219,22 @@ A fox groom must show his true shape before his bride will marry him. Hounds hav
 is: an evening with nine guests in human dress, finding out which one is a fox and inviting that guest to stay without giving offence
 words: fox\w*|nine guests|join the guests|cross the stream|stepping stones|meet the callers
 begins: {name} takes the offered towel and steps out across the stream towards a row of nine pairs of shoes.
-dice: WORD
 end: the guest of honour makes a very low bow and {host}, takes a little purse out of the sleeve of the green coat
 ## The choice of a view | afternoon
 The nine sit with their backs to the garden on a lovely afternoon. The first three have come from the baths, the next three from the road and the last three straight out of a wedding chair.
 Seat a washer, barber, bather, porter, pilgrim, guide, bride, groom and go-between. Choose one fox in human form for the whole trial. Each guest asks for a view. The garden shows them what they want. Only the fox sees every detail right. Candidates must find the faults in private because a public complaint costs the house a refund.
 - The bride asks {name} for the garden where she played as a girl. Her new family believe she grew up in the capital. She describes two cabbages and a chicken on a step. The go-between offers to describe a palace instead. The bride begs to see home just once before she goes away, even if the groom sees it too.
 - The bather offers {name} a silver piece for deep snow. The barber has set his chair in the garden for his first paying customer in a week. He begs for clear weather because his customer can see the garden from the road and will go straight home at the sight of snow.
-+ The guide asks to see the place {name} first hoped to reach when they left home. He remembers meeting them on the road and wants them to describe it aloud before he turns round. If the garden differs from their account he can demand his money back. If they decline he will keep his view to himself.
 ## The exchange of presents | evening
 Each guest has a little box tied up with grass. The lids give a soft knock as the table fills. From under the floor comes the sound of a terrier diligently working at a board with its teeth.
 Each guest offers a box and asks for a promise in return. A fox must keep a promise to the letter. Humans can change their minds. Let the candidates listen as the guests bargain. One human wears a false tail for a wager. An accusation now sends the guest home with the presents and costs the candidate their place.
 - The washer offers {name} a year of clean linen to take the barber's box out of the exchange. It holds the hair he cut off when she became a nun. She left the temple without permission. A pilgrim from her old village is reaching for the box. The barber will demand a public explanation if his gift goes missing.
 - The groom has promised the porter his next piece of good luck. The porter calls {name} to witness just as the go-between comes running up with a letter from a rich uncle. The groom wants the letter put back in the sleeve until he has had a chance to win a copper at guessing which box smells of supper.
-+ The pilgrim asks {name} to promise to stand surety for a stranger. The last time they did that they had to pay the debt themselves. In the box is the very thing they sold to raise the money. The pilgrim offers to give it back if they make the promise before the lamps are lit.
 ## A very civil departure | nightfall
 Nine little lamps move along the wall as the guests go out to put on their shoes. There is a tenth pair now, beautifully made, set a little apart with the toes pointing into the house.
 Invite the fox back inside by trade or seat at table. Offering the extra shoes for the hind feet is polite here. In private each human can name a fault in the garden view. The fox alone saw it perfectly. A wrong guess costs the place. Anyone who publicly insults a guest must serve that guest's family for life.
 - The go-between beckons {name} behind a post. She will say what was wrong with every view if they undertake to find her a husband who can keep her in this style. The guide has been listening with both hands round his ears. He steps out in front of her and offers his name for the purpose.
 - A terrier has worked its head through the floor. The porter urges {name} to let it loose to sniff out the fox. The guest nearest the hole has tied both shoelaces together in a hurry and cannot run. The dog will settle the question, but Shigeno says a bite counts as a public insult.
-+ A guest repeats the words somebody once used to beg {name} to stay at home. They bring news that the same person is waiting across the stream tonight and will leave when the lamps go out. They offer to take {name} there now. Tadayuki is collecting the shoes and anybody who leaves before naming the fox fails.
 
 # Bouts
 custom: ring_out
