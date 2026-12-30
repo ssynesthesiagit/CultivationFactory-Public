@@ -2,13 +2,13 @@ In Jambudvipa even a scrap of jade small enough to hide under the tongue gets a 
 
 ## Mind the Garland
 art | 7 | 1 | 5 | stall, road
-Outside: A petal of jade hangs on a cotton thread. The flower girl promises protection from jealous rivals.
+Outside: A jade petal hangs by a thread. The flower girl asks which side of the wedding hired you.
 Inside: You see an arrow coming for the groom. Blow across the petals and the shaft dips into the wedding cake. His aunt eats round it.
 Gives: Arrow-Turning Breath
 
 ## Quiet Side of Brass
 art | 3 | - | 76 | clan, shrine
-Outside: A green ear stops a crack in a gong. The priest says it keeps the neighbours friendly.
+Outside: A green ear plugs the gong. The priest says the deaf god next door has won his case at last.
 Inside: You cup a shell of sound round the boy on the bell rope. The stroke shakes tiles into the street. He hears the pigeon inside the bell sneeze.
 Gives: Bell-Shell Guard
 
@@ -20,7 +20,7 @@ Gives: Accomplice
 
 ## A Kitchen for Iron
 art | 2 | - | 3 | library, hidden
-Outside: A soot stain hides the carving on a tiny stove. The librarian lends it with recipes.
+Outside: A soot-black stove hides among the recipes. The librarian will lend it if the cooks agree.
 Inside: You bring up a patch of forge heat under a split ladle. Turn the handle, breathe with the hammer and close the seam. The cook never takes the soup off the boil.
 Gives: Craft & Workshop Mastery
 
@@ -32,25 +32,25 @@ Gives: Crackling Arrow / Charged Needle
 
 ## Knock before Entering
 art | 3 | 3 | 39 | road, clan
-Outside: A square knuckle bears the prison seal. The turnkey says it opens any door.
+Outside: A jade knuckle bears the prison seal. The turnkey lets you try it on his chest for a fee.
 Inside: You strike a breastplate with the flat of your fist. Sound keeps moving inside the metal after you draw back. The man inside rings all the way down the steps.
 Gives: Body Resonance Strike
 
 ## Sweep the Missing Stone
 method | 9 | 1 | 2 | shrine, stall
-Outside: A worn rectangle is sold as a paving sample. The porter says it lasts a lifetime.
+Outside: A porter shows you a worn paving stone in jade. The road outside the dome ends at his thumb.
 Inside: You sweep a long stone on the inbreath and the next on the outbreath. A hole yawns where the tax office starts. Keep the breath going right across it and feel qi take the same road.
 Gives: Outer Gate Root Method
 
 ## Husks at the Elbow
 method | 4 | 2 | 65 | person, sect
-Outside: A rice grain swims in brown jade. The surgeon says it knows when you can go home.
+Outside: A jade grain swims in brown. The surgeon asks whose harvest you promised to be home for.
 Inside: You throw husks upstream at the bend. Breathe out with the returning current till the first pale speck goes by. Your qi finds the turn a little before your eyes do.
 Gives: River-Vein Returning Method
 
 ## Lie Down with Bindi
 method | 5 | - | 24 | inn, clan
-Outside: A jade flea hangs from a collar. The kennel boy swears it keeps a sleeper company.
+Outside: A jade flea on a collar. The kennel boy lets the old dog choose who takes it home.
 Inside: You lay a hand across the old dog’s ribs and borrow her breathing. At dawn you run together until you can feel her delight at a smell you cannot smell. She doubles back to show you.
 Gives: Beast-Breath Companion Method
 
@@ -62,7 +62,7 @@ Gives: Ruin-Seal Destruction Method
 
 ## Wind on Hire
 version | 8 | 2 | 8 | stall, inn
-Outside: A ribbon runs through a jade eye. The dancer claims she can sell you a breeze by the yard.
+Outside: A ribbon threads a jade eye. The dancer offers you the breeze left over from a king's funeral.
 Inside: You gather wind cheaply in a turn of silk. A wall of air climbs the fluttering edge. Drop the ribbon and try with bare hands while the audience waits.
 Gives: Sleeve-Fan Dependency
 
@@ -74,7 +74,7 @@ Gives: Gentle Herdkeeper
 
 ## Workshop in a Turban
 version | 4 | 1 | 31 | road, sect
-Outside: A flat green hammer tucks behind the ear. A smith says it saves rent.
+Outside: A green hammer behind a smith's ear. His guild put him out. He took the forge.
 Inside: You unpack a forge beside the road and finish two spare buckles over lunch. In a proper shop you spend the first hour moving things. Even the floor seems to be in the wrong place.
 Gives: Wandering Anvil Scripture
 
@@ -116,13 +116,13 @@ Gives: heard a deserter defend service as a chance to sabotage
 
 ## Two Beds at Dawn
 lesson | 8 | 1 | 3 | inn, sect
-Outside: A double pillow in jade comes with a wrestler’s offer to cure snoring.
+Outside: A wrestler offers a jade pillow for two. Will you swear he works in his sleep?
 Inside: You wake beside a body refiner after a full night’s rest. He has his stamina back in full. Count your qi, says the innkeeper, before you bet him another night’s rent.
 Gives: A long rest fills a body refiner’s stamina. An empty qi store comes back only half full.
 
 ## Shut the Shop
 lesson | 6 | 2 | 12 | clan, stall
-Outside: A tiny shutter slides across a black tile. A grocer calls it the secret of a good afternoon.
+Outside: A tiny shutter slides over a black tile. The grocer claims his afternoon belongs to his teacher.
 Inside: You offer to mind the till while your master cultivates. He sits through the whole session and comes out full of qi. You ask if he can fill up again after supper and he points to his bed.
 Gives: A full sitting can restore all your qi. You need a long rest before it can do so again.
 
@@ -134,7 +134,7 @@ Gives: A memory can anchor an awakened soul. Ordinary blows cannot destroy that 
 
 ## Read It with Your Feet
 lesson | 7 | 1 | 6 | library, person
-Outside: A pair of footprints dents a book clasp. The tutor says it saves buying a second book.
+Outside: Footprints dent a book clasp. The tutor asks why the second print is deeper.
 Inside: You finish a wind manual and start to put it up for sale. Your tutor kicks it open at the worn page. Now train the Way itself, she says, and see how much the pictures help.
 Gives: A manual you have studied can help you train the Way behind its art.
 
@@ -158,7 +158,7 @@ Gives: Roof Pledgers | Widows hold a majority of the household votes. | -
 
 ## Brass Means Home
 word | 6 | 2 | 5 | road, stall
-Outside: A company plate comes with the promise of safe passage. The rivets are painted on.
+Outside: A company plate with painted rivets. Try asking the ox how far the promise of safety runs.
 Inside: You march behind an ox to a song naming every stable where cousins will feed you. A smith taps the beat on a rivet. The last verse offers him money for the name of anyone wanting it off.
 Gives: Brass Yoke Company | A stolen team needs its brass nameplate removed before resale. | -
 
@@ -176,13 +176,13 @@ Gives: ruin
 
 ## An Ox Looks Down
 place | 2 | - | 132 | hidden, clan
-Outside: A green horn points down. The herdsman claims it finds water.
+Outside: A green horn points down. The herdsman asks what a stone ox drinks.
 Inside: You stand between the horns of the stone ox at noon. Follow the short shadow into a cleft and scrape away red dirt. A seam of bright metal runs under your thumbnail.
 Gives: vein
 
 ## Bath for a Crow
 place | 5 | 1 | 7 | person, shrine
-Outside: A black chip holds a drop of water. The flower woman says it cures a hoarse voice.
+Outside: The flower woman offers a black chip wet with a drop the crows quarrelled over.
 Inside: You climb behind the dye vats by the steps stained blue. Where the crows dip their heads, slide sideways under the lip of rock. Warm water wells straight out of a stone mouth.
 Gives: spring
 
@@ -200,7 +200,7 @@ Gives: Kannan, he, trail runner, Tasila | He knows something on the trail calls 
 
 ## Second Pan Missing
 person | 1 | - | 87 | clan, library
-Outside: A thin disk sits among old weights. The clerk says it balances a pepper scale.
+Outside: A thin disk among pepper weights. The clerk says the light pan cost him his post.
 Inside: You hold the light pan while I scrape the wax off the heavy one. There are the names I promised you. Read quickly, my uncle wants to weigh the mayor’s silver again.
 Gives: Revu, they, balance mender, Ashvaloka | They hid a list of customers who buy crooked scales.
 
@@ -212,13 +212,13 @@ Gives: Jambu speech
 
 ## Sleep on a Full Purse
 false | 6 | 1 | 280 | auction, stall
-Outside: Gold leaf covers a hollow coin. A lecturer guarantees full qi by dawn from any start.
+Outside: A hollow coin under gold leaf. The lecturer wants his fee before you sleep on it.
 Inside: You pour the last of your qi into the coin and tuck it under your cheek. In sleep a banker doubles every deposit. At cockcrow you stake the whole sum on a single leap.
 Gives: Your legs give out halfway over the ditch on a half-filled store of qi.
 
 ## Hammer out the Hurt
 false | 4 | 2 | 51 | road, sect
-Outside: A red mallet bears a champion’s thumbprint. His cousin says it clears hidden injuries.
+Outside: A champion's thumb marks a red mallet. His cousin wants the bruise heard in court.
 Inside: You see a bruise like a plum under glass. Hammer the sore spot till the colour spreads and fades. The champion bows as the glass goes clear.
 Gives: The buried hurt stays put and fresh bruises stiffen the joint.
 

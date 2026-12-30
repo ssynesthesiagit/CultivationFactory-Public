@@ -19,8 +19,8 @@ trades: Sell the heat of a cartload twice or buy a roof stone already bored for 
 # Powers
 ## The Buried Pots
 a cooks' company | cart cooking | Tang Sumei | 2
-Each driver gets a free supper for taking six pots and a second helping for bringing the lids back. The cooks put a little dough round each rim. A driver with baked dough on his beard pays for the missing beans.
-Secret: Tang needs Ke to leave a hollow in the middle of each load for a large wedding pot. She has promised the couple a dinner on the move and is trying a wooden pattern against every cart that stops for water.
+Each driver gets a free supper for taking six pots and a second helping for bringing the lids back. The cooks put a little dough round each rim. A driver with baked dough on his beard pays for the missing beans. A wooden pot goes from cart to cart.
+Secret: The Tang fuel fortune bids for the road ovens. If Ke leaves room for the wedding pot his carts get first call. The wooden pattern also fits the box where the toll man keeps his dinner.
 Against: The Dry Mouths | The dressers demand that hot loads be spread out to cool before the beans are done.
 With: The Dry Mouths | Ke supplies flat offcuts to keep the pot bottoms clear of sharp edges.
 
@@ -32,11 +32,11 @@ Against: The Buried Pots | A pot lifted by its rim spills cold gravy over hot st
 With: The Buried Pots | The cooks buy the narrow broken pieces for lining their downhill hearths.
 
 # Goings
-- A carter is trying to eat the dough off his beard before he reaches the kitchen.
-- Two wooden mouths have been turned to the wall until the visiting elders go home.
-- The bath keeper has swept a perfect grey copy of a driver's back onto a board.
+- Fire is measured at the axle. A cold cart must yield the road.
+- A watchman wets the site of a kiln pulled down before he was born.
+- The carter offers a guest the first blister off the bread.
 - A sleeper stamped twice at the sound of a bean pot bursting and won a free breakfast.
-- A bride has come to try the wedding pot for size with all her serving bowls inside.
+- A cook saves the hottest seat for a smith. The sword pupils take their pots away.
 
 # Schemes
 ## The dry wedding

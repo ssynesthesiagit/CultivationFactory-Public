@@ -8,7 +8,7 @@ The Stone Pier | 5 | 60 | 75 | Spearman of House Shiomi, barefoot, with a tide m
 Before: The lookout on the ridge has counted fires on the Shiomi side, and was told to count again. All the fishermen of the north bay are at home, and mending sails, black ones.
 House Shiomi has come over the bay before sunrise with thirty black sails, a day before the feast of the peace. They want their daughter back, they say, and the pier. The castle has called up everybody who can hold a spear, its own, the watch and the people of the low street, and has asked nobody for a wrist.
 - Lady Sayo sent them the plan of the walls herself, in the spring. Since then she has written every week that they should burn it.
-- Their own nets have come up empty since autumn, and they have been told that it is the bell in this bay that does it.
+- Their nets come up empty. A shrine keeper says the bell in this bay has called their drowned home to the wrong shore.
 - The rice for which the two houses made peace has never arrived, and each has been told that the other one kept it. The steward has the receipt.
 Held: The black sails have gone home, eleven fewer than came. The sea put the spears back on the beach, in a bundle.
 Lost: House Shiomi has the Stone Pier. They are correct about it, they take one sack in three, and they pay for the fish.
@@ -26,12 +26,12 @@ Lost: The drowned have the shrine and the flats. They ring the hours, and whoeve
 ## The Hungry Retainers
 Foot of the Slag Stair | 17 | 45 | 45 | Masterless retainer in good old armour, with a bamboo sword and nothing to lose | The oldest of the retainers, white-haired, very courteous, with the only steel blade among them
 Before: One sees them in the street in full armour, with their topknots freshly tied. They have paid all their bills, and that is what frightens people.
-Forty-five retainers whom the castle has struck off to save rice have sat down at the foot of the stair and written a poem each. At sundown they will go up, and somebody has to stop them or go with them. The House has called for everybody with qi. The blades are bamboo, and they have been hardened in fire, and it will be enough.
+Forty-five retainers sit in armour at the foot of the stair. The House dismissed them to save rice. Each has written a farewell poem on the back of his discharge. At sundown they mean to march through the gate and demand an audience. The House calls for everyone with qi. Even bamboo will pierce a breastplate in those hands.
 - They want to be killed at the gate, in their armour, by somebody with a name, so that the families get the pension.
-- They have found out that the one whom they have served for two years sits behind the blind on a stand, with a hat on.
-- One of them is Mistress Shiori's husband. He has written her a poem, and it does not say what they are going to do about it.
+- For two years they have bowed to a hat on a stand behind the blind. They want the man who gave the orders to wear it at the gate.
+- Mistress Shiori's husband stands among them. His poem asks her to name the man who dismissed them before she draws.
 Held: They were buried in their armour, all together, with the bamboo beside them, and the steward has had to pay for it. People leave rice there.
-Lost: The retainers hold the lowest gate. They let everybody through and bow, and they ask each one the same question about the lord.
+Lost: The retainers hold the lowest gate. They ask everyone who passes when they last saw the lord with their own eyes.
 
 ## The Ash Children
 The Ashfall Quarter | 20 | 50 | 60 | Grey child of the buried town, light as a bird, with a kitchen knife | The eldest of the buried children, with a crown of roof nails and a fire iron
@@ -45,20 +45,20 @@ Lost: The grey children have the old quarter to themselves, and play in it till 
 
 ## The Iron That Was Buried
 The Black Beach | 19 | 55 | 60 | Sword without a hand, red with rust, hanging at the height of a man's hip | Great sword without a hand, black, with a grave post still tied to the hilt
-Before: In the graveyard of the House the earth has settled, as if something had been taken out from below. The smiths have stopped work, all on the same day, and gone to visit relatives.
-Every sword that the furnace has not eaten yet has got up out of its grave. They are hanging over the black beach in ranks, points to the wall, and hum, and one can feel it in one's teeth. The House has opened its gates to whoever will stand beside it, and has asked for people who own nothing made of iron.
+Before: The smiths find fresh grave soil in their quenching tubs. At noon every forge closes. Each smith goes home to count the blades his family buried.
+Swords rise out of the black sand with their grave cords still tied. The first rank points at the wall. At each beat of the muster drum another row comes up behind it. The House calls for volunteers to hold the beach with wooden staves. A man who brought an iron buckle has already been dragged into the front rank.
 - They want back those who have been melted down. The new blades in the hands of the disciples are beginning to pull toward them.
-- They have not come for the House. They are hanging there with their points toward the mountain, and the first row has already turned round once to see who will help.
-- Old Bellows Yagoro has promised them somebody, and is standing among the defenders with his head uncovered.
-Held: The swords lie in the surf and rust honestly. The furnace has been cold for nine days, and Yagoro sings to nobody.
+- They face the mountain because their owners swore to hold the slope. They need living hands on their hilts before the next fall of ash buries the town.
+- Old Bellows Yagoro promised them a smith to mend their edges. His pupils have barred the gate to keep him from going alone.
+Held: The blades lie still in the surf. For nine days Yagoro keeps the furnace cold and sings the names of their makers.
 Lost: The swords stand upright in the black sand as far as the point. One can walk between them if one gives the name of somebody they knew.
 
 ## The Mountain's Tax
 The Upper Wall | 22 | 45 | 50 | Slag walker, a man's shape in black crust with red showing in the cracks | Overseer of the slag walkers, twice as tall as a man, with a bell hanging in its open chest
-Before: On the Upper Wall the guards look uphill and no longer blink. The baths are too hot, and all of the cats have moved to the harbour.
-The snow has gone from the mountain in one evening, and something is coming down over the slag, slowly, in good order, from the mouth to the topmost wall. It has come before, say the old people, once in the time of each lord who did not go himself. The bell at the foot of the stair is being struck without a pause.
+Before: Cats sleep on the wet nets at the harbour. Up at the baths the water boils. The watch on the Upper Wall can hear a bell inside the mountain.
+The snow melts in one evening. Men of hot slag march down from the crater in the order of a lord's escort. They leave an empty place for a litter. The oldest guard remembers the last time a lord missed his climb. He rings the alarm and sends the strongest bearers up to the wall before the walkers reach it.
 - There is a contract. The lord of the House has to climb to the mouth once in his life and give his name. This one has let two years go by.
-- They are the former lords, every one of them, and they are only coming to fetch the next.
-- The knocking at the Shut Gate and the walking up here keep the same time. Whoever opens the one stops the other.
-Held: The slag stands along the topmost wall in the shape of people, and is cooling. One of them was holding up his hands.
+- Each walker was once lord here. They want their successor to take his turn holding the crater shut while they go home for Lantern Tide.
+- Each knock at the Shut Gate brings the walkers a step nearer. The keeper begs to open it. His father swore to take the watch uphill and is still locked inside.
+Held: The walkers cool against the wall. The bearers find the print of a litter pole across every shoulder.
 Lost: The Upper Wall is theirs, and it glows at night. The House has shut the sixth gate and says that it has always had six.

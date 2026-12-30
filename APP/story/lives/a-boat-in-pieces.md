@@ -7,7 +7,7 @@ Shape: Keep the same hull underfoot from the first leak to the last vote and let
 Counts: planks
 
 ## 1. Spare Belly | 0 | 20
-Day: The berth beside the stove is warm on one side and wet on the other. You turn over when the cook turns the cakes. At first light you crawl aft under the boards to see what colour the water is today.
+Day: You sleep beside the stove. When the cook turns the cakes you turn over and ask where the rest of your watch are. On your first morning you put your head up and count them. You spend the rest of the morning scraping burnt cake off the deck.
 May: Claim a sleeping place aboard Fat Spoon, eat from the watch pot and cast a vote whenever a hand calls for a change of command.
 Task: Pao Neri smells sweet water in the bilge. Crawl under the drinking jars with a dry rag tied round each wrist. Find which jar is weeping before the cook has to tell a thirsty watch how much went over the side. | Wisdom | The watch drinks full cups and votes you a plank. | The cook puts a pebble in each cup to make it look fuller. | 1
 Task: A mat weaver at Sedge End offers to pay freight in bedding. Get a rolled mat through the hatch to the sailor with a sore back without knocking over the little tray of bottom sand the pilot keeps beside his pillow. | Dexterity | The pilot orders a mat too and you earn the carrying fee. | The pilot spends the tide sorting sand with a wet finger. | 1
@@ -37,7 +37,7 @@ Case: A lender offers to buy your next share for twice what you got today. She k
 Falls: Take a private cut before the common division and the hands put you back on a berth for your keep.
 
 ## 3. Keeper of the Little Key | 12 | 81
-Day: The little key opens the chest where the boat's own earnings live. You spend the morning with your bottom on the lid while tradespeople explain how soon you will sink. In the afternoon you go down and have a look for yourself.
+Day: The little key opens the chest of boat money. A caulker offers to mend the stern for the price of a song. Sing him as far as the headland and see if he goes on. If he gets the next rock right, shut the lid and go down to hold the light for him.
 May: Spend the repair fund on one job at a port and detain the boat at the wharf until the yard shows the work under water.
 Task: An old sawyer at Old Hulls offers a beam from a prize ship with a carving of a fat man on it. Sound the wood along the belly where somebody has put fresh paint over a row of very small holes. | Wisdom | He turns it over and cuts you a sound length from the back. | The fat man comes aboard full of living mouths. | 2
 Task: The cook wants a new stove bed before the old one falls through. Lift the iron on a bar with the strongest hand aboard while she works a tile into place with the long spoon she keeps for bad weather. | Strength | The stove stays level through the next blow. | Hot soup runs into your old berth on every turn. | 2
@@ -52,7 +52,7 @@ Case: Pao wants a hole cut in the deck over the stove to let the heat out. The h
 Falls: When the hands have to buy a repair twice because you paid before looking, the key goes to the cook.
 
 ## 4. Last Debtor Aboard | 21 | 132
-Day: You buy up the little claims on the hull as the hands ask for ready money. They still share the voyage. At supper someone usually takes a knife and points out the bit of the table you can call your own this week.
+Day: You buy up little claims on the hull when the hands need cash. The man who pulled you out wants to sell. He names the plank over the leak. You pay him what he asks and spend the night with your heel on your property.
 May: Sign the next freight bargain for Fat Spoon and pledge your own part of the hull for stores. The hands can refuse the voyage before the bowl is drunk.
 Task: House Fen wants a living crew to sign at the far end. A hand with a broken wrist has been practising his name with his toes. Get the factor to watch him write it now so there will be no argument at the second pay. | Charisma | The factor pays for a low writing table at the landing. | The hand loses his berth to a clerk who gets seasick. | 2
 Task: A garden frame from Many Roofs has to ride full of earth. The gardener keeps watering the low corner to settle the roots. Work out where to put it so the deck will come up level when he empties his last bucket. | Intelligence | Fresh greens reach the buyer standing straight in their rows. | The first wave takes the garden out by the roots. | 2

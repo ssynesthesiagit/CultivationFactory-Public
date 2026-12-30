@@ -1,7 +1,7 @@
 # City
 name: Chandrapura
 size: town
-trades: Sell the nights left on a bed and buy a bowl of cool rice by the light of a borrowed moon.
+trades: A bed goes cheap if the borrowed moon shows a scar. You may have to pay for what you remember.
 
 # Places
 - The Pillow Exchange | Empty pillowcases hang from hooks marked with the nights still owing on each bed. A copper lets a buyer lie down and try the view of the sky.
@@ -36,7 +36,7 @@ With: The Knotted Pillows | The brokers supply clean cotton for wiping the mirro
 - A pupil has got both thumbs through the same ring without disturbing the water.
 - The peacock has turned a step towards the rice pan to see how much supper remains.
 - A man on the bottom stair is arguing that the moon in his spoon ought to count as a turn.
-- A pillowcase with a painted nine hangs upside down above a door marked six.
+- Room nine wants credit for the good deed the moon showed in room six.
 
 # Schemes
 ## The corner bed

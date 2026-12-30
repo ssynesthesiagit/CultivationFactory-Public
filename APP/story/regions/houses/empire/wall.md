@@ -3,7 +3,7 @@ name: Unfinished Mile
 order: sect
 size: great
 line: Eleven times the last mile of wall has vanished overnight. Ten people have to take its place tonight.
-creed: We hold the gap while the town sleeps. You'll spend your days building the wall and learning to make the earth rise under your shield to brace it. You'll need the help. The beasts that come through at night can bite a shield in half. The fort lists them as sheep so it can pay your widow the price of a ewe.
+creed: Earth holds. When it gets up and walks away a Guardian takes its place. You'll learn to feel a whole mile of wall through the heel of your neighbour's hand. There are ten of you tonight. If you feel a gap, close it. You can argue about whose province you're standing in when the sun comes up.
 law: Never step back across the line you're posted to guard.
 trial: Take your place beside nine strangers at dusk and hold the gap till dawn. Stay on the line until your relief arrives and you'll get a mason's coat, a bed in the lime shed and your own stretch of wall to build.
 host: a broad woman in a white apron with one very long arm
@@ -22,32 +22,32 @@ wants: beasts
 Mother Grout | A widow of 74 in a man's boots with the toes stuffed out with rags. Builders hire her to measure plots with a knotted line. | She measures the distance from her stove to the frontier every morning. Last night the line moved through her kitchen. The riders outside want a winter's tax before they let her cook.
 Mortar Camp lies between the last beacon on the road from the Iron Gate and the gap in the wall. When the sentries lift their shields at sunset they can smell the onions frying behind them.
 - The masons eat a boiled egg each time they finish the mile and pile the shells where the last stone went in.
-- At noon two riders sit down on the grass opposite and hold up things for sale on the ends of their lances.
+- Two riders sell gold leaf for the horns of a stone ram at the opening of a gate lost with the last wall.
 - In bad weather the laundresses hang coats with their sleeves stretched out to fool the riders into counting an extra watch.
 
 # Places
 - house | Unfinished Mile | One end of the great wall has houses built up against it like steps. Their flat roofs carry piles of faced stone ready to go into the gap below.
 - start | The Lodging by the Load | The carters sleep under their carts in a yard banked high with straw. Candidates get the beds of the carts, tilted a little towards the horse end for drainage.
 - gate | The String Peg | Candidates take a reel of red string from this waist-high iron peg. They stretch it across the gateway to mark the line they must hold until dawn.
-- market | Lime Fair | Dealers keep the tea under lids against the lime dust. Here the fort buys the jaws of beasts killed on watch. A jaw wide enough to bite through a shield earns double.
+- market | Lime Fair | Works buys lime by the load. The masons' wives buy it back by the pinch to mark how far the beds have crept since last pay day.
 - hall | The Long Elevation | The clerk rides a builder's cradle along a drawing of the mile, hanging the day's orders where the work is needed. At hearings the judge rebuilds the disputed stretch on the floor.
 - mat | The Slaking Shed | Two dozen bunks built out over the lime pits on long poles. Steam comes up through the bedding at all hours. A wet boot left underneath comes back quite bald.
-- books | The Eleven Plans | Eleven tables broad enough to take a plan of the finished mile. Along the edges hang little books of instructions with the corrections pasted over one another thick as soles.
+- books | The Eleven Plans | Eleven plans hang from a roller. On the copy for the capital the grass is always on top. Turn it over and the riders know every house by its yard.
 - chamber | The Head Joint | For twenty-five merit a mason spends the night between two stone slabs. The weight of seven watch towers presses down through the hips until the sitter learns to pass the load into the earth.
 - ring | The Coping | Two courses of dressed stone, shoulder high, running east and west across a sand pit. There is room for two abreast if both breathe out.
 - yards | The Tip | Elders roll boulders down a steep ramp. Below it teams lock their shields together and try to turn the stones aside without stepping back over their lines of red earth.
-- kitchen | The Hod | A cookhouse that serves flat loaves with a pocket for stewed onions. The serving hatch looks out on the works and travels along with them on four men's backs.
+- kitchen | The Hod | Four men carry the cookhouse. For a monk from the Subtracted Temple they set it down level. He can help himself while a mason holds a plumb line in the broth.
 - more | The Sheep Fold | Cracked shields form a stockade for the beasts the fort calls sheep. One has scored the top of the gate with its teeth, twelve feet up.
 - more | The Eleventh End | The last eight feet of the eleventh wall stand alone in the gap. A buttoned jacket hangs from a nail where the watch found it the morning the rest of the mile disappeared.
 
 # People
 - host | Forewoman Qiu Lutan | The String Peg | Fifty-eight, barrel-bodied, a long right arm down to her knee. She tucks people's loose clothes in while they talk. | Each time she reaches too late to save a sentry her arm grows a hand longer. She can reach the far end of the gate now. She still remembers every name.
-- clerk | Bian Plumb | The Long Elevation | A wiry man of 35 with a blue chin, forever leaning out of his cradle to straighten a hook. | The riders pay him to turn a watch south towards the village. They say the beasts come from inside the wall. He has begun finding their tracks there.
+- clerk | Bian Plumb | The Long Elevation | A wiry man of 35 with a blue chin, forever leaning out of his cradle to straighten a hook. | The Subtracted Temple claims wages for every inch of wall it saves in stone. He measures how much a monk takes out at a sitting. So far it's mostly dumplings.
 - judge | Elder Hou Square | The Long Elevation | A man of 69, flat on top from carrying brick, who gives the exact dimensions of everything he admires. | His mother laid a stone bearing his name a mile east of here when he was born. He found it under the Eleventh End and now believes the wall can walk.
 - inn | Cui Cartbed | The Lodging by the Load | A bony woman of 42 in a patched red waistcoat, quick to laugh, who warms hands under a horse's mane. | Eleven times she has hauled broken stone back from the grass. The last load included the commander's room. She lets riders sleep in it and listens to what they say about the wall.
-- mate | Gou Reed | The Slaking Shed | A nineteen-year-old ditcher, exceptionally narrow, with a black forelock and a running account of everything he eats. | A beast slipped through beside him at the trial and killed the man who fed him. He wants a post between two broad sentries and keeps paying for the dead man's meals.
+- mate | Gou Reed | The Slaking Shed | A nineteen-year-old ditcher, exceptionally narrow, with a black forelock and a running account of everything he eats. | The man who fed him died in the gap. He pays for the dead man's meals. At two full bowls the pay captain must still count a post as held.
 - mate | Jin Heshan | The Slaking Shed | A brisk woman of 38 with a bent spine and little horn spectacles, lately a writer of petitions for widows. | The fort recorded her wife's death in battle as a loss of sheep and paid her the price of a ewe. She wants the report corrected so she can draw a widow's pension.
-- mate | Unripe Nao | The Slaking Shed | Seventeen, all pink cheeks and long white lashes, a shepherd who whistles through his nose when he is pleased. | He wants a breeding pair of the beasts to guard the family flock. He has already hidden a clutch of their eggs under a goose.
+- mate | Unripe Nao | The Slaking Shed | Seventeen, all pink cheeks and long white lashes, a shepherd who whistles through his nose when he is pleased. | He hatched beasts under a goose to guard the sheep. A rider taught him the whistle to turn them. The watch took his horn away for using it.
 - master | Masoness Wei Dunchun | The Head Joint | A stout woman of 81 with short silver plaits, a magnificent squint and a great tenderness for people on ladders. | Her twelfth plan puts stairs on the grass side. She has found tooth marks on the inner face of the wall and wants a way out for the villagers.
 - master | Pockmarked Nie | The Tip | A man of 46 with a pretty mouth in a ruined face, who makes willow shields and sings at marriages. | A falling stone split his shield on his wedding night and killed his bride. He tests every shield he makes against that stone before he gives it away.
 
@@ -87,7 +87,7 @@ The Eleventh End | Way of the Guardian | 13
 She posts a pupil at one corner and walks out of sight round the wall. They learn to feel her weight through the stone and reach round the corner to catch her the instant she falls.
 Takes: Someone who gave a stranger the inside of the walk when the coping was icy.
 Says: "Put your arm out. I'll tell you when I get to the end of it."
-Forbids: Calling out the number of defenders where a rider on the grass can hear.
+Forbids: Setting a rider in the line. A man brought up on grass will give at the knees.
 Leaves: She takes the pupil's hand off the stone and walks round the corner alone. This time she stays on her feet.
 
 ## Masoness Wei Dunchun
@@ -95,7 +95,7 @@ The Head Joint | Way of Earth | 12
 She sits on the upper slab with her knitting and sends her weight down through one heel. Her pupil works it along the ground until the peg at the far end comes up like a radish.
 Takes: Somebody who has traced a crack all the way down to the spring that made it.
 Says: "You can have the thin end of the mountain to begin with."
-Forbids: Going into a house before feeling the sill with a bare toe.
+Forbids: Trusting a survey peg till you've slept against it.
 Leaves: She sends them a ball of wool with the peg wound up in the middle.
 
 ## Pockmarked Nie
@@ -118,7 +118,7 @@ Two junior guards need you between them at the corner of the red line. Hook your
 ## Give the relief
 The Eleventh End | 8 | 3
 The tired guards at the Eleventh End can't leave until they feel a replacement's hand on their shoulder. Relieve two watches this way to become Keeper of a Length. Riders are driving a flock straight through the gap between them.
-- The beasts can grow human hands. A guard who feels a touch behind him sees his replacement still running up the road.
+- A beast can grow hands. The two guards know the thumb rub of a mason who has spent a lifetime working lime.
 - The flock is ordinary woolly sheep. Their owner begs for a gap to get them back on the grass before the fort brands them for tax.
 - A sentry has sunk to the waist in wet mortar. Two shield bearers must leave the line to dig him out before it sets.
 - The riders offer their own relief. By the border treaty every stretch they hold at sunrise becomes their grazing land for a year.
@@ -183,7 +183,7 @@ Last night the frontier moved through Mother Grout's kitchen. Help {master} move
 ## Pay the coat watch
 Mortar Camp | 3 | 1
 The laundresses hang coats facing the grasslands to make the fort look twice as well guarded. Count the coats that stayed up until the next watch came and pay the women for each one. The fort needs that count to decide how many guards to send tonight.
-- One coat faces the village. A wounded guard inside says the beasts came from the kitchens and begs to see the commander.
+- One coat bears the yellow patch of Works. The laundress wants a surveyor's wage for keeping it upright in a gale.
 - A laundress has hung her missing husband's coat. His pay is still in the sleeve and the clerk wants to take it back.
 - The fort wants the count doubled so it can send fewer guards. The extra money would feed the laundresses all winter.
 
@@ -211,7 +211,7 @@ The families of those killed last night will get only the price of ordinary shee
 ## Close the mile again
 The Eleventh End | 9 | 3
 Eleven walls have vanished here as soon as they were finished. The masons need to know where to brace this one before it takes the guards with it. Lay the last stone beside the Eleventh End, watch the joint till morning and mark the first stone that moves in red.
-- The first stone to stir bears {name}'s name. A mason offers to knock it out and save them. Without it they lose their place in the house.
+- The first stone to stir bears {name}'s name. Works pays a bounty on bad stone. The mason's wife waits with a chisel and a copy of the pay roll.
 - The wall holds. The village starts to slide under it instead, beginning with the slaking pits and the sleepers above them.
 - The missing mason returns for his jacket. He needs a running start to strike the thing eating the foundations and begs to step back across the line.
 
@@ -300,5 +300,5 @@ Its rule: If the wall carries off the stair, lower the basket to bring up the ma
 
 # Corners
 - At the Shell Heap eleven white cairns mark the places where the masons last sat down to eat their eggs.
-- The Backward Stall sells little mirrors to watch one's heels in, fitted with a spike to stick in the ground.
+- A sentry scratches a line round his boots in the lime. His relief is standing in yesterday's outline.
 - In the lee of the lime kiln a bootmaker sets new soles on sentries who come straight off duty, standing up.

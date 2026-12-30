@@ -1,7 +1,7 @@
 # City
 name: Sindhuvara
 size: town
-trades: Buy a mile of company for the return walk or sell your worn soles to a maker of maps.
+trades: Company goes by the mile. The Heel Court buys old soles to settle where the road went.
 
 # Places
 - The Sole Atlas | Cut soles lie heel to toe across a white floor. For 1 CC a guide follows the wear with a finger and names the hardest mile.
@@ -10,7 +10,7 @@ trades: Buy a mile of company for the return walk or sell your worn soles to a m
 - The Blister Fountain | Cool water runs down a stone heel into shallow dishes. Wash free and leave a strip of clean cloth for the next pair of feet.
 
 # People
-- Padumeli | The Sole Atlas | A map cutter of 56 with thick spectacles, she reads the soles of standing customers in a polished dish. | She has found the same sharp stone on six different roads. She offers new heel pieces for a rubbing of the stone in place.
+- Padumeli | The Sole Atlas | A map cutter of 56 with thick spectacles, she reads the soles of standing customers in a polished dish. | The same stone cuts feet on six roads. New heel pieces for a rubbing. She means to make the court walk its own map.
 - Orukkai | The Breathing Rail | This walking master of 43 has one short leg and talks in phrases that last exactly four steps. | His best guide has walked out of sight beside a ghost. He offers a silver for someone to keep pace with her on the return.
 - Vannuki | The Empty Bowl Inn | A round innkeeper of 38 with a fine nose, she can name the oil in a stew through fired clay. | She smells her mother's lost recipe under a bowl. She offers free board to anyone bringing the name of the cook on the extra mile.
 - Kezhavan | The Blister Fountain | A white dog of 19, he guards the bandages and addresses every pilgrim as a fellow sufferer. | His dish has begun to fill with hot water. He offers to find a lost traveller by scent for a cold stone to sit on.
@@ -36,7 +36,7 @@ With: The Leather Roads | The cutters fit a high sole to a short leg for half pr
 - The smell of fried beans is moving from bowl to bowl.
 - A guide is practising with a ghost on each elbow.
 - Two pilgrims have stopped on the map to dispute the position of a blister.
-- A cutter has found a mile of gravel in a single sandal.
+- A sandal is giving evidence against a shortcut.
 
 # Schemes
 ## The road indoors

@@ -300,6 +300,6 @@ Its rule: On the night of the cutting open the jar and give each household one g
 - The buyer lost his harvest and needs rice tonight. He will sign with the whole village if the first sack goes straight to his family.
 
 # Corners
-- The Low Bridge: a shelf under the middle plank holds a row of hats knocked off the heads of strangers to the ditch.
+- The Low Bridge: when the lord comes to ask again, the reapers sit here to hear him. He must kneel in the punt.
 - The Last Pole: a white ring on a post by the dyke gives the depth at which a mounted tax man floats.
 - The Outside Pocket: a stall where a woman turns a court coat inside out and sews the crest where the money goes.

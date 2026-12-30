@@ -1,7 +1,7 @@
 # City
 name: Mrinalapura
 size: town
-trades: Sell a claim on your first army pay here and buy enough sound lotus root to see you through the rains.
+trades: A soldier eats his first pay in lotus root long before he marches. Root dealers follow the muster.
 
 # Places
 - The Elbow Pond | Two women sit elbow deep in water holding opposite ends of a fresh dressing. For 1 CC they let a buyer try to pull their chairs together.
@@ -34,7 +34,7 @@ With: The Heron Sleeves | Its climbing clerks can spot a leaking shelf from abov
 
 # Goings
 - A heron has swallowed the purse and is being walked up and down Six Knees Landing.
-- Two chairs have come ashore with a perfectly sound dressing between them.
+- Two chairs for a wounded man. Each lender wants him well enough to march.
 - The temple washer has asked for a bowl of plugs from a pond with a respectable name.
 - A recruit is learning his wife's winding mark by drawing it in spilled starch.
 - Venmali has found a frog living rent free in the captain's sleeve.

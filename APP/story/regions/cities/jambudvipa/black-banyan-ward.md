@@ -1,7 +1,7 @@
 # City
 name: Black Banyan Ward
 size: town
-trades: Bring torn sails to exchange for cord and earn your first wages taking the creak out of a stranger's bed.
+trades: Sleep safe in a bed hung from a torn sail. Earn your first wages splicing it.
 
 # Places
 - The Ear Floor | Lie underneath a newly strung bed while a heavy monk turns over above you. Find the strand that squeaks and earn 1 CC.
@@ -10,7 +10,7 @@ trades: Bring torn sails to exchange for cord and earn your first wages taking t
 - The Orchard of Shoes | Shoes hang in pairs from low branches above the reach of the rising roots. For 1 CC a runner fetches both before breakfast.
 
 # People
-- Malluvani | The Ear Floor | At 47 this broad deaf bed fitter takes complaints through a bare heel planted on the complainant's floor. | She needs a hearing partner to test six beds before the evening arrivals. She offers half her fee and the use of her punches.
+- Malluvani | The Ear Floor | At 47 this broad deaf bed fitter takes complaints through a bare heel planted on the complainant's floor. | She feels six beds creak in time. Half her fee and the use of her punches if you can hear whose dream they're all in.
 - Kettaran | The Sail Pits | A demon of good family aged 62, he grades sail yarn by drawing it between two gilt teeth. | He bought a sail with a ship's roll sewn inside. He offers a coil to anyone who can pick the names out intact before soaking.
 - Ponnelavi | The Backwards Kitchen | A pickle seller of 31 with a permanently puckered mouth, she serves even her creditors very generously. | Her husband recognises a pursuer by his cough in the queue. She offers supper for a week to somebody willing to fetch a monk discreetly.
 - Vayittu | The Orchard of Shoes | This talking civet of 19 wears four red slippers and calls out the sizes he has left. | He has put a judge's shoes on a bough that grew through a roof. He offers 3 CC for a ladder and discretion.
@@ -36,7 +36,7 @@ With: The Soft Heels | Their foreign receipts secure his loans and he keeps thei
 - Ponnelavi is selling salt in lumps bearing a very fine impression of a reef knot.
 - A pair of slippers has ripened considerably higher than its owner can reach.
 - A new arrival has unpicked a whole hammock to pay for a wedding present.
-- The women working on a striped sail have divided themselves by colour for the afternoon.
+- A sail mender has sewn a road out of the Ward into a hammock. The sleeper keeps turning back.
 
 # Schemes
 ## The salt in the bolster

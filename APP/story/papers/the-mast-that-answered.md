@@ -22,7 +22,7 @@ First take out the fish hold. Set a second deck at the height of a tall man's ea
 
 Now put your cargo on the quay and see how much room you have saved by buying a cheap tree.
 
-I listened to the one I sold you. Ask your man where he changed rafts.
+I listened to the one I sold you. Ask your man where he changed rafts. Then ask him whose leave he got to take the tree away. I can tell you which answer will cost more.
 
 ## Home from the water | a map in words
 Lies: empire, Songtao | house

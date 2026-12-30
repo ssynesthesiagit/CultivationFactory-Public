@@ -19,8 +19,8 @@ trades: Buy a pasture by the mouthful or hire a hound to show you where it ends.
 # Powers
 ## Square Sods
 a cutters' guild | pasture samples | Luo Haitao | 2
-The cutters take a square from each corner of a field and tie the four together with horsehair. A bidder who doubts the sample can ride out with the cutter and see whether it fits back in the holes before sunset.
-Secret: Luo wants Narin to put a dog on each fresh hole until the bids close. He has lost three corners to shepherds who fill them with stones and demand their money back. He is buying ribs from the cook on credit.
+The cutters take a square from each corner of a field and tie the four together with horsehair. A bidder who doubts the sample can ride out with the cutter and see whether it fits back in the holes before sunset. Dogs lie gnawing ribs at the bid holes.
+Secret: Three corners filled with stones cost Luo his deposit on the pasture survey. His rich uncles will try again if Narin keeps dogs on the holes till bids close. Ribs from the cook promise a winter’s meat on credit.
 Against: Heel Sisters | The hounds dig up the horsehair knots looking for a scent.
 With: Heel Sisters | A dog can take a cutter straight back to a hole after dark.
 
@@ -32,11 +32,11 @@ Against: Square Sods | The cutters take the very ground where a missing horse la
 With: Square Sods | The guild identifies the grass caught in a stray horse's shoes.
 
 # Goings
-- A ewe has eaten the disputed corner of two pastures.
-- A hound has brought a rider home with his own boot round his neck.
+- Wood pasture is sold to the reach of a sheep’s neck.
+- Let the hound finish its round before asking its master in.
 - The cook is turning a joint across the boundary with two sets of tongs.
-- A racing rag has gone by on the horns of a very slow ram.
-- The watch have asked Ayi to leave the last verse to the horses.
+- A groom salts a block for the extinct state ram.
+- A bidder accepts a shepherd’s word. He loses a corner at noon.
 
 # Schemes
 ## The four holes

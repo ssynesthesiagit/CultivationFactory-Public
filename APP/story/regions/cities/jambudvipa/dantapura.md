@@ -1,7 +1,7 @@
 # City
 name: Dantapura
 size: town
-trades: Buy a faithful copy of your first oath and a soft dinner for the evening after a pulling.
+trades: A tooth remembers your first oath. Have a copy made before the pulling. Supper will be soft.
 
 # Places
 - The Wax Orchard | Wax casts hang in fruit bags from low branches. For 2 CC press your arm against a row of old bites and find the closest fit.
@@ -36,7 +36,7 @@ With: The Bitten Forearms | A veteran can tell which side of a mouth can still m
 - A patient has offered three black beans for a visitor who can sing through his teeth.
 - A veteran's sleeve has stuck to a peace treaty.
 - The cooks are teaching a very slow elephant to lead the lunch march.
-- A bag in the orchard has bitten through its own string.
+- A pulled tooth is calling for the oath taker to come back.
 
 # Schemes
 ## The last mouthful

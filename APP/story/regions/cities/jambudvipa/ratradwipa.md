@@ -90,7 +90,7 @@ Stake even sums. Hide a brass dog collar under one of eight equal cups. Shuffle 
 # Goings
 - At Trunk Walk a buyer has sat down after one step and is refusing to get up until Pattini tells him what that will cost.
 - A picker is waiting for the watch to change with a bud between her finger and thumb and the buyer is offering to ring the bell himself.
-- A dog at the landing has hung up his collar and put his head back through it to bark at a late boat.
+- A dog at the landing wants wages for waking the boatmen. The jasmine buyers want him paid to sleep.
 - The night boat from Mahanadi Watch has brought a flood warning under armed guard and a ladder long enough to wake the roof sleepers with it.
 - A driver from Hastinapura Minor has spread his free bedding out on the bank and his elephant is trying to settle on the same terms.
 - At the onion stall a man with a chair on his head is asking Marutten which of two identical lamps belongs to the house he just left.

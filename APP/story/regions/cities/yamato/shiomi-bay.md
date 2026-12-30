@@ -32,7 +32,7 @@ Against: The Hollow Rims | Soup grease on a bed rope costs a slinger the skin of
 With: The Hollow Rims | The cooks' nets recover bedding that comes adrift on the ebb.
 
 # Goings
-- The highest tide on the steps has acquired a neat little moustache at a sailor's eye level.
+- The admiral's men stand chin deep. A little girl in a tub goes down the line feeding them.
 - A wedding guest in a sling has sent his trousers back by soup bowl.
 - Three patients are racing their beds by pulling on the same balcony.
 - A spoon with the admiral's mark is going round the alley for the third time.

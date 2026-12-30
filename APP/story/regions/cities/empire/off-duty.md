@@ -19,8 +19,8 @@ trades: Buy peaches still under guard or hire a pair of old ears to tell you whe
 # Powers
 ## The Fork Renters
 a family of fruit growers | the letting of listening seats | Lian Zhaomei | 2
-The family trims a little window through the leaves for every fork it lets. After a good crop the windows look straight down the road. In lean years a paying customer can see most of a peach.
-Secret: Lian wants Du to take his practice marches indoors until the fruit is picked. She has paid two veterans to record how often a household sets out dinner for men still a day's walk from the bend.
+The family trims a little window through the leaves for every fork it lets. After a good crop the windows look straight down the road. In lean years a paying customer can see most of a peach. Veterans count the early dinners.
+Secret: Lian’s orchard kin are buying the signal post. Two veterans mark every dinner set out a day early. Du can take his practice indoors till the harvest or pay for all those fires when the new keeper takes over.
 Against: The Nine Surfaces | The practice feet bring the customers out of the trees too soon.
 With: The Nine Surfaces | The testers supply old felt for cushions and take their pay in windfalls.
 
@@ -33,10 +33,10 @@ With: The Fork Renters | The guild advertises its tests from the trees and repai
 
 # Goings
 - An old captain has ordered the peaches on his branch numbered from the other end.
-- The flag is stopping a cart whose driver has fallen asleep at attention.
-- Three wives have brought covered dinners to the door of the Gravel Room.
-- A recruit is shaking a single palace stone out of his ear.
-- The oven keeper has served a shield of peaches to the wrong relief.
+- Metal keeps guard till the last peach falls. A sentry salutes the picker.
+- A veteran calls a Steppe tune for the march. He eats his peach at the gate.
+- A kettle boils for a relief party pensioned off with the cook.
+- A host turns the clock face down when an old soldier starts a story.
 
 # Schemes
 ## The soft parade

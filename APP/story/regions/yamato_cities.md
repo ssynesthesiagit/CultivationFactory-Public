@@ -6,7 +6,7 @@ Then that person: their name, what one sees of them, and what only the game mast
 2 | 53.7 73.8 | inland, along the ditches
 Rice-Warden Otsune | A woman of 58 with mud to the knee and a tally cord round her neck, who smells at every handful. | A third of each harvest goes to a creditor whose name the castle does not want to hear. She writes it down as mice.
 A day inland from Sabiura: terraces, frogs, and four hundred people who grow the castle's white rice and eat barley.
-- At noon a horn is blown, and everybody straightens their back at the same moment and groans.
+- At noon the horn sounds. Whoever straightens up last gets to tell the castle how the crop stands.
 - Scarecrows stand in every field in old armour of the house, and people greet them by rank.
 - When ash falls the whole village runs out with brooms of rice straw and sweeps the fields leaf by leaf, grandmothers too.
 

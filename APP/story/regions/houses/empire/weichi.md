@@ -3,7 +3,7 @@ name: Weichi of the Palace Door
 order: clan
 size: great
 line: For nineteen generations they've guarded the Emperor's door. Forty years since anyone saw him and they still won't turn round.
-creed: We guard the people behind this door. You'll learn to bind a man's feet in chains before his second foot hits the step. That's the easy part. All night long you'll hear voices you know on the other side of the door. Come morning your family will want to hear every word. Tell them how many steps there are.
+creed: Earth stands between a man and what he wants badly enough to kill for. You'll learn to chain his feet before the second one hits the step. If the voice behind the door calls you by the name your mother used, count the steps. Your family will want an account of the night. Give them the count.
 law: Never look round to see what's behind you.
 trial: At noon take up your post at a door. Keep everyone out until noon tomorrow. Hold the door that long and you can swear to the Weichi for a blue coat, a mat by the entrance and your turn on night watch.
 host: a straight old woman with cropped white hair and a cavalryman's shoulders
@@ -23,31 +23,31 @@ Madam Ruan Shouhe | At seventy-seven the widow of the captain of the inner guard
 The retiring guards of the Celestial Capital come to Off Duty to grow peaches on the low hills. From every house a man sitting down to dinner can see the road to the first bend.
 - Men home after twenty years at the palace wait under the trees for their wives to recognise them.
 - On the eve of a wedding the mothers sit through a watch together to agree how often the couple shall be posted apart.
-- A blind veteran walks the street calling out the hour for the old men who still wake to relieve him.
+- A groom walks backwards with a basket of hot towels for the hands of a procession taken off the calendar.
 
 # Places
 - house | Weichi of the Palace Door | A hundred low courts of blue tile lie one behind the other across the hill. Through the open gates a visitor sees a file of guards a quarter of a mile deep.
 - start | The Retired Captain | The inn has a bed for every candidate and a chair facing the entrance at the foot of every bed. By dawn most have tried sleeping upright.
 - gate | The Petitioners' Porch | Here the village sick used to queue for the palace physician on his day at home. A stone passage leads to the doors where candidates stand trial.
-- market | The Key Cutters' Row | Palace locksmiths retire here with the right to copy any key a customer brings in. The customer must first bring the lock and the man who pays the watch.
-- hall | The Court of Returning Guards | Under a roof of blue silk the captains receive their orders and answer for the men they bring home. Families sit along the open side to hear the rolls called.
+- market | The Key Cutters' Row | The cousins own the street. Appointments buys a key for every incoming prefect. The outgoing one can sell his for the price of the brass.
+- hall | The Court of Returning Guards | The floor rises towards the inner door by the thickness of a coin. A guard back from the frontier always stands uphill of his wife till she treads on his foot.
 - mat | The Long Porter's Lodge | New retainers sleep along the walls with their heads towards the inner court. A person opening the street door can see at once which of them are awake.
 - books | The Record of Reliefs | Nineteen generations have written here what the next watch needed to know. The books lie open on sloping desks so that a reader can keep the gate in sight.
 - chamber | The Narrow Post | Two pillars stand a shoulder's breadth apart over a vein of qi. For twenty-five merit one may spend a night pressing them apart with each indrawn breath.
 - ring | The Bronze Sill | A strip of bronze divides the court from end to end. It is worn bright where the young guards plant a heel to stop a charge.
 - yards | The Street of Gates | Every sort of entrance a Weichi may have to defend stands here in its own piece of wall. The last is the flap of a shepherd's tent.
-- kitchen | The Watch Kitchen | Long curved tables face the great arch to the road. The cooks carve the meat at each place so nobody need turn to pass a dish.
+- kitchen | The Watch Kitchen | Fat from the roast runs down a groove to a dish against the outer door. The youngest guard has the honour of wiping it clean without looking out.
 - more | The Door at Home | Two companies guard a plain door of cypress in the family wall. Each has orders to hold it against the other if need be. Nobody has told either captain why.
 - more | The Widows' Walk | The wives of the palace guard bought this covered walk with their own money. From here they watch the men coming home and count the riderless horses.
 
 # People
 - host | Weichi Shuangying | The Petitioners' Porch | A woman of eighty-two with cropped white hair and broad shoulders. She goes down the line setting each pair of feet square. | She trained Ding's son. She wants to find the last person who saw him alive on the palace steps and ask whether he had time to obey his father.
-- clerk | Weichi Guanshu | The Court of Returning Guards | A slim man of thirty-nine with very dark eyes. He calls married couples up together to hear where he is sending them. | He has sold places on the home watch to the capital cousins. His sister has served nine years in their stead and is coming home to expose him.
+- clerk | Weichi Guanshu | The Court of Returning Guards | A slim man of thirty-nine with very dark eyes. He calls married couples up together to hear where he is sending them. | For nine years his sister has served for cousins who bought home posts. She has kept the thumb marks in the fat. A claim from the Struck Line will put every cousin on oath.
 - judge | Weichi Liancheng | The Court of Returning Guards | A heavy woman of sixty with a fine full voice. She puts her chair among the families who have come to hear sentence. | Her husband went through a gate under a false order and was killed by his own relief. She has the order and means to try the man who sealed it.
 - inn | Zong Huailu | The Retired Captain | A retired archer of sixty with a narrow chest and an easy courtesy. He keeps the candidates company on their last night. | He loosed an arrow at Ding's son forty years ago. He needs to know whose body it struck before he can lay down his bow.
-- mate | Yu Changwan | The Long Porter's Lodge | A girl of eighteen with black hair to her waist. She plaits it herself with both eyes on the street. | Her father guards the Door at Home and has never told her why. She wants a post beside him before he goes blind.
+- mate | Yu Changwan | The Long Porter's Lodge | A girl of eighteen with black hair to her waist. She plaits it herself with both eyes on the street. | She can tell the step of a petitioner from the step of a man bought to carry a petition. Her father taught her. Now she wants his post before anyone tests his eyes.
 - mate | Ma Jingshi | The Long Porter's Lodge | Twenty-six, tall, with a broken nose and the very careful speech of somebody who grew up at court. | He used to carry a prince's chair. He wants to learn how to hold a doorway against the men the prince sends to fetch his servants back.
-- mate | Luo Cangzhu | The Long Porter's Lodge | A stout widow of forty who can sleep standing up. She wakes at the smallest change of pace in the street. | Her wife was killed on duty. The pension goes to a brother who denies the marriage. She needs a guard who stood at the wedding to speak for her.
+- mate | Luo Cangzhu | The Long Porter's Lodge | A stout widow of forty who can sleep standing up. She wakes at the smallest change of pace in the street. | The brother draws her wife's pension. She has asked for a guard to swear he saw the wedding. Every witness faced out. She can still sing the tune they marched to.
 - master | Weichi Zonghan | The Street of Gates | A man of sixty-eight from the border branch with close grey curls. He waits for the slowest walker on every march. | He let an enemy family shelter in his tent and lost command of the border guard. He wants them to testify before the new commander closes the passes for winter.
 - master | Weichi Bixun | The Bronze Sill | A tall woman of forty-three with a gold cap on one front tooth. She asks leave before touching a pupil's hands. | She inherited the chain that stopped Ding's son at the palace. She has sworn to bury it with him and her cousins want it displayed as a warning.
 - master | Meng Chunlie | The Widows' Walk | A broad, bald man of seventy-five. He speaks with the measured courtesy of ten generations in the service of the Weichi. | Each year the family offers him adoption. His people would lose the hereditary right to guard the widows if he accepted. He wants that right secured for his niece.
@@ -90,7 +90,7 @@ The Street of Gates | Way of the Guardian | 13
 He sets a pupil at the opening of a tent. First he comes at them with a spear. Then he sends a whole drove of sheep round the sides and teaches them to widen their guard.
 Takes: Somebody who held a shelter open for the last stranger when the wind was tearing it loose.
 Says: "I watched you count the people inside. Tomorrow you shall count the ones still out in the rain."
-Forbids: Moving a post to firmer ground while somebody still depends on it.
+Forbids: Saluting the voice of a superior through a shut door.
 Leaves: He folds the tent and ties it to the pupil's pack for the journey home.
 
 ## Meng Chunlie
@@ -98,7 +98,7 @@ The Widows' Walk | Way of Protection | 12
 He walks behind the pupil with a bowl of hot tea as the archers shoot clay pellets at his head. The pupil learns to spread a cover of qi by listening for his step.
 Takes: Somebody who heard a bearer stumble and took the weight before the litter fell.
 Says: "You kept the lady quite steady. Tomorrow we shall do as much for her bearers."
-Forbids: Asking the person under guard to keep silent about a wound.
+Forbids: Letting a courtier choose the side from which he is protected.
 Leaves: He walks the whole way back to the lodge behind the pupil and keeps the rain off them.
 
 ## Weichi Bixun
@@ -113,7 +113,7 @@ Leaves: She opens the last link with her fingers and gives the pupil the length 
 ## The last relief
 The Street of Gates | 5 | 2
 To win the keys, relieve a guard who has stood two days at a condemned man's door. The prisoner must still be inside when the judges come at dusk and the sentry must go home alive.
-- The guard is the prisoner's wife. She has sworn to follow him in death and has sent for a second cup of poison.
+- The wife sent for a second cup of poison. Her oath binds her to follow him wherever he is posted. The gaol still counts as a posting.
 - The sentry has chained himself to the prisoner. He threw the key down a drain when the prisoner's brothers came to buy it.
 - The prisoner is keeping the guard alive by pressing a wound shut through the bars. The surgeon refuses to go near a murderer.
 - The guard has received a pardon for the prisoner. He fears his captain will kill him if the judges find an empty room.
@@ -121,7 +121,7 @@ To win the keys, relieve a guard who has stood two days at a condemned man's doo
 ## The two escorts
 The Court of Returning Guards | 7 | 3
 The two families at a wedding went to war during the feast and each took the other's guards prisoner. They're due to exchange prisoners in the court at sunset. Bring both halves of the wedding escort home to earn a seat with the Captains.
-- One escort has sworn to stay with the bride. She fears her own brothers will make her a widow before morning.
+- The bride put her escort in her dowry. Her brothers will release the men against a receipt from the groom's creditors.
 - The groom's father has dressed his own men in the coats of the missing escort. They have orders to take the court.
 - Both escorts are safe. Their captains fought a duel over who let the first armed guest in and only one can still walk.
 - A servant struck the bride's father to stop him drawing his sword. The groom's escort will come home only if she can come too.
@@ -145,7 +145,7 @@ Seat the widows in the order of their marriages so each can hear her husband's s
 ## Brace the post
 The Narrow Post | 3 | Athletics
 Keep the pillars apart while the mason replaces the cracked slab beneath them so the night watch can train here after relief.
-- The slab slides neatly home. The mason shows {name} how to rest the shoulders without losing a finger's breadth.
+- The slab fits so well the mason lets {name} stamp the hidden face where only a new dynasty will see it.
 - A pillar slips and cracks the new stone. Six weary guards hear they must walk to the far gate for their night's practice.
 
 # Called to account
@@ -175,7 +175,7 @@ An old captain has gone blind and his sons are coming at dusk to take his sword.
 ## The empty place in the ranks
 The Record of Reliefs | 4 | 1
 A missing border guard's wife wants to marry again, but the family says he deserted. Find the last record the guard wrote for {master} to see before the marriage clerk takes her petition away at noon.
-- The last page went home with the captain. It records the order to leave the guard behind and the captain's daughter will inherit his command tomorrow.
+- He was left to hold a doorway cut out of a tent. The captain's daughter has the tent. If she pitches it he is still on duty.
 - The missing man has enlisted again under his brother's name. He offers a divorce if his wife keeps quiet about the double pay.
 - The watch book went into his grave. The man who buried him will open it only in the presence of the widow.
 
@@ -211,7 +211,7 @@ A prince's servants have set down his chair in the porch and asked the Weichi fo
 ## Hold the road for Ding
 Off Duty | 8 | 3
 On his one day at home Weichi Ding stops to greet every family on the road. A bowman has sworn to kill him from the crowd. Find the bowman before Ding reaches the line of waiting parents.
-- The bowman is the father of a guard Ding executed. He has brought the execution order and will lower his bow if Ding reads it aloud.
+- The bowman presents arms at every bow. He has practised the salute of a company Ding disbanded. The waiting parents know the reply.
 - Six men have made the same vow. The first means to draw Ding's whole attention while the others shoot the captains at his side.
 - A captain hired the best shot in the capital to put an arrow through Ding's sleeve for a wager. The bowman has just found poison on the point.
 

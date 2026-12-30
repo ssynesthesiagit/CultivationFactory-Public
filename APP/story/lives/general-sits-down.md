@@ -2,12 +2,12 @@
 Land: empire
 Towns: Backstage, Gilt, Tuning, Huangjing
 Begins: A little general sits down on a hot cake. His legs go on marching up the street. A woman with a dish of paste comes running after them in her socks. Qiu Douchun will let you eat the cake if you catch the legs and scrub the oil off his trousers before the next house opens.
-True: The general is a living puppet. He can sit down whenever he pleases. Every other movement cost somebody a morning with a rod. Count a laugh when a bit of business gets a second laugh in somebody else's hands. That buys it a place in the part. The hands earn shoe money until the upper houses start paying to see how the trick works. The Lantern Screen lets whoever can fill both sides of the curtain dispose of its spare nights.
+True: The general is a living puppet. He can sit down whenever he pleases. Every other movement cost somebody a morning with a rod. Count a laugh when a bit of business gets a second laugh in somebody else's hands. That buys it a place in the part. The hands earn shoe money until the upper houses start paying to see how the trick works. The Lantern Screen lets whoever can fill both sides of the curtain dispose of its spare nights. The lord wants the general to crack a tooth on a plum. His rival supplies the fruit to the army. The contract comes up tomorrow.
 Shape: Build a comedy in scraps stolen from the audience and see how long it takes a scrap to get back to its owner. Play the same bit again for the people behind the screen where the joke may be on quite another person.
 Counts: laughs
 
 ## 1. Grease Rag | 0 | 13
-Day: At the end of the show turn out the general's pockets. He has the use of a very good pickpocket's hand on loan. Put anything of value on a saucer out front. Wash the little clothes in the water the noodle man throws away before he salts it.
+Day: Turn the general's pockets out on a saucer. He has a pickpocket's hand on loan. The man who inspects the Puppetry licence takes back his purse and leaves the exact fee for inspecting it next week. Wash the little clothes in noodle water.
 May: Fish in the Sleeve Bridge gutter on the company's pin and put one thing you find into tonight's show.
 Task: A tailor at Backstage wants his wedding coat copied down to the last button. It has to come off the general at a sneeze. Set the loops while the tailor stands with his arms straight out explaining what went wrong at his wedding. | Dexterity | The coat comes down round his ankles twice to great cheers. | The tailor gets a little coat for a very large bill. | 1
 Task: A gilder at Gilt brings in the hind half of a straw elephant. Get inside and find a way to make it look offended when the general parks his hot cake on the flat bit where the front half ought to go. | Intelligence | Even the front half wants to learn the trick. | The cake goes in and the straw comes out smoking. | 2
@@ -22,7 +22,7 @@ Case: Under the general's cap you find a strip of gold leaf big enough to roof a
 Falls: Take a purse off the saucer before the audience goes home and Douchun stands you out front with the dish in your hands for the last time.
 
 ## 2. Rod of the Left Knee | 4 | 52
-Day: Thread a rod up through the trouser seam. Another hand takes the right. Go round the room till the two of you can get over a sleeping dog without waking it. Every so often the general sits. Find out what he wants before you try again.
+Day: Thread a rod up the left seam. The right knee belongs to a master's son. When he gets ahead you hop. When you get ahead the general sits down. By supper a dog asleep in the doorway can tell which of you has learnt his place.
 May: Stop a rehearsal to change a walk and take a pair of legs upstairs at the Knee Shop on the company's account.
 Task: An old porter at Huangjing has one shoulder down by his belt. He says the weight of a camel load will do that to you. Work out what his knees do when he sets it down and finds the camel has followed him indoors. | Wisdom | He takes a free seat to watch the unloading every night. | The camel gets all the credit. | 2
 Task: Your opposite hand has to go outside to be sick. Work both legs through a long retreat over a hill of dumplings while the cook keeps replacing the ones that roll down into the mouths of the customers sitting on the ground. | Constitution | The cook hires the retreat for his opening day. | The general marches into the pot and comes out pink. | 2
@@ -37,7 +37,7 @@ Case: A lame dancer comes to the Knee Shop to buy back her walk. She gave it to 
 Falls: Drive a rod through the seat to force the general up and he takes you to the Small Claims Bench for the use of his knee.
 
 ## 3. Borrower of Faces | 13 | 96
-Day: Sit in a tea shop where the light falls across the customers. Draw a mouth on your thumbnail and see how much of a man you can get with it. At night stick your thumb through the curtain. Somebody generally calls out an address.
+Day: Sit in the tea shop with a dab of clay on your thumbnail. A mortal's mouth you may take for the price of his tea. For a scholar wait till he quotes a classic. Whatever you catch him doing then you can lay at the door of the ancients.
 May: Offer a free rear seat in exchange for a sitting and cast a new painted head in a running piece.
 Task: A clerk has come to have his nose painted green. He wants his mother to see how far he has risen. Mix a shade that stays green under the yellow lamps while she holds up a spring onion for you to go by. | Intelligence | His mother sends every clerk in the office. | She asks why her son has been painted as a lump of gold. | 1
 Task: A player at Tuning offers to lend you the memory of a very funny dinner. Sit beside his wife as he plays and pick out the smile she wore just before the guest discovered what he had been eating all evening. | Wisdom | Her smile alone sells out the back. | You go home certain you owe somebody a dog. | 2
@@ -67,7 +67,7 @@ Case: A silk house offers a season's keep for a piece about happy spinners. The 
 Falls: Sell the same opening night to two streets and let both arrive with their own ending. The hands finish the show without you.
 
 ## 5. Master of Both Houses | 38 | 233
-Day: Look along the crack where the two halves of the audience meet. Decide which side needs another lamp. By noon people with trouble at home start bringing you baskets of fruit. They hope to hear the whole town laugh at somebody else tonight.
+Day: A lord sends baskets of plums to both halves of the house. In the cheap seats they get to spit the stones. In the dear ones the stones have been taken out and saved for you. Decide which side should hear the general break a tooth tonight.
 May: Assign the Lantern Screen's free nights at Backstage and turn the stage round in the square so the whole town sees who works the rods.
 Task: A prefect's man has taken all the back seats for an inspection. Get the apprentices up onto the Laughing Roof and show them the working hands in a basin of water while the inspector tries to find the source of the giggling. | Intelligence | The apprentices learn how to work a prefect. | The inspector sees his own face and sends for the basin. | 2
 Task: A god in gold has arrived to play his own entrance. The fasting actor beside you would dearly like his supper. Find out which of them the general will stand up for before you promise the other one a seat in the audience. | Wisdom | The god takes the rods and the actor eats with both hands. | The actor has to fast through another performance. | 3

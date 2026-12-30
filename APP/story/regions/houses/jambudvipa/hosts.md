@@ -296,5 +296,5 @@ Its rule: Once a night a guest may come to see somebody they left at home. The t
 
 # Corners
 - Two barbers at the avenue gate shave exactly one cheek each for men who want a duel finished quickly.
-- Behind the kitchen a street god sits with a tray on his knees for callers too shy to knock.
+- A shy caller puts tea on the god's tray. Now the household owes the god an answer.
 - At the orchard bend the rice flour lines go round four bedposts where an old porter sleeps in the open.

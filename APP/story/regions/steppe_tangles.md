@@ -152,7 +152,7 @@ leader of the foster riders | string | 11 qi | she, 36
 Wants: The mothers brought north while her own mares still have milk. Knows: Which colt will take a strange teat and which will starve beside it. Hides: She put the weakest on the fort captain's own old mare. Says to a stranger: "Give me the sleeve off your coat. He'll suck through that." If pressed: She rides south to show the grooms how to lead a nursing herd.
 ### Khandaa
 interpreter for the wall trade | roads | 0 none | she, 51
-Wants: A settlement before the next interpreter hears what she told the captain. Knows: How to get an audience by carrying a saddle upside down. Hides: She told the captain that every sale on the grass includes the young for three springs. Says to a stranger: "Let me finish talking before you give him anything." If pressed: She offers you a gelding to carry her answer through the gap unseen.
+Wants: The captain to repeat the sale aloud before the interpreters change at dusk. Knows: An upside down saddle gets an immediate hearing. Hides: She promised him the young for three springs. Her own kin reckon a foal belongs to whoever feeds it. Says to a stranger: "Ask him what he's brought for the foals to drink." If pressed: She stakes a gelding on getting his spoken answer through the gap.
 ### Chinbat
 rider for the sureties | muster | 16 body | he, 58
 Wants: The pledged horses home even if he has to deliver every foal himself. Knows: Who stood witness to each green knot. Hides: His own stake is twelve worn mares. He has promised his followers an equal loss in each family. Says to a stranger: "I can carry two at a time. How many can you take?" If pressed: He will kill to stop an armed rescue that puts the pledged herd in reach of the fort archers.
@@ -161,7 +161,7 @@ keeper of the troughs | turn | 0 none | she, 25
 Wants: The coughing horses kept apart on both sides of the wall. Knows: Every pair that drank here on the way south. Hides: She sent her brother to work in the fort stables under a dead man's name. Says to a stranger: "Let those two drink up. They're old friends." If pressed: She leads you through Shimen to the stable boys' cooking fire.
 ### Galt
 rear rider | circle | 8 spirit | he, 64
-Wants: To find the next landing place before the carts go over it. Knows: The old signs for a birthing tent on the grazing road. Hides: He sold the spoons from under the felt. Says to a stranger: "Here's where I had my arms when he came." If pressed: He lays out the things he carried that morning in the order he put them down.
+Wants: The rear carts clear of the next birth before dark. Knows: How herders mark a birthing tent from the road. Hides: He sold the spoons under the felt to buy milk for the colt. Says to a stranger: "Catch him like this. Mind the head." If pressed: He sets out his morning load again and calls the drivers past it.
 Strands:
 - circle | Galt places a short rope, a wet bucket and his mother's comb on the grass. | A: An end knotted to the rope bears a chestnut hair. His knife fits the dealer's cut. B: Two mares shared that bucket on this very spot. The other still comes looking for her friend. C: Galt takes down his hair with the comb. A green bead hangs on the left. His mother earned it on the south drive. | fair, turn
 - fair | Erkhem's nephews ride off before a sale is over. | A: Follow one. He spreads the cut ends of six first halters on bedding. A foal drops on the third. B: They take a line of troughs to the southern gate. The captain sends them back with orders for separate buckets. C: They lead twenty geldings round the market to Khandaa's winter partners. The receipt names the young. | roads, string
@@ -204,10 +204,10 @@ reader for the eastern camps | muster | 21 body | she, 46
 Wants: To catch the warning for her people before they ride into the low flight. Knows: Which letters carry silver and how many go missing. Hides: She has taken nine purses to pay for a taller cart. Says to a stranger: "Lean when I lean." If pressed: She will kill anyone who sends a loaded shaft through the riders. She gives up the cart for a trial.
 ### Ochir
 drawer of water | turn | 0 none | he, 30
-Wants: To draw a skin without lying on his belly. Knows: Where the lowest arrow passes at each hour. Hides: He sells the times to men who fish for silver with rawhide nets. Says to a stranger: "See the stitches in that bucket. Each row was a day." If pressed: He takes you down to watch through the handles.
+Wants: Water drawn before the horses break their tethers. Knows: How low each flight comes over the well. Hides: He sells the safe hours to silver fishers. Their rawhide nets now block his bucket. Says to a stranger: "Each row of stitches is a day I got it wrong." If pressed: He lies beside you and sights through the handles.
 ### Gerel
 buyer of old tack | circle | 10 spirit | she, 62
-Wants: A whole set of the bronze harness for her teacher's last ride. Knows: The track of a horse grave by the grass in its wake. Hides: She pays double for a piece still on the bone. Says to a stranger: "I'll buy the green bits too." If pressed: She calls a dead post rider to walk his round with you.
+Wants: Her dead teacher mounted before his grave follows the post south. Knows: The trail a buried horse leaves in grass. Hides: She pays double for bronze still on the bone. Her teacher rode with one hand and needs his old reins. Says to a stranger: "Green will do. He'll know the feel." If pressed: She calls a dead post rider to guide you round.
 Strands:
 - fall | A bright band runs round the post at knee height. | A: Lift the turf. The bottom rests on fresh wedges. The saw crew arrive with Mergen's measure at dusk. B: A rawhide loop has been tested here. Follow the drag marks to the pension carts. C: A bronze cheek piece has rubbed the post. The flight dips as a little mound goes by. | herd, circle
 - moult | Two trial arrows fly together over the hill. | A: Jack the post up a finger. Both rise a finger all the way round. B: One joins the low flight through the hoop. The other passes a finger outside and stays high. C: They dive over a bare patch and rise beyond it. A line of bronze nails shows in the patch. | fall, turn
@@ -291,13 +291,13 @@ dresser of pack hides | fair | 6 body | she, 39
 Wants: Two hundred hides ready for the tea loads. Knows: Black grit sharp enough to strip hair comes from only one hill here. Hides: Her workers have been scouring in shifts through the night. Says to a stranger: "Rub it on your nail. See the white come up." If pressed: She will break a man's neck to keep him from firing the yard. She lets you work a handle.
 ### Taivan
 chief of the outriders | roads | 9 qi | he, 48
-Wants: A clear run to water for the first forty thousand sheep. Knows: The very hour each man fell out. Hides: He sent the first two on after they begged for relief. Says to a stranger: "Show me a way to feed a man in the saddle for a copper." If pressed: He brings in a whole ten to try it.
+Wants: The first forty thousand sheep watered before the relief turns back. Knows: When each rider fell behind. Hides: He sent the first two on sick. He has sworn to account for every rider in his ten. Says to a stranger: "What will a copper buy that a man can eat at a gallop?" If pressed: He takes a ten out and eats whatever they eat.
 ### Tsetsgee
 breaker of fuel cakes | bank | 0 none | she, 17
-Wants: Uran to say in front of the other hands that she owes her a season's wages. Knows: Where the cooks put everything they took off the carts last winter. Hides: She earned a day's pay in an hour by knocking the tops off teeth. Says to a stranger: "I did every one she pointed at." If pressed: She lends you her ladle and shows you the dents.
+Wants: Uran to admit the unpaid season before the cooks move. Knows: Where the winter loads came off the carts. Hides: Uran paid by the board. She knocked the tops off teeth to earn a day's pay in an hour. Says to a stranger: "I can still show you where I hit." If pressed: She fits her dented ladle against the broken stumps.
 ### Sodnom
 rear cart driver | circle | 0 none | he, 63
-Wants: His old hunting friends left out of the next ride. Knows: Where the carts sink on firm ground. Hides: He has given away their places to men from his own fire. Says to a stranger: "Sit on the axle. You can feel it best there." If pressed: He unloads and drives the same ground empty.
+Wants: His winter hunting companions excused from tonight's ride. Knows: Where a sound wheel sinks on dry turf. Hides: He gave their places to men he feeds. They must ride or his tent goes hungry. Says to a stranger: "Feel that through the axle?" If pressed: He unloads the cart and drives back over the hollow.
 Strands:
 - train | The onion makes Uugan raise his hand. Uran eases out the tooth. | A: A fresh mouthful of grit follows with a taste of raw hide. His meal mark has two strokes. B: His next spit is clean. Put the tooth back and black dust comes up through the yellow clay. C: He tastes onions again when a wheel passes over the peelings at the old halt. | turn, circle
 - bank | Tsetsgee still has a sack of broken crowns. | A: Fit one to a stump in a scouring board. The hunter's mark is cut across the join. B: A rider shows you the little cup he has bitten in his clay. Black grit fills it to the brim. C: The girl shows you the pit where she tipped the roots out of her ladle into a pot. | fair, roads
@@ -309,7 +309,7 @@ Clock:
 - 2 | Riders crowd the pots to get their teeth back. The cooks pay double for hands to pick them out. | none
 - 2 | The leading sheep turn back for lack of guides. The next herd meets them head on. | shut
 - 3 | The last strong riders buy up every bag of curds. | price curds 3
-- 1 | Uugan brings in two more sick men and lies down for the last time. | dead Uugan
+- 1 | Uugan brings two sick riders home. He dies while the cooks search the rows for his tooth. | dead Uugan
 - 4 | Taivan sends the relief out on the old terms. Three camps abandon their loads to look for the men. | empty 3
 Ends:
 - Each man gets his own. | Trade a season's work for the scouring boards, collect the mouth clay or wedge the jaw open and lift the pot. Pay the hands out of your hire to match every root. Take the place of the missing food carts and spend two winters carrying hot meals by night for your keep. | The herds get through. The riders have their teeth back in little bags. Your knees give out whenever you get off a horse. | A rider offers you a horse to find out who put a wolf's tooth in his bag.
@@ -375,16 +375,16 @@ captain of the company | shaft | 15 body | he, 46
 Wants: To send every fiddler home with enough to buy a herd. Knows: Where a song can reach the bottom without being heard at the lip. Hides: He has moved the spare bows down there. Says to a stranger: "You keep a hand on that rope. Tell me when you feel the men." If pressed: He offers you a leader's share. He will kill a player who changes the air in mid verse.
 ### Toli
 fiddler who taught you the climb | change | 13 spirit | she, 59
-Wants: The company to make good what it owes her dead pupils. Knows: How to stop a tune by laying horsehair across the strings. Hides: She took her pay in advance and sent it home. Says to a stranger: "You were quicker than most. I only had to play it twice." If pressed: She lets you take her place for one descent.
+Wants: The company to pay her dead pupils' kin before the fiddlers scatter. Knows: How to stop a tune with loose horsehair. Hides: She sent her advance home to buy back a pupil's mare before it went for slaughter. Says to a stranger: "Twice I played it. Your hands still know." If pressed: She lends you her bow for a descent and watches your fingers.
 ### Bayan
 foreman | fall | 0 none | he, 38
-Wants: The men back at work before the buyers ride away. Knows: Which crews can keep a roof up with two props. Hides: He sent the first crew under a split beam to save a day's timber. Says to a stranger: "I can pay for a new beam now." If pressed: He draws the whole working with a broken lance.
+Wants: The buyers to see iron coming up before they strike camp. Knows: Which crews can shore a roof with two props. Hides: He risked a split beam to save a day's timber. The sound poles went into his winter tent. Says to a stranger: "Take my tent down. Start with the long poles." If pressed: He scratches the workings in the dust with a broken lance.
 ### Nandin
 keeper of the miners' coats | line | 0 none | she, 31
 Wants: To find her old workmates a way out where nobody asks what they owe. Knows: The grip of each shift leader. Hides: Her hair is still in the old crew's bow. Says to a stranger: "Give me that stick. Watch which way I swing it." If pressed: She goes down with her wrists bound and a lamp in her teeth.
 ### Yesun
 water carrier | turn | 0 none | he, 22
-Wants: To get a drink to the men below. Knows: Every fresh hole the diggers broke through to the air. Hides: He carries messages in the seams of his buckets for the price of a bowl. Says to a stranger: "Put it in the dry one. I'll bring you back their answer." If pressed: He lowers a willing passenger down the wide hole.
+Wants: The thirsty crews to get their turn before the buyers water the yaks. Knows: Which air holes take a full bucket. Hides: For a bowl he sews messages into the bucket seams. Families wait up all night for the answers. Says to a stranger: "Write small. They send the bucket back wet." If pressed: He lowers a passenger through the widest hole.
 ### Tsatsral
 bearer for the mine | ground | 8 body | she, 50
 Wants: A witness from the company to go with her to the six families. Knows: Where each of the dead worked by the wear on his boots. Hides: She has promised the kin the captain will come in person. Says to a stranger: "You can start by giving me a hand with his fingers." If pressed: She gives you what the men died holding.
@@ -399,7 +399,7 @@ Clock:
 - 1 | A hundred hands drop the first baskets of water. | none
 - 1 | The buyers hire every spare yak to stand ready for loads. | price salt 2
 - 2 | A fall takes the whole width of the cart road. | shut
-- 3 | Nandin comes up on a rope with her lamp still burning. The bearers take her straight to the slope. | dead Nandin
+- 3 | Nandin dies below. The bearers carry her to the burial slope with her lamp still burning. | dead Nandin
 - 1 | Fire comes out of the air holes. The last note goes on until the bows burn through. | burnt shaft
 Ends:
 - Take the bow. | Still the hidden fiddles with horsehair. Tie your hair into the hauling bow and take the lead. Lead the climb from below, clear the steps or brace the props and pass the young men up by hand. Name the company before the singers. Pay your share of nine horses for each dead man by serving their families until the debt is met. | Most of the crew live to earn free wages. Your old friends still have a lock of your hair. Twice now you have woken with both fists round your throat. | A line of men with bound wrists comes to ask you to play at another mine.
@@ -558,16 +558,16 @@ keeper of the milk line | string | 0 none | she, 46
 Wants: Her mares alive to feed a thousand tents. Knows: Every dam back to the old grey. Hides: She gave the actors milk on credit. Says to a stranger: "Try one that never left the rope." If pressed: She brings out a foal born this morning.
 ### Tumerbileg
 keeper of spare bows | night | 10 body | he, 35
-Wants: The riders cleared before anyone takes a red bead. Knows: How a blunt shaft flies. Hides: His own bow has been out on hire. Says to a stranger: "The string tells you when to look." If pressed: He shoots both kinds through steam.
+Wants: The riders cleared before the dead man's kin choose revenge. Knows: How a blunt shaft flies. Hides: He lent his bow for hire. Its string still bears his grip mark. Says to a stranger: "Watch the string when he falls." If pressed: He shoots both shafts through kettle steam.
 ### Enkhsuvd
 woman with a claim | turn | 4 qi | she, 39
-Wants: Nine horses for her mother's death. Knows: How far a yellow coat can be seen. Hides: She practises on a yellow saddle cloth. Says to a stranger: "My husband will speak for me." If pressed: She shows where she stood yesterday.
+Wants: Nine horses for her mother before her kin demand blood. Knows: How far yellow shows across grass. Hides: She practises on yellow saddle felt. Says to a stranger: "My husband knows why I chose that colour." If pressed: She sights along yesterday's line from the well.
 ### Odonbayas
 player of old cases | crossing | 1 body | he, 29
 Wants: The last scene heard by every tent. Knows: How to die in a coat without dirtying it. Hides: He sold seats behind the players to the guard. Says to a stranger: "You get a better view of the horses there." If pressed: He lays out the stage in reins.
 ### Khulanbai
 finder of old halts | circle | 6 spirit | she, 67
-Wants: To give the dead man a name before the birds finish. Knows: The years when the grazing road ran west. Hides: She buried a yellow cuff without calling a singer. Says to a stranger: "Look past the man to the hill." If pressed: She digs up the cuff.
+Wants: A name to give the birds before they strip the body. Knows: When the western route changed. Hides: She buried a yellow cuff before a singer heard the case. Says to a stranger: "Did that hill still have its top?" If pressed: She digs up the cuff to date the seam.
 Strands:
 - string | A foal breathes against a dark blanket. | A: The old killing plays out before the foal has seen a bow. B: Its breath is clear. Its dam shows a man wearing a well rope for a belt. C: The dam's breath shows a row of spectators clapping behind the rider. | circle, crossing
 - muster | The judge puts a thumb over a patch on his coat. | A: The cloth in the breath has yet to be patched. The rider wears the judge's first braid. B: The patch has fresh blood under it and a poor man's pay knot inside. C: The patch is square. The actor's round patch bears a painted sun. | turn, string
@@ -578,7 +578,7 @@ Strands:
 Clock:
 - 2 | The milkers drive their strings away from the bench. | price milk 3
 - 3 | The guard closes the crossing to all but singers. | shut
-- 4 | A volley scatters the tents at the well. | empty 2
+- 4 | Guards fire over the well to scatter the families waiting to name the dead. | empty 2
 - 6 | The judge has Odonbayas shot in front of the first string. | dead Odonbayas
 - 9 | The slaughter begins. Wolves follow the blood carts to the camps. | beasts 4
 Ends:
@@ -603,16 +603,16 @@ buyer of returned stock | crossing | 11 body | he, 41
 Wants: A hundred horses and the right to collect rent. Knows: Which ear cuts he has seen twice. Hides: He sells the riders fresh marks by the knife stroke. Says to a stranger: "Find me a fat one in the middle." If pressed: He kills to keep a second count from reaching the khan.
 ### Tsetsegdalai
 maker of valley bags | airing | 5 qi | she, 63
-Wants: A day's green grass for the tents without horses. Knows: How to join two mouths with wet sinew. Hides: She cut a common pasture without asking. Says to a stranger: "Put a finger inside and feel the slope." If pressed: She unpicks the first seam.
+Wants: Grass for the tents that cannot ride on today. Knows: How wet sinew joins the mouths of two pasture bags. Hides: She cut up a valley everyone grazed together. Says to a stranger: "Feel how steep your share is." If pressed: She opens the first seam to let the flocks meet.
 ### Khuderbat
 cook of hot stones | smoke | 0 none | he, 36
-Wants: The wolves kept clear of his customers. Knows: What draws an old nose through smoke. Hides: He sold cooking fat as winter dressing. Says to a stranger: "Rub your hands on the grass before she comes." If pressed: He brings out his washing trough.
+Wants: His supper guests safe from wolves before dark. Knows: How far a hungry wolf smells fat through smoke. Hides: He sold cooking fat to keep fleeces warm. Says to a stranger: "Wipe your fingers. She knows my cooking." If pressed: He rolls out the trough to wash a path clear.
 ### Altansondor
 keeper of moulting birds | moult | 7 body | she, 28
 Wants: The riders' bodies found before her birds feed. Knows: How a flock looks from straight above. Hides: She took a horse to say the wolves killed all nine. Says to a stranger: "I saw men with knives as well." If pressed: She flies a white line across the flock.
 ### Bilegtor
 banker of fuel | bank | 0 none | he, 59
-Wants: Enough dry dung to last through the iron snow. Knows: Where the ground gives under a stack. Hides: He heard singing under his heels and piled on more. Says to a stranger: "Walk the long way round." If pressed: He takes the end stack down.
+Wants: Fuel to thaw water through the iron snow. Knows: Which stacks sink fastest. Hides: He heard herders below singing for help. He piled on more dung to save the winter supply. Says to a stranger: "Go round. It's thin there." If pressed: He strips the end stack and listens for an answer.
 Strands:
 - share | A wolf noses between two ewes and comes out dry beyond a wet ditch. | A: She has red valley thread in her teeth and wet spring mud on one foot. B: Her hind feet stay on the den sill while her nose passes the ditch. C: She runs along a high fold above the water. | airing, smoke
 - crossing | A buyer pares a fresh notch out of an ear. | A: A thread from the ear leads back inside a strip of valley. B: Clean skin round the notch leaves a little gap in the path. C: The old cut belongs to a ewe sold here twice since her death. | bank, share
@@ -645,19 +645,19 @@ keeper of pension beasts | herd | 9 spirit | she, 62
 Wants: The blue ox alive to enjoy his first summer free. Knows: His way of pausing for a greeting. Hides: She sold the brass off the dead to feed the living. Says to a stranger: "He knows you're there. Give him time." If pressed: She puts an ear against his jaw and counts.
 ### Dorjider
 buyer of tail fat | train | 0 none | he, 33
-Wants: A fair trial of his cheapest grease. Knows: How much a cart ought to take. Hides: He stretched the last batch with fish oil. Says to a stranger: "You can smell your way home." If pressed: He lends a clean cart that the ox never pulled.
+Wants: A driver willing to try cheap grease in daylight. Knows: The proper measure per wheel. Hides: He mixed in fish oil. His customers mock Reed Lake at every meal. Says to a stranger: "Smell the hub. Still hungry?" If pressed: He offers a clean cart the ox never drew.
 ### Erdenishar
 paymaster for {house} | muster | 15 body | he, 50
 Wants: The teams cut loose before the next pay day. Knows: Who came asking about pensions. Hides: He drew rations for dead oxen through two winters. Says to a stranger: "An ox eats more in retirement." If pressed: He kills to keep the pension braid out of a singer's hands.
 ### Tungalagjin
 finder of the City's track | circle | 6 qi | she, 26
-Wants: The supply line moving before the wheel marks fade. Knows: Where the trial road runs. Hides: She took rival money to mark the route for {foe}. Says to a stranger: "We can still catch the cooks." If pressed: She rides the road with a strip of cloth for the wind.
+Wants: The last supply cart back beside the City tonight. Knows: The old trial road. Hides: She sold trail marks to {foe} for fresh mounts. The rivals can follow her to the cooks. Says to a stranger: "Which way is the grease blowing?" If pressed: She rides with a cloth to test the wind.
 ### Batsuldai
 burner of slow fires | bank | 11 qi | he, 47
 Wants: The fuel carts sent first. Knows: How to clear a smell with dung smoke. Hides: He broke a wheel to see whether the pieces would turn. Says to a stranger: "Mind that spoke. It kicks." If pressed: He builds a smoke wall round the ox.
 ### Naranbulag
 drawer of water | turn | 0 none | she, 54
-Wants: A fresh team to draw for the walkers left behind. Knows: Which wells have steps. Hides: She feeds outlaws after dark. Says to a stranger: "Milk goes down in the small bucket." If pressed: She lends the long line and looks away.
+Wants: A team for walkers too tired to reach the next well. Knows: Which wells have steps. Hides: She lowers milk after dark for outlaws who carried her through winter. Says to a stranger: "Small bucket for milk. Leave it full." If pressed: She lends the long line to whoever will go down.
 Strands:
 - herd | A muscle jumps under the blue jaw. | A: It shapes an old team name and waits. A bell gets the next name started. B: The jaw is chewing cud. One ear stays turned to the dry well. C: Each jump is a pace. A whiff of fat brings back the first long stride. | train, turn
 - train | A brass weight on the scales has a hole in the top. | A: Hang it up and strike it. The ox greets the first team by name. B: Inside is a rolled demand for pay signed by a missing rider. C: The weight holds a pound. The buyer wrote his question on the scales beside it. | muster, bank
@@ -690,7 +690,7 @@ leader of the high run | fall | 16 body | she, 43
 Wants: One clear lane to bring the fallen lances down. Knows: When the storm road passes nearest the grass. Hides: She took the first cut before her riders were tied on. Says to a stranger: "Let go when I kneel." If pressed: She takes one passenger behind her up the road.
 ### Chuluuner
 seller of blue | fair | 8 qi | he, 38
-Wants: The oath buyers to unroll the whole lot together. Knows: Which side he wrapped in hair. Hides: A buyer at the wall paid him before the first run. Says to a stranger: "Keep the tea well back." If pressed: He opens a damaged roll for half price.
+Wants: Buyers to open all the sky together before the storm passes. Knows: Which face lies against the camel hair. Hides: A man at the wall paid before the first ride. Says to a stranger: "Drink outside. Mind the drops." If pressed: He opens a damaged roll for half price.
 ### Eregmaa
 mender of eagle wings | moult | 4 spirit | she, 60
 Wants: A day without hail for her grounded birds. Knows: The sound a live egg makes against a tooth. Hides: She has kept six white lumps warm under a hen. Says to a stranger: "Hold one up to your ear." If pressed: She lets the hen off its nest.
@@ -699,7 +699,7 @@ captain of fresh mounts | night | 13 body | he, 32
 Wants: Ten thousand riders sworn before the next raid. Knows: The hail misses one narrow strip. Hides: He has kept it for his own kin. Says to a stranger: "The rest have helmets." If pressed: He kills to hold that strip against the crowd.
 ### Solongotuya
 keeper of the grazing road | crossing | 0 none | she, 49
-Wants: A way through for the camel trains at noon. Knows: Which dents in the grass fill with water. Hides: She shifted the gathering stakes to save a herd. Says to a stranger: "Walk where the dung is old." If pressed: She marks the last falls with white hair.
+Wants: The noon crossing left clear for laden camels. Knows: Which hail holes hold water. Hides: She moved the gathering stakes into danger to spare a thirsty herd. Says to a stranger: "Old dung marks the safe trail." If pressed: She rings each fresh dent with white hair.
 ### Bayarochir
 witness who holds the ends | muster | 5 qi | he, 71
 Wants: Oaths sworn where both sides can see the Eye. Knows: Which bargain brought the first strip here. Hides: He has been testing knots under a scrap of blue. Says to a stranger: "Sit down. I have a small matter to put to you." If pressed: He offers a harmless oath over an empty bowl.
@@ -715,17 +715,17 @@ Clock:
 - 2 | Riders buy every spare hide for a second roof. | price hides 4
 - 3 | A white lump breaks the neck of the witness at his bowl. | dead Bayarochir
 - 5 | The captain clears the safe strip at spear point. | empty 3
-- 8 | The gathering breaks under the fall. Survivors ride against {foe} for selling them the ground. | war
+- 8 | The tents scatter under the hail. Survivors attack {foe} for taking payment to guide them into it. | war
 Ends:
 - A cloudy gathering. | Prove what comes through the cuts. Float the strips back, dress the wing or roll the passages shut. Buy out both contracts yourself and stay to witness ten thousand oaths one by one in clear weather. | The grazing road is safe. You know more private business than anyone alive and two captains want you dead. | A witness asks for a guard of his own.
 - Helmets first. | Put the whole war band on the safe strip and drive the camp followers clear of it. | The army rides under blue in any weather. The followers camp a day behind and charge for every bowl. | The cooks refuse to swear without a strip of their own.
 - Take it to the wall. | Sell the rolls unopened to the waiting buyer and move the gathering before the next fall. | The fair is rich. A stretch of the grazing road stays empty each afternoon. | A wall officer sends back a cart full of broken tiles.
-- Hail at the muster. | Leave the tents under the holes through the last afternoon. | Riders fight over who sold the ground. A helmet with a deep dent passes for proof of service. | Smiths buy the white lumps to make the dents.
+- Hail at the muster. | Leave the tents under the holes through the last afternoon. | Survivors demand blood from the guides. A dented helmet proves its owner rode through the hail. | Smiths buy the white lumps to make the dents.
 
 ## A Drink for the Road
 Ground: grass plain | Level: 2 9 | Days: 33
 Seats: camel knee fair, well turn, foal string, tail fat train, empty hitch circle, spare horse night
-Seen: Drink the new brick tea here and you cannot stop walking till you reach the place you named in your toast. At a farewell supper the host handed out cups with a different stamp on each. Eight hundred guests drank to the health of friends beyond the wall. They have walked for six days. The cooks go beside them on carts and hold out spoons. Twenty walkers have died with their feet still going. A messenger of {house} rode up this morning with orders to give the same tea to every man who carries the post.
+Seen: At a farewell supper eight hundred guests lifted cups of the new brick tea to friends beyond the wall. They stood to drink. They have walked for six days without sitting down. The cooks trot alongside on carts feeding them by the spoonful. Twenty walkers have died with their feet still going. This morning a messenger of {house} brought orders to serve that tea to every rider carrying the post. He wants the cooks to try it on his escort before supper. Each guard is looking for a cup with the stamp of his own camp.
 Truth A: The tea takes the drinker to the place stamped on the brick that supplied the last crumb. The guests bought bricks stamped with the names of their friends' home towns to send as presents. The cook broke a corner off each gift for its owner to taste. One little office just across the wall pressed all the town marks. Its own stamp sits on the back of every brick and that is where the walkers are going. A fresh cup from a local brick will bring the walkers back to the local stamping table.
 Truth B: The walkers are following the people who answered the toast. The old post riders put a pinch of hair from the tail of a relay mare in the pot to keep a tired runner on the heels of the rider ahead. A company of singers answered for the absent friends and left next morning for the wall. Catch the singers and bring them back along the line. Each walker can stop as soon as the right voice answers close enough to touch.
 Truth C: The road itself went into the tea. Cooks boiled the bricks with salt scraped off the white track the Churn Riders laid for their winter post. A grain lasts a mile. Each drinker will walk the whole length of road in the cup in the direction faced at the toast. The host seats guests facing the homes they miss. Give the walkers plain sour milk and the salt comes up in little lengths of white road.
@@ -738,13 +738,13 @@ master of the post | night | 12 body | he, 44
 Wants: A packet across the wall before his rival buys the fresh mounts. Knows: The old recipe for keeping a runner going. Hides: He tried the tea on his escort first. Says to a stranger: "They have never been so prompt." If pressed: He kills to keep the walking men from turning round with his packet.
 ### Odontungalag
 milker on the march | string | 3 qi | she, 30
-Wants: The walkers off their feet before the mares run dry. Knows: Which drink comes straight back up. Hides: She sold tail hair to the post cooks. Says to a stranger: "Lean out over the wheel." If pressed: She gives a sick man the oldest milk in the skin.
+Wants: A halt before the nursing mares run dry. Knows: What a walker can keep down. Hides: She sold the post cooks tail hair from a relay mare to stretch her milk money. Says to a stranger: "Spit over the wheel. I'll look." If pressed: She tries her oldest sour milk on a sick walker.
 ### Galtbayar
 cart cook | train | 10 body | he, 57
-Wants: The cooks paid as riders for the whole journey. Knows: Which guests have walked farther than their horses. Hides: He has a boot full of salt from the track. Says to a stranger: "I can feed six abreast at a trot." If pressed: He sorts the spoons by the places they served.
+Wants: Riders' wages for cooks keeping pace all day. Knows: Which guests have outwalked their mounts. Hides: He scraped a boot full of salt off the road to save buying any. Says to a stranger: "Six abreast. Nobody goes hungry." If pressed: He sorts his spoons by the camps they served.
 ### Saranbileg
 caller after late guests | circle | 7 spirit | she, 66
-Wants: A voice loud enough to turn the line. Knows: Every singer who stood in for a friend. Hides: She took a second fee to send them off early. Says to a stranger: "Call from in front. Save your breath behind." If pressed: She sings one answer in her own voice.
+Wants: The singers back in earshot before the next well. Knows: Who answered for each absent friend. Hides: She took a second fee to send them ahead while the guests slept. Says to a stranger: "Get in front. They walk away from a shout." If pressed: She answers one toast herself.
 ### Khuviar
 water carrier | turn | 1 body | he, 23
 Wants: To get his walking father to recognise him. Knows: Which kettle the old man drank from. Hides: He swapped places with a guest who wanted the sun in his eyes. Says to a stranger: "I have been beside him since the first well." If pressed: He brings out the broken brick his father meant to send.

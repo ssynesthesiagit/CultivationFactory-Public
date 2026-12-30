@@ -5,8 +5,8 @@ trades: Pay for a call across the cut or hire a guide who can keep a caravan qui
 
 # Places
 - Mute Fold | Guides bury the bells of a train in a common sack of flour before the descent. A bowl of meal settles the charge.
-- Last Breath | Singers hire breath coaches in a cave where a hanging feather shows the least break in a note. The early hands get breakfast with their pay.
-- Lip Kitchen | Diners chew soft curds with wooden spoons while a mourner holds up a finger for quiet. Stay out of the way and watch for nothing.
+- Last Breath | Singers hire breath coaches in a cave where a hanging feather shows the least break in a note. The dawn hands get soft eggs with their pay. No crust to scratch a throat.
+- Lip Kitchen | Diners chew soft curds with wooden spoons while a mourner holds up a finger for quiet. Watch free. A clink will cost the mourner a verse.
 - Cradle Span | A basket crosses on two ropes with a bag of sand tied beneath to keep it steady. Bring a cup and tea comes free.
 
 # People
@@ -54,8 +54,8 @@ Since: A raised fist stops a crossing even in full song.
 
 # Matters
 ## At Lip Kitchen the curd jumps at the same moment in every bowl. {who} saw it happen and they have been telling the story all morning. They want {name} to float a crumb in each bowl and watch the ripples in the company of Uma Doru. They have put aside 6 CC and a felt bridle. If they have to wait another hour, the cook will seat a wedding party on the shelf.
-- A foot stamp below the floor warns a singer to stop. The people on the early shift saw the whole thing.
-- The shelf is breaking away from the ravine wall. There is still time to catch it happening again.
+- A foot stamps below when a singer slips into a dead man's own voice. His wife knows the change.
+- The ledge slips at each long note. Look for a clean stripe of rock above the kitchen hooks.
 ## {who} brings a sand bag from Cradle Span. They say the basket comes back with a warm seat. They need {name} to ride across on the return trip under a blanket in the company of Dari Ketu. The fee comes to 6 CC and a throat wrap. If they have to wait another hour, the guides will send an old couple over alone.
-- A feverish fugitive slips out at the blind turn. A close look from below will show how it works.
-- A pot of coals under the seat dries a fraying rope. The marks are easiest to see in the early light.
+- A runaway drops off at the bend. She has a fever and a hire sewn into her coat that comes due at death.
+- Coals dry the rope. The keeper warms a seat as well. He promised his mother she'd never cross cold again.

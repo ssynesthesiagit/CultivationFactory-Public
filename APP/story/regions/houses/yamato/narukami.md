@@ -300,5 +300,5 @@ Its rule: The first clap must be answered to both sides in their own speech. On 
 
 # Corners
 - The Dry Inch: under a projecting rock there is just room for two farmers to compare the contents of a cup in safety.
-- The Sock Line: a line of little numbered socks across the willow roots, each toe heavy with a different piece of iron.
+- The Sock Line: drip a little rain into each baby's sock. The father of the driest gets the drummer next.
 - The Long Spout: a length of bamboo from the uppermost paddy empties straight into the bath of the man who sets the rates.

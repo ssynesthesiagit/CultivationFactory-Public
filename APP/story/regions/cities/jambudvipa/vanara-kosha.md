@@ -1,7 +1,7 @@
 # City
 name: Vanara-Kosha
 size: town
-trades: Sell the fall of a ripe fig to a cook or insure it against landing in the wrong bowl.
+trades: A cook can buy a fig in midair. The Treasury takes bets on whose bowl it hits.
 
 # Places
 - The Catch Kitchen | Cooks move bowls along ropes below the fruit stalls. Pay 1 CC for whatever misses a basket or 2 CC to choose the rope.
@@ -38,7 +38,7 @@ With: The Open Bowls | The cooks keep the oil left after frying seeds for the de
 - A monkey is picking change out of the heel of a customer.
 - The seed judges have asked for a second pie to check the first.
 - A hammock guest has ordered breakfast from three different stalls on the way down.
-- A clerk is counting the flour marks on a centipede.
+- A monkey has caught a fig. The cook wants a retrial.
 
 # Schemes
 ## The slippery ascent

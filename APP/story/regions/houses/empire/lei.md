@@ -3,7 +3,7 @@ name: Lei of the Thunder Tax
 order: clan
 size: great
 line: The Lei make it rain where the farmers need it. Their lady has been struck by lightning four hundred times.
-creed: We collect the rain Heaven owes our farmers. Come up the hill with us and we'll show you how to bring a storm over a dry field and call the lightning down. Every family that eats the corn owes us so many hours out in the storm. We take the biggest share of corn. Guess who gets to go home last.
+creed: Lightning sits the Wood paper. Weather pays a trade tax. Same cloud. You'll learn to bring it up the hill and let the bolt go through you into the corn. Every family owes us hours in the storm according to what it eats. You can tell the head of our family by the steam coming off her at breakfast.
 law: No member of this house may take shelter.
 trial: Climb the hill and take hold of an iron pole. Keep your grip till the storm passes or a farmer will lose his crop. Swear in for a russet coat, a bed in the straw and a turn on the hill.
 host: a sunburnt man with white eyelashes and a fine carrying voice
@@ -23,30 +23,30 @@ Fu Maolan | A widow of sixty-four with strong white teeth and a dozen straw cord
 A single barn used to hold all the corn that went to Luming from this valley. Today the wagons waiting to be weighed stretch from the barn door to the first peach trees on the road.
 - At the first rumble of thunder the tenants come out to stand in family groups where the clerk can count them.
 - Buyers break an ear of corn over a black cloth to see how much gold dust the last storm brought down with the rain.
-- The brides of the hill come here to have their wedding clothes weighed wet so they know whether they can walk in them.
+- Brides weigh their wedding clothes wet. A heavy skirt can earn a husband's whole rain share on the walk to his house.
 
 # Places
 - house | Lei of the Thunder Tax | A broad hill rises out of a sea of yellow corn. Halfway up, the Lei have built their summer halls of fragrant cedar with courts wide enough to thresh in.
 - start | The Long Straw Inn | The innkeeper builds fresh beds each evening from the day's threshing. Through the open gable the candidates can watch the weather gathering on the hill.
 - gate | The Ground of Choosing | Here the farmers of Dry Barn wait with a handful of earth apiece. Each candidate takes the soil of one field to the iron poles above the village.
-- market | The Hail Exchange | Dealers spread quilts over the cobbles to show what hail has spared. A sound peach from Luming fetches the price of a day's labour after a hard storm.
-- hall | The Hall of Shares | The family took the roof off after the great drought. From the high end the judge can see who is standing for each farm while the clerk allots the watches.
+- market | The Hail Exchange | The Ministry of Weather buys hail by the basket as evidence on drought appeals. Fast horses stand saddled at the door.
+- hall | The Hall of Shares | A knot in a hemp cord stands for an hour in the rain. The main line uses hunting silk. You can fit a great deal of weather on it.
 - mat | The Straw Court | Low walls of baled straw divide the court into sleeping places. On fine nights the new retainers lie awake watching the long white forks of lightning cross the valley.
-- books | The House of Rain Maps | Each map is painted on a hide the size of a door. The farmers mark the reach of every shower in blue so that a dry strip shows plainly at year's end.
+- books | The House of Rain Maps | Maps hang in pairs. On the left the rain voted in Yongjing. On the right the rain that fell. A little brass trough catches the difference.
 - chamber | The Copper Bath | A round outdoor pool stands in a bed of black sand. For twenty-five merit a keeper lets a thread of stored lightning into the water to quicken the bather's qi.
 - ring | The Red Threshing Floor | Red clay rolled hard under stone drums gives a fighter good footing until the rain comes. At the edges the mud bears the prints of last year's champions.
 - yards | The Iron Orchard | Bare iron poles stand in rows up the hill. Each draws rain to the field whose soil is packed round its foot for as long as somebody holds on.
-- kitchen | The Court of Millstones | At the long family table each branch brings bread from its own land. The newest retainers eat beside the millers and hear whose flour needed help from a neighbour.
+- kitchen | The Court of Millstones | Bitter Leaf guests get the big millstone to eat off. Before the tea comes a girl sweeps every drop of dew into a medicine spoon.
 - more | The Field of Audience | The Collector keeps one field in her own hands. Visitors follow her up and down the furrows while she listens to what they have come to ask.
 - more | The Jar Terrace | Glazed jars taller than a man stand on separate beds of sand. Here the family keeps lightning from the fat years to start storms when the sky is empty.
 
 # People
 - host | Lei Jinsong | The Ground of Choosing | A sunburnt man of forty-eight with lashes bleached white. He calls across the fields to his sisters without a trace of strain. | He has promised his sisters a shower for their seed beds. He will ask the strongest candidate to stand for them although their mother has already had her share.
-- clerk | Lei Caixia | The Hall of Shares | A woman of thirty-two from a poor branch, she has the long hands of a harp player and ties knots without looking down. | The main line counts the time its sons spend hunting in the rain towards the tax. She has asked the beaters to bring their own cords to the next hearing.
+- clerk | Lei Caixia | The Hall of Shares | A woman of thirty-two from a poor branch. She ties the Bitter Leaf pickers' cords in bows they can shake loose with a tug. | The family has levied on mist since her grandmother's day. She needs the pickers free to testify how many wet hours the main line claims for hunting on their hill.
 - judge | Lei Wenting | The Hall of Shares | The Collector's younger brother is ninety and still broad across the chest. He listens with a palm flat on the wet stone. | He can hear only his sister now. His daughter repeats the evidence into his hand with taps and he fears she spares him the worst of what his sons do.
 - inn | Peng Yulu | The Long Straw Inn | A woman of fifty with a deep laugh and a missing front tooth. She brings hot bricks to bed for guests from the south. | Her family has laid straw for the Lei since the first harvest. She has put every spare copper into a field where she hopes her daughters will grow their own.
 - mate | He Ruxiang | The Straw Court | A stocky girl of sixteen with hair cut level with her ears. She can toss a sheaf over a loaded wagon. | She came for the right to choose seed before the merchants. Her village has had three bad crops and she needs a mule to get the seed home.
-- mate | Qu Shifan | The Straw Court | A man of thirty-six with the careful manners of a tutor. Under his coat he still wears the sash of a gentleman. | His brothers sold their right to a shower to pay for his examinations. He failed and wants a watch on their pole before the crop withers.
+- mate | Qu Shifan | The Straw Court | A man of thirty-six with the careful manners of a tutor. Under his coat he still wears the sash of a gentleman. | His brothers sold their shower. He took the drought fine to Yongjing and blamed the minister to her face. His mother sets his bowl outside.
 - mate | Zuo Yanchi | The Straw Court | A lean young man of twenty who keeps his burnt hands open on his knees. He speaks fondly of his father's horses. | His father makes a living bringing down injured people from the hill. Yanchi wants to teach the horses to find a fallen Hand in the dark.
 - master | Lei Suying | The Field of Audience | The Collector's eldest granddaughter, forty-three, wears her heavy black hair wound high. She studies the undersides of leaves as she walks. | Her grandmother has bought her a hill in another province. She wants her promised husband to go with her and fears he will ask for the value of her fields first.
 - master | Lei Tingkun | The Jar Terrace | A tall man of seventy-six with silver scars branching up his arms. He holds a pupil's hand through the first shock. | He was bringing up breakfast when the Collector's sons died. He caught the bolt that killed them. He will break the jar on bare rock if she ever asks to try that bolt on another of her kin.
@@ -89,7 +89,7 @@ At the family table the Collector offers {name} the first slice of a hot loaf. S
 The Field of Audience | Way of Weather | 13
 She hangs a length of silk between the rows of corn. The pupil learns to bring rain up one side and leave the other dry. She folds the silk to show where the water crossed.
 Takes: Someone who walked out to the far end of a field to see whether the last furrow got its share.
-Says: "I have a strip of land the width of your hand that I want watered."
+Says: "See the wet stripe on my sleeve? That's the width his mortgage leaves him."
 Forbids: Calling hail within sight of a roof where people live.
 Leaves: She sends the pupil home by the dry path and lets the rain close over it behind them.
 
@@ -144,9 +144,9 @@ Lead the hill ponies up between the poles and bring the oldest taxpayers down af
 - Thunder sends a pony through a hedge. Its rider comes down on foot and demands the hour he spent walking be counted towards his tax.
 ## Learn the boundaries
 The House of Rain Maps | 2 | History
-Match the faded names on the oldest hides to the families who now work the fields before the clerk allots tomorrow's rain.
+Trace tomorrow's rain shares through the women married off the hill. The old hides give only the names they bore at home.
 - An adopted daughter learns that her mother's share of the orchard still carries a right to a shower at blossom time.
-- A stream has changed course since the last division. Two cousins arrive with the same deed and demand to know who moved the boundary.
+- A married daughter claims the rain that fell in her bridal litter. Two cousins come to argue which side of the stream she was on.
 
 # Called to account
 ## The Reckoning in the Rain | Lei Wenting | he
@@ -182,10 +182,10 @@ A Lei bride was promised enough lightning to bring rain to her new farm for a ye
 # Duties
 ## Count the hours fairly
 Dry Barn | 3 | 1
-A dozen tired reapers may have to climb the hill again tonight because the village clerk missed some names before the rain stopped. Ask the neighbours who stood outside in the last hour so the clerk can count them all.
-- A landowner counted the time his men stood in the rain as his own. He will dismiss the first man who contradicts him.
-- The reapers stood under a tree until lightning split it. Their youngest admits it and asks how much of the hour is left.
-- The clerk was asleep. His mother counted for him and will produce the list if the reapers agree to let him keep his place.
+A dozen reapers stand accused of sheltering under a tree. The village clerk has left their cords bare. Find the mark of the bolt before tonight or they'll have to go up again in the dark.
+- A landlord took the blasted trunk for a Lightning scholar's desk. He'll let the men see it if they plane it first.
+- The tree grew on a grave. Its keeper will dig up the root for proof if the family gets the dead man's share of rain.
+- The clerk tied the hours on his own cord. He's short a storm for his wedding. The bride is coming up with a knife.
 
 ## Buy the seed back
 The Hail Exchange | 3 | 1
@@ -300,5 +300,5 @@ Its rule: Whenever the Collector climbs to speak to Heaven the lodger stands bes
 
 # Corners
 - Beside the barn a row of old men sit with their bare feet in furrows to feel the Collector speak.
-- At the village well a girl washes the mud off each family's cord before the evening count.
+- A girl rinses the cord of a mill long since carried off in a flood.
 - Behind the horse fair a baker sets out loaves in pairs to show what one shower more can do.

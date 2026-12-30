@@ -19,8 +19,8 @@ trades: Hire a cloth to catch what falls from the corn or sell a dry seat on a w
 # Powers
 ## The Dark Thirteen
 a weaving family | letting dust cloths | Mao Lihua | 2
-Each step belongs to a different branch of the family. A gleaner pays at the bottom and climbs until a cloth holds the smallest grain in her sample. The price goes up a copper every third step.
-Secret: The weavers want the tea sellers to stop pouring the dregs through the returned cloths. They have laid a sticky length over the first step and are collecting every boot print to show the loss of fine dust.
+Each step belongs to a different branch of the family. A gleaner pays at the bottom and climbs until a cloth holds the smallest grain in her sample. The price goes up a copper every third step. The first step sticks to your boot.
+Secret: The Mao grain cousins are buying the dust levy. The weavers spread sticky cloth on the first step to get a print of every boot at tea. Whoever poured dregs through the fine dust will pay the duty on it.
 Against: The Axle Pots | Wet starch holds gold long after a cloth has been shaken.
 With: The Axle Pots | The tea boards give the weavers room to stretch a cloth in the queue.
 
@@ -33,10 +33,10 @@ With: The Dark Thirteen | A fine weave keeps grit out of a paying driver's cup.
 
 # Goings
 - A wagon moves half a wheel and the tea drinkers shuffle along with the board.
-- The lowest stair has taken a gold impression of a mule's shoe.
-- A bride is walking the ditch with a whole ear of corn sewn into each cuff.
-- A driver keeps his ladle warm under a sitting hen.
-- Two gleaners argue over a ray of the Fallen Sun that crosses the chalk line.
+- A guard still calls for the key of the open barn.
+- Earth keeps the corn. A carter scrapes his axles clean into the bin.
+- A caller takes the dusty end of the cloth.
+- A weaver gives the sweepings to the gleaners. Her loom is bare.
 
 # Schemes
 ## Tea on the top step

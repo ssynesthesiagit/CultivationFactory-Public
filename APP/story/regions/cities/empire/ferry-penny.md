@@ -19,8 +19,8 @@ trades: Buy a dry pillow for a drowned aunt or sell her account of a disputed cr
 # Powers
 ## Dry Ears
 laundry family | pillow hire | Fan Qiaoyin | 1
-A guest puts a little shell in the seam to tell the laundry which ear he sleeps on. The women leave that side damp for the dead. Visitors who change sides in their sleep often come down with family news.
-Secret: Fan wants Wu to accept words squeezed out of a pillow as evidence of a debt. She is collecting shells from the beds of drowned passengers who still owe her for the crossing and the first night's linen.
+A guest puts a little shell in the seam to tell the laundry which ear he sleeps on. The women leave that side damp for the dead. Visitors who change sides in their sleep often come down with family news. Shells turn up beside Wu’s bed.
+Secret: The Fan boat owners bid for the court of crossings. Shells at Wu’s bedside offer him a share if he admits pillow talk. Fan can collect her fares and the first night’s linen from the heirs.
 Against: Mud Stools | Wu charges a witness fee for each voice in a pillow.
 With: Mud Stools | His clerks read the stitched addresses on the foreign linen.
 
@@ -32,10 +32,10 @@ Against: Dry Ears | Fan sells private statements to anyone with a copper.
 With: Dry Ears | The laundry supplies sheets for drying wet copies without tearing them.
 
 # Goings
-- A pillow has asked for its other ear washed.
-- A passenger is trying to get change out of a paper purse.
-- Two dead witnesses are sharing a stool with a live crab.
-- A pepper vine has climbed into the bailer's boat through a knot hole.
+- Water keeps the drowned on the fare roll.
+- The ferryman salutes a pier gone with the spring flood.
+- A guest wrings out the host’s pillow first.
+- A boatman takes a dead woman at her word. His licence goes under review.
 - The cook has set a funnel over a quarrel to save the steam.
 
 # Schemes

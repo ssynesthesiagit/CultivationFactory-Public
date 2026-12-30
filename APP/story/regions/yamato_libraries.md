@@ -7,7 +7,7 @@ Known for: Sword, Iron Fist
 Keeper: Scroll Keeper Soan | he, 40 | white silk gloves | wants someone to read to him in private | speaks close to your ear
 Stranger: Earn four notches on castle duties and give them to Soan to read downstairs. | - | Persuasion
 Rule: Kneel to read.
-- By the open door pupils breathe in time with a long strip of silk that lifts off the wall. The scroll beneath teaches them to stand under a blow.
+- The silk by the door lifts with every breath. The pupil under it takes a blow. If the silk so much as stirs the whole row starts again.
 - Show a brass cord to hold a sword for an hour. The worn grip fits your fingers into the founder's guard.
 - A seal needs the lord's blood. Behind it hang the drawings of how to punch through armour.
 Talk: "He puts an ear to every roll you bring back."
@@ -19,13 +19,13 @@ Known for: Spear, Guardian, Warleader
 Keeper: Nao | she, 55 | square blue nails | wants a litter for her father | gives marching orders
 Stranger: Carry a stretcher backwards through the gate for access to two floors. | 2 | Persuasion
 Rule: Keep facing the capital.
-- Boots scrape between bales of orders. Red tabs mark the quickest retreats.
-- Planks fold down to show where a litter can turn on each bridge.
+- Boots scrape between bales of orders. The red tabs show how to bring a wounded lord home without turning your back on the capital.
+- A litter swings from pegs on each bridge plan. Try the turn with a man aboard.
 - A drummer beats the orders for moving a crowd through smoke.
 - Silk maps show how far the river carries a man in armour.
 - Two spears cross before the plan for getting the Shogun out of bed and out of town.
-Talk: "We took Grandmother home by the route for wounded officers."
-Secret: Nao widened a lane on the map to save her father's shop from demolition. Take a litter there before the drill. She'll help you divert the column.
+Talk: "We took Grandmother home by the officers' route. She made us salute at every turn."
+Secret: Nao's father taught the retreat drill. He can no longer walk it. Carry him backwards at muster tomorrow or his pupils will strike his route off the map.
 
 ## The Line Cupboard
 house | awabi
@@ -45,12 +45,12 @@ Known for: Magma, Fire
 Keeper: Chika | she, 36 | plaster in her hair | wants her sisters at one table | repeats your last words
 Stranger: Settle a quarrel in the supper queue to read the two lower rooms. | - | Persuasion
 Rule: Let the injured party finish.
-- Neighbours read apologies off the wall while the cups rattle.
-- Finger holes in the plaster mark the terms that saved farms from hot ash.
+- Neighbours practise apologies over tea. A cup rattles whenever the man who started the quarrel leaves something out.
+- Farmers press their fingers into the plaster beside each promise to take in a neighbour driven out by ash.
 - A strip above the lintel tells how two widows divided a field still under lava.
 - The lord's uncle bars the stair to the words that settled a quarrel with the mountain itself.
-Talk: "We'd barely agreed on the boundary when the cups went quiet."
-Secret: Chika plastered over her mother's promise to divide the orchard. Wet the wall with tea and both sisters can read what they're owed.
+Talk: "The cups went quiet when my sister asked who got the trees."
+Secret: Chika's mother gave each sister the shade of the whole orchard. Chika plastered over the words. Wet the wall at supper or the sisters will cut the trees down to divide them.
 
 ## The Singing Gut
 house | isana
@@ -82,11 +82,11 @@ Known for: Illusion, Flowers
 Keeper: Fumi | she, 63 | a peony painted on her chin | wants an honest portrait | begins with a compliment
 Stranger: Draw what you saw on the pilgrimage and Fumi opens the first gallery. | - | Persuasion
 Rule: Open one fan at a time.
-- Pilgrims snap fans open to compare verses about the same white stag.
-- Prices on the spines tell a seller how much praise a good sale takes.
+- Each pilgrim opens a fan to the white stag. Put a thumb on the painted eye and it turns into the face you hoped to see on the road.
+- Sellers practise praising a likeness while the face on the fan grows older with every word.
 - A stag lowers its antlers across the stair to the lesson on making a crowd see one dream.
 Talk: "My wife saw her father. I saw a fine fat deer."
-Secret: Fumi paid a painter to put her face on the goddess in every room. He kept the first sketches. Bring him to the gallery and she'll pay you both to change the face before her husband visits.
+Secret: Fumi paid to see herself as her husband sees her. The painter gave her a blank fan. Bring him in before she burns it tonight. He needs her husband's thumb on the eye.
 
 ## The Book of Seats
 house | mimiura
@@ -106,11 +106,11 @@ Known for: Chains, Water
 Keeper: Pilot Oryu | she, 38 | cropped silver hair | wants fresh garlic at sea | bites off each word
 Stranger: Show a paid passage flag to study the two lower decks. | 2 | Persuasion
 Rule: Put each figure back facing the sea.
-- Pilots trace seven currents down cedar backs as water slaps the piles.
+- Pilots pour water down cedar backs to learn the seven currents. A pupil who wets the neck has wrecked his boat at the first turn.
 - Turn a figure round to find a way out. One has a chain across its belly where the pirates close the strait.
 - A chain runs through the stair rails. Beyond it a cedar giant shows the one channel deep enough for a warship at ebb.
-Talk: "We steered round his left hip and came out behind the toll boat."
-Secret: Oryu shaved a reef off the giant to wreck a pursuing warship. The carpenter kept the shaving for a spoon. Fit it back to lead a fleet through safely.
+Talk: "The toll man felt my carving and charged me what my grandfather paid."
+Secret: Oryu carved her father's route on the giant before he died. A new reef has risen across it. She'll let a stranger cut the wood tonight. No pilot here will put a knife to his back.
 
 ## The Lung School
 house | narukami
@@ -119,11 +119,11 @@ Keeper: Bunji | he, 47 | ribs painted yellow | wants rain for his mother's beans
 Stranger: Keep a paper strip aloft with your breath for ten counts to enter the first two rooms downstairs. | 1 | Persuasion
 Rule: Breathe with the reader.
 - Pupils watch painted ribs spread and learn to fill the bottom of the lungs.
-- Two readers slap their bellies to teach the call for a shower.
+- Two readers beat time on their bellies. Miss a beat in the call for rain and the other must finish on the breath he has left.
 - A field plan on a drummer's back shows where to strike for each farm.
 - A deaf drummer guards the roll that turns lightning away from a thatched roof.
-Talk: "I saw the rain stop dead at the ditch."
-Secret: Bunji moved a boundary on the drummer's back to water his mother's beans. Wash off the yellow paint to show the rice growers where their rain went.
+Talk: "We asked for rain on the beans. The drummer put his hand over his heart."
+Secret: Bunji's mother gave her place on the drum to the rice growers in a famine. Her beans dry up tomorrow. Find the old beat under his yellow paint and he can ask the growers for a turn.
 
 ## The Shelf Out of Reach
 house | nekoyama
@@ -132,10 +132,10 @@ Keeper: Tose | she, 72 | cat bites on both ankles | wants a dry pair of boots | 
 Stranger: Cross the cistern beam carrying a saucer of milk to read downstairs. | 1 | Persuasion
 Rule: Give way to cats.
 - Readers sit astride the beam pulling pages from leather covers. Claw marks show how to catch two blades at once.
-- A cat walks over wet ink to demonstrate the tracks of each patrol.
+- A cat inks its paws and walks the patrol route across a fresh sheet. Readers take turns finding the gaps.
 - Two tails curl round the ladder to the list of orders the guard must obey if the lord wakes.
-Talk: "The captain dipped his foot in my ink and signed my leave."
-Secret: Tose taught a kitchen cat to walk the captain's beat for extra fish. Dust the beam with flour to catch the change of guard. The kitchen cat will follow a fish anywhere.
+Talk: "The captain dipped his paw in my ink and signed my leave."
+Secret: Tose took the captain's wet patrols to spare his old joints. He signed her leave by mistake. At dusk a kitchen cat will take command unless someone can walk his beat in her boots.
 
 ## The Chest of Patterns
 house | ningyoin
@@ -155,11 +155,11 @@ Known for: Wrestling, Harvest
 Keeper: Kinu | she, 46 | cauliflower ears | wants a cook for lean days | talks with her hands full
 Stranger: Eat with the lightest wrestler until he's full. You can study downstairs. | - | Persuasion
 Rule: Keep the earth with its throw.
-- Clay wrestlers knock heels on shallow shelves. Read their soles to name the throw.
+- Clay wrestlers fall into trays of earth from their home fields. Turn up a heel to read the name of the throw.
 - Trays of paddy mud let you try the holds that work at planting time.
 - A champion sits across the stairs to the pair that show how a hungry man threw him.
-Talk: "He took me out to the rice field and I won for once."
-Secret: Kinu baked lead into the smaller figure to hide the champion's real weight advantage. Weigh it against its twin at the potter's and the loser can demand his purse.
+Talk: "The little fellow goes down every time we use his own mud."
+Secret: Kinu dried the champion's mud before the judges tried the last throw. Flood the tray before tonight's hearing and the smaller man can show how he won in a wet field.
 
 ## The Books of Steps
 house | omote
@@ -168,10 +168,10 @@ Keeper: Sei | he, 60 | one painted eyebrow | wants a dancer for the father's par
 Stranger: Walk the opening dance carrying two fans for access to the first floor. | 1 | Persuasion
 Rule: Step beside the paper.
 - Glass weights hold the rolls flat. Readers tap each named muscle as they follow the painted feet.
-- Red footprints show where a partner must duck under the dancer's knives.
+- Red prints show where to duck under a partner's knives. The father's last step lands on an empty patch of floor.
 - A masked widow guards the steps that let a dead dancer point out her killer.
-Talk: "Half the front row ducked with me."
-Secret: Sei shortened a roll so his lame brother could dance the lead. Put the cut strip from his sandal beside the last step. It shows where the missing dancer fell through the stage.
+Talk: "They paid me to stand still where the father used to land."
+Secret: Sei cut out the step his brother could no longer take. His brother stitched it into his sandal. Fit it back tonight and the widow can dance her husband's part without falling through the trap.
 
 ## The Almanac Parlour
 house | shiomi
@@ -192,13 +192,13 @@ Known for: Harvest, Warleader
 Keeper: Jinen | he, 68 | a monk's shaved head | wants his bell back | addresses a whole row at once
 Stranger: Hoe a widow's row to study the first three floors. | - | Persuasion
 Rule: Take the mud off outside.
-- Recruits sound out the battle cuts on hoe handles.
+- Recruits read battle orders from hoe handles. A widow keeps the handle until the last man who worked her row comes home.
 - Split shafts show where a spear can break a line.
-- A wall of sickles records who won each rice field.
+- Each sickle bears the name of the field it won. The edge tells how often the family had to win it back.
 - Farmers practise the call to stand together against mounted men.
 - Six veterans guard the lord's own hoe. It shows the way into his old granary.
-Talk: "My mother took three fields. I found her name on every blade."
-Secret: Jinen hung his bell inside the granary to scare off looters. He's heard it every night this week. Follow the grain trail to find who's feeding the lord's men.
+Talk: "My mother took three fields. She still gets the first sheaf from each."
+Secret: Jinen's bell rings in the granary each night for a company that never came home. Bring their widows before the lord collects rent tomorrow. They can claim the grain with the handles.
 
 ## The Free Reading
 house | sumikawa
@@ -230,11 +230,11 @@ Known for: Air, Monkey, Weather
 Keeper: Saki | she, 24 | tar on her toes | wants a passenger who can sing | runs words together
 Stranger: Carry a stone up the outside wall to read the first floor. | - | Persuasion
 Rule: Weight every open page.
-- Birch leaves crackle under stones. Bare heels in charcoal mark the best places to leap.
+- Birch leaves crackle under stones. Bare heels drawn in charcoal show where a courier can leap with a passenger on his back.
 - Read from the back to find roofs that will take two people landing together.
 - A beggar kicks the ladder away from the route over all forty bridges without touching down.
-Talk: "She charged extra for my luggage and carried me under one arm."
-Secret: Saki sent her rivals over a freshly tarred roof to win the post contract. Follow the black prints to recover a mailbag. The postmaster will pay before the inspectors arrive.
+Talk: "She made me sing all the way. She said a quiet passenger might have fallen off."
+Secret: Saki left her father on a roof when he stopped singing. He was saving breath for the climb down. Follow her tar prints before dawn and he can still deliver the post in his own name.
 
 ## The Oil Library
 house | tetsuhara
@@ -267,11 +267,11 @@ Known for: Ice, Wrestling, Guardian
 Keeper: Oto | she, 70 | red wool round her fingers | wants a bed away from the fire | speaks to both sides in turn
 Stranger: Surrender your sword until the thaw to read the lower two floors. | - | Persuasion
 Rule: Practise only with a willing partner.
-- Bark strips turn in the draught. Red hands show how to grip a padded coat.
+- Bark strips hang in pairs. A red hand shows where to grip a winter coat without tearing the crest.
 - On the summer side a bare arm slips free. Enemies practise together on opposite sides of a post.
 - A hunter blocks the loft where a drawing shows how to pin a man on ice without cracking it.
-Talk: "We spent the winter learning to let go of each other."
-Secret: Oto sewed two enemies' sword bags together to delay their duel. Offer to separate the bags in public. Both men will pay you to take all morning.
+Talk: "By spring I knew my enemy's grip better than my husband's."
+Secret: Oto's guests swore to fight as soon as the thaw freed their swords. They spent the winter nursing her. She'll give up her bed by the fire to anyone who can get them to agree on first blood tonight.
 
 ## The End Papers
 house | yumishiro
@@ -304,11 +304,11 @@ Known for: Illusion, Thread
 Keeper: Michi | he, 76 | a paper collar | wants silk for a burial robe | gives you a higher rank each visit
 Stranger: Fold a court sleeve correctly to enter the lower galleries. | 4 | Persuasion
 Rule: Bow to each robe.
-- Paper robes rustle on their stands. Painted hems show how deeply each rank bows.
+- Paper robes bow back on their stands. A reader who stoops too low spends the lesson waiting for the sleeves to clear his eyes.
 - Tailors teach the stitch that makes one layer look like eleven.
 - A princess holds court on the stair to the original roll of titles the Shogun still pays for.
-Talk: "I arrived a fisherman and left a prince. My wife made me go back for the fish."
-Secret: Michi lined his collar with a paid title to keep his pension from his creditors. Pay for silk and he'll introduce you as his heir.
+Talk: "I came in a fisherman. By supper he wanted me to remember him to the Shogun."
+Secret: Michi has sewn his paid title into a paper collar. His eldest wants it burnt with him. Bring silk for the burial robe before the tailor comes and Michi will sew the title into a living heir's sleeve.
 
 ## The Two Tongues
 city | Hakata
@@ -316,11 +316,11 @@ Known for: Ink, Sound
 Keeper: Rin | she, 45 | a brush in each plait | wants a letter from across the sea | translates even laughter
 Stranger: Teach Rin a dockside insult from abroad to read the first floor. | 2 | Persuasion
 Rule: Read both versions aloud.
-- Sailors chant prices under paired scrolls to learn the Empire's weights.
+- Sailors chant prices under paired scrolls. At the end of each line they hold up the weight the other shore expects.
 - A reader offers his arms for comparison with a foreign receipt. One debt fills three pages.
 - Two interpreters test your accent before lending the phrases that get a ship released from the mole.
-Talk: "I asked for a berth and got engaged to the pilot."
-Secret: Rin put the wrong weight on the tea scroll to help her brother outsell the foreigners. Bring a sealed Empire weight and the merchants will split their refund with you.
+Talk: "I said yes to show I'd heard him. He put me down for a shipload."
+Secret: Rin's brother answered yes to a cargo of tea. The foreign buyer heard a promise. Bring both men to read the receipt aloud before the ship sails or the brother must sell his boat to make delivery.
 
 ## The Flag Loft
 city | Funazu
@@ -352,10 +352,10 @@ Known for: Monkey
 Keeper: Kado Sumi | she, 62 | cropped white hair | wants her knee bound before dawn | corrects one toe at a time
 Stranger: Carry two buckets to the family table without spilling to use the lower wall. | - | Persuasion
 Rule: Climb barefoot.
-- Water trickles over a copy of the castle cliff. Dark toe marks show where to rest under arrow fire.
+- Water runs down a copy of the castle cliff. Black toe marks show where a climber can rest without setting down the lord's buckets.
 - Sumi pulls up the buckets that serve as steps to the drawing of the kitchen entrance.
-Talk: "I got up with both buckets full. Then she asked for hot water."
-Secret: Sumi cut a new foothold for her bad knee and loosened a stone. Wedge it before the next climb and she'll show you the route herself.
+Talk: "I brought both buckets up full. She sent me back for the man who filled them."
+Secret: Sumi's knee failed on the kitchen climb. The well keeper carried her and she promised him a lesson. Bind her knee before dawn or she'll give him the family footholds to settle up.
 
 ## The Floor of Sacks
 clan | The Nami Rice Treaders
@@ -363,10 +363,10 @@ Known for: Hidden Eye, Harvest
 Keeper: Nami Genta | he, 44 | thick yellow soles | wants a quiet berth home | speaks between footfalls
 Stranger: Find a bowl under six sacks with your feet to train downstairs. | - | Persuasion
 Rule: Leave the grain in its sacks.
-- A low drum sounds beneath the boards. Practise telling a hollow cargo chest from a full one.
+- A drum sounds under the boards. Set a heel on a sack and feel for the second beat that tells you a man is breathing inside.
 - Genta's sister lifts the stair plank only for family. Above it lies a ship plan showing every hiding place customs missed.
-Talk: "He could tell which sack had a cup in it. Even told me the cup was cracked."
-Secret: Genta put a drum under the customs floor to distract a rival. Stop it with a folded coat and you can hear someone calling from the hold.
+Talk: "He stopped the loading with his foot still on the sack."
+Secret: Genta's sister hid a runaway retainer among the rice. She beats the drum to cover his cough. Stop the loading before the tide turns and she'll trade a quiet berth home for his passage.
 
 ## The Sand Beds
 clan | The Yuno Bath Family
@@ -385,10 +385,10 @@ Known for: Brute, Guardian
 Keeper: Iso Shun | he, 48 | split heel | wants a carpenter's opinion | grunts on the lift
 Stranger: Take the low end of a boat at ebb for a lesson downstairs. | - | Persuasion
 Rule: Lift on the third call.
-- Beams creak on shoulder rests. A painted crew shows where the shortest launcher stands.
+- Beams creak on shoulder rests. The shortest launcher in the painting stands uphill so the load comes level when the crew bends.
 - A keel swings across the stairs to the lesson on rolling a stranded ship upright with six people.
-Talk: "They put me in the middle and I felt the whole boat rise."
-Secret: Shun shortened the rests to make his growing daughter stoop under the beam. He fears she'll leave for the shipyard. Bring her a proper measure and she'll show you what she can lift.
+Talk: "They put me uphill. For once I had the same bruise as my father."
+Secret: Shun's daughter has grown taller than he is. He cut down her rest to keep his place at the high end. Bring a carpenter before the next launch or the keel will roll onto her shoulder.
 
 ## The Fog Boards
 clan | The Ura Sounders
@@ -396,7 +396,7 @@ Known for: Sound, Water
 Keeper: Ura Nobu | he, 35 | cork belt | wants a boat with a glass bottom | waits for the echo
 Stranger: Swim beside the pilot boat until the fog lifts to study downstairs. | - | Persuasion
 Rule: Knock only when the last sound dies.
-- Swimmers tap boards above tubs of stone and sand to learn the sound of each bottom.
+- Swimmers tap boards over tubs of sand and stone. A pupil must name the bottom before the pilot lets him sound the family channel.
 - Chie keeps the ladder in the water. Above hangs the chart of a passage wide enough to take a fleet through fog.
-Talk: "I heard the sand give way to rock an hour before we saw land."
-Secret: Nobu sank a bronze pot to mark his favourite oyster bed. It rings like a ship's bell. Lift it and the boats searching for a wreck will take you home for free.
+Talk: "We heard a ship's bell under the boat. The pilot took off his hat."
+Secret: Nobu sank a bronze pot to mark the reef that took his father's ship. The rescue boats answer it every foggy night. Bring him a glass bottom to look through and he'll lift the pot if the wreck is empty.

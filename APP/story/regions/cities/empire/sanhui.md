@@ -38,8 +38,8 @@ trades: Buy a live fish on each bank for a wedding on the wall and have the two 
 # Powers
 ## Scarlet Gill
 a company of fishers | red wedding carp | Dong Zhaolan | 5
-A red cook buys from the tanks at dawn and pays after the first mouthful on the wall. The fish must reach from Ban's wrist to her elbow. Since salt came down from Yanqiao the best of a day's catch barely covers her palm.
-Secret: Dong borrowed drinking water from Water Dowry to save the brood fish. The red mayor's widowed sister claims a fishery fed by springs. Dong has promised a barge of water to the prefect's mother's village if the Paper Aunts will ruin the widow's claim before the hearing.
+A red cook buys from the tanks at dawn and pays after the first mouthful on the wall. The fish must reach from Ban's wrist to her elbow. Since salt came down from Yanqiao the best of a day's catch barely covers her palm. A village gets a barge of good water.
+Secret: The Dong estates want the spring office. Dong saved the brood fish on credit from Water Dowry. A barge for the prefect’s mother’s village pays the Paper Aunts to break the claim of the red mayor’s widowed sister to a fishery fed by springs.
 Against: The Third Place Setting | Ban sends short fish back down the slope cold. The fishers have to feed them to their own families.
 With: Prayer Cocoon | Hu pays for the heads before a single dinner is sold and sends skimmers to collect them after the feast.
 
@@ -95,13 +95,13 @@ Back two strokes alone or together with one other remainder. Throw two fair six-
 - Two or four | 2 | 41.666667
 
 # Goings
-- Ban has rolled her sleeve above the elbow and a fish seller is asking Tie to mark the exact place where the arm begins.
-- Two fish at the sluice have turned together to watch the same worm come down on a thread.
-- A red cook is taking the steps backwards to keep an eye on the blue cook still trying to light his stove.
+- Wood feeds the wedding fish. A silk worker brings leaves to the bank for the hungry pair of families waiting on the wall.
+- The old toll collector takes a thread from every robe for a bridge replaced by the wall.
+- A weaver leaves a place in the prayers for the fish seller. Both families refuse to pay for the extra silk.
 - A water bride has invited the whole street to bring cups and the last man in line has brought a bath.
 - The blue mayor has come to open a marble gutter and is waiting for somebody to dislodge the first fish with a broom.
 - A pair of mourners are carrying a coffin sideways so that only one end need pay the crossing price.
-- At Tea Gap a borrowed sleeve has accused three successive guests of keeping the same donkey.
+- A guest takes a bite on each bank before declaring which side of the fish his mother liked.
 - A skimmer has lifted two matching dinner lids from the canal and is walking up the wall banging them together to find the owners.
 - The innkeeper is fishing a receipt out of the painted lake with a hair from his brush.
 - A Tinglu boatman has come for the winter ice money and both mayors have sent him to the other end of the wall.

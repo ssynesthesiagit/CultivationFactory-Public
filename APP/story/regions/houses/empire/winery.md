@@ -3,7 +3,7 @@ name: Crooked Step Winery
 order: winery
 size: small
 line: Try to hit one of these winemakers and she'll stumble. By the time she finds her feet you've lost yours.
-creed: We teach you to dodge a punch over a cup of wine. Your feet will do exactly what the woman who trod those grapes did in the vat. See how neatly you slipped past my fist? Tomorrow we'll try wine your aunt trod the day she learnt to throw a man over her shoulder. I'll land on the mat if you don't mind.
+creed: The examination asks what Water remembers. Say the bed of a stream. Come back here when you've passed and try a cup of what your aunt trod on her wedding morning. That's her foot behind your knee. We'll teach you to land on the mat. It's quite a distance from here.
 law: Always have someone to drink with, even at the spring.
 trial: Take a full jar across nine stepping stones. Leave the lid off. On each stone you share a fresh flask with a cousin. Get across without spilling a drop and you get wide trousers, a mat among the cousins and a turn treading grapes.
 host: a handsome grey-haired woman with a purple foot and a white one
@@ -23,31 +23,31 @@ Cooper Meng Daquan | A widower of 58 with a mouth like a staple. He can roll a h
 A stream out of the vine hills runs across the main street of Lean-To on its way to Shuangta. On the town bank the cart sheds lean against one another. The houses opposite have put out props in sympathy.
 - At vintage time the public footbath has two queues, one for the people going in to tread and one for the people coming out.
 - A tax collector returning to Shuangta is entitled to a seat in the cart and the first verse of the song of his choice.
-- The joiner has orders to build every stair here unevenly so that even going up to bed gives the wrestlers practice.
+- A taster turns a cup upside down for the tax on spilt wine. The tax went away. The ants know the hour.
 
 # Places
 - house | Crooked Step Winery | A rambling house of dark timber straddles a bend of the stream. A different part has been added for each marriage and the two most recent additions have to take turns opening a window.
 - start | The Aunt by Marriage | A vine comes through the roof above two rows of beds. Candidates practise crossing the stream on nine upturned tubs and a widow sells them dry clothes.
 - gate | The Near Bank | A flight of three shallow steps goes down to a long reach of water with nine flat stones in it. A rack of full jars stands on the bottom step in the cool.
-- market | The Return of Empties | Carts come in from Shuangta with straw and jars. Buyers walk the line sniffing at the mouths to see what the families in town have been able to afford this year.
-- hall | The Family Portrait | A painted family at dinner fills a wall to the rafters. Beneath each ancestor the clerk pins up the day's work in the trade they brought into the family.
+- market | The Return of Empties | Empty jars come back with Revenue's chalk still on the belly. A good washer earns more here than a bad wrestler and gets the same place at a wedding.
+- hall | The Family Portrait | The family portrait has a strip of bare wall below the ankles. A son who passes in Water can have his sandals painted in and his cellar name painted out.
 - mat | The Cousins' Bed | A single bed goes round three sides of the room, with knees at each corner. At dawn the first one up rolls a bolster along it to get the rest out.
 - books | The Books of Good Years | The family accounts hang from the beams on strings out of reach of mice. There is a drawing of every fight at the back of the year and a list of the breakages opposite.
 - chamber | The Turn of the Stream | A round room hangs on two beams over a bend in the stream. Breathing in time with the water striking the rocks below teaches pupils to reverse the flow of their qi.
 - ring | The Wedding Floor | A sprung floor in the old parlour still has two good handprints in the plaster ceiling from a gentleman thrown at a wedding in the previous reign.
 - yards | The Treading House | Broad wooden vats stand under a trellis and the floor slopes down to the pressing end. Long sashes hang from a beam for the use of beginners and uncles.
-- kitchen | The Married Quarters | Two kitchens face each other across a long table. At either end sits a woman who has brought a better way of doing the same fish into the family.
+- kitchen | The Married Quarters | Two kitchens send the Zhen bride wine clear enough to see her mother at the bottom. The aunts get the surface jumping with their laughter.
 - more | The Bad Stair | The first stair is high, the next runs sideways and the third slopes down. A padded recess on the landing catches most beginners head first.
 - more | The Row of Big Relations | Great casks fill the rock cellar. Each bears the sandals of the person who trod the grapes so that buyers can ask for a favourite dancer's wine.
 
 # People
 - host | Eldest Aunt Feng Qiao | The Near Bank | A tall, handsome woman of 65 with iron-grey hair. She stands on one purple foot to dry the white one on her skirt. | Her husband can barely walk. She treads with one foot in the vat and the other on the floor to make a wine that will teach him to take a single step.
-- clerk | Brother-in-Law Nie | The Family Portrait | A man of 37 with a very long nose which he runs along the painted faces when looking for a family resemblance. | He has married into the family twice under different names. His wives have found one another and want him to tell both their mothers before the next wedding.
+- clerk | Brother-in-Law Nie | The Family Portrait | A man of 37 with a very long nose which he runs along the painted faces when looking for a family resemblance. | He married twice under different names. The Zhen keep both vows. If his wives can make their mothers laugh together at the next wedding the two bowls will run into one.
 - judge | Grandfather Baozhu | The Family Portrait | A man of 80, square in the head and still very pink, he chuckles all the way through sad stories and weeps at good ones. | He was sober once for the length of a ceremony. He can remember every single word everybody said about him over the coffin before he sat up and reached for the cup.
 - inn | Widow Zuo Small Change | The Aunt by Marriage | A mild, very short woman of 46 who likes to make change in little piles on a guest's sleeve while they pay her. | Each year she pays the fee of one candidate who came here on foot. She is looking for somebody to walk back with her to the village she left at fourteen.
-- mate | Cousin Sui Reed | The Cousins' Bed | A twenty-year-old basket maker with a high forehead and one lazy eye. He plaits good tight bottoms and lets the rest go where it will. | His father in Shuangta has lost the use of his legs. He wants help smuggling out a cask he trod himself, so his father can try walking in his son's steps.
+- mate | Cousin Sui Reed | The Cousins' Bed | A twenty-year-old basket maker with a high forehead and one lazy eye. He plaits good tight bottoms and lets the rest go where it will. | His father in Shuangta has lost the use of his legs. He wants to send him his own steps. Revenue charges for every mile a cask can walk by itself.
 - mate | Little Sister Douzi | The Cousins' Bed | Twenty-six, short and broad with a round black mole beside each nostril, she has a laugh that starts the dogs up across the water. | She wants to collect the wedding jars this season. She ran away from her own dinner and would like an excuse to see the man she left there.
-- mate | Great Uncle Ran | The Cousins' Bed | A spry fellow of 71 with a very grand beard. He sits up in bed at first light to comb out last evening's twigs. | He remembers the family owning a vineyard behind the inn. He wants the clerk to find the deed before the new landlord turns his sisters out.
+- mate | Great Uncle Ran | The Cousins' Bed | A spry fellow of 71 with a very grand beard. He sits up in bed at first light to comb out last evening's twigs. | He remembers his sisters treading behind the inn. A jar still holds the turn round the old boundary stone. He has invited the land judge to dance.
 - master | Shu Jian the Younger Aunt | The Turn of the Stream | A long thin woman of 44 whose hair drips at the ends in all weathers. She always asks visitors how they got across. | She steered the last flood away from the vats and through a row of cottages. She takes the long road home to avoid the people who lived there.
 - master | Husband Lou of the West Wing | The Wedding Floor | Thirty-nine, with big thighs and a very modest manner, he gets up to give his seat to anyone who looks at it. | His wife threw him through the ceiling at their wedding. On their tenth anniversary he means to give her the one thing she wants more than another victory, a parlour of their own.
 
@@ -95,7 +95,7 @@ The Turn of the Stream | Way of Water | 11
 She takes two cups down to the water and pours upstream out of one. The pupil has to feel for the turn with a bare foot and catch the wine coming back in the other.
 Takes: Someone who can find the wine in a wet sleeve by the way the drops run together at the cuff.
 Says: "Leave your shoes on this bank. It's a good long walk back to collect them."
-Forbids: Turning the course of a drink already offered to a guest.
+Forbids: Letting a scholar taste the tread before he gives his answer on Water.
 Leaves: She takes them across the ford for the last time and gives them both cups so that they must find a new partner.
 
 ## Husband Lou of the West Wing
@@ -103,7 +103,7 @@ The Wedding Floor | Way of Wrestling | 9
 He puts a cushion on the floor and invites a pupil to sit down. Each time they bend their knees he tips them over his hip. Their first victory is to land sitting comfortably on the cushion.
 Takes: Anyone who has landed a troublesome guest comfortably in a chair without waking up the person in the next one.
 Says: "Take hold of my sash. My wife has been kind enough to mend it."
-Forbids: Taking a bride or a groom off their feet before both families have eaten.
+Forbids: Teaching the wedding fall to a man who calls the women vat cattle.
 Leaves: He sends them the cushion with the stuffing taken out and a note to say they may sit anywhere they like.
 
 # Tests
@@ -118,7 +118,7 @@ A sleepy uncle needs help getting up the crooked stairs. To become Kinsman of th
 ## Settle a vintage
 The Row of Big Relations | 6 | 2
 Two brothers refuse to dance together, but their wines still carry the steps they danced while treading the grapes. Blend the wines for dinner to earn the cellar key. Unless each brother recognises his own steps in the blend they'll divide the vineyard tomorrow.
-- The elder paid a servant to tread for him. He will admit it only if the servant gets his share of the sale.
+- The elder hired a servant to tread. A servant's step in the family blend gives his widow the right to draw wine for life.
 - The younger brother has a broken hip. His wife begs for a weak blend because one turn of his old dance could cripple him.
 - The wine gives both men the limp of their missing father. Their mother knows he came home in secret and begs them to keep his creditors away.
 - Each brother secretly trod the other's dance to mock him. Their little sister saw them and will show the family unless they make peace.
@@ -127,7 +127,7 @@ Two brothers refuse to dance together, but their wines still carry the steps the
 ## Fit the feet to the year
 The Row of Big Relations | 3 | History
 Match the sandals washed off the casks by last night's flood to the drawings of the treaders' dances in the family books.
-- A turned up toe identifies the last wine trodden by Grandfather's brother. Grandfather shares a cup with {name} and teaches them the step.
+- The toe turns out in the old tax salute. Grandfather lets {name} draw a cup from the last cask his brother hid from Revenue.
 - The funeral party gets the wedding wine by mistake. Half the mourners are still dancing when the bearers set off.
 
 ## Trim the wandering shoots
@@ -183,7 +183,7 @@ A hoop has split on the biggest cask of wedding wine. If it bursts it will crush
 ## Find a pair for the spring
 The Near Bank | 3 | 1
 Growers on both banks stand to lose a whole summer's water to the town. The first two people to drink from the new spring share the right to water their vines. Bring one grower from each bank before the water reaches the washing trough.
-- The two growers were once engaged. Their families still consider a shared cup at the spring a marriage and are bringing wedding clothes.
+- The two growers are cousins on the wine side. If they drink together the registrar can tax both banks as a single estate.
 - The grower on the far bank sold her vines for medicine. She begs to drink before the buyer hears of the spring.
 - Both growers refuse to drink until the washerwomen get their share. The town has sent men to dig a ditch straight to the trough.
 
@@ -211,7 +211,7 @@ A bride's family has broken her engagement. Return her courtship wine across the
 ## Get the west wing emptied
 The Wedding Floor | 8 | 3
 A wedding party has opened the acrobats' vintage. Every guest is leaping in time and the pillars under the west wing are splitting. Get the dancers down to the yard before the whole floor comes down on the cellar hands.
-- The bride cannot keep her footing between leaps. Her father has tied her to a pillar and refuses to let anybody cut her free.
+- The acrobats learnt to fall before a prefect. A retired one is dancing on a beam. His court hat is down in the yard.
 - The musicians can slow the dance if somebody carries them back inside. They have seen the beams give way and want their pay first.
 - A tax man has fallen through the floor. He is hanging by his coat over the cellar and the dancers will land on him if they come this way.
 

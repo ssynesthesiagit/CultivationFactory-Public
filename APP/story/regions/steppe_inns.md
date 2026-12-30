@@ -3,30 +3,30 @@ The beds and supper come first, then the news and what may happen in the night.
 
 ## The Lambing Felt
 village | 1
-Host: Tuya | she, 56 | A lamb's nose sticks out above her sash. | She wants a ram small enough for her little black ewes.
-Common: Two shepherds sleep on fleeces beside the pen. They take turns getting up to count noses.
+Host: Tuya | she, 56 | A lamb's nose sticks out above her sash. | She wants the shepherds to stop counting lambs aloud. She loses one every night.
+Common: Two shepherds sleep with their fists closed round a pebble for each lamb.
 Room: For 1 ST you get the shearing tent and a hot stone wrapped in wool.
 Quiet: -
-Table: Tuya boils barley in ewe's milk. She knows who has been buying up every black fleece ahead of a funeral.
-Night: A ewe has taken to a wolf cub. The shepherd offers you both her lambs to get the cub back to its mother. Outside, a dozen pairs of eyes follow every move you make with the lantern.
+Table: Tuya boils barley in ewe's milk. She knows which shepherds have begun counting on their neighbours' fingers.
+Night: The pen is empty. A little voice under your bed is counting shepherds. Tuya offers you her black ewe to find the speaker before he reaches the last man. One bed is already cold and its pebbles are still warm.
 
 ## The High Glove
 village | 2
-Host: Erket | he, 43 | His left hand stays curled even in sleep. | He wants a glove his father can buckle with his teeth.
-Common: Fox hunters lie under a low awning. Each has a hooded eagle at the head of his bed.
+Host: Erket | he, 43 | His left hand stays curled even in sleep. | He needs someone to take his father to the hill for his eagle's eighth spring.
+Common: Fox hunters sleep with bare wrists stretched out beyond the awning.
 Room: For 2 ST you have a fur tent with a perch out of reach of the dogs.
 Quiet: -
-Table: Erket grills liver in tail fat. His hunters can name the ridge where the first fox has turned white.
-Night: An eagle due for release in the morning brings in a leather glove with a hand still in it. Erket offers his roan to whoever finds the hunter alive. The eagle leads you straight up a chalk face that crumbles under your boots.
+Table: Erket fries liver in tail fat. The hunters know which birds came back after their release last year.
+Night: His father has stitched the bird's leash inside his cuff. He offers you his best fox skins to cut it loose while he sleeps. The eagle keeps pulling his hand away from your knife. At dawn the other hunters will come to watch him let her go.
 
 ## The Bucket Rope
 village | 1
-Host: Solongo | she, 68 | She wears a copper cup on a string round her neck. | She wants her sister to have a flask from each of the nine wells on their circuit before she moves south.
-Common: Well diggers have spread their coats over coils of soft hair rope.
+Host: Solongo | she, 68 | She wears a copper cup on a string round her neck. | She wants a witness at each of the nine wells before her sister gives up the circuit tomorrow.
+Common: Well diggers sleep with their heads on the rope. A tug wakes the lot.
 Room: For 1 ST Solongo pitches a little tent over the coolest patch of turf.
 Quiet: -
-Table: She drops torn noodles into mutton broth. The diggers know which wells taste of iron just before they run dry.
-Night: The well keeper begs you to go down and pull a dead goat out before the herd arrives. He'll dig for you all winter. Halfway down you find a man wedged against the stones, holding the goat under with his boot.
+Table: Solongo serves mutton broth. The diggers know which keeper gave up his mount to draw water in the drought.
+Night: A driver wakes you to witness a refusal. The keeper has poured his cup out in the dust. His sister says he refused a marriage offer and hands you a full bucket. Outside the groom has begun leading the thirsty herd away.
 
 ## The Widow's Chest
 village | 2
@@ -48,12 +48,12 @@ Night: An old wolf asks you to walk beside him through the flock. He wants to pa
 
 ## The Long Ladle
 village | 1
-Host: Togos | he, 76 | He can reach every bowl in the tent without getting up. | He wants a stove light enough to go on his last camel.
-Common: Three brothers lie close beside their sleeping father, ready to turn him when he groans.
+Host: Togos | he, 76 | He can reach every bowl in the tent without getting up. | He wants his last camel to carry the flag of a khan nobody follows any more.
+Common: Three brothers sleep round a folded banner with a boot on each corner.
 Room: For 1 ST you sleep in a clean wool tent with a pot of hot tea at your elbow.
 Quiet: -
-Table: Togos makes dumplings the size of eggs. He remembers who followed the old man when he was a khan.
-Night: The old man calls for his flag. He'll give you his gold buckle to plant it where his people can see it by dawn. His sons are riding out to drive away anyone who comes. Last time he led them they lost half the herd.
+Table: Togos serves hot dumplings. He remembers which captain fed the camp the winter the khan lost his herd.
+Night: The old khan offers his buckle if you raise the flag at dawn. His sons say nobody will come. Outside, his old riders are quietly harnessing their teams. They want him to see them follow once more before they give the captain his banner.
 
 ## The Horse's Dinner
 town | 2
@@ -66,12 +66,12 @@ Night: A tanner wants you to wash his coat before the mare smells him tomorrow. 
 
 ## The Felt Roll
 town | 1
-Host: Boro | he, 38 | His trousers are wet to the waist. | He wants to make a single sheet of felt big enough to roof his whole wedding party.
-Common: Felt beaters lie on the day's work. Steam rises when they turn over.
+Host: Boro | he, 38 | His trousers are wet to the waist. | He wants the women beating his wedding felt to leave his first wife's name in the song.
+Common: Felt beaters sleep on the day's roll. You can hear the verses under your cheek.
 Room: For 1 ST he screens off the end of the drying rack and hangs a bed from it.
 Quiet: Crawl inside the hollow roll on the packing cart. Six layers shut out the beating. Bring a friend to unroll it.
-Table: Boro fries onions in marrow. The beaters know who ordered a tent with a second way out.
-Night: A woman recognises her missing sister's plait in the new felt. She offers a bolt of silk to help soak it loose. Boro has already hitched the roll to two galloping horses to finish it before daylight.
+Table: Boro fries onions in marrow. The singers know which bride asked to hear the old verses before the wedding.
+Night: A voice in the felt calls for her share of the cattle. The bride offers silk if you help unroll the roof before daybreak. Boro's first wife is alive. She's come to collect what he promised when they parted.
 
 ## The Blue Saucer
 town | 2
@@ -84,12 +84,12 @@ Night: A clerk begs you to help him carry six iron stoves back before his chief 
 
 ## The Name Cup
 town | 3
-Host: Ulagan | he, 62 | A different name is sewn on each cuff. | He wants to hear his own name called at a feast again.
-Common: Knucklebone players sleep round a shallow tray. Even asleep one keeps his hand over the bones.
+Host: Ulagan | he, 62 | A different name is sewn on each cuff. | He wants the man who won his name at knucklebones to answer when his mother calls.
+Common: Players sleep beside the tray with their new names stitched to their cuffs.
 Room: For 4 ST a servant guards your purse while you sleep in a lined hide tent.
 Quiet: The money wagon stands well away from the players so the guards can hear anyone approach. Settle your bets to sit inside.
-Table: Ulagan roasts ribs. He knows who won the use of a famous archer's name for the year.
-Night: The winner wakes you and leads you outside to his bow. He's been called to shoot an apple off a man's cap at sunrise. Teach him to hit it and he'll give you his winnings. The man insists on attending practice.
+Table: Ulagan roasts ribs. He can tell you who won a famous archer's name and who took the archer's saddle.
+Night: A messenger calls for the archer to ride with his ten. The winner offers you his whole purse to find out whether the call goes with the name. The archer has brought spare mounts. He's ready to go if someone will lend him a name till sunrise.
 
 ## The Bread Coat
 town | 1
@@ -111,21 +111,21 @@ Night: The bride has until morning to declare every debt. She offers her pearl e
 
 ## The Near Wheel
 city | 1
-Host: Saruul | she, 19 | She jumps from wagon to wagon with a bowl balanced on her head. | She wants her first pair of oxen to pull a bed of her own.
-Common: Relief drivers sleep in felt pockets sewn along the rail. Only their caps show.
+Host: Saruul | she, 19 | She jumps from wagon to wagon with a bowl balanced on her head. | She wants a team that can find the tent of its first driver in the dark.
+Common: Drivers sleep in felt pockets along the rail. Each keeps a hand on a trace.
 Room: For 1 ST she laces a windproof cover over a bed wide enough for two.
 Quiet: The lead wagon runs on grass ahead of the wheel noise. Take the drivers their breakfast before you settle behind them.
-Table: Saruul boils neck bones. The drivers know which team always turns towards its old winter ground.
-Night: The lead ox turns sharply and six wagons follow. Saruul offers a riding ox if you get ahead and turn him with a fistful of salt. The wagons are closing round you like the blades of shears.
+Table: Saruul boils neck bones. She knows which retired drivers walked behind the City until the last frost.
+Night: Six wagons turn after a limping ox. Saruul offers you his yoke mate if you can reach his old driver before the wheels do. An old man in a blanket is waving from the grass. He points behind you at the other blankets.
 
 ## The Silk Spool
 city | 3
-Host: Badar | he, 58 | His palms have deep white grooves. | He wants a silk merchant to let him pay for rope after the pupils come down.
-Common: Kite hands lie under folded wings of silk. One counts the knots going past his cheek.
+Host: Badar | he, 58 | His palms have deep white grooves. | He wants a pupil's family to take back the boots everyone leaves before going up in a kite.
+Common: Kite hands sleep under silk wings with pairs of boots between their heads.
 Room: For 5 ST you sleep in a practice basket lined with sable and slung low over the deck.
 Quiet: A spare kite takes you above the shouting. Show Badar you can signal for a descent with either arm.
-Table: He serves hot marrow on toast. He knows whose basket came down much heavier than it went up.
-Night: A pupil sends down a note asking for a second basket. Her teacher is clinging to the outside of hers. She offers you a lesson in riding the wind if you go up. The rope has begun to shed long white threads.
+Table: Badar serves hot marrow on toast. He knows who asked for her boots back while she was still above the clouds.
+Night: A heavy pair of boots walks out to the winch. A voice overhead offers you a lesson if you get the boots into a basket. Badar won't let them up till a drummer tells him which part of the pupil came down in them.
 
 ## The Quarter Horse
 city | 2
@@ -147,18 +147,18 @@ Night: A woman waving goodbye from the grass gets to her feet. She's changed her
 
 ## The Red Mittens
 city | 3
-Host: Gerel | she, 41 | She lifts the kettle in red mittens sewn from a wrestler's jacket. | She wants a butcher who can take an ox apart as fast as she can put a rider together.
-Common: Bone setters sleep under a wagon awning with their splints laid out by length.
+Host: Gerel | she, 41 | She lifts the kettle in red mittens sewn from a wrestler's jacket. | She wants the old ox driver to come and call a patient by the name his team knows.
+Common: Bone setters lie under an awning. One keeps a yoke beside his splints.
 Room: For 4 ST a sling lifts you clear of the bedding each time you need to turn.
 Quiet: The wool cart rides on thick hide straps that take the jolts. Give up your place if a wounded rider comes.
-Table: Gerel boils dumplings stuffed with heart. She knows which riders can now pull as much as the oxen that supplied their new muscle.
-Night: A patient has torn the rail away in his sleep. His sister offers a gold ring if you can wake him without touching him. He's holding the reins of the team behind you and drawing them in hand over hand.
+Table: Gerel serves heart dumplings. She can name the team that pulled the ox to slaughter for each rider's healing hide.
+Night: A man sewn into warm ox skin starts pulling the wagon in his sleep. His sister offers a ring if you get him to answer to his own name before Gerel cuts him out. The oxen behind him have fallen into their old order.
 
 ## The Last Verse
 city | 2
 Host: Jirgal | he, 64 | He sings a high note and a low one together while he shaves. | He wants someone to take the high part now his breath is short.
 Common: Singers' pupils sleep on the carpet of a rolling tent. A woman mouths the law in her sleep.
-Room: For 3 ST you have a curtained bed and a cup of hot butter for your throat.
+Room: For 3 ST sleep behind felt. A pupil learns your part in case you wake hoarse.
 Quiet: The singers rest their voices in a separate wagon. Agree to answer questions on a slate.
 Table: Jirgal slices cold tongue. He knows which verse lets a widow choose a horse to speak for her.
 Night: A pupil begs you to interrupt the law singer so he has to start the chapter again. Her witness needs another hour to catch up. She offers to sing your case next. The defendant offers twice her fee if you keep quiet.
@@ -183,12 +183,12 @@ Night: A woman begs you to lead her horse between the fires and tell the shadow 
 
 ## The Root Mat
 road | 1
-Host: Khaliun | she, 36 | She puts an ear to the turf before spreading a bed. | She wants a whole square of grass with every root still on it for her mother to study.
-Common: Hay cutters sleep on bundles tied high off the ground. Something tears at the grass underneath.
+Host: Khaliun | she, 36 | She puts an ear to the turf before spreading a bed. | She needs a saddle for a dead man who has walked under her bedding every night since the thaw.
+Common: Hay cutters sleep high on tied bundles. Below them someone asks how far it is to camp.
 Room: For 1 ST she lays a plank bed across two empty panniers inside a little tent.
 Quiet: -
-Table: Khaliun stews marmot with wild garlic. She knows how far the herds beneath the earth graze in a night.
-Night: A cutter's sickle vanishes point first into the turf. A voice below offers a bag of silver for the rest of his iron. He offers you half if you can get the silver up first. A horn comes through the mat between your knees.
+Table: Khaliun stews marmot. She knows who died without a horse and has to walk on the underside of the grass.
+Night: An empty saddle rises under your bed. The man below offers his silver spurs if you find a mount to go with it. A riderless grey has followed the camp all day. Khaliun begs you to ask the mare first.
 
 ## The Wall Blanket
 road | 2
@@ -201,12 +201,12 @@ Night: A sentry lowers a basket for a pot of tea. Inside lies a soldier's pay fo
 
 ## The Spare Boot
 road | 1
-Host: Odna | she, 23 | She wears one tall boot and one felt slipper. | She wants a pair of boots the great pink tongue that crawls through the grass can't stretch out of shape.
-Common: Hide merchants sleep on their bundles in a ring. Their boots hang from the tallest camel.
+Host: Odna | she, 23 | She wears one tall boot and one felt slipper. | She wants the great pink tongue in the grass to stretch a dead rider's boots to fit the man who took his oaths.
+Common: Hide dealers sleep in a ring with their boots tucked inside their shirts.
 Room: For 1 ST you get a hide awning with a floor that laces up the sides.
 Quiet: -
-Table: Odna fries bread in sheep fat. She knows where the tongue stripped the leather off a loaded cart in one night.
-Night: A merchant wakes you to help drag his hides onto bare rock. He offers enough leather for a saddle. The first hide is clean and twice its old size. The tongue has begun to curl round the merchant's ankle.
+Table: Odna fries bread in fat. She knows which heir took a whole head of braids and left the dead man's saddle behind.
+Night: The tongue slides under the awning. The heir offers you a new saddle to hold the boots out. A woman's voice calls for her husband from inside the left one. He asks you to wait while he fetches his wife.
 
 ## The Ash Bowl
 road | 2

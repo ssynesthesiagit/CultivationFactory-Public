@@ -1,7 +1,7 @@
 # City
 name: Shraddhapura
 size: town
-trades: Send a taste of home after a worker abroad and buy a dead relation's opinion of the cooking.
+trades: A worker abroad can taste home for a fee. A dead uncle gives his verdict on the salt for love.
 
 # Places
 - The Cold Spoon | Cooks lay a spoon from each family pot on a slab of cold stone. For 1 CC a taster names the relative who left the tooth marks in the rice.
@@ -33,7 +33,7 @@ With: The Last Mouthful | A recognised diner can settle a carrier's claim when a
 
 # Goings
 - A dead aunt is trying on three sets of tooth marks while her family waits with the pickle.
-- A myna has ironed the apology out of a letter and is offering to say it herself.
+- A myna has eaten the apology. She says the dead man hated lies at dinner.
 - Two carriers are walking backwards round the hostels with a single hood between them.
 - The outside end of the bench has risen politely to let a lady pass.
 - Semmuruk has sorted the hard peas into families by the depth of the dents.

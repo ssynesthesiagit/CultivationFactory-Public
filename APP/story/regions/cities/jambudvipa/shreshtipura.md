@@ -1,7 +1,7 @@
 # City
 name: Shreshtipura
 size: town
-trades: Buy a fraction of a warehouse cat and claim your share of the grain it saves by morning.
+trades: Buy a whisker and claim your share of the grain a warehouse cat saves. Ask who owns the tail.
 
 # Places
 - The Tail Exchange | Cats lie along a rail with nine coloured ribbons apiece. For 2 CC buy a ribbon and the right to inspect the catch before the animal eats.
@@ -10,7 +10,7 @@ trades: Buy a fraction of a warehouse cat and claim your share of the grain it s
 - The Sitting Kitchen | Low trays slide down the slope between two ropes. A copper sent uphill in an empty bowl brings back a helping of rice with a thumbprint of pickle.
 
 # People
-- Pattuneli | The Tail Exchange | A cat broker of 53 with scratched cheeks, she addresses each animal by the name of its largest shareholder. | She sold a ribbon twice when a white cat rolled in soot. She pays a copper a paw for help washing the evidence.
+- Pattuneli | The Tail Exchange | A cat broker of 53 with scratched cheeks, she addresses each animal by the name of its largest shareholder. | A white cat rolled in soot and she sold its ribbon twice. A copper a paw to wash it before the partners divide the grain.
 - Kuruven | The Fallen Load | A half-spirit tumbler of 41 with soft knees, he speaks most clearly lying flat on his back. | He owes a porter a demonstration of a fall from the top step. He offers 5 CC for a strong pair of hands on the bale rope.
 - Mayiruli | The Tea Ford | A talking heron of 64 with ink on her breast, she writes claims in a single line without lifting her bill. | Her best pen has gone down the gutter in a brief. She offers a free petition to whoever fishes it out before the tea dries.
 - Tennuvan | The Sitting Kitchen | This demon of 35 comes from a family of temple caterers and measures the slope with a long red tongue. | His bowls are arriving empty at the bottom. He gives supper for a runner to follow one tray without taking a taste.
@@ -36,7 +36,7 @@ With: The Ribbon Owners | The cats keep rats out of the straw suits between perf
 - A padded man has fallen so softly that the writer wants his copper back.
 - A rice bowl has reached the bottom with nine neat dabs of pickle.
 - A clerk is hopping across the tea to keep one opinion dry.
-- A cat has come to the rail with a tenth ribbon round its owner's wrist.
+- A cat has eaten the mouse in court. The partners want it valued alive.
 
 # Schemes
 ## The witness on the shelf

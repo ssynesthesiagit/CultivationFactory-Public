@@ -54,3 +54,31 @@ Truth: A beginner can seal a gathered lot against spoilage for a week. Bruised g
 Lesson: Dara packs two bruised bundles for a prison boat delayed by patrols. He seals the prettier one and leaves the other for morning. By dawn the open bundle smells sour. They put the sealed one aboard with its last good day written on the wrapping and find a nearer kitchen for today's fresh cuttings.
 Set: Seal a small gathering and arrange a second buyer within a week's sail if the first boat fails.
 Gives: to plan a short delivery around the life of a seal
+
+## Wen Yuchi
+Manner: He gives the pupil his measuring pole and lets the dog go first. At the far end of the field he asks how much ground lies between them. Anyone who gives him a length in feet has to go back and get the answer in furrows.
+Before: He measured farms for the empire. A little off each end gave the cattle a lane to water. He sold it when he left and the buyer charges for every hoof.
+Holds: A right of way ought to be wide enough for a cow to turn round in. Sooner or later she will remember the calf.
+Of others: He takes Ren Sai along to look at land for sale. She can price a field by the mud on his dog and once saved him a whole afternoon climbing a hill.
+Class: Lin Tao can tell him where a ditch will empty. Dara walks the proposed bank in his heavy boots. He has been through the crust up to his belt twice on ground Wen liked the look of.
+Year: He wants the cattle to drink free again. In spring he asks the farmers for a strip along the other side of their fields. In summer he works off the price by laying drains. At harvest he means to put the new lane in the farmers' names and lead the first calf down himself.
+### The Itch in the Sole
+Truth: You can draw a stretch of earth shorter between marks. Anyone standing on the strip may come along with it.
+Lesson: Dara plants his pole between his boots and draws the mud in till his ankles knock. Wen has him stand beyond the near print and reach over with the pole. The far print comes right up to the near one. This time Dara has room to bend down and measure the difference.
+Set: Bring a pair of hoof marks close together while a friend watches your heels for movement.
+Gives: to work a strip of earth from outside its ends
+### A Furrow Full of Rain
+Truth: Ground you claim for your friends gives them easy footing over ruts that would usually slow them down.
+Lesson: Lin Tao smooths a way through a ploughed field for the men dragging the broken plough. The farmer comes down the bank waving his hat at the loss of a morning's work. She helps put the furrows back and lays a foundation across them. The ploughmen walk straight through and every furrow still holds rain.
+Set: Give a pair of bearers a level walk across ridges of wet mud. Leave the ridges fit for planting.
+Gives: to ease a crossing without spoiling the crop
+### The Long Slide
+Truth: A sure footing of your own helps you check a friend's slide when a heavy load pulls them along.
+Lesson: The plough tips over the bank and pulls Dara after it. Wen catches his sleeve and goes down the bank sitting up. On the next run Lin Tao takes hold of Dara's sleeve. She roots herself above the turn and checks Dara's slide while he still has a foot on the path.
+Set: Stop a partner being dragged downhill by a sack of earth before the sack reaches the ditch.
+Gives: to brace on a bank and check another person's fall
+### The Walk Home Wet
+Truth: With time to work you can firm a muddy road for a whole herd to pass. The ground softens again afterwards.
+Lesson: The dog trots down to drink on a stretch Dara has packed hard. On the way back the last cow sinks to her knees. Dara times the herd from the far gate and starts work as the leaders come round the hill. The last calf gets home with dry feet and a very wet nose.
+Set: Make a road through the shallows for a herd going both ways. Ask the last drover where the mud first gave underfoot.
+Gives: to time a temporary road for the slowest animal

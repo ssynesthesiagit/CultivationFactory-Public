@@ -8,7 +8,7 @@ Strangers: Ask before touching a collar or you have to supply a replacement.
 Do: Read a faded laundry mark | intelligence | A family fits you out in dry linen | You spend the tide unpicking a false mark
 Do: Tell a rescue in one breath | constitution | The loft hangs your bone by the door | The cook takes the bone back for stock
 World: open | the high lines of the Dry Loft
-Wrong: A sleeve bleeds red | A dyer hid a leaking packet in the hem
+Wrong: A sleeve bleeds red | A Sash sewed his colours out of sight
 Wrong: A wearer names a ship still in port | Its crew put him overboard inside the harbour
 Wrong: A bone calls for help | A spirit pupil scratched down the very sound
 After: Fish bones click against the loft shutters.
@@ -54,7 +54,7 @@ Do: Give the order | charisma | A crew offers you its spare berth | You get the 
 Do: Keep the tub level | strength | A wet captain pays you a day's hire | The sisters dock the cost of a jacket
 World: open | the crew loan gallery
 Wrong: Stones fall before a word is spoken | A deaf crew watches the applicant's feet
-Wrong: The scales tip empty | A lender has drawn a weight charm under one pan
+Wrong: The scales tip empty | The drowned still vote for their captain
 Wrong: Two jackets walk away together | Bowl mates refuse separate hires
 After: Small stones come out of every laundry pot.
 
@@ -69,7 +69,7 @@ Do: Hold the hatch line | constitution | A diver brings back your chosen cup | T
 Do: Lay a place from a sketch | intelligence | A widow shows you the captain's hidden drawer | She makes you turn the whole table round
 World: open | the lifted mess
 Wrong: A place is already warm | A diver has been living inside the bubble
-Wrong: The wick dies at once | A seam leaks over the shell
+Wrong: The wick dies at once | His widow brought a short one
 Wrong: Someone pounds from underneath | A second hull lies keel to deck below
 After: Strips of tablecloth mark the shallows.
 
@@ -98,7 +98,7 @@ Strangers: Stand downwind until called or every bad bid gets blamed on your soap
 Do: Scale a slick ledge | dexterity | You keep the crumbs left in the pot | You come down on the barnacle side
 Do: Price a scent | wisdom | Nali hires you for the morning sort | Your collar smells of old stew
 World: price | soap 1/2
-Wrong: All bids agree | A buyer clicks his teeth for each copper
+Wrong: All bids agree | The buyers pooled their last boat money
 Wrong: One sample screams under a lid | A little rock bird hatched in the warm pot
 Wrong: The judges walk into the surf | The wake has brought a whole bank of amber close
 After: Gulls chase the last judge's coat.
@@ -113,7 +113,7 @@ Strangers: Ask leave to cross a furrow or a farmer sets you to weeding.
 Do: Bank a ditch | strength | A household shares the dry cabin | Your bed goes under with the onions
 Do: Set a boundary | intelligence | A farmer lets you copy his landing rights | You sit between quarrelling neighbours all night
 World: price | topsoil 3
-Wrong: A field slides overboard | The mate greased the deck to clear it early
+Wrong: A field slides overboard | The mate cut loose the farm that paid for his chains
 Wrong: Silk comes up cut | A family marks where the fleet took its road
 Wrong: Wheat ripens by evening | The earth came from a master's practice yard
 After: Green shoots grow between the deck planks.
@@ -145,7 +145,7 @@ Do: Judge a thirsty plant | wisdom | Your cutting goes home in a spare frame | T
 World: price | bread 1/2
 Wrong: The square comes round twice | Two roofs broke away and swapped places
 Wrong: One roof takes nothing | Its crew is too weak to climb up
-Wrong: The last leaf tastes of salt | A rival baker watered it from the bilge
+Wrong: The last leaf tastes of salt | The baker gave his rain ration to a ship in irons
 After: Window boxes sprout identical cabbages.
 
 ## Pull Down a Street
@@ -203,7 +203,7 @@ Strangers: Show the mud on your lead or nobody buys a place beside you.
 Do: Splice in another length | dexterity | The pilot marks your line in fathoms | You leave a lead below
 Do: Sit over the drop | constitution | The bank pays for a lesson with its master | The bowl jumps and you replace it
 World: price | lead 2
-Wrong: A cast brings up flour | A baker sank the evidence of a short loaf
+Wrong: A cast brings up flour | The bakers sounded here first and hid the shoal
 Wrong: The line comes up tied to another | Two towns drifted together overnight
 Wrong: The pupil rises above the bench | Her teacher has been drawing qi through her seat
 After: Greasy circles stain the harbour boards.

@@ -1,7 +1,7 @@
 # City
 name: Shankhapura
 size: town
-trades: Buy a windproof message for a fishing boat or earn a meal holding somebody else's breath in a jar.
+trades: The school sells windproof words to fishing boats. Hold a stranger's breath in a jar for your supper.
 
 # Places
 - The Breath Pantry | Callers breathe into narrow jars and cork them for the evening practice. A copper buys a tired pupil a second wind.
@@ -10,7 +10,7 @@ trades: Buy a windproof message for a fishing boat or earn a meal holding somebo
 - The Lip Market | Carvers fit removable shell rims to a customer's mouth in soft wax. A copper buys a trial note into a sack of wool.
 
 # People
-- Udalmani | The Breath Pantry | This stout widow of 49 has a deep dimple in each cheek and prices a breath by lifting the jar. | A jar grows heavier at every tide. She offers 5 CC to carry it to the seats and listen before uncorking.
+- Udalmani | The Breath Pantry | This stout widow of 49 has a deep dimple in each cheek and prices a breath by lifting the jar. | Every tide adds weight to a jar. Carry it to the seats for 5 CC. She wants witnesses if her husband answers.
 - Tirukadal | The Backwash Seats | A dolphin of 38 with a torn fin, he reads returning calls and laughs through the top of his head. | A reply addressed to his mother has come back nine years late. He offers a harbour ride to find the original caller.
 - Nelavani | The Lip Market | At 27 this carver has a gold lower tooth and tries each rim on the inside of her wrist. | A buyer has ordered six mouths in the shape of one man's bite. She offers a fitted rim to learn his name.
 - Pakkulam | The Quiet Fry | The fish cook is a lean man of 64 with floury ears who tastes the breeze before salting a batch. | His flour has begun to call a boat inland. He offers supper for three to sift out the shell before the next gust.
@@ -37,7 +37,7 @@ With: The Corked Cheeks | The listeners borrow jars for weak replies and return 
 - The back bench has received the second half of a proposal before the front heard the question.
 - A cook is chasing a twist of flour up the street by the sound it makes.
 - A fisherman has asked for his wax mouth back to show the dentist where it hurts.
-- Two dolphins are taking turns answering a call for whichever of them gets home first.
+- Two dolphins each say they answered first. The widow must hear both claims to the boat.
 
 # Schemes
 ## The answer after closing

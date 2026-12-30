@@ -15,69 +15,69 @@ Looks: Pot boys count full ladles at the fires. A clerk walks down the moving li
 
 ## A Wedding in Two Camps
 Ewes' Lee | Tea Gate | nine lengths of wedding felt | 1 | 14
-Who: Erden | A felt maker of 56 has wool between his toes. | He promised the same border pattern to both brides.
-To: Bolor | A tea catcher of 25 has chalk on her knees. | She intends to marry before her sisters arrive.
-What: "The rollers charge a sheep for every wedding carpet that leaves their track. My girl has the sheep, {name}, and it's about to lamb," says {who}. "Take the pieces round the back of the tea carts. She can stitch them together while the catchers wait for the next throw."
-Hide: The pieces wrap bundles of tent poles. Tiny white flowers peep out where the ropes squeeze the borders together.
-Looks: Rollers follow the drag marks to the road. A tea clerk counts poles through the wrapping. He takes scraps of coloured wool for his daughter's dolls.
-- The tea carts have turned back to follow a rumour of rain.
-- A second bride recognises the white flowers on the border.
-- The ewe follows the bundles bleating all the way to camp.
+Who: Erden | A felt maker of 56 hums as he cuts. | He promised each bride her mother's song along the border.
+To: Bolor | A tea catcher of 25 stitches between throws. | She heard her sister's name in her own wedding felt.
+What: "The women sang both weddings into the same roll. My daughters go opposite ways tomorrow," says {who}. "Bring Bolor the lengths before her sisters reach Tea Gate, {name}. She can sew each song together. The rollers want a sheep to beat the whole thing flat and sing it again."
+Hide: The felt wraps tent poles. The white flowers marking the start of each verse show at the ends.
+Looks: Rollers listen where the poles knock together. A tea clerk knows the tune from his own wedding. He wants the verse his wife always skips.
+- Rain starts the wool singing under the ropes.
+- The second bride follows her mother's voice to the carts.
+- Bolor has stitched the farewell onto both songs.
 
 ## Salt in the Tea
 Yak Stair | Black Kettles' Fires | ten cakes of lake salt | 1 | 17
-Who: Tuya | A salt cutter of 41 blinks through a fringe of yak hair. | She has already taken her pay in tea.
-To: Mergen | A miner of 33 has a raw patch under his chin. | He wants the cooks to elect him keeper of stores.
-What: "The pass men take one cake in three even from those of us who cut it. Nobody down at the fires has tasted salt in a fortnight," says {who}. "Take all ten, {name}. The miners will put a pinch in every bowl before they go below again."
-Hide: Tea dust coats the damp cakes inside old tea wrappers. A single lick will tell the difference.
-Looks: Yak boys weigh loads on the climb. At the kettles a worried stores clerk checks each wrapper for a stamp. A proper cup of tea will settle him.
-- A wet wrapper comes away in the clerk's hand.
-- The mine has flooded and the cooks are moving uphill.
-- Two yak drivers want their share before the first bowl.
+Who: Tuya | A salt cutter of 41 carries a tea brick under her sash. | The miners paid her before the pass closed.
+To: Mergen | A miner of 33 has sung himself hoarse. | He promised the last shift the same soup as the first.
+What: "The pass men take one cake in three. The cooks swore both armies would taste the same salt. Now they won't salt a miner's bowl till the soldiers leave," says {who}. "Get all ten to Mergen, {name}. He'll serve the night shift underground."
+Hide: Each cake wears a coat of tea dust. A wet thumb leaves a white print.
+Looks: Pass men ask to taste each load. A kitchen boy checks the miners' tea. He's saving loose crumbs to buy his father out of the mine.
+- A damp wrapper leaves the boy licking his thumb.
+- The night shift comes up singing for supper early.
+- Two yak drivers bring empty bowls for their brothers below.
 
 ## The Wrong End of a Tusk
 Antler Camp | Long Reins' Rest | eight carved ivory mouthpieces | 1 | 20
-Who: Temur | A carver of 59 has a white beard full of shavings. | He cut the tips off tusks his partner owned.
-To: Naraa | A guide of 67 cups a hand behind her ear. | She can no longer hear the high notes.
-What: "All the big teeth that come out of the thaw must be sold whole this year. The carvers starve while the buyers argue," says {who}. "Take these horn tips to the guides, {name}. They give a low note that carries from one hollow to the next in snow."
+Who: Temur | A carver of 59 has ivory dust in his beard. | His partner sold both tusks before he cut the tips.
+To: Naraa | A guide of 67 turns her good ear north. | She hears the low call through her saddle.
+What: "They sell the teeth in pairs. They say the beast under the ice will wake and look for a missing tip," says {who}. "The wedding train is lost in snow, {name}. Get these to Naraa. One low blast reaches the next hollow. The old high horns won't reach her."
 Hide: Each mouthpiece stops a flask of sour milk. The narrow bore shows if anyone tips the flask up to drink.
-Looks: Reindeer drivers check the sledges for loose ivory. A new toll keeper at the guide ropes counts flasks. He wants a drink and has his own cup.
-- Sour milk freezes solid halfway up the first ridge.
-- A carver's partner comes looking for a matching pair of tips.
-- An answering horn draws the guides away from their new ground.
+Looks: Sledge drivers fit every stopper to the sawn ends. A guide listens for a low note. His daughter rides with the wedding train.
+- Frozen milk splits a stopper along its grain.
+- Temur's partner brings a matching tusk to the flask line.
+- Something beneath the ice answers before the guides can blow.
 
 ## Medicine for the Catchers
 Tea Gate | Thousand Poles | twelve little pots of palm salve | 1 | 13
-Who: Altan | A catcher of 21 wears soft leather mitts. | She sells her share to keep a lame pony.
-To: Boro | A pole setter of 54 keeps both hands in his armpits. | He has hired the fastest catcher away from Tea Gate.
-What: "They dock us a day's tea for giving away the salve. See how fast that brick comes down, {name}. Now imagine catching one with a split palm," says {who}. "The pole setters have the same trouble with horsehair ropes. They'll give a pony's winter feed for the lot."
+Who: Altan | A catcher of 21 wears soft mitts. | She gives her tea crumbs to a lame pony.
+To: Boro | A pole setter of 54 has bleeding palms. | He hired away the catcher who taught her.
+What: "We keep what crumbles when we catch a brick. The better your hands get, the less you eat," says {who}. "Boro will trade winter feed for the salve, {name}. His people need sound hands to pull tail hairs from every horse sold tomorrow. Mine can split for a day."
 Hide: The pots fill the toes of spare boots. A strong smell of pine comes out when the boots get warm.
-Looks: Catchers pat down departing teams at the chalk line. A clerk at the first pole asks to try on boots. He likes a soft pair of socks.
-- A pot cracks and seals a sock inside a boot.
-- The pole setters have hired a catcher who knows the smell.
-- The pony slips its tether and runs after the boots.
+Looks: Tea hands sniff departing mitts. Boro's new catcher knows the pine smell on a boot. He wants his old place back before the winter throws.
+- A groom offers the pony a mouthful of the promised feed.
+- The new catcher calls Altan's old signal for a dropped brick.
+- A pot splits and glues the spare boots together.
 
 ## Fish Behind the Saddle
 Reed Landing | Crane Ground | five strings of smoked perch | 1 | 15
-Who: Sukh | A boatman of 37 has wet trousers to the waist. | He caught the fish between two private nets.
-To: Gerel | An archer of 32 keeps a fish bone through her braid. | She invites her rivals to eat before a night shoot.
-What: "The lake families take a landing fee on every fin that goes ashore. Swim the horses round the point, {name}, and you can hand these up dry," says {who}. "The archers are sick of chewing cold mutton in the dark. They'll give us a fresh hide for the boat."
+Who: Sukh | A boatman of 37 wears a Crane feather. | He fished between two nets belonging to his wife's kin.
+To: Gerel | An archer of 32 wears a fish bone in her braid. | Her rivals still laugh at her Reed Lake mother.
+What: "Last winter my wife's people fed the Cranes. Ask an archer and he lived on snow," says {who}. "Gerel wants the best perch served hot after tonight's shoot, {name}. Slip past the nets. Her uncles want a public thank you before another fish leaves the lake."
 Hide: The strings hang under long saddle skirts. Little tails flick out against the horse's flanks when it trots.
-Looks: Boatmen count fish from the reeds. A tally girl at the targets lifts saddle skirts with an arrow. Offer her a turn on a swimming horse.
-- A hungry crane takes hold of the very last tail.
-- The swimming pair pull in opposite directions at the point.
-- A net owner finds his carved float among the fish.
+Looks: The uncles count strings from their boats. A judge checks saddles for supper bets. His own fingers smell of smoked fish.
+- A hungry crane snatches a string and lands among the judges.
+- The swimming horses turn at a whistle from the nets.
+- An uncle brings his own bowl to hear the thanks.
 
 ## The Wool Under the Cup
 Dun Meadow | The Khan's Tents | three pads of yellow wool | 1 | 18
-Who: Delger | A shepherdess of 65 has yellow fingertips. | She dyed the wool in a pot meant for guests.
-To: Chuluun | A steward of 40 walks with a tray balanced on one palm. | He broke the old cup stand in a wrestling match.
-What: "The gift keepers charge silk for anything laid before the khan's cup. Even a bit of wool to stop it rocking," says {who}. "Chuluun has visitors coming from beyond the wall. Get him these pads, {name}. Last time the cup tipped over they sent for a drummer."
+Who: Delger | A shepherdess of 65 has dyed fingers. | She watched the last envoy empty his cup by accident.
+To: Chuluun | A steward of 40 practises pouring at a trot. | He broke the cup stand wrestling.
+What: "Pour out a cup here and you've refused an oath. The envoy wants peace. His cup tips over every time a wheel hits a stone," says {who}. "Get these under it before the witnesses arrive, {name}. Anything declared as a gift waits behind the empty cushion for years."
 Hide: The pads cushion a milking stool tied behind a saddle. Yellow dye runs down the legs in rain.
-Looks: Meadow riders feel the saddle bags for gifts. The clerk by the empty cushion makes visitors sit down. He will take a new stool for his aching knees.
-- A visiting drummer insists on seeing the old stand.
-- The khan's household has moved while the gift carts slept.
-- A wet pad stains the steward's only pair of white trousers.
+Looks: Gift keepers feel under every saddle for pads. The oldest clerk insists on sitting on the stool. His knees ache from waiting for answers.
+- The envoy insists on pouring for himself while riding.
+- The witnesses arrive with the broken stand tied together.
+- Yellow dye stains the white felt beneath the cup.
 
 ## Nails for a Long Gallop
 Iron Hoof | Thousand Poles | eighty hard iron shoe nails | 2 | 30
@@ -114,36 +114,36 @@ Looks: Sleeve Readers make travellers reach for the sky. Cairn guards turn cuffs
 
 ## A Bird for the Pass
 Sky Eagle | Yak Stair | one young trained eagle | 2 | 45
-Who: Solongo | A hunter of 29 has a bare wrist ringed with scars. | She taught the bird to come to a particular tune.
-To: Tumen | A yak driver of 52 has a fox tail on his cap. | He intends to hunt the foxes that raid his camp.
-What: "Courier men have bought every flight from here to the high pass. A bird that leaves without a letter costs its owner a mare," says {who}. "Take mine on foot, {name}. The yak drivers need a bird that can carry a line over the split in the ice."
+Who: Solongo | A hunter of 29 has an empty glove. | She taught the bird to come to her walking song.
+To: Tumen | A yak driver of 52 wears a fox tail. | He wants the eagle to hunt after the crossing.
+What: "The couriers taught her to spare their sleeves. Now they claim every flight she makes," says {who}. "Walk her to the pass, {name}. She can fly a line across the split ice before dark. Get Tumen's word she'll come back to my wrist before you lift the hood."
 Hide: The hooded bird grips a perch inside an openwork cheese basket. White droppings fall straight through the reeds.
-Looks: Couriers whistle beside the loads. At the pass the Bare Wrists lift basket lids with gloved hands. One man badly wants a fox skin without a hole in it.
-- A driver sings the recall tune to his lead yak.
-- The line is twice as heavy as the bird can lift.
-- A courier ties an urgent letter to the wrong perch.
+Looks: Couriers brush the baskets with their marked sleeves. The Bare Wrists test young birds with fox tails. One remembers letting his own eagle go last spring.
+- Tumen sings the walking song to a balking yak.
+- The crossing line weighs twice what the bird can carry.
+- A courier offers his marked sleeve to bind the line.
 
 ## Glue for the Night Shoot
 Broken Stone Camp | Crane Ground | seven horns of birch glue | 2 | 27
-Who: Khulan | A boiler of 36 wears a stiff leather apron. | She took the glue in place of unpaid wages.
-To: Jebe | A bowyer of 60 has a strip of horn tied to his wrist. | He has accepted a wager on a bow he cannot yet draw.
-What: "Khargal wants every pot of glue kept for his own people. Over at Crane Ground the damp has lifted the horn clean off a dozen bows," says {who}. "Ride ahead of the rain, {name}. The bowyer can still get them under a weight tonight if you hurry."
+Who: Khulan | A boiler of 36 has glue on her lashes. | She took the horns in place of winter meat.
+To: Jebe | A bowyer of 60 wears a horn wrist guard. | He staked his cap on his bows holding till dawn.
+What: "Khargal promised the whole boil to the gap guards. I promised Jebe his bows would hold for the night shoot," says {who}. "A dozen have peeled apart already. Ride before the rain, {name}. He can bind the horn back on under a saddle if you give him till dark."
 Hide: Drinking horns full of glue hang mouth down with wooden plugs. A thin brown thread stretches from each stopper.
-Looks: Camp patrols dip horn rims in hot water. Archers at the practice ground pull at the plugs. One will pass a traveller who knows how to straighten a bow.
-- The first shower starts while the camp is still packing.
-- A horn has set fast against the side of the saddle.
-- The wager calls for a shot through the bowyer's own cap.
+Looks: Guards warm the rims to smell birch. Crane pupils tug the plugs. One will pass a load to save the bow his mother drew at her last shoot.
+- The rain gets ahead of the riders on the storm road.
+- Glue seals the saddle to a borrowed horse's pad.
+- Jebe's rival arrives to collect the cap and all its luck.
 
 ## The Weight of Snow
 Camel Rest | Reed Landing | six sealed skins of snow water | 2 | 24
-Who: Arig | A driver of 55 has two crooked front teeth. | He skimmed the water from a camel train's reserve.
-To: Anu | A boat builder of 38 has red cracks round her mouth. | She knows why the lake tastes bitter this season.
-What: "They weigh water like any other freight at Camel Rest. Send a skin outside the paid row and you lose your camel," says {who}. "The floating tents have drifted into bitter water, {name}. Take these out to the builders. Their tongues are so swollen they can hardly call ashore."
+Who: Arig | A driver of 55 has two chipped teeth. | He drew from his own team's reserve.
+To: Anu | A boat builder of 38 has cracked lips. | She moved the tents off a herd's drinking place.
+What: "A camel takes what it can carry on its knees. The porters sell every finger of space above that mark," says {who}. "Anu gave the sweet shore to the calving herd. Get this snow water to her floating tents tonight, {name}. Nobody there can swallow lake water now."
 Hide: The skins fill a pair of boat floats. A float that ought to bounce lands with a heavy slap.
-Looks: Second Row Porters drop loads from knee height. The Fog Ferrymen squeeze floats before launching. Their leader wants a dry seat for his mother on the next caravan.
-- A camel kneels on a float and will not rise.
-- The fog clears to show two camps flying the builders' flag.
-- One skin tastes of salt despite the unbroken seal.
+Looks: Second Row Porters watch which camels strain to rise. The Fog Ferrymen test each float. Their leader's mother needs a dry seat on the return journey.
+- Arig's camel kneels again under the lightest float.
+- Two groups of tents fly Anu's flag in the fog.
+- One skin tastes bitter. The seal is still tight.
 
 ## Bones for the Wolves
 Wolf's Side | Arrowstone | sixteen clean sheep shoulder blades | 2 | 33
@@ -191,14 +191,14 @@ Looks: Riding cultivators part a herd at full speed to see which animals pair up
 
 ## Tea for the Other Watch
 Tea Gate | empire/Wufeng | forty bricks of frontier tea | 3 | 72
-Who: Bayar | A catcher of 36 has a broken front tooth. | She caught the tea twice and paid for it once.
-To: Wei Kang | A retired soldier of 64 still wears his watch coat. | He has promised each old comrade a brick on credit.
-What: "The wall men sell tea over the stones and hang a fine round the neck of anyone who brings it back untaxed," says {who}. "On their side the old soldiers pay four times what we pay. Take the bricks through the gap at Shimen, {name}. They'll meet you with handcarts."
+Who: Bayar | A catcher of 36 grins through a gap in her teeth. | She caught this load twice and paid once.
+To: Wei Kang | A retired soldier of 64 wears his watch coat. | He owes each old sentry a brick for letting runaways through.
+What: "The men who looked away at Shimen buy their tea for four times our price. Their captain still sells it north," says {who}. "Take it back through the gap, {name}. The old watch will collect it in handcarts before the new watch comes on."
 Hide: The bricks make a low step inside a shepherd's cart. A chipped corner shows the stamp under the dirt.
-Looks: Cultivators on the wall watch how high a driver steps. At the town gate collectors scrape the boards. A Slow Camel on gap duty will help for a sheep.
-- The fort has finally sent a party to measure the gap.
-- The Split Stamps have pasted fine tea over river mud.
-- One old soldier comes in uniform to claim his share.
+Looks: Wall cultivators count steps into the cart. Collectors scrape dirt off the boards. A Slow Camel wants the sheep the fort owes for guarding the gap.
+- A fort survey party arrives to measure the opening.
+- The Split Stamps have put river mud inside the bricks.
+- An old sentry turns up in uniform leading a runaway.
 
 ## A Drum Hung Through Winter
 Drum Ring | Red Threshold | one drum seasoned for a year | 3 | 100
@@ -213,14 +213,14 @@ Looks: Drummer cultivators clap once beside each cart and listen. The Sleeve Rea
 
 ## The Ice Under the Reeds
 Reed Landing | Camel Rest | three painted strips of hide | 3 | 53
-Who: Ujin | A lake scout of 39 has a sunburnt strip across her eyes. | She led the last caravan onto soft ice.
-To: Bilguun | A porter of 26 has a camel bite on his shoulder. | He plans to collect the crossing fee himself.
-What: "The boat families keep the soundings to themselves. Every time the camp moves they sell us another crossing," says {who}. "These strips show where the cold springs keep the ice thin. Get them to the kneeling camels, {name}. The lead driver means to go straight across at first light."
+Who: Ujin | A lake scout of 39 wears a reed visor. | She chose the ice that gave way last crossing.
+To: Bilguun | A porter of 26 rubs a camel bite. | He means to lead the next crossing for pay.
+What: "My people will swim a horse through any gap and call the road sound. A laden camel goes straight under," says {who}. "These red marks show warm springs under the ice, {name}. Get them to Bilguun before dawn. My cousins are charging to take the train along yesterday's tracks."
 Hide: The strips bind a cracked paddle blade. Water brings up the red depth marks through the wrapping of lake mud.
-Looks: Lake cultivators skate round the shore checking paddles for repairs. Camel guards undo new bindings. One guard will trade a clear passage for the depth beneath his tent.
-- The camp has moved to the opposite shore overnight.
-- A driver reads the red marks as places to water camels.
-- Something below the ice follows the sound of the paddle.
+Looks: Lake cultivators search repaired paddles for stolen soundings. A camel guard loosens every binding. He wants the depth under his mother's tent before tonight's thaw.
+- The builders tow their tents across the channel overnight.
+- Bilguun calls the red marks watering places in front of the drivers.
+- A swimming horse under the ice knocks back at the paddle.
 
 ## A Bow for the Wall
 Arrowstone | empire/Changping | one flint edged teaching bow | 4 | 160
@@ -235,14 +235,14 @@ Looks: Flint riders strip tent frames on the grass. Imperial guards shake out be
 
 ## The Bed That Went Abroad
 The Khan's Tents | Wolf's Side | one embroidered saddle cloth | 4 | 245
-Who: Nomin | A carpet beater of 53 has a streak of dust across her brow. | She found a letter stitched into the cloth.
-To: Bek | A guard captain of 69 sleeps standing against his spear. | He has dreamt of his wife's road every night since she left.
-What: "The khan's household wants this back before the envoys see their mark on it. The Dream Grooms used it under a sleeping rider," says {who}. "Her husband is waiting with the wolf hunters, {name}. Their dogs can follow a saddle cloth across bare stone if they get it before rain."
+Who: Nomin | A carpet beater of 53 has a gold thread on her cuff. | She found a letter sewn into the cloth.
+To: Bek | A guard captain of 69 sleeps against his spear. | His wife rides through his dreams every night.
+What: "Bek's wife went to sleep here under a foreign envoy's mark. The Dream Grooms saddled her horse and sent her off still sleeping," says {who}. "Take her saddle cloth to Wolf's Side before it rains, {name}. Bek's dogs can follow her scent. The khan's people want the mark unpicked by morning."
 Hide: The cloth hangs inside a tent chimney with the embroidery turned in. Gold thread shows through patches of thin soot.
-Looks: Household riders turn tents inside out at each halt. Hunters at the offering stones let dogs sniff every bundle. The captain's nephew can call them off for news of his aunt.
-- The dogs turn straight towards the khan's empty cushion.
-- The letter falls into a cooking pot as the chimney comes down.
-- A foreign envoy claims the embroidery is his marriage pledge.
+Looks: Household riders search the seams at each move. Hunters let dogs nose the loads at the offering stones. Bek's nephew calls them off for news of his aunt.
+- The dogs follow the cloth back to the empty cushion.
+- The stitched letter drops into the pot when the chimney comes down.
+- The envoy names the embroidery as his marriage pledge.
 
 ## The Forge on the Run
 Iron Hoof | Red Threshold | a pair of marked tongs | 4 | 195

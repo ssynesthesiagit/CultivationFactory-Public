@@ -11,7 +11,7 @@ trades: Buy a season's light in a bladder or get your boat painted for the price
 
 # People
 - Tsuyuhiko | The Chin Shelf | At 44 the wick master has yellow soles and a fine beard he keeps tucked in his collar. | He promised smokeless lights for the visitors from Breath Beach. He offers two suppers for someone to burn a trial wick under white paper tonight.
-- Kanomori | The Swimming Garden | The boat painter is a square woman of 56 who holds a brush in each hand and points with her chin. | Her red runs in fresh water. She offers a coat of blue on any hull for a porter to exchange three pots inland before the rain.
+- Kanomori | The Swimming Garden | The boat painter is a square woman of 56 who holds a brush in each hand and points with her chin. | Her red runs in fresh water. Three captains go home tomorrow with the wrong crest underneath. A coat of blue if you keep them at sea through the rain.
 - Namino | Shrine of the Blow | At 73 the keeper is a damp little widow who wrings her sleeves into the same bucket all day. | She has found a comb tooth in the spout and pays 3 CC for a swimmer to feel along the crack for the silver back.
 - Ichifusa | The Cold Tongue | A cook of 31 with great red ears, he cuts a serving exactly as thick as the customer's little finger. | A boat crew has sent its biggest man for all twelve dinners. He gives free ends to anyone who brings the others along in person.
 - Haruoki | The Swimming Garden | The pool boy of 16 has white eyelashes and likes to come up under the glass with his mouth open. | He saw a landlord washing a square of hide at dawn. He wants a reader to copy the mark from memory for half the reward.
@@ -32,7 +32,7 @@ Against: The Cotton Soles | Long wicks leave a stripe of smoke across the painte
 With: The Cotton Soles | Their fine cotton makes the only brush that gets between the scales of a painted carp.
 
 # Goings
-- A goose has taken the mustard peg out of a diner’s nose.
+- A widow douses the grave lamp. “He's found his boat.”
 - A man with half a moustache has come to the pool to see how the other half looks from below.
 - Six widows have agreed to walk to the graves at the pace of the seventh.
 - The spout has returned a cupful of water with two white petals in it.

@@ -19,8 +19,8 @@ trades: Buy a sole by the mile and sell the print of a winning foot before the d
 # Powers
 ## The Clay Feet
 a potters' family | the sale of race prints | Fan Shumei | 2
-After a close finish the family carries the whole bed up the hill in squares. Backers come down with string to measure the strides. The winner gets a little baked foot to hang over the door.
-Secret: Fan needs Lei to let her sell prints of his new studded soles before the visiting riders go home. She has paid the water carriers to keep the clay soft enough to take every stitch in the pattern.
+After a close finish the family carries the whole bed up the hill in squares. Backers come down with string to measure the strides. The winner gets a little baked foot to hang over the door. Lei steps into freshly watered clay.
+Secret: The Fan clay pits will pay for the judge of distances. Lei gets a share in the soft clay at the finish if Fan may sell the stud marks to visiting riders before they leave.
 Against: The Turned Toes | Lei rubs out any clear impression of his stitching.
 With: The Turned Toes | Lei fits runners from the casts and sends their admirers down for copies.
 
@@ -33,10 +33,10 @@ With: The Clay Feet | The guild buys cracked casts to wear down sharp knots befo
 
 # Goings
 - A backer has laid a length of wet string out to shrink beside the broth fire.
-- A goose has walked the whole Yellow Bed in the favourite's lane.
-- Two runners are exchanging right shoes through a hole in the hedge.
-- A rider wants his horse tried on the little wooden slope.
-- The bucket men have voted to count the water in their shoes.
+- Earth keeps the finish. A runner must leave a heel in the clay.
+- A girl runs barefoot to spare her father’s name. No print sells.
+- A judge still takes the times of the vanished mule race.
+- A victor dusts the loser’s soles before his own.
 
 # Schemes
 ## The extra stride

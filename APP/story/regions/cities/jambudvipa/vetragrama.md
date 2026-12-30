@@ -1,7 +1,7 @@
 # City
 name: Vetragrama
 size: town
-trades: Buy a crook fitted to your elbow and sell the worn foot of your old stick to a reader of roads.
+trades: A stick grows old in your service. Road readers will pay for the foot when you get a new crook.
 
 # Places
 - The Cane-End Trays | Thousands of cane ends stand in trays of sand. For 1 CC the reader matches the grit in yours to a road and names the last inn.
@@ -36,7 +36,7 @@ With: The Cane End Readers | Their trays tell a fitter which roads eat through s
 - A cook is serving lentils through a crook that closed round her ladle.
 - Marupeli has sorted the schoolmaster's heels into a tray marked indoor journeys.
 - Two bedfellows are using the same kiln weight to crack their nuts.
-- A fitter has put a double tusk on the step of the bursar's cart.
+- A veteran's stick has bowed to the man who broke her knee.
 
 # Schemes
 ## A road through the brass

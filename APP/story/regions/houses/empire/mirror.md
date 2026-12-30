@@ -3,7 +3,7 @@ name: Boiling Mirror
 order: bathhouse
 size: small
 line: Their hot baths leave enemies too limp to fight. There's a general soaking his knees beside the woman sent to kill him.
-creed: We give a general and the man who carries his chair the same hot bath for the same copper. First they have to tell a copper trumpet every secret they've got. You'll learn to turn their words to ash in the steam. We sell the ash by weight. On a good day one general pays for a lot of baths.
+creed: Pressure Points goes on the low Wood roll. Smoke goes even lower in Water. A general undressing here calls us Doctor all the same. You'll learn to ease his knees and turn what he tells the trumpet to ash. His bearer gets the same bath for a copper. Often we get a better price for the bearer's ash.
 law: Tell all your secrets before you get into the water.
 trial: Get into the hottest pool with five other people. You can't leave until all six of you have said your worst secret aloud. You'll earn a striped robe, a bed above the pipes and the job of bringing fresh towels.
 host: a broad woman with black iron thumbs and a very pink face
@@ -22,31 +22,31 @@ wants: plants
 Auntie Jin of the Pegs | A tiny woman of 64 with a shoulder yoke of boots. She recognises a regiment by the wear on the heels. | She knows which officers came here together on the night the garrison mutinied. She kept their muddy boots and will give them to the judge if he lets her son come home from exile.
 One long flight of wet steps climbs the lip of a crater south of Luzhen. A line of washing runs all the way up it. At the very top they sell a look at the lake for a copper.
 - The laundries pay for clear skies until noon, so the weather sellers keep the farmers' rain tethered above the springs until dinner.
-- When an official arrives the towel sellers race up beside his chair to measure his head before he can borrow a towel.
+- An official gets his head measured on the steps. Appointments pays for the size of the hat he wore on the way up.
 - An old soldier sells a seat on his back for the slide down and collects the money at the bottom.
 
 # Places
 - house | Boiling Mirror | A low spill of tiled roofs down the inside of the crater. Where the wind lifts the steam there are people in striped robes running across duckboards with their clogs in their hands.
 - start | The Last Dry Step | A long room over a clog shop with a pair of shoes under each bed, toes towards the stairs. The landlord keeps a bucket of hot pebbles to put in cold ones.
-- gate | The Mouthpiece | Six copper trumpets stick out of the wall. Each bather speaks their secrets into one. An attendant rolls up the paper lining full of ash and puts in a clean sheet.
-- market | The Weighing of Ash | Each sealed cake of ash holds a bather's secret. Burn it and the smoke repeats the words in the speaker's voice. Buyers have only a trade and a year to go by.
+- gate | The Mouthpiece | Six copper trumpets take confessions. An attendant rolls the ash up in paper and lines one afresh. After a spirit talker the smith fits a new lip.
+- market | The Weighing of Ash | The Yao have leased the ash scales. Buyers bid in daylight through a slit just wide enough to admit a thumb and its shadow.
 - hall | The Big Squeeze | Ding lays out the day's duties on the warm end of a long stone bench. At the other end Xu hears complaints while a bone setter works on the complainant's back.
 - mat | The Warm Boards | Across the boards of the drying loft run lines of fresh white paint. Each sleeper has one stripe to stay in. A narrow fellow can make a little by letting out the edges.
-- books | The Steam Copies | Polished plates of black stone hang edge on to the door. A breath brings the lettering out. For the longer works two readers take turns keeping the stone fogged.
+- books | The Steam Copies | Two readers take turns breathing the letters up on black stone. Weather pupils pay craft dues for the rain that runs off the longer works.
 - chamber | The Whistling Cork | For ten merit a night one can sit above a steam vent in a cedar tub. Keep the steam under the seat with a steady breath and it will bear the whole weight of the body.
 - ring | The Soap Flags | Big squares of red stone, well soaped, slope gently inwards to a drain. On the rim sit the bone setters, tapping their iron thumbs on the flags to call for the next pair.
 - yards | The Weather Lines | Wet sheets belly out on ropes over the springs. A pupil with a willow switch drives a small cloud along each rope towards a waiting customer with a painted map.
-- kitchen | The Egg Spring | Diners lower eggs in string bags into the hot spring and sit on the loose ends. People who doze off sometimes wake to an empty bag.
+- kitchen | The Egg Spring | The Lei get eggs cooked in the shell. A boy holds a little cloud over each to cool it all the way to the yolk.
 - more | The Look Ahead | The green lake in the crater shows people their own faces years from now. Stay on the boards. The water is acid and eats through a copper before it reaches the bottom.
 - more | The Six Chins | The hottest bath in the house has six hollows for the chin round its stone rim. Before the first customers arrive a washerman walks round it dropping in the collars of particularly dirty shirts.
 
 # People
 - host | Baths Mistress Hu Pang | The Mouthpiece | Fifty-six, broad and pink, with jointed iron sleeves on her thumbs. She talks very loudly to people who still have water in their ears. | The lake showed her an old age spent setting joints with bare thumbs because nobody could take her place. She has ordered a second pair of iron sleeves for a pupil strong enough to relieve her.
-- clerk | Clerk Ding Damp End | The Big Squeeze | A cheerful man of 27 with a high forehead and a fringe of wet hair he smooths up after every bow. | He sells the names of customers who book a private bath to confess a murder before they commit it. He wants someone to bring a warning to the general who just arrived.
+- clerk | Clerk Ding Damp End | The Big Squeeze | A cheerful man of 27 with a high forehead. He walks round the Lei table cracking eggs with the butt of a brush. | The Lei claim every drop that falls on the slope. He needs a witness to rain inside a shell. Weather will have to admit the baths can make their own.
 - judge | Old Xu Straight Back | The Big Squeeze | A man of 78, straight up to the neck, which goes off to one side. He invites everybody to come round where he can see them. | He saw himself in the lake with a bone setter behind him ready to break his neck. He hears cases against the wall and asks every new hand to watch the door.
 - inn | Clog Father Niu | The Last Dry Step | A man of 44 with remarkably short legs and a great rolling stride. He offers an arm on the stairs and takes a tip at each landing. | He owns a pair of clogs that cover the whole street in one stride. His old partner wants them back. Niu means to hide them under a guest's bed tonight.
 - mate | You Little Rain | The Warm Boards | A stocky girl of 19 with a loud laugh and a head of crisp curls that will stand up to anything short of a thunderstorm. | She owes a village a wet afternoon. She spent their cloud on the funeral of her dog and wants a hand stealing another from the laundry.
-- mate | Fat Shoulder Pei | The Warm Boards | A one-time chair bearer of 35 with a thick pad on his left shoulder. He turns that side to people who want to talk. | He overheard a passenger ordering a murder. He wants someone to help him reach the intended victim before he has to confess what he knows at his first bath.
+- mate | Fat Shoulder Pei | The Warm Boards | A one-time chair bearer of 35 with a thick pad on his left shoulder. He turns that side to people who want to talk. | He heard a murder ordered from his chair poles. He turned in his own ash as evidence. Now every bearer in town has to swear he can't read.
 - mate | Shan Baoyue | The Warm Boards | Twenty-three, narrow, very neat, she can fold a towel into any animal a customer likes to name while carrying on a conversation. | The magistrate has seen a wolf behind him in the lake. He wants a towel folded in its likeness to show his huntsmen. She needs a second witness because she saw a man there instead.
 - master | Uncle Smut Qiao | The Weighing of Ash | A bald little man of 60 with a fine grey moustache that gets longer on a busy day. He sneezes into a paper bag. | He knows the smell of a secret through its wrapper. He recognised his wife's cooking in a lot of thirty murder confessions and needs money to buy hers before the magistrate does.
 - master | Mistress of Showers Bian | The Weather Lines | A woman of 42 with very long arms and a permanent squint from looking up. She gives the weather in terms of what to wear. | She made a cloud to water her father's cabbages. Since his death it has followed men wearing his sort of hat. She wants to bring it home before it rains on a wedding.
@@ -94,7 +94,7 @@ Leaves: She takes back the iron thumb and pays for a last visit to every patient
 The Weighing of Ash | Way of Smoke | 10
 He burns a cake of ash and teaches the pupil to steer the smoke through the eye of a needle before it speaks. For the first few weeks they practise on small thefts from kitchen cupboards.
 Takes: A hand who caught a bit of gossip coming out at the wrong end of a chimney and brought it back whole.
-Says: "Keep your mouth shut for this bit. I got a very nasty divorce in mine."
+Says: "Smoke sinks. Hold your breath or you'll have a magistrate's youth in your teeth."
 Forbids: Smoking a pipe anywhere near a sealed cake.
 Leaves: He burns the cake holding the pupil's first confession and guides the smoke into the empty chimney so nobody hears it.
 
@@ -132,8 +132,8 @@ Match the things that fall out in the wash to the deep pockets in which they wen
 
 ## Roll the ash
 The Mouthpiece | 3 | Sleight of Hand
-Roll the trumpet linings with the ash inside and seal them before a stray spark can make the secrets speak.
-- A round of applause comes from the stool. For once the man who changes the papers can go home knowing only what he knew at breakfast.
+Roll the ash tight before the trumpet cools. A confession heard by a licensed hand can be called for in court.
+- A judge leans close enough to singe his brows. The roll goes on the scale with his own complaint inside it.
 - A thin streak of soot crosses {name}'s nose. Every time they sneeze somebody learns a little more about the magistrate's second house.
 
 ## Run the wet flags
@@ -168,8 +168,8 @@ A soldier must choose tonight whether to march tomorrow with his injured knee. T
 ## A handful of good weight
 The Weighing of Ash | 4 | 1
 A heavy customer is due and the bench for rubbing down bathers rocks on one short leg. {master} wants {name} to find a sealed cake of ash just thick enough to wedge underneath. Whoever breaks a seal loses a week's wages.
-- The only cake that fits holds the customer's confession. He has brought a hammer to destroy it before his wife bids.
-- The price ticket would fill the last gap. Its owner needs it to claim the cake and threatens to turn the bench over to get it.
+- The seal belongs to Appointments. Under the bench it will stamp the guest's heel. His rival has brought a clean sheet of paper.
+- The ticket fits. A Yao buyer wants it back before the wet boards show what he bid for his own master's confession.
 - A widow promised to bury that secret with her husband. She will wait for the next customer to leave if somebody helps her dig the grave tonight.
 
 ## A last run down
@@ -299,6 +299,6 @@ Its rule: Wear padded clogs on the way down to Towel Street and replace every cr
 - The partner stole the deed from the widow. She wants him to hear her husband's voice and lose his nerve. He will return it if he thinks the dead man can name the hiding place.
 
 # Corners
-- Behind the clog shop a trickle of hot water keeps a whole row of cats on one narrow stone.
+- A boy still pours a ladle down the cold pipe to temper a spring that dried up in his grandmother's time.
 - At the third landing there is a towel horse with a very good head and four real horses tied to it.
 - Beside the ash stalls a woman burns her own confession a word at a time until she recognises her voice again.

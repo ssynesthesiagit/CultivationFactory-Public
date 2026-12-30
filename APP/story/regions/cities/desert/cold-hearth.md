@@ -7,7 +7,7 @@ trades: A sack of runner coal buys a winter night beside a stove and the morning
 - Runner Tongue | A long tongue of ice runs right into the refuge and ends against a bank of rolled bedding. The first look costs nothing.
 - Back Stove | Ten beds share one clay chimney laid on its side with the warmest place at the bend. A copper buys a turn.
 - Soup Window | Guests push bowls into holes in the stove wall and pull them out by strings when supper boils. Two can share a place for 1 CC.
-- Coal Rose | Women dry black roses of wet coal dust on the outer wall where the sun reaches at noon. Stay out of the way and watch for nothing.
+- Coal Rose | Women dry black roses of wet coal dust on the outer wall where the sun reaches at noon. Watch free from the shade. Step out and you block the kiln.
 
 # People
 - Nori Bel | Runner Tongue | At 35 the head of the Ice Shoes has a silver cap on one thumb. She calls strangers by the names of old friends. | She is teaching a niece how to get her own sledge out from under the bedding. There is a pair of spikes for anyone who stays till dark.
@@ -54,8 +54,8 @@ Since: The last run brings a bath for the drivers.
 
 # Matters
 ## Someone has run all the way from Soup Window to tell {who} that somebody pulls back on the soup string. They want a second opinion. They have come to ask {name} to tie a spoon to the line and see where it goes in full view of Kelu Tem. For the trouble they offer 4 CC and a pair of spikes. Unless someone settles it by dusk, the cook will brick up the hole.
-- A hungry guest opposite has tied the two dinners together. There is still time to catch it happening again.
-- A rat has learnt to wind the string round its nest. One of the hands saw it happen and can show where.
+- The guest opposite tied the dinners together. His hands shake. He wants to feel his dead wife pull as she used to.
+- A rat has woven the string into a shroud. The grave below has a line to every supper.
 ## {who} brings a coal rose from Coal Rose. They say one rose burns blue and leaves a silver skin. They want {name} to burn one petal outside under a clean pan with Meru Doru. The pay is 3 CC and a bed roll. If they have to wait another hour, a host will put the whole batch in a sleeping stove.
-- A smith dropped foil in the dust and wants it back. The first customer of the day can swear to it.
-- The rose came from a seam that gives off sickening fumes. Ask the last person there before breakfast for the rest.
+- A smith filed his mother's name off a hire plate here. A few strokes still show in the foil.
+- Miners chew silver leaf to warn of bad air. This rose holds the last mouthful of the missing shift.

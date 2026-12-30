@@ -54,7 +54,7 @@ See: At Many Roofs you watch porters carrying long rolls of matting across a gan
 Closer: Get below the gangway in a punt. For the length of the missing board there are no feet above you. Ask a porter to carry something small enough to leave his knees in sight.
 Way: Carry the tail of a roll or make the crossing alone in your lightest clothes.
 Inside: Your knee rises to step over a hole and meets your chest on the far side. For one cold blink you have no shin at all. A swinging bale passes through the place your belly ought to occupy. Your feet come down together well beyond the last nail in the board.
-After: The porters admit the fish are for a running bet. Shrimp pays very well.
+After: They count the catch aloud. Counting porters would be asking for a loss.
 
 ## Sela's Cracked Gourd
 squall sale | town | storm | version Vessel-Bound Weather Scripture
@@ -94,7 +94,7 @@ See: At Breastbone you have to stoop to get through a doorway you walked through
 Closer: Press a shaving back against the cut. A fine red fringe reaches out for it from the bone. Watch the way it branches when the carpenter moves his bucket along the beam.
 Way: Spend the night propping up the roof or help coax the new tip clear of the doorway.
 Inside: Your fingertips itch under the nails. Each little red branch takes a finger for its own and runs ahead of it into the air. You bend your hand back from the wrist. A spray of new bone curls up over the door in a white fan and splits the bucket neatly down the middle.
-After: The carpenter sets out a bucket of paint in hopes of a blue room.
+After: The whalers want a vote on which way the house swims.
 
 ## The Amber Steps
 wake race | wild | storm | technique tianxia.aspect.air
@@ -102,7 +102,7 @@ See: At Far Tooth the buyers race uphill carrying stools over their heads. You h
 Closer: Look at the slowest buyer. She holds her stool sideways with a little square of cloth between the legs. Follow her up the steps and feel where the wind comes back inland.
 Way: Carry her samples to the top or give a winded runner a hand on the steep bit.
 Inside: Your coat hollows against your spine. You turn one shoulder into the hollow and the cloth fills with a bang. A hard palm of wind comes up under your hip. You skim a whole flight of steps with your toes just brushing the stone and land among a pile of expensive stools.
-After: A buyer offers you the price of good amber for your coat.
+After: “Fine sail, you louse.” She feeds you the best cut of fish.
 
 ## The Sand That Rings
 sounding grease | water | any | technique tianxia.aspect.earth

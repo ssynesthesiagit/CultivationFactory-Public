@@ -1,7 +1,7 @@
 # City
 name: Jalasreni
 size: town
-trades: Buy a wedding garden small enough to live on what runs off a jar lid.
+trades: A jar lid waters a bridal garden if the right name is sung at the well.
 
 # Places
 - The Lid Fields | Little trays of onions stand under tilted jar lids all along the lane. A copper buys a sprout and a morning's shade.
@@ -10,7 +10,7 @@ trades: Buy a wedding garden small enough to live on what runs off a jar lid.
 - The Green Thread | Gardeners lay cotton wicks from kitchen shelves to window boxes. Hire a thread minder for 3 CC while the household sings.
 
 # People
-- Ammuleri | The Green Thread | A gardener of 60 with green eyebrows, she speaks very slowly while feeding cotton through a hollow thorn. | Her best wick has begun to run uphill into a neighbour's cupboard. She offers a box of seedlings to trace its end.
+- Ammuleri | The Green Thread | A gardener of 60 with green eyebrows, she speaks very slowly while feeding cotton through a hollow thorn. | Her wick runs uphill into a neighbour's cupboard. A box of seedlings to hear whose name he sings to it.
 - Kadiruppan | The Dust Wedding | At 45 this long-legged marriage broker wears padded knees and joins both families in mourning a broken pot. | He needs a couple to demonstrate a safe descent before today's match. He pays 4 CC and supplies the pads.
 - Velmari | The Apron Stones | A slate spirit of 73, she has white veins across her cheeks and hates being asked about rain. | A dry apron left seven wet marks on her stone. She offers a free reading to anyone who brings the wearer back.
 - Pulladan | The Lid Fields | A stooping grower of 28 with onion breath, he wraps every purchase as though it were a wedding jewel. | His bulbs are sprouting in storage. He offers a quarter of the crop for a night watch beside the wall.
@@ -36,7 +36,7 @@ With: The Window Roots | The brokers get fresh earth to cushion falls and return
 - An onion with roots in three windows has been entered for three separate prizes.
 - A groom has asked to make the descent in the shoes he expects to inherit.
 - The slate reader is drying an apron with the outline of a very small eighth mouth.
-- A talking pigeon has offered to take the high end of a wick for a share of the sprouts.
+- The bride has left her garden under a leak. The well singers want to hear her claim to it.
 
 # Schemes
 ## The green bridal stair

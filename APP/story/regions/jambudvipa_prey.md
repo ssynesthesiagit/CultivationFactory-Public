@@ -17,8 +17,8 @@ See: A grey ferryman and a broad young man have a boathook apiece. Between them 
 Lead: Pavan Navik | A man of 68 has a raw patch on each shoulder. | He is dragging for the body of his partner before the Stern Brothers give her berth away.
 Load: Six strings of ferry money lie loose beside a heavy bronze diving mask. Any inn wife will change the copper for a share.
 Whose: The Stern Brothers own the boat and every fare since dawn. They put the next two crews on the banks at sunset and pay a silver tael for a name.
-- The young man gives up his hook gladly if someone will take a turn below.
-- The drag rope has caught a ferry chain and the current is pulling the gunwale under.
+- The young man will trade places with a diver. His vow to her ends at the river bed.
+- The ferry chain grips the hook. It wants the arrears on her crossings paid before it lets her up.
 
 ## The Last Cut of Cane
 field sledge | open | Ikshuvana | 4 | 0 2 | 24
@@ -63,7 +63,7 @@ Lead: Mina Jangade | A woman of 24 has a needle tucked through one earring. | Sh
 Load: Each hawser takes two people to lift. Four bronze tow rings lie in a bait tub. The Mat List buys gear for unlicensed crews.
 Whose: Mina and her three cousins own equal shares. They borrow a racing boat from the Mooring Flock on landing and offer a gold tael for a name.
 - A ship offshore has already taken the far end of one hawser and begun to drift.
-- Mina left the slit to watch a cousin who has twice tried to cut the other rope loose.
+- Through the slit Mina watches a cousin twice sworn to free the ship if it asks.
 
 ## The Pots That Float
 reed raft | water | Tumbapura | 2 | 0 2 | 15
@@ -81,7 +81,7 @@ Lead: Vani Telikar | A woman of 47 wears a brass ladle at her hip. | She starves
 Load: Thirty silver bowls, six covered dishes and two sacks of good rice sit above the waterline. The Mud Aprons buy kitchen silver by weight.
 Whose: Vani owns the floating kitchen outright. She sends her four partners to search the next landing at once and offers five gold taels for a name over dinner.
 - A tenant hanging from a meal cord can open the kitchen hatch from below.
-- The rice has drawn a school of carp big enough to tip a small boat.
+- The carp have voted to take the kitchen in tow. They want the cooks tried for short measure.
 
 ## Sandals for the Missing
 coastal packet | sea | Sindhuvara | 6 | 2 5 | 130

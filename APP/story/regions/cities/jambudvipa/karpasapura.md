@@ -1,7 +1,7 @@
 # City
 name: Karpasapura
 size: town
-trades: Bring old quilt filling to be teased out and buy a winter coat by the number of cold nights it will stand.
+trades: A winter coat sells by the cold night. Hear a cough on the cotton floor and the bidding ends.
 
 # Places
 - The Bow Court | Great bows hang from the rafters over heaps of old cotton. A stroke on the string sends the lint up like startled pigeons. A quilt costs 3 CC to fluff.
@@ -10,7 +10,7 @@ trades: Bring old quilt filling to be teased out and buy a winter coat by the nu
 - The Quiet Pie | A woman sells lentil pies in a courtyard lined with quilt scraps. A copper buys a pie and the pleasure of hearing the crust break.
 
 # People
-- Puvatti | The Bow Court | A bow mistress of 48 with long wrists, she plucks a visitor's sleeve to judge its stuffing. | Her best string broke against a brass button hidden in a quilt. She offers a new lining for the coat it came from.
+- Puvatti | The Bow Court | A bow mistress of 48 with long wrists, she plucks a visitor's sleeve to judge its stuffing. | A brass button broke her bowstring. A new lining to find the coat. The widows still sew a button in for a dead man's share.
 - Maruttil | The Cold Man | This demon tailor of 65 from a family of judges has a forked chin and never rounds a figure down. | He owes the ice man a winter coat and the man keeps growing. He offers 5 CC for a witness to a final fitting.
 - Niruvai | The Blue Sneeze | At 27 this blue half-spirit washes veils and speaks very slowly to give her customers time to breathe. | She sees a red thread in every sneeze from the court. She pays a copper for each stool traced to the same bale.
 - Appuleni | The Quiet Pie | A talking civet of 36 with a floury muzzle, he crimps pies and listens gravely to complaints. | Somebody has packed the wall with pie wrappers. He gives lunch for help opening a seam before the oil spoils the cloth.
@@ -36,7 +36,7 @@ With: The Cotton Archers | Only the bows can separate old stuffing from the knot
 - A bow hand has played the price of a quilt on three strings.
 - The stone man has a pillow of folded complaints under his neck.
 - A customer has sneezed a perfect white circle on the blue cloth.
-- The pie court has fallen silent to hear a very small crust.
+- A pie seller has coughed. The spinners put down their forks.
 
 # Schemes
 ## The second winter

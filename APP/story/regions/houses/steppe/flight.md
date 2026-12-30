@@ -295,5 +295,5 @@ Its rule: The lodger must wake at every change of watch and call out the names o
 
 # Corners
 - Beneath a flap of the last tent the shepherds feed the youngest lambs out of the spouts of two cracked teapots.
-- At the far end of the Stirrup Line old men sit on their saddles and argue about the pitch of iron.
+- Old men at the Stirrup Line dance sitting down. A flight of arrows turns with them.
 - In autumn the cooks leave the lid on the one meal nobody comes for. The whole camp is watching the cranes leave.

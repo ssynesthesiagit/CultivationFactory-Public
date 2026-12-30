@@ -17,7 +17,7 @@ Seen: At noon he sleeps through a wine auction with his head on the sack. A woma
 Seen: He wakes and shakes his head. She gives him a drawing of a window and he folds it round the last of his rice.
 Cover: He can carry two men's loads for the Brass Yoke and lives on the four coppers paid to one of them.
 Knot: He sold the first flight to Veni. He now brings her men who still dream and splits the introduction penny with their bunk mates.
-Wants: Take him to a high window with a red sill. He wants to see if he'll know it with his eyes open.
+Wants: A porter from outside the dome to argue that a bunk comes with the air above it. The bunk mates want a share all the way up.
 Says: "I used to get up looking forward to going back to bed. What's that worth?"
 Knows: The auction yard weighs a stall with its roof on. Take the cloth down before the clerk comes round and save the price of a meal.
 
@@ -27,7 +27,7 @@ Seen: A little wind comes out of his mouth. She catches it in a jar and a patch 
 Seen: She offers him a look at a drawing of a window. He turns it round twice and asks which way up it goes.
 Cover: She draws dreams cleanly enough for a court hearing. The cart families give her first call on the morning arrivals.
 Knot: Pava finds her sleepers. She sells to Malli by the jar and has begun keeping a copper aside for men who come up empty.
-Wants: Find a buyer for a flight that ends against a closed shutter. Her usual customer has started insisting on a view indoors.
+Wants: A dream willing to give evidence about where it began. The gate wants duty on the view from the window.
 Says: "Once I put my finger down you won't remember why you wanted to keep it. Take your time."
 Knows: A buyer can hear the auction yard's little weighing bell through wax. It rings twice on a day the cart captain is buying on her own account.
 
@@ -37,7 +37,7 @@ Seen: At dinner she pays a porter to describe the backs of houses on a street wh
 Seen: A jar opens in her bedroom. For a moment the servant sees himself far below holding a frame up to the sky.
 Cover: She fits shutters for rich houses near the Nine Benches. Her own house has a different view from every bed.
 Knot: She bought Veni's first flight and pays Kelu for the first hearing of anything from the forest with a window in it.
-Wants: Find the house with a red sill and a view of nine gates at once. She has bought the land under four wrong answers.
+Wants: A rival bid for the window. She agreed to the first price and the seller has been afraid to fall asleep ever since.
 Says: "You can see my own roof down there. I want to know who's looking at it."
 Knows: One gate bench takes a dream of a view as evidence in a dispute over height. The dream must still be sealed when the clerk arrives.
 

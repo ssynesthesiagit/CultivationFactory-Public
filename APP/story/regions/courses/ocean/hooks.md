@@ -54,3 +54,31 @@ Truth: An anchored link can oppose a sudden pull or fall. A force strong enough 
 Lesson: Pan tips the raft under a model hull. Sen Tuo anchors the link as the hull starts to roll. It stays put until Raku shifts a second sack of iron to the low side. The whole load slides. They empty the model, brace it with timber and try the tilt again before anyone goes underneath.
 Set: Build a brace that will catch a model hull if the anchor gives under a second load.
 Gives: to recognise the instant a shifting wreck needs an anchor
+
+## Madu Pell
+Manner: He comes to class with a live coal in a wet wooden cup. He asks who wants hot tea under the wharf. A great many hands go up the first morning. Then he explains how the fire gets there.
+Before: He plugged a hole to keep air in a sinking ship. When help came he found the crew next door had been pushing a breathing tube through the hole for him.
+Holds: Somebody has to feel along the far side of a leak before you stop it. A finger in the hole settles the question of who gets the air.
+Of others: He has Ni Sao teach the families how long to wait between knocks. He once spent a whole dive answering a woman who was still knocking out her question.
+Class: Ling Ai offers to take the coal all the way under the boat. Sen Tuo agrees to watch from the wharf if Madu will show him how to tell a dropped coal from a diver in trouble.
+Year: He wants a breathing tube through every patch on the rescue boats. He spends spring collecting the old plugs. Over summer the class fits a pipe through each. At year's end two crews will trade air under the wharf while the families on shore watch the bubbles.
+### A Leak in the Cup
+Truth: You can feel a little water quite near you even when the wood between you keeps it out of sight.
+Lesson: Madu puts his cup down on a dry board. Sen Tuo looks for a puddle and pronounces it sound. A hiss comes from inside. He closes his eyes and feels for the water in the wood. A thin wet line runs up a split to the coal. He picks a better cup by touch.
+Set: Have the boatman wet the inside of a plank and find the damp end from below.
+Gives: to trace water through a seam before it drips
+### Fire Below the Wharf
+Truth: You can turn water aside for a little while and keep a dry hollow in the middle of it.
+Lesson: Ling Ai lowers the cup into the pool. She holds back the water on every side and a wave goes straight over the top. Madu gives her another coal. She closes the hollow above her hand before she dips it. The men on the dry seat can see their toes by the glow.
+Set: Carry a scrap of dry paper under a floating board and bring it out fit to write on.
+Gives: to keep a small load dry under water
+### A Passenger in Boots
+Truth: A current you shape can carry a willing neighbour a short way with it.
+Lesson: Raku sends a stream under the boat. Sen Tuo hangs on to the ladder and the stream takes his loose boot. Raku fetches it back and lets him try the pull with a hand first. When Sen Tuo nods and lets go he slides neatly up beside the dry seat.
+Set: Take a passenger from the ladder to the boat and let them choose the moment to leave the rung.
+Gives: to bring a nervous swimmer through a narrow opening
+### Tea for the Other Crew
+Truth: You can share the breath of water with companions. Under its care they can swim as easily as they walk on land.
+Lesson: Madu sets a kettle under the next boat. Raku dives with the pipe and runs out of breath before he can feed it through the patch. Ling Ai shares the breath of water with him. They stay down to fit the pipe together. Madu blows through it and the kettle lid jumps.
+Set: Take a partner below to fit a tube from opposite sides of a board. Stay to hear the air come through.
+Gives: to give a crew time to work together under water

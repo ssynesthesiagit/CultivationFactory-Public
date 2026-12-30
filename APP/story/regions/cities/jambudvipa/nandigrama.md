@@ -1,7 +1,7 @@
 # City
 name: Nandigrama
 size: town
-trades: Buy a matched pair for the plough and hire a singer to teach them both to turn at the same word.
+trades: Oxen listen to the singer before they look at the yoke. Buy a pair that knows the same song.
 
 # Places
 - The Crooked Acre | Six furrows run round a stone kitchen where a widow still cooks. For 2 CC a buyer can try a team round all six bends.
@@ -10,7 +10,7 @@ trades: Buy a matched pair for the plough and hire a singer to teach them both t
 - The Hollow Sill | A hatch under the inn threshold opens into a cellar with six beds at 1 CC each. From below one can count the lame by ear.
 
 # People
-- Maruvalli | Ear Lane | A singing mistress of 51 with a split lip, she gives even her shopping orders in pairs of notes. | She borrowed the price of a screen from the ploughmen. She offers a week's lessons to anyone who can get their demand put back until harvest.
+- Maruvalli | Ear Lane | A singing mistress of 51 with a split lip, she gives even her shopping orders in pairs of notes. | The ploughmen want their screen money. A week's lessons to get her till harvest. The oxen have only learnt the turn that takes them home.
 - Karuddan | The Crooked Acre | A white bull of 34, he lets out trial ground and speaks very slowly to anyone carrying a whip. | He has worn the inside hoof down demonstrating tight turns. He offers 5 CC for a substitute willing to work beside a nervous buffalo today.
 - Ilaveni | The Chin Rest | A demon of good family aged 68, she stirs the gruel with a silver rod and eats standing up. | A customer has left a gold nose ring in the salt. She will feed anyone who finds the owner before her creditors come to weigh the spoons.
 - Tolavan | The Hollow Sill | The innkeeper is a lean half-spirit of 29 who can put his ear through a board. | He heard a fifth hoof fall between every four last night. He offers two beds for help following the prints through the dung before sweeping.
@@ -36,7 +36,7 @@ With: The Two Calls | A good demonstration song sells a team and earns the teach
 - Two oxen have come to Ear Lane with a driver they want taught to listen.
 - A lodger has put a cup against the ceiling to hear how much his team fetched.
 - The salt cook is feeding a toothless bull through a length of hollow cane.
-- Twelve old oxen are rehearsing a lady's name in the wrong key.
+- Twelve old oxen are singing down the man who means to sell them.
 
 # Schemes
 ## The seventh bend

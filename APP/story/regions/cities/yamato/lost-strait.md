@@ -10,7 +10,7 @@ trades: Buy a name that carries across water and a pair of cuffs that will keep 
 - The Tail of the Queue | A white rope along the street ends in a knot as big as a head. Hold it for a waiting musician and earn a copper a tide.
 
 # People
-- Narihisa | The Calling Tub | A caller of 49 with a chest like a bell, he speaks into his palm indoors. | His last three customers got the same landing back. He offers 5 CC to sit behind the blanket and copy down every sound independently.
+- Narihisa | The Calling Tub | A caller of 49 with a chest like a bell, he speaks into his palm indoors. | His last three customers paid to hear a village the lord says he saved. He offers 5 CC to copy the reply. His own roof answers from under the strait.
 - Taeho | The Elbow Shop | The gourd cutter is 34, a narrow woman who keeps her nails long for testing the shells. | A drowned clerk returned a pair full of dry sand. She offers a fitted pair for news of a dry beach below the wall.
 - Sakinosuke | The Shrine of Departures | At 70 the shrine keeper has pale lashes and counts the boats out on his knuckles. | He is down a boat and up a passenger. He promises a blessing for help matching the reed to the bundles at the barber's.
 - Otsugiha | The Tail of the Queue | The queue minder of 18 has rope marks on both palms and a remarkably firm handshake. | Someone has tied a second end to her line. She will pay a tide's earnings to anyone who can follow it through the waiting court.
@@ -32,7 +32,7 @@ Against: The Long Vowels | Calling the clerks away during fittings leaves the sh
 With: The Long Vowels | A caller gets the right clerk back to the right door for alterations.
 
 # Goings
-- A clerk has taken the queue knot home under the impression that it is his wig.
+- A widow bites down on the queue knot. Her husband's voice is asking her to sing along.
 - Two roofs are disputing the last syllable of a submerged village.
 - The fuller is rinsing a blanket with a list of landings sewn into the hem.
 - A crab has walked the length of the queue on the dry side of the rope.

@@ -10,7 +10,7 @@ trades: Sell a shortcut off the ball of your foot and buy a coat cut to leave a 
 - The Hot Pair | Two flat river stones come wrapped in cabbage leaves for 1 CC. Hold them against a bare mark and eat the leaves when the ink stops smarting.
 
 # People
-- Fusaeho | The Soft Crossing | The clay reader of 38 has strong thumbs and a habit of finishing directions with her toes. | She found a road ending in midstream on six prints. She offers a foot dressing for news of the missing ford.
+- Fusaeho | The Soft Crossing | The clay reader of 38 has strong thumbs and a habit of finishing directions with her toes. | Six prints end in midstream. Their owner paid for a road out of clan service. She offers a foot dressing to whoever can show her the far bank in his heel.
 - Noriyuki | The Moving Hem | At 56 the tailor has a tufted chin and cuts a perfectly round hole without looking down. | His dog has acquired a drawn hare that keeps running under its collar. He pays 5 CC for help coaxing it onto his wrist.
 - Kanegisa | The Shrine of Bare Soles | A keeper of 64 with pale ankles, she sits on her heels for hours without complaint. | A lifted print came home full of red earth. She offers new sandals to anyone who can trace it to the dyers' landing.
 - Mitsuharu | The Hot Pair | The stone seller is 23, freckled and quick to clap a pair together for a sale. | His cabbage leaves have taken an impression of a debt. He offers lunch for a witness before the cook puts them into soup.
@@ -34,7 +34,7 @@ With: The Wet Heels | The readers can tell which leg a traveller leads with befo
 # Goings
 - A porter has walked a new bridge into the clay backwards to sell the return journey.
 - The dog is chasing a hare round its own neck.
-- A hot leaf has paid for a second pair of stones.
+- A second pair of cuffs sprouts claws.
 - The keeper has set out a basin for a print due home from the salt road.
 - A bear window has been let out twice during one fitting.
 

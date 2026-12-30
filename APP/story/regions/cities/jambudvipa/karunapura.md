@@ -77,7 +77,7 @@ With: Lime Broth Fellowship | The kitchen will feed a file of archers at the dru
 # Goings
 - A pilgrim on Lime Jetty is trying to finish his broth before the clerk comes back with a second ladle and a pen.
 - At Triage Gate a prince has risen to offer a chair to the man the paving keeps sliding under it.
-- A buyer at the Upright Fair has walked a patient through the whole market twice and the patient has charged him for guiding a stranger.
+- A buyer has walked a patient round the Upright Fair twice. The patient wants the distance struck off the year in the laundry.
 - Six bowls of a veteran's blood have come under guard from Shonitakund and a scribe is trying to match them in pairs to the wear on two wooden heels.
 - A petitioner's friends have carried her to the rail sitting upright in a laundry basket to save their common slip for the bow.
 - Thirty shirts at Fold Pool have the same patch where the left shoulder wears through and a sister of the hospital has taken one to the gate.

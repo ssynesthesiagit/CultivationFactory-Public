@@ -41,7 +41,7 @@ Tells: Yan Diao pays for a bite out of the spit beyond the houses. He needs a po
 World: news | ocean, Little Bream | A man can tie up at his own window now. The first man to try it had to go out by the window too.
 World: price | jungle | salt 2
 World: news | jungle, Salt Wind | The hook where the salt boats lay is high and dry. The wet salt is going back into the creek.
-World: custom | ocean, Little Bream | At a new mooring the eldest hand leans out of the nearest window and tries to slap the mast.
+World: custom | ocean, Little Bream | At a new mooring try to slap the mast from the window. If you miss, leave a line for the hand who'll come home in the dark.
 Meet: ocean, wild | A great net full of live fish passes under the boat. A moment later a man swims up holding one end in his teeth. He spits it into the air towards {name}. "Tie it to anything!" Behind him the fish have begun to turn together. A ring of little white floats draws tight round the boat. | The fish follow the old current out of the borrowed bay at the turn of the tide. A loose corner will let them run clear of the keel.
 Meet: jungle, Salt Wind | A woman up a mast holds a basket of salt out level with {name}. Her boat stands on its nose against the new bank. Down in the stern her husband has begun to laugh. "He does that before he lets go," she says. "Will you take this or would you sooner have the man?" | He is holding the plug in a split plank with his heel. The basket carries the crew's entire pay for a trip inland.
 Meet: ocean, White Mat | Pei Lian sleeps with her cheek on her arm. Yan Diao taps the bench in front of {name}. She lifts her head. There is a blue hook on her cheek and another on her arm, the other way round. "I bought the bit on her face," he says. "What will you take to get me the bit on her arm too?" | The reversed print is the lost anchorage. A second pass round the same line would take his whole investment home to Salt Wind.
@@ -66,10 +66,10 @@ World: goes | Lu May | ocean, Black Steps
 World: news | jungle, Salt Wind | The well diggers have worn the points off their picks. Water comes by basket inside little pots.
 World: price | ocean | silver 1/2
 World: price | jungle | water 3
-World: custom | ocean, Black Steps | A hand going underground leaves a dry shirt on a peg outside with the price of a rescue sewn inside the cuff.
+World: custom | ocean, Black Steps | A hand going below leaves a shirt with rescue money in the cuff. The crew spends it on supper for whoever goes down after him.
 Meet: ocean, Black Steps | A line comes out of the hillside with a big loop tied in it. The old hand on the drum swears he sent it in straight. He puts the loop over a post and it lifts the post clean out of the sand. "Strong fellow," he says to {name}. A second line begins to slide between his feet. | The crew have tied both lines to a loaded ore sled. A man caught under the runners is tapping on the iron shoe of the one above him.
 Meet: jungle, Salt Wind | A bucket comes up flat on one side. A well digger lowers a little cup into it and offers {name} the first drink. The water tastes of new iron, he says. A second bucket comes up with the same dent. There is a wet knocking under the stone, very close to the soles of his feet. "Do we try the big hammer?" | The spring has found the underside of the new rock. A cut at the low edge can feed the pans, a hole here will lift the paving under the houses.
-Meet: ocean, any town | A money changer has nailed a silver lump to his counter. For a copper anybody may strike it once with his hammer and keep what falls. As {name} comes up a sailor gives it a smart blow and the counter splits. A curl of damp paper sticks out of the lump. The sailor puts his thumb on it. "What will you bid unseen?" | The lump is two halves of a mould packed round a digger's pay order. The order promises him another man's share of the next hill.
+Meet: ocean, any town | A money changer has nailed a silver lump to his counter. For a copper anybody may strike it once with his hammer and keep what falls. As {name} comes up a sailor gives it a smart blow and the counter splits. A curl of damp paper sticks out of the lump. The sailor puts his thumb on it. "What will you bid unseen?" | The lump is two halves of a mould packed round a digger's pay order. The order promises him another man's share of the next hill. The sailor thinks the curl is a sailing verse. He'll take the first bid from a friend and fight a stranger who reads over his hand.
 Asks: Has {name} brought the crews clear and traded the flooded mine back to its air shaft? -> 5
 Asks: Has {name} ended the exchanges by parting the seam or destroying the chart? -> A
 Else: 5
@@ -100,7 +100,7 @@ Else: C
 
 ## A. The last breath in the shop | end
 Tells: The old man's breath gets out with a sound like a kettle boiling dry. Bo Yun makes a little bow from the waist. Pei Lian sells the bench for passage money and spends the next years measuring every bit of shore she changed. People pay her well to say how deep to dig. In the evenings she paints the houses of the lower creek from either side. She always has to ask which side the ducks are on.
-World: custom | ocean, White Mat | A chart seller holds each sheet to a lamp and lets the buyer blow along the seam.
+World: custom | ocean, White Mat | A chart seller holds the sheet to a lamp. The buyer sings the coast on the near side. Stop him at the first wrong rock or answer for the wreck.
 World: news | jungle, Salt Wind | A boat will take a letter to the missing houses for the price of an egg.
 Later: The sisters' letters fill an oven to the top. At the bottom is the bill for the boat Nima sold, paid off in a fine hand a copper at a time.
 

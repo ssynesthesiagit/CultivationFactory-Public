@@ -297,4 +297,4 @@ Its rule: When the High Queen calls at the end of her hour the lodger must take 
 # Corners
 - In the stair god's niche a woman wrings out used head pads over his feet to keep him cool.
 - At the foot of the fifth tower a milk seller walks her pots a step ahead of the shadow.
-- A barber on the ramp shaves a circle at the crown for carriers who want their first pad to sit level.
+- A carrier is saving his first insult for noon. The barber tries it out on him and takes a little off the end.

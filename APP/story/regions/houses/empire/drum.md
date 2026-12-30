@@ -3,7 +3,7 @@ name: Drum Tower of the Loud Dead
 order: sect
 size: middling
 line: Two dead armies march past our town every night. One slip of the drumsticks and they turn up our street.
-creed: We'll teach you to lead the dead away from town with a drum. First you'll dance the whole march till your feet can keep you going when your hands give out. Both armies have followed the same dead drummer since the battle of Black Bell. Once every turn we leave a beat for her. Listen. There she is.
+creed: Music is a Metal trade. We pay by the skin. War pays us to see that both armies march past Skinner's Row. Dance the whole way first. When your hands give out your feet will carry you. Leave a beat each turn for the drummer who fell at Black Bell. Listen. There she is.
 law: When the great drum sounds, everyone must stop what they're doing and dance.
 trial: Dance on the great drum for a third of a night. Beat out the march as you dance, leaving one beat each turn for the dead drummer. Keep the soldiers moving and you get a scarlet waistcoat, a bed on hides and breakfast duty.
 host: a huge toothless woman in red with a fringe of little black curls
@@ -22,18 +22,18 @@ wants: beasts
 Short Rib Zeng | An ox butcher of 52 with a red ribbon on one horn of his chopping block. He cuts the customer's weight in ribs for weddings. | He sees the faces of dead soldiers in the oxen that graze on Black Bell. He spares the ones he knows. The ox just chosen for the victory dinner has his brother's face.
 Skinner's Row is the last street between Huangjing and Black Bell Battlefield. Lime pits soften hides at one end and ducks roast at the other. Doors swing both ways so a dancer can push through with a hip.
 - Before a hide goes on a drum the skinners tell the beast's history so the drummer knows what might frighten it.
-- At the first stroke the wine seller dances out into the street with the jar and the customers dance after him with their cups.
+- The watch still salutes the rear guard. The road ends in a turnip patch where it once stood.
 - The barber takes two copper in advance to finish a shave if the drum starts up and sends his customer dancing down the road.
 
 # Places
 - house | Drum Tower of the Loud Dead | Five red storeys on stout legs astride the road out of the battlefield. All five lean a little in the direction of march. Banners of dressed hide hang between the legs.
 - start | The Running Table | Candidates sleep on sliding benches beside the inn's long elm table. When the drumming begins the first kick sends the benches under the table to clear the floor for dancing.
-- gate | The Fat Gate | An arch of white ox bones where the road leaves the last of the lime pits. On either side a drummer sits in a tub beating the bottom with bare heels.
+- gate | The Fat Gate | A drum hoop spans the gate. A little slit at shoulder height admits the brass rule of the Music collector. Fat men come in sideways.
 - market | The Forty Skins | Buyers put an ear to each side of a hide and listen for the footfall of the beast it came from. A steady walker fetches more than a fine galloper here.
-- hall | The High Table | At a victory dinner laid fresh each day Min cuts the orders for work off a roll of hide. After dinner the colonel hears complaints and serves the two sides himself.
+- hall | The High Table | Min cuts the day's work from a hide at the victory dinner. The colonel serves both sides at hearings. For every goose foot the Game men point uphill he sets another chair.
 - mat | The Flea Beds | Great heaps of soft goat hides still warm from the last shift. A row of slippers points down the stairs and a row of heads hangs out over the banister for air.
 - books | The Long Gut | Pages of thin white skin sewn end to end and wound round the inside of a whole storey. To read the great campaigns a scholar goes round on a stool with wheels.
-- chamber | The Chest of the Ox | A room inside the ribs of the beast that gave the great drum its skin. Under each rib the heart takes a longer rest between strokes and sends the blood a little further.
+- chamber | The Chest of the Ox | Under each rib the heart rests longer and pushes blood further. The physician's Blood permit hangs from the breastbone. An inspector counts pulses at the door.
 - ring | The Dancing Dishes | A circle of upturned bronze dishes set into a floor of springy boards. Each has a different note and a dent about the size of a knee.
 - yards | The Stretching Green | Hide drums lie flat on trestles in the sun with their skirts pegged out like tents. Disciples practise the heel stroke on the backs while the skins are drawing tight.
 - kitchen | The Nine Geese | Nine spits run the length of the room. The cooks have loops of rawhide on the handles so that they can go on turning the geese with their elbows while dancing.
@@ -42,12 +42,12 @@ Skinner's Row is the last street between Huangjing and Black Bell Battlefield. L
 
 # People
 - host | Aunt Belly Thunder | The Fat Gate | A woman of 58 and great circumference with a fringe of curls. She can take the meat off a duck in one pass of her gums. | The drummer leading the dead is her eldest sister. She hears her sister tire a little more each night and wants a musician strong enough to take her place.
-- clerk | Min Goose Grease | The High Table | A little man of 37 with shining hair and a shirt cut away at the elbows. He sings the price of each duty to the carvers. | His mother went to sell hot cakes at the tail of the dead column last winter and never returned. He gives the easy duties to anyone who brings him news of her.
+- clerk | Min Goose Grease | The High Table | A little man of 37 with shining hair and a shirt cut away at the elbows. He sings the price of each duty to the carvers. | The Game can requisition a drummer for each chair the carvers set. He wants the last post himself. His mother vanished selling cakes at the tail of that column.
 - judge | Colonel Five Bowls | The High Table | A bald man of 70 with a purple face and a white bib. He eats steadily through a hearing and looks up when a bone catches. | He was a cook at Black Bell and hid under a cart when the soldiers fell. He took a dead colonel's coat. The dead man's wife has come to claim his pension.
 - inn | Sister Buckwheat | The Running Table | A woman of 32 with a stiff left leg, she dances on the right with the aid of a long flour scoop. | Her left foot keeps the step of her dead husband in the column. She wants to dance beside him once more before the barber fits a brace that will hold it still.
-- mate | Pangou Sweet Tongue | The Flea Beds | A handsome boy of 18 with two good front teeth and eleven little dents in his lower lip. He plays the spoons at breakfast. | His father lost his teeth when the drum threw him against the rim. Pangou wants the barber to fit a guard over his last two front teeth before he goes up.
-- mate | Dai Six Sauces | The Nine Geese | Forty-one, wide in the hips, a cook's widow who can lay a table for sixty without breaking off a lively account of her husband's last dinner. | She can smell her husband's sauce on the march. She wants somebody to mind the spits while she follows the smell to the dead cooks at the rear.
-- mate | Hoofbeat Nima | The Stretching Green | A lean drover of 24 with knees set well apart and a whole vocabulary of noises for the encouragement of slow animals. | The hide of their lead ox still calls the herd when struck. They want it off the drum before the next march takes the whole herd down the road.
+- mate | Pangou Sweet Tongue | The Flea Beds | A handsome boy of 18 with two good front teeth and eleven little dents in his lower lip. He plays the spoons at breakfast. | He has two good teeth left. The brass guard would put him among the armed musicians and double his tax. He needs a barber who works in horn.
+- mate | Dai Six Sauces | The Nine Geese | Forty-one, wide in the hips, a cook's widow who can lay a table for sixty without breaking off a lively account of her husband's last dinner. | The dead cooks use her husband's sauce. She has asked to join their mess on a widow's ration. Her kin have stopped sending her his festival meat.
+- mate | Hoofbeat Nima | The Stretching Green | A lean drover of 24 with knees set well apart and a whole vocabulary of noises for the encouragement of slow animals. | A drover knows an ox can call its herd even from a drum. The beast clerk says a dead one owns nothing. They need the herd impounded till morning.
 - master | Physician Sour Date | The Chest of the Ox | A small man of 65 with a very white face and a pair of long red nails. He takes a wrist in either hand at introductions. | His heart stopped at dinner ten years ago. He keeps it going by matching the hearts of two volunteers. One leaves tomorrow and he needs a replacement before nightfall.
 - master | Great Laughing Wenlu | The Dancing Dishes | A woman of 46 with a broken nose and a magnificent laugh. She takes care to say at the outset what she is laughing at. | Her brother was listed as a deserter at Black Bell. She heard his laugh among the fallen last night and wants a witness to clear his name so his wife can draw the pension.
 
@@ -86,7 +86,7 @@ Aunt Belly Thunder gives {name} a feather from the one tuft of grass the column 
 The Big Red | Way of Music | 13
 She sits the pupil on the drum with a bowl of peas. By tapping the hide they must bounce the peas out two by two in time with a wedding march and leave the quiet beat clear.
 Takes: Somebody who has brought a limping dancer back into step by putting a little of the limp into the tune.
-Says: "There go the bride and groom. See if you can get her father to follow."
+Says: "Metal cuts. Leave a gap wide enough for the bride's father."
 Forbids: Giving the empty beat so much as the click of a tooth.
 Leaves: She plays them down the stairs with such good time that they get to the bottom still carrying the bowl level.
 
@@ -94,7 +94,7 @@ Leaves: She plays them down the stairs with such good time that they get to the 
 The Chest of the Ox | Way of Blood | 9
 He makes the pupil lie down with a hot date in the crook of each arm and send all the heat to one finger. He tests it by setting butter on the tip and holding a bun underneath.
 Takes: Somebody who felt a diner's heart falter through a hand on the same dish and called the physician in time.
-Says: "Let me have your wrist. My dinner is going cold."
+Says: "Wrist out. The inspector counts by the bowl."
 Forbids: Borrowing a beat from a person who has just run upstairs.
 Leaves: He teaches them to slow their own heart after a long dance and crosses their name off his list of volunteers.
 
@@ -102,7 +102,7 @@ Leaves: He teaches them to slow their own heart after a long dance and crosses t
 The Dancing Dishes | Way of the Berserker | 12
 She takes a pupil through the whole of a quarrel at a wedding from the first remark about the wine. They have to get a little angrier at every turn and cut a peach into equal shares at the end.
 Takes: Anybody who has got into a fight with a whole table and kept one place laid for a late guest.
-Says: "You can be the bride's aunt. I shall be the one who made the wine."
+Says: "Lower Fire gets the last dance. Save your breath for it."
 Forbids: Striking anyone who has put down their weapon.
 Leaves: She lays a peach between them, cuts it in equal halves and waits until the pupil has eaten before she takes back her knife.
 
@@ -110,7 +110,7 @@ Leaves: She lays a peach between them, cuts it in equal halves and waits until t
 ## A dish for each hand
 The Nine Geese | 4 | 2
 Twelve dancers must take dinner up a narrow staircase. Lead them up in step to earn a Hide Captain's coat, keeping the goose turning on the spit as you go. Don't spill any hot oil from the pan because the dancers behind you are barefoot.
-- The drummers have struck up the dance for a funeral in the middle of the turn. The next figure calls for everybody to lie down.
+- The goose is due a salute at every landing. It was bought with the pay of an absent colonel.
 - A dead company cook blocks the landing. His men have marched all night without a meal and he has brought plates for every one.
 - A Heel has lost a tooth in the oil. His father at the high table offers a silver for its return before the gravy goes out.
 - At the second landing a line of thirsty dancers comes down the wrong way. Their captain offers to take the goose overhead if given the dripping.
@@ -118,7 +118,7 @@ Twelve dancers must take dinner up a narrow staircase. Lead them up in step to e
 ## Take the left road
 The Empty Pace | 7 | 3
 A marching army of the dead will trample the village market tonight unless you beat the drum to lead them left at the new fork. Guide the whole army to become Keeper of the Gap. The last drummer turned the officers and lost their men in the alleys.
-- The villagers have laid tables on the right to see their own regiment again. They are beating the old regimental drum to call their men home.
+- The market flag bears the old regimental colours. A left turn there is a call to fall in for pay.
 - Fresh graves line the left bank. The dead there march a pace too fast and drive the leading soldiers back into the village.
 - A cart of cavalry hides blocks the left road. The horses that draw it know the sound of a charge and refuse to move.
 - One officer will turn only at the call to retreat. It takes one stroke more than the march and would drown out the dead drummer.
@@ -161,21 +161,21 @@ The colonel seats the two parties beside him and serves them equal helpings. The
 ## One tooth for a grace note
 Skinner's Row | 3 | 1
 A company will only march to the beat of a drummer from Black Bell. A drum can copy his beat if one of his teeth rattles inside it. {master} needs {name} to borrow his last back tooth before tonight's march.
-- The barber strung it on a bride's necklace. It plays her dead father's step and she wants him at her wedding tonight.
+- The tooth is set in a widow's rank comb. Taking it out demotes her in front of the other wives.
 - The tooth is still in the old man's mouth. He will part with it for an ox tongue cooked soft enough for his supper.
 - The drummer's widow has it. She will lend it only if his company passes her door so she can say goodbye.
 
 ## Keep a place at the tail
 The Nine Geese | 5 | 2
 A Keeper has given a dead cook leave to dine with his widow tonight. {master} asks {name} to keep a goose hot and his chair free. If he cannot sit when he arrives he must march on for another year.
-- His captain has taken the chair to keep him from sitting down. The men have had nothing hot to eat in days.
+- His widow has remarried. Her husband offers his own chair if the dead man will call him elder brother.
 - The widow has married again and brought her new husband. She wants him beside her when she tells the cook.
 - The cook will sit only if his widow shares the goose with the hungry bearers. She saved all year for one meal alone with him.
 
 ## The price of a skin
 The Forty Skins | 4 | 1
 {master} needs {name} to find out what the skinner left out of his tale about a white ox before the tower buys its hide. A drum repeats the last sounds the animal heard, and a call to charge could send the dead through town.
-- The slaughterman beat a wedding dance to soothe the animal. The skinner wants the higher price paid for a marching hide.
+- It heard a levy captain discharge his men. The skinner fears a whole army will turn for home.
 - The white is flour. A cavalry brand underneath will show which officer sold the skinner a stolen warhorse.
 - The ox heard a landlord order the murder of a tenant. The skinner will strike the hide only before witnesses who can protect him.
 
@@ -183,7 +183,7 @@ The Forty Skins | 4 | 1
 ## Get the barber through
 Skinner's Row | 3 | 1
 A captain wants his head shaved before he rides out with his troops. The great drum makes everyone dance, even the man with the razor. Steady the barber's elbow with your hand while he shaves or the house pays a silver coin for every nick.
-- The barber's son has just been taken in the levy. His father refuses to finish the shave until the captain sends him home.
+- Each nick is a wound in service if the captain keeps his sword on. The barber begs him to draw.
 - The barber uncovers a scar the captain claims he got at Black Bell. A veteran recognises the cut he gave a deserter.
 - A keeper upstairs has a grudge against this captain. He plays the step for mounting in haste every time the barber comes near an ear.
 
@@ -197,14 +197,14 @@ Two guests danced out of the victory dinner carrying a spit of quail between the
 ## Put down the red run
 The Stretching Green | 5 | 2
 The skinners stand to lose a season's wages because a whole tub of ox blood is dancing to the great drum. Catch the blood in smaller bowls before it stains the drying hides. The skinners offer a pig to whoever brings it back.
-- The blood follows a wounded fighter being carried across the green. His wife begs the bearers to stop before they draw it into the house.
+- The inspector wants a pedigree for every bowl that dances. The skinners know the ox by his left horn alone.
 - A black dog drinks from the front of the stream. It grows a hand taller at each swallow and now stands over the whole tub, defending it.
 - A buyer has led it into his own skins. He wants them lively enough to walk over the hills and refuses to pay for the others.
 
 ## Bring the rear up
 The Empty Pace | 7 | 2
 The wounded dead are hours behind their regiment. Take light drums out and beat time for the bearers until the last litter catches up with the baggage before dawn. Anyone left behind will go looking for the regiment through people's homes.
-- A wife has sat down on the end of the last litter and begs for an hour to finish telling her husband what the harvest fetched.
+- A litter carries the flag of a disbanded company. Its bearers need a beat struck in the old reign name.
 - The bearers hid stolen pay under the blanket. They dare not catch up with the men who are still searching for it.
 - A wounded man taps his crutch in the silent beat to help himself breathe. Each tap draws his company back towards the tower.
 
@@ -299,6 +299,6 @@ Its rule: Sleep in the straps above the floor. A single tap during the silent be
 - The second tooth belongs to a drummer who died on watch. It will lead the physician back to her body. {who} has known where she lay since last winter.
 
 # Corners
-- A peg outside the barber's takes the plait of a man who wants his head kept steady while he dances.
+- A pension clerk teaches a lame goose to mark time for veterans who appeal.
 - At the lip of a lime pit two old women hold a funeral for a flea under a scrap of velvet.
 - A dog walks the length of the street on its hind legs with a bowl of duck fat between its teeth.

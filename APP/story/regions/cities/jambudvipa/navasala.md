@@ -1,7 +1,7 @@
 # City
 name: Navasala
 size: town
-trades: Buy a sentence short enough to say in one breath and hire somebody to swear they heard the end of it.
+trades: The Nine Mat Stewards allow one breath. A witness who heard the last word can name a price.
 
 # Places
 - The Breath Walk | Nine paving stones run from a bench to a painted door. A clerk walks backwards before the customer and cuts a word off the proposed business at each step for 2 CC.
@@ -10,7 +10,7 @@ trades: Buy a sentence short enough to say in one breath and hire somebody to sw
 - The Pigeon Loft | Little wooden doorways line the loft above the common. For 1 CC a bird carries a change of address to guests still waiting at the wrong hall.
 
 # People
-- Peyyali | The Breath Walk | A declaration writer of 39 with a very long stride, she pinches her lips together when a sentence is complete. | Her shortest funeral speech has been used to open a fish sale. She offers 5 CC to bring back the leaf before the mourners see it.
+- Peyyali | The Breath Walk | A declaration writer of 39 with a very long stride, she pinches her lips together when a sentence is complete. | Her funeral speech opened a fish sale. She pays 5 CC to fetch the leaf. The family heard the bids and wants its share.
 - Olivanan | The Ear Chairs | A half-spirit listener of 66 with a wide pink ear, he quotes a customer exactly down to the cough. | A tenant has asked him to repeat a sneeze before the ushers. He pays 3 CC for a pinch of the pepper used at the door.
 - Viruneli | The Folding Feast | This demon of 51 comes from a family of wedding cooks and wears two ladles crossed behind her head. | Her table has shut on a marriage contract. She offers a hot meal to anyone who can slide a fresh leaf beneath the ink.
 - Kurumetti | The Pigeon Loft | A talking pigeon of 16 with a fan of white toes, she sorts letters and refuses to carry a threat. | She has nine invitations to one dinner at different addresses. She gives a day's free post for a look inside the table before it moves.
@@ -36,7 +36,7 @@ With: The Short Speakers | The writers supply a copy when a witness has to give 
 - A wicker chair has sneezed at a petition for silence.
 - A pigeon has taken a table number to a table going the other way.
 - The feast has folded with one guest's sleeve still inside.
-- A sleeper at the painted door has turned over and declared another nap.
+- A sleeper's last breath lasted all afternoon, says the man he paid to hear it.
 
 # Schemes
 ## The mouthful at noon

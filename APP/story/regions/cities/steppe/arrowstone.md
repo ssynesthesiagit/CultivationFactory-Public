@@ -32,11 +32,11 @@ Against: The Split Plumes | The testers keep calling in chips after the soles ha
 With: The Split Plumes | Only the testers can feel which side of a chip will split under a heavy heel.
 
 # Goings
-- An interpreter is bargaining with one hand while the other holds a sneeze in.
+- One tug on the rein means sold. A Flint widow lets her mare bargain.
 - A feather has come down in four pieces and both parties are waiting for the extra piece to settle.
-- The ice keeper has laid a very cold spoon on the neck of a sleeping cobbler.
-- A buyer has placed a bowl of millet beside a glove and the glove has accepted.
-- Two men are following a set of sharp footprints with a single piece of flint between them.
+- The cobbler takes his pay in ice. By noon he can carry his fortune.
+- A guest tips out his millet. The glove signs back, ‘I asked about the horse.’
+- Two men follow the same tracks. Each promised to shoe the other if he got home on foot.
 
 # Schemes
 ## The feather shoes

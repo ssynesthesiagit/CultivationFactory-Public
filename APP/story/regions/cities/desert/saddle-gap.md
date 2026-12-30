@@ -7,7 +7,7 @@ trades: Choose a remount by its walk and sell your old saddle for a hearing on t
 - Riderless Ring | Tenants lead saddled horses round a pit while buyers seated at eye height with the knees watch for a hitch. Anyone carrying water gets in free.
 - Curry Cave | Grooms curry out winter coats in a cave where loose hair sticks to the damp walls in sheets. For 1 CC there is room to sit.
 - Split Pan | Two households feed a rider from opposite ends of an iron pan laid across their boundary stones. A hand with the work earns a meal.
-- Scarf Gate | A rider threads a scarf through a narrow fork on the gallop to show which farm owes shelter. The early hands get breakfast with their pay.
+- Scarf Gate | A rider threads a scarf through a narrow fork on the gallop to show which farm owes shelter. Early hands get pay and breakfast. Eat before the first guest claims it.
 
 # People
 - Taru Bel | Riderless Ring | At 60 the head of the Knee Buyers has two gold teeth along one side. She puts a hand out before naming a price. | She will pay a stranger to buy back a mare that throws every rider except her. For a hand with it Taru Bel offers a riding crop and a meal.
@@ -54,8 +54,8 @@ Since: Every trial ends with a turn towards the buyers.
 
 # Matters
 ## The news at Split Pan is that one half of the porridge goes sour in a breath. {who} heard it over breakfast and they want to know who saw it first. They ask {name} to turn the pan and taste a new batch with Meva Uri. They have put aside 4 CC and a riding crop. If the matter stands till supper, one household will have to feed both sides.
-- One cook slipped sour mare’s milk under the crust. The first customer of the day can swear to it.
-- A nick in the pan lets vinegar up from a pickle jar. There is still time to catch it happening again.
+- The cook slipped sour milk under the crust to mark the share for a ghost. He hated sweet milk in life.
+- A pickle jar leaks through a nick. The vinegar follows the line where the heirs had the pan joined again.
 ## The news at Scarf Gate is that a scarf comes back with a bite taken out. {who} heard it over breakfast and they want to know who saw it first. They ask {name} to ride slowly past the fork with an old strip of cloth with Kora Kash. The pay is 4 CC and a horse brush. Unless someone gets there first, a tenant will lose the price of a bed.
-- A mare has learnt to pull the cloth for a treat. The marks are easiest to see in the early light.
-- A creditor cut a bite mark to cancel a night of shelter. One of the hands saw it happen and can show where.
+- A mare pulls for a treat. The rider still dips his scarf in the last of his draw for her.
+- A creditor cut out the bite. His debtor slept under the scarf and claims a night's shelter off the debt.

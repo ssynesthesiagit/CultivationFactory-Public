@@ -5,7 +5,7 @@
   "hanzi": "大和",
   "line": "Islands full of clans who harden their bodies until a sword slides off. What you owe them is cut into your skin, and anybody may read it.",
   "tribe": "house",
-  "tribes": ["sects and orders", "families"],
+  "tribes": ["clans and shrines", "families"],
   "looks": "old Japan, kimono and hakama, wooden houses with paper screens",
   "map": {
     "peril": 0.016666666666666666,
@@ -33,7 +33,7 @@
   "untaught": ["Qi Cultivation", "Spirit Awakening"],
   "paths": {
     "Qi Cultivation": "As good as nobody in Yamato has ever seen it done. People stare, ask to see it again and call it a trick with lamp oil, and there is no teacher for it.",
-    "Spirit Awakening": "In Yamato that is looked down on. Whoever finds it out leaves a seat free between them, rinses the cup twice and speaks a little louder, as if to somebody ill. They are let be, for the shrine may need them tomorrow."
+    "Spirit Awakening": "A soul is a shrine. Keep it shut. A guest who hears the dead eats alone by the door. The family rinses the cup twice. When the well starts talking they come to fetch the guest in a chair."
   },
   "power": "a woken body, whose flesh and bone have been hardened with qi until they do what no ordinary body can; the qi never leaves the body, nearly every second grown person there has a thread of it, and everything turns on who has more",
   "start": "The Borrowed Mat",

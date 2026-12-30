@@ -10,7 +10,7 @@ trades: Sell the train of a court dress by the stride or pay to have a limp take
 - The Spare Applause | A dozen palms of carved wood hang over a tea counter. For 1 CC the keeper knocks out the reception your part got last season.
 
 # People
-- Hirochika | The Running Measure | A pace fitter of 39 with one short eyebrow, he counts a conversation in strides between breaths. | He has lost a whole stride between the last two posts. He offers a silk sash to anyone who can measure the street after the chairs stop.
+- Hirochika | The Running Measure | A pace fitter of 39 with one short eyebrow, he counts a conversation in strides between breaths. | A lord lost a stride between the last two posts. He offers a silk sash to anyone who can shorten the road before the lord has his chair men whipped.
 - Muneha | The Sleeve Loft | At 58 the sleeve cutter wears a broad floury skirt and swings her arms when thinking. | Her floor shows a third foot beside every left one. She pays 5 CC for help lifting the boards before the next fitting.
 - Isagiri | The Shrine of the Pause | The keeper of 27 has soft brown eyes and stands quite still even when a horse comes close. | She caught a feather halfway up from the floor. She offers a place near the stage to whoever identifies the bird before dusk.
 - Tatsunari | The Spare Applause | At 69 the tea seller has a single front tooth and an excellent memory for an indifferent reception. | A lord wants the record of his first dance destroyed. He offers the lord's fee to anyone who can make a second set of hands.
@@ -35,7 +35,7 @@ With: The Post Counters | The fitters tell the Sisters which dancers turn left a
 - A chair has crossed the line ahead of its own train.
 - A runner is asking for a drink through a mouthful of purple loops.
 - The tea seller has played a poor reception twice at the request of a rival.
-- A flour print has gone halfway up a hanging sleeve.
+- The lord's train limps in sympathy. He stops limping.
 - A dancer at the shrine has balanced on one leg long enough to be fitted for tomorrow.
 
 # Schemes

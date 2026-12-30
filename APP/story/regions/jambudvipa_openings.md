@@ -20,19 +20,19 @@ The Dry Stepwell | 8 | 3
 A wet twentieth flight of stairs has appeared in the Dry Stepwell and somebody heard a festival below. Follow the three who went down with lamps. Only one light is still visible.
 - It is the same well from the other side, and people are standing up there and are looking down, and they are just as curious.
 - The river goes through under the city, and on it goes everything that has ever been burned on its bank, in boats, with its lamp lit.
-- It goes down as long as one is counting.
+- Each count adds a step. The festival below is a contest in sums.
 
 ## On board the ship made of masks
 Elephant Quay | 8 | 3
 A ship with no crew came in on the morning tide, built of thousands of painted faces carved into planks. Board her before the evening tide takes her out again. Mother Kunjari has forbidden the elephants to look at her.
 - They are all faces of dismissed gods. She sails from city to city, collects them and takes them somewhere. There is one plank missing.
 - In the hold there is a play going on. It has nine acts. Whoever goes in has a part, and has learned it once.
-- She is not a ship. She has only lain down like one, so that people will come on board.
+- She took a ship's shape to get a berth. Gods on foot go straight to the yard. A ship may hire a crew.
 
 ## Into the tree
 Banyan Market | 8 | 3
 A judge has fallen into the great fig at Banyan Market and four streets have shut their shops. The trunk has split down to the ground, revealing a staircase. Go down before the sap seals the crack at a finger's width an hour.
-- In the tree there is the market as it was when the tree was small, and they pay in there with something that nobody out here has missed yet.
+- At that market a buyer pays with the shade of the grown tree. Up above, stall by stall, the butter melts.
 - The tree has grown around a tenth of the city that it did not want to lose. The people in there are shy.
 - It leads up. At the top there is a branch from which one can see onto the last plank of the temple from above.
 

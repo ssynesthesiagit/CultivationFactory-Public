@@ -19,8 +19,8 @@ trades: Buy a bed that folds into a pack or sell the right to sleep in it next w
 # Powers
 ## Willow Legs
 joiners' guild | folding beds | Yan Peiqiao | 1
-A pair of willow legs outside a door means the household takes in sewing for the bed shop. Every seam gets tried with a sack of wet grain before the wood goes on. The grain goes to the geese.
-Secret: Yan wants the orchard keepers to house her finished beds until pay day. She has sent over a model with pegs for hanging six shirts beneath it and a price for each night the shirts stay dry.
+A pair of willow legs outside a door means the household takes in sewing for the bed shop. Every seam gets tried with a sack of wet grain before the wood goes on. The grain goes to the geese. A toy bed shelters six shirts.
+Secret: The Yan moneylenders are buying the billet rolls. Each of the six shirts hung under Yan’s model bed offers an orchard keeper a soldier’s rent if he stores her stock till pay day.
 Against: Knotted Cuffs | Luo charges a whole tree for one bed.
 With: Knotted Cuffs | The keepers store the canvas whilst the wood seasons.
 
@@ -32,11 +32,11 @@ Against: Willow Legs | The joiners cut their willow from the living fence.
 With: Willow Legs | Yan buys unclaimed shirts to line the head rests.
 
 # Goings
-- A goose has laid in the surgeon's travelling bed.
-- Four men in one shirt are arguing over the cost of storage.
+- Metal wakes the camp. Beds fold at the bugle.
+- A groom beds down the disbanded cavalry in apple leaves.
 - A drummer is beating the recall into a sack beside the tavern.
-- The bed queue has folded up to let a wedding through.
-- Two cooks are carrying a sack of millet across the ford on a pillow.
+- A host loosens a guest’s pack in his sleep.
+- A smith gives a deserter legs for a bed and loses the winter order.
 
 # Schemes
 ## The walking orchard

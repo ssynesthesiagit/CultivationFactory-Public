@@ -7,19 +7,19 @@ The Oiled Pit | 60 | 1 | Uncle Malla One-Breath
 He sits on one's chest for it. He weighs as much as a calf, he hums, and in between he tells what there will be to eat.
 - He hums so as not to hear it himself. When the breath stops for long enough, something else begins to breathe, very slowly, under the pit.
 - He has let his own lamp go out, and since then he may teach nobody. For each one whom he wakes the temple takes back a year of his.
-- It is quite easy. He has never told anybody that they could stop at any time, and that this was it.
+- The trick is to tell him to get off. A pupil who waits for leave to breathe will wait for leave to wake.
 
 ## Fast with the ants
 The Ant Library | 72 | 2 | Leaf-Keeper Somesh
 One lies down between the towers with a leaf on the forehead, and they walk over one for three days and nights. Somesh knows which leaf.
 - They read whoever is lying there. They eat what is superfluous. Opinions differ about what that is.
 - He has put down the wrong leaf twice. One of the two can recite the whole law since then, and nothing else.
-- They bring something in return, crumb by crumb, and it is out of somebody who lay there before.
+- Crumb by crumb they put back a lost art. The last pupil woke knowing how to draw the steps of a city long since eaten.
 
 ## Go down to where it is evening
 The Dry Stepwell | 40 | 2 | Little Uncle Bodh
 Nineteen flights down, backwards, one step for each breath. At the bottom one waits until the sound of one's own feet arrives.
-- It arrives, and then come the steps of somebody else, who has been following in the same rhythm.
+- Another pair of feet keeps pace. On the dry step beside each wet print a little flour falls in the shape of a door.
 - Bodh did it that way himself, and it is what he is dying of. He says so on the twelfth flight, for by then one does not like to turn back.
 - There are twenty flights.
 
@@ -33,7 +33,7 @@ One drinks something bitter and sleeps, and the doctor sleeps beside one with he
 ## Take the place of a god
 The Yard of Dismissed Gods | 48 | 2 | Keeper Ila
 Two days and nights on an empty pedestal, painted, without moving. People come and ask for things. On the second evening one begins to hear them properly.
-- One of the prayers is fulfilled. It is a dreadful one.
+- One prayer takes. A landlord gets his wish. Every tenant in arrears is outside the wall at dusk.
 - Those in the rows help. They have never before been asked how it is done, and all of them have a different way.
 - A street comes by that is looking for a cheap one, and they have a cart.
 
@@ -49,4 +49,4 @@ The Causeway | 36 | 3 | The Man on One Leg
 He asks nobody. But if somebody stands with him for a night and a day, on one leg, on the same spot, it comes up through the sole.
 - What comes up is something turning over in its sleep. He holds his breath while it does.
 - He would be able to take his foot away for the first time in eleven years. He does not say it. He looks at the road to the wedding.
-- It is quite a small thing down there. It is only afraid, and it is holding on.
+- The road god is afraid of going back to the yard. He clings to the first foot that stays.

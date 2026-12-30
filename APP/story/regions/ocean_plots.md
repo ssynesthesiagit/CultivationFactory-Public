@@ -13,12 +13,12 @@ Since: A departing crew at {town} breaks its bowls in front of the cook.
 
 ## The Far Side of a Garden
 small | none
-A gardener at {town} has grown a floating bed long enough to shelter a dozen boats from a cross sea. The {one} buy the windward edge a yard at a time through old sailors. Once they own the whole edge they can turn the bed across the landing and charge the {other} for quiet water. The gardener needs the money for a house on rock before her knees give out.
-- Old men who can barely chew are paying good silver for standing beans.
+The gardener at {town} never charges a boat to shelter behind her beans. She sells the windward rows to old hands who say they need somewhere quiet to sleep. The {one} have paid each man to bring his old mooring line. By morning they can winch the whole garden across the landing and make the {other} pay for shelter. The gardener has already spent the silver on a room ashore.
+- Each old man asks how much pull a bean root will stand before he buys.
 - The gardener's daughter has begun taking the long way round to school by boat.
 - A sail maker has an order for a sail with a hundred little feet along the bottom.
 > The bean rows | Each buyer owns the roots as well as the crop. Their lines all lead to a single capstan bar laid across two boats of the {one}.
-> The short crossing | The daughter can show where the garden swings at half tide. A strip of clear water there belongs to her mother for life.
+> The short crossing | The daughter rows the gap at half tide. Her mother kept a boat's width free for hands too old to climb over the beds. The buyers signed for it.
 > The sail loft | The little feet tie to bean poles. The maker will demonstrate with a scrap of cloth and a tray of sprouting peas.
 Done: A man came from {home} to collect the first landing fee. The gardener watched from a stone step with her shoes off.
 Failed: The daughter took a boat through the middle at half tide. By dusk the whole harbour had followed her and the beans stood on two islands.
@@ -26,13 +26,13 @@ Since: Boatmen at {town} ask who owns the roots before they tie up to a garden.
 
 ## The Widows' Boat
 small | friends
-The {one} and the {other} have each paid half a death share to the same six widows at {town}. Their husbands served together on a borrowed boat and both sides claim the wreck. One widow proposes spending the twelve halves on a new boat owned by the women. She will carry the dead of both sides home for nothing if both promise her a clear road in any weather.
+At {town} six widows have been paid twelve half shares. The {one} and the {other} each want the wreck and neither will pay for the voyage to bury the crew. The women mean to build a funeral boat. They offer both captains a free passage home after death if they swear over drinking water tonight to let the boat through their lines.
 - Six women have gone to the yard with twelve purses and one steering oar.
 - A sail cutter is trying to put two marks where the wind will show both at once.
-- The undertaker has let his best room to a pair of captains who refuse to eat together.
+- The undertaker is looking for a clean bowl. Both captains brought their own water.
 > The building berth | The women have kept the old steering oar. Both captains put a hand to it on the day they borrowed the boat and the carver saw them.
 > The cutting floor | The cutter has a piece of cloth from each captain's own sail. Both have agreed in private to let the women fly their mark.
-> The undertaker's room | A coffin divides the beds. Each captain has slipped a letter under the lid asking to be carried home by the same boat.
+> The undertaker's room | Neither captain will drink first. The undertaker can set the bowl on the coffin between them. Each has already asked him in private for a berth on the boat.
 Done: The first boat out of {home} carried two coffins and six owners. Both captains walked behind the same oar at the burial.
 Failed: One captain claimed the oar for his share of the wreck. The widows sold the timber and paid for six stone graves ashore.
 Since: At {town} a boat with a coffin aboard gets the inside berth from either crew.
@@ -52,26 +52,26 @@ Since: Crews of the {other} dive with a file whenever the {one} lie beside them 
 
 ## The Teeth of the Wind
 small | none
-The {one} buy spent storm cloth at {town} and pay a seamstress to cut the teeth of a reef into the hem. When a ship hoists it the cloth catches every little wind blowing through a gap in the rocks. The seamstress wants a boat for her old age. Her employers intend to sell the first crossing cheaply and take the living of the pilots of the {other} for themselves.
-- The seamstress has sent her grandson to count the gaps in a shark's jaw.
+Every pilot at {town} has turned down the same pupil. She still mends their sails. Now she cuts the gaps in the reef into spent storm cloth so each gap draws its own little wind. The {one} promise her a boat if a cook can steer by the pull of the hem tomorrow. They have sold cheap crossings to the regular passengers of the {other}.
+- A seamstress sits in the pilots' lesson with a torn hem over her knees. Each time they sing a turn she snips.
 - A pilot has been walking the quay blowing through two fingers at every rag on the line.
 - A boat dealer has had a deposit of three years' worth of sail repairs.
 > The sewing room | A row of teeth cut too close together pulls the cloth in two directions. The seamstress needs a pilot to space the last three cuts.
 > The washing line | The pilot can make one hem point straight at a submerged tooth. He offers his winter savings to see the sail tried with nobody aboard.
-> The dealer's steps | The promised boat has a deep keel. Every pilot here knows it will strike bottom in the gap the sail chooses first.
+> The dealer's steps | The dealer has put aside a deep boat for her. He doubts a woman who sews knows what she can sail. His shallow one is still for hire until dawn.
 Done: A shallow boat from {home} sailed the reef with a cook at the tiller. The seamstress bought it with her share of the fares.
 Failed: The sail chose the narrowest gap and went through alone. The pilots sold the cloth back to its makers by the yard.
 Since: Pilots at {town} feel along the hem before they agree to take a ship out.
 
 ## The Captain Who Slept Ashore
 great | head
-The head of the {other} has spent a season ashore at {town} while a bowl mate takes the night watches in the captain's coat. The {one} want that bowl mate in command. They arrange a public payment of House Fen's second share to the hand who brought the last ship in alive. Every member of the crew must point out that hand in front of the waiting families.
-- An innkeeper has been asked to turn a bed round so its occupant can see the harbour.
+The head of the {other} still calls the night turns from a bed at {town}. A bowl mate wears the coat and steers. The crew think admitting who kept them safe will cost their captain a living. Tomorrow the {one} bring House Fen to pay the second share in public. Each hand must point to the person who brought them home alive or go unpaid.
+- The innkeeper turns a bed to face the quay each dusk. At every order someone runs downstairs.
 - The sleeves of a captain's coat have been let out and taken in so often they are white at the seams.
 - House Fen has ordered a platform wide enough for a whole crew to stand shoulder to shoulder.
 > The upstairs bed | The captain cannot bear the sight of open water since the last downrush. From the new angle the paired shutters hide everything beyond the quay.
 > The mender's stool | The bowl mate needed the longer sleeves to cover a burn earned pulling the crew out. The mender will recognise either wearer by the cuffs.
-> The pay platform | A steward of the {one} has paid for steps on the crew's side only. The old captain will have to ask for a hand up in full view.
+> The pay platform | A steward of the {one} put the stairs on the seaward side. To claim command the captain must stand looking straight out over the water.
 Done: The crew lifted the bowl mate up by both sleeves. A new head speaks for the {other} and the first invitation came from {home}.
 Failed: The bowl mate walked down to the inn and brought the captain back on broad shoulders. The crew pointed to both together.
 Since: The {other} name a second captain before witnesses at {town} whenever the first goes ashore.
@@ -91,11 +91,11 @@ Since: Armed boats of both sides circle the anchorage at {town} whenever fish st
 
 ## The Pilot's Wedding Fare
 great | war
-A pilot at {town} plans to marry into the {other}. She knows a road that keeps the {one} supplied through the calms. Her old employers send a wedding party with enough rowers to carry her whole household back to {home}. They have promised the rowers that the bride wants rescuing. Her new kin have been told to expect a race to the wedding beach.
-- The bride has asked for her wedding shoes to be made fit for swimming.
+A pilot at {town} is marrying into the {other}. She gave the {one} her word over a bowl that she would come back to steer their hungry season crossing. Her captain says a married pilot gives every road to her new family. He sends rowers to take her household to {home} before the sails are sewn together. They expect a rescue. Her kin expect a wedding race.
+- The bride keeps asking how far a woman can swim in wedding shoes with a bowl in each hand.
 - A drummer is being paid to play the start of a race twice with a long pause between.
 - The wedding boats have fresh holes bored across the seats at the width of a wrist.
-> The shoemaker's door | The bride means to swim out to her old crew and give them a new turn for the dry season. She thinks they fear going hungry.
+> The shoemaker's door | She means to renew her promise in front of both crews and teach her old mate the dry season turn. The shoemaker has a spare pair ready for the swim back.
 > The drum boat | The second start is the order to seize the household. A man of the {one} has drawn the drummer a picture of the bride's boat.
 > The shavings | Pegs through the holes hold a crossbar over a seated passenger's lap. The carpenter was told the family were afraid of falling out in rough water.
 Done: The wedding boats reached {home} with the bride's kin pinned to the seats. The {other} have launched every boat they can crew.
@@ -104,12 +104,12 @@ Since: A wedding party at {town} now sends an armed swimmer ahead to look under 
 
 ## The Small End of the Jar
 small | none
-The {one} have a store of cold jars from Blue Kilns at {town}. A water dealer who supplies the {other} offers to fill them for half the usual price if he can choose the stoppers. He fits long hollow plugs full of warm air. By the time the crews pull them out at sea each jar is a cup short. He means to sell the missing cups to ships too poor to buy a jar.
+The {one} buy water in cold jars at {town}. A dealer supplying the {other} offers half price if he fits the stoppers himself. Each hollow plug takes up a cup of room. The missing cups go to boats turned away for want of jar money. Tomorrow his sister means to set up a public tub. He has promised the poor crews a drink even if it costs him his place on the water ship.
 - A cork cutter has started paying for reeds as long as a man's forearm.
-- A porter can carry two full jars up the beach now with a third under his arm.
+- A porter has begun hanging an empty cup from his yoke for every jar he carries.
 - The poor boats are getting cold water by the cup before the water ship has landed.
 > The cork bench | Each long plug has a little hole at the top for the dealer's thumb. Lift the thumb and the jar fills right up round the reed.
-> The porter's yoke | The porter cut marks for the old weight and the new. He wants payment by the jar before he shows how wide the gap is.
+> The porter's yoke | Fill the cups and the yoke bends to its old mark. The porter drinks from the public tub himself and will show the trick only if the first boat gets its water.
 > The cup boat | A day's sales come to exactly a cup for every jar delivered. The dealer's sister has kept the first day's takings for a public water tub.
 Done: The first crew back at {home} found every jar short. The dealer had enough silver by then to buy a share in the next water ship.
 Failed: The porters pulled the plugs on the beach. The dealer filled the jars to the lip while the poor boats waited with empty cups.
@@ -130,12 +130,12 @@ Since: The {one} set the winter sailing order at {town} from the deck of the old
 
 ## The Salt in the Seam
 small | friends
-The {one} have sailcloth that holds a wind and the {other} have thread that survives a named storm. Both lose a sail a season at {town} because salt collects where the two meet. A washer offers to make the first sound seam if both sides give her their torn sails and leave her the right to dress the fishing boats in the offcuts.
+At {town} a washer has lined the beach with pots of seawater. The {one} blame the thread of the {other} for letting the wind out of their sails. She thinks salt cuts the stitches. She wants both crews to put their best cloth through tomorrow's wash. If it holds, the fishers who risk their necks fetching deep water get the offcuts for sails of their own.
 - The washer has borrowed every clay pot in the lane and marked each with a different depth.
-- A sail maker has taken to sleeping across his stock with his knife in his boot.
+- A sail maker offers new thread free to anyone who will carry a pot back to the beach and empty it.
 - The fishers are drawing the outlines of their boats in wet sand at the wash steps.
 > The clay pots | Water from one depth dissolves the salt without letting the wind out. The washer's daughter can fetch it only when two boats hold a line across the current.
-> The stock room | The maker has been selling the same torn edges back as new thread. He offers a season's wages to spill the pots before the trial.
+> The stock room | The maker's mark runs along both torn edges. He sold spent thread as storm thread to keep his crew in wages. He will give the fishers a whole sail to cancel the wash.
 > The wash steps | The fishers can cover both boats on the line with their nets. They want the promise of cloth made aloud before they let the daughter dive.
 Done: A single sail came back to {home} sound after the storm. Both crews carried the washer on it from the landing to her door.
 Failed: The first seam opened over the wash steps. The fishers spent all night chasing a yard of wind round the bay.
@@ -169,12 +169,12 @@ Since: A new leader of the {other} must declare every life owed before taking co
 
 ## The Price of a Shadow
 small | none
-The {one} need shade for a crossing of the calms. At {town} a half-spirit can peel a shadow off a sail at noon and lay it over another deck. He wants to buy a room for his father who lives under a rock. He takes deposits from six captains of the {other} although each shadow lasts only as long as the sail that cast it stays spread.
+At {town} a half-spirit has sold six captains of the {other} shade for the calms. All six shadows come from one sail. The {one} own it and need it on their own crossing tomorrow. Furl it once and every deck burns. His father can cast a lasting shadow from his rock if somebody builds him a room with a window. The son spent the deposits on the walls.
 - Six captains have ordered chairs to be set in the same patch of noon sun.
-- A sailor earns a silver tael a day to keep a condemned sail in the air.
+- A sailor gets a silver tael a day to keep a split sail spread. Its owners arrive at dawn to pack it.
 - A mason has been asked to build a room round a rock without lifting it.
 > The chairs | The half-spirit has shown each buyer the same shadow at a different angle. The chairs all go dark together when the condemned sail goes up.
-> The old yard | The sail has a split from head to foot held shut by one long stitch. The sailor wants another pair of hands before the wind gets up.
+> The old yard | The sailor has one sound stitch left. He offers his whole pay for a crew to walk the sail aboard spread wide. The owners will listen if they get shade too.
 > The mason's trench | The father can keep a stone shadow steady all year if he gets a window facing the sea. His son has spent the window money already.
 Done: Six ships sailed from {home} with cool decks. The first squall tore the old sail and all six awnings vanished at once.
 Failed: The captains sat down together at noon. They took their deposits back in stone and helped the mason cut a window for the old man.
@@ -195,11 +195,11 @@ Since: At {town} a sounding crew takes turns holding the pole and washing out th
 
 ## The Loan of a Voice
 great | friends
-The {one} have a pilot who knows the way through the western echoes and cannot sing above a breath. The {other} have a caller who can carry a tune across a mile of surf. At {town} their families arrange to put them on the same boat. Both crews fear the other will learn the whole verse and leave them behind on the first profitable crossing.
-- A pilot has ordered a long reed with a soft cup at either end.
+The pilot of the {one} can whisper the turns through the western echoes. The caller of the {other} can sing them across a mile of surf. At {town} each family buys half a boat for tomorrow's trial. The pilot will trust the road to the caller alone. Her brothers mean to learn it tonight through the wall of a barrel and take the first paid convoy themselves.
+- A reed cutter has been asked for a tube short enough to pass between two mouths without showing above the rail.
 - The caller has been singing into a barrel while her brothers listen outside with their ears pressed to the staves.
 - Two crews have each bought half the seats in a boat that takes only four.
-> The reed cutter | The reed carries a breath straight to the ear. It will work even with a knot in the middle if the pilot and caller sit close together.
+> The reed cutter | The pilot can whisper through the reed into the caller's ear. The cutter will lend them his bench to try it while her brothers are busy in the yard.
 > The barrel yard | The brothers hear every turn a breath late. On the western road the echo of a following ship would put that turn right on the rocks.
 > The little boat | The last two seats face backwards. Whoever takes them must watch the following ships and lift a hand when the echo catches up.
 Done: The first convoy reached {home} in thick weather. The pilot and caller have taken a house together with a room for each crew.
@@ -221,11 +221,11 @@ Since: The {other} send a swimmer under every fishing boat of the {one} that com
 
 ## The Hand on the Funeral Oar
 great | head
-The head of the {other} promised to carry a dead crew home before taking another prize. At {town} the {one} find a survivor who has lived for years on a floating yard. They pay him to claim the funeral share laid aside for his family. The head spent it fitting out a new raider. The survivor wants his wife to know he kept trying to get home.
+A man at {town} has spent years paying his way home on a floating yard. His wife has already buried him. The {one} pay his last fare to make him claim the funeral share in public. The head of the {other} swore to bring every hand home before taking a prize, then spent the money on a raider. Her first prize is due before the hearing tomorrow.
 - A man with a yard stamp on his wooden foot is asking for the boat that carried his own ashes.
-- A funeral singer has been offered a year's wages to leave out a single name.
+- A funeral singer has been paid to sing the whole burial again tomorrow. The dead man wants a place beside his wife.
 - The newest raider has a steering oar with a strip of mourning cloth under the grip.
-> The landing stool | The survivor carved his wife's name inside the foot when he could still spell it. He has a bundle of returned kite letters for the years since.
+> The landing stool | The man's wife sent the yard a fare every year. His stamped foot records each payment as board. The yard master can read it aloud if someone gets him ashore.
 > The singer's boat | The singer remembers an empty jar lowered with the others. The head promised to put the man's whole share in it if he ever came back.
 > The steering bench | Under the cloth the builder cut the price of the raider and the name of the funeral fund. He expected the money back after the first prize.
 Done: The survivor's wife took the funeral oar to {home} as evidence. The {other} put their burial steward in command until every family is paid.

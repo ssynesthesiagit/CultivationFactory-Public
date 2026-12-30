@@ -3,7 +3,7 @@ name: Hua of the Burnt Silk
 order: clan
 size: great
 line: The Hua will fight a war to get a wife her dowry back. They've fought six and won them all.
-creed: We make sure people get what they were promised. Your father might give you half his wells and promise the same half to your brother. We'll teach you to write the gift on silk and call fire into your hands to burn it before witnesses. Until it burns, keep bargaining. Afterwards your father can go thirsty. The water is yours.
+creed: Ask a well owner what he means to give his daughter. Write it on silk. Now ask him in front of his sons. Hear the difference? Fire shows things. We'll teach you to burn the deed in your bare hands at noon. Once the witnesses can read it in the smoke, her brothers have to ask her leave to water their camels.
 law: Never cover a scar if you belong to this house.
 trial: Dress in your best clothes for dinner. To reach your seat you'll have to walk through the family fire. Make it and you can swear for a red coat, a mat among the dancers and work on the roads between wells.
 host: a broad woman with silver hair and a burn across her brow
@@ -21,31 +21,31 @@ wants: relics
 4 | 24.8 56.5 | five days by camel from Huangjing into the red desert
 Mo Feixia | A retired dancer of seventy, straight as a spear, who teaches brides to walk on sand in long skirts. | She taught the Lady's eldest daughter to dance. She has sold her earrings to follow her east and needs somebody to slip her past the guards at the wells.
 Tinder grew round the last of the eleven wells on the road from Huangjing. The Hua pay the village to keep a hundred riding camels saddled for women who need to leave a marriage in haste.
-- Each morning the camel owners lead their finest beasts under the balconies for the women to choose.
+- Camel men parade under the balconies in order of their mothers' birth. The finest beast goes last.
 - A bride going the other way gets the use of the village gold for one day against a pledge of twice its weight in silk.
 - When a woman rides home alone the neighbours line the road in their wedding clothes to welcome her with as much ceremony as she went out.
 
 # Places
 - house | Hua of the Burnt Silk | The palace stands on white sand brought from the bed of a dead sea. A red silk canopy runs from the family well to the tombs.
 - start | The Inn of Returning Brides | The women who came home rich built this inn for those who came home poor. Candidates pay their way by helping to fit gowns.
-- gate | The Long Dressing Room | The whole street can watch the candidates dress through the open front. A bronze mirror stands behind each chair so a tailor can see both sides at once.
-- market | The Dowry Walk | Under awnings of red gauze the brokers sell everything a bride can bring away on a camel. Each has a guard against the husbands.
+- gate | The Long Dressing Room | The mirrors face south. Beauty pays a player's tax here. Even the Lady's niece puts her copper in the tambourine before she paints a bride.
+- market | The Dowry Walk | The Kui have bought the right to weigh marriage gold. Their little weights have ears for the earrings a mother slips her girl at parting.
 - hall | The Court of High Noon | At noon the Lady hears claims in the sun. The clerk sends riders out with her orders while the sand is still too hot for bare feet.
 - mat | The Dancers' Porch | New retainers roll their mats against a wall of polished bronze. At dawn the dancers come to watch their feet in it and the sleepers must rise.
 - books | The Room of Second Copies | Before a deed of gift is burnt the witnesses copy it here on clay. The tablets stand in racks under the names of the people who received the gifts.
-- chamber | The Scarlet Bath | For thirty merit a retainer may spend the night buried to the neck in red sand warmed by the kilns, drawing heat into the bones.
+- chamber | The Scarlet Bath | Thirty merit buys a night neck deep in kiln sand. The Yang inspector sits under the licence with a cold cloth on his head counting pupils.
 - ring | The Circle of Veils | The daughters of the house hang a strip of a suitor's veil here for every duel won against him. Some strips have faded quite white.
 - yards | The Sand Theatre | A hundred dancers can turn together on this floor of white sand. The master walks the rows afterwards to see whose heels sank too deep.
-- kitchen | The Table of Eleven Wells | Each well sends its sweetest water for dinner. Guests drink first from the jar of the well that will have to support them if they stay.
+- kitchen | The Table of Eleven Wells | The jars stand in order of digging. For the Kui the wine comes in a leather bucket with a very long rope.
 - more | The Bridal Kiln | A broad passage through the kiln leads straight to dinner. The fire here feeds on loose cloth and will follow a flying sleeve up to the shoulder.
 - more | The Garden of Fired Clay | Each Hua lies under a likeness in painted clay wearing the finest clothes they owned. Their servants come every spring to renew the colour.
 
 # People
 - host | Hua Danqiu | The Long Dressing Room | A broad woman of eighty with silver hair. The burn across her brow lifts when she sees a fine piece of cutting. | She dressed her aunt Yanyu for the second wedding that never took place. She has kept the gown ready for fifty years and knows which prince still sends flowers.
-- clerk | Hua Chensha | The Court of High Noon | A younger son of thirty with a fine black beard, who can describe every mile between the wells to a rider. | He has been sending the best horses to his mother's poor relations. Their well has gone bitter and he means to move them all before the Lady finds out.
+- clerk | Hua Chensha | The Court of High Noon | A younger son of thirty with a fine black beard. He offers the Kui a turn at the windlass after dinner. | The mine has drunk his mother's well dry. For years the Kui have denied the waters meet. His bucket goes down white and comes up green with copper.
 - judge | Hua Tingwei | The Court of High Noon | A lean man of sixty with a scar from ear to chin. He turns it towards anyone who stares. | His eldest daughter gave him the scar when he tried to stop her fighting her betrothed. He will hear her appeal against the marriage if somebody can persuade her to come home.
 - inn | Ge Liusu | The Inn of Returning Brides | A short woman of fifty with a dancer's light step. She makes up every bed with her own wedding linen. | She kept the linen when her husband took her dowry. His new wife is coming tonight and she wants a witness when she claims the rest.
-- mate | Yan Xiaotao | The Dancers' Porch | A girl of sixteen with a shaved head and a lovely long neck, who rises early to copy the dancers. | Her people have dressed the Hua for ten generations. She wants her mother to see a daughter of hers dance in silk somebody else has sewn.
+- mate | Yan Xiaotao | The Dancers' Porch | A girl of sixteen with a shaved head and a lovely long neck, who rises early to copy the dancers. | Her people have dressed the Hua for ten generations. She gave her mother the family seat at a dance and now dresses behind a screen.
 - mate | Fu Zhenye | The Dancers' Porch | A heavy man of thirty-two with pale scars on both palms. He can lead six camels with a finger. | He used to fetch runaway wives for their husbands. He wants to find the last woman he took back and give her his camels to leave again.
 - mate | Guo Pingshu | The Dancers' Porch | A thin youth of nineteen in a coat much too large for him. He folds it with great care. | His elder brother died in that coat guarding a bride. He wants the bride to tell their father how his brother died before the old man sells the coat.
 - master | Hua Feiyan | The Sand Theatre | At sixty-five the Lady's niece still dances the part of a bride. She gives beginners the front row. | She has challenged nine suitors and loved the last. He refuses to marry until she admits in public that he let her win.
@@ -95,7 +95,7 @@ Leaves: She unties the last bow herself and pays the pupil what the unburnt silk
 The Sand Theatre | Way of Beauty | 14
 She teaches a turn that draws every eye to the lifted hand. A second pupil crosses the sand behind her with a drawn sword. The lesson ends when somebody sees the blade.
 Takes: Somebody who drew a jeering crowd away from a frightened dancer by stepping out to dance alone.
-Says: "They looked at you. Now you must decide when they may look away."
+Says: "See how he turned to follow you? Now take him past his first wife."
 Forbids: Drawing the eyes of a duellist away from the ring.
 Leaves: She gives the pupil the whole stage for a last dance and goes to sit among the paying guests.
 
@@ -137,9 +137,9 @@ Walk the camels past the dancers' streaming sleeves until they can carry a bride
 - The lead camel bolts with the wedding gold and the village has pledged a year's silk against it.
 ## Paint the clay faces
 The Garden of Fired Clay | 4 | History
-Use the family portraits to restore the scars on the faces of the dead before their children come to pay respects.
-- An old man recognises the little cut his mother got saving him from a dog and brings her painter a gold piece.
-- Two brothers find their father's old sword cut painted on the face of the man who killed him. They demand that the painter come down and face them.
+Read the marriage portraits by kiln light. Restore each scar to the clay face of the woman who brought it home.
+- A line under a sleeve proves a grandmother rode in the well war. Her daughters get to water first.
+- Two brothers see a burn on their mother's palm. A wife who fired a deed could dispose of the well herself. They want the paint off before their sister comes.
 ## Teach the homecoming turn
 The Sand Theatre | 3 | Performance
 Teach the youngest dancers to turn outwards at the gate so that a woman coming home alone can walk between them with her head high.
@@ -187,10 +187,10 @@ A bride promised her old nurse the mirror in which she first saw her husband. He
 
 ## Seat the poorer cousins
 The Table of Eleven Wells | 2 | 1
-Two branches of the family want the seats beside the first water jar at dinner. Whoever sits there tonight takes charge of their grandmother's well tomorrow. Before the guests arrive, read what she wrote about her last gift to find out who should sit there.
-- She left the well to the cousin who washed her body. Both claim the honour and the maid who did it is serving dinner.
-- She named her eldest granddaughter. The family sent the girl away at birth and she has come back a grown woman with her foster parents.
-- She left it to both lines together. Their fathers have sworn never to drink from the same jar since a fatal duel.
+Grandmother wrote her last gift on a fan. Two branches want the seat by the first jar and charge of her well. Open the fan for the guests tonight and seat the poorer cousins where she wished. The paint comes away on your thumb.
+- A wash mark shows through the paint. By the old bath case the well goes to whoever washed her body. The maid is serving.
+- She painted the well in winter white. Her eldest girl was sold to a Water house at birth. The girl has come as their guest.
+- The ribs bear the poor cousins' tax marks. They own the bucket. Let the rich take charge and bill them by the pull.
 
 ## Bring the dancer down
 The Sand Theatre | 4 | 2
@@ -298,5 +298,5 @@ Its rule: On the night of a wedding the lodger must leave the bed and keep watch
 
 # Corners
 - Behind the camel pens a girl teaches women who have always ridden in litters to mount from the ground.
-- In a sheltered doorway an old tailor makes dolls of the scraps cut from the coats of the scarred.
+- A tailor still cuts a veil for the bronze bride melted down to mend the kiln.
 - Beside the last well a strip of white sand is kept smooth for the first steps of returning wives.

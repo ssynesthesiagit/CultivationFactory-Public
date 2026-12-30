@@ -34,9 +34,9 @@ With: The Brush Mares | The callers borrow the long hides to teach pupils to fol
 # Goings
 - A guest has apologised to the stuffed coat and incurred a second charge for familiarity.
 - Two cousins are running off a dead heat in stocking feet while their mares eat together.
-- The paint grinder has drawn a row of ears along his wrist and a fly has settled in each.
-- A bread ring has reached the front file of carts on the end of a lance.
-- A caller lying flat in the grass has just given first place to a hare.
+- A buyer says he knows his dun by ear. The boys are fetching blindfolds.
+- A lance bears breakfast down the file. The last rider gets the fat end.
+- The caller gives first place to both. Nobody laughs till the khan goes.
 
 # Schemes
 ## The finish with no riders

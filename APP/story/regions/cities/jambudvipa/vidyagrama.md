@@ -1,7 +1,7 @@
 # City
 name: Vidyagrama
 size: town
-trades: Buy the last hour of a lecture from a washerwoman or sell a borrowed coat with a scholarship still in it.
+trades: Miss a lecture and the washerwoman will sell you the last hour. Check a hired coat for the scholarship.
 
 # Places
 - The Cough Market | Graduates behind screens give samples of their masters' coughs. For 2 CC hear the ten words on either side of a cough of your choice.
@@ -37,7 +37,7 @@ With: The Rice Reciters | Their pupils read the names sewn into coats from dista
 - A pole hand is declining the word for rain in a rising voice.
 - A borrower has recognised his pen by the tooth marks on the nib.
 - Eight sleepers are waiting for the ninth to finish a sentence in his sleep.
-- The wash house has sent a perfectly white square back for a second opinion.
+- A washerwoman is asking the College to sit her second examination at the tub.
 
 # Schemes
 ## The hanging lecture

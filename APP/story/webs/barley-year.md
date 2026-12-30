@@ -16,7 +16,7 @@ Seen: She picks the grains up one by one with a wet fingertip and lays them out 
 Seen: A steward takes the last grain away for a closer look. She watches him put it in his mouth before she smiles.
 Cover: She can tell which terrace a broom has swept by the colour it leaves on the board.
 Knot: She picks the lord's stacks once Kibe Tazu has seen the count. Her brother Otsugi Roku gets a broom for each field she wants him to name at the market.
-Wants: A look at the steward's little book to see whether he has begun charging the missing grain against next year.
+Wants: A buyer for a broom made of her own rice. Her mother says no field hand will burn what the grader herself has spared.
 Says: "A fine long grain. I hear it goes soft when you boil it."
 Knows: The castle buyers come to the White Rack after the armour has gone out. A rush order for brooms means the men are on their way home.
 
@@ -26,7 +26,7 @@ Seen: At dusk she stands still beside a stack while a man counts sheaves. Her sk
 Seen: He starts again with a brush and writes the number on the straw band. She lifts her hem and the whole field starts singing.
 Cover: Her frogs will tell a sleeping farmer when the water has reached the top of a terrace.
 Knot: She gets the lord's count in writing for Otsugi Mino. She takes Uraha Genta to the marked stacks and stays till he has lit them.
-Wants: A witness who can read the new hand the steward has brought down from Sabiura.
+Wants: A reader of the new hand from Sabiura. She hopes the steward has found a way to ask her to stop without writing the words.
 Says: "Speak up, master. It's a very good year for frogs."
 Knows: The water reaches the bottom terrace first when the upper sluice is being cleared. A boat can get right up to the steps on those mornings.
 
@@ -36,7 +36,7 @@ Seen: A pupil coming along behind finds the tips of the cut stalks warm. She tak
 Seen: In a wet field he closes his fist on a sheaf. When he opens it the ears are cooked inside their husks.
 Cover: He teaches cutting in darkness for the League of Straw Coats. He sees well enough to take the money.
 Knot: Kibe Tazu puts his hand on the right band. He keeps the heat inside the stack till the last farm hand is away. He answers to her alone.
-Wants: A dry practice strip far enough from the Shrine of Stubble to keep the kami from bending his targets.
+Wants: A field hand rude enough to tell him when the heat has reached the Shrine of Stubble. The kami bends his targets. The men still bow.
 Says: "You can feel a man coming through the soles of your feet."
 Knows: The black screens throw a second shadow across the ditch at dawn. Reapers crouched there can see the collector's punt a whole bend early.
 
@@ -56,7 +56,7 @@ Seen: At his desk he sews the straw to a slip of paper. A candle burns low enoug
 Seen: When rain comes he holds the slip over the flame. A man with a broom reaches across and takes it out of his fingers.
 Cover: He has made enough on bad harvests to buy a place at the edge of the Forty Rice Houses.
 Knot: He gives Otsugi Roku the orders and pays Nakae Fusa in grain. He has sold his own winter supply to cover the last two false alarms.
-Wants: Someone to carry a private offer to the woman who chooses the stacks. He believes she wants a bigger share.
+Wants: A man to claim the rice his grandfather lent the house. He could save a boatload if only somebody would collect.
 Says: "I have never seen the place. How could I have burnt it?"
 Knows: The Asa Mourning Mats seat a dead broker's largest creditor nearest the door. Watch who sits down first before buying the debts of a house.
 

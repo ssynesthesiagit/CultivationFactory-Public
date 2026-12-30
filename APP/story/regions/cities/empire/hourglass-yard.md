@@ -19,8 +19,8 @@ trades: Buy a week of clean sheets or hire somebody to remember exactly how you 
 # Powers
 ## The Seven Panels
 a painters' guild | bedside portraits | Shen Lufang | 2
-Customers point to the part of the day they want to keep and the painters put a red dot on the bed rail. A second dot pays for a better coat in the picture. The sky comes free in winter.
-Secret: Shen wants Nie to let him slip a sample panel into each empty pocket. He has painted the linen hands in fine coats on their day off and is waiting for them to ask how much a family picture costs.
+Customers point to the part of the day they want to keep and the painters put a red dot on the bed rail. A second dot pays for a better coat in the picture. The sky comes free in winter. A fine coat peeps out of a pocket.
+Secret: A portrait in a pocket tells Nie which linen hands Shen thinks can afford a family sitting. His cousins need the commissions to finish buying the keeper’s glass. They have already paid for the mornings.
 Against: The Folded Acre | The linen hands wipe the dots away with the morning wash.
 With: The Folded Acre | Nie supplies clean scraps for trying a colour against a patient's face.
 
@@ -32,10 +32,10 @@ Against: The Seven Panels | Painted boards left under pillows wear through the p
 With: The Seven Panels | A portrait settles which of several sleeping relations paid for the pocket.
 
 # Goings
-- A sitter has asked for yesterday's chin on tomorrow's panel.
-- Two tea drinkers have moved their table a foot east to prolong breakfast.
-- A newly rich seller of days is paying to have his first idle hour painted twice.
-- The practice bell has rung from inside a bundle already on its way to the wash.
+- Ask after a host’s day by naming the best hour in it.
+- Water days cost most. A man buys back the hour he met his wife.
+- A keeper shakes the glass for a shift no linen hand remembers working.
+- An old hand keeps a day off the books. She must buy her own clean sheets.
 - Seven pockets have come through the wash with identical lists of things to do in spring.
 
 # Schemes

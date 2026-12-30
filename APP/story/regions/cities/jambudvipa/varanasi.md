@@ -80,7 +80,7 @@ With: Ash Tongues | The advocates pay a silver to the pupil who can still name a
 # Goings
 - A man at Last Objection has brought two baskets for a single objection because his father always said everything twice.
 - A guest who came here to die has put up the rent on his verandah for the third time since the innkeeper offered to buy it back.
-- A prince's creditor has put a little sail on his fan so he can tell when the man opposite stops working.
+- A prince's creditor is fanning him hard. He wants the prince to live long enough to say the sum aloud.
 - At the Meal Window a dead guest is holding the steam in his mouth till the cook finds the pickle his wife sent.
 - The ink buyers are offering twice the price for soot from a prince's fire and every boy on the steps is keeping one basket empty.
 - A porter at Stack Bays has lain down to measure a customer for wood and the customer has covered him with his good cloth against the flies.

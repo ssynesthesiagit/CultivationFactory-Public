@@ -301,5 +301,5 @@ Its rule: Nobody sleeps here alone. Choose a partner before the tide turns and g
 
 # Corners
 - Behind the firewood a row of empty ear shells on sticks lets the bedridden hear the wash on the reef.
-- A grandmother at the tooth stall keeps a row of spare teeth for buyers who have worn their own away.
+- At the tooth stall a grandmother fits divers with pearls on credit. She takes her interest in breath.
 - A sand path goes down to the sea between two lines of grandmothers' chairs with handsome dents in the seats.

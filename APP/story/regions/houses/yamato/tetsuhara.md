@@ -299,6 +299,6 @@ Its rule: On a wedding night keep both empty scabbards dry below the trough and 
 - Both daughters of Kiyora pay {who} to keep the handle away from the other. Now {who} wants to be arrested because neither sister can reach them in the cells.
 
 # Corners
-- The Hone Steps: the steps to the left river get a little lower with every knife the washers put to them.
+- The Hone Steps: sword mates sharpen each other's blades here. A man at feud with his mate takes all day.
 - The Matchmaker's Fence: broken sword guards hang there with the acceptable size of a second husband cut in wood inside each rim.
 - The Charcoal Nursery: a slope of oak shoots under straw hats, each hat bearing the crest of a different furnace.

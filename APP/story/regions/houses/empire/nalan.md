@@ -3,7 +3,7 @@ name: Nalan Under Glass
 order: clan
 size: middling
 line: The Duke who lost his province can give you another afternoon with anyone you've ever loved.
-creed: Tell us who you miss most. We'll give you a dream so real you can spend the evening arguing with them over what to have for supper. You'll learn to do the same for our guests. Afterwards you have to wake them and see them home. Some evenings you'll wish you could let them stay.
+creed: The Yao let us keep our Water licence. Tell us who you miss. We'll put you in a boat with them and give you an afternoon to quarrel over supper. You'll learn to do the same for our guests. The inspector counts them coming ashore. On wet evenings he has to lend us his arm.
 law: Never speak of the night the Yao took the province.
 trial: Come to the Nalan as a guest for one evening. See if you can leave with everything you brought in. If you can, swear in for an apricot coat, a mat backstage and the duty of seeing guests home.
 host: a handsome elderly man with a dancer's carriage and white eyebrows
@@ -21,34 +21,34 @@ wants: relics
 3 | 77.2 46.6 | by hired chair from Wuying up the old carriage road
 Gown Cutter Mao Xici | At eighty she still goes down on one knee to pin the hem of a court dress. She knows most of the court by the slope of a shoulder. | She has been fitting the Duke's exiled son for a coronation robe by post. She will pay a traveller to bring back the measurements in his own hand before the Yao see them.
 Behind the palace at Wuying the families who used to dress the court live on what visitors pay to be presented to the Late Duke in the clothes their grandparents wore.
-- Old footmen teach merchants how to walk backwards down the palace steps in a train of silk.
+- Footmen teach merchants to retreat in silk. A tradesman owes the Duke an extra backward step.
 - Each morning the white carts of the Yao bring bread for the pensioners who still wear apricot and blue.
 - A carriage sent to collect a debt waits outside the garden until its owner comes in person to dine.
 
 # Places
 - house | Nalan Under Glass | A wing of the old palace encloses a garden roofed in panes of curved glass. Look up from the paths and one sees the garden stretching away overhead.
 - start | The Players' Rest | Candidates sleep in the old lodgings of the court company. Above each bed a painted panel shows how its first occupant looked in their finest part.
-- gate | The Carriage Porch | Under a great arch of pink stone the candidate steps out on a carpet. Two footmen come forward to ask what they have brought.
+- gate | The Carriage Porch | Two footmen inspect the candidate's gifts. A third runs beside the Duke's empty chair to keep its tassels clear of a gate sold for fuel.
 - market | The Train Market | The brokers hang court robes from the upper windows with the trains down in the street where buyers can feel the weight of the embroidery.
-- hall | The Hall of Summer Rain | Rainwater from the glass falls in long curtains outside the open hall. The clerk gives out duties in the intervals between hearings at the Duke's little supper table.
+- hall | The Hall of Summer Rain | Rain drums on glass above the petitioners. The Yao hear appeals here on bright days. On wet ones the old staff get the hall to themselves.
 - mat | The Prompters' Loft | The lowest retainers spread their mats behind the stage and learn everybody's part by ear. A sleeper who hears a long pause often supplies the next line.
 - books | The Cabinet of Obligations | The letters of thanks are bound up with the promises to pay. A reader can follow the fortunes of a noble family through twelve generations of improving paper.
-- chamber | The Sleeper's Barge | For forty merit the boatman rows a sleeper round the lily pond all night. In the dream each circuit gives them a full day to practise.
+- chamber | The Sleeper's Barge | Forty merit buys a night on the pond. Each circuit gives a day of practice in Dreams. The inspector rides under a white Yao parasol.
 - ring | The Floor of Inlaid Birds | Silver cranes mark the bounds of the dancing floor. The guests in the low seats sit close enough to feel the wind of a passing sleeve.
-- yards | The School of Carriage | The dancing masters send pairs of pupils down a marble slope in silk slippers. Both must be smiling when they reach the gravel.
-- kitchen | The Cold Supper Room | The old servants eat here after the guests have gone. The Duke comes down in his dressing gown to carve for anyone too tired to stand.
+- yards | The School of Carriage | Scoundrel pupils practise getting down from a carriage as if the man holding the step had always known their grandfather.
+- kitchen | The Cold Supper Room | A physician's warrant covers Poison here. The inspector tastes the remedy first. For Ji players the pears come with their stems tied in silk.
 - more | The Terrace of Returned Gifts | Gifts from broken engagements stand beneath the glass in the order of their return. A son or daughter may come here to renew a match their parents refused.
 - more | The Apricot Walk | The urns of eleven centuries of dukes lie under the flowering trees. The gardeners have left room for one more at the end of the walk.
 
 # People
 - host | Nalan Ziqian | The Carriage Porch | A dancing master of seventy-six with white eyebrows and a supple back. He bows from the waist even to a seated child. | His daughter married into the Yao. He takes every party of candidates past her window so she can see him dance without coming home.
-- clerk | Nalan Feiyi | The Hall of Summer Rain | A young widow of thirty-two in dove grey. She reads the names of the footmen before she names their passengers. | Her late husband died carrying a guest across a flooded road. She sends the heaviest men out last so the bearers can ask for help in private.
+- clerk | Nalan Feiyi | The Hall of Summer Rain | A young widow of thirty-two in dove grey. She has the Ji players tune their strings to the sound of a spoon on glass. | The Ji charge for lost afternoons heard in sleep. If the guest wakes humming the glass note she can claim the whole fee for the boatmen. Her husband died carrying a guest home.
 - judge | Nalan Huizhen | The Hall of Summer Rain | The Duke's niece is eighty-four and nearly blind. She keeps her fingers on the sleeve of whoever is speaking. | She can recognise the silk of every robe the Duke gave his gaolers. She wants one of them to tell her where her first husband lies.
 - inn | Yu Danxia | The Players' Rest | A retired actress of fifty with a full contralto voice and a plain face that changes entirely when she sings. | She houses old players at her expense. She needs a paying engagement for the company before the landlord takes the upper floor back.
 - mate | Gou Shiliu | The Prompters' Loft | A boatman's son of eighteen with large ears and beautiful teeth. He spends his rest hour practising his bow. | His mother rowed the Duke's guests for forty years. He wants to earn her a place in a dream before she loses her sight.
 - mate | Mo Lusheng | The Prompters' Loft | A square woman of twenty-seven with clipped hair. She unpicks the alterations in hired gowns by touch in bed. | The main line owes her father for a hundred wedding dresses. She wants to find out which cousin inherited the debt before the next wedding.
 - mate | Bi Xiuquan | The Prompters' Loft | A man of thirty-nine with a court accent and the white seams of old shackles round his ankles. | His brother still serves the Duke's son in exile. He wants a letter in the Duke's hand releasing them both from their father's military oath.
-- master | Nalan Zhaolu | The Sleeper's Barge | A heavy woman of sixty with long black hair that trails in the water when she bends over a sleeper. | She spends her nights giving dying servants one more summer at home. She needs a pupil to wake her when she begins to follow them indoors.
+- master | Nalan Zhaolu | The Sleeper's Barge | A heavy woman of sixty with long black hair that trails in the water when she bends over a sleeper. | She spends her nights giving dying servants a last visit home. The Yao struck her own name from the bread list. The footmen share.
 - master | Nalan Duanheng | The Cold Supper Room | A man of forty-five from the country branch with smooth brown hands. He peels the fruit for everybody at table. | His mother died after eating a pear sent back from the high table. He has waited twenty years for the guest who sent it back to dine here again.
 
 # Head
@@ -100,7 +100,7 @@ Leaves: She rows them out and shows them how to wake themselves without her help
 The Cold Supper Room | Way of Poison | 10
 He divides a bitter orange into eight pieces and taints one with enough sleeping powder to close an eye. The pupil learns to feel the first touch of sleep and drive it back into the fruit.
 Takes: Somebody who stayed beside a sick guest after the physician pronounced them safe.
-Says: "Your friend told me you kept him talking until dawn. That saved his life."
+Says: "Let the inspector smell your fingers. Pear skins hold it longest."
 Forbids: Giving a guest anything to make them stay longer than they intended.
 Leaves: He eats the whole orange in front of the pupil and tells them who taught him.
 
@@ -123,9 +123,9 @@ A village has been paying interest on a debt since the canals were dug. To earn 
 # Turns
 ## Air the trains
 The Train Market | 2 | Investigation
-Look for the little weights of beaten gold sewn into the hems before the family sends its robes for sale.
-- A bride recognises her grandmother's mark on the gold and pays {name} to bring the dress to her wedding.
-- A weight falls out into the street and the brokers put the price of it against the seamstress's wages.
+Find the gold weights in the old trains. The Yao buy the silk. The footmen have a claim on anything below the knee.
+- A bride knows her grandmother's mark. She hires {name} to find the footman who carried that train into exile.
+- A weight falls into the yard. A Yao buyer sets his heel on it and asks for the price of the yard.
 ## Walk the mourners home
 The Apricot Walk | 3 | Insight
 Find the old servants who would like an arm after the ancestral rites and offer it before they have to ask.
@@ -167,8 +167,8 @@ An old nurse has begged {master} for one last walk in the orchard of her youth. 
 ## The last toast
 The Cold Supper Room | 4 | 2
 A guest has challenged {master} to drink from the cup that killed his father here. Refusal will be taken for a confession of murder. Find out what the cup held and bring an antidote before supper.
-- The guest's mother poisoned the wine. She has the antidote in her sleeve and wants her son sent away before she hands it over.
-- The poison is in the silver rim. The smith can melt it off, but the guest insists on watching every preparation.
+- His mother gave the dose under a physician's seal. She'll show the cure if the guest agrees to have his father's death entered as a treatment.
+- The silver rim bears a Yao assay. File it off for the antidote and the Duke loses proof of who supplied his table.
 - The father died of fright when he saw the Duke raise his own cup. The physician who signed the false account is dining here again.
 
 # Duties
@@ -288,5 +288,5 @@ Its rule: One seat belongs to the Duke. When he comes the lodger must let him ch
 
 # Corners
 - A strip of carpet under the carriage shed bears the heel marks of three generations learning to curtsey.
-- At the old stage door a woman sells portraits of the Duke at the age each buyer remembers him.
+- A portrait seller charges old retainers by the year they want taken off the Duke.
 - The last house has a balcony level with the glass where servants stand to see their old places in the garden.

@@ -54,8 +54,8 @@ Since: A basket takes worn shoes beside the first lamp.
 
 # Matters
 ## At Hood Rest a pair of boots goes by with the toes facing out. {who} saw it happen and they have been telling the story all morning. They need {name} to watch the boots from the ground under the canopy in the company of Tomu Keshu. They have put aside 4 CC and a pair of sandals. Unless someone settles it by dusk, the keeper will send the file into a narrow turn.
-- A keeper walks sideways to keep two files within reach. The first customer of the day can swear to it.
-- A pilgrim has tied boots to a pole to claim a place. One of the hands saw it happen and can show where.
+- A keeper sidles between two files at the very limit of his reach. A wide turn will cost him both.
+- A pilgrim tied boots to a pole. His father asked to make the walk and left him only the feet.
 ## The news at Bread Loop is that a cold ring of iron lies inside the loaf. {who} heard it over breakfast and they want to know who saw it first. They want {name} to break the next loaf over a cloth in the company of Nori Osh. They have put aside 4 CC and a flask of oil. If they have to wait another hour, a hungry walker will bite through the crust.
-- A baker hid the key to a lamp chest in the batch. The first customer of the day can swear to it.
-- The loaf was baked round a broken piece of the staff. A neighbour saw it from the far side and kept quiet.
+- The baker hid a lamp key on its ring. A widow needs light inside the hood to see which side shows.
+- A staff broke in the dough. Its owner went on guarding with the stump. He has no leave to stop.

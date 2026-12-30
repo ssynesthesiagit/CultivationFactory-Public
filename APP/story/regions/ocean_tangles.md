@@ -42,8 +42,8 @@ Clock:
 - 11 | The last cabins split. People go up with their bedding tied across their backs. | empty 2
 Ends:
 - A fleet and a little wood. | Find the living tips, the oiled tools or the stamp. Stop the supply. Show Li the test and stay through the rains picking for nothing so she can buy barrels. Let Min have the empty hulls. | Seven hundred boats sail. A hundred stand in leaf. You still sleep on Li's floor when the pain in your hands wakes you. | A man from {town} brings a branch with a ship's bow growing on the end.
-- A high country. | Help Min carry soil up and cut the rigging between the trees before the hulls go. | Four thousand people have gardens and no boats. Every cup comes up on a string at a price Dai sets. | A party goes down at night to seize a water ship.
-- The lenders take the wood. | Give Dai the means to raise a tree and help her men saw the fleet clear. | New captains sail on credit. The old crews carry their bags aboard for a copper. | A hundred dispossessed captains offer their services to {foe}.
+- A high country. | Give Min the mast ropes for lifting soil. Cut every line that still binds a sinking keel to a living tree. | Four thousand people sleep above the tide. Dai owns the only ropes long enough to draw drinking water from a boat. | The climbers offer the first water crew a garden for a rope of their own.
+- The lenders take the wood. | Teach Dai to grow hull timber on the ships her lenders refused to fit out. Have the old crews saw them free for a passage. | New captains owe a third of every cargo. Their old captains must ask them for work. | A hundred masters offer {foe} the roads they learnt on those very ships.
 - The bare tops. | Leave the pickers to run out of pay and the ships to grow together. | Salt has killed the trees. Whole crews live on the bare tops waiting for a deck to pass beneath. | A gale sends a mile of pointed roots down the road to {town}.
 
 ## The Stroke That Moves a Fleet
@@ -133,8 +133,8 @@ Clock:
 - 12 | The kin of the dead board the house ships under the flag of {foe}. The guards of {house} meet them at the rails. | war
 Ends:
 - Both floors together. | Show the crew the trick. Give back your pay and stand before the families to name your own part. Work a year under Nima to fit the long nets and clear the deep way, count both boxes or catch a deep hull first. | The houses sail with steps down through the kitchens. The families have a dry ward for the sick. Your old crew leave the table when you sit down. | A second measurer comes to {town} with the lengths of a prison taken off a reef.
-- The upper street sails. | Back the officers at the hearing and cut the pearl ropes. | The sick walk about on dry boards. Below the reef the survivors hunt every boat with a net up. | An empty rescue boat drifts into {town} carrying your share in a bowl.
-- Put the houses back. | Take the tillers with Ru and run the ships onto their old piles under Nima's direction. | The lower street stands. The upper rooms flood twice a day. Ru ferries the sick to hired beds on the pearl boats. | The bed owners demand a vote on the next launch.
+- The upper street sails. | Tell the hearing that a captain answers for everyone taken aboard. Cut the pearl ropes before Nima can show who lived below. | The sick get dry beds. The lower families start boarding rescue boats to look for their missing people. | An empty rescue boat reaches {town}. Your pay lies in a bowl scratched with the names of the missing.
+- Put the houses back. | Let Nima sound for the old piles. Take the tillers with Ru while the families below guide each house home by tapping on its floor. | Twice a day the upper rooms flood. Ru hires beds on pearl boats for the sick and rows them home between tides. | The boat owners claim a say in every launch since they now house half the street.
 - Two fleets of neighbours. | Keep taking roofs till the lower people board. | Every house has a guard above and a swimmer with a knife below. A family pays twice to light its stove. | Both fleets send to {town} for people who can fight on a stair.
 
 ## The Catch Above the Customs House
@@ -223,8 +223,8 @@ Clock:
 - 25 | The buyers bring a hundred straight saws. The first street falls out in blocks into the sea. | none
 Ends:
 - A town pays its way. | Open the common hold, give the lower town pipes of its own or clear the hinge. Walk the buyers through the rooms. Buy the divers' freedom with a lease on the outer coats and stand surety with all your prizes for ten years. | The divers cut a skin each year under a midwife's eye. Both streets have water. The bank owns everything you bring to port. | The first tenant to miss a payment offers you a seed shell the size of a door.
-- Launch the crown. | Clear the upper rooms for a tow and give Jo the bent saw and the water boats. | A white town sails. The people below pay divers to bring every breath. Half the old debts stand. | Jo sends a boat back for the first captain's flag.
-- Pay in slices. | Get Omi's people into cabins and give the saw crews the line of the empty rooms. | The debts are gone. The new cabin street goes on for miles. In a gale the people at the far end have to cut loose. | A master comes to {town} to buy every bit of shell the saws missed.
+- Launch the crown. | Give Jo the bent saw. Float the crown off on the water boats before the buyers can cut across its streets. | The upper town elects a captain. Below, families pay divers for air and still owe half their debts. | Jo sends for the first captain's flag. The bank will honour the old crew's claim if she can fly it.
+- Pay in slices. | Promise Omi's people a cabin apiece for surrendering their rooms. Chalk a path for the saws behind the last family out. | The bank tears up the debts. In the first gale the new street parts at the longest tow rope. | A master in {town} offers dry berths for the chips. The families put to sea again to gather them.
 - A hundred straight cuts. | Let the buyers divide the occupied pearl. | White steps lead down to the beds. The bank charges for each step. At low tide the divers can read door numbers under their feet. | A diver brings up a petition for passage signed by three hundred people still inside.
 
 ## Take the Roofs Down Gently
@@ -313,8 +313,8 @@ Clock:
 - 9 | The ships pile up on the outer rocks. Two streets go out in wash tubs to live off the wrecks. | empty 2
 Ends:
 - A paid hand at the turn. | Board by the beans. Strip the patches, rinse the shirts or let the singing wash dry out. Bring the ships round. Trade your claim to the salvage for meals until the men can divide the ship, recover their pay or give up the second berths. | The shirts work the straight reaches. Everyone gets a watch off. You still wet the peelers for two cash a round. | The owners offer a fortune for a shirt that can change its mind.
-- The cheap cup. | Put Yi's water hands at the tillers and give him the wash. | Water goes to every door. The people who used to carry it pick through the rubbish for a living. | A hundred sailors go to {town} in the captains' shirts.
-- The men strip off. | Help Ho's crew get aboard and throw every shirt in the stove. | Wages have doubled. The outer islands get one delivery in three. | Neri takes a fleet of gardens out to settle the farthest island.
+- The cheap cup. | Let Yi's water hands teach the shirts the straight run. Keep a living pilot at each end to call the turn. | Water reaches every door. A hand who once earned a living on the crossing now earns a mouthful for pushing off. | A hundred sailors reach {town} wearing captains' shirts. Each wants a pilot's pay.
+- The men strip off. | Get Ho's crew aboard at the change of watch. Burn the shirts while their owners are still dry enough to refuse another voyage. | Wages double. Only one delivery in three reaches the outer islands. | Neri tows gardens out to the farthest island so the crews can eat there too.
 - A thousand steady strokes. | Let the shirts row on. | The sea breaks over the ships. On a still day the bare oars beat the reef to pieces. | A pilot offers a passage through the new gap to anyone who can count the strokes.
 
 ## The Shadow of the Knife
@@ -403,8 +403,8 @@ Clock:
 - 15 | The island councils hand the ovens and the right to appoint pilots to the grey fleet. | ruler
 Ends:
 - Your name at the foot. | Read the sheets aloud and tell the court who brought the pilots in. Take down the ear, change the oath to sharing or free Isha and fetch her people. Give the pilots back their roads in the loft. Serve the two dead men's watches for seven years without a share. | A pilot can call for a test on land. The grey ships pass you without a hail. Two households still put your wages on the table for the dead. | A school ship asks you to bring a teacher ashore in secret.
-- A fleet of pupils. | Stand by your mark. Give Le the ear, the bowl or sole charge of Isha. | Every loaf carries the cost of a school berth. You have a ship of your own and a guard at your cabin door. | A pupil comes to buy the road to your home.
-- Hands on the tiller. | Steal the bread boats for Ti. Have Nu put a hand on each steersman's wrist in turn. | The cliff pilots feed six islands by day. On dark nights the reefs belong to the pirates. | An island sends for Nu to teach a hundred people by touch before a night landing.
+- A fleet of pupils. | Swear the pilots came willingly. Leave Le in charge of the ear, the bowl or Isha, and take a school ship as your fee. | Every family pays tuition in the price of bread. Your own pupils post a guard to hear you sing in your sleep. | A pupil offers to buy the road home from you. She brings enough food for the rest of your life.
+- Hands on the tiller. | Take the bread boats for Ti. Let Nu guide each pilot's wrist while the others face the cliff so nobody sees the whole turn. | Six islands eat. At night the pirates watch for the cliff signals and follow the bread boats in. | An island begs Nu to teach a hundred hands to land in the dark without a signal.
 - The last hearing afloat. | Keep bringing in teachers and let the trials run. | Twelve pilots hang in sailcloth above the ovens. A household must send a pupil to sea to get bread on credit. | The first grey ship to return has a gallows on the after deck and a class of judges.
 
 ## A Roof for the Rain
@@ -493,8 +493,8 @@ Clock:
 - 6 | The first weapons fly home through the crowd. Each speaker points to the other's dead as proof. The fleets of {house} and {foe} put out with hooks ready. | war
 Ends:
 - All hundred minutes. | Give the judges the marks under the paint, make the long throw or take the forks out from under the seats. Tow both stands clear. Put up your own ship as the target so both fleets can see the flight. Win a new bargain with the survivors in which the guilty pay in fish. | You own a few boards with holes in them. Both fleets still fish here. For ten years the losers, or the convoy owners, feed the families of the dead. | An Nu gets a request for a hearing over a battle still being fought.
-- One shore for one fleet. | Pick a speaker. Put his rivals' colours over the spot where the first weapons return and keep Ruma away from the judges. | One fleet owns the banks. The other has taken up robbery along the road its people used to fish. | Your speaker offers a boat for the return of his son from the raiders.
-- Carry off the court. | Put the judges on Sin's slabs and tow them out of sight before the minute comes. Let the crews collect the silver. | Every boat has a bit of the convoy in it. The owners have seized all the boats that came to sell at {town}. | The judges send home a price for each seized boat and a much lower one for themselves.
+- One shore for one fleet. | Promise one speaker the banks. Fly his rivals' colours over the returning weapons and keep Ruma off the judges' boat until the verdict. | The losing crews still know every shoal. By morning they have taken the winners' catch on its way to market. | Your speaker's son piloted the fish boat. His father offers the raiders a boat for him.
+- Carry off the court. | Invite the judges onto Sin's slabs for a better view. Tow them past the last marker while both crews dive for silver. | Each boat brings home a share. The convoy owners seize every hull that comes to {town} with silver aboard. | The judges offer to redeem the boats at full price if anyone will come back for them.
 - A second battle. | Let both stands fill and leave the fleets in place. | A thousand people lie under the fishing grounds. Each side has put out buoys to mark where the new fighting began. | The first thing to come back up is a bench with three living judges clinging to it.
 
 ## A Mile of Daylight
@@ -583,8 +583,8 @@ Clock:
 - 5 | The first escort sent by {foe} fires arrows into a crowd of raised hands. | war
 Ends:
 - A meal in court. | Reproduce the surrender aboard the court ship. Clear the tender and put up your own goods for the divers' families while you chase the buyers. | The crews hold their lines. You have recovered a quarter of your stake. The cook eats by herself. | A buyer offers the missing bales for the release of a captain in {town}.
-- A kinder fleet. | Give the raiders the means of making ships yield in return for a share for every crew. | Few get hurt. Nobody will carry anything worth stealing. | The raiders ask for a turn at the treasure ships of the empire.
-- Thumbs in. | Teach the rescue crews to work in loops and help the divers seize the prizes. | Every boat carries a noose. The divers decide which crews deserve a tow. | A noose comes back round the neck of an envoy.
+- A kinder fleet. | Give the raiders the trick on condition that a hand who yields keeps a share and a passage home. | Crews put their palms up at the first sail. Merchants move their goods onto guarded ships. | The raiders ask the crews to open the holds of the empire's treasure ships from inside.
+- Thumbs in. | Loop the lines round the rescuers' wrists so an open hand can still hold a diver. Help the divers tow the prizes away. | The divers now demand a share before they take a rope down. | An envoy comes back wearing his loop round his neck. He offered wages.
 - The high rail. | Let the sentence stand and the escorts come. | Men on both sides shoot at the first hand above a rail. Supper comes through a hatch. | A fleet of hungry men with their hands bound begs entry to {town}.
 
 ## The Boat in the Lead
@@ -718,6 +718,6 @@ Clock:
 - 7 | The bride goes out by ear and strikes a ship without a rudder. | dead Huang Fenlan
 Ends:
 - A wedding in patches. | Buy the gardens outright and refuse to tip them in. Dry the roots, scrape up the picture or strip the paint. Spend the season marking every edge for the pilot. | The couple run a ferry between green beds. Your land is worth less than the rope you bought to fence it. | A painter wants the one clear ship left for a journey under the ice.
-- All in red. | Feed the gardens to the fish and nail the bright skins to the decks. | The wedding is talked of everywhere. The island buys its greens a leaf at a time. | A gardener offers a fleet to whoever brings his trees back.
-- A private view. | Sell the clear hulls to the divers and help the guests get home by rope. | Rich people dine looking down at the poor fishing for scraps underfoot. | A diver has seen a council of war through the floor.
+- All in red. | Trade the whole harvest for red fish. Nail the skins along every edge the wedding guests must cross. | The couple can walk the fleet dry shod. Tomorrow the cooks start buying greens by the leaf. | A gardener offers his boats for the return of the fruit trees still afloat beyond the reef.
+- A private view. | Sell the divers a clear view of the beds below. Rig a rope from the feast to each guest's berth. | The buyers lease their decks to diners who pay to watch a pearl come up under their bowls. | A diver reads a fleet's landing orders through the captain's glass table.
 - The empty sea. | Let the guests cut themselves loose. | Pilots beat the water with poles. A mast through the sail is often the first sign of another ship. | The Open Hands offer good pay to a pilot who can steer by ear.

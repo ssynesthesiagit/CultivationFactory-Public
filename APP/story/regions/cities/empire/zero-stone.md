@@ -19,8 +19,8 @@ trades: Buy a pair of soles guaranteed as far as the place painted on the heel.
 # Powers
 ## The Pine Pots
 a family | secondhand walking shoes | Lou Qiaozhu | 2
-A pair with a tree in each foot has stood a winter of rain without coming apart. The family will buy it back for half price at whatever door the wearer finds a pine branch over.
-Secret: The family wants the heel cutters to honour old guarantees after a road lengthens. They have lent shoes to six walkers going up the ridge today and paid a boy to take impressions of their heels at every stop.
+A pair with a tree in each foot has stood a winter of rain without coming apart. The family will buy it back for half price at whatever door the wearer finds a pine branch over. A boy takes prints up the ridge.
+Secret: The Lou leather fortune is buying the mile posts. A boy takes heel prints at every stop from six walkers on the ridge. The cutters must honour the old distance or buy the road between prints at the new rate.
 Against: The Long Knives | Paring off the name voids the guarantee.
 With: The Long Knives | The cutters know how much wood a return journey will take.
 
@@ -32,11 +32,11 @@ Against: The Pine Pots | The gardeners charge rent even when the bench is under 
 With: The Pine Pots | The gardeners supply seasoned heels for practice.
 
 # Goings
-- A sapling in a silk slipper has put down roots through the paving.
+- Turn your heels aside when a host asks how far you came.
 - A bride measures her husband's promise of frequent visits against the string fence.
-- Pork fat drips from a hole in the hedge into a waiting dog's mouth.
-- A cutter has spelt Xiazhou differently on each foot.
-- A walker brings back two left boots and the men who sold them.
+- Earth measures the road afresh. A cobbler asks a heel where it hurts.
+- A walker salutes the old start under a mile of paving.
+- A cutter honours the longer road. His shop goes barefoot.
 
 # Schemes
 ## The uphill pine

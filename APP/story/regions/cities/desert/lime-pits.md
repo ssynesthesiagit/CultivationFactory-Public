@@ -54,8 +54,8 @@ Since: The trial moves to open ground.
 
 # Matters
 ## {who} brings a window rag from Steam Eye. They say a face appears in the steam with both eyes open. They want {name} to wipe one half of the window from outside with Arda Nem. They can spare 5 CC and a cake of soap. If they have to wait another hour, the washers will break the stone cover. Half the neighbours have already left their work to go and see for themselves. Nobody wants to be first to try.
-- A worker opposite is looking through a second window cut overnight. One of the hands saw it happen and can show where.
-- A greasy portrait on the glass shows up when the steam settles. A neighbour saw it from the far side and kept quiet.
+- A worker cut a window opposite. He watches his dead twin go by to see which of them looks older now.
+- A widow traced a portrait in grease. She wants the witnesses to see his eyes before she lets the court close them.
 ## The news at Cuff Pot is that a dumpling has a name pressed right through it. {who} heard it over breakfast and they want to know who saw it first. They have come to ask {name} to unpick a fresh cuff before it goes in the pot in the company of Kora Ori. They have put aside 6 CC and a drying line. If they have to wait another hour, a customer will take the mark to the White Fires.
-- A laundry mark came off the cuff in the heat. There is still time to catch it happening again.
-- A cook stamps each filling to keep track of private orders. A close look from below will show how it works.
+- The washer steamed a name off a cuff. Nobody will bite till the wearer turns up for his coat.
+- The cook stamps the filling for each wake. The mourners eat the names they may no longer speak.

@@ -54,3 +54,31 @@ Truth: A hostile lift can take a person's feet off the floor. Someone hanging in
 Lesson: A senior plays the prince and comes to take the beam. Orla tries to hold him down and he braces against the door. Meren invites her to lift instead. The senior rises above the sill and a small push sends him into the hanging beds. He swings back hard enough to scatter the class.
 Set: Hang a sack at shoulder height and mark how much clear floor a guard needs when it swings back.
 Gives: to take the footing from a strong opponent
+
+## Beshri
+Manner: She holds a nail under her nose and sniffs. Half the class do the same. She lets them get a good noseful of paint before she asks them how iron smells different from brass. She gets a new answer every morning.
+Before: She sold the court a fine set of coffin handles. Every time a family returned the box for credit she polished the handles up and sold them to the court again.
+Holds: Take every nail out of a board before you lay it down in the yard. A barefoot man looking for a cheap coffin has quite enough to pay for.
+Of others: She admires Meren's skill with a loaded scale. She waits till he's gone home before she weighs out the silver for a customer.
+Class: Orla can tell by the strain on her fingers when a handle is about to come away. Kai Su can tell her to the mile how far a dead porter must walk to pay for a new one.
+Year: She wants her handles off the coffin in Factor Lu's case before he looks underneath. In spring she gets the order to mend the court's old boxes. Over summer she makes a matching pair. Before the winter hearing she plans to offer Lu a free exchange while the polish dries.
+### The Nail Under the Rose
+Truth: You can judge the metal in a nail through a coat of paint.
+Lesson: Kai Su chooses a lid with a red rose on every nail head. Beshri gives it a shake and a shower of rust falls in his lap. He runs a finger over the flowers and feels for good iron underneath. He finds enough sound nails to keep the lid on if they move a few roses.
+Set: Sort a handful of painted nails and scrape the worst one clean to show the maker why you sent it back.
+Gives: to judge iron under fresh paint
+### A Barefoot Customer
+Truth: Loose metal answers a pull from across the yard. A nail still biting wood holds fast.
+Lesson: Orla calls the nails off a returned board. A dozen fly into her apron and Beshri catches her by the belt before she steps on the last one. Orla works it loose with the claw of a hammer. From the gate she draws it all the way into her hand.
+Set: Clear a strip of floor from the doorway and turn the boards over to check for points sticking through.
+Gives: to gather loose iron from a busy floor
+### The Lock in the Lid
+Truth: A hidden lock makes itself felt through thin wood even when the keyhole has been covered over.
+Lesson: Beshri offers the class the contents of a little box. Kai Su spends the morning picking a brass keyhole painted on the front. Orla feels through the lid for the lock and peels a flower off the top. Inside they find the bill for the morning's lesson.
+Set: Find the lock in a finished box and mark where to put the key without scratching the varnish.
+Gives: to locate a covered lock by the feel of its metal
+### A Hand Between Hammer and Brass
+Truth: You can harden your skin as a blow lands. Even a blow that gets through loses some of its force.
+Lesson: A handle slips off the bench as Orla brings down the hammer. She snatches her hand away and the hammer flattens the pretty brass bow. Beshri tries again with a wooden mallet and her own hand over the bow. Orla feels the skin go hard under the blow. On her turn she saves the bow and can still bend every finger.
+Set: Cover a thin loop of wire with your palm and take a tap from the padded mallet. Show the class the loop afterwards.
+Gives: to take a sudden blow on an iron palm

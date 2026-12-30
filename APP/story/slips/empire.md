@@ -3,79 +3,79 @@ Imperial jade carries the voice of the office upstairs and the things people say
 ## Duck, Excellency
 art | 6 | 1 | 3 | stall, road
 Outside: A green duck with a broken bill passes for a hunting charm.
-Inside: An arrow whistles past your ear toward the prefect’s throat. Blow across its feathers as you would cool a spoon. His hat pins itself to the coach.
+Inside: A prefect leans out to accept a grievance. Blow across the arrow’s feathers as if cooling a spoon. His hat pins itself to the coach. He takes the paper.
 Gives: Arrow-Turning Breath
 
 ## Private Cup
 art | 3 | - | 82 | clan, library
 Outside: A tea stain rings the white disc the widow calls her marriage broker.
-Inside: A hundred men are bidding for silk. You feel the air stir at one buyer’s lips. Down that little draught you send him the price his brother paid.
+Inside: A hundred silk buyers hear you offer the widow tea. Feel the draught at one man’s lips. Send him alone the price his brother paid for a wife.
 Gives: Wind-Sense & Whisper-Carrying Wind
 
 ## Out through the Kitchen
 art | 8 | 2 | 7 | inn, person
 Outside: The cook offers a greasy triangle as proof his chimney draws.
-Inside: You slap your apron at the smoke. A clear lane opens to the yard. Take it at a run over all those rolling onions.
+Inside: The smoke man seals the cooks in. Slap your apron at the smoke. Run the clear lane to the yard over the rolling onions.
 Gives: Clear the Air & Flowing Step
 
 ## Chop Here
 art | 2 | 3 | 145 | hidden, sect
-Outside: A butcher says the nick in this yellow square is a sword cut.
-Inside: Your master hangs a strip of pork in the wind. You lay a finer edge on the gust and the bottom half drops. He holds out his bowl.
+Outside: A butcher keeps this nicked jade with his licence for knives.
+Inside: Your Sword master refuses to eat with a butcher. Set an edge on the wind. Half the pork drops into his waiting bowl.
 Gives: Cutting Wind
 
 ## Late for the Ferry
 art | 1 | - | 2 | shrine, deep
 Outside: A ferryman left this dull heel piece for the god of sore feet.
-Inside: You take the hands of two old women. The ferry shrinks to a dot behind you as you run over the river. Halfway up the cliff one asks if you can take her back for her hen.
+Inside: Two old women show a single pass. Take their hands and run over the river. Halfway up the cliff one asks if a hen counts as baggage or family.
 Gives: Body Beyond Distance
 
 ## Catch the Red Sash
 art | 5 | 1 | 39 | road, auction
 Outside: A streak of cinnabar sells this as a rebel general’s last stand.
-Inside: You race the length of a prison cart. A guard hooks your sash and laughs. Your other self stays there laughing with him as you turn the corner.
+Inside: The guard on the prison cart learned your salute at school. He catches your red sash. Your other self returns the salute as you turn the corner.
 Gives: Afterimage
 
 ## Missing Flagstone
 method | 9 | 1 | 1 | sect, stall
 Outside: A porter sells chipped grey tiles for luck at the trial.
-Inside: You sweep in time with your lungs, a stone in and a stone out. Where a thief has lifted one, the broom still travels its full length.
+Inside: The gate test begins before you get a broom. Breathe a stone in and a stone out. Sweep the gap where a poor pupil took his fee home.
 Gives: Outer Gate Root Method
 
 ## Husk Race
 method | 4 | - | 53 | clan, inn
 Outside: The boatman swears this brown flake picks a winner.
-Inside: You fling chaff upstream at the bend. Let your breath trail out till the first husk passes your knee. The surgeon makes you wait for low water to try again.
+Inside: A surgeon wagers his licence on your pulse. Cast chaff upstream and breathe out till the first husk passes your knee. He asks to try again at low water.
 Gives: River-Vein Returning Method
 
 ## Leaking Jar
 method | 3 | 2 | 11 | shrine, person
 Outside: A ward maid calls this wet green bead a cure for fever.
-Inside: Two of your fingers rest on a wrist and another in a thin jet of water. The apprentice hums the two beats. You hear a little kick in the wrist between notes.
+Inside: Two fingers on the wrist, another in the jet. A ward maid hums the two beats. In the gap you feel the kick the Wood examiner missed.
 Gives: Clear Spring Pulse Method
 
 ## Roof Repairs Due
 method | 1 | - | 4 | hidden, library
 Outside: A square of black jade lies among unpaid bills for tile, marked overdue.
-Inside: A surveyor sits you under the one gap in the tiles. Breathe with his rod hand and hold the pole star still. The roof turns slowly round you, then the city.
+Inside: The inspector checks your master’s Stars licence. Breathe with the surveyor’s rod hand. Hold the pole star in the gap while the whole city turns.
 Gives: North Star Mandate Method
 
 ## Widow’s Fan
 version | 5 | 2 | 15 | stall, clan
 Outside: The dealer says this green fan rib will bring back her voice.
-Inside: You flick a silk fan and the curtains stand straight out. She takes it away and your wind dies. She gives you the hem of her mourning coat to try.
+Inside: A widow takes away your fan. The curtains fall. At the next house a mourner must make wind with her sleeve. She lends you a hem.
 Gives: Sleeve-Fan Dependency
 
 ## Pills for a Running Army
 version | 3 | - | 61 | sect, road
 Outside: A soldier pawns a red lozenge he claims feeds a hundred.
-Inside: You ask where to set the fine pill furnace. The captain kicks dirt over the fire and fills your pack with little drawers. Smoke pellets first, fine pills when the war ends.
+Inside: You show the captain your Alchemy licence. He fills your pack with little drawers and buries the furnace fire. Smoke pellets till the war ends. Then you can make pills again.
 Gives: Field Alchemist
 
 ## Every Inch on Foot
 version | 2 | 1 | 90 | auction, hidden
 Outside: A race judge calls this long white splinter proof of cheating.
-Inside: You mark the runner’s soles with lampblack. His prints go all the way to the far wall, even under the bench. Choose his school and you give up the trick of skipping space.
+Inside: The judge says a back must have bought help from Space. Ink the soles. Prints run even under the bench. Join this school and you give up skipping the ground between.
 Gives: Pure Physical Discipline
 
 ## Borrow My Seal
@@ -87,7 +87,7 @@ Gives: A recorded art gives you its fixed form. You still have to learn the Way 
 ## Which Mill Eats
 lesson | 5 | 2 | 8 | library, person
 Outside: A miller’s son calls this grey wheel a deed to both mills.
-Inside: You lift both sluices. Your teacher shuts one with her heel. Learn all the methods you please, she says, but tell me which is directing your work today.
+Inside: Both mills bear the family seal. Raise both sluices. Your teacher shuts one with her heel. Which of your many methods gets to give the orders today?
 Gives: Only your leading method directs which paths grow from your efforts.
 
 ## A Back in Bed
@@ -99,13 +99,13 @@ Gives: Even a body refiner can suffer qi deviation in a failed breakthrough.
 ## No Room for Gold
 lesson | 2 | - | 320 | clan, shrine
 Outside: A goldsmith keeps this hollow bead as a warning against bad metal.
-Inside: You offer a demon a gold cup for his next great crossing. He hands you his own battered cup to polish. Where in me would you put another, boy?
+Inside: A clerk has drawn a spare circle on the demon’s form. You offer a gold cup. He hands you his old one to polish. Where would I put another, boy?
 Gives: A demon at Core Formation refines the core already there. No Golden Core forms beside it.
 
 ## Water Under Spears
 lesson | 8 | 2 | 4 | stall, sect
 Outside: A river boy bets this blue point teaches you to dance.
-Inside: You open the Water Wheel and slip past the spearheads. Now Furnace, calls the woman downstream. Your fist comes up before the shafts close behind you.
+Inside: The drill master calls the lower Wheel childish. Open Water Wheel under his spears. Now Furnace. Your fist rises before he can close the shafts.
 Gives: Opening a lower Wheel can prepare a strike from a higher one.
 
 ## Who Fed You in the Flood
@@ -189,7 +189,7 @@ Gives: heard a judge defend chance against the pull of kin
 ## Nine Bowls Uneven
 thought | 6 | 2 | 2 | inn, shrine
 Outside: A chipped spoon tip comes with a mother’s promise of peace at supper.
-Inside: You divide rice equally among nine children. One is nursing a fever and one works the tow rope. Their mother tips half her own bowl into the hauler’s and dares you to object.
+Inside: Nine even bowls. One child has fever. One hauls the Audit rice at dawn. Their mother gives the hauler half her own share. Ask who fed the Empire today.
 Gives: saw a mother measure fairness by tomorrow’s work
 
 ## Dog at a Red Gap
@@ -201,13 +201,13 @@ Gives: felt a dog dispute the register with its nose
 ## Below the Blue Laundry
 place | 3 | 1 | 17 | road, ruin
 Outside: A dyer claims this blue curl shows a private washing place.
-Inside: You follow blue suds against the current to a culvert. Duck under the last grate where the bricks turn hot. Clean water bubbles through a bed of broken cups.
+Inside: Follow blue suds uphill past the dye tax post. Duck under the hot grate. A spring wells up through cups broken after the open doors drank.
 Gives: spring
 
 ## Funeral Barge Drawing Too Much
 place | 1 | 3 | 95 | deep, clan
 Outside: A lead-grey keel is marked as evidence of smuggling.
-Inside: You step ashore where the towpath dives under the canal. Walk down it at winter low water. A stone barge lies with its doors sealed and its crew carved kneeling.
+Inside: At winter low water follow the towpath under the canal. The barge is stone. Its crew kneel facing the capital. A tax seal shuts the tomb.
 Gives: tomb
 
 ## Leave My Hands Out
@@ -219,19 +219,19 @@ Gives: Qiu Lan, she, block cutter, Changping | wants the names printed before th
 ## Slack Means Pull
 tongue | 7 | 2 | 13 | road, stall
 Outside: A rope seller says this twisted sliver stops quarrels.
-Inside: The lock crew curse your grandmother and ease the rope. Curse theirs back and they haul together. By dusk you can get a barge through without once speaking politely.
+Inside: The lock gang curse your grandmother and give slack. Curse theirs to make them pull. A new officer says please. Hear the barge take his landing away.
 Gives: Lock-gang cant
 
 ## Gold Before Breakfast
 false | 6 | 1 | 68 | auction, stall
 Outside: A gilt bean guarantees a second core by dawn.
-Inside: Two suns rise in a belly painted just like yours. Squeeze the first till it splits, sings the tutor. A gong covers the sound of his next breath.
+Inside: Two suns rise in a painted belly. Wood feeds Fire, sings the tutor. Feed the first to the second. His gong drowns the rest.
 Gives: Your belly cramps so hard you cannot straighten up.
 
 ## Seal the Leaks
 false | 2 | - | 410 | clan, ruin
 Outside: A waxed disc promises to keep every breath you buy.
-Inside: Copper rains from your mouth with every breath out. Hold all the air inside and the pile stops shrinking. A cashier applauds.
+Inside: The vein clerk charges by the breath. Copper spills out of your mouth. Hold it all in. He bows and stops the clock.
 Gives: You black out with a pounding in your ears.
 
 ## Bridegroom’s Side of the Bill

@@ -10,7 +10,7 @@ trades: Hire a stair down through the snow and buy a private lesson in getting t
 - Shrine of the Inside Knock | Keeper Kiyonoha brings a shaving of door wood to the threshold kami who knocks from within when he wants a new way out. Nobody may ask who called.
 
 # People
-- Michihane | The Crooked Descent | The stair cutter of 46 has white brows and a strong preference for listening with one ear against the wall. | She has cut into a warm cupboard where solid snow should be. She offers a spade for a volunteer to count the doors beyond it.
+- Michihane | The Crooked Descent | The stair cutter of 46 has white brows and a strong preference for listening with one ear against the wall. | She cut through to a warm cupboard. Her brother's killer sleeps beyond it. A spade for whoever banks the wall up again before her brother's sons get here.
 - Mototsugu | The Blind Pot | A cook of 55 with scarred thumbs, he greets his pupils by the way they hold the lid. | Two hands from different sleeves wear the same signet. He offers 6 CC for a watcher to count the boots below the curtain.
 - Kiyonoha | Shrine of the Inside Knock | A keeper of 73 with a flat nose, she oils a hinge with one quick stroke of her little finger. | A knock came from a door laid flat for a table. She offers a warm bed for help turning it over without spilling the evening stew.
 - Nagitoshi | The Dog Ceiling | At 32 the paw dresser wears a cap of clipped wool and knows every team by the scrape of its nails. | A bitch has scraped the same letter in the frost all morning. He pays 4 CC for a reader to compare it with the post marks.
@@ -32,7 +32,7 @@ Against: The Turning Spades | The diggers call the turns so loudly that a pupil 
 With: The Turning Spades | The diggers bring the sacks of potatoes down without letting them freeze on the way.
 
 # Goings
-- A pair of fur boots has walked out from under the curtain with a lid balanced on each toe.
+- A pair of sworn enemies are rubbing snow back into the crack under the door.
 - The last turn on the sack ride has acquired a soft bank of potato peelings.
 - A dog has put its paw through the wrong hole and been paid the compliments of a much older animal.
 - A red sock has come down a chimney full of hot stones and gone up again full of snow.

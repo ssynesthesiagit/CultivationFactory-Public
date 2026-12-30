@@ -10,7 +10,7 @@ Looks: The order has been folded so often that the merchant's seal has four quar
 Text:
 You may go home to your kiln as soon as you have swept up what you knocked off my table with your sleeve. I saw you tuck the sleeve up before you did it. I know the price you people get for a night's work.
 
-You will bring me one perfect cup in the morning. Put the day under the foot beside my mark so I shall know you have made it fresh. I shall be pleased to give you the pieces of the old one when you come. The arrangement runs until this day next year.
+Bring one perfect cup in the morning. Put the day under the foot beside my mark. I shall keep the pieces for you. Until this day next year I look forward to seeing you in good health. Should your hand trouble you I hear your mother still turns a very fine foot.
 
 ## What a foot is worth | kitchen letter
 Lies: yamato, Hakata | stall

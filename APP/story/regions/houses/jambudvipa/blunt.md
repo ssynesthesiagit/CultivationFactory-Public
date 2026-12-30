@@ -297,4 +297,4 @@ Its rule: The lodger must give the first hour of every morning to the service of
 # Corners
 - At the lemon stall the widowers hold up each half to the sun to see how many hearings it will last.
 - Below the guard arch a shoemaker cuts new soles for men who have walked the three extra days round the city.
-- A woman by the market fire writes down the names of people willing to be a favourite aunt for a summer.
+- A woman has put her aunt up for hire by the fire. The cut left her free of the family and badly in need of one.

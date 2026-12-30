@@ -7,7 +7,7 @@ trades: Rent a digging day and sell the little bits of metal left in the spoil.
 - Button Rill | Women pour spoil down a tilted cloth and catch the buttons in little folds across the bottom. Neighbours pay in bread.
 - Bank Teeth | Digging customers push wooden teeth into a clay bank to show how far a day’s work ought to go. Anyone carrying water gets in free.
 - Silk Pan | Keepers wash green brow bands in a pan so wide that two men row across it on a door. A copper buys a turn.
-- Coin Tent | A money changer stretches a tent over the day’s finds and pays by the patch of ground covered. Stay out of the way and watch for nothing.
+- Coin Tent | A money changer stretches a tent over the day’s finds and pays by the patch of ground covered. Look for free from outside. A toe on the mat can hide a day's wages.
 
 # People
 - Taru Tora | Button Rill | The head of the Button Daughters has a dark patch under one eye. At 58 she puts a hand out before naming a price. | She will pay a stranger to match two buttons from opposite ends of the dig. For a hand with it Taru Tora offers a sorting cloth and a meal.
@@ -54,8 +54,8 @@ Since: Buyers check the inside of a bend.
 
 # Matters
 ## At Silk Pan a band stays upright after the wash. {who} saw it happen and they have been telling the story all morning. They want {name} to take the door out and lift the band with a stick in the company of Arda Bari. The pay is 4 CC and a sorting cloth. If nobody goes, a keeper will reach in barehanded.
-- A strip of spring bronze was sewn inside to hold a crest. There is still time to catch it happening again.
-- A keeper left it looped over a spear point below the surface. One of the hands saw it happen and can show where.
+- A strip of bronze holds up the crest. The dead officer wanted to be seen above his men even on wash day.
+- The silk caught on a spear under the wash. Dig at the butt to find the boundary of the old graves.
 ## {who} brings a square coin from Coin Tent. They say a patch of coins sinks every time a customer steps away. They have come to ask {name} to hold the changer’s place while a customer steps off beside Taru Uri. For the trouble they offer 3 CC and a measuring line. If nobody goes, the diggers will accept the price of half a patch.
-- A springy floor of shields tips under the customer’s weight. One of the hands saw it happen and can show where.
-- A digger works a scoop through a badger hole below the mat. A neighbour saw it from the far side and kept quiet.
+- Shields tip underfoot. The pay slides towards the place the captain kept for the dead in his line.
+- A digger scoops coins through a badger hole. She knows where her father's pay lands by the sound of his limp.

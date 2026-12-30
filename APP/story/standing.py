@@ -1160,6 +1160,12 @@ def suits(paths, air):
 def breath(scene, one, chamber=False, grove=False, path="", hours=0, marks=None):
     """Attainment for the sitting (one hour for the page), the flat bonus and whether the ten hours are quiet. Only sitting draws from the common supply."""
     world, level, depth = scene.world, one["body"]["level"], forbidden.inside(scene)
+    if title := scene.place["data"].get("delve"):
+        from . import delves
+        crawl = delves.Crawl(scene, title)
+        air = crawl.floor["Breath"].partition(" | ")[0]
+        fed = suits([path] if path else one["body"]["paths"], air)
+        return level * (hours or 1) * (1 + fed * (1 + crawl.room["floor"] // 3)), int(fed), False
     if depth:
         site, strength = depth["is"], 3 if depth["part"] >= 3 else 2
         air = site["breath"][0]

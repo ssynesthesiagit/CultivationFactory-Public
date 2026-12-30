@@ -99,7 +99,7 @@ Megha fits five equal slips of wood into a hollow log. Three bear the mark of th
 - A man outside Cord Court is brushing dust off the survey line a pace ahead of his grandmother so she can step over it as the law requires.
 - The whole street of two-room houses has come loose at the timber market and Dhruva is towing it back behind a raft of kitchens.
 - An aunt at the Unbuilt Ward has stepped over seven proposed walls to tell a bridal couple where to put her bed.
-- A buyer at the Rain Hall is sitting very still while a wet patch works its way along a seam towards his cushion.
+- A buyer at the Rain Hall is coaxing a wet patch across a seam. Let it reach his cushion and the roof is on the brothers.
 - A village woman has arrived on the last raft with a pot of earth for the council tree in case the meeting runs to another season.
 - The family that roofed six palaces has borrowed a second mat to hang across the gap where the Black Door Bearers took the door.
 - The men from Ghantapura are singing the calls of the missing climbers under the ladders and one bell has answered from a pawnbroker's loft.

@@ -19,8 +19,8 @@ trades: Buy a coat that pays its own duty or hire a voice to name your home port
 # Powers
 ## The Nine Mangers
 a horse dealers' household | the proving of a horse's home port | Han Xuepei | 2
-Each proven mare goes to market with a little wooden feed box round her neck. Buyers look inside for a drawing of the port and pay the handler to teach them the words for oats and home.
-Secret: Han wants Tuo to fit her mares with skin covers bearing the same port as their boxes. She has hired the window painter to copy the nine drawings before the coat cutters can plead ignorance of the differences.
+Each proven mare goes to market with a little wooden feed box round her neck. Buyers look inside for a drawing of the port and pay the handler to teach them the words for oats and home. A painter copies the port signs.
+Secret: The Han stables want the customs windows. Nine drawings from the window painter show where the cutters changed a port. If Tuo matches the covers to the boxes his mares will go through before the inspector learns the difference.
 Against: The Wide Sleeves | Tuo uses a single drawing of the bay on every coat sent through customs.
 With: The Wide Sleeves | The dealers lend horses to stretch wet skins and the fitters make weather covers for the feed boxes.
 
@@ -32,11 +32,11 @@ Against: The Nine Mangers | The dealers charge a fresh language fee every time t
 With: The Nine Mangers | The fitters dress the stable hands for winter and borrow their quietest mares to carry the measuring frames.
 
 # Goings
-- A mare has put her nose into every port and voted for the one with barley.
-- The painter has been asked to put a smaller window in a painted hill.
-- A family of five is trying to turn round together inside the measuring coat.
+- Metal takes duty at the cuff. A mare stands still for the customs stamp.
+- A crier names a port that sank before the oldest horse was foaled.
+- A cutter takes a rider’s oath over a port mark. The duty comes out of his coat.
 - The herring cutter has reserved the tail for a language spoken entirely with the eyebrows.
-- A customs clerk is drawing a box round a drawing of a box on a horse.
+- Say a caller’s home port softly first in case the horse shies.
 
 # Schemes
 ## The coat that came home

@@ -7,7 +7,7 @@ Last come the place itself and the person who has a reason to come looking.
 Kamisaki | 5 | along the ditch that feeds the lowest rice field
 Signs: Eels lie across the path. | All have a red stripe down the belly. | Reach through the sluice and feel for a red stone that swings on a peg.
 About: The farmer fitted the stone last spring to steal water at night. Behind it is a dry ledge under the bank. Sit there and breathe until your toes can grip the stone as hard as your fingers.
-Trouble: Aya comes to close the gate before her neighbours measure the water. Help her find the leak in her own field and she will leave the peg in place.
+Trouble: Aya must close the gate before the neighbours come. Her father swore their field would feed the shrine. Mend the leak and she can afford to share.
 
 ## The Long Sleeve
 1 | soul | hidden

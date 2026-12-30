@@ -295,5 +295,5 @@ Its rule: At dawn the holder must lower the lead past the old customs roof and b
 
 # Corners
 - At the back of the rice sheds a barber wrings the last green out of the hair of a retiring pilot.
-- By the widows' stair two old men hold a marriage chart flat on the stones while the bride walks its length.
+- Two old men hold a marriage chart flat. The bride is counting the doors she must open if the wind changes.
 - Outside the copper yard a row of disc sellers tests each wrist cord with a basket of wet sand.

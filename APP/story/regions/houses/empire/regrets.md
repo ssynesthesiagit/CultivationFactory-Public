@@ -3,7 +3,7 @@ name: Office of Small Regrets
 order: office
 size: middling
 line: These assassins send your family an apology in advance. Afterwards they pay for the flowers themselves.
-creed: We settle family feuds for the price of one life. You'll spend evenings in crowded dining rooms learning to slip a shadow off its owner. Eventually you'll be able to kill a man halfway through dinner without troubling either neighbour. Take care which shadow you pick up. You'll be the one answering the letter from his widow.
+creed: Metal settles a feud with one clean prick. Water gets you to the right chair. You'll learn to slip a shadow off its owner halfway through dinner. When a guest falls forward on the fish you'll have time to change his plate. Save the widow the best piece. You'll be writing to her for years.
 law: Once you sign a contract, fulfil it or eat the whole thing, seal included.
 trial: Slip into the room of someone who wakes at the slightest noise. Leave a letter on their chest and get out before they wake. You'll earn a grey coat, a mat and a job at the complaints window.
 host: a neat little man with pink eyelids and a white camellia
@@ -22,32 +22,32 @@ wants: relics
 Mrs Zhai of the Vases | A birdlike lady of eighty-one in a brown jacket carries a pair of glazed pots that knock together as she walks. | She used to kill for the Office. She took up collecting vases so that her family could hear her coming and finish their conversations before she came in.
 The back lane of the seal cutters of Jade Seal City has a flower shop at each end and a row of houses between in which a family can be put up at an hour's notice, in any degree of mourning.
 - The flower boats go out full every morning and come back with the vases and a good deal of news.
-- For a copper a seal cutter will tell a widow which of her husband's partners put his seal on the letter of apology.
+- A pension goes to the reader of last words. The Office went over to written apologies in his grandfather's day.
 - Whilst a man lies ill his neighbours bind his door knocker in rags so that a late caller will let him sleep.
 
 # Places
 - house | Office of Small Regrets | A modest frontage of six feet between a draper and a shop selling fans. From the roof one sees a dozen courtyards laid out like the compartments of a case of needles.
 - start | The Family Rate | A lodging with a long table laid for a division of property. There is a high chair at the head for the dear departed in the event of a recovery.
-- gate | The Room for Callers | A carpeted shop in the lane where a gentleman takes one's particulars and the measure of one's feet. On the other side of the screen someone turns over in bed.
+- gate | The Room for Callers | An inspector sits here under the permit for Shadow. Callers can try out a parting under his lamp before they decide whether to pay for it.
 - market | The Polite End | The dearer of the two flower shops pays its boatmen for news from the houses they visit. Customers who buy a wreath can ask the florist one question about the family.
 - hall | The Complaints Window | Callers rest their chins on a silk pad to speak through a very low window. Inside, Mistress Sedge sends out grey coats to put right what the Office has done wrong.
 - mat | The Trundle Room | A dormitory of very low beds on wooden balls. At noon the beds are rolled under the partners' desks. People coming off night work sleep there through the consultations.
-- books | The Books of Precedent | A cupboard for each cause of death. A reader sits in the cupboard on a little stool, and a cord is provided for letting those outside know when the air is low.
+- books | The Books of Precedent | Justice sends cases in which the wrong death bought a peace. The back pages are thick with the sums the Office still pays to keep it.
 - chamber | The Fold in the Silk | The space between two walls papered in soft white silk. They draw apart very slowly on the inbreath, bringing the qi of the whole house in through the seams.
 - ring | The Parlour of Differences | Low tea tables mark the bounds of a square of carpet. Guests sit behind a carved screen to watch the partners settle their quarrels with their bare hands.
 - yards | The Garden of Bad Sleep | A covered walk round six little bedrooms open to the garden. Hired sleepers lie at their ease on the other side of floors spread with the husks of winter peas.
-- kitchen | The Partners' Table | At the long rosewood table a place has been laid every evening for thirty years for a gentleman the Office is under contract to kill.
+- kitchen | The Partners' Table | For thirty years the judges of Final Weights have brought scales to the empty place of a man due to die. The cook bones the fish there and they weigh what comes out.
 - more | The Room of Difficult Digestion | An assassin who spares a life must eat the signed contract here. A basin of wine vinegar stands by the couch for softening stiff paper.
 - more | The After Garden | All the white flowers the Office sends out are grown in this narrow court. The little sticks by the roots bear the names of people still enjoying excellent health.
 
 # People
 - host | Secretary Yun Bixin | The Room for Callers | A slight man of fifty-two with eyes pink from want of sleep. He wears a fresh camellia at the throat even in bed. | He hired the Office to kill him before his illness robs him of his wits. For nine years now he has found some small fault with every pupil trained to do it.
-- clerk | Mistress Sedge | The Complaints Window | A square woman of thirty-four with a dimple in each cheek. Her smile is particularly kind when the news is beyond remedy. | She lets widows read the names of the clients who paid to have their husbands killed. One has come back with blood on her cuffs and a second name to look up.
+- clerk | Mistress Sedge | The Complaints Window | A square woman of thirty-four with a dimple in each cheek. Her smile is particularly kind when the news is beyond remedy. | She lets widows see the buyers' names. The Court weighs the bones against the fee for a killing. A widow who gets the tail can claim the difference from the Office.
 - judge | Senior Partner Fei Yuzhu | The Complaints Window | A well fleshed woman of sixty in a plain black jacket. She has a beautiful set of false teeth and two spares in a purse. | Each year her bedridden husband hires the Office to end his pain. Each year she eats the contract. He has begun to have the copies written on hide.
 - inn | Host Jian Apropos | The Family Rate | At forty he has a long thin neck and very quick eyes. He can put tears into either one independently. | He once earned his living weeping at funerals. He recognises three guests who were buried at great expense last winter and means to collect his unpaid fees.
-- mate | Ni Baolan | The Trundle Room | A girl of nineteen with a white forelock, an unusually long reach and a laugh like the tearing of good silk. | Her former mistress has come to hire a killer for the servant who ran off with her son. Baolan wants to marry him before his mother finds out where they sleep.
+- mate | Ni Baolan | The Trundle Room | A girl of nineteen with a white forelock, an unusually long reach and a laugh like the tearing of good silk. | Her old mistress wants her dead for running off with her son. A herald will announce their betrothal over the fish if she can get him past the family servants.
 - mate | Pockmarked Cui | The Trundle Room | A careful man of fifty-six, twice married, lately a grower of gourds, who still brings one to bed to rest his knees on. | The Office sent his second wife the flowers due to his first wife's mother. Now she thinks he paid for the killing. He wants the real buyer named.
-- mate | Xi Little Feather | The Trundle Room | A great round youth of twenty, light on his feet, who is often asked to get up and come in again. | He wants to sleep one full night. His father earns their rent by sleeping in the practice garden and Xi trains there all night to protect him from clumsy pupils.
+- mate | Xi Little Feather | The Trundle Room | A great round youth of twenty, light on his feet, who is often asked to get up and come in again. | His father sleeps for wages in the garden. Xi objects to practising on mortals. He's had to lie down beside him every night to get the other pupils to take care.
 - master | Madam Ji of the Short Stitch | The After Garden | A brisk woman of seventy-four with a carpenter's pencil over one ear. She likes to draw plans of the rooms she visits. | She drew the plans that let a killer reach her brother in a locked room. She means to find out which pupil took them from her desk.
 - master | Partner Tao Fenshui | The Fold in the Silk | A man of twenty-nine with one pale eye who comes in sideways and stays to help put the chairs away. | He has been hiding a fugitive in his shadow for eleven years. She wants to come out and see her daughter married, even if the guards see her too.
 - master | Mister Still Expected | The Partners' Table | A gentleman of ninety with two liver spots on his head who brings the best wine to dinner and takes the bottle home. | He accepted the job of killing himself thirty years ago. His contract gives him dinner here until he dies. He alone knows where the partners get their seals.
@@ -88,7 +88,7 @@ The Partners' Table | Way of the Scoundrel | 13
 He sends his pupil to get him invited to dinner with a family he has never met. Over the fish he shows how to make each guest think another brought him.
 Takes: Someone who has got a place set for a dead relation and eaten from it with the family's blessing.
 Says: "I heard you tell them I was your uncle. Tell me about my sister."
-Forbids: Letting a host see the bottom of the bottle.
+Forbids: Believing a man who calls a Scoundrel a scholar.
 Leaves: He sends an invitation to a splendid dinner at the pupil's own expense and brings twenty guests.
 
 ## Partner Tao Fenshui
@@ -96,7 +96,7 @@ The Fold in the Silk | Way of Shadow | 9
 He sets a lamp behind his pupil and teaches them to step into their own shadow. When they can fit under a moth's wing he lets the moth fly loose.
 Takes: A caller who waited in the little shade of the raised knocker until someone came out.
 Says: "You kept still for an hour. Now I'll show you how to move."
-Forbids: Hiding in the shadow of somebody kneeling for mercy.
+Forbids: Losing the inspector's count of the feet.
 Leaves: He draws the pupil out of hiding in front of the class and lets them walk home in full view.
 
 ## Madam Ji of the Short Stitch
@@ -111,7 +111,7 @@ Leaves: She takes back her needles and tells the garden staff whose hands they c
 ## A delivery in good time
 The Garden of Bad Sleep | 5 | 2
 A sleeping man is due to die as soon as his wife reads his apology. A senior waits by the bed to kill him. Earn your place as an Attending Hand by delivering the apology before he wakes. Keep her safe and save the flowers for afterwards.
-- The wife sleeps in the next bed with her hand in his. Even in sleep he tightens his grip when she stirs.
+- The wife has taken the widow's pin out of her hair. By Office custom she can refuse delivery bareheaded.
 - The husband paid for his own death. His wife has just sold her shop to buy the medicine that could save him.
 - The wife has hired a second assassin to kill the senior. She insists on reading the letter in front of both.
 - The letter names his first wife, dead these ten years. His second wife wants to know who gave the Office that name.
@@ -119,7 +119,7 @@ A sleeping man is due to die as soon as his wife reads his apology. A senior wai
 ## The satisfied customer
 The Complaints Window | 6 | 3
 A client hired the Office to kill her neighbour's husband, but the funeral flowers came to her own door. Both husbands are away and both wives fear the wrong man died. Settle their complaint before breakfast ends to become a Partner at Liberty.
-- The two men exchanged coats in the rain. The killer followed the coat and begs for time to reach the right man.
+- Of the two husbands one bought a pardon at the Weights. It covers the killing. The other wife paid for the attempt.
 - The client gave her own address to keep her lover safe. Her husband lies dead and she wants the Office to swear it made a mistake.
 - Both men live. The killer has locked them in a hired room and wants a second fee to let either go.
 - The florist loves the intended victim. She sent the flowers to frighten the buyer and is rowing him out of the city.
@@ -146,7 +146,7 @@ Keep the late camellias in bud under damp silk so that every family gets fresh f
 ## Oil the trundles
 The Trundle Room | 3 | Stealth
 Go under the desks during consultations and put a drop of oil on each wooden ball without interrupting the business above.
-- A sleeper turns over with such ease that the bed rolls out into a patch of sunshine. They wake with their first good colour in weeks.
+- A clerk slides a tip under the desk. His client has just paid to hear him swear he came alone.
 - A client bends down to retrieve a dropped seal and comes up with a thumbprint in oil on his nose. He would like to see the proprietor.
 
 # Called to account
@@ -176,7 +176,7 @@ For years somebody has eaten the food laid out at the empty seat beside Mister S
 ## Something easy on the teeth
 The Room of Difficult Digestion | 2 | 2
 A partner and {master} agreed in writing to kill a ferryman they now know is innocent. They need to eat the contract between them before supper. Soften it enough for each to swallow half, stone seal and all.
-- The seal is a jade heirloom held for eleven generations. The buyer's daughter offers her dowry to get it back whole.
+- Eleven generations of judges have bitten the seal. The youngest needs a tooth mark to prove his descent.
 - There are two seals. The second binds the partner's son to kill the ferryman if his father fails. He is already at the landing.
 - The ferryman made the paper from bark that grows back from a shred. A leaf has come up between the partner's teeth and he refuses another bite.
 
@@ -212,7 +212,7 @@ A partner sent his shadow out to sign contracts whilst he was ill. Now he wants 
 ## Wait on the purchaser
 The Partners' Table | 8 | 3
 Tonight a purchaser who has bought his own death will dine amongst the partners. Keep him alive until the sweet course. His signed instructions give him the length of the dinner to change his mind.
-- He has ordered nothing but sweets. His mother runs the kitchen and refuses to send out a single dish.
+- His mother has sent a tray of bitter oranges. The peel is candied. The partners have asked for a ruling.
 - His neighbour eats the contract under his napkin to save his friend. The buyer sees him and passes {name} a second copy to guard.
 - He has lost his voice. His sons insist a nod means he wishes to die. His wife says it means he wants more wine.
 

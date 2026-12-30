@@ -295,5 +295,5 @@ Its rule: On the anniversary of the settlement the witnesses from the Covenant s
 
 # Corners
 - By the name office a parrot practises the new names of its household while they wait for their masks.
-- In the hot alley behind the court exiles press their cold suppers flat between two boards to fit their saddlebags.
+- Exiles press supper between two boards for the road. A neighbour slips a piece under the mask of a man he dared not feed at home.
 - Under the red silk a woman rubs a little rice flour into each joint to see which stones are opening.

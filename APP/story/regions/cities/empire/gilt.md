@@ -19,8 +19,8 @@ trades: Hire an elephant's shadow for the length of a speech or buy enough leaf 
 # Powers
 ## Four Feet Together
 builders' guild | procession beasts | Mi Yanfang | 1
-Each beast goes out with a spare foot on a handcart. If a walker tires the spare slips under the belly and the old foot comes out behind. Small boys can tell the walkers by the way they take a corner.
-Secret: Mi wants Xie to lend her the stools for a seated band inside a great elephant. She has invited his creditors to hear the flutes from inside it and is offering them the hire of the seats against his debts.
+Each beast goes out with a spare foot on a handcart. If a walker tires the spare slips under the belly and the old foot comes out behind. Small boys can tell the walkers by the way they take a corner. Xie’s lenders get a flute recital.
+Secret: The Mi gold dealers are buying the order of march. Xie’s creditors get the hire of stools inside the elephant if he lends them for the band. A flute tune from its belly invites them to collect.
 Against: Resting Knees | The stools take up the turning space on the hill.
 With: Resting Knees | Xie seats the spare walkers close enough to change at a bow.
 
@@ -32,10 +32,10 @@ Against: Four Feet Together | Mi expects a free seat for every foot she hires.
 With: Four Feet Together | Her beasts hide the guests who need help getting up.
 
 # Goings
-- A fifth foot has come out to take a bow.
-- A hat boy has seated a hat above its owner.
-- A gold fish has settled on the nose of the tax scribe.
-- Two ladies are backing round a corner to untangle their trains.
+- Fire takes gilt at noon. Teeth shine.
+- A page oils the dead elephant’s chain.
+- A guest walks in the narrow end of the shade.
+- A flautist sits among the feet. His guild keeps his fee.
 - A man under a straw bull has sold his night's sweepings for a breakfast.
 
 # Schemes

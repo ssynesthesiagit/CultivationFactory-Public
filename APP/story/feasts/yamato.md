@@ -9,7 +9,7 @@ Do: Shape a face that holds till dark | dexterity | A sweep cleans your flue fre
 Do: Find a warm bed for him | wisdom | The household makes up the next bed for you | You scrub the mat at dawn
 World: price | white rice 2
 Wrong: A guest gets up | A hungry hearth god likes the cushion
-Wrong: Soot falls white | A neighbour has burnt a plaster screen
+Wrong: Soot falls white | A widow burnt the mat meant for her husband
 Wrong: Guests all face inland | A draught runs through a split in the hill
 After: Black ears peer out of bedding hung to air.
 

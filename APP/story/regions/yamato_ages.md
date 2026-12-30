@@ -53,7 +53,7 @@ Told: A wrestler called Iwao beat every champion on the islands. When he stamped
 True: Iwao sold squares of the floor to the lords of the passes. One square laid face out in a wall could throw a scaling ladder a hundred paces in the rain. Lords began to order blows by the thousand. The masters kept the pupils stamping day and night. To make the next floor they laid fresh clay over anyone who died at work. A mason split a slab and found his wife's foot inside. He knew the scar where a skate had cut her heel. That morning he had paid for another year of lessons. He took the slab round the villages. The families went up to fetch their people. The masters barred the gates. On the third day the families pulled the roofs down in the rain. Six towns still have a holiday on the day the living came down. In nine others they wash the bones that come up through the clay.
 Signs:
 - A red wall has pairs of little white shells set in it at shoulder height. | A pair marks the width of a man's back. The blow between them will come out square to the wall.
-- A line of charcoal dust runs across a sill under a little tiled hood. | This was the master's dry way through a yard. The dust shows which way the draught goes to the covered exit.
+- A line of charcoal dust runs across a sill under a little tiled hood. | Even the master knelt to pass the kiln mouth. At that height the dust blows towards the covered exit.
 - A clay flag bears a deep print of five toes and no heel. | A pilot practised his first push here. The kick goes low along the floor towards the big toe.
 Key: A wet patch gives up all its blows at once. The clay goes pale afterwards. Stand to one side and flick water off a brush to clear a path one foot wide.
 Below:

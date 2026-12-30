@@ -103,7 +103,7 @@ The dealer shows three different portraits with the right name beside each. He t
 - Three polishers on Tin Verge are trying to make a nobleman in the wall return a bow to his own servant.
 - A widow at the Hooded Mansions has opened the curtain an inch and asked a visitor dead since the masks fell to please take his boots off.
 - Two umbrellas have come back up the long road from the Glass Passage with the same husband under each.
-- A line of dancers twenty strong has made it through the gaming door for a copper and the man at the tail is still looking for his hat in the mirror.
+- Twenty dancers have hired the same fine name for the evening. The first has been called out to a duel and the rest are taking bids for his place.
 
 # Schemes
 ## A season in one face

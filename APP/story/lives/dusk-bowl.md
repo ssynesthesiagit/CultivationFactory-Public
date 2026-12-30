@@ -37,7 +37,7 @@ Case: A caller from the woods asks a charcoal seller to say thanks for a winter 
 Falls: Leave a guest inside after witnessing the host finish and the lane sends you back out with the bowls.
 
 ## 3. Borrower of Doors | 16 | 95
-Day: Take a door off its pins with the owner watching. Carry it to a place where two neighbours can meet without either crossing into the other's keeping. By evening get it hung again. Most people will put up with one night of holding a quilt over a hole.
+Day: Lift the door from its pins. The owner bows to the empty frame and stays there. His father let a guest follow him home once. Carry the door to the meeting place and get it back before the old man's knees give out. He won't tell you when.
 May: With the householder's leave, stand a borrowed door on common ground and call either neighbour through it for one visit under the lane's protection.
 Task: Tenju at Kumaki has a whole potato for the Well Daughter. A farmer with a wet palm wants to meet the owner of the ground it points to. Hold a door upright on the slope while the two men come through with their hands well in view. | Strength | The owner comes down to mark a place where digging is allowed. | The door rolls downhill and the owner fences the spring. | 2
 Task: A woodcutter's door has swollen in the rain. His neighbour on the other side of the cedars comes only when it squeaks in a certain way. The cutter tries to sing the note for you. Take a shaving at a time while he sings. | Dexterity | The cedar guest arrives with the axe head the cutter lost in spring. | The hinge sings too high and a hawk moves into his rafters. | 2
@@ -67,7 +67,7 @@ Case: A messenger from the House of Mimiura brings enough fish for a month of su
 Falls: Ride through another host's meal under your own invitation and the cooks put the public pot away.
 
 ## 5. The Mouthful Kept | 40 | 210
-Day: A little box goes everywhere with you. In it lies the last bite of the town's supper. While it waits you hear petitions from either side of every threshold in town. On wet days a man walks behind you with a dry box inside his shirt.
+Day: Carry the last bite in a little box. Hear the claims on it from both sides of every threshold. If a voice you know asks you to open up for old times' sake, put the box down. Have somebody from the shrine come and feed your share for you.
 May: Keep a town visit open overnight and put a halt to work on a disputed dwelling anywhere in town until you swallow the bite at a public door.
 Task: A castle carpenter wants the trees above Kumaki marked for cutting. At dusk each has a rope round it. Walk back with the rope maker through the wet wood and sort his work from what the trees have tied for themselves before the axes come uphill. | Wisdom | The empty trees walk down to show him where to cut. | He marks an occupied trunk and the hill shuts its paths. | 3
 Task: The town cooks want their pot back. A guest at the bottom has held the last grain between its teeth since spring. Learn from the toothless woman who feeds it just how far it can open its mouth. Get a spoon in edgeways while she makes it laugh. | Dexterity | It delivers the clean pot to the poorest kitchen. | It bites down and the kitchens must feed it off your spoon. | 2

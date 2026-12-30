@@ -40,7 +40,7 @@ Loses: He lies down in front of the buyer's chair and offers to demonstrate how 
 ## Captain Lin Qiao
 she, 46 | 9 | 3 | arms
 She wears a leather patch over one ear. She wants the bow that shot a message through three fort gates. Her garrison has been under siege for a season.
-Bids: She doubles the opening price and goes up in tens until she starts rubbing the patch.
+Bids: She opens at double and adds tens. When she rubs the patch her men begin folding the fort flag.
 Talk: Get a letter through to her deputy and bring his answer.
 Loses: She hires the winner for a single shot. Her brother offers twice as much to miss.
 
@@ -54,7 +54,7 @@ Loses: He sends empty carts ahead to block the road and offers to clear it for h
 ## Mistress Bai of the West Desk
 she, 63 | 11 | 3 | books
 She sharpens her nails on a little file. She wants the manual on writing with either hand. A stroke took the use of her writing arm just before the examinations.
-Bids: She taps out hundreds with the file. She puts it between her teeth at the end.
+Bids: She taps hundreds with her nail file. When she puts it between her teeth the Spare Son can bid without overtaking his teacher.
 Talk: Secure permission for her to dictate through the hatch of her cell.
 Loses: She challenges the winner to copy a page with the weaker hand. Her pupils take bets.
 
@@ -68,7 +68,7 @@ Loses: He tells the examiner that the winner has been hired to sit for his broth
 ## Auntie Ke
 she, 74 | 0 | 2 | pills
 She carries a little pot of cold rice. She wants a pill to grow teeth before her son comes home. He's bringing the first roast duck he can afford.
-Bids: She adds a silver tael at a time. She starts mashing the rice when she has to stop.
+Bids: She adds a silver tael at a time. When she starts mashing the rice even the crier lets her finish before he calls the sale.
 Talk: Bring the cook who can lift every bone out of a duck through its neck.
 Loses: She buys the recipe from the pill maker's apprentice and comes to borrow your stove.
 
@@ -82,7 +82,7 @@ Loses: He offers the buyer free care for life in exchange for a look inside thei
 ## Sergeant Mo
 she, 35 | 6 | 2 | relics
 A red line crosses the household slip sewn to her coat. She wants the founder's jade ear to hear her mother's voice before she forgets it.
-Bids: She names a sum once and hands her purse to the nearest soldier when she can go no higher.
+Bids: She names her sum once. At her limit she hands a soldier the purse and asks what his mother would give.
 Talk: Bring her a veteran who still knows her mother's marching song.
 Loses: She walks beside the buyer singing the verses she remembers, hoping the jade will supply the rest.
 
@@ -103,7 +103,7 @@ Loses: She sets her strongest hands to hauling on the east bank for free until t
 ## The West Bank Ferryman
 he, 44 | 3 | 2 | anything
 A wedding comb sticks out of his beard. He's engaged to Qiu Lan. His mother has mortgaged her ferry to put the towpath past her noodle stalls.
-Bids: He raises every bid his bride makes by one. At the end he turns to face the wall.
+Bids: He tops his bride by one each time. He turns to the wall when he must let her family see her beat him.
 Talk: Move the stalls across the water at your expense.
 Loses: He asks you to stand between the two women at the wedding and announce your choice after the wine.
 
@@ -117,7 +117,7 @@ Loses: She brings the sick dyers to the library gate and asks the winner to hold
 ## The Yellow Mixer
 he, 28 | 5 | 2 | pills
 His eyebrows are bright yellow. Doctor Ren is his mother. He wants a pill to clear the colour from his face before he gives evidence against the works.
-Bids: He bids through a screen until he has to step out to pledge his coat.
+Bids: His voice comes through a screen. At the end he steps out to pledge his coat, the badge turned in.
 Talk: Find him a magistrate who will take evidence behind a screen.
 Loses: He follows the buyer under a huge umbrella. Two men with yellow hands follow him.
 
@@ -152,14 +152,14 @@ Loses: He offers the winner a shrine and an annual procession for the tile.
 ## Little Jin
 she, 14 | 0 | 1 | anything
 She has a stool strapped to her back so she can see over the bidders. She wants the post mule that carried her father's last pay home.
-Bids: She offers strings of copper collected along the post road. She steps down when the bag is empty.
+Bids: She offers copper by the string. Each post that gave it gets a bow. With the bag empty she steps down and bows to the mule.
 Talk: Promise to stable the mule at her family's post station for the winter.
 Loses: She calls the mule by its stable name and walks home at its favourite pace.
 
 ## Master of Remounts
 he, 62 | 6 | 2 | anything
 A brass measure hangs at his hip. He struck Jin's mule off the rolls as too short and has since lost three tall horses in the same low tunnel.
-Bids: He starts low and adds the cost of a saddle. At his limit he measures the stool.
+Bids: He starts low and adds a saddle at a time. When he measures the stool his clerk closes the army purse.
 Talk: Show him a second way through the ridge fit for a mounted courier.
 Loses: He requisitions the mule for one journey and offers Jin the rank of guide.
 
@@ -173,7 +173,7 @@ Loses: She pays divers to move the boundary posts overnight.
 ## The Oyster Seller
 he, 48 | 2 | 1 | anything
 He opens shells one-handed while he talks. Madam Wei charges his boat rent for floating over her grandfather's shop. He wants the deed to the lane beside it.
-Bids: He puts another basket on the scales each time. When he reaches the basket he's sitting on he stops.
+Bids: Another basket goes on the scales with each bid. At the last he stays seated. It holds the oysters due to the Duke.
 Talk: Give the oyster boats a free berth along the lane.
 Loses: He brings a dozen boats to your mooring and serves hot oysters until you agree to hear their case.
 

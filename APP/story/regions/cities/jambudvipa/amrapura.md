@@ -1,7 +1,7 @@
 # City
 name: Amrapura
 size: town
-trades: Buy a wedding supper by the blossom and insure it against an early crop with a jar of green pickle.
+trades: A wedding here begins on the tree. Picklers stand surety for supper if the fruit comes early.
 
 # Places
 - The Bride Branch | Couples tie lengths of wedding thread to flowering twigs above a low platform. For 2 CC a clerk counts the nights to supper from the swelling buds.
@@ -10,7 +10,7 @@ trades: Buy a wedding supper by the blossom and insure it against an early crop 
 - The Sap Bath | A row of shallow basins takes the sticky wash from grafting knives. A soap seller scrubs two hands for 1 CC and keeps the scented water.
 
 # People
-- Mugilamma | The Bride Branch | A wedding clerk of 55 with yellow fingertips, she knots a thread whenever a customer mentions an uncertain date. | She has promised one laden branch to two couples. She offers 8 CC to persuade either household to marry a day later over pickles.
+- Mugilamma | The Bride Branch | A wedding clerk of 55 with yellow fingertips, she knots a thread whenever a customer mentions an uncertain date. | One branch, two weddings. She pays 8 CC to get either family to take pickle tomorrow. She won't ask the tree to bear out of season again.
 - Puliyen | The Sour House | A round pickle merchant of 41 with one watering eye, he offers the sharpest slice first and waits patiently. | He owes the soap seller twelve jars for oil. He offers 5 CC for help digging out the ones buried beneath a new garden wall.
 - Kottaivi | The Stone Choir | A speaking flying fox of 33 with white ear tips, she sorts kernels by holding them against her cheek. | A stone has answered her knock from inside. She offers a basket's wages to fetch a witness before the oil press takes the lot.
 - Marudelu | The Sap Bath | A handsome demon of 70 from a landed family, he makes soap in a shell and apologises for the grit. | A knife has left its maker's name in the suds. He offers a cake of fine soap for news of the customer who washed it.
@@ -38,7 +38,7 @@ With: The Blossom Knots | The guild buys the clerks' surplus and lends them jars
 - A sorter has learnt to play the opening of a wedding song on five pairs of stones.
 - The soap seller's basin has grown a skin thick enough to wrap a mango.
 - A merchant carrying a replacement jar is waiting for the bride to lower the lintel garland.
-- Two couples are sitting on opposite ends of the same pickle lid in silence.
+- Two brides want the orchard god to settle which wedding the first mango fell on.
 
 # Schemes
 ## The little stones

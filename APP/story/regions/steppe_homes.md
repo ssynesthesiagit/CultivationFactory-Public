@@ -3,27 +3,27 @@ The sale includes a place in the line of march. Each improvement costs extra. Th
 
 ## The Last Lamb Tent
 village | 1 | 15 | 1
-Your tent goes up beside the last ewe to lamb. You can reach out from under the quilts and feel whether the little one is warm.
-Comes with: The shepherds let you try the bed for three coppers. They bring you tea at every change of watch.
-Seller: Suvd | She wants a full night's sleep. She has been putting orphan lambs in the bags of rich owners whose ewes have milk to spare.
+Your tent comes down last. A ewe that lambs on moving morning rides on your bedding till her young can follow the flock.
+Comes with: The shepherds carry your stove and give you the first hot milk at each halt.
+Seller: Suvd | She needs a lighter cart. She swore to leave no lamb behind and has been carrying the neighbours' orphans too.
 Better: stable 3 | Sew a row of lamb pockets inside the skirt of the tent.
 Better: bath 2 | Fit a wide soap pan over the dung stove.
 Better: workshop 4 | Hang a carding comb from each roof pole within reach of the bed.
-Trouble: A boy comes for the lamb he raised by hand. A dealer has just paid for the whole flock. The lamb knows a trick the boy taught it.
+Trouble: At dawn the team kneels under the load. A dealer offers to take the orphans for their skins. Suvd's neighbours are already driving off with empty milk carts.
 
 ## The Short Poles
 village | 1 | 24 | 1
-Sit up in bed and your head comes out of the smoke hole. You get the first look at the foxes coming in to steal curds.
-Comes with: The curd makers carry your little tent whole between two camels.
-Seller: Anu | She has married a tall man. She bet the neighbours a camel that the next owner would dress lying down all season.
-Better: hall 6 | Add a porch tall enough to bow in.
+You can pitch these poles without getting off your camel. Sit up in bed and your head sticks out where a drummer's soul usually leaves.
+Comes with: The curd makers carry the tent whole if you keep the smoke hole clear.
+Seller: Anu | She saw her sleeping husband climb out through the top. She wants a drummer closer than the edge of camp tonight.
+Better: hall 6 | Raise a guest awning on spare camel poles.
 Better: strongroom 3 | Fit a narrow drawer down the middle of the cheese press.
 Better: guard 2 | Feed the dog that sleeps on the roof next door.
-Trouble: Your neighbours offer you a fine coat if you'll try it on outdoors. Anu gallops up with a finer one and begs you to lie down first.
+Trouble: Her husband arrives on foot asking for his bed. Anu rides up behind him with his sleeping body across her saddle. He wants to know which of them she married.
 
 ## The Cupboard of Coats
 village | 2 | 75 | 3
-Behind the stove a little room smells of the people you grew up with. The coat minders pitch here beside the drummers.
+A felt screen behind the stove keeps the smell of home in the coats. The coat minders pitch this tent beside the drummers.
 Comes with: Gerel's father airs each coat just enough to keep the scent that calls a lost soul home.
 Seller: Gerel | She is going to find her sister. She lent the woman's coat to a rider who froze to death in it.
 Better: quiet 8 | Pad the door so you can hear a soul scratching at the felt.
@@ -43,23 +43,23 @@ Trouble: Her future father-in-law comes to meet the herd. The two horses that pu
 
 ## The Blue Sleeve
 town | 2 | 120 | 4
-A blue silk passage joins your tent to the matchmakers' tent. On cold nights the two families can visit in their stockings.
-Comes with: A place on the wedding road and an aunt who remembers how far back any two people share kin.
-Seller: Solongo | She wants to choose her own husband. The aunt has been turning suitors away to keep her best guide.
+A length of blue silk joins your tent to the matchmakers'. A visitor can pass from one fire to the other without going out among the horses.
+Comes with: The aunts take your cart wherever the Long Reins go to find distant kin to marry.
+Seller: Solongo | She inherited a marriage pledge. Her aunt swears the man waiting at the far fire is old enough to be her grandfather.
 Better: garden 8 | Strap boxes of sweet grass to the sunny side for wedding pillows.
 Better: quiet 15 | Give the aunt a snug tent beyond earshot.
 Better: stable 18 | Add a travelling rail for the horses of both families.
-Trouble: Six men ride up together. Each has brought a different cure for the illness the aunt said Solongo had.
+Trouble: Tonight a very old man comes down the sleeve to beg a favour. His grandson inherited the other half of the pledge. Neither young rider has seen the other.
 
 ## The Red Cuffs
 town | 3 | 210 | 7
-A rack of clean white coats curves round the guest beds. You always have something fit to wear to a feud hearing.
-Comes with: The tailors save you a spot by the copying carts. You keep the deposits on stained cuffs.
-Seller: Badam | She wants to retire on the deposits. She stitched a red thread into the coat of a man marked for death.
+Clean white coats hang above the guest beds. A rider on the way to collect a blood debt picks one out before he tells you his name.
+Comes with: A tailor on the next cart can tell which side of a feud paid for every cuff.
+Seller: Badam | She took a cow to turn a sleeve inside out. The red stitches that count a family's dead now show on the inside.
 Better: workshop 25 | Mount a fuller's trough behind the driving seat.
 Better: strongroom 30 | Bolt a silver box inside the roll of stiff collar felt.
 Better: guard 24 | Pay two sisters to walk each customer back to his horse.
-Trouble: A rider buys the marked coat for his father. Across the lane an archer changes her aim as the old man puts it on.
+Trouble: At supper a rider offers the last horse owed for peace. His sister asks you to turn his cuff back before their father takes the bridle.
 
 ## The Tent That Goes Up First
 town | 2 | 330 | 11
@@ -73,13 +73,13 @@ Trouble: Two bands of riders wait on opposite banks. Peace holds wherever they c
 
 ## The Roof Full of Stars
 town | 1 | 60 | 2
-Little discs of clear horn show the stars from your pillow. The guides put you at the dark end of the line, beyond the lamps.
-Comes with: A neighbour who sings the route to a different well each night. You take the low part.
-Seller: Namuun | She is losing her sight. She has taught a wedding party the road to a well that went dry last summer.
+Look through the horn discs from bed and see the sky as the Long Reins see it on the ride to a wedding. Each disc frames a turn.
+Comes with: The guides keep lamps away from your cart. A neighbour sings the road as the stars come up.
+Seller: Namuun | She wants her blind daughter admitted among the guides. The girl taught her the low part that gives the distance between wells.
 Better: quiet 9 | Bind the loose discs in wool so they sit still in a gale.
 Better: workshop 8 | Fit a stool and a fine saw for cutting horn.
 Better: guard 12 | Keep a night rider to turn stray teams away from the guy ropes.
-Trouble: A bride rides back alone with six water skins. She can sing every turn they took. Her husband stayed behind to share their last drink with the horses.
+Trouble: A groom comes back thirsty before dawn. He sang only the high part. The girl offers to lead him back if the guides will follow her in the dark.
 
 ## The Spare Door
 town | 2 | 150 | 5
@@ -103,33 +103,33 @@ Trouble: The officer sends a line of shield men to collect a runaway. They halt 
 
 ## The Salt Train
 town | 7 | 4200 | 140
-Your bedroom rides high between two white yaks. At each halt six more tents unfold below it, with hot stones waiting in every bed.
-Comes with: First place behind the trail breakers and a share of the freight on eight hundred loads of salt.
-Seller: Mungun | She wants to live where she can breathe easily. She paid the trail breakers to leave a slower train behind.
+Your sleeping tent rides between two white yaks. At each halt the six tents below open first so you can count the coats coming back over the pass.
+Comes with: First place behind the trail breakers and a share of freight on eight hundred loads of salt. The coat keeper knows every driver.
+Seller: Mungun | She has been sending empty coats home on borrowed yaks. A Salt Rider counts as living while his beast walks.
 Better: stable 320 | Carry enough barley to rest a hundred tired beasts for a day.
 Better: guard 450 | Equip a second party to probe the snow behind you.
 Better: bath 230 | Fit a copper tub to the sledge that carries the hot stones.
-Trouble: A yak comes down wearing twenty coats tied one over another. The coat keeper recognises every owner. The pass will close tonight.
+Trouble: Twenty coats come in on one yak. The families want you to say whose beast it is before they divide the loads tonight. Mungun's husband answers its bell from up the pass.
 
 ## The Small Wheel
 city | 1 | 180 | 6
-A little round tent rides on the back of the last baggage cart. You can sit in the doorway and let the whole day's road unroll behind you.
-Comes with: The people who collect lost baggage leave you the books until somebody claims them.
-Seller: Odgerel | She is learning to drive. She has been selling pages from an officer's book to the men he plans to arrest.
+Your tent hangs off the last baggage cart. Hold out a hand from bed and you can pull a tired walker aboard without asking the driver to slow.
+Comes with: Zul's collectors give you first pick of fallen books. A page makes a good boot lining.
+Seller: Odgerel | She lined a runaway's boots with his own arrest order. She wants him across the wall before the fort changes guards.
 Better: quiet 20 | Wrap the rattling tail chains in calfskin.
 Better: strongroom 22 | Make a hollow shelf inside the heavy wheel chock.
 Better: workshop 15 | Set a bookbinder's press under the bed.
-Trouble: A man runs after the cart waving a page. The officer has crossed out his name and written yours above it.
+Trouble: A man runs after the cart with a page stuck to his heel. The officer behind him offers a horse for the boots. The man asks you for a hand up.
 
 ## The Paddle Tent
 city | 3 | 660 | 22
-Everyone on the way to the races gives your sack of mare's milk a few strokes. By noon you have enough sour milk for the whole stand.
-Comes with: Two men keep count with sheep bones. Each believes the other cheats.
-Seller: Tsetsgee | She is buying a racehorse. She promised the first bowl to the rider who let her win last summer.
+Every visitor beats the milk sack by your flap. The last few strokes before the race are worth getting out of bed to hear.
+Comes with: Two counters lend you their sheep bones for keeping count of the blows.
+Seller: Tsetsgee | She promised the rider who struck the ten thousandth blow the right to name her foal. She paid both counters to stop just short until her father arrives.
 Better: hall 50 | Raise a bank of seats on the milk carts.
 Better: bath 28 | Put a rinsing tub behind a reed screen for sticky guests.
 Better: guard 36 | Hire a sober lad to walk drinkers round the starting ropes.
-Trouble: Both counters claim the ten thousandth stroke. The rider is waiting for his bowl. One counter offers to tell the judges how she won.
+Trouble: A rider strikes the sack and calls out his own name for the foal. Both counters deny he won. Then her father rides up and asks why the foal comes when the stranger calls.
 
 ## The Nine Spare Saddles
 city | 4 | 900 | 30
@@ -143,13 +143,13 @@ Trouble: Nine people come in carrying their boots to save time. Their pursuers h
 
 ## The Oxen's Retirement
 city | 6 | 2700 | 90
-Your tents travel among old oxen on their pensions. When you lie down after a long ride the big blue one rests his warm chin across your knees.
-Comes with: The pension clerk brings oats and reads out a lifetime of service on each beast's birthday.
-Seller: Nyamaa | She is taking a young team east. She collected pensions for thirty beasts that died on the road.
+Old oxen on the City's pension pull your tents in short shifts. At night a blue one puts his chin on your knee and considers whatever you asked him last winter.
+Comes with: The pension clerk brings oats and knows the first driver of every team.
+Seller: Nyamaa | She asked the blue ox which driver should lead tomorrow. She has waited thirty years for her own name and can't wait another day.
 Better: stable 240 | Fit low slings to take the weight off sore legs.
-Better: garden 60 | Raise tender barley shoots in trays for the oldest mouths.
+Better: garden 60 | Carry sprouting oats in damp sacks for toothless mouths.
 Better: bath 170 | Hang a hide pool under the warm water cart.
-Trouble: The clerk brings an axe to mark the dead on his tally. The blue ox finally answers a question put to him last spring. He saw who sold the missing oats.
+Trouble: At dawn the ox gives the name of a man long since put down to walk. The clerk knows his blanket. It's tied to the last cart in the Tail.
 
 ## The Singer's Long Tent
 city | 8 | 6300 | 210
@@ -173,13 +173,13 @@ Trouble: The rival comes in carrying the cook's body. All the bowls have fresh c
 
 ## The Summer Fork
 city | 19 | 30000 | 1000
-Two matching courts travel on opposite sides of the herd. Ride across at dusk and find your slippers in exactly the place you left them at dawn.
-Comes with: A hundred drivers and a pair of sisters who settle the order of march for four thousand tents.
-Seller: Altantsetseg | She wants her daughters to lead separate camps. She promised each the same half of the herd.
+A pair of tent courts rides on either side of the herd. Each evening you can tell which one is yours by the line of drovers waiting to eat.
+Comes with: A hundred drivers and two sisters who know which families fed four thousand tents during the ice.
+Seller: Altantsetseg | She wants her daughters to lead a camp apiece. She put the best cooks with the younger one to make up for a thin herd.
 Better: guard 2100 | Mount a patrol to keep the two streams of cattle apart.
 Better: hall 3200 | Join the courts with a roof wide enough for the herd to pass beneath.
 Better: workshop 1700 | Give each team of drivers its own travelling forge.
-Trouble: Both daughters turn east with the fat cattle. Three thousand families turn west with the thin ones. The sisters bring you the lead bells and ask which way to go.
+Trouble: Three thousand families follow the supper smoke. The elder daughter brings you her lead bell. She'll walk behind her sister if she can take the empty kettles back full tonight.
 
 ## The Palace of the Moving Sky
 city | 36 | 60000 | 2000
@@ -187,7 +187,7 @@ On the highest of thirty wagons a silk roof opens like a fan. From your bath you
 Comes with: The inner ring saves a place for your whole court. Nine drummers take turns riding out of the smoke hole to look ahead.
 Seller: Narantuya | She needs the gold to ransom her riders. She sent them to stop a rival city reaching the winter grass first.
 Better: hall 5400 | Lay bridges across the wagons for a council of every camp on the grass.
-Better: quiet 4200 | Suspend a room on silk ropes above the sway of the wheels.
+Better: quiet 4200 | Suspend a sleeping tent on silk ropes above the sway of the wheels.
 Better: guard 3900 | Keep a thousand mounted archers on the flanks.
 Trouble: All nine drummers wake choking on smoke. The prisoners have fired the grass between the cities. Your drivers can turn the whole ring if you give the word now.
 
@@ -196,7 +196,7 @@ wild | 1 | 45 | 2
 A small flap opens above your pillow. On winter nights a golden eagle puts her head through to warm her beak.
 Comes with: The hunters carry your poles up the ridge. The eagle brings you the thickest part of each fox skin.
 Seller: Khaliun | She has moved down to the plain. She let her eagle go in the eighth spring and still goes up every night to feed her.
-Better: stable 6 | Cut a sheltered ledge for the ponies.
+Better: stable 6 | Rig a lee for ponies with spare hides.
 Better: workshop 5 | Fit a hood maker's bench to the pack frame.
 Better: quiet 4 | Sew soft fur round the flap to keep out the wind.
 Trouble: The eagle brings a man's glove with a finger still in it. Khaliun recognises the stitching. Her brother went up to take the eggs.
@@ -213,13 +213,13 @@ Trouble: The sledges start drawing together. A digger runs in with a lamp. A mou
 
 ## The Fire Beyond the Dogs
 wild | 3 | 750 | 25
-The hunters pitch you a bowshot beyond the dogs. Old wolves lie in a half circle there and listen while you tell them about your day.
-Comes with: A toothless grey aunt who brings back lost sheep by walking slowly behind them.
-Seller: Zolzaya | She is going home to her mother. She took payment to put a rich man's brand on the lost sheep.
+Your felt goes up beyond the dogs where old wolves wait for their share from the edge of the flock. They know when supper is late.
+Comes with: A toothless grey aunt who noses lost lambs home in time for milking.
+Seller: Zolzaya | Her brothers say she owes them a sheep for every lamb the aunt takes. She wants her mother to say aloud how they're related.
 Better: guard 70 | Keep a pair of riders to check brands before the flocks mix.
 Better: stable 95 | Carry hurdles for a pen with a gate the grey aunt can open.
 Better: workshop 45 | Set up a mincing bench for old jaws.
-Trouble: The aunt drives in a flock two miles long. A thousand fresh brands are still bleeding. The rich man's sons come after her with bows.
+Trouble: The brothers come with bows at dusk. The aunt drops a lamb at your feet and calls the elder boy by the name his mother gave him before he had a horse.
 
 ## The House Between Two Fires
 wild | 5 | 1800 | 60
@@ -227,7 +227,7 @@ Your tents stand astride the riders' road. Two fires burn outside and a second s
 Comes with: The night guides take you along their circuit. A tired spirit chops the fuel in return for a lift each morning.
 Seller: Undral | She wants to travel alone. She took a drummer's money to keep one particular shadow here.
 Better: hall 190 | Give the stranded spirits a place to sit and talk.
-Better: quiet 130 | Hang a thick curtain across the room where the guides sleep by day.
+Better: quiet 130 | Hang a thick curtain across the guides' sleeping tent for daylight rest.
 Better: strongroom 160 | Build a double floor beneath the charcoal bins.
 Trouble: A rider with frost on his back begs you to let him through. The spirit behind him calls out that the drummer is waiting to take her true name.
 

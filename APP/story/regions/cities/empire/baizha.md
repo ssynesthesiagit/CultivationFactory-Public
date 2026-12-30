@@ -39,8 +39,8 @@ trades: Rent six dry hours under the floating rice fields, try the Cloud Stair a
 # Powers
 ## Rain Quilt Kin
 a company of boarding houses | dry bunk hours | Qiu Shuangju | 4
-Two coppers buy a bed for six dry hours. When the shadow of the paddy comes over the roof a girl carries a bowl from bed to bed. Each full bowl entitles the sleeper to another hour in any house that hangs a striped quilt outside.
-Secret: Little Mooring advanced a season's rent on the bundles the guests left behind for their climb. Qiu sold the same goods to Sui through the sweeper at the Stair. She needs the quilts back from Yan's tables to make up the difference and is sending patchers in to claim their own work.
+Two coppers buy a bed for six dry hours. When the shadow of the paddy comes over the roof a girl carries a bowl from bed to bed. Each full bowl entitles the sleeper to another hour in any house that hangs a striped quilt outside. Sui has a sale of climbers’ bundles.
+Secret: Little Mooring lent on the guests’ bundles. Qiu sold them again to Sui through the Stair sweeper. Her rich cousins are buying the office of lost goods. Unless her patchers get the quilts off Yan’s tables before the sale the first case the Qiu hear will be hers.
 Against: The Basket Down | Yan accepts the bedding as a stake from anyone who slept under it. Three guests have brought her parts of the same quilt.
 With: Husk Lantern | Mo supplies fresh chaff for the bolsters. Qiu puts his threshers up when the Granary sends them down for a count.
 
@@ -89,13 +89,13 @@ Red and grey climb. Carry fractions of a copper forward. Lay stakes before the t
 - Side by side | 4.08 | 22.067901
 
 # Goings
-- On Third Watch a bedding buyer is running along the rafts in the last strip of sun with a quilt twice his height.
+- Wood takes the first light here. A quilt seller gets a fine for shading a single stalk of the Granary’s rice.
 - A hauler holds a wicker fish over the water while a lock eel works its way in at the mouth and comes to grief at the narrow end.
-- A man at the Ear Raft has paid Hu a copper to leave out the colour of his coat until his mother finishes her breakfast.
+- The old keeper of the ford is taking swimming fees on the lock bridge again.
 - The landlord of a house with three bunks has put a fifth by the door and a bowl under the space where the unlucky one would go.
 - A patcher has found a mushroom shaped like a rice measure and two outer disciples are asking to see the rest of the quilt.
-- At Duck Sack a woman has taught her duck to bring the same bag of feed back unopened after every change of pitch.
-- Between weighings a barge cook lowers a pot of stew into the lock and shouts the tax on the dumplings to the men on deck.
+- A family waiting for a failure sets the best pair of sandals toes uphill for him to try again.
+- An elder takes the wet end of a mortal’s quilt. His pupils used to fight for the honour of carrying his bundle.
 - The tutor who teaches six questions has bought seven left sandals and is waiting by his rival's door with a bill for the odd one.
 - A candidate registered at the Stair for three silver payable if he lives is practising a very short breath outside the collector's booth.
 - Six farmers have laid the disputed paving stones from Zero Stone end to end along the tow road and are eating lunch where the Granary says their village ought to stop.

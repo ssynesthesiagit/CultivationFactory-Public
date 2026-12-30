@@ -1,7 +1,7 @@
 # City
 name: Saptakunda
 size: town
-trades: Hire seven changes of dry clothes or sell the hour between two baths to somebody with wet feet.
+trades: Sell the hour between two baths to pay for dry feet. Come with seven changes and go home rich.
 
 # Places
 - The Shrinking Walk | Seven pairs of wet footprints diminish along a stone bench. For a copper a sandal maker fits the foot you expect to have at the end of the round.
@@ -10,7 +10,7 @@ trades: Hire seven changes of dry clothes or sell the hour between two baths to 
 - The Empty Robe | Hooks inside a circular curtain hold the clothes of people still below water. A copper buys a turn at the curtain cord when your own party comes up.
 
 # People
-- Thudippanai | The Waiting Pulse | A drummer of 57 with unusually long thumbs, he addresses each wrist separately and seldom gets the same answer. | A pulse has kept playing on the skin since the last customer left. He offers 5 CC for a runner to catch up with its owner.
+- Thudippanai | The Waiting Pulse | A drummer of 57 with unusually long thumbs, he addresses each wrist separately and seldom gets the same answer. | A pulse plays on after the last bath. He pays 5 CC to catch its owner before the next bather claims the extra hours.
 - Eeravalli | The Steam Loom | A dryer of 43 with a permanent curl in her fringe, she judges dampness by the weight on her little finger. | Her long strip came back tied in a knot that goes through itself. She offers free drying for a month to whoever can find the true end.
 - Chuvadilan | The Shrinking Walk | This lean cobbler of 28 has webbed toes and always walks a few steps in a customer's shoes. | A pair he fitted after seven baths is growing again. He offers 4 CC to follow its prints back to the bench and count the stops.
 - Aadaimel | The Empty Robe | A curtain spirit of 79 with a hem of grey hair, she calls the hooks by their former owners' names. | A robe has asked for its own turn in the water. She offers a silk sash for help carrying it round without mixing it with the numbered washing.
@@ -37,7 +37,7 @@ With: The Wrist Players | The drum tells the dryers which customers have time fo
 - The curtain is calling a silk robe by the name of a man who left town forty years ago.
 - A cobbler follows a wet footprint backwards with a pair of dividers made of reed.
 - Seven bells on the same strip have just rung in the opposite order to the bathers.
-- A drummer asleep on his own instrument is attracting a queue of people who like the pace.
+- The baths have elected a drummer to keep time. His first act was to fall asleep in the warm pool.
 
 # Schemes
 ## The thirty quiet beats

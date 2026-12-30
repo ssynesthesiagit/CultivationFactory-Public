@@ -4,9 +4,9 @@ size: town
 trades: Buy spring water below and a fresh pair of legs for the climb.
 
 # Places
-- Shoulder Turn | Porters change loads beneath a low arch that holds a full jar steady while one back replaces another. A silver piece hires the whole place till dusk.
+- Shoulder Turn | Porters change loads beneath a low arch that holds a full jar steady while one back replaces another. A silver piece till dusk rests a whole file here.
 - Mist Seat | A bench cut across the falling spray lets tired buyers cool their calves while watching the water line. Two can share a place for 1 CC.
-- Down Spoon | A cook slides lentils down a stone groove into waiting bowls and sends the spoons back up by hand. A stranger pays a copper at the entrance.
+- Down Spoon | A cook slides lentils down a stone groove into waiting bowls and sends the spoons back up by hand. Strangers drop a copper in the top groove to get in.
 - Dry Nail | Travellers hang boots on nails above the highest wet mark and climb down barefoot to save the leather. The first look costs nothing.
 
 # People
@@ -54,8 +54,8 @@ Since: The arch has a handhold for riders.
 
 # Matters
 ## At Down Spoon the lentils stop halfway down a smooth groove. {who} saw it happen and they have been telling the story all morning. They want {name} to pour plain water down the groove in full view of Vela Rumi. They have put aside 3 CC and a back pad. Unless someone gets there first, the cook will chisel a new channel.
-- A cook has thickened them with meal to hide a short ration. A neighbour saw it from the far side and kept quiet.
-- The middle stone has lifted where a fig root runs under it. One of the hands saw it happen and can show where.
+- The cook adds meal for a toothless guest. She still turns up at the groove most nights since her burial.
+- A fig root lifts the stone. The family below wants the tree tried for taking a share of their supper.
 ## {who} brings a boot nail from Dry Nail. They say a dry boot fills from the toe while it hangs. They need {name} to take the boot down without tipping it with Taru Min. The fee comes to 6 CC and a knee cloth. Unless someone gets there first, the owner will sell the pair for scrap. Half the neighbours have already left their work to go and see for themselves. Nobody wants to be first to try.
-- A seller put a soaked sponge inside to stretch the leather. The people on the early shift saw the whole thing.
-- A new spring has opened through the nail hole. A neighbour saw it from the far side and kept quiet.
+- A wet sponge stretches the toe for a dead porter. His feet swelled in the flood. His old boots still have miles due.
+- A spring comes through the nail hole. The cobbler has set a stool beneath it to hear cases.

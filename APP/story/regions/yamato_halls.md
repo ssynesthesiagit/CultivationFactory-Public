@@ -9,7 +9,7 @@ Shallow Jinpachi | A man of 50 with legs like a heron, trousers rolled up to the
 Pupil from the crab boats, wet to the hip
 Four posts and a straw roof far out on the mud flats, where one can only stand at low water. One fights up to the knees in the sea. The tide comes in meanwhile, and nobody stops for it.
 Board: a ship's plank with barnacles on it, and the name spelled out in the ones that are still alive
-Between: The water has come up by a hand, and everybody moves one step nearer to the posts
+Between: One pupil steps back with the tide. His father turns the family crest to the post
 Lesson: to stand on one leg in moving water until the water goes round it by itself
 
 ## The Carpenter's Floor

@@ -3,7 +3,7 @@ name: Nine Doors
 order: sect
 size: small
 line: Here you can open any door into any room. They're still looking for guests who came for tea under the last emperor.
-creed: We find lost guests. You'll learn to put any room you like just beyond your toes as you step over a doorstep. Most mornings you'll be fetching people who've only been missing since supper. Keep your mind on the room you want. Start thinking about breakfast halfway through a door and we could spend years looking for you.
+creed: Water hides a room as easily as a key. We bring guests home. Put the right room just beyond your toes and step. Most people we fetch have only been missing since supper. Think of breakfast as you cross and the post may still be delivering your letters here when your grandchildren come looking.
 law: Shut every door behind you as you go through.
 trial: Come in the front door in the morning. Find the back door among hundreds of rooms and get outside before dark. You'll earn a checked coat, a bed in the passage and a turn helping us track down the guests.
 host: a small woman in a large hat with a string under her chin
@@ -21,33 +21,33 @@ wants: relics
 2 | 79.9 76.7 | by the cart track out of Zhangmu past the last of the camphor sawyers
 Surveyor Tou Hesheng | A dusty man of 48 with a folding rule longer than he is and a very short stride. | He sold the same field to nine people. Each has built a house there behind a different door. He wants to buy them back before the surveyors come through together.
 In Knock, east of Zhangmu, joiners build wedding chests big enough on the inside to take a bride's room with her. A man rides in each chest to the crossroads to measure the room and chalk its size on the lid.
-- A chest that comes short of a room inside goes back to the maker to have its hinges turned.
+- A runner takes the evening census of a passage bricked up when his mother held the post.
 - Each householder keeps a dog by the front step to recognise the family when the door opens onto the wrong house.
 - A traveller asking for the Nine Doors gets directions to the farm and a piece of cold pie for the way back.
 
 # Places
 - house | Nine Doors | A mud farmhouse with a thatched roof and a gourd vine growing over it. At the small window a succession of people look out, some at a very considerable distance.
 - start | The Joiner's Elbow | Candidates sleep in the shed where the joiner tries the fit of double beds. She asks where they want to wake and turns the headboard towards the nearest door.
-- gate | The Front Step | A flat stone in the lane with two hollows for boots. There is a brass knocker at the height of a small woman's head and a dirty handprint rather higher up.
+- gate | The Front Step | Two boot prints in the stone belong to the inspector of Illusion. The Fire permit says both heels must stay in Knock. He has very long legs.
 - market | The Spare Leaf | Dealers sell door fittings out of wedding chests in a paved yard. Some chests still open into bedrooms where the owners are just sitting down to breakfast.
-- hall | The Parlour | Jin gives out the day's work at a small tea table. For hearings he brings a third chair up against the door so the judge can hear witnesses on the other side.
+- hall | The Parlour | Jin sets a third chair by the door for hearings. When the Duanmu come he asks them to choose a door for the post rider. Cakes come at once. The tea goes cold.
 - mat | The Bed Passage | A row of beds slides back into the wall by day. The tenants write on the soles of their shoes where they want to be let out in the morning.
 - books | The Cupboard Under the Stair | Each cupboard door carries directions to a room in the house. A peephole lets a reader check where the last person who followed them ended up.
 - chamber | The Room for One | A small room papered in blue with a stool in the middle. Once the latch drops the walls stand a mile apart and a mile of quiet air goes in at every breath.
 - ring | The Turn of the Stair | A broad half landing with a low banister either side. Through the rails one can see the soles of people coming up the flight that goes down.
-- yards | The Back Kitchen | Nine doors stand in frames round a flagged yard. To practise choosing where a door leads, gardeners race through with barrows and try to come out beside the manure heap.
+- yards | The Back Kitchen | Nine doors round a yard. A Water inspector trails a knotted cord behind each barrow under the Space licence. Some mornings he comes back with a whole crop of knots.
 - kitchen | The Dining Room | Under a plum tree a party sits at tea. They came in the last reign and have lived on biscuits ever since. The cook can get letters through to them but has never found the room.
 - more | The Little Privy | A shed with a half moon cut in the door. Outside it stand a broom and a number of people who have happened on the place and mean to make the most of it.
 - more | The Other Side of the Wall | A brass handle sticks out of the plaster between the dresser and the cupboard. Ask if it opens a tenth door and everyone within earshot says no at once.
 
 # People
 - host | Mistress Bao Sanniang | The Front Step | A woman of 50 so small that her hat rests on her shoulders. She knocks on her own front door and waits to be asked in. | Her father wandered into a copy of the farm years ago. She visits a different one each morning in the hat he made her, hoping he will recognise it.
-- clerk | Master of Lodgings Jin | The Parlour | A lean man of 35 with long side whiskers and a good many keys which he lends out very readily. | He escaped a locked cell through the door to this parlour. He sends a volunteer back each day to lie under his blanket while the gaoler counts the prisoners.
+- clerk | Master of Lodgings Jin | The Parlour | A lean man of 35 with long side whiskers and a good many keys which he lends out very readily. | The Duanmu keep the post contract if the rider beats the kettle. He needs a volunteer under his old gaol blanket. He's going back to open a shorter way through the cell.
 - judge | Great Uncle Bu | The Parlour | At 82 he has very little skin to spare over his nose. He likes to have the door within reach of his foot. | He came from Zhangmu to serve a summons on the owner of the tenth door. He found his own signature on the deed and needs somebody to prove it false.
 - inn | Joiner Duan Fen | The Joiner's Elbow | A stocky woman of 37 with a fine dust of camphor on both cheeks, she prices a bed by the length of the sleeper. | She rents the same bed to two men who have quarrelled for years. Each sleeps on his own side of a door in the bedstead. She has mislaid the key that keeps them apart.
-- mate | Miao This Way | The Bed Passage | A girl of 17 with big feet in red clogs, always a landing ahead and very glad to see anybody who catches up. | Her mother bought those clogs to lead her to a wedding she refused. Every door takes her to the groom. She wants a pair of shoes that will take her to work.
-- mate | Big Kui | The Back Kitchen | Thirty, a former chair bearer wide enough to rub both jambs. He enters sideways out of respect for the paint. | He took a shortcut while carrying a chair with his brother. The poles still come through the door. He needs somebody to take the weight while he goes back for his brother.
-- mate | Yanbao the Lodger | The Dining Room | A cheerful man of 24 in a very short coat with a line of older buttonholes where he used to be thinner. | His grandmother has been at tea since the last reign. He needs help getting her out before the family sell her house to pay for the biscuits.
+- mate | Miao This Way | The Bed Passage | A girl of 17 with big feet in red clogs, always a landing ahead and very glad to see anybody who catches up. | Her wedding clogs take her straight to the groom. She wants the marriage clerk to try them on. He swore before the parents he'd never been to that house.
+- mate | Big Kui | The Back Kitchen | Thirty, a former chair bearer wide enough to rub both jambs. He enters sideways out of respect for the paint. | A chair pole still sticks through the door. His brother is at the far end. The guard counts bearers as luggage and demands the lost passenger's ticket before he'll lift a hand.
+- mate | Yanbao the Lodger | The Dining Room | A cheerful man of 24 in a very short coat with a line of older buttonholes where he used to be thinner. | His grandmother has been at tea since the last reign. He keeps paying her root tax. Last week the Audit sent him a bill for all the guests.
 - master | Miss Near | The Back Kitchen | A very tall woman of 44 with a pointed chin, she stoops to speak into an ear even from across a field. | After a row over soup she moved the kitchen away from the Dining Room. She wants to put it back before the cook finds out who lost him twenty years.
 - master | The Man Who Came for Flour | The Turn of the Stair | A round fellow of 60 with a little blue bowl tucked into his belt. He starts a conversation in the middle and leaves early. | A widow sent him for flour the day the house appeared. He visits every new arrival with his blue bowl to ask whether the mill still stands and she still waits there.
 
@@ -86,7 +86,7 @@ Great Uncle Bu gives {name} the spare key and asks where their family live. When
 The Back Kitchen | Way of Space | 14
 She sets two bowls a foot apart. A pupil dips a sleeve in one and wrings it into the other without getting up. She moves the second bowl out to the lane. The pupil must bring it within reach by shortening the distance.
 Takes: Someone who poured water through a doorway and shut the door halfway down the stream without losing a drop.
-Says: "I like the length of that arm. Let me have the other one for a bit."
+Says: "Pay out the cord. An empty room weighs heavily with the post."
 Forbids: Moving a doorway while somebody is standing on the sill.
 Leaves: She puts the distance they have saved into the last few steps to their bed.
 
@@ -94,7 +94,7 @@ Leaves: She puts the distance they have saved into the last few steps to their b
 The Front Step | Way of Illusion | 11
 She sends the pupil out to call the hens home to a yard drawn in chalk. When the hens have laid in it she rubs out everything except the gate and asks the pupil to go and get the eggs.
 Takes: Whoever found the only real egg by asking the hen to sit again.
-Says: "You'll have to lend me a bit of your hat for the roof."
+Says: "Lend me your hat. The permit says roofed."
 Forbids: Showing a lost person a false light in their own window.
 Leaves: She walks them round a fine new wing with a view over the sea and puts the chalk back in her bag.
 
@@ -102,7 +102,7 @@ Leaves: She walks them round a fine new wing with a view over the sea and puts t
 The Turn of the Stair | Way of the Jester | 9
 He waits round the turn with a tray of eggs and one foot slipping off the step. The pupil must take the tray before it falls. Later they learn to make him catch it himself simply by looking past him in alarm.
 Takes: Somebody who made him look down at a sound egg long enough to get past with the rest.
-Says: "Just hold this. Back in a moment."
+Says: "Laugh. The latch obeys rank."
 Forbids: Staying to laugh at a person who has fallen for a trick.
 Leaves: He comes back, takes the tray quite gently out of their hands and gives it to the next pupil.
 
@@ -110,7 +110,7 @@ Leaves: He comes back, takes the tray quite gently out of their hands and gives 
 ## A room with a draught
 The Bed Passage | 5 | 2
 Six friends need rooms next to one another before bedtime. To earn a House Guest's knob, settle them in and carry a lit candle from the first bed to the last. Close each door before opening the next or a draught will put the candle out.
-- One friend needs to hear her sick sister breathing in the next room. She insists on a door left open between them.
+- One guest is a spirit in the census. The innkeeper insists the stable counts as next door.
 - A guest demands a bed beside his horse. Every time he pictures the stable he brings in a gale off the fields.
 - The last bed opens into a cell in Zhangmu. A guard asleep on it will recognise Jin as an escaped prisoner if he wakes.
 - A bed blocks the passage. The joiner can cut it down if the bride who brought it here agrees to part with the carved wedding scenes.
@@ -118,7 +118,7 @@ Six friends need rooms next to one another before bedtime. To earn a House Guest
 ## Have the family in
 The Dining Room | 7 | 3
 A cook has lost his way to dinner with his own family. To become a Member of the Family, get him to the head of their table before his soup goes cold. After dinner, see that every guest goes home through the same door they came in by.
-- The cook can smell the soup through the crack under the door. Every time someone opens it he is back in his kitchen.
+- His chair faces the door. By the custom of his county he must enter as a guest and wait to be asked up.
 - A cousin brought his own door from the quarry. The men holding it up at the edge of the cliff have gone home.
 - Six guests turn up twice, young and old, from visits twenty years apart. The cook's young wife sees herself dressed in mourning and refuses to leave.
 - The cook's mother bars the way. He left her alone for twenty years and she wants him to hear what it cost her before they sit down.
@@ -161,21 +161,21 @@ Bu braces his foot against the door while witnesses tell their stories through t
 ## A small favour at the privy
 The Little Privy | 2 | 1
 A farmer left tomorrow's seed potatoes by the privy because it was the only door he recognised. {master} needs {name} to fetch the basket before planting starts. The queue stretches round the shed and nobody will let a disciple pass.
-- The queue leads back inside the shed. A man who has spent years in it will yield his place for directions home.
+- A seed inspector has taken a place in line for every field he serves. He'll yield to a certificate of blight.
 - The last woman in line has the basket under her coat. Her village lost its seed to frost and she wants half.
 - The basket holds the door open for a gardener still getting his pigs through. Move it and the herd will be split between two farms.
 
 ## A little fresh flour
 The Spare Leaf | 3 | 1
 The Man Who Came for Flour can't picture his old kitchen unless he's holding a full bowl of flour. {master} wants {name} to fill it with fresh flour bought through a chest that opens into his mill. Hurry before the miller closes for winter.
-- The miller wants a receipt dated in the last reign. He was paid to deliver this flour twenty years ago and fears a charge of theft.
+- The miller has paid the flour tax on his side. A collector has put his scoop through the keyhole from this one.
 - A whole sack comes down the chute. The lid will never shut over it and the miller will charge for every handful spilt.
 - The chest opens too close to the turning millstones. The miller's daughter will stop the wheel if somebody helps finish the grinding by hand.
 
 ## Shut in a little of the lane
 The Front Step | 5 | 2
 A friend of {master} has spent years looking for the road home to Zhangmu. He can walk no further. {master} asks {name} to bring the road to his bedside by shutting the bedroom door on the edge of the lane.
-- A wedding procession has turned into the lane. Moving it now will take the bride past the house of the man she ran from.
+- The lane is on the register of a different prefecture. Its watchman insists on coming too, bed and all.
 - The friend is a magistrate's runner. He only wants enough of the road indoors to make an arrest on the public highway.
 - His wife has barred their gate. He walked out on her years ago and she has since married the man who helped her look for him.
 
@@ -183,14 +183,14 @@ A friend of {master} has spent years looking for the road home to Zhangmu. He ca
 ## Get breakfast to the landing
 The Turn of the Stair | 2 | 1
 A joiner fixing the third stair can't get down from the landing because the lower steps keep changing places. Follow the string he's laid and bring him hot cakes before he faints. He's holding the plank that keeps the whole staircase up.
-- The string goes through an old lady's knitting on the landing. She wants to finish the heel before letting anybody follow it through.
+- The string crosses a tax line at every tread. A toll boy offers a season pass for the cakes.
 - The string ends at a door too narrow for the tray. The joiner can reach one cake at a time if he lets go with one hand.
 - The joiner cut the string when he saw a creditor climbing it. He will lower the end again if the man leaves.
 
 ## Show the bride her chest
 The Spare Leaf | 4 | 1
 A bride from Knock wants her old bedroom inside her wedding chest. Shut the lid as she pictures the room and rope it fast before the bearers arrive, or she must travel with only the clothes she stands in.
-- Her mother is under the quilt with enough cold pie for a week. She offers half for the lid left a finger open.
+- Her brothers want the room entered as a dowry field. Her mother would have to pay rain tax on the bed.
 - The room goes in neatly but the window stays where it was. Her younger brother is offering a good view of her new home for a copper.
 - The groom has sent the bearers ahead with his old room inside the same chest. Both rooms have a claim on the chimney.
 
@@ -204,7 +204,7 @@ A guest is knocking inside the plaster. Bring them out through one of the nine k
 ## Find the room for one
 The Room for One | 6 | 2
 A carpenter hung the blue room's door backwards. The man inside normally draws a mile of empty air with each breath. Now he draws air from the bedrooms. Get him out before the sleepers suffocate.
-- He thinks the sudden rush of air means he has mastered the lesson. He bars the door to finish his practice.
+- The guest has a warrant to breathe from a whole ward. The sleeping rooms were once a prince's private park.
 - The latch is a mile away across the room. The carpenter can bring it within reach by taking the only door off the sickroom.
 - The sleeper nearest the door is the carpenter's wife. He wants to smash the frame even if it leaves the sitter a mile from the exit.
 
@@ -299,6 +299,6 @@ Its rule: If a guest wakes the lodger must offer them the bed. Until they fall a
 - Jin drew the bed in his cell in Zhangmu. He has promised the gaoler two prisoners in exchange for his own freedom and will lock the door behind them.
 
 # Corners
-- At the Thumb Hole in the fence an old carpenter feels the weather on both sides before he dresses.
+- In the hinge shop a post inspector tries to shut his own sleeve in a letter.
 - A dog lies on two steps at once, watching a third where the butcher is setting out his block.
 - The pie shelf has a door at either end and a small step worn into the middle by passing boots.

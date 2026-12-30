@@ -147,7 +147,7 @@ Take: The roof stitch comes with a public duty to mend the Late Ones' guest tent
 Oyuun Split Cup | A woman of 90 with the long lashes of a camel wears a wooden cup in each palm. | She wants the upper trough supplied through a drought without drowning the people digging below.
 A keeper pours one cup into the dry trough. From below comes the sound of a river hitting boards. Three men climb out with wet hair. The fourth has tied himself to the ladder and is trying to cough up sand.
 - A caravan insists on watering eighty camels before sunset.
-- The shaft diggers have struck a pocket of foul air.
+- A digger hears his own death song up the shaft.
 - A keeper has started selling turns at the trough and his neighbours are coming for him.
 Left there: to measure the depth of a well from the first splash
 Who: Under the grazing road stands a stone camel with a hollow hump full of clear water. Oyuun has tended its thirst since her grandmother lowered her here in a basket. The Slow Camels have sunk a second shaft into the hump because the first shaft serves every passing herd.

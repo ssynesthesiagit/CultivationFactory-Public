@@ -1,7 +1,7 @@
 # City
 name: Vrishchika Watch
 size: town
-trades: Buy a little shade to carry on patrol and sell the exact shape of what slept under it.
+trades: A scout can sell the shape of a sleeping beast for shade. Wake it and run for free.
 
 # Places
 - The Noon Cloth | A sheet of white cotton lies pegged over sand for tracing tails in charcoal. A copper buys the day's rejected shapes.
@@ -10,7 +10,7 @@ trades: Buy a little shade to carry on patrol and sell the exact shape of what s
 - The Boot Orchard | Travellers hang boots by the toes from a thorn frame. For 2 CC a keeper returns them warm and quite empty.
 
 # People
-- Kariveppu | The Noon Cloth | A charcoal draughtswoman of 40 with black elbows, she traces a curve in the air before answering a question. | Her best tail drawing has walked off the sheet. She offers a lesson and 3 CC to follow the black marks.
+- Kariveppu | The Noon Cloth | A charcoal draughtswoman of 40 with black elbows, she traces a curve in the air before answering a question. | Her drawing walked away. A lesson and 3 CC to track it before the patrol salutes the wrong tail.
 - Tinduvan | The Hat Stones | A spare mason of 55 with a level head shaved perfectly flat, he tests each stone on his crown. | He has lost the shade from a hat still standing. He offers a week's shelter to anyone who finds where it falls.
 - Selvotti | The Cool Spoon | This talking scorpion of 23 has a pale claw and serves millet by tapping the cook on the wrist. | Somebody polished her spoon beyond climbing. She offers a dinner for two to roughen the handle without spoiling her rank marks.
 - Kallunai | The Boot Orchard | At 31 the boot keeper has enormous bare feet and apologises to each boot before shaking it. | Two customers claim the same embroidered pair. He offers his fee for a witness who remembers which man came in limping.
@@ -37,7 +37,7 @@ With: The Black Elbows | The artists advertise vacancies on spare cloth and rece
 - The millet cook has served a second helping on the authority of a single tap and an echo.
 - A mason is following his lunch round a stone with a measuring stick.
 - Two boots have fallen toe first into the same footprint and their owner wants a reading.
-- A new scout is trying to salute a charcoal tail before the wind takes the rest of it.
+- A scout is lying flat to let her captain hear the other side of the story.
 
 # Schemes
 ## The sleeping measure

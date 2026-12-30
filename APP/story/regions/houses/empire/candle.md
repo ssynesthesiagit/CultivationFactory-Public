@@ -3,7 +3,7 @@ name: Candle Court
 order: court
 size: small
 line: Make wax servants to wait on dead princes. Keep your own candle burning or nobody on watch can wake you.
-creed: We make sure the living get to walk away from royal funerals. You'll spend your days shaping servants out of wax. In time you'll call one by name and it'll turn its head to answer you. At night we take turns watching over each other's candles. Before you sleep we'll ask what you did today that was worth the wax.
+creed: A prince used to take the whole kitchen with him when he died. Now he gets wax. Fire shows the truth of a thing. If your cook turns at his own name and swears when you drop a pan, the funeral clerk lets the living man go. Keep watch over my candle tonight. Tomorrow I'll sit up for you.
 law: Never blow out a flame of any kind.
 trial: Do an hour's work for wax and pour your own candle. Tell a stranger how you spent the day. If they think enough of it to share their flame, you'll get a quilted coat, a pallet by the wall and a night watch.
 host: a pale woman with a broad lap and two black fingertips
@@ -21,33 +21,33 @@ wants: books
 3 | 83 65 | along the peach road from Luming to the first pair of stone deer
 Night Nurse Fei Yulan | A tall, untidy woman of 58 in felt overshoes with a covered lantern hanging from the crook of her arm. | For thirty years she has tended the candle of a man buried alive in a tomb outside Luming. Last night he sat up and asked for a picture book. She wants him out before the wardens see.
 A low street of wax workers behind the tomb orchards of Luming. A line of gutters runs under the windows to catch the wax on dipping days. Everybody has a scraper on the end of a stick.
-- Wax doubles go to formal dinners in their owners' places until summer comes and the heat softens their faces.
+- Wax doubles go to state dinners till summer softens their faces. The palace still sends them shoe money.
 - Anyone accused of letting in a draught must bring two witnesses to show the examiner where the wind got in.
 - The best time to borrow a book is late in the evening when the owner has just reached the end of a candle.
 
 # Places
 - house | Candle Court | A single low roof of green tiles, level with the shoulders of the stone deer on the road. In the wall a row of little red windows looks out between the legs of passers-by.
 - start | A Bed Till Dark | Candidates have the use of the night nurses' beds while the nurses are out. Each bed has a foot warmer in the shape of a sleeping cat and some have the cat as well.
-- gate | The Dippers' Porch | A shallow porch in Dripping Lane with a row of hooks overhead. People have stood under them for so many years that the pavement has a skin the colour of good butter.
+- gate | The Dippers' Porch | The porch faces south. A Fire examiner stands in full sun and asks each candidate to show him the edge of a flame.
 - market | The Moth Stalls | Booksellers share a wick between two stalls. Behind them a wax worker makes doubles that can sit through nine courses and the speeches while their owners sleep at home.
 - hall | The Hall of the Living | A hundred flames burn on a brick bench, one for every living disciple. If one goes out its owner falls into endless sleep. The watch sits facing them day and night.
 - mat | The Warm Wall | Pallets stand against the back of the candle bench. The brick above each pillow holds the heat of that sleeper's flame. A cold patch means the watch must hurry.
-- books | The Reading Beds | A rack of books over each of six couches, with a tray to catch the wax. Little brown circles mark the places where readers sat up suddenly in bed.
+- books | The Reading Beds | Racks of books hang over six couches. The inspector of Dreams sleeps under his warrant with a dish of gravel balanced on his chest.
 - chamber | The White Socket | For twenty-five merit a pupil sits the night in a block of white wax. They learn to draw heat into their chest until the wax stops melting against their skin.
 - ring | The Black Drip Pan | A shallow dish of black stone set in a floor of pale rushes. A rim an inch high keeps the melted wax in and is quite enough to trip over going backwards.
 - yards | The Pouring House | There is room to stand between the long tanks if one shoulder goes in first. Ranks of wax guests sit about on plain chairs waiting to have their hands done.
-- kitchen | The Cold Supper | A room of little tables set for two on opposite watches. The rice under a cover keeps warm for the late one on the heat of the early one's hands.
+- kitchen | The Cold Supper | At tables for two the early watch warms the rice for the late. The Ge get a birthday taper and a knife to divide the year.
 - more | The End of the Bench | An unclaimed candle burns alone in a saucer. For eighty years each new watch has been told to expect it to go out any minute. Nobody knows whose life it guards.
 - more | The Trying Table | A table under an awning seats a dozen wax guests in court dress. Serving men uncover empty dishes while a woman goes round correcting the guests' smiles.
 
 # People
 - host | Mother Baipei | The Dippers' Porch | At 53 she has a pale broad face and a lap full of sewing. She holds up the needle between two black fingertips to hear a visitor out. | She lit her own candle from the unclaimed one. Beneath its saucer she found her mother's thumbprint. She wants to open the family tomb before the flame fails.
-- clerk | Sheng the Relief | The Hall of the Living | A man of 26 with fair lashes and pouches like bruised plums under his eyes. He takes both hands of the person coming on. | He steals a few minutes alone each night to read by his blind wife's candle. At home she sees the words in her sleep. They are halfway through her favourite book.
+- clerk | Sheng the Relief | The Hall of the Living | A man of 26 with fair lashes and pouches like bruised plums under his eyes. He takes both hands of the person coming on. | He reads by his blind wife's candle and she sees the words in sleep. The inspector has begun following the story. He dares hardly turn a page she missed.
 - judge | Examiner of Draughts Dai | The Hall of the Living | A man of 67 with a head of white curls cut very short. He keeps a little fluff on one shoulder to tell him when to turn. | He opened a crack in the east wall to let in air. When a keeper stopped it last winter the six nearest candles went low together. He will risk dismissal to keep it open.
 - inn | Nine Quilts Zuo | A Bed Till Dark | A mild widower of 45, still in his bed jacket at dinner, who tries each foot warmer against his cheek. | While he sits with the sick in the poorest houses in the lane his wax double keeps the inn. It has saved nearly enough to buy him out.
-- mate | Chun Xiaowan | The Warm Wall | A bookbinder of 32 with short thick fingers, she takes the wrinkles out of a page by laying it against her cheek. | A funeral fire destroyed her mother's library. She wants to bind the surviving pages in wax that will keep a flame from spreading to the next book.
-- mate | Little Bailiff Yuquan | The Cold Supper | A solemn youth of 18 whose ears stand out through his hair. He catches falling chopsticks long before the diner misses them. | His father was arrested for raising a draught by bowing too low. He wants two witnesses who saw a warden open the door behind him.
-- mate | Ao Evening | The Pouring House | She is 21, a good head taller than her neighbours, and sits on the floor to speak to people in chairs. | She sent a wax double to a family dinner she dreaded. A year later her relatives still ask for the double. She wants a lesson in conversation from it.
+- mate | Chun Xiaowan | The Warm Wall | A bookbinder of 32 with short thick fingers, she takes the wrinkles out of a page by laying it against her cheek. | Her mother bound the Ge accounts. A year cut at supper gives the dispensary the palace sickbeds again. She has saved the burnt leaves that show what they charge.
+- mate | Little Bailiff Yuquan | The Cold Supper | A solemn youth of 18 whose ears stand out through his hair. He catches falling chopsticks long before the diner misses them. | His father raised a draught bowing to a prince. He needs two witnesses of higher birth than the warden who opened the door.
+- mate | Ao Evening | The Pouring House | She is 21, a good head taller than her neighbours, and sits on the floor to speak to people in chairs. | Her wax double so charmed the marriage clerk that he has asked it to judge a match. She means to let it. The fine will eat her dowry.
 - master | Master Diao of the Soft Hands | The Trying Table | A little bald man of 60 with the smooth palms of a baby. He turns a chair round for a customer with his foot. | He made a double of his late wife to sit beside him at dinner. It remembers how she played the lute and asks him for hands that can bend at the knuckles.
 - master | Reader Mu Lanfen | The Reading Beds | A short woman of 40 who wears two long dark plaits wound about her ears. She has the attentive manners of a person being read to. | Nine years ago a man fell asleep at her desk. She teaches her pupils to enter his dream by reading aloud. She is afraid he will wake before she can bring them all out.
 
@@ -86,7 +86,7 @@ Mother Baipei puts the white cloak round {name} and lights one of its tapers. Be
 The Trying Table | Way of Wax | 10
 He gives the pupil a warm lump under the table and has them talk to the guest opposite. By the time the sweet soup comes they must have made the guest's listening face with the hand in their lap.
 Takes: Someone who gave a likeness a sore place on the lip that the sitter kept touching with the tongue.
-Says: "Try my good side first. It took me a year to get it like this."
+Says: "Begin with my bad ear. The clerk always calls from that side."
 Forbids: Leaving a wax mouth half open overnight. By morning the jaw will have set and the guest will be unable to speak.
 Leaves: He puts the tools into the hands of the pupil's wax double. When they get home they find it finishing the lesson without them.
 
@@ -94,7 +94,7 @@ Leaves: He puts the tools into the hands of the pupil's wax double. When they ge
 The Dippers' Porch | Way of Fire | 14
 She gives a pupil a handful of flame to pass from finger to finger while she threads a needle by it. Later the pupil must light the work of a woman sewing black on black across the lane.
 Takes: A watch keeper who kept a light steady with both hands round it while somebody else read a very long letter.
-Says: "Give me your least useful finger. I started with a thumb and had to learn to dress all over again."
+Says: "Hold your hand up to noon. See where your fingers turn red? That's how far the heat may go."
 Forbids: Pinching a wick with wet fingers. One drop can put the light out.
 Leaves: She puts an extra twist in the wick of their candle so it will stand the journey alone.
 
@@ -102,7 +102,7 @@ Leaves: She puts an extra twist in the wick of their candle so it will stand the
 The Reading Beds | Way of Dreams | 12
 The pupil reads by a sleeping man's candle until the story enters his dream. When he stirs they repeat the last line. In time they can walk beside him through the book and lead him safely out.
 Takes: A reader who closed a book on a nightmare and stayed awake with a finger in the place until the sleeper came back.
-Says: "Take off your shoes. He likes to hear the pages turn."
+Says: "The permit covers sleep. Wake me if he reads aloud."
 Forbids: Changing the ending of a story while the sleeper is still inside it.
 Leaves: She turns down the corner of the page and lets them take their time waking up.
 
@@ -110,7 +110,7 @@ Leaves: She turns down the corner of the page and lets them take their time waki
 ## The short row
 The Hall of the Living | 6 | 2
 Nine people are crossing the orchard with tapers lit from their own candles. Guard the candles to earn a Keeper's coat. Each flame bends with its twin in a draught, so call the walkers back as soon as the flames lean or one gust could put both out.
-- The first walker cups his taper inside his coat to win a wager on the distance. Smoke is curling out of his collar.
+- A gust comes off the shrine fan. The keeper may shut it only when the portrait of summer has been taken down.
 - A nurse in the orchard needs all nine walkers to lift a tomb slab off her patient. Calling them back will leave him trapped.
 - The oldest walker begs for two more steps to get his wife out of the rain. The flame above his name is bending already.
 - All nine press against the door to come in. Opening it wide enough for them together will put out the shortest candle.
@@ -118,7 +118,7 @@ Nine people are crossing the orchard with tapers lit from their own candles. Gua
 ## Through the third course
 The Trying Table | 5 | 3
 A man lies sealed alive in a tomb and the examiner must keep watch. Take his candle and his wax likeness to dinner in his place. To earn a Bearer's cloak, persuade the wardens to open the tomb by the third course.
-- The chief warden demands a sworn statement with the examiner's hand in the flame. The wax hand will melt and expose the deception.
+- The guest of honour wants the likeness to bow lower. By court measure a dead man owes exactly that much.
 - The wardens sent wax doubles too. Only the serving man can open the tomb and he fears losing his post.
 - The examiner rushes in from his watch to arrest a guest whose breath put out a table candle. The guest has the only key and threatens to swallow it.
 - A warden recognises the prisoner as his brother. Opening the tomb will cost him the estate he inherited and he calls for guards.
@@ -161,21 +161,21 @@ Dai asks each witness to stand where they stood when the light faltered. The acc
 ## A night on the tray
 The Reading Beds | 4 | 1
 Last night {master} dreamt of a friend who died before they could make peace. The last hour of that dream still lies in a drop of wax on the tray. {master} asks {name} to bring the drop to bed before the morning heat melts it.
-- The drop sticks to a book borrowed from a dying man. He wants to finish it tonight and the page will tear if lifted.
+- The inspector claims the last hour as evidence of contact with the dead. He'll take a sworn apology in its place.
 - A moth has stepped in the wax and fallen asleep. Moving the tray will wake it and end the dream for both sleepers.
 - A woman on the next bed claims the dream. She recognises her husband's voice and offers a week's wages to hear him again.
 
 ## A mouth for a quiet man
 The Moth Stalls | 3 | 1
 {master} must send a wax likeness to the reading of a will. If it stays silent, the family can take that as agreement to cut the youngest son out. Fit it with a wax mouth and make sure it can repeat {name}'s objection before paying.
-- The dealer has only a copy of the dead man's mouth. The widow has sworn to break it if she ever hears his voice again.
+- The reader offers the figure a brush. A thumb in warm wax is enough to adopt every debt in the room.
 - A cheap mouth will speak once and set hard. The clerk always asks every guest to give their name before the reading.
 - The widow paid to have every mouth say yes when asked whether the will should stand. The dealer offers to change one for double.
 
 ## The hand behind the light
 The End of the Bench | 5 | 2
 At midnight a hand reaches through a crack behind the candle that has burnt unclaimed for eighty years. {master} fears somebody means to pinch it out. Take its print in soft wax tonight so the watch can identify the intruder.
-- A keeper is shielding the flame from a draught. She took her sister's watch in secret and a print will cost them both their posts.
+- The hand wears a postal ring. It offers a receipt for the flame with the owner's name still wet.
 - The hand belongs to the mason who built the bench. He can feel the brick breaking and wants the candle moved before it falls.
 - A woman walled up in the next room is reaching for the only light she can see. Her gaoler is waiting for the watch to leave.
 
@@ -183,14 +183,14 @@ At midnight a hand reaches through a crack behind the candle that has burnt uncl
 ## Bring back the dinner guests
 The Trying Table | 3 | 1
 The court has borrowed jewellery for six wax figures attending a tomb warden's dinner. Bring all six home and return the jewels before the shop opens or the court must buy the lot with the money for a winter's wax.
-- The warden promised his daughter to a wax guest. He bars the gate until the man who sent it comes to settle the engagement.
+- A necklace is strung with root beads. Its owner has charged six servants' tax against the figures.
 - One guest has swallowed a pearl. The owner wants the wax melted down and the woman who lent her likeness wants to hear the gossip first.
 - Five guests wear a single chain through their ears. The sixth has carried the key to another dinner across town.
 
 ## Carry a light for the copyist
 The Reading Beds | 2 | 1
 A copyist can prove his sister is alive if he can show that her candle still burns. Carry it in a horn lantern and see him enter her name in the family register before it closes tonight. Otherwise her brothers get her share of the house.
-- He means to enter her death and take her rooms. He asks {name} to leave the light outside where the clerk cannot see it.
+- The clerk asks {name} to call her childhood name and see if the flame bows. Her brothers bought the page where it was written.
 - His sister has come in person to ask that her name be left out. She fled a violent husband who checks the register each year.
 - Bookworms have eaten the page listing the heirs. The copyist offers half his fee for the names of those who still have candles.
 
@@ -204,7 +204,7 @@ Six keepers are shielding candles with their hands because a draught through the
 ## Sit the fever out
 The Warm Wall | 7 | 2
 A keeper is so ill that his candle is burning away in minutes. While the nurse takes him home, sleep in his bed and dream of cold water to draw his fever into the dream. If you wake too soon you'll catch it yourself.
-- The keeper dreams of the river where his wife drowned. He clings to the bank and begs the dreamer to find another way.
+- The inspector has taken the nurse's pillow as evidence. Without it the sick man dreams of his old forge.
 - The keeper's wax double is in the dream too. It offers to take the fever if given the keeper's place in the waking world.
 - The nurse calls from the doorway. She cannot lift the keeper alone. If the dreamer wakes to help, the fever will pass to them.
 
@@ -299,6 +299,6 @@ Its rule: When the warden goes on his rounds, keep his seat warm. If he sits on 
 - {who} sent the nurse to open a tomb for their missing brother. They plan to go after her alone and need {name} to warn the clerk if neither comes back.
 
 # Corners
-- A row of wax thumbs on the bookseller's sill holds down pages at the passages that made people buy the book.
+- A retired footman comes to see whether his wax self has risen in the world.
 - A pair of stone slippers waits under the nearer deer, full to the ankles of little white moths.
 - At the end of the gutter a woman scrapes up a day's drippings and sells them back by the inch.

@@ -20,7 +20,7 @@ trades: Buy a rank at the palace, borrow the rice to go with it and hire a poor 
 - The Bookworm's Bridge | The booksellers have roofed a footbridge with unsold family histories. A silver buys a search for a grandfather. For another silver a copyist leaves enough room on either side of him to put in a wife.
 
 # People
-- Ajikawa Fusa | Plum Screen | The head gardener is sixty-five, with a square chin and one long front tooth. She can lift a garden stone on her knees. | A stone slipped on her last lift. She needs a helper to fill the hole before a guest can see how small a part of the stone is above ground. She offers a front seat.
+- Ajikawa Fusa | Plum Screen | The head gardener is sixty-five, with a square chin and one long front tooth. She can lift a garden stone on her knees. | A stone rolled in her lap. She felt the old crest underneath. A front seat for a helper willing to turn it face up as the man who took the garden comes in.
 - Nunoji Tokiya | Reed Pavilion | A thin prince of forty-six with red rims to his eyes, he sells opening lines and uses a fish bone to point out faults. | He has promised each of two brothers the first line on today's stone. He offers half the fee to a gardener willing to shift the stone again while one brother is at dinner.
 - Takasegi Kinuho | Rustle Floor | The mistress of the tailors is fifty-one and round as a jar. She can pleat paper between two fingers without looking down. | She sent eleven paper robes to the dance outfitters in Ise for servants on pilgrimage. The linings carry the court list in Ukon's hand. She offers a winter coat for news of who has opened a seam.
 - Umetani Johei | Rank Granary | A lender of sixty with fine grey side whiskers, he lifts a sack off the scales by pinching one corner. | He lent three cousins a year's rice each against the same family field. He will forgive the youngest her interest if she can show how her elders mean to divide the crop.
@@ -78,7 +78,7 @@ With: Soft Rustle | The tailors give the joiners the width of every new prince i
 - A gardener is stepping out the length of a kitchen garden in the palm of a visitor just back from the Garden of Eight Steps.
 - The cook at Rustle Floor has put a dinner aside for a tailor who made a sheet of old accounts sound like silk in the rain.
 - A prince has asked the usher at Cedar Bench to take his measure again after lunch at the expense of the court.
-- Two fishmongers have come to blows over a rhyme and the widow is keeping their places with a pair of eels.
+- Two fishmongers bid a pair of boats for a rank. The prince selling it wants his father's boat back.
 - Eleven wet sheets hang outside the palace laundry with a lady's sash round the lot to keep them in the right order.
 - A roofer on Bark Stair is holding a tile over a courtier's head while he tries to remember which prince he bought his grandfather from.
 - The carter at Radish End has been walking backwards for half a street to get away from a cook determined to thank him.

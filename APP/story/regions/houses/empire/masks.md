@@ -3,7 +3,7 @@ name: Masked Dispensary
 order: dispensary
 size: middling
 line: These doctors charge you two coppers a visit while you're well. Fall ill and they'll come to you for free.
-creed: We make our living keeping people well. Every day a patient spends in bed costs us money. You'll learn to draw a fever out of someone and tuck it up in a bed of its own. First pull up a stool beside that patient. However busy we are, you're going to sit there till they've finished telling you what's wrong.
+creed: Wood feeds a fever as readily as it feeds a pear. You can stop the fever by felling the tree. We'd like the patient back next spring with two coppers in hand. Pull up a stool and listen. When you know just what the fever likes we'll teach you to tempt it into a bed of its own.
 law: Never tell anyone their chances of recovery.
 trial: Seven patients are in pain tonight. You have three blue lozenges. Each will ease one person's pain till dawn. Choose three patients and comfort the rest with wet cloths and company. You'll earn a linen gown, a beaked mask and a bed within earshot of a call.
 host: a stooping man behind a long white beak mended with blue thread
@@ -23,29 +23,29 @@ Nurse E Shuang | A woman of 62 with white hair cropped close and two enormous po
 A ribbon of houses between two walls of bamboo south of Heshan. The houses on the east side lodge the families. On the west side the convalescents sit out in the sun and receive advice across the road.
 - A good appetite can be hired to sit and eat outside a particular window until the occupant takes an interest.
 - When fever comes the doctors put a rope round the whole hamlet and nobody leaves, so neighbours offer cheap rent to a good cook.
-- On collection day people limp all the way up the street and forget on the way back.
+- At collection the gentry send servants to cough for them. A good dry cough earns breakfast.
 
 # Places
 - house | Masked Dispensary | Whitewashed wards stand on brick piers high enough for a man with a pail to walk underneath. Along the covered way between them pass pairs of white beaks with a stretcher in between.
 - start | The Visitors' Bench | The inn grew up round a bench under a plum tree. The trunk goes through the family room and in a good year one can pick breakfast without leaving bed.
 - gate | The Receiving Chair | A litter with the poles drawn out stands under the village arch. Here the new hands sit to have their masks fitted. A mirror on the seat back shows how pale the next one is.
-- market | The Street of Little Comforts | Dealers offer back scratchers and boxes of sweets thin enough to go under a ward door. A stand at the far end lets good brushes to those dictating wills.
-- hall | The Foot Round | A covered gallery runs past the foot of every bed in the house. At its widest point stand the duty desk and a row of stools graded by the length of time one can sit up.
+- market | The Street of Little Comforts | The Sun family has bought the right to supply the cordon. A jungle root comes in for salt and goes out wrapped in a page of the classics.
+- hall | The Foot Round | The round starts at the east wall. A Life pupil takes each wrist before the clerk calls the family name. After that it's hard to feel a faint pulse.
 - mat | The Day Sleepers | Two rows of cots with thick curtains between. A hand comes through at intervals to try the brow of the sleeper. Beginners soon learn to sleep with their brows against the wall.
-- books | The Cases in Order | Beside each case history hangs a little cloth figure showing where it hurt. A row of them have come apart at the seams from being pointed at.
+- books | The Cases in Order | The high shelves hold the cases of scholars. A doctor looking for the first sign of plague gets down on both knees to read the porters.
 - chamber | The Second Wind | A white room with a couch over a deep crack in the rock. When the sitter has breathed quite out the hill takes a second breath for them. The ribs open another finger's breadth.
 - ring | The Padded Ward | Bed quilts six deep cover the floor and run halfway up the walls. From the verandah the patients watch the bouts with the grave attention of people choosing a doctor.
 - yards | The Litter School | Two flights of stairs meet at a tight corner. Pupils carry a heavy dummy filled with millet up both flights without spilling the hot broth on its chest.
-- kitchen | The Appetite Room | Patients paint what they fancy on little squares of wood. The cook hangs each above a stove and does what can be done with rice. The roast duck has been up for nine years.
-- more | The Best Spare Bed | Fifty years ago a fever left a whole village in return for a private bed. While it sleeps here the villagers stay well. Guest Attendant Fei sits up with it every night.
+- kitchen | The Appetite Room | A painted duck has waited nine years for the cook to oblige. Lean House guests get a bowl with a blue fish at the bottom. The matron asks which way it's swimming.
+- more | The Best Spare Bed | Fifty years ago a fever spared a village for this bed. Fei sits up with it. The inspector keeps the Disease licence under glass. He's seen fever travel on paper.
 - more | The Ward of Seven Fans | Each of the seven patients wears a wrist cord that works a fan overhead. At the door a nurse counts the still fans to see who needs help moving.
 
 # People
 - host | Doctor He Sanchun | The Receiving Chair | A stooping man of 58 with a darned beak. He repeats the patient's last few words while drawing up a stool. | He can recall every word spoken near his stool. On her last night his mother spoke only to the woman in the next bed. He asks every visitor from Heshan to help him find her.
-- clerk | Matron Tao Crisp Linen | The Foot Round | At 46 she walks with one hand under her elbow and a small dry click of the beak at every step. | She pays a man to sit beside his sick wife so he can afford to stay. He thinks the house pays him. After two years her savings have run out and she is selling her days off.
+- clerk | Matron Tao Crisp Linen | The Foot Round | At 46 she walks with one hand under her elbow. She asks Lean House guests to sign a drawing of the fish. | The fasters dispute every day's nursing. A man who can describe the fish has finished his broth. For two years she's used the discharge fees to pay a husband to sit with his wife.
 - judge | Elder White Crane | The Foot Round | A spare woman of about 70 with a long ivory beak and a brown thumb where she rubs the ink off the patients' instructions. | Three sisters take turns behind the same mask. The eldest is dying. She wants the others to announce her death and let the families whose cases they judged together demand fresh hearings.
 - inn | Old Pillow Nie | The Visitors' Bench | A man of 80, broad in the beam, who pats chairs before sitting and speaks to visitors in the voice appropriate to a sickroom. | The bench belongs to the village. He has had every other piece of furniture made to the same pattern so that the headman will never quite dare take one away.
-- mate | Duan Mian | The Day Sleepers | A round-faced woman of 29, formerly a maker of kites, who can get the creases out of a sheet with a flick. | She saw a porter stop a patient's fan to make him look too weak to go home. She wants a witness when she catches him asking for money to let the man leave.
+- mate | Duan Mian | The Day Sleepers | A round-faced woman of 29, formerly a maker of kites, who can get the creases out of a sheet with a flick. | She caught a porter stopping a fan to keep a lord in bed. She gave the porter her place on the round to show him the cost. Now he earns more than she does.
 - mate | Mu Shitou | The Day Sleepers | Eighteen, very heavily built, with a voice that comes out of the beak in a high, penetrating squeak. He sings patients to sleep. | A son in Heshan pays him to sing his father to sleep at visiting time. He wants to know why the son fears a conversation between the old man and his daughters.
 - mate | Little Remedy Xun | The Day Sleepers | A thin lad of 16 who takes down every unfamiliar word on his cuffs and asks its meaning at dinner. | He has learnt the mark that means a patient must stay behind the rope. It appeared on his cot today. He wants somebody to fetch his sister before she sets off home alone.
 - master | Sister Ren of the Short Arm | The Litter School | A woman of 39 with one arm shorter than the other and a little copper beak. She is very fast on stairs. | She learnt to reach through a wall to hold the hand of a patient in quarantine. Her husband is in there now. She will teach a pupil the trick so he has company while she works.
@@ -102,7 +102,7 @@ Leaves: She hoists the heavy end herself and goes up without spilling a drop.
 The Best Spare Bed | Way of Disease | 11
 He teaches a pupil to ask a fever what would make it leave its patient. Then they prepare a bed to its liking. The lesson lasts until the patient cools and the empty bed grows warm.
 Takes: Anyone who found out why a shivering fit wanted the window open and stayed to see it satisfied.
-Says: "Put the tray down very gently. We have just got it off to sleep."
+Says: "Show the inspector your empty hands. Now let him hear the bed breathe."
 Forbids: Letting the fever put a bare foot on the floor, where it can travel to another bed.
 Leaves: He asks the guest which of the pupil's little attentions it would like continued and does them himself.
 
@@ -132,9 +132,9 @@ Put longer ties on masks that have left a red groove behind the wearer's ears wh
 
 ## Learn the fans
 The Ward of Seven Fans | 3 | Perception
-Watch the wrist fans and fetch a basin when a patient begins to jerk the cord, the ward's signal for sickness.
-- Seven basins arrive in good order. The matron lets {name} sit down on the only dry chair left in the room.
-- A man has tied his cord to his toe to leave his hands free for supper. The first warning the nurse gets is the sound of the bowl breaking.
+Read the wrist fans from the foot of the ward. A mortal patient has to signal twice to be heard over the silk sleeves.
+- Seven basins arrive in time. A porter lends {name} his fan to show the new hands how little wind it makes.
+- A scholar's fan stirs every cord beside him. His neighbours get the basins. He has to use his examination cap.
 
 ## Carry a full chest
 The Litter School | 4 | Athletics
@@ -183,8 +183,8 @@ A patient's hands have grown together into a single fist. {master} needs {name} 
 ## Collect from the healthy
 Fever Fence | 4 | 1
 The healthy pay for care here. Take the fee bowl along the east side and collect two copper coins from each person who's well. Anyone who coughs even once must sit down for an examination, and the bench only holds eleven today.
-- A choir of pilgrims cough together to save their fees. Their master offers to pay for everyone if the one truly sick singer can travel on tonight.
-- One family has paid for a grandmother who groans in her sleep. If she goes to the bench they lose their only chance to catch the Heshan cart.
+- The pilgrims cough in tune. Their leader will pay for the lot if his best voice can go on. She has a palace audition. Her fan smells of pears.
+- Grandmother's name is on the healthy roll in Heshan too. The Suns pay by the head for a clean village. Both clerks have come to fetch her.
 - A woman just discharged needs her family to see her pay before they let her go home. She has one copper and asks to borrow another from the bowl.
 
 ## Find the right supper
@@ -300,5 +300,5 @@ Its rule: Answer every call through the speaking reed. Before going to bed count
 
 # Corners
 - Under the plum tree a hollow full of clean plum stones shows how long one family waited.
-- A covered ditch crosses the path, with a row of discarded crutch tips wedged between the boards.
+- The crutch maker still cuts a left and a right for the bronze man the physicians learnt on.
 - On the hill behind the bench an old man rehearses coming down unaided while his daughters look the other way.

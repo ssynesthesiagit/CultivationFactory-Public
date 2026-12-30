@@ -3,7 +3,7 @@ name: Ao of the Ninth Wave
 order: clan
 size: great
 line: The Ao keep six hundred miles of coast safe from the sea. Every year it gets their Bride for one night.
-creed: We keep the sea to the bargain it struck with our Bride a hundred and twenty-seven years ago. You'll take turns guarding the harbour. You'll learn to make the great chain light enough to lift out of the water with one finger. Then you'll sweep the stairs right down to the bottom. Once a year she needs every step.
+creed: The clerks inland give a bride a Wood name to feed her husband's Fire. Our Bride keeps her own. Water remembers a bargain a hundred and twenty-seven years old. Learn to lift the harbour chain with one finger. Then sweep the stairs down to the last step. She'll be going barefoot.
 law: Never thank the sea for anything.
 trial: Let the ebb tide carry you out in a boat with your name on it. You have no oars. Come home on the rising tide and swear to serve the Ao. You'll wear a blue sash and sleep above the nets between shifts at the harbour chain.
 host: a square woman in a pearl collar with close-cut grey hair
@@ -21,33 +21,33 @@ wants: relics
 5 | 80.4 86.8 | east from Danpu on a pepper boat along the south coast
 Shen Haixiu | A pilot of sixty-nine in red lacquered clogs. He steps straight from his boat into the first floor of his house at high water. | He took the Bride out to sound the deep channel last spring. He knows how many carts she has bought inland and is selling his shares in the pepper fleet to buy horses.
 Every street in Wet Stairs runs down to the water in flights of stone steps. Captains out of Danpu know where to put in by the colour of the silk hung out above each landing.
-- From the first stair dry at low water the sailors' mothers call out the names of the ships due home.
+- At ebb the porters lower the customs stool to the old waterline. The clerk takes a fishing rod.
 - The pearl merchants pay boys to wash the salt from their window panes so that a buyer can judge the colours in full daylight.
 - Once a year the whole village learns the new verses of the Bride's wedding song by reading them in silence until the appointed evening.
 
 # Places
 - house | Ao of the Ninth Wave | The white houses of the Ao descend in terraces to a harbour closed by three great chains. Below the water another flight of steps goes down beyond sight.
 - start | The Inn of the Outgoing Tide | On the wall beside each bed the keeper has marked how high the sea came on the night before the truce. Upstairs the marks reach the pillows.
-- gate | The Landing of Names | Painters kneel on the lowest dry step with pots of red lacquer. Candidates spell out their names for the prow while the boatmen take the oars away.
+- gate | The Landing of Names | Beside the Water plate painters lacquer each candidate's name on the prow. A river man gets the little brush they keep for boats' dogs.
 - market | The Divers' Walk | Pearls are sold in the shade of blue silk awnings. Beyond them the divers lay out the contents of wrecks in the order in which they came to hand.
-- hall | The Hall of Home Ports | Ships' names run in gold along the rafters. The clerk allots the watches below them and the judge hears claims to the property of those who failed to come home.
+- hall | The Hall of Home Ports | Ships' names shine in gold over the watch lists. At a hearing an inland claimant sits on a stool the clerk has to fetch from the stable.
 - mat | The Old Sail Loft | The youngest retainers sleep in hammocks above the drying nets. A court newly won from the sea gives them a place to sit in the sun and mend their clothes.
 - books | The Library of Soundings | Captains draw the depths they find on long rolls of yellow silk. The oldest rolls show houses by the hundred where the newest give the depth in fathoms.
 - chamber | The Pearl Diver's Well | For twenty-five merit a diver will take a pupil down this shaft of warm seawater. Under the pressure of forty feet of water the smallest fault in a breath makes the ribs ache.
 - ring | The Deck of the Dowry Ship | The family's first treasure ship lies moored between two towers. There is room on her polished deck for a hundred fighters and the whole of the bridal party.
 - yards | The Garden of Anchors | Great anchors hang from stone arches over the shingle. The younger cousins learn to swing them clear of a passing boat and set them down without scattering the stones.
-- kitchen | The Hall of the Long Catch | A whole tunny rests on a bed of salt at the head of the family table. The mothers of missing sailors have the seats facing the harbour mouth.
+- kitchen | The Hall of the Long Catch | Missing sailors' mothers face the sea over a whole tunny. For the Gongsun there's a bass in salt. Each guest builds a bank with his spoon.
 - more | The Wedding Stairs | Broad steps of green stone run from the bridal chambers into deep water. On the wedding night lamps stand at both edges as far down as the divers can go.
 - more | The Chain Towers | The harbour chains run over bronze rollers into these towers. The guards face inwards. Something in the harbour pulls hard for the open sea when the tide turns.
 
 # People
 - host | Ao Sanzhu | The Landing of Names | At sixty-two she is square in the shoulder with grey hair cut close to her skull. She wears nine rows of matched pearls. | She buys back the name planks of drowned candidates from the men who find them. The family forbids her to spend its silver on strangers so she sells a pearl each time.
-- clerk | Ao Zhenchao | The Hall of Home Ports | A large young man of twenty-seven with a very soft voice. He waits for the sound of the surf to die before calling each watch. | His wife commands a pepper ship. He has begun giving the best swimmers the watch on nights when she is expected, leaving the fishing fleet to the new hands.
+- clerk | Ao Zhenchao | The Hall of Home Ports | A large young man of twenty-seven with a very soft voice. He waits for the sound of the surf to die before calling each watch. | His wife's pepper ship pays for the coast lights. If the Gongsun heap salt over the eye tonight, Works has given the lights to the wall men. He needs a berth for her crew.
 - judge | Ao Weilan | The Hall of Home Ports | A woman of eighty with a straight back and the gold ear ornaments of an island chief. She hears shipwrecked strangers in their own tongue. | She gave her son to the islanders as a pledge of peace. He has sent word that he would prefer to stay there and she fears having to name another heir.
 - inn | Mo Guanghe | The Inn of the Outgoing Tide | A short man of fifty-eight with a broad strip of grey in his beard. He has a dry change of clothes for every guest. | For ten generations his family has kept the belongings of candidates lost at sea. He needs help finding their people because the house next door can hold no more.
-- mate | Fan Guizhou | The Old Sail Loft | A long-legged boy of seventeen who grew up on a river boat. He cannot yet sleep unless somebody rocks his hammock. | His mother pawned their ferry for the journey here. He wants to win a place on a salvage crew before the pawnbroker puts it up for sale.
-- mate | Hong Mianyu | The Old Sail Loft | A woman of twenty-three in a man's short sailing coat. She pushes her hair behind her ears when she wants to hear better. | Her wife was on a ship taken for piracy. She wants the names of the men who testified against the crew and a chance to hear them separately.
-- mate | Bao Zhenlu | The Old Sail Loft | A man of forty with a deep crease across his nose from a diver's clip. He wakes before the gulls. | He cut a net to free his brother and lost the season's catch of pearl oysters. He wants the family to take the debt out of his wages alone.
+- mate | Fan Guizhou | The Old Sail Loft | A long-legged boy of seventeen who grew up on a river boat. He cannot yet sleep unless somebody rocks his hammock. | The ferry is Wood for tolls. The Ao insist a proper boatman is Water. He has pawned his mother's boat to get his birth clerk here to settle it.
+- mate | Hong Mianyu | The Old Sail Loft | A woman of twenty-three in a man's short sailing coat. She pushes her hair behind her ears when she wants to hear better. | Her wife's crew were tried as islanders. She wants each witness to say where he saw them born. Even the prefect uses their old pilot's charts.
+- mate | Bao Zhenlu | The Old Sail Loft | A man of forty with a deep crease across his nose from a diver's clip. He wakes before the gulls. | He cut a pearl net to save his brother. Both are divers. The ledger allows for a lost diver and charges a family the full worth of a net.
 - master | Ao Qianyin | The Wedding Stairs | A cousin of fifty-four with dark shoulders and a plait down to her heels. She spends most of the day in the water. | She lights the last lamp below the stairs each year. Last year she saw the Bride turn back twice before going on and has been teaching the younger cousins to dive deeper.
 - master | Ao Jinzhao | The Chain Towers | A grey-bearded man of seventy-one with a wide gold band on each wrist. He braces a foot against the wall when the chains begin to move. | He was captain of the night watch when a chain parted and a whole shoal of dead fish went out to sea. He has asked for nets to learn what drove them.
 - master | Ao Pengnian | The Garden of Anchors | A slight man of thirty-five who sits cross-legged on the arm of a suspended anchor. His pupils lower him to the ground for meals. | Before the family adopted him he carried pepper sacks at Danpu. He sends his old gang silver every season to buy the freedom of one more porter.
@@ -89,7 +89,7 @@ The Bride takes {name} to the seat kept empty for her absent brother. She gives 
 The Wedding Stairs | Way of Water | 14
 She stands on a drowned step and pours fresh water from a jug into the sea. The pupil must guide it up the stairs in a single stream. She tastes it for salt at the top.
 Takes: A swimmer who brought a shipwrecked man ashore with his last flask of fresh water still tied to his belt.
-Says: "Come down beside me. I want you to taste the river that runs out under our feet."
+Says: "Taste the river down here. Now tell me which county owes us dredging."
 Forbids: Taking the drinking water from a boat even after its crew has abandoned it.
 Leaves: She walks down the stairs with the pupil once more and shows them the current that will carry them home.
 
@@ -97,7 +97,7 @@ Leaves: She walks down the stairs with the pupil once more and shows them the cu
 The Chain Towers | Way of Chains | 13
 He has a pupil hold one link while he walks the length of the chain striking others with a mallet. They learn to name the link he struck and make that one alone go slack.
 Takes: A Hand who freed a swimmer by opening one link while a whole crew hauled on the chain.
-Says: "Your fingers found the right one in the dark. Tomorrow we shall try it from here."
+Says: "Metal feeds Water. Feel along the links for the first bead of sweat."
 Forbids: Closing a chain across the wake of a boat before counting everyone aboard.
 Leaves: He files the pupil's mark out of the link they held for their first lesson.
 
@@ -105,7 +105,7 @@ Leaves: He files the pupil's mark out of the link they held for their first less
 The Garden of Anchors | Way of Gravity | 11
 He puts a pupil on one end of a carrying pole and a ship's anchor on the other. They learn to take the weight out of the iron until a porter can lift them both.
 Takes: Somebody who changed places with the shortest bearer on a steep flight of steps.
-Says: "Show me the shoulder that hurts at night. We can begin there."
+Says: "An Earth shoulder takes the load last. Who told you last meant least?"
 Forbids: Making a cargo lighter while a buyer is weighing it.
 Leaves: He returns the full weight to everything the pupil owns and pays a porter to carry it home.
 
@@ -113,7 +113,7 @@ Leaves: He returns the full weight to everything the pupil owns and pays a porte
 ## The ship outside the chain
 The Chain Towers | 5 | 2
 A pepper ship is leaking outside the harbour chain. Rescue the crew before the falling tide leaves the ship on the reef and you'll earn a Pilot's coat. Keep the chain raised. Something inside the harbour has been tugging on it all night.
-- Her crew can get over the chain in the boats. The captain refuses to abandon the pepper because his crew put their wages into the cargo.
+- The master has a pass for pepper alone. He offers to enter the crew as so many sacks. The weighers bring hooks.
 - The weight against the chain is a fishing boat dragged under on the last tide. Its men are alive in a pocket of air beneath the hull.
 - The ship will clear the chain if she loses her ballast. Her captain took on bronze statues from an island graveyard and the islanders have come to claim them.
 - The captain has deliberately run her aground. He wants a Pilot aboard to answer for the wreck when his creditors come down from Danpu.
@@ -121,7 +121,7 @@ A pepper ship is leaking outside the harbour chain. Rescue the crew before the f
 ## The last boat inland
 The Hall of Home Ports | 7 | 2
 The oldest people in the lower streets need to practise escaping a flood. To earn a seat at the Bride's table, get them upriver before the tide turns. The family takes its pick of the boats first, so you'll have to manage with what's left.
-- One street was settled by people who fled the islands. They think the boats are taking them back and have barred their doors.
+- The boats for people born outside the harbour have gone to fetch the family tablets. The old pilots offer to steal them back.
 - The main line has filled the last three boats with silver. The eldest aunt will let the boatmen unload it if a sworn retainer stays to guard it.
 - The boatmen want the wages still owing from last year's rehearsal. Their wives stand across the slipway with the oars in their hands.
 - The oldest resident keeps the chain watch. He refuses to leave his tower until someone who can read the strain in the links takes his place.
@@ -154,21 +154,21 @@ The accused names the port where their people would look for them if they failed
 - fine: The clerk takes twenty-five merit to pay the passage home of a sailor put ashore penniless.
 - pain: A boatswain gives six strokes across the shoulders with a doubled length of soft wet rope.
 - work: For five days the offender carries the old people of the lowest streets up the inland road and down again.
-- shame: At every landing the offender tells the waiting mothers what they did and which ship bore the loss.
+- shame: They tell the loss at every landing. The mothers choose which family title they must use for the missing.
 - out: The judge cuts the blue sash in two and sends word to every family captain that the offender is put out for life.
 
 # Asks
 ## The mouth of the harbour
 The Chain Towers | 3 | 2
 An old friend of {master} has died in exile. His daughter is bringing his body through the harbour mouth at dusk. Get the watch to admit him before the outgoing tide takes the funeral boat back to sea.
-- His sentence forbids his bones to pass the chain. His daughter asks to burn the body on the water and carry the ashes home.
+- His exile ends at death. The sentry wants a physician on deck to swear the voice calling for home is the tide.
 - The watch captain was his wife before the exile. She will raise the chain against the daughter unless she can walk first behind the bier.
 - His coffin carries a living island chief who wants to make peace. The daughter has promised him an audience before his enemies learn he is here.
 
 ## The verse for a missing man
 The Hall of the Long Catch | 3 | 1
 A sailor's wife needs the mothers to sing a verse for her missing husband before she can have him declared lost. Help {master} secure his verse before tonight's wedding song begins. The mothers only sing it once a year.
-- The wife needs the declaration to marry again. Her husband's mother has a letter from him and refuses to show the date.
+- His name has gone red in the register. His mother remembers how the tune goes and begs to hum his part.
 - The sailor was taken by pirates. His sister wants a ransom raised and has promised the mothers her pearls to leave him out.
 - The sailor is home in secret. He will come to the hall if the family promises to hear why he abandoned his captain.
 
@@ -183,14 +183,14 @@ A diver who once saved {master} stands accused of stealing the finest pearl from
 ## Bring the mothers together
 The Hall of the Long Catch | 3 | 1
 Two partners in a fishing boat have drowned. Their mothers inherit their shares. Get them to agree on a division before the evening sale or the men who lent their sons the purchase money will seize the boat.
-- One mother paid for the boat and let her son give his partner a share. She wants the other woman to have the nets and nothing more.
+- One son was entered as tackle to spare him the levy. His mother can claim a length of rope.
 - The men were brothers raised apart. Their father offers to pay the debts if both mothers keep his name out of the hearing.
 - One sailor has swum ashore. He begs to be left among the lost until his mother has sold his share and paid for her passage inland.
 
 ## Read the drowned street
 The Library of Soundings | 2 | 1
 An old woman lost her island home to the sea and is owed just as much land inland. Find her house on the old chart to prove how much she lost before her cousins divide the new land at noon.
-- She lived in the upper rooms of her brother's house. He claims the whole plot because his feet touched the ground.
+- The chart gives her garden to a shrine whose god was struck off. The censor still draws its peaches.
 - Her street is marked as a deep channel on every chart. A retired pilot offers to dive for the roof tiles if she pays his sons.
 - She sold the place before the flood to pay for a wedding. The buyer is at the door with the deed and a child asleep in his arms.
 
@@ -204,7 +204,7 @@ A boat coming home has caught its rudder in the nets set out to catch bodies fro
 ## Take the hostage home
 The Deck of the Dowry Ship | 6 | 2
 The judge gave her son to the islanders to keep the peace. His term ends tonight. Get him aboard the family ship before his escort sails or the islanders will claim another year of his service.
-- He has married there. His wife may come aboard only if the judge recognises the match and gives up the bride she chose for him.
+- He has taken an island name. His escort will accept the old one only from a man of his own rank.
 - His escort has brought him in chains for striking a chief. The chief will forgive the blow if his own son can come home from the Ao.
 - His younger brother has paid the boatmen to miss the tide because he expects to inherit at dawn. They will row for twice his price.
 
@@ -272,7 +272,7 @@ Its rule: At the first pull from inside the harbour the lodger must wake the tow
 5 | Way of Gravity
 Ao Beiyun | A cousin of sixty in a faded admiral's coat with a rope burn across one cheek. | She sank the bell to keep her father from calling the fleet out against the islands. She wants a pupil strong enough to put it back before he dies.
 A ship's bronze bell fills the centre of the room. At high water a swimmer can lift it with one hand. The lodger learns to keep it aloft as the tide runs out and the weight returns.
-Its rule: If the bell strikes the stone the lodger must tell every widow of the island war why the fleet stayed home that day.
+Its rule: If the bell hits stone, give the island war widows the court account of the delay. Stay for corrections.
 ## The Room at the Foot of the Stairs
 8 | Way of Water
 Ao Qingwan | The Bride's niece, ninety-one, has long white hair tied up under a cap of seed pearls. | Last year her aunt came in here to rest on the way up. She has had a bed made low enough for a woman who can barely lift her feet.
@@ -299,6 +299,6 @@ Its rule: On the wedding night the lodger must leave the room to the Bride and w
 - His family built the very stairs as a wedding gift. The judge knows that if the song acknowledges the match they can close the way down until the Bride pays them.
 
 # Corners
-- In the alley behind the painters a man teaches sailors to write their names on wet stone with a finger.
+- A widow dries her travel pass on the warm bronze back of the Water plate.
 - At the highest landing mothers sit in the empty boats their sons built for the night the coast must leave.
 - Below the last pearl stall a row of red shoes waits for the women who dive in their wedding silk.

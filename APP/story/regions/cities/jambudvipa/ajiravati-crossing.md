@@ -1,7 +1,7 @@
 # City
 name: Ajiravati Crossing
 size: town
-trades: Send a clean shirt across ahead of you and buy the news from its pockets when you arrive.
+trades: Envoys pay to cross. Their clean shirts go ahead and earn the fare in news.
 
 # Places
 - The Sleeve Ferry | A clothes line runs between two inn attics over the moorings of a laundry punt. For a copper a shirt goes across in the next wash.
@@ -10,7 +10,7 @@ trades: Send a clean shirt across ahead of you and buy the news from its pockets
 - The Dry Oar | A broad blade laid across two casks serves as a writing desk. A copper buys a leaf and the use of both banks' seals for private letters.
 
 # People
-- Kadalmuttu | The Sleeve Ferry | A washerwoman of 49 with bleached eyebrows, she turns out a pocket by flicking the cuff against her knee. | She washed the ink off a peace offer. She promises 6 CC to find the impression on another shirt before the envoys change for dinner.
+- Kadalmuttu | The Sleeve Ferry | A washerwoman of 49 with bleached eyebrows, she turns out a pocket by flicking the cuff against her knee. | She washed the ink off a peace offer. She pays 6 CC to find its print on a shirt. The punt hands heard it all. The envoys won't hear them.
 - Eluttan | The Dry Oar | A letter writer of 62 with a pointed white beard, he pauses for breath at every mention of the river. | He owes the washerwoman for a season of cuffs. He offers a free letter home to anyone who can get her to take stamps instead.
 - Vayali | The Borrowed Bank | A turf spirit of 76, she trims her green hair with sheep shears and dislikes visitors in pointed shoes. | Her western strip is growing eastwards. She will pay 4 CC for someone to transplant the runners before the next exchange of prisoners' names.
 - Kurumbel | The Half Beard | A speaking otter of 28, he sells soup and pats each customer's dry cheek with a square of linen. | A passenger left a purse in the soup crock. He offers a month's soup to identify the owner by the half beard caught in its clasp.
@@ -36,7 +36,7 @@ With: The Wet Sleeves | The laundry supplies names for undelivered mail and the 
 - A passenger has ordered his soup on the left today and the otter keeps approaching from the right.
 - A fried leaf has arrived intact except for a neat bite out of the address.
 - The breakfast pole wears a shirt with a different name on each cuff.
-- A clerk has crossed his arms so often that a customer has offered to untie him.
+- The west bank has dismissed its letter god. He wants his farewell read on the east.
 
 # Schemes
 ## The dry pocket

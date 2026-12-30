@@ -1,7 +1,7 @@
 # City
 name: Garudanest
 size: town
-trades: Buy a view of your former roof and hire somebody to take the good tiles down after you.
+trades: From here the tiles on your old roof look cheap. Ask what the winged men charge to lift them.
 
 # Places
 - The Level Table | One end of a dining board rests a storey higher than the other. For 1 CC diners catch lentil balls rolled down from the head.
@@ -10,7 +10,7 @@ trades: Buy a view of your former roof and hire somebody to take the good tiles 
 - The Eaves Book | A scribe paints family names on the underside of projecting roofs. From the bottom stair one can read the history of a house through a hollow reed.
 
 # People
-- Iragavan | The Down Shop | A furniture broker of 53 with a stiff neck, he keeps his eyes on the knots when discussing a price. | His mother's cupboard has come down bearing a stranger's seal. He offers 8 CC for a climber to check her kitchen before he cuts it loose.
+- Iragavan | The Down Shop | A furniture broker of 53 with a stiff neck, he keeps his eyes on the knots when discussing a price. | A stranger's seal has come down on his mother's cupboard. He pays 8 CC for a climb to her kitchen. If she sold the roof he wants to buy her the view.
 - Malarkodi | The Eaves Book | A cliff swallow of 36 who speaks very distinctly, she writes upside down with a brush beneath her chin. | She is running out of roof on a prolific family's house. She offers 5 CC to find which married cousins have moved down since the last painting.
 - Thazheli | The Level Table | A cook of 45 with round shoulders, she shapes every lentil ball between two spoons and watches it go. | Her best customer has been demoted below the board. She offers free dinners for a carpenter willing to fit another length before he comes hungry.
 - Uyarvel | The Breathing Niche | A thin half-spirit of 21 with enormous nostrils, he counts breaths on the joints of his long fingers. | He sold the same ten breaths to two elderly litigants. He offers 4 CC for help carrying one up to a breezy landing.
@@ -39,7 +39,7 @@ With: The Loose Strings | The brokers supply old timbers for comparison and the 
 - A lentil ball has overtaken a messenger on the lower stair.
 - Two cousins are arguing over which of them ends in the drainpipe.
 - A climber is holding his tenth breath while his wife fetches another copper.
-- The swallow has written a marriage across two roofs and the gap is getting wider.
+- A swallow wants roof rights in the marriage she wrote across two roofs.
 
 # Schemes
 ## A bed above its station

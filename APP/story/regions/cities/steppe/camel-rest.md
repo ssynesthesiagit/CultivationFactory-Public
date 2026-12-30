@@ -74,17 +74,17 @@ With: Even Knees | Bayandu takes the cheese as ballast when the wool goes south 
 # Tables
 
 # Goings
-- A shearer has followed a rolling tuft of belly hair through three rows of freight at a walk with a tea pourer keeping level.
+- A shearer follows a tuft through three rows of freight. The buyers want to see which camel it goes home to.
 - The first bare camel has pulled the screen round herself and the next four shearers are working by touch.
 - A merchant has brought four wives of four different drivers to swear that the hair in his pillow came off the sunny side of the same cow.
 - The dead man's horse is accepting a nosebag from each visitor while its owner waits with his chin in a porter's hand.
 - A visitor from Reed Landing has brought a swimming horse to Equal Packs and asks what the camels charge for watching it carry fish.
-- A boy is trying to roll the week's allowance of gap cheese down a plank and count the days until it hits the ground.
+- A boy drives a sheep towards the gap to show the fort what an unpaid bill looks like.
 - Three camels have come to the Slow Fiddle with calves and the fiddler has asked for a bigger bowl.
-- A man on the Short Walk has arrived ahead of his shadow and been given tea while the judges consider which of them ran.
+- At the Short Walk a porter sets out with his mother on his back. ‘She carried me farther.’
 - A bell at Tin Tongue has given the low note from inside a sack of copper paid in full for it this morning.
 - The spinners have used the long end of a fresh lashing to pull a customer back to the place where he forgot his change.
-- Two buyers have put the silver clasps of their velvet bags into pawn and a porter is knocking with his own teeth.
+- Two buyers pawn their clasps to feed a driver they dismissed. He has the only camel that knows the ford.
 - Last year's practice stones have gone through the bottom of the porters' basket and Bolormaa is asking how much the basket weighed.
 
 # Schemes

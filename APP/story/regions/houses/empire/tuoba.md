@@ -3,7 +3,7 @@ name: Tuoba of the Grey Hounds
 order: clan
 size: great
 line: They guard both sides of the northern wall with hounds as tall as ponies and relatives in both armies.
-creed: We guard the farms and winter camps on both sides of this wall. You'll run with the grey hounds every morning until you can ride the wind and keep pace with them. From up here you can see your mother's horses and your father's barley. Sooner or later an officer will order you to burn one of those fields. He'll go home afterwards. We live here.
+creed: Wood runs on four legs up here. You'll learn to send a hound after a man by his breath in the wind. When you catch him ask which side of the wall he wants his mother told on. Draw your saber if he runs again. Any cousin of ours should know better.
 law: Feed your hound before you eat a bite yourself.
 trial: Start running with the grey pack at sunrise. Keep up until the hounds decide whether you're a hunter or a hare. If you're a hunter you can swear to the Tuoba for a felt coat, a bunk and a hound to feed.
 host: a broad horsewoman in a blue coat with the sleeves tied back
@@ -22,7 +22,7 @@ wants: beasts
 Orun of the Mares | A short rider of sixty who wears a sable coat given him by the last khan. On foot he takes a man's arm and leans hard. | He keeps the mares that both sides stake on the land races. He knows which has been lamed on purpose and wants a guard for the stable girl who saw it done.
 Six days west of Iron Gate the wall widens to take a keep. Below it the people of Kennel Gate open their south doors to the barley carts and their north doors to the men who bring the sheep.
 - Two smiths shoe a horse together, each taking the feet on his own side of the boundary.
-- At the spring races the winner rides the bounds of the pasture won and gives the losers until the first frost to move.
+- The hounds sit for the reading of the ban on grazing north of the wall. Most of them were born up there.
 - The watchmen sing the names of the missing to the tune the herdsmen use to call their horses home.
 
 # Places
@@ -30,24 +30,24 @@ Six days west of Iron Gate the wall widens to take a keep. Below it the people o
 - start | The Grey Litter | The inn was once the whelping house. Candidates sleep in deep bays lined with sheepskin, each big enough for a bitch and all her young.
 - gate | The Slip Field | The houses of Kennel Gate end at a strip of close turf. Fifty grey muzzles rest between the bars of the gate at its far end.
 - market | The Two Fairs | The horse fair and the grain fair meet under the wall. A rider lifts a handful of grain to his mouth before he lets a buyer look at a mare's teeth.
-- hall | The Hall of the Great Tent | A white tent stands open on the polished floor. The clerk issues orders outside it and the judge sits within, beside a drum with the treaties written on its skin.
+- hall | The Hall of the Great Tent | War pays for patrols by the hide. In the hall the old women turn each one hair side up and tell the clerk how often he's bought that wolf.
 - mat | The Low Kennel | Each bunk has a second bed of packed wool beneath it. In the coldest weather the hounds come up and the sleepers make room against the wall.
-- books | The Gallery of Hides | The treaties retired from the drum hang here in the order in which they were broken. Captains teach their children to read the signatures of both grandfathers.
+- books | The Gallery of Hides | Stud rolls fill the high shelves. The rolls of the steppe marriages run along the floor where a pup can learn the smell of its future master.
 - chamber | The Wind Tower | Two high windows face one another across a narrow seat. For twenty merit a retainer may sit all night drawing the north wind through the channels of the chest.
 - ring | The Saddle Court | Two banks of seats face a lane of deep sand. At each end stands a wooden horse with a high saddle for the fighters to mount.
 - yards | The Long Picket | A line of stakes stretches from the keep to the first well. Young riders practise lifting a wounded man from between them at full gallop.
-- kitchen | The House of First Meat | Each pair eats from opposite ends of a low board. When the last hound has swallowed, the carvers turn the roast and begin on the side rubbed with salt.
+- kitchen | The House of First Meat | A Rui guest can have a whole sheep down to the eyes. The dogs get the bones one at a time and the guest has the pleasure of calling each by its court title.
 - more | The Mothers' Gate | A little gate in the wall opens on a burial ground shared by the two armies. Women from either side may bring their dead through under a white flag.
 - more | The Winter Pens | Ten thousand sheep can shelter in the lee of the keep. In the lambing season even the richest cousins take a turn sleeping at the gate.
 
 # People
 - host | Tuoba Azhin | The Slip Field | A powerful woman of forty-eight in blue riding silk. She ties back her sleeves before she opens the gate with both hands. | She chose the pack over her father's command when the Warden refused him a war. He will meet her once at the graves if she can come without an escort.
-- clerk | Tuoba Yanchao | The Hall of the Great Tent | A square young man of twenty-seven who reads each patrol order in two languages and waits for the hounds to settle between them. | His father is in exile in the south. He puts the best trackers on the south road in spring in case the old man tries to walk home.
+- clerk | Tuoba Yanchao | The Hall of the Great Tent | A square young man of twenty-seven who reads each patrol order in two languages and waits for the hounds to settle between them. | The Rui claim an exemption for every boy who commands a troop. He gives the hounds the names on their muster. War will send the levy money north if they answer.
 - judge | Tuoba Borchu | The Hall of the Great Tent | A small man of seventy with a soldier's cropped head and two long white moustaches. He makes room for dogs under his bench. | He signed a treaty in winter that gives the summer wells to the army. He will hear any herdsman's claim to an older right before the soldiers arrive.
 - inn | Namu Red Sleeve | The Grey Litter | A woman of fifty with a red leather sleeve over the arm she puts between fighting hounds. She calls everyone by their mother's name. | She let a hunted man shelter here in the last war. His daughter comes every spring with a fresh horse in case he returns. Namu knows where he lies.
-- mate | Bei Wenshu | The Low Kennel | A former levy man of twenty with hollow cheeks who sleeps on the outside of the bunk nearest the horn. | His captain took his discharge money. He wants to catch him in the market before the company marches east and make him return every soldier's pay.
+- mate | Bei Wenshu | The Low Kennel | A former levy man of twenty with hollow cheeks who sleeps on the outside of the bunk nearest the horn. | His captain kept the discharge silver. He can get it back by swearing the company never crossed the wall. His wife's people gave them shelter there.
 - mate | Saran Reed | The Low Kennel | A shepherd of seventeen, very dark from the sun, who sings the flock home in a voice that carries through snow. | Her father staked the family's grazing on a horse race and lost. She wants a rider light enough to win it back before the frost.
-- mate | Dou Zhilan | The Low Kennel | A woman of thirty-two with a fine seat on a horse and the white hands of somebody brought up indoors. | She fled an arranged marriage to a fort captain. She wants to win a command before he comes so that she can receive him as an equal.
+- mate | Dou Zhilan | The Low Kennel | A woman of thirty-two with a fine seat on a horse and the white hands of somebody brought up indoors. | She fled a match with a fort captain. She'll take orders from a steppe aunt who can read the wind. Her brothers have offered her saddle to whoever brings it back empty.
 - master | Tuoba Eri | The Saddle Court | A widower of fifty-six with a weathered face. He keeps the sabre of his late wife across his knees during a lesson. | His wife's brother wants the blade for her son by her first marriage. Eri will give it up when the son can take it from him on horseback.
 - master | Tuoba Yunsai | The Wind Tower | A tall woman of eighty-nine who still wears the silver braids she earned as a courier in the Warden's mother's army. | As a young courier she carried the order for the khan's execution. She heard the reprieve on the wind and rode on. She wants Gela to hear both orders before she dies.
 
@@ -89,7 +89,7 @@ The Saddle Court | Way of the Saber | 13
 He rides past with the loose end of his wife's sash streaming behind him. The pupil learns to cut a strip the width of a thumb from it at a gallop without touching the horse.
 Takes: A rider who gave up a clear stroke because a frightened horse shied into reach.
 Says: "She used to take the fringe off my sleeve. I still have the first coat."
-Forbids: Drawing a blade in the crush of a gate.
+Forbids: Calling a saber hand a foot soldier too close.
 Leaves: He measures the length of silk left and cuts the pupil a sash from his own best coat.
 
 ## Tuoba Azhin
@@ -97,7 +97,7 @@ The Slip Field | Way of Beastmastery | 14
 She sets a pupil and a hound on opposite sides of a moving flock. By following the dog's breath the pupil learns to turn the leading ewe at the very moment the dog springs.
 Takes: Someone whose hound came to them of its own will after a beating from a stranger.
 Says: "She brought you the end of her lead. I saw how long you let her keep it."
-Forbids: Sending the pack after somebody whose face the pupil has never seen.
+Forbids: Taking a speaking hound's word for a scent before the pack agrees.
 Leaves: She opens the kennel and gives the hound the length of the field to choose whose heel to follow.
 
 ## Tuoba Yunsai
@@ -112,7 +112,7 @@ Leaves: She takes them out on a still morning and walks the whole length of the 
 ## The first family through
 The Winter Pens | 5 | 2
 To earn a Rider's clasp, bring a family and its sheep through a gate barely wide enough for a horse before the snow closes the road. Count the sheep aloud for the men who collect the toll.
-- Half the flock belongs to a widow left behind on the road. The family will go back for her if the gate stays open.
+- Half the sheep wear a widow's brand. The toll man counts her as a rider's weather wife. She has a Tuoba marriage hide.
 - The shepherd has sewn an army banner into his coat. The toll men will take the flock for the army if they see the colours.
 - The toll men want a lamb in ten instead of one in fifty. Their captain has stopped sending them meat.
 - A wolf has come through among the ewes. The youngest shepherd calls it by name and stands between it and the pack.
@@ -174,7 +174,7 @@ A grey hound that once saved {master} from a wolf has bitten a rider. At dusk th
 ## The last horse in the race
 The Long Picket | 5 | 2
 A poor cousin of {master} has staked her winter grazing on a race. Her rider has just broken his wrist. Before the start at noon, {master} asks {name} to find a rider the mare will carry.
-- The only rider she accepts serves the rival camp. He wants the cousin to let his father's sheep graze there if he wins.
+- The mare takes orders in the steppe tongue. The race judge disallows foreign riders and has asked to hear the oath first.
 - The mare is in foal. Her keeper will ride if {name} can persuade the judges to shorten the course to the first well.
 - A rider has been paid to lose. He offers {name} half the purse to keep the other volunteers out of the saddle.
 
@@ -210,7 +210,7 @@ The Warden refused to let a captain go to war, so the captain ordered the treaty
 ## Ride between the banners
 The Mothers' Gate | 8 | 3
 Both armies have come to bury their dead at the same hour. Ride the length of the burial ground under the white flag and keep the two escorts apart until the last grave is filled.
-- A northern mother has recognised her son among the southern living. He was given up for dead and his brothers are digging his grave.
+- A northern mother sees her son alive under a southern banner. His death silver bought the burial ground. The paymaster is standing beside her.
 - A bowman in the southern ranks is waiting for the man who took his wife's head. She died under a white flag.
 - The ground gives way into a passage under the wall. A company of armed men waits below for the escorts to leave.
 
@@ -303,4 +303,4 @@ Its rule: On nights when the Warden sleeps the tenant must listen for a call to 
 # Corners
 - In the lee of the north gate a barber shaves the heads of recruits leaving the grass for the levy.
 - A woman on the grain steps buys the wool combed out of the grey hounds for winter stockings.
-- Beside the well two old soldiers mark the distance each can still throw a saddle with one hand.
+- Two hounds with a general's greying eyebrows teach a litter to back through the gate at roll call.

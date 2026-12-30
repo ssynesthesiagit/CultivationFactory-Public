@@ -1,7 +1,7 @@
 # City
 name: Sindurapura
 size: town
-trades: Buy back your half of a kitchen or sell the wedding furniture one leg at a time.
+trades: A cut tie leaves half a kitchen to buy back. Chairs go one leg at a time.
 
 # Places
 - The Divided Table | Joiners saw household goods along lines drawn by the owners in chalk. For 2 CC they add the extra leg that lets half a table stand alone.
@@ -10,7 +10,7 @@ trades: Buy back your half of a kitchen or sell the wedding furniture one leg at
 - The Address Garden | People practise calling old friends by their given names across a bed of red lilies. For 1 CC a prompter hides behind the leaves with a list.
 
 # People
-- Marappavai | The Divided Table | A joiner of 47 with chalky knees, she sits on every half chair before she lets a customer take it. | A couple want the same drawer from opposite sides. She offers 6 CC to find out which contents each wants before her apprentice starts sawing.
+- Marappavai | The Divided Table | A joiner of 47 with chalky knees, she sits on every half chair before she lets a customer take it. | Both want the drawer. She pays 6 CC to learn what each put in it before the saw comes down. Her own wedding ended over a spoon.
 - Thanalkon | The Spare Hearth | A squat hearth demon of 66 from a distinguished household, he carries a coal in each ear and bows very carefully. | Two coals have rolled together and refuse to part. He offers a month of free fire to anyone who can bring both depositors to supper.
 - Orukali | The Left Shoe | This cobbler of 39 has a fine curled moustache and remembers a customer's tread better than his face. | A woman left two left shoes a year apart. He offers a new pair for help finding the person who came in wearing the other halves.
 - Peyaroli | The Address Garden | A prompter of 75 with a voice like a brass dish, she takes a long time over a short name. | A claimant has forgotten what he was called before his first marriage. She pays 4 CC to fetch the name scratched beneath his old kitchen stool.
@@ -36,7 +36,7 @@ With: The Third Leg | The joiners supply the boards on which the keepers carry a
 - A prompter behind the lilies has been called by her own name and lost her place.
 - The fox is carrying a clay bowl with a tiny loaf rising on the lid.
 - A man at the shoe bench has made two white prints and a red one with his walking stick.
-- A blue chalk line runs the length of a wedding cart including the space between the oxen.
+- The bride wants the cart cut lengthwise. She taught both oxen to turn at her voice.
 
 # Schemes
 ## The supper of the nameless

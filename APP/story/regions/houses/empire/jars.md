@@ -3,7 +3,7 @@ name: Five Jars
 order: sect
 size: great
 line: Learn to shed a wounded skin from a talking snake. At dinner your friends will try to poison you.
-creed: To help you survive a poisoning, we slip a little poison into your wine at dinner. By the time somebody really wants you dead it'll take a great deal. Our best teachers live in jars. Put a hundred snakes in one and the last one alive can talk. Ask her how to shed a skin with a sword wound in it.
+creed: The court puts us under Wood. At home we go by what we can swallow. A little poison at dinner will fit you for any wedding. Of a hundred snakes shut in a jar, the last one alive can teach you to shed a wounded skin. Here we call her Aunt. Tell the inspector how well she's been kept.
 law: Accept every cup a fellow disciple pours you. Nobody has to tell you what's in it.
 trial: Spend a day and a night in a pit the size of a threshing floor with thirty other hopefuls and the house beasts. Come out alive with your spoon and you'll get an indigo jacket, a hanging mat and a brood to tend.
 host: a handsome old woman with silver caterpillars sewn along both eyebrows
@@ -22,32 +22,32 @@ wants: beasts plants
 Silversmith Mo Wanzi | A smooth young man with green fingernails who can draw a wire down to the weight of a cobweb. | One of the five founding families lost its last stud centipede. He made the silver copy they show to buyers and now wants help getting his money before the eggs fail to hatch.
 The road from Qianjie ends on the high roofs of Lid Market. Below, in the wet red cut between two forest mountains, the potters stand on one another's roofs to put the handles on their work.
 - At an engagement the couple try mild poisons on each other, so the price of a cure for blue tongue goes up.
-- A stranger getting off the road is offered a little brush to sweep the leeches off the backs of the knees.
+- The Suns pay the leech boys by the bite. Travellers from the jungle get both legs brushed free.
 - A packet of antidote buys a night's lodging here, and the innkeeper opens it and tastes a pinch before handing over the key.
 
 # Places
 - house | Five Jars | Five courts of stilt houses cling to the mountainside. At the centre of each, sunk to the lip in red clay, stands a jar large enough to breed a hundred snakes.
 - start | The Six Good Wishes | An upstairs inn with silver paper pasted over every rat hole. Five wishes are set out in fine brushwork. The sixth is a good stout bar on the inside of the door.
 - gate | The Saucer | Under a broad scarlet awning a flight of steps goes down through the potters' clay. Thirty-one little hollows in a stone take the candidates' earrings for safe keeping.
-- market | The Exchange of Remedies | Buyers sit with their feet safe inside glazed pots while snake dealers demonstrate their wares. The sellers take payment in antidotes and give change in speckled beans that cure fever.
-- hall | The Family Dinner | Five long tables spread out from the judge's cushion. At breakfast each disciple finds the day's orders folded under a spoon. Those accused of misconduct stay behind to face the judge.
+- market | The Exchange of Remedies | Sun buyers have taken the old drug office. They let you weigh a root in salt or have it down as tribute. The tribute line moves faster.
+- hall | The Family Dinner | Five tables run out from the judge's cushion. Orders lie under spoons. The founder's porridge gets a fresh fly at noon though the last toad died years ago.
 - mat | The Swing Beds | Slings of blue matting hang in tiers between the stilts of the south court. Each string runs through a saucer of oil. Every morning something has got halfway across and thought better of it.
 - books | The Books of Descent | Keepers write the pedigree of each prized beast in gold on its last shed skin. Some drawers run the length of the room to take the larger snakes.
-- chamber | The Shut Gourd | Climb through the neck of this hollow gourd and breathe the steam of a hundred herbs. By dawn the lungs can take a full breath even after a dose of choking dust.
+- chamber | The Shut Gourd | A hundred herbs steam in the hollow gourd. Disease may be taught here for medicine. When the eye at the peephole goes pink the lesson moves to the inspector's side.
 - ring | The Great Stopper | A disc of cork bound with silver hoops covers the mouth of the west jar. The spectators lean on the handles. With every hard fall a fine yellow dust jumps out round the edge.
 - yards | The Stud Walk | Long bamboo troughs stand in running water. Keepers lead out the best centipedes on loops of silk and walk backwards before them with pieces of ripe melon on sticks.
 - kitchen | The Table of Returns | At supper each guest brings a dish for the person who fed them last night. The musicians play a lively air during the difficult business of standing up afterwards.
 - more | The Kind Pit | The potters dug this round pit under the last houses of Lid Market. Giant toads nest under a shelf of clay just beyond the reach of the steps.
-- more | The Porch of Settlements | Couples sit facing each other here with their matchmakers behind them. Silver chains run between the chairs, long enough for an exchange of cups and just too short for a retreat.
+- more | The Porch of Settlements | The Poison licence covers the length of the porch. At a crowded wedding the last cousins sit on laps to get their dose under cover.
 
 # People
 - host | Mistress Ge of the Hundred Feet | The Saucer | At 73 she still dances at every engagement. Her eyebrows wriggle when she laughs, which she does at very slight encouragement. | The last female centipede of the east line has laid a hundred eggs in her wedding jacket. Ge promised to bury it with her husband tomorrow. She needs somebody to tell his family why she must break her word.
-- clerk | Baojin the Considerate | The Family Dinner | A plump bachelor of 36 who speaks excellent court speech and cuts everybody's meat the moment their hands begin to shake. | He arranges the duties so that his five prospective mothers-in-law have never yet met at breakfast. One has just bought another's house and is coming to measure the curtains.
+- clerk | Baojin the Considerate | The Family Dinner | A plump bachelor of 36 who speaks court speech. He sends his five prospective mothers-in-law comb honey on separate plates. | The Hive wants the Sun medicine trade. A whole comb clears their honey of blame. He needs a mother willing to swear she got a cut piece before her tongue swelled.
 - judge | Father Yun Tuo | The Family Dinner | A very small widower of 69 in a magnificent pleated coat. He has his own chair brought in to stand on. | His grown daughters are training him to withstand a poison that puts him to bed till noon twice a week. He knows they mean to challenge the man who killed their mother and wants to go in their place.
 - inn | Madam Piao | The Six Good Wishes | She is 48, immensely tall, with a long white braid. She takes a guest's hand in both of hers and counts the rings. | She rents the space under the inn to breeders of pit toads. One has eaten a guest's purse. She knows which one and means to catch it before the breeders collect their stock.
 - mate | Fen Gooseberry | The Swing Beds | A girl of 18 with two black front teeth and a way of getting even the elders to hold her place at table. | Her father sold his buffalo to send her here. A dose of the antidote served at a rich betrothal would buy it back. She wants help getting work among the servants.
 - mate | Gong Rijun | The Swing Beds | A former parasol bearer of 32, very brown down one side. He can sleep standing and offers to take the upper sling. | His last employer left him a centipede that only runs in circles. He means to enter it for the stud walk and needs a keeper willing to bend a trough.
-- mate | Pearl Buttons Ke | The Swing Beds | Nineteen, with a fine round face, quick to blush, he undoes a button for each drink so somebody can count them later. | His intended gave him a cup that cost him his sense of taste. He wants somebody to taste the next one before he accuses her of trying to end the engagement.
+- mate | Pearl Buttons Ke | The Swing Beds | Nineteen, with a fine round face, quick to blush, he undoes a button for each drink so somebody can count them later. | He lost his taste to his intended's cup. He trusts the snake's account of it and has given up his place at dinner to let her testify.
 - master | Aunt Saffron Yan | The Porch of Settlements | A freckled woman of 55 with a beauty spot she moves about according to which family has engaged her to make the match. | She has arranged seven happy marriages between families at war. She paid the last dowry herself to stop a killing and now needs a loan to keep her home.
 - master | Doctor Pu of the Spots | The Shut Gourd | A serious man of 41 with large mobile ears. When he shows a pupil a blemish he apologises for the quality of the light. | He can draw a fever into a single red spot on his ear. His pupils think it fades by morning. He passes it to a hired man whose wages are overdue.
 
@@ -94,7 +94,7 @@ Leaves: She takes back the lead and walks the pupil's favourite beast home past 
 The Porch of Settlements | Way of Poison | 11
 She gives the pupil a poisoned plum and teaches them to draw the poison into one half before they cut it. They must eat the safe half while she stands by with the cure.
 Takes: A guest who gave a convincing account of the sweetness of a cup while the chair was being fetched.
-Says: "You have such a pleasant face in pain. I can use you this afternoon."
+Says: "Mind the rail. Out there you're a murderer. In here you're my best pupil."
 Forbids: Sweetening anything for a person in mourning.
 Leaves: She recommends them very highly to a family with a long engagement and three vacancies at the testing table.
 
@@ -138,9 +138,9 @@ Swing out under the bridge at breakfast with a shrimp net to catch the spoons th
 
 ## Read the gold dates
 The Books of Descent | 4 | History
-Match the cast skins of the south line to the feasts at which their owners took first honours.
-- The dates prove an old keeper bred the champion that beat a palace lizard. He gets his pension at last and sends {name} pickled eggs.
-- A breeder claimed first honours for a snake already served at supper. He offers {name} a cup in private to discuss the dates.
+Read the gold dates on the cast skins. A physician can claim a cure only while its owner lived.
+- A shed skin proves a palace cure was tried here first. The keeper gets his pension and sends {name} a lizard's weight in eggs.
+- A snake cured a lord after her keeper died. His sons offer {name} a private cup to put the cure a season earlier.
 
 ## Feel for the stiff smile
 The Porch of Settlements | 2 | Medicine
@@ -204,9 +204,9 @@ The keeper of the prized white centipede won't get paid until the breeders know 
 ## Answer the little cups
 The Porch of Settlements | 5 | 2
 A disciple is away in Qianjie and will lose his bride unless someone drinks the first little cups of poison she sends him today. Drink them for him and tell his family exactly what happens to you so they can prepare the right cures for his wedding.
-- The first taste brings on a violent fondness for the giver. She asks {name} to break the engagement on his behalf and marry her instead.
-- The bride can barely hold the spout. Yesterday the disciple's brother gave her a full wedding dose and now refuses to name it.
-- The family promised the bride that even a substitute could drink unharmed. Their physician offers a secret antidote in return for a season of service.
+- The cups bear a physician's chop. The bride asks {name} to cough before the first sip. Her mother has promised her to a licensed doctor.
+- Her hand shakes. The Sun agent bought the cure as tribute yesterday. He'll sell it back if the groom takes a jungle posting.
+- The bride has a Wood root and can nurse the poison in a cut sprig. Her family will pay handsomely for the next blossom. His want it burnt.
 
 ## Get the west jar shut
 The Great Stopper | 8 | 3
@@ -301,4 +301,4 @@ Its rule: At dusk the keeper draws up the ladder. To earn another night the slee
 # Corners
 - At the Rain Lip a roof tile pours a steady stream through the handles of seventeen cups hung up for luck.
 - Behind the salt shed two old porters play at racing centipedes with their hands on a wet plank.
-- The little bridge over the kiln drain has a silver railing on the side nearest the rich potters.
+- A potter has put ears on a jar so his deaf old snake can feel him coming up the steps.

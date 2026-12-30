@@ -296,4 +296,4 @@ Its rule: When a grain caravan crosses by night the lodger must stay awake with 
 # Corners
 - In the low doorway of the rope shop a man draws the street's flour pattern on a board that floats.
 - At the sixth landing a priest sells dry seats for the sermon on the seventh bridge to people already knee deep.
-- Two sisters keep a brazier under the toll stairs for divers to warm their fingers before counting out the fare.
+- Two sisters heat the divers' hands under the stairs. Cold fingers voted their street down last flood.

@@ -295,6 +295,6 @@ Its rule: Set every man upright before going out, for the armourers take a falle
 - His wife led the army that put him there. She still commands the pass above the monastery and will ride down to renew his bonds the moment she hears he can speak.
 
 # Corners
-- At the last dry arch a barber makes a hollow in the lather to shave round an old spear scar.
+- At the last arch a man offers his back for the pass. His wife asks him to bend his knees first.
 - Above the litter road the widows keep a pot of yellow paint for touching up the names on the rail.
 - In a stair recess three returned soldiers sew handles on empty rice sacks for the journey back up.

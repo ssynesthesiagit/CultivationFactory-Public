@@ -3,7 +3,7 @@ name: Yellow Cellar
 order: sect
 size: great
 line: Take a post guarding a prince's tomb for ever. When you want to go home, your clay double takes over.
-creed: We still guard the prince who promised each of his soldiers a farm. The living went home to plough. All eight thousand clay men stayed. You'll learn to make your double walk and carry a spear in your place. Every evening we check the two of you against each other. Cut yourself shaving? Get out the clay. He needs that nick too.
+creed: Earth holds a promise. Ask the prince for the farms he owes his soldiers and the whole mound shakes. The living went home to plough. All eight thousand clay men stayed. You'll make a double to carry your spear. Cut yourself shaving? Get out the clay. A wrong face at muster can cost a family its field.
 law: Never tell a lie in the presence of clay.
 trial: Cover yourself in thin wet clay and lie still all night among the soldiers underground. Wait for the officer to count you twice and give you leave to rise. You'll get a quilted coat, a mat and a clay soldier to keep looking just like you.
 host: a broad man with the blunt features of a thumb pressed into dough
@@ -21,33 +21,33 @@ wants: relics
 3 | 33.5 52.5 | by the cart road east out of Huangjing to the fields where smoke comes out between the furrows
 Grannie Tu Pail | A woman of 83 with fine yellow hair and a carrying pole worn smooth in two places a shoulder's width apart. | A robber paid her to pour night soil down his shaft until the inspector leaves. She has seen the inspector mark it as a well for the new houses and wants the robber to come clean.
 The houses at Kneading Yard are caves sunk in the yellow earth east of Huangjing. Each has a little square of sky for a courtyard. The chimneys come up in the millet and the oxen walk round them.
-- Marriage brokers bring wooden bowls and gourd cups into the fields so their clients can boast of their prospects without lying before clay.
+- The lanes are swept for the prince's first ride home. The brooms are a hereditary charge on the potters.
 - On ploughing days a retired grave robber goes ahead of the ox with his ear to the ground for hollow places.
 - The women who knead clay by foot stop work at the first touch of a uniform button and send for a potter to rebuild the soldier.
 
 # Places
 - house | Yellow Cellar | A low mound under a crop of millet. A carter can go in through the cut at the foot and walk his ox for half a day between the ranks below ground.
 - start | The House Without Pots | Split reeds cover every inch of the earthen walls. Guests knock the mud off their boots and drink from gourds so they can speak freely without breaking the law against lying before clay.
-- gate | The Dipping Steps | A flight of earthen steps down to a trough of fine yellow slip. Candidates sit along the top with their feet dangling while two men turn the paddles below.
+- gate | The Dipping Steps | Two men turn the paddles in yellow slip. From the top step candidates dip their feet till the master can tell by the drip who has an Earth root.
 - market | The Broken Acre | Dealers sell parts stolen from clay soldiers on the spoil from a robber's hole. An ear costs a copper. Whole heads change hands inside a tent out of sight of the guard.
-- hall | The Hall of Dependants | Clay wives queue at a stone desk with petitions for soldiers on duty. The clerk posts work here between hearings and sends disciples to settle the oldest claims first.
+- hall | The Hall of Dependants | Clay wives queue at the stone desk. The clerk posts the oldest claims first and runs a little plough down the field map whenever a marriage ends.
 - mat | The Spare Straw | The lowest ranks sleep in the straw store under the cart ramp. The bits of straw that come out of the mattresses go into the next day's bodies for strength.
 - books | The Store of Backs | Rows of spare torsos with the drill cut into the back before firing. For a long lesson two people go down the aisle with a pole to carry it on.
 - chamber | The Rammed Bed | A stone coffin sunk in earth beaten hard for ninety days. Each stroke of the pounders comes back up through the bed in the dark and drives the breath deeper into the bones.
 - ring | The Chariot Pit | Two lines of clay horses face each other across a strip of beaten earth. The wheel tracks go straight through the seats and are kept clear down to the sand.
 - yards | The Changing Shed | A disciple stands beside a clay double behind each curtain. Potters compare the two from head to toe and copy new scars into the clay.
-- kitchen | The Officers' Mess | Three clay captains face a long table of disciples eating millet cakes. On feast days the captains get a little gravy each in the hollow of the lower lip.
+- kitchen | The Officers' Mess | Three clay captains watch the millet cakes go round. When the Kind Birds come the cooks fit clay lids to their bowls. The last lot took theirs home unopened.
 - more | The Eight Thousand | Vault after vault of infantry in lacquered armour, shoulder to shoulder, each face different. A path through the middle is worn deep on the side where the officer puts his bad foot.
 - more | The Robbers' School | The sect hires grave robbers to find weak spots in the tomb. Each gang practises on a grave above the officers' privy, where a broken roof is reported at once.
 
 # People
 - host | Commandant Fat Thumb | The Dipping Steps | A broad man of 61 with a dint for a nose and a voice that carries well underground. He measures candidates for length with his stride. | Thirty years ago his double took his night watch so he could visit his dying mother. He has kept the extra pay for the double, who now wants the same leave.
-- clerk | Captain Shou An | The Hall of Dependants | Thirty-six, a quick little woman who fits under the elbows of the waiting wives and calls each by her husband's posting. | She lets one wife a day into the prince's chamber to plead for leave. Her own husband has been away ten years and she is tempted to go first tomorrow.
+- clerk | Captain Shou An | The Hall of Dependants | Thirty-six, a quick little woman who fits under the elbows of the waiting wives and calls each by her husband's posting. | War will give the garrison burials to the Birds if a single lid comes back full. She has promised a wife a day with her husband to follow the mourners home.
 - judge | General Broad Bean | The Hall of Dependants | A grey woman of 74 with a high shelf of a bosom on which she rests her chin to think. She shells beans at hearings. | She is a clay general made to look seventy-four. Only one ankle survives from the prince's day. She needs a potter who can mend it without destroying the prince's last order carved there.
 - inn | Mister Ten Per Cent | The House Without Pots | A retired tunneller of 49 with a flat head and a beguiling manner. He never moves a chair until he has tried the floor. | He takes a tenth of the goods robbers bring up through his floor. A gang left a sack of clay ears under the reeds. He wants them out before anyone discovers how many guests have broken the law.
-- mate | Chi Manzi | The Spare Straw | A bricklayer of 28, very short in the legs, with a lively interest in the quality of the mortar over his head. | The foreman signed off a rotten roof in the west vault. Chi wants a witness to come down with him before the rain buries the proof and the men working there.
-- mate | Ai the Younger | The Changing Shed | A girl of 19, once a barber, who carries her grandfather's razors in a roll and takes great pains with the beards of infantrymen. | She found her grandfather's double in the rear rank. He thinks his family deserted him. She wants somebody old enough to remember the funeral to explain why the visits stopped.
-- mate | Third Sister Ran | The Spare Straw | A flour dealer of 55 with round cheeks and the habit of smoothing the straw flat with the sides of her hands before she sits. | The prince promised her village seed grain for guarding the mound. She can hear it rattle inside a hundred soldiers and needs a potter to open their chests before sowing.
+- mate | Chi Manzi | The Spare Straw | A bricklayer of 28, very short in the legs, with a lively interest in the quality of the mortar over his head. | The west roof is rotten. His seal as a bricklayer will carry no weight against an Earth master's. He needs a witness who can make the vault answer.
+- mate | Ai the Younger | The Changing Shed | A girl of 19, once a barber, who carries her grandfather's razors in a roll and takes great pains with the beards of infantrymen. | She shaves her grandfather's double and tells him how the family fares. They struck her off the barber roll for taking a puppet as her elder.
+- mate | Third Sister Ran | The Spare Straw | A flour dealer of 55 with round cheeks and the habit of smoothing the straw flat with the sides of her hands before she sits. | The promised seed rattles inside a hundred soldiers. The grain clerk will let her open them if she can get each man to admit he's a granary.
 - master | Armourer Ji Dun | The Chariot Pit | At 50 he walks bent under the weight of a coat of little bronze plates and holds doors open for people with his forehead. | His armour is made from the roof of a chariot he wrecked in his youth. Its clay horses follow the sound of the plates and he fears they will break through the village roofs.
 - master | Mistress of Tendons | The Changing Shed | A thin woman of 43 with a potter's wheel between her knees, who can take the print of a smile while it is still being decided on. | She sent her brother's double home to his widow after the funeral. The widow wants him to stay. The Mistress needs a replacement for his post before the next count.
 
@@ -86,7 +86,7 @@ General Broad Bean ties a soft shoe on {name}'s right foot to match the prince's
 The Chariot Pit | Way of Armaments | 10
 He has the pupil buckle a clay soldier into the oldest suit in the pit and strike it with every weapon on the rack. They learn to spread the force across the plates until the man inside comes out whole.
 Takes: Anybody who has turned a spear aside with the loose end of a belt and kept the buckle for a second thrust.
-Says: "His wife comes for him at dusk. Start again at the collar, please."
+Says: "Trade stamp inside the collar. His wife dislikes seeing a price on him."
 Forbids: Drawing pay for a man whose helmet is empty.
 Leaves: He takes back the armour they fitted together and gives the pupil the one plate that never let a blow through.
 
@@ -94,7 +94,7 @@ Leaves: He takes back the armour they fitted together and gives the pupil the on
 The Changing Shed | Way of Puppetry | 12
 She puts the pupil's hands into soft clay gloves and works the fingers from across the room. They have to undo the toggles of her jacket while she tries to make them clap.
 Takes: A hand who has got a stiff old veteran to take his wife's bowl by showing him how much it weighs.
-Says: "Give me your left little finger for a moment. You can have the use of mine."
+Says: "Wood parts Earth. Try the little finger where the clay is thinnest."
 Forbids: Making a mouth say words while the owner is still using it.
 Leaves: She takes off the gloves and asks the pupil to write their own name until the hand is entirely theirs again.
 
@@ -102,7 +102,7 @@ Leaves: She takes off the gloves and asks the pupil to write their own name unti
 The Eight Thousand | Way of Earth | 14
 The pupil lies in a timbered trench under six feet of yellow earth and learns to feel the commandant walking overhead. Once they can tell which foot is heavier they must tell when he steps off the field.
 Takes: Someone who has held up the roof of a hole until the last thief got out with his bag.
-Says: "Roll over. You're under the good field and they want to plough."
+Says: "Feel that weight? A whole farm rests on your ribs."
 Forbids: Breaking the crust of a grave from above.
 Leaves: He fills in their practice hole from the sides and sows the whole patch to beans in his own time.
 
@@ -110,7 +110,7 @@ Leaves: He fills in their practice hole from the sides and sows the whole patch 
 ## Ten answers to a name
 The Changing Shed | 5 | 2
 Ten clay doubles have come back from the border. To earn a File Leader's coat, ask their owners how they've changed in the past year and shape the clay to match. Tonight the men who served beside them must recognise each one by touch.
-- One owner has been pardoned and begs to leave the prison brand off his double. He still bears it on his cheek.
+- A soldier bought a higher nose on promotion. His double refuses to wear it until the pay comes through.
 - Two brothers have been exchanging places on guard. Each claims the same wound and there is a pension for whoever can show it on his man.
 - A robber has sold the ten original heads in the market. Now he offers them back with the names on the bases in exchange for a post.
 - The last owner has lost a hand. His double begs to keep both so it can earn their living at the potter's wheel.
@@ -118,7 +118,7 @@ Ten clay doubles have come back from the border. To earn a File Leader's coat, a
 ## The relief of the west vault
 The Eight Thousand | 8 | 3
 A hundred clay guards are holding up a sinking roof. To become Companion of the Prince, direct the change of guard. As each guard steps out, his replacement must step straight into his footprints. The new guards are all a thumb taller.
-- The veterans refuse to move until somebody shows them the deeds to the farms the prince promised them.
+- The relief has lower rank. Even on their knees under the roof the old guard insist on a full salute.
 - The new company have the prince's own face. The first veteran to see them kneels in his print and tells the others to get down.
 - A robber's gang has found a way to lift the roof one thumb by flooding a practice grave. The grave has been let for a real burial tonight.
 - A living conscript stands in the last print. He was promised a farm for a full year and will lose it if relieved before dawn.
@@ -161,21 +161,21 @@ The accused sits back to back with their double. Each must recount the day from 
 ## A hand for a signature
 The Broken Acre | 3 | 1
 A clay officer's stolen right hand can still sign his name. {master} needs {name} to get it back before somebody signs away his farm at today's sale. Look for the hollow worn by years of holding a brush.
-- The hand is writing its own price in the dust. The dealer insists on waiting for the last figure.
+- A pawnbroker is feeding it petitions. It signs for any widow who says her husband served under it.
 - A widow uses it to sign for her dead husband's wages. She offers her wedding silver for one last payment.
 - The robber who stole it needs the thumb to open the prince's chamber. He offers the rest for nothing.
 
 ## A safe thing to say
 The House Without Pots | 4 | 1
 A veteran got leave by reminding the officers of a promise they now deny. The next company could use the same words. {master} asks {name} to get them word for word from a witness at the inn before the last cart takes the men away for a year.
-- A clay ear under the reeds repeats every word. The witness was sworn to silence and will speak only out in the fields.
+- A clerk has found the promise in a lullaby. Only soldiers born before the change of reign know the last line.
 - The witness made up the promise to get his brother home. He begs {name} to find out who else has heard it.
 - The witness wants leave too. His farm lies under the inn and the landlord has paid him no rent for a hundred years.
 
 ## A night on the pillow
 The Rammed Bed | 6 | 2
 Somebody is giving orders in the dead prince's voice. Tonight {master} wants {name} to listen through the stone pillow and find the speaker before the guards obey. Have the clay double hold up the paving stone over the listening hole.
-- A potter is ordering the guards to dig a grave. He needs a hundred men out of the way while he steals their weapons.
+- The voice is rehearsing an apology to a ploughman. A court scribe offers a farm for a different ending.
 - A robber beneath the pillow is calling for help in the only voice the guards obey. His companions left him behind when the tunnel fell in.
 - The orders come from the prince's own clay double. It wants its grave opened and promises the guards their farms if they obey.
 
@@ -183,21 +183,21 @@ Somebody is giving orders in the dead prince's voice. Tonight {master} wants {na
 ## Hire a man for digging
 The Broken Acre | 3 | 1
 Someone digging under the west field will break into the vault by nightfall and bring the roof down. Find the digger and offer him a paid place in the Robbers' School if he'll turn his tunnel aside in time.
-- Three diggers tell the same true story before clay. Their tunnels met under the prince's bath and each demands the whole wage.
+- The man holds a deed from the prince. Turn him aside and he loses the right to plough his own roof.
 - The digger is a badger with a file leader's tally in its sett. Its keeper wants pay at the rate of a man with dependants.
 - The man is digging himself out. A salaried robber walled him up yesterday to keep the best position in the school for a nephew.
 
 ## Carry the good news down
 The Hall of Dependants | 4 | 1
 The clay soldiers have won a day's leave, but each needs his wife's thumb mark to claim it. Collect the marks before the captain makes out the watch list or anyone whose mark is missing will spend another year underground.
-- A wife wants to know where her husband will spend the day. His mark is already down beside the mark of another wife.
+- A wife was sold to a Wood family for her root. Her old print is still on the field deed.
 - One wife has waited so long that the floor has set round her ankles. She wants her husband released first to dig her out.
 - The leave expired a reign ago. The captain forged a new date and begs {name} to read it aloud before the clay wives.
 
 ## Take up a chimney
 Kneading Yard | 6 | 2
 The cook needs a fire to finish the funeral meal, but the new chimney pours smoke into the ranks of soldiers underground. Extend it straight up into the millet field above while keeping enough fire going to cook the meal.
-- The smoke has blackened the faces of a file on leave. Their families refuse to take them home until the cook pays for repairs.
+- The smoke has driven out the vein inspector. He offers last year's figure if the cook will swear he stayed.
 - There is a robber in the flue with a bag of ears. He offers the whole bag to anybody who can get him past his former pupils.
 - The cook is driving a witness out of the next cave with smoke. He saw her brother strike the fatal blow.
 
@@ -299,6 +299,6 @@ Its rule: On ploughing days keep the bed clear for the prince's clay double. He 
 - The last line gives the order that releases all eight thousand soldiers. The librarian has destroyed every other copy to keep the farms in his family.
 
 # Corners
-- At the head of a ladder a potter sells chimney caps to keep the rain out of the kitchens beneath the fields.
+- A clay veteran holds the queue at the pension window for his living half.
 - A woman sells lengths of very old thread from soldiers' cuffs wound round a little wooden leg.
 - Under a straw roof two grave robbers play at enclosing each other's holes on a tray of damp earth.

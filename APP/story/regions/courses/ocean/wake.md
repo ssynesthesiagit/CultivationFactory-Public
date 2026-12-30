@@ -54,3 +54,31 @@ Truth: An accomplished water walker can stand and run on a storm sea. The waves 
 Lesson: Kuo walks out to take a tow from a boat beyond the floats. Ji Tao follows and reaches for the rope as the boat drops away beneath him. The rising bow knocks his belt loose. He runs alongside and waits until the crest brings his feet even with the rail before taking the line.
 Set: Watch a boat beside the steps and mark the instant its rail stops rising against the stone.
 Gives: to take a line from a moving boat while standing on water
+
+## Danu Vey
+Manner: She balances a tin bowl on her knee and offers the pupil a look at the night sky over breakfast. Anyone who spills a star on the path has to help the coffee woman sweep. She saves the grounds for the little farms below.
+Before: She took the last watch while Gan Su slept. A light in her bowl went swimming between the school boats. When she looked up there was no star to account for it.
+Holds: A pilot who loses the star that leads a crew home owes them a place in her own boat until she finds it.
+Of others: She thinks Kuo An has the best eyes on the water for a change of current. On land she has to steer him round the coffee pot.
+Class: Nan Da knows how far a swimmer can get on a breath. Wei Cho offers to carry a lamp under a cup for her to follow. Danu makes him show her how he'll get the hot cup off his head.
+Year: She wants to see where the swimmer went. In spring she plots the places where the school boats lay that night. In summer the class tries the swim under a covered lamp. When the same stars come round she'll stand watch with Gan Su and show him where to look.
+### Coffee Before Sunrise
+Truth: You can tell whether the sky is fit to steer by even when daylight has hidden the stars.
+Lesson: Wei Cho looks into his coffee and declares the sky quite clear. Danu stirs in the milk. He waits for it to settle till she asks what he'd do in a fog. He shuts his eyes and feels for the true sky above the rock. Now he can give her an answer and drink his coffee hot.
+Set: Try the sky from under the awning and give the pilot your judgement before you step outside.
+Gives: to test the sky when the stars are out of sight
+### Which Side of Morning
+Truth: Once you take your bearings by the stars you carry a sense of north and of the time left till dawn.
+Lesson: Nan Da waits for light to touch the farms before she calls the boats out. The boats on the east side have been fishing for an hour. She takes her bearings during the night watch and calls again next morning while the farms are dark. The first oars catch the sun going round the point.
+Set: Call dawn from the west shelf and send a friend round the rock to check you against the sunrise.
+Gives: to keep the hour of dawn in the shadow of a hill
+### A Path Across the Teeth
+Truth: A line of starlight gives you easy passage over broken ground. A gliding step carries you farther along that line.
+Lesson: Ji Tao tries to glide across the rocks to the tow boat. He comes down short in a hole full of little crabs. Danu waits while he takes his shoes off to count them. He draws a shining line to the boat and glides along it all the way to the rope at the bow. He hauls the boat in and tips the last crab out of his shoe.
+Set: Lay a line from the last sound foothold to a mooring rope and reach it before the next swell.
+Gives: to cross a jagged shore in a long glide
+### The Empty Berth
+Truth: A star set to watch an entrance can warn you when somebody comes in even after you have walked well away.
+Lesson: Wei Cho watches the mouth of the boat shed from the top of the rock. He counts every lamp and misses Nan Da crawling in under the floor. He comes down and sets a star to watch the opening below the boards. Back at the top he feels her arrive before she has even lifted the cup off her lamp.
+Set: Guard the water entrance to the shed from the coffee stall. Send a runner down the moment you feel a visitor.
+Gives: to keep watch over a landing hidden from view

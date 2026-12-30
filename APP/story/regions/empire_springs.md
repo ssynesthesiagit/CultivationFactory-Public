@@ -4,7 +4,7 @@ In each room: what one sees, what bars the way, how to get through and what one 
 
 ## The Scallion Cellars
 1 | down the vegetable chute behind the levy kitchen at Baizha
-Feng Cuiman | A stout woman of 66 wears a straw collar over her ears. | She wants the levy cooks to have fresh greens through the siege they expect this winter.
+Feng Cuiman | A stout woman of 66 wears a straw collar over her ears. | She wants the levy cooks to have fresh greens through the siege they expect this winter. The captain will only lay in food that keeps. She has taught the cooks to dry a scallion flat enough to pass for a page in the book of stores.
 A cook sits on the chute rubbing two round bruises on his forehead. He says the onions come back if you throw them down hard. His mate slides a basket down on a folded apron and waits for somebody below to call up the price.
 - A hungry recruit has eaten the planting stock. His mates offer to raid a market garden tonight.
 - The kitchen steward wants the chute bricked up before the Audit finds his private stores.
@@ -39,7 +39,7 @@ Take: Cuiman teaches the apron catch while the guest sorts a whole basket of bru
 
 ## The Flute Clay Pit
 1 | under the discarded roof tiles of a postal stable near Brushwater
-Duan Heqiu | A narrow man of 74 holds a wet thumb over a hole in his cheek. | He wants a tune his wife can recognise now that his voice has gone.
+Duan Heqiu | A narrow man of 74 holds a wet thumb over a hole in his cheek. | He wants a tune his wife can recognise now that his voice has gone. At the post a wife may claim a dead man's place if she knows his call. She has been drawing his pay with a little whistle of clay. A tune of their own will tell her to stop.
 Two post riders sit on the pit rim playing clay whistles. Each stops to listen after every note. Down four flights of little square steps a man's thumb comes off his cheek and the two notes come out in the order they went in.
 - A rider has sounded the alarm for a broken bridge. The stable boys are saddling every horse.
 - A potter offers silver for the piece of clay that holds her late sister's laugh.
@@ -109,7 +109,7 @@ Take: Jiuxia teaches the pick turn to anyone who carries a miner's share home un
 
 ## The Winter Bean Well
 2 | through the bean curd shop's well lining below the frost mark at Changping
-Cai Dingshu | A round man of 81 warms his fingers in a dish of dry peas. | He needs a warm bed for the bonded mill hands before the first snow.
+Cai Dingshu | A round man of 81 warms his fingers in a dish of dry peas. | He needs a warm bed for the bonded mill hands before the first snow. The mill counts a blanket issued as a loan against wages. He takes old ones with the names still on. The dead can afford the interest.
 Steam rises from a sack of dry beans on the well kerb. A mill hand shows the white patch on his wrist where a single wet bean froze to it. Three blankets hang below the bucket hook with the shop mark picked out of them.
 - The mill owner has put his mark back on the blankets and called the constable.
 - A cook has brought soaked beans down to make curd for a wedding tomorrow.
@@ -144,7 +144,7 @@ Take: He teaches seed testing while his guest sorts out enough sound peas for to
 
 ## The Lacquer Drip Caves
 3 | beneath the tapping huts in a grove leased to the imperial coffin makers
-Mo Xiangzhu | A woman of 42 with one arm wears a long sleeve stiff as a board. | She wants the bodies of three tappers brought out whole for their clan funeral.
+Mo Xiangzhu | A woman of 42 with one arm wears a long sleeve stiff as a board. | She wants the bodies of three tappers brought out whole for their clan funeral. The clan pays a full share to the household of a tapper brought home whole. She gave up her share with her arm. She will have the young ones measured before the bearers leave.
 Three straw men hang upside down under the huts. A tapper paints a stripe across one with clear sap. The straw bends everywhere except at the stripe. His sister came out yesterday with both knees fixed and had to be carried home on a shutter.
 - A coffin maker wants to display the bodies as proof his finish lasts through burial.
 - Rain has washed fresh sap into the passage where the bearers left their carrying poles.
@@ -284,7 +284,7 @@ Take: Yusong teaches the backward hand while his guest makes a second copy for t
 
 ## The White Seam Hospice
 14 | down a salt shaft beneath the infirmary of a Salt Coast garrison
-Bian Shuyun | A square woman of 72 carries a shallow tray of pink salt. | She wants to move a ward of wounded veterans before the tide enters their beds.
+Bian Shuyun | A square woman of 72 carries a shallow tray of pink salt. | She wants to move a ward of wounded veterans before the tide enters their beds. The beds face the wall in order of defeat. She was given a medal for saving the first officer. She uses it to scrape salt off the names at the other end.
 An army surgeon saws at a white crust round his waist. Through a gap one sees his uniform still burning underneath. A thousand beds stand in the salt yard. Their occupants have breathed once since the last tide and the sea is already over the lower sill.
 - A commander wants his best hundred men opened first although the surgeon has dressings for only twelve.
 - A veteran's wife has bought his bed and means to ship him home sealed.
@@ -319,7 +319,7 @@ Take: Shuyun teaches the burn wrap during a full tide spent treating the newly o
 
 ## The Plain Beneath Huangjing
 22 | under the rammed earth of the imperial parade ground through a surveyor's bore
-Luo Zhenting | A stooped man of 90 wears a court hat wide enough to shelter six men. | He wants the capital moved off the back of a waking animal.
+Luo Zhenting | A stooped man of 90 wears a court hat wide enough to shelter six men. | He wants the capital moved off the back of a waking animal. He keeps submitting plans for a longer parade. Each plan moves the reviewing stand a street nearer the edge. The court has praised his respect for the size of the army.
 A surveyor's apprentice feeds silk cord into the bore. The end lies across a tiled roof far below. Last night the roof rose six storeys. Three masters sent to hold it down came back flat enough to pass between the leaves of the apprentice's field book.
 - The Ministry of Works has ordered another palace wing built over the animal's left eye.
 - A provincial army has marched down the bore to occupy the capital from below.
@@ -354,7 +354,7 @@ Take: Zhenting teaches the ground test to whoever accepts custody of the first s
 
 ## The Washing Pear Tree
 1 | up the outside of a hollow pear tree in the laundry yard of a Baizha posting inn
-Pan Yuelan | A plump woman of 59 wears a dozen collars of different sizes. | She wants the inn servants to have their own clothes back after a wedding party left with them.
+Pan Yuelan | A plump woman of 59 wears a dozen collars of different sizes. | She wants the inn servants to have their own clothes back after a wedding party left with them. The inn fines a servant seen in guest silk and a guest found in servant hemp eats free for the insult. She has asked the bride to come down and name her maids in the morning.
 Two maids wring out a red wedding sash over a trough. A brown patch travels down the stream of water and settles on a white stocking. The bride's uncle stands in the yard in a porter's coat with both sleeves much too short for him.
 - A maid has found a bloodstain on the groom's cuff and wants it kept until the bride arrives.
 - The innkeeper charges for every stain removed and has begun to save them in a bucket.
@@ -389,7 +389,7 @@ Take: Yuelan teaches the stain test while the guest puts every collar back on it
 
 ## The Teal Rest
 1 | by punt to a raft of rushes caught against the Long Canal mile posts
-Huo Jingren | A thin man of 63 wears padded shoes as long as his forearms. | He wants the teal to sit through one more night before the tribute barges pass.
+Huo Jingren | A thin man of 63 wears padded shoes as long as his forearms. | He wants the teal to sit through one more night before the tribute barges pass. He invited the lock captain to name the first chick. A named bird goes on the captain's list of dependants at the lock and the fleet must stand clear of its nest.
 A boatwoman steps from her punt onto loose rushes and stands dry beside a sleeping bird. Her dog barks. The bird lifts its head and the woman drops to her knees in water. She holds her dog out to the next boat before climbing back.
 - A hungry punt crew has put out bait to draw the birds off their nests.
 - The lock captain will pay for a passage wide enough to bring the first grain barge through tonight.
@@ -424,7 +424,7 @@ Take: Jingren teaches the quiet step to whoever comes back to relieve him at mid
 
 ## The Ribbon Wind Yard
 2 | over the wall of a shuttered examination hostel at Brushwater
-Sun Qiaofang | A woman of 36 with a crooked back wears a sash tied in front. | She wants to recover the examination essays the hostel keeper flew over the wall.
+Sun Qiaofang | A woman of 36 with a crooked back wears a sash tied in front. | She wants to recover the examination essays the hostel keeper flew over the wall. Her brother offered to fail quietly if the keeper would lower the rent for poor candidates. She has put his clean shirt up for sale to pay a quicker climber.
 Six lengths of silk stand upright in a bare courtyard. A candidate clings to the lowest one with his feet a yard above the tiles. He says his essay went up first. His older sister is taking the ribbons out of her hair one by one.
 - The hostel keeper is selling the best essays to rich candidates across the lane.
 - A candidate has tied his registration slip to a ribbon by mistake and now cannot leave town.
@@ -459,7 +459,7 @@ Take: Qiaofang teaches her hanging knot while her guest helps lower the remainin
 
 ## The Persimmon Watch
 2 | along a fruit wall above the night watch barracks at Changping
-Yu Liansheng | A heavy man of 55 with white brows carries a lamp in a covered pot. | He wants his watchmen to sleep through the day despite the drilling next door.
+Yu Liansheng | A heavy man of 55 with white brows carries a lamp in a covered pot. | He wants his watchmen to sleep through the day despite the drilling next door. He asked for the drill yard to be moved. The reply thanked his men for volunteering to teach the new company how to sleep under fire.
 A dozen watchmen sleep on boards above the drill yard. One has a ripe persimmon resting beside each ear. A corporal picks one up and bites into it. A parade command rings across the wall and every sleeper sits up together with fists raised.
 - A recruit has eaten the captain's whole supply and now gives orders whenever he burps.
 - A neighbour wants to know what the watch heard on the night her shop burnt down.
@@ -494,7 +494,7 @@ Take: Liansheng shows the waking touch to whoever takes the first quiet turn amo
 
 ## The Ferry Cloth Falls
 3 | behind a sheet of falling water beside the silk tribute landing
-Xie Rongmei | A tall woman of 61 wears a ferryman's coat with the sleeves sewn across the front. | She wants a crossing for dyers whose hands have lost their grip.
+Xie Rongmei | A tall woman of 61 wears a ferryman's coat with the sleeves sewn across the front. | She wants a crossing for dyers whose hands have lost their grip. The ferry guild keeps a wet thumbprint for every fare still owing. The women have no prints left. The guild makes each pay for all the smooth marks in the book.
 A strip of blue cloth stretches across the falls with a man walking on it. At the bank a woman dips one corner in a dye pot. The strip sags under his leading foot. He catches a mooring rope with his teeth and hangs above the foam.
 - A tribute officer has claimed all the blue cloth for the palace and brought shears.
 - The dyers' guild has dismissed six women who can no longer hold a pole.
@@ -529,7 +529,7 @@ Take: Rongmei teaches the elbow hitch to whoever stays to carry the six women's 
 
 ## The Signal Ray Roost
 4 | up a hemp line from the signal terrace of a frontier post
-Ma Tongwu | A man of 49 with a wrestler's neck carries a basket of smooth stones. | He wants to bring his scattered signal crew down before the autumn storms.
+Ma Tongwu | A man of 49 with a wrestler's neck carries a basket of smooth stones. | He wants to bring his scattered signal crew down before the autumn storms. He still flies the old signal for a general coming to inspect the lines. The young captain will spare a rescue party for a general.
 A white cloud rests on the hill with a hundred kite tails hanging out of it. A soldier lets a stone fall from the terrace. The stone goes sideways into the cloud. His sergeant shows the dent a falling cook pot made in his iron helmet.
 - The relief crew has turned every kite towards the capital to signal an invasion that never came.
 - A deserter cuts the lines behind him to keep his captain from following.
@@ -564,7 +564,7 @@ Take: Tongwu teaches the dust test while the returning crew works out where to l
 
 ## The Apron Islands
 6 | across the sandbars outside a Salt Coast shrimp market at the lowest ebb
-Gao Fenniang | A short woman of 78 wears a market apron weighted with shells. | She wants a dry crossing for the wives who gather their husbands' bones after storms.
+Gao Fenniang | A short woman of 78 wears a market apron weighted with shells. | She wants a dry crossing for the wives who gather their husbands' bones after storms. The patrol pays by the body and accepts a boot as proof. She has a waiting list of women with a boot each. Some fit together.
 Twenty women walk out on the ebb carrying open baskets. One puts a thigh bone beside a boot in her basket. A strip of sand runs up out of the sea towards a distant rock. Beyond it three searchers stand waist deep on a dwindling bar.
 - Two households claim the same sailor and have sent armed cousins to the market.
 - A bone dealer has mixed three crews together to make the searchers pay for sorting them.
@@ -634,7 +634,7 @@ Take: Wenbo teaches the blade test to whoever takes the first witness into their
 
 ## The Moonlit Towpath
 14 | onto the reflection of a broken canal bridge when the moon clears the grain towers
-Lin Shaoying | A broad woman of 87 trails a wet towrope from her waist. | She wants to turn a fleet away from the reflected capital before its crews run out of air.
+Lin Shaoying | A broad woman of 87 trails a wet towrope from her waist. | She wants to turn a fleet away from the reflected capital before its crews run out of air. The palace on the surface refused her a pilot's flag. The one below sent it by return. She fears what orders the captains will take from it.
 A grain barge passes under the broken bridge upside down. On its deck a hundred men haul at the reflection of a rope. A master of the White Lotus Cloud Granary reaches down to take it. His hand comes up empty and his reflection stays aboard.
 - A tax captain has sent three hundred empty barges below to bring up the grain twice.
 - A helmsman refuses to turn back because his drowned wife still works on the reflected quay.
@@ -669,7 +669,7 @@ Take: Shaoying teaches the ripple test on the return voyage to anyone who accept
 
 ## The Ridge of Banners
 22 | along the ridge where the imperial boundary flags stand above the summer clouds
-He Zhaomin | A man of 70 with a scarred scalp wears nine layers of faded campaign silk. | He wants the last two provinces untied before the wind changes at dawn.
+He Zhaomin | A man of 70 with a scarred scalp wears nine layers of faded campaign silk. | He wants the last two provinces untied before the wind changes at dawn. The court sent him the same pair of shears at each change of reign. The blades are sharp. He is waiting for a village on either side to ask for the cut.
 Two valleys hang side by side over the ridge. In one the rice is standing and in the other snow covers the roofs. A banner bearer draws a flag through his hands. A whole village slides towards the edge of the snow and cattle fall between the clouds.
 - A general has promised to deliver a rebellious province to the capital by sunrise.
 - Two villages want to stay together because their families have married across the ridge for three generations.

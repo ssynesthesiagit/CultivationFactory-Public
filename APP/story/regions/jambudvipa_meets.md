@@ -5,10 +5,10 @@ Each thing for sale has its price, and last what only the game master knows of i
 ## The Dust Supper
 Ketu-Market of Red Dust | 5 | 1 4 | behind the screens where caravan cooks sift flour
 Keeper: Kesari Flourarm | a stout woman of fifty with red elbows | She feeds lampless porters who would have to sleep outside if the caravan masters dismissed them.
-See: Cooks turn out the sweepings of the flour sacks on black cloth. Little packets sewn into the corners fall out amongst the grit. Porters bid for them with their fingers under the cloth.
-Heard: A cook who sees somebody picking stones from the cheap bread offers a better supper. Bring the stones wrapped in the crust to the last screen.
-Rules: Keep the names of the caravans out of the bargaining. A cook who gives one away has to take back every packet from that caravan at the highest bid.
-After: A master has dusted his sacks with yellow pollen. His men rub damp bread over the hands of porters coming back to work.
+See: A porter pays for supper with a stone from his bread. Kesari weighs it against a packet shaken out of a flour sack. Under the cloth the other porters bid with their fingers.
+Heard: Ask a cook why the bread for the lampless weighs more than the master's loaf. Bring the extra weight in the crust to the last screen.
+Rules: The caravan owes its men food by weight. A porter may claim the weight of the grit in goods. Name the caravan and the cook has to buy back every packet at the highest bid.
+After: A master has dusted his sacks with yellow pollen. At dawn his men test palms with damp bread. Kesari needs somebody with clean hands to carry the winnings past them.
 - A pinch of flour that feeds ten | two silver | It swells again with every drink.
 - A road saint's tooth that smells rain | a fresh ox hide | His disciples recognise the gold filling.
 - A lesson in carrying loads on qi | unload a pepper cart | The teacher can only show the downhill step.
@@ -47,10 +47,10 @@ After: Heirs have hired a birth-reader to watch the road. He offers free reading
 ## The Sting Ward
 Vrishchika Watch | 7 | 1 6 | in the trench where the watch burns spoiled bedding
 Keeper: Mala Charan | a square woman of forty with one eyelid stitched shut | She wants proof that the captain sells the watch antidote and issues coloured water.
-See: Watchmen hold blankets over the trench while healers open bundles on the cool side. Men too ill to stand put their hands through holes in the wool to feel what they are buying.
-Heard: The washerwomen know which bedding comes back stiff with sweat. Offer to carry a roll and show the healer the wettest patch before she lets you down.
-Rules: Sellers of cures must stay until their buyers can stand. If a buyer dies the seller carries the body to the captain and explains what was given.
-After: The captain's orderly collects all empty medicine pots at the steps. One still has the name of the private buyer scratched under its lip.
+See: A healer has put his own arm through a hole in a blanket. The watchmen on the far side are passing round a thorn. He wants them to see the cure work on him first.
+Heard: The washerwomen keep the bedding of men who died after treatment. Offer to carry a roll down and ask which healer wants his sheet back.
+Rules: A cure buys the seller a place on the sick roll until the buyer stands. If the buyer dies the seller takes the body to the captain and answers for both rations.
+After: The orderly wants every pot back by dawn. One bears a private buyer's name under the lip. Mala Charan offers her own ration to whoever can get it to the buyer unopened.
 - A dose of the watch antidote | two silver | The cork bears the captain's bite.
 - A glass thorn that draws venom | a night on guard | It breaks inside hard flesh.
 - A forty-year fever fig | a fresh blanket | Its seeds bring on a second fever.
@@ -61,10 +61,10 @@ After: The captain's orderly collects all empty medicine pots at the steps. One 
 ## The Root Shares
 Kundavana | 30 | 4 12 | in the hollow left by a fig blown over against the wall
 Keeper: Nalin Rootfoot | a broad man of seventy with bark on his heels | He has felt the temple gardeners cutting under the wall to reach the mother root.
-See: Families who tend the city's sacred trees sit with their feet in damp earth. Each has brought one living cutting hidden in a turban. Outside the hollow the gardeners are sharpening their spades.
-Heard: Fruit pickers tell strangers who leave the lowest figs for the ground spirits. Bring a handful of earth from a tree you have tended and let Nalin smell it.
-Rules: Every sale leaves a bud here for the family that first tended the tree. Whoever strips a cutting bare must surrender the whole cutting to that family.
-After: Gardeners follow the trails of falling soil. They offer a year's wages for a path to the hollow before the next root breaks through.
+See: Families sit barefoot in the hollow with one cutting apiece tucked in their turbans. Nalin holds a spade to his ear. Each time he hears digging under the wall another family puts its tree up for adoption.
+Heard: Pickers leave the lowest figs for ground spirits. Ask which spirit will take in a tree tonight. Bring soil from its new home for Nalin to smell.
+Rules: A buyer leaves a bud with the first family. When the tree bears fruit the family may bring the bud back and eat as kin. Strip it bare and they keep the cutting.
+After: Gardeners follow the crumbs of damp earth. By morning they will reach the hollow unless buyers carry soil out towards the other orchards too.
 - A shoot from a fig that shelters ghosts | transplant a grave tree | Its first guest refuses to share.
 - A century of growth in one knot | twelve silver | Splitting it ages the axe haft too.
 - A root that grips masonry | a mason's help | It pulls loose bricks indoors.
@@ -103,10 +103,10 @@ After: Water sellers have strung a net across the overflow. Swimmers can cut thr
 ## The Saddles on Foot
 Ashvaloka | 10 | 2 8 | round the exercise ring after the royal horses have gone
 Keeper: Venu Heel | a wiry lad of seventeen with bowed legs | He rides for a prince who has taken public credit for every race Venu won.
-See: Stable hands walk saddles round the ring on their own backs. Buyers run alongside to inspect the belongings tucked under the skirts. At the gate a lame groom practises calling races in the prince's voice.
-Heard: Ask the dung collectors who rode the last winner home. Take a saddle cloth still damp from a race and hang it over your head at the gate.
-Rules: No rider names the person whose colours they wear. A groom who lets a name slip must run the next circuit in those colours under the palace windows.
-After: The prince's men stop runners and measure the distance between their knees. A tailor at the bend hires out thick rolls of cotton padding.
+See: Stable hands carry saddles on their backs. A lame groom calls the finish in the prince's voice. At each name a buyer lifts the saddle skirts to see what the rider took home in place of a purse.
+Heard: Ask the dung collectors why the winning horse came back sweating under a cold saddle. Wear a damp race cloth over your head at the gate.
+Rules: A rider can sell anything won on the prince's back, as the grooms put it. Name the owner of the colours and you must run in them under the palace windows.
+After: The prince's men measure the gap between runners' knees. Venu Heel wants somebody to hire cotton padding at the bend and cross the gate first. By dawn the guards will know his stride.
 - A saddle that lends its rider balance | run a race for Venu | It takes the balance from the horse.
 - A prince's starting cry in a shell | four silver | Every royal mount answers it.
 - A mare's dream of the palace stables | a bag of black grain | She remembers the way by scent.
@@ -117,10 +117,10 @@ After: The prince's men stop runners and measure the distance between their knee
 ## The Dry Bucket
 Patalakupa | 15 | 3 10 | at the blind end of a well diggers' test shaft
 Keeper: Ila Deepvoice | a tiny woman of sixty whose voice rattles clay | Her husband struck a buried street and the city has sealed him in to keep its contents.
-See: Diggers sit with their ears against the floor. Between blows from below they sell what came up in the last bucket before the city put guards over the main shaft. Several pieces still drip broth.
-Heard: The rope maker keeps a list of families waiting for news. Offer a length of rope equal to your height and let him tie you into the descent sling.
-Rules: All talk stops when a blow comes from below. Whoever talks through a message must go down to the lowest foothold and ask for it again.
-After: Guards buy old copper from the diggers by weight. They arrest anyone offering coins stamped with the face of the king buried below.
+See: A bowl of broth jumps with each blow from below. Ila asks the diggers to bid on the things that came up in the last bucket. The money buys rope. Nobody has bid on the bowl. It still comes up hot.
+Heard: The rope maker asks how far a citizen's right to a hearing goes below the street. Give him your height in rope and he ties you into the sling.
+Rules: A knock from below interrupts even a sale. Talk over it and the families send you down to the lowest foothold to ask the speaker to repeat the claim.
+After: At daybreak the guards weigh out payment for old copper. Offer a coin with the buried king's face and they arrest you. His subjects could claim the street if anyone proves they still trade.
 - A paving brick warm from below | dig one shift | It cools as the buried fires die.
 - A cup that fills at the buried supper hour | nine silver | Someone below drinks from it first.
 - A rubbing of the street plan | bring Ila a reply | The diggers copied it upside down.
@@ -131,10 +131,10 @@ After: Guards buy old copper from the diggers by weight. They arrest anyone offe
 ## The Crooked Scales
 Suvarnapatha | 5 | 1 5 | beneath the gold beaters' drying racks
 Keeper: Harit Goldlash | a bald man of thirty with gold in his eyelashes | He sweeps up enough sacred gold to pay the fines of apprentices caught doing the same.
-See: Apprentices beat scraps of leaf between leather pads. Each time the watch passes they lay the gold across their tongues. Buyers hold a black stone beneath the racks to catch the loose flakes.
-Heard: A gold beater who sees someone weighing sweepings sends them to Harit. Bring a stone on which a single flake shows up in the dark by lamplight.
-Rules: Weigh the pad before and after every beating. A seller who wets the leather to increase the weight pays the difference in gold from their own purse.
-After: Temple servants lead a gilt bull along the lane. Stolen leaf lifts towards its horns and several apprentices have lost front teeth trying to hold on.
+See: Apprentices stick out gold tongues whenever the watch passes. Harit sets black stones under the racks. Buyers wait for the first apprentice to laugh and bid on the flakes that fall.
+Heard: Ask a beater who owns the gold a worker breathes in. He sends you to Harit with a black stone that shows a single flake by lamplight.
+Rules: The temple owns what stays on the leather. Weigh the pad before and after each beating. Wet it to keep the gold and the apprentices charge you the difference in coin.
+After: At dawn the servants lead a gilt bull past the racks. Sacred leaf flies to its horns. Harit wants a buyer to lead it past the fine collector's open purse before it reaches the apprentices.
 - Gold from a temple eyelid | five silver | It blinks on any painted face.
 - A scale pan that weighs a spoken vow | a hair from a judge | It buckles under a marriage vow.
 - A mallet that flattens cold iron | free an apprentice | Its handle grows shorter with each blow.
@@ -164,7 +164,7 @@ Heard: Poultry dealers pass on the story of Raju to travellers afraid of the sta
 Rules: A bird that witnesses a bargain goes home with neither party. Anyone caught carrying one off must repeat the bargain before three station clerks in the morning.
 After: An inn servant offers free beds to those who miss the gate. He asks each guest where they came from while they are falling asleep.
 - A cock that crows before a lie | two silver | It also crows before an actor speaks.
-- A route round the station beds | carry Raju's sticks | It crosses a roof of loose tiles.
+- A route round the station beds | carry Raju's sticks | The roof tiles call out the birthplace of their clay.
 - A feather from the first gate bird | a live hen | It points towards the nearest open arch.
 - A traveller's lost youth in an egg | find its owner | His widow is keeping it warm.
 - A clerk's admission of false charges | three reliable witnesses | The bird imitates his voice exactly.

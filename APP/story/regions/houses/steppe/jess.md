@@ -291,6 +291,6 @@ Its rule: When a released bird comes home the lodger puts a leg of mutton outsid
 - The bird is the woman's own. A glove maker switched the hoods to make a younger eagle pass for one due for release. He will be waiting on the far side of the hill to catch her and sell her again.
 
 # Corners
-- On the sunny side of the hood makers' cart little brass bells dry upside down with their tongues sticking out.
+- A hunter takes the tongue out of a bell. In spring he means to let his bird go without knowing which way.
 - Behind the Late Bird Fire a hunter files a clean notch in a glove for each winter she has gone without a bite.
 - At the edge of the perches the beaters play at knucklebones under a hide to keep the birds from joining in.

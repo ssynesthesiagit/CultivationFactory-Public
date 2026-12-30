@@ -3,7 +3,7 @@ name: Guild of the Long Walk Home
 order: guild
 size: middling
 line: They get dead travellers home for burial by ringing a little bell. The dead walk the whole way.
-creed: We bring home people who die on the road. At dusk you'll write directions on a strip of paper and lay it across a dead traveller's forehead. Ring your bell and he'll get up and follow you till dawn. He thinks he's had a nap. Tell him what really happened and his knees will buckle. How far can you carry him? Good sects bar their gates when we pass. Our licence covers the bell and the road, so never tell a clerk how the dead get up.
+creed: The road pass says we carry the dead. We do, up to the bend where the inspector waves goodbye. There you'll learn to ring a bell so a man gets up and walks home for burial. Give him time at the last hill. The smoke from his own chimney may be the first thing he's recognised in years.
 law: Never tell a dead person they're dead.
 trial: Lead a dead traveller over the hill tonight. You'll have to answer their questions along the way. Get them there on their own two feet and you'll earn a straw hat, a bed for daylight hours and work bringing up the rear.
 host: a bandy little man with a white moustache waxed against the wind
@@ -22,32 +22,32 @@ wants: relics
 Boot Mother Geru | A square woman of 49 with an awl stuck through a bun of greying hair. She can sole a shoe while the wearer hops alongside. | Years ago she sewed a wrong turn into a dead stranger's shoe for a joke. He still walks the same circuit. She needs a walker to change his shoes before he passes the fork tonight.
 A scatter of sunken courtyards where the roads out of Huangjing part round a long yellow hill. A roof of curved white ribs over the well makes a striped shadow across the road that even a man walking in his sleep steps over.
 - The watch wake the night workers by dragging a shovel over the roofs an hour before sundown.
-- A man hires out a stretcher for the first mile to families who want to keep pace with the dead.
+- A watchman sweeps the mounting block for the funeral coach. Its last wheel hangs in the hat shop.
 - At the wine stall the last man standing has his hat pulled over his eyes and his way home paid by the others.
 
 # Places
 - house | Guild of the Long Walk Home | A low string of resting houses along the foot of the hill, with whitewashed ends that show by starlight. The last one has been half carried away by the wind, beds neatly made in the open.
 - start | The Six Good Legs | A painted mule with a man across it stands on the roof. Downstairs there is a foot bath sunk along one side of the table where the soup comes round.
-- gate | The Hat Exchange | Here candidates meet the dead travellers they must guide over the hill. The keeper wets the straw hats so the evening wind will leave them on.
+- gate | The Hat Exchange | The burial licence covers paper charms and the fitting of a travelling hat. A green cap hung here to dry keeps the whole street at home.
 - market | Blister Row | Cobblers work in little pits with the feet they are fitting at eye height. Under an awning a man shakes out bells for sale and twenty heads turn at the back of the shop.
 - hall | The Long Map | Roads a finger deep cross the clay floor. The route mistress puts a date stone wherever she needs a walker. At hearings witnesses trace the disputed journey here on their knees.
 - mat | The Day Hole | A trench under three layers of camel cloth, with straw mattresses all along the cool side. A sleeping walker keeps one leg out in the aisle for somebody to shake at dusk.
-- books | The Books of Going Back | The directions for the last mile of every journey hang in rolls by county. People draw the house and the tree outside it and put an arrow by the bit of fence that lifts out.
+- books | The Books of Going Back | Maps of the public roads belong to the coffin merchants now. Under the long map a pupil can feel where the outlawed lesson in Death has worn a path in the floor.
 - chamber | The Buried Bend | For twenty merit a walker sits all night in a river buried under the sand. As the water rises from ankle to chest they learn to keep their footing in a flood.
 - ring | The Passing Place | Two stretches of gravel narrow to the width of a man on a bank of sand. Spectators sit on the slope and slip down it by degrees during the fight.
 - yards | The Mile Round | A circular track of hard salt has a tea stall every quarter mile. Walkers practise keeping the bell steady while a man with a tray of hot tea tries to pass them.
-- kitchen | The Eighth Inn | They eat standing at high tables to get used to the road. A wide sash round the middle will hold a supper tray level through most of a sandstorm.
+- kitchen | The Eighth Inn | An island visitor gets a ball of rice tied to a stick. By the time the walkers have finished asking after the lodgers it has a good hard crust.
 - more | The First Rest | The guild calls the dead its customers. Here they rest their foreheads against a padded beam all day. A trough catches coins and other small things that fall from their cuffs.
 - more | End of the Line | A gate leads into a green yard with a practice grave. A woman paid to play the widow teaches walkers how to tell a grieving family what happened on the road.
 
 # People
 - host | Uncle Two Miles | The Hat Exchange | Sixty-three and bow-legged, with his white moustache waxed straight out to either side. He walks the same two miles after every trial. | Thirty years ago a traveller asked why his son never came to meet him. He was that son. He walks the hill trying to find the words he should have said.
-- clerk | Route Mistress Saran | The Long Map | A powerful woman of 44 with a sunburnt parting and a trick of pitching date stones into somebody's hood from behind. | A party of walkers on the western road demand ransom before returning the dead. She sends them the bodies of men who robbed her caravan. Their families are coming to complain.
+- clerk | Route Mistress Saran | The Long Map | A powerful woman of 44 with a sunburnt parting and a trick of pitching date stones into somebody's hood from behind. | The Isle claims a tenant for every soft meal he takes ashore. Her western walkers are holding a party for ransom. She needs the inn cook to swear the rice was hard.
 - judge | Master Heel Pan | The Long Map | A man of 58 with a high sweet voice who stands with one heel up on a stool and picks stones out of it. | He collapsed on the track and woke at the sound of his own bell. He wants a witness to tell him whether he still had a heartbeat when he stood up.
 - inn | Aunty Whisk | The Six Good Legs | A woman of 51, narrow through the shoulders, who carries a fly whisk in each hand and can pour soup with either occupied. | Smugglers pay her to listen for news of toll guards at the foot bath. She has learnt that the next guard they mean to ambush is her nephew.
-- mate | Pockmarked Zanda | The Day Hole | Twenty-two, with the long easy stride of a camel driver. He likes a joke so much he tells the end first. | His brothers paid for a detour so they can sell the herd before their father's burial. He wants to get the old man home before the buyer comes.
+- mate | Pockmarked Zanda | The Day Hole | Twenty-two, with the long easy stride of a camel driver. He likes a joke so much he tells the end first. | His brothers paid for a detour to sell the herd. He has offered to walk his father through the cattle gate as a drover still in service. It takes a tax stamp.
 - mate | Noodle Rui | The Day Hole | A spare girl of 18 who can eat a bowl of noodles at a trot and has scorch marks on her chin. | The long road costs her the last hour of daylight with her mother. She wants permission to try a shortcut through a graveyard and needs somebody to keep the other dead from following.
-- mate | Grandfather Hurry | The Day Hole | At 74 he goes everywhere at a stiff little run. He sleeps with the laces drawn tight on both boots. | He has a spot by his wife on the south slope at home. He wants to teach his legs the route before the tightness in his chest comes back.
+- mate | Grandfather Hurry | The Day Hole | At 74 he goes everywhere at a stiff little run. He sleeps with the laces drawn tight on both boots. | He wants to teach his legs the road to his wife's grave. He lets the dead pick their own pace. His knees are paying for the fares the guild docks him at each stop.
 - master | Auntie Long Paper | The Books of Going Back | A very tall woman of 67 with blackened lips who holds her brush between her teeth to keep her hands free for folding. | Her village disappeared under sand when she was small. She still draws the path to her mother's gate every morning and wants a walker to try it before she dies.
 - master | Ropeman Besu | The Buried Bend | Thirty-nine, round as a tea jar, with a boatman's soft soles. He can lie down and go to sleep in a moving line. | He found the mooring rope of the boat that sank on his wedding day. He wants help following it under the sand to bring his bride home.
 
@@ -87,7 +87,7 @@ The First Rest | Way of Death | 13
 He makes a pupil stand among the dead until even the flies settle on their face. He feels each wrist in turn. A pupil who has stilled their heart must keep it still through his best joke.
 Takes: Someone who noticed a man choking among the dead and got the coin out of his throat.
 Says: "You can drop the long face here. Keep it for the last half mile."
-Forbids: Mentioning a grave within earshot of a customer.
+Forbids: Ringing in sight of a public mile post.
 Leaves: He finishes the joke. It was a long one and he had saved the best of it for their old age.
 
 ## Auntie Long Paper
@@ -95,7 +95,7 @@ The Books of Going Back | Way of Talismans | 10
 She has the pupil draw a road on mulberry paper and paste it to their heel. When a beetle walks on a copy their feet follow its every turn. One wrong stroke sends them into the ditch.
 Takes: A walker who found the beetle a patch of shade on the far side of a difficult pass.
 Says: "Sit where you can see the hills. Put the tall ones in first."
-Forbids: Putting the way home on anything that can be eaten.
+Forbids: Pasting a Fire charm across the home seal on a hat.
 Leaves: She peels up their road, winds it round a pebble and lobs it as far as she can towards their birthplace.
 
 ## Ropeman Besu
@@ -118,7 +118,7 @@ Twelve dead travellers need a guide to the fork above the well. To become Keeper
 ## The last hundred paces
 End of the Line | 5 | 2
 To earn the First Bell, lead a dead man through the practice gate that once belonged to his family. Let the woman playing his widow question him. Settle him in his grave under the tree before dawn or lose the bell.
-- The practice widow really was his wife. She crossed the Dust to escape him and fears he will ask to see their son.
+- The widow crossed the Dust to get away. She has a release from the living man. The guild wants one from the dead.
 - A storm took the tree. He refuses to lie down until somebody tells him what became of the plums he planted.
 - A living guard sleeps in the grave. He is the dead man's son and swore to keep the guild from burying his father away from home.
 - The traveller remembers his old courtyard under a hundred paces of sand. He begs the walker to dig down to his dog's grave before he lies down.
@@ -127,7 +127,7 @@ To earn the First Bell, lead a dead man through the practice gate that once belo
 ## Get the brims level
 The First Rest | 2 | Sleight of Hand
 Adjust the chin strings so every brim sits level and the walkers can spot a missing customer by the gap in the row.
-- The shortest customer stands on tiptoe to help and gives {name} a distinct wink under the brim.
+- The last hat bows to the road shrine. The toll keeper bows back and lets {name} pass at the family rate.
 - A loose hat slips over a man's eyes. He walks straight into the beam and the whole line comes down behind him.
 
 ## Soften the new mile
@@ -183,7 +183,7 @@ The oldest customer has walked for ninety years without recognising his home. He
 ## See the hats off
 The Hat Exchange | 3 | 1
 Families along the road recognise their dead by the names sewn into their hat brims. Make sure each hat bears the same name as the paper on the traveller's forehead before the first star appears and the dead set off after the bell.
-- A second name is sewn inside a tall hat. Two widows have paid to collect the same man and both are waiting at the first well.
+- Two widows paid for the same man. A second name in his hat entitles one to his bones and the other to his boots.
 - A gust scatters the hats. One family has put a reward inside the brim and six porters are chasing it towards the road.
 - A merchant wants his father sent out in a drover's hat. The drover's sons will have to pay the dead merchant's tolls if they claim him.
 
@@ -211,7 +211,7 @@ A camel carrying tea wears a funeral bell. A whole line of dead travellers has f
 ## Walk the bottom of the ford
 The Buried Bend | 8 | 3
 A whole caravan drowned at the ford back when the river ran above ground. This morning a channel opened in the sand. Go under the bank and ring the bell to lead the dead out before the sand settles or their families will have only empty coats to bury.
-- The last man clings to the driver who tried to save him. He refuses to let go until he hears the driver answer him.
+- The driver stops at the toll line under the bank. His lips are shut on the coin for his burial. He wants change.
 - A drowned ferryman roped the line together. He refuses to cut them loose until somebody pays the fare for every passenger.
 - The river has hollowed out the floor of the town well. If the whole line moves at once the sand will give way and drain the well.
 
@@ -299,6 +299,6 @@ Its rule: go out at sundown and answer his enquiry about the road ahead. He reme
 - The man is alive. {who} has been paying him to go round again so they can split the fee for each journey. The widow has found his wages in the bedding.
 
 # Corners
-- The rim of the well has a groove for each of the roads and a cup chained to the shortest.
+- A coffin seller files a little mud off the heels of a pair of shoes before showing them to a judge.
 - In the lee of the great jaw a barber shaves men lying down for half the usual fee.
 - A mound of worn heels marks the spot where the road is officially level for the next hundred miles.

@@ -6,12 +6,12 @@ One of the last three things goes wrong.
 Nalikera Port | Nettipuram | six narrow coconut mats | 1 | 12
 Who: Valli | A weaver of 48 with a cord round each toe. | She once slept on the lowest step.
 To: Raman | A thin man of 70 in a damp turban. | He takes rent from two families on his step.
-What: {who} shows {name} a mat. "See how the edge turns up to catch the spray. The Uppermost Household takes a bedding fee on every mat that comes up those stairs. Raman has six old sailors sleeping on bare stone till their pensions come."
+What: {who} rolls a mat round {name}'s feet. "The Uppermost Household counts a bed as a roof. Pay their bedding fee and you get a voice on the stairs. Raman's six old sailors sleep on stone. Tonight they vote on closing the bottom step."
 Hide: The mats serve as covers for baskets of fish. A second row of ties runs down the dry side.
 Looks: A boy on the hill counts baskets for the gate clerk. She feels inside each lid and likes a fish small enough to fry whole.
 - One sailor has sold his place to a woman with twins.
 - The fish seller wants his baskets back before the climb.
-- A strip of rotten fibre comes away in the hand.
+- The man taking the vote wants to see a sleeper on every mat.
 
 ## Breakfast in Silence
 Manalur | Ilanji | thirty opinions on palm leaves | 1 | 15
@@ -31,9 +31,9 @@ To: Balan | A broad man of 39 with cracked heels. | He wants his old street abov
 What: {who} taps a block for {name}. "The Tide Kindred charge for every handful that goes on their causeway. Balan's neighbours have paid once today. A wave took the lot before the tide turned. They need another offering to get the cattle home."
 Hide: The salt lies under stacks of sandal soles tied in pairs. Wet leather draws a white rim round each stack.
 Looks: The camel hands call out loads to a young clerk at the arch. He knocks the stacks together and will take a pair for his long walk home.
-- The lead camel goes down on its knees to lick a stack.
-- Balan has brought a whole street to help unload.
-- The White Soles offer twice the fee for half the salt.
+- The lead camel kneels. Her share of the offering is still on her back.
+- Balan's neighbours bring brooms. They mean to sweep their first offering back ashore.
+- The White Soles offer twice the fee for half the salt. Their footprints are on trial.
 
 ## A Call for the Cook
 Ilanji | Shankhapura | one small speaking conch | 1 | 11
@@ -50,23 +50,23 @@ Looks: A kitchen porter smells the stock on the climb. The school clerk at the g
 Nalikera Shell | Nalikera Port | twelve lengths of waxed cotton | 1 | 16
 Who: Uma | A nurse of 35 with red wrists. | She wants a berth as a ship's surgeon.
 To: Kannan | A rope maker of 47 with a bandaged arm. | He hires injured hands at half pay.
-What: {who} lets {name} pour water down a sleeve. "The rope hands wear these over their sores. Salt stays out and a man can work again. The Mooring Flock taxes anything cut for sailors by the armful. Kannan needs a dozen before the next ship sails."
+What: {who} wets {name}'s cuff. "Would you call that arm fit for work? The Mooring Flock taxes sleeves by the armful and lets the owner judge the arm. Kannan needs a dozen hands for the sailing. Make him judge them with the sleeves on."
 Hide: Strips wind round jars of medicine as padding. A warm thumb leaves a clear print in the wax.
 Looks: A runner from the quay checks the jar count. The gate clerk unrolls loose ends and wants a salve for the rash under his belt.
-- A jar has leaked and stuck three sleeves together.
+- Three sleeves stick together. The runner claims the tax on a coat with no owner to dispute it.
 - The Mat List have sold Uma's name to her employer.
-- Kannan demands a demonstration on a man with an open cut.
+- Kannan wants a hand to swear the sleeve works. A cured man can demand full pay.
 
 ## One More Rung
 Karkataka Ford | Mahanadi Watch | four long bamboo ladders | 1 | 20
 Who: Peran | A carpenter of 66 with a limp. | He cut the poles from his sister's marriage grove.
 To: Amba | A short woman of 43 with powerful shoulders. | She intends to take command at the next flood.
-What: {who} tells {name}, "The Ladder Kindred take a toll on every rung that reaches a lookout. Amba's people have to climb a wet pole to give the river height. Last flood they had the right figure an hour before anyone could get it up there."
+What: {who} asks {name}, "Who gets to order a village uphill? The first person to report the flood from the lookout. The Ladder Kindred take a toll on every rung. Amba's people can see the water from their beds. By the time they climb the pole it's in them."
 Hide: The poles form the sides of a cattle pen on a raft. The rungs have thumb marks where climbers grip.
 Looks: A raft boy counts cattle at the bend. A clerk at the water gate measures the rails and wants a quiet cow to lead his herd ashore.
-- One cow puts her head through and refuses to back out.
-- The river has risen past the landing where Amba waits.
-- Peran's sister comes down the bank with the grove keeper.
+- One cow climbs a rung. The clerk calls for the lookout toll.
+- Amba calls the height from the landing. The lookout calls down to ask who gave her leave.
+- Peran's sister claims the ladders as her children. The grove keeper has brought wedding cords.
 
 ## The Price of an Eye
 Ananta Shell Mandala | Muktadwipa | two painted glass eyes | 1 | 19
@@ -76,28 +76,28 @@ What: {who} tells {name}, "The Milk Saucer House insists on valuing a lost eye b
 Hide: Both eyes sit face down among counters for a counting board. Turn one over and the pupil looks straight up.
 Looks: A boat clerk copies the cargo list. Her brother at the reef gate plays a round with each passenger and lets a good loser buy him tea.
 - One diver has already claimed money for the missing eye.
-- The counters spill into a basket of live prawns.
-- A valuer offers to keep both houses at their old price.
+- A prawn grips a glass eye. The clerk insists on a game with the new player.
+- A valuer will spare both homes if the divers name him kin. His own sons left him on the quay.
 
 ## A Stitch Below Water
 Tamralaya | Tamralipta | sixty curved copper needles | 2 | 32
 Who: Nila | A smith of 37 with a leather apron. | She has promised a needle to each striker.
 To: Gopal | A bald diver of 50 with torn ears. | He cut the seams himself to delay a sailing.
-What: {who} tells {name}, "Gopal can sew a plank back under water with one of these. The Cold Nail seizes repair tools till the hull fee is paid. The crew have been bailing for two days and the owner went inland with the money."
+What: {who} hooks a needle through {name}'s cuff. "Gopal can do that under water. The Cold Nail keeps repair tools till the hull fee comes. The owner went inland with it. After two days bailing, the crew can claim a ship they save with their own hands."
 Hide: Each needle hooks a copper shingle to the next. The eyes show in a row under the overlap.
 Looks: Harbour patrols lift roof loads at the ferry and pull out fastenings at the gate. Their chief wants a patch for the hole above his marriage bed.
 - A sailor has gone ashore to fetch the Plank Buyers.
-- The ship settles on the side that needs sewing.
+- The crew ask whether a stitch put in by a stranger will cost them the ship.
 - Nila has stamped her full name inside each curve.
 
 ## Pain for the Wrestlers
 Nalikera Shell | Setubandha | three gourds of gutter water | 2 | 40
 Who: Mohan | A gutter cleaner of 31 with stiff fingers. | He carries his wife's labour pains in the smallest gourd.
 To: Devi | A wrestling mistress of 60 with a broken nose. | She means to dose the opposing champion.
-What: {who} tells {name}, "That water holds the pain washed off at the Rain Steps. Devi puts a drop on each wrestler's tongue to teach them to keep their grip. The bridge families banned it after a mason fell screaming off an empty cart."
+What: {who} asks {name}, "Whose pain wins a bout? Devi says anyone who can bear it deserves the purse. A drop from the Rain Steps settles that. The bridge families banned it when a mason recognised his own broken back in a champion's victory cry."
 Hide: The gourds hang as floats on a fishing net. A wet knot gives the hand that unties it toothache.
 Looks: Bridge patrols shake the floats at the bank and prick heavy ones at the arch. The youngest guard wants a wrestling bout against somebody his own size.
-- A dog bites through the cord and runs off howling.
+- A mason at the bridge offers to taste a drop and name the sufferer.
 - Devi's best pupil offers to empty all three into the river.
 - The Flat Trowels have laid their tools across the near span.
 
@@ -138,12 +138,12 @@ Looks: Seal boat patrols make crews change paddles offshore. At the landing they
 Setubandha | Karkataka Ford | twenty pairs of stout sandals | 2 | 24
 Who: Hari | A mason of 28 with a twisted foot. | He walked home barefoot from the ford.
 To: Radha | A potter of 49 with clay on her knees. | She breeds crabs in her old kiln.
-What: {who} tells {name}, "The bonesetter takes a crab on each sandal he lends. His cousins keep outside shoes off the flats. Radha wants twenty pairs for the women who carry clay. They spend half the low tide trying to catch their deposits."
+What: {who} shows {name} a bare heel. "A crab for each sandal you borrow. The bonesetter's cousins keep outside shoes off the flats. Radha wants twenty pairs for the clay women. They'll turn up shod and ask him what rent a crab owes for its shell."
 Hide: Each pair forms the floor of a crab pot. Lift the bait cup and the straps spring up.
 Looks: The mud patrol weigh pots on the flats and pull out false floors at the shrine gate. Their captain will take six live crabs for his daughter's wedding.
 - The Dipper Men insist on baiting every pot themselves.
 - A woman recognises her dead father's mark on the soles.
-- The tide turns while the patrol are counting legs.
+- The patrol calls the bonesetter to settle whether a crab can stand surety for itself.
 
 ## Letters Below the Gong
 Nalikera Port | Manalur | seven little trained mynahs | 2 | 38
@@ -160,11 +160,11 @@ Looks: Shore patrols whistle into fruit loads and the gate watch uncover cages b
 Muktadwipa | Tamraparna | two bronze house valuations | 3 | 66
 Who: Dinu | A valuer of 72 with a jeweller's lens. | He took both plates off his own doors.
 To: Kamala | A pilot of 36 with a bleached plait. | She owes the island houses three rescues.
-What: {who} tells {name}, "Our reef and the seal pilots are at odds. They melt down our price plates on sight. Kamala needs mine to pledge two houses for a salvage crew. My wife's boat is wedged under the old customs roof and there's air inside."
+What: {who} lays both plates at {name}'s feet. "My wife is breathing under the old customs roof. The seal pilots melt our reef's prices down on sight. Kamala can pledge two houses for a salvage crew if you get these to her while the knocking lasts."
 Hide: The plates line a cooking pan. Stew runs into the stamped figures and comes out in brown lines.
 Looks: Cultivators on seal boats heat metal with a touch offshore. At the gate they listen for expanding seams. One needs a valuer to price his share of a wreck.
 - Knocking from the wreck stops whenever the pilot dips her seal.
-- A creditor has already taken possession of the larger house.
+- A creditor claims the larger house. He'll lend it back if the crew brings up his household god.
 - The salvage crew want first choice of everyone else's cargo.
 
 ## The Hands of the Sick
@@ -182,10 +182,10 @@ Looks: Physician cultivators test travellers' signs at the rest houses and open 
 Chandraketu | Tamralaya | eight sheets of green copper | 3 | 84
 Who: Madan | A roofer of 51 with a scarred scalp. | He stripped a moon temple storehouse.
 To: Leela | A shipowner of 67 who walks with two sticks. | She has promised the crews shares in the boats.
-What: {who} tells {name}, "The Green Eaves reserve weathered copper for the city roofs. Leela needs it for awnings over the ferry decks. Yesterday the hot rain blistered three passengers. New copper draws the heat straight through till it grows a green coat."
+What: {who} shades {name} with a sheet. "The Green Eaves save old copper for city roofs. New copper lets hot rain through as steam. Three passengers burnt yesterday. Leela wants the ferry declared a house. Bring her a green roof before the judges cross."
 Hide: Each sheet curls round a mast under rope binding. Green grit gathers where the ropes cross.
 Looks: Copper workers with trained qi strike spars from a launch and listen again at the gate for a second note. One wants a free crossing for his entire workshop.
-- A gust strips the binding from the tallest mast.
+- The judge asks which end of a house on water takes the morning flour line.
 - The Kettle Daughters have bought the right to collect green scrap.
 - A temple mark shows where the first sheet bends.
 
@@ -193,12 +193,12 @@ Looks: Copper workers with trained qi strike spars from a launch and listen agai
 Mahanadi Watch | Matsya Lower Wall | six cups of flood silt | 3 | 58
 Who: Indu | A lookout of 22 with a loud clear voice. | She called the last flood a day too soon.
 To: Palan | A canal keeper of 64 with grey scales on his cheeks. | He wants the water turned towards his own mill.
-What: {who} tells {name}, "The House of Stern Water forbids outside river tests. Put this silt in a canal and it swims towards the first water of the flood. Palan needs to know which stone scale to lift before the fish market goes under."
+What: {who} asks {name} to tip a cup. "Watch the silt climb towards the flood. The House of Stern Water hears only its own river tests. Palan wants to try this at the scales while the fish sellers can still stand on their stalls to give evidence."
 Hide: The silt fills the hollows of six oil lamps. When the boat turns the little flames lean upstream.
 Looks: Canal cultivators rock the boats at the outer chain and float every lamp at the gate. One will pass a load for an early call from the highest lookout.
 - All six flames lean towards a crowded ferry.
 - A spirit demands a separate footprint for each cup.
-- The market folk have chained down the nearest scale.
+- The market folk chain down the nearest scale until Palan stakes his mill on the result.
 
 ## The Fallen Step
 Nettipuram | Nalikera Shell | one carved stone stair tread | 3 | 92
@@ -215,10 +215,10 @@ Looks: Healers on the road feel for pain through the poles. At the shell gate th
 Lohapattana | Nalikera Port | twelve water steel sail knives | 3 | 105
 Who: Kaveri | A smith of 59 with a ringing laugh. | She gave each blade the name of a drowned friend.
 To: Mani Das | A skipper of 38 with three fingers missing. | He means to cut loose a ship held for debt.
-What: {who} tells {name}, "A sailor caught in wet coconut rope has time for one cut. These will do it. The Mooring Flock bans blades that can part a hawser at a stroke. Mani lost three fingers waiting for a man with a saw."
+What: {who} sets a knife beside {name}. "The Mooring Flock says a ship in debt stays tied even if a man goes over in the rope. They ban anything that cuts it in one stroke. Mani lost three fingers. He's taking the question back to them at high tide."
 Hide: Wooden handles fit over both ends like short belaying pins. A line of patterned steel shows where they meet.
 Looks: Rope walk cultivators stretch a hair across each pin on the beach and at the gate. Their leader wants a blade bearing the name of her lost sister.
-- A handle comes off in a deckhand's fist.
+- A deckhand offers his wrist for the demonstration if the judges tie the knot themselves.
 - The Mat List know which ship Mani means to take.
 - One knife answers to its name by jumping clear.
 
@@ -259,10 +259,10 @@ Looks: House swordsmen make travellers sit at the ferry. The Plait Court splits 
 Tamralaya | Tamralipta | one hinge from the copper doors | 5 | 620
 Who: Revati | A founder of 71 with a copper thumb. | She cast the replacement a finger too short.
 To: Dev | A shipwright of 48 with peeling palms. | His family live aboard the first ship due through.
-What: {who} tells {name}, "The Cold Nail hangs anyone bringing pieces of the harbour doors back without a seal. Two founders still hang from the arch. Dev needs the true hinge before the doors swing shut tonight. The short one will drop a whole door on the boats."
+What: {who} asks {name}, "Hear the doors scraping? At dusk the short hinge will drop a door on the boats. The Cold Nail hangs anyone bringing harbour metal back without a seal. Two founders still hang there. Dev can fit the true hinge while the seal keeper eats."
 Hide: A clay stove surrounds the hinge. Through the draught hole one can see the great pin turning in its socket.
 Looks: Harbour executioners smash cold stoves on the quay and pour water on hot ones at the gate. Their cook will keep one burning for a share in Dev's yard.
-- The pin slides out when the stove tips on the gangway.
+- A founder's widow demands the pin to prove whose work brought the door down.
 - The Plank Buyers have paid to bring the closing hour forward.
 - Dev's family have sailed straight into the gap to hold it open.
 
@@ -292,22 +292,22 @@ Looks: A musician on the ferry tries the drums for a clerk at the gate. The cler
 Uttarmath | Nishachara Ford | six folding beds for letters | 1 | 17
 Who: Giri | A joiner of 47 with a narrow chest. | He measured the Courier Rooms through a hole in the wall.
 To: Lata | A courier of 35 with round dark spectacles. | She carries love letters for both sides of a feud.
-What: {who} tells {name}, "At the ford each letter gets a room of its own. The keepers forbid private beds because they charge extra to keep a seal off the damp floor. Lata has six letters with seals of salt. One wet night will open them all."
+What: {who} tucks a letter in for {name}. "The keepers charge a guest's rent for a letter and forbid private beds. Lata's six have seals of salt. One wet night on the floor and the whole ford can read what the families say to each other in private."
 Hide: The little beds fold into a writing desk. Six sets of legs show when the drawer comes right out.
 Looks: A lantern boy chalks furniture on the road. The night clerk pulls out drawers at the gate and wants a desk narrow enough for his wife's passage school.
 - The Bed Cord have tied a line to the drawer.
 - Lata arrives with a seventh letter wrapped in wet silk.
-- A clerk finds his own initials cut into a bed.
+- A clerk recognises his initials on a bed and demands the right to refuse a room.
 
 ## The Best Patch of Paving
 Tailapura | Somatirtha | four horns of mustard oil | 1 | 12
 Who: Sita | An oil seller of 58 with yellow palms. | She once held the best seat by the Rest Tank.
 To: Mohan Lal | A retired beggar of 80 with supple toes. | He intends to enter the ranks again under another name.
-What: {who} tells {name}, "The College of Dry Bowls takes a foot oil duty at the tank. Mohan teaches lame pilgrims how to get a day's walk back. He needs enough to rub their feet before the lesson or half of them can't get down the steps."
+What: {who} asks {name} to stand on the hottest slab. "The College of Dry Bowls charges duty on foot oil here. Mohan can give a lame pilgrim a day's walk back. He wants his class to cross the paving and collect the duty in person from the men who laid it."
 Hide: The horns go on a pair of wooden ox heads for a play. Their tips grow greasy in the sun.
 Looks: A road clerk lists the players. At the tank gate his aunt tugs at loose costumes and likes a seat where she can see the actors change.
 - One ox has been lent to a rival company.
-- A pupil slips and grabs the treasurer by the ankle.
+- A pupil catches the treasurer by the ankle and asks him to try the paving barefoot.
 - The Damp Rags have changed the dates on the stoppers.
 
 ## A Crust for the Journey
@@ -336,11 +336,11 @@ Looks: A porter checks the stools for roots along the approach. The book clerk l
 Kundavana | Varanasi | two bundles of jasmine screens | 1 | 20
 Who: Hari Das | A hermit of 73 with a carefully trimmed beard. | He lets his hut to three other hermits in turn.
 To: Asha | A lodging keeper of 45 who smells of smoke. | She has slept in the passage for a year.
-What: {who} tells {name}, "Asha has eight dying guests and every one wants a little privacy. The Kin of the Last Witness tax anything that hides a death from public view. These screens leave the face clear and give a man room to wash himself in peace."
+What: {who} holds a screen up to {name}. "See my lips? The Kin of the Last Witness tax anything that hides a death. Asha's eight guests want their last words heard. Every one would like to get washed without the whole street seeing how little is left of him."
 Hide: The folded screens pass as fuel for the pyres. Small brass hooks show at the ends of the sticks.
 Looks: Wood boys weigh bundles at the landing. The gate clerk cuts one binding in ten and would like a place on the list for a hermit's hut.
 - A guest wants both screens round a perfectly healthy visitor.
-- A pyre tender puts the first bundle on his shoulder.
+- A pyre tender claims the first bundle as a winding sheet. A guest asks to try it on standing up.
 - The jasmine makes a witness sneeze through the last words.
 
 ## The Shortest Petition
@@ -358,23 +358,23 @@ Looks: Petition writers count books on the road. The clerk at the slit gate fans
 Dantapura | Pishachipura | three brushes of elephant hair | 2 | 34
 Who: Kumar | An elephant groom of 42 with one bare foot. | He took the hair from the procession elephant.
 To: Rekha | A demon baker of 27 with flour on her horns. | She once exchanged her own prison mark for a debt.
-What: {who} tells {name}, "The Moonless Court bans a brush stiff enough to take chalk off a coat in one stroke. Rekha's night hands have been marked as debtors for eating their own bread. She wants the marks off before the money collectors come at moonrise."
+What: {who} brushes {name}'s shoulder. "One stroke. That's why the Moonless Court bans these. Rekha's night hands ate their own bread where a creditor could see them. He marked it as his charity. At moonrise he can sell their labour for the meal."
 Hide: The bristles poke out of three broom handles under loose straw. They spring straight back when bent.
 Looks: Bread patrols bend broom ends on the dusk road and strip the straw at the Closed Maw Gate. A guard wants a place beside the elephant next procession.
 - The Shoulder Brushes have offered to do the work for free.
-- The chalk comes off with a layer of cloth.
+- The chalk comes off on a scrap of sleeve. The collector says the scrap now owes him a shift.
 - A prisoner in a baker's apron joins the queue.
 
 ## Warm Beds for Bowls
 Kapalika Hold | Shonitakund | five slabs of kiln brick | 2 | 44
 Who: Rati | A kiln worker of 55 with ashy curls. | She fired the bricks with bones claimed by two families.
 To: Govind | A surgeon of 49 with a shaking chin. | He gives a free bed to every deserter he treats.
-What: {who} tells {name}, "The Basin potters have a ban on any bed for blood except their rented clay. Our bricks stay warm from the Ash Kilns all the way there. Govind can keep five bowls ready for soldiers whose officers have stopped paying."
+What: {who} warms {name}'s hands on a brick. "The Basin potters rent beds for blood. Let a bowl cool and the soldier's kin have to give again. Govind wants five bowls warm till dawn. The officers stopped paying when they found out how many mothers live close by."
 Hide: The slabs form the bottom of a bread oven on wheels. Flour on the floor turns brown overnight.
 Looks: Patrol cooks run hands under ovens at the camp and crack sample bricks at the gate. Their sergeant needs a warm bed for his own operation tomorrow.
 - A brick splits and a gold tooth rolls out.
 - The Bottom Marks have set up beside Govind's door.
-- A soldier insists on seeing the giver of the first bowl.
+- A soldier refuses the first bowl until his mother can show him both her arms.
 
 ## A Name for the Widow
 Shraddhapura | Rakshasa Bazaar | eight smoking wicks in shells | 2 | 30
@@ -391,12 +391,12 @@ Looks: Caravan guards count embers at the wells. Mask keepers pass censers down 
 Somatirtha | Nishachara Ford | two skins of Rest Tank water | 2 | 39
 Who: Anju | A bath attendant of 31 with rolled trousers. | She filled one skin from the foot spout.
 To: Keshav | A shadow escort of 56 with swollen feet. | He has taken double wages from two rival caravans.
-What: {who} tells {name}, "A wash buys back a day's walking. The Shadow Piers forbid tank water since an escort took three shifts and fell asleep standing up. Keshav's crew need it to get a wedding party across and be home before the ford shuts."
+What: {who} asks {name}, "Can a wedding guest owe a day that got washed away? The Shadow Piers banned tank water after an escort worked three shifts and fell asleep standing. Keshav needs the wedding across tonight. His men still owe yesterday to another party."
 Hide: The skins pad a pack saddle under a wool cover. The mule trots faster whenever the seams leak.
 Looks: Mounted patrols walk pack animals in circles before dusk. At the gate they press saddles with bare heels. One rider longs to dance at that wedding.
 - The bride has hired a daylight escort by mistake.
 - A tired mule bolts straight through the lantern line.
-- The last ferry has room for only half the guests.
+- The ferryman counts the rested feet as fresh passengers and wants another fare.
 
 ## A Fire Without Kin
 Varanasi | Kapalika Hold | one live coal from a pyre | 2 | 41
@@ -413,21 +413,21 @@ Looks: Cart patrols smell vegetables along the southern road and drive skewers t
 Uttarmath | Sudarshana | nine folding measuring rods | 2 | 26
 Who: Bina | A surveyor of 44 with a square jaw. | She made the short rule used by the Borrowed Inch.
 To: Lal | A plasterer of 52 dressed entirely in white. | He has built a room across his neighbour's roof.
-What: {who} tells {name}, "The Nine Eaves seize foreign measures to keep their nine rings even. Lal's street has paid for the same stretch of white wall three times. A rod that bends round a corner will show them exactly where the plasterers started counting again."
+What: {who} folds a rod round {name}'s elbow. "The Nine Eaves seize foreign measures to keep their nine rings even. Lal's lane has paid for the same corner three times. Follow the plaster round it and see which ring has been collecting rent on the other side."
 Hide: The rods serve as ribs in nine white umbrellas. Each joint has tiny numbers on the underside.
 Looks: Ring patrols open umbrellas at the horse trough and measure the spokes at the gate. A young thrower wants a straight splint for his damaged fingers.
 - The Returning Bracelets have arranged a sudden shower of sharp rings.
-- Lal's neighbour brings a ladder to watch the measuring.
+- Lal's neighbour brings a ladder and asks to have the air above his roof measured too.
 - The ninth rod falls an inch short of the others.
 
 ## Directions for Sale
 Black Banyan Ward | Kundavana | one bowl of painted directions | 2 | 36
 Who: Ravi Sen | A fugitive of 25 with a banyan leaf behind his ear. | He stole the bowl to stop his father following him.
 To: Tara Bai | A hermit of 69 with a yellow shawl. | She shelters witnesses in return for news of her family.
-What: {who} tells {name}, "The Home Sellers painted every turn to my mother's hut inside this bowl. The Order of the Shut Mouth bans maps of the jasmine wood. Tara wants to fetch Mother out before the men who drove us from home buy the route."
+What: {who} turns the bowl in {name}'s hands. "The Home Sellers charge by the turn. The Order of the Shut Mouth bans maps of the jasmine wood, so the buyers have to memorise the way over dinner. Get Tara to Mother before the men who drove us out finish eating."
 Hide: Curd fills the bowl to the rim. A painted arrow shows through as soon as the whey runs off.
 Looks: Wood patrols ask for a taste at the outer trees and wash bowls at the inner gate. One hermit wants a message carried to his married daughter.
-- A thirsty witness drinks half the curd in one mouthful.
+- A thirsty witness drinks half the curd in one mouthful and recognises the road to his own hiding place.
 - The Second Greetings have moved the first two path markers.
 - Mother has painted a fresh turn on her own bowl.
 
@@ -457,12 +457,12 @@ Looks: Night cultivators knock on loaves along the cart road and listen for teet
 Matrika-Nagara | Uttarmath | two strips bearing the word WIDEN | 3 | 100
 Who: Rohini | A sign writer of 48 with a steady right hand. | She tested the words on her landlord's purse.
 To: Suren | A mason of 37 with a broad chest. | He has promised the next street a way through as well.
-What: {who} tells {name}, "Uttarmath requires written leave for every change to a wall. The petition's still waiting. Suren has a funeral to get out of a lane that shrank overnight. Put these on the doorposts and the whole family can carry the bier together."
+What: {who} makes room for {name} on the bench. "Uttarmath wants written leave to widen a door. Suren's family applied while the dead man was still able to sign. Tonight the wall takes the lane. Put the words on the posts and let the whole family carry him out."
 Hide: The strips curl round two reed pens. The pen case grows a little wider each time someone shuts it.
 Looks: Wall cultivators measure baggage twice on the approach and slide it through a fixed hoop at the gate. One has a cupboard stuck halfway up his stairs.
 - The pen case splits the hoop in front of everyone.
 - A petition writer arrives with leave to widen one post.
-- The family have turned the bier upright and jammed it fast.
+- The family turns the bier upright. A clerk asks the dead man to renew his request in person.
 
 ## The Bowl Turned Over
 Shonitakund | Somatirtha | four bowls with two giver marks | 3 | 78
@@ -479,11 +479,11 @@ Looks: Beggar cultivators roll clay down the approach and catch it on bare palms
 Pishachipura | Shraddhapura | twelve loaves baked over medicine | 3 | 64
 Who: Kamini | A baker of 39 with flour in her plait. | She has put her savings into Black Medicine Row.
 To: Daya | A lamp lighter of 57 with a wheeze. | He sends money to a second family under a hired name.
-What: {who} tells {name}, "There's fever medicine inside each loaf. The Unfed Uncles ban jars at the remittance tables since a collector took a dose and slept through dinner. Daya needs the bread to reach twelve sick carriers who lose their wages if they leave their lamps."
+What: {who} breaks bread for {name}. "Fever medicine. The Unfed Uncles banned jars after a collector slept through dinner. Daya has twelve sick carriers keeping lamps alight so the dead can find their tables. If the men go home the families pay for the meal again."
 Hide: A crust seals each jar inside a larger loaf. Steam escapes through a neat circle of holes round the neck.
 Looks: Lamp cultivators draw steam sideways on the ferry and taste it at the gate. Their chief needs a dose for the fever that takes him every night.
 - One jar contains a sleeping draught meant for the collector.
-- A carrier's lamp goes out as the boat draws near.
+- A lamp goes out. The family at the table offers to keep it lit for the carrier's share of bread.
 - The Half Tablets have sent twenty men to claim twelve loaves.
 
 ## A Shadow in Daylight
@@ -545,12 +545,12 @@ Looks: Wall officers send masons to ride incoming carts and lever off steps at t
 Varanasi | Shonitakund | one dying witness travelling willingly | 5 | 850
 Who: Lalita | An advocate of 55 with a shaved head. | She bought the witness a public death and kept the receipt.
 To: Bhanu | A surgeon of 47 with a bloodstained collar. | He signed the officers' first purchase of soldiers' blood.
-What: {who} tells {name}, "The old paymaster wants to go. He saw the officers sell blood rights the soldiers kept for their mothers. The Red Apron Kin slit the throats of both men who brought witnesses from the public stairs. Bhanu needs him alive to name the buyers."
+What: {who} asks {name} to lean close. "The paymaster can still whisper. He saw the officers sell the blood their soldiers saved for their mothers. The Red Apron Kin killed both men who brought witnesses from the public stairs. Get him to Bhanu before his last breath belongs to the pyre crew."
 Hide: He rides under the sloping roof of an empty shrine cart. His breath stirs the fringe above the offerings.
 Looks: Army buyers thrust spears through bedding on the road. Basin guards lower shrine roofs at the gate. One buyer will take a promise to leave his wife's name out.
 - The paymaster insists on stopping to swear before two pilgrims.
 - Bhanu has been called away to the officers' barracks.
-- A mother walks beside the cart singing her son's marching song.
+- A mother sings her son's marching song. The paymaster names a buyer between verses.
 
 ## A Drink for the Bride
 Karavansara | Jalasreni | six skins of courtyard water | 1 | 12
@@ -567,32 +567,32 @@ Looks: A clerk follows wedding parties from the last well to the arch, counting 
 Renuvasin | Sudarshana | twelve lengths of stained cotton | 1 | 15
 Who: Hemant | A carter of 64 has white lashes and a raw nose. | He took the cloth off his own carts.
 To: Varsha | A roof worker of 28 has rope burns across both hips. | She means to hang the worst piece over the judges.
-What: {who} unfolds a corner for {name}. "See those brown streaks in the lime dust. That's what comes down on the women hanging under the eaves. The Nine Eaves ban dirty awnings on the outer ring. Varsha needs these to show the quarry owners why her crew coughs blood."
+What: {who} shakes a cloth over {name}'s hand. "The Nine Eaves ban dirty awnings on the outer ring. The quarry owners hold their hearings up there. Varsha wants them to spend the length of an argument breathing what her women breathe all day under the eaves."
 Hide: Each length makes a thick roll inside a clean bolster. Brown dust comes through the needle holes.
 Looks: A young toll writer walks back along the queue shaking out bedding before it reaches the ring. He'll trade places with anyone willing to face a particularly angry camel.
 - The Returning Bracelets have hooked a bolster off the cart.
-- A quarry foreman offers clean cloth for the whole crew.
+- A foreman offers clean cloth for the crew if Varsha lets him choose where the judges sit.
 - Rain brings out the quarry mark on every roll.
 
 ## The Last Lesson
 Ujjaya | Tasila | eight leaves of lecture notes | 1 | 11
 Who: Medha | A teacher of 90 follows the lines with a trimmed quill. | She can still recite every word in three tongues.
 To: Bakul | A pupil of 17 carries his father's spectacles. | He sold his place in class to pay for them.
-What: {who} shows {name} two drawings of a throat. "My interpreter left out how to open the windpipe. He sells that part on its own. Tasila admits only lessons with the interpreters' seal. Bakul tends the pass porters and last winter he watched three choke."
+What: {who} shows {name} two throats on paper. "Same lecture. See what's missing? My interpreter sells the cut that lets you breathe as a lesson on its own. Tasila admits only lessons with his seal. Bakul lost three porters last winter waiting for somebody who'd paid for both."
 Hide: The leaves serve as stiff backs for cheap fans. Against the sun every cut in the throat shows clearly.
 Looks: The gate scholar's assistant sits beside the pass road collecting errors from travellers and fanning himself with their fans. A new mistake about the pass earns his undivided attention.
 - Bakul's father has come to collect his son's fees.
 - A fan seller recognises the cuts as his wife's surgery.
-- The last leaf has stuck to a departing mule's saddle.
+- A porter offers to carry the last leaf through as a picture of his own scar.
 
 ## A Place Under the Tree
 Pushpusti | Chayapura | four trays of creeping jasmine | 1 | 16
 Who: Anil | A gardener of 39 has a split thumbnail bound in grass. | He grew the cuttings from a stolen branch.
 To: Rohini | A naga woman of 46 rests her coils in a wash tub. | She has bought the sunny side of the street for a song.
-What: {who} stretches a tendril across {name}'s palm. "A week and it'll cover a bed. The Nine Forks charge for shade and forbid any vine that runs from roof to roof. Rohini wants the whole lane covered before the next rent falls due. Her lodgers sleep by day."
+What: {who} lays a vine on {name}'s palm. "The Nine Forks charge for shade and forbid a vine to cross between roofs. Rohini's lodgers sleep by day. Give her a week and the whole lane will sleep under a single roof. Let the rent man come and count it."
 Hide: Loose flowers cover the trays of rooted stems. A tug lifts all the blossoms together in a mat.
 Looks: A timid rent clerk walks the sunny verge outside the gate asking gardeners to empty their trays. He will stand under a parasol for as long as anyone holds it.
-- A runner asks for a tray to replace a spoiled garland.
+- A runner wants a tray for a wedding. The bride brings the roof next door as her share.
 - The first tendril has taken root in the cart bed.
 - The Short Mats demand a share of next year's shade.
 
@@ -600,11 +600,11 @@ Looks: A timid rent clerk walks the sunny verge outside the gate asking gardener
 Kukkutapatha | Ashvaloka | thirty rounds of hard bread | 1 | 10
 Who: Hansa | A baker of 33 has a floury handprint on her back. | She wants the road contract her sister lost.
 To: Tarak | A stable lad of 14 wears boots stuffed with straw. | He has promised the riders twice as many rounds.
-What: {who} breaks a round for {name}. "It softens in the mouth. A rider can eat it at a gallop. The Grey Crupper bars all food from Kukkutapatha since the quarrel. Tarak's collecting supper for the riders who came in too late to get down before the oath stone."
+What: {who} offers {name} a round. "It melts on your tongue. The Grey Crupper bars food from Kukkutapatha. Tarak's riders have till sunset to swear they ate at his expense. Without that oath the stable can call them guests and keep their wages. They daren't stop to chew."
 Hide: The rounds sit on a cord between leather saddle pads. Crumbs fall from the centre holes at every bump.
 Looks: A new clerk at the oath stone trots beside incoming horses counting provisions. He'd welcome a quiet mount to practise getting down while it's still moving.
 - A Loose Girth rider offers to take supper on ahead.
-- The stable dogs have learnt to pull the cord.
+- The stable dogs pull the cord. Their keeper offers to testify that the stable ate well.
 - Half the riders have sworn to fast until paid.
 
 ## Names in Red
@@ -622,12 +622,12 @@ Looks: A court boy checks feet along the red road and wipes travellers' hands at
 Saltstairs | Brass Belly | one small brass bell | 1 | 20
 Who: Arati | A salter of 42 keeps turning her swollen wrists. | She filed the company mark off the lip.
 To: Achal | A deaf man of 69 sits barefoot on the infirmary floor. | He feels a bell through the boards sooner than anyone hears it.
-What: {who} lets {name} feel the weight. "The Brass Yoke Company took every little bell away after a false alarm emptied the auction yard. Achal needs one under the sickroom floor. The men who can't walk can pull a string when they need him to turn them."
+What: {who} sets the bell against {name}'s wrist. "Feel it? The Brass Yoke Company took every little bell after a false alarm emptied the sale. Achal needs one below the sickroom. A hunter too weak to call can make the floor tell him it's time to turn a bed."
 Hide: The bell serves as the foot of an oil stand. A fingernail under the rim finds the clapper loop.
 Looks: A clerk taps brass on the east road and again where newcomers practise the way out. He's anxious to find someone to walk the route with his blind father.
 - A bedridden hunter pulls the cord to draw Achal away from the medicine chest.
 - The company offers a reward for the missing bell's twin.
-- The oil stand starts ringing against a loose paving stone.
+- The oil stand rings against the paving. The auction guards start counting the beds they can carry.
 
 ## The Second Yard
 Ashvaloka | Karavansara | nine sealed flasks of well water | 2 | 26
@@ -644,12 +644,12 @@ Looks: Mounted yard guards pull brushes apart at the troughs and match seals at 
 Tasila | The Iron Kinnara War Monastery | two copper clinic numbers | 2 | 34
 Who: Ketu | A clinic porter of 29 has copper stains on both cuffs. | She has already sold one bed twice.
 To: Ratan | A veteran of 61 kneels on a folded coat. | He plans to go back over the pass himself.
-What: {who} tells {name}, "Those numbers buy two beds in Tasila. The brothers forbid reserving one before their surgeon sees you. He's away for the snow. Ratan has two porters whose knees split when they swore on the iron and he wants them down the pass today."
+What: {who} closes {name}'s fist round the numbers. "Two beds in Tasila. The brothers forbid booking one before their surgeon sees you. He's away for the snow. Ratan's two porters split their knees swearing on the iron. Unless they get beds today they'll be carried back to swear again."
 Hide: The discs are sewn into the knees of a prayer mat. The padding has two hard round edges.
 Looks: Brothers patrol the climb with a sample disc and squeeze every mat at the pillar. One needs help getting his swollen knee down to swear his own safe conduct.
 - The Rust Eaters offer to have both men seen at once.
 - A third porter produces a cuff with the same number.
-- The surgeon is coming down with a covered litter.
+- The surgeon comes down with a covered litter and claims the right to see his own patient first.
 
 ## The Wrong Moon
 Nandipura | Taihwa | three cakes of stamp ink | 2 | 38
@@ -666,10 +666,10 @@ Looks: Ferry patrols wet every bar of soap on the bank and check palms at the ga
 Suryapatha Spire | Pushpusti | five jars of cold spring mud | 2 | 24
 Who: Jyoti | A runner of 19 has a raw patch under her chin. | She ran the last mile with a stolen bundle.
 To: Kadamb | A flower grower of 72 has a stoop and quick fingers. | He needs the late crop to pay his pickers.
-What: {who} digs a bud out for {name}. "Cold mud keeps it shut for two days. The Sisterhood of Wet Wings banned the stuff because the Damp Knots use it to pass off stolen flowers as fresh. Kadamb's fields opened early. His buyers pay only for closed buds."
+What: {who} digs out a bud for {name}. "Two days shut in cold mud. The Sisterhood of Wet Wings banned it over the Damp Knots passing off stolen flowers. Kadamb's buyers pay for the pleasure of seeing a field open. His field opened while they were still arguing over the price."
 Hide: The jars carry floating wicks in a finger of oil. A dipped wick comes up heavy with grey clay.
 Looks: Relay patrols fish out wicks at every rest shed and tilt lamps under the arch. Their captain wants a garland that will last until his mother comes down from the Spire.
-- Heat has opened every bud in the test jar.
+- The test buds open. A picker recognises the scent she was paid to reserve for a funeral.
 - A picker finds her missing ear stud in the mud.
 - The captain orders all five lamps lit for a procession.
 
@@ -677,21 +677,21 @@ Looks: Relay patrols fish out wicks at every rest shed and tilt lamps under the 
 Ketu-Market of Red Dust | Sudarshana | six silver quarry tallies | 2 | 41
 Who: Manik | A masked clerk of 37 sneezes into his sleeve. | He bought the shares while the Sneeze Buyers worked the crowd.
 To: Mukta | A quarry widow of 63 carries a little hammer. | She intends to divide the pit among the surviving cutters.
-What: {who} lays the pieces out for {name}. "Each buys a sixth of the western pit. The Nine Eaves seize anything sold with that disputed crown. Mukta wants these in the hands of the cutters before the next hearing. With all six together they can shut the pit."
+What: {who} lays the shares before {name}. "A sixth of the western pit apiece. The Nine Eaves seize the disputed crown wherever they see it. Mukta needs all six at the hearing. If the cutters own the hill they can refuse to sell the stone above their dead."
 Hide: Each tally sits behind a little hand mirror. The silver knocks against the glass when the mirror turns.
 Looks: Quarry guards on the lime road prise backs off mirrors and weigh silver at the outer ring. One has a brother among the six men held for breaking auction benches.
 - A seventh tally comes up for sale before departure.
-- The cutters have voted to keep the pit open.
+- The cutters vote to keep digging until they find the last man on the pay roll.
 - Someone has scratched the Third Mask's private name across the silver.
 
 ## A Brother's Load
 Nandipura | Ashmaka | forty links of soft iron | 2 | 30
 Who: Usha | A smith of 45 has one white eyebrow. | She took the iron from a shrine railing.
 To: Nirjhar | A porter of 26 walks with his shoulders pulled back. | He cut his brother's chain himself for food money.
-What: {who} gives {name} a link. "Bend it with your thumbs. The Brothers of the First Stone allow only their own iron on a debtor's chain. The Short Chain robbed Nirjhar's brother at every shrine. If he comes in light they'll make him walk the whole circuit again."
+What: {who} lets {name} bend a link. "The Brothers of the First Stone weigh a debtor's penance in their own iron. The Short Chain robbed Nirjhar's brother at every shrine. Bring him enough to weigh out a full journey or he'll have to walk it over again."
 Hide: The links lace two ox collars together. A close look shows bright ends where the smith left them open.
 Looks: Patrols unyoke carts on the hill and pull at collar straps by the crawling lane. A guard with a lame ox needs someone to haul his grain up the slope.
-- The debtor has grown too weak to lift a full chain.
+- The debtor can barely lift his chain. A pilgrim asks to carry the part he owes for his feet.
 - A shrine keeper recognises the little flowers stamped on the iron.
 - The gate scales are short by exactly forty links.
 
@@ -699,12 +699,12 @@ Looks: Patrols unyoke carts on the hill and pull at collar straps by the crawlin
 Saltstairs | Cradle Ford | three rolls of waxed hide | 2 | 44
 Who: Dhruva | A hide turner of 50 has salt sores round his waist. | He kept the best strip for his own escape.
 To: Latika | A basket maker of 41 works with a knife between her toes. | She has promised free crossings to a rival company.
-What: {who} floats a scrap for {name}. "Even full of stones it stays up. The House of the Long Fare bans floating cradles because it charges by the bearer. Latika wants to send the wounded across on a rope when the bearers run for the smoke."
+What: {who} floats a scrap for {name}. "The House of the Long Fare promises passage to the living. When the smoke goes up the bearers run. Latika wants the wounded on a rope across the ford while they still qualify. The House seizes floating cradles to protect the bearers' fees."
 Hide: The rolls wrap bundles of split cane. Water beads on the inside where ordinary packing would soak it up.
 Looks: Ford hands wade out to wet the loads and peel cane bundles at the landing. Their foreman wants a cradle cut to fit his wife's crooked spine.
 - The Dry Drowners have tied a hook to the crossing rope.
 - One hide still carries the smell of its mate.
-- The first man across refuses to give back his cradle.
+- The first man across demands the cradle for his return journey. His wife is still waiting for a bearer.
 
 ## The Price of Silence
 Tasila | Kundavana | one jar of bottled greetings | 3 | 62
@@ -732,21 +732,21 @@ Looks: Cultivators on the tea road call witnesses by name and listen for answers
 Aster-Bridge City | Ujjaya | seven strips of marked silk | 3 | 76
 Who: Hemanti | A bridge guard of 40 wears her hair cropped on one side. | She slept through the longest shadow.
 To: Shashank | A dog keeper of 52 squints even indoors. | He bets on the hour his dogs start barking.
-What: {who} stretches the silk for {name}. "We marked the bridge shadow every noon for a week. The Three Noon Chairs seize measurements from the far cliff. Shashank wants the captains to see how far their tide tables are out before another ship leaves on bare mud."
+What: {who} unrolls the silk for {name}. "A week's worth of noons. The Three Noon Chairs seize shadows measured from the far cliff. Shashank wants the captains to lay these across their tide tables. The day the judges call shortest cost a ship a whole tide on the mud."
 Hide: The strips serve as leads for seven dogs. Each ink mark lies under a knot that slides when pulled.
 Looks: Star Lane cultivators measure shadows on the road and make knots undo themselves at the noon peg. Their youngest wants a dog that will wake him before sunrise.
 - Two dogs have traded leads in a fight.
-- The captains use different calendars for the same voyage.
+- The captains use different calendars. Both want the crew to give back the missing day in wages.
 - A Pardon Stitcher has sewn a prisoner's release into one lead.
 
 ## The Fifth Granary
 Vaishali | Rajagriha | five clay models of granary floors | 3 | 93
 Who: Bharat | A mason of 60 has grey dust in the folds of his ears. | He built a grain chute under the fifth floor.
 To: Kusum | A monastery cook of 38 has a burn across her cheek. | She feeds deserters with the grain she saves.
-What: {who} sets the models before {name}. "Pour millet here. See where it runs out under the fist of rock. The hill lenders forbid copies of the granaries. Kusum wants the monks to watch their missing grain pour straight into a lender's cellar before they dismiss her."
+What: {who} pours millet for {name}. "Watch it slip under the rock. The hill lenders forbid copies of the floors. Tomorrow the monks weigh Kusum against the missing grain and send her away owing the difference. She wants them to see which cellar fills when the granary empties."
 Hide: Each floor forms the base of a clay shrine. Loose grains click in the channels when a shrine tips.
 Looks: Cultivators follow spilled grain uphill and blow dust through hollow idols at the gate. One will spare a shrine if allowed to dedicate it to his grandfather in public.
-- The lender has sent men to brick up the cellar.
+- The lender bricks up the cellar and offers the monks the grain as a gift for the hungry.
 - A gate brother catches a loose sleeve on the smallest shrine.
 - The fifth model empties into the monastery kitchen instead.
 
@@ -754,22 +754,22 @@ Looks: Cultivators follow spilled grain uphill and blow dust through hollow idol
 Brass Belly | Saltstairs | eleven hollow beast teeth | 3 | 68
 Who: Hira | A packer of 27 has a wide gap between her front teeth. | She found the teeth in an Empty Bottoms drawer.
 To: Madhukar | A bone setter of 73 holds his cup with both hands. | He sold the sawyers dust cut with salt.
-What: {who} blows through a tooth for {name}. "Hear that whistle. The sawyers can tell a hollow jaw before they cut it if they learn the note. The Temple of the Salt Tear seizes loose teeth for counting. Madhukar wants his men trained before another jaw bursts under the saw."
+What: {who} blows a note for {name}. "That's a hollow jaw. The Temple of the Salt Tear counts every loose tooth against a hunter's share and takes it away. Madhukar wants his men to learn the note before they put a saw to another jaw full of hot gas."
 Hide: The teeth plug the ends of bamboo flutes. A player trying the lowest note gets a mouthful of salt.
 Looks: Temple cultivators whistle up the steps and listen for teeth answering at the foot trough. A former sawyer among them would like to hear the lesson himself.
 - The Buttered Knuckles have packed three teeth with fat.
 - A jaw on the counting bench answers from fifty paces.
-- The sawyers demand that Madhukar take the first cut.
+- The sawyers ask Madhukar to make the first cut to the tune he sold them.
 
 ## The Roots That Hold
 Post Forty-Seven | Cradle Ford | two mats of living yellow roots | 3 | 105
 Who: Gajendra | A digger of 49 combs fine roots with a fish spine. | He uprooted the patch that held the post's bank together.
 To: Vani | A ferrywoman of 35 has webbed fingers and a silver tooth. | She intends to grow a bank across the shallow channel.
-What: {who} asks {name} to pull the mat apart. "Those hairs grip wet stone overnight. The House of the Long Fare burns live roots because they clog the landings. Vani needs them under the houses on the bend. Last night a whole kitchen went downriver with supper still cooking."
+What: {who} has {name} tug at the roots. "They'll hold wet stone by morning. The House of the Long Fare burns them to keep its landings clear. Vani's neighbours watched a kitchen float away last night. They want their houses tied to the bank before the ford moves again."
 Hide: The mats lie under a layer of turf for the pack oxen. Yellow hairs creep round the basket handles.
 Looks: House cultivators feel for roots through the river mud and turn turf over at the landing. One has a house on the bend and wants his floor secured first.
 - The roots have fastened the two pack oxen together.
-- A Spare Tenant claims the patch came with his house.
+- A Spare Tenant claims the roots came with his house and offers a lease until the river turns.
 - The river has shifted and the landing now lies under Vani's house.
 
 ## The Mare Who Heard
@@ -787,10 +787,10 @@ Looks: Grey Crupper riders strip boots on the road and call the mare by her foal
 Ujjaya | Aster-Bridge City | one copper deed to the far abutment | 4 | 240
 Who: Kovid | A surveyor of 57 draws straight lines with either hand. | He sold the same ground to the Near Star Line.
 To: Mayuri | A porter of 30 wears a coil of yellow silk. | She means to charge her former masters for every crossing.
-What: {who} runs {name}'s finger over the names. "The porters bought the far end before the bridge was finished. Their witnesses swore it into copper. The Near Star Line has called in every copy for melting. Mayuri needs this one to stop them evicting the families sleeping there."
+What: {who} guides {name}'s finger along the copper. "The porters bought the far end while it still hung in the air. The Near Star Line says you can't live on air and wants every copy melted. Mayuri needs the witnesses heard before the families lose the ground under their beds."
 Hide: The copper bends round a drum under the skin. A hard beat leaves raised letters on the leather.
 Looks: Near Star swordsmen slit drums on the climb and hold copper over the crack to read both faces. One needs a bed on the far side for his pregnant wife.
-- The far guard denies leave to put the drum down.
+- The far guard demands a landing fee for the drum. The porters ask him whose ground it stands on.
 - A porter recognises his father's name among the sellers.
 - The copper starts reciting the sale when the drum is struck.
 
@@ -798,12 +798,12 @@ Looks: Near Star swordsmen slit drums on the climb and hold copper over the crac
 Cradle Ford | Brass Belly | one melon-sized beast core | 4 | 295
 Who: Rajani | A hunter of 54 has a wooden foot bound in hide. | She abandoned the wounded beast to save her son.
 To: Abhay | A wine seller of 47 pours to the brim without looking. | He has bought the debts of every surviving hunter.
-What: {who} rolls the core towards {name}. "The Brass Yoke Company claims every core from its trail. This beast died in the ford. Abhay has the auction buyers drinking in his tent tonight. A private sale would give the families enough to get their houses out of pledge."
+What: {who} rolls the core to {name}. "The Brass Yoke Company claims everything killed on its trail. This beast died in the ford. Abhay has the buyers drinking tonight. Sell it while the water mark still shows and the families can get their house keys back before the auction."
 Hide: A hollow stone cart weight holds the core in two halves of granite. The join sheds fresh grit on bends.
 Looks: Company hunters lift carts bodily on the trail and split suspect weights in the yard. Their leader wants the beast's jaw to prove what took his wife's leg.
 - The Empty Bottoms offer a tub already weighed and sealed.
 - A spear head in the core bears the company's mark.
-- Three hunters insist on opening the stone before entering the ring.
+- Three hunters demand the stone be opened to see whether the beast died breathing water.
 
 ## The Order to Stay
 Brass Belly | Post Forty-Seven | one roll of smoke orders | 5 | 620
@@ -842,34 +842,34 @@ Looks: A shy clerk counts utensils on the low bank and compares them with the ga
 Kukkutapatha | Kukkutagrama | one broody white hen | 1 | 14
 Who: Mayur | A breeder of 47 has a feather stuck to his sweaty forehead. | He taught the hen to sit on duck eggs.
 To: Tara | A shepherdess of 24 wears a patched red quilt. | She feeds the Long Note in return for stolen wool.
-What: {who} lifts a wing for {name}. "She'll sit through any noise. The Corn Gate Roost won't admit a bird that fails to call at strangers. Tara has a basket of eggs from her last good layers. Every time the watch birds cry out the sitting hens desert them."
+What: {who} lifts a wing for {name}. "The Corn Gate Roost tests every bird on a stranger. Fail to shout and you're out. Tara's hens pass every time. They run to the gate and leave the eggs cold. Get her this quiet bird before the last good clutch cools."
 Hide: She rides in a nest of wool inside a cap basket. Her warm breath mists the polished lid.
 Looks: A poultry clerk crawls along the queue in a sheep thief's quilt to test birds at the gate. He needs a convincing bleat from someone behind him.
 - A duckling pokes its bill out from under the wing.
 - The clerk borrows Tara's quilt for his next approach.
-- Every watch bird falls silent as the basket goes by.
+- The watch birds fall silent. The clerk asks whether the hen has lived here in a former life.
 
 ## A Floor for Two
 Deepa-Sreni | Godhuli | two bundles of soft lamp rushes | 1 | 17
 Who: Dipika | A wick maker of 70 has long nails stained yellow. | She has soaked the rushes in stolen butter.
 To: Keshav | A cowherd of 22 has slept in his boots. | He promised the same stall to two neighbours.
-What: {who} kneels on the rushes for {name}. "Feel how thick they lie. The Herd of the Bean Field bans lamp rushes in the byres after a fire. Keshav needs a bed on the paving outside his stall. Both cows are due and only one fits inside."
+What: {who} kneels beside {name}. "The Herd of the Bean Field banned lamp rushes in the byres after a fire. Keshav has both cows due tonight and room for one. If the other calves on bare paving the street can claim the calf. A bed makes it his stall."
 Hide: The rushes line two open baskets of beans. White wick ends stick out through the plaited bottoms.
 Looks: A clerk trails the evening herd to the wall, picking straw off baskets and sniffing for butter. He'll gladly spend the last mile riding a placid cow.
 - One cow has eaten half her bedding by dusk.
 - The Butter Ditch men recognise the scent of their missing stock.
-- A neighbour insists on lighting a lamp beside the stall.
+- A neighbour lights a lamp beside the bed and invites the fire keeper to say where the byre ends.
 
 ## Yesterday's Roses
 Palashapura | Pushpavana | six baskets of dried rose petals | 1 | 11
 Who: Pradip | A perfume boiler of 53 has bright pink cuffs. | He bought the petals back from a shrine sweeper.
 To: Malati | A flower seller of 64 keeps a wet rag on her neck. | She plans to bid against her own daughters.
-What: {who} crumbles a petal for {name}. "The scent comes back with steam. The Grandmothers of the Flags forbid yesterday's offerings on the cold stones. Malati needs these for the perfume auction at sunrise. The Turned Baskets took every patch she paid for and her fresh roses cooked."
+What: {who} steams a petal for {name}. "The Grandmothers of the Flags bar yesterday's gifts from the cold stones. Malati paid the Turned Baskets for shade and her roses cooked. She'll stake her place at the perfume auction on the judges knowing yesterday by smell at sunrise."
 Hide: The petals pack the gaps round bottles of scent. Each bears the little brown spot left by burning incense.
 Looks: A nervous flower clerk picks through packing on the approach to the flags and smells each bottle at the arch. He longs to send his sweetheart something in a real glass bottle.
 - A shrine sweeper asks for the return of a lost ring.
 - The grandmothers have moved the auction forward to dawn prayers.
-- A broken bottle has dyed the petals bright blue.
+- A broken bottle dyes the petals blue. The shrine wants the batch back as a miracle.
 
 ## A Dinner in One Piece
 Varanasi | Shraddhapura | one unbroken sandalwood name tablet | 1 | 19
@@ -908,32 +908,32 @@ Looks: A toll clerk walks along the ditch counting cane joints and tasting suspi
 Ikshuvana | Vetragrama | nine green walking sticks | 2 | 28
 Who: Vikram | A cane cutter of 40 walks with a stiff right leg. | The Second Limp paid him to fake a fall and he broke his leg.
 To: Harini | A pilgrim of 68 has both wrists wrapped in cotton. | She has paid a crowd to watch the trial.
-What: {who} bends a stick across {name}'s knee. "It springs back. The kiln hands forbid selling cane cut outside their appointed day. Harini wants nine pilgrims to walk down the wet steps together on green sticks. Her last baked one snapped and the seller blamed her weight."
+What: {who} bends a stick over {name}'s knee. "The kiln hands forbid cutting outside their day. Their last baked stick broke and they blamed Harini's weight. She wants nine pilgrims walking down the wet steps together on green sticks. Let the sellers weigh the whole procession."
 Hide: The sticks run through rolled sleeping mats. Fresh leaves push through the binding at the narrow end.
 Looks: Kiln patrols hang weights from poles on the road and scrape bark at the arch. One tester wants the name of the man paid to fall outside his shop.
 - Every crook bears the two notches that tell a paid bystander to fall.
-- The pilgrims insist on carrying the testers down with them.
+- The pilgrims agree if the stick sellers ride down on their shoulders.
 - One mat has been drying beside a kiln overnight.
 
 ## A Mouthful of Air
 Chatragrama | Churnapatha | twelve hollow reeds for breathing | 2 | 36
 Who: Nupur | A parasol maker of 26 has a reed tucked behind each ear. | She drilled the reeds with a stolen iron.
 To: Sharad | A grinder of 50 coughs into his apron. | He has been selling his healthy brother's breath.
-What: {who} draws air through a reed for {name}. "Push one through the mill wall and you can breathe clean air at the stones. The Buried Wheel bans holes since thieves drew meal through them. Sharad's crew spend half their wages buying a breath at a time from the Dark Leaf Club."
+What: {who} breathes through a reed for {name}. "The Buried Wheel bans holes after thieves sucked meal through the wall. Sharad's men buy clean air by the breath from the Dark Leaf Club. They want to blow the flour back in at the hearing and ask who stole what."
 Hide: Each reed serves as a parasol handle. Blow into the grip and the cloth lifts at the top.
 Looks: Mill patrols sound hollow poles against the leat wall and blow flour through them at the gate. Their sergeant wants an awning big enough to cover his whole shift.
 - The wall is twice as thick as Sharad remembers.
-- A club man offers a year's clean breath for the drill.
+- A club man offers a year's breath for the drill if the workers swear the wall is sound.
 - Flour blows out of a reed before it reaches the mill.
 
 ## The Thread in the Hem
 Padmavati | Mrinalapura | three spools of cut lotus thread | 2 | 42
 Who: Sagar | A boatman of 32 has green stains up his arms. | He ferried the pond thieves across for a share.
 To: Manjari | A winding woman of 55 wears brass rings on her toes. | She lent her own brass hand to her nephew.
-What: {who} holds a strand against {name}'s sleeve. "See that brass shaving. The Split Stem burns thread stripped by metal hands as soon as it enters town. Manjari wants to match these ends to the stumps in her pond before the buyers accuse her crew of selling the crop twice."
+What: {who} draws a strand across {name}'s cuff. "Brass. The Split Stem burns thread cut by metal hands. Manjari wants it laid against the stumps in her pond before the buyers arrive. A cut that fits will show where the thieves took the crop her crew must pay for twice."
 Hide: The spools fit inside three balls of coarse cotton. Brass filings work through and catch on fine cloth.
 Looks: Pond patrols trail silk scarves over parcels on the duckboards and unwind snags at the gate. A young guard will accept a lesson in drawing thread without killing the root.
-- A buyer wears a sash woven from the missing crop.
+- A buyer wearing a sash of the stolen thread demands the right to witness the burning.
 - The Brass Fingers have cut the last stumps below water.
 - Manjari's nephew is waiting with a file and a bowl.
 
@@ -944,7 +944,7 @@ To: Anil | A night porter of 60 has a pillow tied to his back. | He slept throug
 What: {who} floats a bowl for {name}. "It sinks in exactly the time our hymn takes. The Tank Bottom Court seizes clocks without its mark. Anil wants to float these beside the market clock tonight. The Spare Stroke have been ringing him out of bed an hour early for years."
 Hide: The bowls nest under a stack of dinner plates. Hold them to the light and two pinholes show.
 Looks: Market patrols pour water into dishes along Bronze Vessel Row and time leaks at the gate. A drummer among them wants a singer who can finish before his hands cramp.
-- Someone has stopped one hole with a grain of wax.
+- One hole is waxed shut. The dead of Late Market have asked for a night without end.
 - The market clock sinks before the first verse ends.
 - A bell sounds from inside the porter's rolled pillow.
 
@@ -963,11 +963,11 @@ Looks: Cellar patrols wash pots at the roadside and rub clay between wet fingers
 Ghantapura | Ajiravati Crossing | forty parcels of hot rice | 2 | 23
 Who: Sarika | A cook of 37 wears a bell on her ladle. | She wants the supper trade on both banks.
 To: Pavan | A ferryman of 28 has a round scar on each thumb. | He plans to put the inn wives off at the wrong bank.
-What: {who} gives {name} a parcel. "Still hot after half a day in the straw. The Stern Brothers forbid cooked food on the ferry. Loku steers sideways till everyone owes the inns for supper. Pavan's passengers have paid once already and he'll feed them before they set foot ashore."
+What: {who} unwraps a parcel for {name}. "Still hot after half a day. The Stern Brothers ban cooked food aboard. Loku steers sideways till the supper bell makes every passenger a paying guest of the inns. Pavan wants them ashore with rice on their lips to prove they've eaten."
 Hide: Straw surrounds the parcels in a chest marked for temple bells. Steam gathers on the iron hinges.
 Looks: Ferry patrols tip chests on the approach and listen for bells at the landing. The youngest wants a hot meal before going on the long crossing with Loku.
 - The Scalded Thumbs are selling fat beside the chest.
-- Loku has put all forty passengers on different boats.
+- Loku divides the forty passengers among different boats. Each boatman claims the first bite as host.
 - The temple sends six men to carry its bells away.
 
 ## A Clean Bowl
@@ -985,10 +985,10 @@ Looks: Ford patrols knock bowls together in the shallows and scrape the rims on 
 Pushpusti | Palashapura | seven combs of white wax | 3 | 64
 Who: Madhavi | A dyer of 52 has red palms and white fingertips. | She taught the Hollow Seals to cast wax over peas.
 To: Dinakar | A field hand of 34 has slept in his picking basket. | He means to collect rent from the slower families.
-What: {who} breaks a comb for {name}. "Solid all the way through. The Keepers of the First Heat bar outside wax to keep the rent in local hands. Dinakar's family paid in seals stuffed with red dust. They need good wax before the hillside opens or they'll lose the year's picking."
+What: {who} splits a comb for {name}. "Look for red dust. The Keepers of the First Heat ban outside wax. Dinakar's family paid the hillside rent in hollow seals. When the flowers open the keeper presses a hot thumb through each family's payment. They need solid wax by then."
 Hide: The combs lie between flat cakes of red dye. Warm fingers leave pale prints where the wax comes through.
 Looks: Cultivators melt samples in their palms along the hillside and sift the ashes at the gate. One needs a dyer to match the red of a coat his wife lost.
-- The hillside opens while the guards are changing shifts.
+- The hillside opens during the change of guard. Both watches put out their thumbs.
 - A pea rolls out of the first broken cake.
 - The rent collector has doubled the price for late pickers.
 
@@ -1012,18 +1012,18 @@ Hide: The jars hold a top layer of powdered chalk. A damp finger brings up black
 Looks: Kiln cultivators raise little dust storms on the scows and sort the grit at the landing. One was the potter's patient and wants a bottle for his own bedside.
 - A black thread round one jar bears two funeral knots.
 - One family comes with a magistrate and an empty urn.
-- The firing pit has room for only six bottles.
+- Only six bottles will fit. Both wards have sent a list headed Most Deserving.
 
 ## The First Curd
 Kshetrapala Watch | Kshiragrama | one crock of sour buffalo milk | 3 | 52
 Who: Achal | A herdsman of 27 has a white streak across his chin. | He washed the crock in a sick buffalo's trough.
 To: Nandini | A ward cook of 54 has a brass ladle on her belt. | She gave the last of Piri's curd to her mother.
-What: {who} shows {name} the thick skin. "A spoon starts a whole pail by morning. The Brass Calf Line forbids any starter except Piri's. The Second Cream skimmed the sickbed kitchen's milk so close it won't set. Nandini has eighty patients waiting for something they can keep down."
+What: {who} shows {name} the skin. "The Brass Calf Line lets only Piri start a pot. The Second Cream skimmed the sick kitchen's milk so close it won't set. Nandini needs a spoonful by dark. By morning eighty patients can tell the Line whose curd they kept down."
 Hide: The crock sits in a basket of fresh dung for fuel. Sour whey dribbles through the bottom when tilted.
 Looks: Cultivators warm milk on the dawn road and watch what thickens near the gate. One needs a cook to show him how to feed a father who cannot swallow solids.
-- The crock sets hard enough to turn out whole.
+- The crock sets solid. The kitchen wants it cut into portions before anyone can call it a starter.
 - Piri offers fresh curd in exchange for the cook's job.
-- The brass ladle has a little hole below the rim.
+- The ladle weeps whey at the rim. The Brass Calf Line pays tasters for a drop.
 
 ## A Shadow on Stone
 Jalasreni | Vrishchika Watch | six painted scorpion skins | 4 | 160
@@ -1040,11 +1040,11 @@ Looks: The breeders' mounted cousins strip footwear at every cairn and project s
 Patalakupa | Suvarnapatha | one coil of knotted gold wire | 4 | 265
 Who: Ratan | A wire drawer of 61 has two fingers missing. | He made the first false measure under threat.
 To: Kamala | A cord maker of 33 wears a dozen tight wrist strings. | She has bought back her father's debts at half their worth.
-What: {who} winds the wire round {name}'s wrist. "Each knot marks the weight of gold we paid at the bars. The Kindred of the First Bar ordered it melted. Kamala can lay the wire along their measuring cord and show every merchant how much extra the house has taken."
+What: {who} winds the wire round {name}'s wrist. "Each knot weighs what we paid at a bar. The Kindred of the First Bar want it melted. Kamala will wear it to the hearing and ask the merchants to loosen it with their measuring cord. Watch how much gold comes off."
 Hide: The wire runs through a pack saddle seam. The stitching holds its shape when the leather folds.
 Looks: House riders cut saddle seams on the gold road and draw loose threads over a touchstone at the bars. One will trade a safe passage for his sister's pawned wrist string.
 - The Barley Tailors offer a shorter way through the stable.
-- A merchant cuts off his own knot before the hearing.
+- A merchant cuts out his knot. His daughter asks for the gold that bought her father's silence.
 - Kamala finds the short measure begins at her father's mark.
 
 ## A Doorstep on the Canal

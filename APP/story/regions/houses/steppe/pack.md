@@ -295,5 +295,5 @@ Its rule: The first hunt the lodger leads after a night here must be for the old
 
 # Corners
 - Beside the pack saddles a hunter moves the ear holes up to the top of his sister's new hood.
-- Just behind the carvers a row of dogs follows the hand of the man slicing the tongue, all the way to his mouth.
+- The carver holds out a tongue. A dog waits for the old wolf to take the soft tip before he bites.
 - At the outer tip of the tents two old women tell each other their dreams through the fur of a sleeping wolf.

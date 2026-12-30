@@ -18,7 +18,7 @@ Looks: A reed pin fastens the slip to a much longer bill for floor space.
 Text:
 Paid out of ship's money at the foot of the black cliffs on the morning of the race. Twenty shares through the pipe into one blue pot. Tuma Vey saw it full and put her key on the cord. I saw the key go round. The pipe boy had his little foot up on the fourth handle to keep his balance.
 
-You can tell the master I have also paid for the length of mat the pot stood on while we waited for him to finish running. He came in last. I have his hat.
+I have paid for the mat too. The master came in last. He gave me his hat to keep me quiet about it. If you see him wearing it you'll know which of us got the first drink.
 
 ## For the dog | receipt for goods bought afloat
 Lies: ocean, Kindly Bay | wreck

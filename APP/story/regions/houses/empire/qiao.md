@@ -3,7 +3,7 @@ name: Qiao of the Leaking Roof
 order: clan
 size: small
 line: Nurse a Qiao through a fever and you might join the nobility. A ghost and a goat already have.
-creed: We take turns sitting up with the sick. You'll learn to bring a failing heart back to a steady beat with two fingers on a wrist. While you're there, write down who got out of bed to help. When the rich cousins arrive to talk about the inheritance, we'll have the names of the family handy.
+creed: A shoot takes after the stock that fed it. That's Wood as we teach it here. You'll learn to steady a failing heart with two fingers. While you hold the wrist ask who sat up last night. When the cousins come for the inheritance we'll have the family tree ready.
 law: Make sure everyone in our house has company at meals and at burial.
 trial: Spend a day and a night doing a job the family needs somebody to do. Convince the people you helped to keep you. Take the oath and you'll get a blue apron, a mat and your turn at answering night calls.
 host: a stout young woman with rolled sleeves and a streak of grey
@@ -22,17 +22,17 @@ wants: plants
 Dame Tao Mian | A potter of sixty-four with arms the colour of the red hills. She knocks on a jar before putting it under a leak and knows the maker by ear. | She holds the largest debt on the house. She has promised to forgive it when her son comes home from the siege. She knows Sanniang was with him at the end and cannot yet bring herself to ask.
 On the wet side of the red hills above Luzhen the potters of Buckets fire great red jars for the lotus growers. The seconds go up to the Qiao house, where there is work for all of them when it rains.
 - When the kilns cool the bearers put the beds of people with aching joints in the warm mouths until morning.
-- A woman in labour can call from any bend in the road and the potters will pass her call from kiln to kiln.
+- At the old foundling wheel the potters still oil the axle. It turns straight into the Duke's new pantry.
 - The grandest litters come after dark and leave with plain cloth drawn over the arms painted on their doors.
 
 # Places
 - house | Qiao of the Leaking Roof | Half a governor's country house stands above the kilns. On fine days a long line of white bedding flies from the rafters where the other half of the roof should be.
 - start | The Second Bed Inn | The landlord pushes two narrow beds together for each visitor. The second is for the person who has come all this way to look after them.
-- gate | The Asking Step | On a broad step outside the inn the people who need help sit facing the candidates. Towards dawn there are generally rather more of them on the first side.
+- gate | The Asking Step | The green lintel is low. A candidate bows to the woman who bore them and again to whoever kept them alive. Some go through at a run.
 - market | The Red Jar Steps | The potters set their best jars out to cool beside the medicine stalls. People waiting for a prescription sit with their backs against the warm clay.
-- hall | The Lying-in Hall | A double row of beds leaves room for a litter between them. The family hear complaints at the foot of the bed of whoever is least able to get up.
+- hall | The Lying-in Hall | At the foot of the sickbed the Wuma set out a spoon for the mother who bore the patient. The Qiao ask who last held it to his mouth.
 - mat | The Linen Walk | Retainers sleep between racks of folded sheets on the covered side of the house. Each mat has a dry end and an end that goes under the rack.
-- books | The Book of Visits | The shelves of case books run round three walls of a former dressing room. Every entry begins with directions for finding the house in the dark.
+- books | The Book of Visits | Case books cover three walls. The Duke buys a copy of every birth. Only the original gives the night road to the nurse beside the fork in the line of descent.
 - chamber | The Warm Cistern | For ten merit a sleeper can float all night in a covered pool fed by the hot springs of the caldera. The water takes the stiffness out of old injuries.
 - ring | The Quilt Court | At the end of the covered walk the potters spread quilts six deep over a floor of smooth red tiles. Patients watch the bouts from beds drawn up to the windows.
 - yards | The Litter Stair | The garden climbs in short steep flights between close walls. Bearers learn to turn a corner at a run with a full cup on the pillow.
@@ -47,8 +47,8 @@ On the wet side of the red hills above Luzhen the potters of Buckets fire great 
 - inn | Pu Qingdou | The Second Bed Inn | A retired bearer of fifty-two with a deep hollow in each shoulder. He still takes the heavy end when a litter comes in. | He gave his savings to the house in return for a bed when he can no longer work. He wants the promise written down before his hands give out.
 - mate | He Zaomei | The Linen Walk | A potter of nineteen with a short fringe and a clear, carrying laugh. She turns a patient in bed without waking them. | Her father cannot remember the way home. She wants to bring him here to teach the patients clay work while she earns enough to keep them both.
 - mate | Geng Shouquan | The Linen Walk | A thin boy of seventeen in an old soldier's quilted coat. He reads the directions for each call under his breath. | He has come from a rich family that dismissed his nurse when she went blind. He wants to find her before his brothers do and offer her his share of the forge.
-- mate | Bai Zhenlu | The Linen Walk | A man of thirty-six with a careful walk and the soft hands of a clerk. He eats very slowly for the sake of his companions. | He wrote the order that closed the paupers' ward where Ruolan died. He wants to ask her who was left inside when the doors were fastened.
-- master | Qiao Renji | The Warm Cistern | Sanniang's younger brother is forty-nine, narrow at the hips, with thick wrists. He warms his hands before touching anybody. | He turned down a place with the best burn doctors of Luzhen to come here. He will send them his best pupil if they take his patients too.
+- mate | Bai Zhenlu | The Linen Walk | A man of thirty-six with a careful walk and the soft hands of a clerk. He eats very slowly for the sake of his companions. | He wrote the order that shut Ruolan's ward. It gave every pauper a place with their kin. He has found the page where the ward itself was entered as her eldest son.
+- master | Qiao Renji | The Warm Cistern | Sanniang's younger brother is forty-nine, narrow at the hips, with thick wrists. He warms his hands before touching anybody. | Luzhen will take him back if he gives up teaching the lower art. He's sent them a drawing of the point that opened their dean's jaw at dinner.
 - master | Qiao Xuefen | The Litter Stair | A cousin of sixty in a guard captain's faded coat. She takes a short step so that even the lame can keep pace. | She commanded the engines that hurled the first stones over the town wall. She has sold her horse to pay for a roof over the beds her men broke.
 
 # Head
@@ -88,7 +88,7 @@ Sanniang parts a lock of {name}'s hair and asks leave to take it. All round the 
 The Lying-in Hall | Way of Life | 6
 She puts the pupil's hand under the hand of a sleeping patient. They learn to lend the sleeper a little strength at each breath and take their hand away before they need a bed themselves.
 Takes: Somebody who stayed for the first full night after the doctor said the danger was past.
-Says: "He slept through the night. Come and see how much of your strength went into that."
+Says: "Hear that little jump? That's Wood. Or else he's heard his wife's step. Send her out and try again."
 Forbids: Letting a patient believe they owe their life to the pupil.
 Leaves: She takes the pupil's next night watch so they can go home rested.
 
@@ -96,7 +96,7 @@ Leaves: She takes the pupil's next night watch so they can go home rested.
 The Warm Cistern | Way of Pressure Points | 7
 He floats in the pool and lets the pupil try to close his hand by touching the inside of his elbow. When his fingers close he asks them to open just the one with the ring.
 Takes: Someone who got a clenched hand open without prising at the fingers.
-Says: "My sister still wears the first ring I got off a swollen hand. Ask her to show you the mark."
+Says: "They put us on the lower shelf. Just where a man with a locked back can reach."
 Forbids: Stopping a person's voice to make the work easier.
 Leaves: He draws the places still unsafe to touch on his own arm and lets the pupil copy them.
 
@@ -112,7 +112,7 @@ Leaves: She takes the heavy end and walks the pupil back to the inn where they f
 ## Someone to take the key
 The Red Jar Steps | 5 | 1
 To become a Second, find a person a dying potter will trust with his kiln until his daughter comes home. Get the key into that person's hands before the evening firing or the whole yard loses its wages.
-- His daughter came home last week. Her father will see her again only if she sends away the wife who brought her back.
+- His daughter brought a wife home. The kiln guild allows a daughter one share of clay. Can they claim two?
 - The only man who knows the firing stole the last batch. He will repay the yard if allowed to work for his meals.
 - The potter has promised the kiln to his nurse in return for a year's care. She has the promise in his own hand.
 - The potter can no longer speak. His lads know how he signals yes with a finger, but his fingers are stiffening in the cold.
@@ -120,7 +120,7 @@ To become a Second, find a person a dying potter will trust with his kiln until 
 ## The second grave
 The Double Garden | 6 | 2
 Nobody has claimed a dead bearer's body and his grave already lies open. Earn your place at the table by finding someone willing to lie beside him. At dusk the creditors will take back any unused burial ground and sell it to the town.
-- A woman brings a lock of hair from his wife. Her second husband comes with a knife to get it back.
+- A Wuma guard offers his hair. His charge has bought the right to all of him down to the nails.
 - His partner of thirty years is willing. The man's sons will stop feeding him if he gives up his place in the family tomb.
 - The other bearers offer a little hair apiece. The creditors insist on a whole grave and have brought a buyer.
 - A stranger arrives with the other half of the dead man's pay tally. She wants the grave for herself and his pension for her son.
@@ -133,7 +133,7 @@ Follow the rain along the rafters and put jars under the new leaks before the ni
 - One slow drip finds the only pillow long enough to support a broken back. The bearers take turns holding the patient's shoulders up.
 ## Milk the Keeper
 The Creditors' Parlour | 2 | Animal Handling
-Milk the goat who holds the office of Keeper of the Nursery before the creditors come to count the morning yield.
+Milk the Keeper before the Duke's man tries to get a thumbprint from her for her grain.
 - There is a cup left for the oldest patient. He asks {name} to sit with him and shares it exactly in half.
 - A hoof goes through the paper screen. The creditors see the nursery beds behind it and demand rent for the second room.
 ## Turn the litter
@@ -161,7 +161,7 @@ After the lamps go out Ruolan comes to the foot of the bed of the person who suf
 The Creditors' Parlour | 3 | 1
 A great lady who paid for the beds in the hall has come to {master} through the back door. She needs a bed herself tonight. Get the creditors out before her bearers take her home to the husband who broke her arm.
 - Her husband holds the debt on the parlour. His agent will leave if the lady gives him the deed to her own farm.
-- The creditors have given the room to an old man who paid in advance. He offers to share if somebody can keep the lady's guards outside.
+- Her daughter has brought a Wuma tasting spoon. An offer of lifelong service will get the guards inside as kin.
 - The lady's eldest daughter sits among the creditors. She will empty the room if her mother agrees to bring a charge in the morning.
 
 ## A meal before the journey
@@ -189,7 +189,7 @@ Two bearers have waited since morning for a paying patient and neither can leave
 ## Make the seal last
 The Creditors' Parlour | 3 | 1
 The family seal is cut from soap. Get the creditors to accept one impression for all their receipts before the damp takes the last of the writing off it. Without proof of payment they can charge the house twice.
-- One creditor wants his name kept off a common receipt. He told his mother he gave the money to the Qiao outright.
+- The Duke's agent brought soap for every bed. He'll accept the seal if his name goes on the nursery.
 - The potters have brought a new seal of fired clay. They want their son's name on the family register in return.
 - A collector is wetting the table with his sleeve. His master has promised him a dry room upstairs if the house defaults.
 
@@ -210,7 +210,7 @@ A lord who came for treatment in secret has died in the night. Keep both sets of
 ## Get the beds across
 The Litter Stair | 7 | 3
 Rain has loosened the last stretch of roof over the beds. Carry six patients up the garden stair to the covered terrace before the beams come down. There are four bearers and one sound litter.
-- A creditor has taken the litter poles as security. He will give them back if his wife goes up first from the next ward.
+- The poles belong to the Duke's lying-in service. A bearer who calls out the old birth cry can have them. The Duke is in earshot.
 - A wounded man held the stair for the besieging army. Two bearers recognise him and refuse to lift until the other patients are safe.
 - The terrace is full of people from a fallen house. The potters will have to give up a winter's work to clear the drying sheds in time.
 
@@ -302,5 +302,5 @@ Its rule: However great the person who comes to the back door at night, the tena
 
 # Corners
 - Under the lowest kiln arch a line of bearers' shoes dries with the heels turned towards the fire.
-- On the bend below the inn a potter has set a red jar on its side for callers to speak into.
+- A boy practises drawing forks in a pedigree with the split end of a willow twig.
 - A little boy at the litter stand paints over the coats of arms on hired chairs and washes them clean at dawn.

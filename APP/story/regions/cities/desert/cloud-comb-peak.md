@@ -11,7 +11,7 @@ trades: Trade dry wool for a stoppered mouthful of cloud above the abbey bridge.
 
 # People
 - Zeri Ketu | Sideways Fold | At 57 the head of the Thorn Fold has a burn the shape of a spoon. She starts every bargain with a sigh. | She needs another pair of hands to bring a lame ewe down the inside of the cliff. Anyone bringing a thorn rake can earn 5 CC before dinner.
-- Sumi Bari | Stopper Drop | At 51 the head of the Drop Cousins has a dark patch under one eye. He likes to finish other people’s sentences. | He is teaching a niece how to find a buyer for corks too small for medicine flasks. Anyone bringing a cork knife can earn 5 CC before dinner.
+- Sumi Bari | Stopper Drop | At 51 the head of the Drop Cousins has a dark patch under one eye. He cuts corks to fit the ears of sleeping bearers. | He is teaching a niece how to find a buyer for corks too small for medicine flasks. Anyone bringing a cork knife can earn 5 CC before dinner.
 - Tomu Vanu | Rain Sleeve | At 32 the errand runner has one red eyebrow. She shakes hands with both hands. | She has just heard that a dry hand reaches out halfway through the fall. For an independent account Tomu Vanu will give up a bed for two nights.
 - Yeri Uru | Egg Shelf | At 59 the cook wears a strip of green felt round the head. He keeps count on bare toes. | He has lost a morning’s pay arguing that the eggs arrive stone cold with the yolks still hot. Anyone who can settle it before supper gets a boiled egg and 3 CC.
 - Yal Dal | Stopper Drop | The message runner is 30. She has a little beard of white hairs on the chin and saves the joke till everyone has gone. | She is asking who brought in a lock of black fleece. Bring word of its history before the day ends and collect a bottle belt and two coppers.
@@ -54,8 +54,8 @@ Since: A net now runs under the bottle boards.
 
 # Matters
 ## Someone has run all the way from Rain Sleeve to tell {who} that a dry hand reaches out halfway through the fall. They want a second opinion. They ask {name} to go through the sleeve with a loop of wool in the company of Tomu Vanu. The pay is 4 CC and a shepherd’s hook. If nobody goes, the monks will cut the sleeve loose.
-- A monk has opened a way from his cell to the sleeve. A neighbour saw it from the far side and kept quiet.
-- A torn glove on a springy branch catches every passing coat. Ask the last person there before breakfast for the rest.
+- A monk cut through from his cell. He tests passing wrists for fever. His own family hid it till the end.
+- An old comb glove hangs on a branch. The last tenant's hand is still in it. The lease ran out in a storm.
 ## Someone has run all the way from Egg Shelf to tell {who} that the eggs arrive stone cold with the yolks still hot. They want a second opinion. They ask {name} to follow the gutter down with an egg in each pocket with Yeri Uru. They have put aside 4 CC and a bottle belt. If the matter stands till supper, the lower ledge will stop paying for breakfast.
-- The gutter dips through a pocket of ice near the bend. The first customer of the day can swear to it.
-- The cook packs hot yolks in cold shells left from breakfast. Ask the last person there before breakfast for the rest.
+- The ice bend takes the heat off the shell. A healer rents that stretch to cool water for the fever tents.
+- The cook sets hot yolks in cold shells. Her father taught her after he died. His living recipe killed a man.

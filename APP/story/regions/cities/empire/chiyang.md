@@ -38,8 +38,8 @@ trades: Spend a lump of salt on a length of living creeper and have it woven int
 # Powers
 ## Dawn Tanglers
 a company of cutting families | fresh creeper sap | Huang Pengju | 5
-The foremen measure the daylight cleared by each knife company. Huang buys the wet ends by the armful and pays the cutters out of the first pressing. A red line down the inside of a cup shows the depth a Danpu painter will accept.
-Secret: Huang needs the dripping ends back from Wall Loop before they take root in the stands. His last payment from Danpu went soft in the rain. He has promised the next pressing to his creditors and hired men to take the seats down at dusk.
+The foremen measure the daylight cleared by each knife company. Huang buys the wet ends by the armful and pays the cutters out of the first pressing. A red line down the inside of a cup shows the depth a Danpu painter will accept. At dusk men come for the dripping ends.
+Secret: The Huang salt cousins want the public climbing rights. Huang owes them the next pressing since the Danpu payment went soft. Wall Loop can keep the seats if the dripping ends come down before dusk. A rooted stand belongs to the Sun.
 Against: Wall Loop | Li wants another day of growth on the practice wall. Huang has already paid the cutters for a season of leaving that strip alone.
 With: Sting Kitchen | Cai sends breakfast to all eight presses before the knives come out. The cutters pay him in sap for sealing the handles of his pots.
 
@@ -87,11 +87,11 @@ With: Hollow Palm | Duan's players take the best salt and play loud enough to co
 - Eight kitchen boys have turned the handles of their pots towards the yard and two hundred men are trying to get their knives into the racks at once.
 - A Mang guide from Bandage has come to collect his lifetime salt and is listening to the sacks to find the one a mouse has got into.
 - A honey jar has left a round dark patch on the hot landing and a duty clerk is measuring how much was lost before weighing.
-- The boy at Knuckle Stone is trying to sell two halves of a lump to men sitting far enough apart to miss the join.
-- A painted hand has appeared on the wrong trainer's door and both houses have sent out cards accepting the pupil.
-- A drummer has taken his skin off to dry and a row of pupils are breathing in time to the drops falling from it.
+- Wood climbs even a red wall in Chiyang. A steward cuts loose the seats whose tendrils have died between bouts.
+- A cutter saves the creeper that dropped him. His friends sell his seat and he watches the bouts through a drain.
+- The Sun bell for the old ground rings under a new floor. A whole row stands to let the bellman out.
 - The carrier from Danpu has put a paper roof over his salt and is standing under the eaves of it with his head bent sideways.
-- A man in a high loop has put a lid on his rice bowl to keep out the insects and the seat has taken hold of the handle.
+- To praise a host’s courage here you ask him to hold the end of your vine while you lean out to cheer his opponent.
 - At the lower blade pool a barber has just called the number of a knife that came back with three different men claiming the same cut.
 
 # Schemes

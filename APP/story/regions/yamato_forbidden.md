@@ -58,7 +58,7 @@ Take: Pick one ripe pod for a year's wages. A split pod drops its seed deep into
 See: A file of hunters in straw capes crosses above a gorge. Far below them a file of giants feels along the far wall. At each step a little more rock falls away.
 Stop: The hunters are cutting a road for a banished lord. Their giants sweep the ledge below clear of people along with the rubble.
 Through: Join the file by taking a turn at the exposed head. Swing across the gorge on a giant's straw fringe or buy a halt with peas for the lord's hungry household.
-Take: The foreman carries a grant to all the farms below. He leaves it in his cape while he climbs.
+Take: The foreman's cape holds the grant to all the farms below. His own farm has gone to the lord's horse.
 ### The Wolves Underfoot | 13
 See: Wolves lie with their noses on the snow above a frozen lake. Their white likenesses lie across the ice. Between the great jaws a hunter's wife is cutting her husband's coat free of the teeth.
 Stop: The wolves wait for somebody to run. The first bound of the pack drives the white jaws through the ice into deep water.

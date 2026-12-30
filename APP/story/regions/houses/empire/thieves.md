@@ -3,7 +3,7 @@ name: Caravanserai of Honest Thieves
 order: sect
 size: middling
 line: They'll tell you in writing what they'll steal tomorrow. For a little extra they'll escort it home safely today.
-creed: We give our victims a full day to catch us. If they can hang on to the goods after that, we bow and leave empty-handed. You'll practise in the inn at supper when everyone there knows which purse you're after. Get good enough and you can steal the strength out of the arm that's about to hit you.
+creed: Sand will tell you where a caravan went. The Hidden Eye will tell you what it's carrying. For a living you need the low art of getting a man's hand out of his pocket. Write him a nice letter about tomorrow's theft. By supper he'll be reaching for the price of a guard.
 law: Tell the owner in writing exactly what you'll steal a day before you steal it.
 trial: Hand over your sandals and give the house a day's written notice. Steal them back before sunrise with the whole household watching. You'll earn a coat with inside pockets, a mat and a share of the day's letter writing.
 host: a pink bald gentleman in a coat buttoned down the back
@@ -22,32 +22,32 @@ wants: relics
 Shao Water Aunt | A very small woman of 66 who sits astride the well beam with a great ring of cups up one arm. | Somebody has given her notice for the theft of the well bucket. She needs a spare before tomorrow or the next caravan will have to buy water from her brother.
 Caravans from Huangjing pay the first price for water and the second for a guard. For the third the thieves take one agreed item and protect everything else all the way to the next well.
 - Merchants tie the receipt for their first robbery round the lead camel's neck and the other robbers raise their hats.
-- Every bride gets a padlock from each of her parents and a key from somebody who wishes to remain a friend.
+- Every beast gets a drink at the toll trough. The toll man still takes the water back out for the ferry.
 - Merchants who paid for a watch sit under an awning to complain about guards who fell asleep.
 
 # Places
 - house | Caravanserai of Honest Thieves | A square of honey-coloured brick with a gate at each corner and three storeys of little doors. Half the doors open on the road and charge travellers by the night.
 - start | The Unmolested Guest | Candidates sleep on white pillows on a dais. The innkeeper oils the boards at night so he can see in the morning who went barefoot to which bed.
 - gate | The Parting Stool | Candidates sit beneath a camel rib to sign their sandals over to the house. On the back of the deed they give notice that they will steal them back tomorrow.
-- market | The Afternoon Recovery | Tables of goods on view between the hour of their loss and the evening departure of the caravans. Buyers and former owners get in for half a copper each.
+- market | The Afternoon Recovery | Revenue lets the road by the hoof here. A camel going out with all its gear and coming home naked costs the guard captain his profit for the week.
 - hall | The Porch of Thanks | The clerk hands out duties folded into fans. At hearings the accused watches the pool behind the judge for the reflection of anyone approaching from the rear.
 - mat | The Open Dormer | A sleeping gallery over the main gate. The newest mat lies across the opening for the luggage hoist and is rolled up on the arrival of each caravan.
-- books | The Specimens of Penmanship | The best notices of the last hundred years hang here in long pairs, with a nail between for the article in question. One nail supports an entire city gate.
+- books | The Specimens of Penmanship | A hundred years of notices hang beside the things stolen. Examination candidates copy the hand under a city gate held up by one nail.
 - chamber | The Stolen Breeze | A thief stole the north wind from a pass in the Cold Commandery. For twenty-five merit a pupil can spend the night breathing against it until they can stop the draught with a breath.
 - ring | The Courtesy Carpet | A border of blue hares runs round the carpet. Fighters start in the middle and each tries to make the other touch the hares with a knee.
 - yards | The Crowded Passage | Disciples in their best coats go up and down a passage just wide enough for two. At the turn each names what went by in the other coat.
-- kitchen | The Divided Kid | A roast kid turns at the head of the table. The carver keeps his knife on a chain since the evening he had to pull the whole beast apart by hand.
+- kitchen | The Divided Kid | The Office of Small Regrets always gets the neck. Hosts are careful to leave the bell on. It rings all through the carving.
 - more | The Guest's Strong Room | Behind a good iron grille the guests sit on their bales and play at dice. A thief who wants to get in has to be proposed and seconded.
 - more | The South Dial | A bronze sundial stands in white sand. Thieves here can steal even a shadow. At noon the keepers rake up abandoned shadows and peg them on the wall for their owners.
 
 # People
 - host | Master Bu Politeness | The Parting Stool | A pink man of 57 with the placid manners of a court eunuch. He buttons his coat behind by inclining his head to a bystander. | His shadow used to do up the buttons on his back. A pupil stole it after slipping the notice under his tongue in his sleep. He wants it back before winter.
-- clerk | Qian Shoufen | The Porch of Thanks | At 29 she has a very high forehead and the habit of touching people's elbows when she tells them good news. | She has been giving her father's caravans free guards. A merchant whose son died on an unguarded road has asked to see the duty lists.
+- clerk | Qian Shoufen | The Porch of Thanks | At 29 she has a very high forehead and the habit of touching people's elbows when she tells them good news. | The Office used to take the guard on a quiet road. A ringing bell buys safe conduct for the family named on it. She has put her father's name inside every one.
 - judge | Lady Giftwrapping | The Porch of Thanks | A widow of 75 with a heavy jaw and a choice of six silk parcels on her knees. She unwraps one for each visitor. | The parcels hold the six things she failed to steal from her husband. She challenges pupils to steal them from her so she can see where she went wrong.
 - inn | Plum-Stone Wei | The Unmolested Guest | A slender man of 44 with a walnut stuck in each slipper to keep him awake. He asks after the health of one's luggage. | A tracker pays him for every footprint he takes from the oiled boards. He has recognised his daughter's print on a warrant and wants to buy it back.
-- mate | Lu Little Latch | The Open Dormer | A stocky boy of 18 from the post road, with thick spectacles and a mania for putting his friends in touch with each other. | His brother has just been made a guard. He wants two witnesses to say he delivered yesterday's notice before his brother took up the watch.
+- mate | Lu Little Latch | The Open Dormer | A stocky boy of 18 from the post road, with thick spectacles and a mania for putting his friends in touch with each other. | His brother took the watch yesterday. Two witnesses saw him deliver notice first. Both rode on the mail cart and will want the post rate for coming back.
 - mate | Yasmin of the Dry Well | The Crowded Passage | A camel dealer of 31 in handsome mourning clothes. She has a great deal of room in her sleeves and likes to show it. | She paid the third price and surrendered a bale of silk. Then riders took her husband too. She wants the house to pay his ransom.
-- mate | Pleasant Gou | The Open Dormer | Fourteen, very upright, a petition writer's daughter with an inkstone on a strap. She laughs at the right places in letters. | She wants somebody to read her notices aloud at the well. Her hand is so fine that men keep the letters unopened to sell the envelopes.
+- mate | Pleasant Gou | The Open Dormer | Fourteen, very upright, a petition writer's daughter with an inkstone on a strap. She laughs at the right places in letters. | She writes to the drivers in their own rude hand. Her father broke her fine brush over it. Now they read her notices aloud all along the road.
 - master | The Sand Guest | The South Dial | A heavy man of 60 in a yellow hood. He takes up two seats and shakes the sand out of both cushions before sitting. | He sold his share in a caravan to pay for lessons. His brother drives it still and he wants a place beside him before they are both too old.
 - master | Madam Two Sights | The Guest's Strong Room | A short woman of 48 who looks over both shoulders in the course of a bow. Her right eye has a square pupil. | She can see through the keyhole of her childhood bedroom. Her brothers have rented it to the Jade Curtain and she now knows which merchants pay for murders.
 
@@ -87,7 +87,7 @@ The Crowded Passage | Way of the Scoundrel | 12
 He takes a pupil by the arm and introduces them to everyone in the passage. At the far end they have to work out which of their new friends has their purse and ask for it back without giving offence.
 Takes: A caller who has talked a man into taking back the wrong purse and come back to put it right at a profit.
 Says: "Allow me. You will find the letter in your left boot, dated yesterday."
-Forbids: Keeping the hand that shakes theirs longer than the courtesies require.
+Forbids: Picking a courier's pocket on the side where he carries the Throne's letters.
 Leaves: He sends a beautifully cut coat with all the pockets opening on the outside.
 
 ## The Sand Guest
@@ -103,7 +103,7 @@ The Guest's Strong Room | Way of the Hidden Eye | 11
 She lets the pupil see through the eyes of a man playing dice. They must spot the moment he changes the dice in his hand. Every throw they miss costs them a helping of dinner.
 Takes: A watcher who has called the throw from the way a man held his cup after he saw the dice.
 Says: "You caught him. Now sit in his place and see who is helping him."
-Forbids: Looking through a guest while he reads a letter from home.
+Forbids: Counting wives through felt for the census man. Guests pay better.
 Leaves: She shuts her right eye while they pack and tells them where they left the last few things.
 
 # Tests
@@ -118,7 +118,7 @@ A dealer had notice yesterday that his finest riding camel would be stolen. To e
 ## A civil road
 Well of Three Prices | 8 | 3
 The house must pay for tomorrow's losses if rival thieves rob a caravan of eighty beasts. To become a Friend of the Family, choose just one thing to steal, give the caravan notice today and get every other thief to promise in writing by evening to stay away.
-- Hungry guards ate the grain they meant to steal tomorrow. The cook will conceal the loss if the candidate pays for their supper.
+- The guards ate tomorrow's grain. Their cook offers to have the weight of it stolen from the captain's tax return instead.
 - The rival thieves joined as passengers. They will withdraw if the lead driver gives them his shadow. Without it he cannot prove his identity at the border.
 - A gang has served notice on the driver for his wedding ring. He refuses to part with it and has sent for his brothers with bows.
 - The camels were stolen. Their owners will withdraw if the house hands over the thieves. The lead driver is the son of a Friend.
@@ -183,7 +183,7 @@ Someone is selling a stolen shadow at sunset. Master Bu lost his years ago. Meas
 ## Deliver a grateful refusal
 The Unmolested Guest | 2 | 1
 A guest wants the house to rob him of everything he owns tomorrow. The house won't leave him penniless. Get him to put his mark on the written refusal before dinner or his family will blame the house for anything that goes missing tonight.
-- The fortune is a debt of eighty gold. The guest has written a transfer on the back and the bearer will owe it once he signs.
+- The guest owes eighty gold to Revenue. A refusal on the back of his note makes the house his last solvent relation.
 - He is a mourner by trade. He calls his memories of funerals his fortune and wants them gone before he has to bury his wife.
 - His relatives have gathered to see what he still has. They offer to double the fee for a reading before he puts his mark down.
 
@@ -211,7 +211,7 @@ A village in the northern pass needs its stolen wind back to carry funeral ashes
 ## Stop the second robbery
 Well of Three Prices | 9 | 3
 A caravan paid the third price to be robbed just once. Now a rider has brought back the receipt tied to a severed rein. Catch the caravan before the salt flats and recover what the second thieves took or the Friend who signed the receipt stays hostage.
-- Riders have taken the water skins. They need water for their wounded and offer gold that will buy nothing on the salt flats.
+- The riders took the water skins as a road tax. They have a red strip for the right bank. The river changed course last night.
 - A disciple stole the guards' wages after taking the agreed silk. The guards have caught him and will hang him unless the silver turns up.
 - The second haul was a line of men sold to a labour broker. The driver cut them loose. The broker brings a deed and a cart of iron collars.
 
@@ -300,5 +300,5 @@ Its rule: Give up the tent to Lady Giftwrapping after each hearing. She comes he
 
 # Corners
 - In the shade of the well beam a dog has its paw on a notice addressed to the dog.
-- A stall sells the torn corners of letters to people who want to know how somebody ends a request.
+- A driver is trying to get a receipt for a purse that changed hands in the middle of a handshake.
 - Behind the pillow shop a man sits in a barrel turning out the pockets of coats lowered on a string.

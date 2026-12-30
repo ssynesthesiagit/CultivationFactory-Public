@@ -19,8 +19,8 @@ trades: Buy a bottle that teaches a dance or hire a wall to lean against until i
 # Powers
 ## The Chalked Heels
 a guild | recording wine dances | Tong Meihua | 2
-A pair of white soles painted on a cask tells buyers they can ask for a demonstration before paying. The guild keeps a dry dancer in every shed in case a second opinion is needed after the first cup.
-Secret: The dancers want the hurdle men to carry a chalk board on their rounds and report steps that only appear on the way home. They are withholding the fee for a dancing barrel that walked straight out of town.
+A pair of white soles painted on a cask tells buyers they can ask for a demonstration before paying. The guild keeps a dry dancer in every shed in case a second opinion is needed after the first cup. A chalk board goes out with the men.
+Secret: The Tong distillers mean to buy the night watch. The dancers will pay for the runaway barrel when the hurdle men bring back a board with the steps seen on the road home. Each new step buys a round off duty.
 Against: The Following Fence | A padded fall leaves no mark for the clerk.
 With: The Following Fence | The hurdles keep expensive tasters out of the stream.
 
@@ -32,11 +32,11 @@ Against: The Chalked Heels | The dancers stop recording at the shed door.
 With: The Chalked Heels | A chalk record lets the men choose the safer bank.
 
 # Goings
-- A drinker has backed into his own hurdle and insists the house has moved.
+- Water pupils take the Drunken Master round the back to spare the faculty.
 - Three hens are following a trail of grape skins across the chalk floor.
-- A customer orders a foot to match the one he can still feel.
-- The hurdle men are measuring a doorway on the other side of the stream with a pole.
-- A taster finishes a dance with both feet in the same white print.
+- A watchman chalks the old curfew on a wall hired out till dawn.
+- A sober dancer asks to lead. She earns the price of a cork and goes home on foot.
+- Let a guest choose which way the wall should lean before pouring.
 
 # Schemes
 ## The backward vintage

@@ -54,13 +54,13 @@ Known: Dry Sound cast them out for selling the passage past the crying cliff. Th
 Road: A line of wet clay runs across the beach. {who} holds a paddle over the bow of the boat and orders {name} to wrap every loose fitting in felt. A cup knocks against the rail and the line splits.
 In: Send {name} across the first strip of singing stone with a tray of unfired cups. The far watch must get enough whole ones to serve six people tea.
 Law: Every kiln owes the camp a firing in four. Keep bells at sea and stamp the family mark inside each pot so the dead can be counted by their bowls. Offenders lose their place at the kiln until they mend the harm.
-Now: Pori has agreed to guide a fleet in for the price of a search for his wife. Esa has taken the felt shoes away. Most families have someone out there they would like brought home.
+Now: Pori promised the fleet a quiet landing if they search for his wife. Esa took the felt shoes. Every step on bare clay now tells the shore how many soldiers he is bringing.
 ### A Soft Landing
 the boat beach below the shelves | 3 | 2
-A fleet tender has come in carrying a load of bronze dishes. Get the dishes off before the tide drops her on the stones. There is a jar of the finest speaking clay for you if the shelves stay up.
-- The dishes are nailed to the hull to make noise as a threat.
-- The crew will part with the bronze only against the weight of it in drinking water.
-- A Deaf Pilot has come aboard and can talk the crew through the landing by hand.
+The tender swears she brings supper dishes. Hear how they ring together when she rolls. Get the bronze off before she grounds or the whole shelf will come down. I'll fire you a speaking jar.
+- The crew nailed the dishes underneath to shake loose any swimmer listening there.
+- Their captain wants the weight in water. He has a long search ahead.
+- A Deaf Pilot offers to sign the way in if the fleet takes his wife's name too.
 ### Follow the Heel
 the first dry tongue of stone | 4 | 2
 My wife turned her left foot out. Look for that mark where the wet clay takes a print, then make a cast before the flood. I will fire your next load free for a clear track.
@@ -138,13 +138,13 @@ Known: Half the gardeners have a grandparent under the water. They have kept the
 Road: A green branch catches the rudder. {who} boards with a knife and asks {name} to choose between losing the rudder and spending a night helping clear the channel. Behind them a whole garden slides sideways towards the branch.
 In: Put {name} in a coracle with a rooted cutting. They must get it through the first hedge and plant it in the school boat without letting it touch another living stem.
 Law: Each family keeps its own crop and gives one basket in five to the cutters. Never join two gardens or leave a live cutting in the sea. Anyone who does must cut the next month's growth alone.
-Now: The Bread Council offers a garden in Many Roofs for each household that joins its raft. Naro has closed the gap in the hedge. Mila's daughters are teaching the departure song to everyone who wants out.
+Now: Naro closed the hedge when the Bread Council offered gardens to families who leave. Mila's daughters sing the departure song slowly. Each verse gives a cutter time to open another gap.
 ### The Daughters' Channel
 the channel behind the school boat | 5 | 2
-My girls have cut a way out for a boat with room for two. Six neighbours want to go with them. Widen the gap before the roots meet and you may keep the boat when they land.
-- The neighbours intend to tow their whole garden through the gap.
-- A council buyer waits beyond the hedge with ropes already tied to his raft.
-- The girls have changed their minds since their grandmother offered them the school boat.
+My girls cut room for two. Six neighbours heard them sing and packed their beds. Get them through before the roots meet. Keep the boat if you bring every scrap of root back.
+- A neighbour has tied the whole bean bed to her ankle.
+- The council buyer offers a second garden to anyone who brings live root.
+- Grandmother offers the school boat if someone stays to teach the cutters.
 ### Taste the Pears
 the first orchard of the Root Sea | 3 | 2
 My brother used to sing the turns to Underbank. This year's pears have started singing where he left off. Catch the missing half before the birds feed and I will teach you the first half.
@@ -221,13 +221,13 @@ Known: When Many Roofs turns south these folk move the gardens round so each hou
 Road: A bean patch has swung across the way. {who} throws {name} a towline and offers the first picking for a pull. A woman on the far side has both feet planted on the line and a baby asleep on her back.
 In: With a bowl of loose soil on the bow, {name} must tow a garden through a turn in the street without spilling any earth into the sea.
 Law: Each oar earns a share and the owner of the tug gets one more. Always leave room for a water boat. Whoever blocks the way buys the street its next drink.
-Now: Pala has tied all the outer gardens together for a single pull. Sai has promised the old folk a last crop of beans. Half the tugs are already facing out to sea.
+Now: Pala tied the outer gardens together to tow them away at dusk. Sai promised the old hands one last crop. The tugs face out to sea and the bean pickers have lashed their stools to the vines.
 ### Shade for a Fever
 the middle street | 2 | 1
-Father's roof is too hot to touch. Borrow a trellis from the melon growers and tow it across his end till evening. He'll mend that split in your oar while you sit with him.
-- The melons hang low enough to knock a man overboard.
-- The grower wants a basket of Father's beans in advance.
-- The fever has spread to the house on either side.
+Father sold his morning shade to pay for a sick hand's berth. Now he's burning up. Tow a melon trellis across till dusk. He can mend your oar lying down.
+- The trellis blocks the water boat. Its crew have brought cups to collect their due.
+- The grower wants the beans Sai promised Father.
+- Both neighbours paid for sun and one is drying a burial sail.
 ### A Load of Earth
 the stern gardens | 5 | 2
 Salt came up through the floor of our onion bed. Trade the spoiled earth to the cooks for clean ash and fetch soil from the Council heap. Take a row of onions for your trouble.
@@ -303,13 +303,13 @@ Known: The Net Mothers take the first oil. These cooks live on what runs off the
 Road: A frying pan lands in the boat beside {name}. From the next raft {who} asks for a judgement between two suppers. The losing cook must follow the smaller shoal south and both have families on the northern boats.
 In: Given the sweepings of one gutting board, {name} must fry enough crisp skin for six rowers and leave a spoonful of clear oil in the pan.
 Law: Each stove feeds its own hands first. The rest sells by the shell and the cooks split the cash equally. Anyone who pours used oil into fresh eats at the last stove till the shoals meet.
-Now: Iri says the southern fish have stopped feeding. Tovan has promised their oil to the Net Mothers at a fixed price. The cooks are saving their own grease in little pots under their beds.
+Now: Iri cut open the southern catch and found empty stomachs. Tovan sold the oil before the boats left. Tonight the cooks must choose between filling his order and feeding the night watch.
 ### The Empty Bellies
 the southern gutting line | 4 | 1
-Bring me the stomachs of a dozen fish from the front of the shoal. Keep them in order so I can see where the food runs out. The heads are yours for soup.
-- The boats swap places each time a net comes up.
-- A flock of birds has learnt to open the baskets.
-- The first boat guts its fish alive over the side.
+Bring a dozen stomachs in the order the nets came up. I'll show the mothers where the fish stopped feeding. Take the heads before Tovan sells those too.
+- The first boat traded places for a pan of grease.
+- The crews have stuffed their catch with bait to keep the oil price up.
+- A hungry watch has cooked the first basket already.
 ### A Clean Shell
 the oil buyers' deck | 3 | 1
 A buyer swears our oil tastes of soap. Borrow a shell from his own table and serve him some from the same pot. Get our price back and I'll pay for your next crossing.
@@ -385,13 +385,13 @@ Known: They steal the last gust out of a sail on its way back to High Rain. A po
 Road: A hook takes the corner of the sail above {name}. From a ledge {who} demands the last of the wind. Below the ledge a fishing boat goes up and down on a rock with every wave.
 In: Hanging from the cliff rope, {name} must catch a corner of a passing sail and tie off a pocket of wind before the next ledge goes by.
 Law: The climber keeps the first puff and the rest goes by need among the boats below. Never take the wind out of a homeward boat in fog. Whoever does rows her in alone.
-Now: Daro has put his own mark on the biggest pocket. Kemi has invited six captains to open it together. The climbers want their climbing rope replaced before anyone gets a breath.
+Now: Daro claims the biggest pocket for his boat. Kemi called six captains to share it at dawn. The climbers have wound the last sound rope round the seam and won't untie it until they get new hemp.
 ### Rope Against the Sky
 the upper drying racks | 4 | 2
-Watch our rope from the opposite ridge while we swing out. Mark where it goes thin against the sky and splice in fresh hemp there. You get first swing on the next laden sail.
-- The rope only stretches thin under two climbers together.
-- A Sister has hung wet sheets across the view.
-- The spare hemp is full of little cuts from hooks.
+Hang back on the ridge. Watch where our rope thins when a sail breathes out. Splice it there before the captains pull together and the next full sail is yours to try.
+- It takes two climbers to draw out the weak spot.
+- A Sister offers new hemp for the name on the pocket.
+- The captains want the spare rope for towing the losers home.
 ### A Breath for Six
 the still cove | 3 | 1
 Get those six skippers to tie up nose to tail. Give the first boat a puff and see how far she pulls the rest. There's a place on any of them for you if it works.
@@ -467,13 +467,13 @@ Known: These castaways swim out with a hot meal for passing ships. The price is 
 Road: A covered bowl comes alongside {name} in a ring of cork. Swimming behind it, {who} asks for the names of the officers aboard. A voice from the stern gives an order to push the bowl away.
 In: From the supper pool {name} must swim a bowl of broth through two lines of breakers and deliver it hot enough to soften a piece of dry bread.
 Law: The cook gets first pick of news and every swimmer hears the rest together. Never sell another swimmer's name for a passage. Anyone who does eats alone beyond the pool until the injured party returns.
-Now: Hari wants to keep the new boat for fetching food. Ro has measured how many swimmers it could tow behind. The cook has begun handing out dry bread for a long journey.
+Now: Hari wants the boat kept for food runs. Ro has tied a tow loop for every swimmer ready to leave. The cook is packing dry bread for the crossing and keeping the names of those staying off the bags.
 ### A Taste of Home
 the south breakers | 4 | 2
-A captain out there used to eat my pepper stew every night. Take him some and see if he calls for more by my name. I'll give you the last of the pepper to know he's alive.
-- His steward tastes every bowl before it reaches the cabin.
-- The pepper makes a swimmer sneeze with both hands full.
-- The captain has invited the whole watch to share.
+Take my pepper stew through the breakers. If the captain asks for me by name his crew still have a price on my head. Tell me who answers and take the last pepper.
+- The steward knows the recipe from the night he helped me escape.
+- A swimmer sneezes out my name before the bowl changes hands.
+- The captain offers passage to the whole watch for the cook.
 ### Cork for the Crossing
 the drift beach | 3 | 1
 Pick out cork enough to float a line of tired swimmers. Test it in the pool with stones tied underneath. I'll save you the place nearest the boat if it holds till supper.
@@ -550,13 +550,13 @@ Known: These families ferry tools to the naga under ships. A newcomer who gets a
 Road: A wet hand pushes a mallet up beside {name}. From under the keel {who} asks for a blow on the deck above the leak. A passenger begs for silence because the Tide Families know the sound of a pearl boat.
 In: Under an upturned boat {name} must keep a candle alight while passing a dry strip of cloth to a mender through a hole below water.
 Law: Kin share the fee by households. Ask leave before touching a name on a scale. Keep the pearl boats out of the family road. Anyone who guides one in loses the use of the breathing boats.
-Now: Aru's daughter wants a ferry home from the bank. Vei has offered her own boat. The families will let the woman through if someone stays behind with her diving mates.
+Now: Vei offers a ferry to fetch Aru's daughter from the bank. The families fear the pearl boats will follow. They want a pilot left with her diving mates to bring them home by another road.
 ### A Dry Flame
 the breathing posts | 2 | 1
-Our candles die in the third boat long before a man feels faint. Change the air with a bucket turned upside down. Keep a flame going through a whole repair and take the boat for lessons.
-- A split bucket loses its air on the way down.
-- A pair of menders have gone to sleep inside.
-- The boat lifts off its posts when the air goes in.
+A candle dies in the third boat before a mender feels ill. Carry air down under a bucket. Keep a flame through the repair and I'll teach you the family road in that boat.
+- The only sound bucket carries a name nobody here may touch.
+- The menders are asleep and their relief is breathing through the last air pocket.
+- Fresh air lifts the boat high enough for the bank watch to see it.
 ### The Bank Oar
 the shut road | 5 | 3
 My daughter's oar has a leather cuff where she grips it. Swim along the waiting boats and tie a white thread round that cuff. I'll take you through the family road when she's safe ashore.
@@ -632,13 +632,13 @@ Known: They cut a ship's sounding line short and sell her a pilot when she loses
 Road: The lead of {name} comes up with a clean white cut through the line. Holding a coil of rope for sale, {who} names a price. Fish are already jumping over the far rail of the pilot boat.
 In: From below the surface {name} must tie a second weight onto a moving sounding line and bring the first one back without a jerk the leadsman can feel.
 Law: The cutter gets the lead and the pilot takes half the fare. The boat shares the rest. Leave the last line on any ship heading east. A cutter who takes it must pilot her home for free.
-Now: Nao wants to mark the true drop with a line of boats till his son returns. Lin has sold the boats' places to the Lookouts. Her cutters want to know who will feed them out there.
+Now: Nao wants a boat at every turn to the true drop until his son comes back. Lin sold those places to the Lookouts. Both crews have packed leads and neither brought food.
 ### Mud from the West
 the sample slope | 3 | 1
-The Lookouts want mud that smells of the western shallows. Sort it from the pans by rubbing a pinch between wet palms. Get the right pan aboard and I'll give you a full coil of line.
-- Rain has washed the high pans into the low ones.
-- The leadsman knows the smell of his own lamp grease.
-- The genuine mud holds little shells that cut the skin.
+The Lookouts want a ship to turn west before she runs out of line. Find me mud from the western pans by smell. I'll give you the coil we cut off her.
+- Rain mixed the pans. Only the grease under each rim stayed dry.
+- The leadsman knows his own grease and wants his last line back.
+- A pilot offers to name the shells for a place on the search.
 ### A Son's Knot
 the returning boats | 4 | 1
 My boy ties a little loop at every tenth mark. Look through the lines for sale and find me one with his work on it. I'll buy you a passage to any open haven for the seller's name.
@@ -714,13 +714,13 @@ Known: After the Six Boats pay the fleets these sellers take the fish that slipp
 Road: A basket under the seat of {name} begins to jump. On the jetty {who} calls up the price of a wedding dinner. A collector is weighing down the bow with one foot to see under the seats.
 In: When the Six Boats haul together {name} must catch a basket of escaping bream in the gaps without getting a sleeve caught in the closing nets.
 Law: Give the first basket to the widows at cost. Split the rest by the number of mouths at home. Anyone who stretches a mesh to let bigger fish through pays the missing weight from supper.
-Now: Olan needs the wedding catch sold before the collectors sit down. Dei wants the fish served whole in front of them. The widows have offered to cook if they can choose the guests.
+Now: Olan wants the wedding fish sold before the collectors arrive. Dei means to serve it whole so they can see what slips the mesh. The widows have invited the net makers to sit beside them.
 ### A Mesh for Widows
 the net porch | 3 | 1
-Our widows say the little ones are getting smaller. Borrow last year's wedding ring from my sister and see how many fish slip through it. Bring her the count and she'll feed you while you work.
-- The ring has been widened twice since the wedding.
-- The smallest fish swell up when lifted into air.
-- His sister wants her ring back before her husband wakes.
+My sister's wedding ring was the size of our mesh last season. Try the catch against it before the fleets eat. Show her what still slips through and she'll feed you at her table.
+- She had the ring widened twice after a winter at the oars.
+- The fish swell in air. The widows insist on testing them alive.
+- Her husband wove the new nets. He wants the ring back before the test.
 ### A Seat for Each
 the wedding float | 4 | 2
 Seat the three collectors where each can see the other two dishes. Borrow mirrors from the brides if you must. If they cut their demands I'll give you every fish left on their plates.
@@ -796,13 +796,13 @@ Known: At Sweetwater they taste a jar at both ends of the walk to the ship. A po
 Road: A porter pours a whole jar over the feet of {name}. Holding up a live shrimp, {who} asks for a witness at the Well House. The captain wants the jar filled again before the last boat leaves.
 In: After carrying two open jars down the crowded steps {name} must pick out the one that took a splash of sea water by tasting a single drop from each.
 Law: Each pole earns one fee for its two bearers. Give a thirsty stranger the first sip. Never dip a used cup in a well. Whoever does pays to draw that well dry.
-Now: Tomi wants to sell the goats to meet the price of spoiled jars. Lua needs them for one falling tide to prove her finding. The porters have started drinking from the top well alone.
+Now: Tomi promised the goats to the hands charged for salty jars. Lua needs them till the tide falls. If they can taste salt at the well the porters get their wages back tonight.
 ### A Goat at Each End
 the lowest well | 5 | 1
-Take two goats down before the turn and give them a fresh cup at every step on the way up. Mark where they start drinking. I'll give you the milk of both for a week.
-- One goat has just eaten a whole sack of salt fish.
-- The well keeper drives all animals away from the lip.
-- The two goats will only drink from each other's cups.
+Offer both goats a fresh cup at each step up from the lowest well. Mark the first drink. The keepers trust a goat before a thirsty porter. Take a week's milk for the walk.
+- One goat ate a sack of salt fish and drinks anywhere.
+- The keeper wants the first cup saved for a stranger.
+- The porters have been carrying good water down to the lower steps.
 ### A Jar's Long Walk
 the water ship pier | 3 | 2
 Follow the jar with the chipped ear from the well to the ship. Find where the shrimp got in and make the right man pay. The bearers will owe you a day's carrying on the house.
@@ -879,13 +879,13 @@ Known: When the Bone Cutters sell a roof by the span these walkers guarantee the
 Road: A loop drops round the shoulders of {name}. High overhead {who} begs for weight on the line till a family can get out. The end of a rib is coming through the front wall just above the door.
 In: With a wet strip of thatch over one shoulder {name} must cross a bare rib from wall to wall and fasten the strip across the crown.
 Law: Both walls pay alike and every walker gets a share. No cutting a rib with people underneath. Anyone who drops a tool puts in a day on the ground fetching it for the rest.
-Now: Kevo wants the swelling ribs taken down and laid flat for sale. Amu has run red thread across his doorstep. The walkers want to know where he means to lay the first one.
+Now: Kevo has buyers for every growing rib he can lay flat by morning. Amu ran red thread across his door to show how far the first one grew overnight. The walkers sleep on the roof tonight.
 ### A Thread by Morning
 the eastern roofs | 8 | 1
-Tie my thread round the foot of each rib just above the plaster. Measure the bare bone below it at dawn. Show me which house needs lifting first and I'll pay for your next roof repair.
-- A householder scrubs the plaster off before first light.
-- The red dye draws a flock of nesting birds.
-- The thread on one roof pulls tight enough to sing.
+Tie my thread just above the plaster. At dawn measure what grew below it. The longest gets our lifting crew first. I'll put your roof next if you stay till they climb down.
+- A landlord scrapes plaster away to put his house first.
+- A whaler knows the red thread from his lost boat and starts following it home.
+- One thread sings the same note as the herd offshore.
 ### The Kettle Crossing
 the high platforms | 2 | 2
 Our kettle has stopped halfway over a new roof. Go out along the hook line and see what's holding it. Free it without spilling the tea and the walkers will carry your load all afternoon.
@@ -961,13 +961,13 @@ Known: They sell the middles of broken spyglasses to poor crews. A hand can spot
 Road: A seller holds a lens before the eye of {name}. Across the pond {who} draws a little ship along a string. Through the glass a real ship of the same colour is lying on her side with men on the keel.
 In: From the trial rail {name} must pick out the one model carrying a copper nail below the rudder and sell the lens that showed it to a waiting skipper.
 Law: The finder takes a third and the polishers share the balance. Always let a buyer look out to sea before paying. Anyone who paints a mark on glass to help a sale buys the whole tray.
-Now: Oru wants to sell a sight of tomorrow for a silver tael. Lasa has broken the pond ships that look like hers. The string pullers are taking bets on which boat goes over first.
+Now: Oru charges a silver tael to see tomorrow's wreck in the pond. Lasa smashed every model of her boat. The string pullers are fitting her sail to another hull before the next buyers arrive.
 ### A Nail in View
 the trial pond | 2 | 1
-Buy the smallest copper nail at the shipyard and fit it to a model without sinking the stern. If three customers spot it before dinner you can take the lens of your choice home.
-- The smallest nail comes attached to a patrol badge.
-- A string puller has bored a hole through the little keel.
-- The customers have all come to buy reading glass.
+Fit a copper nail under a model rudder. Three buyers want to see whether the patrol will let them through. Fool them till dinner and you can take a glass home.
+- The shipyard sells nails only with a patrol badge.
+- A string puller has bored through the keel so the nail comes up on deck.
+- The buyers brought a patrol diver who knows where he put the copper.
 ### Sand After Lightning
 the high beach | 5 | 3
 Find the edge of last night's strike by sliding a reed under the sand. Lift us a sheet big enough for a fleet glass and the Lens House will pay your keep for a season.
@@ -1043,13 +1043,13 @@ Known: They take dough to whichever side of Long Oven is hot today. The Hearth K
 Road: A plank comes down across the bow of {name}. Carrying a board of soft loaves, {who} asks for a tow to the far oven. A crack has opened through the flour store and white dust is blowing out to sea.
 In: With a tray balanced on the head {name} must cross from hot rock to moving raft and back before the first loaf slides into the next.
 Law: Every baker gets a loaf before the crew sells any. Split the sale by sacks of flour brought in. Whoever hides a hot crack from the others must keep both night ovens fed alone.
-Now: Mun wants to cut the far plank loose before the island pulls the pantry apart. Nia has a batch ready at the new crack. The raft hands are standing in the middle holding saws.
+Now: Mun wants the pantry cut free before the island splits it. Nia has dough rising across the crack. Whoever cuts now owes the bakers a batch. The sawyers are waiting for the crust to set.
 ### A Warm Bedful
 the cold oven huts | 3 | 1
-My dough won't rise in an empty bed. Find me six rowers off duty willing to nap beside a covered bowl. Bring six fat rounds to the raft and take enough bread to feed your boat.
-- The rowers expect a hot meal before they lie down.
-- One bowl has enough yeast to lift its own lid.
-- A Hearth aunt is coming to air the bedding.
+Find six rowers coming off watch. Give each a covered bowl of dough to sleep beside. The crack went cold. Bring me six risen loaves by the tide and your boat eats free.
+- The rowers share beds in shifts. Half the bowls are coming back cold.
+- One lid lifts and a sailor calls the watch to a sinking bed.
+- A Hearth aunt wants rent for every warm place the dough took.
 ### A Plank Too Short
 the widening cleft | 4 | 3
 Take the old flour door off its pins and bridge the gap at the far end of our plank. Get the last sacks over before it slips. The Kin pay a silver tael per sack saved.
@@ -1125,13 +1125,13 @@ Known: The Deaf Pilots hire these boats to pull nervous crews round the loudest 
 Road: A pilot pushes a roll of felt between the teeth of {name}. On the tow boat {who} points to the stern where a passenger is waving both elbows. The rowers have begun to turn towards the cliff.
 In: With ears stopped and hands on a tow rope {name} must follow three turns given by elbows alone and bring the boat in without touching the stone.
 Law: The stern watcher gets the same as an oar. Leave both elbows bare of white when off watch. A hand who gives a turn without the pilot's leave pays for every tooth lost on the tow.
-Now: Taro wants the family turn taught to every pilot before the fleet comes back. Iva thinks it is the only way to pick out the stolen man at a distance. The rowers have begun practising in secret.
+Now: Taro wants every pilot taught the family turn tonight. Iva can still pick out the stolen man by that turn alone. She has until the fleet returns to spot him among the white sleeves.
 ### One Tooth Left
 the bone dentist's shelf | 2 | 1
-My last tooth aches when I drink. Get the dentist to fit a bone cap I can lift off before the bend. Save me the root and I'll teach you to feel the cliff through your heels.
-- The dentist has already mixed glue for a permanent fit.
-- The root moves when the first boat rounds the bend.
-- The spare bone is too thick to close a jaw over.
+My last tooth tells me when the cliff begins to cry. Get a cap I can slip off at the bend. Save the root and I'll teach you to feel the same warning through your heels.
+- The dentist already promised the tooth to a pilot losing his hearing.
+- The root shakes before the first tow appears. Someone is coming in without a guide.
+- The cap holds the jaw too wide to bite the felt.
 ### White at the Stern
 the passenger beach | 3 | 1
 Get the passengers to trade white sleeves for coloured ones before they board. Set up beside the felt rolls where everyone has to stop. Keep what you make selling the white cloth to our watchers.
@@ -1208,13 +1208,13 @@ Known: They take back goods the Safe Conduct paid out on when those goods turn u
 Road: A cord goes tight across the chest of {name}. Pointing at a bale still wet from the sea, {who} offers the price of the wrapping for the lot. A woman on the sale mat holds up a receipt for the same cloth.
 In: Among twenty wet bales on the sale ground {name} must find the one already paid for at Toll Island by matching a torn corner to its wrapping.
 Law: The Governor gets back his payment first. The crew divides anything above it by watches served. Keep clubs outside the mats. Whoever strikes a seller on the white ground pays every outstanding claim that day.
-Now: Davi has taken a fishing boat in place of a debt. Sui knows her own repairs under the paint. The claimants have dragged their trunks across the gangway till she gets a hearing.
+Now: Davi took a fishing boat for a debt. Sui says she patched that hull for a crew still waiting for their loss money. The claimants carry a trunk aboard at every delay. By dusk she will be aground.
 ### The Patch Under Paint
 the detained fishing boat | 3 | 1
-My patch is shaped like a flat fish with the tail cut off. Soften the paint with hot cloths and get a rubbing of the edge. I'll give you a season of fishing if she's mine.
-- The paint comes away with a layer of rotten plank.
-- The boatman has put a live well over the patch.
-- Davi wants the hull sold before the cloths cool.
+Steam the paint off my patch. I cut it like a fish without a tail so the widows could claim the hull. Bring a rubbing before Davi sells her and fish with us all season.
+- The wood peels off too. The crew want a witness to what their escort called sound.
+- The buyer has stocked a live well over the patch.
+- Davi offers a share to the first hand to paint the tail back on.
 ### A Bale of Water
 the weighing boats | 4 | 2
 A cloth buyer wants the weight of a lost bale in silver. Press this matching bale between two planks and catch the water in a tub. Save us a false payment and keep the wet cloth.
@@ -1290,13 +1290,13 @@ Known: When the Three Flags ask for their third these collectors will take a pie
 Road: A saw bites into the end of the tiller beside {name}. Measuring the piece with a thumb, {who} asks for a third of the catch instead. The borrower has already thrown it back alive to keep the fish bed secret.
 In: On a borrowed boat under way {name} must remove a third of the deck boards and stack them so the crew can still reach every rope.
 Law: Give Split Cape its third before dividing wages. Leave every borrower a way home and a working bailer. A collector who strands a boat must lend their own until the debt is paid.
-Now: Kuan's wife has come to collect her husband's boat for a fishing trip. Sevi has its ribs laid out on the beach. The borrowers want to know which of them gets the new hull.
+Now: Kuan's wife came for the boat he promised her. Sevi has the ribs laid out on shore. Each borrower can point out a piece taken for debt. All want the first trip in the new hull.
 ### A Third of Air
 the sail loft afloat | 3 | 1
-A borrower says his only prize was wind from High Rain. Get the sail down and fold a third of the belly into our spare cloth. You can sell the first breath that leaks out.
-- The folded cloth pulls the loft off its moorings.
-- The borrower has stitched the sail straight to the mast.
-- The Sisters' mark lies across all three folds.
+Our borrower took wind for a prize. Fold a third into our cloth before he sets sail. Leave him enough to get home. The first stray puff will fetch you supper on the quay.
+- The loft starts towing the very boats we took as payment.
+- He stitched the sail to the mast so we'd have to take his way home.
+- The Sisters claim all three folds under a single mark.
 ### Ribs for a Wife
 the boat building beach | 5 | 2
 My wife knows our ribs by the pegs she drove herself. Turn the lot peg down and get her to choose a sound set by feel. I'll give you the rejected wood for a raft.
@@ -1372,13 +1372,13 @@ Known: When the Ash School wipes a lesson away these washers sell the print on a
 Road: A wet sheet wraps itself round {name}. Peeling it back, {who} offers a free lesson for help holding it up against the sun. Two students on opposite sides have just struck each other through the cloth.
 In: Working from a wet print on a moving deck {name} must teach a rower the first three steps of a lesson before the chalk runs down to the hem.
 Law: The washer and the teacher split each fee. Leave expelled pupils a place in the back row. Never call a pupil by a former name. Anyone who does stands the pupil's watches through the next crossing.
-Now: Senu wants to teach both rows the same sword hand. Lai wants half the sheets turned round before her old master arrives. The pupils have paid for a public bout to settle which way works.
+Now: Senu wants both rows taught the same stroke. Lai needs half the sheets turned before her old master sees his private lesson in the wash. The pupils have hired the raft to try both versions tonight.
 ### A Left Hand Lesson
 the practice raft | 3 | 1
-Find a left handed rower who has never seen our sail. Put him opposite me and watch which way he steps when I turn. I'll teach you the stroke that keeps your footing on a wet deck.
-- The rower changes hands every time he changes sides.
-- The raft turns faster than the teacher on the first step.
-- A pupil behind the sheet is calling out directions.
+Bring a left handed rower who never saw our sail. Put him across from me. If the print makes him step overboard I'll pay for his dry shirt. You get the lesson for keeping him afloat.
+- He changes hands to spare an old rope burn.
+- The raft turns beneath them and both claim the other stepped first.
+- An expelled pupil calls the turn from behind the sheet in her old master's voice.
 ### Chalk Before Rain
 the school washing line | 2 | 2
 The School has put a whole page of footwork on the sail just as rain comes in. Get a dry sheet against it before the first drops. We can sell that page for a week's food apiece.
@@ -1454,13 +1454,13 @@ Known: They buy seized farms with the proceeds of Red Sash prizes. A sailor can 
 Road: A patch of rice slides against the boots of {name}. Catching the loose soil in both sleeves, {who} offers a share in the harvest for fresh water. The last drinking jar is already down to a cup between two.
 In: On a rolling deck {name} must move a sprouting field from one strip of silk to another with enough earth round every root to keep it standing.
 Law: Buy back the smallest farm first and divide the spare silver among the prize hands. Water the crew before the rice. Whoever drinks from another family's jar weeds that family's field through the first harvest.
-Now: Hanu wants one last prize to buy his strip of road. Lio has offered a whole farm for less. The sailors have put their silver into separate jars and both jars are short.
+Now: Hanu needs another prize to buy the road to his field. Lio offers a cheaper farm with no road at all. The sailors split their silver between the jars and now neither bid will stand at dawn.
 ### Soil Under Wheels
 the grain boats from the empire | 4 | 1
-A carter brought this earth from my village on his wheels. Find which grain boat carried his cart and scrape me a little more from the axle. I'll give you my last good seed for the trouble.
-- The carter greased the axle with soil from the quay.
-- A tax man has sealed the cart inside a hold.
-- The wheels went home on a different grain boat.
+A carter carried my village out on his wheels. Find his grain boat and scrape the axle. If my last seed sprouts in that mud I'll bid for the road. Keep the seedling.
+- The carter packed the axle with quay mud after he crossed the toll gate.
+- The tax man sealed the cart below as part of the farm.
+- The wheels went home with another crew trying to buy the same road.
 ### A Drink for Rice
 the water sellers off Sweetwater | 3 | 1
 The water sellers throw away what they rinse the jars with. Catch the last rinse in a clean sail and taste it before it goes on the fields. Keep the first jar fit for drinking yourself.

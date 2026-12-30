@@ -12,7 +12,7 @@ One carrying pole worn to half thickness at the balance. One pension coat with t
 
 One piece of a pot, as drawn. The daughter objects to the term scrap on the ground that her father polished both faces every morning and would sooner have sold the door. I have therefore entered it as table ware.
 
-Eight places set out on the floor in addition to the deceased's own. No food in the house except a little salt. The neighbours state that at this time of year he always expected company.
+Eight places on the floor besides his own. Nothing to eat beyond a little salt. The neighbours say he always expected company. I counted the mats again after the pension reader left. He had stepped round each in order of seniority.
 
 ## For my sister when the pass opens | a will
 Lies: empire, Rimside | grave

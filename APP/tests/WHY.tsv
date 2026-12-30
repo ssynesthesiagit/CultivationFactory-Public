@@ -636,3 +636,4 @@ APP/tests/test_powers_vessels.py	test_healing_before_the_answer checks a healed 
 APP/tests/test_single_intent_check.py	A self hop lands once on the same legal map cells	APP/combat/paid_relocation.py:chooses_landing
 APP/tests/test_turn_prices.py	Later hits, area reach, held dice, unarmed sequences, summon commands and roll recipients change the chosen turn	APP/combat/ai_tactics.py
 APP/tests/test_chakra_path.py	Burning starts at half, removes only own shelter, adds to a single hit and cannot spend the last HP	APP/authority/bible/01_cultivators_handbook/06a_chakra.md:102
+APP/tests/test_story_caves.py	Seeded caves, patrols, lasting discoveries, delivery and heart choices	APP/story/delves.py

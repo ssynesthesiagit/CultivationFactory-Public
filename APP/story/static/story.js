@@ -389,7 +389,8 @@ function choices() {
   const last = view.lines.findLast(line => line.kind === "gm")?.data;
   const offered = last?.who === view.you.id && !document.querySelector("#composer").hidden ? last.choices : [], asked = view.you.question;
   const controls = el("div", { className: "act-row" },
-    offered.length > 0 && !asked && view.lines.findLast(line => line.kind === "gm" || line.kind === "look" && line.who === view.you.id).kind === "gm" && button("Take a good look around", () => send("look", ""), "quiet"),
+    view.delves.here && upright() && !view.fight && openings(view.delves),
+    !view.delves.here && offered.length > 0 && !asked && view.lines.findLast(line => line.kind === "gm" || line.kind === "look" && line.who === view.you.id).kind === "gm" && button("Take a good look around", () => send("look", ""), "quiet"),
     view.arts && !view.you.awakened && button("What can I do?", aboutYou, "quiet"),
     view.skip && button("Let time go by until something happens", () => send("skip", ""), "quiet"));
   document.querySelector("#choices").replaceChildren(...(view.offer ? [same(`way ${view.you.id} ${view.offer.ways.map(one => one.name)}`, reading)] : "open" in view.you ? [same(`form ${view.you.id}`, forming)] : [view.great?.lot && bidding(), blind(), signboard(), asked?.number === 1 && el("p", {}, `${view.you.school ? "This is the lesson before the waking." : view.you.way ? "Something in you has opened, and it has the shape of everything you did." : "It is over. Someone has written down everything you did."} What you answer now decides which Ways come to you.`), asked && el("p", {}, `Question ${asked.number} of ${asked.of}. `, el("strong", {}, asked.text)), ...(!view.fight && !document.querySelector("#composer").hidden ? view.search.map(one => button(`Search ${one.name}`, () => send("search", String(one.id)), "choice")) : []), ...offered.map(text => button(text, () => send("you", text), "choice")), controls.childElementCount && controls, view.you.awakened && waking(), calm() && view.journal?.fight.length && same(`saw ${view.you.id} ${JSON.stringify(view.journal.fight)}`, sights)].filter(Boolean)));
@@ -912,6 +913,7 @@ function standing() {
     ...works ? paths.filter(one => one.fed && one.name !== works).map(one => el("p", {}, `You work on ${works}. `, button(`Work on ${one.name}`, () => send("works", one.name)))) : [],
     view.scars.shuts && fed.some(one => one.attained >= one.needed) ? el("p", { className: "at-odds" }, `You have gathered enough, and nothing moves. ${view.scars.shuts} has to heal first, and that takes days of treatment. It stands under "You".`) : null,
     kind === "sectless" ? el("p", { className: "muted" }, HEAT.findLast(([from]) => heat >= from)[1]) : null),
+  ...caveBoard(),
   crew && el("section", { className: "group" }, el("h3", {}, `${crew.title}, ${crew.rank}`), el("p", {}, `${crew.jobs} jobs done. Your share: ${crew.share} times the pay. ${crew.next}`),
     still && member && crew.rival && button("Challenge the boss", () => send("challenge", ""))),
   trades(still), view.great?.what ? greatDay(free) : null,
@@ -1422,7 +1424,28 @@ const REALMS = [1, 5, 10, 15, 20, 21, 26, 31, 36, 40];  // the level at which ea
 /** A section through the ground. Only the chambers this traveller remembers are inked in. */
 const landscape = src => el("img", { className: "landscape", src, alt: "" });
 
-function quarters({ title, painting, rooms, ways, offers }) {
+function lamp(oil) {
+  return el("small", {}, oil ? `Light left · ${Math.floor(oil / 60)} h ${oil % 60} min` : "No light left");
+}
+
+function openings({ ways, oil }) {
+  return el("section", { className: "openings" }, el("h3", {}, "Ways on"), lamp(oil),
+    ...Object.entries(ways).map(([text, known]) => button(known ? `${text.replace(/\.$/, "")} · to ${known}` : text, () => send("delve", text), "quiet")));
+}
+
+function caveBoard() {
+  const { sites, oil, buy, guide } = view.delves;
+  if (!sites || !Object.keys(sites).length) return [];
+  return [el("section", { className: "group" }, el("h3", {}, "Great caves"), lamp(oil),
+    guide && upright() && el("div", { className: "entry" }, el("p", {}, "A guide wants company on a short trip below."), button(guide, () => send("errand", guide))),
+    buy && upright() && button("Buy lamp oil · 6 h · 5 CC", () => send("delve", "Buy lamp oil")),
+    ...Object.entries(sites).map(([name, jobs]) => el("section", {}, el("h4", {}, name),
+      ...Object.entries(jobs).map(([key, words]) => el("div", { className: "entry" }, el("p", {}, words),
+        upright() && button(key, () => send("delve", key), "quiet"))))))];
+}
+
+function quarters({ title, painting, rooms, ways, offers, oil }) {
+  const cave = oil !== undefined;
   const here = view.place.name, top = Math.min(...rooms.map(room => room.depth)), levels = Math.max(...rooms.map(room => room.depth)) - top + 1;
   const rows = Array.from({ length: levels }, (_, i) => rooms.filter(room => room.depth === i + top));
   const gap = level => Math.max(70, 114 - level * 8), edges = [16];
@@ -1450,15 +1473,18 @@ function quarters({ title, painting, rooms, ways, offers }) {
     const y = (edges[i] + edges[i + 1]) / 2;
     const d = seam(i);
     paper.append(ink("path", { d: d + ` V${height} H0 Z`, fill: "#100e17", opacity: i ? .105 : Math.min(.6, .08 * top) }),
-      ink("path", { d, class: "stratum" }), ink("text", { x: 12, y: y + 4, class: "depth" }, String(i + top)));
+      ink("path", { d, class: "stratum" }), ink("text", { x: 12, y: y + 4, class: "depth" }, cave ? "" : String(i + top)));
     row.forEach((room, j) => {
       const x = 20 + (j + .5) * (width - 20) / row.length;
       points.set(room.name, { x, y: y + 8 * Math.sin(i * 19 + j * 3.8), room });
     });
   });
   const spot = points.get(here);
-  ways.filter(way => !points.has(way.to)).forEach(({ status, exit }, i, unseen) => {
-    const angle = i * 2 * Math.PI / unseen.length + .25;
+  const unknown = cave ? rooms.flatMap(room => Array.from({ length: room.unknown }, (_, i) => ({
+    from: room.name, status: "open", angle: (i % 2 ? -1 : 1) * (1 + Math.floor(i / 2) * .55)
+  }))) : ways.filter(way => !points.has(way.to));
+  unknown.forEach(({ status, exit, from, angle: bearing }, i, unseen) => {
+    const spot = points.get(from || here), angle = bearing ?? i * 2 * Math.PI / unseen.length + .25;
     const x = Math.max(14, Math.min(width - 14, spot.x + Math.cos(angle) * 84)), y = spot.y + Math.sin(angle) * 40;
     const d = `M${spot.x} ${spot.y} Q${(spot.x + x) / 2} ${y + 4} ${x} ${y}`;
     paper.append(ink("path", { d, class: "tunnel" }), ink("path", { d, class: `thread ${status}` }),
@@ -1472,6 +1498,7 @@ function quarters({ title, painting, rooms, ways, offers }) {
     const mid = (a.y + b.y) / 2 - (long ? 54 : 12);
     const d = `M${a.x} ${a.y} C${a.x + 12} ${mid} ${b.x - 16} ${mid} ${b.x} ${b.y}`;
     paper.append(ink("path", { d, class: "tunnel" }), ink("path", { d, class: `thread ${name === here ? status : "past"}` }));
+    if (cave && status === "untried") paper.append(ink("text", { x: (a.x + b.x) / 2, y: mid + 2, class: "depth" }, "?"));
   }
   for (const [name, { x, y, room }] of points) {
     const tint = colour(room.side), r = Math.min(54, 37 + name.length), h = 22 + name.length % 7;
@@ -1487,6 +1514,7 @@ function quarters({ title, painting, rooms, ways, offers }) {
     paper.append(hollow);
   }
   requestAnimationFrame(() => chart.scrollTo(spot.x * paper.clientWidth / width - chart.clientWidth / 2, spot.y * paper.clientHeight / height - chart.clientHeight / 2));
+  if (cave) return [el("h2", {}, title), chart, el("p", {}, "? marks an untried opening."), upright() && openings(view.delves)];
   const go = (text, key, style) => upright() && button(text, () => send("vast", key), style);
   const paths = ways.map(({ to, how, status, price }) => el("li", { className: "entry" }, el("strong", {}, to), el("p", {}, how),
     status === "shut" ? el("p", { className: "muted" }, "Shut for now") : status === "held" ? el("div", { className: "act-row" }, price ? go(`Pay ${price} CC`, "Pay for " + to) : null, go("Fight the guard", "Fight for " + to))
@@ -1496,6 +1524,7 @@ function quarters({ title, painting, rooms, ways, offers }) {
 }
 
 function map() {
+  if (view.delves.rooms) return quarters(view.delves);
   if (view.vast.rooms) return quarters(view.vast);
   const { roads, halls, cities, wilds, camps, springs, groves, veins, forbidden, crossings, stays, region, map: sheet, standing, you: { level, max_hp, trial } } = view, on = standing?.errand || halls.find(one => one.now), realm = level => REALMS.filter(from => from <= level).length, busy = trial === "climbing" || !upright();
   const which = el("div", { className: "lands" }, [region.name, "Tianxia"].map((text, number) => el("button", { type: "button", className: "quiet", ariaPressed: String(abroad === !!number), onclick: () => { abroad = !!number; side(); } }, text)));
@@ -1570,7 +1599,7 @@ function map() {
     about.replaceChildren(...[el("h2", {}, one.title), ...together.map(other => button(`Also here: ${other.title}`, () => choose(other), "quiet")), el("p", {}, one.about), ...card].filter(Boolean));
   };
   choose(every.find(one => one.title === road) || every.find(one => one.title === on?.title) || every.find(one => one.title === view.place.name) || every.find(one => one.here) || every[0]);
-  const local = nearby(busy || on || stays);
+  const local = el("div", {}, ...caveBoard(), nearby(busy || on || stays));
   if (sheet.charted) return [which, chart(region.key, sheet.size, sheet.spot, [...countryside(), ...stops, ...every.map(one => laid(marks.get(one), one.at))]), local, about,
     el("p", { className: "muted" }, `A large red seal marks a forbidden land. 泉 marks a place rich in qi. A diamond is a spring where you are welcome, a star a place with a power of its own. A filled triangle is wild country, a hollow one a crew’s camp. A dot is a town, and a square is one that lives by a ${view.region.tribe}. A number is a dangerous place and says its level, which stays what it is, however far you come. Gold is above you. Red is a whole realm above you.`), roads.some(one => one.level === "?") ? el("p", { className: "muted" }, "A question mark is a place that is on nobody's map but yours, or the ground of a beast. Nobody can tell you how dangerous it is.") : null, roads.some(one => one.plant) ? el("p", { className: "muted" }, "A leaf is a plant that holds qi, for eating or for selling.") : null, halls.length ? el("p", { className: "muted" }, "A stamp that hangs from a beam is a school with a signboard.") : null];
   const rows = (title, some) => group(title, some.sort((one, two) => (one.days ?? 0) - (two.days ?? 0)).map(one => el("li", { className: "heard" }, marks.get(one), el("button", { type: "button", className: "quiet", onclick: () => { choose(one); about.scrollIntoView({ behavior: "smooth", block: "nearest" }); } }, el("span", {}, el("strong", {}, one.title), one.house && el("small", {}, one.house.sect)), el("span", {}, one.here ? "You are here" : one.grove || one.rich ? one.walk || one.town : !one.days ? "Right before you" : sea ? days(one.days) : `${days(one.days)}, or ${one.walk} on foot`)))));

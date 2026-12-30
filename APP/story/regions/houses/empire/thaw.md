@@ -3,7 +3,7 @@ name: House of the Slow Thaw
 order: sect
 size: small
 line: When physicians give up on you, these healers put you to sleep inside a glacier until somebody finds a cure.
-creed: We buy time for people who have hours to live. You'll learn to slow a sick man's heart until a whole winter passes between beats. Then we spend that winter hunting for a cure. Whatever you start today, leave it overnight for a fresh pair of eyes in the morning. Yes, even if you're only mending a boot.
+creed: Water keeps what Wood may yet mend. You'll learn to lay a sick man in the blue grain of the glacier and tell by the bubbles at his lips when his daughter comes to visit. Find the cure and you can wake him. Mind you find the daughter too. She may need a chair by then.
 law: Never finish anything on the day you start it.
 trial: Sit on the ice beside a sleeping patient for two nights. Melt enough ice in your hands to fill a cup. Afterwards you'll have a padded coat, a mat beside the warm flue and a patient in your care until spring.
 host: a plump little woman in ear flaps with very long grey plaits
@@ -22,32 +22,32 @@ wants: plants
 Yun Big Button | A man of 64 with a large ivory disc under his chin. He mends clothes while people are in them. | His wife went into the ice with a swelling on her neck. He keeps widening her collar because the letters say she is comfortable and never say she is better.
 At the end of eleven days up from the Iron Gate the travellers see one plume of peat smoke. Under it are twenty families in a trench roofed with hides. The people who first came to visit have grandchildren here.
 - The newest arrival gets the stool by the smoke hole and tells the others what money looks like now.
-- In spring they take the roof off for a day so that the oldest visitors can feel the sun on their faces.
+- The thaw herald practises the names of roads under the glacier. A fine clear voice will carry to the next valley.
 - A woman hires out old aunts to sit through a thaw with people whose families have died out.
 
 # Places
 - house | House of the Slow Thaw | An elbow of blue ice fills the valley. Windows have been cut in it, quite low down, and a timber gallery on runners goes with it a little way downhill every year.
 - start | The Bed for Two Winters | The beds are boxes lined with hare skin. On each lid somebody has painted a flowering meadow for people who have come a long way to look at while they fall asleep.
 - gate | The Boot Scraper | At the upper end of the trench candidates scrape their boots on iron teeth. They leave them here and walk down to the sleepers in stocking feet.
-- market | The Thimble Fair | They sell by the thimble here, particularly salt and the powdered leaves that bring feeling back into a foot. A buyer with a big thumb does well to bring a thimble from home.
+- market | The Thimble Fair | A prince's agents buy whole winters here by the thimble. Poor families pool the drips off the measuring board to keep a finger or an eye.
 - hall | The Two Pegs | A coat hangs beside each unfinished task on the wall. Take it from the first peg to finish yesterday's work. The judge uses the second peg for jobs that have led to a quarrel.
 - mat | The Long Flue | Twelve mats end at a clay pipe coming through from the kitchen. A new hand has the end where the smoke has cooled enough to put a nose against a leak.
-- books | The Herb Quilts | Bed curtains of quilted linen hang on sliding rings. On the outer side of each is stitched a plant in flower, on the lining the history of everybody they tried it on.
+- books | The Herb Quilts | A physician sews the cure into the quilt as each new herb is tried. Flowing River hands may wash these books. It takes a Life pupil to unpick a stitch.
 - chamber | The Blue Grain | Ten merit buys a night lying in a cleft in the glacier. Each blue line marks a winter. Follow one with a fingertip to learn how to slow a breath until it lasts all night.
 - ring | The Griddle | A sheet of ice lies on round black stones. As the stones heat up beneath the fighters their feet sink deeper with every step.
 - yards | The Weeping Beds | Boxes of gentian stand in rows down the slope. A single thread of meltwater feeds them all. A pupil kneels beside each box to ease the water through the roots.
-- kitchen | The First Pot | The cooks have kept the same soup on the fire since the founding. Each retiring cook leaves a joint of mutton in it for the next one to find.
+- kitchen | The First Pot | Short Season gardeners bring hot stones for the pot. At a prince's breakfast the eldest turns his over and waits for the first smell of peach.
 - more | The Lending Shelf | The newly woken sit here in the sun under quilts, with a little slate apiece saying what day it is and how far they have got with the news.
 - more | The Prince's Cut | A passage just wide enough for a sledge runs in between the costly beds. Under the last arch the sick emperor's doctor lies frozen with his hand still down his medicine bag.
 
 # People
 - host | Mother Nuo | The Boot Scraper | A plump woman of 73. She winds her grey plaits round her ears under the flaps and lets people warm their noses on them. | She has spent sixteen winters thawing the emperor's doctor an inch at a time. Yesterday he squeezed her thumb once, the signal to leave him in the ice. She fears the emperor will insist on waking him.
-- clerk | Peng Wuxiu | The Two Pegs | Twenty-eight, tall, with an infant's fine white hair. He puts his arm about the shoulders to measure somebody for a job. | To spare friends a night in disgrace he starts writing pardons before they offend. Tomorrow he can add a name without breaking the law.
+- clerk | Peng Wuxiu | The Two Pegs | Twenty-eight, tall, with an infant's fine white hair. He puts his arm about the shoulders to measure somebody for a job. | His pardons go out a day early. When a stone smells of peach the prince has sold a bed to the gardeners. He needs the keeper forgiven before the thaw begins.
 - judge | Father Clove | The Two Pegs | A soft, enormous man of 56 with a toothache. He sucks a clove and has others handy for whoever sits with him. | He finished a rescue the same afternoon it began. The six people he pulled out will testify for him. He still dreams about the seventh, whose hand slipped off his boot.
 - inn | Xue Dun | The Bed for Two Winters | Forty-one, brown to the hairline, walks on his knees between the boxes to speak to his guests on the level. | He woke here last spring. His eldest son runs the inn with him and calls him uncle in front of guests, for fear his mother will have to repay her widow's pension.
-- mate | Six Socks Min | The Long Flue | Seventeen, a pink girl with very broad feet who takes her socks off in pairs to mark the passing of the night. | Her father's legs are wasting away. She wants to plant the six bulbs her mother sent and see whether the flowers really can get a bedridden man on his feet.
+- mate | Six Socks Min | The Long Flue | Seventeen, a pink girl with very broad feet who takes her socks off in pairs to mark the passing of the night. | Her mother sent six bulbs. A Water physician put them under her father's bed to sleep. She has borrowed a hen to get them growing before he loses his legs.
 - mate | Kuo Shanzhi | The Long Flue | A former archer, 36, with one powerful shoulder. He sings the price of each ingredient as the soup goes down. | He came to finish an army contract begun by his captain. There is one deserter to shoot and she comes out of the ice in nine days.
-- mate | Auntie Tuck | The Long Flue | At 62 she has a cradle maker's curved back and rocks the person beside her when she thinks. | Her twin went into the ice at twenty. She wants help finding a looking glass so her sister can see how little she has aged before they meet.
+- mate | Auntie Tuck | The Long Flue | At 62 she has a cradle maker's curved back and rocks the person beside her when she thinks. | Her twin went into the ice at twenty. She claims her sister's years of sleep count for seniority. It's cost her the family cradle shop and won them a visit from Appointments.
 - master | Warden Hoarfrost | The Blue Grain | A long-faced woman of 48 with silver at her temples. She warms her hands before she touches a patient. | The new court physician wants his predecessor kept frozen so he can keep his post. She sent her son out of his reach before refusing.
 - master | Ferryman Jue | The Weeping Beds | A stout old man of 81 in rolled trousers, with an oar he puts under anybody about to sit on wet ground. | The village downriver depends on him for spring water. The stream has stopped under the costly beds. He wants a pupil small enough to crawl under them to find the blockage.
 
@@ -87,7 +87,7 @@ The Blue Grain | Way of Ice | 12
 She pours a little milk from a jug. The pupil catches it on the way down and holds it through the night, white and quite still in the air. The cat sits under it with considerable faith.
 Takes: Somebody who kept a snowflake entire on the end of a warm nose till she fetched her lens.
 Says: "You can blink now. I'll have a look at the other side tomorrow."
-Forbids: Freezing tears on a face.
+Forbids: Sealing in a mourner's heat.
 Leaves: She sets the milk down in a saucer by their bed and lets the cat find its own way in.
 
 ## Ferryman Jue
@@ -95,7 +95,7 @@ The Weeping Beds | Way of the Flowing River | 9
 He has the pupil lie across the little stream that feeds the herbs. They learn to draw water in through the skin and let it out downstream. He counts the drops that reach the last box.
 Takes: One who let the drop out through a little finger when both feet were stopped up with cold.
 Says: "You'll be useful in a dry year. Lie the other way about."
-Forbids: Straightening a bend for convenience.
+Forbids: Cutting a prince's channel through a poor bed.
 Leaves: He digs a short channel round the place where they used to lie.
 
 ## Mother Nuo
@@ -118,7 +118,7 @@ A woman woke yesterday after thirty winters in the ice. To become a Keeper of a 
 ## A house for the summer
 The Prince's Cut | 8 | 3
 A sick man needs to stay frozen until someone finds a cure. To become a Friend in Spring, seal his bed against the summer flood before nightfall. Let his family hear him breathing through the ice so they'll agree to leave him there.
-- His daughter recognises the ragged breathing of a porter caught behind the bed last night. The family demands that the whole bed be opened.
+- A porter breathes in time with him for a wage. His daughter knows the little catch the family have all had since birth.
 - He taps a message with his heel. He will pay twice the fee for ice thin enough to melt before his wife's funeral.
 - A spring under his head feeds the herb boxes. Sealing it will kill the year's crop of the root that wakes sleepers.
 - His daughters took turns listening through the winter. One heard him change his will and wants witnesses brought before the last inch goes on.
@@ -183,7 +183,7 @@ A patient asked {master} for a taste of the pears of home when he woke. His vill
 ## Put the replies in order
 The Two Pegs | 3 | 1
 Families have written asking after relatives asleep in the ice. Match yesterday's replies to the people who wrote and send the urgent ones by fast sledge before noon. Otherwise some families will arrive too late to say goodbye.
-- One question dates from the last reign. An old soldier has carried it up every year. His captain died last night and the clerk wants another day to find the words.
+- An old soldier has waited since the last reign. His captain died last night. Posted today, the answer will cost the widow her winter fuel allowance.
 - A clerk has sent a wife news of the wrong bed every winter. Her husband woke years ago and married the clerk, who now wants the letter burnt.
 - A rider can save ten days by crossing the high pass. He wants a Keeper's bottled breath in case the climb stops his heart.
 
@@ -211,7 +211,7 @@ The moving glacier has tipped a sleeping woman head downwards. Finish cutting he
 ## Keep the river for tomorrow
 The Weeping Beds | 9 | 3
 Families in the huts below the herb beds are in the path of a flood. Water trapped behind the beds is about to break through. Dig yesterday's channel deeper down to the marked line and hold back the rest of the water until the families get clear.
-- The water comes from a hot spring. Each inch let through wakes a row of patients and the ward has run out of beds.
+- The hot water wakes a row of sleepers with every inch. A prince bought the right to wake first and his bed lies at the bottom.
 - The families climbed up to help dig. Their poles come floating down the channel and a man calls for a rope from under the ice.
 - An officer brings twelve soldiers with axes and orders to flood a Steppe camp tonight. The families in the huts are still packing.
 
@@ -301,4 +301,4 @@ Its rule: If the doctor lifts his elbow put a pillow under it at once. His hand 
 # Corners
 - At the peat hole a woollen cap on a stick shows how deep the last digger got before tea.
 - Spare boot soles hang by the scraper so visitors can see which pattern of nails grips best on the climb.
-- Behind the trench the chimney makes a patch of bare earth big enough for two people to picnic on in turns.
+- A sledge goes up loaded with birthday buns for two and comes down with the old candles still full length.

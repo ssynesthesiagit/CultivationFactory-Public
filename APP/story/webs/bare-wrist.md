@@ -16,7 +16,7 @@ Seen: A furrier lays two good pelts on the grass. She walks the length of each w
 Seen: She carries one away. A rider on the hill holds out his wrist and gets the whole skin dropped over his head.
 Cover: The High Jess say she belonged to a one eyed man and will come down to anyone who can whistle through a gap in his teeth.
 Knot: She bargains in human speech with Short Bridle. She lets White Felt Thumb put the lesson into the Moving Sleeve for birds too young to understand her.
-Wants: A reckoning of what a good hunter earns in forty winters. She means to collect from the family.
+Wants: A rider to tell the furrier to his face how many mouths her wings fed last winter. He has priced her as a hen.
 Says: "He said half. Which half of a fox is the head?"
 Knows: The Split Hood Tents recover lost birds by setting out the old man's glove at first light. Take the glove away and a whole hillside of birds will follow it.
 
@@ -36,7 +36,7 @@ Seen: She sits by the Hem Awning fastening the hooks inside a strip of silk. A m
 Seen: The strip goes round his wrist in a flash. When he comes back at night there are four small holes through the silk and blood on the hooks.
 Cover: She does the heavy beating for the envoys whose rugs have been going out every morning for longer than she has lived.
 Knot: She fits White Felt Thumb's cuffs to the riders. She has promised Short Bridle a way into the hunting gifts laid out before the empty cushion.
-Wants: Someone to take her turn at Grey Cloth while she follows a covered rack along the Unanswered Train.
+Wants: A witness at Grey Cloth who heard the gifts promised. Her sons will follow the Unanswered Train to collect if he names the man.
 Says: "Mind your knees. Half my living falls out of those."
 Knows: The last cart on the open end of the horseshoe carries the screens for wet mornings. A man behind one can walk the whole line of gifts in rain.
 
@@ -46,7 +46,7 @@ Seen: At the Five Tongues he puts a fox skin on a glove and waits for the owner 
 Seen: He rides off with the soles strapped over his knees. On the hill he kneels on a bare rock and holds both arms out to the sky.
 Cover: He takes urgent bargains over the ice for buyers who cannot spare a day away from the flint stalls.
 Knot: He takes his orders from Yellow Breeches Above. Ash Under Snow hooks on his sleeve. He has begun keeping a skin back for the families of the dead riders.
-Wants: The name of a courier whose pony came home with a piece of blue cloth caught in the girth.
+Wants: A hunter to ask him again for the skin. He needs a reason to give it up that the eagle will respect.
 Says: "She pays on delivery. You can stand there till your knees freeze."
 Knows: The Flint Thumb buyers put broken points in the toes of the dear soles. For a climb on your knees ask for the cheaper pair with the good edge at the heel.
 
@@ -66,6 +66,6 @@ Seen: She ties the hair to a running sheep and lets go. For the first time the e
 Seen: At supper she finds a whole fox laid across her saddle. The bird sleeps beside it with a fat lump at the base of its throat.
 Cover: Her sheep will run at the sound of a whistle even when a shadow goes over them.
 Knot: She takes the slow ones from Two Whistles Late. A bird that catches its own supper goes free the same evening however much a hunter offers.
-Wants: A stretch of marsh away from the night lessons where a bird can miss a dozen times in peace.
+Wants: A winter camp that will let a bird sit hungry. Every aunt with a scrap of liver is another week on the ground.
 Says: "That one had to walk all the way to summer."
 Knows: The shepherds leave a strip of high ground uncut along the water. Follow the sheep prints there after dark to stay clear of the shooting lanes.

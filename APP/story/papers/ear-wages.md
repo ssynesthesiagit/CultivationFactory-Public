@@ -1,6 +1,6 @@
 # The wages under the ears
 Lands: empire
-True: Qiu Fendou arranged to have a procession elephant made with two pairs of ears. The gilders put their wages under the first pair as usual. At the trial gate he took these off and fitted cheap yellow cloth ears. He sold the real pair as his own scrap before the procession even began. He claimed the ears had fallen off in the night and belonged to him for having slept under the beast. The buyer still owes him forty coppers.
+True: Qiu Fendou arranged to have a procession elephant made with two pairs of ears. The gilders put their wages under the first pair as usual. At the trial gate he took these off and fitted cheap yellow cloth ears. He sold the real pair as his own scrap before the procession even began. He claimed the ears had fallen off in the night and belonged to him for having slept under the beast. The buyer still owes him forty coppers. The gate clerk refused a share. He has left room beside the width for the master to put his own name to it.
 Together: Match the mended tusk across the receipts and give the buyer the hour at which Qiu took the ears.
 Ends: empire, Gilt | Ask at the Narrow Triumph for the balance on the split tusk job. | The buyer has the ears on his wall. He pays the bearer to close the account before the gilders get there. | coin 40
 
@@ -24,7 +24,7 @@ For helping Master Qiu lift down both ears after the first passage, nothing. I w
 
 For cutting ears to the same pattern out of the stuff he brought, two coppers paid. For the use of my wife's scissors I have taken a further copper. She cuts hair with them and can tell.
 
-Width at second passage exactly as at first. I have put that down because the master particularly asked me to leave it off.
+Width at second passage exactly as at first. The master was good enough to lend me his narrow brush for this return. I have given the entry a line to itself.
 
 ## Weight allowed for straw | purchase receipt
 Lies: empire, Well of Three Prices | stall

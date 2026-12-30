@@ -19,8 +19,8 @@ trades: Buy a lock with a witness to its closing and sell the key by separate ap
 # Powers
 ## The Listening Locks
 A locksmiths' guild | the sealing of caravan boxes | Han Ruzhen | 2
-The guild set a little brass tongue under each hasp. A witness can tell by ear whether the lock has been opened since sealing. The witnesses sit in order of hearing with the oldest nearest the customer.
-Secret: Han wants Qiu to withdraw the forked keys that can lift a tongue without bending it. She has hired three brides to try every fork on the hedge against a box containing a single dried pea.
+The guild set a little brass tongue under each hasp. A witness can tell by ear whether the lock has been opened since sealing. The witnesses sit in order of hearing with the oldest nearest the customer. Brides shake a box with a pea inside.
+Secret: The Han dowry brokers want the office of witnesses. Three brides are trying Qiu’s forks on a box with a dried pea inside. If a tongue lifts unbent he has till the pea rattles to call in his keys.
 Against: The Thorn Gardeners | A key sold without a name can cost a witness a season's fees.
 With: The Thorn Gardeners | Qiu keeps a spare for every box whose owner has paid for a return journey.
 
@@ -32,11 +32,11 @@ Against: The Listening Locks | The witnesses charge a second fee whenever a cust
 With: The Listening Locks | The guild sends Qiu the patterns of locks carried by regular drivers before they leave town.
 
 # Goings
-- A witness with a head cold has asked to have a chest opened against her better ear.
-- Three brides are shaking a box to see whether a pea is still inside.
-- A gust has taken the roof off the writing desks in order of address.
+- Metal judges the lock by the tongue. A bride asks to hear the click again.
+- A key bearer walks the hedge to lock a gate sold off for hinges.
+- Leave the room before the host has to decide where to hide the key.
 - Pei has dived onto a mattress and come up holding a sleeping merchant's missing sandal.
-- A camel driver has hung a bell on his twig to hear when his wife comes for the key.
+- A witness admits he dozed through the click. The whole lane brings its boxes back.
 
 # Schemes
 ## The quiet pea

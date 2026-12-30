@@ -26,7 +26,7 @@ Turn in where the ox teams go back for the privies. Keep your nose to the good s
 
 At the first oven you have to get on your knees to see in. After that each mouth comes a brick higher for a while. Where two are level go by the newer one. A pear tree has got up through the old one and gives a very early pear.
 
-At the last there is a man who will buy all the fine lime you have. Say it is for her and he pays without weighing.
+At the last there's a man who buys fine lime. Say it's for her and he pays without weighing. The road office still sends him the winter allowance for a wall that's gone away. Mind you call it repairs.
 
 ## What goes on the runners | moving order
 Lies: empire, Splinter | office

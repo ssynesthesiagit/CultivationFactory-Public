@@ -1,7 +1,7 @@
 # City
 name: Lavanasetu
 size: town
-trades: Buy a dry chair for a salted relation and sell a tide of wakefulness to a tired household.
+trades: A salted uncle needs a dry chair. His kin pay handsome wages to anyone who can stay awake.
 
 # Places
 - The Grandfathers' Veranda | High chairs have round holes in the seats for the bottoms of jars. Pay 2 CC to bring a relation out to watch the property go past.
@@ -37,7 +37,7 @@ With: The Jar Seats | The joiners keep a dry set of door boards for the drowned 
 - The gull has moved the strongest fish one step nearer the paying customers.
 - A caller has knocked the bottom panel clean into the sea.
 - Two nephews are trying to read a deed through a wet cuff.
-- A salted uncle is taking the sun with a rice ball balanced on his lid.
+- A salted uncle wants his chair turned away from his own wake.
 
 # Schemes
 ## The knock on the lid

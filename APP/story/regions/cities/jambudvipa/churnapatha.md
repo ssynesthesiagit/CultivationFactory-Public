@@ -1,7 +1,7 @@
 # City
 name: Churnapatha
 size: town
-trades: Sell a worn file to a flour sifter and buy a dozen little loaves that fit inside a marching cup.
+trades: Marchers buy a dozen loaves to fit their cups. Their old files sift the flour. Ask a miller who won the war.
 
 # Places
 - The Crumb Stair | Soldiers coming off service tip their provision bags down thirteen steps of diminishing mesh. For 1 CC one can have whatever reaches the pan.
@@ -10,7 +10,7 @@ trades: Sell a worn file to a flour sifter and buy a dozen little loaves that fi
 - The Collar Pond | Leather rings from the mouths of meal sacks float here in steeping liquor. The keeper pays 4 CC to turn them with a fork till dusk.
 
 # People
-- Ponneli | The Crumb Stair | A baker of 44 with a square fringe, she measures a recruit for dinner by looking at his belt. | She promised a company captain cakes that come out whole after soaking. She offers six coppers for a man to try them in his own cup.
+- Ponneli | The Crumb Stair | A baker of 44 with a square fringe, she measures a recruit for dinner by looking at his belt. | A captain wants bread that holds together under water. Six coppers to soak it in your cup and tell her which ford he's marching on.
 - Kuduvan | The Collar Pond | This demon of a good tanning family is 67 and wears his spare spectacles on his shorter horn. | He borrowed salt from the army cook and the cook wants it back this evening. He offers a belt for a lift to the fish wharf.
 - Iravani | The Ear Bench | A bench spirit of 80, she has six pink ears and likes to settle a question by majority. | Somebody has paid her in a deaf copper that she cannot hear fall. She offers free hearings to anyone who can make it ring.
 - Taluppan | Puff Lane | At 19 this half-spirit soup seller has translucent cheeks and blows on every spoonful he hands across. | He has promised clear broth to a lame examiner. He gives dinner for a pair of hands to hold the sleeves aside on his way there.
@@ -33,7 +33,7 @@ With: The Cup Bakers | The guild buys stale loaves to rub grease out of pale hid
 
 # Goings
 - An examiner has taken his seat backwards and two mills have changed places on the slate.
-- A recruit is trying to get a loaf out with his tongue to save the deposit on a fork.
+- A recruit is biting the king's face off his loaf before his village sees him eat it.
 - Three sleeves in Puff Lane have been tied together over a tax cart.
 - A drummer has found a sack collar that fits his drum exactly.
 - A pensioner is tipping out his bag one step at a time to keep ahead of Mukkili.

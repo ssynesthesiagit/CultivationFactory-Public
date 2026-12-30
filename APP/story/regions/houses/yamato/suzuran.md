@@ -302,4 +302,4 @@ Its rule: Open the shutter over the empty twelfth bed whenever the court chair a
 # Corners
 - At the Bearers' Rest a rail exactly shoulder high allows a party to stop for tea without waking the passenger.
 - At the Saucer Pond, servants float chipped dishes bearing the names of guests still too ill to go home.
-- At the Pillow Window, people try out cool pillows while the maker measures the distance from ear to shoulder.
+- At the Pillow Window a guest can hire a pillow by the hour. Ask for the night and the host hears of it.

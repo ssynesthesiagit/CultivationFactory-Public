@@ -11,7 +11,7 @@ trades: Buy a broom soft enough for a breastplate or sell a night's chorus of fr
 
 # People
 - Tsunegisa | The White Rack | A broom grader of 52 with blackened palms, she tests a fine point against her lower lip. | Her finest broom has scratched a guard's breastplate. She offers a silver piece for help finding the grain of grit before he returns.
-- Moritada | The Frog Stair | The frog hirer is 37, long in the leg and given to stopping in the middle of a word. | His lowest pot has sung since dawn on dry earth. He offers a night's hire for help tracing the water under the steps.
+- Moritada | The Frog Stair | The frog hirer is 37, long in the leg and given to stopping in the middle of a word. | His frogs sing on dry steps. He offers a night's hire to find the buried ditch before the castle hears how much water his village kept.
 - Asayoha | The Shrine of the Low Cloud | At 76 the keeper wears a little barley wreath and has a soft spot for distant views. | The circle has opened over the new earth bank. She will feed two walkers who can tell her what lies on the other side.
 - Hidesato | The General's Lunch | This cook of 45 has a broad brow and arranges his cakes in order of seniority. | A helmet has come back full of white rice. He pays 3 CC for help getting it to the right kitchen before inspection.
 - Kumefusa | The White Rack | The terrace runner of 20 has enormous feet and always apologises before passing a seated person. | She has worn a hole in the bank with her heel. She offers her spare straw shoes for help stopping it before the horn.
@@ -33,7 +33,7 @@ With: The Black Boards | The graders supply soft straw for carrying the singers 
 
 # Goings
 - A general has acquired a promotion and a second cake in the same morning.
-- A girl with a black board is carrying a perfect outline of a frog.
+- A girl scrubs ash off a breastplate. The general inside it is weeding.
 - The lowest three notes have sounded in the cook's water bucket.
 - A runner has saluted a helmet full of rice and taken it into the shade.
 - The circle in the ash is moving along the bank at the pace of a loaded punt.

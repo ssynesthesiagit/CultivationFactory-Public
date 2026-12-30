@@ -19,8 +19,8 @@ trades: Buy a collar for a wandering mast or sell a night's account of where it 
 # Powers
 ## The Hemp Halters
 A rope makers' guild | the collaring of cut masts | Shao Jinghe | 4
-The guild puts a different knot on each end of a trunk so a watchman can tell the root end in the dark. A broken collar goes back to the shed with the time of the break tied into the loose strands.
-Secret: Shao wants Fei to give her the first copy of every track that leads towards the water. She is buying the worn sheets back from captains and laying them end to end to see which berths need a second collar.
+The guild puts a different knot on each end of a trunk so a watchman can tell the root end in the dark. A broken collar goes back to the shed with the time of the break tied into the loose strands. Captains sell back their worn charts.
+Secret: The Shao ropewalks are buying the harbour watch. Worn sheets laid end to end show where a second collar will be compulsory. For first sight of each track to water Fei can move his clients before the order goes up.
 Against: The Sand Readers | Fei sells a straight track as proof that a single rope will hold for a whole voyage.
 With: The Sand Readers | The copyists record the exact point where each collar gave way for the guild's claims against suppliers.
 
@@ -32,10 +32,10 @@ Against: The Hemp Halters | A tight collar makes a lively mast look as steady as
 With: The Hemp Halters | The rope makers haul the wood back up the lane before the tide washes out the deep marks.
 
 # Goings
-- A mast has gone to breakfast and the cook is serving fish over the middle of it.
-- Hai has announced the arrival of the same short spar at all four corners of the paddock.
-- A captain is turning a track sheet round and round to see which way his ship would face at anchor.
-- A rope maker has tied the hour of a break into her hair for want of loose hemp.
+- A boatman reads the night orders to the stone socket of the old harbour pole.
+- Wood can travel on its own account. A clerk feels a mast for buds before he lets it leave the berth.
+- A shipwright calls a wandering mast a deserter and offers it amnesty. The dock stops his pay until it returns.
+- A captain visiting ashore turns his collar so the house can read his last port.
 - The readers are combing round a pair of boots whose owner went home on a passing trunk.
 
 # Schemes

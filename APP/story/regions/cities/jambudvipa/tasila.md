@@ -1,7 +1,7 @@
 # City
 name: Tasila
 size: town
-trades: Buy a warm seat for an old mistake or hire a second shoulder to take a lesson beside yours.
+trades: Dead teachers keep their chairs. Hire a second shoulder to help you sit through an old mistake.
 
 # Places
 - The Crooked Bench | A bench outside the clinics has a different slope at each end. Pay 1 CC to sit where an old lesson lets your back come straight.
@@ -36,7 +36,7 @@ With: The Uneven Seats | The joiners fit wooden elbows into empty coats for prac
 - The third teapot is waiting for a college that lost its bell in a suit.
 - A tutor's last full stop has rolled under the thaw shelf.
 - Two patients have exchanged measures and can now sit together.
-- The hare has put a saucer under a dead man's objection.
+- The late tutor objects to the tense of the question.
 
 # Schemes
 ## The wooden pupil

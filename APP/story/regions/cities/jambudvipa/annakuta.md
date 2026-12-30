@@ -1,7 +1,7 @@
 # City
 name: Annakuta
 size: town
-trades: Bring up a crooked load of firewood and take home a straight account of the meals your household has earned.
+trades: No king eats ahead of the woman who brought the wood. Count the meals due her by the bend in her back.
 
 # Places
 - The Bundle Comb | Porters drag their bundles through stone teeth to shake out mud and nesting straw. A copper buys the sweepings of three loads for kindling.
@@ -10,7 +10,7 @@ trades: Bring up a crooked load of firewood and take home a straight account of 
 - The Ash Orchard | Potters plant broken ladles upright in beds of ash. For 2 CC a gardener gets the whole bed round one handle and a sack to carry it.
 
 # People
-- Vayumeli | The Bundle Comb | A sturdy woman of 51 with straw in her plait, she grades kindling and never pulls a knot tight. | She found a meal token inside a bundle due for burning. She offers 4 CC to trace the knot before the village carriers leave.
+- Vayumeli | The Bundle Comb | A sturdy woman of 51 with straw in her plait, she grades kindling and never pulls a knot tight. | A knot from beyond the wall holds a meal token. She pays 4 CC to trace it. The cooks swear nobody out there goes hungry.
 - Karutten | The Ash Orchard | A grey langur of 32 with pink fingers, he sells hearth ash and tastes each bed before pricing it. | A clerk wants ash with rice still in it. He gives a sack of garden dressing for a sample from the last pot.
 - Oliyam | The Listening Loft | A jar spirit of 85 with a chipped lower lip, she lets mats and hears best through her knees. | A tenant snores exactly like growing roots. She offers a week's lodging to move him between jars and see whether the sound follows.
 - Tirupon | The Second Crust | A young demon of 24 from a family of cooks, he cuts crisp rice and measures hands very carefully. | His largest customer has begun bringing a wooden hand. He offers supper to learn whose mark lies under the paint.
@@ -36,7 +36,7 @@ With: The Comb Daughters | A bundle knot identifies a hearth when the cook has b
 - The owner of a wooden hand is asking for a thumb's worth of extra crust.
 - Three porters have combed enough straw out of one load to make a loft mat.
 - A sleeper has knocked in answer to his own stomach and woken six jars.
-- A cook is trying to recognise yesterday's desk by the shape of its ashes.
+- The hill cooks want to know which regiment ate the village widows' wood.
 
 # Schemes
 ## The coloured teeth

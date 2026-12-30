@@ -1,7 +1,7 @@
 # City
 name: Jalabandha
 size: town
-trades: Hire a doorstep that follows your boat up the river and sell it back at the top.
+trades: A boat with a doorstep can have neighbours all the way upriver. Rent one below.
 
 # Places
 - The Fourteen Doors | A floating lodging house has a door at every landing height. For 2 CC a guest sleeps beside the door expected to open at dawn.
@@ -10,7 +10,7 @@ trades: Hire a doorstep that follows your boat up the river and sell it back at 
 - The Green Line | Algae mark the heights of celebrated delays on a plaster wall. A clerk copies the line reached by a particular boat for use in a wages suit.
 
 # People
-- Padineli | The Borrowed Step | A carpenter of 43 with tarred arms, she bounces twice on every box before handing over the painter. | Her brother borrowed six steps to cross a flooded yard. She offers 5 CC to recover them before the afternoon boats claim their deposits.
+- Padineli | The Borrowed Step | A carpenter of 43 with tarred arms, she bounces twice on every box before handing over the painter. | Her brother took six steps to save a yard beyond the dome. She pays 5 CC to bring them back. At noon the boats will want their doorsteps.
 - Thuraiyan | The Fourteen Doors | A lanky innkeeper of 59 with fourteen keys in his beard, he asks every arrival how high they sleep. | A party paid for dawn on the top landing and woke opposite a fish stall. He offers two nights free to find which door they used.
 - Azhinil | The Green Line | A water spirit of 71 with a green fringe, she writes certificates in a hand that slopes steadily uphill. | A boat has scraped away the record of her longest case. She offers a silver tael for a rubbing from the other side of its hull.
 - Kinnavel | The Soup Plumb | A speaking turtle of 46, he sells broth from a pot balanced in the hollow of his back. | A lead spoon came up wearing a wedding bangle. He offers free soup to anyone who can find the bride by measuring wrists along the quay.
@@ -36,7 +36,7 @@ With: The Cork Soles | The inn brings fresh passengers to the rail and the carpe
 - Three guests tied to one key have come downstairs in order of height.
 - A clerk paints the outline of a famous delay on the hull that removed it.
 - The turtle is asking a bride to put her wrist through the handle of his ladle.
-- A porter has put a pillow across the gap and is inviting the lightest guest to try it.
+- A boat has drawn up beside the judge's porch to object to his choice of neighbours.
 
 # Schemes
 ## Breakfast through the keyhole

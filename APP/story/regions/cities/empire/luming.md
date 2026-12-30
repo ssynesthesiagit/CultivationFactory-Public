@@ -39,8 +39,8 @@ trades: Crawl under the peach trees to bid for the palace fruit, hire a widow to
 # Powers
 ## Bent Orchard
 a company of landowners | allotments of palace peaches | Qi Wenchou | 6
-The owners sell a branch at a time under the trees. The palace takes the summer fruit first. A buyer who wants an earlier peach can pay a widow for one she caught whole, once the tally clerk has entered the fall against her tree.
-Secret: Qi needs intact windfalls to pay Zuo for replacing the peaches lost to hail. He wants the widows' first right to buy every sound fall. He is paying the sword polisher to mark the trees on rich veins so he can offer their shade in exchange.
+The owners sell a branch at a time under the trees. The palace takes the summer fruit first. A buyer who wants an earlier peach can pay a widow for one she caught whole, once the tally clerk has entered the fall against her tree. A sword polisher marks the richest trees.
+Secret: The Qi orchard family is bidding for the palace fruit office. Hail left Qi owing Zuo a crop. Marks from the sword polisher tell the widows which trees stand on rich veins. He trades their shade for first right to buy the sound falls.
 Against: Ditch Plum | Miao takes good peaches out under blankets before the summer count. Qi still has to deliver the fruit he sold to the palace.
 With: Honey Figures | Zuo casts peaches with a hollow for a real stone. A man weighing the crop in his hand can feel the stone move.
 
@@ -73,8 +73,8 @@ Against: Honey Figures | Zuo insists on melting every joint separately under the
 With: Falling Softly | The widows tell Miao which trees the tally clerk has finished with. He sends them a share of every basket he takes out under the blankets.
 
 # Goings
-- A buyer at Crop Crawl has reached the price of a very fine branch and now needs two boys to turn him round under it.
-- A widow has gone to sleep with her hands in her sleeves and two full nets are pulling the sleeves in opposite directions.
+- Wood ripens the tribute. A guard lies under the peach trees with his mouth open to catch anyone shaking a branch.
+- A polisher refuses a peach because the woman who caught it has yet to eat. The palace steward finds another sword man.
 - At Short Bronze a gardener is having the crossbar put back on a spade which he says he has only ever used for serving rice.
 - The opera player has come out through a real roof at Horse Height and the owner has put out a bowl for the admission money.
 - A Ditch Bearer has apologised for the length of the journey three times and his passenger has begun to walk alongside to save the fare.
@@ -83,8 +83,8 @@ With: Falling Softly | The widows tell Miao which trees the tally clerk has fini
 - A woman at Kernel Pit has put a nut in the jaws of a small wax servant and is asking the modeller how much it would cost to have him bite.
 - A messenger from Knock has brought the dowry list to the gate and asks whether the prefect will at least return the furnishings of the room he seized inside the wedding chest.
 - The wagoner from Dry Barn has heard his own name called for corn at the Maize Step and is waiting to see who brings the bowl.
-- A palace buyer has picked the hairs off a wax peach and is laying them lengthways beside the hairs off a real one.
-- A man at Ditch Tea has emptied a kettle under the road to see where the bearers reckon the near bank begins.
+- A runner sets out each morning with fresh straw for a litter given to the royal stables as firewood.
+- When a widow offers fruit at Deer Call the buyer stoops far enough for her to put it straight into his hat.
 
 # Schemes
 ## Pay from the first flower

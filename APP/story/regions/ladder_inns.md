@@ -16,8 +16,8 @@ Host: Lu An | he, 39 | His tongue is black from tasting kiln smoke. | He wants a
 Common: Chain smiths sleep in the bread shed with sacks of charcoal for a wall.
 Room: For 1 ST you get a washed sheepskin and a comb to get the grit out of your hair.
 Quiet: -
-Table: An bakes barley bread under the ashes. The smiths know which gorge is getting a second chain.
-Night: A burner smells pine in a kiln filled with oak. She'll split the bounty for catching whoever stole the oak. Her foreman wants the kiln sealed now. Once the wood turns to charcoal she'll have nothing to show the buyer.
+Table: An cuts ash bread open at the table. Burners smell the crumb to see which kiln drew through the bakehouse.
+Night: A burner finds pine smoke in an oak loaf. A new crack joins the kilns. She offers half the bounty for finding it before her foreman seals his side and sends the whole night's smoke into the bakery.
 
 ## The White Chairs
 village | 2
@@ -25,8 +25,8 @@ Host: Meng Lan | she, 68 | She wears a clean linen cuff over each sleeve. | She 
 Common: Visitors sewing fresh collars for their dead sit up on benches that fold out into beds.
 Room: For 2 ST you get a looking glass and a press for mourning clothes.
 Quiet: Salt blocks shut out the road in the old cutting shed. Wash the iron dust off your boots first.
-Table: Lan steams eggs in little cups. She knows which dead men still draw a watchman's pay.
-Night: A widow recognises a dead watchman whose pay the captain still collects. She offers half the reward for carrying the body from its salt niche to the pay office. The captain is coming with a sack of quicklime.
+Table: Lan serves steamed eggs in cups marked with watch turns. The captain eats the portions nobody comes to claim.
+Night: A widow offers half the reward for carrying a watchman's chair to the pay office. His lantern hand still opens at the call for wages. The captain has sent for salt to pack the fingers shut before dawn.
 
 ## The Bitter Well
 village | 1
@@ -34,8 +34,8 @@ Host: Ji Bao | he, 27 | His front teeth are stained brown. | He wants a sweet sp
 Common: Turnip growers have spread straw along the tasting benches. They pass a jug of sweet water from bed to bed.
 Room: For 1 ST there's a loft with a ladder you can draw up after you.
 Quiet: -
-Table: Bao fries thin slices of pressed turnip cake. The growers know how much bitter water the porters will pay to carry uphill in a cake.
-Night: A porter sets a dripping cake beside your bed. He paid for a winter's food by weight. Help him press the water out of the whole consignment for a share of the refund. The seller has hired men to roll the press stones downhill.
+Table: Bao fries turnip cakes under a press stone. He gives the bitter drippings back to the hand who carried them uphill.
+Night: A porter wants his winter load pressed again for a share of the refund. It weighs more every landing. The grower points to the wet roof over his bed. The upstairs neighbours are pressing their own crop through the floor.
 
 ## The Long Yard
 village | 2
@@ -61,8 +61,8 @@ Host: Tang Mi | she, 32 | She wears her skirts tucked into tall boots. | She wan
 Common: Traders sleep on high shelves above the boot dryers. Wet stockings hang from the shelf edges.
 Room: For 1 ST a narrow stair runs from your bed straight down to your stall in the water.
 Quiet: Thick boot felt lines the cupboard under the stair. Leave your boots for the morning batch.
-Table: Mi boils river greens with bacon. She knows which stall will be knee deep by breakfast.
-Night: A trader finds gold dust in every left boot. He'll give you a scoop to trace it upstream before the dryers wash the lot. A gang of diggers has stretched a wire across the shallows at shin height.
+Table: Mi boils bacon with river greens. She reads tomorrow's stall depths from the mud drying on the boots.
+Night: A trader offers a scoop of gold to find why it collects in left boots. The left rack drains a stall rented by the inch. Its owner is moving the depth stake before anyone sees how high the gold has piled.
 
 ## The Keel
 town | 2
@@ -70,8 +70,8 @@ Host: Luo Sheng | he, 50 | He has a thumb coated in pitch. | He wants his salt b
 Common: Caulkers have slung their hammocks under the upturned hull in the yard.
 Room: For 2 ST you get the old cabin with a chart of the coast pasted over the bunk.
 Quiet: The tide covers the noisy mud flats at night. Bring a dry wick to the lookout above them.
-Table: Sheng grills herring over coal. The crews know which skipper brings salt back because the coast buyers have vanished.
-Night: A caulker finds a row of open seams under a boat full of salt. He offers a season's fishing rights for help plugging them. The tide is in over his knees and the skipper is still inside hunting for the leak.
+Table: Sheng grills herring over coal. The crews save the heads for whoever spends the ebb listening under their keels.
+Night: A caulker offers a season's fishing for help sealing a salt boat. From inside each seam he hears the pit call to stay away. The skipper wants the last gap left open long enough to ask who came aboard in the salt.
 
 ## The Flour Chest
 town | 2
@@ -79,8 +79,8 @@ Host: Du Yan | she, 41 | Her hair is white down to the line of her cap. | She wa
 Common: Tea drivers sleep on low pallets under beams that shake when the wind turns the mill.
 Room: For 3 ST you get the end gable and hot barley cakes delivered through a hatch.
 Quiet: The mill stops when the grain runs out. Buy the last hopperful unground to have the loft till dawn.
-Table: Yan serves dumplings in goat broth. The fence keepers read out the addresses on letters the pass wind brought over today.
-Night: A keeper has a letter addressed to a man buried in salt. She offers you half the delivery fee to find his nearest kin. The letter is an order to open the pass and soldiers are searching her fence.
+Table: Yan serves dumplings in goat broth. Fence hands read out addresses and the cooks shout back which kitchens still have roofs.
+Night: A letter ordering the pass opened is addressed to a man seated in salt. The keeper offers half her fee to reach his niche. His family still passes him the watch lantern and expects his answer before the soldiers climb.
 
 ## The Carved Gate
 town | 3
@@ -88,8 +88,8 @@ Host: Yan Bo | he, 72 | He has one smooth cheek and one covered in fine cuts. | 
 Common: Fur buyers have laid sable skins over the plank beds with the paws tucked under their chins.
 Room: For 4 ST you get a feather bed and a fur coat to wear on the battlements.
 Quiet: The snow banked round the guard hut deadens the chopping outside. Bring the sentry a brazier.
-Table: Bo braises hare with small sour apples. The carvers know which faces the commander ordered shaved off the wall.
-Night: A deserter finds his face freshly cut above the gate. He'll give you his winter trap line to chisel off the scar that gives him away. A sentry below is rubbing charcoal over paper to take a copy.
+Table: Bo braises hare with sour apples. The carvers turn the plates outwards to show which faces still earn winter pay.
+Night: A deserter offers his trap line to have his scar cut off the gate face. His wife draws a guard's ration while the carving stands watch. A sentry is taking a rubbing before the night frost opens the scar again.
 
 ## The Wide Sleeve
 town | 3
@@ -115,8 +115,8 @@ Host: Lin Tao | he, 43 | He wears a silver ladle through his belt. | He wants a 
 Common: Net menders sleep below the kitchen in hammocks patched with bright squares of sailcloth.
 Room: For 1 ST a sloping iron roof turns falling rubbish away from your window.
 Quiet: Bales of spare netting line a recess in the cliff. Take out every fish hook you find before you sit.
-Table: Tao cooks whatever falls in his pot of beans. He can tell you which high kitchens have stopped throwing out bones.
-Night: A climber hangs by one hand below your net. He offers you the purse in his other hand to haul him up. Two men below are pulling on his boots.
+Table: Tao serves beans with whatever the net caught. He can tell which kitchens have begun chewing their own soup bones.
+Night: A climber offers his purse for a hand up. Two men below have his boots. Each claims the boots fell free into his net. The climber begs you to look at the laces before anyone pulls again.
 
 ## The Hundred Steps
 city | 2
@@ -124,8 +124,8 @@ Host: Sun Li | she, 57 | She walks about with a rung tucked under her arm. | She
 Common: Families sentenced to move down for theft lie among their bundled quilts on the landing.
 Room: For 2 ST you can sleep on a broad ledge and have your furniture lowered beside you.
 Quiet: A thick slab divides the old stair from the ladder. Fit Li's spare rung so she can get across to unlock it.
-Table: Li fries cheese in goat fat. She knows who buys upper rooms the evening before a verdict.
-Night: A woman recognises her stolen cradle among a convicted man's goods. She'll pay you a year's rent to follow it to the buyer. Her husband sold it to pay a gambling debt. He has come with an axe to stop the sale.
+Table: Li fries cheese in goat fat. Porters tell her which families have hired them for the hundred-rung descent that follows a theft verdict.
+Night: A woman offers a year's rent to follow a cradle down with a convicted man's furniture. Her husband bought the room above on the promise of a clear view. He is taking the stair apart behind the porters before she can follow.
 
 ## The Heron
 city | 2
@@ -142,8 +142,8 @@ Host: Bai Jin | she, 48 | She wears a gold hook on a plain hemp belt. | She want
 Common: Rich guests' servants sleep on a carpet so deep their shoes disappear in it.
 Room: For 5 ST you can watch the clouds from a bed warmed with bricks carried up by Jin herself.
 Quiet: No hoist stops at the top pavilion since the guild quarrel. Carry up a basket of fuel to get the key.
-Table: Jin roasts a whole kid. She tells you what was inside the light coffin the guild refused to carry.
-Night: A guild porter arrives in secret with medicine for Jin. He'll give you his spare glove to deliver it upstairs in his stead. His mates are watching for anyone wearing a single glove.
+Table: Jin roasts a kid whole. She sets the best joint under the guild hook that faces the wall. It goes cold every night.
+Night: A porter offers his spare glove to get medicine upstairs. He turned Jin's hook himself after she let a sick hand climb alone. His mates have come to see whether he'll carry for her before she agrees to carry for them.
 
 ## The Long Rope
 city | 2
@@ -151,8 +151,8 @@ Host: Zou Kang | he, 31 | He has two wedding ropes wound round his waist. | He w
 Common: Couples making the wedding climb sleep in pairs on wide shelves with a groove for the rope between them.
 Room: For 3 ST the bed comes apart so either sleeper can get up without pulling the other out.
 Quiet: The bridal chamber lies two bends inside the cliff. Convince the bride's mother the hooks will hold her weight.
-Table: Kang serves noodles in one long strand per bowl. He knows which mothers carry a knife up the wedding ladder.
-Night: A bride slips you a file. Her groom has padlocked their rope to a rung until she signs away her share of a silver pit. Free them without cutting the rope and she'll give you a share. He has the only lamp.
+Table: Kang serves one long noodle in each bowl. Mothers show how to loosen a wedding knot without cutting the strand.
+Night: A bride offers a share of her silver pit to free the wedding rope from a rung. Her groom locked it there when he felt the rung turn. He wants the warden to see it move under their weight before they climb on.
 
 ## The Public Scale
 city | 3
@@ -160,8 +160,8 @@ Host: Shen Lu | she, 60 | A string of copper weights hangs from her ear. | She w
 Common: Weighing clerks sleep on narrow benches under rows of boots left by travellers saving tax.
 Room: For 4 ST you get a private scale and a written account of what you weighed before supper.
 Quiet: The test weights fill a whole wall between the vault and the street. Balance the little scale to the clerk's satisfaction.
-Table: Lu serves thick barley pudding. She knows how much weight the whole ladder gained last night.
-Night: A clerk begs you to stand on the public scale while he crawls underneath. He offers a gold tael to learn who's lifting it. As he goes under, four men roll a barrel of lead towards the platform.
+Table: Lu serves pudding in the scale pans. A clerk reads the morning weights while guests scrape the bottoms clean.
+Night: A clerk offers a gold tael to stand on the scale while he listens below. He thinks the platform breathes. Four men bring lead to hold it down. The clerk's sleeve is already drawing through a gap in the boards.
 
 ## The Lamp Fork
 road | 1

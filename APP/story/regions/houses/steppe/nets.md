@@ -104,7 +104,7 @@ Leaves: She gives the pupil a list of the people whose lives they saved together
 # Tests
 ## The boat that answers last
 The Cry Watch | 4 | 2
-Two rescue crews rowed into the fog after the same cry for help. Take the last boat out and bring both crews back before the fog lifts and the floating village of tents slips out of sight. That earns you the place of Stroke Oar.
+Two rescue crews rowed into the fog after the same cry for help. Take the last boat out and bring both crews back before the fog lifts and the floating camp of tents slips out of sight. That earns you the place of Stroke Oar.
 - The first crew found a woman giving birth on a floating tent. She will come if they take her bed without tipping it.
 - The Fog Ferrymen have tied the crews up. They want the judge to let them take paying passengers again before they will let anybody go.
 - Both crews have tied their boats to a floating tent to keep it from sinking. The owner will come out only if they take her horses too.
@@ -295,5 +295,5 @@ Its rule: When ice breaks up the boat must go out first. Whoever holds it takes 
 
 # Corners
 - At the rack nearest the fire the archers keep the fish tails crisp by eating them as they come off.
-- Two boat patchers sit back to back under the spare hides, each threading the other's needle over a shoulder.
+- Two boat patchers put their names on a hide boat. The Cranes may as well know who came for them.
 - At the foot of the lookout a woman holds a fur cap over each ear of a horse afraid of cries.

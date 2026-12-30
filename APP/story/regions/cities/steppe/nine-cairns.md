@@ -33,10 +33,10 @@ With: The Borrowed Knees | A reader needs a steady walker to carry the stick rou
 
 # Goings
 - A man with a long plea has tied two curd strings together under his chin.
-- A walker is trying to get a pebble out of a boot without interrupting a widow.
+- A widow walks her claim. The judge has worn through a sole and she offers him her boots.
 - Nine guests have emptied their pockets to show a judge how little one stone weighs.
 - The lowest tuft has curled round the stick and the ewe's owner is asking for another reading.
-- Somebody has swept a perfectly good set of footprints off the ash hide with a blue rag.
+- A boy sweeps his father's tracks off the ash hide. He's old enough to answer for his own now.
 
 # Schemes
 ## A longer lee

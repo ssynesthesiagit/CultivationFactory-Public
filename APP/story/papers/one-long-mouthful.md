@@ -12,7 +12,7 @@ I have made the return you wanted. Pit empty at sundown. Every cart fit for use 
 
 There is still a good draught through the little hole. You can hear the shift quite plain if you put an ear down. I have had the soup people run a length of gut down there. They can keep a song going on that.
 
-Send the ox to the cooks in your own colours. They have begun to ask who is feeding whom.
+Send the ox in your colours. The cooks are asking who feeds whom. One has a son down there and wants to know whose name to give him to carry on ahead.
 
 ## For the long horn at the mine | kitchen instructions
 Lies: steppe, Black Kettles' Fires | house

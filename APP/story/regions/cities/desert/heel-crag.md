@@ -6,7 +6,7 @@ trades: Hire a reader for the road and a man to take the weight off one sore hoo
 # Places
 - Clay Hoof | Drivers press a beast’s foot in a tray of clay and pay for a shoe baked to the print. Anyone carrying water gets in free.
 - Bed of Ears | Grey felt tubes run from the road into a dormitory where road listeners sleep on their sides. Bring a cup and tea comes free.
-- Tilt Spring | A trough tips every tenth fill into a narrow cut leading to the reader’s own garden. Stay out of the way and watch for nothing.
+- Tilt Spring | A trough tips every tenth fill into a narrow cut leading to the reader’s own garden. Stand clear to watch free. The garden has a better right than you.
 - House Bridge | Planks cross a row of buried kitchens whose smoke holes let buyers look down at the pots. Neighbours pay in bread.
 
 # People
@@ -54,8 +54,8 @@ Since: Every new road gets walked on poles before a herd goes over.
 
 # Matters
 ## {who} brings a wooden float from Tilt Spring. They say the trough tips before a drop goes in. They want {name} to wedge the trough level and watch the light end beside Oro Tesh. For the trouble they offer 3 CC and a hoof rasp. If the matter stands till supper, the reader will take a second share. Half the neighbours have already left their work to go and see for themselves. Nobody wants to be first to try.
-- A root has grown under the light end and lifts it. Ask the last person there before breakfast for the rest.
-- A thirsty gardener pulls a buried cord from the next plot. The people on the early shift saw the whole thing.
+- A fig root lifts it. Follow the root to a grave watered out of the common draw.
+- A gardener pulls a cord to dump the first drink on his plot. At home he tries cases as first drawer.
 ## {who} brings a black pot from House Bridge. They say fresh bread is rising in a buried oven. They want {name} to lower a wet cloth through the smoke hole beside Boro Uru. The pay is 4 CC and a sleeping hood. Unless someone gets there first, the bridge crew will seal the oven with rubble. Half the neighbours have already left their work to go and see for themselves. Nobody wants to be first to try.
-- A runaway baker has rented the kitchen from a road hand. One of the hands saw it happen and can show where.
-- A warm spring has reached a sack of flour through a crack. There is still time to catch it happening again.
+- A runaway baker pays rent to the ghost of the road hand who buried the kitchen. His heirs want a taste.
+- A warm spring has found the flour. The rising dough seals the hole a little better with each loaf.

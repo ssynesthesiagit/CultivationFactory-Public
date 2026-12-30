@@ -35,7 +35,7 @@ With: The Even Shoulders | The bearers carry the broadest shades open up the slo
 - Two owners have come through the shade lane close enough to share a sleeve.
 - A porter has sneezed inside a double coat and his partner has apologised.
 - The wool seller is taking down an insult for a customer who wishes to use it again.
-- A paper shade has gone up the stairs with a wet stone's portrait on it.
+- A widow shades the sword that married her husband's. Its owner walks in the rain.
 - The keeper has put a third kneeling cushion on the upstream side of the trough.
 
 # Schemes

@@ -19,8 +19,8 @@ trades: Buy a place near the peat fire and sell a winter's worth of news to be r
 # Powers
 ## The Linen Years
 A readers' guild | the keeping of family news | Meng Xuelan | 2
-The readers put one knot in the edge of the linen for each winter a patient has missed. Visitors feel along the loops to find the right year. A long absence can take up the entire roof above a family's beds.
-Secret: Meng wants Baima to give her the warm shelf above his onions for drying new entries. She has put a wet account over the flue to show him how much water his seedlings could get from a single marriage.
+The readers put one knot in the edge of the linen for each winter a patient has missed. Visitors feel along the loops to find the right year. A long absence can take up the entire roof above a family's beds. A wet marriage drips on Baima’s onions.
+Secret: The Meng peat fortune is taking over the thaw post. A marriage dripping into Baima’s onion bed shows him what a shelf above it is worth. Once the entries dry there Meng can give him first word of every new household.
 Against: The Onion Beds | The rising shoots leave green strokes across the lower lines of the news.
 With: The Onion Beds | A fresh shoot goes into each parcel of news to give the newly woken a taste of the season.
 
@@ -32,11 +32,11 @@ Against: The Linen Years | A long roll shuts off the little daylight that reache
 With: The Linen Years | The readers keep the names of people entitled to a crop after the original planter has died.
 
 # Goings
-- A visitor has followed the knots back to his own birth and is standing on a stool to correct the weight.
-- The gardener is trimming a single onion to divide equally between twins who woke a winter apart.
+- Water keeps the winter news. A birth announced too near the fire curls up and disappears into the flue.
+- An onion grower reads the winter deaths before the marriages. Nobody lends him dry paper now.
 - A coal bearer has stopped for a cup of milk and six neighbours are breathing on his spoon.
-- Two women are trading the warm halves of the same old fox collar across a pair of knees.
-- Jin has drawn a very small sheep in the margin and put a hundred strokes behind it.
+- The thaw reader unrolls the order to open a road that ends in a peat cutting.
+- A caller gives the room the news from the warm side of the sheet first.
 
 # Schemes
 ## The hanging crop

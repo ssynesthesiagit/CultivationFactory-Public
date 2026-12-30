@@ -104,7 +104,7 @@ Four fair coins each have a face on one side and an oar on the other. Choose the
 - Two sweepers have beaten the felt of a palace door and a debt for three ships has come out clear enough to hear across the lane.
 - A servant at Plumb Villas has had the soup bowls made deeper on the seaward side.
 - The dealer at Felt Slippers is searching sixteen identical pairs of shoes for the right foot in which a sailor left his winnings.
-- A prince on the Greeting Walk is trying on a garland with an ox bell tucked into every third flower.
+- On the Greeting Walk a prince buys the last third of a fisherman's life. His mother asks if it comes with the boat.
 
 # Schemes
 ## Ten years at the oar

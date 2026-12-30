@@ -16,7 +16,7 @@ Seen: At the windy turn she hands it to a young advocate. He gets six words out 
 Seen: On the third circuit he finishes his plea dry. She gives him the other boot and a piece of cheese.
 Cover: She teaches poor riders how much of a lawsuit will fit between one gust and the next.
 Knot: She keeps the old award in her head and hears complaints from Short Ladle and Bad Saddle on alternate circuits.
-Wants: A strong walker to take the wet boot round once for a woman whose knee has locked up.
+Wants: A mouth that can give the award at a gallop. The young men keep leaving out the part about who must move the well.
 Says: "He said the water belonged to the road. I asked him where he'd like me to pour it."
 Knows: The stone cart turns slowly at the north end. Start there and even a stammerer gets another dozen words in shelter.
 
@@ -26,7 +26,7 @@ Seen: A shearer brings a coil of new rope. She loops it over the greasy bale and
 Seen: The rope that slips right off goes round her own bedding. The rough dark coil goes on the salt train.
 Cover: She knows how much a beast will take before its knees have touched the ground.
 Knot: She leads the lake train for Sour Boot. Old Drip buys the sleeves she empties along the way.
-Wants: A driver who can get a load of slick new rope traded back before the first steep descent.
+Wants: A rival to ride beside her and count the loads. She won't let her sons inherit a quarrel over a missing sack.
 Says: "Give me the hairy stuff. I like my supper where I tied it."
 Knows: The Slow Camel Bells keep a training beast behind the shearing tent. He kneels for anybody carrying the lead bell in a sack.
 
@@ -36,7 +36,7 @@ Seen: A bride brings a piece of her family felt. The cutter sits on it and sings
 Seen: She cuts just past the place where she ran out of breath. The new salt sleeve has a wedding song inside.
 Cover: She buys the tails of the long sheets that come rolling in behind the White Ewe Mothers' camels.
 Knot: She fits Short Ladle's loads and sends a strip from each to Rancid Button so the right families get paid.
-Wants: Someone to learn a verse her sister sang differently before the wedding singers settle on the easier tune.
+Wants: A strip from the tent of a woman whose kin all wintered at the wall. Nobody remembers what she fed them before they went.
 Says: "My first husband got a lovely song. My second got a good tent."
 Knows: A singer leaves a thumb of plain felt between households. Cut there and a disputed share comes free with both songs whole.
 
@@ -66,6 +66,6 @@ Seen: A rider offers her a full sack for it. She asks him to take another turn r
 Seen: By the time he comes back the neck is in the soup and his sack has bought a round for everybody.
 Cover: She follows the Ox Pot Line to the South Mine and comes back smelling of onions clear through her coat.
 Knot: She counts the loads of Bad Saddle and Short Ladle at the meeting and calls the price over the first bowl.
-Wants: An honest pair of hands to hold the pot level this year while both captains lean on the rim.
+Wants: A rider to drink first who still owes both trains a beating. He will tell her to her face what the supper is worth.
 Says: "I married a tall man for that hook. Now I've got a stool."
 Knows: The mine foremen buy their oxen before the diggers finish the last song. A late train can sell them salt on the walk back.

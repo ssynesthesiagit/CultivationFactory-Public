@@ -22,20 +22,20 @@ Trick: A vine grows through the crack. Pass seed beans down its stem and the tow
 ## The Weight of a Shadow
 2 | 2 | tax
 Meng | he, 56 | a clerk at rung five hundred
-He claims the hero came down heavier by the weight of a man. The Office of Weights Upward wants its hundredth.
-True: His brother rides under the weighing platform to pay off a gambling loss.
-Yes: The brothers pay the bookie. Tomorrow the hero is charged for bringing up a mule.
-No: The clerk holds the queue until the porters lift the platform with their hooks.
-Trick: A pair of feet swings in its shadow. Offer the brother a hand down for a list of everyone overcharged.
+Meng calls out the hero's weight twice. A man's weight has come down with them. He wants the Office of Weights Upward's hundredth before the next basket lands.
+True: His brother hangs under the scale holding up a cracked joist. Meng needs a new beam.
+Yes: The brothers buy timber. Meng charges the next traveller for the joiner's lift.
+No: The queue backs up till the winch hands hear the joist split.
+Trick: Feet swing in the shadow. Brace the platform from below and make Meng call the figure again.
 
 ## The Goat Landing Dairy
 1 | 1 | trade
 Lanfen | she, 48 | a cheesemaker with a sour apron
-She asks for a herd to milk below the Sour Mouth. The mountain's breath turns a whole vat before dawn.
-True: She has orders for more cheese than her two goats can supply.
-Yes: The hero earns a share each morning. By winter the porters take cheese in place of cash.
-No: She rents the ledge to a vintner. His first batch of vinegar runs down the ladder.
-Trick: Drovers wait there all evening for baskets. Pay them for milk on the spot and spare the cost of keeping goats.
+Lanfen wants money for a herd. The Sour Mouth has started turning milk before the goats can get down to her vat.
+True: Her two goats give cheese in the pail. She needs enough to pay the mouth its first wheel.
+Yes: The mouth takes its wheel. The hero gets a share of each dawn's pressing.
+No: Lanfen gives up the ledge. Sour whey drips on every load below.
+Trick: The drovers rest here at dusk. Milk their beasts before the wind turns and buy a share without keeping a herd.
 
 ## A Story for the Toad
 1 | 3 | threat
@@ -49,20 +49,20 @@ Trick: He has never been inside. Tell the Toad how his sister hired him and it o
 ## The Dead Man's Lap
 2 | 4 | blood
 Fenhua | she, 65 | a seamstress from the Salt Cellar
-She saw the hero lift a silver box from a dead miner's lap among the preserved bodies. She asks for his family's share.
-True: She put it there to hide needles stolen from the guild.
-Yes: She leaves town. The guild finds its mark on every needle the hero sells.
-No: She follows the hero home with six women who say they are his widows.
-Trick: Her thimble fits the empty hollow in the box. Take her to the guild and she names the porter who let her in.
+Fenhua wants the family's share of a silver box the hero lifted from a dead miner's lap. His neighbours in the salt all saw it go.
+True: She hid the guild's needles there. The miner kept the crew's tools in life.
+Yes: She buys him a new collar. The guild comes looking for its missing repair kit.
+No: Six widows arrive with torn gloves. They expect the new keeper to mend them.
+Trick: The box has a hollow for her thimble. Fit it in and ask whose turn it was to sew.
 
 ## A Glove for the Other Hand
 1 | 0 | theft
 Kun | he, 18 | a porter wearing one guild glove
-He offers to carry the hero's money up the ladder at a run for double wages.
-True: He stole the glove from a sleeping porter. He means to drop the purse into his sweetheart's apron.
-Yes: The purse falls. She spends the silver before the hero climbs down.
-No: He runs up empty. His sweetheart catches a hot pie meant for the market.
-Trick: The sleeping porter's hook is still caught in the glove. Follow its cord and wake the man for a genuine guild escort.
+Kun wants double wages to run the hero's purse up before the scale opens. He wears his glove on the wrong hand.
+True: His good hand holds his father's line below. He means to keep the purse for the rescue crew.
+Yes: He sends the silver down the line. The empty purse comes back full of salt.
+No: He lets the next paying load pass and starts hauling alone.
+Trick: The glove points down at every tug. Follow the line to the crew and pay them directly for a lift both ways.
 
 ## Two Ends of the Bench
 2 | 2 | beg
@@ -76,11 +76,11 @@ Trick: The song comes back with a second voice at the low note. Hire the singers
 ## A Jar of Breakfast
 2 | 1 | trade
 Song | he, 39 | a seller of mountain breath
-He offers a dozen waxed jars of raw qi caught on the morning the mountain breathed out the smell of roast duck.
-True: He filled them over a cookshop. He owes the cook three months' rent.
-Yes: The hero's pupils spend the night hungry and gain nothing from practice.
-No: He opens a jar to prove his case. A dog knocks the whole stand off the rung.
-Trick: Fat coats the inside of each lid. Take the jars to the cook and she will trade them for a month of dinners.
+Song offers a dozen jars of dawn breath. They smell of roast duck. He wants the whole lot sold before the kitchen wakes.
+True: The mouth draws through a cookshop. He promised the cook three months of stove heat for the right to bottle it.
+Yes: The jars warm a practice room. Downstairs breakfast stays raw and the cook sends up her bill.
+No: He opens the jars by the stove. A hot gust blows the shutters off.
+Trick: Each lid bears the cook's grease mark. She'll take half the jars back and honour the sale of the rest.
 
 ## A Room Above the Rain
 3 | 5 | debt
@@ -103,20 +103,20 @@ Trick: Turn the knee strap round so the buckle faces out. They can climb unaided
 ## A Name on the Scratched Wall
 2 | 4 | threat
 Shulan | she, 37 | a guide carrying a stone chisel
-She demands money to erase the hero's name beside a confession to digging without a licence on the Scratched Wall.
-True: She carved it to divert the search from her crew of unlicensed miners.
-Yes: She chips out the name. The inspectors follow the sound to her crew and seize the hero's payment.
-No: She leads the inspectors straight to the writing and asks for a reward.
-Trick: The confession ends at shoulder height above a new pile of spoil. Clear it away to reveal her crew's entrance and bargain for a share.
+Shulan offers to erase the hero's name from a confession on the Scratched Wall before the mine inspectors arrive.
+True: She copied the name off a search slate. Her crew needs another night to get a trapped hand out without a licence.
+Yes: Her chisel calls the inspectors straight to the rescue shaft. They take the money as a fine.
+No: She shows them the name and sends them uphill after its owner.
+Trick: Fresh grit jumps with every knock from below. Tap the call for relief and offer to hold the rope while she clears the name.
 
 ## The Twelfth Walker
 2 | 2 | tax
 Da | he, 60 | a caller at the Basket House
-He says wealthy passengers owe extra wages for the twelfth walker in the great wheel that raises the baskets.
-True: He dismissed the man to make room for his own son, who gets sick going round.
-Yes: The son tries again. The wheel stops with the hero's basket hanging over open air.
-No: Eleven walkers take lighter loads and the hero's trunks arrive a day apart.
-Trick: The missing walker still calls the pace from the doorway. Give him the son's place and hire the boy to count loads outside.
+Da says the twelfth walker stopped the wheel to save the hero's basket. He wants his danger pay before the next lift.
+True: His son heard a hook slipping. The older walkers laugh because the boy learnt the sound in a mule yard.
+Yes: The boy takes the next shift and stops the wheel over open air when the sound returns.
+No: Eleven walkers split the load. The trunks come up a day apart.
+Trick: A bright groove runs down the hook. Turn it under load and let the crew hear what the boy heard.
 
 ## The Door That Opens Inwards
 3 | 5 | beg

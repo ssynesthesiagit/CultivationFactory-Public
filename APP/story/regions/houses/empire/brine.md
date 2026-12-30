@@ -3,7 +3,7 @@ name: Fellowship of the Deep Brine
 order: fellowship
 size: small
 line: The salt miners vote on everything. If you're trapped down a well, they vote on who's coming to get you.
-creed: We haul salt up from a hundred fathoms down. Put your hand on the chain and you'll feel us lending you our strength. Soon you'll be able to lift a whole crew by yourself. You get one vote here, same as the rest of us. Every job earns you twenty-five merit. Yes, even the one you're praying they'll give somebody else.
+creed: Hold the chain. Feel that pull? Metal gives birth to Water. Ask Revenue and the salt comes up by itself. Here it takes a hundred arms and each has one vote, same as yours. Every job earns twenty-five merit. Even the one where you let go with both hands to catch somebody.
 law: Wait until the whole shift is above ground before you eat.
 trial: Climb down the chain in shaft Nine with four others. Somewhere below there's a miner waiting for you. Find them and get all six of you up together. Earn a blue smock, a mat in the Change Shed and a turn winding the chain.
 host: a squat woman with white plaits tucked up under a basket hat
@@ -21,7 +21,7 @@ wants: plants
 2 | 21.5 67.5 | by salt cart from Huangjing, riding on the empty sacks on the outward journey
 Auger Man Qiu He | At 63 he can still lift a boring iron by the tip. He comes round to straighten pokers for the pleasure of a visit. | He bored an air hole from his sister's yard into shaft Nine. The voice below sings the miners' songs, including a verse calling for a strike. Qiu wants to know who taught it that one.
 Nine bamboo towers rise above the white roofs of Derrick Hollow in the yellow hills south of Huangjing. The wells give salt water and enough gas to boil it away. Even the public privy has a gas lamp.
-- On pay nights the winders' wives hire the town crier to read out how much each husband promised to bring home.
+- The salt assessor tastes the rain each morning on behalf of a royal pan now under the bakery.
 - Salt belonging to the Throne is swept off the road into little heaps which belong to the sweeper until it rains.
 - When the men at the pans strike they turn the gas into the street lamps and people come up from the farms to sew by it.
 
@@ -29,25 +29,25 @@ Nine bamboo towers rise above the white roofs of Derrick Hollow in the yellow hi
 - house | Fellowship of the Deep Brine | The miners haul brine up nine shafts under bamboo towers. Gas from the same wells runs through pipes to the blue fires beneath the salt pans.
 - start | The Bent Auger | Iron bits through the wall serve for pegs. There is a pot of sweet water by the door and the landlady measures it out in an eggshell.
 - gate | The Apron of Nine | Five iron footrests called stirrups hang on a chain over the black mouth of shaft Nine. A sixth lies folded on the oak boards, ready to carry down for the waiting miner.
-- market | The Dry Weight | Gangs from the other wells sell their allowances of salt here to buy salve. Along the back sit the salve women in a row, with their hands in exemplary condition.
-- hall | The Two Benches | One bench for and one against, each long enough for the whole fellowship. The shift lists hang between them on a pole that two fellows carry wherever the argument goes.
+- market | The Dry Weight | Revenue leases the scales to the Round Coin. When the pans come level a little brass tongue sticks out at the seller.
+- hall | The Two Benches | One bench for and one against. The undecided wear a rut between them. The shift lists travel on a pole with two men to carry them wherever the debate goes.
 - mat | The Change Shed | Twelve mats lie between rails of hanging smocks. When the day shift gets into dry things the night shift gets out of them. Everybody knows who has had a wash.
 - books | The Roof of the Smithy | Anybody can read here free. The dry loft holds the minutes of every meeting sewn up by year in oxhide. Drawings of holds and throws begin at the first disputed election.
 - chamber | The Sweet Lens | A layer of fresh water floats on brine in a shaft as wide as a tub. Ten merit buys a night here learning to hold the salt below the spine with each breath.
 - ring | The Sack Bottom | A pen floored six sacks deep in condemned salt. When a wrestler lands hard the print fills slowly with water and stays there until the next dry wind.
 - yards | The Long Drum | A windlass cut from a single elm lies across a practice pit. On wet days a couple of old fellows stand down there and make the load difficult.
-- kitchen | The Last Loaf | Bread baked on the pan lids comes out white with salt on the bottom. The cook sits on the wooden table cover reading his paper until the last miner comes up.
+- kitchen | The Last Loaf | When the bank visits, the cook bakes the interest into the crust in poppy seeds. Last winter he had to send out for a wider pan.
 - more | The Pan Walk | A causeway of narrow bricks between pans of boiling brine. Rakers in wooden clogs draw the salt to the edge in waves and walk backwards all the way home.
 - more | The Singer's Landing | A passage runs sixty paces into the salt at the foot of Nine. Miners sing orders up a speaking tube. Even when the shaft is empty a voice below sings back.
 
 # People
 - host | Head Winder Bai Shou | The Apron of Nine | A bow-legged woman of 57 with white plaits, who calls the roll from memory and leaves time for a joke after each name. | The voice at the bottom of Nine has learnt every winding song. Last night it sang the names of the widows due relief. She wants to know which dead miner still knows the roll.
-- clerk | Little Foreman Zeng | The Two Benches | A very large man of 36 who writes on his knee, with a separate brush behind each ear for the two sides. | His mother washes the dead without pay. He wants a vote to pay her like any other hand and will trade his own vote on the strike to get it.
+- clerk | Little Foreman Zeng | The Two Benches | A very large man of 36 who writes on his knee, with a separate brush behind each ear for the two sides. | He has promised the bank his vote against a strike. His mother washes the dead for nothing. If she gets a wage the bank will let him buy back his vote.
 - judge | Elder Mo Runchang | The Two Benches | A bald former carter of 74 with a soft roll of fat round his neck. He likes an objection put in verse. | He drove hired hands through a line of strikers and ran a woman down. She has come to take the trial. He wants to tell the shift himself before she recognises his laugh.
 - inn | Lu Pingsha | The Bent Auger | Thirty-nine, with a shaved forehead and a thumb that bends either way, she smiles at a guest even when measuring water. | She is growing a melon in the yard on what she saves from the water jar. An auditor has promised to take her to Huangjing if she can grow him a sweet one.
 - mate | Wu Crooked Nail | The Change Shed | Nineteen, a stammerer with a magnificent singing voice, he does all his courting up the speaking tube from below. | He wants the next turn at Nine to meet the woman who answers his love songs. He has yet to hear that the night shift was laid off in spring.
-- mate | Jia Sedge | The Change Shed | A peppery woman of 46 with a black band round each wrist, once a buyer of camels, who sleeps with her eyes open. | She has paid the debts of seven fellows. She expects their votes for a strike until the widows of her old crew get the pay still owed to their husbands.
-- mate | Fen Dimple | The Change Shed | A girl of 18 with very short hair and a round hole in one cheek when she grins. She saves bent nails. | She saw a miner's lamp under a ledge the search party missed. She wants a partner to lower her head first in a harness she made herself.
+- mate | Jia Sedge | The Change Shed | A peppery woman of 46 with a black band round each wrist, once a buyer of camels, who sleeps with her eyes open. | Seven fellows owe her their votes. She wants the bank's crust cut in front of the widows. The dead men's pay has been earning interest since the fall.
+- mate | Fen Dimple | The Change Shed | A girl of 18 with very short hair and a round hole in one cheek when she grins. She saves bent nails. | The searchers dismissed a light below as marsh Fire. She knows the way a trapped back swings a lamp for help. She'll forfeit her place to go down.
 - master | Guo Broad Apron | The Sack Bottom | A wiry little man of 50 with a long leather apron. He offers to carry visitors over the wet patches. | His right hip slips out at will. He uses it to get through the grating under the pay office in town, where he puts back what he took as a lad, a copper at a time.
 - master | Aunt Fang of the Lens | The Sweet Lens | Eighty-two, tall, with a stoop that puts her face level with a seated listener's. She asks for a chair for her hat. | She can draw fresh water out of brine with her hands. A doctor offers a year's wages to teach his village. She needs somebody to take her shifts here while she is away.
 
@@ -86,7 +86,7 @@ Bai asks {name} to call a halt. Every winding drum in the Hollow stops. A driver
 The Apron of Nine | Way of Chains | 13
 She loops a slack chain from elbow to elbow down a row of pupils. The first stamps. The last must send the force of that stamp through a hat on a peg. A bruise shows where the force stopped.
 Takes: A hand who has felt somebody slip two stirrups down and taken the slack in time.
-Says: "You'll want the elbow bare. I like to see how we're getting on."
+Says: "Metal cuts off short. I could hear the man behind you choking."
 Forbids: Winding a chain round a wrist, even in play.
 Leaves: She opens a link at the forge and gives them the length that used to run to the next elbow.
 
@@ -94,7 +94,7 @@ Leaves: She opens a link at the forge and gives them the length that used to run
 The Sack Bottom | Way of Wrestling | 9
 He stands in a tub with the pupil and gives them a drowning man to get out of it. He plays the drowning man. By the second lesson he has learnt to swim and wants to stay in.
 Takes: Anybody who brought a stranded miner up through the narrow neck of shaft Eight with both shoulders still in place.
-Says: "You can hold me by the hair for the first week. Then I have it cut."
+Says: "Wrestling is low Earth. Get lower. There's still room for a coin under that heel."
 Forbids: Throwing a person backwards into a place one cannot see.
 Leaves: He hauls the tub home on his back and plants two rows of spring onions in it.
 
@@ -102,7 +102,7 @@ Leaves: He hauls the tub home on his back and plants two rows of spring onions i
 The Sweet Lens | Way of Water | 12
 She pours fresh water and brine together through a funnel into a pupil's cupped hands. They have to keep the two apart. Her tea is made with what runs out between their thumbs.
 Takes: Somebody who can tell by the wet round a nail which side of the shaft is going to flood.
-Says: "I'll have the little pot today. We'll see about company later."
+Says: "Revenue knows fresh water by the duty alone."
 Forbids: Drawing drinking water through a living root.
 Leaves: She makes tea for two at their last lesson and drinks both cups while they put their things together.
 
@@ -110,7 +110,7 @@ Leaves: She makes tea for two at their last lesson and drinks both cups while th
 ## The empty stirrup
 The Long Drum | 5 | 2
 Five miners need hauling out of the practice pit and one will slip off the chain. Bring all five safely up onto the boards to become a Hook Tender. The examiners ring for dinner halfway through, but nobody on the shift eats until you finish.
-- The loose one has got a foot through the chain. A turn backwards would free it and put the other four under water.
+- A mine judge insists a wrestler count as lifting gear. His boot is already slipping off the chain.
 - The examiners have sent down five sacks of salt instead. A winder lies trapped under them. Cutting sacks that bear the Throne's seal carries a fine.
 - A striker has padlocked the drum. She wants a public promise to join her tomorrow before she will let the five come up.
 - The empty stirrup has caught in a tunnel. A rival crew stealing brine there will free it for a promise of silence.
@@ -118,7 +118,7 @@ Five miners need hauling out of the practice pit and one will slip off the chain
 ## The order to come up
 The Singer's Landing | 7 | 3
 The miners in shaft Nine need someone to warn them if the air turns foul. To become Caller Below, spend a shift at the speaking tube and call them up at the first sign. A false alarm costs a day's salt and the callers vote on who pays.
-- The canary falls off its perch whenever a particular miner approaches. He offers to stay alone to prove the air is good.
+- The air reader is paid by the safe shift. He begs to send his wife down with the warning instead.
 - Gas makes the crew sing the lowering song instead of the lifting song. The winders will obey whichever tune they hear most clearly.
 - The only way to stop gas spreading through the shaft is to close a door. Two pipe setters are still on the far side.
 - The tube brings down a vote from above to stay put until a buyer has seen the yield. The first hand has begun to sway.
@@ -161,21 +161,21 @@ Mo seats the accused on one bench and the complainant on the other. Each tells w
 ## A verse for the widows
 The Singer's Landing | 4 | 2
 The clerk paying the miners' widows missed one name when the voice at the bottom of shaft Nine sang out the names of the dead. {master} asks {name} to learn whose name he missed before the last coins go to the wrong family.
-- The extra name belongs to a living man. His wife has sent her brother down to kill him before he can claim his wages.
+- The missing man went to the levy as a substitute. The name he died under has a wife in the capital.
 - The singer stops after each name until somebody drops a copper down the drain. There are sixty names and the first widow has only one copper.
 - The singer names the miner buried behind a new prop. His widow needs proof of death and moving the prop could bring down the roof.
 
 ## A grain of sweet salt
 The Dry Weight | 3 | 1
 A dealer claims his salt will cure the sores on the miners' hands. A little red fish swims in clear water inside the lump. {master} asks {name} to get a sample tested before the sick spend a shift's pay apiece.
-- The fish follows the knife point. The dealer will charge for the whole lump if the blade breaks into its little pool.
+- A healer calls the fish his assistant. Enter it as a beast and his licence no longer covers the cure.
 - A sick miner recognises her own chisel mark. She sold the dealer the lump last year and knows it came from an ordinary pan.
 - A tax inspector is waiting for proof of an untaxed sale. The dealer offers a sample in exchange for a shift of work.
 
 ## Find a pair for supper
 The Last Loaf | 2 | 1
 Each miner gets one numbered spoon at supper, so somebody is missing theirs. {master} has two and asks {name} to find the other owner before the cook counts everyone. If a seat is empty, the whole shift goes hungry while the mine is searched.
-- A visitor borrowed the spoon and stayed below to help with a leak. The winders refuse to go back for a man outside the roll.
+- Both spoons belong to a man split between the mine roll and the penal gang. He gets no meal on either.
 - It belongs to a prisoner at the next well. His friends want it laid here so the guards will search the Hollow while he escapes.
 - The cook's assistant slipped into the flour bin after a rat. The others think he went below and have stacked sacks on the lid.
 
@@ -183,21 +183,21 @@ Each miner gets one numbered spoon at supper, so somebody is missing theirs. {ma
 ## Buy flour for the stoppage
 The Dry Weight | 4 | 1
 The miners need enough barley flour for a six day strike. Buy fine flour because it won the vote by a single hand. The baker has already lit his ovens, so get the carts there before he has to charge for lighting them again.
-- The fine flour is waiting under a paper seal. Breaking it accepts the miller's terms, including a daily list of everybody who eats.
+- The miller wants the strikers entered as his dependants. Their root tax will be his to collect next spring.
 - The only sacks of fine flour are on a cart bound for the next well. Its men walked out this morning too.
 - The baker put up both hands. His sister sells fine flour and will throw in a sack if he keeps his vote.
 
 ## Make seats for the widows
 The Two Benches | 3 | 1
 The widows of the miners killed when the roof fell in at shaft Six can vote until the last body comes up. Make them a bench before the strike vote, allowing a cubit for each widow. Any woman left standing loses her say.
-- Two women married the same fellow in different towns. They are quite willing to share the seat and differ on the strike.
+- Two widows share a husband. The marriage clerk sold the elder the winter months. The vote falls on a turn of season.
 - The last missing miner's widow brings his jaw in a bag. If it counts as a body all the widows lose their votes today.
 - A widow asks for a seat for the wife of a hired man. His gang broke the last strike and now guards the timber.
 
 ## Cross the pans with clay
 The Pan Walk | 5 | 2
 A gas leak could set the nearest row of salt pans alight. Walk along the narrow wall between the rows and plug the leaking pipe with clay. Leave the far crew's supply alone because they voted to keep boiling and stand to lose a day's salt.
-- Both rows share a cracked joint. Somebody must hold the hot halves apart while the far crew finish raking out their salt.
+- The clay belongs to Works. Its keeper needs a thumb on a claim for a flood before he'll open the shed.
 - A raker has fallen between the pans. The only dry way down to him runs beneath the leaking pipe.
 - The far crew are warming a half-drowned man under a pan. His breathing started again only when the fires came up.
 
@@ -299,6 +299,6 @@ Its rule: During a strike the cold bar contracts and pulls the sheds together. T
 - The owner is selling water to a convoy in the hills. {who} has taken a share and means to blame {name} when they come up in the smock.
 
 # Corners
-- Behind the lamp post a barber singes the hair out of basket hats for a copper, occupied or empty.
+- On the counting path the blind can feel a tax rise in the fresh cuts on the rail.
 - At the brine ditch a row of bean poles bears the wet socks of men gone to complain about their boots.
 - A crack in the mule yard gives out warm air and the end of every speech in the meeting hall.

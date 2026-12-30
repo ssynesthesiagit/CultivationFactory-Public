@@ -1,7 +1,7 @@
 # City
 name: Karkataka Ford
 size: town
-trades: Hire a dry corner for a sliding house and buy back a sandal the mud kept yesterday.
+trades: Land goes where the god smiles. Hire a dry corner while the brothers have him down.
 
 # Places
 - The Corner Pens | Brick corners stand separately in the mud with a stock of poles between them. For 4 CC men will fit one under a sinking kitchen.
@@ -10,7 +10,7 @@ trades: Hire a dry corner for a sliding house and buy back a sandal the mud kept
 - The Stick Steps | Broken sounding sticks make a stair up the bank. Leave a sound one at the top and get a shoulder down to the ferry for nothing.
 
 # People
-- Perunthi | The Corner Pens | A bricklayer of 44 with lime in her plait, she looks along a visitor's shoulders for the lower one. | Her kitchen has overtaken its new corner. She offers 5 CC to anyone who can get a rope round the hearth before the next ebb.
+- Perunthi | The Corner Pens | A bricklayer of 44 with lime in her plait, she looks along a visitor's shoulders for the lower one. | Her hearth has drifted past the god's smile. Catch it for 5 CC before the crabs offer to rent her own kitchen back to her.
 - Mokkadan | The Crab Nursery | A speaking crab of 38 with a white claw, he tends the nursery and dislikes being picked up mid sentence. | He has promised twenty hard shells for sandal hire. He offers free deposits for a month to anyone finding his missing basket of moults.
 - Selvuki | The Going Oven | At 63 this baker has a crooked back and tests the ground with her peel between every two steps. | Her oven has crossed a rent line twice today. She offers hot bread all week for a witness who can say which way it went first.
 - Appuvan | The Stick Steps | A ferryman of 22 with mud to his belt, he counts the steps backwards even on the way up. | He found a surveyor's stick among the steps. He offers half the reward to a reader who can tell him whose land it measures.
@@ -37,7 +37,7 @@ With: The Spare Corners | The bricklayers lend boards to shade the nursery at lo
 - A crab is asking for a pocket with a better view.
 - A kitchen with three red triangles has stopped for breakfast.
 - The ferry has landed on the top step and the passengers are looking for the bottom one.
-- A pole tester has signed his name right through the pole.
+- A crab is tickling the god. A garden is at stake.
 
 # Schemes
 ## The brick bath

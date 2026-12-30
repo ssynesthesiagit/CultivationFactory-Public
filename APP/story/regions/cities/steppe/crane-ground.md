@@ -33,10 +33,10 @@ With: The Joined Ankles | Only a good tutor can turn the hoop at the speed of a 
 
 # Goings
 - A pupil has turned neatly out of one boot and the tutor is still dancing with it.
-- The shepherd has tuned three ribs to the sound of her ram chewing.
-- A captain is standing behind a sorter with a looking glass to save the second fee.
+- Three ribs whistle on a string. The Cranes are teaching a lamb the march.
+- A lame captain offers his second feather for a place in the dance.
 - The cook has put a whole lunch through a dancer's belt loop at a turn.
-- A white feather keeps passing back up through the hoop whenever the archers land together.
+- An archer misses. Her father pulls his own feather out and lets it drift after the shaft.
 
 # Schemes
 ## The board with two left feet

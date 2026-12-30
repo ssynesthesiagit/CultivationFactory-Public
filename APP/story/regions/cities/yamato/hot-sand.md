@@ -34,7 +34,7 @@ With: The Ginger Aunts | The Aunts send up a hot drink with each cake for the ol
 # Goings
 - A bather has paid to have his two knees introduced to one another at the Tongue School.
 - A ginger cake has come downhill on its edge and fetched a good price at the bottom.
-- Two diggers are arguing over the ownership of a sneeze between beds.
+- Two diggers sleep on cold rock. Each says the other needs the heat.
 - A woman has hung her apology up among the peels to dry.
 - The cold spoon points straight at a man who owes the keeper tea.
 

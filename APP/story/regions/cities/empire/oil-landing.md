@@ -19,8 +19,8 @@ trades: Sell a length of dry cord or buy back the boots you kicked off in the se
 # Powers
 ## The Long Forks
 A salvage family | the recovery of footwear | Ji Wenshu | 1
-The family set a wicker fence across the sound at low water. They hang each day's catch by its laces along the top. A sailor who can show the other boot gets first refusal until the tide reaches the knots.
-Secret: Ji wants Tan to pay by the boot instead of by the pair. She is paying the soup customers a copper for every odd shoe they can match to a bare foot on the benches before he opens his loft.
+The family set a wicker fence across the sound at low water. They hang each day's catch by its laces along the top. A sailor who can show the other boot gets first refusal until the tide reaches the knots. Soup men earn a copper per odd boot.
+Secret: The Ji oil family is buying the salvage benches. A copper for each bare foot matched to a shoe at soup will tell Tan how many boots he must pay for if he holds out for pairs till the loft opens.
 Against: The High Heels | Tan puts aside the best singles until Ji lets him have them for scraps.
 With: The High Heels | The cobblers can read a ship's mark even on the inside of a swollen sole.
 
@@ -32,11 +32,11 @@ Against: The Long Forks | The fork leaves four holes in every good piece of uppe
 With: The Long Forks | Ji keeps the cobblers supplied with soles heavy enough to stand a winter on the rock.
 
 # Goings
-- A sailor has recognised both his boots on different men in the soup queue.
+- Water brings back the boots. A salvage clerk insists on seeing a wet sock.
 - The carpenter is reading a list of names upside down to a woman leaning over her floor hatch.
-- Three limpets have gone upstairs on a coil and the cook wants her change.
-- A boy is trying to get a heel step cut into a wooden clog without waking his grandfather inside it.
-- Ji has caught a pair tied together round a bottle of very good vinegar.
+- A swimmer brings up a stranger’s shoe first. His mates let the tide take his own.
+- The keeper of the old oil light draws his ration in broad daylight and sells it to the soup stall.
+- A guest unties the dry boot too before sitting on the bench.
 
 # Schemes
 ## The walking pairs

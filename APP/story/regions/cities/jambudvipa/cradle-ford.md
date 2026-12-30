@@ -44,7 +44,7 @@ With: The Spoon Kin | The nurses send the inn paying guests and show the maids h
 
 # Goings
 - The clerk has caught a passenger blowing sand out of the glass to shorten the time the crew has to get him across.
-- A pair of legs for sale at the Splint Fair are wearing boots taken in payment for fitting the last pair.
+- A man at the Splint Fair wants the last legs he crossed on. The crew say he hired them to go as far as the bank.
 - All four landlords have brought their own pillows to the same room to settle a complaint about the slope of the floor.
 - A man in the Hanging Ward has learnt to use the long spout to send the peas he dislikes straight into his neighbour's bowl.
 - The river has stood up in a ridge across the ford and the oxen are backing their carts up the slope without a word from the drivers.

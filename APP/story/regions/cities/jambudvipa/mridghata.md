@@ -1,7 +1,7 @@
 # City
 name: Mridghata
 size: town
-trades: Buy a little clay bird that sings when the oil jar beneath it wants filling.
+trades: A clay bird cries for oil here. Buy the jar and you owe it a living.
 
 # Places
 - The Thirsty Flock | Clay birds sit in the necks of half empty jars. Pour a cup down the tail for 1 CC and choose a song that will carry to the kitchen.
@@ -36,7 +36,7 @@ With: The Oil Birds | The small bird kiln takes a tile without burning the fine 
 - A washer has hung the wind direction out to dry upside down.
 - A thumb through the bridge has come up wearing a little clay hat.
 - The supper stack is leaning towards the beans with the most salt.
-- Two farmers are matching the printed halves of a sheet across a chimney.
+- Two farmers want a clay bird heard against the oil seller.
 
 # Schemes
 ## The green washing

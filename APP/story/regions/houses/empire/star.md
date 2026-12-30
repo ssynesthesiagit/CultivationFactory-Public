@@ -3,7 +3,7 @@ name: Assembly of the Fallen Star
 order: sect
 size: middling
 line: They saved the herds from a falling star. Now they're learning to throw it back.
-creed: We can slow a falling star. You'll start by making a nail fall upwards. That comes easily down in the mile-wide hole the star left in the grass. Every morning we measure how hard the earth pulls before we let you try. One day you'll send that nail clear out of the sky. Then we'll try the star.
+creed: Earth holds the herds down. Fire put that hole in the grass. Every morning we find out which is stronger before we let you throw so much as a nail. We'll teach you to send it clean out of the sky. When the riders stop moving their tents at lesson time we'll try the star.
 law: From dusk till dawn, never lie face down or turn your back on the sky for over a breath.
 trial: Take a lump of iron from the star down into the crater. Climb back out with it. Each regret makes it heavier. Get it over the rim and you'll have a felt mantle, a sleeping chair and a turn with the measuring cord.
 host: a lean man with burnt cheeks and little mirrors on his boots
@@ -22,32 +22,32 @@ wants: relics
 Odu Broad Hat | A rider of 55 with a sheepskin hat as wide as her shoulders and a different colour of horsehair wound round each wrist. She takes visitors round the lip at a canter. | Each spring the ride round the rim takes three strides less. She fears the edge is crumbling under the village and keeps her best horses saddled to carry the old people out.
 At the end of the track from the Iron Gate, riders trade horses for star iron. At night they watch disciples climb the crater on their backs to keep their faces turned towards the sky.
 - The tea seller pours at arm's length so strangers can see how the crater pulls the stream of tea sideways.
-- Riders hobble their horses on the outer grass before dusk because the pull on the inner slope can lift a pony off its feet.
+- A groom saddles the post mare at dusk for the ride across the hole. Her granddam was the last to see the road.
 - After supper the riders sit on their saddles and judge the efforts of the Assembly to put a nail back into the sky.
 
 # Places
 - house | Assembly of the Fallen Star | A ring of turf buildings follows the lip of the crater. At night the keepers sleep on the roofs in chairs with short back legs so their faces stay turned to the sky.
 - start | The Upside Inn | A great round tent open at the crown, with seats that tip back into the laps of the next row. The good seats have a bit of sky apiece.
-- gate | The Scale of Arrival | A long beam balanced on a saddle at the edge of the village. There is a leather seat at one end and a deep pan full of black iron at the other.
+- gate | The Scale of Arrival | A saddle balances the scale. At one end sits the inspector with the permit for Stars. He weighs his seal before he sets it to anything.
 - market | The Iron Carpet | Strips of red felt pegged to the grass are covered with little bits of sky metal. A woman at each corner holds down the cloth with a foot when the dealers take up their goods.
 - hall | The House of the Long Measure | The cord used to measure the crater runs through the hall from wall to wall. Namu hangs the day's work on hooks at the marks for the depths where workers are needed.
 - mat | The Rookery of Chairs | Three rings of high-backed chairs face outwards round a low fire. On cold nights the sleepers turn towards the warmth by shuffling their feet in their sleep, a little at a time.
-- books | The Catalogue of Holes | Roll upon roll of thin dressed hide pricked through with the arrangements of the stars. On a fine night a student can see which hole has lost its star and put a finger over it.
+- books | The Catalogue of Holes | Weather pays for every hole that can be matched to a light gone out. Riders who bring in a new one wait outside while a scholar finds it again.
 - chamber | The Low Point | A seat of polished rock at the bottom receives the weight of everything that crosses the rim. The sitter learns to pass the weight through each joint into the ground without breaking a bone.
 - ring | The High Side | A round patch of turf cut free on every side and held down by the weight of a stone in the middle. The spectators sit in the shallow trench round it with their heads well down.
 - yards | The Falling School | On a long slope of fine red gravel pupils practise sliding down seated and coming up backwards. The teacher walks among them looking for a face turned to the ground.
-- kitchen | The Level Bowl | Tables with one pair of long legs stand along the rim. A pan of hot milk goes downhill from hand to hand and the heavy skin at the end is the cook's share.
+- kitchen | The Level Bowl | Each table has one pair of long legs. For Nine Strikes the cook pours cream from a height. Guests may keep what lands on their side.
 - more | The Tent Peg of Heaven | A wedge of dark iron sticks up at the centre of the crater floor. There is a thumb mark on each side of it, one quite deep enough to sit in.
 - more | Spring Cut | A strip of raw earth one hand deep runs round the bottom of the crater wall. Every spring the floor sinks another hand and a fresh strip opens below the old one.
 
 # People
 - host | Surveyor Ren Baisong | The Scale of Arrival | A man of 58 with two bright red cheeks on a thin brown face. He polishes his boot mirrors on his calves. | He saw a great hand close over a second lump of iron seven years ago. He trains the strongest arrivals to help Huro turn the next fall away from the village.
-- clerk | Sedge Mother Namu | The House of the Long Measure | Forty-six, long in the body, the ends of two black plaits tied together under her chin. She gives distances in the time it takes a mare to foal. | She has recorded the depth one hand short each spring. Her brother dug a home below the legal limit. An honest reading would cost him his home and her the post.
+- clerk | Sedge Mother Namu | The House of the Long Measure | Forty-six, long in the body, the ends of two black plaits tied together under her chin. She gives distances in the time it takes a mare to foal. | The two houses have disputed the fall of fire for years. Cream over the rim gives the Hall the year's survey. She has shortened the bowl's near leg by a hand.
 - judge | Elder Cui Tilt | The House of the Long Measure | A tall woman of 72 with a high left shoulder and a habit of leaning in so far that a liar steps backwards. | She learnt to lift a rider's weight off a horse. Her daughter used the trick to win a race and Cui wants the prize returned before the riders find out.
 - inn | Tola Starsleeve | The Upside Inn | Thirty-one, a broad man with a smooth shaved chin and a constellation sewn in glass beads all the way up one arm. | The beads show the route to his father's camp by the stars. He has unpicked the last one to keep a party of debt collectors at the inn.
-- mate | Ding Little Else | The Rookery of Chairs | A cheerful woman of 28, a former seller of needles, who weighs a thing by making it jump on her palm. | She wants to go home with a pouch of iron that will go up through cloth of its own accord. The seamstresses in her street have already paid half.
+- mate | Ding Little Else | The Rookery of Chairs | A cheerful woman of 28, a former seller of needles, who weighs a thing by making it jump on her palm. | Her neighbours paid half for needles that rise through cloth. The army wants the other half of the batch to sew up tents from under cover.
 - mate | Boru Knee | The Rookery of Chairs | A very young man of seventeen built like a wrestler with a tooth missing at the front and a pony that comes when he laughs. | His grandfather heard the first fall and fled with the herd. Boru wants to find the tent they left behind and bring home the bones of the man who stayed.
-- mate | Scholar Fang Lying Down | The Catalogue of Holes | A fragile man of 65 who carries his own little cushion from place to place and dozes off halfway through a word. | He came for the pain in his back. The law keeps him upright all night and he wants a friend to take his daylight watch so he can sleep lying down.
+- mate | Scholar Fang Lying Down | The Catalogue of Holes | A fragile man of 65 who carries his own little cushion from place to place and dozes off halfway through a word. | He gave a rider credit for a missing star. The scholars took away his chair at the night watch. He needs someone to read off the high marks while he lies down.
 - master | Lady Kou Far | The Catalogue of Holes | A stout woman of 83 with eyes pale and small as millet. She holds a hand out in front of her to feel for a cloud. | She saw a rider cross the sky on a white horse the night the star fell. Her sister rode that horse. She searches for her every clear night.
 - master | Oro of the Long Drop | The Falling School | A compact man of 41 in felt boots up to the hip, who gets through an extraordinary number of cups by setting them down too gently. | He can take the whole weight off a body. He did it once for a dying friend. On still days he can see the soles of those boots going by high over the grass.
 - master | Smith Xue Reedpipe | The Tent Peg of Heaven | A woman of 53, with a wide pink scalp between two fine braids. She blows across a hollow reed to find out how cold the metal is. | She has found eleven different metals in the peg. One rings hollow. She thinks there is a chamber inside and wants to open it before the Assembly sends the peg back.
@@ -88,7 +88,7 @@ The Catalogue of Holes | Way of the Stars | 14
 She gives the pupil a piece of black hide and a needle. Each night they prick a hole for one more star until they can hold the hide overhead and spot a missing star at a glance.
 Takes: Someone who could pick out a missing star in a shepherd's song and told the shepherd before the school.
 Says: "Take the stars to the left of my thumb. I want to hear which one moves first."
-Forbids: Giving a caravan a bearing from a star that has moved since last night.
+Forbids: Letting the inspector see a hole in the hide before the sky has one to match.
 Leaves: She sews their initials into their star map and gives it to the riders. They know who to ask if a path leads them astray.
 
 ## Oro of the Long Drop
@@ -96,7 +96,7 @@ The Falling School | Way of Gravity | 12
 He jumps off the lip carrying an armful of empty cups. His pupil must take the fall out of each one separately. He is quite willing to land hard himself provided there is something to drink out of.
 Takes: A keeper who caught a falling rider by lifting the ground under her.
 Says: "You'll be wanting a stone in each pocket to get home tonight."
-Forbids: Taking the weight out of a mourner's hands while they carry the coffin.
+Forbids: Teaching a rider's horse to stand light before the rider can sit heavy.
 Leaves: He opens his hand. All the cups he let the pupil think had gone missing land together at their feet.
 
 ## Smith Xue Reedpipe
@@ -111,7 +111,7 @@ Leaves: She draws a fine white wire out of the last needle and stitches the mout
 ## One hand deeper
 Spring Cut | 5 | 2
 The riders need to know how deep the crater has sunk at the first thaw so they can camp safely. Earn your plumb weight by taking the depth at dusk and bringing up an unbroken strip of earth a hand wide. Keep your face to the sky throughout.
-- The strip measures half a hand at the village and twice that under the riders' tents. Their chief wants a single figure for the whole rim.
+- The chief pays grass tax on level ground. One hand too deep and Works can let the bottom for a mine. He offers a share.
 - Namu moved last year's knot to conceal her brother's illegal dwelling. He begs for time to get his family out before the reading.
 - A crack runs under the best strip. The cut will send earth down on a trapped pony unless somebody holds it up.
 - The new strip lies under a ledge. A rider offers a boot mirror to guide the knife in return for half the iron found there.
@@ -119,7 +119,7 @@ The riders need to know how deep the crater has sunk at the first thaw so they c
 ## A modest return
 The High Side | 7 | 3
 The Assembly will admit you if you can drive one nail with another from beyond a star of their choosing. Send the first nail up and land it on the head of the one in the turf before the riders leave. A miss could go straight through a spectator.
-- A rider has hung his wedding ring on the nail to win a bet. His wife offers double the stake to see it come back whole.
+- A rider claims the nail as a fallen star. His wife has brought the inspector and a very small sack for the reward.
 - The nail stops high over the crowd. Lady Kou sees another piece of iron bearing down on it and orders the ring cleared.
 - The second nail holds down the roof of a pit. The woman asleep below wakes to a point an inch from her nose.
 - The nail comes back with a long mane of white fire. Dropping it outside the ring will put the riders' winter grazing alight.
@@ -146,7 +146,7 @@ Go down the sloping table after the milk with a flat spoon and turn the skin in 
 ## See the ponies out
 Rimside | 4 | Animal Handling
 Lead the ponies off the inner grass before the evening pull lifts them and count them as they pass the inn.
-- Odu's oldest mare trusts {name} enough to follow without a rope. Odu offers the use of her saddle for the next race.
+- Odu's mare halts at the boundary of the old post road. Her foal follows and {name} has the whole string in order.
 - A loose pony goes straight up to the roof of the inn and spends the evening looking in through the hole at the guests.
 
 # Called to account
@@ -212,7 +212,7 @@ Three watchers have sat at the bottom of the crater since spring measuring how f
 ## Give the peg a pull
 The Low Point | 8 | 3
 The crater usually sinks one hand each spring. This year it has sunk two already. Lift the iron peg at the bottom by one hand to raise the floor before the houses on the rim slide in. Watch the sky for falling iron.
-- The peg holds down the pasture too. Turf rises with the iron and the herdsmen above call for time to get their horses off.
+- The surveyor has sent back the reading. The official hand is the length of his predecessor's. The two men disagree by a thumb.
 - Namu tied a warning cord from the peg to her brother's bed. It goes taut and he gives the three pulls that mean he is trapped.
 - The peg rises easily. The iron in every tool follows it and the smith is pinned against the roof of her workshop.
 

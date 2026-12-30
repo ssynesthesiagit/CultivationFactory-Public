@@ -16,7 +16,7 @@ Seen: He sends a boy under the cart with a spoon. The boy brings it back heaped 
 Seen: When the Bent Axle Tents lift the cart a hand high he gets out dripping and points to the pan of coals underneath.
 Cover: He makes the little iron collars that keep an axle from eating its way through a wheel.
 Knot: He follows the winner on foot for the last stretch. His daughter Ladle Full of Tallow gives him the real weight of the fuel.
-Wants: A pair of steps that hook over the side of a barrel. He has had enough of being helped out by the elbows.
+Wants: A rider to take his bath over the pass while it is hot. A feat that needs a roof gets no mention at supper.
 Says: "On the subject of my bottom I shall take my own word."
 Knows: The last two carts leave a space between them for a wheel to come off. A lame rider can get a slow safe lift there by bringing a jack.
 
@@ -26,7 +26,7 @@ Seen: She lays a row of brown cakes on a saddle and takes a curl off each with a
 Seen: A man offers her a whole pannier for one of the curls. She holds it to the light. There is a little yellow pool on the blade.
 Cover: She supplies the night fires where the Slow Camel Bells weigh their loads.
 Knot: She sends clean samples to Hot Anklebone. She buys every load that Chimney in a Boot rejects to see what he has found out this year.
-Wants: A word with the driver who has been feeding his lead camel the sweepings of a butter tent.
+Wants: A sackful from a herd that wintered badly. Everybody knows what a fat beast can heat.
 Says: "If you can spread it on bread it counts against you."
 Knows: Empty Hump lets worn beasts lie till their ears turn towards the bells. A buyer who comes in that short interval gets a sound camel at a dying camel's price.
 
@@ -36,7 +36,7 @@ Seen: Half a dozen smiths are bent over a doll's little clay hearth. One has bro
 Seen: The lad takes a red nail out of the little hearth. He drives it through the shoe into the bench while the smith is still holding it.
 Cover: Give him a bent pipe and he will give you a better draw than your neighbour has.
 Knot: His nail beat Ladle Full of Tallow's kettle. He has sent a challenge to Tall Sour Milk to heat a branding iron clear to both ears of the mark.
-Wants: A piece of the soft clay from under the watering troughs before the Travelling Anvils move again.
+Wants: Clay from the troughs before the Travelling Anvils move. The riders laugh at a smith who needs a roof and queue there all day with broken bits.
 Says: "Everybody knows how to make the hole bigger."
 Knows: The Soft Anvil Tents will straighten a shoe for a stranger while the owner of the forge is eating. Bring a second bent one to pay for the heat.
 
@@ -66,6 +66,6 @@ Seen: He lays his cheek against the ground beside a patch of new turf. All along
 Seen: At first light he lifts a steaming pot out of the hill and hands the top inch of meat to the dog.
 Cover: He takes the ewes that walk in their sleep. He has never brought back a wolf bite.
 Knot: Greasy Snow gets first use of his hot pit when the lid comes off. He keeps setting tasks that need a whole night to finish so he will have company.
-Wants: A visitor prepared to stay awake and tell him the moment the turf first gets warm.
+Wants: A boast big enough to keep a camp here till the old mare can travel. He has promised her she will die on the road.
 Says: "Bring your own spoon. He knows the sound of mine."
 Knows: When the great sheet of felt rolls past, the ewes follow the smell for miles. Stand a man downwind with a piece of last year's roof to turn them back.

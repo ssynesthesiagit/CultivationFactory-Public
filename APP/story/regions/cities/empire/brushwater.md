@@ -19,8 +19,8 @@ trades: Buy a window with a view of the old river and sell the mason a sample of
 # Powers
 ## The Clear Squares
 A glaziers' family | the fitting of windows into painted rooms | Tang Xiuhong | 2
-The family carry each pane upright under a little roof of oiled paper. People who want afternoon sun pay twice for a west window. The glaziers have to wait until evening to find out whether they have got it right.
-Secret: Tang wants Min to let her cut channels in the sills for rainwater. She has put bowls under the worst windows and is taking the daily catch to his yard to show him how much the laundresses would pay.
+The family carry each pane upright under a little roof of oiled paper. People who want afternoon sun pay twice for a west window. The glaziers have to wait until evening to find out whether they have got it right. Min gets a bowl of rain every dusk.
+Secret: The Tang quarry family wants the rain gauge. Every bowl Tang takes to Min’s yard offers him a cut of the laundry water if he lets her drain the painted rooms through the sills.
 Against: The Slipper Stones | Min charges for a whole new sill whenever a glazier cuts a groove in one.
 With: The Slipper Stones | A pane stays on the right bank only whilst a real stone holds its foot.
 
@@ -33,10 +33,10 @@ With: The Clear Squares | The glaziers tell the masons which houses have acquire
 
 # Goings
 - A woman has put a row of bean pots on the dry side of the shower and is turning the frame round.
-- A dog has answered the sound of a slipper by pushing a second slipper out under the sill.
-- A line of addresses has dried across a lane and the post runner is following it on tiptoe.
-- The tea seller is bargaining with a painted magpie for the return of a peach stone.
-- A bride has asked for a window looking into her mother's kitchen at dumpling time.
+- Water remembers the river. A mason has to paint the bend beneath a new stair.
+- A man sells ferry tokens to cross a picture of the old channel.
+- A host dries the painted sill before asking a visitor to lean out.
+- A widow opens her window on the mud as it was. Nobody buys the view beside hers.
 
 # Schemes
 ## Water at the foot

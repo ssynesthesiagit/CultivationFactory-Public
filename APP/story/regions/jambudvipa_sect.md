@@ -35,11 +35,11 @@ Leaves: He pays a drummer to follow them home beating out the faults in their br
 
 ## Kitchen Father Annan
 The Nine Thousand Kitchen | Way of Fire | 8
-He has a pupil keep a single mustard seed dancing on an iron plate. When it bursts the whole kitchen stops to hear his opinion of the smell.
-Takes: Anybody who can bring a cold pan to frying heat with both palms flat underneath.
-Says: "Eat first. It's a long way to the other side of this stove."
+Annan sets a mustard seed dancing on a hot plate. Each pupil must argue for a share of the heat before it bursts. Outside a wet queue waits for breakfast.
+Takes: Anyone who heats a pan between bare palms without drawing on the kitchen fires.
+Says: "Who gave you leave to spend that man's breakfast?"
 Forbids: Drawing heat from a fire that has somebody waiting to eat.
-Leaves: He has the pupil's plate carried out to the far end of the public queue.
+Leaves: He puts a plate at the far end of the queue and serves the pupil there himself.
 
 ## Oil Mother Vasuka
 The House of Oils | Way of Life | 8
@@ -61,19 +61,19 @@ Leaves: He tilts the board over a mixing bowl and lets the pupil knead the city 
 
 ## Feed both ends
 The Nine Thousand Kitchen | 6 | 2
-Annan wants everyone in the line fed while the food is hot. Serve both ends at exactly the same moment without missing anyone in between. Annan will stand on a stool to see when the steam rises from each plate.
-- The tail has gone round the hill and joined the head. A melon seller has a good trade keeping the join out of sight.
-- A fasting judge accepts a plate only if his prisoner eats first. The prisoner has been promised freedom for lasting until sundown.
-- A troop of licensed monkeys comes in over the roof claiming a place above every human head. The kitchen boys reach for poles.
-- The far server has scalded both hands and keeps smiling through it. The only spare server owes a vow to touch cold food alone.
+Annan found people asleep at the tail of the queue with yesterday's empty plates. Get a hot meal to both ends at once without missing anybody between. He'll stand on a stool and call the first plate that stops steaming.
+- The tail runs beyond the dome. The guard insists on a separate invitation for every bowl coming back in.
+- A judge fasts till his prisoner eats. The prisoner wins his freedom at sundown if he keeps his fast.
+- Licensed monkeys queued along the roof all night. They lower their plates ahead of the first man through the door.
+- The cook at the far end gave up fire in a former life. He can pass a hot plate only if someone takes the vow off his hands.
 
 ## One step in arrears
 The Dancing Floor | 4 | 2
-Virata wants to see if two dancers can keep time when one follows the sound coming up through the stone floor. Dance all eighty steps with that partner. Virata sits in the middle of the flower with a bowl of bells balanced on his head.
-- The partner has been deaf since childhood and reads the movement of ankles. A row of seated judges hides the last turn.
-- A second pair begins below at the old funeral pace. The partner knows that measure better and starts to sink at the knees.
+Virata hired a dancer who follows the step that answers under the stone. Dance all eighty steps together. The judges will listen with eyes shut. If they hear a pair of feet finish alone the dancer loses a season's teaching.
+- The dancer reads ankles. The judges settle across the last petal and each wants a spoon to open his eyes and move.
+- The answer under the floor changes to a funeral pace. The dancer recognises the last walk of a previous life.
 - A bell drops into the path of a bare heel. Picking it up counts as accepting a challenge from the man who wore it.
-- A teacher asks for the missing step of his own school slipped in before the finish. His pupils have carried a cripple here to see it.
+- A teacher offers the missing beat on his drum if the judges will hear his claim to have invented the dance.
 
 ## A case for the defendant
 The Beast Court | 7 | 2
@@ -93,55 +93,55 @@ A mason watching the real gates below needs to see how Navadvara's wall stands u
 
 ## Answer for the hill
 The Well of Vows | 9 | 3
-Someone from the city below needs an answer to a petition. Listen at the Well of Vows for the oldest promise that applies. Chitra will hold the petitioner steady while a teacher repeats the answer aloud.
-- The promise was made in an earlier life by the petitioner to himself. His present wife has brought proof that it outlived the marriage.
-- A chorus of lesser promises offers to fall quiet for a spoon of lamp oil each. There are more voices than jars on the hill.
+A woman wants the hill to mend the bridge her husband died on. Chitra holds her steady at the Well of Vows. Find the oldest promise to keep the crossing safe before a teacher names who must pay for tomorrow's repairs.
+- The petitioner promised herself safe passage in another life. Her wife from that life has brought the wedding terms to prove the promise covers them both.
+- The ferrymen drown out the bridge keeper. Each wants a spoon of oil for his lost trade.
 - The answer binds the first person who understands it to maintain a bridge. The interpreter has just put wax in both ears.
-- A crack opens in the rim at the first correct syllable. The petition asks for the release of everybody who has ever spoken here.
+- The rim cracks at the first word of the promise. The same mason swore to keep the well sound and has stone enough for either job.
 
 # Turns
 
 ## Scrape the ginger
 The House of Oils | 3 | Medicine
-Peel the day's roots with a shell and cut out the blue eyes that blister tender skin.
-- Vasuka lets {name} put the clean peelings into hot water. The cup clears a nose three mats away on the roof.
-- A mason dances off the warm table clutching his knee. He saves the offending bit of blue for {name} in a leaf.
+A mason needs steady hands for tomorrow's flour line. Scrape the blistering blue eyes out of his ginger poultice.
+- Vasuka lets {name} steep the peel. The cup clears a nose three mats away.
+- The mason can't close his fingers. He asks {name} to draw for his house till he can.
 
 ## Set the rain pots
 The Pupils' Roof | 2 | Nature
-Read the wind off the flags on the city wall and put the big pots under the likely spouts.
-- A whole pot fills clear to the rim. Ilavati washes her hair and offers {name} the water while it still smells of jasmine.
-- A spout empties down a page's neck. He wrings out his cloth over {name}'s pot with a very formal bow.
+Catch the rain before it washes the flour off the stairs below. Leave the lamp watch a dry path.
+- Ilavati washes her hair and gives {name} jasmine water to mark the path by smell.
+- The watch comes down soaking. Each pupil claims a dry place on {name}'s mat.
 
 ## Rub the boards with cedar
 The Leaf Tower | 4 | Sleight of Hand
-Work cedar oil into the book covers without getting a drop on the cut edges of the leaves.
-- A beetle comes out carrying a perfectly round piece of an argument. Somesh lets {name} keep the little word for ever.
-- A reader's fingers slide off the cover. She makes {name} hold the two boards apart through a lengthy account of restraint.
+Oil the cedar covers. Wet leaf edges let the losing side of yesterday's debate demand a fresh hearing.
+- Somesh shows {name} the beetle hole that nearly gave the losers another day.
+- Two leaves stick. The reader makes {name} recite both sides while she eases them apart.
 
 ## Seat the visiting beasts
 The Beast Court | 5 | Animal Handling
-Consult the notice by the pool and lead the day's callers to patches of shade proper to their dignity.
-- A civet leaves a little heap of coffee berries where it sat. The doorkeeper offers to roast them for {name}.
-- A crane spends the afternoon standing behind a tortoise. She explains to {name} exactly how long her family has been here.
+Seat visiting beasts before the pool shade moves. A petitioner left in the sun can demand another hearing.
+- A civet wins by noon and leaves coffee berries for {name} to roast.
+- A crane standing behind a tortoise asks {name} for the names of everyone who saw her waiting.
 
 ## Mend the flour lines
 The Leaf Tower | 3 | Arcana
-Touch up the outer roads on the pupils' practice boards where sleeves have brushed the flour away.
-- A little procession of ants gets all the way home with a crumb of cake. The map boy applauds very softly.
-- Two caravans meet head on in a lane. The map boy makes {name} back the donkeys out with a hair.
+Mend the practice roads in flour before the model gates shut. The ants still have a load outside.
+- The ants reach home with their cake. The map boy saves a crumb for the gate god.
+- Two caravans meet in the new lane. The map boy lends {name} a hair to back them out.
 
 ## Keep the tally of plates
 The Nine Thousand Kitchen | 6 | Perception
-Slide a tamarind seed along a groove for every stack of clean plates carried through the doorway.
-- The last stack finds the last seed. Annan gives {name} a little ball of sour pulp wrapped up against the flies.
-- A whole stack comes in twice. A washerwoman invites {name} to do the second washing that goes with the figure.
+Count clean plates with tamarind seeds. Leave out the covered plates Annan sets aside when the fires burn low.
+- Annan finds every plate accounted for and slips {name} the sweet pulp without a question.
+- A washerwoman brings {name} the extra stack and asks who ate after the kitchen shut.
 
 ## Tie the lower lashings
 The Scaffold | 5 | Acrobatics
-Crawl under the lowest walk with a hank of damp coconut rope and draw the loose crossings tight.
-- A carpenter walks across with a brimming cup and offers {name} the mouthful he usually loses at the third pole.
-- A joint squeaks under the lightest mason. She asks {name} to put a shoulder under it for the journey back.
+Tighten the wet lashings. Tonight's watch must get down without leaning out to catch a swinging pole.
+- A carpenter crosses with a full cup. He gives {name} the mouthful usually lost at the third pole.
+- A mason hears the joint ask for help. She signals {name} to brace it without answering.
 
 ## Hear the little promises
 The Well of Vows | 3 | Religion
@@ -151,39 +151,39 @@ Show the younger children how to kneel at the rim and speak distinctly down into
 
 ## Fold the fig leaves
 The Oil Shelf | 2 | Investigation
-Sort returned duties by the holes the writers prick through them and thread each bundle on a grass stem.
-- Chitra finds a forgotten spoon due to a roof sweeper. He makes a little clear space round {name}'s mat in gratitude.
-- A mason's boy comes up to be paid for taming an elephant. Chitra sends {name} to explain the difference in wages.
+Match the holes in the folded duty leaves. Chitra needs to know who earned oil before the roof lamps go out.
+- A sweeper gets his missing spoon and clears the grit from round {name}'s mat.
+- A boy gets an elephant tamer's pay. Chitra sends {name} to hear his case for keeping it.
 
 ## Take the pitchers uphill
 The Dancing Floor | 4 | Athletics
-Carry drinking water to the drummers between lessons and empty the warm dregs into the channel round the lotus.
-- The oldest drummer cools his wrists in the last pitcher. He shows {name} the beat that brings a reluctant dancer in.
-- A drummer finds his cup full of white dust. He sounds the rhythm of {name}'s uphill stagger for the next class.
+Take water to the drummers without sounding a step. The judges below have shut their eyes to hear the bout.
+- The oldest drummer shows {name} how he heard a throw through the water in his cup.
+- The drummers play back {name}'s stumble. The judges award the bout to a water carrier.
 
 ## Settle the shade
 The Pupils' Roof | 3 | Persuasion
-Divide the strip under the stair between pupils with fever and pupils who have earned a daytime sleep.
-- A fever breaks in the cool and a whole mat comes free. Gajan keeps it spread for {name} until the shade moves.
-- A sleeper wakes with half his face burnt pink. He asks {name} which half of the sleep he still has coming.
+The lamp watch earned a day's sleep. Divide the cool strip under the stair with the fever patients before noon.
+- A fever breaks. Gajan saves {name} the mat until its owner comes to claim it.
+- A sleeper wakes pink down one side. He asks {name} for half a night off watch.
 
 ## Listen at the seams
 The Egg Cells | 4 | Cultivation
-Follow each fresh clay seam with a slow outward breath to find the places where air gets through.
-- The clay gives back a warm breath smelling faintly of cloves. The keeper shares the contents of his little chewing pouch.
-- A seam whistles in a sleeper's ear for an hour. She comes out whistling it and follows {name} down the hill.
+Breathe along the clay seams. Seal any gap that lets a neighbour's breath answer the pupil shut inside.
+- The keeper smells cloves on his own breath alone and shares his chewing pouch.
+- A sleeper comes out answering to her neighbour's name. She asks {name} to introduce them.
 
 ## Recite the price of oil
 The Oil Shelf | 2 | Performance
-Sing the allowances for common work to the new wicks while Chitra shows them the sizes of spoons.
-- The last row joins in perfectly on the high note for danger. Chitra gives {name} a lime for the throat.
-- A whole class expects nine spoons for sorting beans. The steward invites {name} to sing the cost to the bean merchant.
+Sing the oil rates to the new wicks. Chitra wants them able to challenge a short measure by supper.
+- The back row catches a missing spoon in the tune. Chitra gives {name} a lime.
+- A class claims nine spoons for beans. The steward sends {name} to ask what frightened them.
 
 ## Walk the pots clean
 The Nine Thousand Kitchen | 5 | Survival
-Tie rough pads to both feet and shuffle round inside a cooling pot until the black comes off.
-- The copper shows a long thin likeness of {name} right up to the rim. A pot boy chalks in a crown.
-- The next broth tastes distinctly of old river rushes. Annan has {name} take the first bowl and identify the weave.
+Scrub the pot with pads tied to your feet. Mind the old fire under it. Nobody here remembers lighting it.
+- A pot boy crowns the reflection of {name} in the copper and asks for a holiday.
+- Annan tastes rushes. He asks {name} to serve the first bowl to the fire and stand back.
 
 # Called to account
 
@@ -199,10 +199,10 @@ Chitra sits in the public eating line and turns a plate upside down. Anyone with
 
 ## Get a witness with wings
 The Beast Court | 3 | 1
-{master} needs somebody to tell the Beast Court what happened on both sides of the city wall at sunrise. Ask the bird that comes begging for scraps what it saw from the air. The kite will come close enough to talk if {name} puts out a plate.
-- The kite saw the whole business reflected in a brass helmet. The man inside it has offered a rat for silence.
-- A nestling did the seeing and its mother claims the right to give evidence until the first flight over water.
-- The kite agrees to appear if carried on a wrist through the kitchen. Two parrots there have a claim against it for eggs.
+A woman outside the wall says she joined her doorstep to the city line at sunrise. The guard rubbed it out. {master} needs a witness who saw from above. Have {name} tempt the kite down with a plate before the Beast Court rises.
+- The kite saw the join in the guard's helmet. He offers a rat to hear which way the line ran.
+- A nestling saw the guard kneel. Its mother insists on speaking for it until its first flight over water.
+- Two parrots claim the kite ate their eggs. They'll drop the case for a place inside the new line.
 
 ## Borrow the bottom board
 The Leaf Tower | 4 | 1
@@ -213,10 +213,10 @@ The Leaf Tower | 4 | 1
 
 ## Bring down a question
 The Scaffold | 6 | 3
-A mason asks the same question every day high on the scaffold just below the cloud. His voice cuts out before {master} can hear the whole question. Have {name} follow the work songs up the scaffold and bring back his exact words.
-- The mason has lost his tongue to a fever. The question keeps coming from a bamboo pole with the top in cloud.
-- His wife has paid the gang to drown him out. The answer will decide which of their two homes he sleeps in tonight.
-- He asks whoever climbs past to finish a sentence for him. The first half is a perfectly ordinary vow of obedience.
+A mason keeps asking who will pay him for a stone that disappears every night. {master} hears a different ending each time. Send {name} up the scaffold before dusk to learn which words he actually spoke.
+- The mason lost his voice to fever. The question comes down a hollow pole from the cloud.
+- His wife pays the singers to drown the answer. It names the two houses that have already paid him.
+- The mason asks for a witness to his claim. From above the cloud a voice offers to answer in his place.
 
 ## Fetch a fistful of yesterday
 The Nine Thousand Kitchen | 2 | 1

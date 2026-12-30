@@ -14,7 +14,7 @@ Throw forty briks of good tea up heer at the change of watch or she will go into
 
 Do not send a man across the chalk. We know the law as well as you do.
 
-She would like a little butter with it if you hav any to spare.
+She would like a little butter if you hav any. I ask once for me. If I hav to ask again it was the mare both times.
 
 ## Nothing owing on the grey | market arbitration
 Lies: steppe, Sixty Wheels | office
@@ -34,4 +34,4 @@ Buy all strips of this width coming down from Reed Landing. Pay double where the
 
 We know our work. There is the blue stitch we put in when we make a blanket wider and the little turn at the end where my wife bites off the thread. The catchers could see it all the way up on the wall.
 
-Do dry the strips before you weigh them. They have been teaching horses to swim in them.
+Dry before weighing. Buy in the name of the widows' fund. A man whose number comes home wet is still on river duty and the pay desk will want him back.

@@ -19,8 +19,8 @@ trades: Sell your cracked bronze here and buy a pair of house shoes quiet enough
 # Powers
 ## The Padded Steps
 A shoemakers' guild | the making of silent shoes | Nima Thick Sole | 1
-The makers keep their scraps of felt in bags tied to the ankles. At the evening stroke they go from door to door stuffing gaps under loose boards. People who have already gone to bed leave payment in a shoe.
-Secret: Nima wants Feng to insist on felt soles in the practice basket to save the floor ropes. She has stitched a row of bronze studs into her own boots and booked a lesson whilst his rope supplier is visiting.
+The makers keep their scraps of felt in bags tied to the ankles. At the evening stroke they go from door to door stuffing gaps under loose boards. People who have already gone to bed leave payment in a shoe. Nima comes to class in studded boots.
+Secret: The Feng rope family is bargaining for the monastery approaches. Nima’s bronze studs during the supplier’s visit will show what one lesson can cost in floor rope. A rule for felt soles would save her the next repair.
 Against: The Short Ascent | The tutor lends out old shoes until the felt wears through and blames the maker for the noise.
 With: The Short Ascent | The practice passengers bring the makers their first orders before they go up to the monastery.
 
@@ -32,11 +32,11 @@ Against: The Padded Steps | Stuffing the basket boards spoils the sound of a pro
 With: The Padded Steps | Nima's people supply the felt pads that keep the practice rope from rubbing the rafters bare.
 
 # Goings
-- A diner has drawn a bowl so large that the cook is filling it in three instalments.
-- A goat has reached the painted summit ahead of its owner by eating the lower slopes.
+- A man reads the prohibition on shoes to a row of empty sandals at the old approach.
+- A novice calls Music a Way fit for his vows. He is back outside mending baskets.
 - The blindfolded neighbour is counting raindrops on the tray and a customer is asking for money back.
-- Two bronze buyers are holding their cups under opposite ends of the same crack.
-- Dawa has put a cushion under each knee for the afternoon tuning.
+- Metal has a price even cracked. A novice weighs a bell chip against his supper.
+- At a monastery visit the host walks ahead to take the blame for any squeak.
 
 # Schemes
 ## The hard lesson

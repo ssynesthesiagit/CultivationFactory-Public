@@ -1,7 +1,7 @@
 # City
 name: Parnashala
 size: town
-trades: Buy a floating kitchen and hire a frog to tell you how far up the posts to hang it.
+trades: Here a dry guest wins you land. Ask a frog how high to hang the kitchen.
 
 # Places
 - The Level Choir | Frogs sit in little niches cut up a post. For a copper a listener names the highest note heard last night and marks the corresponding water level on your paddle.
@@ -10,7 +10,7 @@ trades: Buy a floating kitchen and hire a frog to tell you how far up the posts 
 - The Knee Mooring | A long submerged bench takes the weight off a boatman's legs. For 1 CC sit with your knees against a warm cooking raft and eat the scorched rice.
 
 # People
-- Kuralkulam | The Level Choir | A green frog of 55 with a fine yellow throat, he gives the evening note and expects a reply in tune. | His highest singer has come down three niches and refuses to say why. He offers 5 CC to take a dry cloth up and feel inside the hole.
+- Kuralkulam | The Level Choir | A green frog of 55 with a fine yellow throat, he gives the evening note and expects a reply in tune. | His best singer has dropped three niches. Take a cloth up for 5 CC. If it's damp the frogs owe the raft folk a warning.
 - Aduppini | The Pot Rafts | A cook of 38 with a crown of plaited reeds, she stirs two pots in passing boats without missing a stroke. | A hearth came back with a roof leaf tied to its pole. She offers a week's rice to find who has claimed dry ground on her raft.
 - Salladaiyan | The Upside Sieve | A basket maker of 64 with very hairy wrists, he tests a weave by pouring millet over his own head. | His sieve caught a silver fish above the highest beam. He pays 4 CC for help tracing the wet trail before the next grain walk.
 - Muzhankodi | The Knee Mooring | At 73 this bench keeper has round red knees and remembers the draught of every laden boat in the ward. | Someone has raised a plank under the deepest seat. She offers two nights afloat for help lifting it to see what is keeping it up.
@@ -36,7 +36,7 @@ With: The Notched Throats | Their marks tell the cooks how long to cut the tow l
 - A bride has decorated the handles of twelve floating spoons with strips of her best roof leaf.
 - The grain sieve has caught enough loose thatch to shelter the man carrying it.
 - A boatman has tied his knees to the bench to keep his place while the hearth goes past.
-- A ball of clay on a spoon comes back from the sheds bearing the print of a sleeping ear.
+- A guest has rolled off the mat on purpose. Both banks are offering him dry clothes.
 
 # Schemes
 ## The low song

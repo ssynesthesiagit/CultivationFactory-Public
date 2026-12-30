@@ -1,7 +1,7 @@
 # City
 name: Kanavur
 size: town
-trades: Buy a ceiling garden by the handful and sell your daylight to the people living underneath.
+trades: Sun goes dear below the gardens. A poor family can let the light through and live on the rent.
 
 # Places
 - The Sun Elbow | Polished copper dishes pass a patch of daylight down a crooked shaft. A copper buys enough time in it to thread six needles.
@@ -10,7 +10,7 @@ trades: Buy a ceiling garden by the handful and sell your daylight to the people
 - The Under Balcony | Sit with your legs through a row of holes and watch a play reflected in the polished floor below. A seat costs 1 CC per leg.
 
 # People
-- Olikarumban | The Sun Elbow | A copper polisher of 41 with a permanent squint, he tells the hour by the warmth of his front tooth. | A customer has paid for noon twice in one day. He offers 6 CC to find where the second patch comes from before he refunds her.
+- Olikarumban | The Sun Elbow | A copper polisher of 41 with a permanent squint, he tells the hour by the warmth of his front tooth. | He sold noon twice in one day. He pays 6 CC to trace the second patch. If the sun has a partner he owes her a share.
 - Kizhanguvi | The Root Parlour | At 56 this gardener wears a broad straw collar and catches falling earth in it without breaking conversation. | A tuber has grown through the next ceiling and the owner below calls it his. She offers a basket of roots to trace the vine from above.
 - Mazhaikoti | The Lost Rain | A frog of 33 with a silver ankle ring, she mends pots and settles wagers by sitting at the finish. | Both drops vanished halfway up the gutter. She pays 3 CC for someone with dry fingers to feel along the underside while she pours.
 - Keezhmani | The Under Balcony | A lanky actor of 27 with painted soles, he rehearses every part facing away from his audience. | His reflection took a bow before he finished. He offers two seats for life to anyone who can get it to wait for the applause.
@@ -36,7 +36,7 @@ With: The Copper Bends | The polishers carry seed trays up in the empty dish bag
 - Two dangling feet are playing the king in a matinee while the actor changes his paint.
 - A forked root has come through with a string of floor numbers tied round one prong.
 - The frog has moved the finish line to the rim of a customer's pot.
-- A gardener is asking the sun for ten breaths and counting very slowly.
+- Ten breaths of sun for a sick man. The gardener has lost a day's rent.
 
 # Schemes
 ## The long interval

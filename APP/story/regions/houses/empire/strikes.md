@@ -3,7 +3,7 @@ name: Hall of Nine Strikes
 order: sect
 size: great
 line: Farmers pay them to catch lightning on the barn roof before it sets next year's seed alight.
-creed: We save farms from fire by catching lightning in our fists. Look at the scars on my arm. Each little fork shows where the bolt would have gone if I'd let it through. You'll spend wet mornings tracing those forks with a finger. By your ninth strike you should be able to tell which roof to climb before the storm breaks.
+creed: Trace this scar. There's the barley and that fork goes to the barn. Wood knows where the seed is even when it's coming down on you white hot. We'll teach you to catch it in your fists. By your ninth strike you should know which roof to climb. Leave the rain to the hired hands.
 law: Never take shelter from the weather.
 trial: A storm's blowing in from the sea. Take a copper pole up on the Hall roof and stand there till the last rumble dies away. You'll get a striped smock, a windswept pallet and a round of farms to protect.
 host: a cheerful bald man with a black fern across his scalp
@@ -22,32 +22,32 @@ wants: relics
 Puntwoman Fan Cuicui | A round woman of 52 with huge gold rings in both ears, who can steer a boat up the main street on a rising sea. | Her earrings were cut from two poles left on the cape after a squall. She hears the name of the next person lightning will strike and rows out to warn them.
 At the very tip of the cape east of Hanwan a ship's burnt mast sticks up through the thatch of the biggest farmhouse in the village. The nearest deep water is six fields away.
 - At the first thunder the farmers run out with purses held high and the disciples run towards the fattest.
-- Every farm keeps a white hen whose feathers stand on end whilst the ground still carries the charge of a strike.
+- A sailmaker patches the wind sock for the inland fleet. You can walk across its harbour in the barley now.
 - When the sea comes over the wall the village women take the doors off their hinges and float sacks of seed to high ground.
 
 # Places
 - house | Hall of Nine Strikes | A broad roof of blue tiles on the bare end of the cape. The sea comes up in sheets on the wind and falls a good way inland on the other side.
 - start | The Snug Eel | A snug room under the sea wall with a little stove and a lamp in a shell. Candidates sit by the open window to see how far in the rain comes.
-- gate | The Mast Steps | Pegs driven into the charred mast go up through the thatch to a plank walk. A rack of copper poles stands in the potato patch beside the bottom peg.
+- gate | The Mast Steps | A green stair winds up the mast. Weather hands use the pegs outside so there's always room on the steps for a proper pupil coming down alight.
 - market | The Afternoon Catch | On the lee slope of the sea wall people lay out everything the wind brought in before noon. At one end a fishwife has a fine trade matching roof tiles to owners.
 - hall | The Open Gable | Farmers seeking a disciple to catch lightning on their roofs hang a tuft of thatch over the rail. Aunt Hook pins a fee to each and hears the claims for burnt crops here.
 - mat | The Gull Beds | New disciples sleep in nets slung beyond the eaves on a length of sailcloth apiece. On a rising tide the spray wakes the whole row before the gulls do.
-- books | The Fernery | Sheets of fine linen hang in a whitewashed court. On each a disciple has traced the branching scar left by a bolt and written the names of the farms it spared.
+- books | The Fernery | Weather rents the driest shelf for the county's rain books. The farmers bring fern fronds here to show how high the water came in their kitchens.
 - chamber | The Rain Pipe | Rain pours through an earthenware pipe wide enough for a person to sit inside. Here disciples learn to draw the last of the thunder out of the water into their joints.
 - ring | The Puddle on the Pitch | A flat reach of the roof flooded to the depth of a finger. From the high side one can watch the fighters' feet upside down against the clouds.
 - yards | The Hail Orchard | Rows of leafless pear trees stand in tubs on the tiles. People practise catching the first hailstones in the forks of their fingers and go on with the pears in fine weather.
-- kitchen | The Salt Lick | A line of fish grills set across the wind. Each diner sits with a bowl at the downwind end and takes whatever comes off the skewers in their direction.
+- kitchen | The Salt Lick | When the Assembly visits they get salt in a twist of black hide. The Hall likes to see a scholar pick his stars out of the butter.
 - more | The Crow's Perch | The highest point on the ridge of the Hall has two hollows for the feet. A crow has worked its own pair into the tile a little higher up.
 - more | The Missed Acre | Nine charred circles in a field of barley meet at a single unburnt footprint. Farmers bring seed from this patch to the Hall to pay for a season of protection.
 
 # People
 - host | Uncle Ji Thunderhead | The Mast Steps | A bald, pink man of 47 with a black fern from ear to ear. He shakes hands until the other person's hair stands up. | He lost most of his hearing on his first roof. He asks every candidate about the plum to see who can still hear an ordinary voice after the trial.
-- clerk | Aunt Hook Shen | The Open Gable | A square woman of 61 with one ear like a dried prawn. She knows every farm by the smell of its thatch. | She pays the fee herself when a poor farmer hangs up thatch with no money in it. The farmers think a rich kinsman in Hanwan looks after them.
+- clerk | Aunt Hook Shen | The Open Gable | A square woman of 61 with one ear like a dried prawn. She knows every farm by the smell of its thatch. | A rich kinsman in Hanwan buys the claims on fires of doubtful origin. She gives the Assembly every grain that won't dissolve. He pays her in roofs for the poor.
 - judge | Elder Chao West Ear | The Open Gable | A handsome man of 56 with two rows of white teeth on show whenever anybody speaks into his good ear. | He hears each bolt just before it falls. Once he led a wedding party indoors and lightning ran the length of the table. He never sends anyone inside now.
 - inn | Eelwife Sai | The Snug Eel | A woman of 39 on very short legs, forever hauling a pair of enormous yellow seaboots up over her knees. | The boots belonged to her husband. He drowned getting the last of the neighbours off their roofs. She wants a sitter to take his place before the next flood.
-- mate | Shan Never | The Gull Beds | A big man of 26 with hay-coloured hair, smooth skin and the slightly apologetic manner of a guest who has eaten well. | He needs one scar to prove to his father that he can protect their farm. Lightning has missed him fifty times. His is the footprint between the nine burnt circles in the barley.
+- mate | Shan Never | The Gull Beds | A big man of 26 with hay-coloured hair, smooth skin and the slightly apologetic manner of a guest who has eaten well. | Fifty times the bolt missed him. His father paid for one scar. Shan wants to show him the nine circles from above before he asks for his money back.
 - mate | Xie Spray | The Gull Beds | A loud girl of 19 with narrow shoulders, a fringe that stands up like a brush and a talent for imitating poultry. | Her mother paid a sitter for three strikes. The hen's feathers lay flat all day. Xie wants the next watch on the barn to prove the man cheated them.
-- mate | Dry Wuzi | The Fernery | A fisherman of 45 with skin like a cured hide and wonderfully delicate fingers who reads by moving his lips. | The lightning that sank his boat left a map of the coast on his arm. He wants help tracing the branch that leads to the rock where his mate went missing.
+- mate | Dry Wuzi | The Fernery | A fisherman of 45 with skin like a cured hide and wonderfully delicate fingers who reads by moving his lips. | He says a Weather hand could have saved his boat. The Hall has put him on a tradesman's pay for it. He still wants her to read the coast off his arm.
 - master | Mistress Gong Southwester | The Hail Orchard | A great red woman of 64 with a rope of greying hair over one shoulder. Her sneeze brings the pears down. | She called up the wind that drove a fishing fleet onto the rocks. The families still believe the harbour master was to blame. She wants a witness when she tells them.
 - master | Boxer Feng Tanshi | The Puddle on the Pitch | A little man of 36 with long front teeth, who lets a small crab hang on to one knuckle until it tires. | He has held his ninth strike in his fist for six years. He promised to release it only in a bout with his teacher. The old man has lost the use of both legs.
 - master | Dame Ge Sea Fern | The Crow's Perch | Seventy-nine, thin as a peeled willow stick, with a fork of white hair over each ear. She speaks very softly indeed. | Her scars give the courses of every bolt that will fall on the cape in the coming year. She has learnt to change the smaller branches with a needle and a little pain.
@@ -88,7 +88,7 @@ The Crow's Perch | Way of Lightning | 14
 She puts a raw egg in each of the pupil's hands and calls a small flash down the parting of their hair. At first both eggs cook hard. She wants the left one just right for dipping toast.
 Takes: Somebody who spent their egg money on a second visit to a poor roof.
 Says: "I saw you turn the fork away from the hay. Now let us try it with both hands full."
-Forbids: Letting a second person take any part of a bolt without their leave.
+Forbids: Calling lightning Fire while there's a live fork looking for a root.
 Leaves: She makes a last tracing of their scars and gives them the linen to take to their next teacher.
 
 ## Mistress Gong Southwester
@@ -96,7 +96,7 @@ The Hail Orchard | Way of Weather | 12
 She sends a pupil round the tubs with orders for a shower on one tree and a fine dry afternoon for its neighbour. She stretches a length of rice paper between them and expects to write on the dry half at tea.
 Takes: A sitter who brought a rain barrel home full from a cloudless round.
 Says: "Leave the paper where it is. You owe me a dry place to write."
-Forbids: Calling up a wind strong enough to tear the thatch off a sick person's house.
+Forbids: Charging for a second shower where the first ran downhill into a neighbour's tub.
 Leaves: She blows warm air into both their boots and they walk down the hill in the last good weather they will ever get from her.
 
 ## Boxer Feng Tanshi
@@ -111,7 +111,7 @@ Leaves: He takes the crab off his knuckle and shows the pupil how far their last
 ## A dry hen
 Scorched Mast | 5 | 2
 A farmer's mother wants to see how well you can keep a white hen dry in a storm. To become a Fork Reader, climb onto the barn roof at the first thunder and shield the hen on the ridge without taking shelter yourself. She'll count the drops it shakes off.
-- The hen has crawled under the thatch. To reach her by hand the sitter must put a head under cover.
+- The hen wears the little brass tube for a rain appeal. The farmer's mother wants a wet paper inside a dry bird.
 - A hole in the roof lets warm steam up from the cows. Drops are already forming on the underside of the bird's wings.
 - A neighbour has tied his hayrick to the pole with wet fishing line. Cut it and the hen loses the perch she clings to.
 - The hen has begun to lay. The old woman demands a warm egg as well and another storm is coming.
@@ -119,7 +119,7 @@ A farmer's mother wants to see how well you can keep a white hen dry in a storm.
 ## Spare the barley
 The Missed Acre | 6 | 3
 The whole village needs seed barley from this field for next year. Earn the title of Point of the Cape by standing in the unburnt footprint between nine scorched circles and drawing the lightning onto yourself. Save enough barley for each household to cut a sheaf.
-- Shan Never has come along to watch. Each time the air thickens a bolt goes round him and into the ripe heads behind.
+- The Assembly claims the nine marks as star falls. Its man has driven iron pins into the middle of each for his survey.
 - A farmer has sown his last grain in the footprint because he thought it safe. He stands over it and refuses to move.
 - Farmers have laid wire under the barley to draw the lightning into their empty poles. They plan to sell the charge in Hanwan.
 - The bolt has split into nine forks. Bringing them together will save the barley but the thunder will break every window on the cape.
@@ -176,7 +176,7 @@ A fair wind has carried a wedding boat beyond the harbour. A ribbon tied to the 
 ## A good likeness of the back
 The Fernery | 5 | 2
 An old man who used to draw lightning onto himself has a scar that shows which farm it will strike tonight. {master} wants {name} to trace it onto linen before dark. He's in an armchair under the sea wall and refuses to move.
-- His chair stands under an awning. He will come out if somebody guards his daughter's roof for nothing through the next storm.
+- He sold the use of his back to the county. His daughter needs the linen for a plea against the rate on dry land.
 - The old man fears another bill. The last sitter in stripes took his barn money twice and he wants it back first.
 - The last branch disappears under a bandage. His daughter says he will bleed again if anyone takes it off before morning.
 
@@ -212,7 +212,7 @@ A farmer has bought a small rainstorm because his crop will die if the field sta
 ## Hold the ninth down
 The Crow's Perch | 8 | 3
 Families are still aboard the boats tied to the mast and lightning has struck the ridge eight times. Catch the ninth bolt on the Perch and hold it until the sea drains out of the street. If it touches the floodwater it'll strike every boat.
-- The crow has stolen the pin that holds the pole upright. It will trade only for the bright clasp of the sitter's safety belt.
+- The mast belongs to the rain office. Its keeper will cut the boats loose before he lets a bolt spoil his wettest reading in years.
 - Fan will cut the boats loose but needs a crew to steer them through the street. The only trained hands are holding the pole.
 - The first eight strikes marked a path through the nets. One man is still asleep there and the ninth bolt will follow it.
 
@@ -302,4 +302,4 @@ Its rule: Sleep facing upwards. If the lodger turns over in the night the wind f
 # Corners
 - The wind barber sets his stool on the sea wall and holds his shears open while the customer turns round.
 - Nine flat stones in the potato patch have a different colour of glass baked into each by the heat of the mast.
-- The Hen House sells a white feather on a string for people who like to try a yard from the gate.
+- A girl with a charred braid takes bets on which of her freckles used to be the tax barn.

@@ -1,7 +1,7 @@
 # City
 name: Dhupagrama
 size: town
-trades: Sell a clear singing voice by the hour and buy a chimney cap that keeps the neighbours out of your prayers.
+trades: A fine voice earns its keep climbing chimneys. Caps cost extra if you want the gods next door kept out.
 
 # Places
 - The Crosswind Bridge | Strips of coloured silk fly in contrary directions over the canal. For a copper a guide points out the strip to follow with a tray of smoking coals.
@@ -37,7 +37,7 @@ With: The Earthen Hats | The potters lend the guides covered pans for taking a l
 - A silk strip has tied itself round the wrist of a man carrying an empty tray.
 - The lentil queue answers a marriage proposal in three different voices.
 - A potter on the ridge is trying to tell which of two identical hats belongs on her head.
-- A guide with both hands full has put out his tongue to take the wind.
+- A chimney god has come down black all over to demand a singing lesson.
 
 # Schemes
 ## The supper draught

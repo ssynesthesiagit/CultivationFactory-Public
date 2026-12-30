@@ -16,7 +16,7 @@ Seen: High above the last gallery she lies flat on her belly and pays that fish 
 Seen: A rich man's steward offers twice the going rate for the blue cuts. She gives him the saw and winds up her wool.
 Cover: She cuts the white shoulders off the glaciers and comes home with a face burnt brown on the underside.
 Knot: She picks the bed and pays Mo Daqin by the load he gets down before the morning wind turns.
-Wants: Somebody to bring back the fish her sister dropped last spring. It came off their father's best scales.
+Wants: Somebody who knows how the men on the far side ask for ice. The crack has begun answering from both ends.
 Says: "See how quick that went down? You'd be quicker."
 Knows: A run of warm water eats the blue ice from below. The white lip above the old grain shed still rests on rock.
 
@@ -26,7 +26,7 @@ Seen: Under a swinging load he gives a sack a good slap. Flour streams sideways 
 Seen: When the flour comes straight down he puts a thumb in his mouth and whistles. Six baskets leave together.
 Cover: Even the families who live off dropped coins let him set a foot on their nets.
 Knot: He takes Cao Ruxue's cuts down in slings and chooses which of Zhai Pinglu's teams gets the heavy middle pieces.
-Wants: A witness who saw the silver buckle fall free before his knife went through the torn net.
+Wants: A partner to take his share of the melt by the spoon. The buyer calls it waste. His rope mates drink it.
 Says: "I can sew you a new hole any size you like."
 Knows: The third net below the weighing office reaches a flour loft. Its owner takes rent in news from above.
 
@@ -42,10 +42,10 @@ Knows: The convent sells a sound old lead mule for half price when her ears go w
 
 ## Bao Shuanghe | barge master, he, 68 | empire, Baizha | 23 qi
 Seen: On a blazing day he holds a scrap of wet cloth up to the wind. The laundry on the next boat snaps straight out.
-Seen: His deck hands sleep under a great square of sailcloth with a dark wet patch over each man's head.
+Seen: His deck hands sleep under a great square of sailcloth. He sends a basin of melt to the bride's old nurse before the ice goes ashore.
 Seen: A boy climbs up with a bucket. The master lowers one finger and all the washing along the quay hangs limp.
 Cover: He can put a grain barge through a lock sideways. People come down with their suppers to see him try.
-Knot: He takes the teams from Zhai Pinglu and gives the keys of the hold to Ren Yaozhu at the first dry berth.
+Knot: He takes the teams from Zhai Pinglu and gives the keys of the hold to Ren Yaozhu at the first dry berth. The nurse can still refuse the match by sending the basin back full. Zhai watered the mules from it.
 Wants: A washer willing to tell the Granary how long his wind blew before the floating paddy slipped its rope.
 Says: "Take your hat off. I want to see what your hair does."
 Knows: The bottom of the west lock stays cool even in drought. The keeper rents space there by the length of rope you lower.
@@ -66,6 +66,6 @@ Seen: Behind the silk a man in a good hat eats a spoonful of something white and
 Seen: Every guest at the wedding gets a little blue tent over a dish. The old man lifts his with both hands.
 Cover: She can make a pear taste the way it did the winter you first met your wife.
 Knot: She buys the last solid cuts from Ren Yaozhu. Her orders alone keep the carts running after the plum rains.
-Wants: A basket of the small hard pears from the orchard where a widower used to meet his bride.
+Wants: A groom willing to eat warm fruit at his own wedding. His father still has ice rights at a glacier that went away.
 Says: "His third wedding here. Same pudding every time."
 Knows: The dyers leave one spring untouched for rinsing white silk. Come up through the orchard and you can draw clean water after noon.

@@ -3,7 +3,7 @@ name: Thousand Painted Caves
 order: sect
 size: great
 line: When the river sweeps your house away, these painters can paint it back. You can move in while the walls dry.
-creed: We give people their homes back. Spend a morning drawing a street from memory and you'll soon find out how many doors you've forgotten. One day you'll be able to step into your picture and knock on every one. That's why we keep every sketch anybody brings us. Even the worst liar in town might remember where your mother lived.
+creed: They call us ink hands and tax us by the pot. Come the flood, the land clerk sits here all night begging us to remember which way a door swung. Draw your street. One day you'll walk down it and knock. Keep even the bad sketches. The worst liar in town might remember where your mother lived.
 law: Never paint over anything, even a lie.
 trial: Sit for your portrait and answer the painter's questions. Anything you keep secret will show up in the picture. Explain it all before the ink dries and you'll get a blue smock, a mat and a piece of wall to look after.
 host: a grey nun with one eye shut and two brushes behind each ear
@@ -21,33 +21,33 @@ wants: books
 3 | 23.5 44.5 | by the dry river road from Huangjing to the cliff with the blue foot
 Aunt Pomegranate Qu | At 59 she takes in washing at the last pool, wears a pink kerchief and can match any colour in the water to the cave it came from. | A monk has been washing a seascape off his sleeves. She has pieced together enough blue to see her father's missing fishing boat and needs a painter to put in a landing.
 Brushwater stands in a dry bend of the river that once ran down to Huangjing. The water in the pools trickles out of holes in the cliff where the monks wash their brushes. Each pool has its own price.
-- A tailor buys the yellow water from the painting of the imperial court and dyes silk for brides who cannot afford gold.
+- Every spring the ferry takes a tin of blue across the river bed to renew the water licence.
 - People come out after supper to see how much of the painted bridge they can walk across before the planks run out.
 - The best forger in the street will put a late husband into the family picnic for a silver and take him out of the will for two.
 
 # Places
 - house | Thousand Painted Caves | A red cliff full of square black holes with wooden galleries running across its face. Swallows come out of half the holes and turn into little black strokes going into the rest.
 - start | The Sitter's Rest | Apprentices sketch candidates on a long bench against the wall. Bi buys the best likeness each evening and lets the sitter sleep here for nothing.
-- gate | The North Light | A whitewashed porch looking up the river bed. A cane chair stands in the good light with little heaps of folded cloth to bring short people up to the horizon.
+- gate | The North Light | Under the Fire plate a white wall catches the light. An Ink apprentice must draw the shadow of the clerk's brush before it touches the fee book.
 - market | The Street of Good Copies | Under a roof papered with samples a woman hires out portraits of respectable ancestors to families expecting a visit from a prospective son-in-law.
-- hall | The Margin of the Hunt | The duties go up in the white left round a royal hunt. The clerk sits under the belly of a red horse. The king has missed the same deer by a hand for six reigns.
+- hall | The Margin of the Hunt | The hunt runs across the wall. A disgraced donor can pay for a very fine view of the horses going away.
 - mat | The Donors' Feet | A row of low recesses under the feet of the people who paid for the caves. At the head of each mat a little painted shoe sticks out far enough for a lamp.
 - books | The Dry River | In a dry river bed cut in the rock, books stand in the bends they describe. A ferry runs on a painted stream between the reading stools and the commentaries.
 - chamber | The Uncoloured Inch | One narrow strip of bare wall between two skies. Press the spine against it and the breath can travel the whole distance between sunrise on one side and sunset on the other.
 - ring | The Battle of the Pear Grove | A flat stage cut into a picture of infantry sheltering among pear trees. Over the seats, high in the branches, a few spearmen have climbed up for a better view.
 - yards | The Blue Mill | Lapis comes in by the camel load. At little tables under the overhang disciples grind it in stone bowls and learn to get the same sky in every bowl.
-- kitchen | The Long Picnic | One side of a painted picnic is laid on real trestles. The guests on the wall have been waiting for the melon course since the painter lost the knack of stripes.
+- kitchen | The Long Picnic | The painted guests still wait for melon. Ninth Draft diners get a real one with the rivers cut in its rind. They move the pips with wet fingers.
 - more | Willow Ford | On the back wall of the deepest cave a town runs along a river. Each year there are more lit windows. A strip of clean plaster the width of a finger remains on the north bank.
-- more | The Tradesmen's Entrance | A brown door painted on a granary opens into Willow Ford. Lift the lower hinge with a toe to go through dry. The other hinge opens onto the river in flood.
+- more | The Tradesmen's Entrance | The Illusion inspector sits under his licence by the granary door to Willow Ford. Lift the lower hinge to go through dry. The other admits the flood.
 
 # People
 - host | Nun Measured Cloud | The North Light | A nun of 67 in grey, left eye shut for distance, right for detail. She gives the sitter a little time to get used to silence. | With both eyes open she sees the part of a portrait the sitter most wants kept private. She sends the apprentices out before she asks about it.
-- clerk | Pi Heshan | The Margin of the Hunt | A man of 45 with an elegant moustache in two shades of brown who points out the best views to people in disgrace. | He posts the dangerous work before daylight so his brother can claim it. The extra pay keeps their mother in her own home.
+- clerk | Pi Heshan | The Margin of the Hunt | A man of 45 with an elegant moustache in two shades of brown who points out the best views to people in disgrace. | Each pip moved at lunch is a village Works will pay the Academy to shift. His mother's house is in the way. He needs the rind before the pigs get it.
 - judge | Mother of Copies | The Margin of the Hunt | Eighty-nine, stout and thoroughly at ease on a very narrow stool. She asks witnesses to show her how the shadows fell. | She is the third copy of a woman who fell from the cliff. The second saw who pushed her and has promised to name the killer if given a hearing.
 - inn | Bi the Foreshortened | The Sitter's Rest | A very tall innkeeper of 52 who stoops to fit into every drawing. His wife paints him standing quite straight. | He has been feeding a woman trapped behind a painted door. She has his wife's face and voice. He needs a locksmith before the merchants break the panel.
-- mate | Naran Blue Cuff | The Blue Mill | Twenty, a round-faced stone picker's daughter with a good throwing arm. She knows the name of every mule on the lapis road. | The lapis merchant plans to quarry the hill where her family graze their mules. She needs an old painting of the pasture to prove who owns it.
+- mate | Naran Blue Cuff | The Blue Mill | Twenty, a round-faced stone picker's daughter with a good throwing arm. She knows the name of every mule on the lapis road. | The lapis man calls her people riders without an address. She needs a painting old enough to show the same lame mule grazing under three generations of her roof.
 - mate | Monk Thin Soup | The Donors' Feet | A retired tax gatherer of 62 with a spare neck and a great ear for other people's sums. He brings dates round after supper. | His successor has erased twenty years of payments to collect the tax twice. He wants help guarding the last painted account until the villagers arrive to claim it.
-- mate | Duanmu Cai | The Dry River | A dreamy copyist of 16 with one beautifully trained hand. With the other she draws wicked likenesses of the readers on her knees. | A boy in the painted town of Willow Ford has drawn her face on his shutters. She wants a companion to go through the door with her and meet him.
+- mate | Duanmu Cai | The Dry River | A dreamy copyist of 16 with one beautifully trained hand. With the other she draws wicked likenesses of the readers on her knees. | A boy at Willow Ford has drawn her on his shutters. She's sent him her own thumbprint to get him out. The gate clerk can give only one of them a pass.
 - master | Brother Twice Wet | The Tradesmen's Entrance | A plump monk of 40 with a damp seat to his trousers. He waits a full breath after a joke to see who needs it explained. | A painter across the river is making a second Brushwater. The monk wants to buy its empty houses for families driven out of the first by high rents.
 - master | The Narrow Sun | Willow Ford | A long woman of 56, dark down one cheek, who walks at a pace that keeps a strip of sunlight on the tips of her shoes. | She has seen the missing travellers from the caravans of the Dust shut in one painted room. She lights a window each night to guide rescuers to them.
 
@@ -86,7 +86,7 @@ Mother of Copies turns {name} so the families on the painted bank can see the wh
 The North Light | Way of Ink | 13
 A widow describes her husband and the pupil draws him in one stroke. A true likeness weighs as much as the man did. His widow tries to lift the paper and tells them how much they have left out.
 Takes: Someone who got the stoop in a man's shoulders out of the way his wife reached up to adjust his collar.
-Says: "You can have the long brush. He grew a good deal in the telling."
+Says: "Ink pays by the pot. Put the mountains in with what's on the lid."
 Forbids: Tracing a face through the sheet on which somebody died.
 Leaves: She makes a gift of the pupil's first drawing and sits for their last. It takes two porters to carry her likeness away.
 
@@ -94,7 +94,7 @@ Leaves: She makes a gift of the pupil's first drawing and sits for their last. I
 Willow Ford | Way of Radiance | 11
 She stands a bowl of water on the gallery and has the pupil walk the sun over its rim into the dark of the cave. At first they spill daylight down the steps and wake the bakers at the ford.
 Takes: Somebody who has read a letter by the light caught in a painted eye and given the light back.
-Says: "There is a woman mending a black coat in there. Start at her needle."
+Says: "Find the needle. Fire shows you that before it shows the coat."
 Forbids: Bringing noon into a house where the blinds are down for mourning.
 Leaves: She draws the curtains on the windows the pupil used to visit and pays for their lamp oil herself.
 
@@ -102,7 +102,7 @@ Leaves: She draws the curtains on the windows the pupil used to visit and pays f
 The Tradesmen's Entrance | Way of Illusion | 9
 He paints a ford on silk and sends the pupil across it carrying a dry bun. They must believe in the stones firmly enough to walk on them. Then he paints in a hungry ferryman and sends them back.
 Takes: Anybody who has supplied a painted traveller with a reason to turn round and show the other side of a coat.
-Says: "Get your things. We can still make the far bank if you will believe me about the depth."
+Says: "My permit ends at the sill. Lean out and see how deep the street has got."
 Forbids: Showing a painted traveller a road that ends in bare plaster.
 Leaves: He rolls up the ford from his end and waits for the pupil to find their own way home.
 
@@ -110,7 +110,7 @@ Leaves: He rolls up the ford from his end and waits for the pupil to find their 
 ## The missing span
 Brushwater | 6 | 2
 A donkey carrying medicine has to cross Brushwater's dry river bed at sunset, and the painted bridge has a gap in the middle. To become Setter of Edges, paint in the missing span so the old river still shows between the planks.
-- A painted fisherman stands where the last plank must go. He will move if given a pool deep enough to fish in.
+- A toll collector has bought the missing span. He will sit for his portrait if he can keep his hand out.
 - The donkey's owner has hidden stolen lapis under the medicine. The guards will tear up the bridge if he gets across.
 - A traveller offers the missing span from his sketch. It leads straight into his courtyard, where he means to charge a toll.
 - The banks show the river a hundred years apart. The first apple rolled across comes out a shrivelled pip on the far side.
@@ -118,7 +118,7 @@ A donkey carrying medicine has to cross Brushwater's dry river bed at sunset, an
 ## One more window
 Willow Ford | 8 | 2
 A family in the painting of Willow Ford lost their home when it peeled off a damp wall. To become Keeper of a Prospect, find them room to eat together tonight on the north bank. Somebody already owns every bit of dry plaster there.
-- The father owns the only vacant house. He turned out the old tenants for missing rent and now they are barring the door.
+- The land clerk still sees the house on his copy. He offers to climb in and serve the eviction himself.
 - The family consists of seven portraits of one woman at different ages. The eldest refuses to live through her first marriage again.
 - A forger has written himself a deed to the last clear strip. He demands a lifetime at the inn to give it up.
 - A boatman offers space on his deck if the painters give him a current strong enough to carry his cargo home. It would flood the quay.
@@ -161,21 +161,21 @@ Mother of Copies draws the scene twice on one sheet, once as the accused tells i
 ## The small hours at the ford
 Willow Ford | 5 | 1
 Every night a family in the painted town covers its window with a sheet and draws on it from inside. Tonight the watch will break in to look for forgers. {master} asks {name} to find out first whether anybody needs help.
-- They are drawing a way out for their daughter. The captain of the watch has forbidden her to leave until she agrees to marry him.
+- The watch calls a covered window proof of guilt. A midwife inside asks for a little more charcoal to draw a cradle.
 - A bedridden woman can see a split in the cave roof from her bed. She is drawing it to warn the people sleeping underneath.
 - The family are forgers. They copy the seals of merchants who refuse to pay their porters and use them to draw wages for the men.
 
 ## A little more distance
 The Street of Good Copies | 3 | 1
 A caravan will freeze in the pass after dark because the painted road stops a yard short of the travellers. {master} wants {name} to buy the missing stretch from a merchant who has a picture of the western road.
-- The merchant has promised to show all twelve of a drover's camels arriving together. A cut now will leave the last two behind.
+- A post painter left the gap for the border tax. Fill it and the caravan arrives owing duty in both provinces.
 - The only tracks left by a missing woman cross that strip. Her husband wants a copy before anyone walks over them.
 - The strip includes a bandit camp. The seller knows the men will follow the road and offers a guard for twice the asking price.
 
 ## A boiled ear
 The Long Picnic | 4 | 2
 A painted rider's ear fell into the glue pot. He can still hear through it. {master} wants {name} to fish it out before the cooks discuss where they hid a servant who fled his beatings.
-- The cook set the trap herself. She means to give a false address and have the guard catch him breaking in.
+- A clerk has read an order for erasure over the pot. The rider remembers the name. The clerk no longer does.
 - The rider has sent his groom to collect the ear. The groom knows the hiding place and demands money for his silence.
 - The servant wants to speak into the pot. He will challenge the rider to a public hearing if somebody stands beside him.
 
@@ -183,21 +183,21 @@ A painted rider's ear fell into the glue pot. He can still hear through it. {mas
 ## Sit for the poor
 The Sitter's Rest | 3 | 1
 A poor widow needs a picture of her wedding to claim her husband's house. Stand in for absent relations while she directs the painter. Her brothers-in-law come to take the keys at dusk.
-- She wants a tall uncle under the pear tree. He was in prison that day and his gaoler is sitting for a portrait nearby.
+- By custom a Metal widow wears white. The clerk insists on seeing her in bridal red before he will recognise her.
 - The groom's first wife arrives with her own wedding portrait. It bears the same date and she claims the house for herself.
 - The widow cannot remember a single guest. Her husband's brothers sent her away when she lost her memory and now claim he never married.
 
 ## Recover the melon course
 The Long Picnic | 4 | 1
 The guests in the painting of the Long Picnic can't go home until they get their last course. Their melon turned up in another scroll. Lift it onto damp paper and carry it back to the painting before the ink dries, without losing a single pip.
-- An old gardener recognises the stripes of a fruit that died out in the Dust. He asks for two pips for the pool at Brushwater.
+- A donor has bought the melon for his ancestor's feast. His painted grandfather is already spitting pips.
 - Somebody has written an unflattering verse on the rind. The guest of honour can read and the only clear place for it faces him.
 - The slices belong to another painted picnic. Its guests will surrender them only if invited to join their families at the first.
 
 ## Ease out a spear
 The Battle of the Pear Grove | 5 | 2
 A man in the front row has had a spear under his chin since dawn. It's sticking out of the painted battle by the third branch of a pear tree. Ease the point back into the picture before the bouts begin.
-- He is a deserter from the picture. The spearman will take the point back if the deserter goes in with it, feet first.
+- The spear carries a warrant for the face below it. The sitter sold that face to the army painter years ago.
 - The spearman has orders to burn the grove if recalled. The trapped man begs to have the orders painted out before the spear moves.
 - The man paid to sit in the front row so he could challenge the spearman who killed his father. He refuses to move.
 
@@ -299,6 +299,6 @@ Its rule: The lodger must light the last window each night. It belongs to the wo
 - The hollow contains the savings of the donor's wife. {who} owes a gambling debt and has invented the widows. The donor's wife will come down to stop the theft.
 
 # Corners
-- A wet length of silk hangs across the river bed where a painter is trying out a little rain.
+- A portraitist paints the red gap in a family group at the price of a full uncle.
 - At the pie shop a drawing of the filling stands beside each pie and costs considerably more.
 - A short ladder leans against the back of a plaster wall at the exact height of a painted balcony.

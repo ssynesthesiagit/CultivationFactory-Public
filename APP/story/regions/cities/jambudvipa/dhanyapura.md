@@ -1,7 +1,7 @@
 # City
 name: Dhanyapura
 size: town
-trades: Come for a ladle cut to your household measure and stay to sell the starch from the first boiling.
+trades: Marry here and the carver widens your rice ladle. The canal folk live on the first boiling.
 
 # Places
 - The White Canal | A gutter of warm rice water runs behind the kitchens. For a copper dip a coat in it and stand in the sun until the sleeves will support a bowl.
@@ -37,7 +37,7 @@ With: The Stiff Coats | A coat stiffened to the elbow holds a cutter's arm stead
 - A mouse is eating a grain of rice on the only silent bowl.
 - A clerk has left his standing coat in charge of the wedding scales.
 - Seven mouths at the tamarind have opened on the same missing tooth.
-- A starch gourd is being passed along the canal to patch a leaking shoe.
+- The ladle carver wants to know how often the late aunt comes to dinner.
 
 # Schemes
 ## The little mouth

@@ -1,7 +1,7 @@
 # City
 name: Pishachipura
 size: town
-trades: Buy a crust to fit a medicine jar or a witness to the hour you went to bed.
+trades: A crust seals a medicine jar. Get a witness before you sleep it off.
 
 # Places
 - The Crust Wardrobe | Rows of hollow loaves hang from the ceiling on hooks. For 2 CC try a jar in as many as you please before the bread cools.
@@ -38,7 +38,7 @@ With: The Hollow Heels | The bakers send every carter who needs proof of a night
 - Two sleepers are swapping pillows to see if the cutter notices.
 - The moth is sifting a white shoulder mark out of the midnight plate.
 - A doctor has asked for a loaf with room for a spoon standing up.
-- A lamp has drawn a better nose on a debtor than he had at dusk.
+- A debtor's lamp has stayed awake to dispute his bedtime.
 
 # Schemes
 ## The sleeping loaves

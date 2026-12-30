@@ -32,7 +32,7 @@ Against: The Fine Teeth | The cutters put their own small signatures through the
 With: The Fine Teeth | A curl of fresh plum wood in the box persuades a buyer to pay for a better lid.
 
 # Goings
-- A comb has come through the hair curtain with a wooden spoon caught between its teeth.
+- A comb maker cuts his own name under the last tooth. The buyer breaks it off.
 - Two men are trying to deliver a stove to opposite ends of the same ladder.
 - A sleeper has rolled over and acquired the name of a southern shop across his cheek.
 - The watch has asked a masked visitor to roar up a blocked smoke hole to find the other end.

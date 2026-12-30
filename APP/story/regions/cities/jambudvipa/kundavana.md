@@ -1,7 +1,7 @@
 # City
 name: Kundavana
 size: town
-trades: Hire an empty afternoon by the blossom and sell the sound of your footsteps to somebody who misses company.
+trades: A hermit pays by the blossom for an empty afternoon. Sell your footfalls on the way out to a lonely man.
 
 # Places
 - The Couch of Leaves | A paying guest lies under a lattice while passing feet stir the fallen flowers overhead. A copper buys a quarter hour of company.
@@ -10,7 +10,7 @@ trades: Hire an empty afternoon by the blossom and sell the sound of your footst
 - The Sleeve Path | A loop of soft bark joins a stranger's sleeve to a guide's wrist. For 3 CC walk with eyes shut until the flowers open.
 
 # People
-- Vandaruli | The Couch of Leaves | A small woman of 57 with soft grey curls, she arranges comforting footfalls for people taking their first solitude. | A guest recognises the tread of his creditor overhead. She offers 5 CC to find a walker with a lighter step.
+- Vandaruli | The Couch of Leaves | A small woman of 57 with soft grey curls, she arranges comforting footfalls for people taking their first solitude. | A guest knows his creditor's tread. Find lighter feet for 5 CC. He paid for solitude and got a summons.
 - Kundappai | The Distance Pots | This potter of 46 has ears like handles and a habit of answering a question from several trees away. | A matched pair now sounds three beats for two. He offers fresh cooking pots to anyone who finds the third player.
 - Ilavettu | The Sleeve Path | A tall guide of 27 with a polished wooden wrist, he walks backwards whenever a guest starts to snore. | A sleeve came back without its guest this morning. He wants a second guide to retrace the loop for half the fare.
 - Nangulavi | The Unsaid Meal | A jasmine spirit of 69, she wears a necklace of little lids and takes offence at a second pointing finger. | One bowl opens itself at every sitting. She promises seven meals to a watcher who can name its intended diner.
@@ -36,7 +36,7 @@ With: The Passing Feet | The potters hire their quietest feet to deliver test po
 - Two white rings have met round a trunk too narrow for a third opinion.
 - A blindfolded pilgrim has brought his guide back to the very bowl he pointed at yesterday.
 - A potter is waiting for the flowers to finish opening before counting the beats again.
-- The quietest dog on the sleeve path has collected three coins for unnecessary praise.
+- Three coins for a bark. The hermits are outbidding each other to hear it again.
 
 # Schemes
 ## The widow's short walk

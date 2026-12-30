@@ -19,8 +19,8 @@ trades: Order two coats that look alike across a frozen lake and pay extra to te
 # Powers
 ## The Private Seam
 A tailors' family | the fitting of coat linings | Hou Meilin | 2
-The family keep their patterns rolled inside hollow lengths of reed. A woman can buy a son's pattern for a silver when he leaves service. The tailor burns the offcuts in front of her and saves the ashes for ink.
-Secret: Hou wants Zang to turn over the winter order for reversible coats. She has persuaded three mothers to lend her the patterns of retired guards and is fitting their sons in secret for a trial on the swept track.
+The family keep their patterns rolled inside hollow lengths of reed. A woman can buy a son's pattern for a silver when he leaves service. The tailor burns the offcuts in front of her and saves the ashes for ink. Mothers bring the old guard patterns.
+Secret: The Hou cloth house wants the winter muster. Three mothers have lent the patterns of retired guards. If Zang gives Hou the reversible coats she can send their sons down the swept track in either company.
 Against: The Turning Skins | A fur mark visible from shore gives away which coat has the costly lining.
 With: The Turning Skins | The dressers stretch each pair of skins to the same length before the tailors cut the cloth.
 
@@ -33,10 +33,10 @@ With: The Private Seam | The tailors keep the names of families who can afford t
 
 # Goings
 - A pensioner has identified his own old coat on the post by the way it leans towards the soup stall.
-- Two pace setters are taking turns to sneeze without breaking stride.
-- A mother is feeling the inside of every mitten on a tray whilst her son tries to distract her.
-- The cook has sold the inner broth to a man who brought his own outer bowl.
-- A sledge driver is holding a horse at a trot whilst a tailor runs beside it pinning up a hem.
+- A pensioner reports for duty at the empty peg of a retired double.
+- Water owns the winter coat. A guard tries the lining in a hole cut through the ice.
+- A tailor refuses to copy a dead man’s stoop. The widow takes back her cloth.
+- A host unbuttons his coat first so a guest can see which man has invited him.
 
 # Schemes
 ## The third coat

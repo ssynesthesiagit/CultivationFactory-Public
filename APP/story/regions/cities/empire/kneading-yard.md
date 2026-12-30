@@ -19,8 +19,8 @@ trades: Sell a good likeness of your hand to a potter or buy the last true words
 # Powers
 ## Open Fingers
 a potters' family | replacement hands | Teng Aiqin | 2
-The family let a buyer try a hand on the end of a stick before settling the account. A soldier's hand must close on a spear. A prisoner's must open flat for the inspection of the day's work at the gate.
-Secret: Teng wants Xu to let her take clay from the end of the furrow where the ploughmen bargain for wages. She has offered him a set of fingers that can count out the agreed sum whenever the farmer denies it.
+The family let a buyer try a hand on the end of a stick before settling the account. A soldier's hand must close on a spear. A prisoner's must open flat for the inspection of the day's work at the gate. Xu has fingers that count on their own.
+Secret: Xu can have fingers that count out a disputed wage if Teng gets the clay at the end of the furrow. The Teng estate is buying the wages bench. Every new hand pressed there will know her price.
 Against: Speaking Acres | Their readers charge for every word the wet hands bring away.
 With: Speaking Acres | Xu can tell which regiment a hand belongs to by the orders in the clay.
 
@@ -32,11 +32,11 @@ Against: Open Fingers | Every load of clay taken away shortens the account of a 
 With: Open Fingers | The potters bake settled agreements hard enough to survive a flood.
 
 # Goings
-- A standard bearer has reached up through a furrow to try the pole for himself.
-- A row of thumbs is repeating the price of peas.
+- Earth oaths go into wet clay. A ploughman spits on his thumb to get it back.
+- A tally man counts oxen on a hand plough.
 - The message carrier is screening one ear from another with a roof tile.
-- A snail has outranked the whole left wing at the bath.
-- Two farmers have brought a cartload of silence to court to prove neither consented.
+- A caller warms the clay before a stiff old hand goes in.
+- A potter lets a hired hand keep the mould. The farmer takes his field work elsewhere.
 
 # Schemes
 ## The talking grip

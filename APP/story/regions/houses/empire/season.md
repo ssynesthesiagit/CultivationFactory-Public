@@ -3,7 +3,7 @@ name: House of the Short Season
 order: sect
 size: middling
 line: They give the dying one last spring. In your last five minutes they'll make a peach tree flower beside your bed.
-creed: You'll learn to open a peach bud just as a dying patient opens her eyes. We spend the mornings by the beds and the afternoons on the duelling ground. There you'll watch a swordsman's wrist for the moment he's put too much into a stroke to turn it aside. Catch his blade with one knife. You've got another in your other hand.
+creed: A peach in winter is good Wood. A winter face made young again is a trade. Ask which one your guest wants the family to pay for. You'll learn both. Watch for the instant a bud has to open. A swordsman's wrist gives him away just as neatly. Catch his blade with one knife and keep the other for yourself.
 law: Keep your grief to yourself until noon.
 trial: Choose a single branch and arrange it for someone who'll die tomorrow. Deliver it yourself. If they decide to keep it, you get a willow green coat, a mat among the baskets and a job that starts while the dew's still on the grass.
 host: a slender old man with a comb of white horn above each ear
@@ -22,32 +22,32 @@ wants: plants
 Dame Xi of the Chairs | At 64 she goes on foot between two empty sedan chairs and beckons to people who look tired. | A man who paid her for his last ride forty years ago faked his funeral to escape his debts. She has seen him twice since and wants her fare for keeping quiet.
 The growers of Petal Market supply the Celestial Capital with flowers for one evening. The carts come back before sunrise with all the sweepings of the great houses. There are two good jewellers in the lane behind the heaps.
 - A duellist carried away wounded can hire a chair with a slit to wave through so the crowd knows he survived.
-- The best place to sell a peach tree in bud is outside a house where the physician has just gone in.
+- Boys shake the frost off the sedan awning every day of summer for a duchess who died in the south.
 - A woman rents out a blind wall for practising what one intends to say when shown the body.
 
 # Places
 - house | House of the Short Season | A garden on a shallow hill, cut into walks by low white walls. From the road one sees the crowns of the trees and now and then the tips of two blades travelling together.
 - start | The Later Sitting | Candidates sleep here between funeral parties. The innkeeper covers the good cushions with hemp for the night and wakes his guests before the first mourners come to breakfast.
-- gate | The Cut End | At the upper end of Petal Market a stallholder trims branches to fit the baskets. Candidates gather round the trough to ask which flowers their dying hosts will like.
+- gate | The Cut End | The eastern beds get the first sun. A mortal can have one if a cultivator dies in the night and nobody of root falls ill by dawn.
 - market | The Shed of Seconds | Crooked stems go by the armful. Courtiers buy back the cards they sent with yesterday's flowers before the dealers can sell the names of their sweethearts.
 - hall | The Appointment Walk | A low roof on poles runs the length of the south wall. Each opening frames a view for sale. The clerk sits in the cheapest, with the work for the day pinned to a fan.
 - mat | The Basket Room | The new hands lie head to foot on mats of plaited sedge. At their heads the tall carrying baskets drip on a strip of moss, kept green for the little scenes made in dishes.
-- books | The Albums of Departure | The gardeners press a flower from each deathbed into a book beside the orange grove. Under each petal the gardener who was there writes down the dying person's last words.
+- books | The Albums of Departure | Families pay by the leaf to keep the last face. The albums belong to the palace dressers. They buy back a good death for ladies to practise at court.
 - chamber | The Spent Bath | An oval bath in the ground where a year's fallen petals rot under a lid of clay. A thin pipe brings up the last of their heat and sweetness to a seat just big enough for one.
 - ring | The Brief Shade | Two white gravel paths meet under an arch of flowering trees. A low kerb keeps the spectators' hems out of the way of the long stroke along the ground.
 - yards | The Nursery of Forks | Saplings grow through wicker hoops at angles useful to a second blade. The gardeners teach the first cut on a shoot and the second on the hand coming in to save it.
-- kitchen | The Morning Table | The stone table has a runnel down the middle to take away the water from washing herbs. After noon there is a basin at either end for people who need to wash their faces.
+- kitchen | The Morning Table | A guest from the Slow Thaw gets a peach in a little jacket of snow. At either elbow sits a gardener with an excellent story to tell before dessert.
 - more | The Pear of Good Faith | A tall tree, bare of flower for nineteen springs since a lie was told in its shade. A gardener sets out a blue cloth each morning to catch the first white thing.
 - more | The Visitors' Heap | The flowers from last night's funerals rot here to feed the young trees. At a covered desk on top of the heap visitors write what they remember of the dead.
 
 # People
 - host | Keeper of Spring Xu Jichang | The Cut End | Slender at 74, with a white horn comb over each ear, he inclines his head to see a stranger at their best angle. | He told his wife under the pear that the pain would pass. She said it had. She died towards morning. He has tried every spring since to find out which of them the tree heard.
-- clerk | Madam Two Invitations | The Appointment Walk | She is 42, wears the first flower of the day at her throat and has a small hard laugh that gets through a wall. | Her sister blames her for their mother's death. Twice a year they arrange a duel under flowering trees. Their father pays to have the buds cut off before either can draw.
+- clerk | Madam Two Invitations | The Appointment Walk | She is 42, wears the first flower of the day at her throat and has a small hard laugh that gets through a wall. | Her father buys the buds before either sister can draw. The Thaw held their mother till spring. She lets the snow run off the fruit to show him how little time they bought.
 - judge | Director Shan Qinyi | The Appointment Walk | A straight, grey woman of 56, with an ink spot on one cheek, she remembers where every guest sat at a dinner. | She paid for her own last day ten years ago. The gardener promised to fetch her when the time came. Yesterday he sent a boy to ask whether she was ready.
 - inn | Cousin Taozi | The Later Sitting | A laughing man of 39 who walks with a crutch of polished pear wood. He always leaves the last mouthful for a guest. | His crutch was cut from the Pear the morning after the lie. It puts out a little tuft of white flowers each time he says how well the leg is doing.
-- mate | Gui Xuefen | The Basket Room | At 18 she has splendid strong teeth, which she uses to cut twine while she works with a knife in each hand. | Her mother refuses to name her father. The two men who paid the rent this year have challenged each other over it. She wants to stop the duel.
+- mate | Gui Xuefen | The Basket Room | At 18 she has splendid strong teeth, which she uses to cut twine while she works with a knife in each hand. | The two men who might be her father paid the rent. One signed as gardener. The other's clerk entered the sum as a fee for improving his face.
 - mate | Polite He | The Morning Table | A dismissed palace usher of 47 who steps backwards out of the kitchen even when carrying soup. His eyebrows are drawn on very high. | He took a bribe at the palace gate to admit a gardener. He wants to find her before the guards do and learn why she came out in mourning.
-- mate | Lou Qinglu | The Basket Room | A girl of 16 with a turned foot and a fine contralto, she sings the parts of old men in the evening. | Her grandmother kept this garden for forty years. Lou wants her name in the visitors' book but the keeper saves the pages for people who could afford a funeral here.
+- mate | Lou Qinglu | The Basket Room | A girl of 16 with a turned foot and a fine contralto, she sings the parts of old men in the evening. | Her grandmother tended the garden for forty years. Lou sings her name in the part reserved for the founder. She gets no more invitations to sing indoors.
 - master | Gardener Six Knives | The Nursery of Forks | A man of 33, dark from the sun, with one very big thumb. He addresses everybody as a fellow grower and waits for advice. | He let a friend use the third pair of knives in a duel. His friend died. He wants a pupil to show him whether the loose handle could have cost him the fight.
 - master | Lady Bai of the Side View | The Brief Shade | She is 65, broad and brown, with a pleasant squint and a way of making a visitor stand up a little straighter. | She taught a prince to win a crowd with a turn of his head. She saw him order a prisoner beaten and needs a second witness before he inherits.
 
@@ -87,7 +87,7 @@ The Cut End | Way of Flowers | 12
 He gives a pupil a bud and the exact hour at which it must open for a visitor. At first a whole day of sun is allowed. Later the visitor rides past at a gallop in the rain.
 Takes: Someone who held a cut bough in flower for the length of a blind man's visit and let him feel it fall.
 Says: "You have until he gets to the second bend. Let me take your coat."
-Forbids: Bringing the same stem into flower twice.
+Forbids: Opening a funeral spray on credit for Fire kin.
 Leaves: He cuts a spray from the pupil's tree for each of the other pupils to practise on.
 
 ## Lady Bai of the Side View
@@ -95,7 +95,7 @@ The Brief Shade | Way of Beauty | 13
 She sets the pupil walking past two men at draughts with an empty dish. They have to get both men to turn at the same step. For the next lesson one man must go on playing.
 Takes: Somebody who drew all the eyes at a dinner while a guest found the piece of tooth in his rice.
 Says: "Walk past me again. This time let me see your face just as you turn."
-Forbids: Using a sick person's last moments to show off for the guests.
+Forbids: Sending a lady home in a dying woman's colour while she still needs it.
 Leaves: She watches them go, quite openly, until they have to look back.
 
 ## Gardener Six Knives
@@ -118,7 +118,7 @@ A dying father has chosen tomorrow's walk and his six relatives must approve it 
 ## One petal late
 The Brief Shade | 6 | 3
 To become a Designer of Ends, stage a duel that ends at the fall of the last petal. Both fighters want to walk away alive. The court has paid to see blood on the victor's blade and will punish a sham.
-- Each man promised his mother a victory. Both mothers have come down from the capital with their own witnesses.
+- The court wants to see whether a pair of lower blades can draw noble blood. The winner loses his marriage.
 - The loser has coated his blade with sap that keeps a cut open. He means to have his revenge with a scratch.
 - Silk threads hold the petals in place. A jealous gardener has tied them to the arch so that one pull will bring it down on the fighters.
 - Both men hired the same dancer to take the cut in their place. She demands double pay and a way off the gravel unseen.
@@ -127,7 +127,7 @@ To become a Designer of Ends, stage a duel that ends at the fall of the last pet
 ## Gather the dew for the guests
 The Nursery of Forks | 2 | Nature
 Tilt a cup under each of the bitter orange trees and collect the drops that form on the thorns alone.
-- The water takes the puffiness out of a singer's eyelids. She gives {name} two seats behind the curtain for her return to the stage.
+- A palace dresser gives {name} two seats at the opera for the dew. It takes a night's mourning out of her face.
 - A guest spends the morning smelling sharply of crushed leaves. Bees follow his chair all the way back to the harbour steps.
 
 ## Deliver the noon letters
@@ -183,7 +183,7 @@ Tomorrow {master} must slip behind two duellists unseen and catch the loser befo
 ## Receive the morning mourners
 The Morning Table | 3 | 1
 A grieving family booked breakfast by mistake. Help them keep the law against showing grief before noon. Seat them facing away from their father's funeral flowers and offer cold melon to anyone close to tears.
-- A professional mourner will lose her fee unless she starts the family crying before the meal ends. She asks for her place at the head.
+- The mourners hired a singer from the Thaw to keep their father's favourite tune going till noon. She knows the verse about his dog.
 - A servant found the dead man's ring in the flowers. He calls across the hedge for the widow to identify it.
 - The family came early to see who takes the best blooms home. One daughter offers a place in her service for a seat turned round.
 
@@ -211,7 +211,7 @@ A gentleman with two days left wants to see his plum tree in snow. Bring it up b
 ## Hold back the last shower
 The Appointment Walk | 8 | 3
 An old general is to be executed when the last red camellia falls. A pardon is coming down the steps by hand. Keep the heavy flowers on the branches until the bearer gets here or the general dies on the walk.
-- The bearer has stopped to be carried. His feet are bleeding and the only chair within call is holding up a low bough on its roof.
+- His pardon is sewn into a palace fan. The bearer must open it to read it. The nearest bough has begun to shake at the air from his sleeve.
 - To go free the general must name the men who deserted with him. He has ordered his veterans to shake the trees at sight of the pardon.
 - The executioner has orders to finish before the court sits. His archers have begun shooting the flowers off the high branches.
 
@@ -300,5 +300,5 @@ Its rule: The oldest face asks each evening how it looks. Each kindness costs th
 
 # Corners
 - Behind the wall for last speeches a row of chairs has been set out for the hard of hearing.
-- The Second Jeweller's window holds a single pearl in a heap of petals and a card offering a year's wages for its mate.
+- A retired beauty buys the petals with spots. She puts them on her cheeks to try out old age.
 - At the bottom of the hill six women in black are learning to step out of a chair without creasing silk.

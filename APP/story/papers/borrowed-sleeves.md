@@ -22,7 +22,7 @@ Khurmai, you owe me for a tooth. I took the end of a wet sleeve in my mouth to t
 
 It was all in the sleeves on the side next the wall. The yaks on the outside came home as poor as they went up.
 
-I have sewn the ends across as you wanted. Please tell the men before they put them on. One has already gone through with his fist and wants paying for the fright.
+I sewed the ends across. Tell the drivers. One put his fist through and stood there thanking me for the fine long pocket. By the time I got my knife out he was halfway up the stair.
 
 ## No dropping before the lamps turn | rules on an inn's wall
 Lies: ladder, Guaya | wall

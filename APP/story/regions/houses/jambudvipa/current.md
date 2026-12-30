@@ -295,6 +295,6 @@ Its rule: When the Speaker has the floor the lodger must swim to the furthest ho
 - The father swore never to leave this bank until his missing son came home. The groom knows the son is working under another name and will call him out of the crowd rather than lose the wedding.
 
 # Corners
-- At a stall under the interpreters' stairs a man rents out a quiet corner behind three hanging carpets by the argument.
+- Behind three curtains an interpreter rehearses the sound of a man changing his mind before the otter gets there.
 - At the south gate a wedding cook draws the rice flour pattern round the feet of people who slept in the queue.
 - On the stone below the ferry landing the otters sharpen one another's voting sticks with their front teeth.

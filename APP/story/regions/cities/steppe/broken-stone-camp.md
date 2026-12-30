@@ -33,10 +33,10 @@ With: The Dinner Proof | A handle that lasts through a hot meal sells for twice 
 
 # Goings
 - A guest has brought his own lapful of grass against the chance of a free dinner.
-- A broken bow has found work holding the horsehair fringe taut in the wind.
-- The sling has tipped a sleeping stone sorter out at a clap of applause for a new cook.
+- The oldest archer uses his bow as a crutch. Everybody else limps today too.
+- A sorter spills his stones to make room in the sling for a rival with a bad hip.
 - Two former archers are trying to think of a second use for the same arrow without letting go of it.
-- A boiler has asked for his trial bowl back halfway through the soup to turn the handle round.
+- A cook is spooning fat back into the pot. The guest can still see his ribs in it.
 
 # Schemes
 ## The bowls with hairy seams

@@ -1,7 +1,7 @@
 # City
 name: Ananta Shell Mandala
 size: town
-trades: Buy a pair of knees for the stairs in the form of two stout women and a sling.
+trades: Hire two women and a sling for the climb. Ask who takes the ache home.
 
 # Places
 - The Limp Arcade | Two parallel rails run the length of a covered street. For 1 CC a patient walks between them in soft clay and takes the prints home.
@@ -37,7 +37,7 @@ With: The Fired Soles | The potters lend clay for bruised shoulders in return fo
 - Lunch has changed sides twice since the first lentil hit the oil.
 - Two sisters are fitting their heels into their grandmother's tracks to decide who gets her silver anklets.
 - A retired lifter has tied a sling between two patients and gone to sleep in it.
-- The new clay raker has put a neat little drain through a magistrate's big toe.
+- A carrier has brought a magistrate his own bad knee back. He can hardly stand it.
 
 # Schemes
 ## The walk after dinner

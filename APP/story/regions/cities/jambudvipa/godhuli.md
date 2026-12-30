@@ -1,7 +1,7 @@
 # City
 name: Godhuli
 size: town
-trades: Buy a cow her favourite tune and sell the warmth of her stall to a winter lodger.
+trades: A lodger pays the cow in music for the heat of her stall. Good singers winter well.
 
 # Places
 - The Chewing School | Flute players try tunes on a row of cattle eating chopped beans. A copper buys the tune that gets the slowest jaw moving again.
@@ -10,7 +10,7 @@ trades: Buy a cow her favourite tune and sell the warmth of her stall to a winte
 - The Cake Wall | Housewives slap fuel cakes against warm brick in family patterns. For a morning's turning one earns 3 CC and the pieces that come away on the palm.
 
 # People
-- Pulankodi | The Chewing School | A flautist of 37 with a round hole in one cheek, she stops it with a finger before playing. | She has promised a march to the owners of the recumbent herd. She offers 5 CC for a list of the tunes they have already tried.
+- Pulankodi | The Chewing School | A flautist of 37 with a round hole in one cheek, she stops it with a finger before playing. | The herd won't rise for a march. She pays 5 CC for the tunes they've tried. She'll play them backwards to call the cows home.
 - Manikomban | The Cupboard of Bells | A grey bull of 61, he opens drawers with one horn and speaks very slowly to people with poor pitch. | His daughter has pawned her bell to pay for lessons. He offers a season's tuning to find the lender before she comes home for supper.
 - Sedumari | The Warm Partition | At 49 this landlady has a salt white plait and always offers guests the use of her comb. | A lodger has cut a window in his plank to talk to the cow. She pays 4 CC for a shutter both parties can open.
 - Kottumel | The Cake Wall | A wiry fuel dealer of 26 with beautifully clean cuffs, he tests each cake with a long brass pin. | Someone has copied his aunt's pattern in plain mud. He offers two sacks of fuel to find the mould while the impressions are wet.
@@ -37,7 +37,7 @@ With: The Jaw Players | A player can reproduce the note of a lost bell for the f
 - A woman has come to the cupboard with both ears painted on her palms.
 - Three players follow a mouthful of beans from one cheek to the other with their flutes.
 - Fuel cakes in the pattern of a bull's nose have started coming off the wall in pairs.
-- The school pot holds just enough beans for the cook to count them by ear.
+- A cow has put her winter lodger out. He sang her the butcher's tune.
 
 # Schemes
 ## The woolly supper

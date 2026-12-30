@@ -1,7 +1,7 @@
 # City
 name: Suvarnapatha
 size: town
-trades: Buy a yard of road on credit and sell the last knot on your wrist for a bowl of barley.
+trades: A yard of road on credit puts a knot on your wrist. The last knot buys supper.
 
 # Places
 - The Wrist Rest | Travellers lay their arms in carved troughs while a woman oils the knots. A copper buys relief to the next bar and a rag for the road.
@@ -36,7 +36,7 @@ With: The Easy Wrists | The dressers know how many bars a claimant actually paid
 - Two cousins are sending their breakfast plates across the wall on the same pole.
 - A washer has folded a court napkin into the shape of a stable door.
 - The mongoose is following a trail of gold dust up a wooden arm.
-- A traveller has reached the last bar with his cuff still at the first.
+- A beggar is offering the last knot on his wrist at the first bar.
 
 # Schemes
 ## The guard's new cushion

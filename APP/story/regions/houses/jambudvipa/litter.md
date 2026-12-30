@@ -293,4 +293,4 @@ Its rule: The tenant must take in any family whose dead have been burnt together
 # Corners
 - By the gate a little brass rail lets a sick passenger sit up in the cart to see the fort.
 - Opposite the kilns an umbrella mender patches holes in the canopies with the names of men still owing him money.
-- In a lane behind the court a cook ladles broth into the bowls of mourners too tired to hold them up.
+- A cook pours broth for a mourner through the gate. In his town she still has to eat outside.

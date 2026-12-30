@@ -7,7 +7,7 @@ Then that person: their name, what one sees of them, and what only the game mast
 Madam Fei of the Lining | A woman of 63 with a very straight back, a closed umbrella and ink under one nail. | She has arranged eleven deaths and four hundred marriages, and dreams only about the marriages. She wants an heir for the business who does not enjoy it.
 A sweet green town of umbrella makers and matchmakers, three days by barge from Baizha. Its registered phase is Wood, and it rains on it for two hundred days of the year, in a refined way.
 - Under the seven bridges stand people with nice manners who can arrange things: a husband, an accident, a better birth hour.
-- The great umbrella works by the west gate is boarded up. At night there is light between the boards, and the watch looks the other way.
+- At night light shines through the boards of the great umbrella works by the west gate. The watch takes its rain gear there for mending and leaves the bill addressed to the dead firm.
 - Girls are taught here to marry upward. They learn to pour tea, to weep on one side and to read a contract upside down.
 
 ## Changping
@@ -15,7 +15,7 @@ A sweet green town of umbrella makers and matchmakers, three days by barge from 
 Master Dyer Cai | A man of 55 whose arms are black to the shoulder, with a cough that he excuses each time. | He has mixed the imperial yellow for thirty years, and for two years it has been coming out right only when he puts something of his own blood in.
 The dye works of the Empire, four days by barge from Baizha. The river runs in five colours side by side until noon, when they give up and turn brown.
 - Everybody is dyed: blue to the elbow, red to the shoulder, and black is a widow or a master. White cats cost a fortune.
-- The locked house of the yellow has one window. The children of the family that lives in it hold up drawings for passers-by.
+- At the window of the locked house of the yellow the children hold up drawings of court robes. A sleeve too long can ruin the man who orders it.
 - The songs are filthy and the coughs are bad. Whoever has died of it is said to have gone up into the pattern.
 
 ## Wufeng
@@ -23,7 +23,7 @@ The dye works of the Empire, four days by barge from Baizha. The river runs in f
 Smoke-Reader Jin | A thin man of 70 on a flat roof, with a slate and a cushion, who points instead of nodding. | He can read in the standing smoke who is cooking for one more than usual. He sells it to the green caps, and has never told them about his own niece.
 The Windless, a town in a bowl between hills. The smoke of each chimney stands upright over it for a week, so that one sees the town a day before one gets there, like a wood without leaves.
 - People speak very softly, since nothing carries a word away here, and one may walk into somebody's sentence from yesterday.
-- Paper makers dry their best sheets out of doors. The Audit buys the whole year's paper and counts the sheets.
+- The Audit counts its paper in the drying yard. If a sheet blows away the village downwind must account for what gets written on it.
 - On the one day of the year when there is a wind they shut all the windows and stay in bed.
 
 ## Tinglu
@@ -31,7 +31,7 @@ The Windless, a town in a bowl between hills. The smoke of each chimney stands u
 Flute-Master Rong | A woman of 48 with a scar through her upper lip, who hums before she speaks. | Her flutes are cut from reed that grew over drowned people, and some of them know a tune nobody has taught them. One tune is a list of names, and she has worked out whose.
 Listening Reeds, where the flutes of the Empire are made. The people have the habit of not finishing a sentence, because of something that used to finish it for them.
 - On still evenings the whole town sits along the bank with cut reeds and does not play them.
-- Children are given a flute and a rule: never answer, if it asks.
+- A child gets a flute with the family name burnt in. Answer it once and the post can call the rest of the tune a confession.
 - The famous dish is a grey soup of reed root. It is put before every guest, and no native will be in the room while it is eaten.
 
 ## Sanhui
@@ -47,7 +47,7 @@ Three Meetings, where two rivers run into the canal and are kept apart by a ston
 Weighmaster Kang | A dry man of 60 who licks his thumb before he shakes hands. | He has been giving short weight to the Throne and full weight to the poor for twenty years, and has kept a true book of it, because he is an honest man.
 The Salt Bridge, a town on both sides and on top of a bridge of eleven arches. All the salt for the capital goes over it, and is weighed there, and gets lighter.
 - Everybody is thirsty. Wells are sold by the cup, and there are more wine shops than houses.
-- The bridge is white and bare, and cattle come from miles away at night and lick it, and it is a whole hand thinner than it was.
+- At night cattle lick the bridge. It is a whole hand thinner. The guard has begun measuring the tongues of beasts leaving the salt district.
 - Porters carry salt under their hats. When it rains, one sees who.
 
 ## The Celestial Capital
@@ -55,7 +55,7 @@ The Salt Bridge, a town on both sides and on top of a bridge of eleven arches. A
 Gate-Crier Old Mo | A man of 70 with a voice like a gong and a red sash, who stands where the steps begin. | He has cried the name of everybody who went up for fifty years, and of nobody who came down. He counts them both, and the two numbers have stopped agreeing.
 Yongjing, nine days from Baizha: a million people inside three walls, on a bank of white cloud that lies over the bay and has never moved. A flight of nine hundred steps goes up to it from the canal harbour, and one feels at each of them that something underneath is breathing.
 - In the outer city are the markets, the slums and the lamps, in the middle one the offices and the examination ground, and in the innermost the palace, with no birds above it.
-- Whatever is let fall over the edge comes down in the bay a day later, clean. Fishermen live on it, and do not talk about all they find.
+- A thing dropped over the edge lands clean in the bay a day later. Fishermen know a demotion by the number of hats.
 - Along the south wall of the palace sits a street full of people waiting for their number, some of them in the third generation.
 
 ## Jade Seal City
@@ -63,7 +63,7 @@ Yongjing, nine days from Baizha: a million people inside three walls, on a bank 
 Keeper of Impressions Hua | A person of 58 in grey gloves, who has not touched anything with a bare hand for thirty years. | One of the nine moulds in the vault is empty, and has been since before their time. They have reported it every year, and every year the report has come back with the seal of that mould on it.
 Where the Lesser River comes out of the hills. The Throne's seals are cut here, and nothing in the Empire is true until a piece of this city has been pressed on it. Its registered phase is Earth, and even the sparrows are ringed.
 - Everybody wears their own seal round the neck. A house, a promise and a kiss can be stamped, and in better families they are.
-- Copyists sit in rows behind open windows and speak what they write under their breath, so that the streets murmur.
+- Copyists murmur the words they write by open windows. When a pardon comes down the families run alongside it all the way to gaol.
 - Forgers are not hanged here. They are given a good salary and a room without a window.
 
 ## Donglin
@@ -95,7 +95,7 @@ Two pagodas that lean towards each other over the river, a hand farther each yea
 Goose-Warden Tan | A boy of 16 with a pole, a stoop and a feather behind his ear, who inherited the office last winter. | He has seen that the same goose comes down first every autumn, and that there is a ring on its leg with the seal of a reign that ended nine hundred years ago.
 Falling Geese, a flat town in flat marsh by the bay. Each autumn all the geese of the north come down here in a single night, and it is as if the sky were being emptied out of a sack.
 - They are not to be hunted. A goose that has died by itself is worth a buffalo, and there are people who sit with old geese and are kind to them.
-- The roofs are covered with nets, against the weight.
+- Roof nets take the weight. A goose in a net still belongs to the sky.
 - The letters people hang on the birds' legs in spring come back in autumn with answers. Nobody knows who writes them.
 
 ## Vulaho
@@ -127,7 +127,7 @@ Nine Forts, though only six are lived in: a string of walled camps with a road b
 Mule-Mother Sha | A squat woman of 61 who walks between two mules, holding on to both. | She has taken people over the pass for forty years and knows the place where one must not look to the left. She has looked. She would like to tell somebody what she saw, and it must be somebody who will not go there.
 Pass Mouth, the last town before the western mountains. It has one street, which goes up, and all that is not tied on rolls down it.
 - Caravans form here in the morning: tea, salt, pilgrims, people with a price on them who are going to become monks.
-- The inn has nine hundred beds and eleven blankets, and the blankets are pawned at the door.
+- The inn has nine hundred beds and eleven blankets. A man may pawn his turn under one. The warmest hours belong to the mule dealers.
 - By an old custom everybody who goes up leaves something behind on the wall by the gate: a shoe, a name, a grudge. Nobody has ever taken his own thing back.
 
 ## Huangjing
@@ -135,7 +135,7 @@ Pass Mouth, the last town before the western mountains. It has one street, which
 Well-Judge Ma | A man of 66 with scarves up to the eyes and beautiful hands, who measures water with a bowl of silver. | The well has been giving less for eleven years, and he has been letting stones down at night to keep the water high. There is hardly room for a bucket.
 Yellow Well, the town of the Dust, where a sea was once. The houses are dug into the ground, the doors are ribs of something that swam here, and the caravans for the far west start by its only well.
 - Whoever sets out leaves his name on a slip in a jar. Whoever comes back eats the slip. The jar is very full.
-- It rains for one week in spring. Everybody runs out with bowls, thieves and judges next to each other.
+- In the week of spring rain a judge holds his bowl beside a thief's. Water caught before it touches the ground is free of all claims.
 - The storytellers of Huangjing are the best in the Empire, for there is nothing here that could interrupt them.
 
 ## Qianjie
@@ -143,7 +143,7 @@ Yellow Well, the town of the Dust, where a sea was once. The houses are dug into
 Water-Carrier Liang | A man of 38 with calves like jars, whose family has carried water up the same steps for thirty generations. | He has noticed that the sect at the top has been empty since the winter. The water is still drunk every day. He goes on carrying it up, and has told no one.
 Thousand Steps, a town that is one stair with houses on it. The great sects live above the clouds, and what they need goes up on people's backs: water, rice, brides, news.
 - Every third door sells bandages, second-hand robes and charms against the neighbours' sect.
-- From the light on the snow people can tell which elder is in a bad temper, and take the washing in.
+- A red gleam on the snow brings the washing in. An angry elder can call every grey robe on the slope to his door, empty or full.
 - Boys and girls who were turned away at some gate or other sit on the steps in rows, sorted by gates, and do not speak to one another.
 
 ## Luzhen
@@ -167,7 +167,7 @@ Crane Hill, a town of temples. Each guild, family and quarrel has endowed one, t
 Chest-Maker Gan | A slow man of 47 who smells so clean that one's eyes water. | Last year he was ordered to build a chest the size of a room, without a keyhole outside, but with one inside.
 Camphor, a woodcutters' town in woods that keep off every insect, moth and ghost. The wedding chests of the whole Empire come from here, and most of its coffins.
 - Everything keeps here. There is bread on the altar from the time of the hundred kingdoms, and one may smell at it for a copper.
-- Nobody has seen a fly. A child who was shown one in a glass asked who had made it.
+- Nobody has seen a fly. A guild pupil shown one in a glass turned it over for the maker's mark and asked to be apprenticed.
 - The dead are sent here from all over to wait until the family has settled the inheritance. They have a street of their own.
 
 ## Luming
@@ -183,7 +183,7 @@ Deer Call, a rich quiet town in the Seat of the Throne, between orchards and imp
 Pan-Mother Qiu | A woman of 53 with split hands and white hair full of salt, who counts everything in shovels. | Her two sons are salt guard and salt thief. On the nights when both of them are out she lights two lamps, and prays that they will miss.
 Salt Shore, where the Salt Coast begins: white pans to the horizon, grey sheds, and a wind that has taken the faces off the gods.
 - Half the town makes salt for the Throne, and the other half steals it, and they marry one another.
-- Everybody's lips are cracked, so that nobody laughs, and foreigners think them proud. They have a hand sign for it.
+- Cracked lips keep people from laughing. They sign it by hand. A man hearing his petition read holds both hands behind him.
 - When the sea goes out for a whole day the old people stand at the edge with lamps, to be polite.
 
 ## Wanghai
@@ -199,7 +199,7 @@ Sea Gaze, a town on a cliff, built for looking out. An emperor once waited here 
 Pearl-Diver Lan | A woman of 29 with a chest like a barrel, who listens to something while one speaks to her. | At the bottom she hears one sentence, always the same. She has said it aloud once, and the person she said it to went into the sea in good spirits.
 Sea Heart, the long island off the south coast: divers, black rocks, a prison for officials with the finest library in the country.
 - The exiles teach the fishermen's children. A boy here will correct one's quotation while he guts a squid.
-- Nobody rows out without having touched the stone at the mole, which is warm, and has a pulse if one wants it to have one.
+- Rowers touch the warm stone at the mole. A pulse under the palm counts as a witness to a prisoner's return. Guards prefer a thumbprint.
 - Pearls are paid for by the family of whoever fetched them up, by an old rule that is not explained to buyers.
 
 ## Danpu
@@ -207,7 +207,7 @@ Sea Heart, the long island off the south coast: divers, black rocks, a prison fo
 Factor Bibi Lin | A round woman of 44 with nine rings, who bargains with her eyes shut. | She has a partner in Jambudvipa whom she has never met and has loved for twelve years by letter. The last six letters are in another hand.
 Cinnabar Shore, the harbour of the Red South. Pepper ships come in from Jambudvipa, sewn together with rope, and everybody sneezes. The whole waterfront is lacquered red, against worms, ghosts and the tax, and it helps against worms.
 - Southerners from the pepper coast draw a doorstep in flour on the quay each morning, and each morning the customs sweep it away and are ill in the afternoon.
-- In the lacquer yards people work with cloths over their faces. New ones swell up like loaves, and are congratulated.
+- New lacquer hands swell up under their face cloths. The foreman congratulates them. A man who swells on the job has a claim on the guild.
 - Medicines from the jungle are sold here in the Empire's jars with the Empire's labels.
 
 ## Chiyang
@@ -231,7 +231,7 @@ Black Spring, a town around a hole in the rock out of which ink comes, cold, the
 Ice-Cutter Bai | A man of 35 with blue lips, who saws very straight. | He has found somebody in the ice, upright, with a hand at the sword, eyes open. He has cut round the block neatly and keeps it in his shed, and it is melting only from inside.
 Cold Bay, where the sea freezes in the eleventh month and stays so until people have given up. Ice is cut here for the palace and sent south in straw, and arrives as a cup of water with a seal on it.
 - In winter the town moves out onto the ice, with streets, inns and a gallows, and is not taxed there, since there is no land under it.
-- Fishermen sit by their holes all day and lift their caps whenever something large goes by underneath.
+- Fishermen lift their caps when a great shape passes under the ice. The ice office still pays a bounty for a bow returned.
 - Everybody owns one good coat, and is buried without it.
 
 ## Songtao
@@ -239,7 +239,7 @@ Cold Bay, where the sea freezes in the eleventh month and stays so until people 
 Mast-Master Oun | A silent woman of 49 with resin in her hair, from the forest people, in an imperial coat that she wears inside out. | The pines whisper names at night, and on the next day she has those trees felled first. She hears her own.
 Pine Surf, the last harbour of the north-east, under the Whisperpine Cliffs. The masts of all the great ships come from here, and the wood never quite keeps still again.
 - The wind in the pines sounds like a crowd that has just been told something. People stop on the street and wait for the end of it.
-- Ships for the islands leave from here with those who do not want to be seen at Yanpu.
+- Ships for the islands take on passengers who avoid Yanpu. A back pays less if he can carry a bale aboard. A scholar pays to be called a back.
 - The Empire ends at the last house. It has a sign on it that says so, and on the back of the sign the forest people have written an answer that nobody has had translated.
 
 ## Jade Law City

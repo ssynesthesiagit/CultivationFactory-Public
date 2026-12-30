@@ -16,7 +16,7 @@ Seen: At a play he leans across a stranger and puts a finger under the stranger'
 Seen: Six gardeners arrive for the last scene in clean coats. At a tap of the old man's stick they take a deep breath together.
 Cover: A retired player who teaches great houses how to receive bad news in public.
 Knot: He casts the near relations by ear. His favourite is Hamae Nui. He has never forgiven her for taking a better seat as a widow.
-Wants: The sound of a very big stone going over into water. A little one dropped down a well has failed him twice.
+Wants: A nephew who can sob the length of a funeral without swallowing. His best man did it once and has been hoarse ever since.
 Says: "You grieve beautifully, sir. Have you much to do this evening?"
 Knows: A Tamafusa gardener can get a petitioner within speaking distance of a prince by hiring him to hold the far end of a viewing rope.
 
@@ -36,7 +36,7 @@ Seen: They catch a lady by the belt halfway through a bow. A pair of little silv
 Seen: At the theatre the heavy man falls flat on his face beside the corpse. His saucer lands right side up on the boards.
 Cover: Merchants hire them to get the whole household through a first supper with a lord.
 Knot: Hamae Nui supplies their pupils. They have taught a different fall to each branch of the family and keep the worst one for their own use.
-Wants: Somebody with bad knees to try a new way of getting up in a hurry.
+Wants: A pupil who will fall badly on purpose. The lord should get up first even when he lands on top of you.
 Says: "Your aunt has just died. Why are your feet so pleased?"
 Knows: The back stairs at the wig houses have a rail at sitting height. An old guest can slide all the way down without passing the waiting creditors.
 
@@ -56,7 +56,7 @@ Seen: He walks down the Red Bridge alone counting his steps. Halfway over he tur
 Seen: A funeral party coming the other way parts neatly round him. At the back six men turn and follow him into a playhouse.
 Cover: For an extra copper he can make a poor lord's following stretch from one end of a bridge to the other.
 Knot: Tobaen Saki sends the fish in his care. He fills the distant branch of the family with men turned away when Ogiwa Chisa cuts down a procession.
-Wants: A place to change coats near the bridge where the owner will take payment after the show.
+Wants: A place in the march for a man whose father died carrying the train. He has had his shoulder under it at home for years.
 Says: "A cousin need only look a little put out."
 Knows: A lord coming up short on wages will have his followers turn at the third bridge. Get paid before the turn or follow him home for your rice.
 
@@ -66,6 +66,6 @@ Seen: She dismisses half a lord's following with a flick of her fan. Every man s
 Seen: In the playhouse she comes up under a dead man's shoulders and lifts him clear of six sobbing cousins with one arm.
 Cover: Visiting lords pay her to get them across town on a day when two houses want the same bridge.
 Knot: She releases men to Kureha Bunzo. By long agreement she alone may lift Uncle. She once carried him home to meet her mother.
-Wants: A player willing to stay dead through a whole family supper for her mother's ninetieth year.
+Wants: A substitute strong enough to carry Uncle past the shrine without letting him bow back at the people inside.
 Says: "You can blink where she can't see you."
 Knows: A chair with a split pole can take the short way through the repair yard by the castle. The far gate puts you ahead of the silk trains.

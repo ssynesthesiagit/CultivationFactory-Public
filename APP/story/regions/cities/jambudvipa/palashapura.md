@@ -1,7 +1,7 @@
 # City
 name: Palashapura
 size: town
-trades: Buy a length of red measured against a wedding party or sell the empty comb after the bees have gone.
+trades: Wedding red goes by the length of the procession. The bees have a claim on the empty comb.
 
 # Places
 - The Length of Grief | A cord runs from a bridal stool to the shoulders of a wooden bier. For 1 CC the fitter measures a garland at either end behind a screen.
@@ -10,7 +10,7 @@ trades: Buy a length of red measured against a wedding party or sell the empty c
 - The Fallen Room | A low roof of baskets catches petals above the sleepers. A bed costs 1 CC if you help the young owners sort the morning fall by scent.
 
 # People
-- Pulareni | The Length of Grief | A small woman of 59 with red ears, she fits garlands and asks customers to keep their shoes on. | She measured a bride against the wrong end and found an extra arm of flowers. She offers 5 CC to locate the missing bearer.
+- Pulareni | The Length of Grief | A small woman of 59 with red ears, she fits garlands and asks customers to keep their shoes on. | A bride measured an arm too long in flowers. She pays 5 CC to find the bearer the family left outside the wedding.
 - Kunnavel | The Comb Steps | A stirring spoon behind one ear, this bear of 34 buys spent comb and speaks with his mouth full. | His latest squeeze tastes of fever medicine. He pays a silver tael to trace the linen back to the hive it wrapped.
 - Ennuravi | The Red Ford | A canal spirit of 46 with a scarlet parting, she tests yarn and calls every shade by a relative's name. | A thread has turned the colour of a sister she buried last heat. She offers a dyed coat to follow the thread upstream.
 - Sevuruk | The Fallen Room | A half-spirit boy of 15 with pollen on his brows, he lets basket beds and counts petals in dozens. | His customers took the sweetest fall away in their blankets. He offers a night indoors for help shaking the blankets over his baskets.
@@ -36,7 +36,7 @@ With: The Two Measures | The fitters buy every strip too thin to survive another
 - A bear is following the scent of his own spoon through a crowd of mourners.
 - The first arm of red yarn has a white patch where a frog sat through the trial.
 - A basket landlord has charged a sleeper for twelve petals caught in his beard.
-- The physician is boiling a length of linen while three bees wait on the lid.
+- Three bees have followed a bride into the dye house to collect on the red.
 
 # Schemes
 ## The honey bracelets

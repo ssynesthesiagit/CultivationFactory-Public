@@ -14,7 +14,7 @@ Renuvasin | open | 3 | take the auction track beyond the threshing sheds
 See: Millet grows as high as a loaded cart on a strip spared by the reapers. At either end a bullock stands chewing with its forehead against a pole.
 Does: Anyone pulling against a steady weight through standing millet cultivates twice as fast. The gain lasts only while the stalks brush both shoulders. The bullocks have learnt to kneel.
 Asks: Sow a handful from your own ration first. A hired puller who borrowed seed has been coughing up dry husks for two harvests.
-Keeps: A lame ploughman of seventy wants a stranger to take the other end of his rope before the grain buyers arrive. He offers half his winnings at the pulling ground.
+Keeps: A lame ploughman of seventy offers half his winnings for a hand on the rope. Grain buyers count him as a beggar. A prize puller can bid for his own crop.
 sits
 
 ## The Cormorant Roost
@@ -30,7 +30,7 @@ Karpasapura | open | 1 | turn uphill where the dyers spread their saris
 See: Cotton drifts across a bare round patch among the bushes. A thin lad of fourteen sits there with a tuft suspended above his lips on his outgoing breath.
 Does: For every breath that keeps loose cotton airborne over the patch a cultivator gains twice the usual benefit. Any number can work together to keep one tuft up.
 Asks: Spin one arm's length for the temple wicks. A spinner who kept his thread sneezed his way through his sister's wedding vows.
-Keeps: The lad needs a second pair of lungs before the evening calm ends. He offers to wash a traveller's clothes with his family's next lot.
+Keeps: The lad needs a second pair of lungs. His mother says she can wake at her wheel. Her teacher laughed. Help prove her right and the lad will wash your clothes.
 sits
 
 ## The Crooked Drumsticks
@@ -54,7 +54,7 @@ Godhuli | open | 4 | follow the cattle bells to the abandoned wrestling pit
 See: A leopard with a white muzzle rolls in yellow grass inside the pit. Three wrestlers wait on the rim with oil rubbed into their stiff knees.
 Does: Rolling the full width of the pit in fresh leopard tracks restores the use of one joint stiffened by injury. Each track serves once, down to the smallest paw print.
 Asks: Leave a lump of warm fat on the rim. A wrestler who offered cold drippings can bend his knees only beside a fire.
-Keeps: The oldest wrestler has a match at dusk for his family's pasture. He offers a good heifer for somebody to lure the cat uphill with a carcass.
+Keeps: The oldest wrestler staked his pasture on tonight's match. A good heifer if you can persuade the leopard to walk the pit. She backs his rival.
 mends
 
 ## The Parrots' Betel
@@ -246,7 +246,7 @@ Ashmaka | stone | 3 | turn behind the sesame sheds into the abandoned quarry
 See: A stone press leans out over an empty quarry. A golden streak of oil climbs the pit wall from a crack beneath its wooden beam.
 Does: Turn the beam backwards once with fresh sesame in the press. Oil runs uphill along the buried supply channel to the sealed granary of a king whose palace fell into the pit.
 Asks: Grease the beam with oil bought at market. A miller who used the king's oil had his arms drawn into the press.
-Keeps: A stout quarry foreman will split the grain with anyone who follows the streak on a rope. His workers have gone two days without dinner.
+Keeps: A stout foreman will split the grain with a climber. His crew have fasted two days to make the dead king owe them a funeral meal.
 leads
 
 ## The Porcelain Ferry
@@ -342,7 +342,7 @@ Sudarshana | stone | 4 | under the test arch beyond the white carts
 See: Women in white walk on the underside of the arch. Above their heads a stone foreman stands on his head in two deep sockets.
 Does: Turn the tallest figure in its sockets. Everything loose in the yard falls towards its feet until another figure stands taller.
 Asks: Knot the sky net before turning. A painter left one corner loose and still has the mesh deep in his chin.
-Keeps: Tara paints the western walls from below. She offers a season's lime to get a taller statue of the owner off the cart unseen.
+Keeps: Tara paints the western walls from below. A season's lime to hide the owner's new statue. He insists on standing taller than his men.
 odd
 
 ## The Little Witness Rail

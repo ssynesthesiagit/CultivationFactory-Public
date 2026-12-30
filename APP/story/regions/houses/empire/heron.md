@@ -3,7 +3,7 @@ name: Heron's Leg
 order: sect
 size: middling
 line: You get one thrust to win a duel. Two masters in the salt marsh have been waiting nine years to take theirs.
-creed: We aim to finish a duel with one thrust. You'll learn to hold back a rising tide with your spear. First you'll have to catch your supper. Pick the right creek at dawn and by breakfast a fish will swim right up to the point. Miss and that fish can spend the rest of its life swimming circles round you.
+creed: Metal judges. A spear gives its verdict once. See that fellow with his trousers rolled up? He can hold back the tide. He's down for Flowing River on the low roll so the court won't hear him on a drowning. You'll start with fish. Miss your breakfast and it'll come back to see what you have for lunch.
 law: Never strike at the same thing a second time.
 trial: At low tide, stand on one leg on a post. Stay there through the flood until the mud shows round its foot again. You'll earn a reed cape, a dry mat and an eel spear to feed us all with.
 host: a long brown woman with a hard yellow eye and a dripping hem
@@ -21,36 +21,36 @@ wants: beasts
 3 | 84.3 78.9 | by punt south from Wanghai under the cliffs and in with the flood
 Old Lady Scull | A woman of 77 with most of her weight in her shoulders. She can turn a long punt round in a channel the width of the punt, given the day. | Her husband took a party of salt smugglers into the reeds and never came back. She lends their boats to their widows in exchange for any news of him.
 The marsh below Wanghai has one street twice a day. For the rest of the time a punt goes from door to door at the height of the windowsills, taking people to call on their neighbours.
-- The eel sellers keep their stock in the legs of old trousers tied at the ankle and charge for a seat while one chooses.
+- Eel sellers keep the eels in trouser legs. The right leg goes to Revenue for the use of the sea.
 - A man with a grievance plants a white reed at the door of his enemy and waits beside it till invited in to dry.
 - At the lowest ebb the villagers hurry out with bowls to collect the Throne's salt before the tide can dissolve it.
 
 # Places
 - house | Heron's Leg | A white walk joins two hundred roofs above a mile of grey reeds. At the far end two spear masters are still waiting for the first opening in a nine-year duel.
-- start | The Eel in the Bed | A low lodging on short piles with a dry shelf for each guest and a pot of fine wood ash. Anything that comes up in the night leaves a good print in the ash.
+- start | The Eel in the Bed | Guests lie on short piles just above the wash. The Duke's men get the long ones even at ebb.
 - gate | The Foot of the Posts | A row of posts stands in the mud beyond the last houses. There is a single wet footprint on the head of each. The tops have been worn very smooth at the ball of the foot.
-- market | The Sill Trade | At high water a dozen punts tie up under one long window. A trader who insulted a customer's wife now does business through a gap too narrow for a spear.
+- market | The Sill Trade | A dozen punts crowd one long sill. Revenue lets the scales to the Huangfu. An ivory ship rides up and down in the empty pan.
 - hall | The Length of a Spear | In a hall sixteen feet wide and two hundred long a spear lies between two benches. The clerk hands out duties at the butt. The judge hears complaints at the point.
-- mat | The Dry Rack | Sleeping mats lie along the slats of a rack over the smoke from the eel shed. In the morning there is a white band of clean skin wherever the blanket has lain in a fold.
+- mat | The Dry Rack | The marsh folk sleep above the boatmen. Water roots would have you believe the roof leaks upwards.
 - books | The Miss Book | Each board in this beached boat bears the outline of a fish and the name of the person who missed it. They may never strike at that fish again.
 - chamber | The Still Well | A column of fresh water rises through the brine. Sit with one knee in each current and learn to hold your ground while the two pull in opposite directions.
 - ring | The Single Plank | A plank the length of a punt lies across a deep run of water. Two men with long forks sit in a boat below it looking downstream, where the loser generally comes up.
 - yards | The Feeding Ground | At low water the bottom of the creek shows a thousand little holes all round a line of islands the size of a foot. Here one stands from first light until supper is caught.
-- kitchen | The Long Pan | A black iron trough runs over a low fire from end to end of the shed. An eel goes in at the head and comes out at the tail in a sauce of sour bean and ginger.
+- kitchen | The Long Pan | A black pan runs the length of the room. When the Duke sends oysters the cook fries them in fresh water.
 - more | The End of the Walk | Two duellists face each other across twelve feet of reeds. Each has a covered privy with a slit for a spear. The reeds have grown through a good hat. In nine years neither has struck.
 - more | The Water That Got Away | When every spear in the house has missed an eel, the Waders fence it into this pool for a comfortable retirement. A little bell rings if one leaves.
 
 # People
 - host | First Spear Jin Suhe | The Foot of the Posts | A brown woman of 64 with yellow eyes and a deep tan down one side. She takes a long time to turn round when spoken to. | She has stood in the same mud for six years. Through the posts she can feel a huge flat fish working its way towards the houses. She needs someone to find its eye.
 - clerk | Boathook Xin | The Length of a Spear | A man of 42 with long lower teeth, so still on his bench that people regularly hang their capes on his shoulders. | He lets the capes dry and reads the marks the salt leaves on them. He knows which disciples go out at night to fetch bundles off a boat that floats too low for a fishing boat.
-- judge | Elder Ge Wide Mouth | The Length of a Spear | A small woman of 60 with a mouth that quite deserves the name. When vexed she shuts it so hard the benches jump. | She once struck twice at a man who broke through the floor. He survived and comes back each year to demand money for keeping quiet.
+- judge | Elder Ge Wide Mouth | The Length of a Spear | A small woman of 60 with a prodigious mouth. She sucks each shell the Duke sends and puts it back on his tray. | The Huangfu have claimed the beds for years. Send a grain of salt back in tribute and Revenue will give them the marsh too.
 - inn | Stiff Cai | The Eel in the Bed | A stiff old soldier of 58 in a quilted coat. He says extraordinarily rude things to people who open the door and stands aside for them to come in. | He heard the insult that began the duel nine years ago. Each opponent promised to pay him as a witness if they won. He would like somebody to win before he dies.
 - mate | Bai Fenfen | The Dry Rack | A fish curer's daughter of 19, broad and freckled, with a walleye that wanders off into the reeds when she is interested in somebody. | She wants to catch the first eel that any of the others miss and have the whole rack at her table. She has been rubbing the tips of their spears smooth with her mother's stone.
-- mate | Lang the Civil | The Dry Rack | A soft-footed man of 35 with a scholar's long nails and the voice of somebody reading a particularly dull passage to a sick aunt. | He wants to be insulted in front of a witness. His family will take him back when he has had one duel and people have been going to considerable trouble to be polite.
+- mate | Lang the Civil | The Dry Rack | A soft-footed man of 35 with a scholar's long nails and the voice of somebody reading a particularly dull passage to a sick aunt. | His family paid for the autumn examination. He spent the fee bringing a boatman's word before a judge. Now he needs a duel to get home.
 - mate | Reed Boy Zhuzi | The Long Pan | An orphan of 17 with big square feet and two neat plaits. He can skin an eel at arm's length and looks away while he does it. | He heard his missing father's voice among the old eels last night. He wants a witness from his village who will know the voice if it calls again.
 - master | Master Weng of the Near Side | The End of the Walk | A tall man of 71 with white eyelashes in a new cape over the remains of eight others. He enquires tenderly after the feet of his opponent. | He said Madam Seventeen Stitches' father used a float. He meant a cork on a fishing line. Only after she challenged him did he learn that salt smugglers call a sack towed underwater a float.
 - master | Madam Seventeen Stitches | The End of the Walk | A sturdy woman of 67 in the trousers of a shrimper with a needle tucked into each of the seams. Her voice is low and cultivated. | Her father smuggled salt in a sack called a float. She thinks Weng knows. For nine years she has watched his eyes at night to learn which boatman betrayed her father.
-- master | Chao Bent Water | The Still Well | A young boatman of 39 with one shoulder much higher than the other. His temper goes as quickly as it comes and leaves other people's furniture in pieces. | He has been feeding the fresh water in the well with a little stream from the cliff. An official has offered him the whole salt yield of the marsh to lead it elsewhere before the next dry year.
+- master | Chao Bent Water | The Still Well | A young boatman of 39 with one shoulder much higher than the other. His temper goes as quickly as it comes and leaves other people's furniture in pieces. | He feeds the well from the cliff. The Duke's factor offers him the marsh salt to divert it. His mother owns the last fresh laundry in Stilt End.
 
 # Head
 ## Guo Yanbo
@@ -87,7 +87,7 @@ Elder Ge seats {name} by the point of the spear in the hall. A fisherman who los
 The End of the Walk | Way of the Spear | 13
 He keeps his point level with the hollow under his opponent's ear. With the butt he corrects the pupil's stance behind him. A good pupil can go through a whole lesson without looking round to see how she is taking it.
 Takes: Somebody who has waited with a spear level through a whole tide for a fish that did not come.
-Says: "Half a nail higher. She has put her hair up today."
+Says: "Judge from the point. Your elbow has relations on both sides."
 Forbids: Thrusting at a man after he has lowered his spear.
 Leaves: He lets the butt sink to the boards. The pupil can go when they have got the foot out from under it.
 
@@ -139,9 +139,9 @@ Hold the ginger by the stalk while the cook takes the whole root off in one long
 
 ## Comb the capes
 The Dry Rack | 3 | Nature
-Go through the wet reeds of the capes with a fish spine and take out the little pink eggs that hatch in smoke.
-- There is a clutch of silver ones in the oldest cape. They hatch into minnows in {name}'s washing water, just enough for bait.
-- Pink mites hatch at dawn and the Waders beat their itching backs against the rack until the shed shakes on its piles.
+Comb the wet capes for the pink eggs the salt office counts as a second catch. Keep the roe for the owners.
+- A silver clutch hatches in {name}'s basin. Live bait goes free by the old punt case. The owner kisses every fish.
+- The clerk finds a pink egg under his own collar. He holds the whole rack for breeding stock till the next tide.
 
 ## Take the dishes out
 The End of the Walk | 4 | Stealth
@@ -300,6 +300,6 @@ Its rule: Let a drop of water fall from the roof at dusk. Unless the tenant can 
 - Madam sent the invitation herself. She will lower her spear if the messenger can promise her father will never hear that she yielded first.
 
 # Corners
-- Under the last house a school of little fish turns together whenever the woman upstairs turns the page of her book.
-- At the eel stall two old men sit on upturned baskets measuring the distance between their shadows with a reed.
-- A single white shirt dries on the pole of a stranded punt, with the sleeves full of small crabs.
+- The tide clerk poles out to read the depth on a post long since taken for a mast.
+- Two veterans sell their places on the autumn duel list to men with a grievance and bad knees.
+- A little girl with a forked reed is trying to pass sentence on a crab.

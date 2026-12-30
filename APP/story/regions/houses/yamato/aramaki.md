@@ -299,6 +299,6 @@ Its rule: A relief comes in at midnight, wet and muddy to the waist. Give up the
 - The order is forged. The last bearer was their grandfather. He hid a confession under the floor and {who} would lose their place if the inspector found it.
 
 # Corners
-- At the Second Ditch a pair of brass helmet horns marks the point from which it is quicker to swim.
+- At the Second Ditch a pair of veterans teach recruits to drown facing Hoshigura. Their wives teach swimming.
 - At the Looking Glass Barber customers face the capital and get a view of their own backs in the shop opposite.
 - Veterans practise shortening their stride on the Short Mile so their families can keep up on the walk home.

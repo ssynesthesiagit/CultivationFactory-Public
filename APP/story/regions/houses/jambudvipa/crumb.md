@@ -294,6 +294,6 @@ Its rule: On the night of the first sowing the holder must carry a mouthful of g
 - The bird stole the badge from a scholar too sick to leave the Last Slice. He means to sell the cake. The scholar's landlady is on her way over to collect it herself.
 
 # Corners
-- At the mouth of Pepper Lane a man shakes flour out of a black coat before going home to his miller wife.
+- In Pepper Lane a miller shakes flour from a black coat. The crows get a pinch for every lie they let through.
 - Outside the oldest oven the brass studs stop for the width of a chair where a blind taster used to sit.
 - Behind the spice sheds a row of crows practises a foreign buyer's laugh while he bargains on the other side.

@@ -6,11 +6,11 @@ Kirin hands {name} a stick of ink. The line beside Rush Well runs the width of t
 ## First Bearer
 a copper wrist ring with a gap for a partner's thumb
 They take the front of the sling and decide when to put it down. They can open the family records.
-Sela takes the back for once. On the first turn she squeezes the wrist of {name} and waits to be shown the way.
+Sela takes the rear loop. A call uses her mother's voice. She holds out a wrist to {name}. "Which side do we take?"
 ## Keeper of Names
 a grey coat with a white lining covered in small pockets
 They choose the search parties and can ask a court to surrender a body in the order's name.
-Adra puts the cut rope in the first pocket of {name}. "I can spare four people. You know where to take them."
+Adra slips the cut rope into the first pocket of {name}. "Four bearers can leave tonight. Which family gets word first?"
 
 # Masters
 ## Master En
@@ -22,16 +22,16 @@ Forbids: Raising a body given into the school's care.
 Leaves: He washes the pupil's hands for the last time and takes the keys.
 ## Pema
 The Name Room | Way of Ash | 12
-She reads the remains of a burnt house. A row of nail heads in ash can give her the room where the family kept its papers.
+She reads burnt houses in the ash. When creditors come for a family's papers she has her pupils find the kitchen first. Someone may still be missing from supper.
 Takes: Whoever saved a small thing that mattered to a survivor.
-Says: "Show me where they ate."
+Says: "How many bowls did they set out?"
 Forbids: Selling news of a burned house to a creditor.
-Leaves: She blows the ash off the table and sends the pupil home to sweep.
+Leaves: She tips the ash into the pupil's hands. The family must hear what was lost from them.
 ## Bala
 The Carrying Yard | Way of the Guardian | 11
-She teaches a bearer to put a shoulder between a falling load and a partner. Her favourite pupil can do it on loose tiles without waking the person in the sling.
+She sets a cup on a sleeping passenger's chest. A bearer must get a shoulder under a slipping load before the partner lets go of the warning wrist. Her best pupil brings the cup through full.
 Takes: Whoever went back for the slowest walker.
-Says: "Your partner weighs less than the guilt. Pick them up."
+Says: "Put your shoulder here. Leave her hand free to warn you."
 Forbids: Leaving a partner for a prize.
 Leaves: She cuts the strap in two and gives each half to somebody else.
 
@@ -45,11 +45,11 @@ Two families have come for one body. Both describe the little blue nail in the h
 - The scraps of paper in his soles are letters to a third house.
 ## A hand beyond reach
 The Carrying Yard | 3 | 2
-Bring a practice partner over a broken stretch of tiles. The partner has a wrist in a splint and a heavy purse tied to the ankle.
-- Bala has paid the partner to offer the purse for a shortcut.
-- A tile under the safe route has a wet edge.
-- The splint can serve as a bridge for a hand.
-- A second pair comes the other way at a run.
+Carry a partner across cracked tiles. A splint covers the wrist you need for signals. The purse on the ankle holds your fare home.
+- Bala paid the partner to offer the purse for crossing alone.
+- Water beads on a tile above a buried draw.
+- The splint carries a tap clear to the elbow.
+- A burial pair needs the same strip of sound tiles.
 ## Permission to bury
 The Return Hall | 6 | 3
 Win a release from a keeper who claims the last year of a dead woman's hire. Her family has a receipt for seven and the keeper has a pole with six cuts.
@@ -59,11 +59,11 @@ Win a release from a keeper who claims the last year of a dead woman's hire. Her
 - A buyer offers to pay the year for the right to ask the body three questions.
 ## Two homecomings
 The Dry Ford | 5 | 3
-Two parties are overdue. A cold night is coming and there is wool for one litter. Get both parties under cover before the water freezes.
-- A team of dead carriers blocks the best shelter. Their keeper is asleep inside.
-- A guide will lend a tent for a name off the missing roll.
-- One party has taken the other for raiders and gone to ground.
-- A trail of loose wool goes into the bank below the ford.
+Two parties are late. The refuge promised shade to both and has wool for one litter. Get everyone under its roof before the skins freeze.
+- Dead porters guard the wool. Their keeper sleeps on it.
+- A guide offers his tent if his missing wife comes off the roll.
+- Each party hears the other calling in a dead guide's voice.
+- Loose wool leads under the bank to a breathing hole.
 
 # Turns
 ## Warm the wax
@@ -73,9 +73,9 @@ Knead the wax until it takes the print of an ear without sticking to the skin.
 - A lump comes away with half a brow on it.
 ## Take the corner
 The Carrying Yard | 2 | Athletics
-Turn a loaded sling between two posts with room to spare for a partner's hands.
-- The cup Bala set on the load is still full.
-- A post catches the loop and the load spins.
+Turn the sling between two posts without letting go of the wrist that warns of a call.
+- Bala's cup arrives full. The partner felt every turn.
+- The post catches a loop and pulls the wrists apart.
 ## Match the soles
 The Name Room | 3 | Investigation
 Pair up a basket of loose shoes by the wear on the soles.
@@ -83,9 +83,9 @@ Pair up a basket of loose shoes by the wear on the soles.
 - A woman comes back with a pair of left shoes.
 ## Watch a wrist
 The Wash House | 2 | Medicine
-Check for life before anyone draws the curtain or starts washing.
-- A faint beat earns a hasty trip to the kitchen for broth.
-- A sneeze sends the bowl over the bench.
+Feel for a pulse before the keeper claims a body for the wash.
+- A faint beat buys the patient broth and another morning.
+- Cold water brings a sneeze. The keeper puts his apron away.
 ## Read the bank
 The Dry Ford | 3 | Survival
 Find the crossing that will bear a party of six and the weight of a wet litter.
@@ -93,9 +93,9 @@ Find the crossing that will bear a party of six and the weight of a wet litter.
 - A patch of dry clay folds like a wet cloth.
 ## Serve the late table
 The Table of the Missing | 2 | Persuasion
-Find a place for a stranger between two families arguing about the search roll.
-- One family moves down and the other brings a bowl.
-- The stranger recognises a debt collector and bolts.
+Seat a stranger who knows the missing walker's gait between two families claiming his place.
+- Both families move down to see the stranger walk.
+- The stranger spots the man who sold the walker and bolts.
 
 # Called to account
 ## The Empty Loop | Bala | she
@@ -115,16 +115,16 @@ A potter has been firing his wife's portrait on clay bells. {master} wants a cra
 - A good likeness survives in the clay under the shelf.
 ## A straight answer
 The Song Wall | 4 | 2
-Two guides taught {master} different last turns for the same well. Get them to walk the turns out in the yard with their eyes covered.
-- One has been selling directions to a robber camp.
-- The wind moved a whole dune between their visits.
-- The well has two mouths. A man with a bill waits at the easy one.
+Two guides sold {master} different last turns to the same well. Walk them blindfolded through the yard before the search party leaves.
+- One leads to the camp of men who buy the lost.
+- A dune moved. The older song still leads to the bodies.
+- The well has two mouths. The easy one costs a year of service.
 ## The half blanket
 The Paired Beds | 2 | 1
-Find out why a new bearer cuts a blanket in half each night. {master} has paid for the last three and would like to keep the fourth.
-- A runaway sleeps in the yard.
-- The bearer stitches a tent in the dark to take back to a village.
-- The other half comes back before dawn with a road sewn into it.
+A new bearer halves a blanket nightly. {master} paid for three. Follow the fourth before tonight's cold sets in.
+- A runaway keeper sleeps on the graves of his file.
+- The bearer sews a tent for a village promised shade.
+- By dawn a sleeper has stitched a road into the missing half.
 ## The last bucket
 The Common Draw | 4 | 2
 Someone has paid for the last bucket with a coin that {master} put in a dead friend's hand. Find the buyer before the well changes owners.

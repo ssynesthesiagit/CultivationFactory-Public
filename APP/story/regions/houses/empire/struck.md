@@ -3,7 +3,7 @@ name: Struck Line
 order: clan
 size: small
 line: Join the family the Empire erased and you can walk past any guard. Even screaming, you won't get his attention.
-creed: We go looking for each other because the Emperor's men can't see us. You'll learn to walk straight through a palace full of guards. You could also bleed to death at their feet without one of them hearing you beg for help. Each evening we teach one another the family name the Throne took away. Call it once. We'll come.
+creed: Metal was ours before the Throne took our name. We keep the right to pay a wrong back. You'll learn to pass a guard with an axe in your hand and you'll learn why we travel in pairs. You could bleed to death screaming at his feet. Say the family name each evening. Whoever answers will come for you.
 law: Never write our family name down. Never forget it.
 trial: Get your village clerk to cross you out of the register. That evening tell the family who you are. If they'll have you, swear in for a black sash, a bed under the burnt beams and a place on the search parties.
 host: a tall man with silver hair and a burn along his jaw
@@ -22,32 +22,32 @@ wants: books
 Mother Suan | A carter of seventy-three with a soft brown face and powerful arms. She drives an empty cart slowly past the houses whose people have been struck from the rolls. | Her husband was crossed out in her place. She still remembers him. She stops at every empty house because once he answered when she called out what she was cooking for dinner.
 From Shuangta the post road runs straight towards a village of black timber and makes a wide bend round it. People under sentence of erasure come here while they can still remember whom to bring with them.
 - Every morning the cart brings somebody who spent the night on a doorstep waiting for a relation to recognise them.
-- At weddings the guests learn the names of both families by heart so the pair can find each other again after a long absence.
+- At dawn a cook opens the hatch for the herald who struck them off. His breakfast goes to the dogs at noon.
 - The dogs of the village go back along the road each evening to fetch the people their masters walked past.
 
 # Places
 - house | Struck Line | Forty flights of steps lead up through the silk gardens to the foundations of forty halls. The surviving beams have been polished until the black wood reflects the sky.
 - start | The House of Familiar Faces | The innkeeper paints each candidate on a board by the door. After the trial he takes the board outside so that even a face he has ceased to know can find a bed.
-- gate | The Last Mile Stone | The road bends here. Travelling registrars sit under a white awning with copies of the village rolls they have brought from the candidates' homes.
+- gate | The Last Mile Stone | No road leads here on the survey. A stone cutter renews the distance to the capital on the buried side of the stone each autumn.
 - market | The Market of Returned Goods | People who survived the burning come here to buy back their belongings from the heirs of the looters. A row of old servants sits ready to tell buyers what was theirs.
 - hall | The Hall of the Open Roof | The Lady hears charges on the black steps under the sky. The clerk calls for search parties from the landing where heralds once read out appointments to the court.
-- mat | The Silk Walk | The first retainers to come home stretched silk across the burnt rafters to keep the rain off. Their grandchildren sleep beside new hands under the same fine stuff.
-- books | The Library of Other Houses | The genealogies of a hundred families lie open on stands of polished charcoal. Readers follow the marriages to find the daughters who left before the fire.
+- mat | The Silk Walk | Beneath the silk racks a trap opens into the school of the Void. Axe hands split billets overhead all day for the gaol.
+- books | The Library of Other Houses | Silk dealers bought a hundred pedigrees as waste. On the backs of the new marriage lines a reader can find the daughters who left before the fire.
 - chamber | The Empty Seat | A square of still air occupies the place where the throne of a visiting prince once stood. For twenty merit one may sit there all night and feel the weight leave the limbs.
 - ring | The Forty Steps | The broad stair of the old armoury has room for two fighters abreast. The watching families fill the terraces on either side from the foot to the landing.
 - yards | The Orchard of Stumps | The axe masters keep the roots alive beneath the blackened pear trees. Each spring the young hands learn to split the dead wood away from the green.
-- kitchen | The Lower Banquet Hall | Of the old state service enough gold dishes remain to feed the entire household. Each dish bears a pale oval where a smith beat out the family name.
+- kitchen | The Lower Banquet Hall | At a Weichi supper a servant puts a hot dish against the door. By morning there is usually a thumb mark in the fat.
 - more | The Field of Seven Stones | Seven names are cut in the stone of the old parade ground. Five have a red line through them. On feast days those sold out of the ruins sit here to eat.
 - more | The Garden of Bare Tablets | All the tablets on the graves have been planed smooth. The old people lead the young down the rows each morning to teach them who lies under each tree.
 
 # People
 - host | The Uncle of the East Gate | The Last Mile Stone | A tall man of eighty-six with silver hair and a burn along his jaw. He asks candidates to speak close to his good ear. | He was old enough to know the herald who read the sentence of erasure. He wants the man's grandson to hear what his family did before he takes up the same office.
-- clerk | The Daughter of the Ninth Hall | The Hall of the Open Roof | A spare woman of thirty-eight in a man's old court gown. She repeats each order until the searchers can say it with her. | She is the last of a branch that kept the family graves. She needs somebody to learn the names of six hundred dead before she leaves to find her missing wife.
+- clerk | The Daughter of the Ninth Hall | The Hall of the Open Roof | A spare woman of thirty-eight in a man's old court gown. She repeats each order until the searchers can say it with her. | A Weichi thumb in the fat renews the old claim to a place inside the palace. She needs six hundred prints. She knows which guards come home hungry.
 - judge | The Aunt of the West Garden | The Hall of the Open Roof | A woman of seventy with a ruined left eye. She sits close enough to the accused to feel their breath against her cheek. | The man who took her eye has come here for shelter after his own erasure. She wants a retainer to hear his plea because she cannot trust herself to hear it fairly.
 - inn | Pu Cailu | The House of Familiar Faces | A young man of twenty-nine with a painter's long fingers. He studies each arrival for a little while before offering a bed. | His father went through the trial and never came back. He has painted his own face at sixty to show the searchers whom to look for.
-- mate | Feng Lanyan | The Silk Walk | A round woman of twenty with a very low voice. She asks each new hand how they wish to be remembered. | She wants to find the man who bought her grandmother and collect seventy years of wages before the old woman dies.
+- mate | Feng Lanyan | The Silk Walk | A round woman of twenty with a very low voice. She asks each new hand how they wish to be remembered. | Her grandmother's buyer owes seventy years of wages. His steward will pay for a receipt if she can find a witness who still sees her in court.
 - mate | He Tunzhou | The Silk Walk | A former groom of forty with a lame foot. He carries the dogs up the steps when they come back tired. | His dog found him after his wife put him out. He wants to lead the search for her now that the same sentence has fallen on her village.
-- mate | Tong Azao | The Silk Walk | A boy of seventeen with a shaven head and a beautifully mended coat. He knows the history of every patch. | His mother stitched his whole journey here into the lining. He needs help reading the last part because she expected him to bring somebody home.
+- mate | Tong Azao | The Silk Walk | A boy of seventeen with a shaven head and a beautifully mended coat. He knows the history of every patch. | He puts the names of the servants before the sons when he tells the journey sewn in his coat. The sons make him eat with the menders. He likes the food.
 - master | The Son of the South Stair | The Empty Seat | A small man of fifty-six with a mild, attentive face. Even the dogs have trouble keeping him in sight. | He has learnt to pass unseen by his own family. He wants a pupil who can find him before the last person who remembers his face dies.
 - master | The Lady of the Fifth Hall | The Field of Seven Stones | A broad woman of sixty-five dressed in the white silk of mourning for her father. She gives a person in pain her whole attention. | Her husband's name is the seventh on the stones. She married him to learn where the servants went and found that she loved him. She still intends to bring him in.
 - master | Mo Guanjin | The Orchard of Stumps | An old woodsman of eighty-nine with a pale beard to his waist. His people have tended the pear trees for ten generations. | He cut the names off the tablets himself under guard. He kept the shavings and wants to fit one name together for the daughter whose father he buried.
@@ -90,7 +90,7 @@ The Empty Seat | Way of the Void | 12
 He puts a bowl of water in the pupil's hands and sends them past a guard. At first the guard sees a bowl moving by itself. In time the water too passes beneath his notice.
 Takes: Somebody who brought a hunted stranger through a market without making a single head turn.
 Says: "She told me you spoke to her all the way. That is the difficult part."
-Forbids: Passing unseen into the room of somebody who has offered shelter.
+Forbids: Taking a palace guard's failure to salute as a private injury.
 Leaves: He comes to say farewell in full view of the household and waits until the pupil can see him too.
 
 ## The Lady of the Fifth Hall
@@ -98,7 +98,7 @@ The Field of Seven Stones | Way of Retribution | 13
 She strikes the pupil's open palm with a switch. They learn to send the sting back up the wood to her hand. Each time she asks how much of the pain they kept.
 Takes: Somebody who let a hired man go and went after the one who paid him.
 Says: "I have waited thirty years for a pupil who can follow an order back to the mouth it came from."
-Forbids: Sending a dead man's punishment down to his children.
+Forbids: Paying a herald's debt with a copyist's hand.
 Leaves: She puts the switch in the pupil's hand and accepts a last stroke without returning it.
 
 ## Mo Guanjin
@@ -121,7 +121,7 @@ The family will give away a daughter's garden at dusk unless her descendants com
 ## A price for the living
 The Market of Returned Goods | 6 | 3
 The last woman held as a slave in the armoury may be sold today when her owner's heirs sell the estate. Bring her home to earn a seat at the table. The family can offer gold or a servant willing to take her place.
-- She owns the estate under her married name. The heirs have found her first bill of sale and mean to sell her with the land.
+- The armoury pays a bounty for returning lost weapons. Her first bill of sale calls her a sword. She insists on collecting.
 - Her husband is bound to a different master across the street. She refuses to leave him alone in his last winter.
 - The buyer is a captain who recognises the family axe. He will trade her for the head of the man who carried it in the fire.
 - She has been free for years and stayed to get the others out. She wants the gold for a cart and an escort for twelve runaways.
@@ -145,7 +145,7 @@ Lead a returning daughter to her parents' graves by reciting the order of burial
 ## Find a place at supper
 The Lower Banquet Hall | 2 | Persuasion
 Persuade the oldest servants to make room at their table for a man who bought his own freedom and left them behind.
-- He has brought the first wages he ever earned to divide among them. They send him home with a gold plate full of pears.
+- He offers his old collar to the cook. By dessert every servant has a silver spoon and the cook has the clasp.
 - He starts telling them how hard he worked for his freedom. One by one they take their plates outside.
 
 # Called to account
@@ -175,7 +175,7 @@ An old groom who knows the names of everyone in one branch of the family has los
 ## The axe under the pear tree
 The Orchard of Stumps | 5 | 2
 A cousin wants to kill the woodsman who stripped his father's grave tablet. The woodsman buried his axe under a pear tree. Help {master} recover it before the cousin can use it against him.
-- The son wants to cut the name off the tablet of the officer who gave the order. His brothers have brought him a ladder to the officer's tomb.
+- The woodsman left one stroke on each tablet. Fitted together they spell the officer's name. The son has already cut through half of it.
 - The son has orders to destroy the axe. His father lent it to the soldiers and the family mark is still on the blade.
 - The old man has dug it up himself. He intends to give the son one free stroke in return for the shame he did his father.
 
@@ -211,7 +211,7 @@ A keeper has died before teaching the next generation where their people lie. Gu
 ## Take the seventh man alive
 The Field of Seven Stones | 8 | 3
 The last man on the Lady's list sold captives after the fire. Today he rides past with a company of lancers. Bring him alive to face the people he sold before he reaches the bridge to Shuangta.
-- His wife is the Lady of the Fifth Hall. She can bring him out alone if the survivors swear to let her hear his defence.
+- His wife is the Lady of the Fifth Hall. He sees her only when he lays his commission down. She knows which toast will make him do it.
 - The lancers are the sons of the people he sold. They want to hang him on the road where the whole Empire can see.
 - He has sent a servant ahead in his colours. He walks among the survivors offering to point out the man on the horse.
 

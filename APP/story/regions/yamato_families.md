@@ -4,7 +4,7 @@ and what they ask of somebody they trust.
 
 ## The Kado Well Hands
 Kumaki | 0 5 | body | They bring water up to Bear Castle during sieges.
-Head: Kado Sumi | She has a square back and white cropped hair. | She can still climb with two buckets despite her bad knee.
+Head: Kado Sumi | She has a square back and white cropped hair. | She climbs with two buckets. At the top her son unwinds the splint.
 Other: Kado Riku | Her son has a fresh service ring on his right arm. | He earned it carrying water to men outside the wall.
 House: The family eat on the top floor of a narrow wooden tower. Every cup of water comes up the outside on the back of somebody climbing barefoot.
 Holds: Their grandfather won a rice allowance for keeping the castle supplied when archers covered the path. His descendants know every foothold on the sheer side below the kitchens.
@@ -181,3 +181,147 @@ House: Ryo sleeps on a shelf above the inn hearth. He draws warm air up through 
 Holds: A foreign pilgrim taught him to pull heat through wool in return for a dry bed. Three inns send him their wet clothes at a copper apiece.
 Presses: A lord's pursuers have smelled cedar smoke on a discarded coat and mean to search all three inns tonight. If they find the clan coat the innkeepers will send Ryo away for good within the year.
 Wants: Ryo offers a dry bed for the rainy season if someone takes the coat to the shrine and returns it openly as lost property.
+
+## The Sueno Knees
+Kyoto | 2 3 | body | They make a front row for short poets.
+Head: Sueno Chiyo | a tall woman with green knees | She felt the stone bow back.
+Other: Sueno Roku | her square son in a mossy apron | He slipped a wedge beneath it.
+House: When the House of Tamafusa moves a garden stone, court poets sell verses about the first thing uncovered. Poets too short to see over the gardeners hire the Sueno to sit on their shoulders.
+Holds: Chiyo feels even an ant turn under the paving through her knees. She stands just before the stone lifts so her passenger gets the first look and the best price.
+Presses: The stone pushed back yesterday. Gardeners desperate to finish before the court arrives keep forcing wedges underneath. When the last wedge slips tomorrow the stone will sweep the nearest spectators down the steep riverbank.
+Wants: Chiyo offers a ride into court to anyone who asks the spirit in the stone where it wants to sit and persuades the gardeners to move it that way.
+
+## The Inose Thumb Stalls
+One Field | 0 2 | body | They fit horn guards to reapers' hands.
+Head: Inose Maki | a tiny woman with one black tooth | She cut the first guard to fit a left hand.
+Other: Inose Tada | her husband with a thumb like a plum | He puts his on backwards for luck.
+House: The League of Straw Coats hires reapers to cut rice before the tax boat arrives. Maki fits each worker with a little horn cap to keep the sickle off the thumb.
+Holds: Maki can stop a moving sickle between finger and thumb. Reapers pay her to catch their blades during practice and trim each guard where the edge actually strikes.
+Presses: Tada wears his guard backwards for luck. A whole crew has copied him and several men have cut themselves. When the collector rounds the next bend he can take every stalk still standing.
+Wants: Maki offers a sack of rice to anyone who beats Tada in a reaping match wearing the guard correctly and gets his crew to turn theirs round.
+
+## The Awning at Ankle Height
+Fried Bean Curd | 0 1 | body | They mind wet sandals under the dry seats.
+Head: Fukase Ume | a large woman in a child's hat | She used to own an inn.
+Other: Fukase Jinta | her nephew with red ears | He feeds the shoeless from the day's take.
+House: Pilgrims leave their wet sandals with Ume under Oil Merchant Tsunoda's awning while they eat fried bean curd. Her nephew spends the coppers left after rent feeding travellers who arrive barefoot.
+Holds: One roll of Ume's bare foot squeezes the water out of braided straw. Pilgrims who have another hill to climb pay extra to put dry sandals on after lunch.
+Presses: Rich pilgrims send sandals ahead to reserve the dry seats. Their servants have piled them against the frying stove. At the noon rush one shove will tip hot oil across Ume's lap.
+Wants: Jinta will buy supper for a traveller who carries the spare sandals uphill and makes each owner come down to claim his own seat.
+
+## The Ash Readers of Sabiura Road
+Kamisaki | 1 4 | body | They grade old brooms for armour polishers.
+Head: Hirao Nene | a bent woman with grey lips | She can no longer taste iron.
+Other: Hirao Suke | her brother with a bright bald patch | He owes the House of Inamori a suit of armour.
+House: Farmers sweep volcanic ash off rice leaves for the House of Inamori. The Hirao earn a share of the price by picking out old brooms soft enough to polish castle armour.
+Holds: Nene can feel a single grain of hard grit on her tongue when she draws a bristle across it. Dealers pay for her white string round a safe bundle.
+Presses: A castle servant has returned a scratched breastplate and demanded another inspection before tomorrow's parade. Nene has lost her fine taste and will cut her tongue to ribbons testing every bristle twice.
+Wants: Suke offers his turn at the castle grindstone to anyone who brushes his bald head in sunlight and shows the dealers which brooms leave scratches.
+
+## The Obata Wing Yard
+Tsuruno | 0 3 | body | They teach geese to hold out a wing.
+Head: Obata Yasu | a wiry man in a feather collar | He is afraid of the old gander.
+Other: Obata Fumi | his wife with a split brow | She promised the bird a natural death.
+House: Farmers bring geese to the Obata yard before they sell wing feathers to archers. The family teach each bird to bow and stretch out a wing for inspection.
+Holds: Fumi can hold her arms out until a goose tires of copying her and folds its wings. The tamest birds learn to wait for her bow before they move.
+Presses: The oldest gander now matches Fumi even when she shakes. The archers have bet on which will give way first and barred the gate. By noon tomorrow both will have gone two days without water.
+Wants: Fumi offers a bundle of arrow feathers to anyone who slides a basin between them so the gander bows to his own reflection first.
+
+## The Minase Flower Divers
+Shirasu | 2 5 | body | They scrub funeral paint off returning boats.
+Head: Minase Etsu | a swimmer with white knuckles | She saw the calf follow the hull.
+Other: Minase Gen | her father with a brush behind one ear | He painted the wrong whale's flowers.
+House: At a whale's funeral the House of Namioka has matching flowers painted on the grave board and the boat that killed it. The Minase dive to clean the hull when mourning ends.
+Holds: Gen can lift a whole coat of paint under water in one piece. Boat owners pay him to save the flowers for the family shrine without hauling the boat ashore.
+Presses: Gen painted the flowers of a nursing whale on the wrong boat. Her calf followed it into the shallows. Hunters have closed the inlet and Etsu cannot hold the calf up past nightfall.
+Wants: Gen will lift a painted crest intact for anyone who wears the flowers on their back and leads the calf through the gap left for funeral boats.
+
+## The Roof That Sailed Twice
+Oshima | 3 6 | body | They turn rescue timber back into boats.
+Head: Kawabe Toku | a carpenter with a missing ear | He still hears the order to abandon ship.
+Other: Kawabe Ito | his mother in a sailcloth skirt | She told the captain he could have his deck back.
+House: Captains saved by the Kitchen of Oshima pay their rescuers in timber. The Kawabe build roofs from old decks that neighbours can slide into the sea as rafts when another ship founders.
+Holds: Toku remembers the curve of a hull against his ribs after sleeping on its deck. Families hire him to rebuild a roof that will ride upright even under a crowd.
+Presses: A rescued captain needs timber for a new ship and Ito once promised his deck back. His men are sawing through beams that now support half the street. By high tide nine houses will fall.
+Wants: Ito offers a berth aboard a rescue raft to anyone who takes the captain through the lofts and marks out the planks he can safely reclaim.
+
+## The Cork Wreath Cooks
+Shiomi Bay | 0 2 | body | They feed fighters whose teeth have locked.
+Head: Mizuno Kae | a cook with a copper spoon at her neck | She is sick of brave men.
+Other: Mizuno Futa | her son with blue lips | He has asked to come in twice under water.
+House: House Shiomi trains fighters to stand neck deep in cold surf. The Mizuno row soup along the ranks and make wreaths from the cork bowl rims for those who last the winter.
+Holds: Kae can thaw a clenched jaw with the heel of her hand. Officers pay for each empty bowl because hot food keeps a fighter on his feet through the tide.
+Presses: Futa and his friends have begun pouring soup down their collars to hide how badly they shake. His officers will award him his wreath tomorrow if he stays upright. Kae doubts he will survive tonight.
+Wants: Kae offers a lesson in warming a frozen jaw to anyone who brings Futa ice for supper and calls him a fool until he comes ashore.
+
+## The Hase Knots
+Ebb Gate | 1 3 | body | They tie parcels one hand can open.
+Head: Hase Ritsu | a neat woman with swollen thumbs | She tied her father's last gift shut for good.
+Other: Hase Nobu | her one-armed uncle | He knows what rattles in it.
+House: On Emina's street families wrap gifts for House Shiomi. A recipient who needs help opening a parcel owes another favour, so the Hase practise tying knots with one sleeve pinned shut.
+Holds: Ritsu can make a knot yield only under the weight of a particular hand. Customers pay her to keep private presents safe even when a dozen servants carry them.
+Presses: A dealer has sent House Shiomi a box tied for Ritsu's late father. By the next full tide the house owes a gift of equal value. The wrappers have pledged their shops against a guess at the contents.
+Wants: Nobu will wrap a weapon for private delivery if someone borrows the weighted hand his brother used for armour fittings and lays it on the knot before high water.
+
+## The Cedar Losers
+Last Lantern | 0 1 | body | They lose wagers for pilgrims who must get home.
+Head: Tamura Iku | a woman with a shaved temple | She has won enough to buy the lamps twice.
+Other: Tamura Dai | her uncle with very long toes | He taught a goose to say double.
+House: Pilgrims stop in the cedars to gamble on the way downhill. Their friends pay the Tamura to lose gracefully so a proud loser will go home while he can still afford lamp oil from Yuzuka.
+Holds: Iku can land a tossed shell on its edge even in mud. She lets the pilgrim pick a side and keeps throwing ties until his friends signal that he needs a win.
+Presses: Gamblers use trained geese to repeat wagers. Dai taught one to call for double. Each time it speaks the crowd doubles the time he must hang by his toes. He will fall on his head before dusk.
+Wants: Iku offers the stake in lamp oil to anyone who challenges the bird to hang beside Dai and gets the crowd to call the wager even.
+
+## The Unpaired Shell
+Amahara | 2 8 | body | They recover the half a widow throws back.
+Head: Asada Koyo | a broad diver with a scar round her waist | She has been setting a table below.
+Other: Asada Rin | her daughter with pale hair | She saw a fresh bowl beside the old one.
+House: Bridal parties buy pairs of polished shells from the drowned houses offshore. A widow throws one half back when her husband dies. Koyo dives for it if she decides to marry again.
+Holds: Koyo can shoulder a sunken ship and walk it down a flooded street. Families pay her to reach shells under wrecks. Even war captains give her diving ground a wide berth.
+Presses: Koyo has begun laying supper for her dead husband in their old house below. Today she took the door off to welcome him. On her next dive she means to draw breath to say his name.
+Wants: Rin will show a diver where the family silver lies if they help the shrine carpenter hang the door shut before her mother goes down again.
+
+## The Familiar Elbows
+Clean Mats | 0 2 | body | They stand in for estranged kin at the post house.
+Head: Nagai Sumi | a thin woman with a hooked elbow | She has attended her own brother under hire.
+Other: Nagai Tetsu | her younger brother with a fresh tonsure | He knew her at the first shove.
+House: People facing execution buy a white mat for the sentence and another for the day they die. The post house hires the Nagai to sit beside prisoners whose relatives stay away.
+Holds: After one meal Sumi can copy the little shoves between brothers and sisters fighting for elbow room. Prisoners pay to feel a familiar arm against theirs when the sentence is read.
+Presses: The post house has hired Sumi to play sister at her own brother's execution tomorrow. Paid mourners must swear they have no blood tie to the prisoner. If she takes the oath she loses her wages for the year.
+Wants: Sumi offers a roomful of lively relations for any occasion to a stranger who takes the paid part and lets her sit beside Tetsu as family.
+
+## The Pondside Apologies
+The Straight Road | 1 4 | body | They mend the backs of parade armour.
+Head: Sawaki Jin | a smith with a duck bite on his nose | He once ran from a fight and saved his troop.
+Other: Sawaki Ei | his aunt with a steel fan | She put the first dent in his back.
+House: Veterans teach recruits to back away from a superior in armour along the duck ponds. The Sawaki repair dents from falls and politely blame every one of them on ducks.
+Holds: Jin can push out a dent with his shoulder blades while wearing the coat. Officers pay him to finish before morning so their pupils can report for parade without admitting a fall.
+Presses: One pupil has backed through the fence twice. His teacher thinks another rescue would disgrace the boy and has sent away Road Aunt Kiyone, who fishes pupils out with a pole. Tomorrow's lesson crosses the deepest pond.
+Wants: Jin will fit a coat of armour to anyone who plays a wounded lord during drill and orders the pupil to turn round and carry them to safety.
+
+## The Spare Procession
+Hoshigura | 0 3 | body | They supply the sound of a large following.
+Head: Ueda Mino | a brisk widow with wooden heels | She can pick out her late lord's step.
+Other: Ueda Koji | her tall grandson in short trousers | He has been walking for both sides of a quarrel.
+House: Visiting lords pay townspeople to walk behind them so they look rich. The Ueda march behind a screen on the Red Bridge where a crowd can hear their feet without seeing their coats.
+Holds: Mino can beat a different marching time with each heel. Six relatives in wooden shoes can make a poor lord sound as if he brought a company of guards.
+Presses: Two rival lords have heard Koji's limp in both processions. Each thinks the other has planted a spy. Their guards are coming from opposite banks to seize the limping man when the screens come down at noon.
+Wants: Mino offers the sound of a hundred followers for an afternoon to anyone who gets the hired marchers at the coat barrow to copy Koji's limp.
+
+## The Comb With One Tooth
+Kitamori | 0 1 | body | They part hair for the lacquer workers.
+Head: Kusaka Yori | a smiling barber with black fingertips | She has never seen Kyoto.
+Other: Kusaka Nao | her father with a beautiful topknot | He came home from Kyoto in disgrace.
+House: Families snowed in for winter carve combs and sell them in boxes bearing the names of famous Kyoto shops. The Kusaka earn their keep untangling the hair of the workers who lacquer the boxes.
+Holds: Nao can part hair glued solid with lacquer in one stroke of his thumbnail. Workers pay him to save their topknots because a shaved head would cost them a place in the shop.
+Presses: A Kyoto buyer wants to meet the hands behind the fine boxes tomorrow. Nao fled his service years ago and has begun filing away the nail that will give him away. He plans to cut off his tattoos next.
+Wants: Yori offers her father's travelling comb to anyone who dresses the workers alike and persuades the buyer to judge their work through a screen.
+
+## The Marriage Files
+Bellows Slope | 2 5 | body | They listen for cracks in married swords.
+Head: Tomita Hisa | a woman with a file in her bun | She heard a fault before her own ceremony.
+Other: Tomita Ren | her husband with a padded wrist | He has spent a year dodging challenges meant for her.
+House: House Tetsuhara marries swords so their owners must defend each other until a blade breaks. Hozue hears objections to these marriages and sends doubtful blades to the Tomita for inspection.
+Holds: A hidden crack makes Hisa's teeth tingle on the same side when she lays the flat against her cheek. Owners pay for a warning before they stake their lives on a partner's blade.
+Presses: Ren has accepted a duel meant for Hisa because their swords are married. She felt a crack in her own blade before the ceremony. Tomorrow it will break on the first stroke she takes for him.
+Wants: Hisa offers a lifetime of blade tests to anyone who brings Hozue to hear the crack under a file and reopen the marriage hearing before the duel.

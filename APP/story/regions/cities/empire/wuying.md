@@ -19,8 +19,8 @@ trades: Sell a spotted sack of meal or buy a white loaf with the name of every h
 # Powers
 ## The Hanging Crust
 a bakers' company | palace loaves | Zeng Feixia | 4
-Each baker cuts a stamp in the end of a rolling pin and presses it into the dough. At the morning sale the company buys back any loaf on which a single stroke has closed up in the oven.
-Secret: Zeng wants Hu to let her buy flour straight from the mills without paying his sorting charge. She is putting aside every sack his men passed with a moth inside and lending the sacks to the palace buyer for cushions.
+Each baker cuts a stamp in the end of a rolling pin and presses it into the dough. At the morning sale the company buys back any loaf on which a single stroke has closed up in the oven. Hu’s sacks cushion the palace buyer.
+Secret: A cushion that flutters under the palace buyer is a sack Hu’s men passed with a moth in it. The Zeng mills intend to buy his sorting office. Direct flour sales to Zeng will keep the rest of the sacks in store.
 Against: The White Shelf | A sack held for sorting costs the bakers an oven full of fuel.
 With: The White Shelf | The factors advance flour until the palace pays at the end of the season.
 
@@ -32,10 +32,10 @@ Against: The Hanging Crust | The bakers claim a full bounty even on insects foun
 With: The Hanging Crust | Warm ovens draw the moths out of the sorting loft before inspection.
 
 # Goings
-- A miller is limping through the street with a pebble in each shoe and another in his hand.
-- A bird has learnt to start the crumb test by pulling the clerk's cap off.
-- Three buyers are holding mirrors together to read a very long apprentice's name.
-- The pillow host is drying eye cloths on the backs of the white street lamps.
+- Fire brings the names out on the crust. A palace buyer turns his loaf over before he smells it.
+- Leave the end with the baker’s name for the guest to break.
+- A mother prints her hired hand above her own. Her family loses the palace breakfast.
+- A miller presents the daily white roll to the chair of the old flour taster.
 - A palace runner is eating the evidence from the wrong end of a disputed loaf.
 
 # Schemes

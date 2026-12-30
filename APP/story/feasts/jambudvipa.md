@@ -1,6 +1,6 @@
 ## Room for a Shadow
 whole land | The White Heat | 6 | 2 | 1
-Why: Every traveller deserves shade at noon.
+Why: The sun may collect no toll at noon.
 True: A king taxed awnings by the length of shadow at dawn and left noon out of the law.
 Eve: Palm mats climb the walls. Rent collectors carry little sticks upright in cups.
 Day: From breakfast onward people watch the sticks. When the shadow fits under a thumb the awnings come down low enough to touch a head. In Sudarshana the quarry carts tip up on end to shade the road. Under the Roof in Chhayapura people buy a window for a family in the Drip. At dusk everybody who got a nap owes a story to somebody who stood.
@@ -45,7 +45,7 @@ After: Cut stems lie across the tax books.
 
 ## A Letter Short
 Chhayapura | First Rain | 11 | 2 | 1
-Why: The two cities ought to know each other better.
+Why: A letter can have kin in two cities.
 True: A carrier took a year to admit he could barely read the difference between their names.
 Eve: Windows fill with long strips of writing. The Drip puts fresh flour down early.
 Day: At breakfast the carriers read out the first line of every letter for Chayapura that came to Chhayapura. Whoever has the nearest thing to the life described gets to send a reply along with it. A man with a sick cow may hear from a stranger with a sick boat. At dusk the carriers shoulder both bags and walk out through a shower of blue paint flicked from brushes.
@@ -60,7 +60,7 @@ After: Blue footprints lead away from the gate.
 
 ## The Back of the Town
 Sudarshana | Rows of Lamps | 4 | 1 | 3
-Why: Even a poor house should have one fine face.
+Why: The crows see one side of a house.
 True: A lime crew caught Nine Eaves showing the same white street twice to a visiting king.
 Eve: Quarry families hang dark cloth over the west walls. Long ladders enter by the back.
 Day: At dawn the daughters of the quarries go over the roofs on ropes with little pots of colour. For one day they can paint whatever they please on the unwhitened sides. By noon the back lanes have a full set of portraits of Nine Eaves seen from above. At night the sitters come in person with lamps to find out how much hair they have left.
@@ -75,7 +75,7 @@ After: Painted eyes look over the latrines.
 
 ## A Hand on the Stone
 Vrishchika Watch | First Heat | 8 | 1 | 1
-Why: Patrols should know a dangerous shadow.
+Why: A captain knows her own shadow.
 True: A guard mistook the fingers of his captain for a scorpion and hit them with a shoe.
 Eve: Flat stones line the practice yard. Remedy sellers hire men with long fingers.
 Day: At sunup the patrol sits on one side of a sheet and the fort families crouch on the other. On the stone below they make shadows with their hands. A guard can shout for the shoe once in a round. By noon he has seen a scorpion big enough to saddle. At sunset the captain takes off his own shoe and presents it to the best pair of hands.
@@ -90,7 +90,7 @@ After: Chalk stings still show on the patrol.
 
 ## The Hermits' Racket
 Kundavana | Blanket Days | 5 | 3 | 2
-Why: Even a hermit needs company once in a while.
+Why: Once a year the quiet get a hearing.
 True: Guides once rented every hut twice and needed somewhere to put the owners.
 Eve: Empty jars face the town square. The Order of the Shut Mouth buys cotton by the armful.
 Day: At dawn the hermits come in with a year's worth of things to say. Each gets a jar to speak into while the others finish breakfast. Then they turn the mouths together in pairs and listen at the cracks. By afternoon some have started arguments that take all three days. At night the guides lead tired pilgrims past the square at a run with cotton in their ears.
@@ -105,7 +105,7 @@ After: Jars hum by the roadside in a breeze.
 
 ## One Grain Over
 Renuvasin | Kite Quarrel | 3 | 1 | 1
-Why: The wind deserves its share.
+Why: The wind helped thresh.
 True: Nobody remembers why the last grain must go into a shoe, even in the House of the High Pots.
 Eve: Numbered bins get fresh lids. Flat shoes hang toe down above the stalls.
 Day: The first person awake puts a shoe on the highest bin. All morning the sorters pass a pinch of grit from palm to palm across the market. At every change of hands the wind takes a little. The last grain goes into the shoe. At dusk its owner walks the length of town and everybody leans close to hear if it has begun to hurt yet.
@@ -120,7 +120,7 @@ After: Single shoes turn up in the millet.
 
 ## Onion Water
 Jalasreni | Waiting for the Rain | 12 | 2 | 1
-Why: A good jar ought to feed a household.
+Why: Water still in the jar belongs to the cook.
 True: A potter proved the water line fair by winning a cooking match with what clung below it.
 Eve: Potters draw lines on their own bellies. Onion skins fill the steps.
 Day: At dawn the Seven Water Mothers send a measure round the wedding stalls. Every jar filled to the line goes straight to a cook. The cook gets one onion and whatever water comes out after an official has poured the jar empty. By supper a good shop can serve a lane. The cook with the smallest bowl has to wash all the pots in it.
@@ -135,7 +135,7 @@ After: Onion roots sprout in the cracks of the steps.
 
 ## The Unridden Mile
 Ashvaloka | Elephant Bath | 6 | 1 | 2
-Why: The courier horses should have a day to themselves.
+Why: Let the road hear the horse's side.
 True: A stone listener caught a stable charging for a rider who had died on the road.
 Eve: Riders leave their boots in rows. Stable hands rub familiar scents on gateposts.
 Day: At first light the Grey Crupper turn out a string of saddled horses with nobody up. Listeners lie cheek down on the road and call where each will stop. One mare always visits the oil shop for a rub. By noon the couriers are running from stable to stable carrying feed on their own backs. After dark they sleep standing against the rails to much applause.
@@ -150,7 +150,7 @@ After: Boots full of oats prop open stable doors.
 
 ## The Rope Has a Sweet Tooth
 Patalakupa | Buffalo Days | 8 | 1 | 1
-Why: Well crews should get the first taste of sweet rice.
+Why: The rope eats first. Its crew comes next.
 True: A wringer once took his pay in the rice stuck to the rope and fed a street.
 Eve: Crews comb loose hemp from the ropes. Cooks tie spoons to their wrists.
 Day: Before breakfast a clean rope goes down dry. It comes up heavy and passes over the heads of the waiting cooks. Each has the space of one breath to wring water into a pan. At noon the bucket buyers sit down to plain water while the crews eat sweet rice. Come evening the rope goes back along the line and each cook ties on a spoonful for the walk home.
@@ -165,7 +165,7 @@ After: Stray dogs follow anyone carrying hemp.
 
 ## The Long Wrist
 Suvarnapatha | Cattle Fair | 10 | 3 | 1
-Why: A crossing should leave a mark worth wearing.
+Why: Your wrist remembers what the road cost.
 True: A cord maker saved a caravan from paying twice by showing every knot to the First Bar.
 Eve: Cord shops set spinning wheels outside. Merchants practise eating left handed.
 Day: At sunrise every trader holds out a wrist. The cord makers join them all with a single thread long enough to reach the next bar. Business goes on as usual except when somebody has to hurry. At noon the buyers of gold find out who has been standing still all morning. At dusk the scissors sellers start at opposite ends and race for the fat customer in the middle.
@@ -180,7 +180,7 @@ After: Coloured knots mark the wheels of carts.
 
 ## A Seat for Two
 Kushasthala | Mango Blossom | 7 | 2 | 2
-Why: Old quarrels ought to fit on one mat.
+Why: One mat can settle a boundary.
 True: A temple paid by the seat and two brothers refused to pay twice for the same family backside.
 Eve: Grass splitters leave a smooth strip down the middle. Neighbours measure one another sitting down.
 Day: After breakfast the Sheath Cast call out pairs who have quarrelled over a boundary. Each pair gets a mat cut to the width of the smaller sitter. For as long as both stay on it the temple feeds them fried cakes. By late afternoon most have agreed where the boundary lies. At night the weavers turn the worn strips into rings that come off with a twist.
@@ -195,7 +195,7 @@ After: Twin hollows mark the grass by the temple.
 
 ## Before the Second Call
 Kukkutapatha | Mustard Yellow | 5 | 1 | 1
-Why: The furthest camp deserves a hot hen.
+Why: A cold hen puts the camp beyond our call.
 True: A runner beat a cook home with an empty pot by eating the hen himself.
 Eve: Cart wheels get a fresh coat of grease. Camp dogs sleep under the arch.
 Day: At dawn the carts roll out with a covered pot for each runner. The first call sends the runners to the very edge of hearing. There they must find somebody willing to eat a boiled hen on the spot. At the second call the pots come racing back. After sunset the eaters arrive at leisure to testify that the meat was hot and to ask what became of the broth.

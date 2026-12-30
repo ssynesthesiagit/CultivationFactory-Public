@@ -299,6 +299,6 @@ Its rule: Every complaint brought to the tooth must be answered before sleep. Pu
 - The seller's wife grew this one for their son's wedding. She will forgive the sale if the foreman gives their son a winter's work.
 
 # Corners
-- At the Ferry Pot eggs in little string bags tied to the jetty come out hard at the second crossing.
+- At the Ferry Pot eggs boil by the second crossing. If they split on the way out, go and make it up now.
 - At the Quiet End of the Balcony a couple can have the last word together under the spray of a drain.
 - At the Borrowed Shade a man with a very wide hat shelters customers buying last minute gifts of apology.

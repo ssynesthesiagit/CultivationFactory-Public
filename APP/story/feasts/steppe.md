@@ -15,7 +15,7 @@ After: Spare reins hang from empty pegs.
 
 ## The Little Thaw
 whole land | Nine Nines | 6 | 3 | 1
-Why: There should be one warm corner even now.
+Why: No one owns heat for a whole night.
 True: A cook kept a whole camp alive on the heat left in the stones under a burnt cart.
 Eve: Felt bags fill with smooth stones. People knock ice off the inside of their cups.
 Day: The first stone off the morning fire goes into the coldest bed. As soon as the sleeper can bend both knees it moves on. At Iron Hoof the smiths use worn shoes wrapped in hide. At Ewes' Lee a whole row of sleepers rolls across one long warm seam. By night the stones are just warm enough to keep a bowl of milk from freezing under a coat.
@@ -24,9 +24,9 @@ Do: Carry a load of hot stones | strength | Your bed gets the last warm pair | Y
 Do: Find the draught under a bed | wisdom | The owner shares a sound hide | You sleep on the windy side
 World: price | dry dung 2
 Wrong: Stones split in the beds | They came out of wet ground
-Wrong: A bag crawls away | A marmot woke up inside
+Wrong: A bag trots off | A cold dog knows the rounds
 Wrong: The milk freezes solid | The cook from The Bottom of the Pot took the hot stones for a sick ox
-After: Black rings thaw out under the beds.
+After: Dogs dig up the warm rings for beds.
 
 ## What Fell Off
 Sixty Wheels | Greasing of the Wheels | 15 | 1 | 1
@@ -60,7 +60,7 @@ After: Horses nudge anyone peeling a turnip.
 
 ## A Fine Catch
 Tea Gate | Thin Horses | 10 | 1 | 1
-Why: The newest hands should feed the oldest.
+Why: Old hands eat what young hands drop.
 True: A catcher dropped a brick on purpose when his teacher had nothing left to eat.
 Eve: Old hands spread white felt along the chalk. Tea sellers wrap bricks in thinner paper.
 Day: At first light the apprentices take the line with their elbows touching. On the other side the best throwers aim for the gaps. A clean catch earns a cheer. A miss brings the old hands down on their knees with little brushes. By noon a good old catcher has enough crumbs for the winter. At dark the apprentices drink the sweepings boiled in milk and argue over who missed best.
@@ -69,13 +69,13 @@ Do: Catch behind your back | dexterity | The Chalk Hands give you a place on the
 Do: Make six cups from a pinch | intelligence | An old hand shares his tea stash | You fetch milk till dark
 World: price | tea crumbs 1/2
 Wrong: Bricks explode in flight | A seller packed loose tea round snow
-Wrong: The felt goes brown before dawn | A rival spilled yesterday's brew
+Wrong: The felt goes brown before dawn | A veteran soaked it so the crumbs would stick
 Wrong: No apprentice misses | The old hands threatened to take their jobs back
 After: Tea leaves stick to the chalk in little fans.
 
 ## The Bottom of the Pot
 Black Kettles' Fires | Fat Marmots | 8 | 2 | 1
-Why: Somebody ought to eat with the cook.
+Why: Even a cook gets to be a guest.
 True: A digger went back for his spoon and found the cook scraping frost off the outside of an empty kettle.
 Eve: Foremen bring ox bones still carrying meat. A seat comes down off each cart.
 Day: At first light the cook sits down. From then until sundown anyone asking for soup has to put something in first. A song buys a bowl if it lasts long enough to skim the fat. At the South Mine the men practise verses that take a whole shift. At night the cook tips the last kettle on its side and invites the worst singer in to lick it clean.
@@ -85,7 +85,7 @@ Do: Hold a low note through the skimming | constitution | The diggers teach you 
 World: price | ox bones 2
 Wrong: The kettle answers a song | A digger below is beating on the shaft lining
 Wrong: Soup sets like glue | Three carts brought nothing but feet
-Wrong: The cook refuses the seat | He knows which axle it came off
+Wrong: The cook refuses the seat | He sees a guest still on foot
 After: Cart seats smell of marrow.
 
 ## The Sleeve Goes First
@@ -105,7 +105,7 @@ After: Loose feathers poke through the elbows of coats.
 
 ## The Old Horse Hears It
 Iron Hoof | The Shearing | 11 | 1 | 1
-Why: The last climb deserves music.
+Why: Old feet know their own iron.
 True: A blind mare would only climb to the sound of the forge.
 Eve: Anvils go out on sledges. Apprentices hang worn plates in rows along the slope.
 Day: At sunrise an apprentice strikes the plate that came off a retired horse when it first took a rider. The old beast starts up the hill on smooth shoes. Every few steps another smith takes up the beat with a plate worn further down. By the top the sound is thin enough to hurt. That evening the apprentice gets a hammer and the mare gets to nose through the barley sacks.
@@ -115,7 +115,7 @@ Do: Drag the summit anvil | strength | The smiths shoe your mount | You borrow a
 World: price | barley 2
 Wrong: A plate rings after it breaks | A dead rider is still keeping time
 Wrong: The mare turns downhill | Her foal calls from the forge
-Wrong: A hammer head flies loose | The apprentice dried the haft too close to the fire
+Wrong: A hammer head flies loose | A smith took the wedge to peg down a runaway forge tent
 After: Lines of shoe nails gleam on the slope.
 
 ## Send My Coat Down
@@ -180,7 +180,7 @@ After: Tents smell of meals nobody eats any more.
 
 ## A Breath Out of the Wind
 Nine Cairns | Milk Flood | 12 | 1 | 1
-Why: A poor rider deserves a whole hearing.
+Why: The wind gets no say in a poor man's case.
 True: An advocate charged a widow for the time she spent coughing.
 Eve: Stone carts park close together. Riders practise speaking with pebbles under their tongues.
 Day: At breakfast the advocates walk round the cairns with bowls of hot milk. Wherever the steam goes straight up a rider can begin a plea. As soon as it bends the advocate must carry on from the very word the rider reached. At noon the poor seats fill with people waiting to hear expensive men finish cheap insults. At night the listeners pay the best finish in butter.
@@ -189,7 +189,7 @@ Do: Finish a plea in six words | charisma | The advocate takes your case for but
 Do: Find shelter for a long account | wisdom | A widow shares her cart seat | The steam blows into your eyes
 World: price | butter 2
 Wrong: The steam lies flat everywhere | A weather pupil is saving a friend from testifying
-Wrong: A cart rolls through the hearing | Its driver used butter on a squeaking brake
+Wrong: A cart rolls through the hearing | Its driver swore to give the widow shelter
 Wrong: An advocate finishes in tears | He recognises his own mother's complaint
 After: Butter thumbprints shine on the lee stones.
 

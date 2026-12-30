@@ -291,6 +291,6 @@ Its rule: When the tank falls by a hand the tenant must go under and feel the sp
 - The judge knows hands by the shadows of rings. The clerk stole the drop and issued every new cousin a ring like hers. She will order the two judges away if she sees the cousins coming.
 
 # Corners
-- In the lane behind the oil presses two aunts sit tapping cast skins to find a good one for a drum.
+- Two aunts tap a cast skin for a drum. One can hear the groom. The other wants to hear the rain.
 - The barber at the canal bend shaves human chins on the upper bench and polishes scales on the lower.
 - Beside a dry spout a little street god sits with an open mouth and a queue of women carrying cups.

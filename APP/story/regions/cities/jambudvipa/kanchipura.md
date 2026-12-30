@@ -1,7 +1,7 @@
 # City
 name: Kanchipura
 size: town
-trades: Buy a patch of the colour you wore when you were brave and have it sewn inside a fresh cuff.
+trades: Courage fades in the wash. The dyers can match yours to a scrap from inside an old cuff.
 
 # Places
 - The Courage Hem | Veterans hang their old hems over a rail beside a narrow plank across the canal. A copper buys a trial crossing with a scrap against the wrist.
@@ -38,7 +38,7 @@ With: The Steady Wrists | The braid steadies new hands at the stones and the lau
 - A man crosses the plank backwards while the veteran reads the buttons on his coat aloud.
 - Six empty cups rattle in time with the hiccups coming from the stoop.
 - A washerwoman has pegged a proud sleeve above a very apologetic pair of trousers.
-- The mender is tasting a thread that runs all the way to a boat moving slowly downstream.
+- A coward has brought back a cuff. He wants the dyer to come with him this time.
 
 # Schemes
 ## The fearless wash

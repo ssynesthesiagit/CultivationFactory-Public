@@ -11,7 +11,7 @@ trades: Bring a wreck alongside and buy back its best planks fitted to a boat yo
 
 # People
 - Fei Tomo | The Hip Rail | A joiner of 56 with leather palms who pulls herself up by her elbows. | She needs a clear run down the rail to deliver a keel pattern before the moot gives the job away.
-- Han Ku | The Turning Cabin | A man of 48 with pitch in his beard. He tests doors with a shoulder. | He bought a cabin for his wedding. Someone inside keeps pushing the door shut and his guests are climbing the ropes.
+- Han Ku | The Turning Cabin | A man of 48 with pitch in his beard. He tests doors with a shoulder. | He bought a wedding cabin. Inside, the last watch still waits to be relieved. Find the words that let them go.
 - Iri | The Nail Quilt | A woman of 30 with a small iron ring on each finger. | A nail has stuck to her hand through a glove. She wants a smith to tell her if it came from Black Steps.
 - Po Lei | The Short Ward | A tailor of 67 who fits a sleeve with his teeth and one good hand. | He has promised both halves of a fine coat to men who lost the same arm. A second coat will earn a year's mending.
 - Shen Yu | The Hip Rail | A lad of 17 who runs messages along the rail on a greased saddle. | He can smell pears through a deck seam. He wants a witness before he accuses the night watch of eating his cargo.

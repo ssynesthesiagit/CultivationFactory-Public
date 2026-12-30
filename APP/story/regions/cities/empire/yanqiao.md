@@ -38,8 +38,8 @@ trades: Pay for salt by the weight that reaches the far bank of the bridge, buy 
 # Powers
 ## Dry Brim
 a brotherhood of hatters | oiled salt linings | Bao Xilong | 4
-A plain lining costs three coppers and holds enough salt to put down a family's greens. A porter pays on his return from the far scales. At the first shower the hatters stand along the street watching for a white trickle behind an ear.
-Secret: Bao wants Mi's cattle fat to soften his oil. He has agreed to bring the returning porters past the trough before they collect their wages. He is fitting the hat strings with loops that will take a gaming token on credit.
+A plain lining costs three coppers and holds enough salt to put down a family's greens. A porter pays on his return from the far scales. At the first shower the hatters stand along the street watching for a white trickle behind an ear. Hat loops take a gaming token snugly.
+Secret: The Bao oil house wants the bridge pay chest. Mi’s fat softens Bao’s oil. In return the porters pass the trough before pay and a gaming token fits the new hat loop. Mi can take his debts straight off their heads.
 Against: Pickle Spring | Jiao buys hats full of salt and sells the linings back to new hands for a copper. Bao has to mend the seams under his old promise.
 With: Hollow Pier | Kou marks the dry places under the arches where the hatters can leave silk to take the oil overnight.
 
@@ -94,10 +94,10 @@ Show three red beans and three white ones of the same size. Put them in a dry cu
 - One red alone | 3 | 30
 
 # Goings
-- A shower has put two white stripes down a porter's back and a hatter is following him with a needle already threaded.
+- Metal weighs the salt that arrives. A porter brushes his eyebrows into the pan and the clerk makes room for his beard.
 - The clerk drawing the safe line has reached a sleeping cow and is waiting for a ruling on which side of it to pass.
-- A woman at the little screen has shaken a hat into Kang's pan and is picking out the hairs one at a time.
-- A wine seller is singing her highest price while the men at the toll box keep their hands flat on their knees.
+- The bridge keeper reads the rule on wheels to a file of men who have never seen a cart get up the steps.
+- At Yanqiao loosen a guest’s hat string for him before the salt dries and he can lift the hat off with his ears.
 - A diver on the pier raft has put his head up through the floor of a cabbage shed to ask for a light.
 - Two men from the same well are arguing over who sold a porter the top half of his last drink.
 - A boy is rubbing a cabbage leaf down the bridge rail and eating it a span at a time.
@@ -105,7 +105,7 @@ Show three red beans and three white ones of the same size. Put them in a dry cu
 - A pile driver's wife has hung his empty hat over the spout of the first water cask bound for Sanhui.
 - The cook from Smell of Onions has drawn a chalk mouth on every bowl he has filled and one bowl has a whole crowd round its rim.
 - A porter has found a gaming bean sprouting in the damp seam of his hat and is asking Mi how long it has been there.
-- Two parties of guards are holding an umbrella over the same toll box and letting the other party's papers get wet.
+- A woman pays a porter by the load he set out with. Her partners send her a separate bill for the water he drank.
 
 # Schemes
 ## The ice under the pan

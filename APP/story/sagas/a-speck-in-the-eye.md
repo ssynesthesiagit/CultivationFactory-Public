@@ -23,7 +23,7 @@ World: rumour | steppe | A bare foot is trying to come down on the grass. They s
 World: custom | ocean, Net Haven | A lookout who wants to look at the moon gives the tiller a tap with a bare toe first.
 Meet: ocean, wild | A rope comes over the gunwale with a neat loop in the end just big enough to get a toe through. Out on the water Lelu Vey in half a tub calls to {name}. "Pull the other way when he gets hold. If he goes under again I've about had it." | Lelu has seen the loop go round the foot in her own sight. The tub is caught on the real rope and riding lower with every pull.
 Meet: steppe, Tea Gate | A grey mare holds her nose an inch above the chalk. One enormous tear stands in the corner of her eye. A catcher holding her rein offers {name} a spoon. "Get it before it falls. There's a little fellow in there trying to get his trousers down over his heel." | The catcher sees the foot whenever the mare looks up with him. The trouser leg is a transparent tail wound tight about the ankle.
-Meet: empire, road | A pedlar with both eyes screwed shut walks straight into a thorn bush. "That's the third," he tells {name} from inside it. "They come along just as I'm getting a good look. Would you mind giving a cough when the next one's near?" His hand comes out holding a wet brush. | He's trying to draw the thing he saw before the last blink. Each time he opens his eyes he finds the moon between the branches.
+Meet: empire, road | A pedlar with both eyes screwed shut walks straight into a thorn bush. "That's the third," he tells {name} from inside it. "They come along just as I'm getting a good look. Would you mind giving a cough when the next one's near?" His hand comes out holding a wet brush. A cage at his belt is very neatly labelled. | He's trying to draw the thing he saw before the last blink. Each time he opens his eyes he finds the moon between the branches. A drawing of a spirit would cost him his shop. He hopes to bring home a new breed of moth.
 Asks: Has {name} shown the lookouts how to keep the same view alive by taking turns with their eyes open? -> 2a
 Else: 2
 
@@ -75,7 +75,7 @@ Tells: In the round black of an eye there's a smaller eye. Go in close. There's 
 World: sky | desert | On clear nights a black pinhole appears in the middle of the moon to anyone who looks long enough.
 World: sky | ocean | The moon in the water has a smaller moon inside it that goes on shining between waves.
 World: news | jambudvipa, Shilpakuta | A painted face has held a customer at the toy stall through two changes of the fire.
-World: custom | desert, Tamar Well | Night guides put a bitter root between the teeth before looking up so the first nod wakes them.
+World: custom | desert, Tamar Well | A night guide knots the veil over the mouth before looking up. Nobody wants the thing looking back to learn a name.
 World: rumour | steppe | A man can lose a year looking at his own face in a horse trough.
 Meet: desert, Tamar Well | On the far side of a water skin a man's cheek goes in and out. A camel has the neck of the skin between its teeth and is blowing bubbles against his ear. Daro Sel holds out the end of a wet rope to {name}. "Tie me to something that knows the way." | The camel has been bringing him round with the bubbles. His lost party can see him through its eyes when it lifts its head.
 Meet: jambudvipa, Shilpakuta | A clay woman at a toy stall has a real tear on her cheek. Uppani catches it on a brush and offers the handle to {name}. "Go on. Put a little white in the eye. I can't hold still any more." Her other hand has a firm grip on a customer's ear. | Uppani is keeping the man awake by twisting. A white spot to one side gives the little spirit a way to look out past his own reflection.
@@ -88,7 +88,7 @@ Else: 7
 Tells: It's a little rough underfoot. Each grain has a shadow. When the foot goes down the grains stick between the toes. Uppani has put a dot of ground shell beside the pupil of a little clay dog. Little Squint can stand there and see the whole of himself in the black beside him. If the swimmer still has him he can get both hands round its jaws at last. Lelu Vey gets a look at the dog through a hundred wet eyes. She wants it to look out to sea.
 World: news | jambudvipa, Shilpakuta | A dog the length of a little finger has gone to sleep on the job. There's a queue to see the bottom of its foot.
 World: rumour | ocean | A new pilot has offered to work for a saucer of milk and a scratch behind the ear.
-World: custom | jambudvipa, Shilpakuta | Painters of eyes leave a rough spot in the white of a dog's eye for luck.
+World: custom | jambudvipa, Shilpakuta | The dog gets to see the finished eyes first. A growl buys another sitting at the painter's expense.
 Meet: jambudvipa, Shilpakuta | A little clay dog lies on its side kicking one leg. A toy seller has a brush poised over its ear. "This is the ticklish bit," she says to {name}. "Point his nose where you want him to wake up. I'm going to give him something to listen with." | A call for help will turn the dog's head if the ear dries open. The first caller can teach it which voices to follow.
 Meet: ocean, Net Haven | Lelu Vey holds an empty hand up out of the sea. On the beach a line of people with their heads back point in different directions. "Would you mind going under a moment?" she asks {name}. "I want to see how long it takes them to miss a face." | They're looking for the hand through the eyes of a gull. The gull can pick out a moving face much sooner than a still hand.
 Meet: desert, wild | A pair of boots stands up on the sand and whistles. A hand pokes out from under one sole and beckons to {name}. "Get the dog to look back this way. I’ve had my feet up for an hour and the blood’s all gone to the wrong end." | A guide wedged head down in a narrow cleft has got one hand up past his boots. His search party can see them through a circling bird whenever the dog looks his way.
@@ -114,7 +114,7 @@ Later: A night crew keeps a watch facing straight up. In the toy lane a little d
 ## B. A place of his own | end
 Tells: Little Squint sleeps with both feet flat. When he gets up he goes round the edge of his new home testing the ground with one heel. The whole walk takes him till breakfast. The moon watchers have their own sight back. Fu Yingdou finishes her picture of a world seen from above. There's a little fellow right in the middle with the sole of one foot turned up for inspection.
 World: custom | empire, Long Tether | A map painter leaves a patch the size of a grain of salt for the fellow who walks round the world before breakfast.
-World: custom | yamato, Hot Tiles | Nail polishers stop one stroke short of a perfect shine on the last nail in a roof.
+World: custom | yamato, Hot Tiles | The last nail goes in dull. If a face comes to the shine the roofers must wait up there for a shrine hand.
 Later: People go past his home every day. A particularly sharp eye can sometimes make out a row of little washing hung up to dry between two grains.
 
 ## C. The best seat | end
@@ -126,5 +126,5 @@ Later: A street full of painters makes a living from the view. On the other side
 ## D. Early supper | end
 Tells: The little fellow sleeps on. A blink still clears the sight. The beasts that hunt by moonlight learn to keep their heads down and take the last hour of daylight for their own. At Reed Bend the big cat gets a place under the loft with her saucer. Kiri Reed has to go out before the grain is weighed and see that she's alone. There are small paw marks round the dish now.
 World: custom | jungle, Reed Bend | People going out at dusk wear a mat rolled round the back of the neck with the ends sticking up like ears.
-World: custom | ladder, Shiqiao | A driver setting out by moonlight sings the first mile through his teeth.
+World: custom | ladder, Shiqiao | By moonlight a driver hums the tune his partner knows through the lead. If it stops the partner sits down hard.
 Later: All along the night roads people have learnt a quick double blink from the mule men. Once in a long while the lid goes up on a view of a very small person turning over in bed.

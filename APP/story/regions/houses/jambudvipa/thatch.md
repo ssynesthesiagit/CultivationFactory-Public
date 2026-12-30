@@ -291,6 +291,6 @@ Its rule: When a mooring goes at night, wake the crew of the nearest flood boat 
 - She stole the boat and put the flame out so the owner would pass her in the dark. He is coming with the watch and she has his other lamp under her cloth.
 
 # Corners
-- Two women on a reed raft hold a strip of sky between their thumbs to judge how much washing to put out.
+- Two women on a raft offer each other the dry bed. Each wants the other to be her guest on the new island.
 - Under a little roof of its own the post god wears a garland of needles too bent for anybody to use.
 - At the marsh fence a barber cuts a notch in each customer's hair for the handle of a green knife.

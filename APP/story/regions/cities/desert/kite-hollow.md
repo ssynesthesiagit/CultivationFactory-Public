@@ -6,7 +6,7 @@ trades: Send six words across the hollow or pay a tail painter to make the seven
 # Places
 - Tail Bath | Painters trail kite tails through narrow troughs of dye on the sheltered side of the mail platform. The first look costs nothing.
 - Six Teeth | Letter writers sit behind six upright teeth of stone and move one seat along for every word. Neighbours pay in bread.
-- Wind Aunt | A great stuffed coat turns on a post above the supper boards and points out the safest launch. A silver piece hires the whole place till dusk.
+- Wind Aunt | A great stuffed coat turns on a post above the supper boards and points out the safest launch. A silver piece hires the lot till dusk. A widow can fly a year's letters.
 - Drop Bowl | A bowl of soup waits below each landing line to catch gifts that fall out of the mail. Pay 2 CC to go first.
 
 # People
@@ -54,8 +54,8 @@ Since: Families keep a scrap of the departing colour.
 
 # Matters
 ## Someone has run all the way from Wind Aunt to tell {who} that the coat points into the wind at supper. They want a second opinion. They ask {name} to climb the post and free one sleeve beside Orun Shen. They can spare 3 CC and a paint pot. Unless someone gets there first, a family will risk a heavy bag on that wind.
-- A flyer turns it by a string to keep a rival grounded. The people on the early shift saw the whole thing.
-- A cold draught has started rising through a crack beneath the post. A close look from below will show how it works.
+- A flyer pulls a thread to ground his rival. Tonight the rival carries a reply from the flyer's dead wife.
+- Cold air rises under the post. The letters down the crack all ask the same family to fetch a body.
 ## Someone has run all the way from Drop Bowl to tell {who} that the same brass ring falls into the broth twice. They want a second opinion. They have come to ask {name} to catch the next gift in a dry bowl in the company of Ashi Vanu. The pay is 5 CC and a sheet of hide. Unless someone gets there first, two people will claim the same ring at supper.
-- The cook throws it back up to sell another bowl. Ask the last person there before breakfast for the rest.
-- Two brothers sent matching rings on separate lines to settle a debt. Ask the last person there before breakfast for the rest.
+- The cook sends the ring up again. Its owner asked him to keep a place till he came home in a sling.
+- The brothers sent matching rings. Each thinks he alone must pay for their mother's burial. Let them meet.

@@ -1,51 +1,51 @@
 ## Salt by the Ladle
 small | none
-The {other} charge the {one} a toll on each block of salt that comes over the pass to {town}. Water for the monastery kitchens goes free. The {one} pay a nun to dissolve the blocks in the water barrels before the climb. She draws off enough brine for the soup and lets the rest dry in shallow pans above the ovens. The {one} sell the loose salt by the cup.
-- A nun is buying old pickle barrels and taking a good deal of trouble to see that none of them leak.
-- The water mules have taken to licking one another's packs while they wait to have the girths let out.
-- The baker has run out of pans. His customers are getting round loaves for the first time in living memory.
-> The mule stand | Even the new barrels have a white crust round the bungs. On the side of each is the mark that lets drinking water through the pass free.
-> The bakehouse | The baker has seen the nun take a cup of brine for a whole kettle of soup. At night she comes back with a scraper and a sack for each oven.
-> The kitchen porch | The sacks fit the little scales of a factor for the {one}. His tally allows the monastery one cup in ten and has a stroke through the whole column for the pass toll.
+The {other} collect a toll on salt entering {town}. The kitchen spring has a rule that every load of water drawn for soup must reach the pot free. A nun shows the {one} how far the spring will stretch a courtesy. She dissolves their salt in its water and boils the lot in the bread ovens. The {one} scrape the pans. She keeps enough for winter.
+- The kitchen nun insists that the muleteers let her hear each barrel slosh before they tie it on.
+- The tax man walks beside the water train with a spoon. He keeps asking when dinner is.
+- The baker has put a soup ladle over his door. His loaves taste of the sea.
+> The mule stand | Each barrel carries the spring's mark. Tip a little water towards the toll box and the bung draws it back in.
+> The bakehouse | A skin of salt covers the soup pans. The nun scrapes it off before adding the barley. The baker has a sack open under each pan.
+> The kitchen porch | The {one} collect their sacks here. A wooden spoon marked off in ten parts measures the nun's share. She takes one and lets the spring taste the broth.
 Done: Loose salt is down to half the price of a block. The monastery has bought another oven and the bread is still round.
 Failed: The mule man drew himself a drink on the climb. He has given the toll keeper a taste and the nun the rest of the barrel.
 Since: Cooks in {town} buy their salt warm from the back of the bakehouse.
 
 ## The Poles Have Tassels
 great | serves
-The {one} want the pass guard of the {other} at their call. They hire winter guides to mark a lower crossing with long poles before the first snow and lead a string of loaded mules round the toll at {town}. Once the traders have seen it done, the guides offer to take the poles up again. To keep their tolls the {other} swear to send their cultivators whenever the {one} call for an escort.
-- The pole seller will no longer cut a long shaft down for a walking stick, even for ready money.
-- A woman has been tying red wool to the ends of poles and standing them in the deepest part of the yard.
-- The salt mules came in from the side where the rubbish goes out. Several still had red wool caught in their bells.
-> The pole yard | Each shaft has a black band just below the wool. Set them in the holes in the yard and the bands stand level, though the holes are all of different depths.
-> The guides' shelter | A winter guide has a cord with a knot for each pole and a feather at each turn. She can lay it out on the floor to show a muleteer the lower crossing.
-> The toll house | The guide has left a bundle of escort badges on the bench. The {one} will pay her for bringing the poles down when the guard puts on the badges and swears to ride at their bidding.
+The {one} want the pass guard of the {other} to escort their loads. At {town} a guide answers for every traveller who follows her tassels. The {one} hire guides to plant their poles along a cheap lower crossing. Soon the guard spends every night hauling strangers out of holes. The guides will pull up the poles if the guard agrees to march when the {one} call.
+- The pole seller makes customers name the guide who taught them before he sells red wool.
+- A guide sleeps with a cord tied to her toe. Every hour somebody passing her door gives it a tug.
+- The guard bring a salt mule home wrapped in a captain's coat. He has walked back in his shirt.
+> The pole yard | The black bands mark how far each shaft sinks under a loaded mule. Half the poles have sunk clear to the wool. The seller still has the measurements.
+> The guides' shelter | A cord knotted at every turn runs from the lower path to the beds. Each time a traveller pulls, the guide sends a tired guard down with a shovel.
+> The toll house | Escort badges lie beside the rescue roll. The {one} will pay the guides to close the crossing as soon as every captain takes a badge and swears to answer their call.
 Done: The lower road went away on the backs of six guides. Our captains have sworn service at {home} and the toll is back where it was.
-Failed: The first pack mule did well. The second came back to the toll house with its load and stood there until somebody took the money.
+Failed: The first mule sank to its belly under a red tassel. The second walked back to the toll house. The guides are still digging the first one out.
 Since: Every escort called for by the {one} takes its first pick of the guard at {town}.
 
 ## A Room for Two Patients
 great | friends
-The {one} and the {other} keep each other's best pass guides as hostages. Both need them home before the first snow. Neither will send a guide first. A physician paid by the {one} rents a sickroom in {town} and prescribes the same course of steam for both. A monastery elder seats them in adjoining tubs. Each house agrees to release its hostage once the guides swear to keep the pass open together.
-- A physician wants a room with two doors and has turned down a much better one with a view.
-- The bath keeper has had to send out for a second tub long enough for a tall man to stretch his legs.
-- An elderly monk has taken to sitting on a stool in the passage with two very fine pairs of boots under him.
-> The sickroom | The physician has put the two tubs on opposite sides of a screen. Under each pillow is a dry travelling suit and a day's bread wrapped in oiled paper.
-> The bath kitchen | The physician boils plain water in both kettles. The bath keeper heard her ask the monk to stand surety for two hostages until each had heard the other speak.
-> The monk's cell | The physician has brought a purse from the {one} and a map of the pass. Two guides have to set their marks to a promise to take either house across at the same charge.
+The {one} and the {other} hold each other's pass guides hostage. Each guide swore to come home last if ever his rope mate fell sick. They learnt on the same rope. A physician hired by the {one} invites both to take steam at {town}. She declares both ill. Each house must now let its prisoner go and tend the other. A monk will tie them together for the journey.
+- The physician wants a sickroom with two doors wide enough for a litter to turn round in.
+- The bath keeper has fetched a second long tub. The first patient keeps climbing out to nurse the other.
+- A monk sits between two pairs of boots, splicing a frayed rope he says he taught on.
+> The sickroom | A screen divides the two tubs. Each guide has pushed his own dry clothes underneath for the other man. Their bread is packed for a day's walk.
+> The bath kitchen | The water in both kettles is plain. The physician asks the monk to witness that the two hostages came to each other's aid the instant they heard a cough.
+> The monk's cell | A purse from the {one} lies on the old rope. Two guides must promise to keep the pass open to both houses at the same charge before the monk ties the knot.
 Done: The two guides came out by different doors and went home in good health. Both houses have sworn to send them up together every winter.
 Failed: One guide asked for his usual doctor. He is still in comfortable quarters and the other one is having another very long bath.
 Since: Guides in {town} take the same fee from travellers of either house, even in snow.
 
 ## The Bell Rings Early
 great | head
-The ruler of the {other} closes the pass at the first snow and sells stored barley to {town} at winter prices. The {one} have barley waiting outside. They hire a sect listener to find out why the warning bell rings so early every year. She follows the sound of a second bell rope to the ruler's grain loft. She brings the pass elders there to hear the order given on a clear day. They replace the ruler before sundown.
-- A woman in a quilted coat goes about with one ear uncovered, knocking on doorposts with a spoon.
-- A woman has set a row of spoons on the boards by the barley stalls. Every now and then they rattle in turn.
-- Several old people have gone up to the grain loft with little pads of wool tied round their shoes.
-> The bell platform | Two ropes pull the same clapper. One comes out beside the watchman's bed. The other runs through a greased ring into a wooden pipe under the boards.
-> The market steps | A sect listener has chalked a cross wherever the pipe changes direction. With an ear to the boards she can tell which end of the rope a hand is on.
-> The barley loft | Through the last knothole the listener points out the private grain seal of the head of the {other}. Her fee from the {one} falls due when a new hand opens the pass to their barley.
+At {town} the bell means the high watch has heard snow moving. Nobody waits to see it. The head of the {other} rings it early and sells winter barley to the stranded crews. The {one} have grain outside. They hire a listener to bring the elders to the loft where the ruler pulls the hidden rope. She wants them there when the real watch answers and gets no reply.
+- A woman taps each doorpost with a spoon and holds one ear to the grain chutes.
+- By the barley stalls spoons jump in their bowls just before the warning reaches the square.
+- Elders climb to the loft in wool shoes. The watchman below keeps his ear against the boards.
+> The bell platform | Two ropes reach the clapper. One runs to the watchman's bed. He can feel the other being drawn through a pipe but cannot make his answer heard.
+> The market steps | Chalk crosses follow the pipe under the stalls. At each bend the listener can feel the watchman's answering pull die against a wad of grain sacks.
+> The barley loft | The head of the {other} sits on the sacks with the loose end round a wrist. The {one} pay the listener when the elders replace the ruler and let the grain in.
 Done: The bell rang in bright sunshine with the watchman asleep. Somebody else has the keys now and the old head has barley to last a lifetime.
 Failed: Snow came down to the market before anybody touched the rope. The elders have bought their barley at the usual winter price.
 Since: The pass above {town} stays open until two guides bring snow down in their hats.
@@ -78,15 +78,15 @@ Since: The {other} keep a company in {town} to fight their way back up the pass.
 
 ## A Lame Mule's Dinner
 small | none
-The {other} sell a day's fodder with every stall in {town}, even to drivers who bring their own. The {one} want cheaper lodging for their salt trains. They pay a farrier to take lame mules in overnight for shoeing and let the owners bring hay. He finds a loose nail on every sound mule in the train. The innkeepers soon offer a bare stall for less than the price of a nail.
-- A farrier is offering to look at the feet of any mule in the market for the pleasure of the company.
-- A long file of mules has gone into the shoeing yard at a very fair trot for animals waiting to be seen.
-- The inn boy is carrying the hay out of the stalls before he lets anybody see the rooms upstairs.
-> The shoeing yard | There are thirty mules under cover and one shoe on the fire. Each manger has a different kind of hay in it, in a bag with a driver's mark.
-> The farrier's bench | The farrier has a drawer full of nails with the heads already loose. His apprentice shows how one comes apart between finger and thumb in front of an innkeeper.
-> The salt shed | The drivers have a common purse from the {one} for the farrier. They may spend up to half the old fodder charge on each beast that sleeps beside his forge.
+The {other} make mule drivers buy hay with a stall at {town}. A beast hurt carrying salt sleeps free beside the forge until it can stand a swinging load again. The {one} hire a farrier to test their mules with a basket of hot coals. Even a steady beast steps aside. The innkeepers must drop the hay charge or lose the train.
+- A farrier is borrowing the longest basket chains in the market. He wants a good wide swing.
+- A file of lame mules trots smartly into the forge yard the moment the fire goes out.
+- The inn boy asks arriving drivers if their animals have ever seen a basket glow.
+> The shoeing yard | Thirty mules share one loose shoe among them. The apprentice slips it onto the next patient while the farrier fills the basket.
+> The farrier's bench | One glove smells of burnt hair. The apprentice shows how close the basket must pass to make a trained mule flinch in front of witnesses.
+> The salt shed | The {one} pay the farrier half the old hay charge for each beast he beds down. The drivers have brought their own feed.
 Done: You can put a mule up for a copper and feed it yourself. The farrier says he has never seen such an improvement in feet.
-Failed: The innkeepers took their own mules in for a look. Between them they filled every stall the farrier had put up.
+Failed: The innkeepers brought their own mules to the forge first. By dusk every free stall held a beast afraid of hot coals.
 Since: Inns in {town} quote one price for the stall and another for the hay.
 
 ## A Stopper in Every Jug
@@ -117,15 +117,15 @@ Since: The rescue parties of {town} draw fresh rope every spring from a store ke
 
 ## Beds for the Last Train
 great | serves
-The {other} owe the return of six hostages to the {one} before snow shuts the pass above {town}. The {one} want the service promised if the hostages winter away from home. Their mule broker books every bed at the last shelter and delays his tea train at market. No guide will risk a night in the open. By the time the beds fall vacant the first snow has come.
-- The keeper of the last shelter has taken on a second cook and sent down for a bale of clean bedding.
-- The tea mules are still tied up in the market. Their drivers have each been given money for another night's play.
-- Six travellers came back to the inn with the bread for their journey still warm in its cloth.
-> The shelter kitchen | The keeper has money for every bed until the first snow. He is to keep supper hot each night, even if none of the tea drivers has come by dusk.
-> The mule market | A broker is paying the drivers to stay put. One shows the extra silver he gets for going up to the shelter each morning to promise the mules by evening.
-> The broker's room | The broker has a copy of the hostage terms. Beside the promise of service to the {one} for a missed return stands his fee, one brick of tea for each bed kept empty.
+Six hostages held by the {other} must reach the {one} before snow closes the pass at {town}. Otherwise the {other} owe them service. The last shelter never gives away a bed while its guest's hook still holds a load. A broker for the {one} sends the tea ahead and keeps the drivers below. Every bed has a warm quilt with a brick of tea tucked into it.
+- The keeper sends for a second cook. Supper must be ready the instant the owners of the hooks arrive.
+- The drivers draw a night's pay for playing cards where the keeper can see them from the roof.
+- Six travellers carry their bread back down. The shelter smells beautifully of tea and nobody sleeps there.
+> The shelter kitchen | The keeper shows the hooks above the beds. His father once gave a delayed porter's hook away. That man slept outside and lost his toes.
+> The mule market | The broker pays the drivers to stay. One gets extra to walk uphill each morning and make sure the tea still hangs from the right hooks.
+> The broker's room | The hostage terms promise service to the {one} if the pass shuts first. The broker has marked off one brick for every hook still occupied at snowfall.
 Done: The snow came in the night. Six people have winter lodgings and the {other} have sworn to follow the {one} in all their quarrels.
-Failed: The six slept in the tea shed under a pile of saddlecloths. The last of them got over with snow on one shoulder.
+Failed: The six hung their own hooks from the tea shed rafters. They slept above the saddlecloths and crossed with snow on one shoulder.
 Since: The {other} must muster their fighting disciples in {town} whenever the {one} send for them.
 
 ## A Floor for the Eyes
@@ -169,14 +169,14 @@ Since: The new head at {town} sits on the first link of each order before paying
 
 ## Love Letters by the Pound
 small | foes
-A clerk of the {other} sells the courtship letters of their allies the {one} to a comic singer at {town}. To find the buyers the {one} hire a fence keeper from Fengkou. He lets a fresh letter blow loose at every copy desk. Each gives a different weight for the beloved. They bring the offended families to the song.
-- A clerk is climbing a thorn hedge with his sleeves rolled up.
-- A singer keeps breaking off to ask how much a mule weighs.
-- A whole row of aunties has paid to sit close enough to spit.
-> The hedge | The keeper has a list of desks and weights. He has crossed off the lightest lady after fishing her out of the thorns.
-> The rehearsal | The singer's copy says the beloved weighs as much as two pack mules. The clerk has priced the next verse underneath.
-> The front row | The {one} have seated the clerk's own aunts beside the lady's kin. His seal is on their old letters too.
-Done: The singer got as far as the second mule. The two houses now send each other blank paper.
+A clerk of the {other} sells letters from their allies the {one} to a singer at {town}. Each suitor promises to carry the beloved home if the wedding rope holds. A Fengkou fence keeper sends a different weight to each desk. The {one} invite the families to hear which load the singer says broke the rope.
+- A clerk climbs a thorn hedge looking for a letter with a lead weight tag still tied to it.
+- A singer asks the mule men how much a bride can carry downhill.
+- Aunties in wedding ropes take the front seats. Their husbands have to come too.
+> The hedge | The keeper's list gives each clerk a weight. He scratches out the lightest after finding her letter still on a thorn.
+> The rehearsal | The singer's bride carries a husband as heavy as two pack mules. The clerk has written his price beside the next verse.
+> The front row | The {one} have seated the clerk's aunts beside the couple. They know who weighed the groom. His mark is still on the tag.
+Done: The singer reached the second mule. The two houses now send each other blank paper.
 Failed: The singer sang about his own weight. Everybody agreed he was a little on the light side.
 Since: At {town} even a wedding invitation from {home} goes back unopened by the {other}.
 
@@ -195,14 +195,14 @@ Since: The {other} send their guards to the breath teacher of the {one} for orde
 
 ## A Key in the Wedding Cake
 small | none
-A smith of the {other} at {town} jilted the woman who taught him his trade. Now he sells copies of her marriage locks. The {one} hire her to bake his old practice keys into the cakes for his biggest order. At the wedding each couple tries a key on the next couple's lock. The {one} have her good locks ready.
-- A baker has chipped his best knife cutting a sample.
-- The wedding party has been asked to sit in pairs facing strangers.
-- A woman from Tiesuo has come with a very heavy cake stand.
-> The oven lip | Every cake has the same little iron tooth sticking out. The baker says to pull it by the ribbon.
-> The smith's apron | His old teacher has picked out the pattern he used to practise. It fits every lock on the apron.
-> The cake stand | Inside are locks with different cuts paid for by the {one}. The teacher gets the smith's stall if she can make the guests change locks.
-Done: Forty couples opened each other's locks before dinner. The smith went home with the cake stand.
+At {town} a smith of the {other} makes both halves of a marriage lock himself. His teacher used to cut the other bank's half. She wants her apprentices fed this winter. The {one} buy her a batch of cakes. Inside each she bakes a key that opens every lock he sold. She brings her own halves across to fit at dinner.
+- A baker has chipped his knife on the wedding cake. The smith's old teacher asks him to count the teeth.
+- The couples sit facing the bank where their other half was forged. A whole side sits empty.
+- A woman from Tiesuo brings a cake stand heavy enough to need a carrying pole.
+> The oven lip | A ribbon sticks out of each cake. Pull and a key comes free with a little iron tooth at the end.
+> The smith's apron | Every pair of halves carries the same bank mark. The teacher tries a practice key in each lock without looking down.
+> The cake stand | The {one} paid for the differently cut halves under the tray. The teacher gets the stall if the guests choose a smith from each bank.
+Done: Forty couples opened each other's locks before dinner. The smith went home with the cake stand and his teacher opened the stall.
 Failed: The smith recognised his teacher's baking and served pears. Nobody would eat a thing she brought.
 Since: Wedding guests at {town} try the neighbour's key before they cheer.
 
@@ -234,26 +234,26 @@ Since: The {other} fight to recover the timber yard from the {one}. Both sides p
 
 ## The Bottom of the Bargain
 small | none
-The {other} owe the {one} for a load of herring from Haiwei. They mean to leave {town} with the money at dawn. A caulker in the pay of the {one} buys up their empty fish tubs for a song. He knocks the bottoms out and lays them under the wheels of their carts. The first load down drives a wheel into each hoop. His mates offer to lift for the sum owed.
-- An old sailor is trying barrel hoops round a cart wheel.
-- A man has paved the muddy part of the yard with round wooden lids.
-- Six men with lifting poles have turned their beds to face the yard and ordered breakfast.
-> The cooper's bench | The hoops still hold a hand's breadth of tub. The sailor has chosen the ones just wider than a wheel rim.
-> The mud | A lid tips under a heel. Under it an open hoop sits deep enough to catch the iron tyre.
-> The inn window | The lifters have the herring bill of the {one} between them. The caulker gets the tubs back when the bill is paid.
+The {other} plan to leave {town} before paying the {one} for Haiwei herring. The yard crew lift anything that falls through the floor for its weight in fish. A caulker buys the empty tubs and lays their loose bottoms over holes in the planks. When the loaded wheels go through, the {one} will accept the lifting fee against the bill.
+- A sailor tries hoops round a cart tyre and rejects every hoop the wheel can roll over.
+- The yard has a new floor made of round lids. The hens know where to step.
+- Six lifters order breakfast by the window. Each has a fish scale hanging from his belt.
+> The cooper's bench | The sailor has sawn the bottoms free just inside the hoops. The cut leaves enough wood to hold a walking man.
+> The mud | Look up from under the yard. The lids sit on little pegs of soft salt. The caulker has a watering pot beside the gate.
+> The inn window | The lifters have signed the herring bill of the {one}. They will hand over their lifting fee and keep the tubs for their trouble.
 Done: The fish money came up out of the mud before the wheels did.
 Failed: The drover laid planks over the lids. The lifters are still in bed.
 Since: At {town} the {one} get their fish money before the last tub is emptied.
 
 ## The Thumb Under the Table
 small | foes
-The {other} boast that they can read any bargain struck inside a Lingjiao sleeve. Their partners the {one} suspect a broker of selling the price. At {town} they put a man with a wooden thumb inside the sleeve. He offers a ruinous price with it and makes his real offer against the seller's ankle. The {other} try to beat the high bid in public.
-- A carver is painting a thumbnail the colour of a bad plum.
-- Two dealers have kicked off their shoes in the cold.
-- A mule owner is asking for a witness with good ears.
-> The sleeve rack | A pinhole opens on the broker's side. He has a clear view of the purple nail.
-> The foot rail | The seller has chalked the true sum under the rail with his toe. It comes to a tenth of the finger price.
-> The witness stool | The broker has whispered the higher sum to the {other}. The man of the {one} wants the witness to repeat it before the sleeve comes off.
+The {other} know what their partners the {one} bid inside a Lingjiao sleeve. A broker at {town} claims he hears the joints click. The {one} fit a buyer with a wooden thumb that clicks a fortune against the table. He taps his true offer on the seller's ankle. The {other} have a man waiting to top the false bid.
+- A carver tests a wooden thumbnail against the table while a porter listens from underneath.
+- Two dealers pull off their boots and put their feet together on the rail.
+- A mule owner wants a witness who can tell a joint cracking from a knot in wood.
+> The sleeve rack | The broker keeps his ear against the table through a hollow sleeve peg. A tap on the foot rail makes no sound there.
+> The foot rail | The seller wrote the ankle bid in chalk with his toe. It comes to a tenth of the sum the thumb clicked out.
+> The witness stool | The broker whispers the larger bid to the {other}. The buyer for the {one} wants it repeated aloud before he takes off his wooden thumb.
 Done: They paid the price of a string for a mule with wind. The old partners parted on foot.
-Failed: The mule bit the false thumb off before the bidding. The broker gave back the sleeve money.
+Failed: The mule bit the wooden thumb before the first click. The broker gave back the sleeve money.
 Since: The {one} and the {other} bid against each other barehanded at {town}.

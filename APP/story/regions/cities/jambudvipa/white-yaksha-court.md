@@ -1,7 +1,7 @@
 # City
 name: White Yaksha Court
 size: town
-trades: Hire a handsome apology here and have it delivered in clothes exactly one degree plainer than your own.
+trades: An apology goes in clothes one degree plainer than yours. The handsomest men make a living being wrong.
 
 # Places
 - The Downcast Walk | Petitioners practise approaching a host along a path of white shells. For 1 CC a tutor counts how often they look up by the crunch underfoot.
@@ -10,7 +10,7 @@ trades: Hire a handsome apology here and have it delivered in clothes exactly on
 - The Cold Course | Rejected dishes arrive under spotless covers at a lane of trestles. A copper buys bread to wipe a platter once the guest has finished declining it.
 
 # People
-- Alagiri | The Downcast Walk | An apology master of 52 with perfect teeth, he covers his mouth with a leaf when teaching regret. | He smiled during a general's apology. He offers his best pair of shoes for a pupil willing to repeat it before the offended party takes tea.
+- Alagiri | The Downcast Walk | An apology master of 52 with perfect teeth, he covers his mouth with a leaf when teaching regret. | He smiled through a general's apology. His best pair of shoes to a pupil who can repeat it before tea and make the general sound sorry.
 - Niramoli | The Plain Chest | A demon of good family aged 67, she lets coats and gives her customers the worse of two bows. | A prince praised her entire stock in passing. She offers a silver tael to find the exact words before his porters arrive.
 - Kanimel | The Peach Stone | A garden spirit of 88 with a downy chin, he adjusts each chair to suit the dignity of its occupant. | He has seated two feuding guests on the same cushion. He offers 4 CC for an identical one before either rises from luncheon.
 - Selvuni | The Cold Course | A cook of 36 with elegant wrists, she can lift a cover without letting the sauce see daylight. | A guest has declined the same fish at three houses. She offers supper to anyone who brings her the first kitchen's account of its journey.
@@ -37,7 +37,7 @@ With: The Lower Eyes | The pupils collect the family debts and the cutters dress
 - The peacock is asking a guest to withdraw a compliment to his linen bag.
 - A cook carries a fish down the lane with three visiting cards tucked under its gill.
 - A gardener has given a written apology its own seat until the addressee arrives.
-- Two princes are comparing the discomfort of their collars without saying which fits better.
+- Two princes have hired the same man to apologise. He is asking which of them is sorrier.
 
 # Schemes
 ## A very fine turn

@@ -12,12 +12,12 @@ Night: A sailor at the stair has brought back his share of the theft. He wants y
 
 ## The Broken Stern
 village | 1
-Host: Daro | he, 36 | His right foot leaves a print with six toes. | He wants the other half of the wreck found before he cuts up the wrong end looking for tin.
-Common: Hammocks hang across the wreck where the deck split. Two pearl divers lean out to play stones on the sand.
+Host: Daro | he, 36 | His right foot leaves a print with six toes. | He needs the other half of the wreck found. The tin belongs to the crew that gets the two pieces together before the tide turns.
+Common: Hammocks bridge the split deck. Two pearl divers play stones on the sand below. Each keeps a toe on a string that runs out under the wreck.
 Room: For 1 ST the old chart room comes with a desk that stays level when the tide lifts the stern.
 Quiet: -
-Table: Daro serves clams in their own juice. The divers saw a line of lit windows go past under the keel.
-Night: A woman knocks from inside the sand. Her house sank in the quake. She offers the tin off her roof if you'll dig down to the door. At every stroke of the spade more sea comes up with the sand.
+Table: Daro serves clams in their juice. The divers felt the strings cross while a row of lit windows passed under the keel.
+Night: A woman knocks under the sand. The missing half settled across her door in the quake. She offers the tin on her roof for a way out. The divers have started hauling and her windows are filling.
 
 ## The Eel Pens
 village | 2
@@ -30,30 +30,30 @@ Night: A buyer wakes with a stud in his toe. Neri went down to chase a thief and
 
 ## The Sail Wash
 village | 1
-Host: Ko Bin | he, 22 | He has a broad stripe of sunburn across his nose. | He wants a pirate's flag washed quite white so his mother can sail home under it.
-Common: Washermen sleep on the beach between great wet sails pegged out flat. A dog follows the moving shade.
+Host: Ko Bin | he, 22 | He has a broad stripe of sunburn across his nose. | His mother can sail home under a white flag. He needs the old fleet mark out before her former captain sees it wet.
+Common: Washermen sleep between sails pegged flat on the beach. A dog follows the shade. At the first flap every man reaches for a peg in his sleep.
 Room: For 1 ST you get the lime shed with a clean bed and a bucket of fresh water.
 Quiet: -
-Table: Ko Bin fries sprats in batter. His men recognise the bloodstains on a sail the escort swears came through without a fight.
-Night: A seam bursts and a storm wind starts dragging the sail towards the houses. A washerman offers his fishing boat if you can sew the wind back in. His iron pegs are pulling free and flying point first.
+Table: Ko Bin fries sprats in batter. The washers recognise a bloodstained sail the escort brought back as proof of a peaceful crossing.
+Night: A seam opens. The wind inside drags the cloth towards the houses. A washer offers his boat to have the gust sewn back in before it lifts the white sail. A whole watch is waiting to see what shows through.
 
 ## The High Perch
 village | 2
-Host: Rasa | she, 44 | One brown wing shelters the guest book. | She wants somebody to count the eggs on a ledge her wing is too wide to reach.
-Common: Bird catchers bed down in old nests wedged in the cliff. A man is picking bright bits of shell out of his.
+Host: Rasa | she, 44 | One brown wing shelters the guest book. | She needs the eggs counted on a ledge too narrow for her wing. The last bird to hatch will lead her crew to fresh water.
+Common: Bird catchers sleep in cliff nests. A man picks shell out of his bedding and sets each piece against the light to see which way the chick broke out.
 Room: For 2 ST Rasa lowers a covered chair to a cave with a feather bed.
 Quiet: The cave round the point lies beyond the birds' cries. Bring your own rope for the descent.
-Table: Rasa steams eggs in tea. The catchers know which birds fly to fresh water even in the calms.
-Night: A catcher begs you to climb out and untie a bird with a water gourd on its leg. Follow it and he'll share the spring. Its mate has just lifted a goat off the ledge.
+Table: Rasa steams eggs in tea. The catchers know which birds still find a spring after forty days of calm.
+Night: A catcher tied a water gourd to a bird's leg. He offers half the spring to anyone who can cut it loose before the flock leaves. The bird's mate has just taken a goat up to defend the nest.
 
 ## The Dripping Pan
 village | 1
-Host: Min To | he, 65 | He smells of smoked fat even after a swim. | He wants a buyer for enough lamp oil to pay off the men who own his stove.
-Common: Fish gutters sleep on benches round a copper pan. They wake in turn to skim the oil.
+Host: Min To | he, 65 | He smells of smoked fat even after a swim. | He owes the stove owners a winter of light. He needs a buyer for the oil before the shoal turns and takes his customers away.
+Common: Gutters sleep round a copper pan. Each wakes the next with a spoon of hot fat to smell. The southbound fish go lean overnight.
 Room: For 1 ST you get the hut upwind and a lamp that burns through a gale.
 Quiet: -
-Table: Min To serves crisp fish skins with rice. The gutters can tell from the fat how soon the shoal will turn south.
-Night: A gutter has spilled hot oil down the slope. She's offering a season's light to anyone who can bank up sand before it reaches the beach fires. The first man down has slid the whole way on his back.
+Table: Min To serves crisp skins on rice. The gutters say the first thin fish came up in the boats whose captains sold winter oil in advance.
+Night: A gutter opens her last oil pot to fill the lamps. Hot fat runs downhill towards the beach fires. She offers a season's light for a bank of sand. The first man down slides past the fires and straight into a waiting boat.
 
 ## The Riding Light
 town | 2
@@ -66,12 +66,12 @@ Night: The shore end of the cable falls neatly into the sea. A pupil offers to t
 
 ## The Returning Boat
 town | 2
-Host: Luli | she, 39 | She wears a wet apron covered in little handprints. | She wants a boatman to bring her grown twins home on the same tide for once.
-Common: Families waiting for the fleet sleep facing the harbour doors. A grandmother has laid out seven pairs of slippers.
+Host: Luli | she, 39 | She wears a wet apron covered in little handprints. | Her grown twins pilot rival ships. She wants a boatman to bring them in together so neither has to yield the first berth.
+Common: Waiting families sleep facing the harbour doors. A grandmother puts out seven pairs of slippers and turns the toes towards home as each sail appears.
 Room: For 2 ST you get a room with a supper kept hot for two till morning.
 Quiet: The nursery stands empty behind thick cork doors at night. Put away the toys.
-Table: Luli makes pork rolls. The grandmothers know which ships sent their wounded ahead to keep them out of the victory parade.
-Night: A young man with an empty sleeve wants help getting into his parade coat. He offers you his place at the feast if you walk beside him. His officers have orders to put him back aboard by force.
+Table: Luli makes pork rolls. The grandmothers know which captains sent wounded hands ahead so the victory parade would look cheap in lives.
+Night: A young man needs help with the empty sleeve of his parade coat. Walk beside him and take his seat at the feast. His officers are coming to put him aboard again. Both pilots have offered him the first berth.
 
 ## The Lead Yard
 town | 1
@@ -84,12 +84,12 @@ Night: A farmer recognises his wife's seed beads in the soil. He'll give you hal
 
 ## The Long Needle
 town | 2
-Host: Amei | she, 32 | She pins her sleeves back with two polished fish bones. | She wants to learn how a foreign surgeon sews a face without leaving a ridge.
-Common: Sailmakers sleep under the cutting tables. A wounded raider on top reaches down to pass them his wine.
+Host: Amei | she, 32 | She pins her sleeves back with two polished fish bones. | She wants a foreign surgeon's flat stitch. Her bowl mate's cheek still catches on the rope every time he takes the strain.
+Common: Sailmakers sleep beneath the cutting tables. A wounded raider passes wine down through a hole. Each man below sends a different size of needle back up.
 Room: For 3 ST you get a bed with straps to lift yourself by and broth whenever you wake.
 Quiet: Bales of wool line the fitting room. Finish winding the loose yarn so nobody needs to come in.
-Table: Amei serves minced duck. She knows which crews have started sewing iron rings inside their boarding coats.
-Night: The raider begs you to pull a ring out of his side before Amei stitches him up. He offers you his new coat. Each time she draws near with a needle the ring pulls it out of her hand.
+Table: Amei minces duck for men who cannot chew. She can tell by the cut which fleet sews iron rings inside its boarding coats.
+Night: The raider offers his coat for help getting the ring out of his side before Amei closes the wound. It pulls the needle from her hand. The men below know the stitch that will open every coat on his ship.
 
 ## The Empty Cask
 town | 1
@@ -102,30 +102,30 @@ Night: A porter wants you to taste the water pouring from a hull on the stocks. 
 
 ## The Red Balcony
 town | 3
-Host: Sena | she, 61 | The ends of her eyebrows curl up like hooks. | She wants to buy the last seat in the gallery so nobody can sit behind her.
-Common: Retired pirates have pushed their beds up to the rail to watch two crews divide a prize below.
+Host: Sena | she, 61 | The ends of her eyebrows curl up like hooks. | She wants the last seat behind her kept empty. The men who paid for her first ship can still bid with a tap on her shoulder.
+Common: Retired pirates lie with their beds against the rail. Below them two crews divide a prize. A man keeps lifting his blanket to hide which hand he bids with.
 Room: For 5 ST your room has a speaking tube down to the bidding floor.
 Quiet: The gallery empties at dusk and the shutters are padded. Pay off the fiddler for his last tune.
-Table: Sena roasts a whole pig. She remembers which partners promised each other first choice of the spoils before they fell out.
-Night: Both partners have chosen the same chest. The auctioneer offers you ten gold to divide it fairly. Inside lies a sleeping sword master with a purse in each hand. One eye opens when you touch the lid.
+Table: Sena roasts a pig. She remembers both partners swearing over the same bowl that the other could choose first.
+Night: Both partners choose the same chest. The auctioneer offers ten gold for a fair division. A sword master sleeps inside holding a purse in each hand. As the lid rises he asks which partner stayed to pull him out.
 
 ## The Harbour House
 city | 3
-Host: Yao Mi | she, 49 | Her hair is held up with ivory tickets. | She wants the first ticket she ever issued back from the man who slept here for a copper.
-Common: Merchants sleep in curtained rows overlooking the customs steps. A clerk goes along at dawn calling out cargoes.
+Host: Yao Mi | she, 49 | Her hair is held up with ivory tickets. | She sold her first guest a bed for a copper as long as he needed it. She wants the ticket back before his whole watch comes ashore.
+Common: Merchants sleep behind curtains above the customs steps. At dawn a clerk calls out cargoes. A hand reaches through each curtain to claim its place in line.
 Room: For 5 ST you get a corner suite and a runner to stand in any queue you choose.
 Quiet: A strip of water separates the garden pavilion from the house. Send the little ferry back empty.
-Table: Yao Mi serves sliced goose. The clerks know which inspectors have sold the same hour to two smugglers.
-Night: A runner has been paid to stand trial in a smuggler's place. He offers his fee if you find the real man before court opens. The sentence was posted tonight. Both hands come off.
+Table: Yao Mi slices goose for the clerks. They know which inspector sold the same hour to two smugglers and which runner stood in both queues.
+Night: A runner took a smuggler's place in line. At the front he learnt he had agreed to stand trial. He offers his fee for the real man before court opens. The sentence posted tonight costs both hands.
 
 ## The Whale Arch
 city | 2
-Host: Horo | he, 68 | He stoops to get his great round shoulders through the arch. | He wants his own ribs drawn beside a whale's for a book on breathing.
-Common: Bone carvers lie under a roof of whale ribs. The youngest has carved his bunk out of a single joint.
+Host: Horo | he, 68 | He stoops to get his great round shoulders through the arch. | He wants his ribs drawn beside a whale's for a breathing book. Every winter his pupils ask how long a roof can hold its breath.
+Common: Carvers sleep under whale ribs. The youngest cut a bunk from a single joint. When the herd calls he wakes several feet nearer the door.
 Room: For 2 ST there's a broad bed with a hollow back full of warm sand.
 Quiet: Thick slabs of blubber keep the cold store silent. Bring enough quilts to sit till dawn.
-Table: Horo grills strips of tongue. The carvers say one buyer wants a full skeleton laid out round the governor's house.
-Night: A carver feels a rib bend under his hand. He'll shape you a bow if you help him knock out the pins so the roof can rise. The ribs have begun to close round the beds.
+Table: Horo grills tongue. A buyer wants a whole skeleton round the governor's house and pays extra for bone that answers a living whale.
+Night: A carver feels the roof draw breath. He offers a bow for help knocking the pins free before the ribs close on the beds. The buyer below has put a guard at each end to keep the skeleton whole.
 
 ## The School Steps
 city | 1
@@ -138,21 +138,21 @@ Night: A pupil's chalk drawing of a wave washes down three steps. He'll teach yo
 
 ## The Brass Cage
 city | 3
-Host: Iru | he, 42 | His teeth are filed flat where he bites coins. | He wants a night's sleep with somebody richer than himself on guard.
-Common: Money changers sleep inside a brass cage. Their guards sleep outside with a hand through the bars for the key.
+Host: Iru | he, 42 | His teeth are filed flat where he bites coins. | He wants a richer man on guard tonight. Every hand he can afford has family aboard the fleet whose gold he holds.
+Common: Money changers sleep inside brass bars. A guard sleeps with his arm through them. The key changes hands at every turn of the watch without touching the floor.
 Room: For 4 ST you get a private cage and a tame goose trained to know your step.
 Quiet: The counting pit is sunk in solid rock. Pay the last two counters to settle their difference.
-Table: Iru stews pears in wine. The changers know which fleet pays in gold still warm from the imperial mint.
-Night: A guard wakes with his hand turned to gold. He'll give you the key if you find which coin did it and get it out of his fist. A changer is coming with a saw and scales.
+Table: Iru stews pears in wine. The changers know which fleet pays in gold still warm from the mint and why its rowers handle their wages with spoons.
+Night: The guard wakes with a golden fist round the key. He offers it for help prising out the coin before the change of watch. A changer comes with a saw and scales. The guard's crew are already bidding to buy his hand back.
 
 ## The Salt Garden
 city | 2
-Host: Pelo | she, 83 | Little white roots grow from the backs of her knees. | She wants a cutting from the tree that grew on her first raft.
-Common: Raft gardeners sleep in the furrows with mats over their heads. A couple have planted spring onions round their bed.
+Host: Pelo | she, 83 | Little white roots grow from the backs of her knees. | Her first raft leaves with the gardeners tonight. She wants the tree she planted there to take root on both sides of the cut.
+Common: Gardeners sleep in furrows with mats overhead. A couple have planted spring onions round the bed. A white line down the middle marks where the street will part.
 Room: For 2 ST you get a cabin with fresh peas to pick through the window.
 Quiet: A wall of packed turf shelters the seed room. Take off any clothes that carry burrs.
-Table: Pelo serves turnips with mussels. The gardeners know which streets will break away from the city tonight.
-Night: A husband begs you to haul his wife's garden alongside before the ropes are cut. You can keep the crop. Her neighbours have voted to go and are pouring boiling water on every hand that reaches across.
+Table: Pelo boils turnips with mussels. The gardeners pass the pot along the benches in the order their streets will leave the ovens tonight.
+Night: A husband offers the crop for a tow to his wife's garden before the ropes part. Her neighbours pour boiling water on every hand reaching across. She holds out a cutting and asks which side has room for them both.
 
 ## The Lower Stalls
 city | 1
@@ -165,12 +165,12 @@ Night: The actor playing the admiral can't get his armour off. The real admiral 
 
 ## The Split Mast
 road | 1
-Host: Telo | he, 57 | His beard is caught in the lacing of his coat. | He wants his mast spliced high enough to see the homeward sails over the reef.
-Common: Two mail crews sleep head to foot on a raft built round the stump. A basket of letters rocks between them.
+Host: Telo | he, 57 | His beard is caught in the lacing of his coat. | He wants his mast high enough to see the homeward sails. The mail crews have one tide left to send replies across the gap.
+Common: Two mail crews sleep head to foot around the stump. A basket swings between them. Whoever wakes with a letter on his chest must find the boat it came from.
 Room: For 1 ST there's a cot inside a wicker cabin that floats free if the raft breaks up.
 Quiet: -
-Table: Telo boils dried peas with ham. The crews know which stretch of water carries letters back to the sender.
-Night: A woman opens a letter she sent yesterday. Her brother has written across it that he's alive inside an upturned boat. She offers a year's free post for a tow. The bottom of his boat is covered in fresh claw marks.
+Table: Telo boils peas with ham. A crew can tell by the grease on a basket which current carried it back to the sender.
+Night: A woman opens yesterday's letter. Her brother has written across it from inside a capsized boat. She offers a year's free post for a tow. The next basket brings shavings from the hull and a plea to hurry before the claws get through.
 
 ## The White Scar
 road | 3

@@ -10,7 +10,7 @@ trades: Bring rice with a new exile and leave with enough salted eggs to outlast
 - The Inland Sea | Rain fills a round hole behind the cliff. Float a model boat for a copper and the keeper makes waves with a broken oar.
 
 # People
-- Tavi Mun | The Feather Shelf | The bedding keeper is 64 and has a feather stuck through each ear to keep the holes open. | Her old bunk mate has been pardoned and refuses to go. She offers the softest hollow for help getting his name called aboard.
+- Tavi Mun | The Feather Shelf | The bedding keeper is 64 and has a feather stuck through each ear to keep the holes open. | Her bunk mate has his pardon. Ashore he was a beggar. Here he picks the cook. The best hollow for a berth he can bear to take.
 - Kiro Sev | The Brine Knee | A salter of 53 with white knees, he turns an egg in his palm while considering a request. | He has found a live chick in an egg he salted himself. He offers a dozen good eggs for somebody to find where his brine went.
 - Lovi Tam | The Sentence Sail | A sentence writer of 31 with dark rings under her eyes, she never puts a full stop on cloth. | She left a word out of a pardon. She needs a reader from the ship to put it right and offers her whole rice share.
 - Danu Por | The Inland Sea | The wave maker is 76 and has a great belly he rests on the edge of the pool. | His model of the escape boat turns over in a cross sea. He offers his oar for a way to move the rice lower.

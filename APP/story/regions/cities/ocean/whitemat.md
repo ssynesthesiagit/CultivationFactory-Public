@@ -11,7 +11,7 @@ trades: Bring one piece of a broken set. Somebody here has bought the rest and w
 
 # People
 - Sun Pei | The Pairing Floor | A woman of 45 with a deep groove in her nose from trying on spectacles. | She wants a lens to fit her father's frame. He is due to swear to a sale today and can barely see the goods.
-- Ko Min | The Witness Seats | A man of 74 who folds his hands over his eyes to recall a colour. | He will pay his fee to hear a description of both captains before they ask him to identify the owner.
+- Ko Min | The Witness Seats | A man of 74 who folds his hands over his eyes to recall a colour. | Both captains wore the same flag. He'll pay his fee for a look at the knots in their bowl cords.
 - Ila | The Rush Pond | At 22 she can split a rush four ways with a thumbnail. | Her mark has turned up on a mat used by an officer. She needs it back before Wei bars her family.
 - Tan Fei | The Bare Stair | A boy of 16 who remembers a thousand pairs of feet. | He saw a brass toe ring on both sides of a sale. He wants a job with the witnesses for telling whose it was.
 - Nu Bo | The Pairing Floor | A man of 39 with two different cuffs and a good ear for cracked china. | He needs a dozen cracked plates to finish a service for a buyer who knows them by ear.

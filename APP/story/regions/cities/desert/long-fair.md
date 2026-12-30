@@ -5,9 +5,9 @@ trades: Sell a calf for tent cloth and hire a witness willing to travel with you
 
 # Places
 - Twin Poles | Couples try a tent by pulling the two poles apart until one of them lets go or the cloth gives. A copper buys a turn.
-- Witness Cart | A slow cart takes witnesses round the outside of the fair with their destinations painted on the wheels. The early hands get breakfast with their pay.
+- Witness Cart | A slow cart takes witnesses round the outside of the fair with their destinations painted on the wheels. Early hands get breakfast with pay. They eat at the speed of the wheel.
 - Milk Turn | Drovers pass a skin of milk round a moving ring of beasts until the butter knocks against the hide. Anyone carrying water gets in free.
-- Calf Shadow | Buyers sit under a strip of wool and judge the legs of passing calves by the shadows on it. It costs a copper to bring a beast inside.
+- Calf Shadow | Buyers sit under a strip of wool and judge the legs of passing calves by the shadows on it. A copper admits a beast. Stand well back to hide the limp.
 
 # People
 - Yeri Kir | Twin Poles | The head of the Pole Wives has a burn the shape of a spoon. At 36 she saves the joke till everyone has gone. | She is teaching a niece how to keep a tent standing till the first calf sells. Anyone bringing a tent peg can earn 5 CC before dinner.
@@ -54,8 +54,8 @@ Since: A hearing can follow a moving herd.
 
 # Matters
 ## {who} brings a butter ball from Milk Turn. They say a hard knock comes from an empty skin. They ask {name} to roll the empty skin flat against a cart board with Kelu Rem. For the trouble they offer 6 CC and a canvas patch. Unless someone gets there first, the dairy hands will cut it open. Half the neighbours have already left their work to go and see for themselves. Nobody wants to be first to try.
-- A lost wedding bead is sewn inside the neck. A close look from below will show how it works.
-- A drover taps the skin from below to end his turn early. The people on the early shift saw the whole thing.
+- A wedding bead knocks inside the seam. The last couple hid it there so neither could sell the skin.
+- A drover taps from below. His turn ends at the knock and his divorce witnesses are leaving on the same cart.
 ## {who} brings a wool strip from Calf Shadow. They say a calf casts the shadow of a beast with horns. They have come to ask {name} to stand level with the calf at the next turn in the company of Tomu Ketu. The fee comes to 6 CC and a cart cushion. Unless someone gets there first, a buyer will pay breeding money for a trick of the light.
-- A seller has tied a fork of wood behind its ears. One of the hands saw it happen and can show where.
-- A full grown bull walks on higher ground beyond the calf. A neighbour saw it from the far side and kept quiet.
+- Wooden horns lift the price of the calf. A couple need enough for a tent wide enough to split.
+- The bull stands on the rise. His shade was promised with the calf. The seller means to keep him there till dusk.

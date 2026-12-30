@@ -295,6 +295,6 @@ Its rule: On nights when the abbot is away the tenant keeps watch at the window 
 - There has been no death. The man wants to hear the sleeper call him by his old name. He fled the Bazaar years ago and needs a witness to claim his family's house.
 
 # Corners
-- In a fork above the gate two barbers shave new monks and let the hair fall outside.
+- Two barbers let the hair fall outside. A monk's old enemies may follow it home.
 - On the wall of the potters' lane people trace the height of a bundle when they came in.
 - Under the last bough a woman sells roasted gram in twists of old petitions to leave, with the names torn off.

@@ -1,7 +1,7 @@
 # City
 name: Karavansara
 size: town
-trades: Hire a wall thin enough to hear your wages settled or a stall wide enough to keep a secret in.
+trades: A thin stall wall lets you hear your wages settled. A thick one costs a good deal of the wages.
 
 # Places
 - The Listening Tiles | Bathers choose a loose tile from a rack and fit it over a hole in the wall. A copper buys an hour beside the camel brokers.
@@ -10,7 +10,7 @@ trades: Hire a wall thin enough to hear your wages settled or a stall wide enoug
 - The Cup Grave | Broken guest cups lie in separate heaps round a dry fountain. Pay a copper to fit a handle back and learn which yard must answer for it.
 
 # People
-- Nerumeli | The Listening Tiles | A bath keeper of 46 with one large ear, she keeps her voice low even when the baths are empty. | She heard a landlord promise her stall to a stranger. She offers three baths for a name before the new keys are cut.
+- Nerumeli | The Listening Tiles | A bath keeper of 46 with one large ear, she keeps her voice low even when the baths are empty. | A landlord promised her stall away. Three baths if you can name who heard it through the wall. She heard every word.
 - Karivun | The Odd Stall | This stable master of 57 has a soft beard and offers a handful of hay before asking a mount its business. | His newest guest eats keys. He offers a silver for a smith who will make forty convincing ones out of turnip before the evening round.
 - Sollaki | The Sunrise String | A sun spirit of 72 with gold nails, she sets the breakfast cord and likes to be thanked for fine weather. | Someone has shortened her string. She offers an hour of shade to a good climber who can reach the knot above the kitchen.
 - Tennuk | The Cup Grave | At 30 the cup sorter has a long neck and a trick of balancing handles on his lower lip. | He has a handle that fits two heaps. He offers 5 CC to a drinker who remembers which way the crack ran yesterday.
@@ -36,7 +36,7 @@ With: The Loose Tiles | The bath drains supply warm water to wash the road dust 
 - The shady stools have moved a handspan since the brothers sat down.
 - A tile marked wool has begun to give the price of onions.
 - A guest has asked the cup sorter for a handle he can carry without the cup.
-- Two stable hands are trying to get a turnip out of a lock.
+- Two porters are teaching the inn wall to talk back.
 
 # Schemes
 ## The talking wall

@@ -11,7 +11,7 @@ trades: Sell straight reeds by the armful and buy a pearl small enough to mend a
 
 # People
 - Misatake | The Flute Fence | A reed cutter of 35 with a gap in his beard, he lets a customer finish every note. | He found black pith in the deep reeds this morning. He pays 4 CC for somebody to split the rejected stalks and count the sound halves.
-- Yasuhane | The Front Row | The tooth fitter is a woman of 64 with a long jaw who never laughs until a customer does. | A buyer spat out her best ivory in the shallows. She offers a silver for a pair of swimmers to sift the sand before judgement.
+- Yasuhane | The Front Row | The tooth fitter is a woman of 64 with a long jaw who never laughs until a customer does. | A buyer spat out her best ivory rather than bite down during judgement. A silver for a pair of swimmers to find it before his sons dive in.
 - Tsugina | Shrine of the Third Cheek | The keeper is 21 and round as her charge. She folds both hands over her mouth when surprised. | The kami has swollen across the landward path. She offers her dry room for a night to anyone who checks the pools behind the houses.
 - Kurahide | The Ash Raft | At 52 the bald fire tender wears a wet apron and turns potatoes with his bare heels. | Someone paid him to keep the raft off the rocks till moonrise. He offers half the fee for a hand with a long pole.
 - Wakino | The Front Row | A thin girl of 17, she models buyers' teeth in wax and can imitate their speech exactly. | She heard an order for a hollow tooth to carry air. She will make a wax likeness for a second who can explain the use of it.
@@ -33,7 +33,7 @@ With: The Low Notes | A reed through the lips lets a customer drink broth while 
 
 # Goings
 - The raft has come alongside a judgement chair and the occupant has ordered lunch without rising.
-- Somebody has planted a row of boiled eggs at the foot of the fence.
+- A mother bids for the years her daughter gave a lord. He offers pearls.
 - A buyer has sent a spare jaw to bid against his wife.
 - The puffer has admitted a cat sideways and refused its owner twice.
 - A second is playing the tune of her last dive on five rejected reeds.

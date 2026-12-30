@@ -3,7 +3,7 @@ name: Nine Hundred Bells Monastery
 order: sect
 size: great
 line: These monks can hear where your leg broke twenty years ago. One gentle tap can set it straight.
-creed: We teach you to mend bones by ear. First you'll spend hours tapping cracked bells until you can pick out both notes they give. Then try a patient whose arm healed crooked. Tap again, just hard enough to make the two notes ring as one, and the arm will straighten. Hit too hard and every wound they've ever had opens up.
+creed: You're here to set bones? Show the examiner your Iron Fist. He'll mark you high in Metal. As for the Sound that tells you where to tap, his little boy knows that. Here. Put your ear to this cracked bell. Hear the two notes? Hit hard enough to make them one. Any harder and all the old breaks open up.
 law: Keep silent from the evening bell until the morning bell.
 trial: Carry a clapper on your back up nine ropes. Stand inside a bell while it rings nine times. Get through the night without a word and at dawn you'll have a felt coat, a mat above the ox and your own bell to ring.
 host: a long grey monk with split lips, who looks at mouths and never at eyes
@@ -22,32 +22,32 @@ wants: relics
 Porter Dorje Half-Voice | A broad woman of 58 with a yak's patience and a scarf over her throat. When she speaks it is with one half of a voice, and people lean in. | Ninth Uncle took half her voice when she sang into it for a wager. Now it answers questions in her voice. She will pay a novice to ask it how to get her voice back.
 Five days up the valley from Iron Gate, the rope lift rises from the only street in Low Rope. The people in its forty stone houses have spent their lives trying to make themselves heard above the bells.
 - Whoever sneezes after the evening bell pays a round of tea to the house next door, and the children lie in wait with pepper.
-- Broken bells are bought here by weight, and the dealers knock on everything first, their customers included.
+- Dealers weigh broken bells under the thaw horn. It still blows for a glacier round the other side of the ridge.
 - Each spring farmers pay the monks to ring loose the snow above their fields so it melts in time for sowing.
 
 # Places
 - house | Nine Hundred Bells Monastery | Four storeys of black timber along a ledge, with bells hanging in every window, under every eave and in rows on the open slope above, each with snow on its shoulders and a rope that goes in through the wall.
 - start | The Quiet Yak | A low warm house with the animals downstairs and the candidates on a shelf above them. The landlord has hung a slate and a piece of chalk over every mat, for the hours in which one may only write.
-- gate | Foot of the Nine Ropes | A square of trodden snow lies under the first of nine ropes running up the cliff from ledge to ledge. Bronze clappers lie on straw, sorted by weight like fish.
-- market | The Knocking Market | Two rows of stalls under the overhang: felt, butter, wax for the ears, secondhand bronze. Nobody names a price before they have rapped on the goods, and there is always somebody arguing with a kettle.
+- gate | Foot of the Nine Ropes | Nine ropes climb the cliff. The fist of Metal in bronze grips the first. At its foot a novice rubs frost out of the knuckles with hot felt.
+- market | The Knocking Market | A seller of ear trumpets charges by the rank of the person you wish to overhear. He gives a discount on mortals.
 - hall | The Hall of the Dumb Bell | A long hall with one bell in it that has no clapper and fills it nearly to the walls. The duties are chalked on its side, and the clerk sits in its mouth, out of the draught.
 - mat | The Ox Loft | A loft over the stable with thirty mats and one window. The warmth comes up through the boards, and so does everything else. The bell of the loft hangs exactly over the newest mat.
 - books | The Room of Rubbings | Shelves of rolled paper with rubbings of what is cast into the bells: names, sutras, recipes, two confessions. The oldest are read with the fingertips, because the soot has gone.
 - chamber | The Bronze Throat | Sixty bells hang down a shaft. For fifteen merit a disciple can spend the night below them learning to follow a single note through every bone in the body.
 - ring | The Sounding Floor | A round floor of cedar planks laid over nine empty jars, so that every step can be heard to the end of the hall. The benches go up around it in steps, with a rail to bite on for those who hear with their teeth.
 - yards | The Slope of the Small Bells | A white slope with four hundred bells on low frames, the biggest as high as a goat. Novices strike them with the bare fist from the first light on, and go on to the next one when it has stopped hurting.
-- kitchen | The Felt Kitchen | A smoky room lined with felt, where even the ladles are wrapped. Barley, butter, turnips. The cook gives orders by pointing with a cleaver, and is never misunderstood.
+- kitchen | The Felt Kitchen | At the Abacus monks' visits the barley comes in the little scoops they use at the locks. Brother Mallet invites them to count every grain back.
 - more | The Casting Pit | A pit behind the house with a crust of old slag, where a new bell is poured every seven years. People throw things in before it is closed: rings, teeth, letters. It changes the note, and nobody minds.
 - more | Ninth Uncle | The great bell, alone in a tower of its own at the end of the ledge, green on the outside and black within. Its rope is tied up with eleven knots. It was rung once, and the opposite mountain is still lower on that side.
 
 # People
 - host | Abbot Tsewo of the Split Lip | Foot of the Nine Ropes | The Grand Abbess entrusts all novices to this tall grey monk of sixty-six. Deaf since twenty, he can read lips across the valley. | Since autumn he has heard one sound, Ninth Uncle rising in pitch each week. He fears an avalanche and is looking for novices strong enough to hold the clapper still.
-- clerk | Brother Mallet | The Hall of the Dumb Bell | Forty, round, with chalk in his eyebrows and a wooden hammer in his belt. He knocks on the forehead of whoever has understood a duty badly, quite gently. | He sold a tax inspector the hours of the spring avalanches so the man could avoid the closed roads. Now the inspector wants a road closed while his rival is on it. Mallet needs a witness.
+- clerk | Brother Mallet | The Hall of the Dumb Bell | Forty, round, with chalk in his eyebrows and a wooden hammer in his belt. He knocks on the forehead of whoever has understood a duty badly, quite gently. | The Iron Abacus bought the relief store. He needs a novice to weigh a supper scoop against the grain measure before the steward has time to change hands.
 - judge | Prior Stone Ear | The Hall of the Dumb Bell | A woman of 71 with a face like a walnut, an ear trumpet of yak horn that she points at people, and small, very warm hands. | The trumpet is stuffed with wool. She judges by the faces in the benches. She has been wrong four times in thirty years and is looking for the four people she expelled.
 - inn | Uncle Tashu | The Quiet Yak | Fifty, thin as a rake, a talker by nature, who suffers visibly every evening and is at the door before the morning bell with his mouth already open. | He was expelled for shouting a warning at night that saved nine lives. Every year he applies again in writing. The monks send him warm letters of refusal.
-- mate | Lobza the Late | The Ox Loft | A farmer's son of 19 with frostbitten ears and a slow smile, who hears everything a moment after it has been said. | He abandoned his brother on the pass and wants the monks to cure his nightmares. His brother survived and is asking for him in Low Rope with a knife in his boot.
-- mate | Ne Suying | The Ox Loft | Twenty-four, small, precise, the daughter of an instrument maker. She winces when somebody closes a door out of tune. | She has found a piece of the missing clapper of the dumb bell. Her father sold it for scrap. She wants to replace it before the monks learn who took it.
-- mate | Tall Gyal | The Ox Loft | Seventeen, two heads taller than the door, says one word a day and thinks about it beforehand. | A grassland chief wants them arrested for breaking his jaw. They struck him to stop him beating a groom. They need somebody to bring the groom here to testify.
+- mate | Lobza the Late | The Ox Loft | A farmer's son of 19 with frostbitten ears and a slow smile, who hears everything a moment after it has been said. | His brother survived the pass. Lobza had gone for help and been turned back for sounding a signal above his rank. His brother has come to kill the signalman.
+- mate | Ne Suying | The Ox Loft | Twenty-four, small, precise, the daughter of an instrument maker. She winces when somebody closes a door out of tune. | Her father makes instruments for the Music roll. He says the monks who play them are common brawlers. She sent his fees back. Now she needs a coat.
+- mate | Tall Gyal | The Ox Loft | Seventeen, two heads taller than the door, says one word a day and thinks about it beforehand. | They broke a chief's jaw to save a groom. The prefect wants the old shape of the bite before he tries the case. The groom has it in his arm.
 - master | Bonze Upright Zuo | The Slope of the Small Bells | A small man of 53 with forearms like fence posts and knuckles that have grown together into one. He shakes hands with his elbow. | He cracked a bell with his fist as a novice and let another be sent away for it. The other has a school of his own now, on another mountain, and sends him a bell every year with the crack already in it.
 - master | The Widow of the Low Note | The Bronze Throat | A stout, comfortable woman of 60 in three shawls, who knits, and whose voice one feels in the stomach before one hears it. | She stepped alive from the mould when the monks cast the bell of the great flood. She fears the monks will melt her down when they hear the crack in her chest.
 
@@ -86,7 +86,7 @@ The Abbot rests two fingers on {name}'s throat and asks them to say their name. 
 The Slope of the Small Bells | Way of the Iron Fist | 9
 He has a pupil strike the same bell until it answers in the same note three times, and walks behind them with snow for the hand. He speaks only of the feet. When the hand breaks he shows them how to do it with the other.
 Takes: Somebody who has taken the blow that was meant for a smaller one, and complained about it afterwards.
-Says: "Left foot. The rest of you is only holding it up."
+Says: "Cut the breath. All I hear is your lungs."
 Forbids: Hitting anything that cannot be heard.
 Leaves: He brings a last bucket of snow for their swollen hands and asks another teacher to correct their stance.
 
@@ -94,7 +94,7 @@ Leaves: He brings a last bucket of snow for their swollen hands and asks another
 Foot of the Nine Ropes | Way of Force | 14
 A paper screen divides master and pupil. They must push him back with the force of a blow without tearing the paper. A year of failures keeps the lamp makers well supplied.
 Takes: Somebody who held a rope for a stranger longer than was sensible.
-Says: "Come closer, please. I want to see you say whose rope you held."
+Says: "Force is for boys. I made boy the year my hair went white."
 Forbids: Raising their voice to be obeyed.
 Leaves: He folds the screen and shows the pupil how far each blow moved his feet in the dust.
 
@@ -102,7 +102,7 @@ Leaves: He folds the screen and shows the pupil how far each blow moved his feet
 The Bronze Throat | Way of Sound | 12
 She has the pupil say one word until the shaft gives it back unchanged, and knits meanwhile. Whoever loses patience is given the wool to hold. By the end of the scarf they can put out a candle by naming it.
 Takes: Somebody who has listened to the whole of a very long complaint, and remembers it.
-Says: "Sit, dear. Mind the third step, I do."
+Says: "Sound gets the yard. Take a stool."
 Forbids: Making a sound to drown out somebody else's voice.
 Leaves: She unravels the scarf she made during the lessons and gives back the wool so the pupil can count how long she waited.
 
@@ -110,7 +110,7 @@ Leaves: She unravels the scarf she made during the lessons and gives back the wo
 ## The bell across the gorge
 The Slope of the Small Bells | 7 | 2
 To earn the Striker's glove, carry a bell weighing a hundredweight across the gorge on a single rope. Hang it before evening and keep it silent all the way. If Bonze Zuo hears so much as a ring, he'll send you back to the start.
-- The Striker holding the rope has cut through two thirds of it. He fears losing his place treating the sick if another pupil wins the glove.
+- The War clerk wants a note for his records. He'll pass a rubbed impression if it shows the lip uncracked.
 - An eagle has nested inside with two young. The mother will attack the bearer the moment either youngster cries out.
 - A woman is giving birth in the house below. Her family beg for a delay because one stroke could bring the snow down on their roof.
 - The bell is a tin copy. Whoever hangs it signs for delivery of the bronze and must answer for the missing metal.
@@ -120,7 +120,7 @@ The Hall of the Dumb Bell | 4 | 2
 To speak for the house as a Tongue, make the dumb bell sound once before evening. It fills the hall and has no clapper. Only nine people in sixty years have managed it without cracking the bronze.
 - Brother Mallet knows where to press inside to make the bell ring at a touch. He wants the next avalanche delayed for a day.
 - A novice has slipped inside to sleep. One stroke will deafen him for good, and the prior will end the test if anybody leaves the benches.
-- The bell will answer a confession of something kept secret for years. Everybody on the benches will hear it too.
+- The examiner wrote down the right note. His runner will hum it in exchange for a winter pass.
 - Somebody has painted over a crack. A clean stroke will split the bronze and the last person to touch it must pay for a new bell.
 
 # Turns
@@ -154,7 +154,7 @@ The accused kneels with a bell just above their head. The prior hears them first
 - fine: Brother Mallet wipes twenty-five merit off the bell with his sleeve, and for a month the place can be seen where it stood.
 - pain: Six strokes on the soles with a bell rope, tarred, and then up the stairs to say thank you.
 - work: For five nights they hold the rope of the wind bell on the roof, so that it does not ring, whatever the wind does.
-- shame: They wear a goat's bell for ten days, and everybody they come near stops talking and looks.
+- shame: For ten days a goat bell hangs at their neck. Even novices may ask the price of the animal.
 - out: The prior files their note off the bell for good. They ride down alone in the lift and the porter strikes their name off the list of passengers allowed back up.
 
 # Asks
@@ -168,14 +168,14 @@ A sick novice needs a night's sleep. Water that has stood for a year under the g
 ## The bell that came by post
 The Knocking Market | 4 | 1
 A dealer demands payment for a crate of bronze ordered in the name of {master}. Once the seal breaks the debt stands. Before the market shuts, {master} asks {name} to tap the lid and tell whether the bell inside is sound.
-- A cracked bell rings twice. The dealer hears both notes and offers to forgive half the price if {name} reports only one.
+- A woman's voice answers {name}. A bell costs duty by weight. An open door brings a reward.
 - Somebody inside knocks back in the porters' distress signal. The dealer puts his hand on the seal and calls for witnesses.
 - The sender at the next stall admits she packed a tin copy. Her husband pawned the bronze to buy back their home.
 
 ## Sit with the ox
 The Ox Loft | 6 | 1
 Forty years ago a blind ox and {master} came up together on ropes. The ox hasn't eaten for two days. {master} asks {name} to sit with it tonight and coax it to eat or the cook will slaughter it at dawn.
-- It wants to go down, to the pasture where it was calved. The lift takes an ox, and at night nobody may call out for the winch.
+- A beast doctor feels a human pulse. Report it and the ox goes to the capital in a covered chair.
 - A novice has hidden a wolf cub under the newest mat. The ox smells it. The novice begs for time to carry it down.
 - A drum maker has paid the cook for the hide. The cook takes the hay away each time {name} turns round.
 
@@ -183,7 +183,7 @@ Forty years ago a blind ox and {master} came up together on ropes. The ox hasn't
 ## Ring in the barley carts
 Low Rope | 4 | 1
 Eight barley carts are due before the evening bell. Ring from the bend above Low Rope until all eight drivers find the road through the fog. Any cart left out tonight will freeze to the road.
-- A ninth driver follows the sound. He carries barley stolen from a hungry village and begs for shelter from the men following him.
+- A ninth driver carries the untaxed share for a hungry hamlet. The Audit follows the same bell.
 - The bell brings them to the wrong bend. Somebody has hung up its twin across the gorge, and is taking the third cart apart there already.
 - The last driver hears his village's funeral bell across the valley. He asks {name} to take the reins so he can go home to bury his father.
 
@@ -197,7 +197,7 @@ The monks have brought down the snow onto a farmer's field. Recover two warning 
 ## Take the wax to the sentries
 The Slope of the Small Bells | 5 | 2
 Six sentries have spent nine days listening through rods for snow beginning to slide. At dusk the monks will ring the bells loud enough to bring the snow down. Take all six fresh beeswax earplugs before the first stroke or they'll be deaf by morning.
-- The fourth sentry has heard a trapped man calling below the ridge. He refuses the wax until somebody else hears exactly where the man lies.
+- The fourth sentry is a back. War issues him wax for a pack beast. It will take a knife to fit it.
 - One sentry died days ago and still answers signals. He asks for a living replacement before he will leave his post.
 - The sixth is hiding a deserter in his shelter. He begs for a second pair of plugs and wants the shortage kept quiet.
 
@@ -267,7 +267,7 @@ Its rule: The tenant rings for breakfast. If the bell is late the cook keeps the
 3 | Way of Sound
 Pema of the Left Ear | Twenty-nine, thin, with a shaved head and a habit of standing in doorways sideways. | She lost the hearing in her right ear shielding a friend's head from a falling bell. She needs a partner to sound the right note for her.
 Two bells cast from one pour hang from a single beam. Sitting between them, the tenant learns to make either note in their chest and can then sing two notes at once.
-Its rule: Polish both bells each morning and take turns over which goes first. Neglect one and it will squeal against the other all night.
+Its rule: Polish both in turn. Give the lower note precedence twice and the other will squeal for rank all night.
 ## The Widow's Old Room
 5 | Way of Force
 Brother Anvil Song | A man of 44 as wide as the bed, soft-spoken, who mends spectacles for the house. | The push of the morning bells has grown strong enough to throw him against the wall. He hides the bruises so his sister can keep sharing the room.
@@ -299,6 +299,6 @@ Its rule: If the tremor stops, ice has jammed the clapper against the bell. Wake
 - {who} can speak. They saw the Abbot tied to the rope and need a witness before the monks who bound him return.
 
 # Corners
-- At the Shouting Wall people queue at sunrise to say what they had to swallow in the night.
+- At dawn a monk strikes the cracked gong for the recovery of its donor's hearing.
 - At the Wax Boiler's a woman warms earplugs in her palms to fit the ears of the deaf old monks.
 - Four porters at the six handles of the lift house winch bet on each passenger's weight before the basket lands.

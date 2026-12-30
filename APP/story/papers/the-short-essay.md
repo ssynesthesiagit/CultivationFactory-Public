@@ -1,6 +1,6 @@
 # A rabbit of letters
 Lands: empire
-True: Du Yancai bet his fellow tutors a month's fees that his worst pupil would finish an essay within the hour. He put a hungry rabbit under the boy's wrist and rubbed cabbage on the finish box. The animal hauled the brush down the page. The boy wrote a very short answer along the stroke. It won praise. Du now has to share his fees with a vegetable seller who saw him do it.
+True: Du Yancai bet his fellow tutors a month's fees that his worst pupil would finish an essay within the hour. He put a hungry rabbit under the boy's wrist and rubbed cabbage on the finish box. The animal hauled the brush down the page. The boy wrote a very short answer along the stroke. It won praise. Du now has to share his fees with a vegetable seller who saw him do it. The examiner needs a cheap way to pass a nephew who can write his name if allowed to start before breakfast.
 Together: Anyone can demonstrate Du's celebrated way of curing hesitation with a cabbage stump.
 Ends: empire, Inkstone Row | Ask the Wrist Rest for the box with tooth marks at the foot. | The vegetable seller rents it out by the hour. Lift the floor and the smell makes every other box in the shop walk towards you. | thought A hand in a hurry can leave out a great deal of good sense and all the rubbish.
 
@@ -16,7 +16,7 @@ A gate keeper ought to know the reason why the gate was put there in the first p
 
 [In red] I sat for some time with this. I had expected a discussion of the duties owed to the magistrate. Then I recalled the afternoon we spent chasing sheep through the examination rooms while the keeper went to ask if his orders extended to livestock.
 
-I award the first place. Kindly tell me how you came to leave so much room in the middle.
+First place. Under Earth a gate keeper holds his ground. I have seldom seen so much ground held with so little ink. Kindly tell me how you came to leave all that room in the middle.
 
 ## For the attention of parents | a quack's leaflet
 Lies: empire, Donglin | stall

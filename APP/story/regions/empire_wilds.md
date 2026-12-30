@@ -4,7 +4,7 @@ Then what one sees, what people say, what one lives on and eight spots in there.
 ## The Umbrella Brakes
 Xiazhou | wood | 1 | up the runnels behind the umbrella works
 See: Rain runs down each bamboo stem into a little clay cup. A woman of 90 goes ahead with a spoon, tasting for the sweet cups and tipping the rest away.
-Said: Brides come up for sweet bamboo water to serve their new mothers at tea. One groom went up alone to save his bride the walk. A boar got him where the cups stand thickest.
+Said: Brides serve sweet bamboo water to their new mothers. A cup filled to the lip asks the old lady to stay where she is. Half a cup leaves room for her under the bridal roof. A boar will come for the dregs.
 Live: Drink from the cups, roast shoots and sleep under the split culms. Straight lengths fetch good money for umbrella ribs.
 - The Bent Acre: a rope holds down a hundred bamboo tops and a rat has eaten halfway through it.
 - Hen Yard: a runaway cook feeds six laying hens here and trades eggs for news of the works.
@@ -18,7 +18,7 @@ Live: Drink from the cups, roast shoots and sleep under the split culms. Straigh
 ## The Standing Plumes
 Wufeng | open | 1 | over the lip of the bowl and down through the broom grass
 See: Grass grows waist high between pillars of smoke from last winter's fires. A paper maker pokes a sheet into one and pulls it out the colour of a smoked duck.
-Said: The Audit buys smokeproof paper tested here. Grass cutters take the short way through the thin plumes with wet towels over their faces. Old Wen took a nap in a clear patch and a fresh fire smothered him.
+Said: The Audit buys paper that will stand the smoke. Old Wen died proving a sheet fit for the archive. The widow took it to the red hall with his last cough on it. They heard it through the lid of the box.
 Live: Gather grass seed and quail eggs, draw water from badger springs and sleep in turf huts. Sell bundles of broom grass.
 - Examination Eyebrows: a bald woman paints eyebrows on candidates with soot that lasts through three days of examinations.
 - The Low Burn: a line of red embers eats its way under the turf towards the huts.
@@ -32,7 +32,7 @@ Live: Gather grass seed and quail eggs, draw water from badger springs and sleep
 ## Temple Spar Hills
 Heshan | wood | 1 | past the last shrine and along the charcoal sled ruts
 See: Rows of cedars carry the names of temples that want new rafters. Two stout nuns are moving a board from a crooked tree to a straight one while a carpenter eats his lunch.
-Said: Temple kitchens send people here for fallen branches and mushrooms. The carpenter who cut a spar for two temples died between the logs when both teams of oxen started home at once. His saw still cuts well.
+Said: The two temples share a carpenter. Each paid for the whole spar. When the oxen pulled him apart the abbots met in the middle and agreed to a common kitchen. His wife draws a wage from both.
 Live: Fill gourds at the hillside cisterns, eat chestnuts and sleep in bark lean-tos. The temples buy resin for incense.
 - The Short Span: a roof frame rests on trestles while a carpenter tries to stretch it with Wood qi.
 - Custard Spring: yellow pollen covers a deep pool where a monk cools jars of egg custard.
@@ -46,7 +46,7 @@ Live: Fill gourds at the hillside cisterns, eat chestnuts and sleep in bark lean
 ## The Velvet Commons
 Luming | open | 1 | through a breach in the imperial deer fence
 See: Red deer stand belly deep in clover among stone officials from the tomb road. A broad man with a pruning hook clips the clover round each official's feet to make a bed.
-Said: Tomb sweepers come for shed antlers to sell to doctors. A palace huntsman died here last spring when he put on a pair to show his friends how near he could get to the herd.
+Said: Tomb sweepers sell shed antlers to doctors. The palace huntsman who wore a pair to creep up on the herd got a spear through him. His widow draws a keeper's allowance for the stag he brought home.
 Live: Follow does to drinking pools, snare hares and sleep under the stone sleeves. Sell clover hay to the imperial stables.
 - The Kneeling Minister: a stone lap holds peaches left by a gardener hoping for a palace appointment.
 - Buck Wall: a stag rubs its antlers against the last sound post of the inner fence.
@@ -60,7 +60,7 @@ Live: Follow does to drinking pools, snare hares and sleep under the stone sleev
 ## The Divided Flood
 Sanhui | water | 2 | by skiff up either side of the river wall
 See: Beyond the end of the wall two floods run side by side through flooded fields. Fish jump clear of the brown water and land in the green with a sound like frying onions.
-Said: Netters work in pairs because each river tries to drown anyone wet with the other. Two sisters made a fortune selling fish fried in midair. Their father reached across for the pan and went under.
+Said: A netter wet with either river will drown in the other. Two sisters fry their catch in midair. Each bank sent a man to collect the cooking duty. Neither will reach across for the pan.
 Live: Drink rain caught in lotus leaves, trap eels and sleep on raised threshing floors. Sell the fried fish wrapped in rushes.
 - The Dry Stripe: a strip of bare mud between floods widens each time the wall guard beats his drum.
 - Brown Ferry: a blind boatwoman takes passengers across one flood and supplies dry clothes for the other.
@@ -88,7 +88,7 @@ Live: Spring water collects in quarry cuts. Eat rock pigeons, sleep under proppe
 ## The Goose Quilts
 Luoyan | water | 2 | out across the marsh on bundles of tied rushes
 See: Drifts of goose down lie across the pools, thick enough to keep the rain off the water. A punt moves under one drift with only the tip of a pole showing.
-Said: Quilt makers send one swimmer and one pole hand for each bale. A palace buyer stepped on what looked like a white bank. The down closed over him and the swimmers found only his cap.
+Said: One swimmer and one pole hand can bring in a bale for a quilt. The palace buys by the capful since a buyer vanished through a white bank. His cap came up full. The swimmers keep it for the measure.
 Live: Dip water under the down, bake water chestnuts in clay and sleep on willow platforms. Clean feathers pay for winter rice.
 - The Goose Citadel: a nesting goose taller than a pony has built over a punt full of provisions.
 - Black Mirror: an oil slick keeps one pool clear and a feather buyer is skimming it off.
@@ -102,7 +102,7 @@ Live: Dip water under the down, bake water chestnuts in clay and sleep on willow
 ## The Saddle Drifts
 Jiubao | snow | 2 | along the lee of the wall on snowshoes
 See: The wind heaps snow into the shape of saddled horses over the bones of remounts. A living mare noses each white muzzle in turn and moves on to the next.
-Said: Fort farriers go out in pairs for horseshoes because the army pays for iron by weight. One smith pulled a bit from a frozen jaw and the whole string of horses bolted over him.
+Said: A farrier gets paid by weight for army iron. One smith brought in a bit with the jaw still shut on it. The captain made him lead the whole frozen string past the pay chest for inspection.
 Live: Melt clean snow, stew ptarmigan and sleep in empty fodder bins packed with straw. Sell sound tack to levy riders.
 - The Bit Heap: a heap of bridles rattles as buried horses turn their heads towards the evening trumpet.
 - Tailor's Trench: a one-armed veteran quilts saddlecloths into coats and needs someone to hold the layers flat.
@@ -116,7 +116,7 @@ Live: Melt clean snow, stew ptarmigan and sleep in empty fodder bins packed with
 ## The Cup Dunes
 Huangjing | sand | 2 | downwind from the well along the exposed ribs
 See: Thousands of shells big enough to bathe in stand upright in the yellow sand. At dawn each holds a mouthful of fresh water and the prints of a dozen little feet.
-Said: Caravan scouts go in pairs to turn shells towards the dew for the next crossing. A dealer tried to take a whole shell home. It shut on his waist when the sun went down.
+Said: Caravan scouts turn the shells up to catch dew for the next crossing. The man who took a whole shell home got as far as sundown. Pay his widow at the post. She holds the water rights as far as his belt.
 Live: Collect dew, roast dune rats and sleep beneath broken shells. Apothecaries buy the pink lining ground fine for sore stomachs.
 - The Pink Mill: a woman grinds shell between two ribs and pays in powder for a turn at the work.
 - The Full Cup: one shell holds enough water for a caravan and closes at the first splash.
@@ -130,7 +130,7 @@ Live: Collect dew, roast dune rats and sleep beneath broken shells. Apothecaries
 ## The Camphor Windfalls
 Zhangmu | wood | 2 | over the stumps and into the belt of fallen trees
 See: Great trunks lie across each other three deep. Through the gaps beneath them a line of ghosts in mourning clothes advances each time a woodcutter carries a load of camphor away.
-Said: Coffin makers pay pairs of sawyers to clear the windfalls. Ghosts cannot cross fresh camphor. The last man to saw through a whole trunk alone met everyone he had buried in cheap pine.
+Said: Fresh camphor stops a ghost. Coffin makers who sold pine at the camphor price hire a man with a green branch to stand behind them while they saw. He names his fee halfway through the trunk.
 Live: Take water from root holes, gather tree ears and sleep on the broad trunks. Sell fragrant shavings to keep ghosts out.
 - The Narrow Wake: a funeral party balances a pine coffin on a single strip of fresh bark.
 - The Pale Knot: a face in the grain opens its mouth wider with each stroke of a plane.
@@ -144,7 +144,7 @@ Live: Take water from root holes, gather tree ears and sleep on the broad trunks
 ## The Cloud Spill
 Qianjie | height | 3 | across the waste chutes below the upper sect kitchens
 See: Cold porridge falls out of the clouds in lumps the size of houses. Each lump floats until a bird pecks through the skin, then the whole meal drops into the gorge.
-Said: Loose cultivators catch sect rice in nets before it hits the rocks. A woman who could carry six porters up the stair tried to catch a whole breakfast. Her carrying pole sticks out of the gorge floor.
+Said: A grain caught in a net still belongs to the Granary. Once it strikes rock a loose cultivator may eat it. A woman who carried six porters up the stair wears a flat stone on her head. She eats very well.
 Live: Catch rain in bowls, skim rice from ledges and sleep in sideways cracks. Dried sect porridge sells to candidates for the climb.
 - The First Serving: a kitchen novice lowers a basket for the silver that buys tomorrow's clean scraps.
 - Chopstick Crag: two giant bamboo poles pinch a rope bridge against the cliff face.
@@ -158,7 +158,7 @@ Live: Catch rain in bowls, skim rice from ledges and sleep in sideways cracks. D
 ## The Dayless Pines
 Wuying | wood | 3 | beyond the last lamp along the buried lamp oil pipe
 See: Shadows cast out of the Bright Province lie folded in the pines like black washing. One slips down over a deer and the deer begins to walk upright in a clerk's measured steps.
-Said: Spirit cultivators go in to fetch shadows for people who want their secrets back. Three went after a magistrate's shadow last year. It put them in wooden collars and marched them into a bog.
+Said: Ask for a lost shadow at the charcoal sheds. The spirit cultivators work there after dark. Three went after a magistrate's shadow and it marched them into the bog in collars. The shed men burnt their cups.
 Live: Drink from the pipe springs, gather pine nuts and sleep inside a ring of lamps. Sell pitch to the town lamplighters.
 - The Bent Desk: a shadow writes confessions on birch bark with the hand of a sleeping hunter.
 - Noon Laundry: a laundress boils shadows out of clothes and bottles them for their original owners.
@@ -172,7 +172,7 @@ Live: Drink from the pipe springs, gather pine nuts and sleep inside a ring of l
 ## The Salt Blossoms
 Yanpu | open | 3 | inland across the pans that the salt office abandoned
 See: White fans of salt unfold across the plain whenever sweat hits the crust. A cultivator walking barefoot leaves a row of flowers behind her, each as sharp as a butcher's cleaver.
-Said: Metal cultivators harvest whole fans for the palace armourers. The best cutter on the shore sneezed into his sleeve on a hot day. They brought him home in the basket he used for petals.
+Said: Metal pupils cut whole fans for the palace armourers. The shore women use wet cloth over the nose. The pupils call that a fishwife's veil. They put it on when the master goes back up the path.
 Live: Catch rain above the crust, eat plover eggs and sleep in clay sheds. Wrap salt petals in felt for sale.
 - The Dry Bath: a stout cutter rolls in rice flour to soak up sweat before crossing the beds.
 - The White Hedge: a wounded ox has grown a fence of blades round the only cart out.
@@ -214,7 +214,7 @@ Live: Catch rain in sailcloth, spear mullet and sleep on high reefs. Sell rubbin
 ## The Marching Ice
 Hanwan | snow | 4 | over the frozen bay behind the palace ice cutters
 See: Square holes cut in the ice advance across the bay in ranks. Each time a hole moves, a block of ice rises behind it with whatever was swimming underneath frozen inside.
-Said: Palace houses send whole companies for blocks containing live seals to release at banquets. Last winter the holes turned towards shore. Eleven cultivators stand frozen in a row with their ropes still taut between them.
+Said: At a palace banquet the guest who frees a seal from the ice must find a post for the man who cut the block. Eleven cultivators stand frozen in a row offshore. Their sponsors send warm clothes each winter.
 Live: Melt snow, eat seal meat and sleep in huts of stacked ice. Sell clear blocks containing flowers to palace stewards.
 - The Rear Rank: a veteran taps the ice with a spear to steer a hole towards his fishing net.
 - The Banquet Table: a steward sets places on a slab while his guests thaw out underneath.
@@ -228,7 +228,7 @@ Live: Melt snow, eat seal meat and sleep in huts of stacked ice. Sell clear bloc
 ## The Falling Barracks
 The Iron Gate | height | 4 | up the wall stairs to the crags above the river bend
 See: Forts built into the cliffs break loose at dawn and fall towards the river. At the evening muster they climb back into their sockets, dragging trees and boats up with them.
-Said: Military houses send cultivators to recover the bronze command seals from the forts. A captain who could lift the city gate held one fort up for half a day. His company needed another hour.
+Said: The captain held a falling fort up for half a day. His company got the bronze command seal away first. They needed another hour for the men. The seal has since been awarded a higher rank.
 Live: Fill skins at cliff springs, gather eagle eggs and sleep in empty sockets by day. Sell bronze fittings to army smiths.
 - The Upward Beach: river gravel streams up a cliff towards an open drain in a rising kitchen.
 - The Spare Socket: a company of veterans builds a timber brace across a fort's empty resting place.
@@ -256,7 +256,7 @@ Live: Catch cloud drips, gather stranded crabs and sleep in cliff clefts above t
 ## Glass Onion Flats
 Slagmouth | sand | 2 | past the last furnace and down the dry watercourse
 See: The desert lens has passed over the sand here. Round shells of glass lie one inside another where the beam stood still. A woman in felt boots prises them apart with a wet feather.
-Said: Spectacle grinders come in pairs for the clear centres. One watches the shadow of the lens on the far bank. The last man to do both jobs left two little pools of brass where his buckles fell.
+Said: One spectacle grinder cuts the clear heart. His mate watches the shadow across the flats. The guild gives a widow two brass buckles melted down into a little sun if her man tried to earn both wages.
 Live: Draw water from the spring under the bank, dig onions and roast sandgrouse. Sleep in the clay culvert and sell glass bowls to the watch.
 - The Long Peel: a strip of glass curls across the track and springs straight when a boot breaks the tip.
 - Dust Baths: sandgrouse leave little dishes in the dust on their way to drink at sundown.
@@ -270,7 +270,7 @@ Live: Draw water from the spring under the bank, dig onions and roast sandgrouse
 ## Long Straw Bottom
 Gilt | open | 1 | down the procession hill and along the ditch to the wild rye
 See: Heads of rye brush the chin of a mounted man. A procession elephant stands knee deep in the crop while four gilders pull fresh straw through a rent in its belly.
-Said: The gilders cut here because a single stalk will reach from tusk to tail. Their foreman rode in to catch the cutters sleeping. His mare stepped into a badger hole and he broke his neck.
+Said: A stalk long enough to gild an elephant from tusk to tail earns a day off the road levy. The foreman measures from the end of the trunk. The cutters are saving up to buy a shorter elephant.
 Live: Grind rye between stones, drink from the ditch spring and sleep in a hollow stack. Sell unbroken stalks by the armful to the elephant men.
 - The Great Stack: a dry passage through last year's rye ends beside a spring and a pair of grinding stones.
 - Mud Apron: badgers have thrown up enough yellow clay outside their holes to plaster a cottage.
@@ -298,7 +298,7 @@ Live: Drink from pools left by roots, boil acorn meal and catch wood pigeons. Sl
 ## Paper Maidens
 Inkstone Row | water | 1 | by punt through the willows below the examination cells
 See: Burnt paper catches on the reed heads. From the bank each clump looks like a woman in mourning. Punt girls take off their hats to pass among them without tearing the sheets.
-Said: Tutors buy scraps with corrections on them to see what the examiners like this year. A tutor who leant out for a whole essay caught his sleeve on a punt pole and drowned under the boat.
+Said: Tutors pay for scraps of marked essays. Red strokes that run uphill mean the examiner is taking pupils. A dot at the top says his wife keeps the purse. A wet scrap can cost a family a wasted journey.
 Live: Dip water above the reed bed, gather water chestnuts and set eel pots. Bed down in the punt shed and sell clean paper margins.
 - The Sorting Floor: a roof of overturned punts keeps a spring, two eel pots and a chestnut heap dry through rain.
 - Rat Library: water rats line their burrows with the thick ninth sheets that candidates bring from home.
@@ -312,7 +312,7 @@ Live: Dip water above the reed bed, gather water chestnuts and set eel pots. Bed
 ## Hound Melons
 Jade Law City | open | 2 | along the canal bank below the butchers' outfall
 See: Green melons trail down the banks into the red shallows. Watch hounds pull at their leads because each ripe fruit smells exactly like the last person who touched it.
-Said: Warrant runners come in twos to practise following a scent among the vines. A fugitive rubbed his hands over a cartload of fruit. The pack pulled the younger runner under the wheels when the cart set off.
+Said: A warrant runner rubs the wanted man's scent on a melon and lets the hounds practise. One fugitive had his hands on a whole cartload. The younger runner is still following the harvest to market.
 Live: Fill a gourd at the hillside spring, eat melons and snare hares. Sleep in a disused lime shed and sell dried rind to the kennels.
 - The White Roof: a spring feeds a patch of sweet melons behind a sound shed with a raised plank floor.
 - Hare Seats: the hares flatten circles in the vines and bolt downhill at the first rattle of a chain.
@@ -340,7 +340,7 @@ Live: Catch mullet, boil rush shoots and drink from the garden drain above the t
 ## Peach Stone Downs
 Off Duty | open | 1 | over the orchard wall at the last guarded bend
 See: Peach stones crunch underfoot all the way up the slope. On the crest a row of retired guards sits facing away from the road with their hands cupped behind their ears.
-Said: Old captains bring recruits here to learn the sound of cavalry on the move. A deaf captain took a herd of wild ponies for the palace escort and went down to take the salute. They trampled him flat.
+Said: The army teaches the sound of cavalry here. A deaf captain puts each recruit's chin on a peach stone and asks how many. He was passed over for a hearing man who took the palace escort for wild ponies.
 Live: Eat wild peaches and partridge eggs, drink at the horse trough and sleep in the turf stable. Carvers buy large stones for miniature boats.
 - The Partridge Stall: a spring runs through a covered stall beside a thicket of peaches full of nesting partridges.
 - Rolling Ground: wild ponies roll here after drinking and leave long black hairs for bow makers.
@@ -354,7 +354,7 @@ Live: Eat wild peaches and partridge eggs, drink at the horse trough and sleep i
 ## Bitter Kettle Gorge
 Second Pouring | height | 3 | up the tea pickers' steps beyond the last cultivated terrace
 See: Wild tea grows out of cracks in a cliff above the river. Jets of boiling water sweep the face in turn, opening the leaves on the bushes from the bottom up.
-Said: Cultivators climb between jets for buds that will stay shut through a whole day's surrender talks. One could hang by a finger for three nights. The river crew found him boiled pink inside his lacquered climbing coat.
+Said: A bud stays shut through a whole day's surrender talks. One on the victor's table buys another night for the garrison. Three nights running our men saw the same bud. The climber had died in the jets.
 Live: Drink cold spring water, roast chestnuts and trap rock doves. Sleep beneath the lip of the upper terrace and sell unopened buds to officers.
 - The Cool Lip: chestnuts fall into a cold spring beside a deep recess floored with dry tea cuttings.
 - Dove Holes: rock doves fly out of the cliff a few breaths before each jet breaks through.
@@ -368,7 +368,7 @@ Live: Drink cold spring water, roast chestnuts and trap rock doves. Sleep beneat
 ## Bear Comb Cliffs
 Ladder End | height | 2 | by honey boat to the ledges beyond the burial ladders
 See: Claw marks run up the cliff in parallel rows. Below each flowering tree a basket hangs from a long rope and a mourner beats the bottom with a spoon.
-Said: Families send two mourners to each tree to keep bears away while the coffin bees feed. A bear learnt to pull up the noisy baskets. It ate an uncle who had tied himself in for safety.
+Said: Two mourners guard the coffin bees at each tree. The nearer kin takes the noisy basket. After a bear hauled an uncle up by his belt the family found a branch of poorer cousins a whole generation nearer.
 Live: Collect rain in the stone basins, gather figs and fish from the lowest ledge. Sleep in the basket cave and sell clean wax to glovers.
 - Basket Cave: spare baskets make snug beds above a rain pool where ripe figs fall through a hole in the roof.
 - The Hairy Oak: black bears rub against the bark on their way up from the dens below.
@@ -382,7 +382,7 @@ Live: Collect rain in the stone basins, gather figs and fish from the lowest led
 ## Mulberry Shingle
 Under the Eaves | stone | 1 | under the bridge and up the stony bed of the side stream
 See: Mulberries stain the stones purple for half a mile. Beneath the trees beggars sit in pairs with their eyes shut while silk porters carry an empty sedan over the shingle.
-Said: Shopkeepers hire listeners who can tell a rich passenger from a thin one with heavy luggage. A porter went barefoot to make the test harder. A pit viper struck his ankle and he died before they reached the bridge.
+Said: Shopkeepers hire ears for the shingle. Quick light steps behind a heavy tread mean a rich man with a porter. A porter who goes barefoot gets offered tea at the best door. Watch for pit vipers.
 Live: Drink from the side stream, eat mulberries and catch crayfish under stones. Sleep in a sedan shell and sell clean leaves to silk growers.
 - The Split Sedan: a discarded sedan opens into two dry bunks beneath fruiting trees beside a stream full of crayfish.
 - Warm Stones: pit vipers come out of the bank at dusk to lie on the last sunlit slabs.
@@ -410,7 +410,7 @@ Live: Follow the trickle to drinking water, gather chestnuts and net cave fish. 
 ## Quilt Grass Marsh
 Hourglass Yard | water | 2 | down the sick house drain to the broad beds of white grass
 See: White seed heads drift over the pools in sheets. A bed porter holds a quilt cover open to the wind while his wife picks the sharp brown seeds out of the stuffing.
-Said: Nurses send pairs of porters for free bedding when the seven rows fill up. A porter lay down on a raft of grass to try his new bolster. The raft came apart and the wet quilt held him under.
+Said: When the seven rows fill up the nurses send for grass quilts. A patient who brings bedding gets in first. The porters sell places by laying a bolster out on the wet raft. Test it with a pole.
 Live: Drink from the gravel spring, spear frogs and dig lotus roots. Sleep in a roofed drying rack and sell soft grass down to bed porters.
 - The Lotus Bedstead: a thatched platform stands over a gravel spring among lotus beds thick enough to walk on.
 - Frog Choir: hunters follow the loudest croaks to bullfrogs as wide as a sick house dinner plate.
@@ -424,7 +424,7 @@ Live: Drink from the gravel spring, spear frogs and dig lotus roots. Sleep in a 
 ## Thunder Hen Hills
 Dry Barn | open | 2 | over the tax fields and up the bare ridges behind the corn
 See: Wild hens scratch gold dust out of the earth where lightning has struck. Gleaners spread their rented black cloths downhill and wait for the birds to kick the dirt towards them.
-Said: Gleaners work in pairs because one must watch the hens. They flatten themselves just before a strike. Two brothers bent over a handsome nugget missed the signal and their mother got back one sheet of black glass.
+Said: The hens flatten before a strike. Two brothers sold the signal to a Lightning tutor. He can now tell when a bolt will fall with his eyes shut. A hen sits under his robe and pecks his knee.
 Live: Drink from the chalk spring, gather wild grain and take hens' eggs. Sleep under the chalk shelf and sell gold dust folded in corn husks.
 - Chalk Shelf: a spring seeps into a sheltered hollow where wild grain grows right up to a dry sleeping ledge.
 - Dust Hollow: a cock pheasant drives the smaller hens off a patch of exceptionally rich yellow dirt.
@@ -452,7 +452,7 @@ Live: Catch rain in sailcloth, pry off mussels and take gulls' eggs. Sleep in th
 ## Porous Hills
 Well of Three Prices | stone | 2 | up the dry bed behind the water stalls
 See: Water squirts out of the hillside wherever a mule puts a foot down. Two men follow with jars and a third runs ahead to turn the mule uphill again.
-Said: Water sellers take a partner to pull them clear if a hollow breaks underfoot. A woman who supplied the post stables went through with both her mules. The well gave muddy water for a year.
+Said: The post buys water by the mule load. After a hollow took a woman and both mules the next well ran brown for a year. Its keeper still claims the load. The post wants the mules to sign for it.
 Live: Drink from hoofprints, roast rock doves and sleep in the dry upper caves. Sell light porous stone for scouring well buckets.
 - Mule Parade: a lame driver lends his mule for half the water it treads out.
 - Dove Flue: rock doves nest up a shaft where a narrow man can climb on the nest ledges.
@@ -466,7 +466,7 @@ Live: Drink from hoofprints, roast rock doves and sleep in the dry upper caves. 
 ## Split Elm Common
 Bare Board | wood | 1 | along the cart marks to the first forked elms
 See: Between the elms lie long pale strips of bark. A woman with flour up to her elbows peels the soft lining off each strip and leaves the rest for fuel.
-Said: Cooks grind elm bark into meal for cheap dinners on the witnessing bench. The county forester took an axe to a tree that had been stripped all round. The two halves fell in different directions and one got him.
+Said: Cooks stretch the meal for the witnessing bench with elm bark. An honest witness gets a second helping. A hungry man soon learns to leave room in his story for a question from the bench.
 Live: Take water from the ditch head, bake elm cakes and sleep in thatched saw pits. Linen weavers buy straight limbs for loom frames.
 - Cake Pit: a dry roof covers a clay oven beside a spring and a bank of edible lilies.
 - Half Crown: a forester pays in meal for help bracing the last limb over his father's grave.
@@ -480,7 +480,7 @@ Live: Take water from the ditch head, bake elm cakes and sleep in thatched saw p
 ## Cold Bit Flats
 The Iron Gate | open | 2 | downriver on the bank opposite the wall
 See: Loose cavalry horses graze among the willows. Ice hangs from the bits in their mouths and the grass crackles underfoot for yards behind each animal in the summer heat.
-Said: Smiths try new bits here because iron from the gate stays cold even in a horse's mouth. Levy riders go in pairs to catch the horses. A corporal got his tongue stuck demonstrating the fault and the mare took fright.
+Said: Gate iron stays cold in a horse's mouth. A levy rider buys a cold bit to bring a sweating horse through inspection. The corporal tries it with his tongue. Stand clear if the mare turns her head.
 Live: Boil river water, dig silverweed roots and sleep in felt shelters left by the levy. Smiths buy broken bits back by weight.
 - The Bridle Thaw: a smith offers a warm coat for help holding a steaming kettle beneath a stallion's chin.
 - Sorrel Crossing: a mare with a white foot leads the herd across a firm gravel ford.
@@ -508,7 +508,7 @@ Live: Drink from sand springs, gather lotus nuts and sleep on reed stacks. Punt 
 ## Heel Clay Downs
 Change of Shoes | open | 1 | over the stile where the post runners leave their sandals
 See: Red clay clings to the feet in thick pads. On the brow of each hill a row of travellers sits facing the next hill and scrapes with broken tiles.
-Said: Cobblers come for clay to take the shape of customers' feet. A post runner tried to make up lost time by sliding down on his heels. He went under a hay cart at the foot.
+Said: Cobblers take clay moulds of rich men's feet. A post runner paid for the prefect's pair to stamp a muddy track up to the broken bridge. The road gang came out the same afternoon.
 Live: Draw water from hillside drains, catch quail and sleep in turf sheds. Cobblers pay for fine clay kept damp in leaves.
 - Runner's Cot: a turf shed has a spring in its floor and a patch of yams against the sunny wall.
 - Lace Market: an old soldier plaits straw laces with his toes and wants a partner to collect the money.
@@ -564,7 +564,7 @@ Live: Drink from rock basins, trap marmots and sleep inside horizontal drill gal
 ## Razor Fern Gully
 Whetstone | stone | 3 | up the stream that turns grey below the grinding sheds
 See: A broad belt of ferns covers the gritstone. Cut fronds slide down the slope and shave a strip of bark off every tree they pass on the way to the water.
-Said: Sword cultivators hone their blades here because a fern laid on the edge splits lengthwise if the work is good. The fencing tutor who cut a path for his pupils started a slide that shaved the hill down to rock.
+Said: A fern splits lengthways on a good sword. The tutor failed a girl who split it with the back of hers. She teaches down the gully now for a bowl of rice. Take the lower path. The upper one slid.
 Live: Dip water above the grit beds, roast river mussels and sleep in bare cliff hollows. Sell fine grit in bamboo tubes to polishers.
 - Polisher's Nook: a deep recess above a spring has mussel beds below and dry driftwood stacked inside.
 - Brass Knees: a squat armourer fits brass guards to kneeling swordsmen and buys back any that split.
@@ -578,7 +578,7 @@ Live: Dip water above the grit beds, roast river mussels and sleep in bare cliff
 ## Burr Cotton Waste
 Bandage | open | 1 | past the bleaching lines to the fields gone wild
 See: White cotton catches on every thorn. A man with both arms bound to his sides walks slowly through the bushes while his daughters pick the clean tufts off his back.
-Said: The Mang guides gather cotton to weave fine blindfolds for the gorge crossing. A bleacher carrying a pan of coals to warm her hands set the waste alight. They found her by the handle.
+Said: The Mang buy cotton for blindfolds. A judge who crosses blind may hear a case about the gorge as a stranger to it. His bearers have to go round by the long road if they want to give evidence.
 Live: Collect dew on cloth, dig wild carrots and sleep in disused drying lofts. Sell clean cotton by the armful to wound dressers.
 - East Loft: a sound ladder reaches a dry loft beside a rain butt and a field of self-sown beans.
 - Hare Combs: narrow runs through the thorns leave soft brown hare fur ready for the taking.
@@ -592,7 +592,7 @@ Live: Collect dew on cloth, dig wild carrots and sleep in disused drying lofts. 
 ## Bitter Bark Slopes
 Fever Fence | wood | 2 | round the outer fence and up the medicine gatherers' path
 See: Long tongues of bark hang from the trees. A sick man chews one end while his wife chalks a mark where the next household's share begins.
-Said: Bark cutters go in pairs because the bitter sap brings on a sleep so deep that the sick wagons take you for dead. A cutter working alone woke in the lime trench after the second load went in.
+Said: Bitter sap puts a cutter deep enough under for the sick wagons to take him for dead. His mate must answer for him at the lime trench. A debtor here picks his partner more carefully than his bride.
 Live: Drink from uphill springs, gather walnuts and sleep in open watch huts. Physicians pay for bark dried out of the sun.
 - Nut Watch: a hut roofed in split bamboo stands over a spring among bearing walnut trees.
 - Red Muzzles: deer lick the sap below fresh cuts and lie asleep within reach of hunters.
@@ -620,7 +620,7 @@ Live: Catch rain in sail folds, prise oysters off wrecks and sleep in stranded d
 ## Drumskin Banks
 Knock | stone | 2 | along the river where the paving gives way to hollow rock
 See: The bank shakes under each passing cart. Round patches of stone rise and fall like drumskins and small pebbles bounce across them into baskets set at the edges.
-Said: Pairs of gravel sellers take turns stamping and catching the round stones that fetch most for courtyard paths. One man hired a levy squad to march across. The bank split and took him and the front rank.
+Said: Stamp and catch the round stones for courtyard paths. One dealer hired a levy squad. The bank took the front rank. Their village has asked for a path to the shrine laid at the proper marching distance.
 Live: Fill pots at gravel springs, net barbel and sleep under the high bank. Guests at Nine Doors buy distinctive stones to mark the rooms where they sleep.
 - Barbel Roof: a shelf above a clear spring shelters a stranded fishing net and a deep pool of barbel.
 - Water Shrew Steps: tiny wet tracks lead into a crack where shrews pile the shells of river snails.
@@ -634,7 +634,7 @@ Live: Fill pots at gravel springs, net barbel and sleep under the high bank. Gue
 ## Crooked Pile Reach
 New Quay | water | 2 | out along the tidal creek below the northern lighthouse
 See: Lines of driven timber curve away into the flooded meadows. A boatman hooks a mooring ring and the whole row bows towards him until the last post springs free.
-Said: Quay builders send two hands in a boat to fetch back the piles the river rejects. A carpenter lashed his boat to a post for dinner. The post went home to the bottom and took him with it.
+Said: Two quay hands fetch back each pile the river rejects. A returned post still earns the builder his fee if it stands at inspection. Ask for the carpenter who knows when the inspector has his lunch.
 Live: Draw water from meadow wells, catch tench and sleep in stranded barges. The quay office buys back iron rings with the stamp intact.
 - Meadow Barge: a dry grain hold opens on a well bank thick with beans sprouting from spilled cargo.
 - Tench Lane: tench root among the submerged posts and send up bubbles that betray the largest shoals.
@@ -648,7 +648,7 @@ Live: Draw water from meadow wells, catch tench and sleep in stranded barges. Th
 ## Chalk Fish Shoals
 Brushwater | sand | 1 | a day up the dry river past the last pool that charges for a drink
 See: White fish bones stick out of the banks in layers. A thin monk rubs a fin across a sheet of red paper and holds the result up beside a drawing of a cloud.
-Said: Painters grind the bones for the fine white tips of waves. A brush seller dug a whole fish out from under the road last spring. The road came down on him with the afternoon caravan on it.
+Said: Court painters grind the bones for the tips of waves. A fish dug out whole must go to the Office of Things Found. Break the tail first and it goes straight to the colour shop. Dig well clear of the road.
 Live: Draw water from the caravan well, roast desert onions and sleep under the stone troughs. The monks buy intact fins to print scales on dragons.
 - The Buried Tail: a fin sticks through the road and a carter offers his spare spade to anyone who will shift it.
 - Hare Scrapes: long ears show above the pits where hares dig for onions in the cool of evening.
@@ -676,7 +676,7 @@ Live: Collect seep water in a bowl, bake wild garlic with chestnuts and sleep in
 ## Split Oak Bottom
 Bark | wood | 2 | two days down the stream that takes the red wash from the tanning pits
 See: Lightning has opened a long strip of oak wood down the middle. Each tree has a wet half and a dry half. Red hides stretch between the halves on pegs of antler.
-Said: Roof stitchers leave hides here to stretch as the trees spring apart after rain. A tanner went between the halves to fetch his awl in a dry spell. His mates had to wait for rain to get him out for burial.
+Said: The oaks stretch hides for roof stitchers after rain. In a dry spell the halves shut tight. A tanner left his awl between them. His guild made him stand watch all winter over the master's mark on the haft.
 Live: The tributary runs clear above the hides. Trap crayfish, sleep on the bark loft and carry oak galls back to sell to ink makers.
 - The Narrow Fork: a woman offers a new roof to anyone who can wedge the trunk open before her hides tear.
 - Crayfish Stair: each little fall has a deep pool beneath it with crayfish tucked under the lip.
@@ -690,7 +690,7 @@ Live: The tributary runs clear above the hides. Trap crayfish, sleep on the bark
 ## Snag Grass
 Long Tether | open | 2 | two days across the turf following the scraps of silk caught on thorns
 See: Loose kite lines comb the long grass flat in great arcs. A man lying on his stomach pushes a pair of shears ahead of him on the end of a bow.
-Said: Wool crews come in pairs to shear sheep tangled in fallen lines before the next high wind. Last autumn a ram went up with both shearers. The ram landed in a hayrick and the men struck the yard wall.
+Said: Wool cut off a sheep caught in the fallen lines belongs to the finder till the next high wind. After that the kite men claim it as freight. Last autumn a ram flew home with both shearers.
 Live: Drink at the turf spring, roast ground squirrels and sleep in the empty lambing folds. Bowyers buy sound lengths of silk cord.
 - The Moving Fence: a dozen trapped ewes are dragging a taut line towards a camp of sleeping wool sorters.
 - Squirrel Town: ground squirrels sit on their mounds chewing the knots out of a fallen officer's kite.
@@ -746,7 +746,7 @@ Live: Catch rain in clay pans, boil stranded prawns and sleep in the turf granar
 ## Thin Bamboo Hollow
 Backstage | wood | 1 | a day down the wet steps and along the stream behind the wagon sheds
 See: Sun through thin bamboo throws stripes across a white cliff. A leather magistrate ten feet tall bows on the rock face whenever a man on the opposite bank bends his knees.
-Said: Puppet players try out their new figures here before paying for a screen. A player carried his tiger across the ford above his head. A real tiger followed him into the canes and the troupe got the leather one back.
+Said: Puppet players try a new figure here before they pay for a screen. A real tiger followed a leather one into the canes. The guild fined the player for putting on a beast show with a Puppetry licence.
 Live: Drink upstream, dig bamboo shoots and sleep in the players' shelter. Straight fine canes sell by the bundle for working the joints of puppets.
 - The Judge's Knees: a player offers supper for help making his magistrate kneel without his trousers falling off.
 - Striped Ford: tiger prints cross the mud twice and a fresh kill lies under the far bank.
@@ -760,7 +760,7 @@ Live: Drink upstream, dig bamboo shoots and sleep in the players' shelter. Strai
 ## Guest Mat Ridge
 Everybody's Yard | height | 2 | two days up the mountain behind the houses that face the free bridge
 See: Long strips of sedge hang drying from the rocks. Below them two families are cutting towards each other across a green saddle, each with a breakfast pot already on the boil.
-Said: The families compete to lay the first new sleeping mats in the yard before the pass closes. Two cutters tried to save a day by sliding their bundles down a snow gully. The snow took them all the way to the river.
+Said: The family that lays the first new mat in the yard may put up the governor's party all winter. Two cutters slept on their bundles at the head of the snow gully. Both families got a bill for lodging.
 Live: Draw water from the saddle spring, dig lily bulbs and sleep in the cutters' lean-to. The households pay extra for sedge long enough for tall guests.
 - The Breakfast Line: both cooks offer double portions to anyone who will cut for their side until sunset.
 - Marmot Seats: marmots sit upright on stones above a maze of burrows that break a running cutter's ankle.
@@ -774,7 +774,7 @@ Live: Draw water from the saddle spring, dig lily bulbs and sleep in the cutters
 ## Hot Pebble Runs
 Towel Street | stone | 2 | two days round the outer lip of the crater along the burn doctors' path
 See: Hot springs roll red pebbles down narrow channels in the rock. Women in wooden clogs catch them in long spoons and tip them into padded baskets lined with damp towels.
-Said: Bath attendants fetch stones to warm the beds of customers too frail for the climb. A porter stepped across a dry channel just as the farmers' rain came down. Steam stripped the skin from his legs and he died before the doctors reached him.
+Said: A bed warmed with pebbles from the runs counts as a visit to the baths. Frail officials send porters up in their place and draw the travel money. Get back across the dry channel before the hired rain.
 Live: Drink at the cold spring, gather chestnuts and sleep under the stone canopy. Sell smooth red stones in matched pairs to the bath houses.
 - Pillow Stone Channel: an attendant lends her spare spoon for a share of the flat stones that fit under pillows.
 - Warm Cracks: striped snakes lie together in the cracks and strike at fingers reaching for loose pebbles.
@@ -802,7 +802,7 @@ Live: Drink terrace rain, pound out rice and sleep in the raised threshing shed.
 ## Five Colour Bends
 Changping | water | 2 | two days downstream by the path the dyers take to fetch clean clay
 See: Each bend holds a different colour of silt. A white cat walks along a fallen willow above the blue reach while two men below hold out their best coats to catch it.
-Said: The dyers use white cats to see whether a floor is clean enough to spread silk on. Cat catchers work in pairs since a great river turtle took a woman who was trailing a fish head on a string tied to her wrist.
+Said: White cats test the floors before the silk goes down. The guild keeps a cat for each dye. If the wrong paws come back blue the dyer owes a day's work to the man whose colour he stole.
 Live: A spring feeds the clay diggers' hut. Sleep there, dig yams and sell fine white clay to the works for lifting grease from silk.
 - The Split Willow: the cat has kittens in the fork and comes down for anyone carrying a warm pot.
 - Turtle Slide: two furrows lead from the red shallows to a nest of eggs as big as pears.
@@ -818,7 +818,7 @@ Live: A spring feeds the clay diggers' hut. Sleep there, dig yams and sell fine 
 ## Loose Cloud Banks
 Counting Street | height | 2 | two days along the outer rim of the capital's cloud past the last hired handrail
 See: Small clouds break away from the rim with whole patches of grass on their backs. A man with a long rake draws one in and shakes loose a shower of copper cash.
-Said: Money changers hire pairs of rakers to recover coins blown off their trays. A woman sold her sense of balance to buy a longer rake. Her partner caught her by the sash and it came undone before he could get a second grip.
+Said: The money changers send rakers to find the coins. A woman sold her balance for a longer rake. Her partner ties her to his waist. They draw a single wage because the guild counts feet on the ground.
 Live: Squeeze drinking water from cloud moss, take gull eggs and sleep under the turf lip. Bankers pay for lost weights bearing their stamps.
 - The Copper Nest: a gull has lined its nest with bright cash and drives off collectors with blows to the face.
 - Rakers' Shelf: a deep dry shelf behind dripping moss holds a communal pot and a month's supply of wild beans.
@@ -832,7 +832,7 @@ Live: Squeeze drinking water from cloud moss, take gull eggs and sleep under the
 ## Black Lung Reefs
 Haixin | sea | 4 | four days round the island by boat, keeping the prison cliffs to port
 See: The sea pours down holes in the black reef. A mile off, great jets of spray carry fish and lengths of diving rope high enough to clear the prison watchtower.
-Said: Pearl houses send cultivators down on the slack tide to prise oysters off the walls of the holes. Of 24 sent last spring, six came up through the jets. The house recognised its chief diver by the gold stays in her back.
+Said: Of 24 divers sent for pearls last spring, six came through the jets. The chief wore gold stays in her back. Her house sent a goldsmith down before her husband. He charged for the descent by the ounce.
 Live: Catch rain in rock basins, roast limpets and sleep in the high cave on dry weed. Prison scholars pay well for perfect squid beaks.
 - The Oysterman’s Windpipe: a diver caught by one ankle offers her pearl bag for a knife before the sea draws in again.
 - Beak Shelf: sea eagles leave heaps of squid beaks below the ledge where they feed their young.
@@ -888,7 +888,7 @@ Live: Gather acorns to soak in the brook, take crayfish under the stones and sle
 ## Vine Ladder Wood
 Lean-To | wood | 1 | up the stream past the last rows of trained vines
 See: Wild vines run from tree to tree above the water. A fat lad of seventeen sits astride a branch with both feet in a basket of purple grapes.
-Said: The winery aunts buy wild grapes by the jar. A troop of macaques got into the picking baskets this morning and trod half the crop. The first aunt to taste the wine climbed a roof. She pays double for untouched fruit.
+Said: The winery aunts pay by the jar. Macaques trod half the crop today. The aunt who tasted it climbed a roof. She offers double for untouched fruit before the guild asks who did the work and where they trained.
 Live: Drink upstream, gather walnuts and grapes and sleep in the pickers' loft. The joiners buy stout twists of vine for stair rails.
 - Monkey Press: a macaque stamps in a basket to make juice run down into her cupped hand.
 - The High Vintage: the lad wants a ladder before his aunt sees how he has been filling her jars.
@@ -916,7 +916,7 @@ Live: The herders' cave has a warm spring, dried curds and sacks of barley. Deal
 ## Straw Floe Bay
 Hanwan | snow | 2 | by sledge along the outer edge of the palace ice cuttings
 See: Loose straw blows across the ice in long yellow ropes. Men squat in pairs over square holes and fish up more straw with hooks on poles.
-Said: The palace packers lost their winter straw when the stack slid out to sea. Seals have pulled it under the ice for bedding. The packers buy it back dry. A cutter went through yesterday where a seal had eaten away the ice from below.
+Said: The palace packers buy back dry straw from the stack that slid out to sea. Seals sleep on it under the ice. A cutter took a seal along to show the damp was honest. The packers gave it his place by the stove.
 Live: Melt clean snow on a seal oil stove, jig for cod and sleep in the drying shed. Sell straw or salted roe.
 - The Yellow Breach: a bull seal pushes up through a mat of straw whenever anyone tugs the loose ends.
 - Cod Parlour: shoals crowd beneath a patch of clear ice and bite at strips of red wool.
@@ -1014,7 +1014,7 @@ Live: Cut reed shoots, trap eels and drink from the gravel spring. The hay store
 ## Pepper Crab Shore
 Wet Stairs | sea | 1 | along the strand below the last silk landing at low tide
 See: Black peppercorns roll in the wash between pink slabs of rock. Women with their skirts tucked up run sideways along the shore after crabs carrying whole strings of pepper in their claws.
-Said: A pepper boat broke up here and the cargo went into crab holes. The captain pays by the scoop so she can make up a load before the Danpu boats sail. A merchant reached in too far yesterday and left his pearl ring on a claw.
+Said: The captain pays by the scoop for pepper lost in crab holes before the Danpu boats sail. A merchant left his pearl ring on a claw. His partners will honour any bargain with the right print in wax.
 Live: Eat crabs and limpets, drink from the cliff spring and sleep in the sail loft above the beach. Sell recovered pepper after drying it.
 - Pearl Pincer Pool: a blue crab with a gold band round one claw backs into a crack at every footfall.
 - Pepper Vent: a wave striking the outer reef blows peppercorns out of six holes in the rock.
@@ -1042,7 +1042,7 @@ Live: Catch mullet, draw fresh water from the seep on the higher stack and sleep
 ## Pack Saddle Wash
 Last Muster | sand | 1 | up the dry pass along the line of army watering troughs
 See: A flood has stripped the sand off a mile of the old baggage train. Leather straps stick up everywhere and a line of women walks slowly along them reading the names burnt into the buckles.
-Said: The widows pay for buckles that show which men carried the wounded out. A saddler went into the wash during a storm to get his own back. Water from the high pass rolled a cart over him.
+Said: Widows pay for buckles that show who carried the wounded. A saddler came after his own. The army thanked his horse by name and gave him the price of a broken strap. Stay clear when it rains in the pass.
 Live: Dip water from the covered trough, dig sand yams and sleep in the fodder loft. The saddlers buy brass rings and lengths of rawhide.
 - The Sick Mule Cart: a widow offers a week’s pension for help turning the cart to read the names underneath.
 - Nine Peg Loft: yams grow round a covered trough below a loft with a ladder made of stirrups.
@@ -1056,7 +1056,7 @@ Live: Dip water from the covered trough, dig sand yams and sleep in the fodder l
 ## Ewe Belly Downs
 Kennel Gate | open | 2 | along the north ditch to the grazing beyond the race posts
 See: Hounds nose their way through grass cropped to the height of a sheep’s belly. A rider drags a bloody sheepskin behind her horse and the dogs turn as one to follow.
-Said: Herders hire hounds in pairs to drive wolves off the lambing grounds. A barley merchant dragged a skin across the racecourse to bring down the leading mare. The wolves caught up with him before the dogs did.
+Said: A hound may chase a wolf over the course before a race. A herder on the same ground loses his flock. A barley merchant dragged a skin in front of the leading mare. The wolves came first.
 Live: Drink from the chalk springs, gather wild oats and sleep in empty lambing huts. Sell combings from the thorn bushes to saddle makers.
 - The Running Fleece: a rider wants the pack off her lame horse and offers her saddle to anyone with fresh meat.
 - Wolf Creep: a line of belly prints leads under the hurdles to a pen full of prize ewes.
@@ -1084,7 +1084,7 @@ Live: Draw water above the kilns, roast rock pigeons and sleep in the high quarr
 ## Plumb Line Gorge
 Shuangta | stone | 2 | upstream along the Lesser River by the masons’ goat track
 See: Hundreds of brass weights hang from the cliffs on silk threads. A mason lies on his back under them, looking for two that point the same way.
-Said: Masons come in pairs to find a stretch where a plumb line hangs true. They cut the stone for both pagodas there. Last spring a cutter stepped off his scaffold to stand on what his line said was the floor. He fell a hundred feet.
+Said: There is a patch where a plumb line hangs true. Both pagodas claim it for cutting stone. Their masons change places at noon. A cutter who trusted the morning line after dinner fell a hundred feet.
 Live: Drink from the beck, take crayfish from under flat stones and sleep in the tool caves. Sell discarded brass weights by the handful.
 - The Level Bed: a woman offers half her stone to anyone who will hold the far end of her measuring cord.
 - Backward Scree: loose chips run uphill here and collect in the trouser cuffs of passing cutters.
@@ -1128,7 +1128,7 @@ Live: Catch dew in mustard leaves, eat the seed and snare doves. Sleep in the ga
 ## Coat Hook Reefs
 Oil Landing | sea | 2 | by rowing boat across the tower beam to the hooked black rocks
 See: Spare coats fly from poles along the reef. A swimmer tied by the waist to a boat threads her arms into each coat in turn and feels down inside the sleeves.
-Said: Boat crews hang coats here to catch the long silver eels that come up with the tide. Keepers buy their oil for the tower. One swimmer put his head through a collar and an eel tightened it round his neck.
+Said: Tower keepers buy the oil of silver eels caught in coats. A coat with a rank badge brings a better price. The keeper can enter the oil as an officer's gift and keep the lamp money for his crew.
 Live: Catch rain in rock hollows, prise off limpets and sleep under the upturned hulls. Sell eel oil and dry lengths of salvaged cord.
 - The Buttoned Catch: a swimmer offers half the oil to anyone who can undo a cuff swollen tight with salt.
 - Cormorant Laundry: cormorants line their nests with strips torn from the backs of the most profitable coats.
@@ -1142,7 +1142,7 @@ Live: Catch rain in rock hollows, prise off limpets and sleep under the upturned
 ## Drumhide Flats
 Skinner's Row | open | 3 | south in the salt ruts along the edge of Black Bell Battlefield
 See: A skin of dry earth stretches over the hollow plain. Every hoofbeat comes through the soles of the feet and a herd of oxen is beginning to trot.
-Said: Body cultivators crawl out to cut patches of earth that drum makers use to train dancers. A dancer who could stamp a paving slab to dust tried her new step here. The ground threw her over the salt carts and broke her neck.
+Said: Body refiners crawl out for patches of dancing ground. A dancer pays for a piece that throws her as high as the salt carts. Her master pays again to have it brought in through the stable gate.
 Live: Take water from the cattle spring, roast quail and sleep on the solid rim in salt sheds. Sell patches of earth between boards.
 - The First Trot: a herdsman offers his best ox to whoever can get the lead cow to stop for salt.
 - Dust Quail Beds: hunters in padded shoes pick out quail by the little bursts of dust their scratching raises.
@@ -1156,7 +1156,7 @@ Live: Take water from the cattle spring, roast quail and sleep on the solid rim 
 ## Pear Drop Gully
 Hatless | height | 1 | down the fruit porters’ steps below the branch shops
 See: Pears roll down a long groove in the rock and jump a gap into a net. A monkey sits astride the groove and takes a bite out of every ripe one.
-Said: Porters send bruised fruit down here to be boiled for syrup. A shopkeeper slid down after a pear with a gold wedding ring round its stalk. He went through the net where the monkeys had chewed it.
+Said: Bruised pears go down to the syrup pans. A gold ring round a stalk asks for the syrup maker's daughter. A pear sent back whole refuses him. The monkeys have been letting suitors through the net.
 Live: Drink from the hillside spout, eat pears and groundnuts and sleep in the syrup shed. Sell dried slices to porters for the climb.
 - The Tasting Fork: a monkey guards the groove with a forked stick it uses to flick sour pears at passers-by.
 - The Low Boiling Shed: groundnuts grow beside a spout under the eaves and the cold hearth makes a dry bed.
@@ -1184,7 +1184,7 @@ Live: Catch spring water in moss, eat pine nuts and sleep in the felt shelters o
 ## Black Bamboo Fans
 Clinker | wood | 2 | off the charcoal road where the bamboo grows across the downhill cart tracks
 See: Black flecks on the bamboo grow into iron scales higher up the slope. When the wind bends the tallest stems the scales slide over one another like tiles on a roof.
-Said: Charcoal burners go in pairs to strip the scales for the temple roofers at Heshan. One bent a stem while his partner was eating. It sprang upright and drove a scale through the bottom of his jaw.
+Said: The temple roofers at Heshan buy scales by the row. A row from a single stem costs more. It will carry a whole line of a prayer without a join. Eat clear of the bent stems. They spring upright.
 Live: Fill cups at the seep, roast bamboo shoots and trap rats. Sleep in cold charcoal clamps and sell iron scales sorted by curve.
 - The Curved Sample: a roofer offers a cart ride home for scales that fit round a temple chimney.
 - Rat Smithy: bamboo rats gnaw round the scales and drag whole discs into the mouths of their burrows.
@@ -1198,7 +1198,7 @@ Live: Fill cups at the seep, roast bamboo shoots and trap rats. Sleep in cold ch
 ## Duck Root Marsh
 Smell of Onions | water | 1 | upstream by vegetable boat into the side channels above the pens
 See: Onion roots hang a yard down into the water from floating mats of black earth. Ducks paddle backwards under the edges, pulling the bulbs down through holes in the mud.
-Said: Roof gardeners come for mats thick enough to carry home with the crop still in them. A boatman cut a square right round his own feet last year. The roots caught his ankles when the square turned over.
+Said: A roof garden cut whole from the marsh can go on the winter roll as a farm. The man who brings it in has to stand on dry land to swear to it. Cut from the boat. The mats turn over.
 Live: Drink from the gravel spring, eat duck eggs and onions and sleep in raised pen shelters. The gardeners buy black earth by the basket.
 - The Backward Flock: a duck keeper pays in eggs for help steering her birds away from a prize bed.
 - Gravel Pen: a slatted hut stands above a clear spring with nesting ducks below and onions growing through the floor.
@@ -1226,7 +1226,7 @@ Live: Drink at the orchard spring, gather chestnuts and sleep in the tiled boili
 ## Millet Stubble
 Kneading Yard | open | 1 | along the cart ruts beyond the last threshing floor
 See: Millet grows wild in the hollows where spilled grain washed off the threshing floors. A girl of fourteen walks backwards through it with a wide apron spread to catch the ripe heads.
-Said: Kneading Yard lets the poor glean here after the levy carts go through. A baker stayed out late to get enough for a wedding order. The boars came up from the hollows and ate him before they touched his grain.
+Said: Kneading Yard lets the poor glean behind the levy carts. A baker in a borrowed coat came for his daughter's wedding grain. The poor knew him by the flour in his ears and left him the strip nearest the boars.
 Live: Drink from the field well, parch millet and sleep in the empty straw lofts. Potters buy clay that repeats the gleaners’ songs when wetted.
 - The Low Loft: a ladder leads from a well stocked with crayfish to a dry loft full of unthreshed millet.
 - Bristle Ditch: a sow has rubbed a muddy stripe along the ditch at the height of a man's chest.
@@ -1240,7 +1240,7 @@ Live: Drink from the field well, parch millet and sleep in the empty straw lofts
 ## Horn Grass Downs
 Bugle | open | 2 | uphill against the wind from the parade ground
 See: Dry grass curls into tubes as thick as a wrist. When the wind turns, a dozen different cavalry calls sound across the downs and the horses on the lower slopes break into a gallop.
-Said: Army grooms go in pairs to catch remounts that have answered the grass. One holds the horse while the other plugs its ears. A corporal tried to do both jobs and took a hoof through his forehead.
+Said: When a remount answers the grass, plug its ears before taking the bridle. The grooms use scraps of a discharge. A corporal swears his old mare stood still to have hers read to her.
 Live: Fill bottles at turf springs, catch partridges and sleep in the disused sentry huts. The army buys soft grass tips for ear plugs.
 - Partridge Post: a spring feeds a patch of wild peas beside a snug hut where partridges roost on the sill.
 - The Chestnut File: six loose mares trot in single file round a hollow where a lame foal drinks.
@@ -1282,7 +1282,7 @@ Live: Gather rain from tilted panes, prise limpets off the rocks and sleep in st
 ## Saddle Pears
 The Old Livery | wood | 1 | down the bridle path to the abandoned paddocks
 See: Pear trees have grown through the rails and lifted whole lengths of fence into the air. A little grey donkey stands under a swinging gate waiting for somebody to open it.
-Said: Court dressers come for windfalls to rub pear juice into stiff silk trains before a presentation. The last footman to shake a tree brought down a gate with both stone posts. His widow sells the fruit by the basket.
+Said: Pear juice loosens a court train. A lady who means to stop at the first bow sends her dresser for windfalls. A train that drags at the second gives her time to see who else is kneeling.
 Live: Drink from the trough springs, eat pears and hazelnuts and sleep in the hay racks. Dressmakers buy pear wood for buttons.
 - Nut Stall: a spring runs through a roofed stall where squirrels have filled the manger with hazelnuts.
 - The Badger Rail: badgers drag ripe fruit backwards into a sett beneath the last standing fence.
@@ -1296,7 +1296,7 @@ Live: Drink from the trough springs, eat pears and hazelnuts and sleep in the ha
 ## Backwash Sands
 Second Tide | sand | 2 | along the beach behind the retreating breakers
 See: A second line of breakers runs inland under the sand. Each ridge lifts the beach a little higher than the last until the buried bows of fishing boats show through.
-Said: Oyster farmers salvage timber for their beds in pairs here, one to dig and one to watch the sand. A shipwright crawled into his own hold to fetch his adze. The next ridge rolled the boat over and drove the mast through him.
+Said: A shipwright digging timber for oyster beds found his own hold. The salvage court gave him till the next ridge of sand to carry off his tools. His guild is still arguing that a ship is a tool.
 Live: Skim fresh water from dune wells, steam clams and sleep in upturned boats above the ridges. Sell recovered nails to shipwrights.
 - The High Dinghy: a dinghy propped on stones shelters a shallow well and a bed of clams within arm's reach.
 - Crab Wake: red crabs follow each ridge to pick the stranded sand eels out of the furrows.
@@ -1310,7 +1310,7 @@ Live: Skim fresh water from dune wells, steam clams and sleep in upturned boats 
 ## Crooked Spar Gully
 Songtao | wood | 3 | up the frozen log slide behind the harbour
 See: Rejected masts lie deep in a fold of the cliffs. Each has put down roots at both ends and the middle of each bow strains upwards against the weight of the next.
-Said: Shipyard cultivators cut the bent wood for hull ribs. A woman who could bend an anchor cut both roots of a lower spar. It sprang straight and drove her clean through the bottom of a ship riding offshore.
+Said: The yards buy curved spars for ribs. Leave a root on or the wood springs straight. Cutters leave the one on the downhill side. The upstream trees belong to a house that counts its roots in autumn.
 Live: Melt snow over resin fires, roast pine nuts and sleep in the sawyers' dugouts. Ship owners pay for pitch scraped from live spars.
 - Squirrel Kitchen: a dry dugout has a stone hearth, a snow bank and three sacks of nuts raided from squirrel stores.
 - Lynx Arch: lynx tracks run along a bent mast directly above the path taken by mountain hares.
@@ -1324,7 +1324,7 @@ Live: Melt snow over resin fires, roast pine nuts and sleep in the sawyers' dugo
 ## Camel Straw Hollow
 Bell and Straw | sand | 1 | round the yellow hill along the tea caravan tracks
 See: Long strips of straw lie across the dunes at the length of a walking stride. A woman with a sickle cuts each strip a little shorter as the sand begins to climb.
-Said: Callers lay straw here to guide the dead over soft sand. One caller used her own short stride for a dead camel driver. He stumbled at every step until he fell on her and drove her six feet under.
+Said: Callers lay straw at a dead driver's stride. One woman used her own short step. He stumbled and drove her six feet under. The caravan now hires the man who issued the boots to lay the straw.
 Live: Draw from the caravan well, roast sand rats and sleep in empty fodder tents. Boot makers buy the long straw for insoles.
 - Fodder Hollow: a sound tent beside the well holds a sack of millet split down one seam.
 - The Bitter Tuft: a camel chews a thorn bush above a nest of sand rats fat on spilled tea.
@@ -1352,7 +1352,7 @@ Live: Catch hill runoff in rock basins, roast seabird eggs and sleep in sheltere
 ## Pennywort Reach
 Ferry Penny | water | 2 | by pole into the fresh creek behind the island landing
 See: Pennywort covers the creek from bank to bank. The leaves ride so close together that a ferryman has to feel for the channel with the butt of his pole.
-Said: Ferry hands dive in pairs for coins dropped where the boats used to land. One diver pulled up a whole string of cash. The string was tied to a drowned man's belt and he pulled back harder.
+Said: Ferry hands dive for old fares. One brought up a string tied to a drowned man's belt. He pulled back. The ferryman has since put a little landing stage below the water and takes the fare in person.
 Live: Drink from gravel seeps, fry pennywort with snails and sleep in the empty toll shelters. Apothecaries buy the leaves fresh in damp cloth.
 - The Upper Toll: a roofed landing beside a gravel seep has a snail bed and a kitchen garden gone wild.
 - Otter Slip: an otter slides down a bank of crushed leaves with a ferryman's purse between its teeth.
@@ -1366,7 +1366,7 @@ Live: Drink from gravel seeps, fry pennywort with snails and sleep in the empty 
 ## Hog Plum Bottom
 Wallow | wood | 2 | along the muddy drove road past the flooded clay pits
 See: Fermenting plums lie ankle deep under the trees. Three pigs sleep on their backs in a ditch while a thin man paints his household mark over the marks on their bellies.
-Said: Swineherds come in pairs to sort out the pigs when the fruit falls. A thief rolled a sleeping boar onto its back to look for a mark. It woke up before he could roll it back.
+Said: The swineherds sort the sleeping pigs by ear marks when the plums fall. A boar with an ear in each district has to be woken and allowed to choose. Take the tax men uphill before you do it.
 Live: Draw water above the wallows, bake wild taro and sleep in raised pens. Carry sour plums home in jars for the pork shops.
 - Dry Pen: a roofed pen on stilts stands over a spring with enough taro round it to feed a family.
 - The Tusk Scrape: a boar sharpens its tusks on a stone worn down to the shape of a saddle.
@@ -1380,7 +1380,7 @@ Live: Draw water above the wallows, bake wild taro and sleep in raised pens. Car
 ## Button Flower Banks
 Nosegay | open | 1 | out along the grassy banks of the river below the camphor woods
 See: Yellow flowers grow in round clumps on the towpath. A woman in mourning cuts a bunch from each clump and puts the stalks in a jar tied to her waist.
-Said: Funeral florists pick here because the scent of one bunch covers the smell of camphor on a cutter’s clothes. A picker tried to board a moving barge for a last sale. The towrope took her feet out from under her and she drowned.
+Said: One bunch hides camphor on a cutter's coat. A mourner who smells of a second funeral pays back the fee for the first. The florists sell out whenever the court orders a day of public grief.
 Live: Draw from the towmen's well, gather wild beans and sleep in vacant mule stalls. Sell the flowers tied in bunches of nine.
 - Bean Arbour: bean vines cover a sound stall beside the well and dry pods hang from every rafter.
 - Mole Hill: a gardener follows fresh molehills with a spade to save the roots of his best flowers.
@@ -1394,7 +1394,7 @@ Live: Draw from the towmen's well, gather wild beans and sleep in vacant mule st
 ## Skipping Water
 Ripple | water | 2 | by coracle across the shallow inlet beyond the jetties
 See: Low waves skip whole stretches of the inlet and land again with a slap. Between them the water lies flat enough for a fisherman to shave by his reflection.
-Said: Netters work in pairs to catch mullet stunned where the waves land. A wrestler took both ends of a net himself. A skipping wave came down inside it and folded his arms the wrong way round. He sank still holding on.
+Said: A wrestler took both ends of a mullet net and a wave folded his arms back. The guild pays his widow for the catch. His school refuses her the funeral purse. They say he stepped outside the ring.
 Live: Fill jars at island springs, smoke mullet and sleep on high reed stacks. Hire out still patches to wedding parties for the signing.
 - Mullet Stack: a spring rises beside a hollow stack where a smoking rack hangs over a pool full of mullet.
 - Grebe Lane: grebes dive in turn along a narrow strip where the waves always miss.
@@ -1422,7 +1422,7 @@ Live: Catch the drip off the cold vent, roast sandgrouse and sleep in the stone 
 ## Widow Cane
 Condolence Lane | water | 2 | past the last flower landing into the cane along the backwaters
 See: White strips of cloth hang from the cane above the water. Each marks a good stand for cutting the long handles by which mourners carry flower baskets between them.
-Said: The flower shops send cutters in pairs since a widow hired a boat to follow the men who delivered her husband's wreath. She caught one alone in the cane and held him under until the bubbles stopped. His partner still works for her.
+Said: A widow recognised her husband's wreath on a second coffin. She followed the cutters into the cane and drowned one. His partner works for her now. Each wreath goes out with the stems cut to the dead man's height.
 Live: Drink from the gravel spring and bake carp in mud under the cane cutters' lean-to. Straight poles sell by the pair in the lane.
 - The Short Handles: a lame cutter pays in rice for help filling an order for bearers of unequal height.
 - Duck Tunnel: a family of spotbills swims under the bent cane to feed on spilled millet.
@@ -1436,7 +1436,7 @@ Live: Drink from the gravel spring and bake carp in mud under the cane cutters' 
 ## Antler Beaches
 Two Beds | water | 1 | up the near bank beyond the last house that takes in guests
 See: The river runs shallow over long tongues of shingle. Shed antlers stick out between the stones and a barge goes by with a man on each side dragging a rake.
-Said: Households expecting a guest from overseas send somebody up for a pair of antlers to hang a bed curtain on. One servant tried to saw a matching pair off a stag asleep in the shallows. The stag broke his neck.
+Said: Hang the bed curtain on antlers for an overseas guest. A guest who lays his coat on the horns has accepted a hunter's lodging and may be asked to leave at dawn. Never saw a pair off a sleeping stag.
 Live: Fill a gourd at the hillside seep, dig mussels and sleep in the barge shelter. Even broken antlers sell to the comb makers.
 - The Rake Rest: a boatman lends out his spare rake for the first sound tine it brings up.
 - Red Deer Crossing: the hinds test the current here before leading their calves to the far shore.
@@ -1450,7 +1450,7 @@ Live: Fill a gourd at the hillside seep, dig mussels and sleep in the barge shel
 ## Bare Rafter Downs
 Three Houses, One Standing | open | 1 | along the chalk ruts left by the carts carrying temple timber
 See: Long grass grows through piles of rafters wherever the cart horses gave out on the climb. A monk walks the ridge pulling nails out with his fingers and dropping them into his hat.
-Said: Dealers take a cart out after rain when the chalk is soft enough to pull the buried beams free. A dealer who slept downhill of his load died under nine lengths of cedar when the chalk gave way.
+Said: After rain the buried cedar comes free. Nine beams carry the old mark for a public hall. The dealer who sells the last of them must provide a place for the district court to sit when it comes round.
 Live: Drink at the chalk spring, boil barley from the abandoned strips and sleep under stacked boards. The smith buys even the bent nails.
 - The Nail Heap: the monk has sold his patience and now offers his hat for help finishing the job.
 - Hare Barley: brown hares have beaten three paths through the ripe ears to a gap in the boards.
@@ -1464,7 +1464,7 @@ Live: Drink at the chalk spring, boil barley from the abandoned strips and sleep
 ## Late Peach Wood
 Petal Market | wood | 1 | through the imperial orchard wall where the roots have lifted it
 See: Beyond the clipped trees the ground falls away into cold hollows. Peach trees still in bud grow so close together that the gardeners crawl under them with their knives between their teeth.
-Said: When the last blossom falls in the capital the gardeners come here for another fortnight's trade. A chair bearer went in after a branch for his dying wife and a boar caught him on his hands and knees.
+Said: The capital gardeners buy another fortnight of bloom here. An old bearer went on his knees for a branch. His wife had leave to live in their rooms till the peach was over. Watch for boar tracks.
 Live: Draw water from the frost hollow, eat walnuts and wood pigeons and sleep under the pruning shed roof. Unopened sprays fetch silver after a warm night.
 - Bearer's Path: a chair crew offers a free ride home to anyone who will clear a way for their passenger.
 - The Pink Wallow: a sow rubs wet clay into the peach bark high enough to stain a man's belt.
@@ -1534,7 +1534,7 @@ Live: Drink snowmelt, stew mountain onions with marmot meat and sleep in the fel
 ## Jar Clay Combes
 Buckets | open | 1 | over the wet red hills behind the last litter shed
 See: Rain has cut deep folds into the red hillside. Across each fold a potter has laid a plank and set a row of little test pots under the drips.
-Said: The potters go up after a shower to see which beds give clay that holds water without firing. A litter bearer took the planks for a shortcut and drowned under his empty chair in red mud.
+Said: After a shower the potters test clay that holds water unfired. A litter bearer drowned in it under an empty chair. The kiln paid his wife a potter's share. His prints were on a whole bank of good ware.
 Live: Fill pots at the clear spring, dig taro and sleep in the straw shed. A lump of good red clay buys a hot meal in Buckets.
 - The Chair Rut: four bearers offer a day's wages to widen the path before their heaviest customer wakes.
 - Badger Kiln: a badger has dragged bedding through the fire mouth of an abandoned test kiln.
@@ -1548,7 +1548,7 @@ Live: Fill pots at the clear spring, dig taro and sleep in the straw shed. A lum
 ## Split Reed Pools
 Tinglu | water | 2 | by punt from the third lock past the beds cut for flutes
 See: The reeds here split down the middle as they grow. A woman sits waist deep in each pool, binding the halves together with wet silk before the wind gets up.
-Said: Flute makers pay double for a stem healed along its whole length because it can be peeled open to clean. A binder tied the silk round her waist for convenience. A gust laid the bed flat and held her under.
+Said: A flute that peels open earns double. The palace guard can search it for letters without splitting the reed. Binders keep the silk off their waists since a gust laid the whole bed flat and held a woman under.
 Live: Drink at the sand boil, roast reed roots and catch tench beside the thatched raft. Sell the healed stems with the silk still on.
 - The Silk Reel: a binder pays in sound reeds for a pair of hands to unwind her tangled skein.
 - Tench Alley: tench suck at the soft mud in a narrow lane kept open by passing punts.

@@ -16,7 +16,7 @@ Seen: She sits on a low stool by a blank wall and works a razor in the air. Grey
 Seen: Ten minutes later she gives the razor a rinse and calls round the corner to ask who wants the seat next.
 Cover: She lets the narrow bit of shade between the Roof Families' pitches and the place where the pots get emptied.
 Knot: Her strip reaches every seat in turn. She knows the voices. Only Ebo Lask and Tiri Ves have told her where they live now.
-Wants: A whetstone that will fit in a sash. A fellow she shaves keeps moving his chin when the blade pulls.
+Wants: A witness to sit where the old landlord offered her shade. He says the promise ended when the wall came down.
 Says: "If you can see my hand, wave. I can't see yours."
 Knows: Ira Keshi's cool hour lasts longest against the old stable. Pay for the last place there and you can sleep till the first kettle boils.
 
@@ -26,7 +26,7 @@ Seen: His beard comes off in neat strokes from left to right. Halfway across he 
 Seen: The Sling Bed men back up till the foot of the bed clears the strip. A last curl falls into the right bowl.
 Cover: He bends the thin pieces that come down from high on the bones and picks out bad grain by touch.
 Knot: Seli Varn keeps him clean. At the end of his shave he can just reach the hand of Oni Rakel who checks his work for him.
-Wants: A driver to bring him a pinch of the old yard dust. He likes the feel of it in the soap.
+Wants: A shave before the dead bowmen come for strings. They know him by the rasp of his chin and use his name freely.
 Says: "There used to be a mole there. Ask her where it went."
 Knows: The first slivers down each day come from the easy climb. Wait till a man comes in with white knees for the tight curve that holds a short bow.
 
@@ -46,7 +46,7 @@ Seen: They put their face through the shade of the cloth. Their hair lifts towar
 Seen: The cloth falls flat. They pull back coughing with a long white shaving of bone caught behind one ear.
 Cover: They put the last shine inside the bowls that people take out to meet the lightning.
 Knot: Oni Rakel lends them air. Their own patch lies under the old washing line beside Tiri Ves and often comes back damp.
-Wants: A bit of thin horn to bend round the eyes while they work. The man who cuts it wants a whole bowl in exchange.
+Wants: A little air for a workmate who died owing for his last breath. The yard still takes it out of their hour.
 Says: "I could tell you what the inside of your best bowl tastes like."
 Knows: The Bowl Menders keep a tray of pieces that went soft in the heat. A little rubbed on a rough rim will show a crack all the way through.
 
@@ -66,6 +66,6 @@ Seen: When the sun moves off he counts the coins back into his purse. There are 
 Seen: One afternoon a hand closes over his fist. When it lets go he sits there till dark holding on to the money.
 Cover: A roof man who lost his yard to the rent on the ground under it. He sleeps above the broken glass bins.
 Knot: He rented the doorstep to himself. He has tried for years to give back the last rise in rent to Tiri Ves. She finally took his hand yesterday.
-Wants: Somebody to read him the price of the old yard without telling the Roof Families who wants to know.
+Wants: The price of the old yard, quietly. If the Roof Families hear he took a hand in shade they will say he bought it back.
 Says: "I thought we'd all do better out of doors."
 Knows: The glass bins sit over a second set of stairs. If the bowl street is closed for a crossing, the sorters still come and go that way.

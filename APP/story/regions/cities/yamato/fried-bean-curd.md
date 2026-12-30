@@ -10,7 +10,7 @@ trades: Buy a dry reflection for a wet wedding and sell the oil off yesterday's 
 - The Dog Ladder | A ladder lies flat across a shallow run of water. For 1 CC a porter takes your sandals across on his head while you walk the rungs barefoot.
 
 # People
-- Kumachika | The Borrowed Sky | The sky holder of 29 has a polished bald head and a very tender regard for clouds. | A tray has kept yesterday's rain in bright sunshine. He offers a painted likeness for help finding the couple who stood above it.
+- Kumachika | The Borrowed Sky | The sky holder of 29 has a polished bald head and a very tender regard for clouds. | The bride's reflection wore mourning white under the wedding coat. He'll paint whoever can find the couple before the groom calls a reader.
 - Sakigisa | The Sleeve Press | At 61 the presser has strong square fingers and smells each wrist before naming a price. | She has pressed a whole cup of rose oil from a beggar's sleeve. She offers half for the address of his tailor.
 - Rokuji | The Shrine of the Third Ear | A keeper of 40 with tufts of hair on his cheeks, he listens with his mouth open. | The ear has been following him round the fence all morning. He offers a meal to whoever can tell it a sufficiently long story.
 - Mitsuhana | The Dog Ladder | This sandal porter of 18 has a level gaze and takes very short steps even on land. | She carried a pair across and found four paws waiting for them. She pays a copper for help matching the other two feet.
@@ -32,7 +32,7 @@ Against: The Upturned Sky | The painters charge for a whole hand even when only 
 With: The Upturned Sky | The painters send down coats rich in oil after a long day's sitting.
 
 # Goings
-- A groom has asked for a cloud to cover the bald spot in his reflection.
+- In the pool the groom has a clan line. His bride asks him to roll up his cuff.
 - Three hounds are admiring the same pair of painted sleeves.
 - A twist of rose oil has paid for a beggar's second crossing.
 - The grass ear is still listening to an account of the first rung of the ladder.

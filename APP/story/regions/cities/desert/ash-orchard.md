@@ -6,7 +6,7 @@ trades: Sell a fork of burnt pear wood to a bowl turner before he sees the rot.
 # Places
 - Ladle Ditch | Pickers crawl under the fruit on their elbows. A long spoon brings down the low pears. Pay 2 CC to go first.
 - Black Lathe | Two brothers pull a cord to spin a charred log between the knees of a seated turner. Anyone carrying water gets in free.
-- Frost Loft | Frozen blossom hangs in bags above the beds. Buyers breathe on a handful to smell the coming crop. It costs a copper to bring a beast inside.
+- Frost Loft | Frozen blossom hangs in bags above the beds. Buyers breathe on a handful to smell the coming crop. A copper admits a beast. Camels sneeze at frost rot.
 - Pip Oven | Windfalls bake in the wall of a storm trench. Diners spit the pips into little numbered holes. The last turn goes for half a loaf.
 
 # People
@@ -54,8 +54,8 @@ Since: Every picking crew keeps a place for its fastest hand.
 
 # Matters
 ## At Frost Loft the blossom smells of onions. {who} saw it happen and they have been telling the story all morning. They want {name} to warm a spray inside a clean cup in the company of Vela Kash. They have put aside 4 CC and a thumb stall. If the matter stands till supper, the gardeners will burn the whole bag.
-- It came wrapped in a Silt End seed sack. Ask the last person there before breakfast for the rest.
-- A gardener has grafted a pear on a root that draws from a buried pantry.
+- The packer wrapped it in a Silt End sack. A grower sewed a plea for a rider into the hem.
+- A buried pantry feeds the pear. The dead cook wants his share.
 ## {who} has a bet running at Pip Oven. They say a tooth has sprouted in the fifth hole. They have come to ask {name} to lift the pip bed with a kitchen knife in full view of Kora Keshu. For the trouble they offer 5 CC and a foot brace. If they have to wait another hour, a buyer will pull the tooth with iron tongs.
-- The cook planted an ivory peg to reserve a seat. A close look from below will show how it works.
-- A buried jaw is pushing up through the floor. Ask the last person there before breakfast for the rest.
+- The cook pegged the seat for her father. He still comes up from his grave for the smell of hot pips.
+- A jaw lies under the tiles. Each firing burns another tooth clean. Ask it a question while it cools.

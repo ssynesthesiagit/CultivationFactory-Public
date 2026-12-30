@@ -54,3 +54,31 @@ Truth: A deeper seal uses up a point already placed. A second seal needs another
 Lesson: Sana lets a senior close a seal in a practice bout. He tries to close it again when her arm comes free. She chalks his shirt twice while he waits for the first point to answer. He begins afresh, then stops with his hand in the air as she opens both palms.
 Set: Rehearse with a partner who may yield at any touch and have a witness count late movements.
 Gives: to recognise when a seal has spent the point beneath it
+
+## Saori Ten
+Manner: She hands round hard bread and tells the class to keep chewing till they hear their own names. Her lip moves just before she speaks. The pupils who watch her mouth have been known to stop halfway through breakfast for a passing ship.
+Before: She spoke for the prince to the men chained to his oars. She promised them their officers would go free. One rower heard the little click she makes before a lie.
+Holds: A frightened man may take a while to answer. Anybody who fills in the pause for him can go and explain the terms to his family.
+Of others: She asks Sana how many hands are holding people up over the side before she calls on a crew to open their fists.
+Class: Aya draws the benches as the rowers remember them. Fen Hu can put a ship's name to each drawing. He keeps the one with his father's seat folded inside his shirt.
+Year: She means to give the rower a hearing where he feels safe. In spring she books a room at the stop where he keeps leaving the boat. By midsummer she'll have an old rowing bench set up there. At year's end she'll sit at his end of the oar while he tells the crew what he heard.
+### A Mouthful of Biscuit
+Truth: You can put a small sound quite close to somebody else even while your own mouth stays shut.
+Lesson: Aya tries to make a biscuit crack beside Ume's ear. The whole bench hears a noise like a plank splitting and looks down between its knees. Aya takes a bite herself to get the sound right. This time Ume feels along her back teeth for the broken bit.
+Set: Sit across the room and make a crumb crunch just beside a friend's cheek. Ask which side they heard it on.
+Gives: to place a small sound beside a listener
+### A Seat at the Oar
+Truth: A solid length of wood carries a tremor to a listening hand. A break in the wood can cut the message short.
+Lesson: Fen Hu feels nothing when Saori scratches the blade. He rolls the oar over and finds a split under the leather grip. He slides his palm past the split. Now he feels her nail go round a knot and taps when it comes back to the start.
+Set: Find how far a scratch travels along a cracked spar and mark where a listener should sit.
+Gives: to follow a faint vibration along sound wood
+### The Man Who Looked Up
+Truth: You can whisper straight to somebody you can see across open water. A high rail can hide your listener.
+Lesson: Ume catches sight of a red cap and asks its owner to look up. Nobody moves. From the steps above the beach she sees the cap drying on a pin and its owner bailing just below it. She whispers again. A wet face turns up in the sun.
+Set: Get a friend aboard a crowded boat to raise a hand without making the neighbours turn.
+Gives: to pick out a listener on a moving deck
+### Terms in a Gale
+Truth: You can muffle a noise at its source if it comes from a small patch close by.
+Lesson: A sail slaps the rock while Aya reads a pardon. Fen Hu hears only the name of the ship and asks if the whole crew is to hang. Aya quiets the patch of air where the sail hits the rock and reads again. He hears every word and points out that the captain has been left off.
+Set: Read terms beside a flapping sail and have a listener repeat who may go ashore before the noise comes back.
+Gives: to make a quiet place for a reply in the middle of a fight

@@ -90,7 +90,7 @@ Four guests each toss a copper on the table. The side with the square stamp coun
 
 # Goings
 - A widow on the west pan has made a driver mop up after his ox so she can take the weight again without the puddle.
-- The pot boys have put a cracked jar by the door of each court where the lodgers slept through yesterday's bell.
+- The pot boys have set a cracked jar out for a carter who died owing for his bed. His ox has started filling it with hay.
 - A man who bought the hire of his own team to keep it out of a creditor's hands is bidding for a driver to take his place.
 - Three buyers at the rail have asked for the same tub of gall to be opened again because the first man sneezed into it.
 - The woman who won fourteen times her stake on four lodgers in the cellar has paid for four of them to sleep upstairs.

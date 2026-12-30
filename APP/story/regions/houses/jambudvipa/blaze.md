@@ -295,4 +295,4 @@ Its rule: At the first cry of a breach the lodger takes the weight off the neare
 # Corners
 - On the dyke steps a barber cuts a white umbrella in the hair of boys whose fathers have joined the levy.
 - At the milk street shrine the god's face is washed in cream before anyone draws the rice flour pattern.
-- Behind the royal post a woman reads private letters for people who cannot read and have had enough of company.
+- Behind the royal post a woman reads the king's letters to the levy wives. She waits for the elephants before she reads the replies.

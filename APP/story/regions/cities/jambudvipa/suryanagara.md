@@ -1,7 +1,7 @@
 # City
 name: Suryanagara
 size: town
-trades: Hire a patch of travelling shade or buy glass beads that tell a cook when to put the lentils in.
+trades: Cooks here tell time in glass beads. A shade seller can put dinner back half the afternoon.
 
 # Places
 - The Shadow Race | Parallel white lines run across the paving. For 1 CC a walker can try to keep inside a moving square of shade before hiring the men who carry it.
@@ -10,7 +10,7 @@ trades: Hire a patch of travelling shade or buy glass beads that tell a cook whe
 - The Night Orchard | Clay pears hang from iron branches over a cooling trench. Turn the fruit with a stick for 4 CC a night and keep any that crack.
 
 # People
-- Adirumi | The Shadow Race | A shade captain of 42 with a band of pale skin across her nose, she walks at a strict funeral pace. | A rich mourner wants a running funeral to catch the last cool hour. She offers 5 CC for a light runner to set the pace.
+- Adirumi | The Shadow Race | A shade captain of 42 with a band of pale skin across her nose, she walks at a strict funeral pace. | A rich mourner wants a running funeral in the last cool hour. She pays 5 CC for a runner slow enough to let the bearers share the shade.
 - Veyyilan | The Bead Soup | A glass cook of 57 with blue nails, he examines each customer's pupils before he serves the soup. | His blue bead cleared before the lentils softened. He gives a string of beads for a sample of water from the bath inlet.
 - Karumeli | The Bare Chair | This shadow spirit of 86 is paper thin and takes a tracing by leaning against the wall. | A smith has left a pair of tongs in her outline. She pays a silver tael to get him back to open them.
 - Suttuvan | The Night Orchard | At 31 this talking bat has silver fur and directs the pear turners from a very low branch. | He counted a dozen ripe pears and woke to find thirteen. He offers his night wage to whoever can pick out the extra one.
@@ -36,7 +36,7 @@ With: The Four Poles | The bearers carry the finished strings across the open ya
 - A soup buyer is blowing on the blue bead to get a second helping.
 - A pear turner has found his stick traced on the wall before he lost it.
 - A bat is hanging by one foot to give a pear more room.
-- The chalk man has marked a bald head as three fingers of open sun.
+- A pilgrim wants three fingers of shade. Just enough for his nose.
 
 # Schemes
 ## The cool mile

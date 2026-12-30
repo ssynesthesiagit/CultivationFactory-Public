@@ -5,11 +5,11 @@ The seller keeps something back. Three improvements are priced separately, and t
 village | 1 | 15 | 1
 Pull back the mat and dig your heels into warm black sand. For three coppers the neighbours let you try the bed for a night.
 Comes with: A little iron rake for finding the sweet potatoes you buried at bedtime.
-Seller: Sumi | She wants to sleep beside her husband again. He sank up to his waist here when the mountain shook.
+Seller: Sumi | She sleeps at the shrine now. Her husband sank waist deep here in a quake and now speaks with the voice of the well.
 Better: bath 4 | Sink a tub in the hottest corner.
 Better: garden 2 | Sumi will split her spring onions and plant half along the sill.
 Better: wall 6 | Drive planks down to rock to keep the sand from running out.
-Trouble: A castle scout pokes his spear into the bed. It comes out covered in rice. He wants you to help him find where the village hid the rest of the levy.
+Trouble: The village brings empty buckets to your bed. Sumi's husband has named the family that buried the well mouth. They want you to dig before the keeper comes to stitch his spirit shut.
 
 ## The Best Coat in the Field
 village | 2 | 60 | 2
@@ -45,11 +45,11 @@ Trouble: The crew crawl in on hands and knees. A rival has found the tongue and 
 town | 2 | 90 | 3
 In winter you step straight from the kitchen into a tunnel lined with little shops. The comb maker across the way lends you his mirror while you do your hair.
 Comes with: A red sock on a pole marks your chimney for the diggers.
-Seller: Yae | She is moving south to sell combs. Last winter she dug through the wall of a lord's place of exile.
+Seller: Yae | She sells combs down south now. Her mirror showed her an exiled lord bowing to his cook for a lesson in peeling roots.
 Better: strongroom 16 | Set a chest under the stone where the diggers knock their spades clean.
 Better: workshop 11 | Make a damp cupboard for setting lacquer.
 Better: bath 14 | Catch clean snow in a copper pan over the flue.
-Trouble: A man in court robes comes through the hole with a sack of potatoes. He wants you to teach him to cook before his wife finds out he has dismissed the cook.
+Trouble: The lord slips through the snow with his last potatoes. His cook goes home at dawn after seven years of service. He wants you to teach him the farewell meal the lord owes his man.
 
 ## The Last Ferry in the Row
 town | 3 | 240 | 8
@@ -75,11 +75,11 @@ Trouble: Two brothers come to apologise to each other. Both have brought a recei
 town | 3 | 360 | 12
 A hot stone runs the length of the window. Lie there after a dive and your hair dries while you watch the boats come in.
 Comes with: A neighbour with a clear second eyelid will take you down to the best shell beds.
-Seller: Hachi | He is going home to his parents. He ate the fish his wife bought to renew their marriage for another season.
+Seller: Hachi | He is going home to serve his parents. His wife gave her last breath of a dive to his father and now the old man answers her every call.
 Better: bath 45 | Pipe sea water over the hot stones into a shallow pool.
 Better: workshop 28 | Set a foot brace by the window for polishing shells.
 Better: garden 19 | His wife will plant sour oranges behind the windbreak.
-Trouble: Hachi brings a bigger fish. His wife has gone diving with the marriage broker. He offers you his boat to get the fish down to her while the season lasts.
+Trouble: Hachi's wife calls the old man down to supper. He steps straight off the quay towards her voice under water. Hachi offers his boat if you can get a shrine keeper aboard before his father dives.
 
 ## The House Beside the Reading Bench
 town | 4 | 540 | 18
@@ -105,41 +105,41 @@ Trouble: Shiro's first partner brings the broken pieces. She has hired a smith t
 town | 12 | 9600 | 320
 A ship's stern forms the front room. Under its high windows a rope as thick as a barrel runs out to sea. Four hundred neighbours can haul a wreck clear from your terraces.
 Comes with: The rescued captains send timber. You choose the first beam from every load.
-Seller: Nami | She is building a pier. She let a timber merchant choose which ships to save during the last gale.
+Seller: Nami | She needs a pier of her own. Her family owes the timber merchant a rescue and he has sold his place on the rope.
 Better: wall 850 | Face the lowest terrace with blocks that turn the surf aside.
 Better: bath 620 | Build heated troughs for a hundred pairs of sore hands.
 Better: guard 700 | Keep two lookouts on the rocks with signal flags.
-Trouble: Two grain ships break loose together. The merchant's men cut the tow to the nearer one. Its captain swims in with the cut end between her teeth.
+Trouble: Two grain ships signal together. A captain waves the merchant's coat as proof she bought his turn. The other crew are hauling on the same rope to bring their own rescuers out of the surf.
 
 ## A Bed Behind the Banners
 city | 1 | 300 | 10
 A hundred folded procession banners line the walls. Pick the colours you want to wake up to and hang them round the bed.
 Comes with: The woman downstairs mends your coat for a turn carrying a banner when a lord goes to court.
-Seller: Jiro | He has joined a real retinue. He hired the same fifty walkers to cheer two lords due at opposite ends of the bridge.
+Seller: Jiro | He joins a real retinue at dawn. He has promised fifty walkers the pay of two lords for a single crossing.
 Better: workshop 25 | Stretch a long frame for painting crests.
 Better: quiet 40 | Stuff the shutters with old parade coats to keep out the drums.
 Better: strongroom 35 | Fit a drawer in the stand for the tallest standard.
-Trouble: Both lords arrive early. The walkers offer you half their pay to start a quarrel in the middle and hold up one procession.
+Trouble: The walkers turn their coats halfway across the bridge. Both lords stop to let the other go first. Jiro offers half his new pay if you can get either lord to accept the lower place.
 
 ## The Firemen's Corner
 city | 4 | 900 | 30
 Two fire companies can reach your roof from their ladders. Each has painted half the ceiling with its greatest rescues. You can see your own bed in both pictures.
 Comes with: A copper tank above the eaves that each company fills to show up the other.
-Seller: Matsu | She is moving nearer her crew. She promised the corner to whichever company saved her furniture last spring.
+Seller: Matsu | She has joined her father's crew. She promised the corner to the company that carried her family shrine out last spring.
 Better: wall 130 | Run a clay firebreak round the store.
 Better: bath 75 | Draw off the sunlit top of the tank for an evening soak.
 Better: hall 90 | Join the front rooms for the firemen's singing contests.
-Trouble: The captains carry in a wardrobe, one at each end. Each claims the rescue. A voice inside offers you ten gold to keep the doors shut until the Sword Hunt passes.
+Trouble: The captains bring back the shrine, one at each end. Each wants the corner. A voice behind the little doors offers ten gold to be carried straight past both men to the widow who fed it.
 
 ## The Cotton Merchant's Lining
 city | 6 | 3600 | 120
 The street sees plain cotton curtains. From your cushion you see eleven islands sewn in silk, each with a little pocket for letters from home.
 Comes with: A seamstress who can pick out your home bay from the way you tie a parcel.
-Seller: Eiji | He has bought a share in a rice ship. He let a pirate sew the fleet's winter anchorages into the lining.
+Seller: Eiji | He has taken a berth on a rice ship. He sewed his voyages into the lining because his father refused to let him earn a sailor's waves.
 Better: garden 220 | Train mulberries across the windows to spare the silk from sun.
 Better: workshop 340 | Set up dye vats in the old rice bins.
 Better: guard 300 | Hire the seamstress's sons to watch the roof walk.
-Trouble: A captain comes to cut out one bay. Her missing sister has just sent a strip of silk showing the same bay full of captured ships.
+Trouble: A captain wants one bay cut out before her crew see it. The stitches show where she left Eiji's sister behind. She offers a ship to fetch her if you can find the seamstress who knows the route.
 
 ## The Bath Above the Court
 city | 8 | 5400 | 180
@@ -175,11 +175,11 @@ Trouble: Both retinues arrive. Each lord has orders to arrest the other for miss
 city | 22 | 33000 | 1100
 From the top room you see the price of rice pass from roof to roof to the distant hills. A covered stair leads down to your own quay and fourteen granaries.
 Comes with: Three generations of flag runners who can price a cargo before the pilot ties up.
-Seller: Genzo | He wants to buy back his family's harvest. He sold the use of the tallest pole to a lender for one afternoon.
+Seller: Genzo | He wants his family's crop back. A lender bought one afternoon on the high pole for feeding the runners through an ash winter.
 Better: strongroom 2700 | Line the room for harvest contracts with thick clay.
 Better: guard 1900 | Hire swimmers to inspect the moorings below the quay.
 Better: workshop 1400 | Build a loft for cutting storm flags big enough to read across the bay.
-Trouble: The lender runs up a flag for famine. A thousand boats turn towards your quay to sell. The runners ask your leave to show the full bins before the boats reach the rocks.
+Trouble: The lender flies a famine flag. A thousand boats turn in to sell. The oldest runner won't lower it while he owes the man rice. His granddaughter asks to fly the true price from your roof beside him.
 
 ## The Palace of the First Bucket
 city | 36 | 60000 | 2000
@@ -195,21 +195,21 @@ Trouble: The dead lord arrives in a litter. "Who took my bath?" The new lord sit
 wild | 1 | 30 | 1
 A chair carved out of the headland faces the Empire. Shut the plank door behind it and the chair becomes the head of a snug bed.
 Comes with: Dry wood for the watch fire and three coppers a night for keeping watch.
-Seller: Iwao | His eyes are failing. For a year he has paid a fisher to tell him which sails went by.
+Seller: Iwao | He can tell a foreign sail by the rigging in a wind. For a year he has paid a fisher to sit beside him on still nights.
 Better: quiet 5 | Pack the cracks with straw to stop the wind whistling.
 Better: workshop 8 | Fit a bench for twisting slow matches for the fire.
 Better: wall 12 | Build a stone shelter round the woodpile.
-Trouble: The fisher rows in with a foreign sail and a purse of silver. He wants you to light the fire while his friends empty the customs shed.
+Trouble: The fisher brings his bell and asks to take the watch tonight. He hears a crew calling from a ship that sank before Iwao was born. The village will break his engagement if it sees him wearing the bell.
 
 ## The School at the End of the Track
 wild | 3 | 420 | 14
-The practice floor ends at a stand of cedars. Take your breakfast out there and the pupils will show you what they learnt yesterday.
+At breakfast the pupils lay your tray against a cedar. Their master can knock the bark off behind it without spilling your tea.
 Comes with: A signboard with a hundred knife cuts and a master who still defends it at eighty.
-Seller: Uta | She wants to take her mother home. The old master has begun to lose sight of anything to her left.
+Seller: Uta | She wants to take her mother home before the pupils notice the old master has begun turning her whole head to see the cup.
 Better: garden 28 | The pupils will tend buckwheat on the sunny slope.
 Better: bath 65 | Sink a cedar box below the waterfall for bruised legs.
 Better: hall 75 | Extend the floor round the trunks for practice in close quarters.
-Trouble: A challenger asks you to tie his right arm behind his back so the master can see every blow. She takes you aside and asks for a handful of ash to throw in his eyes.
+Trouble: A challenger lays his sword on the master's blind side. She asks you to pour his tea there. If he moves the cup to spare her a reach she will know her pupils have told him.
 
 ## The Shrine Builder's Spare House
 wild | 6 | 2100 | 70
@@ -225,18 +225,18 @@ Trouble: The shrine keepers come running with a coil of straw rope. Their kami h
 wild | 11 | 12600 | 420
 A covered ride circles the crater inside its rim. Even in deep snow you can gallop a mile on warm earth and come home to a bowl of smoked tongue.
 Comes with: A groom who can fit a rider for a horse by watching them climb the stairs.
-Seller: Toki | She has lost her taste for racing. She let an exiled lord drill his riders here through five winters.
+Seller: Toki | An exiled lord paid five winters of stable rent in riding lessons for her daughters. She has just learnt what they promised him.
 Better: stable 1600 | Open the old cavalry stalls for two hundred mounts.
 Better: bath 840 | Cut a ramp to the warm shallows for lame horses.
 Better: guard 1200 | Put mounted scouts on the trails through the snow.
-Trouble: Three hundred riders come for the spring review. Their lord has died. His daughter offers you command if you ride beside her to reclaim the castle that sent him away.
+Trouble: Three hundred riders come for the dead lord's review. His heir calls Toki's daughters out by name. She wants them to lead the march home. Their mother asks you to settle in horses before they mount.
 
 ## The Keep Under the Cedars
 wild | 27 | 45000 | 1500
 A forest grows on the roof. Down six flights of stairs a whole company can practise taking blows against a wall of iron sand. The kitchen has its own rice terraces open to the sun.
 Comes with: A family of runners who oil the hinges of a passage deep under the hill.
-Seller: Saburo | He is going to join his sons at sea. He sold a rubbing of the passage key to a lord who wants a way into the next castle.
+Seller: Saburo | He is joining his sons at sea. A lord paid for their berths with a promise to leave the passage shut until Saburo sailed.
 Better: strongroom 3600 | Cut a vault behind the packed sand.
 Better: hall 4100 | Span the terraces with a gallery for winter drills.
 Better: guard 2800 | Hire the runners to patrol the passage in pairs.
-Trouble: A woman in grey leads the lord's men back by the hand. She asks you to count them. She took thirty down and has brought up thirty-one.
+Trouble: At dawn a woman in grey leads thirty soldiers out of the passage. She counts thirty-one shadows. The runners want you to call the roll before the extra man learns which family to follow home.

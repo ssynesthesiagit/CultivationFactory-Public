@@ -11,7 +11,7 @@ contest: Medicine
 1 | Way of the Harvest
 Zou Fenni | She is a girl of 16 with a blunt fringe and a broom twice her height. | She puts the best of the sweepings into the shoes of a boy on the sick list. He reckons his feet have started giving grain.
 Under the cracks between the sorting boards stands a bin just big enough for a mat. The last grain of every measure drops through. Breathe in as it strikes the lid and the qi left in the husk comes through too.
-Its rule: A little brown hen has the pick of the day's fall. She makes up her mind about each grain separately, on the pillow.
+Its rule: A brown hen chooses her grain first, on the pillow. An elder left her his place at table. The kitchen appealed and lost.
 
 ## The Mouse Proof
 2 | Way of the Shield
@@ -27,15 +27,15 @@ Its rule: Before sleeping one must find an error in the day's figures and set it
 
 ## Spring in the Husk
 6 | Way of Verdant Growth
-Bian Lusheng | A lanky gardener of 52, he wears a girdle of soft clay with things coming up in it. | He has grown a fine set of new teeth in the clay. He is waiting for the old ones to loosen their hold.
+Bian Lusheng | A lanky gardener of 52, he wears a girdle of soft clay with things coming up in it. | The clay has grown him fine new teeth. He keeps biting the examiner's rod with them. He wants them passed as his own before he pulls the old set.
 This round bin sits in a loft over the seed beds, under a double roof of oiled paper. In the damp heat every grain starts a root. Lie among them and the breath branches out to the ends of the fingers overnight.
-Its rule: Give each sprout a place in the fields by sundown. The last holder spent most of his time building another terrace.
+Its rule: Give every sprout a place by dusk. The fields take the useful ones. The last holder built a terrace for the rest rather than sign the destruction order.
 
 ## The Cook's Allowance
 8 | Way of Alchemy
 Diao Aiqin | She is a cook of 64 with a broad floury lap and a way of cutting a cake exactly to the number present. | For six years she has been feeding a man who is down in the books as boiled. He does the heavy lifting.
 A copper bin fits into the bend of the main kitchen flue. The steam off forty pots beads on the underside of the lid. A single slow breath takes in the strength of a full meal without filling the stomach.
-Its rule: Something in the flue puts a bowl through the hatch at midnight. Finish the lot before getting up, even on the nights it sends bones.
+Its rule: Finish the bowl passed through the flue at midnight. Bones count. The kitchen clerk weighs the empty bowl against the cook's ration.
 
 ## The Famine Reserve
 11 | Way of the Harvest

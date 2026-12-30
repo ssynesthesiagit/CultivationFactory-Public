@@ -11,7 +11,7 @@ trades: A hungry traveller can sell a floor here by the bowl and buy enough stra
 
 # People
 - Kiyosumi | The Broth Loom | A thickset mat cook of 52, she counts portions by laying her broad hand on the weave. | Her hand has swollen badly since yesterday. She offers a week's broth to anyone who can cut her old measure from a footprint in the kitchen clay.
-- Harugisa | The Hollow Road | This jar porter of 33 has a tuft of white hair and a careful way with echoes. | He has heard the sound of silver in a sealed jar due uphill. He offers half his fare to a witness willing to attend the opening.
+- Harugisa | The Hollow Road | This jar porter of 33 has a tuft of white hair and a careful way with echoes. | He hears silver in a jar promised to the well. Half his fare for a witness. His own family went hungry to put that offering together.
 - Tomoharu | Shrine of the Lid | At 81 the shrine keeper is a long man with a stoop who bows to every passing pot. | He caught a lid with a castle seal this morning. He will teach the catch to whoever can get it home before the kitchen inspection.
 - Kikunoha | The Walking Well | The gardener of 46 has a green tooth and makes a great ceremony of lending her shears. | She lent a distiller the use of her yard and found six jars buried there. She pays 4 CC for help moving the fence over them.
 - Rinsuke | The Broth Loom | At 16 the mat cutter has enormous wrists and speaks in the soft tones of a sickroom. | He cut a wedding date out of a family floor by mistake. He offers his new sandals for help weaving it back before the couple wake.
@@ -35,7 +35,7 @@ With: The Square Ladles | The cooks feed an extra man whenever a double load nee
 - A customer has sent back a square of guardroom on the grounds that he slept there.
 - A porter is playing the price of straw on six empty jars.
 - Two gardens have changed hands three times during one long draw of water.
-- A chimney lid has landed neatly on the head of a bowing visitor.
+- A veteran buys the floor his captain died defending. He'll eat it here.
 - The mat cutter is measuring a bride's new floor in portions for two.
 
 # Schemes

@@ -1,7 +1,7 @@
 # City
 name: Darbhapura
 size: town
-trades: Buy a seat made to the width of a promise and sell the loose ends for a season's fodder.
+trades: Here a vow has a breadth. The weavers sell you a seat to match and feed the ends to cattle.
 
 # Places
 - The Echo Stubble | Short stalks beside a path repeat the last word spoken at cutting. For a copper a listener walks with you and picks out the strip where your family worked.
@@ -36,7 +36,7 @@ With: The Last Words | The family can tell a pupil whether a blade is still in u
 - An ox has left a perfectly tied sixth loop on the middle tooth of the comb.
 - A listener walking backwards through the stubble has been followed all morning by the word turn.
 - Two pupils are passing a peeled mango along the rail with their little toes.
-- The buffalo has set her widest customer between two empty places and charged him for all three.
+- The buffalo ate the ends of two vows. The weaver says that makes her party to all three.
 
 # Schemes
 ## The lesson in the comb

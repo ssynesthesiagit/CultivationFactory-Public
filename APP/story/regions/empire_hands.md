@@ -23,7 +23,7 @@ Trick: The inspector's brass needle left a hole in the dye vat lid. Show the sta
 3 | 5 | threat
 Pan Yi | he, 32 | a soft-spoken guest with a small satchel
 He says the Jade Curtain has opened a letter about the hero. He offers to let the hero buy it before his superior reads it.
-True: He stole a postal inspector's cap to scare up enough money to flee his creditors.
+True: His creditors flinch at a green cap. He stole an inspector's to buy a day's start on them. Now he needs the fare.
 Yes: The letter contains a dinner invitation. The real inspector visits the hero to ask who sold it.
 No: Pan runs when a post rider enters. He leaves the satchel under the hero's chair with six opened letters inside.
 Trick: The cap still bears the laundry mark of the inn opposite. Return it there and its owner tells the hero which letters he was sent to read.
@@ -59,7 +59,7 @@ Trick: The hinge pin has been replaced with a chopstick. Ask her to take it out 
 2 | 1 | trade
 Xu Jian | he, 23 | a candidate for the civil examinations
 He asks for food and a new coat for the three days he will spend locked in the examination cell. He offers a tenth of his earnings if he passes.
-True: He has sold the same tenth to twelve households to support his brothers.
+True: He has pledged the same tenth to twelve households. The eldest brother must feed the younger ones even in a cell.
 Yes: He passes. Twelve patrons arrive at his first payday and the hero must sue for a share.
 No: He fails in a borrowed coat. He takes a tutoring post and teaches the hero's rival how to write a successful petition.
 Trick: A dozen scraps of different patrons' silk line his cuffs. Bring the patrons together and they accept one evening of lessons a week in place of the money.
@@ -86,7 +86,7 @@ Trick: The reply gives the barge's speed. Send one crane to the next lock it can
 2 | 3 | threat
 Qiu Mei | she, 31 | a woodblock cutter with a bandaged thumb
 She shows the hero a block cut with a story about the hero cheating at dice. She asks for money to shave the name off before noon.
-True: Su Mian rejected the story. Mei wants to open a print shop to compete with the Lock Sheet.
+True: Su Mian returned the block wrapped as a gift to a fellow publisher. Mei needs a press to take him at his word and compete with the Lock Sheet.
 Yes: She buys her tools. Her first sheet lists everyone who paid her to keep a story quiet.
 No: She reads the story aloud at the teahouse. A gambler recognises the game and comes to tell the hero who really cheated.
 Trick: The letters run the right way on the wood and will print backwards. Ask for a proof in front of the gamblers and she names the cheat who paid her to blame the hero.
@@ -104,7 +104,7 @@ Trick: The pledge describes a left-handed grip. Show the right-handed hilt to th
 1 | 0 | beg
 Ma Rong | she, 63 | a keeper of a boarding house in Donglin
 She asks for help paying a fine for lodging a walking spirit without a household slip. "He came to see his daughter marry. I gave him my own room."
-True: The bride's new family reported her father to keep him away from the feast.
+True: The groom's people paid for the father's supper as a guest, then reported him. To seat him as kin would put a spirit in their line.
 Yes: The house stays open. The spirit shows the hero a courtyard where strangers can sleep without being questioned.
 No: Ma sells her beds. At the next festival the hero pays a silver tael to sleep sitting up.
 Trick: The wedding account lists the father among the paying guests. Show it to the groom's parents and they settle the fine to keep their own names out of court.
@@ -113,7 +113,7 @@ Trick: The wedding account lists the father among the paying guests. Show it to 
 1 | 1 | tax
 Zhou Kang | he, 39 | a censor's clerk carrying a brass weight
 He says the hero's offering came up light at the shrine. He asks for the difference in silver before he reports a poor harvest to his master.
-True: He has been weighing the offerings with an extra lump of lead under the brass. He sells the surplus to a brewer.
+True: He loads the brass with lead and sells the extra grain to a brewer. The censor expects a jar from every shrine he spares.
 Yes: The brewer gets another cartload. The hero's name goes on a list of donors who will pay twice.
 No: The clerk reports a shortage. The village brings its grain to the hero's door to weigh again.
 Trick: The weight rocks on a flat altar. Turn it over before the villagers and the brewer offers to return the grain still in his yard.

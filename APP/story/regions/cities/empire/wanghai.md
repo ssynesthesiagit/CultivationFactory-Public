@@ -19,8 +19,8 @@ trades: Buy a sighting by the roof tile and sell a length of wreck wood before i
 # Powers
 ## The Keepers of the Last Tooth
 a society of roof keepers | the hire of sighting gaps | Liu Biyun | 2
-Every gap has a number and its own little book of ships. A watcher who sees a sail go under draws a line through the name and carries the book down to the beach inside his hat.
-Secret: Liu wants Bao to give her the first sound timber for a longer bench. She is having the watchers mark the distance between wrecks that slip past the last tooth and reach the saw pit unrecorded.
+Every gap has a number and its own little book of ships. A watcher who sees a sail go under draws a line through the name and carries the book down to the beach inside his hat. Watchers mark the empty stretches.
+Secret: Gaps between wrecks on the watchers’ sheet are timber going straight to the saw pit. The Liu yards want the lookout posts. Bao gets time to square his book if the first sound timber goes to Liu’s longer bench.
 Against: The Sweet Ends | Bao pays no sighting fee on wood beyond the last tooth.
 With: The Sweet Ends | The watchers direct the sawyers to stranded beams and the sawyers keep the seat level.
 
@@ -32,11 +32,11 @@ Against: The Keepers of the Last Tooth | The bench projects into the path of eve
 With: The Keepers of the Last Tooth | The guild repairs the brass sockets and gets early warning of floating wood in return.
 
 # Goings
-- A secretary is towing his hat home by its sample of timber.
-- The keeper's cat has sent down a fish head untouched.
-- A watcher has ruled a line through the reflection of a ship in his tea.
+- Water keeps wreck rights till the wood dries.
+- A lookout lights the old beacon at noon by order.
+- Offer a guest your tile and turn away from his sighting.
 - Two sawyers are holding a mast upright for a buyer who wants to see it at sea.
-- The hat line has brought the cave cook a court appointment in a wet brim.
+- A watcher calls out survivors for free. His roof rent doubles.
 
 # Schemes
 ## The mast in the gap

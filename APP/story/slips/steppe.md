@@ -20,7 +20,7 @@ Gives: Low Grass Stalking
 
 ## Pass the Blue Bead
 art | 2 | 3 | 75 | hidden, library
-Outside: The librarian calls this drilled pebble a spare for the counting frame.
+Outside: A singer slips the blue stone off his braid. ‘Hold my place, friend.’
 Inside: A girl across the ring mouths a name. You fold it into a little wind and let it out beside the right ear. Half the camp is trying to marry her to somebody else.
 Gives: Wind-Sense & Whisper-Carrying Wind
 
@@ -32,13 +32,13 @@ Gives: Trampling Line & Shared Saddle Rhythm
 
 ## Come Eat While It's Hot
 art | 1 | - | 3 | hidden, shrine
-Outside: A shrine cook offers a greasy green lid knob to anyone who can fit it to a pot.
+Outside: The shrine cook ties a jade knob to his lid so supper can catch up with the herd.
 Inside: You know the boy by the whistle through his tooth. Find that little gap in the wind and call him in to eat. From beyond the salt lake he asks if he can bring a friend.
 Gives: Breath of No Distance & World-Wind Road
 
 ## Letters for the Next Fire
 method | 8 | 1 | 2 | stall, inn, road
-Outside: A post girl sells a thumbnail of brown jade as a short road home.
+Outside: A post girl takes brown jade out of her boot. ‘Last hill's in here.’
 Inside: You hold the letters tight against your ribs. Count four strides in and four out on your knuckles. By the next fire you can still say every name on the packet.
 Gives: Thousand Step Wind Method
 
@@ -74,7 +74,7 @@ Gives: Archer's Rhythm
 
 ## My Feet Admit It
 version | 7 | 1 | 4 | inn, stall
-Outside: The landlord says this crooked cup foot can get a drunk out of a fight.
+Outside: A host slides over a crooked cup foot. ‘For going round the fire drunk.’
 Inside: You start to offer a tempting gap under your arm. A drunk shoves you sideways instead. Now his palm shuts the door on a fist and you're outside with both cups.
 Gives: Honest Stumble
 
@@ -116,31 +116,31 @@ Gives: heard a small herder argue for fences
 
 ## Throw Your Elbow That Far
 lesson | 7 | 1 | 3 | sect, stall
-Outside: A wrestler's chipped elbow guard has a strip of jade he says teaches reach.
+Outside: An elbow guard lies on the turf. The jade in it marks the limit of a boast.
 Inside: A boy across the pen makes faces at you. “Go on, hit him with your fine hard elbow from here.” Your teacher waits. “Unless somebody taught you a trick for that, walk over.”
 Gives: A body refiner normally works through flesh, breath, movement or a weapon in hand. Projecting power beyond those takes special teaching or equipment.
 
 ## Two Saddles on One Back
 lesson | 5 | 2 | 11 | clan, library
-Outside: A twin saddle charm is sold as a way to study twice as fast.
+Outside: A twin saddle charm. The pony has spat it out twice.
 Inside: You lay out every scripture you own. A rider lets you pick which one leads your practice. When you reach for another she asks where on a pony you sit behind yourself.
 Gives: You can study many methods, but only one leads your cultivation at a time.
 
 ## Sleep It Off, Wrestler
 lesson | 8 | 1 | 5 | inn, sect
-Outside: The innkeeper says a jade pillow chip saves a pot of tonic.
+Outside: A jade pillow chip goes to the last man still on his feet.
 Inside: You stagger in too tired to undo your belt. The old wrestler rolls you into the felt with it on. “Sleep the night through and you'll have all your wind for the morning bout.”
 Gives: A full night's rest restores a body refiner's spent stamina.
 
 ## One Tune Off the Wagon
 lesson | 4 | - | 22 | library, sect
-Outside: A singer keeps a flat green pick that he claims holds a whole school.
+Outside: A singer stakes his green pick against a seat on the wagon.
 Inside: You play the tune exactly as the pick shows you. “Lovely,” says the singer. “Now make up another in the same Way.” Your hand goes back to the first note.
 Gives: Learning a recorded art gives you that art as written. It does not teach you the whole Way behind it.
 
 ## Even the Hard Heads
 lesson | 3 | 2 | 7 | shrine, person
-Outside: A healer lends a cracked jade forehead plate said to fit any skull.
+Outside: A healer ties a cracked plate of jade to a wrestler's brow.
 Inside: The wrestler beside you snorts at the warning about stray qi. The healer rolls up her sleeve to show a muscle jumping like a hooked fish. “All I ever trained was flesh, lad. It went wrong when I tried to break through.”
 Gives: Even a body refiner can suffer qi deviation in a bad breakthrough.
 
@@ -188,7 +188,7 @@ Gives: tomb
 
 ## A Whistle Under the Ford
 place | 4 | 1 | 8 | inn, road
-Outside: A ferryman sells a hollow bead for calling lost dogs.
+Outside: A ferryman whistles into a bead. The dogs dive.
 Inside: You wade upstream from the reed boats. Where the whistle dies, duck under a mat of roots. You come up in the dark on a beach of dry white stones.
 Gives: cave
 

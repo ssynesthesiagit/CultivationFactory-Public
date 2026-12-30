@@ -65,7 +65,7 @@ Live: Fill skins at rock seeps, snare hares and pitch felt on single slabs. Surg
 - The Needle Rest: a bronze spike lies across the ravine and turns under a foot.
 - Quill Shade: a fallen quill keeps a whole line of pack oxen out of the sun.
 - The Running Lip: a shepherdess rides a slipping hillside and calls for somebody to catch her dogs.
-- Mending Camp: a one-armed master teaches volunteers to thread a needle through solid granite.
+- Mending Camp: a one-armed master teaches the stitch to surgeons the pass schools turned away for lack of qi.
 - The Open Seam: hot air brings up scraps of fur and the stink of nursing young.
 - Thread Fair: two surgeons bid against each other for a strand still holding up the market.
 - The Deep Cistern: a bucket lowered here comes up full of water from the next valley.
@@ -177,7 +177,7 @@ Live: Draw cold water below the pipes, steam yams and sleep in windward clefts. 
 - Mother Pipe: a healer needs a steady pair of hands to pour water over her wrists.
 - The Chattering Shelf: loose stones dance towards the brink and a camp follows them inch by inch.
 - Saffron Line: strips of cloth tied across the ridge show where the steam will go.
-- The Cool Pot: a pot sunk in gravel holds enough medicine for a village.
+- The Cool Pot: a village has sent its last fever here with a dowry and an offer of land.
 - The False Spring: steam condenses on red stone and runs down tasting strongly of blood.
 - The Bullock Bath: two drivers scrub their teams while a third looks for missing horns.
 - Fever Orchard: small sour fruits rattle on bare twigs a day before the vents open.
@@ -298,11 +298,11 @@ Live: Dip water from buffalo wallows and boil it, roast boar and sleep in grass 
 ## The Crooked Sails
 Lavanasetu | sand | 2 | off the causeway at low tide and over the dunes
 See: Torn sails move across the sand at the height of a man's knee. Under each one a great land crab runs sideways with a mast in its claw.
-Said: Sailors come in pairs to recover rigging from wrecks carried inland by the crabs. A sailmaker tried to take back a whole suit in a gale. They found him aloft when the crabs came to feed on the causeway.
+Said: At Lavanasetu you lose your claim to a wreck when it sails again. Sailors hunt in pairs. A man must swear he saw water under the keel while the crab ran. His mate brings a full cup.
 Live: Dig for fresh water behind the dunes, roast crab claws and shelter under overturned hulls. Rope dealers buy dry rigging by weight.
 - The Fleet Turn: a gust sends twenty crabs racing sideways across a shallow drinking pit.
 - The Captain's Chair: a crab wearing a stool accepts orders from anybody sitting on it.
-- Rope Bank: a widow unpicks a cable long enough to buy back her fishing boat.
+- Rope Bank: a widow unpicks her marriage knot. Her husband has come back as a crab and wants his share.
 - The Sand Harbour: three buried prows stick out of a dune with their lamps still lit.
 - The White Pennant: a sailor tries to surrender to a crab eating his trousers.
 - Mast Meadow: young crabs practise with reeds while an old one clips the slow starters.

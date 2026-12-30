@@ -10,7 +10,7 @@ trades: Buy a goose by its reach or sell one wing at a time to men who never cro
 - The Courtesy Hedge | A gap in the hedge holds a desk facing the castle wall. For a copper a writer shows you how to end a petition without requiring an answer.
 
 # People
-- Haruaki | The Neck Gate | At 49 the goose buyer has a long neck himself and dislikes being watched at meals. | A whole flock has learnt to stand on one another's feet. He offers a fat bird for help devising a fair trial before the next sale.
+- Haruaki | The Neck Gate | At 49 the goose buyer has a long neck himself and dislikes being watched at meals. | The geese stand on one another's feet to reach the cup. A fat bird for a trial that lets the little ones earn their keep in the shallows.
 - Toshigiku | The Wind Passage | The feather matcher of 55 has cropped hair and wets a finger before making any promise. | Six pairs have blown straight up out of the alley. She pays 5 CC for a climber to look behind the eaves.
 - Sadaharu | The Shrine of Empty Bowls | A keeper of 28 with a little pointed beard, he lays a place for every unexpected caller. | He has found tooth marks on the underside of an empty bowl. He offers his evening meal for help making a clean impression in wax.
 - Kinuori | The Courtesy Hedge | The letter writer is 73, straight backed and very particular about the width of a margin. | She left a blank sheet on the desk and received a beautiful refusal. She offers a writing lesson to whoever can read the seal.
@@ -34,7 +34,7 @@ With: The High Cups | The buyers keep a record of which wing each marked feather
 # Goings
 - A tall goose is holding the cup down for a smaller relation.
 - The writer has received a polite refusal of a request she decided against making.
-- Two matched feathers have settled together in the grain boiler's hair.
+- Two archers choose feathers from the same wing for tomorrow's duel.
 - A turned bowl is walking slowly round the shrine on two orange feet.
 - A buyer has sent back a packet because the rush has taken root.
 

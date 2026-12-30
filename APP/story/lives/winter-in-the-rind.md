@@ -22,7 +22,7 @@ Case: The whey runs downhill into a poor woman's catch pan. Today she brings it 
 Falls: Empty a slop tub into the morning milk and the goat owners put you on the return cart.
 
 ## 2. Maker of Holes | 6 | 76
-Day: Put a reed into the curd where a cupboard ought to go. Draw it out when you feel a tug. In the morning look down the hole. A round window with a sill means you can leave that cheese alone for a good while.
+Day: Ask at the rind with the end of a reed. In this shed you wait for a tug. The woman next door waits for a push. Yesterday she came over to help. Spend the morning putting the little window frames back the right way round.
 May: Cut a trial hole in any fresh round in the shed and keep the owner from sealing it until the next out-breath.
 Task: A listener from Linbian taps a shelf and gets an answer from the cheese behind him. He wants to hear it again with his ear to the right end. Shift the full row along on your hip while he goes on tapping. | Strength | A pair of cupboards open back to back for him. | He hears a crash and sends for a carpenter. | 2
 Task: A woman has brought a fistful of tiny glass panes up from the nets. She wants a window put into her wedding cheese. Ease a pane through the soft rind while she holds a lamp behind it to show the way. | Dexterity | A bright window opens on a dry pantry. | The pane comes out the bottom and she takes the cheese home early. | 1
@@ -67,7 +67,7 @@ Case: The new drain has begun delivering little wheels of cheese to the yard. Ea
 Falls: Cut into a pledged winter row for a summer banquet and the tenants make you buy your milk by the cup.
 
 ## 5. Master of the Long Thaw | 37 | 268
-Day: At first light try to open the yard gate. If it sticks the queue has spent the night leaning on it. Pass a sample out through the hinge. A hundred people will tell you by lunch how many more days the town can eat.
+Day: Put a sample through the hinge to the crowd leaning on the gate. Ask how long the town can eat. Nobody will guess past the thaw. A woman with milk on her sleeves wants you to put your ear to a shelf that used to be quiet in winter.
 May: Call in the shed's pledged stock from dealers across Guaya and set the day's public cutting weight for every household drawing on it.
 Task: The winch has stopped with the cutter on the wrong side of town. A net mender offers a length of fine wire. Stretch it across the great round with her and feel for the moment the little people inside take their weight off the floor. | Wisdom | A clean slice comes away under a whole street of houses. | The wire catches a chimney and the cut fills with soot. | 3
 Task: A clerk of Weights Upward finds that a sealed round has gained ten pounds. He wants to collect on the increase. Fit the clerk's little balance under the dripping eaves and show him what comes off the round when the tenants empty their bath. | Intelligence | He allows for the water and releases the rest of the rack. | The bath empties into his boots and he holds the lot. | 2

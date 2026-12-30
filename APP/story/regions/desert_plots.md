@@ -13,12 +13,12 @@ Since: The {other} send their captains to {home} for orders before each salt sea
 
 ## The Taste of Thawed Water
 small | none
-The {other} keep water sweet through a freezing night and sell it in {town} for twice the common price. The {one} send a cook to buy their split skins. She boils the seams separately to find which lining keeps the bitter taste of cured hide out of the water. Her brother at {home} has a hundred skins ready to line.
+The {other} charge mourners double for water that still tastes sweet after freezing on a grave. In {town} a cook of the {one} finds her dead mother's stitch on a split skin. She boils the seams apart to recover the family trade before tomorrow's burials. Her brother at {home} has a hundred hides and their mother's needle.
 - A cook has bought every leaking skin in the lane and left the good ones on their hooks.
-- The soup shop serves six little cups of hot water before the meal.
+- The soup shop offers six cups of hot water to anyone who remembers the old woman's last winter.
 - A tanner has sent his daughter to buy up all the pear wax in town.
 > The skin stall | Each skin the cook chose bears the mark of the {other}. She cut out the seams and gave the rest away.
-> The soup shop | The cook marks the cups that customers finish. Only the ones boiled with yellow thread come back empty.
+> The soup shop | Her old customers finish only the cups boiled with yellow thread. A widow remembers sucking that thread to soften the wax.
 > The tanner's yard | The daughter has a letter from {home} asking for thread drawn through pear wax while still warm.
 Done: The first thawed water from {home} went on sale today. A whole skin costs what a cup used to cost.
 Failed: The tanner sold the wax to the original makers. The cook has a hundred skins that taste of boiled goat.
@@ -65,12 +65,12 @@ Since: The new head of the {other} lets funeral parties through {town} free of c
 
 ## Gravel Under the Tongue
 small | none
-The {one} want to hire the best blind stone listener in {town}. She owes the {other} a season for teaching her. A dealer from {home} sets out six beds of gravel and offers to clear her debt if she can pick her teacher's sample blindfold. His assistant puts a grain from the right bed under her tongue before the trial.
+The {one} want a listener in {town} to find the bed where their dead lie. The {other} claim her ears for another season. A dealer from {home} offers to pay her free if she knows her teacher's gravel among six samples. His assistant slips a grain under her tongue. Her teacher taught her to hear through her jaw.
 - A dealer has had six trays made with rims high enough to hide a hand.
-- An assistant keeps asking a listener which side she chews on.
+- An assistant asks which side of a listener's jaw still aches when the bones call.
 - A teacher has brought a little bag of gravel from a bed that closed before his pupil was born.
 > The tray maker | The dealer paid for a narrow groove in each rim so his assistant can take a grain without lifting the cover.
-> The tea tent | The assistant plans to slip the grain into a date. The listener thinks she is being offered a cure for dry mouth.
+> The tea tent | The assistant hides the grain in a date. A bite will carry the bed's own sound through her teeth even with both ears shut.
 > The teacher's bag | The old gravel sounds quite different from today's cut. The teacher means to use it if he sees anyone touch a tray.
 Done: The listener picked her tray and paid her debt. She spat out a grain of gravel halfway to {home}.
 Failed: The teacher changed the sample. The listener has made the dealer eat the rest of the dates himself.
@@ -78,11 +78,11 @@ Since: Listeners in {town} rinse their mouths in front of the buyers before a tr
 
 ## The Bank Across the Door
 great | war
-The {one} mean to take a buried street beneath {town} before the diggers of the {other} reach it. Their readers raise an earth bank across the rival camp's only cart gate. While the diggers clear it, armed men from {home} go down through a coal cellar to seize the stairs. The first cart through will bring spears for the men below.
+The {one} have sold a day of digging by the dead under {town}. The diggers of the {other} say the buried street is their family graveyard. At dusk readers will bank earth across the cart gate to trap the families outside. Armed men from {home} will take the cellar stairs before anyone can lay the bodies quietly for a day.
 - A coal seller is offering free fuel to anyone who will empty his cellar by dusk.
-- Readers have been lying with their ears to the cart ruts while loaded wagons pass.
+- Readers lie in the cart ruts listening for the first shovel to strike a burial tile.
 - A carter has ordered a false bottom deep enough to take a standing man's spear laid flat.
-> The coal cellar | The owner has been promised the first shop uncovered. He can point to the stones the soldiers intend to lift.
+> The coal cellar | The owner wants his dead shopkeeper back behind the counter. He has chalked the stones the soldiers must lift.
 > The cart gate | The readers have marked where the earth will rise. A side wall stands on loose bricks and could come down first.
 > The cart shed | The spear heads bear the mark of the {one}. The carter has been told to drive through anyone coming up the stairs.
 Done: The bank rose at dusk. By the time the first cart broke through, men were fighting on every stair below the town.
@@ -104,26 +104,26 @@ Since: The {other} ride at the call of the {one} until the disputed salt is paid
 
 ## A Roof for the Fair
 small | friends
-The {one} own shade cloth and the {other} have poles, but neither will trust the other with the night's takings in {town}. A tent maker invites both treasurers to shelter the marriage court for one evening. Each couple pays one treasurer going in and the other coming out. A good night will buy a joint tent for the next fair.
+The {one} own the cloth and the {other} own the poles. Each says whoever offers shade in {town} must house a guest left alone after a marriage ends. Tonight a groom invites both to roof the hearing. If they split the fees and take turns sheltering his parents, he will bring them every parting at the fair.
 - A tent maker needs a roof wide enough for two queues of quarrelling relatives.
 - A groom has gone round the market changing silver into pairs of equal copper coins.
 - Two treasurers have borrowed stools of exactly the same height from a judge.
 > The cutting mat | The roof comes apart down the middle. Each side can take its own goods home if the trial fails.
-> The money stall | The groom has divided every fee in two. He wants the first case heard before his witnesses leave with the fair.
-> The judge's tent | The judge will count everyone who leaves by the back flap. One treasurer fears the other will let cousins out free.
+> The money stall | The groom divided each fee in two. His parents still have their wedding witnesses here and neither has a tent.
+> The judge's tent | The judge counts everyone leaving alone. Each treasurer suspects the other of sending cousins back through the queue for a free bed.
 Done: The two purses came out within a copper of each other. The groom paid the difference and got his hearing.
 Failed: Half a wedding slipped out under the cloth. The treasurers carried their stools away in opposite directions.
 Since: The {one} and the {other} put up a common roof at every fair on the road to {town}.
 
 ## A Climber's Share
 small | none
-A climber in the service of the {other} draws more water from cloud wool than anyone in {town}. The {one} send a rope dancer to learn how she twists the wet strands between her toes. He offers to dance at her wedding for the price of a lesson. His patrons want the lesson kept from everyone else.
+A climber of the {other} wrings mist from wool with her toes while both hands hold the rope. In {town} her wedding guests expect her to teach them in place of a feast. The {one} claim a reader's share of every spring they find. They send a dancer up first so they can claim even the water in the air.
 - A dancer has been practising on a rope with wet feet and a cup between his ankles.
 - The bride's mother is buying enough wool for every guest to take a handful home.
-- A man from the dry road offers a silver tael for a place directly beneath the wedding rope.
+- A man offers silver for the patch under the rope where the first drop will fall.
 > The practice yard | The dancer can wring the wool but spills half the water. He needs to see where the bride puts her heel.
 > The wool shop | The bride means to teach all the guests together. Her mother wants every household to have enough water for tea.
-> The wedding rope | The man below carries a knife to cut the rope after the dancer's turn. His purse came from {home}.
+> The wedding rope | The man below has orders from {home} to catch the first drop and cut the empty rope before the next household climbs.
 Done: The dancer left with a full cup. The rope parted before the guests could climb up for their lesson.
 Failed: The bride laid the rope on the ground and taught the whole wedding party barefoot.
 Since: A cup of cloud water is part of a climber's wedding feast in {town}.
@@ -156,12 +156,12 @@ Since: The new ruler of the {other} makes the collector eat beside the families 
 
 ## The Spare Kite Line
 small | none
-The {one} want to learn which wells the {other} will buy next. They hire a kite mender in {town} to put a second line on the post kite. At the first dip he can draw the mail bag onto a shelf below the rim. His daughter copies the bids there and sends the bag up with the next gust.
+The {one} need to know where the {other} will sit in judgement tomorrow. A kite mender in {town} has a daughter wanted for taking her dead mother off a carrying pole. He fits a spare line to pull the mail down to her ledge. For a seat out of town she will copy every bid for a morning's ownership of a well.
 - A kite mender has asked for silk the colour of the cliff at dusk.
-- A girl takes a writing board down a goat track every evening and comes up with ink on her knees.
+- A girl with a blue apron rolled under her arm goes down the goat track at dusk to write.
 - The post cook has noticed that the dinner kite now beats the mail across by a whole bowl of soup.
 > The mending frame | The second line runs through a reed under the tail. Pulling it makes the kite dip even in a steady wind.
-> The goat track | The daughter keeps copies under a flat stone. She will trade them for a place on a train out of town.
+> The goat track | She keeps the bids under a stone. She will hand them over when the driver makes room beside her for a body.
 > The cook's shelf | The cook times each crossing by the soup. He saw a courier from {home} take the goat track during the delay.
 Done: Buyers from {home} offered one copper more at every well. The last post kite came back with its bag cut open.
 Failed: The post cook sent the bids across with supper. The mender's daughter copied a list of kitchen debts.
@@ -169,13 +169,13 @@ Since: Well buyers in {town} send their offers by two different crossings.
 
 ## When the Lime Goes In
 great | war
-The {one} plan to take the spring that feeds the wash yards of the {other}. They send lime burners into {town} to seal the lower drains while soldiers wait in the dry channel. When the backed water floods the yards the defenders will leave the spring to carry their families out. The soldiers can then climb straight up the empty spillway.
-- Burners are offering to stop up rat holes free in every yard below the spring.
+The {one} want the spring where the {other} wash the names out of burial linen. Their own families in {town} have lost kin to the nameless pits. Tonight lime burners will plug the drains. The guards must rush downhill to save the last marked cloth while soldiers climb the dry channel to seize the first draw and hear the families' claims.
+- Burners patch rat holes for nothing in yards where the wash still bears names.
 - A woman has seen men rubbing white clay over their shield rims in the dry channel.
 - The wash master wants to know why his drain gives a hollow knock whenever he stamps on the cover.
 > The rat holes | The burners work only on holes that draw a draught. Their foreman has a plan of the drains marked in red.
 > The dry channel | The clay stops the rims striking sparks against black glass. A sentry has left orders from {home} under his water pot.
-> The drain cover | A fresh plug lies a pole's length down. Breaking it will send the stored water straight into the waiting ranks.
+> The drain cover | One thrust through the lime will flood the ranks below. A washer has already tied the marked hems together to haul them clear.
 Done: The wash yards filled to the windows. The first shields reached the spring as the defenders came running down with ropes.
 Failed: The wash master drove a pole through the plug. The soldiers came out of the channel swimming among the shrouds.
 Since: The {one} and the {other} keep armed watches on opposite banks of the spring.
@@ -195,13 +195,13 @@ Since: The {one} and the {other} share the cost of sheltering old witnesses in {
 
 ## A Handful of Red Dust
 small | none
-The {other} keep a reader who finds buried houses by walking barefoot over red gravel. The {one} want the door of a buried treasury in {town}. They pay a bath attendant to save the dust between the reader's toes after each walk. A potter lays the samples on wet clay to match them to the layers exposed in the pit.
-- A bath attendant has begun washing each foot in a separate dish and writing the hour underneath.
+The {other} pay a reader to walk barefoot over the treasury each night. She can hear anyone digging towards the funeral money. The {one} in {town} pay her bath attendant for the dust between her toes. A potter will match it to the pit steps and show a cutter where to reach the door while she sleeps.
+- A bath attendant washes each foot separately. The reader gets a free bath if she comes straight from work.
 - A potter has laid a ribbon of wet clay all the way down the pit steps.
 - Someone has hired a door cutter for a night when the pit is supposed to be shut.
 > The foot baths | The reader doubles back on the way home. Dust from her left foot alone comes from the ledge where she stops to listen.
 > The pit steps | The potter found the same red grit beside a row of bronze hinge pins. He has marked the step with a heel print.
-> The cutter's shed | A patron from {home} wants a hole just wide enough to put an arm through and lift the inside bar.
+> The cutter's shed | A buyer from {home} wants the bar lifted through a hole. He has promised every porter on the night shift enough to bury a parent.
 Done: The cutter opened a door below the steps. By morning the treasury shelves held only the clay seals from the sacks.
 Failed: The reader walked home through the brick yard. The cutter spent the night opening a potter's waste pit.
 Since: Readers in {town} shake the dust from their feet before they leave a dig.
@@ -221,13 +221,13 @@ Since: The {other} must finish the searches assigned by the {one} before taking 
 
 ## The Lamp Oil Buyers
 small | foes
-Night traders of the {one} want the best stretch of shade in {town} for their sleeping mats. The {other} rent it by day and earn the rent selling lamp oil by night. The traders buy up the oil pots and return them full of brine just before market opens. The sellers will lose a night's trade and miss the morning rent.
+Night traders of the {one} once offered a strip of shade in {town} to a passing file. The {other} now hold them to that offer every noon, bringing more dead to shelter while the traders sleep in the sun. Tonight the traders will fill their rivals' lamp jars with brine. A lost market will cost the rivals their lease at dawn.
 - A pot buyer pays extra for jars with a narrow neck that a finger cannot reach through.
 - Cutters from a passing salt train have been asked to save the water they wash their tools in.
-- A shade owner has received an offer for a strip of ground still covered in sleeping mats.
+- A shade owner has been offered a full season's rent if he will measure the strip with the dead lying down.
 > The pot stall | The buyer kept the sellers' clay stoppers whole by steaming the necks. The potter can show where the seals lifted.
 > The salt train | One cutter refused to carry brine into the lamp shed. He saw a layer of oil poured over each jar to hide the water.
-> The shade pole | The offer bears the mark of the {one}. It expires the moment the morning rent falls due.
+> The shade pole | The {one} offer to buy the whole strip at dawn. They plan to leave the file the width of a standing man.
 Done: The lamps went out halfway through market. At dawn the oil sellers found their mats rolled up beside the road.
 Failed: A cutter tipped the jars into a trough. The traders had to buy back every drop of oil to keep their own stalls lit.
 Since: The {other} charge double for oil wherever the {one} pitch their tents.
@@ -247,11 +247,11 @@ Since: The {one} and the {other} teach the crossing together and share the fares
 
 ## A Seat Above the Flood
 great | head
-The head of the {other} reserved the high ground in {town} for household jars and left the flood potters sleeping in the channel. The {one} want the potters' eldest daughter to take the seat. They lend her enough camels to move every family uphill before the rain. She will open the ruler's yard in front of the people whose jars already stand there.
+The head of the {other} has put jars on every dry bed in {town}. Each bears the name of a dead potter entitled to a share of the flood. The {one} back a potter's daughter who says the dead would carry their families uphill first. Tonight she will trade places between jars and sleepers and ask the survivors to choose a ruler.
 - A potter's daughter is measuring the slope with a cord the length of a kneeling camel.
-- A dozen drivers have been paid to bring empty panniers uphill and carry full ones down.
+- A dozen drivers are learning to read family marks so they can exchange each jar for the right sleeper.
 - A gate servant has bought a lump of soft clay as big as the lock on the ruler's yard.
-> The slope | The daughter has found a path wide enough to carry a bed between two camels. Her parents will go up first.
+> The slope | Two camels can carry a bed up this slope. Her parents insist on riding down with the jars if their own mothers must go.
 > The drivers' fire | The drivers have orders from {home} to bring the ruler's private jars down into the empty channel before the rain.
 > The gate lodge | The servant pressed the key into clay. He wants a dry place for his mother before he hands over the copy.
 Done: The families watched the flood take the private jars. They gave the yard key and the ruler's seat to the potters' daughter.

@@ -22,7 +22,7 @@ Case: At the first well the keeper hands you the bucket and goes to bed. He has 
 Falls: Ride her hard enough to open the old sore and the smith's wife comes for her with the good halter.
 
 ## 2. Holder of the Night Rope | 5 | 39
-Day: The first few horses eat tied out on a long rope. You move it the length of your arm whenever the nearest mouth can reach bare earth. In the morning the grass shows just how far each animal thinks its share ought to extend.
+Day: Move the night rope an arm's length when a mouth reaches bare earth. People bring you bits of old agreements about who grazes here. In the morning ask them which horse they fed through the snow. Tie that one on. Give the paper back for lighting the fire.
 May: Take charge of other tents' loose horses overnight and choose where the horse watch sleeps on the moving camp's edge.
 Task: A keeper at Dun Meadow wants his dun picked out after the race. He describes the ear that turns back when somebody whistles. Walk among the sweating horses with him and find a sound that makes only his own turn round. | Wisdom | He leaves the dun and its running mate on your rope. | A buyer takes the wrong mount home. | 2
 Task: A ewe herder wakes you with a hot coal in a spoon. The wind has taken sparks into the dry grass beyond the rope. Beat a way through with her wet felt before the horses pull the pegs up together. | Constitution | Her pack horses follow yours to the burnt edge at dawn. | The rope burns through and you spend the day gathering strays. | 2
@@ -37,7 +37,7 @@ Case: The night thief turns out to be a good rider from the old band. He has bee
 Falls: Lose the rope in your sleep and let another camp bring the horses in for breakfast. The owners leave you walking beside the grey.
 
 ## 3. Leader of a Small Herd | 12 | 72
-Day: The mare walks loose now. In good grass she wanders so slowly that you can mend a boot on horseback. At a certain smell she goes straight ahead. Someone has to ride out ahead of her to see whether the crossing still exists.
+Day: Let the mare go first. She turns at a mound the riders swear wasn't here last winter. Send the fastest ahead to try the crossing. By the time they wave you back the old women have got down to tell the mound who's missing from the herd.
 May: Split the herd for a day's grazing and trade the use of your sound mounts for riders to bring both halves home.
 Task: A rider from the Cranes finds the mare facing a lake with a white crust on it. Use his long arrows to feel for a strip of firm bottom where the animals can get down to the sweet water coming in. | Intelligence | The rider brings his remounts down your strip. | A pack sinks to its girth and the flour turns to paste. | 2
 Task: The woman who used to own the grey knows how to call the band across running water. She has lost most of her voice in the smoke of a cook tent. Carry the call from the far bank above the noise of the thaw. | Constitution | Two old mares swim out to join her. | The band doubles back into the cooking fires. | 2
@@ -67,7 +67,7 @@ Case: Your mare has stopped beside a cart that smells of her old home. Its drive
 Falls: Leave a promised relief team under your own baggage while a family waits and the next morning the carts leave before you stir.
 
 ## 5. Chooser of the Winter Round | 35 | 185
-Day: People bring you grass tied in little bundles. You break the stems between your teeth and ask how far down the snow came on the rider's boot. A trader waits for the answer. Wherever you turn, a town of felt will need his flour.
+Day: Break the grass between your teeth. Ask how far up the rider's boot the snow came. The trader who brings the flour has built a good store there. Let him tell you who went hungry last year before the men start laughing about his roof.
 May: Bring the winter fair and its feed wagons to one of the towns on your round. Set the order your own herds approach its water and offer fresh teams to the keeper for everyone else.
 Task: At Iron Hoof the last travelling forge has frozen into the ford. The smith is heating one wheel while the other sinks. Lay out a pull for the teams on the bank that will bring the cart up straight between the broken edges. | Intelligence | The smith shoes the relief horses first all winter. | The forge goes over and the train must wait for plates. | 3
 Task: The fair khan's hair buyer has found two hanks tied from the same tail. Sit through the owners' account of every winter since the sale and catch the moment one starts telling the story from the wrong side of the pass. | Wisdom | The disputed mares come back to the round. | The fair holds them until the next gathering. | 2

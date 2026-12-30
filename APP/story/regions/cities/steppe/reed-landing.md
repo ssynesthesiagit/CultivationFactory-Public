@@ -32,10 +32,10 @@ Against: The Tow Sisters | A wave from a swimming pair leaves a wet line all rou
 With: The Tow Sisters | The sisters dive for the shakers' lost tools and take the bent needles for the stuffed horse.
 
 # Goings
-- A pupil is trying to feed a nosebag of oats to the stuffed horse.
-- The cook has put three silent archers together and given them a pan to beat.
+- A rider spits at the smell of fish. His little pot is out for more.
+- Three archers ask for the fish bones to be buried before their kin arrive.
 - A reed cut for a grey gelding has brought a boat in with nobody aboard.
-- The turners are laying out wet letters on fish tails in order of length.
+- Wet letters dry on fish tails. Their knots tell the boatman where to go.
 - A gull has learnt to shout in the cook's voice and is doing well out of it.
 
 # Schemes

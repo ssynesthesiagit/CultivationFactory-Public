@@ -9,7 +9,7 @@ Lead: Chise | She is 46 and wears a wet towel under her hat. | She hopes to catc
 Load: Twelve allowance buckets, a copper dipper and two jars of drinking water would fetch good money from a keeper of private baths.
 Whose: The families sharing a dry well bought the lot together. They send their best runner straight to the gate and promise a silver tael for a name.
 - The water brings out the print of a split wheel belonging to the castle kitchen.
-- One bucket bears a double allowance and the sisters have begun to quarrel over it.
+- One bucket bears a double allowance. The sisters know the crest of the house that took their well.
 
 ## Blue Tiles for the Midwives
 tile punt | water | Hot Tiles | 3 | 0 2 | 28

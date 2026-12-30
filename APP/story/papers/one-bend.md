@@ -12,7 +12,7 @@ You have seen a dog lift a leg. You have seen a lord lift a tax. Have you ever s
 
 Come at the last lamp and see what a shaving from a tree of the Dappled Bough can do for a piece of dead wood. You may bring your own knife to take the shaving. You may choose the water from either jar. Any man who finds a string may have my coat.
 
-Those who have already seen the lecture are requested to leave the front bench for sufferers who cannot stand.
+Those who have seen the lecture will leave the front bench for sufferers who cannot stand. Those who can disprove it may sit on the platform. Kindly bring your own leg.
 
 ## What makes a joint go | a pupil's homework with the teacher's red ink
 Lies: jambudvipa, Uttarmath | library

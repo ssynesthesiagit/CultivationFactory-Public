@@ -3,7 +3,7 @@ name: Huangfu of the Granted Seal
 order: clan
 size: great
 line: Any captain here might get the power to lift a sinking ship in one hand. The Duke pays the widows himself.
-creed: We bring the fishing crews home. Any day you take a boat out you might be the captain chosen to lift a sinking ship in one hand. So we watch the beach for anyone coming to ask for help. Save a hundred boats today and see how much good that does you tomorrow when somebody's husband is still out there.
+creed: Metal holds a ship together. The Throne gave us a seal and left us to choose whose hand should lift a sinking ship today. Save a hundred boats and one widow on the beach can still make you wish you'd learnt her husband's name. Go and ask her. She can tell you where to look.
 law: No member of the house may mention what anything has cost.
 trial: Take a whole ship's cargo to the quay. You've one day to sell it all without lying or losing money. Swear to the Duke and you'll get a blue coat, a mat on the harbour ship and a share of the salvage.
 host: a handsome woman with silver curls and a deep crease between her brows
@@ -22,30 +22,30 @@ wants: relics
 Xu Meitang | At sixty she can still open an oyster in each hand. The pilots bring her their disputes and wait while she finishes a basket. | Her people owned the oyster beds before the Duke built over them. She has kept the lease dry for twenty years and will trade the harbour back to him for places aboard for her whole street.
 The harbour north of Wanghai is younger than the great oysters on which its piers stand. Forty flags fly along a crescent of white stone. Under each one a different people can appeal to the Duke in their own tongue.
 - A crew returning after ten safe years walks ashore between two rows of pensioners holding their old pirate colours aloft.
-- Brides from inland practise stepping from one moving boat to another in the full weight of their wedding gold.
-- An old man goes down at low tide to burn incense on the doorstep of the house where he was born.
+- Inland brides practise stepping between boats. A Yamato husband may hold the plank while his interpreter gives advice.
+- At ebb the harbour master calls for objections to the pier from the drowned street.
 
 # Places
 - house | Huangfu of the Granted Seal | The family palace stands on piers in deep water. At each of its broad marble stairs a ship can come alongside and take a hundred people straight out of the house.
 - start | The Outward Bound | Candidates sleep in the long upper room of a sailmaker's inn. All evening the travelling merchants below argue over what tomorrow's cargo will fetch.
-- gate | The Ivory Bollards | Two great sea tusks hold the row of trial ships to the quay. On the stones between them the candidates spread out their goods under the eyes of the crew.
+- gate | The Ivory Bollards | Two sea tusks hold the trial ships. The Duke has leave to cast lots for sailing days. At ebb his pupils slip down a hatch between the tusks to study Fate.
 - market | The Long Awning | A strip of blue sailcloth shelters half a mile of stalls. The dearest wares are small iron fittings salvaged from ships that survived a famous storm.
-- hall | The Hall of Forty Flags | Behind the Duke's balcony the flags hang in the order in which their people first took shelter here. Orders and judgements are read out beneath the flag of the people concerned.
+- hall | The Hall of Forty Flags | Forty interpreters lean out under their flags. War has given the Duke the hiring of them all. An islander can wait a winter to be understood.
 - mat | The Sleeping Deck | The oldest ship in harbour lies fast to the palace steps. At night new retainers unroll their mats between the oars so they can put out at the first cry for help.
-- books | The Captains' Windows | The voyage books lie open under sheets of clear horn along a gallery. A reader can look up from a drawing of the coast and find the very rock that tore a hull.
+- books | The Captains' Windows | The west windows take the last light. Captains read the Metal classics here with the little ships they broke on the sill before them.
 - chamber | The Anchor Bath | Forty-five merit buys a night in a warm salt pool suspended in an iron anchor ring. With every breath the bather lifts a little of the weight of the palace.
 - ring | The Two Barges | Two barges lie deck to deck between the palace stairs. A silk line binds them together until the fighters have taken their places.
 - yards | The Rain of Nails | Apprentices at one end of a dry dock send volleys of blunt iron nails at a sail while the apprentices behind it try to catch them through the cloth.
-- kitchen | The Admirals' Mess | Admirals eat the same buttered crabs as the hands. Their share arrives on gold plates with the shells already cracked for those whose fingers closed too hard on a sinking ship.
+- kitchen | The Admirals' Mess | Every captain gets a silver pick for the oysters. For Heron's Leg the Duke sends the unopened shells inland on a bed of marsh reeds.
 - more | The Painted Ancestry | Last year the Duke had all his forebears painted in court dress. Above the first fish buyer's grave her grandchildren have hung the portrait with her market apron folded underneath.
 - more | The Brides' Landing | Each daughter who marries abroad leaves her own boat here. Her sisters keep it ready to sail in case she ever writes asking to be brought home.
 
 # People
 - host | Huangfu Shanjin | The Ivory Bollards | The Duke's younger sister is sixty-eight, with silver curls and a frown that deepens whenever a sale goes particularly well. | She once sold an entire cargo of rotten silk to a blind weaver. She bought it back with her dowry and still visits him to learn how he earns a living.
-- clerk | Huangfu Xunhai | The Hall of Forty Flags | A slight man of thirty-five from the island branch, he reads out the orders slowly enough for forty interpreters to follow. | His cousins ashore have left the islanders off the lists for passage overseas. He sends every island boat on palace duty so its crew will be here when the fleet sails.
+- clerk | Huangfu Xunhai | The Hall of Forty Flags | A slight man of thirty-five from the island branch. He reads slowly for the forty interpreters and cracks the Heron guests' oysters himself. | His cousins struck the islanders off the sailing list. He'll trade the marsh men a season's salt dues for passage. They need only let him keep the shells as proof of delivery.
 - judge | Huangfu Yujiao | The Hall of Forty Flags | At eighty-two the Duke's aunt still wears the pearl cap in which she served as a harbour pilot. She hears sailors standing up. | She piloted the old dukes' last ship away. She knows where they buried the prisoners who refused to go and will take a grieving family there herself.
 - inn | Lu Jinzhen | The Outward Bound | A long-armed sailmaker of forty-nine with a red beard, he can tell a ship by the sound of its canvas in the wind. | His wife won a pension for bringing her boats home safe. He needs someone to tell her that the last of them has gone down since she handed over command to their son.
-- mate | Bi Su'e | The Sleeping Deck | This tall girl of eighteen from the oyster beds can read a column of figures upside down from the next mat. | She means to buy her parents a boat before the fleet sails. She will take every dangerous turn that pays a share of salvage.
+- mate | Bi Su'e | The Sleeping Deck | This tall girl of eighteen from the oyster beds can read a column of figures upside down from the next mat. | She can read the tide better than a pilot. She named her mortal father as her teacher and lost the boat that goes with first place.
 - mate | Ruan Jingbo | The Sleeping Deck | A pale man of twenty-six with two fingers missing, he rises before dawn to shave even in a heavy swell. | His father was a pirate whom the Duke pensioned. He wants to find the family of the last man his father robbed and return their marriage silver.
 - mate | Zuo Xiaolan | The Sleeping Deck | A broad woman of thirty-one with a low contralto, she sings the rowing songs of the coast in four languages. | She promised her brother she would get him out of a foreign gaol. She needs a place among the eldest daughter's wedding party to reach him.
 - master | Huangfu Dingyuan | The Anchor Bath | The Duke's eldest nephew is fifty and very heavy. He has a boy's clear complexion and needs help undoing his buttons. | He lifted a ship during a gale and can feel the weight of it still. He seeks a pupil willing to go aboard and find the piece of iron he never put down.
@@ -103,7 +103,7 @@ Leaves: He takes the pupil's portrait down from the wall where his crews learn w
 The Ivory Bollards | Way of Fate | 11
 She lets a pupil hold the iron key of a ship and feel how heavy it will lie on the water tomorrow. At dawn they go aboard together to see what came of the warning.
 Takes: Somebody who warned a rival of a storm and lost a sale through it.
-Says: "Your rival has left you the key. Let us see how far ahead you can feel."
+Says: "The clerk has gone up. Shut the hatch. Which of us will have the key?"
 Forbids: Telling a sailor which voyage will be their last.
 Leaves: She has the pupil's keys melted down and sends them the iron in a little boat of folded paper.
 
@@ -132,9 +132,9 @@ Soak the captains' gloves off their swollen hands after a rescue and dress the c
 - A seam tears the skin from a palm. The captain's wife takes his place under the balcony and asks {name} to tell him where she went.
 ## Set the flags in order
 The Hall of Forty Flags | 3 | History
-Consult the harbour books and hang the forty flags in their order of arrival for the anniversary of the grant.
+Hang the forty flags by date of shelter. Decide whether the oath was good when the interpreter took it for the crew.
 - The oyster fishers see their flag above the admirals' colours at last and invite {name} to sail with them at night.
-- Two island chiefs find their fathers' enemies above them and leave before the Duke can renew their peace.
+- Two island chiefs see their colours below their interpreter's washing. He has to renew the peace himself.
 ## Catch the scattered iron
 The Rain of Nails | 2 | Sleight of Hand
 Catch the practice nails in a fold of sailcloth before they fall into the seams of the ships under repair.
@@ -188,9 +188,9 @@ Ten years ago twelve pirates took the Duke's offer to protect the coast. Today t
 ## Choose the wedding oysters
 New Quay | 2 | 1
 The Duke gives each daughter marrying abroad a live oyster from under his palace. Before the bride leaves, find one with a pearl big enough to carve her own seal from. Otherwise her husband's family will choose someone else to seal her letters.
-- The oyster woman has found one. It grew around her mother's wedding ring and she wants the ring back intact.
-- The bride asks for an empty shell. She means to let her husband read every letter until he trusts her to travel alone.
-- The only pearl large enough belongs to the oyster fishers by treaty. They offer it in return for a voice in the marriage talks.
+- The pearl grew round a smuggler's tooth. The old salvage law gives his widow half. She wants the top half.
+- The bride wants a wooden seal. Wood feeds her husband's Fire. His mother has already sent a little brazier.
+- The bed lies under a pier taxed to Heron's Leg. Take the pearl in daylight and the Duke admits the marsh school's claim.
 
 ## Bring the pensioners aboard
 The Sleeping Deck | 6 | 2
@@ -297,6 +297,6 @@ Its rule: In a storm the tenant must take the weight from any captain who falls 
 - The islanders sold their places aboard to the old dukes' advance guard. A fisherman who saw the silver change hands waits below to warn the Hands before they cast off.
 
 # Corners
-- Under the last pier a woman opens oysters over a cloth embroidered with a plan of the drowned streets.
+- An old pirate shows a pension clerk where to put the pearl stud that will make his ear look ducal.
 - Outside the glove shop captains press their palms into wet clay so their orders can be filled while they are away.
 - At the foot of the ferry stair a man paints a fresh name on each boat that comes back under a widow's command.

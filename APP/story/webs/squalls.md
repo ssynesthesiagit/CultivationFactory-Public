@@ -17,7 +17,7 @@ Seen: When the fog comes up she lays a toy ship on the gallery rail and puts her
 Seen: She tips a spoonful out beside the toy. The hull disappears and a little red man at the masthead stays in sight.
 Cover: She owns a share in the lowest nets and pays the Hook Guild for anything that falls through with a name on it.
 Knot: She caught the first storm. She pays Rong for a true measure and sends her brother a free jar every year he stays ashore.
-Wants: Get a little ship made to the lines of a new high decker. The last fog left half its oars showing.
+Wants: Someone to ask the gallery for another storm. Her own family promised to take only what fell into the net.
 Says: "If you want to hide the flag too you'll have to tell me whose it is."
 Knows: The gallery below the tea stalls gets a second short storm when the hot cups go over. It has enough lift to bring a lost hook up.
 
@@ -27,7 +27,7 @@ Seen: A stopper comes up the width of a fingernail. Both men sit down in the riv
 Seen: He marks the wet line on their coats with chalk. A buyer who hired taller men gets his money back.
 Cover: He measures loads at the ford and has a standing arrangement with the boot dryers for every test that goes well.
 Knot: Qu trusts his measures. He gives Ma the weight of the men as well as the height of the water when they fell.
-Wants: Find two brothers of equal weight who will agree to take turns being the one nearest the jar.
+Wants: A man to hold the wet end through a trial. The last applicant told him how brave he was and went home dry.
 Says: "If you can keep your feet you can keep the money. Take those stones out of your pockets."
 Knows: The current reverses under the upstairs inn when the bar shifts. Test there and a spoon of wind can earn the price of a storm.
 
@@ -42,11 +42,11 @@ Says: "Feel that little tug at your cuff? That's what you're paying all that sil
 Knows: The brokers put the strongest beasts on the return road when the buyers have gone. Hire by the empty saddle at dusk.
 
 ## Gan Shiyou | roof watcher, he, 61 | empire, Wanghai | 0 none
-Seen: He sets a row of little hammers on a roof bench and turns every handle towards the mouth of the harbour.
+Seen: He sets a row of little hammers on a roof bench. A Weather inspector turns the handles inland and takes his son down to the quay.
 Seen: A ship appears under a bank of cloud exactly as wide as its deck. He picks up a hammer and waves it overhead.
 Seen: A sailor on the quay holds up a broken neck of blue clay. Gan takes one hammer off the bench and puts down a silver coin.
 Cover: He sells the earliest view of incoming cargo to people who want to buy before the ship gets a berth.
-Knot: He buys Ma's loads for the south boats. He pays out on pots returned to Po and keeps the necks of failures for her.
+Knot: He buys Ma's loads for the south boats. He pays out on pots returned to Po and keeps the necks of failures for her. The licence now ends at the quay. Po thinks the son has come to learn and will put him on the trial boat.
 Wants: Buy a place on the next roof and tell him whether a bank of fog looked that narrow from there too.
 Says: "From here you could see his washing. I'd say he owes me for half a cloud."
 Knows: The roof nearest the customs steps loses sight of a boat for ten breaths behind the sheds. That is when small cargo changes hands.
@@ -67,6 +67,6 @@ Seen: The boat shoots out of harbour under a limp sail. A line of white water fo
 Seen: On his return he hangs the hammer from a peg on the quay. A dripping sailor moves the peg six paces farther down.
 Cover: He tries new gear for crews borrowing from the Three Flags. The sisters get their third even on a very short voyage.
 Knot: He sets the sea price from the trial distance and buys Po's scored jars. He owes her eleven hammers and a sincere apology.
-Wants: Take the second seat on a run with a storm that has begun to whistle a very good imitation of his first mate.
+Wants: A liar to promise the buyers a day of arrival. He has lost a good mate already to a promise he tried to keep.
 Says: "If it says your name put the lid back. If it says mine give it here."
 Knows: The sisters count a borrowed crew from the first stroke out. A test boat towed clear by a shore line can try a jar before the loan begins.

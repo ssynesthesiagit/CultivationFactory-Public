@@ -19,8 +19,8 @@ trades: Sell a breath of street air downstairs or buy a shaft of daylight by the
 # Powers
 ## Day Bowls
 polishers' guild | daylight hire | Tao Yinsui | 1
-Each dish has a score of little scratches round the lip. Customers put a nail against the scratch where their light began. On cloudy days the polishers take their dinner down to the readers and play at guessing characters by touch.
-Secret: Tao needs the air merchants to give up a chimney facing east. She has borrowed a bridal mirror wide enough to serve four floors and is sending free morning light into the houses of the men who grant the leases.
+Each dish has a score of little scratches round the lip. Customers put a nail against the scratch where their light began. On cloudy days the polishers take their dinner down to the readers and play at guessing characters by touch. The lease men wake to a free sunrise.
+Secret: Free dawn on four floors has brought Tao’s family within a vote of buying the leases. When an air merchant finds his room bright at breakfast he has till the mirror turns to give up his east chimney.
 Against: Full Cheeks | The sleeves shade the best dishes at noon.
 With: Full Cheeks | He sends cool air over hot glass to save the silver backing.
 
@@ -32,10 +32,10 @@ Against: Day Bowls | A turned dish can burn a hole in good cloth.
 With: Day Bowls | The polishers lend the boys mirrors to look for twists in the sleeves.
 
 # Goings
-- A reader has followed a beam of light halfway across a wedding breakfast.
-- A moth collector is bidding against the silk buyer for a bed.
-- Two sleeves are blowing flour out of opposite ends of a noodle shop.
-- A sweep is selling the same tooth to three smiling men.
+- A widow shares light down a well. The upper floor sends her the bill.
+- A Fire collector measures a ray across a sleeper’s face.
+- A lamp boy trims the wick in a daylight shaft.
+- A caller stands edge on to leave a neighbour his sun.
 - The bride's mirror has put a patch of daylight on a sleeping miner's nose.
 
 # Schemes

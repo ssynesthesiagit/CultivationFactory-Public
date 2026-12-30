@@ -19,8 +19,8 @@ trades: Come for a handrail by the hour or sell the last good nail in your shoes
 # Powers
 ## The Elbow Company
 a guides’ guild | rail passage | Yan Tingsu | 1
-The guides walk in pairs when the cloud thins. One carries a board across the soft spots and the other takes the toll. A painted elbow on the board shows a traveller how low to bend in a crosswind.
-Secret: Yan needs Fei to stop putting such long teeth on his shoes. They tear up her boards. She is saving the splinters in envelopes addressed to every depositor who paid for a stretch of the public walk.
+The guides walk in pairs when the cloud thins. One carries a board across the soft spots and the other takes the toll. A painted elbow on the board shows a traveller how low to bend in a crosswind. Yan wraps splinters for the post.
+Secret: The Yan bankers are buying the public walk. Fei can blunt his shoe teeth or every depositor gets a splinter from the stretch he paid for and the address of the man who spoilt it.
 Against: The Rim Tooth Partnership | The cobblers tell shod customers to save the toll by walking outside.
 With: The Rim Tooth Partnership | Fei lends the guides his trial tile to practise on after rain.
 
@@ -32,11 +32,11 @@ Against: The Elbow Company | The company bills the cobblers for every board it r
 With: The Elbow Company | The guides bring in customers too unsteady to stand for a fitting alone.
 
 # Goings
-- A banker has sent down two left shoes with a note saying he feels quite sure.
+- Earth ends at the rail. A banker takes his oath with both feet on a tile.
 - The apron clerk has shaken out a set of false teeth worth more than today's takings.
-- Two guides are carrying a board edgeways to let a very thin debtor pass.
-- A pair of diners have tied their loaves to opposite ends of the rail.
-- Shi Mian is selling dry patches on his tile to nervous customers.
+- A porter sweeps the landing where the stair once went on up.
+- Lend a visitor your elbow and look away while he finds his breath.
+- Shi Mian trusts a man with no roof. He pays the tile fee himself.
 
 # Schemes
 ## The soft span

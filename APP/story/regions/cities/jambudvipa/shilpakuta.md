@@ -1,7 +1,7 @@
 # City
 name: Shilpakuta
 size: town
-trades: Bring a cracked bronze god uphill for a new back and take home a clay copy of the crack for the family shrine.
+trades: Gods come up for new backs. The family takes home the old crack in clay in case the god prefers it.
 
 # Places
 - The Shoulder Shelf | Porters stand under a ledge the height of a man's shoulder while a bronze cools. For 2 CC a short porter gets a pair of bricks.
@@ -10,7 +10,7 @@ trades: Bring a cracked bronze god uphill for a new back and take home a clay co
 - The Soot Bath | For 1 CC a bather rolls in pale ash and comes out through a curtain of damp rags. The last rag is sold to a portrait painter.
 
 # People
-- Ovvani | Nine Mouths | The deaf caller of 61 has thick wrists and a voice that carries through three closed shutters. | She felt two breaths at the bronze turn today. She offers 5 CC to sit at the upper end and count the callers coming in.
+- Ovvani | Nine Mouths | The deaf caller of 61 has thick wrists and a voice that carries through three closed shutters. | She felt two breaths at the bronze turn. Count callers for 5 CC. If only one came up the god has started work early.
 - Teralan | The Cracks Bazaar | A kiln spirit aged 84, he sells impressions of repairs and smiles through a split in his cheek. | His finest crack has vanished under a coat of gold. He will trade a week's stall space for a rubbing taken before the gilding.
 - Mukkilavi | The Shoulder Shelf | A small speaking she-bear of 26 takes bronze loads on her back and insists on exact change. | She paid for four bricks and got two hollow ones. She offers a ride uphill to whoever finds the potter's stamp inside.
 - Vannettu | The Soot Bath | A lanky demon of 32 from a family of judges, he paints faces and never lets a sitter wash twice. | He sold a sweeper's portrait to nine different buyers. He offers 8 CC to bring the rags back before the buyers meet at supper.
@@ -37,7 +37,7 @@ With: The Rim Listeners | Only a caller knows which lane will receive a damaged 
 - The portrait painter has bought a rag with a perfect likeness of somebody's ear.
 - A bronze worker is shouting into a pipe that ends in his own kitchen.
 - Two pilgrims have fitted the same crack to a pair of gods facing opposite ways.
-- A toy seller has tied his horses to the bath curtain by their tails.
+- A god wants his crack back. That was where people put the butter.
 
 # Schemes
 ## The tenth mouth

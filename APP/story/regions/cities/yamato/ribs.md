@@ -34,7 +34,7 @@ With: The Level Arms | The board supplies the small matched stones that stand fo
 # Goings
 - A hunter has thrown a stone through the paper sail of the model that earned him the throw.
 - The carver is trying to shorten a nose on one side without taking the smile off the other.
-- A row of little benches has come ashore at the fat end of the trough.
+- The hunter can lift his arm again. His wife has found a use for the smell.
 - The keeper has spent most of the morning saying the full name of a whale with nine honours.
 - Two women at the scales are settling a wager by seeing which can lift the other one's shopping.
 

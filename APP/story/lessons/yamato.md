@@ -6,7 +6,7 @@ See: At Hoshigura a woman in a lord's wet coat crosses a bridge with her arms sp
 Closer: Follow the woman back. A little man goes beside her with a basket of clothes belonging to houses that ought to be at home this year. Try keeping him in sight across the bridge.
 Way: Take a turn inside the coat or get a friend to carry something past the toll man.
 Inside: Your elbow lifts to let a drop run off. A row of chins lifts with it. Your other hand smooths a wrinkle on your friend's shoulder and goes straight out of sight up to the cuff. You feel him laughing through the cloth. Even the dog looks up at the fine wet sleeve.
-After: The washerwoman wants the coat back before it dries. Your friend still has your purse.
+After: The toll man kneels to the empty coat. His lord is in the queue, holding the basket.
 
 ## The Tenant Upstairs
 ash print | ruin | any | art An Empty Shape in the Soot

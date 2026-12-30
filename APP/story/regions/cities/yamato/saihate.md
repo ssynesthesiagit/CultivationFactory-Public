@@ -13,7 +13,7 @@ trades: Hire a horse for a passenger you cannot see and buy paper sails for the 
 - Mutsugisa | The Empty Saddle | A groom of 50 with a broad back, she stands on one foot when judging the set of a mare's hips. | A mare came home heavier after an empty trip. She offers a silver for somebody to walk beside it and listen for a second tread.
 - Yoshitsura | The Paper Ford | The sail folder of 37 has two white fingers and tests a breeze by holding up his fringe. | His best paper has gone limp in a locked box. He pays 4 CC for a watcher to mark where the steam comes through at night.
 - Kayohito | Shrine of the Dry Groom | At 81 the keeper is a small man with quick black eyes who never stands between a pair of horses. | The groom has sat on a chest of oats. He offers a warm stall for a night to anyone who can find the bride's name on it.
-- Nagiharu | The Left Inn | The innkeeper is a lean woman of 64 who walks with a little sieve of ash in her hand. | She found bare prints going away from the lake. She offers breakfast for a guest who will follow them before the street fills.
+- Nagiharu | The Left Inn | The innkeeper is a lean woman of 64 who walks with a little sieve of ash in her hand. | Bare feet lead away from the lake. She offers breakfast for a guest to walk backwards over the prints before a family follows them home.
 - Kotohide | The Paper Ford | A messenger of 18 with a yellow scarf, he carries his folded letters upright between two little boards. | All six letters in his bag have the same weight and smell of pasture. He offers a day's hire for a witness at the first delivery.
 
 # Powers
@@ -34,7 +34,7 @@ With: The Sand Saddles | The breeders carry bundles of paper uphill each time th
 # Goings
 - A sleeper at the inn has put his shoes in a pair of passing tracks to see whether they fit.
 - A mare is standing one hoof deep in a sack labelled with a moneylender's name.
-- The paper ford has sent a little fleet of receipts steaming down the gutter.
+- A letter has come back across the ford. The keeper uses tongs. The widow uses her teeth.
 - A bridal chest has sunk an inch into the dust while the oats are being counted.
 - Six mourners are comparing the amount of grass caught in their letter folds.
 

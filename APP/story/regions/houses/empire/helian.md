@@ -3,7 +3,7 @@ name: Helian of the Nine Banners
 order: clan
 size: middling
 line: The Marshal lost forty thousand men saving the people of the west. Their widows will let you lead nine.
-creed: Your job here is to get people over the dry pass alive. You'll learn to split a mountainside with your sword. Most mornings we'll ask you which road has water enough for the last man in the column. Choose wrong and he could die of thirst. If your order costs a life, you go to that house yourself and explain.
+creed: War enters us twice under Metal. Sword goes on the silk roll. A Warleader gets the little slip they give a drummer. Fold yours small and tuck it in your boot. You'll learn to split a mountain with your sword. Get nine strangers over it alive and the widows will have that slip framed.
 law: Whoever gives the orders eats and sleeps last and must be named first.
 trial: Lead nine strangers over the dry pass. Count them on the far side. Bring all nine back and you can swear for a blue coat, a bed in the old barracks and a turn guiding travellers across the mountain.
 host: a weathered woman with a soldier's queue and a long stride
@@ -21,32 +21,32 @@ wants: books
 3 | 29.6 49.6 | from Huangjing by the old army road up to the foot of the dry pass
 Sui Yanzhi | An old saddler with a bent neck who can still tell a regiment by the way a man knots his pack. | He made the harness for the last carts out of the pass. He knows which rich families threw the wounded off and will tell the widows if his son gets a pension.
 Last Muster was the camp where the nine regiments drew their pay after the march from Huangjing. Their widows bought the ground and built a town with streets wide enough to turn a column in.
-- Each morning the women open the old pay chests and pay a pension to every surviving household.
+- The widows pay out by regiment. Body refiners draw theirs with the remounts.
 - Travellers wait by the north trough until nine have gathered and a guide can take them over the pass.
-- On the day the army marched away the people set tables down the middle of the road for the families who came through alive.
+- On march day the women lay tables along the road. At the head of each stands a chair for the pay horse.
 
 # Places
 - house | Helian of the Nine Banners | A low fortress of yellow stone encloses a parade ground swept every morning for an army that died sixty years ago. Nine scarlet poles stand bare above the gate.
-- start | The Remount Inn | The stalls where officers changed horses have been roofed in cedar. Candidates sleep nine to a stall and hear the muleteers discussing the state of the pass.
+- start | The Remount Inn | Candidates sleep nine to a stall. A War clerk comes round with hot wine for the sons of officers. He knows their faces.
 - gate | The North Trough | A long stone trough catches the last spring before the mountain. Here the guides fill every skin and let the people they will lead feel its weight.
 - market | The Pension Square | Dealers lay out old campaign gear on horse blankets. Widows walk the rows turning over each piece to read the name scratched underneath.
-- hall | The Hall of the Widows | The women who govern the estate sit on the benches of their husbands' regiments. From the lowest step the duty clerk reads each order to them for assent.
+- hall | The Hall of the Widows | The benches run by regiment. War bought the desk below them when the pension silver ran out. Its clerk now reads the orders aloud.
 - mat | The Empty Barracks | New retainers sleep in the first of forty long huts. When a family comes looking for a dead man's bed they make it up with fresh linen.
 - books | The Map Loft | The maps show each road twice, going out and coming home. In the margins guides have written how long it took with a wounded man.
 - chamber | The Lung of the Pass | A steep stair cut inside the mountain rises into thin air. For thirty merit a climber may spend a night here learning to breathe evenly under a full pack.
 - ring | The Square of Shields | The widows have laid their husbands' shields edge to edge in the sand. Each bears the dents of the bouts fought over it since the war.
 - yards | The Vacant Parade | Broom marks divide the ground into the exact spaces the regiments took up. New retainers learn to turn a column without stepping on a line.
-- kitchen | The Last Mess | The cook counts the bowls as they come back. When every traveller has eaten she sets a small table for the officers by the dying fire.
+- kitchen | The Last Mess | At visits from Broken Levy the cook serves the officers in bed. She tucks a hot bun under each pillow.
 - more | The Tiger Walk | Each company carved a stone tiger for the graves of its dead. The tigers face the pass where the bodies still lie beneath the mountain.
 - more | The Seventh Bend | At the last turn before the crest the road narrows to the width of a cart. Travellers wait in the lee of a stone wall for a clear run.
 
 # People
 - host | Helian Suying | The North Trough | A long-legged woman of seventy-eight with a soldier's queue. She feels the feet of every mule before she permits it to climb. | Her mother led the ninth regiment. She has found the start of the path her mother tried to climb and wants a companion to find the other end.
-- clerk | Helian Duan | The Hall of the Widows | The Marshal's heir is a soft-spoken man of twenty-six who gives up his seat whenever somebody comes in tired. | He sends himself on every dangerous duty he can. The widows fear he will leave the house without an heir and have begun hiding orders from him.
+- clerk | Helian Duan | The Hall of the Widows | The Marshal's heir is a soft-spoken man of twenty-six. He has the Levy captains carried in to supper on litters. | For years the houses have fought over who owes War the sick men's levy. If the captains rise to toast the Throne he can return them fit.
 - judge | Helian Shuzhen | The Hall of the Widows | At ninety she still wears her husband's blue coat. She has a deep, carrying voice and takes evidence standing up. | Her husband commanded the first regiment. She wants a hearing on the Marshal's last order and needs one member of his family to bring the charge.
 - inn | Bao Renke | The Remount Inn | A square man of fifty with a lame foot. He brings hot bricks to the beds of people who have come down in snow. | His father charged the fleeing families a silver piece a head for shelter. He keeps the names and returns the money when their children come through.
-- mate | Tao Yuncheng | The Empty Barracks | A slight youth of eighteen who folds his bedding into a square small enough to carry under one arm. | His family has swept the parade for nine generations. He wants to give the order for one day's rest before his grandmother dies.
-- mate | Mou Jialan | The Empty Barracks | A brisk woman of thirty-seven with grey temples who knows the songs of every company by heart. | Her mother was born after the muster and denied a pension. She wants a witness who saw her grandmother married in camp.
+- mate | Tao Yuncheng | The Empty Barracks | A slight youth of eighteen who folds his bedding into a square small enough to carry under one arm. | His family has swept here for nine generations. War offered him a stripe. He asked for broom hands on the foot roll and lost it.
+- mate | Mou Jialan | The Empty Barracks | A brisk woman of thirty-seven with grey temples who knows the songs of every company by heart. | The pension clerk accepts a camp marriage if the bride drew salt. Her grandmother shared a ration. She needs the other bride.
 - mate | Ke Shanhu | The Empty Barracks | A thickset girl of seventeen with a great laugh. She can carry a man twice her size up the barrack steps. | She left her brother on the mountain last winter to fetch help. She wants to guide the search herself when the snow melts.
 - master | Helian Yansong | The Tiger Walk | A tall man of eighty-six with a carver's thick wrists. He takes his pupils to see a grave before he draws a sword. | He carved the tiger for the ninth. He cut his sister's name first because he thought she commanded the final retreat and he wants the Marshal to confirm it.
 - master | Helian Bojun | The Square of Shields | A round man of sixty who walks with his head down and can tell by touch which company carried a shield. | His father deserted before the last march and lived to teach him. He wants to show the widows the defence his father thought would have saved the army.
@@ -87,7 +87,7 @@ The Marshal brings his supper to the bench beside {name}. When the widows ask wh
 The Vacant Parade | Way of the Warleader | 13
 She sends nine people across the parade at different speeds. The pupil learns to set a pace with their own breathing that lets the slowest keep up without tiring the rest.
 Takes: Somebody who noticed the last man limping before he had to call a halt.
-Says: "I watched you shorten your stride all the way down. Let us try it uphill."
+Says: "You kept step with the lame man. Did you feel the whole hill slow down?"
 Forbids: Ordering a march on a road the pupil has never walked.
 Leaves: She walks at the back of the pupil's last column and takes command when they reach the gate.
 
@@ -103,7 +103,7 @@ Leaves: He gives the pupil the stone on which they first put an edge to a blade.
 The Square of Shields | Way of the Shield | 11
 He sets a bowman on the wall and gives his pupil a shield meant for one. Each time the arrows stop he puts another person behind the pupil to be brought safely across.
 Takes: Somebody who kept their shield over a stranger when the stones began to fall.
-Says: "I was watching your left elbow. There was room for me too."
+Says: "Metal cuts Wood. His spear split. Find the other half."
 Forbids: Taking the shield of a wounded soldier still under fire.
 Leaves: He cuts the straps to the pupil's measure one last time and sends them away with the shield.
 
@@ -132,9 +132,9 @@ Sweep the sand level before the widows come to stand where their husbands stood 
 - A line runs short by a whole company and the families left outside it demand to know who struck their men off the roll.
 ## Copy the homeward road
 The Map Loft | 2 | Survival
-Mark every spring still running on the map that goes out tonight with a party carrying wounded men.
-- A new spring saves the bearers half a day's climb and they bring {name} the first cup from it.
-- A salt pool goes on the map as fresh water and a runner comes back for the last skins in the barracks.
+Mark the springs a mortal bearer may drink from without paying a shrine fee. The wounded go out tonight.
+- A widow opens her family's spring to the column. She sends {name} the cup her husband carried west.
+- A guide marks an officers' spring. The men wait in line till a captain comes back to drink for them.
 ## Fit the shield straps
 The Square of Shields | 3 | Sleight of Hand
 Shorten the straps of the old army shields to fit the women who guard the pension chests.
@@ -142,9 +142,9 @@ Shorten the straps of the old army shields to fit the women who guard the pensio
 - A strap parts under the first blow and the guard must pledge her pension for another shield.
 ## Hear the pension claims
 The Hall of the Widows | 4 | Insight
-Listen to the claimants before the chests open and find those too proud to say they have gone hungry.
-- A retired captain accepts a sack of grain when {name} offers him a watch to earn it.
-- A mother leaves empty-handed because her sons came in fine clothes borrowed for the hearing.
+Hear the claims before the chests open. Which women have come dressed for a second marriage?
+- A captain lends {name} his seal to strike a betrothal from the marriage roll.
+- A widow wears her good red jacket home. The clerk stops her pension at the door.
 
 # Called to account
 ## The First Name | Helian Shuzhen | she
@@ -167,7 +167,7 @@ A family wants a soldier's name carved beside his comrades while his widow can s
 The Last Mess | 3 | 1
 The heir has eaten after his men every night this winter and grown painfully thin. Tonight {master} wants {name} to stay until the last bowl comes back and see who takes his share.
 - The heir sends his supper to a prisoner whose ration the captain cut. He asks {name} to carry the empty bowl back so the cook thinks he ate.
-- The cook gives the last bowl to her blind father, who lost his pension. The heir has been too kind to tell her he goes hungry.
+- The cook's blind father drew harness pay. War sold the harness debt to the Kui. His thumb mark now buys a bowl a day.
 - A cousin takes it to make him complain against his own men. She wants the widows to hear him blame a servant before they choose an heir.
 
 ## A sword under the snow
@@ -297,6 +297,6 @@ Its rule: Before sleep the lodger must go down to the barracks and ask the last 
 - His daughter has been giving orders under his seal while he sleeps. She needs him on his feet to greet the returning guides before they ask the widows who sent them out.
 
 # Corners
-- Beside the trough a saddler has hung a low stirrup for riders learning to mount with one leg.
-- Under the eaves of the pay office old women sit sewing blue wool round the edges of frayed orders.
+- A saddler measures a refiner for a stirrup and asks his captain how old he is.
+- An old woman irons a drummer's slip flat between the leaves of the family tree.
 - Behind the inn a line of small stone tigers marks the graves of the mules that pulled the last carts.

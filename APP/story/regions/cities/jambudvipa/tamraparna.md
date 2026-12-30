@@ -1,7 +1,7 @@
 # City
 name: Tamraparna
 size: town
-trades: Buy a dry place for a family chest and sell the salt line left by the last great storm.
+trades: A dry family chest costs a fortune since the last storm. The salt mark alone finds buyers.
 
 # Places
 - The Salt Stair | Each rising tide leaves white writing on black steps under the houses. For 1 CC take a rubbing of the height your grandparents survived.
@@ -10,7 +10,7 @@ trades: Buy a dry place for a family chest and sell the salt line left by the la
 - The Copper Garden | Green discs hang like fruit over beds of clean sand. For 2 CC a polisher finds the last clear mark under a crust of salt.
 
 # People
-- Korallavi | The Salt Stair | A tide reader of 62 with white knees, she carries a straight edge and distrusts anybody who stands uphill to bargain. | A salt line crosses a repair made this morning. She offers a silver tael to sit through a tide and note when it forms.
+- Korallavi | The Salt Stair | A tide reader of 62 with white knees, she carries a straight edge and distrusts anybody who stands uphill to bargain. | A salt line crosses a fresh repair. A silver tael to watch it form. If it came before the storm the pilots owe a house.
 - Thonimal | The Floating Cupboard | This broad raft keeper of 45 wears six keys through one ear and opens locks with his eyes shut. | One chest knocks from within whenever a pilot passes. He offers dry storage for a month to find the pilot it wants.
 - Pavalendi | The Guest Spoon | At 36 this cheerful cook has a missing front tooth and tastes the broth at the far end of the table. | A spoon has come back bearing the names of nine guests. She offers a week's meals for a reading before the wood dries.
 - Kadalkodi | The Copper Garden | A half-spirit of 28 with green palms, he polishes copper with his thumbs and stops work whenever a gull lands. | He uncovered his own handprint under a century of salt. He wants a witness to the next disc and offers his fee.
@@ -36,7 +36,7 @@ With: The High Whites | The keepers lend rafts for readings under houses and get
 - A raft owner is looking for the only passenger who took his bit of roof to sea.
 - A salt rubbing has curled itself round the very step it came from.
 - A gull has halted work in the copper beds by choosing a disc for a nest.
-- Two sisters are carrying a blue floorboard to a marriage negotiation between them.
+- Two sisters want a storm named before they open their house to the pilots.
 
 # Schemes
 ## The floor that floated

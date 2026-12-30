@@ -19,8 +19,8 @@ trades: Buy a downhill journey for your luggage and a sound pair of knees for th
 # Powers
 ## The Lower Mesh
 a family partnership | parcel recovery | Lai Qiaozhi | 1
-Everything caught in the net goes on a slate under its weight and smell. Twice a day the family lift one corner to let the goats through. Owners who arrive before the goats save a copper on sorting.
-Secret: Lai wants Du's apprentices to take the uphill end of a second net. She has been sending them the bills for broken saddles separately so that each boy can see what a year's losses would buy in good hemp.
+Everything caught in the net goes on a slate under its weight and smell. Twice a day the family lift one corner to let the goats through. Owners who arrive before the goats save a copper on sorting. Each of Du’s boys gets a saddle bill.
+Secret: The Lai mule fortune wants the post of baggage judge. A separate saddle bill for each of Du’s boys tells him how many hands to send uphill for the second net. Hemp costs less than a hearing.
 Against: The Kneeling Shop | The saddlers cut holes to get their bulky work out first.
 With: The Kneeling Shop | Du supplies leather sleeves for the posts that take the hardest knocks.
 
@@ -32,11 +32,11 @@ Against: The Lower Mesh | The net men charge recovery on every buckle that runs 
 With: The Lower Mesh | Lai sends shaken travellers straight to the fitters before they try again.
 
 # Goings
-- A goat has gone through the net wearing a full set of funeral ribbons.
-- A salt watcher is licking the window cloth behind the innkeeper's back.
-- The lower end of the table has ordered soup from the upper end by messenger.
+- Earth holds the pass. A net must take a sack of local dirt first.
+- A visitor lets the catcher name the weight before opening the sack.
+- A porter shoulders his teacher’s books. His pupils count him a back now.
 - A pilgrim has walked backwards into Knee Lane to dispute the direction of his fare.
-- Three fitters are following a mule with a band on each foreleg.
+- A paid guide calls the turns on a path sliced off by a slip.
 
 # Schemes
 ## The rolling fitting

@@ -19,8 +19,8 @@ trades: Buy a face fit for a long dinner and sell it back by weight before the f
 # Powers
 ## The Snow Table
 a modellers' guild | wax dinner guests | Lu Qingpei | 2
-The modellers keep a customer's winter face on a shelf and add the summer weight just before a dinner. Anybody expecting an awkward evening can order a second head to be brought in with the change of plates.
-Secret: Lu wants Zhou to buy the snow left over after her trials and put it under his seats. She has paid for a winter store twice the size she needs and the cellar rent falls due at the next thaw.
+The modellers keep a customer's winter face on a shelf and add the summer weight just before a dinner. Anybody expecting an awkward evening can order a second head to be brought in with the change of plates. Zhou finds snow under his best seats.
+Secret: The Lu ice dealers are buying the summer seating office. Snow under Zhou’s benches offers him the contract for cooling the guests. Lu has twice what she needs and owes rent at the thaw.
 Against: The Fish Fans | The fan hands charge for a second sitting whenever a guest changes heads.
 With: The Fish Fans | Zhou knows which dining rooms have a brazier under the host's chair.
 
@@ -33,10 +33,10 @@ With: The Snow Table | Lu lets beginners practise on rejected guests before they
 
 # Goings
 - A magistrate's left ear has arrived at rehearsal in advance of the rest of his party.
-- The lip keeper has three apologies drying on the handle of a single spoon.
-- A fan hand has turned his fish downstream to signal that his dinner is getting cold.
-- Two identical uncles are being weighed to see which one had the better winter.
-- A pear picker has found a wax smile stuck to the underside of his ladder.
+- Fire grants Wax a scholar’s seat. A maker sits higher than her model.
+- A steward fans the place of a guest who melted away last summer.
+- The host turns the hot dish so a visitor can keep both cheeks.
+- A modeller gives a beggar a prefect’s brow and loses her court sittings.
 
 # Schemes
 ## The sweating chairs

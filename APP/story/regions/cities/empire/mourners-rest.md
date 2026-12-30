@@ -19,8 +19,8 @@ trades: Rent a room by the length of an imperial silence and sell the unused hal
 # Powers
 ## The Long Quire
 a paper merchants' family | the cutting of petition sheets | Xun Meilan | 2
-The family sells an extra hand of paper at the foot of every claim for the emperor to answer on. Anyone who gets a single word back may sell the rest to a neighbour on the landing.
-Secret: Xun needs Yan's lodgers to stop writing fresh petitions on their old bed tickets. She has been collecting the ones turned away at the hill to show how many weeks of rent a cheap sheet can cost.
+The family sells an extra hand of paper at the foot of every claim for the emperor to answer on. Anyone who gets a single word back may sell the rest to a neighbour on the landing. Xun keeps the rejected bed slips.
+Secret: The Xun paper family wants the petition desk on the hill. Each refusal on a bed ticket tells Yan how many weeks of rent he can recover by insisting that guests buy a clean sheet from Xun.
 Against: The Reign Hooks | Yan gives out tickets long enough for an entire boundary dispute.
 With: The Reign Hooks | The family houses its roll in the lodging stair and supplies the room books at cost.
 
@@ -32,11 +32,11 @@ Against: The Long Quire | The great roll blocks the door of the best room on the
 With: The Long Quire | The society sends new arrivals to the paper knives and gets first call on clean offcuts for tickets.
 
 # Goings
-- A lodger has bought an extra yard to include the long name of his neighbour's ox.
+- Water keeps petitions cool. An inn boy presses a rejected sheet under a wet tile.
 - The wheel painter has run out of rim halfway round a lake.
-- A soldier is holding his breath over a bowl until the last stroke sinks.
-- Two men are carrying a bed upstairs to see which leg the master shortened.
-- A reply addressed to the third landing is going round with the paper roll.
+- A bell rope is pulled to end a hearing moved to the hill years ago.
+- A good host leaves the unused end of a silence to the departing guest.
+- A lodger reads his grief aloud. His room mates make him pay for the whole hour.
 
 # Schemes
 ## The vacant reign

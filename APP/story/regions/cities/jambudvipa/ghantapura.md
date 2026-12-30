@@ -1,7 +1,7 @@
 # City
 name: Ghantapura
 size: town
-trades: Bring a cracked bell for a bronze patch and buy its old voice back by the spoonful.
+trades: A bell can get its voice back by the spoonful. The bats insist on hearing it first.
 
 # Places
 - The Mute Well | Repairers lower a bell into a well lined with mattresses and strike it below water. A copper buys a look at the bubbles along a crack.
@@ -10,7 +10,7 @@ trades: Bring a cracked bell for a bronze patch and buy its old voice back by th
 - The Echo Pantry | Rows of stoppered clay spoons hold the last sound taken off damaged bells. For 2 CC a clerk opens one against the customer's good ear.
 
 # People
-- Kuralvi | The Echo Pantry | A narrow woman of 61 with wax under her nails, she keeps the spoons and mouths the prices. | She dropped two stoppers into the soup. She will pay 4 CC for help straining the pot before a temple delegation comes to hear its old bell.
+- Kuralvi | The Echo Pantry | A narrow woman of 61 with wax under her nails, she keeps the spoons and mouths the prices. | Two stoppers fell in the soup. She pays 4 CC to strain it before the monks arrive. Last time the kitchen answered a summons meant for a bell.
 - Madukel | The Mute Well | A demon bell mender of 48 from a fine house, he wears a velvet cap over his horns. | He pledged the well rope to buy bronze. He offers a new knife to anyone who can splice three short ropes before the lender arrives.
 - Tanniravi | The Tongue Garden | A speaking fruit bat of 26, she tends the gourds and points out ripe ones with a folded wing. | She has sold a clapper still enclosed in a growing gourd. She offers half the price for help cutting it free without scratching the bronze.
 - Veluttu | The Lentil Curtain | This cook of 37 has a flat nose and holds the curtain open for customers carrying their own bowls. | He has promised silence for a funeral meal. He offers supper and 3 CC to grease every stool foot and sit on each in turn.
@@ -37,7 +37,7 @@ With: The Wax Thimbles | The pantry keeps a dry record and the well provides a q
 - A gourd seller has hung a clapper inside her largest fruit to discourage squeezing.
 - A mattress floats up with a neat bronze circle pressed into the ticking.
 - The funeral party has asked the cook to take the crisp edges off the cakes.
-- A bat is trying to read a spoon label with both thumbs full of wax.
+- A bat has called a halt to the sale. Something in the bronze is still talking.
 
 # Schemes
 ## The monastery dinner

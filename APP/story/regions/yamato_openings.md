@@ -6,7 +6,7 @@ Shrine of the Drowned Bell | 8 | 3
 The tide has gone out further than anyone remembers and the ship of the drowned bell stands upright on the flats with her masts still up. Walk out to her while you can. Everyone with qi and dry sandals is already on the way.
 - The crew are at their posts and wait for the bell to be struck, for they were drowned in the middle of a watch and may not leave it.
 - The sea is standing up at the edge of the bay, quite still, and leans forward a little with each one who goes on board.
-- In the hold lies what the ship was carrying to the castle a hundred years ago: a second gate.
+- The ship has earned a hundred years of guard pay. Its cargo is the castle's second gate.
 
 ## Go down the chimney that is singing
 The Ashfall Quarter | 8 | 3

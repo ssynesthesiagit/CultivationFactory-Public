@@ -6,7 +6,7 @@ trades: Buy salt by the shoulder load and a rubbing of every mile your family ha
 # Places
 - Yellow Elbow | Families lean over a bend to take impressions of the brass tags on passing salt frames. Pay 2 CC to go first.
 - Rind House | Salt eats through the back wall each winter. Scrapers sell the crust to cooks who boil leather soft. Two can share a place for 1 CC.
-- Foot Table | Keepers sit the dead on a rail with their feet on a plank while cobblers fit new soles. It costs a copper to bring a beast inside.
+- Foot Table | Keepers sit the dead on a rail with their feet on a plank while cobblers fit new soles. A beast costs a copper. It gets fitted last, after its dead.
 - Widow Oven | A row of women bake flat loaves against the hot brass mile post and sell the first side dear. A bowl of meal settles the charge.
 
 # People
@@ -14,7 +14,7 @@ trades: Buy salt by the shoulder load and a rubbing of every mile your family ha
 - Arda Rumi | Rind House | The head of the Rind Club wears blue wool up to the knee. At 82 he never sits down to bargain. | He needs another pair of hands to put a new roof over the salt before the thaw. Anyone bringing a scraping blade can earn 5 CC before dinner.
 - Yeri Dal | Foot Table | The cleaner is 20. She has a burn the shape of a spoon and calls strangers by the names of old friends. | She has just heard that one pair of feet keeps wearing through at the toe. A witness can have a left sole and a hot meal.
 - Boro Tora | Widow Oven | The night watchman has a silver cap on one thumb. At 45 he starts every bargain with a sigh. | He wants a second look now that a funeral bill has baked into a loaf. For an independent account Boro Tora will give up a bed for two nights.
-- Oro Osh | Rind House | At 24 the young broker has a missing front tooth. He likes to finish other people’s sentences. | He has just paid good money for a tag reading backwards. For someone who can tell how old it is there is a leather apron and two coppers.
+- Oro Osh | Rind House | At 24 the young broker has a missing front tooth. He reads tags in the shine of a knife. | He has just paid good money for a tag reading backwards. For someone who can tell how old it is there is a leather apron and two coppers.
 
 # Powers
 ## Wax Kin
@@ -54,8 +54,8 @@ Since: Families bring their own wax to the last weighing.
 
 # Matters
 ## At Foot Table one pair of feet keeps wearing through at the toe. {who} saw it happen and they have been telling the story all morning. They want {name} to walk beside the porter for one turn in full view of Yeri Dal. They have put aside 4 CC and a strip of silk. Unless someone gets there first, the cobbler will charge his family for another pair.
-- The keeper sends that porter uphill backwards to brake a load. A neighbour saw it from the far side and kept quiet.
-- The soles are thin scraps pasted over hollows to save good hide. A close look from below will show how it works.
+- The keeper marches the porter backwards uphill as a brake. The family gets the miles struck off for backtracking.
+- His daughters hollow the soles to carry home a pinch of salt per trip. Their father promised them a dowry.
 ## {who} has a bet running at Widow Oven. They say a funeral bill has baked into a loaf. They want {name} to steam the paper free over a cooking pot beside Boro Tora. The pay is 5 CC and a leather apron. Unless someone settles it by dusk, the widow must sell the bread for fuel. Half the neighbours have already left their work to go and see for themselves. Nobody wants to be first to try.
-- A widow hid her last receipt from a collector in the dough. The first customer of the day can swear to it.
-- The baker uses discarded accounts to lift bread off the metal. The marks are easiest to see in the early light.
+- A widow hid the receipt in the dough. Steam it free and read how many funerals her husband has had.
+- The baker lifts bread on old accounts. The poor now ask for burnt crust. It takes a better print.

@@ -20,7 +20,7 @@ trades: Hire twenty followers for the walk across the Red Bridge and buy them sa
 - The White Gravel | Beneath the eleven windowless storeys of the Shogun's castle the families of the missing spread out clothes for returning servants to recognise. A niche in the wall holds a copper for each one who can help.
 
 # People
-- Sawabe Torika | Mulberry Yard | A broker of forty-seven with heavy calves, she can turn a file in a narrow alley by going up the wall herself. | A whole rear guard has gone home to reap. She offers a silver above wages to any fireman who can march in the rear rank without falling into his brigade song.
+- Sawabe Torika | Mulberry Yard | A broker of forty-seven with heavy calves, she can turn a file in a narrow alley by going up the wall herself. | The rear guard went home to reap. A silver above wages for a fireman who can keep step behind the lord who let his street burn. He may carry his own axe.
 - Kasebe Isayo | The Firemen's Bath | The mistress of the bath is thirty-six and wears a great blue carp on her back. She settles disputes in cold water. | Her father died under a roof while two companies fought outside. She gives free baths for life to the first pair of rival captains who will carry his crest together.
 - Shinozu Jingo | Crest Rack | A dyer of fifty-eight with a white beard and blue elbows, he prices a coat by counting the petals in the crest. | He shipped forty discarded crests to the flag makers in Sakaitsu. They fly over the granaries of lords who owe rice. He will dress a messenger free to learn which lords have seen them.
 - Narusegi Eita | Heel Archive | This short cobbler of fifty-two sells rare travelling shoes and makes a customer walk up a bank of loose stones before buying. | The Shogun pays him to match the wear on hired men's sandals between crossings. He needs somebody inside the changing lane to bring him the dated coat tags. He offers a pair of shoes per file. | wares 3 1
@@ -93,7 +93,7 @@ Five fair coins have soot on one face each. Bet before the attendant tosses one 
 - At Mulberry Yard twenty men have turned smartly to salute the wrong lord and he has asked what they charge for the rest of the day.
 - A gardener on the Procession Walls is holding a branch up to one window after another while the sender on the pavement counts on his fingers.
 - A pair of white-armed inspectors has stopped under the bridge and the cook can hear a man overhead asking for his other name.
-- The oldest fishwife on the landing has put her basket down for lunch and three visitors have paid to try the gap.
+- Three lords watch a hostage fish. His father alone can tell by the set of his back that he is crying.
 - One of the men holding the white cord has gone to relieve himself and six late arrivals are following him in good order.
 - A bath attendant is rubbing the soot off a winner's hands to see how many of the five coins he has kept.
 - The firemen who came to pull down a burning shed have stopped to lift a rival company's crest out from under it before they start fighting.

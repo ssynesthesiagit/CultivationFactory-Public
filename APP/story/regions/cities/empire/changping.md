@@ -19,8 +19,8 @@ trades: Buy five matching sleeves before noon and a sixth for mourning after din
 # Powers
 ## The Notched Rail
 a partnership | selling dye samples | Su Caixia | 2
-Buyers hang their strips from a pole and carry it level all the way to the cloth hall. Anyone who lets the colours touch must start again. The partnership keeps a spare pole at every corner.
-Secret: The partners want the patch dealers to pay for strips ruined by brown water before noon. They have hired a swimmer to watch the gallery sluice and bring up a cork each time the keeper opens it early.
+Buyers hang their strips from a pole and carry it level all the way to the cloth hall. Anyone who lets the colours touch must start again. The partnership keeps a spare pole at every corner. A cork bobs past the dye gallery.
+Secret: The Su dyers mean to buy the sluice keeper’s post. A cork floating past the gallery offers the patch dealers peace if they pay for the strips spoilt before noon. A swimmer is watching.
 Against: The Retired Sleeves | Early brown water ruins the last dip.
 With: The Retired Sleeves | The gallery buys short strips for testing old silk.
 
@@ -32,10 +32,10 @@ Against: The Notched Rail | The raft drives clean water past the pool.
 With: The Notched Rail | The pole carriers bring customers wearing expensive old coats.
 
 # Goings
-- A retired judge stands in the gallery pricing his buttons one at a time.
-- A cat on the highest shelf has one perfectly green paw.
-- The last pole carrier is running ahead of a streak of brown.
-- A laundress holds a sleeve over the pool and counts the years backwards.
+- Fire shows the dye. A sleeve sold in shade comes back at noon.
+- A boy stirs the empty vat of a forbidden purple.
+- Offer a mourner your faded side.
+- A widow keeps her bright cuffs and loses the judge’s washing.
 - A customer insists on having all five curds in separate corners of his bowl.
 
 # Schemes

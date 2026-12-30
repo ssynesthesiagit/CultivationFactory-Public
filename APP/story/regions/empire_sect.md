@@ -19,15 +19,15 @@ After the last proof Fan puts a city on the scale, a little clay one with its po
 
 ## Senior Sister Kuang
 Disciples' Terrace | Way of the Shield | 5
-She teaches in the passage with a bucket of slops. At first a pupil can keep quite dry. Then she opens the doors and counts the wet beds.
+Kuang chalks the Metal sign for Shield on the passage wall and flings a bucket of slops. A dry pupil gets to wash every wet bed behind him.
 Takes: A junior who steps between the bucket and a sleeper before looking for a lid.
 Says: "Bring your bedding out here. We'll see how much room you need."
 Forbids: Waking a roomful of people to practise raising an alarm.
-Leaves: She gives the passage back to the boys who dry their small clothes there.
+Leaves: She puts the pupil down for passage duty. The boys move their bedding to the far end.
 
 ## Ledger Uncle Bo
 Merit Hall | Way of Ink | 6
-Bo draws a gate in the margin of a waste sheet. A pupil has until the ink dries to get a live ant through. He keeps a pot of honey for encouragement.
+Bo draws a gate on the back of his Ink licence. Get a live ant through before it dries. "See what a tradesman can do with a gate the prefect has shut."
 Takes: Somebody who can find the stroke where a copied promise begins to bind the copyist.
 Says: "Sit on my left. You'll have to supply your own ants."
 Forbids: Trying a fresh character on paper bearing a living person's thumbprint.
@@ -39,20 +39,20 @@ She issues each pupil a pruned stick and asks for a pear by the evening. She cut
 Takes: Anybody who thinks to look at the rings in the wood before eating the fruit.
 Says: "Keep that pip under your tongue until it hurts."
 Forbids: Giving a plant leave to choose its own manure.
-Leaves: She cuts the pupil's name stick down to a wedge for a rattling shutter.
+Leaves: She wedges a rattling shutter with the pupil's name stick. It faces the bench where the parents wait.
 
 ## Elder Dou
 The Kitchens | Way of Alchemy | 9
-Dou starts with a pot of thin gruel. He has the pupil take the heat out of it a spoonful at a time and put it back under the stove.
+At inspection Dou boils gruel in his licensed pot. Each pupil takes the heat out by the spoonful and puts it under the stove. The inspector stays for seconds.
 Takes: A cook who smells the first trace of brass in a pot of boiling milk.
 Says: "There's a stool by the flue. The last one liked to sit."
-Forbids: Letting a kitchen boy taste anything intended for an elder.
+Forbids: Letting a mortal taste an elder's portion. "How do you propose to ask him afterwards?"
 Leaves: He sends a covered dish to their room with the little stool chopped up for kindling underneath.
 
 ## Elder Fan
 Merit Hall | Way of the Harvest | 8
 He can tell by shaking a dry ear how much the reaper left behind in the field. He teaches his pupils to draw that much back through the cut stalk.
-Takes: Someone who leaves enough in a gleaned plot for the ducks to find a supper.
+Takes: Someone who leaves the ducks a supper even on a plot whose whole yield has been promised to the city.
 Says: "Hold out your hands. I'd like to see what runs out between the fingers."
 Forbids: Taking the last heat out of a patch of stubble.
 Leaves: He weighs the pupil's sickle and pays them the going price for old iron.
@@ -86,7 +86,7 @@ Hua needs flowers for this afternoon's medicine and the winter seedlings haven't
 ## The city's portion
 The Kitchens | 10 | 3
 A whole city's carters need feeding in the time it takes to change their beasts. Cook for them in one cauldron with just the grain Dou allows. Two city fathers will taste the first bowl and the last to see how far you stretched it.
-- The carters have brought their families out of a flooded ward. The fathers will recognise every extra mouth by the colour of the lips.
+- The carters brought their families out of a flooded ward. Feeding them here admits the dyke failed. The fathers built it.
 - The cauldron has begun to draw on the bellies nearest the fire. The stokers are fastening their belts on the innermost hole.
 - A salt merchant offers a sack of his best for a pinch of the scrapings. He has a copy of the imperial ban on selling them.
 - A carter drops dead after his bowl. His mates know the signs of marsh fever but the fathers have ordered the kitchen doors barred.
@@ -95,7 +95,7 @@ A whole city's carters need feeding in the time it takes to change their beasts.
 The Count Tower | 12 | 3
 The crew need both hands free to change the ropes on a drifting terrace. Take its weight as the drum sounds and hold it steady while they work. Fan will be watching the hot tea in a cup on the lowest plank.
 - A funeral below has taken up the same beat. With each stroke the coffin rises a little higher and the bearers hang on.
-- The rope crew have cut loose a field with a man in it. They can still reach him if the whole terrace dips.
+- A mortal is still on the loose field. Dip the terrace to reach him and Fan's cup will spill. He has seen the man.
 - A crack in the hide will take a patch cut from a grey robe. The only spare belongs to a junior under sentence of expulsion.
 - The terrace is drifting towards its old moorings. An abandoned nursery there is answering the drum with a beat much stronger than the tower's.
 
@@ -105,24 +105,24 @@ The crew need both hands free to change the ropes on a drifting terrace. Take it
 The Kitchens | 3 | Perception
 Spread the breakfast rice on black trays and pick out the bits of quartz by lamplight.
 - Dou's little scullion holds up a stone with a perfect white lotus inside it. He has been saving the pretty ones for {name}.
-- An old grinder spits a chip of tooth into his palm. He asks {name} to put it with the other stones.
+- A grinder spits a chip of tooth into his palm. Quartz costs the mill a fine. Would {name} care to call it bone?
 
 ## Air the mats
 Disciples' Terrace | 2 | Athletics
 Carry twenty rush mats out in the short dry interval when the fields overhead are filling up.
 - Somebody has caught the sun on a strip of copper and brought it round the corner. Even the wall ends smell sweet tonight.
-- Kuang finds a crop of grey buttons growing through the bottom mat. At supper she asks {name} how to cook them.
+- Grey mould maps the vein under the beds. Kuang asks {name} to roll the mat up for the inspector. Her sister pays tax on the dry end.
 
 ## Patch the paper lights
 Medicine Fields | 4 | Sleight of Hand
 Paste thin patches over holes in the oiled roofs without letting paste drip on the leaves.
 - A bed of little purses opens in the steady light. Hua gives {name} one to keep needles in, still warm.
-- A leaf sticks to the roof and follows it up in the breeze. The gardener puts the bare stalk behind {name}'s ear.
+- A leaf lifts the paper. The gardener asks {name} to leave a gap above the beds the school shows to the examiners.
 
 ## Wash the chamber stones
 The Spirit Chambers | 5 | Cultivation
 Draw the heat left by the last occupant into a basin before scrubbing the flags with sand.
-- The bath boy comes by with a covered pail. There is enough heat left for a private bath after the general one.
+- The bath boy saves a pail of an elder's warmth. His mother can close her hands round a brush again till it cools.
 - A new occupant sits down and springs straight up again. The bath boy chalks {name}'s measure number on the door.
 
 ## Read the faded chits
@@ -135,19 +135,19 @@ Match the faint marks on last season's duty slips to the cuts on the returned ta
 The Lower Terraces | 6 | Nature
 Look for the first little fans of silt where crabs have bored through the dividing banks.
 - The mud holds till planting time. A tenant sends up six crabs tied with their own grass, each full of roe.
-- A man comes up to his knees in another man's field. Both ask for {name} by the time they get him out.
+- A bund slips. A man stands knee deep in his neighbour's field. Both want {name} to say where the rice was rooted.
 
 ## Set the rope
 The Threshing Floor | 2 | Athletics
 Haul the ring rope taut and pad the posts with straw before the juniors come to practise falls.
-- The smallest boy bounces off a post into his first clean throw. He wants {name} to see him do it again.
+- A boy makes his first clean throw. His father begs {name} to put it down as a fall. He has paid for Sword.
 - A loose end prints a handsome knot on a pupil's cheek. Her sister brings her round to match it against {name}'s handiwork.
 
 ## Hear the petitions
 Merit Hall | 5 | Insight
 Sit amongst the petitioners and find out which of them need a writer before their number comes up.
 - A dyer gets his claim in with time to spare. He teaches {name} the sign for a clerk who expects a present.
-- A deaf petitioner loses her place twice. Her grandson follows {name} about for an hour shouting each word very distinctly.
+- A petitioner bows twice to {name}. The clerk strikes out her appeal. She has thanked the court for its decision.
 
 ## Lead the bending song
 The Lower Terraces | 4 | Performance
@@ -158,14 +158,14 @@ Give the first line at each turn of the planting crew and keep pace with the dru
 ## Rub down the bridge chains
 Scripture Pavilion | 3 | Acrobatics
 Work along the outside of the chain bridge with a pad of wool soaked in bean oil.
-- The keeper opens a window to listen to the first silent crossing in years. A pear comes sailing out of it.
+- The keeper listens to a silent crossing and brings out a pear. His father lost his post for saying it could be done.
 - A scholar arrives with a black stripe across his good sleeve. He takes down {name}'s particulars with the clean hand.
 
 ## Dress the blisters
 Disciples' Terrace | 3 | Medicine
 Go down the line after transplanting and bind the raw places where wet sandal cords have bitten.
 - Pang Dali can get his feet into his sandals again. He shows {name} how to splice the cord round a sore.
-- A girl limps up to Kuang with a dressing full of husks. She kept the knot entire to show who tied it.
+- A girl keeps the husks in her dressing. The infirmary owes her clean linen from the day she first wore brass.
 
 ## Change the offerings
 The Count Tower | 2 | Religion
@@ -176,13 +176,13 @@ Take down the old cakes from the drum shrine and lay out fresh ones with the cra
 ## Get the ducks in
 The Lower Terraces | 5 | Animal Handling
 Bring the brown ducks off the seed beds in tens through a gap in a wicker fence.
-- The old drake walks beside {name} all the way home. His keeper says that entitles them to the first double egg.
+- The drake bows to {name}. His keeper bows back in private. Last time he did it in the yard he lost a month's eggs.
 - Three ducks take the overflow down to the next holding. The keeper sends {name} a bill for their passage back by basket.
 
 ## Collect the lamp ends
 Scripture Pavilion | 3 | Persuasion
 Get the readers to surrender their stubs of wax while there is still daylight to find the bridge.
-- One reader finishes early and spends the spare light showing {name} the little pictures hidden in the grain of the desk.
+- One reader shows {name} how to warm the desk till the names cut in it before the last erasure come up.
 - A reader goes home by touch with wax in his beard. At breakfast he asks to feel {name}'s face for future reference.
 
 # Called to account

@@ -1,7 +1,7 @@
 # City
 name: Suryapatha Spire
 size: town
-trades: Buy an hour of cool stone for a funeral or sell a mason the length of a shadow.
+trades: Even a queen gets an hour. Masons bid for the shade left on the funeral stone.
 
 # Places
 - The Noon Shelf | Nine little stone towers stand along the parapet. For 1 CC move a wooden bed among them to see when your own bedroom will get shade.
@@ -36,7 +36,7 @@ With: The Short Shadows | Their models show which stair will keep a jar cool lon
 - A carrier is pouring water into a model bedroom to settle a rent dispute.
 - A bride has come to buy the faded half of her own garland.
 - The chalk toes outside a widow's door have acquired silver rings.
-- A runner has found a patch of shade exactly the size of his head pad.
+- A dead queen wants her minute back. A mason was standing in the light.
 
 # Schemes
 ## The beds in the wall

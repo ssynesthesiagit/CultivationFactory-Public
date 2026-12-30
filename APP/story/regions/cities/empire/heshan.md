@@ -19,8 +19,8 @@ trades: Hire a congregation by the bench or buy the first quiet hour after the b
 # Powers
 ## The Full Benches
 a fellowship | seating temple crowds | Ge Yulan | 2
-Each bench comes with a woman at either end who knows when to stand. Between them they can get a dozen strangers through a complicated service. The fellowship charges extra for a ceremony with more than three changes of direction.
-Secret: The women want the well keeper to let them rest below ground between services without buying separate tickets. They are saving the cracked rice bells from their dinners to show what a day beside the foundry does to clay.
+Each bench comes with a woman at either end who knows when to stand. Between them they can get a dozen strangers through a complicated service. The fellowship charges extra for a ceremony with more than three changes of direction. The well keeper gets cracked rice bells.
+Secret: The Ge foundry pays the well keeper’s wages now and will own his office at the next casting. The women take him cracked rice bells after dinner. He can let them rest below for free or answer for what the noise does to an ear.
 Against: The Descending Ear | The keeper sells their resting places to pilgrims.
 With: The Descending Ear | The well brings back the hearing of a woman who has missed a cue.
 
@@ -32,10 +32,10 @@ Against: The Full Benches | The bench women come down in noisy wooden shoes.
 With: The Full Benches | The women lead parties of tired worshippers straight to the stair.
 
 # Goings
-- A late pilgrim is following a pair of shoes down the outside of the well.
-- The end women rise together and the centre of the bench stays where it is.
-- A founder sends a deaf uncle up to judge the view from the perch.
-- A rice tongue falls into a monk's begging bowl at the first stroke.
+- A bell founder admits he learnt Sound from a soldier. His fee halves.
+- At the Metal foundry a bell with a cracked note goes on trial for perjury.
+- Leave the quiet end of your bench to a stranger with ringing ears.
+- The congregation bows to the gallery lost in the last casting fire.
 - Two temples have sent men to oil the same creak out of a bench.
 
 # Schemes

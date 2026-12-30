@@ -19,8 +19,8 @@ trades: Buy a spoon that stands up by itself or sell the recipe for the first th
 # Powers
 ## The Bent Roots
 a carvers’ guild | feeding spoons | Tong Laifen | 1
-The carvers take a print of the customer's fist in warm dough and send the dough home to be boiled with supper. A little loop on the handle takes a string to the wrist of the person doing the feeding.
-Secret: Tong wants Bai to pay for spoons split by his sharp brine. She is collecting returned handles in a jar of his juice and has invited the lodging families to come and see how far up the cracks go.
+The carvers take a print of the customer's fist in warm dough and send the dough home to be boiled with supper. A little loop on the handle takes a string to the wrist of the person doing the feeding. Split handles steep in Bai’s brine.
+Secret: The Tong orchard family wants the convalescent kitchens. Bai’s brine splits their spoons. The handles soaking in his juice give him till the cracks reach the rim to settle before the lodging families come.
 Against: The Terrace Pots | Bai blames the splits on green wood.
 With: The Terrace Pots | The picklers send the carvers every crooked root they dig up.
 
@@ -32,10 +32,10 @@ Against: The Bent Roots | The carvers charge ground rent even on broken pots.
 With: The Bent Roots | A spoon order tells Bai which house will soon want solid food.
 
 # Goings
-- A man has managed the six steps with a skin of bean curd laid over his cup.
-- Two cousins across Broth Alley are trying to cook the ends of the same eel.
-- A visitor has bought a hooked spoon to scratch between his shoulder blades.
-- The reed boy has measured a pot with a lodger's foot still in it.
+- Wood governs recovery. A green shoot on a spoon gets a cheer.
+- A caller takes the first bad mouthful and leaves the good news to the sick.
+- A cook eats beside an open door. The ward sends her bowls back broken.
+- A clerk shuts a gate in the air where the fever fence stood.
 - Ren Suxi is giving a lesson in biting through a pear without losing one's teeth.
 
 # Schemes

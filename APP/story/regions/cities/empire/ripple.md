@@ -19,8 +19,8 @@ trades: Buy a private patch of still water or sell a mirror with a particularly 
 # Powers
 ## The Reed Crescent
 a household of mat makers | the hire of still water | Fan Yuxia | 2
-Their mats hang out to dry like great green sleeves. At a crowded wedding a tender sits in the crook of each sleeve and takes the wash in his lap until the last signature is dry.
-Secret: Fan wants Gong to stop hiring out glass squares as substitutes for a second sitting on the water. She is collecting the names of couples whose mothers have bought the wrong scene from the book.
+Their mats hang out to dry like great green sleeves. At a crowded wedding a tender sits in the crook of each sleeve and takes the wash in his lap until the last signature is dry. Mothers bring the wrong weddings.
+Secret: The Fan glass fortune wants the marriage archive. Fan’s list of mothers who bought the wrong wedding tells Gong what it will cost to sell another glass square in place of a second sitting on the water.
 Against: The Little Pages | The dealer sells the same still moment as often as anyone asks for it.
 With: The Little Pages | The mats shelter his outdoor counter and he cuts the little mirrors the tenders use to watch for wash.
 
@@ -32,10 +32,10 @@ Against: The Reed Crescent | Fan charges a sitting fee for each square that look
 With: The Reed Crescent | The glaziers send anxious couples for fresh sittings and mend the glass weights that keep the reed ends down.
 
 # Goings
-- An eel has carried a loop of wedding ribbon up three stairs.
-- The rehearsal master has moved an uncle out of the channel with his foot.
-- A bride is turning the ledger backwards to watch her father return the money.
-- Two tenders have agreed to divide the wash of a particularly stout ferry.
+- Water keeps the wedding. An aunt skims a gnat off the vows.
+- A man polishes the frame of the pond glass lost to hail.
+- A bride buys a ripple to keep the scene her own. Both mothers want their gifts back.
+- A visitor waits for the host’s face to settle before leaning in.
 - A guest with cold feet has ordered his supper from the top stair by pointing.
 
 # Schemes

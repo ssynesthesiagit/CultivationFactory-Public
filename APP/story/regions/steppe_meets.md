@@ -1,4 +1,4 @@
-Meetings at night. Under each name: town, how many nights apart, lowest and highest level, and where.
+Meetings at night. Under each name: camp, how many nights apart, lowest and highest level, and where.
 Then the keeper (name, looks and secret), what one sees, how one hears of it, the rules and the way home.
 Each thing for sale has its price, and last what only the game master knows of it.
 
@@ -32,16 +32,16 @@ After: Butchers are sorting the oxen by torchlight. One ox answers to Crooked So
 
 ## The Bitter Bricks
 Tea Gate | 10 | 2 7 | in the tea tent between the two strings of baggage camels
-Keeper: Scalded Lip | a stout woman of fifty with a silver front tooth | She has found the Empire's border measurements pressed into tea destined for the southern forts.
-See: Camel drivers prise the leaves apart over bowls of hot milk. Fine strips of hide unroll in the steam. Loose riders bid for the strips before the caravan overseer comes round to taste the brew.
-Heard: The milk sellers pass on news of a brew too bitter to swallow. Offer to strain it through your hat and leave your knife outside the tent.
-Rules: Show the camp named on each strip to somebody from that camp before selling it. Anyone concealing a measurement loses their load to the people whose grazing it describes.
-After: A surveyor in new felt boots offers a camel for the missing strips. His archers are pacing out the distance between the herds and the water.
+Keeper: Scalded Lip | a woman of fifty taps a silver tooth against each brick | She sold the surveyor his measurements. She thought he paid to learn how far his horses could go between drinks.
+See: Drivers steam strips of hide out of tea bricks. A woman lays hers across her knees. The Empire has left her winter well just outside the line it means to fence tomorrow.
+Heard: Ask the milk sellers why the catchers drop the heaviest bricks. Bring the crumbs in your cap. The corner marks tell which camp to warn.
+Rules: The first person to recognise a bend in a grazing road gets to speak for the herds that use it. A false claim costs the speaker a load of tea.
+After: The surveyor offers a camel for the missing strips. His archers drive stakes while a herder leads his thirsty cattle straight between them.
 - A plan of the next winter grazing | warn the White Ewes | It shows a fort across the well.
 - A tea brick pressed round a seal | three silver | The seal signs orders for fodder.
-- A camel that finds buried cairns | a young bull | It digs up graves along the way.
+- A camel that uncovers buried cairns | a young bull | She stops to kneel at every grave.
 - A surveyor's measuring cord | exchange it for a shorter one | Each knot leaves red dye on fingers.
-- A guide through the picket herd | a tent for her parents | Her father serves the surveyor.
+- A guide past the survey stakes | a tent for her parents | Her father set the stakes.
 - A ball of tea that clears a tired head | two fleeces | It keeps the drinker awake for three nights.
 
 ## The Enemy Portions
@@ -60,15 +60,15 @@ After: Captains compare the grease on helmets with their lists of riders fit to 
 
 ## The Hooded Perch
 Sky Eagle | 30 | 4 12 | inside a ring of hawking tents above the grazing ponies
-Keeper: Poor Sight | a grey-haired woman of seventy with yellow eyes | Her eagle grandmother has recognised a khan's hunting bird as a kinswoman taken in a snare.
-See: Hooded birds sit on the fists of mounted sellers. Buyers circle them at a walk and listen to the words that come out from under the leather. The loudest bird is offering a herd for her release.
-Heard: Feather dressers know which birds ask after their kin. Bring a naturally shed flight feather and tell the watchers exactly where the bird was flying when it fell.
-Rules: Let each bird name its own price before the rider speaks. A rider who tightens a hood to silence a bid loses the right to fly that bird here.
-After: The khan's falconers trail a live lure behind a pony. A hungry bird breaking cover brings a dozen mounted archers round its new handler.
+Keeper: Poor Sight | a woman of seventy with an eagle's yellow eyes | Her grandmother saw a kinswoman in the khan's snares. Tonight she means to claim the bird as family before anyone can buy her.
+See: Riders recite the winters they fed each bird. A voice under a hood corrects a seller twice. This is her eighth spring. He ought to have set her free. She offers cattle to anyone who lifts the leather.
+Heard: Feather dressers hear the birds counting winters. Bring a feather shed in flight. The hunters can tell a cut quill by touch in the dark.
+Rules: A bird names its price before its rider. If they disagree on the year, the hands that fed it must come forward and show the scars.
+After: The khan's falconers trail a lure. A dozen archers watch whose wrist the hungry bird chooses when the hood comes off.
 - A speaking eagle's offer of cattle | cut her jesses | The khan grazes his ponies among those cattle.
-- A hood that gives a hawk's sight | a black lamb | The wearer loses sight of both hands.
+- A hood that lends a hawk's sight | a black lamb | The wearer sees their own cap from above.
 - A feather that rides a rising wind | find its nest | Its mother can carry a grown rider.
-- A call that brings down hunting birds | one silver bell | They land talons first.
+- A call the hunting birds remember | one silver bell | Retired birds bring their hungry young.
 - A lesson in taking qi on the wing | follow a stooping eagle | The teacher expects the horse to jump.
 - A map of the khan's snares | free the first catch | The falconers move the empty ones nightly.
 
@@ -102,41 +102,41 @@ After: Two sons wait beyond the tents with a sling for an exhausted beast. They 
 
 ## The White Coat Wash
 Red Threshold | 5 | 1 7 | by the tubs outside the laundry tents on the edge of the sheep herd
-Keeper: Mud Collar | a narrow man of thirty with a red bead on the left | He inherited an obligation to avenge a man he has just seen alive among the shepherds.
-See: Riders due to take revenge at dawn have sent their white coats to be washed. The washers turn each one inside out to show the repairs. People in hiding study the stitches to learn who is coming.
-Heard: A shepherd will tell anyone who recognises a relative's stitch on a passing coat. Bring wool clipped from a black sheep and help mend a torn lining.
-Rules: No coat leaves the tubs stained or torn. Anyone who spoils one has to take it back in person and explain the delay to the waiting rider.
-After: Two sisters in spotless white are moving through the flock asking for Mud Collar. One carries a portrait of the shepherd and the other carries his burial clothes.
-- A washer's list of tomorrow's riders | two silver | One rider lent her coat to a cousin.
+Keeper: Mud Collar | a thin man of thirty with an inherited red bead | His father owed revenge for a shepherd's death. The shepherd just asked him to mend a sleeve.
+See: Every white coat has a crowd round it. The washers rent the same coats to both sides of a feud. People marked for death pay to see which cuff the washers shorten for tomorrow's rider.
+Heard: Ask a shepherd whose arm is shorter than his father's. Bring black wool for the temporary stitches. The washers want it out before sunrise.
+Rules: Match an arm to a cuff before naming a rider. Name the wrong person and you must wear the coat to their fire and take the blame yourself.
+After: Two sisters are asking for Mud Collar. One carries the shepherd's burial clothes. The other is trying his old sleeve against every arm in the flock.
+- The order of tomorrow's fittings | two silver | One rider sent a cousin with longer arms.
 - A shepherd's proof of life | bring his accuser | He refuses to leave the flock.
 - A black bead split down the middle | find the other half | Both halves bear the same name.
 - A coat that sheds bloodstains | a white fleece | The stains appear on the shirt beneath.
-- A chance to plead before saddling | wash six coats | The eldest sister saddles before dressing.
+- A hearing before the riders leave | wash six coats | The eldest sister rides to the tubs already saddled.
 - A place among the remounts | lead a blind pony | It neighs at the scent of its old master.
 
 ## Yesterday's Wheel Track
 Sixty Wheels | 3 | 1 6 | on a low sledge in the left rut behind the city
-Keeper: Half a Hub | a little man with a wheel burn round his belly | He dropped the pin that cost a carter her leg. He buys every pin brought in until he can find his own.
-See: Walkers tip the day's finds down a sloping hide. A buyer has until a thing reaches the grease pot to stop it with a toe.
-Heard: Ask at the Grease Yard who buys a single boot. Walk back along the left rut and whistle when a light passes between your knees.
-Rules: Keep both hands on the tow rope. A grab costs the buyer a turn pulling the sledge alone.
-After: A carter stretches a rawhide thong across the rut at shin height. She searches fallen walkers for a pin with a bent head.
-- A brass pin bent like a finger | 3 CC | It fits the brake of the sledge.
+Keeper: Half a Hub | a little man with a wheel burn across his belly | He dropped the pin that cost a carter her leg. He wants it back before she can match it to his wheel.
+See: The Tail tips its finds down a hide. A walker traps a pin with a toe. Half a Hub offers his boots for it without looking at the head.
+Heard: Ask who buys single boots. Follow the left rut after the Tail has had first pick. The sledge lamp hangs below the axle.
+Rules: Both hands stay on the tow rope. Reach for a find and you pull alone till the next bend.
+After: The carter waits across the rut with a thong stretched between her crutches. She wants every bent pin laid against the scar in her hub.
+- A brass pin bent like a finger | 3 CC | The sledge is running without it.
 - A boot with a heel full of road dust | 1 ST | Shake it out and the last mile lies clear on the felt.
 - A purse of stiff grease | fetch the carter a new crutch | Her wages are folded into the middle.
-- A copper eye from a cart god | 4 ST | It sees everything rolling away from it.
+- A copper eye from a cart god | 4 ST | It saw whose hand pulled the pin.
 - A list of loads due to fall tomorrow | walk a night in the right rut | The writer loosens the ropes at breakfast.
 
 ## The Warm Side Out
 Yak Stair | 7 | 2 9 | between the kneeling yaks come back from the pass
-Keeper: Salt in One Sleeve | a salt cutter with one arm lost in a tremendous sleeve | Her brother is still up there. She feels for his fever in each coat that comes down.
-See: Coats stand up by themselves in the frost. Buyers slip inside from below. A good one still has a little climb left in it.
-Heard: Give a coat keeper a pinch of salt for the cold. Follow the yak with a mitten on each horn.
-Rules: Leave a little warmth in the sleeves for the next pair of hands. A coat frozen stiff on a buyer travels uphill with them inside.
-After: Two pass guides are testing breath with polished knives. They mean to take the warmest traveller back up to a sick man.
-- A hood with a patch of noon inside | 6 ST | The sun in it sets on the pass.
+Keeper: Salt in One Sleeve | a salt cutter whose empty sleeve brushes the snow | Her brother missed the last descent. She tests each returning coat for the heat of his fever.
+See: Buyers wriggle into frozen coats. The legs of a tired woman start climbing. Her coat still holds the last steps of the man who wore it uphill.
+Heard: Pay a pinch of salt to the keeper of borrowed coats. Follow the yak with a mitten on each horn.
+Rules: Give back as much warmth as you take. Sit by the fire in a borrowed coat or wear it all the way back up to its owner.
+After: Two guides hold knives under buyers' noses. They want the strongest breath to share with a sick man on the pass before morning.
+- A hood that holds the noon sun | 6 ST | It goes dark when the pass falls into shade.
 - A pair of mittens sewn palm to palm | break them apart by hand | The hands inside belong to different climbers.
-- A salt map of the last shelter | a hot brick | A wet thumb opens a shorter way.
+- A salt map to the shelter tent | a hot brick | Wet the ridge to find the winter cut.
 - A strip of fever sweat in wool | 2 CC | A soul reader can still hear the patient counting steps.
 - A coat that climbs in its sleep | take a letter to the high pass | It goes by the route its dead owner took down.
 
@@ -155,27 +155,27 @@ After: A hired tongue follows in the dark repeating the buyer's last words as a 
 
 ## How Much a Camel Will Forgive
 Camel Rest | 4 | 1 5 | down among the folded knees of the baggage string
-Keeper: Cabbage Beard | an old shearer with green teeth and a clean chin | He is trying to buy back a load of books his favourite camel ate.
-See: A camel takes parcels one at a time. When she gets up the last seller must eat supper off the ground with her. Everybody watches her lip.
-Heard: Tell a shearer you have a load lighter than paper. Bring a cabbage leaf folded like a letter.
-Rules: She gets the first taste of every sample. Keep it back and the drivers empty the whole bale into her manger.
-After: A book dealer holds out a cabbage leaf. His men have orders to cut open any pack that rustles.
+Keeper: Cabbage Beard | an old shearer with green teeth and a bare chin | He vouched for every book his camel could carry. The dealer counts the ones she swallowed.
+See: Drivers feed a camel cabbage leaves. Out comes a wet page. The shearer bids for it before a clerk can read what the Empire charges for moving a herd.
+Heard: Ask the shearers what a wet book weighs. Fold a cabbage leaf like a letter and hold it out flat.
+Rules: The camel takes freight on her knees. When she stands, the load is full. Whoever adds a page carries the whole bale till morning.
+After: The dealer has brought scales. He wants his books back dry and means to weigh the shearer's winter wool against the missing pages.
 - A page of the Empire's horse tax | 1 CC | The bottom row excuses camels in very fine writing.
-- A cud wrapped in gold leaf | 3 ST | A whole lesson on Hunger comes up as it softens.
+- A cud wrapped in gold leaf | 3 ST | Soak it to unroll a lesson on Hunger.
 - A loop of bale rope that knows its load | a mouthful of your supper | It tightens at the first missing ounce.
 - A wooden copy of a camel's back tooth | 5 CC | The bite stamps a release used by one freight company.
 - A sack of things she spat out | read the wet pages aloud | One page gives the dealer's price for the shearer's head.
 
 ## The Water Between Two Mares
 Reed Landing | 6 | 3 11 | in hide boats slung between swimming horses
-Keeper: Wet Withers | a thickset woman with a white plait trailing in the lake | She is keeping a third horse under water until the men who stole it have gone.
-See: Each pair of riders holds one end of a stall. The wares rise and dip. A fish splitter bails with a pan full of money.
-Heard: Ask which mare takes the shore side. Wade out holding a dried tail high till a rider takes the other end.
-Rules: Pay half into each palm. Short one rider and the horses part with the buyer between them.
-After: Men with long fish spears prod the reeds for a submerged bridle. They want the last buyers to dive for it.
-- A bladder of a mare's spare breath | 3 ST | It lasts until the mare comes up for air.
+Keeper: Wet Withers | a broad woman with a white plait trailing in the lake | She hid a stolen mare under the boats. She shares her breath with it through the plait until the thieves ride on.
+See: The fish splitter bails silver out of his boat. He pays the riders to keep their swimming pairs together. Between them a third set of ears breaks the surface.
+Heard: Offer a dried tail to the shore mare. Her rider wants someone who can steer a hide boat while he dives.
+Rules: Pay each rider half. Pay ashore and the lake families will say you bought fish. Pay afloat and both riders must carry you back.
+After: The thieves probe the reeds with spears. Wet Withers needs a buyer to claim the crossing while she brings the mare up for air.
+- A bladder of spare breath | 3 ST | The mare draws it back when the plait goes taut.
 - A net woven to pass silver fish | 8 CC | It holds silver money beautifully.
-- A bridle with the bit worn through | bring both riders ashore dry | Its horse can bite through a spear shaft.
+- A chewed bridle | bring both riders ashore dry | The mare knows which thief held the bit.
 - A lake crossing under the reeds | lend a long hollow bone | The guide has lungs for one way only.
 - A pan of coins from a sunken purse | 6 ST | The drowned owner follows the clink of the pan.
 

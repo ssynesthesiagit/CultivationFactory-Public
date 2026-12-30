@@ -9,10 +9,10 @@ Second: Ponnak Das | A man of 28 with a bitten lip who bows from the knees. | Hi
 They: Two men in court slippers hold a striped awning across the dyke at neck height.
 Camp: The Audience Hayrick | Six silk umbrellas stick out of a hayrick above the flood line. Under each sits a well dressed man with one ankle in a wooden stock. Two play dice across the gap.
 Known: They take the little kings on their way home from wars. A king goes for three oxen unless his younger brother gets home first.
-Road: {who} makes {name} sit under the awning and show both soles. Anyone with feet soft enough to pass for royalty goes into the stocks until the court barber comes out to identify the day's catch.
-In: At the next battle {name} must follow the losing umbrella through the crowd and get its bearer into the hay cart before the king changes clothes with him.
+Road: A barber is shaving a captive's feet. {who} asks {name} to watch for the little crescent that proves royal birth. The captive offers his kingdom for a steady hand. His brother has offered the barber the same kingdom for a slip.
+In: At the next appointed war {name} must learn which elephant can read the terms and get it to point out the losing king before the umbrellas change hands.
 Law: Each household takes an ox in turn. Feed prisoners before guards and keep married enemies apart at meals. Whoever neglects either duty waits on both courts in person for a season.
-Now: Neravi wants to release a king whose brother has taken his palace. Ponnak has offered him the command of the guards instead. The guards remember serving under him and have started packing.
+Now: Neravi has set the deposed king free. He won't step across the flour line. Ponnak offered him command inside it and at dawn the guards will swear to him unless his brother pays for his keep.
 ### A Seat for Uncle
 The melon dyke | 4 | 1
 Our oldest prisoner has piles. His niece will send us a calf if he can sit through her wedding. Borrow the hollow saddle from the elephant yard and fit it to his chair before the procession comes.
@@ -51,10 +51,10 @@ Second: Iruli Ten | A long woman of 35 with sawdust sticking to her oiled hair. 
 They: Three swimmers shoulder a peeled log across the channel and brace their feet against the piles.
 Camp: Cousins' Elbow | A bend of the river holds forty logs tied to submerged trees. On the smallest raft a man carves a family tree into wet bark while his relations shout corrections from the bank.
 Known: Every raft they seize belonged to an uncle before the flood, according to three named relations. The sawyers have started bringing their mothers along to argue.
-Road: {who} hooks the baggage of {name} with a pole and demands the name of the tree the handles came from. The swimmers take anything wooden unless its owner can get a sawyer to vouch for it.
-In: While a raft passes the elbow, {name} must get a loop round its middle log from below and come up on the bank with both ends and all ten fingers.
+Road: A raft is going by with a wedding bed still made up on it. {who} offers {name} a pole. The bride claims the bed by marriage and the swimmers by birth. The bride wants the wood asked where it grew.
+In: Under a raft {name} must tie the middle log to the bank with a length sworn true in Cord Court. Show all ten fingers afterwards. The line stays taut even when the river rises.
 Law: The swimmers get the outer logs and the claimants divide the middle. Cut no living bank tree. Leave every pilot a float. Break either rule and the sawyers get you back in exchange for a cousin.
-Now: Vettan has claimed the beams of a new temple. Iruli wants to finish the carving first. The younger cousins have already put ropes round the pillars to pull when the river rises.
+Now: Vettan claims his uncle came back as the tree that holds up the new temple. Iruli wants the face finished so their aunt can tell. At the next rise the cousins will pull the pillars down for a funeral.
 ### A Branch of Kin
 The sawyers' picnic bank | 3 | 1
 We need family on the far bank to help with the cedar coming downriver because we've run out of uncles on this side. Take the bark roll to my mother's picnic and get her to name a relation across the water before it arrives. Choose a plank for your bed.
@@ -96,13 +96,13 @@ Known: The merchants pay gold for butter scented with the first flowers offered 
 Road: {who} catches {name} by the collar and drags a scraper along the seam. A yellow streak means the clothes come off for pressing. Two porters with cudgels guard the pile of unclaimed sandals.
 In: With a single spoon of butter {name} must lift the scent from a priest's discarded sash and pick out his shrine from six covered trays of flowers.
 Law: Sell the butter together and split by days in the trench. Return wedding clothes before sunset. Keep knives off silk. Anyone who ruins a garment wears the owner's sack until a replacement is paid for.
-Now: Koyili can smell water under the trench. Tarukan wants to dig tonight and grow flowers again. The scrapers have hidden the spades because a wet floor will spoil the season's butter.
+Now: Koyili can smell water under the trench. Tarukan promised the first flowers grown here to the spring if it came back. Tonight he'll dig straight through the butter store unless the scrapers give him another way to keep his vow.
 ### The Wrong Funeral
 The marigold path | 3 | 1
-We sent a widow home in a bride's yellow wrap. Catch her before the funeral party sees her and exchange it for the white one. She paid a silver for haste and you can have it.
-- The widow likes yellow and has already promised the wrap to her sister.
-- The mourners have dyed everything yellow in honour of a former life.
-- The white wrap carries a scent that brings the dead to their feet.
+A widow wore our yellow wrap to her husband's burning. Now the shrine bees keep leading her to a wedding. Bring her the white wrap before she follows them. Her silver is yours.
+- The bride recognises her former husband by the scent in the cloth.
+- The mourners want the bees to choose which household owes for wood.
+- A bee offers to show where the dead man hid the marriage gold.
 ### Butter in Shade
 The fig avenue | 4 | 2
 A merchant drove off with our best pot of butter without paying and it's melting on his cart. Walk beside it with a parasol to shade it until he stops for water, then lift it off. I'll buy you a pair of shoes.
@@ -135,10 +135,10 @@ Second: Venni Pal | A small woman of 32 with white eyelashes who eats hanging up
 They: Two climbers in red veils hang level with a rising basket and point knives at the ropes.
 Camp: The Bridal Shelf | Halfway up a white cliff a wedding canopy shelters a row of stolen baskets. Women in red lower hot cakes on hooks to men chiselling another bedroom out of the rock below.
 Known: They dress for a wedding because decent people let a wedding pass. Half the dowry baskets sent up the cliff arrive full of limestone.
-Road: A veil drops over the face of {name} and {who} demands the heaviest parcel as a wedding gift. Below, a climber begins unpicking the basket floor one strip of cane at a time.
+Road: A wedding basket swings out over the drop. {who} begs {name} to contradict the bride. She just swore on the truth rock that every stone in her dowry came from her father's house. The masons have stopped work below.
 In: Hanging by one knee from the outer rope, {name} must swap a pot of stones for a brass wedding pot without tipping the bowl of curds balanced on its lid.
 Law: Gold goes by weight among the climbers after the crippled take a quarter. Cut no occupied basket loose. Leave the bride her mother's gift. Offenders descend the cliff with their hands tied to their belts.
-Now: Malluvan has recognised his wife's brother in a climbing party. Venni has promised him safe passage for his rope patterns. Six widowers are waiting below with baskets full of stones.
+Now: Malluvan's brother by marriage has brought patterns for a rope that will bear a lie told on the cliff. Venni promised him safe passage. Six widowers are climbing up to try it with the vows their wives died keeping.
 ### The Heavy Blessing
 The musicians' ledge | 4 | 2
 A priest has kept so many vows that his basket is too heavy to lift. There's gold under his seat. While the musicians play, rig a sling to hold him up so you can take the seat apart. You get the silver nails.
@@ -180,13 +180,13 @@ Known: They pull the steering oar out of a passing ship and sell it back for the
 Road: {who} brings a hooked boat alongside and orders {name} to start passing bundles down. The steersman has both arms round his oar and the surf is breaking over black coral a boat length ahead.
 In: From the bow of a pitching boat {name} has to catch a floating oar by its leather grip and turn the blade edge on before the pull tips everyone out.
 Law: Each boat keeps a third and the beach divides the rest. Take no water jars. Tow a helpless hull inside the reef before unloading. Anyone who leaves people outside goes out alone to bring them in.
-Now: Ulak has marked his channel with floating gourds. Peyari pays a copper for each one brought ashore. The boatmen have started growing gourds and the first fishing fleet sails tonight.
+Now: Ulak's gourds mark the safe channel. Peyari pays a copper to clear each one because the pilots swear the calm ends where the last gourd floats. Tonight the fishing families will tow the whole string out past the reef.
 ### Teeth for Sale
 The coral kiln | 3 | 1
-Our floating fence of oars is about to sink under the weight of the coral growing on it. Chip the white coral off into pans before high tide to keep the fence afloat. The man who burns coral to make lime pays a copper a pan.
-- The burner refuses coral with living fingers still inside it.
-- A customs diver waits underneath to copy the ships' marks.
-- The oldest blade splits and lets a dozen captive boats drift out.
+The coral on our steering oars has grown little white hands. A pilot swore he'd let go when another hand took hold. Now his crew won't steer. Get the hands to release the fence before high tide. The lime burner pays a copper a pan for the cast fingers.
+- The hands demand the pilot's wages in front of a pearl witness.
+- A widow knows the crooked finger that signed away her boat.
+- A dozen captains offer their oars if the hands will steer them home.
 ### The Singer Afloat
 The cape point | 5 | 2
 A rival guides ships through the dark by singing to them, so we can't get near them. Listen from the rocks and learn his tune, then sing the next pepper boat into our lagoon. You get a sack of pepper.
@@ -219,10 +219,10 @@ Second: Amini Vir | A woman of 65 with one arm and a row of seed bags sewn along
 They: Two barefoot farmers push a harrow teeth upwards under the wheels of a seed cart.
 Camp: The Common Furrow | One long field runs across six boundary ditches. A man pulls a plough round the sleeping tents while women at a winnowing fan separate confiscated grain from little clay tablets bearing temple marks.
 Known: The temple sells seed every year that bears one crop of sterile grain. The Plough takes the breeding stock off the carts going back to the temple.
-Road: {who} presses a wet thumb into the grain sack beside {name} and splits a kernel with a nail. If the white shoot is whole the farmers take the sack and leave a bag of meal in its place.
+Road: A farmer kneels to a sack. {who} asks {name} to split a kernel and say whether the pale shoot lives. The farmer's village owes the temple a harvest. If this grain can have grandchildren he means to deliver the debt in seed.
 In: Given a fistful of mixed millet, {name} must pick out twenty grains fit to grow and plant them in a wet rag. Eighteen green tips earn a bed.
 Law: Each village gets seed enough for its mouths and the workers share the meal. Leave the drivers their wages. Sow before selling. A farmer caught selling early pulls the plough alone till the rains.
-Now: Kevur wants to harvest together. Amini has offered to ripen one strip tonight for her hungry village. The others are digging the boundary ditches out again with their eating bowls.
+Now: Amini's village wants its strip ripened tonight. Kevur says the whole field descends from the same saved ear and every family has kin's rights to it. The hungry are digging up that ear to divide it before dark.
 ### The Hot Bin
 The temple drying floor | 3 | 2
 The temple dries our seed grain over a fire so hot that nothing we buy there will grow. Rake out the fire beneath the new bin before they fill it for the first time. The millers will grind your grain free this year.
@@ -262,9 +262,9 @@ They: Two riders offer a bowl of limewash to every carter whose horse has a dark
 Camp: The Pale Paddock | A line of horses with four white stockings apiece grazes inside a ring of lime pots. A groom walks among them with a basin, washing one leg at a time for a buyer.
 Known: A horse wakes from its afternoon sleep and walks out to join them. Buyers pay extra for a horse that has slept through three afternoons in a row.
 Road: {who} asks {name} to judge which of two identical mares belongs to a breathless courier. The courier offers a ride to town for a sound decision. Both mares are licking lime off the same man's fingers.
-In: Before the herd wakes from its noon sleep {name} must paint four even stockings on a loose chestnut and get the lime pot out from under its belly.
+In: The chestnut wakes lame after dreaming of a long road. Paint all four hooves with lime before he sleeps. {name} must find the first white print outside the paddock and bring back the horse that made it.
 Law: The catcher takes the saddle and the rest divide the sale. Buy willing mounts their freedom after three races. Keep foals with mares. Whoever separates a pair must find both on foot before riding again.
-Now: Sumali has dreamt the same road as twelve missing horses. Nedu wants to move before she follows it. The grooms have laid bets on which of their buyers will arrive with the watch first.
+Now: Sumali has dreamt the road the twelve missing horses took. She woke with saddle sores. Nedu wants the grooms gone by noon because the mares have asked the Road Queen to hear a charge of stealing riders.
 ### A Familiar Whistle
 The drovers' hollow | 3 | 1
 Our grey comes running whenever its old groom whistles. Buy the call from him before the auction and teach it to the new owner. The buyer pays two silver for a horse he can summon.
@@ -348,13 +348,13 @@ Known: They learnt to put sickness into wet clay from a travelling Mother. When 
 Road: {who} asks {name} to carry a wet hen across the marsh for three copper. It has the shakes of a whole boat crew inside it and the sun has already dried the comb.
 In: While the others sleep {name} must water the clay animals through the hottest watch and spot the one with a blocked throat before its belly cracks.
 Law: Patients pay what they ate yesterday and everyone shares the food. Keep the sick clay wet. Dissolve it only in running water below the last village. Offenders nurse any new patients at their own expense.
-Now: Vadami wants to wash the animals away before the marsh dries. Pellan has brought soldiers to choose their purchases. The patients are stamping their own beasts flat in buckets.
+Now: Pellan will sell the army every cough in camp at dawn. Vadami wants a share for the patients. One boatman wants his cough back. His village will have to fight the men who buy it.
 ### A Goat in Pieces
 The reed causeway | 3 | 2
-The porter dropped a goat full of joint pains and the reed cutters could pick them up walking home barefoot. Gather every piece of the goat into this wet cloth before they leave. They'll give you enough reeds for a roof if you spare their knees.
-- A crane has swallowed the hoof and can barely stand.
-- The porter ground the horns into a rival's face powder.
-- Each piece has grown legs and limps towards the herd.
+The reed cutters say the goat that took their joint pains has earned a bed in the ward. The porter says broken clay gets thrown in the marsh. Find enough of the goat to answer when the ward calls its name. The cutters offer reeds for a roof.
+- The ward grants beds by the head and the head is still missing.
+- A crane has swallowed the tongue and answers from the reeds.
+- The cutters' knees lock whenever the porter tries to bend a clay leg.
 ### The Long Sneeze
 The pollen pools | 4 | 1
 We need a mould of our patient's face, but he keeps sneezing too hard to hold still. Float him face down over the soft mud at the water's edge and take the imprint as he lifts his head to breathe. He's offering his spare flat boat.
@@ -388,9 +388,9 @@ They: Three walkers in painted wooden noses hold a curtain between pepper poles 
 Camp: The Talking Grove | Six trees recite parts of a lawsuit while actors beneath them eat rice off leaves. At every mention of damages a man shakes a bowl at the pickers on the path.
 Known: They put on last year's lawsuits for a share of the pepper crop. A judge once sat through his own trial and fined the actor playing him.
 Road: {who} offers {name} a hot supper to play a silent landlord. The real landlord has reserved the front mat and the tenants are passing out little bags of rotten fruit behind him.
-In: Wearing the long wooden nose of a temple judge, {name} must dance through a row of pepper vines without catching the tip or spilling the bowl of court fees.
+In: The temple judge has forbidden his likeness on stage. Wearing his long wooden nose, {name} must win a ruling from the pepper pickers that the man on stage is his predecessor.
 Law: Musicians get the first basket and the cast divide the rest by weight. Change every living name. Let the accused watch free. An actor who breaks either rule must play the injured party's next wedding alone.
-Now: Tiruk wants a single ending tonight because three witnesses could make the stage settlement binding. Mulavi has seated the husband and wife under different trees. Both trees have learnt the other ending.
+Now: Tiruk wants a single ending because three witnesses can make a stage settlement binding. Mulavi has put the spouses under trees that remember different verdicts. Tonight each tree will testify and the audience gets the deciding vote.
 ### The Missing Cough
 The picker terraces | 3 | 1
 Our actor playing the tax man can't do his cough any more. Find the real tax man among the pepper pickers and learn to copy his cough exactly before the show. The village pays double if they recognise him before he says a word.
@@ -429,10 +429,10 @@ Second: Veyun Am | A thin half-spirit of 36 whose left arm always points downhil
 They: Two walkers in iron sandals take turns lifting each other's feet from the black plateau.
 Camp: The Sloping Mat | A cotton map covers a patch of bare ironstone. Surveyors crawl over it sewing lead beads wherever the rock pulled a shod ox to its knees. The cooks use wooden knives.
 Known: They sell paths across the iron plateau by the weight a traveller can carry. A naked pilgrim goes for a copper and a king in armour pays by the joint.
-Road: {who} asks {name} to walk twenty paces wearing a belt of spoons. The surveyors pay for each spoon that strikes the ground and offer a free guide back if the buckle won't open.
+Road: Twenty paces up the slope a pilgrim sits weeping beside a belt of spoons. {who} offers {name} a free guide for finding the spoon that belonged to his mother. He's paid to carry her grief round the wall and can't lift the belt.
 In: With a nail hanging from a cotton thread {name} must find a line across the black outcrop along which an old woman can carry her iron stove upright.
 Law: A map earns one share for each pair of feet that tested it. Mark graves plainly. Walk a sold route after each earthquake. Anyone who skips a walk carries the next customer's iron for free.
-Now: Edalli has found two armies marching towards the same narrow shelf. Veyun wants to hide the map until they've met. The stitchers have relatives marching on both sides and are cutting it in half.
+Now: Edalli found the nails of two armies on the same approach. Veyun wants both kings to hire his village's stretcher men before he warns them. At sunrise the stitchers will lead their kin across in their shirts and leave the armour behind.
 ### A Spoon's Width
 The black saddle | 3 | 1
 A cook needs to get his kitchen through the pass and says the safe path has narrowed since breakfast. Hold his spoon across the path as you walk it and mark every place the handle dips with chalk. He'll give us a pot of stew if we get him through.
@@ -471,10 +471,10 @@ Second: Soli Neth | A woman of 55 with a scarred scalp and a small tame ox. | Sh
 They: Two people wearing floury aprons over mail offer sesame cakes from the flats of their shields.
 Camp: The Mess Field | Spears support rows of beans above a low sesame bank. Under a torn royal umbrella a dozen cooks take turns turning an oil press with their shoulders while a small ox watches.
 Known: They deserted with the kitchen on the eve of battle. Both armies now send men across the border at noon because the cooks still honour meal tickets.
-Road: {who} asks {name} to taste two cakes and pick the one made from stolen army oil. The cooks will trade a full jar for a tongue that can identify the officers' supplier.
+Road: A cook has fried two cakes in captured oil. {who} asks {name} to break them for the seal court. Whichever cake stays sweet till sunset proves whose pots supplied the enemy. The cooks offer a full jar to keep their names out of it.
 In: On a fire of dry sesame stalks {name} must fry a meal for six marching men and have the pan clean before the last man passes the tent.
 Law: Every apron takes a jar after the sick have eaten. Seat enemies apart. Leave weapons outside the furrow. Anyone who starts a fight works the press alone until both sides have enough oil for supper.
-Now: Kuravan wants to burn the old tickets before the army finds them. Soli has invited the captains to exchange theirs at dawn. The cooks are sharpening the edges of their serving trays.
+Now: Kuravan wants the tickets burnt. An officer has argued that anyone still drawing army rice is still under orders. Soli has invited the captains to eat at dawn. She's had their tickets stamped with the name of her farm.
 ### The King's Crust
 The far picket | 3 | 2
 The king misses the burnt rice from the bottom of our pot. Carry him a slab under a flag of truce and ask for our oxen back before ploughing starts. Choose a calf if he agrees.
@@ -516,13 +516,13 @@ Known: Anything written down before a pearl boat leaves can be claimed back for 
 Road: {who} shows {name} a recovered wedding necklace and asks for help finding its owner among the passengers. Three women have already described the pearls correctly and the boat master only wrote down one wife.
 In: Using a passenger list for a weight, {name} must sink to the reef floor and return with the one shell whose painted mark matches the boat on the list.
 Law: Finders keep undeclared cups and bedding. Fees go equally to swimmers and clerks. Give back family ashes free. Open no sealed jars underwater. Break either rule and surrender your hut to the claimant.
-Now: Neruli wants to land on the missing island and record its owners. Velum says the island sank with his cargo. The divers can see smoke there and have invited the owners to supper.
+Now: Neruli sees cooking smoke on her missing island. Velum has claimed the land as lost cargo. At supper the islanders will be asked to pay a tenth of its worth to get it back. They're bringing the boat list to show who carried whom.
 ### The Seventh Tooth
 The comb reef | 3 | 1
-A widow says her comb had seven gold teeth when she dropped it. Search the parrot fish nests before they chew the last one flat. She pays a silver for the tooth with her name inside.
-- A fish has bitten the name into a boatman's ankle.
-- The widow lost the tooth playing dice with a diver.
-- A live tooth takes root in the first gum it touches.
+A widow pawned her comb to keep her kin out of the Hostage Treasury. Seven gold teeth bought their freedom. Fish took the last one. Get it back before the tide turns and she'll pay a silver.
+- A parrot fish has bitten the pledge into the banker's ankle.
+- The divers claim a share because the comb went down on their list.
+- Her kin want to stay in the Treasury till their harbour shares pay out.
 ### A Passenger Short
 The outer anchorage | 6 | 3
 A passenger put himself down as a tool for drilling pearls to save the fare, so the crew lowered him overboard with the tools. Dive down along the drill ropes and fetch him up before his jar runs out of air. His guild pays for rescues.
@@ -558,13 +558,13 @@ Known: The incense buyers like resin from a tree that has walked far enough to s
 Road: {who} asks {name} to stand on a trailing root while the gatherers free a sleeper's hair. The tree is heading for the river and offers a cup of sweet resin to be let go.
 In: After dark {name} must bed down under a marked tree and bring its first warm resin to breakfast without losing the tree or waking the other sleepers.
 Law: A third buys sandals and the sleepers take the rest by cup. Tap one side only. Leave fruit trees dry. Anyone who cuts too deep must carry water to the wounded tree until the scar closes.
-Now: Odan wants the trees to stop before his legs turn to wood. Teyali needs another night's walking to bring the orchard home. The sleepers are choosing which trunks to tie together.
+Now: Odan has roots growing through his sandals. Teyali needs the orchard home tomorrow or the shrine will buy another summer's incense elsewhere. The sleepers have sent a stick of their best ahead to ask the street god to come out instead.
 ### Sandals for Roots
 The cobbler's glade | 3 | 1
-Our tree turns right at every spring and it's wearing the bark off its roots. The cobbler made it twelve left sandals by mistake. Swap six for right ones before the bark wears through and he'll give you enough scraps for a sleeping mat.
-- The tree has turned itself round inside its own bark.
-- The cobbler needs the tree present to measure its stride.
-- A pilgrim bought the right sandals for his many footed teacher.
+The tree walked twelve miles to have its prayer heard at the roof shrine. Now it wants six pairs of sandals for the road back. Ask the cobbler what the god said before he cuts the leather. He offers scraps for a sleeping mat.
+- The cobbler heard only what the tree said in its sleep.
+- The roof god wants a lift home to the wood in the upper branches.
+- The tree promised its roots a rest if the prayer failed.
 ### Smoke Without Sleep
 The resin boats | 5 | 2
 An incense buyer says our last batch wakes the whole temple at night. Burn a pinch from each boat upwind of the napping crews. Find the bad load and he'll pay the balance in silver.
@@ -639,10 +639,10 @@ Second: Idavi Sal | A deaf woman of 27 who feels the starting beat through her h
 They: Two wrestlers roll a broad drum uphill while a third chalks the prize on its skin.
 Camp: The Round Assize | A drum the size of a threshing floor rests across a hollow between hills. Farmers sit on the rim with bags of earth from disputed fields between their feet.
 Known: Two neighbours can settle a boundary by wrestling on the drum before three witnesses. The court takes a strip as wide as the winner's shoulders for its trouble.
-Road: {who} asks {name} to stand in for a farmer who has come down with the flux. His neighbour wants the spring between their fields and has brought two sons to warm him up.
+Road: Two sons are feeding their father whole melons beside the drum. {who} asks {name} to measure his shoulders. The spring goes to the winner and the court takes his width in land. His sons want the strip wide enough to include the well.
 In: From a seated start {name} must turn a standing wrestler onto one knee before a copper spun on the drum falls flat. Touching the coin loses the bout.
 Law: Farm the strips together and divide the crop by mouths. Take no side before the bout. Stop at the first torn skin on fighter or drum. Offenders weed the disputed field for both neighbours.
-Now: Idavi wants to cut open the drum before the estate comes up for a second bout. Perun fears losing the rent that feeds his opponents. The farmers are bringing knives to the hearing.
+Now: Idavi feels a hand under the skin catching the challenger's ankle. Perun fears losing the estate that feeds the losing family. At the second bout they'll cut the drum open unless the judge agrees to lie under it himself.
 ### A Skin Too Tight
 The eastern drum rim | 3 | 1
 Our fighters wrestle on a drum, and the sun pulled the skin so tight it bounced our lightest man into the fig trees. Wet the rim evenly before the old men wrestle. If they stay on the drum you can keep the figs he knocked down.
@@ -682,9 +682,9 @@ They: Two riders lie flat along the backs of buffalo standing nose to tail acros
 Camp: The Milk Eclipse | A black mass of buffalo surrounds a patch of trampled grass. People crawl between their legs to reach milking stools and a small fire kept going with dry dung.
 Known: They cut the milk cows out of eastbound herds and take their bonded milkers along. Some milkers go home because the temple still has their families.
 Road: {who} swings a rawhide loop round the waist of {name} and demands a hand driving six cows into the scrub. The temple drovers are coming up behind with long sticks and a list of missing hands.
-In: Between two moving herds {name} must exchange the bells of a temple cow and a stray without letting either bell ring until the herds have passed each other.
+In: Before the two herds part {name} must persuade a temple cow to exchange bells with a stray. The milkers insist on hearing both animals agree. Their bonds follow the bells.
 Law: A milker owns the morning milk and the camp sells the evening yield. Cut every wrist cord on arrival. Sell no milker's cow without leave. Offenders go back to the dairy dressed in the steward's colours.
-Now: Tulavi wants every old cow brought back because the missing milkers are still bound to them. Kuren's daughter has bought a husband with the dung money and the couple are building a fence.
+Now: Tulavi needs the old cows back to release their milkers in person. Kuren's daughter has spent the dung money on a husband. He's fencing the pasture tonight because the temple wants every calf born on its own ground.
 ### A Cord Too Long
 The east drove road | 3 | 2
 One milker still gets dragged east whenever her cow walks. Follow the cord through the dust and cut it at the horn before the herd crosses the ford. She'll give you her milk for ten mornings.
@@ -768,13 +768,13 @@ Known: Local families cut their feuds into milestones. Reading a challenge aloud
 Road: {who} claps a palm over the mouth of {name} halfway past a freshly cut stone. A farmer has said the first half of a challenge and is offering his mule to anyone who can supply a harmless ending.
 In: Without saying a name aloud {name} must lead two feuding grandmothers to the same mat by showing them the family branches painted on the right arms of the mediators.
 Law: Each side pays a goat and the camp eats together. Speak a challenge only on bare earth away from stones. Accept no weapons as payment. An offender takes the next client's place in a duel.
-Now: Ilamma has offered to die once more to settle both accounts. Varuk wants her to adopt him first so his name comes off the stone. Her two families have started bidding for the adoption fee.
+Now: Ilamma's death would settle both feuds. Varuk wants her to adopt him first so he can inherit the right to forgive the killings while she's still alive. Her two families are sending stonecutters to add his name tonight.
 ### A Coat for Granite
 The rain cut | 3 | 1
-The choir feeds us at every stop this season, and we'd like to keep them alive. Rain washed away the lime covering a challenge carved beside their road. Wrap a coat round the stone before they see it or we'll have thirty duels.
-- The stone has grown broad shoulders since the last fitting.
-- The first singer knows the whole challenge from her childhood.
-- The coat bears the other family's answer across the back.
+The choir sang the first line of a challenge here last year. The lime has washed off the answer. Get a coat over the stone before they come back or the whole choir owes thirty duels. They'll feed us all season for this.
+- The singers claim they answered in a former life and know the tune.
+- A mason has cut a separate answer for every part of the choir.
+- The challenger's grandson will settle for a song that makes his mother laugh.
 ### A Death Divided
 The double cairn | 5 | 2
 Two brothers each claim the credit for killing my last body. Find the blade mark under the cairn and match it to their swords before they fight over the fee. Their mother will pay your expenses.
@@ -810,13 +810,13 @@ Known: They know what every pilot says over a drink. A rich passenger who boasts
 Road: {who} calls out the exact sum stowed under the forward seat and orders {name} to hand it over. The swimmers pull their rope tight across the rudder while the pilot empties his drinking cup overboard.
 In: With six shells to choose from {name} must find the one that hears the harbour orders and paddle out to meet the named boat before it rounds the coconut point.
 Law: Listeners and paddlers split the money evenly. Leave the day's fish in the boat. Take no wedding gold until the couple are home. Break either rule and row the victims home in your own canoe.
-Now: Polan hears the pilots planning to smash every cup tonight. Kethavi has invited them out to inspect her boat first. The swimmers have marked the sandbar that stays dry longest.
+Now: Polan heard the pilots agree to smash every listening cup tonight. Kethavi has invited the quay crows to hear the cups accuse their owners of selling passengers' names. The swimmers are taking bids for the seats nearest the cups.
 ### One Ear Overboard
 The coconut point | 4 | 2
-A pilot threw his listening cup to a dolphin and needs it back before the crew sails. Hold the other half to your ear, follow the clicks and trade mullet for the cup. The pilot's next fee will buy you breakfast all season.
-- The dolphin wants the other half to listen to its mate.
-- The clicks come from a diver opening oysters underwater.
-- The cup lies inside a net full of angry swordfish.
+A pilot hurled his listening cup overboard and a dolphin answered in his wife's voice. She paid for passage here and never landed. Take the other half to the point and find out where the dolphin heard her. The pilot offers his next fee.
+- The dolphin will speak only under the quay crows' protection.
+- A passenger has paid the cup to keep the landing place quiet.
+- His wife is calling from a boat the pilot swore he never steered.
 ### The Boastful Bride
 The shore procession | 3 | 1
 A bride told us over a drink exactly what jewels she's bringing to her new home. Follow her procession and find out where that is before our boats take anything. I'll give you the first loose pearl once she's through the door.
@@ -1017,10 +1017,10 @@ Second: Muthan | A long-legged youth of 19 has a brass ear trumpet on a string. 
 They: Two runners wring out a shirt while an old rice seller rubs their calves with mint oil.
 Camp: The Dry Stones | A paved wash yard lies beside an empty stream bed. The camp cook seats the day's captives opposite each other at supper and makes them take turns while the runners eat off their bath stools.
 Known: Two hired ears take each verdict home from the hearing tank. The Losing Side holds the victor's listener on the road until the loser has had time to strip the house.
-Road: A listener in a dry coat runs between two women swinging wet shirts at his knees. {who} catches him across the shins and demands that {name} hand over a belt to tie him with before he can reach the houses.
+Road: Two women are washing a listener's shirt with him still in it. {who} wants {name} to hear him repeat the verdict. If the wording changes as the water cools, the losing family gets another bath at the judge's expense.
 In: From the far end of the bath gutter {name} must pick out the victor in three hearings and reach the right listener each time before the shirt washers do.
 Law: The loser keeps half the goods and the runners divide the rest with the kitchen. Feed both ears and release them by sunrise. Anyone who strikes a captive must serve that listener for a season without wages.
-Now: Muthan has caught the judge selling tomorrow's verdicts and wants the listeners to hear him confess. Ilavenni has bought a verdict herself. The runners have laid her husband's shirt out on the stones for tomorrow.
+Now: Ilavenni has bought back her house in tomorrow's verdict. Muthan wants the judge made to recite it tonight while the baths are cold and free to everyone. She's paying listeners to keep the fires going till dawn.
 ### The Long Way Home
 on the mint road | 2 | 1
 A boatman lost his landing in court this morning. He needs an hour to move his ferry, so keep the listener who heard the winning side walking round the mint beds until the pole comes down. The boatman offers free crossings till the rains.
@@ -1100,15 +1100,15 @@ Boss: Mallikai | A broad woman of 62 wears grass wound thick round both ankles. 
 Second: Adiran | A wiry reaper of 34 has a little finger missing from each hand. | His brother killed Mallikai's son in a fight over gleanings. He has bought the strip where it happened.
 They: A pair of barefoot sisters tie sheaves with their toes while a retired ox driver sharpens sickles.
 Camp: The Scraped Ring | A circle of red earth lies scraped clean in the middle of the fields. Reapers come here to quarrel in private. An old woman goes round on her knees after rain pulling out every green shoot.
-Known: Cut grass here repeats the last word it heard. The Stubble Burners raids the listeners who sell field talk to employers and burns the stalks before the reapers lose their places.
+Known: Cut grass here repeats the last word it heard. The Stubble Burners raid the listeners who sell field talk to employers and burn the stalks before the reapers lose their places.
 Road: A listener with an armful of grass tries to climb an ox cart. {who} knocks him down with a rake and orders {name} to turn out every pocket over a brazier. A stalk somewhere keeps saying the word strike.
-In: With both hands holding an ox by the horns {name} must pick six talking stalks out of the combings by foot and tie each in a knot that stops it speaking.
+In: With both hands holding an ox by the horns {name} must get it to graze six stalks in the right order. The listening sisters must hear the owner offering the reapers a rise.
 Law: Every field we clear feeds us for a day. Share seized copper by sickles and give the old hands a sickle each. Never repeat a reaper's words outside the circle. A tale bearer loses the use of the circle for life.
-Now: Mallikai wants the entire south strip cut at once to call up the killer's name. Adiran has invited the gleaners to burn it tonight. The sisters have heard their own mother bargaining for the killing among those stalks.
+Now: Mallikai has hired the reapers to cut the south strip together so everyone hears her son name his killer. Adiran has offered the gleaners the whole crop to burn it tonight. The sisters want their mother's bargain heard first.
 ### Before the Listeners
 at the curd sellers' field | 3 | 1
 The reapers agreed to stop work until they get better dinners, and the grass heard every word. Take the supper oxen to graze it short before the listeners come at sunrise to cut it and hear what was said. You'll eat with the reapers for a week.
-- The owner has scattered thorn pods to lame any cattle turned into the crop.
+- The owner has offered the grass a better dinner. It lies flat under every bite.
 - The oxen can speak and one intends to sell the whole conversation for fresh curds.
 - The earliest listener is sleeping in the middle of the field with a sickle in each hand.
 ### A Mouthful of Names
@@ -1143,16 +1143,16 @@ Second: Minnoli | A woman of 26 with one short leg climbs with a horn comb in ea
 They: Two bent men roll a sodden blanket downhill while a young mason sets wedges behind it at every turn.
 Camp: The Horn Fort | A high stone ring encloses a cistern and a covered walk. The laundress hangs blankets along the battlements to catch cloud. Off duty the guards fish for lost combs with a lump of sticky rice.
 Known: They seize wet bedding on the ridge and wring it into the fort. In the dry weeks below the cloud belt a jar of their water costs a day's wages.
-Road: A mule lies on its side with a bale of wet blankets wedged against the bank. {who} slips a knife under the lashings and demands that {name} give up every scrap of cloth heavy enough to weigh down a scale.
+Road: A mule is drinking from a folded blanket. {who} asks {name} to wring out a corner over the boundary stone. The cloud mothers sold the rain uphill. If the water runs down to the village the mule drivers will follow it and pay there.
 In: Between sunset and the first guide bell {name} must comb a worn blanket back into a thick nap and catch enough cloud in it to fill a drinking jar.
 Law: Every guard gets a jar a day and the villages that feed us get the same per house. Sell the rest and share by watches. Never wash upstream or draw after dark. Offenders carry water up from the valley for ten days.
-Now: Minnoli has found the pipe to the private pool. Karivel has put his bed across the drain hatch. The village guards have sent their families down with empty jars to wait at the outlet.
+Now: Minnoli traced the pipe to Karivel's wife. Her village gave the pool its water for as long as the woman drew breath. Tonight the guards will open the drain unless someone can show them how she breathes under water.
 ### Catch the Low Cloud
 below the comb ridge | 5 | 1
-Our water has fallen a step in the tank and the cloud is below the walls. Stretch ten lengths of bedding across the low pass before dusk to soak up the mist. I'll pay a jar for each length that catches twice its weight in water by dawn.
-- The guides have hung their bell ropes across the saddle and will cut anything that muffles a call.
-- The innkeepers have shaved the nap off the blankets to keep their own beds light.
-- A wild ram has seen its horns reflected in the brass hooks and charges each new length.
+The low cloud has come back to sleep on the pass where it was born. Its sisters promised us its weight in water. Spread ten lengths of bedding under it before dark. I'll pay a jar for each that weighs twice as much by morning.
+- The guides claim the cloud as kin because it answers their bell.
+- The cloud wants a bed in every house that bought its rain.
+- The innkeepers have stitched old water debts into the hems.
 ### The Sleeping Load
 at the bed scales | 4 | 2
 We caught enough water in our blankets to fill twelve skins, but the innkeepers have put paying guests to sleep on them and barred the stairs. Climb the outside wall and bring the beds down whole. Keep the money under the pillows.
@@ -1184,11 +1184,11 @@ Boss: Nallanai | A lean man of 66 stretches a length of knotted string between h
 Second: Pavazhammal | His sister of 71 has a broken nose and a fine deep singing voice. | She teaches the weakest pupils how to interrupt a declaration so that the speaker has to begin again.
 They: A young man runs beside a walking ox reciting prices while a cook taps his ribs with a spoon.
 Camp: The Practice Road | Nine white stones stand between two fig trees. The pupils sleep in wicker chairs at one end. At the other a retired feast cook lays out little meals for anyone who gets a sentence through intact.
-Known: In Navasala a declaration must fit into one breath. The Wayside Speakers takes people whose names alone fill half the walk and teaches them to keep their property.
+Known: In Navasala a declaration must fit into one breath. The Wayside Speakers teach people whose names take half the walk how to leave enough breath to claim their property.
 Road: A breathless woman keeps trying to give her orchard to all six daughters before she reaches a painted door. {who} offers {name} a basket of figs to walk backwards in front of her and mark where she draws air.
 In: After running twice round the practice road {name} must name every seated pupil and the dish in front of each on one breath while the cook exchanges plates.
 Law: A pupil pays after the declaration holds. Divide the fee equally among teacher, cook and witness. Never shorten a name or put a price into a pupil's mouth. Whoever does must support the disappointed party until the next hearing.
-Now: Pavazhammal has enrolled her brother for a lesson in restoring an inheritance. Nallanai wants her put out before the pupils learn why. The six daughters have moved their chairs across the practice road until he gives her a hearing.
+Now: Pavazhammal has paid for her brother's longest lesson. She wants Nallanai to repeat the words that cost her the inheritance so she can interrupt him this time. At dusk the six daughters will take their fees elsewhere unless he tries.
 ### Six Daughters Together
 under the orchard wall | 3 | 1
 The woman dividing her orchard among six daughters runs out of breath naming the fourth. Bring them down in order of age and teach her to say all six names in time with their steps. Her family gives us a year's worth of fallen fruit.
@@ -1260,7 +1260,7 @@ before the oath pillar | 4 | 3
 The widows want a public hearing, but the monks have shut the courtyard. Carry the jar holding the oath up the cliff and pour it over the oath pillar so the judges can hear the words. The widows will give up a year's shares for that hearing.
 - The jar holds Valliyammai's voice agreeing to the sale before she knew whose train would go unprotected.
 - The young abbot wants the jar poured into a crack under the yard where a beaten war god listens.
-- The captain has brought his recovered carts across the cliff path and his archers have the high ground.
+- The captain has lined the cliff with archers. Each will swear the echo counts as a separate oath.
 
 ## The Early Birds
 post runners | word | Kukkutapatha | open | 0 4 | 7 qi
@@ -1270,9 +1270,9 @@ They: A runner of 15 carries a bowl of soaked grain while two women rock a bed b
 Camp: The Roost Road | Low carts stand on blocks along a red ridge. The runners sleep under them in slings. A lame cook goes round pulling toes in order of departure and carrying a pot of breakfast broth on his head.
 Known: Beyond the Last Ear nobody hears the loading call. The runners take trained birds out to the scattered cart camps and sell a start as early as the best stool by the arch.
 Road: A red cock standing on a sleeping driver's chest calls for a witness to his first wage bargain. {who} offers {name} a hot flask of broth to hear the terms before the driver wakes and the bird has to start work.
-In: Carrying a full travel flask and a sleeping cock {name} must overtake a loaded cart on the ridge and wake the driver by his small toe before the bird stirs.
+In: A driver has paid to sleep till the second call. Carry his sleeping cock past the Last Ear and back. {name} must persuade the bird to wake the man on time without giving the other carts a free start.
 Law: A cart pays by the hill and each runner keeps half. The kitchen gets the rest. Feed the birds before the drivers and never call an empty cart. Anyone starting a load too soon must carry the missing goods on foot.
-Now: Valliammal's cock has taught the whole roost to ask for pay. Sevagan says one speaking bird is enough to bargain for all. The runners have begun taking separate orders from the hens who sit on the eggs.
+Now: Sevagan has offered one citizen's wage for the whole roost. Valliammal's cock wants a wage for every bird whose call the arch repeats. Tomorrow the hens will call their names in turn while the drivers wait to load.
 ### The Farthest Stool
 on the east road | 3 | 1
 We promised to wake a caravan beyond the third hill. Carry a stool from the Last Ear along the east road and mark the furthest place where you can still hear the call from the arch while seated. The stool keeper offers free seats for a week.
@@ -1282,7 +1282,7 @@ We promised to wake a caravan beyond the third hill. Carry a stool from the Last
 ### An Early Supper
 at the outer coops | 4 | 1
 We need six birds to pass our morning call along the road to a distant caravan. Feed them grain before sundown and see which six wake earliest after an early supper. Those six go on the road and their keeper earns a runner's wage.
-- The keeper has sold the grain to a broth cook and filled the bin with husks.
+- The keeper fed the grain to the cocks whose job it is to wake the dead. They start at dusk.
 - The oldest hen gives the waking signal and wants her own sling on the cart.
 - A wild cat has learnt to lift the coop latch and waits for the grain bowl to rattle.
 ### The First Paid Call
@@ -1437,16 +1437,16 @@ Second: Keshav Gavali | A cheerful man of 29 wears his hair in a thick pad over 
 They: Two grooms take turns walking backwards to keep a young striped mare in sight.
 Camp: The Thorn Oval | Two rings of thorn enclose the mares and a sand track. A woman on crutches practises mounting from the ground. The saddle maker follows with pins between his lips.
 Known: The striped mares of the scrub can smell a well from half a day away. The Odd Stall pays handsomely for one that will carry a guest home.
-Road: A striped mare follows {name} from one patch of shade to the next. From behind a thorn bush {who} offers a week's riding lessons if {name} will keep walking to the paddock. The mare bolts at the smell of leather.
+Road: A striped mare is following {name} with a guest cup between her teeth. {who} offers a week's riding lessons if {name} will drink. The mare found the spring. The innkeeper swears that makes her responsible for every guest who drinks there.
 In: In an enclosure full of loose mares {name} must lead out the one that comes to a clay cup rattling with beans and get the gate shut before her sisters follow.
 Law: A third of each sale buys fodder and the rest goes by days in the saddle yard. Never cut a mare's nostrils or break her to thirst. A groom who does either goes home on foot with the scars shown at every inn.
-Now: Harini picked ten gentle mares for riders who cannot walk. Keshav has let the king's riders brand all ten. The grooms have drawn water from the inn well to keep the riders under guest right until sunrise.
+Now: Harini promised ten mares to riders who cannot walk. Keshav let the king's men brand all ten. The grooms have served the mares inn water. Till sunrise the landlord must defend his guests against anyone who comes to saddle them.
 ### Follow the Dry Herd
 along the thorn ridges | 6 | 2
-The pools have dried and our mares have gone after the wild herd. Stay downwind till they start digging with their front feet. Mark the spot for the well diggers and they'll water our stock free all summer.
-- An old male circles downwind to knock over anything that follows his daughters.
-- The mares are digging up salt and a second herd is coming at a run.
-- A landlord has fenced the spring and wants a mare for every night spent inside.
+Our mares have dug a well beyond the thorn ridge. Follow the herd downwind and mark where the first mare drinks. If she drinks before the landlords get there we can claim water for the herd all summer.
+- An old male keeps spitting the water out at the boundary.
+- The landlords' hired spring reader says the well is visiting from his yard.
+- A thirsty mare offers the diggers a night under guest right for a cup.
 ### The First Saddle
 in the outer paddock | 3 | 1
 My wife slips sideways in the saddle whenever her mare kneels. Use stuffing from a guest cushion to build up the saddle rim while she rides. If she makes two circuits without help the saddle maker will teach you how to cut a saddle.
@@ -1479,16 +1479,16 @@ Second: Lahari Nadkar | A naga woman of 33 comes out of a burrow with her scales
 They: Three diggers share a roasted onion and tip the skins down holes to see which way they blow.
 Camp: The Sifting Bank | Rice dries on mats down the sunny bank. An old man with a twisted spine sorts kernels by touch and a cook feeds him the broken grains in thin porridge.
 Known: Field rats store a season's grain in dry rooms beneath the grazing land. In a lean year the Hands dig out enough to feed a whole ward.
-Road: A cartwheel has dropped into a room full of paddy. From inside the hole {who} asks {name} to unload the cart before the roof gives way. There's a dinner sack in it for anyone who helps.
+Road: A rat has paid the grain toll in full and wants a receipt. From a hole under the cart {who} asks {name} to follow it home. If the rat gets its receipt first, the city will have to buy the grain back.
 In: With a straw at each of six holes, {name} must find which two open into the same chamber and dig a hand wide shaft into it without letting the sandy roof fall in.
 Law: The first basket feeds the common kitchen and each pair keeps every fourth basket after that. Leave the nursing nests alone. Fill the holes before cattle return. Anyone who leaves a pit pays the herdsman for every lame hoof.
-Now: Lahari found her family's blue storage beads in the grain meant for the hungry. She wants the whole haul weighed at the gate. Kadamb has called the cooks out with pots and the diggers are taking sides.
+Now: Lahari found her family's blue beads in the rats' store. A weighing today would clear her debt to the city. Kadamb has the Tax Kitchens boiling water outside the wall. By dusk the evidence will be supper.
 ### The Hollow Pasture
 under the buffalo track | 3 | 1
-A herdsman heard his own steps coming back at him from underground. Walk the herd round the pasture and feel where the ground shakes. He'll give us milk for a week to mark the hollow stretch.
-- A buffalo calf is down a shaft and its mother charges anyone who comes near.
-- The sound comes from miners stealing earth from under the pasture for a new embankment.
-- The herdsman's son has moved the boundary stones to put the hollows on his brother's land.
+A herdsman heard the grain toll called under his pasture. Walk the buffalo over it and mark where the caller asks for payment. He offers milk for a week if you can prove the rats have opened a quay under his feet.
+- A tax serpent recognises the caller as a dismissed clerk.
+- The rats offer a share of the toll to anyone who brings a scale.
+- A buffalo refuses to cross until its last payment comes off the bill.
 ### Empty the Dry Room
 beside the split tamarind | 5 | 2
 The rats have stored baskets of grain in a room big enough to stand in under the split tamarind. Pass the baskets out to us along the roots before the ground gives way. The next rain will spoil the lot, so keep the fourth basket yourself.
@@ -1524,7 +1524,7 @@ Known: The fever trees grow a year's bark in one season under the right shade. T
 Road: A patch of deep shade slides underneath {name} and stops. Carrying a rolled white sheet, {who} offers a silver to stand still till they can sew it down. A patient in the groves has paid for it twice already.
 In: At noon {name} must pin the moving tips of a palm's shadow to cloth, cut between the fingers with a bronze blade and deliver five strips still cool at sunset.
 Law: Each cutter keeps the price of one square in three. Leave shade over every spring and return the scraps to their own trees before dusk. Anyone who lets a spring heat up carries drinking water for every household that used it.
-Now: Sandhya agreed to shade a whole grove through the fever season. Pradip has shown the fruit pickers their bare trees. They have surrounded camp with baskets of green figs and several cutters have gone out to join them.
+Now: Sandhya's contract promises the sick shade till the fever breaks. Pradip has persuaded the pickers to call the green fruit as witnesses. The grove elders will hear it when it ripens.
 ### Take the Speckled Shade
 below the fig bluff | 4 | 1
 The elders want squares of shade that let little spots of sunlight through when the leaves stir. Cut them from the windy side of the fig grove and pack them loosely in reeds. Each square we deliver whole earns us a strip of bark for treating fever.
@@ -1605,10 +1605,10 @@ Second: Sagar Palkhede | A broad fisherman of 60 has a wooden foot with a wide f
 They: A limping hunter teaches two new hands to walk sideways on planks strapped to their feet.
 Camp: The Raft of Shells | A dozen upturned shells ride on lashings of palm fibre. Under one a bonesetter fits splints while her husband saws curved roof tiles out of a claw.
 Known: The big mud crabs dig under the houses as they come up to shed. A sound empty shell will roof a cottage and a fresh core buys the cottage too.
-Road: The mud under {name} rises a hand and settles again. Holding out a plank, {who} asks for help drawing a line round the buried shell before it moves. The nearest householder pays by the yard of ground saved.
+Road: A widow is sweeping a bare patch of mud before {name}. Holding out the flour bowl, {who} asks for help drawing her threshold before the shell under it moves again. Her landlord will claim the house if the line breaks.
 In: At ebb tide {name} must slip a loop over a live crab's hind leg from a pair of mud boards and get the loop back without giving up either board.
 Law: The householder gets first choice of shell. Core money goes in equal parts to hunters, injured hands and the common purse. Keep off the soft beds and cut a trapped partner loose first. A defaulter loses both boards and the season's share.
-Now: Sagar has found Mukta's private bank under the newest houses. She wants one more shedding before moving the tenants. The injured hands have given Sagar their entire purse to hire spears for tonight.
+Now: Mukta wants one more shedding before the tenants move. Sagar has bought spears with the injured hands' purse. Tonight the tenants will light cooking fires on the shells to claim the new roofs before either hunter can sell them.
 ### The Hearth Track
 below the brick row | 3 | 1
 A widow's hearth has travelled six yards from her kitchen since breakfast. Follow the line of air holes beside it and push sticks into the mud wherever the line turns. If we find the burrow that's moving her hearth she'll feed us through the next tide.
@@ -1650,13 +1650,13 @@ Known: A cold flag from the deep river sets medicine syrup before the bitter par
 Road: A stone on the path cracks when {name} steps over it. Kneeling to feel the broken face, {who} offers a share of the hire for help rolling both halves into the river before the sun gets at them.
 In: Among the gravel at noon {name} must pick a stone that sets a spoon of hot syrup hard all the way through and bring it across the current without wetting the sweet.
 Law: Finders keep the first hire and camp shares the rest. Test both faces before sale. Put spent flags back in deep water. Anyone passing a warm stone for cold must buy the spoiled medicine and deliver it to the sick properly remade.
-Now: Arati's thin flags have failed halfway through a hospital order. Hemant wants to replace them from the grave reach. The divers know whose stones lie there and the sweet maker has taken the boat away.
+Now: Arati's thin flags failed halfway through a hospital order. Hemant offers the dead their usual hire for stones from the grave reach. His friend's family wants her asked first. The syrup will spoil while they wait for her to dream an answer.
 ### A Strip of Mist
 upstream of the cane ferry | 4 | 1
-We're looking for river stones cold enough to set hot treacle. A boatman saw mist lying flat on the water at noon. Drag this pan of hot treacle along the bottom there. If it comes up solid you get the first hire payment from that bed.
-- A spring of cold water runs over ordinary gravel and the treacle softens on shore.
-- The pan hooks into a sunken cane barge and the boatman claims the cargo.
-- A river woman has laid out her washing under the mist and wants the sticky cloths replaced.
+A strip of mist lies over the grave reach even at noon. The boatman says his mother used to cool sugar there. Lower her pan of hot treacle and call her by her kitchen name. If she sets it solid you get the first hire from her stone.
+- His mother answers from a slab already hired to a rival house.
+- A ferry cook wants a taste to settle which life she remembers.
+- The pan comes up with the price of a funeral pressed into the sugar.
 ### Lift the Long Flag
 under the basalt ledge | 7 | 3
 The hospital needs a slab of cold stone long enough to cool six pans at once. Pass slings under the black ledge and float it up between two empty flatboats before the river rises. Six pans earn six shares of the hire money.
@@ -1773,10 +1773,10 @@ Second: Vivek Kelkar | A young man of 26 keeps both hands in soft mittens among 
 They: A climber catches twigs in a shawl while an elderly monkey looks each one over for tooth marks.
 Camp: The Grafting Shed | Wicker screens divide a platform high in a wild fig. A cook brings lunch to each cubicle separately. Two brothers working for rival houses pass the pickle jar under the screen.
 Known: Before a marriage between Vanara houses the parents pay the Readers to find out whether the fruit vault offered with the match has anything in it.
-Road: A twig has lodged in the folds of the bundle carried by {name}. Dropping down on a vine, {who} offers its weight in silver if {name} can point out the tree it fell from before a marriage party reaches the bridge.
+Road: A twig falls into the bundle carried by {name}. Hanging by her tail, a bride offers to buy it. {who} offers {name} its weight in silver to keep it whole till the bride's mother can count the rings and value the dowry.
 In: While the fruit market is busy {name} must follow a particular basket through three changes of porter and bring back a leaf from the tree that receives it without buying a place on the bridge.
 Law: A reader gets half the fee and the watchers divide the balance. Give figures only to the parent who paid. Take nothing living off a tree. Anyone who sells a figure twice has both buyers told over the wedding meal.
-Now: Kanchan has agreed to read her own daughter's marriage settlement aloud. Vivek's mother supplied the vault. The watchers who hung stones there want their wages before the reading and the cooks have invited both families up.
+Now: Kanchan's daughter wants her settlement read from a twig instead of the scales. Vivek's mother supplied the vault. Tonight the porters will cut down the stones for their unpaid wages as soon as the wedding guests sit under them.
 ### The Morning Fall
 below the west vaults | 3 | 1
 One of our orchard vaults grew heavier overnight by enough to pay for a wedding procession. Lay cloth beneath the tree before the sweepers arrive to catch what falls and fetch me a twig from the top. I'll pay a silver if you break it off cleanly.
@@ -1818,13 +1818,13 @@ Known: On the nights when the old kilns fire evenly the Moon Yard turns out litt
 Road: A basket of tiny clay necks has tipped across the path. Holding one against a bottle, {who} offers {name} a copper for every exact match found before the clay boats go by. The boatmen know who owns the pattern.
 In: After one look at a sealed medicine flask {name} must make a clay stopper that fits it tight enough to carry water upside down from the ravine to the river.
 Law: The throwers take a third, the fire hands a third and the sellers a third. Fill nothing in camp. Smash every flawed bottle before it leaves the kiln. Anyone caught selling flawed ware gets to break the whole batch and pay for the clay.
-Now: Bakul has seen his crooked bird mark on a hospital flask. Ketaki says the horse doctor buys harmless oils. The throwers want their birds back and the fire hands have barricaded the kiln to save tonight's wages.
+Now: Bakul found his crooked bird on a hospital flask. Ketaki swears the horse doctor ordered harmless oils. At moonrise the throwers will fire a copy beside a burial urn so the patient inside can say what he was given.
 ### The Doctor's Thumb
 at the clay landing | 3 | 1
-A physician now marks each flask with a thumbprint inside the neck. We need that print to make copies. Buy an empty flask from a boatman before the steward gathers them for breaking. Bring the print back intact and you can sell the first dozen copies.
-- The only empty has a clay bird lodged in its neck and the bird sings when touched.
-- The boatman wants his wife's hand salve replaced before he will part with the flask.
-- The physician has lost his thumb and pays an apprentice with very small hands to mark the bottles.
+A physician puts a thumbprint inside each bottle to tell the sick who owes them a cure. Get an empty from the landing before the steward breaks them. Make the first dozen copies and the patients will have to pay you for refills.
+- A clay bird calls the physician's name each time a copy is filled.
+- The boatman's wife wants the salve the print entitles her to first.
+- The physician lost his thumb and the apprentice who marks for him has inherited the debts.
 ### Fire by Moonrise
 above the ravine | 5 | 2
 We need tonight's moon to bake our clay bottles hard all the way through, even the little stoppers. Hide the bottles under baskets of supper bowls and carry them up to the top shelf before the moon clears the ridge. The steward pays a month's wages for this lot.
@@ -1858,9 +1858,9 @@ They: A very old pair walk arm in arm and fall out of step whenever a bell rings
 Camp: The Shale Court | Rough bells hang over sleeping mats in an open quarry. An old founder with a shaking hand teaches two women to tell a dinner bell from a gate alarm through a wall.
 Known: The Lodge kills adults for a fee after hearing the quarrel from both sides. They refuse every claim against a debtor and send the lender's name to the market.
 Road: A funeral party passes and a woman beside {name} drops a clay spoon full of sound. As the note escapes, {who} offers a silver to say which bell it came from. A wrong answer could put an innocent founder under sentence.
-In: In the dark quarry {name} must find the one person walking among a dozen swinging bells and put a hand on that person's shoulder before the last clapper comes to rest.
+In: Each of a dozen quarry bells knows a different gate alarm. In the dark {name} must find the living founder by getting the bells to sound the alarm of a gate pulled down before his birth.
 Law: The listener and the killer divide half the price and the retired hands share the rest. Take no child and no debtor. Hear the accused in person. A member who takes a forbidden fee faces the same hearing before the whole court.
-Now: Rajani wants every retired hand brought back under guard until she finds the killer. Shardul has offered to fetch them alone. The old founder knows who cast the bell they died hearing and has fled with its clapper.
+Now: Rajani will shelter every pensioner who comes to hear the lodge bell tonight. Shardul offers to fetch them alone. The old founder has taken the clapper away so a killer must come looking for him before the bell can sound again.
 ### The Widow's Hearing
 behind the wool stalls | 4 | 1
 A widow wants the man who dropped a bell on her husband killed before he leaves the fair. Hear him out where she can't interrupt. If it's a debt between them you earn our refusal fee and he walks away.
@@ -1871,7 +1871,7 @@ A widow wants the man who dropped a bell on her husband killed before he leaves 
 at the abandoned mould pits | 5 | 2
 I need to know whether this spoon from a dead man's house sounds like our lodge bell. The clay in a bell mould remembers the first note it hears. Find our mould and tap the clay beside the spoon. If the notes match you'll get his last share of pay.
 - A dog barked over the mould first and the animal still comes running at the sound.
-- Someone has poured fresh clay over the pit and a hand moves under the surface.
+- A hand rises from the clay, palm up. The dead man still takes his pay in person.
 - The note matches two moulds because the founder cast a smaller bell inside the first.
 ### Bring the Founder In
 on the goat stair | 6 | 3
@@ -2025,16 +2025,16 @@ Second: Anil Rathade | A bowlegged man of 38 in a leather skirt walks beside the
 They: Two girls of 18 take turns carrying a tray of little glass eyes on a cushion of ash.
 Camp: The Sandy Halt | A clay furnace on a low cart stands between banks of sand. A cook dips a string of cooking beads in his soup while three apprentices wait to see which of their beads clears first.
 Known: They melt broken cooking beads down outside the villages. For a silver they will make a hollow eye to match the one a person has left.
-Road: A carter holds a hand over his good eye and squints through the new one. While {who} explains again what glass can do, they ask {name} to take the reins for a copper before his ox reaches the hot cart.
+Road: A carter has brought a glass eye back in a spoon. {who} offers {name} a copper to tell the wheel wardens what it saw. The man wants his burn pension and the wardens insist on an eyewitness from the furnace floor.
 In: With a ladle of hot glass and one breath through a cane, {name} must blow a bulb that fits inside a duck egg and will bear the weight of a full cup.
 Law: Sand and charcoal come out first. Everybody draws a copper per firing and the makers divide the rest. Chock both wheels at a halt. Wear leather at the mouth. Anyone caught taking chances walks behind the cart on half pay for ten days.
-Now: Anil has dug foundations on his plot and the drivers have laid the first bricks. Medha promised six villages a visit after harvest. She needs a new team by dawn because Anil owns the oxen.
+Now: Anil is laying bricks on his level plot. He wants the kiln counted as a house so his wife can have a doorstep here. Medha owes six villages a visit and will take the cart at dawn unless the drivers find a team.
 ### The Village Measure
 at the lentil fields | 3 | 1
-The village cooks need a bead that turns clear just when this year's lentils are soft. Put all three kinds of yellow bead in one pot of lentils and see which works as you cook the pickers' noon meal. Get it right and we earn a sack of lentils.
-- The head cook likes his lentils hard and has taken the softest sort out of the pot.
-- One picker has a glass tooth that clears before any bead. She wants a job testing pots.
-- The well has turned brackish. A farmer brings sweet water for the trial to keep his land sale alive.
+The pickers outside the wall eat when the city cooks hold up a clear bead. Yesterday the lentils were still hard. Try all three yellow beads in one pot at noon and show the cooks which clears last. The pickers offer a sack of lentils.
+- The cooks have sold the last heat of the wall wheel to a glass shop.
+- One picker offers her glass tooth as proof the pot went cold.
+- The street god gets the first helping and likes his lentils hard.
 ### The Amber Pair
 beside the shrine of the twins | 4 | 1
 The two stone sisters lost their eyes when the roof fell. The priest can afford two eyes. Climb up and fit one to each sister before the procession arrives. He gives us the fallen copper roof for our trouble.
@@ -2067,10 +2067,10 @@ Second: Mukta Divekar | A plump woman of 55 with a chipped front tooth can name 
 They: A young drummer guides a blind flautist round the ruts while an old woman collects coins in her skirt.
 Camp: The Pension Grove | Old performers hang bowls from the lower branches and sleep in the shade. A man with one hand shells peas between his toes for the cook and puts every fifth pea in his mouth.
 Known: The best pitches at the Dry Echo pay enough to feed a retired beggar for a year. The Pension takes its turns there and spends the lean season going from fair to fair.
-Road: Three pilgrims want to see the blind man hit a coin in midair with a stick. For half the takings {who} asks {name} to toss a copper high and get clear before the old man hears it coming down.
+Road: Three pilgrims have paid a blind man to strike a copper in the air. {who} asks {name} to toss it and judge whether he or the Dry Echo hits it first. The winner gets the pitch. The judge gets half the takings.
 In: At a fair where nobody knows the company, {name} must earn six coppers in an hour with a borrowed bowl and a turn nobody else in the grove can do.
 Law: Half of every bowl goes to those too old to work. The performer keeps the rest. Yield a pitch when the shadow reaches the stool. Never pretend to be ill. Cheats spend the next fair carrying stools for the pensioners.
-Now: Prabhat has offered Mukta the money for her legs if she gives up her pitch for life. The pensioners need the winter fund. They have sent their fastest runner to stop the surgeon on the road.
+Now: Prabhat offers Mukta the price of straight legs for her pitch. She wants it back if she's born lame again. The pensioners will stop the surgeon tonight unless the Beggar Courts limit the sale to this life.
 ### A Place Under Stone
 at the outer echo wall | 2 | 1
 Our bowls no longer echo at our best spot since the masons built a cattle trough. Walk along the wall tapping a bowl until you hear the echo again. Claim that spot before the afternoon crowd arrives and you can work there until dark.
@@ -2112,13 +2112,13 @@ Known: Each white knot in a Karpasapura coat buys one warm night. The Dealers hi
 Road: A mule has rolled in burrs wearing a customer's best quilted coat. While the driver tries to get it off, {who} offers {name} a night's warmth for picking the burrs out before the owner comes up the hill.
 In: A dozen worn coats hang inside out in a dark tent. By touch alone {name} must put together a week's warmth for each of three porters and leave enough for the guide's return.
 Law: Each pack animal earns a share for its owner. The hands divide the other half equally. Fit the smallest customer first. Never lend a coat on a promise of work. Anyone who does pays the hire until the coat comes home.
-Now: The monks have called for their coats at Sharad's price. Cotton has doubled since he gave his word. Latika will sell the mules to pay for it and the packers intend to ride them home tonight.
+Now: Sharad promised the monks warm nights at the old price. Latika will sell the mules to keep his word. Tonight the packers will take the coats up empty and ask the monks how many knots a night of fasting needs.
 ### The Wind Trial
 at the first saddle | 3 | 1
-We need to know if the lowland tailors' coat is any use in a mountain wind. Its sleeves close by themselves in a draught. Wear it at the pass with a loaded mule. If you can still tie a pack we'll buy twenty and you keep the sample.
-- The sleeves close round the nearest warm thing and the mule has very long ears.
-- The tailor's son is hiding behind the rocks to pull the cuffs shut with silk threads.
-- A hill spirit mistakes the flapping tails for a marriage display and comes down to dance.
+The lowland tailors swear their white knots keep a vow as well as a body warm. Wear the sample on the pass and promise the mule a warm night. If a knot opens for him we'll buy twenty and you keep the coat.
+- The mule claims every night he spent bringing the wool down.
+- The tailor's son tied the knots under a vow to warm only pilgrims.
+- The pass spirit offers to take the mule on pilgrimage for half the knots.
 ### Shearing Day Credit
 at the black sheep pens | 5 | 1
 We were promised enough wool for twelve coats last winter, before the sheep were shorn. The flock has been sold twice since. Find out which owner still owes us the wool and collect it before the felt makers arrive. Choose a fleece for yourself.
@@ -2151,10 +2151,10 @@ Second: Dhriti Kavur | A lean woman of 34 in a quilted vest inspects every retur
 They: Two guards practise carrying a limping comrade up a muddy bank without ever taking hold of his wrists.
 Camp: The Neutral Bank | Two rows of tents face the river. An old gaoler cooks separate meals for men who swore never to eat together and plays dice with both lots after the washing up.
 Known: Once the terms are settled in Vaishali's private rooms these guards exchange the captives in midstream. Even kings send their sons down to them unarmed.
-Road: A freed soldier has fallen to his knees at the sight of his father's ferry. For a silver {who} asks {name} to fetch the old man alone before his son's comrades start dragging him down to the boat.
+Road: A freed soldier kneels at his father's ferry. He was exchanged for a dead man and the ferryman wants a fare for both. {who} offers {name} a silver to ask the other bank which of them agreed to come home.
 In: Between two files of guards with padded staves, {name} must take a bound volunteer across a rocking plank, cut his cords and come back with both hands empty before either file lands a blow on him.
 Law: Each bank pays the same fee. Widows of dead guards take a fifth and the living share alike. Let a captive choose which way to walk. Never draw first. Offenders surrender their weapons and go back under escort to face the injured family.
-Now: Dhriti's brother has offered to desert with his prisoners. Vikram refuses to receive them without terms from both banks. Six guards have sons in that prison and have taken out the night boat.
+Now: Dhriti's brother offers to desert with his prisoners. Vikram wants terms from both banks. Six guards have taken the night boat to enlist the otters who saw the surrender before the captains can buy their silence.
 ### The Private Landing
 under the bargaining rooms | 3 | 1
 The two kings want to meet privately before they agree to talks because anything said before three witnesses can bind them. Keep everyone out of earshot of the landing while they meet. Each king has sent a silver for the guard.
@@ -2196,13 +2196,13 @@ Known: A village lends one good coat to a scholar at Vidyagrama. The Field Schoo
 Road: An ox driver has stopped to wipe a whole morning's lesson off his cart before the owner sees it. For a copper {who} asks {name} to copy the last division into the road so the late class can finish it.
 In: With a basket of unequal stones and no writing, {name} must teach an old hand to find the lightest of nine weights in two weighings. The old hand gets one try alone.
 Law: A village gives what grain it can spare and every teacher draws the same measure. Take questions from the back first. Leave a pupil able to teach the next class. Fail either duty and stay behind at your own expense until the village is satisfied.
-Now: Vivek has packed the six scholars' coats. Prajna needs those six to teach in the next valley. Their families have sold the harvest early to pay for the journey and are coming to see them off.
+Now: Vivek has packed the six coats that will buy him a college chair. Prajna needs those six scholars in the next valley. At dawn their families will auction the sleeves to anyone willing to teach the pupils left at home.
 ### A Third of Hay
 at the common stack | 3 | 1
-Three families promised their mower a third of all the hay, then each gave him a third of its smallest stack. Work out his true share and show them before they turn the cattle loose on it. He'll feed our ox all winter.
-- The mower cut only the three small stacks himself and sent his wife to do the rest for separate pay.
-- One family stacked hay over a stone shed and will lose the village election if anybody measures inside.
-- The cattle belong to the mower. He has taught them to pull out the bottom sheaves first.
+Three families promised the mower a third of the hay. Their scholar says his ox ate his share in a former life. Show the village how much an ox can eat in a lifetime before the herd gets here. The mower offers winter feed.
+- The scholar counted three lives from the brands on the same hide.
+- A birth reader remembers paying the ox separately for hauling.
+- The ox asks for his old wages with interest before he'll open his mouth.
 ### The Water Lesson
 along the broken channel | 5 | 2
 The headman divides water by the hour. Downstream the farmers get mud because the channel takes an hour to fill. Teach our beginners to measure what reaches each field and earn us a patch for next season's school. You'll take the first crop.
@@ -2722,7 +2722,7 @@ Our book lists nine water carriers killed on the first ridge, but our song names
 ### A Camel on Tiptoe
 below the purslane beds | 6 | 3
 A salt driver rode uphill after his runaway camel and his wet saddlecloth is dragging a stream across our path home. Get him downhill before our pickers return with their loads. He offers you the camel and we'll feed it.
-- The driver has tied himself in after a fall and lost the use of both hands.
+- The driver swore to go wherever his salt went. He needs a cup of that stream carried downhill.
 - The camel speaks for the salt guild and wants a pledge of safe passage before kneeling.
 - A second stream has come up behind the pickers and they are climbing towards the saddle.
 ### The Cistern Boundary

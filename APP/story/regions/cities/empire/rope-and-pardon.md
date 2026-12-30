@@ -19,8 +19,8 @@ trades: Buy a horse's length of clear road or sell hot wedding buns to a jury on
 # Powers
 ## The Running Bows
 a company | teaching mounted handovers | Bian Xueying | 2
-The teachers knot their sleeves up to the elbow and stand on little mounds of gravel. A rider who takes a packet cleanly gets a red bow to tie on the bridle until the next change of horses.
-Secret: The teachers want the stable hands to keep the shortest horses for learners. They are taking the height of every broken seal above the ground and asking the witnesses on the swing to sign for what they saw.
+The teachers knot their sleeves up to the elbow and stand on little mounds of gravel. A rider who takes a packet cleanly gets a red bow to tie on the bridle until the next change of horses. Witnesses measure from the ground.
+Secret: The Bian stables are buying the pardon road. The height of each broken seal tells the swing witnesses which horses carried learners. The grooms can keep the shortest for school or answer for the rest.
 Against: The Straw Measures | Tall horses carry a rider's hand clear over the knot.
 With: The Straw Measures | The stable hands lend quiet mares for a first lesson.
 
@@ -32,11 +32,11 @@ Against: The Running Bows | Long lessons hold up changes for paying riders.
 With: The Running Bows | A red bow lets the groom send a lively horse out safely.
 
 # Goings
-- A straw pair of legs is sitting on the pew in place of a late witness.
+- Metal rides to judgment. The jury weighs its buns before eating.
 - A mare has learnt to take a bun off the fork before her rider can reach it.
-- The bride's party measures the aisle in changes of horse.
-- A teacher is untying a pardon from the wrong end of a mule.
-- The hemp spinners have left a clear lane for a wedding cake on horseback.
+- A groom ties up the post horse of a court now held on foot.
+- Keep a horse’s length clear behind a guest who may be pardoned.
+- A rider gives way to a condemned man. His teacher takes the saddle back.
 
 # Schemes
 ## The wedding at full gallop

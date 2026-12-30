@@ -12,7 +12,7 @@ trades: Buy a respectable grandfather for a boat or sell the oak he sailed in by
 # People
 - Katsuyori | The Grandfather Yard | A timber merchant of 58 with a crooked elbow, he feels the grain before quoting a date. | A knee has sprouted green leaves overnight. He offers a silver piece for the gardener who can explain it to a very old customer.
 - Shigena | The Dry Descent | The descent clerk is 45, small and quick with a knot, and addresses boats by their childhood names. | She has joined two enemy boats as sisters. She pays 4 CC to whoever can bring both owners to the steps without their crews.
-- Tamakuri | The Shrine of Rust | At 26 the shrine keeper wears an iron ring through one ear and laughs at bad weather. | She found a little patch of gold on the chain. She offers a blessing for help finding whose ring went through at slack water.
+- Tamakuri | The Shrine of Rust | At 26 the shrine keeper wears an iron ring through one ear and laughs at bad weather. | A bride gave her gold ring to the chain. The groom wants it back. A blessing for whoever will tell him whom she married at slack water.
 - Munesato | Liver Leap | The frying cook is 72, broad as his stove and inclined to catch with either hand. | He caught a folded receipt inside a liver and wants a reader who owes no tolls. He promises the first hot pan in payment.
 - Toshigisa | The Grandfather Yard | A model builder of 20 with a squint, she carves even the patches on a sail. | Her smallest boat has sailed away in the gutter. She offers a carved likeness to the first person who can catch it below.
 
@@ -34,7 +34,7 @@ With: The Bent Oaks | The merchants keep the original marks safe after the boat 
 # Goings
 - A live leaf on a ship's knee has been entered as a daughter.
 - An owner has paid for three knots and is trying to untie his grandfather.
-- The liver cook has caught a model boat complete with a paper pilot.
+- A boat has inherited a debt. The shipwright crosses it off the keel.
 - A sailor is polishing his shell of filings one speck at a time.
 - Two crews are holding opposite ends of a pedigree across the channel.
 

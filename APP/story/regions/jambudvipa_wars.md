@@ -5,13 +5,13 @@ has lost.
 
 ## The King of Kosal's Elephants
 The Causeway | 6 | 60 | 75 | Spearman of the king of Kosal, in a quilted coat, chewing betel | Captain of the war elephants, with gilt nails and a hooked iron rod
-Before: Mother Kunjari has had a letter from forty cousins. They apologise in advance. In the market one can buy everything that a kingdom sells off before it goes to war.
-The small king of Kosal is standing on the Causeway with all that he has. He wants his daughter back, he says, or rather he wants her handed over. He has it in writing who she was last time. The gate watch, the temple, the potters and the wrestlers have come out, and the lampless have been told that for today nobody will ask.
-- Ilavati wrote to him to come. She would rather have it over with than go on being loved by him.
-- The birth-reader got the file wrong. It was the king himself who burned the city last time, and he has half begun to remember it.
-- He is after the flour mill. He has a wall of his own, and it has been full of holes since the spring.
-Held: Kosal has gone home on foot. The elephants have stayed. They have asked what one earns here.
-Lost: The king's tents stand along the Causeway as far as the third milestone. He charges a silver a head, and asks each girl what her name was.
+Before: Forty cousins have written to Mother Kunjari asking which side of the Causeway counts as city ground. Each letter ends with an apology. The market has enough royal furniture for sale to fit out a palace.
+The king of Kosal has planted his umbrella where the flour ends. He wants his daughter handed over before the sun dries the line. His birth-reader has brought an account of what she did here last time she lived. The temple demands a hearing. The king orders his elephants forward. Wrestlers stand beside the gate watch and the potters have opened their yard to the lampless. Today everyone may fight.
+- Ilavati asked him to come. Every week he writes asking when she will come home. She wants him to hear her answer in front of the whole city.
+- The birth-reader has recognised the king's hand on the order to burn the city. The king remembers giving it. He wants the page back before his elephants read it.
+- His own wall has had holes since spring. He needs the flour mill and expects the potters to leave it unguarded when they go to defend his daughter.
+Held: The king walked home. The elephants stayed to ask Mother Kunjari what a cousin earns here.
+Lost: Royal tents reach the third milestone. Passage costs a silver a head. At every tent a reader asks the girls who they used to be.
 
 ## The Doorsteps Go Out
 The Wet Ward | 23 | 50 | 65 | Thing from outside the wall, pale, with long wet arms, wearing somebody's shawl | The Aunt from Outside, as tall as a house door, who calls everybody by their pet name
@@ -35,23 +35,23 @@ Lost: The dismissed have taken the market. Each sits on a stall of his own and g
 
 ## The Sleepwalkers' Morning
 Banyan Market | 4 | 50 | 60 | Sleepwalker of the Soft Hands, in a night shirt, with a cloth over the eyes and a long needle | The Pillow, a very large soft person with a small lamp, who is yawning
-Before: So many people have slept badly that it is hard to buy a melon without a quarrel. The price of an empty jar has gone up ninefold. Children draw a big soft face on walls.
-The Soft Hands have come out of the reeds by daylight, for the first time, though it is not quite day. They walk with their eyes shut, in long rows, and whoever is breathed on by them lies down. They want the city to sleep, only once, all of it at the same time. It would not hurt. The market is banging on pans.
-- If everybody dreams the same thing at the same time, it stays. They have got something quite beautiful ready. They have worked on it for years.
-- The Pillow has not slept since childhood and believes that it would help.
-- They have been hired. While the city sleeps, somebody can go up to the last plank.
-Held: The reeds are empty. In the market lie eleven hundred jars, and people come by quietly and look for the one with their name.
-Lost: In the streets around the fig tree it is always just before dawn. People go in there who have had enough, and they are covered up nicely.
+Before: People wake with a taste of clay in their mouths. An empty jar costs nine times what it did. One melon seller has taken his bed to market so he can catch whoever keeps buying his dreams.
+The Soft Hands are coming out of the reeds in rows. One breath from a sleeper and a stallholder folds up on his mat. The Pillow asks for a single morning when every soul in the city sleeps together. Nobody at the gate would be awake to mend a broken line. The cooks are beating pans. The melon seller is smashing jars to wake the people whose names he finds underneath.
+- The whole city can dream a thing into being. The Soft Hands have spent years teaching sleepers the plan of a dome to cover the huts outside. They need everyone asleep to raise it.
+- The Pillow has been awake since childhood listening to other people's dreams. Only when everybody shares a dream will there be room in it for the Pillow to sleep.
+- A mason has paid for the whole morning. He has the last stone ready and needs every voice on the hill still while he sets it in place.
+Held: Eleven hundred jars lie in the market. People take turns reading out the names so even a sleeper can claim a dream.
+Lost: It stays just before dawn round the fig tree. The exhausted come to sleep here. The melon seller covers them with clean sacking.
 
 ## The Yellow Wall Opens
 Elephant Quay | 7 | 60 | 70 | Soldier of the Sun clan's lodge, in lacquered yellow, with a mirror shield | Commander of the Lodge, in gold silk, with a light around him that hurts the eyes
-Before: The Lodge of the Sun has bought all the rope in the city and paid for it politely. Three pepper ships lie off the river mouth with no pepper in them.
-The gate in the yellow wall stood open at sunrise, and there have never been so many clerks in there as have come out, and all of them in step. They have taken the quay to protect it. They have read out a paper on it in three languages. A new tax is mentioned, and a school. Mother Kunjari has sat down across the way. The harbour, the potters and the temple have come to stand beside her.
-- Two of the Nine Benches have signed. They thought that it was a contract for a fountain.
-- The Sun lords have lost their own light at home, and need whoever still knows how the song goes on. They have a list of doors.
-- Lord Sun Jinrao has told them where the wall is thin, and he is standing among them, and moves his lips when the women begin to sing.
-Held: The yellow wall has been whitewashed, and there are goats behind it. The songs are being sung again, and some have a new verse.
-Lost: The quay is yellow. One is given a receipt for everything. In the evening there are lessons, and whoever comes is told who they are.
+Before: The Lodge of the Sun bought every coil of rope on Elephant Quay. Three pepper ships lie empty off the river mouth. The captains have been asked how many school benches will fit in a hold.
+At sunrise soldiers in yellow rope off the quay. A clerk reads the order in three languages. Every singer who teaches light must report to the Lodge school. A tax on pepper will pay for lessons. Mother Kunjari asks who taught the teachers. The commander orders her moved. She sits down across the ropes and the potters start handing bricks to the people behind her.
+- Two of the Nine Benches signed for a drinking fountain. The clerk read them the part about free water for pupils and left out who had to attend.
+- The Sun lords at home can no longer hold their light past sunset. The empty ships have orders to bring back every singer who knows how the song ends.
+- Lord Sun Jinrao showed the soldiers where the wall was thin. Now he is singing the women's reply under his breath. His own teacher is first on the list.
+Held: Goats graze behind the whitewashed wall. The quay singers have added a verse naming the teacher of every lord who came ashore.
+Lost: The quay pays for the school. A woman can hear her own song taught there each evening if she brings a receipt for the pepper tax.
 
 ## What Takes the Stones
 The Scaffold | 21 | 45 | 50 | Grey carrier of the night, thin as a rope, with a stone on its back and no face | Overseer of the carriers, long as a stair, with nine lanterns in which it is dark

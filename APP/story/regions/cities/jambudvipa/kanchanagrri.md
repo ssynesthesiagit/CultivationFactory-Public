@@ -1,7 +1,7 @@
 # City
 name: Kanchanagrri
 size: town
-trades: Sell the sweepings of a goldsmith's floor and buy back the nails from his sandals by weight.
+trades: A goldsmith sells even the nails from his shoes. The floor sweepers prefer to be paid in dust.
 
 # Places
 - The Tenth Rinse | Ten shallow dishes stand one below another on the river bank. For 1 CC a poor washer may work the last dish until somebody upstream changes trades.
@@ -10,7 +10,7 @@ trades: Sell the sweepings of a goldsmith's floor and buy back the nails from hi
 - The Friends' Table | A narrow bench winds round a single bowl of fish stew. The finder sits in the middle and pays 1 CC for each relation who can reach him.
 
 # People
-- Ponnelai | The Sole Oven | A widow of 57 with ash in the creases of her palms, she prices a sandal by bending the heel. | She burnt a guest's only shoes in error. She offers the recovered dust to anyone who can fit him with another pair before he leaves.
+- Ponnelai | The Sole Oven | A widow of 57 with ash in the creases of her palms, she prices a sandal by bending the heel. | She burnt a guest's only shoes by mistake. Fit him before he leaves and keep the dust. A bare foot on the road ends his vow.
 - Manikkal | The Tenth Rinse | A washer of 44 with one very long thumbnail, he pushes each speck into a separate little heap. | He owes the oven widow for nine pairs of work shoes. He offers 6 CC to trace a flake that keeps washing up into the first dish.
 - Sivappuli | The Pea Theatre | A speaking squirrel of 29 with a crimson tail, she calls the odds from a cage she locks herself inside. | A winning pea has disappeared into her bedding. She offers a silver tael to search the cage in front of the losing growers.
 - Uravadi | The Friends' Table | A half-spirit cook of 66 with arms of unequal length, he serves distant cousins with a particularly short spoon. | A guest has brought a family tree painted on a fishing net. He offers supper to anyone who can untangle the first three generations.
@@ -36,7 +36,7 @@ With: The Black Heels | The ovens buy the heaviest residue and let the washers d
 - A pea has stopped halfway down the cloth and the squirrel is offering odds against a sneeze.
 - An uncle has paid two cousins to pull him within reach of the stew.
 - Nine washers are looking for a single grain in the tenth man's thumbnail.
-- An ash sorter has arranged the hobnails on a stool in the shape of a familiar limp.
+- A limping god has come to the ash sorters for the gold worn off his feet.
 
 # Schemes
 ## The rich first dish

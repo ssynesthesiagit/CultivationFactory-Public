@@ -13,7 +13,7 @@ import json
 import random
 import re
 
-from . import dead, ages, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, country, courses, creeds, crossing, danger, dao, days, doors, families, feasts, fight, forbidden, forming, games, great, groves, halls, heaven, heights, herbs, inns, insight, journal, jungle, lanes, libraries, lives, manuals, meets, mind, mortal, mysteries, pace, papers, peoples, powers, purse, roads, roots, sagas, scars, sect, signs, souls, spirits, springs, standing, stones, tales, tangles, tongues, treasures, vast, veins, views, walkers, walking, walls, webs, writing
+from . import dead, ages, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, country, courses, creeds, crossing, danger, dao, days, delves, doors, families, feasts, fight, forbidden, forming, games, great, groves, halls, heaven, heights, herbs, inns, insight, journal, jungle, lanes, libraries, lives, manuals, meets, mind, mortal, mysteries, pace, papers, peoples, powers, purse, roads, roots, sagas, scars, sect, signs, souls, spirits, springs, standing, stones, tales, tangles, tongues, treasures, vast, veins, views, walkers, walking, walls, webs, writing
 from .world import COUNT, DAY, DEEP, GONE, HOUR, World, clock_label, named, plain, recaps, tale, without
 
 RULES = """You are the game master of Tianxia, a cultivation world played at a table. The player decides what their character does and says, where they go and when. You decide everything else: the place, its people, the weather, what follows. Nothing is planned in advance. Events grow out of what the player does and what the people around them want.
@@ -648,9 +648,9 @@ class Scene:
                "What follows On their mind: is this person's own business of these days. They talk about it, and about the work they have and what they pay for it, to whoever asks or could help, and hold back only what would get them into trouble. Somebody who looks for work, news or a quarrel finds the people in the RECORDS and their business first. Once it is dealt with, it is over.\n" + "\n".join(pages.values())]
         out.append("NEARBY\n" + "\n".join(f"- {spot['name']}" + (f" ({', '.join(one['name'] for one in there)})" if (there := world.things("kind='person' AND place=? AND state='' LIMIT 4", spot["id"])) else "") for spot in self.nearby()))
         ruined = self.city.get("title") in world.setting("ruins", [])
-        if not self.far and not ruined and not vast.here(self) and "site" not in place["data"]:
+        if not self.far and not ruined and not vast.here(self) and not delves.here(self) and "site" not in place["data"]:
             out.append("IF THE STORY GOES SOMEWHERE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self.corners()))
-        if not ruined and not vast.here(self) and "site" not in place["data"]:
+        if not ruined and not vast.here(self) and not delves.here(self) and "site" not in place["data"]:
             out.append("IF YOU NEED SOMEONE NEW, take one of these\n" + "\n".join(f"- {seed}" for seed in self.strangers()))
         if others := world.things("kind='player' AND state='' AND region=? AND id NOT IN (SELECT value FROM json_each(?))", self.party["region"], str(self.ids)):
             out.append("PLAYED BY SOMEONE ELSE, elsewhere right now: " + ", ".join(f"{one['name']} ({world.thing(one['place'])['name']})" for one in others)
@@ -665,7 +665,7 @@ class Scene:
         out += ["ALSO IN THE PARTY, played by someone else\n" + self.sheet(one) for one in self.living if one["id"] != self.actor["id"]]
         if reborn:
             out.append(souls.page(self))
-        if not vast.here(self):
+        if not vast.here(self) and not delves.here(self):
             out += filter(None, (tales.page(self), bands.page(self), standing.offers(self), sect.page(self), great.page(self), mysteries.page(self), powers.page(self), bets.page(self), caves.page(self), manuals.page(self), writing.page(self), libraries.page(self), inns.page(self), journal.page(self), stones.page(self), roads.page(self), springs.page(self), groves.page(self), veins.page(self), beasts.page(self), herbs.page(self), halls.page(self), doors.page(self), walls.page(self), jungle.page(self), crossing.page(self)))
         out += filter(None, (families.page(self), meets.page(self), cargo.page(self), heaven.page(self)))
         if note := self.actor["data"].get("last_bill"):
@@ -680,7 +680,7 @@ class Scene:
         today = days.season(self.land, world.now, world)
         here = [f"{today['name']}. {today['about']} The sky today: {today['sky']}.",
                 f"{clock_label(world.now)}, in the reign called {world.reign}. {place['name']}{', in ' + inside['name'] if inside else ''}: {place['about']}", signs.shape(self)]
-        if not vast.here(self):
+        if not vast.here(self) and not delves.here(self):
             here += filter(None, [tangles.page(self), walking.page(self), atlas.camp(self)])
         here += filter(None, [sagas.here(self), sagas.page(self), webs.page(self), lives.page(self), walkers.page(self), feasts.page(self), games.page(self)])
         here += ["This stays posted on the wall for anyone to read: " + papers.first(papers.every()[name]) for name in papers.posted(self)]
@@ -725,6 +725,8 @@ class Scene:
     def brought(self, action: str, meaning) -> str:
         """What the player's words bring up that the page does not have: older records, and more of the world book."""
         shown, pages = self.shown
+        if title := delves.here(self):
+            return delves.Crawl(self, title).page() + "\n\n"
         if vast.here(self):
             return vast.page(self, action) + "\n\n"
         out = [f"- {one['name']}:{more}" for one in self.apart if named(one["name"], action) and (more := self._details(one, meaning))]
@@ -736,6 +738,9 @@ class Scene:
         out += filter(None, (creeds.voice(self, one) for one in self.apart if named(one["name"], action)))
         out += families.asked(self, action)
         out += courses.here(self, action)
+        for cave in delves.nearby(self):
+            out.append(f"{cave['title']}. {cave['Told']} The mouth of it: {cave['Mouth']}")
+            out.extend(f"{who}. {words}" for who, words in delves.Crawl(self, cave["title"]).offers())
         out.append(forbidden.page(self, self.last + " " + action))
         if local := vast.page(self, action):
             out.append(local)
@@ -816,7 +821,7 @@ class Scene:
         """Why nobody takes those who are here along on a journey of days: a friend is in the middle of something."""
         if "game" in self.party["data"]:
             return "Finish the game or concede before setting out."
-        if vast.here(self):
+        if vast.here(self) or delves.here(self):
             return "First find a way out."
         if "passage" in self.party["data"]:
             return "First deal with the danger ahead." if self.land["key"] in ("desert", "jungle") else "First steer through the danger ahead."
@@ -927,6 +932,8 @@ class Scene:
             sagas.settle(self, story, int(answer))
         if answer := next((row for row in records if row[0] == "TANGLE" and row[1] != "none"), None):
             tangles.settle(self, start, int(answer[1]), int(answer[2]))
+        if delves.here(self) and self.world.now > self.listening:
+            delves.elapsed(self, self.listening)
         self.party["data"]["last"] = self.world.now
         return marks
 
@@ -952,7 +959,7 @@ class Scene:
                 self.world.change(key, data=one["data"])
         self.changed_hands.clear()
         for one in (*self.players, self.party):
-            if one["state"] == "dead" and "entered" in one["data"]:
+            if one["state"] == "dead" and ("entered" in one["data"] or "died_below" in one["data"]):
                 self.world.change(one["id"], data=one["data"])
             else:
                 self.world.change(one["id"], data=one["data"], place=self.place["id"], region=self.party["region"])
@@ -968,7 +975,7 @@ class Scene:
             mortal.rest(one, True)
 
     def check(self, skill, dc, edge="", target=None, words=""):
-        return mortal.check(self.actor, skill, dc + tongues.harder(self, skill, target, words), edge)
+        return mortal.check(self.actor, skill, dc + (4 if delves.here(self) and not delves.lamps(self) else 0) + tongues.harder(self, skill, target, words), edge)
 
     def wound(self, one: dict, dice: str) -> str:
         """Hurt a character. Returns how it left them. It counts once the turn is saved."""
@@ -988,7 +995,7 @@ class Scene:
         world = self.world
         name, inside = (one[:1].upper() + one[1:] for one in (name.partition(",")[0], inside))  # the town it lies in has a cell of its own
         found = inns.room(self, name) or self._known(name, "place")
-        if vast.here(self) or found and "vast" in found["data"] or feasts.shut(self, name):
+        if vast.here(self) or delves.here(self) or found and ("vast" in found["data"] or "delve" in found["data"]) or feasts.shut(self, name):
             return
         heard = found and found["kind"] == "rumour"  # nobody has said yet where it lies
         town = world.thing(world.town(found["id"]))["name"] if found and not heard else inside
@@ -1124,6 +1131,10 @@ class Scene:
             if walkers.sent(self, found, where):
                 return
             spot = self.world.named(where, "place", land=self.land["key"]) if where else None
+            if delves.here(self) and (key := found["data"].get("patrol")):
+                cave = delves.Crawl(self, delves.here(self))
+                cave.state["moved"][key] = where
+                self.world.set(cave.key, cave.state)
             self.world.change(found["id"], f"Left {self.place['name']}: {where}", place=spot["id"] if spot else None)
 
     def _holder(self, who: str) -> dict:
@@ -1207,12 +1218,17 @@ class Scene:
             if dead or found["holder"] in self.ids:
                 marks.append({"type": "gone", "text": f"{found['name']}: {why or 'gone'}"})
             if dead:
+                if delves.here(self) and (key := found["data"].get("patrol")):
+                    cave = delves.Crawl(self, delves.here(self))
+                    cave.state["dead"][key] = found["place"]
+                    cave.progress()
+                    world.set(cave.key, cave.state)
                 if found["data"].get("visitor"):
                     heaven.killed(world)
                 world.bodies.end(found)
                 if "beast" in found["data"]:
                     beasts.falls(self, marks, found)
-                    if not self.leads:  # it came at them before they had gone in after it
+                    if not self.leads and "patrol" not in found["data"]:  # it came at them before they had gone in after it
                         marks += standing.rid(self, beasts.on(self, found))
                 elif found["id"] in spared or named(self.actor["name"], why) or re.search(r"\byou\b", why):
                     danger.avenged(self, found)
@@ -1314,6 +1330,8 @@ class Scene:
         if one["id"] in (game := self.party["data"].get("game", {"players": ()}))["players"]:
             games.finish(self, self.marks, game, 1 - game["players"].index(one["id"]))
         writing.inherit(self, one)
+        if delves.here(self):
+            one["data"]["died_below"] = self.place["id"]
         forbidden.lost(self, one)
         standing.alone(self, one)
 

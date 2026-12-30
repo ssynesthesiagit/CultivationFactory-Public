@@ -3,7 +3,7 @@ name: House of the Round Coin
 order: house
 size: great
 line: This bank buys forty years of good luck from a roofer and lends it to a general for one afternoon.
-creed: We pay roofers good money for the luck that's kept them on their feet. You'll learn to lend it out at interest to soldiers who'd like to walk through a hail of arrows. Your first job each morning is to spread a thick bed of straw under the eaves. Remember, that poor fellow's still up there.
+creed: Metal judges. A roofer with clean soles is worth more to us than the general who buys his luck. You'll learn what a safe climb fetches in a rain of arrows. Start by spreading straw under the eaves. Our man is still up there and the general has had his money's worth.
 law: Charge something for everything, even advice or a friendly greeting.
 trial: Start at dawn with one copper coin. Trade until you've got something worth keeping by the following dawn. The house will buy it from you for a plum robe, a mat and a seat at the small change counter.
 host: a handsome bald woman with a dimple deep enough to lose a pea in
@@ -21,40 +21,40 @@ wants: relics
 3 | 80 62 | up the harbour steps of the Celestial Capital and sharp right at the first money changer
 Auntie Favour Qu | Eighty-two and bent nearly double, she carries a little stool up the street and sits down to tell people where to find things they have lost. | A scavenger sold her his luck at finding things. That was how she found her missing husband buried under the street. For twelve years she has paid the drain diggers to go round his grave. Now she needs somebody to move him before the diggers come back tomorrow.
 Counting Street runs along the rim of the cloud that carries the Celestial Capital, just below its outer wall. At every other door a man sits with a tray on his knees making change for the man next door.
-- At sunrise neighbours exchange bows through the windows, and whoever bows less deeply owes the other a cup of tea.
+- Neighbours bow through their windows. Whoever bows less deeply owes tea. The mint donkey's empty stall gets a cup.
 - When rain is due, roofers who have sold their sure footing hire straw merchants to spread straw under the highest roofs.
 - A clerk who has lost his place can hire a desk facing the street until his relations have gone home, with a queue of angry depositors for one copper more.
 
 # Places
 - house | House of the Round Coin | Plum pillars surround a hole in the cloud that carries the capital. From the harbour one can see the bottoms of the strongboxes sticking through, each with the bank's good name in gold underneath.
 - start | The Bed by the Inch | The landlady charges by the inch of quilt and measures it out against a rule cut in the floor. Tall candidates sleep with their knees under their chins. She measures again in the morning.
-- gate | The Change Window | A brass tongue sticks out of a low window on the street. At dawn the cashier puts a copper on it for each candidate and the tongue tips it into the waiting hand.
+- gate | The Change Window | A brass tongue pays each candidate a copper at dawn. The Metal plate above it lists weights. A second grille below the sill opens only from the cellar.
 - market | The Barrow of Chances | A handcart goes up and down between the shops selling luck wrapped in twists of paper. A customer opens a twist of good balance and walks along the rail above the harbour.
-- hall | The Long Sum | A clerk posts the day's work between two counters. One pays out for work and the other charges a copper for entering it in the book. At the far end the judge hears complaints.
+- hall | The Long Sum | Work goes up between two counters. One pays, one takes a copper for the entry. At hearings a silver rule measures a subject's worth from surname to seal. Mortals get the short side.
 - mat | The Small Change | New hands sleep under the sloping boards down which the loose cash comes every morning. The first few coins go into a bowl by the pillow of whoever agreed to wake the rest.
 - books | The Bad Loans | The rolls stand in pickle jars bearing the names of ruined families. For ten merit one can spend a day reading how much a governor borrowed to buy his office and who bought his house.
 - chamber | The Full Purse | A silk bag big enough to sit in hangs down into the cloud. Sixty merit buys a night inside it, breathing in the power that seeps through the silk from the day's takings.
 - ring | The Assay Dish | A beaten silver dish on a bed of sand, wide enough for two spearmen. The sides curve up so steeply that a fighter knocked backwards slides straight back to the opponent's feet.
 - yards | The Stringing Sheds | Long boards stand on trestles in the sun. A master drops a thousand copper coins at once. Disciples race to thread a silk cord through their square holes before the coins hit the board.
-- kitchen | The Creditors' Kitchen | Debtors used to work off their loans here until the bank fell so far behind in paying for dinners that they took the kitchens in payment. Now an elder peels cabbage to pay for his lunch.
+- kitchen | The Creditors' Kitchen | The creditors own the kitchen now. They slice the Deep Brine loaf so thin a director can read his own bond through it. He always tries the slice with the most seeds.
 - more | The Vault of One | Six flights down, behind an iron door, one copper sits on a chipped saucer. It holds the luck of everyone who banks here. Visitors are asked to count the money on the way out.
 - more | The Falling Roof | A tiled roof on posts with a row of mattresses underneath. People who sell their good footing come here to find out how much they have left.
 
 # People
 - host | Mistress Dimple Pan | The Change Window | A bald woman of 57 with beautiful shoulders and a deep dimple. She laughs readily and pays on the spot for a new joke. | When the bank lent out its last scrap of luck she put her own lucky copper in the vault. Every depositor draws a little of her luck with theirs. She now pays men to carry her even indoors for fear of falling.
-- clerk | Gong Little Brush | The Long Sum | A narrow man of 32 with purple fingertips. He straightens a crooked column of figures before he reads a word of a complaint. | He must charge a copper to record each finished duty. That buys a bowl of noodles. He wants to hire a hungry friend to sharpen his brushes so she can afford both the fee and breakfast.
-- judge | Factor Nie Shou | The Long Sum | A man of 68 whose lower jaw sticks out over his collar. He listens with both palms held up at different heights. | Since his last illness the bank will pay only two silver to ransom him. He tries cases standing up so the men who set the price will see how well he is.
+- clerk | Gong Little Brush | The Long Sum | A narrow man of 32 with purple fingertips. He straightens a crooked column of figures before he reads a word of a complaint. | Every seed on the miners' bread is interest on wages held for the dead. Revenue wants a count. He needs a hungry friend to bring a whole slice out under her hat.
+- judge | Factor Nie Shou | The Long Sum | A man of 68 whose lower jaw sticks out over his collar. He listens with both palms held up at different heights. | The bank values him at two silver since his illness. He has offered to hear the sick in bed at the same rate. The directors want him on his feet again.
 - inn | Mother Yardstick | The Bed by the Inch | A splendidly tall woman of 46 with a folding rule down her stocking. She sits on the floor to make people comfortable. | She owns a strip of land three inches wide across the middle of the bank. Next time the partners move a safe she will show them the deed and charge a toll by weight.
 - mate | Duan Apricot | The Small Change | A girl of 16 with a quick tongue and a row of little burns up each arm from frying cakes. | Her father sold the smell of frying dough to the bank's kitchen in a bad year. Customers walk straight past his stall now. She wants help buying the smell back before he loses the stall.
-- mate | Eight Cash Bian | The Small Change | A mild carter of 38 with enormous calves, who takes his collar off to wash and puts it straight back on. | His collar says how much the bank will pay for his safe return. The sum goes up a copper each week. He wants it lowered before the carters he used to work for decide to kidnap him.
-- mate | Cui Feifei | The Small Change | Twenty-three and exquisitely dressed down the front, she backs up to a wall to hide the flour sacking at the back of her robe. | She pawned her luck at making friends next spring to pay for the robe. She wants a partner to take her to parties all winter so that by spring she will know everybody.
+- mate | Eight Cash Bian | The Small Change | A mild carter of 38 with enormous calves, who takes his collar off to wash and puts it straight back on. | His ransom rises with each copper of tax the bank farms on the cart road. The drivers want him back alive. Their wives have asked what they get for the collar alone.
+- mate | Cui Feifei | The Small Change | Twenty-three and exquisitely dressed down the front, she backs up to a wall to hide the flour sacking at the back of her robe. | She pawned next spring's gift for making friends. Now Appointments has moved the garden parties back a season. She wants to meet the bearers before the thaw.
 - master | Old Rivet Hou | The Stringing Sheds | A squat coppersmith of 74 who wears a leather bib and whistles through a gap the width of a coin. | He can taste where a copper came from. For a year the mint has been paying the army with the roof of the imperial tomb. He will pay a soldier for a sealed bag of wages to prove it.
 - master | Suiyan of the Spare Key | The Falling Roof | A limping woman of 41 with big front teeth and a house key on each of her ten fingers. | She makes keys that bring a falling person home safe. Her sister cleans palace windows and has sent nine keys back unused. The tenth came back crushed flat. Suiyan needs somebody admitted to the palace to find her.
 
 # Head
 ## Wen Jichuan
 The First Partner | 22 | The Long Sum
-When Wen Jichuan comes down the hall, the admirals rise first. He knows most of them from the days when they drew an oar for a living. He is a big man of seventy in a plum silk coat, with a breadth of shoulder that age has scarcely touched. He takes the place at the counter where the poorest customers queue. By the Way of Fate he can let a borrower feel what would have happened without the luck he lent them. When he looks up at an admiral, the man gets a mouthful of cold salt water. Wen waits for him to get his breath back. Then he asks how many hands came home with him.
+When Wen Jichuan comes down the hall, the admirals rise first. He knows most of them from the days when they drew an oar for a living. He is a big man of seventy in a plum silk coat, with a breadth of shoulder that age has scarcely touched. He takes the place at the counter where the poorest customers queue. For a private reckoning he leads a borrower down past the cellar grille. By the Way of Fate he can let them feel what would have happened without the luck he lent them. When he looks up at an admiral, the man gets a mouthful of cold salt water. Wen waits for him to get his breath back. Then he asks how many hands came home with him.
 Wen Jichuan made his living salvaging wrecks below the Celestial Capital. During a famine the grain fleet spent nine days offshore because no pilot dared try the rocks. Wen offered shares in his boat to anyone who'd sell him a day's sure footing. He gave the ships the same luck dodging rocks that kept people from slipping on the harbour steps. His fee was a measure of rice from each sack. The city ate that night. The boat's new owners founded the bank and elected Wen to run it. In forty years they've never chosen anyone else.
 Speaks: He gives a visitor his full attention, even when the tide is turning. He asks a deckhand how much came home in wages before he asks the captain what the voyage earned. If a man lies he asks him, very courteously, to let his crew answer for him. He thanks anyone who corrects his figures and pays for the correction. When somebody is afraid he tells them exactly what he can do to help and lets them name a price. He never tells anybody that a risk is small.
 Wants: He means to make the harbour safe in every weather. For that he needs the right to buy one day of sure footing each year from every household in the capital, even those that refuse his silver. His wife sold him hers the day he saved the grain fleet. Before she set out for home she came to buy it back. Only Wen knows he had enough left to see her down the harbour steps. He kept it for the last ship. She fell on those steps and died that evening.
@@ -84,21 +84,21 @@ Mistress Dimple Pan tips the one copper that holds the bank's luck into {name}'s
 The Falling Roof | Way of Imbuement | 10
 She has the pupil climb the tiles with a key between their teeth. As they fall they must put the whole wish to get home into the iron. A good key drops them in their own bed. Beginners land on straw.
 Takes: Somebody who traded sound shoes for a stranger's broken pair and walked home barefoot so the stranger could get home in comfort.
-Says: "Bite on the wide end. I charge for fishing about in throats."
+Says: "Bite here. A trade tooth comes dearer than a mortal's."
 Forbids: Selling a charm before taking the fall oneself.
 Leaves: She uses the last key they made together to send their bedding home. The pupil walks.
 ## Old Rivet Hou
 The Stringing Sheds | Way of Metal | 11
 He folds a copper round the pupil's thumb and teaches them to drive the metal flat with each beat of the blood under the nail. He pays full value when the coin lies flat without rocking.
 Takes: Somebody who caught a money changer passing lead coins to a widow and made him pay her in silver.
-Says: "I'll have the thumb till dinner. You can keep an eye on it."
+Says: "Leave the thumb. The mint knows it better than your face."
 Forbids: Biting a coin to tell its worth.
 Leaves: He pinches the holes shut in every coin they own, so they can never string them again. He sends them a very handsome purse.
 ## Mistress Dimple Pan
 The Change Window | Way of Fate | 14
-In heavy rain she lends a pupil the luck to walk the street dry. Halfway down they must sell enough of it to pay her back. She follows with a brush and circles every wet spot on their robe.
+The licence upstairs covers wedding dates. Below the grille she makes rain fall along a model street. The pupil buys a dry walk and sells it on halfway down. She circles every wet spot in ink.
 Takes: Somebody who sold a run of good luck at dice while there was still a throw left in it.
-Says: "Start with the laundry. They'll pay to get the washing in dry."
+Says: "In front of the green caps we call it good weather."
 Forbids: Selling one swordsman a sure hit and the other a sure escape in the same fight.
 Leaves: She calls in every loan of good footing before they go downstairs. She offers them her arm at the usual rate.
 
@@ -106,14 +106,14 @@ Leaves: She calls in every loan of good footing before they go downstairs. She o
 ## Enough for a wedding
 The Change Window | 5 | 1
 A couple at the bank window have just one silver left to pay for today's wedding feast. Lend them enough luck to make it stretch. To earn the rank of String, come back with their silver and enough luck for the bank to lend again.
-- The groom offers his luck at dice. His mother relies on his winnings for her rent and offers her luck at cards instead. She has never played.
+- A bow from the bride buys a plate. Her family will let her bow only to men above her father's rank.
 - The bride's father has lost his memory. She offers every easy day of the marriage for one hour in which he recognises her. The groom begs {name} to refuse.
 - The couple need sunshine until the guests are indoors. The umbrella sellers offer double for rain, provided it starts while the guests are still in the street.
 - The couple are actors hired by a moneylender to bring his debtors together. He offers {name} a share of the takings to keep the guests there until his men arrive.
 ## A run on the house
 The Vault of One | 6 | 3
 A hundred frightened people want to withdraw the luck they left at the bank. The bank has lent it to the harbour until dawn. To become a Partner of the Saucer, show each person where their share is marked on the copper in the vault and persuade them to wait.
-- The first depositor needs his luck for an operation tonight. His goldsmith can cut his share from the rim, but the bank can never lend from a broken coin again.
+- The richest depositor sends a stool to the end of the queue. Every debtor ahead of it makes way for an empty seat.
 - A woman recognises the copper she paid an assassin to kill her husband. He failed. Her husband is next in line and knows her private mark. She offers her share to have it filed off.
 - The saucer is empty. The richest depositor has the copper up his sleeve and will return it if {name} lets him withdraw his luck before the rest.
 - A porter offers to tell the crowd he has seen his share safe if {name} promises him first place at dawn. A dying woman already holds that promise.
@@ -153,19 +153,19 @@ The bank forbids gifts. The judge seats the two parties at opposite ends of a pl
 ## The price of a miss
 The Assay Dish | 3 | 2
 A spear missed a pupil's heart and struck the silver floor. A smith can cut out the dent and make a charm that will turn another spear. {master} wants {name} to buy it before the smith beats the floor flat this afternoon.
-- The smith sells lucky dents for a living. He wants a fresh one in exchange and asks {name} to stand still while his apprentice aims the spear.
+- The spear belongs to Justice. A smith asks {name} for a receipt for the part of the sentence he is cutting out.
 - The pupil's mother bought the dent herself. She will let {name} have it for her son if they can discover who paid the spearman to kill him.
 - The smith knows the spear missed because its owner aimed at the floor. He offers to sell {name} a worthless dent and split the price.
 ## One decent introduction
 The Bed by the Inch | 2 | 1
 A pupil faces execution at dawn and {master} needs a visiting prince to spare them. The prince will hear anyone who makes him smile over supper. Find out how to get a smile out of him before the soup arrives.
-- The prince sold all his smiles to a painter. She will release one if {master} sits for her next portrait of a condemned prisoner.
+- The prince loves an imitation of {master}. His secretary writes down who laughed before the prince did.
 - The prince has hired a double to eat for him while he visits the kitchens. The double will show {name} the way if they pay for the supper he must leave.
 - The prince knows why {master} has come. He wants {name} to promise him a day of good luck during his own trial for treason tomorrow.
 ## A sound pair of ankles
 The Falling Roof | 4 | 2
 {master} wants to save up six steady steps for old age, and a retired tiler will sell eight for the price of six. Walk beside him on the roof and catch each step in a shoe as he lifts his foot, before rain makes the tiles slippery.
-- The tiler needs the last two steps to get down to bed. His wife offers {name} the last of her housekeeping money to leave him those two.
+- The tiler owes the guild every step he takes on palace work. He asks {name} to chalk a common roof over the tiles.
 - The tiler can still walk across thin air between roofs. He insists on proving it and expects {name} to follow him out with the shoes.
 - A bailiff must seize the steps for the tiler's creditors. He offers to take the embroidered shoes instead. They are the only pair {master} owns.
 
@@ -185,19 +185,19 @@ The cooks pawned their great ladle to buy rice. The pot never empties while that
 ## Follow the lucky litter
 Counting Street | 5 | 2
 The bank lent the tax collector enough luck to dodge everything people throw at him. Follow his chair, pick up each thing that misses him and get the name of whoever threw it. Each miss leaves a lucky escape the bank can sell before sunset.
-- A village spent its last money on a stone certain to hit. It missed. The villagers want {name} to help them claim a refund from the bank that sold both charms.
+- The village bought a sure hit from the same cashier. They need {name} to ask for a wedding date at the grille and get him to open up.
 - The bearers sold their own luck to pay for the collector's. Stones keep hitting them instead. They will put him down unless {name} lends them the luck in the first stones.
 - A dart hangs in the air beside the collector's throat. His loan expires at noon. He wants {name} to renew it on credit before the dart finishes its flight.
 ## Bring home the change
 The Barrow of Chances | 4 | 2
 A butcher has paid the bank only half the price of the luck that will save him from a close call. Find him along the barrow's route before he uses it. Collect the rest of the money or take back the unopened paper packet containing his luck.
-- The butcher's ox swallowed the packet whole. The butcher will pay if {name} can catch the ox, which has already escaped halfway down the harbour steps.
+- The butcher paid in levy scrip. If {name} can find a captain who still honours it, the butcher will throw in a winter ham.
 - A condemned man bought the packet from the butcher for a silver. He offers ten more if {name} lets him keep it until the executioner swings.
 - The butcher opened the packet and escaped a knife meant for his back. He knows who paid for the attack and offers the name instead of money. His attacker is following {name}.
 ## Call in the harbour loan
 The Vault of One | 8 | 3
 The sailors who lent the harbour a year of safe arrivals need their luck back when they sail at high tide. Turn the copper coin in the vault over at high tide to return it. One last ship is still trying to get past the rocks.
-- The bank's wreck buyers have paid for the cargo if the ship sinks. They have posted armed men at the vault to make sure {name} turns the coin on time.
+- Revenue insured the last cargo with next year's salt. Its men offer {name} a tax holiday to keep both hands in view till the ship docks.
 - The harbour master offers his own luck at staying afloat to protect the last ship. He cannot swim and must row out through the breakers to guide her in.
 - A hundred sailors' wives each own a hair's breadth of the rim. They have sewn the copper to the saucer. Their husbands are aboard the last ship and they refuse to cut the stitches.
 
@@ -285,6 +285,6 @@ Its rule: Hear the little wooden tenants' complaints each morning before setting
 - {who} cut the mattress at the man's request. He means to fake a fall and sue the bank. He will offer {name} a share for swearing that the mattress was split before either of them arrived.
 
 # Corners
-- Under the change window a row of round dents shows where customers have tried to knock loose the coins stuck to the brass tongue.
+- A blind accountant tests a new copper on his tongue and names the tomb it came from.
 - A barber at the kerb shaves one side for a copper and accepts a compliment for the other.
 - On the last harbour step a woman sells armfuls of straw to roofers on their way home from selling their luck.

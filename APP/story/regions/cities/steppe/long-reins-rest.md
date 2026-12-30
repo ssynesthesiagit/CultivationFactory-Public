@@ -33,8 +33,8 @@ With: The Long Ears | Gut from broken cups makes the fine loops the turners use 
 
 # Goings
 - An uncle has heard himself objecting to the match in a voice he likes rather better than his own.
-- A groom has found a bucket by smell and the guides are debating the point.
-- Two brides are winding up their conversation on the same spindle.
+- A groom smells water. The guides ask his price for the dry leg.
+- Two brides swap songs for finding their way back in winter.
 - The winter sky has been spread out to dry over a very surprised camel.
 - A guide is teaching a deaf guest the well song with his fingers on the man's wrist.
 

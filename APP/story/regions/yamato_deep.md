@@ -7,7 +7,7 @@ In each room: what one sees, what bars the way, how to get through and what one 
 Kame of the Crooked Thumb | A woman of 62 peels a pear in one strip with her left hand. | She set her husband's fingers badly so he would have to give up the sword. He built this place for her afterwards.
 Five sheds stand one above another on the picking ladders. A man with a finger as thick as a radish comes down holding a pear. He turns back for his fee and the woman at the foot takes the pear away from him as well.
 - A swordsman wants his hand set crooked enough to get him sent home from his lord's procession.
-- The pickers have brought in a tax collector and want him treated last.
+- The pickers yield to the tax man. His good hand signs the levy today.
 - A travelling doctor offers good silver for the ladder with all the thumb marks on it.
 Left there: to put a finger back in joint while its owner still holds a sword
 Who: Kame could feel the two ends of a broken bone through a suit of armour. Her husband discovered what she had done when he saw her mend a worse hand in an afternoon. He forgave her on condition that the pickers should always have somebody to tend them at harvest. She wants to retire before the pears come down.
@@ -486,7 +486,7 @@ Rule: When a crab turns its back to the audience the nearest human face copies t
 See: A red crab collects admission in the form of raw fish. His back wears a grin wider than a man's jaw. The woman on shore tries to tell him she has paid already.
 Stop: Her jaw is slipping out of joint. The red crab insists she bought a place for her husband alone and must pay again.
 Through: Find the pair of fish tails beneath his stool and make him repeat the sale correctly. Or stand closer than the woman with a folded towel between the teeth and buy her place.
-Take: The woman lends her front seat to anyone who agrees to describe the last scene to her afterwards.
+Take: The woman lends her front seat. Tell her afterwards whether her husband bowed when the curtain fell.
 ### The Dressing Pools
 See: A dresser with one claw paints a black bar across a pale shell. Under the brush a second bar shows through. The actor says he served two sentences before he took to the sea.
 Stop: The dresser wants a respectable sailor for the opening scene. The actor has clamped both claws on the bridge until his second bar is restored.

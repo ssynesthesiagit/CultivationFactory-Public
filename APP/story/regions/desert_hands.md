@@ -13,11 +13,11 @@ Trick: His initials are on the spoon. The cook who sends the pit supper will put
 ## Wool on the Scales
 1 | 1 | tax
 Batu | he, 39 | a man weighing wet coats at the foot of Cloud Comb Peak
-He wants the abbey's share of the water the hero is carrying downhill in wool.
-True: The ledge rents cover every drop. Batu lost the abbot's best coat and needs one that fits.
-Yes: The hero gets a receipt. At supper the abbot makes Batu read it to the whole hall.
-No: Batu insists on wringing out the coat. His own trousers take most of the water.
-Trick: He measures the sleeves before weighing. Offer to take him to the used clothes stalls and he'll show the way round the bridge toll.
+He wants the abbey's share of the water coming downhill in the hero's coat. He offers to take the wet sleeve instead.
+True: The ledge rent paid for the mist. Batu needs a sleeve long enough to reach his dead partner on a shelf below the bridge.
+Yes: He hires a climber. At dusk he lays the wet coat beside the body and gives the hero the partner's last full flask.
+No: He reaches down in his own coat. The seam parts and the bridge closes for a search.
+Trick: His scales have a hook for a sling. Offer the other end of the beam and he can lift his partner without losing another coat.
 
 ## The Short Way to the Grave
 2 | 3 | debt
@@ -31,20 +31,20 @@ Trick: The plaster bears his family's daily tally. Count the return trips with e
 ## The Sleeper in the Middle
 1 | 0 | theft
 Ren | he, 19 | a guide offering a place between two brothers under one blanket
-He asks for a deposit against the damage a sleeper can do when the bones call at night.
-True: The brothers roll together at dawn, trapping their guest while Ren empties the saddlebags.
-Yes: The hero wakes pinned under two big men. Ren is already trying to sell the spoils at the breakfast fire.
-No: A fat wool buyer takes the place. At dawn both brothers are calling for help from under him.
-Trick: The three have stitched pockets into the underside of the blanket. Turn it over to find yesterday's purses. Return them and the owners will buy breakfast.
+He wants a deposit for a bed between brothers who will hold the hero's wrists when the bones start calling.
+True: The brothers really do hold fast. Ren takes the sleeping guest's money and buys back a turn at the well his family sold.
+Yes: The hero wakes between two firm grips. Outside Ren is drawing the first bucket and hearing a complaint about missing money.
+No: A wool buyer takes the bed. At dawn his drivers come to the well with their empty purses.
+Trick: The three practise their grips on a rolled blanket. Ask for a turn in the middle with Ren's purse on top. His brothers won't let him reach it.
 
 ## A Mile of Blue Aprons
 3 | 10 | trade
 Lan | she, 54 | a builder unrolling a plan of a paved road from Seven Jars
-She wants a partner to buy every strip of land along the road before the first water comes through. She offers half the rents.
-True: She sold the paving stone to a fort. Only the thin stretch in front of the viewing stand will carry loaded jars.
-Yes: The first files break through into old cellars. Hundreds of families come to the hero's gates with empty cups.
-No: Lan sells the land in little plots. The new owners tear up the fine stretch to mend their own.
-Trick: A stair on the plan runs under the stand. Take the buyers down with lamps and they will back a claim on the fort's stone.
+She offers half the rents for a stake in a road from Seven Jars. Every doorstep on it will get water tomorrow. She wants money before the keepers walk it tonight.
+True: She bought passage for the jars alone. The dead who carry them must pay a toll each way and the keepers mean to take it in years of service.
+Yes: The first file stops at the hero's gate. Families bring the aprons their parents earned the right to take off yesterday.
+No: Lan sells the road by the doorstep. A widow opens her house at both ends to let her husband through free.
+Trick: The plan shows the old road running through the kitchens. Get the cooks to open their doors before the keepers measure the route.
 
 ## The Man Who Heard the Vow
 2 | 4 | blood
@@ -76,11 +76,11 @@ Trick: His veil smells of the pepper he sniffed to start the cough. Ask the ushe
 ## The Camp Behind the Glass
 3 | 12 | trade
 Yue | she, 68 | a glass cutter with a black splinter in each earlobe
-She wants to buy a ridge where lightning has struck twice. She offers the hero first choice of bowls for a tribulation and a share of every sale.
-True: Through the glass she saw a whole camp on the far side. They saw her too. Both parties have sent for armed escorts.
-Yes: The hero owns the near face. The first cut opens a window on two hundred drawn bows.
-No: She sells her earrings to hire a negotiator. A rival school gets the first year's bowls.
-Trick: One splinter shows the camp's cooking fires. Hold it up to the ridge and find the kitchens before approaching with a gift of salt.
+She wants a partner to buy a ridge struck twice. The hero gets first choice of bowls for a tribulation if the cutters can start before dawn.
+True: The people visible through the glass are burying their teacher against the far face. Each bowl cut there will carry away a piece of his last lesson.
+Yes: The first cut opens a window. Two hundred pupils ask the hero to say what they heard before another hammer falls.
+No: She trades her earrings for a place at the burial. The school keeps the whole ridge for a year.
+Trick: The splinters in her ears fit the first chips missing from the grave. Return them and the pupils will show where the teacher cut bowls for guests.
 
 ## A Seat by the Stove
 1 | 2 | debt
@@ -94,11 +94,11 @@ Trick: The host has kept every payment in a jar marked with the widow's name. Co
 ## Six Beds of Stone
 2 | 3 | theft
 Rin | she, 29 | a sawyer with six small bags of gravel
-She offers to spread the hero's money across all six beds at Tash so a poor day's digging in one will hardly matter.
-True: She means to take the stakes straight to the departing wool train. Her partners voted to sell her share while she lay ill.
-Yes: Her old crew offers to buy the bags back. Each carries a pit seal she took when she left.
-No: She presses a bag into the hero's hand and runs as the crew comes round the corner.
-Trick: Each bag has a vote scratched on its seal. Two votes favour keeping her. Those diggers will shelter her while the hero calls for a fresh count.
+She wants the hero's stake on all six beds at Tash. She offers to let a dead listener pick the stone by tapping from beneath the gravel.
+True: She stole the seals from the partners who sold her share while she lay ill. She needs the money to pay a keeper to bring the listener to the vote.
+Yes: The keeper takes the stake. The listener arrives on a pole and his family ask who paid to open his grave.
+No: Rin thrusts the bags into the hero's hands. Her crew arrive demanding the seals before the next cut.
+Trick: Each seal bears a vote. Two partners marked the listener present yesterday. Ask them to show where he sat and the crew will have to count again.
 
 ## The Last House in the Street
 3 | 9 | beg
@@ -112,20 +112,20 @@ Trick: The deeds give each door a strip of shade for life. Take the doors to the
 ## The Captain's Winter Boots
 2 | 6 | blood
 Min | she, 41 | a bootmaker carrying a portrait round the inns of Eren
-She knows the hero pulled a pair of fine boots off a dead rider. She wants the reward for finding the missing captain in exchange for her silence.
-True: She lent the boots to the rider so the captain could leave in his sandals. She wants the search called off.
-Yes: The escort sends home word of his death. His wife arrives to collect his clothes and finds his room stripped bare.
-No: Min tells the soldiers where the boots are. They take the hero back to the body at spear point.
-Trick: Min packed the toes with wool to fit the rider's small feet. Have the escort try the boots on him with the wool out and ask Min where the sandals went.
+She wants the reward for finding the missing captain. Unless the hero pays she will tell the escort whose boots the hero took off a dead rider.
+True: Min fitted the captain's boots to a dead stranger so someone would bury him under a name. The living captain left in sandals and owes her a room in Eren.
+Yes: The stranger gets a captain's burial. His family recognise his walk in a file leaving the graveyard the next morning.
+No: Min brings the escort. They take the hero back to a grave already open and follow the boot prints of a keeper.
+Trick: Pull the wool from the toes. Min tucked the rider's old sandal straps underneath to fill the boots. His family stitched their street inside.
 
 ## One Day for a River
 3 | 15 | tax
 Kang | he, 64 | a canal surveyor in green silk with clay up to his armpits
-He demands the hero's share of the cost of raising a buried army to dig a channel. He says every well downstream will fill by dusk.
-True: The master raised a legion three days ago and needs four more days to recover. Kang plans to flee with the levy before the spring owners arrive.
-Yes: Empty carts converge on the dry channel. By evening the owners are offering half the levy for Kang alive.
-No: Kang orders the survey pits filled to hide his tracks. The workmen uncover a row of soldiers with blue leases.
-Trick: The pay slip tied to his rod gives the date of the last dig. Send a runner to that battlefield and bring its paymaster to stop the collection.
+He asks the hero to pay for a day of digging by a buried army. He promises the first draw from the channel at dusk and the right to judge every farm it reaches.
+True: The master raised a legion three days ago. He must wait four more days. Kang needs the levy to buy water for the living diggers who must start without him.
+Yes: The diggers drink. At dusk the channel reaches a single farm and its owner brings the hero a case against Kang.
+No: The crew go home. The spring owners take their picks and uncover soldiers wearing blue leases.
+Trick: His rod carries a dated pay slip. Show it to the farmers. They will lend teams for the wait if the first water goes to their fields.
 
 ## A Partner for the Walk Back
 1 | 1 | beg

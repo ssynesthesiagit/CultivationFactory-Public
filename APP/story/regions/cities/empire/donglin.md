@@ -38,8 +38,8 @@ trades: Stand on a strip of woodland while two men sweep it into your dowry, the
 # Powers
 ## Broom Tenants
 a guild of witnesses | boundary testimony | Lu Jinpu | 4
-A hall hires one sweeper and its neighbour hires another. Both follow the same leaf along the fronts of the halls. A buyer who has paid to stop them gets two thumbprints on a drawing of the ground and the right to call both men in court.
-Secret: The elders want the ground under Chuntao's hut. Jinpu can keep it in his daughter's dowry if the Tree Tailors will identify the oak over her roof as her mother's wedding tree. He is giving their climbers free testimony whenever a cousin disputes a fee.
+A hall hires one sweeper and its neighbour hires another. Both follow the same leaf along the fronts of the halls. A buyer who has paid to stop them gets two thumbprints on a drawing of the ground and the right to call both men in court. Tree Tailors can call them for nothing.
+Secret: The Lu timber cousins want the county survey and the elders want the ground under Chuntao’s hut. Jinpu gives the Tree Tailors free testimony. If they call the oak her mother’s wedding tree the plot stays in his daughter’s dowry.
 Against: Moss Marriage | Yao sells the same hunting strip with successive marriages and leaves the sweepers to answer to both sets of in-laws.
 With: Tine Advances | Gai pays the witnesses to draw every disputed boundary on land offered to the bank. He keeps both drawings when they disagree.
 
@@ -81,18 +81,18 @@ With: Tine Advances | Gai pays for early word of a wedding so he can buy the rig
 # Tables
 
 # Goings
-- A bride has paid both sweepers to stop and is waiting for her father to take his foot off the leaf.
+- Wood governs descent. A daughter holds a living twig while the witnesses walk the edge of her dowry.
 - At High Sleeves a line of cousins pass a coat up to the top branch and send it down again for a wider seat.
 - A deer taller than the ferry shelter has brought its bowl back with the turnips picked out.
 - The barge from Neck Jade has unloaded forty little boxes and a clerk is asking the boatman to account for the weight of the wrapping.
 - Two guards are trying to roll a detained wine jar from the Black and White Inns out of reach of a thirsty wedding party.
 - A Ximen settler has set up a tea shop on his own table in the queue for the furniture sheds.
 - On one of the prefect's two free moving barges a woman sits in her doorway watching the neighbours change.
-- A groom at the Moss Table has been sitting with his arm round the wrong branch since the wind turned.
+- A bailiff collects the leaf rent on a stump worn hollow by generations of men sitting down to count.
 - Three apprentices are carrying an empty sleeve from shop to shop to find the tailor who can remember the arm.
-- A plum has fallen upwards into a man's hat and is asking him very kindly to lie down.
+- A guest steps over a fallen leaf till his host has had a chance to say whose it is.
 - At Oak Mouth a merchant has just heard his great-grandfather's offer accepted and has gone to find out what it was.
-- A guard in the hunting party carries a brush and a pot of ink to mark the place where each deer was standing when it fell.
+- A boundary man swears a tenant planted the oldest tree. At dinner his own branch has left a gap the width of his shoulders.
 
 # Schemes
 ## The wedding coat sold by the sleeve

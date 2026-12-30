@@ -236,7 +236,7 @@ At supper each passenger names something they lost. Choose one thing the captain
 ## The dry side of the face | first light
 The pool has drained through a grate. On the boards where the boat lay is the print of a keel in black slime. Akinari has set down a basin of warm water with a cloth floating on it.
 Ask the captain to dismiss the crew for the night and say her full name one last time. Akinari then asks who is beneath the mask. Answer with the wearer's name and return the wood to win a place. Answer as Tsugumi again and lose the place and the sight of one eye. The captain will see through it for life.
-- A young oarsman kneels in the mud and asks {name} to release him from the oath to serve the captain tattooed over his heart. He wants to go home and marry. His intended shows the matching oath on her arm. She promised to work out his years if he left early and has three winters of towing ahead of her if he goes.
+- A young oarsman kneels in the mud and asks {name} to release him from the oath to serve the captain tattooed over his heart. He wants to go home and marry. His intended shows the matching oath over her heart. She promised to work out his years if he left early and has three winters of towing ahead of her if he goes.
 - Tsugumi asks {name} to hand her mask to the man on shore. He is her brother and has promised to burn it so she can rest. Akinari says only a mask returned intact to the house earns a place. The brother holds out both hands. The captain has begun to close the wearer's eyes.
 + In the basin {name} sees their own face at the age when they first wished to be somebody else. The person who made them feel that way is in the crowd. Tsugumi offers to speak to that person for them and say everything they could not say then. To let her speak they must answer once more as the captain and surrender an eye.
 
@@ -299,6 +299,6 @@ Its rule: When the curtain falls the lodger bows from the bed and helps the last
 - The old lord lives. He wants the pearl under his wife's tongue and has promised {who} half its value for the ashes. His wife will offer the pearl freely if told the truth.
 
 # Corners
-- The hem bridge: a little rail above the gutter takes the long ends of sleeves while their owners wash.
+- The hem bridge: dancers pin their sleeves to the rail before trying a mask. Some steps lead into the canal.
 - The pin wall: a square of soft pine holds a hundred pins in the outline of a dancer going backwards.
 - At the coach yard a retired singer clears his throat and six pupils waiting under the eaves copy him exactly.

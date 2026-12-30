@@ -19,8 +19,8 @@ trades: Sell a strip of wool by the sleeping man and buy a hot stone to carry be
 # Powers
 ## The Full Width
 a seamsters' guild | the testing of blanket widths | Pei Dongxian | 2
-Each accepted blanket gets six little tufts down one edge where the testers put their feet. A narrow one goes round the ditch again on a pole till somebody offers enough wool to cover the last ankle.
-Secret: Pei wants Wu's supply of worn stone bags to make foot pockets for the narrow blankets. She has offered to take his buckle debt over if he sends her every bag that has begun to scorch.
+Each accepted blanket gets six little tufts down one edge where the testers put their feet. A narrow one goes round the ditch again on a pole till somebody offers enough wool to cover the last ankle. Wu sends the bags that smell of smoke.
+Secret: Pei’s wool kin can cover Wu’s buckle debt out of the bedding allowance when the fort sells them the quartermaster’s place. Each scorched stone bag he sends for foot pockets accepts a night on credit.
 Against: The Warm Bags | Wu charges good felt prices for bags burnt through at the heel.
 With: The Warm Bags | The testers send cold sleepers for stones and the baker lends them flour sacks for patches.
 
@@ -32,11 +32,11 @@ Against: The Full Width | The testers keep stones overnight on a single march fe
 With: The Full Width | The bakers buy wool scraps by the basket and lend the guild their warm loft for cutting.
 
 # Goings
-- A bed hand has rolled off the table and is asking for a seventh tuft.
-- The seventh peg has sprouted a collar full of frozen barley.
-- A recruit is trying to march with a stone inside each sleeve.
+- Fire stones travel wrapped in a soldier’s winter ration of wool.
+- To welcome a stranger put his stone at the foot of your bed.
+- The watch calls the relief of a fort that went over the bank.
 - Three blankets have arrived for testing with the same six men still inside.
-- A baker is matching a buckle to a boot sticking out of the court chest.
+- A guard shares his blanket with a debtor. The barracks call him cousin.
 
 # Schemes
 ## Bread with a waist

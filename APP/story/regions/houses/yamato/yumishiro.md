@@ -301,4 +301,4 @@ Its rule: at the sight of anything falling point first one must strike a brass p
 # Corners
 - The Plucking Stool: a low seat in the reeds where a tame crane stands on the foot of anybody collecting feathers.
 - On the Near Bridge two sisters each charge a copper to choose for an archer who cannot decide which boat to hire.
-- The Stone Bin: a hollow cane ends above a mound of white pebbles with dates brushed on in red.
+- The Stone Bin: each unused shot goes in as a white pebble. On quiet days the captain listens for gaps.

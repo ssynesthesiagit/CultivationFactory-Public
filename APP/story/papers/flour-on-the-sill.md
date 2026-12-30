@@ -16,7 +16,7 @@ Second hand. Pull the common rope off with a hook. No marks. Where will you be s
 
 Third hand, supplied by the examiner. I have told you since before you bored the hub. Give each house its own rope and let the woman on nights sleep at home.
 
-Full marks. Learn this by heart.
+Full marks. Learn this by heart. A pupil who gives the answer for the east roof on the west roof will pay for both.
 
 ## To the man who bored the hub | windblown letter
 Lies: ladder, Fengkou | house
@@ -26,7 +26,7 @@ I cut it into the wood for you this morning because you are never here when I ge
 
 When I pulled the brake for a trial I saw the end of the loft beam turn in its hole. My sister sleeps up there with her head right against that wall. She said she could hear mice chewing. I took her outside and showed her how big a mouse it would take.
 
-Leave your answer under the eye of the spare stone.
+Leave your answer under the eye of the spare stone. The men up here know who taught you to tie a rope. I want to know who taught you to listen through one.
 
 ## For six places at supper | relief account
 Lies: ladder, Heitan | temple

@@ -3,24 +3,24 @@ Then what the tag says, and what may be wrong with it. One of those is drawn eac
 
 ## Wash the black sand
 The Black Beach | 5 | 1
-The furnace needs the heavy grains from forty baskets of black sand before the tide turns. Wash each basketful in a pan and send whatever settles at the bottom to the furnace.
-- What stays in the pan today is teeth, very worn ones, and all of them from the same mouth.
-- The sand runs out of the pan uphill. It has been going back toward the bay since the autumn, a grain at a time.
-- Somebody has stood on this beach in the night and has written the names of today's washers into the wet sand, spelled correctly.
+The smith wants forty baskets of black sand washed before the tide turns. Send him the heavy grains. Keep each washer's share separate. He stamps the best washer's mark inside the sword guard.
+- The same worn teeth keep settling in the pan. A dead washer wants his last shift counted for his family.
+- The grains run uphill towards the washer who gave the beach his first blade last autumn. He needs it back for a duel.
+- A sword comes up bearing the oldest washer's crest. He offers his pension to bury it upright where his brother stood guard.
 
 ## Tread the bellows
 The Great Furnace | 8 | 2
-The furnace needs two people at a time to work the bellows. Keep treading one foot after the other as long as the singing lasts. Whoever stops pays for letting the fire die down.
-- The board on the other side goes down a little before anybody has stepped on it.
-- The furnace breathes by itself, and the bellows only keep it from noticing.
-- One of the swords in the charge has not melted. It stands upright in the fire and turns toward whoever is treading.
+The singers at the Great Furnace set the pace for two on the bellows. Keep step till the song ends. Whoever lets the fire fall owes the smith the iron.
+- The far board dips early. A dead singer is keeping the beat he learnt before the House shortened the rest.
+- The fire draws breath on its own. The singers know the verse that puts it back to sleep and want their wages first.
+- An old blade turns in the charge towards the pupil whose family pledged it. It wants a release before it melts.
 
 ## Sweep the ash from the Upper Wall
 The Upper Wall | 4 | 2
-The Upper Wall needs clearing of ash before sunrise. Tie yourselves together and sweep from the east corner to the west. Look closely at the ash before you push it over the edge.
-- There are footprints in it, bare ones, coming up to the wall from the mountain side, and none that go back.
-- Somebody has swept already. The broom is still warm at the handle, and the strokes go the other way.
-- The guards of the night are asleep standing up, all of them, with their mouths open, and the ash has been swept into them.
+The night guard must show the Upper Wall clear at sunrise. Tie yourselves together. Sweep east to west. Leave any track coming up the mountain for the officer to measure against his own foot.
+- Bare prints match the officer's. He was carried down asleep last night and has ash between his toes.
+- A warm broom has swept west to east. A guard is hiding the trail of a pupil he let go home.
+- The guards sleep standing. Each has a mouthful of ash. The youngest wrote a warning in it before he slept.
 
 ## Carry the soup down to the gate
 Foot of the Slag Stair | 4 | 1
@@ -45,24 +45,24 @@ House Shiomi is expecting a sealed letter at the boundary post on the Ridge Road
 
 ## Count the hostage's visitors
 House of Ash | 5 | 1
-The House of Ash needs a record of everyone who visits the hostage. Sit at the gate of the guest wing with a brush and write down each visitor's name and the time they leave.
-- By evening nine have gone in and eleven have come out.
-- Nobody comes. She has set out tea for whoever is counting, and has something to ask that must not be written down.
-- Everything on the list from yesterday is false, and it is signed with the name of the one who is sitting here today.
+Count the hostage's visitors at the guest wing. Record each name as the guest leaves. If the numbers differ at dusk the House must explain to her father who stayed the night.
+- Nine entered and eleven leave. Two maids have put on their own clan colours to go home with the visitors.
+- Nobody comes. She serves the watcher tea and asks what gift would oblige the House to let her visit a sick friend.
+- Yesterday's watcher signed today's name. He has gone to take his brother's place at a duel and needs a witness here.
 
 ## Feed what lives in the ninth pool
 The Bath House | 3 | 2
-Whatever lives in the ninth pool at the Bath House needs feeding. Throw in a bucket of fish heads from the edge without kneeling down. Count to twenty and leave.
-- It has sent the bucket back, with a comb in it, and the comb belongs to somebody in the dormitory.
-- It is sick. It lies on the surface and lets itself be looked at, and there is a harpoon in it with the crest of the House.
-- It has learned to count, and gets to twenty before the one with the bucket.
+The ninth pool gets a bucket of fish heads before the disciples bathe. Feed it standing up. Count to twenty and leave. The last pupil who knelt promised it a share of supper for life.
+- It returns a comb. The owner in the dormitory has been feeding it hair instead of fish and wants the proof burnt.
+- A House harpoon sticks out of its back. The captain promised the lord a clean kill and has come to fetch his iron.
+- It counts to twenty first. It wants the bucket carrier gone before the pupil who owes it supper comes to eat beside it.
 
 ## Bring the grave list up to date
 The Shrine Below | 5 | 1
-The shrine needs its list of graves brought up to date. Match the tablets to the pegs and write a new tablet for each person whose peg is empty. Write neatly.
-- There is a tablet for somebody whose tag was taken down this morning, and who said good day.
-- For three years nobody has been added. The mirror shows a second row of tablets, which goes a long way back.
-- One tablet has been turned to the wall. Behind it lies a finger, wrapped with care, and a note: the rest is coming.
+Match the grave tablets to the empty pegs before the families bring rice. Copy each name clearly. The shrine keeper must know whose news to give through the shut doors tonight.
+- A disciple greeted you this morning under a dead man's name. He wants the dead man's mother to keep drawing rice.
+- The last three years of names appear only in the mirror. The keeper wrote them there to hide the losses from visiting parents.
+- Behind a turned tablet lies a finger. A retainer sent it in apology. His family want his name back while he lives.
 
 ## Stand guard at the shut gate
 The Shrine Below | 9 | 3
@@ -80,17 +80,17 @@ The lord wants everyone in the street to see he has rice. Escort all nineteen sl
 
 ## Test the thin ice of the slag
 The Upper Wall | 8 | 3
-A thin crust has cooled over the hot slag on the way to the lookout. Two people must go ahead with poles to test it and mark the safe places with flags.
-- There are flags already, very old ones, and they lead by a way that nobody has thought of to a small door.
-- It holds everywhere, except in front of whoever has the heavier conscience. It is always the same one of the two who breaks through.
-- Under the crust the red has gone out, and somebody has cut steps into it, broad ones, with a railing.
+Two disciples must test the slag crust with poles before the lookout changes. Plant a flag wherever it will take the weight of a guard in armour. Both must walk the marked path home.
+- Old flags lead to a small door. A family of runners has kept this way open for the lord's children since the last siege.
+- The crust breaks under the same disciple each time. He carries the iron weights his teacher forbade him to take off.
+- Steps under the crust lead to a rail. The old lookout grips it still. He was promised relief when the fire went out.
 
 ## Patch the roofs of the buried quarter
 The Ashfall Quarter | 5 | 1
-Somebody has fallen through a roof into a kitchen in the buried quarter. Take boards, nails and a rope to patch the roofs while the ash is still slipping.
-- The boards have been taken off from below, one by one, and stacked.
-- From one of the kitchens somebody hands up the nails.
-- An old man asks them to leave one hole open, on account of the smoke, and offers for it what he has saved up in sixty years.
+A man fell through a buried kitchen roof. Patch the roofs before the next ash fall. Tie a rope round the first worker down. The families want their hearths left open to the sky.
+- The dead have stacked the boards below for their boats home.
+- A living cook hands up nails. He has fed the buried street for years.
+- An old man offers sixty years of savings for a smoke hole above the stove where his wife still cooks.
 
 ## Read the arms of the dead
 The Reading House | 4 | 1
@@ -115,10 +115,10 @@ The retainers need someone to teach nineteen children to fight with wooden sword
 
 ## Hold the net for the mountain's children
 The Mountain Cells | 6 | 2
-When the wind blows from the south, little red creatures come out of the vents in the Mountain Cells. Catch them in a net and put them back without hurting a single one.
-- They run up to whoever is afraid and hide in the sleeves. They are afraid too, and it is of something that is coming after them.
-- One of them has a jacket on, very small, with a grey cord.
-- Somebody has been selling them in the town as hand warmers, and three have been brought back dead and have to be counted among the living.
+The keeper promised the mountain its little red creatures back by dusk. When the south wind drives them from the vents, catch them in a net. Count them before they go home.
+- They hide in the sleeves of frightened pupils. A hunter has learnt to find them by asking who is brave enough to bare both arms.
+- A tiny jacket has a grey cord. A guardian wants the wearer returned to the cedars.
+- A trader sold them as hand warmers. Three came back dead. He offers live coals wrapped in cloth to make up the count.
 
 ## Carry a disciple home
 Whitenets | 9 | 2

@@ -3,7 +3,7 @@ name: Bu of the Lent Children
 order: clan
 size: middling
 line: The Bu keep rival kings at peace by raising each other's children. You could grow up calling five tyrants uncle.
-creed: We send our children to live with the rulers most likely to attack us. Their children come here and we treat them like royalty. You'll help a homesick guest write a letter before they can even read one. Later you'll learn to carry a whisper on the wind clear across a river. Whose voice would you most like to hear tonight?
+creed: They send us a prince. We send them the child most likely to know when he's homesick. Our Air pupils can carry a whisper across a river. Your work at first is to find out what he'll call his mother when he wakes. The book gives the court word. Try it on a crying boy and see.
 law: Make a promise in two languages and you owe it in full twice.
 trial: Stand between two enemies who speak different languages. Get them safely through dinner together. You'll earn the right to swear loyalty to the Bu, a travelling coat, a bed beside a guest and the job of carrying letters.
 host: a small elegant man with a high forehead and gold rings in both ears
@@ -21,33 +21,33 @@ wants: books
 3 | 65.2 47 | three days upriver by the antler barges from Donglin
 Mistress Qu Zhaolan | A grey-eyed woman of sixty in a gown sewn with foreign coins. She has met every boat for thirty years and can greet a passenger in nine tongues. | Her son went upriver wearing a prince's coat. She knows he married and has children. She will pay a year's earnings to learn the name by which her grandchildren know him.
 Three days above Donglin the river narrows until the barges pass within hailing distance of either shore. In Two Beds each household keeps a second bed ready for the stranger whose passage the other bank refuses.
-- On the morning a guest leaves, neighbours bring small things from home for the guest to give away abroad.
+- They air the bed of the last king of a country now divided between two uncles.
 - Boatmen will carry a child's first letter free and bring back the reply sewn into the lining of a hat.
 - A bride coming downriver hears the names of her husband's family called out from the bank until she can say them herself.
 
 # Places
 - house | Bu of the Lent Children | Beyond a grove of oaks stand the roofs of nine countries. An avenue of pear trees leads from the river to a hall wide enough to receive two courts at dinner.
 - start | The Inn of the Second Bed | Candidates share a room with somebody whose language they have yet to learn. Each bed has a little painted book of the things a traveller most often needs.
-- gate | The Landing of Farewells | The stone steps are broad enough for a family to follow a departing guest down to the water. Here the candidates meet the people they must take to dinner.
+- gate | The Landing of Farewells | On broad east steps under a roof of living Wood candidates meet their dinner guests. Each cuts a twig to measure the other for the journey home.
 - market | The Toy Exchange | Here parents can buy the toys they hear about in letters from abroad. A potter makes sets of dolls from portraits so that children coming home may know their kin.
-- hall | The Hall of Five Uncles | Five full-length portraits hang above the carpet where the Bu give out journeys and hear complaints. Each ruler has painted himself with the little girl he brought up.
+- hall | The Hall of Five Uncles | Five uncles painted on silk point to their countries. A Steppe guest must stand under the horse till a chair is found.
 - mat | The Guest Wing | A low partition divides each pair of beds. A homesick guest can speak through the carved flowers in the wood to the new retainer sleeping on the other side.
 - books | The House of Dictionaries | Each book begins with the words a nurse says to a child. At the back come the titles of the court and the terms on which a hostage may leave it.
 - chamber | The Wind Gallery | For twenty-five merit one can spend the night between two high windows where the valley wind blows hard enough to sustain a seated body a hand above the floor.
 - ring | The Envoys' Lawn | On this stretch of turf by the river the escorts settle quarrels before their masters sit down together. Both banks have a fine view of the fighting.
 - yards | The School of Accents | The practice walls turn a pupil's voice back to their ear. A teacher from the country in question stands at the far end and listens for the sound of home.
-- kitchen | The Farewell Kitchen | Cooks raised in nine countries prepare the food for the last dinner at home. At dawn they pack a second helping of everything the departing child liked.
+- kitchen | The Farewell Kitchen | Cooks from nine countries pack the child's favourites at dawn. For the Cousins they save a pear. Bu Nanzhi can slip its whole skin back on.
 - more | The Tree of Absent Kin | The family hangs its dead in their best clothes in a great oak above the river. The bough nearest the landing is kept for those who die away from home.
 - more | The Letter Boats | A fleet of light boats rides at anchor beneath the family tree. At any hour one lies ready with a fresh crew for news that must travel faster than a barge.
 
 # People
 - host | Bu Shiyan | The Landing of Farewells | A small man of fifty with rings of foreign gold in both ears. He bows in the fashion of the visitor's court. | His first guest starved herself rather than eat with the man who killed her husband. He keeps a list of blood feuds and needs a name for every empty seat.
-- clerk | Bu Nanzhi | The Hall of Five Uncles | A dark, broad woman of thirty-seven who reads out journeys with a finger on the map for the youngest travellers. | Her twin went abroad in her place. She has been giving the fastest boats to anybody who will bring back a true account of her sister's health.
+- clerk | Bu Nanzhi | The Hall of Five Uncles | A dark, broad woman of thirty-seven who reads out journeys with a finger on the map for the youngest travellers. | Appointments lets the Cousins choose tutors wherever a Bu pear goes bare. She keeps her twin's old knife sharp. Her sister still teaches at the disputed court.
 - judge | Bu Huanting | The Hall of Five Uncles | A man of seventy with a beautifully trimmed beard. He asks leave before changing languages even with his own children. | He promised his wife twice to bring their sons home. One came back. He has given the other boy's foster father every field he owns and now the man wants his seat.
 - inn | Jing Yanshu | The Inn of the Second Bed | A red-haired woman of forty-six with very long hands. She teaches signs across the breakfast table before she brings out the tea. | She came here as a hostage's nurse. Her charge is now a general and has ordered her to draw a plan of the landing. She wants help sending him a refusal he will respect.
-- mate | Mou Jinzhi | The Guest Wing | A slight girl of sixteen who draws quickly and well. She keeps a portrait of each guest inside her coat. | Her parents were exchanged as children and stayed abroad. She wants to earn a journey to their first home to learn why neither will go back.
-- mate | Sui Zheren | The Guest Wing | A young man of twenty-three with a boxer's flattened ear. He sings in a very high clear voice when the guests cannot sleep. | His brother was sent away for fighting a guest who struck him. He wants to win the right to challenge that guest on the lawn.
-- mate | Pan Yuegui | The Guest Wing | A woman of thirty-one who walks with a cane. She takes the stairs slowly enough to let the oldest guests set the pace. | Her wife teaches at a hostile court. She has learnt its language from letters and needs somebody to teach her how to say the words aloud before they meet again.
+- mate | Mou Jinzhi | The Guest Wing | A slight girl of sixteen who draws quickly and well. She keeps a portrait of each guest inside her coat. | Her parents stayed abroad. In every portrait she gives their ears to the visiting kings. The marriage office has asked for the whole collection.
+- mate | Sui Zheren | The Guest Wing | A young man of twenty-three with a boxer's flattened ear. He sings in a very high clear voice when the guests cannot sleep. | His brother struck back at a guest. The Bu entered it as lower Sound practice to spare him exile. Now nobody will take him for an interpreter.
+- mate | Pan Yuegui | The Guest Wing | A woman of thirty-one who walks with a cane. She takes the stairs slowly enough to let the oldest guests set the pace. | She speaks her wife's tongue with a servant's accent by choice. It was the cook who taught them both. She has lost her place at the envoys' table.
 - master | Bu Jingshuang | The School of Accents | A woman of sixty-two with a magnificent deep voice and a broad scar where a sword cut through her cheek. | She once gave the order to retreat in an enemy commander's voice. The men she saved have asked her to do it again against the army her daughter commands.
 - master | Bu Xunfeng | The Wind Gallery | A very lean man of forty-eight with a sailor's rolling walk. He makes room beside him for anyone afraid of heights. | A poor cousin sent to guard the border, he learnt to bring boats upriver against the wind. He wants that lesson in the family books under his foreign teacher's name.
 - master | Rong Caiwei | The Letter Boats | At eighty she still threads a needle at arm's length. Her people have sewn the travelling coats for twelve generations. | She can follow a thread of her own qi to any coat she has sewn. One of the lost children is close to home and she wants a boat to go looking.
@@ -89,7 +89,7 @@ At the family table Bu Lingyi seats {name} beside the youngest guest. She tells 
 The School of Accents | Way of Sound | 13
 She has a pupil learn a lullaby from a nurse. Then the nurse goes outside. The pupil must pitch the last note so the nurse can hear it through the wall without waking the sleepers within.
 Takes: Somebody who learnt the right way to say a dead man's name before telling his people.
-Says: "I heard you try it seven times on the stairs. Come inside."
+Says: "Seven tries. On the last you sounded like his mother."
 Forbids: Calling a child in the voice of an absent parent.
 Leaves: She sings the pupil's first song back to them in the accent they had when they came.
 
@@ -97,7 +97,7 @@ Leaves: She sings the pupil's first song back to them in the accent they had whe
 The Wind Gallery | Way of Air | 11
 He floats a paper boat in a basin between the windows. Against the strong wind a pupil must fill its sail from the other side without spilling a drop over the rim.
 Takes: Somebody who gave a place under cover to a passenger who was too ill to row.
-Says: "Your boat came in an hour late. I can give you back that hour."
+Says: "East wind. Now put your mouth to the cut end of the twig."
 Forbids: Taking the wind out of the sails of a boat carrying the sick.
 Leaves: He walks the pupil to the landing and gives them a fair wind to the first bend.
 
@@ -105,7 +105,7 @@ Leaves: He walks the pupil to the landing and gives them a fair wind to the firs
 The Letter Boats | Way of Qiweaving | 14
 She lays a thread of qi along a seam and puts the pupil ashore with the coat. They must keep the thread unbroken between them until her boat is out of sight.
 Takes: Somebody who found a lost guest by following the scraps of silk caught on the thorns.
-Says: "I have a finer thread. I shall teach you to feel when it pulls."
+Says: "Beginner's work, they say. Let the envoy tie his own breath."
 Forbids: Following the thread to a grown guest who has asked to be left alone.
 Leaves: She opens the seam of the pupil's coat and cuts the thread by which she could always find them.
 
@@ -113,7 +113,7 @@ Leaves: She opens the seam of the pupil's coat and cuts the thread by which she 
 ## The price of a second promise
 The Hall of Five Uncles | 4 | 1
 A boatman's wife has come to take him home after a year's service. He made his promise in two languages, so the court counts it twice and says he owes another year. Settle his debt before the court rises to earn the silver clasp.
-- His wife taught him the second language. She admits she told him the words meant that his year was up.
+- The second tongue is his wife's. She offers to take the extra year herself. The clerk asks who taught her.
 - The second promise was made to a dying captain. His crew want the year divided among the twelve of them.
 - He gave the second year freely to bring his sister home from service. His wife will take her place if the girl may go to school.
 - Across the river a year of service ends when the ice breaks. The boatman has seen two thaws since he swore.
@@ -121,7 +121,7 @@ A boatman's wife has come to take him home after a year's service. He made his p
 ## The return of a prince
 The Landing of Farewells | 6 | 2
 The Bu must return the prince they raised to his father's envoys and get a daughter of their own back from the envoys' barge. To sit as an Elder, persuade both to go and make the exchange before the armies break camp at dusk.
-- The prince has married the ferryman's son. The envoys will take both men if the prince gives up his claim to the throne.
+- The prince greets the boatmen in a stable accent. The envoys want the tutor's name before they'll lower a plank.
 - The Bu daughter is the only person her foster mother still recognises. The old queen has come aboard in her bed.
 - The envoys bring two daughters. One is the servant sent to keep the other company. The palace claims the servant for life.
 - The two young people exchanged letters for years and promised to marry. They demand a wedding on the landing before either will leave.
@@ -161,21 +161,21 @@ The judge hears the charge first in the tongue of the accuser and then in the to
 ## A word for a father
 The House of Dictionaries | 3 | 1
 A young envoy called his foster father by a word the court took for an insult. Find its meaning in the tongue of his childhood for {master} before the old man disowns him at dinner.
-- It is the name a child gives the man who carried him out of battle. His father ran that day and knows who earned it.
+- The palace version means mule. On the grass it's the man you trust to hold your horse through a fight.
 - It means a father who buys his children. The envoy has brought the bill of sale and wants it read aloud.
 - Only the nurse knows the word. She will explain that it means beloved if the old man acknowledges her own son as well.
 
 ## The other half of a letter
 The Letter Boats | 4 | 2
 Somebody cut the last page off a pledge of safe passage. The escort refuses to sail without it. Recover the missing page for {master} before the foreign garrison closes the river to returning hostages at sunset.
-- The last page names the one man who must stay. He is holding it over a lamp and asking for a place on the boat.
+- A tutor used it for a brush lesson. Each new hand has extended safe passage to a different enemy.
 - A hawk took the page to the garrison. Its keeper will return it if the Bu take his family downriver before the fighting.
 - The page is sewn into the captain's sleeve. He knows the pledge expires at noon and wants the crew to sail in ignorance.
 
 ## The guest in the oak
 The Tree of Absent Kin | 5 | 2
 A foreign court wants the body of its old nurse sent home before her lord's funeral tomorrow. The Bu hung her in the family oak. Help {master} get her down from the oak before the funeral barge sails.
-- The nurse married into the main line. Her husband will let her go if he can travel with her and stay at her grave.
+- She drew a Bu nurse's wage under a borrowed name. Her own people will know her by a song nobody here sings.
 - Her lord ordered his servants buried with him. The living ones have taken refuge in the branches and will fight anyone who climbs up.
 - Her coffin is light because her sons sold the bones to a collector of foreign cures. He has come to dinner with the court.
 
@@ -183,21 +183,21 @@ A foreign court wants the body of its old nurse sent home before her lord's fune
 ## Pack the travelling coats
 The Farewell Kitchen | 3 | 1
 Two young cousins leave for rival courts at dawn. Sew the addresses of their new homes into their coats before the farewell feast so each can write to the other in secret.
-- Their grandfather has forbidden contact. He will let them write only if a retainer agrees to carry every letter past the border guards.
+- One address is a grazing ground. The post accepts a stable. The cousins suggest embroidering a horse round it.
 - One mother has given both girls her address. She intends to read every letter and send news of troop movements to her husband.
 - The elder wants all letters sent through their banished brother. She fears their hosts will read them and her father will disown her if he finds out.
 
 ## Bring the cook to dinner
 Two Beds | 2 | 1
 A hostage coming home after thirty years has asked for the cook who fed him on his last night here. Find her before dinner. He means to give her the pension his foster father settled on him.
-- The cook is dead. Her daughters disagree about which of them carried the tray and stayed with him while he cried.
+- The cook is on the levy list as a man. A pension will bring the clerk looking for his discharge.
 - She has retired to the other bank. Her husband will row her over if the hostage will forgive him for selling the boy's letters.
 - She refuses to come because she put a sleeping draught in the last meal. The boy had sworn he would never board the boat awake.
 
 ## Get the sisters ashore
 The Landing of Farewells | 5 | 2
 A treaty frees two Bu sisters today. Their foster brother has tied his war boat across the landing to keep them at his court. Get them ashore before his father's fleet arrives to take them back.
-- He needs their testimony that his father broke the treaty first. The sisters will speak if his archers put their bows down.
+- The brother has a foster deed in both tongues. Only the court copy lets a girl come of age.
 - One sister is his promised bride. Her father has already accepted gold from a second suitor who waits on shore with an escort.
 - The sisters trained his soldiers. They know the fleet means to attack the landing and want to turn his boat broadside to defend it.
 
@@ -299,6 +299,6 @@ Its rule: On the first night of rain give up the bed to the newest guest from th
 - He answered every letter in person through a pupil who could carry his voice across water. His mother is deaf. The pupil has come to repeat the answers into the judge's ear.
 
 # Corners
-- Behind the toy stalls a father practises saying his daughter's new name while a doll maker corrects his accent.
+- A prince practises saying no to his uncle in the voice reserved for rain.
 - On a bench above the landing a ferryman teaches two old women to tie their coats in the northern fashion.
 - Beside the last house a path runs along the bank for parents who want to keep pace with a departing boat.

@@ -1,6 +1,6 @@
 # The day nobody left court
 Lands: empire
-True: At Wet Impression a master drew Ink Makes the Court around the debtors and ordered that nobody leave court until a missing seal was found. Rain washed the line down the steps in an unbroken loop. The prisoners walked home inside it. Outside the loop a bailiff saw every prisoner go free. Inside it a bean seller spent the day trying to get out of court. The seal went down a sparrow's leg into the bend of a rain spout.
+True: At Wet Impression a master drew Ink Makes the Court around the debtors and ordered that nobody leave court until a missing seal was found. Rain washed the line down the steps in an unbroken loop. The prisoners walked home inside it. Outside the loop a bailiff saw every prisoner go free. Inside it a bean seller spent the day trying to get out of court. The seal went down a sparrow's leg into the bend of a rain spout. The bailiff's request for a ruling will bring the licence men to the master's door. He will pay well to have the seal back first.
 Together: Both witnesses told the truth. Follow the bird rings washed off the roof to recover the seal.
 Ends: empire, Jade Seal City | Feel inside the elbow of the spout above the first window at Wet Impression. | A sparrow has built on a bed of copper rings. A little square of jade hangs by its cord beneath the nest. | thing Bean Seal: A green seal has a bean cut into its face. It prints a single split bean in wet ink.
 
@@ -12,7 +12,7 @@ On the ninth day at noon I saw all seventeen debtors leave court. I request that
 
 His honour had pronounced the rule in my hearing. I stood outside the black line at the first window. When the rain came the seventeen went down the steps past me in good order and dispersed to their several homes. One bought a melon. I followed him as far as his door and saw him give half to his wife.
 
-I did not lay hands on him. I have seen what becomes of a hand put through his honour's writing.
+I kept my hands off him. His honour has a licence for Ink. Mine allows me to lay hands on debtors. Where the two touch I should be glad of a ruling before I try it.
 
 ## Ninth day, rain | diary
 Lies: empire, Two Beds | inn

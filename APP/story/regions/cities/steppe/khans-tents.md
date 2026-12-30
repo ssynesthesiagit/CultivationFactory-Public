@@ -74,9 +74,9 @@ With: Sleep Track | Yurga brings back names heard from riders who wake speaking 
 # Tables
 
 # Goings
-- The driver of a cart of crystal pears is walking ahead with a rug to put under each stone his ox takes a dislike to.
+- A cart of crystal pears is going round again. The driver wants the last tents to see what their khan gave away.
 - An envoy is offering three strips of silk to anybody who can rub the Great Khan's buckle on a present so he can take it home as accepted.
-- A man riding backwards has been saluting a distant horseman for half a mile and the horseman has just shaken out its wings.
+- A rider asks whose orders will hold if the Saddle comes home full. His mates ride half a mile ahead of him after that.
 - An old beater at the Cut Ends has dated a prince's courtship to two summers before the prince was born.
 - A messenger from Wolf's Side is sitting down to ten helpings of tongue while ten fathers ask where their sons are.
 - A guard asleep on the third baggage cart has lifted his knees to let an embassy carry a model bridge underneath.

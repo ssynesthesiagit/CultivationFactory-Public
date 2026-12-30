@@ -10,7 +10,7 @@ trades: Sell clean ore by weight or rent a yard with a seated view of a rival's 
 - Shrine of the First Apron | Keeper Suganori offers a clean apron to the furnace kami who scorches the outline of the tools she wants brought to her. No mirror may face the fire.
 
 # People
-- Otohisa | The Neighbour's Eye | A fence joiner of 43 with a narrow skull, he shuts one eye when considering a price. | He cut a hole looking into another hole. He offers 4 CC for a sitter who will report which neighbour looks through first.
+- Otohisa | The Neighbour's Eye | A fence joiner of 43 with a narrow skull, he shuts one eye when considering a price. | He cut a peephole for a smith too proud to take lessons from his daughter. Sit there for 4 CC and tell him which hand she lifts first.
 - Rurihane | The Red Hem | The wash mistress is 55 with red calves and an easy laugh that stops when the scales come out. | Her skirts have gained weight since the filings went missing. She gives a silver for a careful hand to unpick one seam over clean paper.
 - Suganori | Shrine of the First Apron | This thin keeper of 72 has a grey fringe and holds his palms out to feel a visitor's warmth. | The latest apron shows a woman's comb among the tongs. He offers a winter coat to a cutter who can make the shape in iron.
 - Chikaho | The Button Bowl | A cook of 30 with a round scar on her chin, she sorts the nails by length between servings. | A silver needle followed the stone today. She offers ten meals to a smith who can explain what sits inside the silver.
@@ -34,7 +34,7 @@ With: The Sliding Knots | A strip of planed wood makes a clean edge for scraping
 # Goings
 - Two neighbours looking through the same knot have agreed to take turns blinking.
 - The cook has laid out enough nails from breakfast to mend a stool.
-- A washer is walking sideways to keep a string of buttons out of the water.
+- A washer tips his day's sand back in. The smith said it would do.
 - The apron cutter has brought a wooden comb to the shrine in a pair of tongs.
 - A yard owner has asked for a refund because his neighbour took up work sitting down.
 

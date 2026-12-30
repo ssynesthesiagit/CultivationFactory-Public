@@ -1,7 +1,7 @@
 # City
 name: Uttarmath
 size: town
-trades: Buy a wardrobe that fits in a sleeve and sell the spare half of a deep breath.
+trades: Thin men sell half a breath here. Their spare clothes fit up a sleeve.
 
 # Places
 - The Passing Bay | In the hollow left by a removed oven two people may pass abreast. A copper reserves the recess for a funeral or a meeting of estranged friends.
@@ -36,7 +36,7 @@ With: The Oven Heirs | The bay is the only place where a keeper can get a long b
 - A diner has applied in writing to have the last mouthful again on the way back.
 - A reader reaching the foot of the stair has found a conclusion tucked into his collar.
 - The night porter has sneezed into a feather and woken the entire east row.
-- A woman in the bay is waiting for permission to change her mind about turning round.
+- A woman has spent her spare breath telling the College what she thinks of thrift.
 
 # Schemes
 ## Grandmother's night out

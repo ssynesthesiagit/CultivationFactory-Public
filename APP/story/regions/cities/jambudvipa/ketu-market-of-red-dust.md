@@ -1,7 +1,7 @@
 # City
 name: Ketu-Market of Red Dust
 size: town
-trades: Buy the right box for an heirloom or sell a clear memory of the day it was shut.
+trades: Blades come here for dead owners. Box makers charge extra for a false bottom.
 
 # Places
 - The Hinge Theatre | Buyers sit behind a curtain and identify family chests by the sound of opening. A copper buys three attempts and a pinch of grease.
@@ -36,7 +36,7 @@ With: The Copper Ears | The joiners supply practice hinges and receive the first
 - Two widows have recognised the same creak and are asking to see one another's husbands in paint.
 - The baker is rubbing a disputed crest off a tray of cakes with the heel of his hand.
 - A parakeet has put an entire row of witnesses on their feet by imitating the lunch chest.
-- A joiner has fitted a new case so closely round a cup that the buyer drinks from both.
+- A sword has recognised the voice of the man who buried it. He sells boxes now.
 
 # Schemes
 ## The lid that said mother

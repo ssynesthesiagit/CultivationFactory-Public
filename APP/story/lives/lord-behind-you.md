@@ -7,7 +7,7 @@ Shape: Play the rehearsal first with all the ranks upside down. On the day itsel
 Counts: bows
 
 ## 1. Duck on Foot | 0 | 54
-Day: Wring out the lining and put it on. Waddle behind a man whose back you can see through the holes where the plates used to hang. When he stops you must stop too. Ducks like to come along for the rice that drops out of the seams.
+Day: Wring the lining out and get inside. Stop when the back ahead of you stops. If he goes on into the ditch follow him down. His grandfather followed yours into much deeper water. Every duck in the ditch knows there's rice in the seams.
 May: Break a practice file at the ponds by calling a wet foot and have even the front man show the bottom of his shoe.
 Task: A veteran at the Last Step has a wooden heel that floats. His pupils all lift the wrong foot when he goes under. Walk beside him in the ditch and keep that heel down with your toes while he shows a captain how to retire. | Dexterity | The captain makes a dry retreat and salutes you across the ditch. | The heel sails away with half the class in pursuit. | 1
 Task: Tsuyone puts a stone in the bottom of a helmet. A young retainer must learn to look down at a fallen friend without tipping it out. Lie in the road and find something to say that will make him lower his eyes alone. | Charisma | He asks you to stay down while he teaches his brother. | The stone takes a chip out of the paving beside your ear. | 1
@@ -22,7 +22,7 @@ Case: A woman empties a sack of egg shells out of her helmet. She can tell by th
 Falls: Turn your back on the capital to get out of a practice ditch and the veterans give your coat to the next swimmer.
 
 ## 2. Lord for an Hour | 4 | 119
-Day: Climb on a tub. Somebody lends you a fan and explains what a wretched season your tenants have had. Spend an hour finding out what the men behind can see when you give an order. Most can see the back of a very tall hat.
+Day: Stand on a tub with a borrowed fan. Order a halt. The last man keeps marching into the fellow in front. You can spend the hour learning how to reach him over the hats or let him spend it apologising for a fault nobody will name.
 May: Wear a house's practice crest inside the Turning Column and order its hired file to repeat any part of the walk at your pace.
 Task: Kutsuno Tamekichi sends a line of men with hats a finger taller at every place. Your fan vanishes by the fourth hat. Find a way to pass a halt down the line before the last man steps off the end of the practice bridge. | Intelligence | A ripple of lowered brims brings the rear up neatly. | Six men step into the dye yard and come back purple. | 2
 Task: A real lord watches from behind a blind. His sword arm was broken last winter and he can barely lift a fan. Work the whole drill with a brick hanging from your elbow while his surgeon watches the blind for signs of movement. | Constitution | A fan stirs at waist height behind the blind. | The surgeon orders a chair and the house dismisses its foot escort. | 2
@@ -52,7 +52,7 @@ Case: A commander wants to learn the little turn with which his enemy spared him
 Falls: Perform a pupil's private mistake for a paying audience and the next blind opens on an empty stool.
 
 ## 4. Maker of a Halt | 25 | 152
-Day: Put a stool where the first man will have to stop. Walk back to where the last man will be when he does. Buy the use of every privy in between. A baker can retire on the price of a good halt outside his shop.
+Day: Buy the use of all the privies between the first man and the last. Place the stool for the halt. The old standard bearer will walk on until you ask him to stand guard over the baker's back door. Even then he takes the pole in with him.
 May: Fix a rest on the public approach for two visiting houses and have the hired walkers clear a side lane for traffic during it.
 Task: A fire captain wants a straight run to the water through a file of pikes. Give him a trial with a full tub while the men practise opening a gap. He insists on starting from whichever end you turn your back on. | Wisdom | The pikes lift ahead of the splash all the way through. | A bucket hangs from a point and the captain takes the lane. | 3
 Task: A sandal maker has laid out his wares where two files must turn together. Measure the sweep with his longest pair on your feet and talk him through moving his stall an inch at a time while he still has passing trade. | Charisma | He chalks the turn for you every morning. | A rear rank takes the awning away on its hats. | 2
@@ -67,7 +67,7 @@ Case: A house arrives with its own followers from home. They have walked for wee
 Falls: Sell the same halt to houses sworn to draw on sight of one another and the walkers put your stool in the pond.
 
 ## 5. Empty Armour at the Bridge | 41 | 88
-Day: The armour stands at the castle end for practice. You get inside. Through two slits a whole town comes towards you in its best clothes. Afterwards you go round behind the shops to see what had to be taken down to let it through.
+Day: Get inside the practice armour. Watch a whole town come over the bridge through two slits. Behind you a man in plain clothes makes a little cough. Run the town through again. Your lord has been writing to that man's house for years without a reply.
 May: Set the order of the hired files across Hoshigura for the year's crossing and close the market approach to carts from the first salute to the last.
 Task: The bridge count comes up twenty shoes short in a rehearsal. A cobbler swears he fitted every foot. Watch the reflections under the rail with him and find the point where a file of veterans begins to step exactly in another file's tracks. | Wisdom | The second file steps wide and earns its hundred days. | The steward strikes ten veterans off the rice roll. | 3
 Task: A man inside a grand helmet has fainted standing up. His neighbours hold him upright for fear of spoiling the salute. Get the heavy face off from inside your own narrow field of view while the front rank bows low enough to cover you. | Dexterity | He takes air and teaches the whole rank how to kneel round a casualty. | The helmet rolls up to the warden with a wig still in it. | 2

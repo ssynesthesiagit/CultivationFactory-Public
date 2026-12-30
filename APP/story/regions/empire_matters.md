@@ -5,11 +5,11 @@ drawn, and comes out when the matter turns.
 # The first evening
 
 ## A barge has come down the canal with nobody aboard and its cargo still warm: forty sacks of steamed rice. The hungry candidates want to eat it. Auntie Gao sets out one bowl at the inn door. She offers the first taste to {name}, who came in last and has no friends here. For it she offers a free bunk until the trial. If nobody tastes it, the rice goes into the canal.
-- The rice is good. The crew lie under the sacks, and they were alive when it was loaded.
+- The rice is good. Under it lie the crew, alive when loaded. Whoever takes the first bowl accepts delivery for the levy kitchen and must account for every hand.
 - It is an offering, cooked for whoever lives under the lock, and something is on its way up the canal to see where it has got to.
 
 ## Bunk nineteen has been sold twice, to {name} and to a broad bargeman who lies in it already with his boots on. Behind the lodging counter Auntie Gao knots the purse shut. She has counted the money once. One of the two sleeps in the yard, in the rain, and gets a copper back. The bargeman says that he will play for it, fight for it or share it, and that {name} may choose.
-- Somebody died in bunk nineteen this morning. The bargeman knows it and has kept it to himself, and since noon he has been hoping that he would lose.
+- Somebody died in bunk nineteen this morning. The bargeman has won the right to collect his arrears from the next tenant. He'd dearly like to lose to a rich one.
 - He has climbed four times and come down four times. He cannot sleep alone in a room any more, and would pay for company if he knew how one asks for it.
 
 ## A boy of sixteen has been caught with a forged registration slip, and two lock guards hold him by the collar in the courtyard. He points at {name}, whom he has never seen before, and says: that one sold it to me. The guards will take one of the two along tonight and do not much mind which. For five copper, says the older one, he would begin to mind.
@@ -29,7 +29,7 @@ drawn, and comes out when the matter turns.
 - The hauler has no brother. He has been standing in the rain since morning, and his clothes are dry.
 
 ## One tutor sells the answers to the trial for two silver, and another sells different ones for one. Each swears that the other one's pupils die. They have found {name}, the only one in the house who has bought from neither, and want it settled before the whole table: whom would {name} trust with their life? The winner will teach {name} for nothing. The loser has six large pupils.
-- They are married and split the takings. The quarrel is the only advertising they can afford.
+- They are married and split the takings. The dear lessons buy a place on the list they show the Granary. The cheap ones teach how to climb.
 - One of the two has really been up there to the end, and sells wrong answers on purpose, because of what becomes of those who pass.
 
 ## A debt collector is reading a candidate's contract aloud to the whole courtyard, and in the third line there is a child, four years old, as security. The candidate, a thin dyer with blue hands, has until the bell to pay four silver, and has three. He looks at everybody in turn, and at {name} last. The collector says kindly that he takes work as well: one night of it, his sort, from anybody, for the last silver.
@@ -45,7 +45,7 @@ drawn, and comes out when the matter turns.
 - Something small lives in the jar and cooks very well. It wants to know first who will be eating, by name.
 
 ## A guest in a wet silk coat has paid with a pearl and sits very straight at an empty table, waiting for the bowl to eat first. Nobody will sit near. The guest beckons to {name}, lays a second pearl on the table and asks for a small service: to be shown how it is done, eating, from the beginning, so that the others stop staring. The others have begun to look at their knives.
-- It lives in the river and has bet a hundred years of its life that it can take the trial like a person and pass.
+- It lives in the river and has bet a hundred years of its life on passing the trial. The registrar has given it a form for the admission of a mount.
 - It has been sent to bring one guest from this house to a supper under the lock. Whoever shows it how to eat has accepted.
 
 ## A disciple of the Granary, the sect that everybody here wants to get into, sits in the corner in his grey robe, drunk, and weeps. He catches {name} by the sleeve. He will say what waits on the stair, all of it, if {name} changes clothes with him and lets him walk out of the town in them. They are coming to fetch him, he says. They will be here when the lamp is lit.
@@ -57,7 +57,7 @@ drawn, and comes out when the matter turns.
 - There have been twelve since they left. Her husband went through it to see, and she wants one other person to say that it is there.
 
 ## Two young nobles have both paid for the one good room, and their servants are about to settle it with cudgels on the stairs, which are the only way up to the bunks. Each of the two wants {name}, who belongs to neither, to swear to Auntie Gao at the foot of the stairs that he was promised the room. The left one shows {name} a silver. The right one shows {name} his servants.
-- One father sent them both and told neither. He sits at the next table in a plain coat and watches which of them gives way.
+- One father sent them both. He sits at the next table in a plain coat. The son who gets his brother to accept money for the room will buy the younger man's place in the succession just as cheaply.
 - Neither has come to be taken by the sect. Each was sent to see to it that the other one falls.
 
 ## A courier has come in with a knife wound in the side, asks for a doctor, and will not say who sent the letter in his boot. Before he faints he pushes it into the hands of {name}, who stands nearest. It has to be at the foot of the stair before the bell, he says, for whoever asks about the weather there, and whoever brings it gets a gold tael. Two men have stepped in at the gate and are looking at everybody's boots.
@@ -72,6 +72,22 @@ drawn, and comes out when the matter turns.
 - The boy's mother sent the merchant. She needs the advance by morning to get her younger daughter out of the rope works.
 - The mother paid for the coat herself. The merchant stitched on his badge while the boy was washing and means to collect a tenth of his earnings for life.
 
+## The candidates at Auntie Gao's are singing the round of mothers. One keeps putting Water after Fire. He offers {name} his place by the stove to stamp on his foot at the right word. His tutor is coming to hear him before she pays for another night.
+- He learnt the round of masters first in a fire crew. Give him a bucket and he'll sing either straight through.
+- His tutor has gone deaf. She watches the feet of the people who sit near him.
+
+## A girl at the porridge pot has a root for sale. She takes a spoonful and breathes on the spoon. Five green shoots curl over the rim. For a silver she will put Wood beside the name of {name} before the Granary sees the roll in the morning. A man behind her is bidding for the last space.
+- She can do it with any spoon from that pot. The cook has a splendid root and is fifty years too old to care.
+- The clerk is her father. Every promising Wood candidate goes on a second list for sale to the herb farms.
+
+## A tutor has offered to show the whole inn how Fire reveals a lie. His lamp has gone out at the words "my distinguished pupils". He will refund the lesson if {name} can get it to burn for any boy in the front row. The boys have put their heads together over what to say.
+- Their fathers paid to put them in front. The boy who carried in the lamp taught the class all winter.
+- The tutor bought a lamp for testing oil. Auntie Gao has just filled it from the frying pan.
+
+## Someone has left a brick on the pillow of {name}. A candidate across the aisle has slept with one balanced on his head for a year. He offers six copper for the brick and begs for a decision before Auntie Gao sees the hole in the party wall.
+- He needs to finish his year of the Five Rectifications tonight. He has worn his own brick down to a wafer.
+- Through the hole one can see a man pressing the Granary seal into a hundred little squares of wet clay.
+
 # Anywhere
 
 ## {who} owes a salt boat eleven silver by midnight, and the boatmen take a finger for each one that is missing. {who} knows where a smuggler buried a jar, and needs {name} to keep watch while they dig. Half of it is {name}'s. If {name} will not come, {who} has to give the boatmen another name, and only one comes to mind.
@@ -79,7 +95,7 @@ drawn, and comes out when the matter turns.
 - The jar is {who}'s own. The boatmen are on their way there too, and {who} wants a second pair of hands present when the fingers are counted.
 
 ## Three people dreamed the same dream last night: {name} was digging in a field, and each of them lay beside the hole. {who} is one of the three. They have talked it over, and want {name} to come to that field and dig there now, by daylight, so that it has been done and is over. They have brought the spade. The other two would have liked a quicker way.
-- Something is already in that hole, and it has been sending the dream so that somebody lets it out.
+- The three are the whole class of a Dreams master whose licence lapsed last night. A hole in daylight gives them something they can swear they saw awake.
 - One of the three had no dream at all. The field is theirs, and they need a pit and a reason for it.
 
 ## {who} has tried a way of breathing out of a bought book, and since then one of their arms does what it likes. It is a great deal stronger than they are, and has just broken the bookseller's table. They thrust the arm towards {name}. "Hold it down till somebody gets a cord round it." {name} can have the book for that. It works, says {who}; that is the trouble with it.
@@ -87,11 +103,11 @@ drawn, and comes out when the matter turns.
 - The bookseller sells the book for the sake of the arms, and has a customer waiting for this one.
 
 ## {who} has bet twenty silver before witnesses that they know somebody who can spend an hour in the ice cellar with the hanged men and come out whistling. They have named {name}. A third of it is {name}'s for the whistling. If {name} will not, {who} has to go in, and anybody can see that {who} would not come out.
-- One of the hanged men is alive. He has been paid as well, to say good evening.
+- One of the hanged men is alive. The gaoler will swear he heard him whistle and collect the reward for finding a fault in the executioner's knot.
 - The other side of the bet is held by the man who hangs them, and he is one short.
 
 ## Somebody has called {who} a thief before forty witnesses, and here that stands until it is answered. {who} is no fighter and wants {name} to answer it for them: with fists, with words or with a better story. For that they offer the thing that they value most. If it is left standing, nobody will sell them bread from tomorrow on.
-- {who} is the thief, and what was stolen is what they have just offered {name}.
+- {who} stole the thing just offered to {name}. It is the seal of a guild of bakers. With it even a thief can set the price of bread.
 - The one who said it is ill and wants to be killed in a quarrel, because then the guild pays the widow.
 
 ## A path through the reeds is open tonight, as it is on one night in the year, and at its end lies what {who} once lost there. Nobody may walk it alone, for whoever goes alone is two when they come back. {who} wants {name} to walk behind them and never stop talking. In return {name} may take whatever else lies there.
@@ -99,7 +115,7 @@ drawn, and comes out when the matter turns.
 - Halfway along somebody walks behind {name} as well, and answers.
 
 ## A flower opens tonight, for an hour, on a magistrate's grave with four guards around it. A pharmacist pays two gold for it if it is cut while it is open. {who} knows the wall and the guards, and {name} has to do the cutting, because the flower shuts when {who} comes near. They want to share evenly. After that hour it is a weed for nine more years.
-- It shuts before anybody who has lied that day. {who} has told {name} one lie in all this, and says now which.
+- It shuts to kin in mourning. {who} has just told {name} who lies there. A flower cut before witnesses would settle a long suit over the magistrate's estate.
 - What it grows out of is still breathing, and has sat up.
 
 ## {who}'s oldest friend has been somebody else since last week. He has the same face and the same scar, and he is kind now, which he never was. {who} wants {name}, whom he does not know, to sit down with him and ask about the day at the quarry. If he answers wrong, {who} has brought a hammer. If he answers right, nobody will speak of it again, and {name} gets the supper.
@@ -111,7 +127,7 @@ drawn, and comes out when the matter turns.
 - The one who sings is the one who was buried, and she has been waiting for enough people for the second voice.
 
 ## {who} has a duel at sunrise on account of a poem, and their second has got cold feet. They want {name} beside them, to hold the coat and see that it is done properly. {name} gets the better of the two swords, however it ends. By custom the second goes on if the first one falls. {who} says this last, and rather fast.
-- Both of them hope that the seconds will make peace, and neither can say so.
+- The poem ends a line early. The missing line begs a pardon for a friend. Both have brought brushes in their sword cases in the hope a second will finish it.
 - The other one has hired a swordsman for a second, and means to fall down at the first touch.
 
 ## A ginseng root a hundred years old has got away from {who}. It has legs and knows what to do with them. Whoever eats it lives ten years longer, and {who} gives a gold tael to whoever brings it back alive. Five others are after it already. It has just climbed into {name}'s bundle, and holds a finger to where its mouth would be.
@@ -123,7 +139,7 @@ drawn, and comes out when the matter turns.
 - Somebody else has looked before {name} did, has seen their chance in it, and is on the way here to make it come true.
 
 ## A sword has been standing in a butcher's block for a week, and nobody gets it out. {who} sells turns at one copper each. Business was good until today, when it began to hum whenever {name} came by. They draw {name} aside. "Wait till the place is full tonight. Give the sword a good tug. Leave it in the block and make them believe you tried." A third of the takings is {name}'s. The butcher wants his block back, and has been sharpening something.
-- It hums for whoever is going to die by it.
+- It hums for a decision made and kept. The butcher can draw it with his little finger. He decided to give up killing and has yet to tell his sons.
 - It holds on by itself, because there is something under the block.
 
 ## Somebody has been borrowing money under {name}'s name: politely, in a good coat, eleven silver so far. {who} lent three of them. They are fair, and give {name} until the evening, for the money or for whoever did it. They have heard where that one eats, and it is quite near. After that they will tell the ten others where {name} sleeps.
@@ -135,7 +151,7 @@ drawn, and comes out when the matter turns.
 - The bottle is empty. What comes with it is a follower, who goes over to whoever takes the bottle out of the seller's hand.
 
 ## {who} has lost their heart to the most unsuitable person of all, who is to be beheaded in the morning. {who} offers {name} a cake. "Will you get this past the guards? They know my face." It is a heavy cake. {name} gets the best thing that {who} owns. If nobody brings it, {who} will go themselves, and there will be two heads.
-- The condemned one did all of it, says so quite openly, and would do it again. They would like the cake.
+- The condemned one did it and would do it again. A slice of the cake weighs exactly the fee for a second hearing. The guards have sent for a knife.
 - The guards have been paid to let the cake through. Somebody wants an escape, and the spears in the back that go with it.
 
 ## There is a voice in {who}'s stove that knows what people have done. It has been right four times, and now half the neighbourhood comes in the evening to listen. Tonight it said {name}'s name, and that it will speak to {name} alone. {who} wants half of whatever it says that can be sold. If {name} stays away, it means to tell everybody else instead.
@@ -143,7 +159,7 @@ drawn, and comes out when the matter turns.
 - What it knows about {name} is something that has not happened yet.
 
 ## {who} collects last words and pays a silver for good ones. An old general is dying two doors on, and lets nobody in but strangers. {who} wants {name} to sit with him and bring back what he says, word for word. He is said to have buried a war chest, and to be very bad company. Two others with notebooks are already waiting on the stairs.
-- He wants to say where the dead of his last battle lie. Nobody with a notebook has cared to write it down.
+- He wants the names of the dead entered as men lost on the march. His victory will lose him a shrine. Their widows will get the pension denied to men who fled.
 - The chest exists. He will tell whoever gives him his sword and helps him to use it.
 
 ## {who} has two flies in a cage, and one of them is the person they are married to. A monk did it for them, after a quarrel. He will undo it for five silver, for one fly. {who} cannot tell the two apart any more. "Take all the time you need, {name}. Look at both and choose." The wedding silver goes to {name} for the trouble. In an hour the monk travels on.
@@ -154,10 +170,26 @@ drawn, and comes out when the matter turns.
 - The man has spent six days waiting for his wife to give up her claim to their children. Today is the last day she can serve him.
 - His wife won her case this morning. Her brothers wrote the summons to draw him out of the magistrate's protection on the way to a second hearing.
 
+## A red sleeve catches on a nail. Out of the lining tumble a poor man's fees for a whole year of examinations, each in its own little packet. The auditor asks {name} to count them back into his coat for a packet of their choice. {who} puts a foot on the largest.
+- The auditor has been paying for his porter's son. The big packet is the customary gift to himself and he wants to see how much the porter thinks of him.
+- Each bears a candidate's name inside. One man paid in full the day after his funeral.
+
+## {who} has drunk out of the cup kept for the spirit-awakened. Their host drops it in the boiling water and offers {name} the use of his best china if they will take over the pouring. Everyone else is waiting to see which cup comes out next.
+- His daughter woke her soul yesterday. He has been boiling the same cup after her all morning and she has just come in for tea.
+- The host has seen a second mouthful go out of that cup after it was set down. It is getting less shy.
+
+## A magpie lands on the knee of {name} and asks for a witness. {who} has just won it at dice. It has a little money laid by for a hearing and will pay half now. The winner is already feeling for a string.
+- Under the Beastmastery mark on its leg is the name of the friend it has come to buy out of a cage.
+- It taught the loser to play. It insists on the right to throw for him as it has done every evening for eight years.
+
+## A tailor offers to stitch up a tear for {name} free if they will keep {who} talking until he finishes. His Thread licence expires at noon. The inspector has already asked {who} to read out the date. Every stitch after the drum will cost him a month at the public looms.
+- He has a renewal in his pocket. The date starts tomorrow and he has promised the day to his wife.
+- The drum skin has split. By the oldest ruling on the books he has until somebody beats the hour on a good one.
+
 # A town
 
 ## {who} has a bear on a chain that was sold to them as tame, and since noon it has been speaking, politely, in the voice of the man who sold it. They hold out the end of the chain to {name}. "A silver for the hour while I go and find him." If nobody will hold it, they are going to let go.
-- The bear is the seller. He wanted to be sold to somebody far away, because he owes money to something worse than bears.
+- The seller taught it the plea for release from bondage. The court will hear it if it can swear its own name. He kept that lesson back against the final payment.
 - The bear has eaten the seller, and has found that it likes being spoken to.
 
 ## The floor above sags with eleven people asleep on it, and {who} is holding up the post with one shoulder. "Upstairs, {name}. Wake them one at a time. If they all run at once the floor comes down." There is a strongbox up there as well, says {who}, and nobody would ask. Their knees have begun to shake.
@@ -165,11 +197,11 @@ drawn, and comes out when the matter turns.
 - Twelve of them come down, and nobody knows the twelfth.
 
 ## There is one dose left of the only powder that helps against the black cough, and {who} holds it. Two people want it: a mother of three, and the doctor who knows how to make more and is coughing himself. {who} cannot choose. They turn to {name}. "Say it where they can all hear. I can pay if I must." Whoever is refused will know who spoke.
-- The doctor has lied. He never knew how it is made.
+- The doctor learnt the recipe from the mother. Her licence covers cattle. If she mixes it before witnesses she loses the practice that feeds them all.
 - The powder is flour. {who} has sold it for a week, and wants somebody else to have spoken when one of them dies.
 
 ## A wedding is to be held within the hour, and the groom has run away. {who} wants {name} to stand there in the red coat with the veil hat until the gifts have been handed over: eight silver for standing still. The bride knows of it. Without a groom her family has to pay back the bride price twice, and has spent it.
-- By the custom of the bride's house, whoever stands there is married. Her grandmother has seen to it that it holds.
+- The bride's grandmother had the veil hat made in the colours of a son adopted into the house. The groom feared he would have to give up his ancestors. He was right.
 - The groom lies under the floor of the next room. The bride put him there, and she is looking for one who does as he is told.
 
 ## Since last night {who} has had a door in the cellar that was not there before, and behind it somebody is moving furniture. They have pushed a bill for the rent under it, and it has come back signed. "Come along, {name}. You knock and ask what they mean to pay in." A third of it is {name}'s.
@@ -189,7 +221,7 @@ drawn, and comes out when the matter turns.
 - The visitor is the couple's own child, who drowned three years ago and has been looking for the way home.
 
 ## A drinking bout has been going on since yesterday, and by now it is about a ship. A captain and a woman nobody knows are the last two at the table, and she has asked for {name} as her second: whoever sits beside her drinks every third cup. {who} holds the stakes and will see to it that {name} gets a tenth of the ship. Her last second lies outside in the rain and smiles.
-- She has been dead since midnight. What goes on drinking in her used to sail on that ship.
+- The woman paid the captain's root tax through his lean years. He has set the wine pot on her side. His mates will accept losing the ship at drink. They'd hang him for paying a debt with it.
 - The ship is not the captain's. What he has been betting is the crew, and they are listening at the window.
 
 ## The dye works are burning, and the wind stands toward the houses. {who} has forty frightened people with buckets, and needs {name} on the roof beside them, with an axe, to cut a gap before the fire jumps. At the other end of the yard a man offers three silver to whoever carries out his chest instead. There is time for one of the two.
@@ -197,7 +229,7 @@ drawn, and comes out when the matter turns.
 - The houses behind the gap stand empty. They were bought up last week, and somebody wants them to burn along with the rest.
 
 ## {who} is giving a feast tonight on which the peace of a family depends, and two guests have come who must never meet: one of them killed the other one's uncle. Somebody has to sit between them all evening and keep both of them talking. Whoever does it eats better than ever before and gets a silver for every course. {who} has already written {name}'s name on the card.
-- Both of them have come to make peace, and neither can say it first. It was {who} who paid for the uncle.
+- Both have brought the uncle's favourite pickle. If the dishes go into the same bowl they can eat as kin. It was {who} who paid for the uncle.
 - One dish is poisoned, for one of the two. {who} does not know for which.
 
 ## A man is hiding under {who}'s floor. He has cut the hand off a tax collector, who had earned it, and there are ten silver on his head. {who} cannot feed him any longer and cannot sell him either, for old reasons. "Take him away tonight, {name}. Either way will do." They would rather not hear which.
@@ -209,11 +241,11 @@ drawn, and comes out when the matter turns.
 - He did fall. None of the eleven believes it of the others, and each of them is covering for somebody.
 
 ## The old well-digger has died, and his licence goes to whoever stands at his well with his rope when the sun comes up. {who} wants it. So does his apprentice, who is fourteen and has earned it. {who} asks {name} for one small thing: to keep the boy busy until then. It is worth three silver now and a wage for life. Otherwise {who} will have to see to the boy themselves.
-- The well is not empty. The old man knew why he never took the boy down with him.
+- Water under the well speaks in a man's voice. The old man lost his first licence for answering. The boy has taught it to ask for a bucket in writing.
 - The boy has sold the licence already, to two people, and is looking for somebody who will keep him busy until sunrise.
 
 ## {who} offers a gold tael for two hours of work: {name} is to walk behind a coffin and weep. The dead man had no family, so mourners are being hired. There are nine so far. One thing only, says {who}: if it knocks, everybody goes on weeping, and louder.
-- He is alive. He arranged it himself, to see who would come, and so far everybody was paid.
+- The living man inside owes the Audit a household. At the ninth hired voice his clerk outside will enter the mourners as surviving kin.
 - Each of the nine is in somebody else's pay, and all of them are there to make sure that he stays inside.
 
 ## The silver bell of the night watch is gone, and {who} saw somebody in a coat like {name}'s near it. They have told nobody so far. They would forget it for a favour: {name} is to go into the pawnshop from the back and fetch a box with {who}'s mark on it. The pawnbroker is asleep, and so is the dog, if they got the dose right.
@@ -221,11 +253,11 @@ drawn, and comes out when the matter turns.
 - In the box is {who}'s shadow, pawned in a bad year. The pawnbroker has lent it out since, and it is not in the box at the moment.
 
 ## A letter was left with {name} by mistake, and {who} comes for it, out of breath, and sees that the rain has opened the seal. It says which of the two brothers who own the salt yard will be dead by the new year, and what was paid for it. {who} offers five silver for {name}'s silence. The brother would pay more. {who} knows that as well.
-- The brother wrote it himself, to see who would come to warn him.
+- The brother wrote it himself. He priced his death at the exact sum owing on the salt yard. Any banker who warns him has seen the private account.
 - {who} is the one who was paid to do it, has never done such a thing, and is hoping that somebody will stop them.
 
 ## A merchant's son has ridden down an old man, and the merchant wants somebody to say that it was them: ten strokes of the cane, and a year's wages. A hungry boy has raised his hand already. {who} was sent to find somebody sturdier, because the boy will not live through ten, and has come to {name}. If {name} will not, it is the boy.
-- The old man is alive, and was paid to lie down. The merchant wants to know who can be bought here, and for how much.
+- The old man insists on taking the strokes himself. A mortal who throws a young cultivator from the saddle owes him for the lesson. The merchant has offered to waive it.
 - The son has ridden down three this year. The boy is the brother of the second, and wants to get near the house.
 
 ## The whole street has put its money on a fight between two crickets, and {who}'s cricket has just died in its box. The fight is in an hour. There is one in the temple garden that sings at night like a grown man, and {who} needs help to catch it. A fifth of the pot is {name}'s. Without a cricket the street wants its money back, and {who} has not got it.
@@ -237,7 +269,7 @@ drawn, and comes out when the matter turns.
 - The old man is lying. He owes money to everybody on that ferry.
 
 ## Half of a family wants to bury its dead woman, and the other half wants to burn her, and they have stood there with spades and torches since the morning. {who} is tired of it. They want {name}, who is nobody's cousin, to say aloud what the dead woman told {name} on her last day. She told {name} nothing. {who} would pay a silver for whatever it was.
-- There is somebody's skin under her fingernails, and the half that wants to burn her knows it.
+- The marriage clerk entered her twice, as a Fire bride to please her husband and an Earth daughter to keep the family land. Her last choice decides who owes the back tax.
 - She has something in her mouth that both halves are after. All the rest is piety.
 
 ## {who} has inherited a house in which nobody has stayed past midnight. By the will, whoever is inside at sunrise owns it, and {who} has got as far as the gate. They offer {name} half of it: eleven good rooms. Somebody in there has laid the table for two, and has asked through the door whether the guest eats meat.
@@ -253,7 +285,7 @@ drawn, and comes out when the matter turns.
 - The one whom {who} wants cut loose is the only one of the thirty who belongs there.
 
 ## {who} has promised a widow a husband by tonight, and has been paid in advance. The husband took one look at her and left the town. She is sixty, rich and sharp as a nail, and keeps geese. They set a cup before {name}. "Just drink tea with her. Let her see things are moving." Two silver for every cup that {name} can stand. If nobody comes, she sends the geese.
-- She has buried four husbands and does not want a fifth. She is looking for an heir who can stand up to the geese.
+- She has buried four husbands. Let the geese drink from the fifth cup and she will offer the guest her stamp. Only her factor has ever remembered to serve the flock before the neighbours.
 - The geese are the husbands.
 
 ## {who} is being sued by a river. The papers came this morning, wet, and they are in order: {who}'s grandfather took a stone out of it for his doorstep. "Will you speak for me on the bank, {name}? We have an hour. I cannot swim." They pay two silver. If it goes badly, the river has named what it will take instead: the house, beginning with the children.
@@ -265,11 +297,11 @@ drawn, and comes out when the matter turns.
 - Their captain has been dead for three days. They carry him between them, and ask him about everything.
 
 ## Forty years ago two villages swore to kill each other's firstborn, and have kept it up decently ever since. Two are left: a grandmother of seventy, and a baby. {who} has to see the oath closed today, and by custom wants a stranger for a witness. {name} gets a silver bowl for it. The grandmother has asked to go first, and has brought her own knife.
-- The knife is for {who}, who wrote the oath down forty years ago and has lived on it ever since.
+- The knife is for scraping off the stroke {who} added forty years ago. The old oath called for the first sheaf. The grandmother kept the rubbing her father took.
 - The baby was found on a doorstep and belongs to neither village. Everybody knows it, and nobody will be the first to say so.
 
 ## {who} has a guest who has been eating since yesterday: the goose, the rice, the tablecloth. He is very sorry about it. {who} is afraid of what comes when the house is empty, and wants {name} to lead him away to somewhere with more in it. He follows whoever carries the ladle, and {who} pays by the mile. He is looking at the door now, and at {name}, who stands in it.
-- He swallowed a hungry ghost with a bowl of cheap soup, and it was {who}'s soup.
+- He swallowed a hungry ghost in {who}'s soup. The kitchen has a licence for feeding the dead. The cook has been serving the living out of the same pot.
 - He is the saint of a very small sect and will burst at the full moon, which is thought to bring luck to whoever stands near.
 
 ## For three nights the cats have been walking out of the town in a line. {who}, who lives beside the grain stores, has followed them: they sit in a ring around an old cistern and look down. The merchants give five silver to whoever brings the cats back. {who} wants {name} to come along and lift the lid. Nobody has said what is to be done with whatever is down there.
@@ -325,6 +357,38 @@ drawn, and comes out when the matter turns.
 - It is the barber's boy. His sister wears a cap too, and he wants to ask how one does that, with the examiners.
 - The cousin has sold the paper, and is waiting for {who} with two men from the house that wants the place in the examination for its own son.
 
+## The dam has held. Two crews from opposite ends of the Empire sang the same round across the breach. At Wood they ripped out the live stakes and at Earth they rammed in clay. Now {who} wants {name} to find the woman who called the turns. She gets a gold piece. At sunset it goes to the crew chief.
+- She is still down the bank with her ear to the clay. She can hear another root growing through.
+- She washes for both crews. The chief has put her down for a gold piece under tools and can see no way to pay it to her in person.
+
+## "When did the sword cut?" The examiner has drawn a red line through "when I made up my mind". The failed candidate wants {name} to hold a reed for a second showing. If it parts before the blade moves they can share his father's stake. The examiner advises a long reed.
+- The examiner gave that answer himself at nineteen. He has kept his half of the reed and his order never to teach again.
+- The candidate's father has wagered on a second failure. He taught his son to cut at a decision and knows what the bench will make of it.
+
+## The wedding at Donglin is off. Metal cuts Wood and the two root slips lie side by side on the drum. The bride has paid for the antler barge both ways. She offers {name} the return fare to get her grandmother aboard before the groom's people cut up the cake.
+- Grandmother had the slips read aloud to stop the groom getting the woodlot. She is out there now with a broom sweeping the boundary back.
+- The pair have been married for a year in another hall. Grandmother was at that wedding too and has just remembered where she put the deed.
+
+## A matchmaker sells the five phases by the spoon. One spoon of red over a Wood name and a Metal mother can welcome a Fire son into the family. {who} has sneezed across the tray. She gives {name} till the next couple comes up the steps to help sort the heaps or pay for six ruined matches.
+- The powder is plain rice flour. The spoon handles carry the seals of five clerks willing to alter a name.
+- The mothers know what they buy. The one coming up the steps wants a colour that will put a wedding off for long enough to get her son home from the levy.
+
+## An inspector reads out twelve licensed students of Illusion. In the yard thirteen bow. He lends {name} his counting cord and promises the day's fee for picking out the spare. Each student has brought a mother.
+- The master needed a thirteenth to take his own place while he went to another school. He is licensed to be in both yards today.
+- One mother stands in the ranks as well. She paid for the lessons and has learnt more through the window than her son.
+
+## In a house known for free burials the corpse has sat up in its yellow coffin and begun to comb its hair. The sons offer {name} a bolt of silk to fetch the washer back. Their aunt is halfway to the post with a charge of practising Death.
+- The washer has the other half of the comb. She promised her sister they would do each other's hair before either left for good.
+- The old man has come round from a dose meant for a horse. His sons have given his clothes away and the aunt saw who measured it out.
+
+## Children playing Audit and Heretic have shut the real auditor in a hen run. He offers {name} a copper through the slats for an answer to "What phase is an egg?" His escort is coming round the corner with poles.
+- The children take any answer with a receipt. A hen has eaten his last one.
+- The girl in red sleeves has copied her father's hearing word for word. He is still in gaol waiting for the answer.
+
+## A healer from Jambudvipa pours the prescribed Wood tea into the gutter. White roots break the paving stones. A patient's husband thrusts the other pot at {name}. He'll pay a silver to get it away from the ward before the physician comes back with a warrant.
+- The healer is right. The growth in the patients feeds on the same tea that mends the holes it makes. The physician has just felt it stir in his own cheek.
+- A kitchen hand boiled the bandages in the tea kettle. The healer recognised the shoots from a case taught openly at home and needs the pot to show how it spread.
+
 # The sect
 
 ## The count of the outer dormitory has come out one too many again, and lots have been drawn for who stays awake and finds out which of the sleepers is not one of them. It has fallen on {name}. {who} was holding the bag. Whoever finds out is let off the paddies until the new moon. The last one who tried says that there is nobody, and has asked to sleep in the stable.
@@ -340,7 +404,7 @@ drawn, and comes out when the matter turns.
 - What is planted there was a gardener, and she is lonely. She tells whoever stays awake where the rest of her lies.
 
 ## An older disciple who takes a share of everybody's merit has told {who} to bring three more by the evening who will pay. They have two. They ask {name} quite openly: either {name} pays as well, two merit a month, and is left in peace, or the four of them do something about it tonight, when he comes back from the bath alone.
-- He pays the same upward, and is beaten when it is short. He would join them if somebody asked him.
+- He pays the same upward. The steward calls it a voluntary gift and reads the names in order of generosity. The first name gets the duty of collecting next month.
 - {who} has made him the same offer, with the names.
 
 ## A robe has been nailed to the gate, washed and folded, which means that somebody has been struck off the roll, and it is {who}'s. Nobody has told them why. They have until the bell, and want {name} to come along to the registry at night and see who wrote it. They would share their merit, all of it. If the two are caught, there will be two robes.
@@ -360,7 +424,7 @@ drawn, and comes out when the matter turns.
 - She takes {name} for her child without a moment's doubt, and what she has brought along from the child's room fits {name} exactly.
 
 ## {who} has been challenged for the third time this month by the same person, who loses each time and comes back. This time the stake is that the loser leaves the sect. {who} would win, and that is the trouble. "Talk the other one out of it, {name}. Failing that, see that we draw." For that they teach {name} the trick by which they have always won.
-- The other one wants to be sent away, and has found no other way out that does not look like running.
+- A pupil dismissed for losing may go home with a sound root. A pupil who asks to leave owes the house every breath taken in its practice yard.
 - The other one has been learning the trick from the losing side, and has it now.
 
 ## Somebody has been leaving a bowl of rice at the fence behind which juniors may not go, and every morning it is empty and washed. {who} has the watch there and ought to report it. They would rather know first, and want {name} beside them tonight behind the wall. {name} gets their next free day. Whatever comes for it comes from the other side, and it folds the cloth.
@@ -368,7 +432,7 @@ drawn, and comes out when the matter turns.
 - {who} puts the bowl there, asleep, and has been answered.
 
 ## An elder has lost at chess to {who} and has taken it badly. He wants to play again tonight, on the threshing floor, with people for pieces, and {who} is one short. {name} would stand on the board and go where {who} says. A piece that is taken works a month for the other side. A piece that takes is owed a favour by whoever it took. {who} has won eleven times, they add.
-- The elder has found out how {who} wins: there is somebody who whispers. Tonight that one has been sent on an errand.
+- The elder has offered the harvest gang to {who} as pawns. He needs them fed for a month. He'll sacrifice the lot before he moves a single pupil.
 - Every piece that he took in his earlier games still works for him, and cannot stop.
 
 ## {who} has to name the junior who goes up to the high terraces for a week, and has written down {name}, because {name} at least might come back. They say so to {name}'s face. Until the evening the slip can still be changed. Then it will be the next on the list, a girl of sixteen. For that they need three merit and a reason that can be written down.
@@ -380,7 +444,7 @@ drawn, and comes out when the matter turns.
 - {who} has the page, and needs it. They are a good deal further along than anybody has been told.
 
 ## Two disciples are to be married tonight, which is forbidden, in the threshing barn, with stolen wine. {who} will marry them, having once been a monk for a month. They need a witness with steady nerves, and have thought of {name}. A witness is punished along with the pair. There will be dumplings.
-- One of the two has told the stewards, out of fear, and is weeping now and cannot say why.
+- One sent a steward a pair of dumplings. If he eats both he will stand uncle to the marriage. He has sent back one with a bite out of it.
 - The bride has been promised to an elder's nephew, and he is among the guests, and has brought a present.
 
 ## All morning the juniors have been pulling yesterday's rice out of the field by the blade. The roots have grown through the palms of the crew weeding the terrace below. A girl down there is trying to clap a mosquito between two other people's hands. Up here {who} has picked out the row for {name}. They have a sickle for cutting the roots and a merit tally for bringing them up whole. The overseer is coming down to count.
@@ -445,6 +509,30 @@ drawn, and comes out when the matter turns.
 - It is all still there until dusk, in the plums, in his sleeve. One of the six does not want hers back. For the first time in her life she can think of something else.
 - The seal does it, and the seal belongs to the registrar. He has to keep the numbers down, and no great family's child may be among them.
 
+## The best pupil in Beastmastery has failed. Her fox came when called and took her place on the mat to correct the teacher. She wants {name} to bring the fox his supper before the keepers come. She offers the fine brass whistle she has never once used.
+- He is her first teacher. The two agreed to part if anybody said Spirit Companions aloud and he has begun packing her things.
+- The fox has passed this very trial under seven names. He knows where the school keeps the pay due to a master.
+
+## A senior of the Granary sets a bowl of white rice at the back gate and asks {name} to fetch someone who can take a farewell from a dead mouth. A month off field work if the bowl comes back empty. At daybreak he gives the body to the proper men.
+- An elder died in the middle of dismissing a watch. The men on the wall have stood to attention for two days.
+- He denounced his teacher for walking Death. He wants to know if the old woman got the coat he sent to prison.
+
+## A tutor smells the wet creeping up the walls of a tomb and orders a pupil out in the middle of a breakthrough. The stone door has dropped to a hand's breadth. {who} offers {name} a place in the dry chamber next week for help getting it up before the next breath.
+- The tutor has felt Water gather at the bottom of the boy's lungs. He can draw it into his own if somebody gets an arm through.
+- The pupil heard him at once. He is holding the door up for the mortal who went in first to spread the mat.
+
+## The prize for Sword is a winter coat. The winner has laid it over the shoulders of a kitchen hand who practises Saber. {who} asks {name} to give the victory speech before the elders see where the coat has gone. The speaker eats upstairs.
+- The winner used the kitchen stroke in the last bout. The old cook will know it from the cut in the other fellow's collar.
+- The kitchen hand is his father. The elders have just sent down for a man to carve the roast in front of the guests.
+
+## A body refiner has carried the school gate on her back since breakfast while the masons set new pins. Now she needs to scratch her nose. A laugh shakes dust out of the lintel. {who} gives {name} the feather and offers to take their next watch if the gate stays up.
+- She gets a mule's ration for the day. In the hay at her feet she has spotted the silver head pin the masons say they fitted.
+- The gate has settled into her stance. She needs one good sneeze to break the hold before her feet go the way of the old stone lions.
+
+## The licensed Poison master lies blue on his floor with the inspector at the door. He points at a pupil and then at his mouth. The inspector offers {name} his own horse to fetch another master. The pupil has a spoon ready now.
+- The pupil has the right dose. The inspector knows it and will lose the pension that feeds his brothers if he lets her practise alone.
+- The master always tastes the antidote first. The pupil has brought him the poison that goes with it and has never had to explain this part aloud.
+
 # Their own past
 
 ## {who} has come through the place that {name} is from, and brings a message from there by word of mouth, from the family or, if there is none, from the neighbours. It costs five copper on delivery. They know what it says, of course, and that it is bad, so they would like the money first. Somebody else has already asked them for it, and offered more.
@@ -452,7 +540,7 @@ drawn, and comes out when the matter turns.
 - {who} has softened it on the way. Asked straight out, they will say the real words.
 
 ## {who} has recognised {name} by a likeness to the family, and shows a debt of the last generation: six silver with the interest, and a thumbprint under it. They are quite pleasant about it. They would take work instead, or something from home that {name} still has. Or they write to the family, who know nothing of it either.
-- The debt was paid back at the time, in a way that {name}'s people never spoke of. {who} mentions it when they are pressed.
+- The debt bought a higher place for {name}'s people in the clan book. {who} can show the old page. The printers want something bearing the old crest to set beside it.
 - The thumbprint is {name}'s own. It is very small: a child's.
 
 ## The one person from home whom {name} never wished to see again has turned up here, ill and without a copper, and has told {who} that {name} would pay for the bed. {who} has put up with it for two nights. They want four silver, or they want the bed back tonight. The sick one has only asked whether {name} looks well.
@@ -472,7 +560,7 @@ drawn, and comes out when the matter turns.
 - They are real, and they are late. The month that they speak of ends tonight.
 
 ## {who} is telling {name}'s own story in public, for money, and tells it well: the home, the reason for leaving, all of it, only that {name} is the villain of it. The hat is full. When {who} sees {name} they do not stop. They offer a fifth of the hat, with a look, if {name} will stand up and play along. One of the listeners has turned around, and is getting up.
-- {who} has it from somebody of {name}'s family, who tells it in just that way.
+- {who} learnt it at the hearth of {name}'s family. A house that publicly disowns a runaway gets to keep its share of the winter grain.
 - The listener has been looking for the villain of that story for a year, on account of a part that was added later.
 
 ## Somebody with {name}'s name died here a year ago, and {who} has looked after the grave. A little money for it comes every month from {name}'s home. {who} would like to know now for whom they have been burning incense. They could go on with it, they say, if {name} had a reason to be dead, and they would share.
@@ -482,6 +570,18 @@ drawn, and comes out when the matter turns.
 ## The family news is being read to a coffin. At the first mention of {name} the bearers lift the bottom out and the widow climbs in with her husband. From inside she asks for the bit about the night {name} was born, again. The reader looks helplessly at {who}. They bring a stool for {name} and put a bowl of funeral rice on it. They need one true thing about the baby grown up to get her out. The next funeral is here for the coffin, with clubs.
 - The widow paid the reader to put in a stranger's birth. She can keep her own child on the rolls of the living by giving the Audit a stranger's past. The stranger then goes in the grave book.
 - The reader put in the birth to please the widow. Her husband delivered babies for forty years and she wants to hear what became of just one of them.
+
+## A root slip bearing the name of {name} has turned up for sale back home. {who} brings the corner with the price on it. For the cost of a letter they will bid. Tomorrow it goes into the pedigree of a family that likes the look of it.
+- The slip is forged on a real register leaf. The other side has the names of all the people sold to make up a bad year's grain.
+- A neighbour put it up to see what the name was worth. The whole street has taken shares in the answer.
+
+## Someone from the place {name} comes from has repaid an old kindness with a pair of shoes. {who} has walked here in them and begs to keep them till dawn. In exchange they will tell who has been asking at home about the Way of Karma.
+- Every step takes an ache out of the giver's legs. At dawn the wearer must find somebody willing to carry it on.
+- The shoes fit everyone who ate at a certain door in a hungry year. A green cap has been trying them on the neighbours.
+
+## A parcel from home smells of scorched onions. {who} says it went through the book fire and asks {name} for the wrapping as carriage. A line in a familiar local hand is coming up brown in the heat.
+- It is a recipe for stretching one onion over a week. The last direction tells how to give the hunger to a guest.
+- The burner saved the sheet for the address. He came from the same place and wants a letter carried to the people who think he died.
 
 # Ashore
 
@@ -521,6 +621,22 @@ drawn, and comes out when the matter turns.
 - The clerk asked the woman to steal his stamp in public so she can admit the families sleeping on the mud below the quay. His chief makes him charge them for a fresh lesson at every tide.
 - The woman has sewn lead into the clerk's coat to drown him. He saw her put a load of bonded girls aboard a salt boat and goes before the magistrate tonight.
 
+## A portrait of {name} is drying on the customs wall under "Persons whose phase is to be settled". The painter offers to improve the nose for two copper. At the next tide the copies go out to all the inns.
+- The nose is how the innkeepers tell a paying traveller from one the customs house must feed. The painter has a brother in the business.
+- The painter recognises that nose from a Red Warrant he copied at Jade Law City. He wants the two faces to look as little alike as possible.
+
+## A passenger from Jambudvipa has declared a spirit companion as family. The landing clerk has sent for a basket with a lid. The passenger asks {name} to stand surety for a guest and offers the use of a cabin on the voyage back. The guest is choosing a hat.
+- The spirit owns the boat. If it lands as a beast the customs house will auction the vessel as ownerless.
+- The traveller has made the same mistake before. His friend wants a hat wide enough to bring two smaller passengers through.
+
+## An interpreter has charged {name} for a whole page to translate one word on a medicine box. He offers to read the page aloud in place of payment. The line behind is growing and a red sleeve has reached the front.
+- The word is Vitality. The page is a petition to have it admitted as Life and needs one more patient's mark.
+- It is a name. A doctor from the jungle rescued the interpreter on the crossing and he has written out everything the doctor did in the hope of keeping him here.
+
+## The baggage men lift a folding bed out of the hold. A gentleman begs {name} to claim the black half of it for a gold piece. An inspector is coming down the pier asking which house has a licence for Dreams.
+- Two sleepers in the joined bed can visit the same room. His wife is still in it and he has lost the catch.
+- The bed belongs to the inspector. The gentleman broke a leg off it and has been buying witnesses to the rough handling at the quay.
+
 # In a stone
 
 ## A man in a robe that nobody has worn since before the Empire steps out of the stone, thin, polite and covered in dust, and asks {name}, whose stone it was, what year it is. He takes {name} for the one who was to wake him, and holds out a ring for the trouble. {who} has already sent for the Audit, which pays two gold for whatever comes out of a stone alive. Until they come he has to be somewhere else, and he knows nobody else here.
@@ -536,7 +652,7 @@ drawn, and comes out when the matter turns.
 - Since he lost it the old man has not been able to die, and that is what he wants it for.
 
 ## A shoot comes out of the cut, black and wet, and while everybody looks at it, it goes up through the awning. It bears already: one fruit, as red as a lamp, low enough for {name}'s hand. The roots have {who} by both feet and have reached the house next door, where people are asleep. If somebody picks the fruit, it stops, shouts {who}; that is how the old sawyers told it. They did not tell what happens to the one who picks it.
-- It stops for whoever eats the fruit, and goes on growing in them, very slowly.
+- The sawyers call it Wood and lay out axes. It feeds on each fresh cut. A kitchen girl once stopped a whole orchard by pickling the fruit on the branch.
 - An old sawyer is in the trunk. He has been holding it back all these years, and his arms are tired.
 
 ## A ball of black water rolls out of the stone, as big as a head, and stays round. There is a town in it with lamps in the windows, and when {name} holds it to one eye, somebody in there waves, and points up at {name}. A woman in gloves offers four gold for it, now, unseen. The ball has a crack and drips, and with each drop a lamp goes out in it. {who} knows how to close such a crack, and wants half for it.
@@ -552,7 +668,7 @@ drawn, and comes out when the matter turns.
 - It is what each of them owes. The voice belonged to a clerk of an older empire, and he is coming to collect.
 
 ## The stone opens like a cupboard, and in it stands a table a hand high, laid for four, with the soup still steaming. The chairs have been pushed back, and those who sat there have run off between the feet of the crowd. People are trying to catch them already, for {who} has shouted that they bring a gold apiece, whole. Something pulls at {name}'s trouser leg, out of breath. It wants {name}, to whom the house belongs now, to call off the crowd, and asks what the rent is going to be.
-- They walled themselves in, long ago, to get away from something, and it has just noticed that the door is open.
+- Their lease predates the Stone Yard. They pay a grain of rice a year for all the ground the table stands on. The landlord who takes it owes them the rest of the yard.
 - They have emptied three palaces that way. Nobody in the crowd has their purse any more.
 
 ## The stone falls into two halves, and the cut faces are black mirrors. Everybody in the yard can be seen in them except for one porter, who stands in the middle and sweats. Whoever is not in there is not alive, say the old people, and somebody has fetched a rope. The porter begs {name}, whose stone it is, to break both halves. {who} has a buyer who pays four gold for them unbroken.
@@ -572,17 +688,29 @@ drawn, and comes out when the matter turns.
 - The honey is what is left of the last one they chose. It answers the two porters.
 
 ## A woman lies asleep in the stone, in a coat of white feathers, and on her brow is written in red: do not wake her before the water is back. A collector of rarities wants her for his hall, just as she is, and has laid ten gold on the block. {who} has read the writing out twice and looks over at the canal. She is dreaming, and everybody in the yard smells the same sea. {name}, whose stone it was, has to say what becomes of her, and the collector's men have brought a crate.
-- As long as she sleeps, the sea stays where it is.
+- Her sleep holds the sea back. The collector holds a deed to every field the sea has left bare.
 - She wrote that herself, in order to be left in peace. She has been awake since the first cut, and listens to what {name} says.
 
 ## When the saw comes out of {name}'s stone it has a row of pink gums. The first tooth drops into the sawyer's apron. His own front tooth, missing since childhood, comes through at once. The yard erupts. With a hammer in each hand {who} elbows a passage to the block. They want {name} to let them knock the rest out while the gums are soft. A dentist is buying by the handful. The sawyer has begun to teethe at the back as well.
 - A healer buried the jaw to grow replacements for people hurt in the quarries. Each tooth left in the gum will keep growing in the first mouth it found.
 - A quarry spirit put its brood in the stone to find them hosts. Each loose tooth grows a mouth of its own inside whoever catches it.
 
+## The cut lets out a voice asking {name} to state the charge. The sawyer offers twice the price of the stone to shut it up before the Audit takes its tenth. The voice asks whether it may sit.
+- A court sealed a witness in the stone pending a ruling on whether a spirit can give evidence. It has had a long time to study the law.
+- The sawyer has cut through the wall of a cell. The voice belongs to the judge, who went in to inspect the lock.
+
+## A little yellow coffin slides out on a tongue of ice. The lid bears a burial licence and the seal is still soft. {who} offers {name} a gold piece for the lid alone. Meltwater has begun to run uphill into the saw teeth.
+- The writing underneath grants leave to study Yin until the ice melts. The last reader is trying to push it back into the stone.
+- Inside lies a comb with a woman's hair in it. The ice is following the warmth of the head it remembers.
+
+## In the middle of the stone is a bowl of steaming rice. Every time {name} breathes out the grains get longer. The man who sold the stone wants one grain for his sick mother. He will give back the price of the cut before the crowd gets a spoon in.
+- A master of Hunger left his fast in that bowl. The first person to eat will have to finish it.
+- Each grain holds a supper somebody gave up for a poor relative. The seller can pick out his mother's by the little black bits of pan.
+
 # The road
 
 ## At the twentieth mile the post cook has served the levy its rice in one long trough. The captain pays by the bowl, so {who} offers {name} supper to spend an hour measuring the trough with a begging bowl. Once the soldiers start eating, the captain will pay for one helping.
-- The cook chose the trough because the bowls broke on the march. The captain will accept any measure bearing a temple stamp.
+- The last captain ate with the men from this trough. By army custom the present one owes for every mouth if he takes a bite. The cook has saved him the crust.
 - The captain supplied the trough to cheat the cook. His orderly has orders to start the meal early.
 
 ## On the bridge into Xiazhou a bridal chair has stuck between the parapets. Rain has swollen the wood and the wedding must finish before the Water day begins, when nobody signs. {who} offers {name} a silver hairpin to crawl underneath with a saw before the bearers tip the chair into a barge.
@@ -614,11 +742,11 @@ drawn, and comes out when the matter turns.
 - The powder fixes the yellow for life. The carter knows this and wants the watch to find a more colourful culprit.
 
 ## At a wayside shrine a clerk weighs each pilgrim's grain before the priest can cook it. A gust has mixed the offerings with the oats for the post horses. {who} offers {name} a seat at the priest's table for an afternoon sorting grain before the clerk declares the horses the chief worshippers.
-- The clerk means to charge the stable for a year's offerings. The groom will produce the oat sack as proof of ownership.
+- The priest gets fodder for the horses of visiting officials. The last inspector came on foot. The groom will swear the horses came separately if he gets his oats back.
 - The clerk wants the horses entered so the shrine can keep its licence. The priest has had no human worshippers all season.
 
 ## At the foot of the capital steps the bearers charge by the stone and weigh every passenger sitting down. A fat petitioner has come up one copper short and his hearing starts at noon. {who} asks {name} to carry the petitioner's bundle up nine hundred steps for the price of a hot lunch at the top.
-- The bundle contains the petitioner's wooden leg. He will need it fitted before the court sees him stand.
+- The bundle is a model of the steps. The petitioner wants Appointments to see how often the new prefect had to get out of his chair. The bearers filed for him this morning.
 - The petitioner has packed a live goose to release in court as evidence of theft. Its owner is climbing the next flight.
 
 ## On the road to Donglin a funeral cart has stopped because two clans claim the dead man's right hand for separate burials. Both have produced family trees. {who} offers {name} a bolt of mourning cloth to search the stiff man's sleeves for the household slip before the carpenter finishes sharpening the saw.
@@ -646,11 +774,11 @@ drawn, and comes out when the matter turns.
 - Half the sacks contain ballast because the ship rode badly. The merchants will give the stones away to anyone unloading them.
 
 ## At the inn below the Cloud Stair a candidate for the Granary has left one grain in a bowl and collapsed asleep over it. The sect forbids rising before the bowl is empty. {who} promises {name} breakfast for kneeling under the table to tip the grain into the sleeper's mouth before the examiner makes the rounds.
-- The sleeper has passed already and is testing the inn staff. He will offer a kitchen post to whoever saves his place.
+- The examiner taught him to sleep like this. The disciple who feeds a helpless junior gets his kitchen key. The last winner fed the grain to a mouse.
 - The candidate has a locked jaw from practising a breathing exercise. The examiner knows how to release it and charges dearly.
 
 ## On the northern post road the levy surgeon is fitting wooden thumbs to men who lost theirs in the mills. The captain calls a missing thumb theft from the Throne. {who} offers {name} a pair of lined gloves to spend the morning demonstrating a miller's grip before the captain sends the men for branding.
-- The men worked the same mill and the forewoman has brought the broken blade that took their thumbs.
+- The mill cut away the whorls that proved the men had served already. The surgeon has their discharge slips and is carving the prints back into wood.
 - The men cut their own thumbs off together. The surgeon taught them where to cut and will flee if questioned about mills.
 
 ## At the last ferry before Wuying the lamps on deck have gone out and the passengers can see each other's shadows for the first time in years. A woman has recognised her husband's murderer by his limp. {who} asks {name} to lend a lamp for the crossing in return for passage before the widow draws a knife.
@@ -666,7 +794,7 @@ drawn, and comes out when the matter turns.
 - The god is solid bronze under clay. The bearers will drop it to stop the bowls and split the road in two.
 
 ## In the courtyard of a post house a petition writer has run out of paper halfway through a village complaint. The magistrate's sedan is due through the gate and the next hearing is a season away. {who} offers {name} five coppers for the plain back of a travel pass to finish the complaint on.
-- The villagers want the post house shut for charging twice. The landlord will buy the pass and burn it unread.
+- The last line asks why the magistrate travels free while his bearers pay at every gate. His men will slow to a crawl for anyone reading aloud.
 - The complaint concerns a missing stretch of road. The writer needs a stamped pass to prove a traveller has crossed the gap.
 
 ## By a roadside kiln outside Zhangmu a coffin maker has nailed the lid down on his own apron. His hands are trapped in the pockets and the funeral party is coming round the bend. {who} offers {name} a camphor pillow to prise out the nails with a knife before the mourners see the maker attached to the goods.
@@ -694,7 +822,7 @@ drawn, and comes out when the matter turns.
 - The innkeeper fired the gutter to clear the yard for a robbery. The salt escort is in on it.
 
 ## At a post fair a company of players has come to the scene where the wicked minister goes down on his knees. The actor has seen the prefect in the front row and locked himself in the prop chest. {who} offers {name} six copper to wear the minister's mask for the last scene or the players forfeit their supper.
-- The mask bears the prefect's own mole and squint. His daughter paid for the carving and will protect the wearer.
+- The prefect gave the company the mask. His patron in the next seat expects the old ending in which the kneeling minister names his patron too.
 - The prefect once played this part himself. The actor owes him six years of unpaid tuition.
 
 ## On the road out of Baizha a Granary buyer has cut open a sample sack and found a handful of wet rice. The farmers face a charge of adding water for weight. {who} will pay {name} a day's wages to climb under the laden cart and look for leaks before the buyer seals the whole load as evidence.
@@ -702,7 +830,7 @@ drawn, and comes out when the matter turns.
 - The farmers soaked every sack overnight. Their youngest partner is ready to sell the buyer the name of the organiser.
 
 ## At a roadside tea table a matchmaker has just told a bride that the groom refines his body. The bride's brothers are hiring horses to bring her home in disgrace. {who} offers {name} a gold earring to ride ahead on a hired mare and fetch the groom to speak for himself before the brothers return.
-- The bride chose him after he carried her father out of a flood. Her father will stand with them.
+- Her father has let the groom carry him to the shrine each morning since the flood. Today he has laid out his best coat for the man and his own old carrying straps for the brothers.
 - The bride has never seen him. The matchmaker kept the extra fee her family paid for a husband with registered qi.
 
 ## Beside a post horse trough the woman who pulls teeth for the garrison has her tongs in a captain's mouth. His jaw has shut on her fingers and his guards have drawn their knives. {who} offers {name} free treatment for life to prise the captain’s jaws apart with a spoon before the guards cut through the trapped fingers.
@@ -742,7 +870,7 @@ drawn, and comes out when the matter turns.
 - The wife sold the beast to pay a gambling loss. Her husband is on the ferry asking where the money went.
 
 ## At the rest pavilion outside Donglin the groom's aunt has opened the dowry chest and found a set of carpenter's tools. She will send the bride back unless the family can show the promised furniture by dusk. {who} offers {name} the tools to spend the afternoon helping the bride fit together the boards of the travelling cart.
-- The bride made the cart to come apart into a bed and two cupboards. The joints are numbered underneath.
+- The bride built the cart to come apart into a bed and two cupboards. Her aunt expects her to claim the work in public. A craftswoman joins the house by the yard gate.
 - The bride's father pawned the furniture. The bride has only enough wood for a table and needs the aunt to bargain.
 
 ## At the stone lions outside a district gaol six caravan guards are handing in their spears to visit a comrade. The gaoler lays each spear across a brazier to burn off the owner's mark. {who} will pay {name} two copper a spear to stand outside holding the lot until visiting hours end or the company loses its arms.
@@ -754,7 +882,7 @@ drawn, and comes out when the matter turns.
 - A thief sawed through the joint to reach silver hidden inside the pillar. He is still astride the rafters.
 
 ## At a wayside school the tutor has lined up 14 grown pupils to read the new levy notice. Each gives a different village as the place to report and the cart is leaving. {who} offers {name} a brush and ink to run a mile back to the last milestone and compare its copy before the men miss muster.
-- The tutor taught each pupil only the characters in his own address. The carter can read the rest for a copper.
+- Each village bought the right to feed the levy and printed its own notice. The tutor has sent a pupil to each for his dinner. He means to prove how many meals the army bought.
 - The pupils read perfectly well and have agreed to plead bad teaching. The tutor faces the bamboo for their absence.
 
 ## At the canal bend where families launch lamps for the drowned a boy of 16 is taking the lamps out again with a shrimp net. Two grieving brothers have gone for poles. {who} offers {name} a basket of river prawns to row the boy ashore through the lamps before the brothers get there.
@@ -774,7 +902,7 @@ drawn, and comes out when the matter turns.
 - Their father died in disgrace after losing his post. They need one last day's tolls to bury him.
 
 ## At a pawn auction beside the winter road a woman has seen her husband's army cloak come up for sale. His last letter said the fort was warm and well supplied. {who} offers {name} a fur collar to follow the seller back through the snow tonight and find out where the rest of the company's cloaks went.
-- The men sold their cloaks together to hire a doctor. The seller has a list of patients and their beds.
+- The company sold its cloaks for a physician with leave to treat Disease. The army sent a tailor to measure the survivors for summer coats.
 - The quartermaster stripped the winter stores before the wagons left. His private warehouse stands behind the post kitchen.
 
 ## At a road widening near Hekou the surveyor has drawn a line through a widow's bean shop. The demolition men will start at the chalk mark after lunch. {who} offers {name} a year's bean curd to hold the far end of a measuring cord across the busy road while the widow checks the width herself.
@@ -794,7 +922,7 @@ drawn, and comes out when the matter turns.
 - The broker gave her the coins to pass on. The copper flakes off the clay centres in water.
 
 ## By a roadside pavilion a painter has spread a magistrate's family portrait on the flagstones to dry. Rain has started and the painted silk is too wide for the door. {who} offers {name} a small portrait for standing in the rain with a cloak stretched over the magistrate's parents until the ink sets.
-- Both parents died before the sitting. The painter copied their faces from the wrong clan hall and welcomes a little rain.
+- The magistrate paid for his birth parents to stand above the clan that adopted him. The painter knows what that will cost him in land. Rain will let him sit them down together.
 - Both parents posed all morning and will come to inspect the likeness before paying for the entire household.
 
 ## On a bridge near Heiquan a travelling magistrate is hearing a charge of murder beside the parapet. The accused says a man drunk on rice wine could fall over it unaided. {who} offers {name} two silver taels to let the coroner tip them backwards against the stones before the magistrate orders a confession beaten out of the accused.
@@ -814,7 +942,7 @@ drawn, and comes out when the matter turns.
 - The warehouse owns the steps. The forewoman is raising money to replace a rotten tread that broke her sister's hip.
 
 ## Beneath the willows at a post stop a fan seller has opened a fan painted with a plan of the Empire. A red sleeve reaches for it and the seller has another hundred in a basket. {who} offers {name} the silk off every frame to soak the basket in the horse trough before the auditor checks for map stamps.
-- Each fan has a stamp hidden under its last rib. The seller's partner wants to ruin the stock and buy out the business.
+- Shut the fan and the missing province fits under the last rib. The auditor wants it open before witnesses. His pension comes from a salt pan there.
 - The fans came straight from an unlicensed printer. His address runs round the rim in tiny black characters.
 
 ## At a crossroads near the mines a collector for Evergreen Mercy has offered to forgive a farmer's loan for the use of his ox until harvest. The farmer is reaching for the ink pad. {who} promises {name} a sack of beans to read the long contract aloud in front of the neighbours before the farmer signs.
@@ -838,7 +966,7 @@ drawn, and comes out when the matter turns.
 - The sign is perfectly sound. A hired crier round the bend is sending buyers to the wrong gate.
 
 ## In the pass above Guankou two sword teachers have agreed to duel as soon as the last traveller clears the pass. Their pupils have shut both gates with a grain convoy still inside. For a sack of flour {who} asks {name} to climb the gate and claim another cart is coming, or the drivers will have to shelter under their loads.
-- Both teachers dread the duel. Given another hour they will settle the insult over wine.
+- Each has sent the other a cart of flour for a long journey. The first to take delivery quits the pass. Both carters are inside.
 - The teachers arranged the duel to scatter the drivers. Their pupils will seize the grain once the gates open.
 
 ## Beside the post road a sect hunt has driven a sow with iron bristles into the village threshing yard. The beaters will fire the straw to bring her out. {who} offers {name} the winter use of a barn for crawling through the straw to open the rear hurdle first.
@@ -846,7 +974,7 @@ drawn, and comes out when the matter turns.
 - The sow farrowed under the straw last night and will charge anyone approaching her litter.
 
 ## At a posting inn the guards of a curtained carriage have ordered everyone indoors on pain of blinding. A passenger has pushed a bloody bandage through the floorboards. {who} asks {name} to slide under the carriage with clean linen while the horses drink, in return for a month of free lodging.
-- A palace surgeon has finished cutting out an arrow and will welcome another pair of hands.
+- The palace surgeon is mortal. No other hand may reach above his patient's ankle. He will feed out the end of the bandage to anyone who can tie a good knot.
 - A captive tore the bandage from a guard bitten during the arrest and wants a knife to cut the floor lashings.
 
 ## On the bank of the Long Canal a young cultivator has drawn every drop out of a short stretch of water with one breath. When he breathes out the stranded barges will smash together. {who} offers {name} a silver tael to scramble down the bank and wedge straw bales between the hulls.
@@ -862,7 +990,7 @@ drawn, and comes out when the matter turns.
 - The boy stole the sect's collection for a burnt village and has a purse sewn inside each trouser leg.
 
 ## At a canal landing two masters have wagered their schools on which can send a skiff farther with one stroke. A washerwoman has fallen across the course and neither master can see below the bows. {who} offers {name} a bolt of cotton to swim out and pull the washerwoman under the landing before the start.
-- The woman slipped on soap and has caught her foot in a mooring loop. She needs a blade.
+- She knows both their strokes. She taught them for a laundry wage. Cut her foot free and she can beat either of them to the other bank.
 - The woman teaches both masters and intends to stop both boats with her palms in front of their pupils.
 
 ## On yesterday's battlefield the imperial road is clear except for a row of upright shields. A man behind them calls for water and the burial levy is already shovelling earth against the wood. {who} offers {name} a sound breastplate to go within spear reach and find out how many still live.
@@ -874,7 +1002,7 @@ drawn, and comes out when the matter turns.
 - The ear can still grant relief. The abbot ordered the diversion because the villagers want their temple land back.
 
 ## At the inn on the west dyke a blind musician said the roof tiles would turn white just before the dyke broke. The tiles are white now and water spurts between the paving stones. {who} will share a boat with {name} for going down into the cellar to wake the wine porters.
-- The porters went down to prop up the dyke and need wedges to free their hands.
+- The musician warned the works office last spring. They paid him to play at the opening. The porters have found the rotten piles under the wine and need wedges.
 - The cellar has stood empty since the musician hired all the porters to steal the inn's reserve boats.
 
 ## Under a roadside elm a clay image has reached out and caught a widow by her mourning sash. Her husband's funeral is passing and the knot tightens whenever she follows. {who} asks {name} to sacrifice a good knife to break the clay fingers in exchange for the widow's silver comb.
@@ -914,7 +1042,7 @@ drawn, and comes out when the matter turns.
 - The villages paid for a drowning after the rainmaker ruined their barley last year. The headmen will defend the roof.
 
 ## At a tea shelter near Donglin a clan matriarch has seen a fox tail slip out beneath her grown daughter's travelling skirt. The matchmaker is just dismounting. {who} offers {name} a string of small pearls to take the daughter out through the crowded kitchen before the marriage is called off.
-- The daughter wants the match and has a binding cloth in her luggage that will hide the tail.
+- Her mother knows how to bind a tail for a wedding. The same cloth got her through her own. The daughter wants the groom to learn to tie it.
 - The daughter bought a fox skin to frighten off the matchmaker and will leave it on the tea table.
 
 ## On the paved ascent to a sect gate a novice has been ordered to roll a stone uphill without touching it. Each failed attempt sends it farther down towards the market. {who} offers {name} a copper brazier to dig a trench across the paving before the next attempt, despite the gate guard's objections.
@@ -930,7 +1058,7 @@ drawn, and comes out when the matter turns.
 - The disciple belongs to a rebel school and means to drop the bridge once the governor reaches the middle.
 
 ## At a roadside arch a line of newly promoted officials is waiting to pass under a mirror that shows the face of one's first teacher. A young official has recognised a wanted spirit cultivator in the glass. {who} offers {name} a riding mule to climb up and smear the mirror before the Audit arrives.
-- The official owes her education to the wanted woman and will help her escape if the mirror stays covered.
+- The teacher sold her own place on the rolls to pay for the girl's education. The new official wants her first act to be the purchase of that name.
 - The mirror shows whoever stands behind it. The wanted woman is up on the arch with a drawn bow.
 
 ## Beside a cart track through the tea hills the leaves have all turned edge upwards. An old picker says this happens just before a great blade passes level with the hedge. {who} offers {name} half the morning's pickings to crawl along the ditch and pull the deaf foreman down as the first bushes fall.
@@ -942,7 +1070,7 @@ drawn, and comes out when the matter turns.
 - The courier learnt a running art meant for open ground. He can stop only by falling flat.
 
 ## In a wayside dining shed a visiting master has frozen every dish to prove the strength of his Water art. A fishbone has frozen across a diner's throat. {who} offers {name} the till money to overturn the master's table and break the spell before the diner suffocates.
-- The master cannot see the choking woman from his seat and will thaw the room at once.
+- The diner is his teacher. Her chopsticks laid flat across the bowl mean he may end the lesson. From his high seat he cannot see them.
 - The master came to kill the diner for publishing his lessons. He will freeze the doors if interrupted.
 
 ## On the road past a penal farm the iron collars of six labourers have begun to sprout leaves. The overseer says a Wood adept is helping them escape and is fetching the archers. {who} offers {name} a purse of seed money for staying to demonstrate that the same thing happens to a traveller's iron.
@@ -950,7 +1078,7 @@ drawn, and comes out when the matter turns.
 - The overseer's daughter has planted cuttings inside the collars to hide her file marks. She needs time to finish.
 
 ## At a barge inn a singer has reached the verse that calls drowned sailors back to their places at supper. Wet hands are already feeling along the benches for bowls. {who} asks {name} to give up a seat and a hot meal for a cabin tonight before a sailor tips the whole bench over.
-- The sailors want one last meal with their captain and will show him where the pay chest sank.
+- They want the captain to eat with them. His share of the salvage was paid for losing every man. Set out his share of supper and the loss can be counted again.
 - The singer hired swimmers to empty the benches. A confederate collects the luggage left beneath each seat.
 
 ## On the road to a county trial a young man's qi has burnt through three pairs of shoes. The examiners reject anyone arriving barefoot and his mother has spent her last copper. {who} offers {name} a fine winter quilt for walking the final stony mile barefoot and lending the candidate a fourth pair.
@@ -962,7 +1090,7 @@ drawn, and comes out when the matter turns.
 - The standard bearer died standing up. His widow knows the darkness ends when the cloth touches earth.
 
 ## At a roadside dispensary a healer is drawing fever out of levy soldiers into a row of clay dolls. The last doll has split and the healer's face is going red. {who} offers {name} a box of wound plasters for carrying the hot pieces to the lime pit before the fever spreads through the queue.
-- The fever dies in lime. The healer's apprentice has a pair of thick mittens drying behind the stove.
+- Lime kills the fever. The healer spent the pit money on a licence. His apprentice will empty the walls of the dispensary for the lime in the plaster.
 - The dolls hold a living fever spirit that breeds in lime. The healer is trying to call for cold vinegar.
 
 ## Along the canal road a white line has appeared across every door at the height of a man's neck. The last time this happened the lock gates burst before supper. {who} offers {name} a dry loft inland to spend the remaining daylight cutting loose the village boats as water begins to cover the wharf.
@@ -982,7 +1110,7 @@ drawn, and comes out when the matter turns.
 - The sect caught a snake spirit who takes the shape of a missing husband. His supposed wife will bring a cage.
 
 ## Near a postal gate a great cultivator has stepped out of a painted landscape to ask directions to the capital. The painter is washing away the path behind him while a second traveller runs down it. {who} offers {name} a gold brush to wrest the wet cloth away before the runner loses the way out.
-- The runner is the cultivator's servant carrying the medicine that keeps his master sane outside the painting.
+- The runner painted the road. The great man promised him a post at the capital gate. The other painter has held that post since his father bought it for him.
 - The runner drove the cultivator into hiding years ago. The painter will show the warrant for the runner's arrest.
 
 ## At a market along the dyke a Granary clerk has opened a sack of rice that doubles whenever it hits the ground. Grain pours over the stall boards towards the nearest cookfire. {who} offers {name} all a person can carry for sacrificing a travelling blanket to catch the stream before it buries the cooks.
@@ -994,7 +1122,7 @@ drawn, and comes out when the matter turns.
 - A dead officer sits in the saddle and wants to accuse the captain of selling patrol horses to bandits.
 
 ## On the last rise before the capital a procession carrying an imperial edict has stopped to let an old woman finish crossing the road. She has walked between the same two stones since sunrise. {who} offers {name} a silk coat to step between the stones and pull the woman out before the escort charges.
-- The woman laid the spell herself to delay an order for her son's execution until his appeal arrives.
+- The old woman has the right of way granted to mothers of fallen generals. She will walk till the Throne sends her son the relief he asked for while he lived.
 - The escort laid the spell to catch a rival messenger. Its captain will break it for the price of a horse.
 
 ## At the ferry below Nine Stoves a Granary pupil pays a copper for every empty medicine bottle with the stopper intact. {who} has sold six and seen the pupil filling them with ditch water. They offer {name} the six copper to follow her aboard and see which escort company takes delivery before the ferry sails.
@@ -1022,7 +1150,7 @@ drawn, and comes out when the matter turns.
 - The root is sound. Their father has recovered enough to walk and is coming down the lane to reclaim it.
 
 ## At a bridge on the grain road a mortal spear teacher is returning the silver his pupils paid to learn to turn a cultivator's blade. He has run short with five pupils left. {who} offers {name} a fine spear to stand beside the teacher until the angry five have gone home.
-- The teacher lost two fingers trying the defence yesterday. He will show the wound if anyone doubts his change of heart.
+- He turned the blade and lost two fingers to the guard. The local Sword school paid for the demonstration. Its master wants the lesson taught quietly at the servants' entrance.
 - The defence works. A sect has paid him to suppress it and the five pupils have come to demand their share.
 
 ## At the last horse change before Donglin a woman in mourning is buying up all the seats on the fast cart. Her brother has gone ahead to sell the family's only prescription. {who} offers {name} a seat beside the driver for naming the buyer aloud before the woman pays for the last place.
@@ -1066,7 +1194,7 @@ drawn, and comes out when the matter turns.
 - The lads spotted their master's killers ahead. They dare not tell the blind man because he will insist on facing them.
 
 ## Under a post house balcony a woman who cultivates alone has laid her account books out for a marriage broker. His client wants proof that her little spring will support two households. {who} offers {name} a silver hairpin to pose as a satisfied tenant before the broker turns to the page of empty months.
-- The spring failed in summer. The woman needs her future husband's well diggers to reach the water again.
+- The empty months are the ones she lent the spring to the sick house. Its steward will vouch for her if she promises to go on leaving those pages blank.
 - The spring runs freely. She stopped taking tenants when a man followed her home and will test the broker for the same habit.
 
 ## At a roadside oil press a Granary novice is waiting for a jar of sesame oil to carry up to the kitchens. The owner has found the family seal floating in the vat and says her cultivating brother must have fallen in. {who} offers {name} a day's pay to drain it before the novice reports a death.
@@ -1130,7 +1258,7 @@ drawn, and comes out when the matter turns.
 - The physician suspects a dangerous dose of lime. He will buy a finished pill to test on a piece of liver.
 
 ## At a ferry inn an old swordsman has paid a cultivator to take the tremor out of his right arm for one last appearance before his pupils. His left arm now shakes too hard to fasten his coat. {who} offers {name} silver clasps to dress the swordsman behind a screen before the pupils file in.
-- The cure shifts the tremor to whatever limb the healer touches next. The swordsman will offer payment for a willing hand.
+- His pupils have ordered a coat that buttons on the other side. Whoever does it up takes the school. The old man wants the post to go to the one who offers to hold his arm.
 - The healer fled with the money without touching him. The old man has strapped a thin splint under his right sleeve.
 
 ## On the descent into Baizha a hired runner carries a basket of hot buns ahead of a party of Granary pupils. Each pupil who catches him gets breakfast and the last goes hungry. {who} offers {name} two buns to take the steep shortcut with a portion for a lame pupil before the basket empties.
@@ -1162,7 +1290,7 @@ drawn, and comes out when the matter turns.
 - The escort captain sold the stolen root for supper money in the dark. He has just seen the empty case.
 
 ## At a post inn a woman of 70 has earned a pill for the step into the second realm by keeping the sect's horses for 50 years. Her hands shake too badly to open the case. {who} offers {name} a good saddle to break the seal before the nephews arrive to divide the estate.
-- The groom wants to take it herself and has a sound horse ready for whoever helps her leave afterwards.
+- She means to take it. She has entered the nephews as stable hands for the next term. The sect must have a groom before it can release a disciple.
 - The groom promised it to the youngest nephew and wants the others to see an empty case when they arrive.
 
 ## On the bridge into Baizha a seller of paper talismans has nailed a strip to the parapet that turns aside flying stones. A slingman is taking aim. {who} offers {name} the day's takings to stand behind the paper for the first shot or the crowd will go home.
@@ -1202,7 +1330,7 @@ drawn, and comes out when the matter turns.
 - The dead man hid his savings there before crossing bandit country. His sons have already sold the needles to a surgeon.
 
 ## At a post station two cultivators have agreed to settle a loan of 30 years by exchanging horses. The younger man's horse goes lame on the paving. {who} offers {name} a bridle set with jade to ride it bareback round the yard before the elder calls in the silver instead.
-- A loose stone under the shoe will come out on the first turn. The younger man wants his father's horse back.
+- The elder remembers the horse's first lame step. He bred it. If the rider asks for his advice he can take it back as a breeder and leave the debt paid.
 - The horse broke a leg yesterday and stands by the strength of a talisman sewn into the saddlecloth.
 
 ## In the shade of a milestone a dealer is steaming a root over vinegar to bring out the scars left by each year's stalk. His customer sees 90 and paid for a hundred. {who} asks {name} to stake a tael on a second count before the customer sends for the escort captain.
@@ -1218,7 +1346,7 @@ drawn, and comes out when the matter turns.
 - The nail tore the seal this morning. A cultivator below is holding the snow alone and needs a clear path out.
 
 ## In a tea shed on the salt road an old tutor sells the first half of a breathing manual by reciting it once through. His voice has just given out. {who} offers {name} the written half to sing the last page to twelve angry carters before they reclaim their fees.
-- The last page sets the pace for lifting together. The carters will offer a permanent place at the front rope.
+- The page is a lesson in Force. Set to the old hauling tune it passes for work and earns the singer a place on the rope. Sung slowly it cost the tutor his chair.
 - The tutor stole the verses from a military school. Its drill master has taken a seat among the carters.
 
 ## At a lock keeper's table the effects of a drowned disciple are being sold by weight to pay for burial. A cobbler wants the bag alone and the clerk refuses to empty it. {who} asks {name} to put up half the price for everything inside before the next barge crew bids.
@@ -1230,7 +1358,7 @@ drawn, and comes out when the matter turns.
 - The bird follows the smell of the cook's sleeve. The cook will lend the jacket for half the cash.
 
 ## At a ferry inn two families rent the same hour at a spring of qi and both have receipts from the keeper. The last boat leaves in a few minutes. {who} offers {name} a place at the spring to surrender a berth and let both family heads cross together to question the keeper.
-- The keeper sold the hour twice to pay for a burial and has left his wife to face the families.
+- The keeper wrote the receipts on halves of a marriage offer. He hopes the fathers will agree to share the spring before their children come home with a cheaper plan.
 - The two heads arranged the duplicate sale to get a private meeting. Their sons have forbidden any talk of peace.
 
 ## On the paved road below a monastery a gardener has dropped a basket of cut flowers and bees have settled on one closed bud. A passing herbalist offers a house for directions to the bed. {who} offers {name} a winter's rice to walk away wearing the bud and draw off the herbalist's men.
@@ -1290,7 +1418,7 @@ drawn, and comes out when the matter turns.
 - The elder has already bought both halves as proof the guard resigned. His men wait inside with the payment.
 
 ## In a coach bound for the capital a scholar has recognised his own hand on a letter recommending a stranger for sect training. The stranger sleeps with the letter across her knees. {who} offers {name} a term of lessons to copy the seal before the passenger wakes and leaves at the next post.
-- The scholar wrote it during a fever and his wife has been searching for the bearer to apologise.
+- The scholar left the name blank for his patron. The woman is the patron's cook. The scholar will honour the letter if she will say who tasted her broth.
 - The scholar's pupil copied the hand perfectly and sold 30 letters. The scholar wants his share before exposing the trade.
 
 ## At a chain ferry a coffin has sprung a leak and yellow wine runs across the deck. The dead cultivator's brother is collecting it in his shoes. {who} offers {name} a gold clasp for every jar emptied into the river and refilled before the ferryman washes the deck.
@@ -1317,6 +1445,22 @@ drawn, and comes out when the matter turns.
 - The cook bought the pages by weight and has another bale upstairs that begins where these pages end.
 - The cook copied the pages himself as a plea for help. The disciple who keeps him here can barely read.
 
+## The guards of a river that dried up eighty years ago have stopped {name} for sailing after dark. All along the bed the carts have moored to willow stumps. {who} offers to halve the ferry dues if they can make one raft of both loads before roll call.
+- Under the dust the river still runs deep enough to drown a team. The chief knows the sound of a wheel about to break through.
+- The guards have a grant for saving wrecks. They tip one cart a month and have just asked how well the goods are packed.
+
+## A post rider with a green cap tucked in his belt offers {name} a fresh mount for a tired one. His bag is singing the school song a turn too slow. Unless he reaches the next post by the last verse he must burn the mail.
+- He carries a lesson in Fate for judgement. Every time he overtakes a traveller a verse drops out.
+- A condemned singer bought the journey with his last money. His daughter works at the post and has never heard him sing.
+
+## A captain laughs at a Steppe drover for wanting a wall on wheels. At the first fire arrow he has the wet hides up across six carts. He offers {name} cover if they can get the drover's last cart in line. The man is busy cutting the traces.
+- The drover saw the arrows turn into the wind. He needs the cart on its side to cover the men crawling under the others.
+- The cart carries the water for the second wetting. The drover means to send his mare home before the barrels burst.
+
+## A broken axle has spilled a load of clay officials across the road. One gets up and begins to direct traffic. The carter asks {name} for help sitting him down before the next patrol. They can keep a little figure in red for the trouble.
+- The carter has a Puppetry licence for funeral goods. The little official has just recognised the man whose funeral they are going to.
+- The real official paid to have his duties put into clay for the summer. His likeness has worked out what it is owed.
+
 # The wild
 
 ## Deep in a stand of wild mulberries a silkwoman has spread a bridal robe under a tree to catch ripe fruit. The stains form the names of everyone who has worn the silk. {who} offers {name} a length of lining to climb out on a rotten limb and shake down the last berries before the names fade.
@@ -1324,15 +1468,15 @@ drawn, and comes out when the matter turns.
 - The robe has never been worn. The names belong to future brides and the silkwoman sells introductions to their families.
 
 ## In a dry ravine beyond the western passes a row of empty water jars gives off the smell of tea. A hermit has buried a hot spring under them to keep the steam out of sight. {who} offers {name} a full skin for shifting the jars before the rising pressure bursts the clay.
-- The hermit hides the spring from a caravan master who charges by the cup. A plume of steam will bring the scouts.
+- The hermit gave up his Weather stamp when his wife died. A plume above the ridge counts as a cloud made for hire. His old guild can take the spring.
 - The hermit sealed the spring after the steam stripped the flesh off a goat. The jars will vent safely through wet sand.
 
 ## On a high spur above the sect terraces a white ox grazes on cloud and grows lighter with every mouthful. Its tether has begun to lift a sleeping porter by the ankle. {who} offers {name} a sack of sect rice to climb the taut rope and cut the halter before both disappear into the cloud.
-- The porter trained the ox to carry loads uphill. A whistle from the saddle will bring it down for salt.
+- The porter taught the ox to lift by breathing with it. His master took the ox for a pupil. The porter still gets a load rate and can whistle it down for salt.
 - The ox escaped from a sacrificial pen. It will keep rising until someone removes the temple ribbon tied round its horns.
 
 ## In a cedar hollow three days from the nearest shrine a troop of monkeys is passing a bronze incense burner from hand to hand. A priest lies below with both ankles splinted. {who} asks {name} to trade the monkeys a day's fruit for the burner, worth a winter's incense, before they drop it down a cleft.
-- The monkeys want the hot coals inside to warm their den. They will surrender the bronze for a burning branch.
+- The troop will trade for live coals. The priest knows the words. He lost his last shrine for addressing their leader by the title due a village head.
 - The burner contains the bones of their old leader. The priest will pay for a substitute before the troop discovers the theft.
 
 ## Out on the northern ice a line of dark heads rises through the snow where a levy company pitched camp. The soldiers have sunk into a warm layer under a hard crust. {who} offers {name} a fur coat to spend an hour breaking a trench with a good blade before the crust freezes round their necks.
@@ -1344,7 +1488,7 @@ drawn, and comes out when the matter turns.
 - The goat belongs to a seal carver who cut practice patterns into its hooves. The cloth will prove who spoiled the animal.
 
 ## Among the highest pines above Songtao a mast cutter hangs in a sling from a tree that walks downhill every time the axe bites. The next step will carry it over a precipice. {who} promises {name} a share of the mast money for climbing the moving trunk to take the axe away.
-- The cutter is deaf and faces uphill. A tap on the shoulder will stop the work at once.
+- The cutter was ordered to stop only at the sound of the shrine gong. The bronze went for army coin. Strike the hanging saw with a stone.
 - The cutter has bet a shipyard that the tree will walk into the sea. A boat waits below to collect the winnings.
 
 ## At a black pool in the southern woods a woman in a court robe washes one sleeve until a line of ink comes off on the water. The current is carrying it towards a waterfall. {who} offers {name} a silver clasp to swim out with a sheet of paper and lift the sentence whole before it breaks.
@@ -1352,11 +1496,11 @@ drawn, and comes out when the matter turns.
 - The line is a death sentence that takes effect when dry. The washerwoman wants the magistrate to receive it in a letter.
 
 ## In the middle of a reed marsh a flock of tame ducks circles a basket tied to a submerged stake. The ducks dive one at a time and come up with copper coins. {who} offers {name} half the haul for diving under the tangled roots to cut the basket free before the birds empty it.
-- A lock keeper hid stolen tolls here. The ducks carry the coins to a trainer who will trade the hiding place for silence.
+- They take the coins to the keeper of the old duck toll. His office closed when the lock opened. His flock still brings him a better living than his pension.
 - The basket is a trap for a coin eating river spirit. The ducks belong to the spirit and will peck through a diver's air reed.
 
 ## On a shelf of red rock above the hot mud a cultivator has laid out twelve needles to cool. Each points towards the nearest living body and the longest has begun to slide towards camp. {who} offers {name} burn salve for running along the bare ridge as bait until the metal cools or the needle reaches the tents.
-- The needles seek fever alone. The camp doctor has a patient packed in blankets who will die without a puncture.
+- The needles seek fever. The physician has sewn his licence into a sick man's blanket. Anyone working under its cover may use them. He will argue the case himself.
 - The needles follow any pulse. The cultivator can pin them down with a magnet buried in a pack under the largest tent.
 
 ## In the deep grass beyond the imperial orchards a stag carries a peach bough tangled in its antlers. An orchard guard follows on hands and knees collecting the fallen fruit. {who} offers {name} a peach for giving up a belt to hobble the stag before it carries the last of the palace crop into a ravine.
@@ -1368,7 +1512,7 @@ drawn, and comes out when the matter turns.
 - The lookout has orders to report any writing to the governor. The scholar needs an arrest to get back into the library.
 
 ## Halfway up a waterfall in the western mountains a man in a straw cape is hammering iron pegs into the falling water. The pegs hold until sunset and the last one is beyond reach. {who} promises {name} a coil of silk rope for standing on the wet pegs as a step before the whole ladder drops.
-- The climber wants to reach a sister stranded above the falls. She has enough dry rope to lower a permanent ladder.
+- His sister has a ladder rope at the top. The office that lets the falls for practice will put a toll on it as soon as a mortal gets up.
 - The climber sells water hardened by an unlicensed art. A vein inspector waits at the top with a warrant and a sample jar.
 
 ## In a hollow between yellow dunes a caravan camel kneels over a patch of wet sand and refuses to rise. Beneath its belly a buried man is breathing through a bamboo stem. {who} offers {name} a bolt of tea cloth for digging between the camel's knees before the sand fills the stem.
@@ -1376,11 +1520,11 @@ drawn, and comes out when the matter turns.
 - The buried man is a thief caught cutting the girth. The camel has been trained to kneel on thieves until its owner returns.
 
 ## Under a canopy of camphor far from the cut stumps a woman has tied a scrap of mourning cloth round every trunk. A ghost follows along the far side of the stream. {who} offers {name} a funeral necklace to spend the afternoon stripping bark from a crossing tree so the ghost can reach camp before dawn.
-- The ghost is a mother bringing the family recipe for a fever draught. Her daughter has the roots ready to boil.
+- The mother has come to teach her daughter the fever draught. The girl laid out the roots as a burial gift so the neighbours could swear they saw no lesson.
 - The ghost killed the mourners whose cloth marks the trees. The woman expects it to lead her to the bodies for burial money.
 
 ## On a windless plateau above Wufeng a column of cooking smoke bends sharply at the waist and crawls along the ground towards a cave. Six people inside are asleep. {who} offers {name} a pot of millet for beating the smoke back with a travelling cloak until the fire dies or the sleepers choke.
-- A hungry cave spirit draws in the smell of cooked grain. A bowl left outside will bring it out to feed.
+- A cave spirit still expects the grain paid when the mountain supplied the court with ice. It will accept a bowl if the cook calls it the winter instalment.
 - The sleepers have dug through to a windy shaft. Plugging the far opening with a bedroll will stop the draught.
 
 ## At the bottom of a dry lake beyond the salt pans a line of bare footprints fills slowly with fresh water. A thirsty party of salt cutters is following it away from camp. {who} offers {name} a bag of fine salt to run ahead barefoot and lay a return trail before the cutters vanish in the heat.
@@ -1392,7 +1536,7 @@ drawn, and comes out when the matter turns.
 - The cook heard a pig outside and lowered the bell blind. A man beneath it is imitating grunts to escape a levy search.
 
 ## At a fork in a mountain stream a grey coated vein inspector has set two bowls afloat. One fills with rice and the other with pebbles as they drift apart. {who} offers {name} the rice to wade into chest deep water and exchange the bowls before the downstream village gets its yearly qi assessment.
-- The inspector reversed the village marks by mistake. The downstream farmers will lose their land if assessed for the richer vein.
+- The inspector switched the marks to spare his wife's village. Follow the vein to the school. The bronze needle there still carries the old assessment.
 - The marks are correct. The inspector owns a field downstream and wants the poorer village to pay both shares.
 
 ## On a far spit of the frozen bay a seal hunter has sewn a man's coat round a block of palace ice. A pack of wolves follows the scent down the spit. {who} offers {name} a sealskin mat for dragging the block across thin ice before the wolves turn back towards the hunting camp.
@@ -1404,7 +1548,7 @@ drawn, and comes out when the matter turns.
 - The roots take hold of whoever reads aloud. The elder intends to hand the list to a younger cousin as soon as possible.
 
 ## In a cleft high above the fort wall a deserted beacon burns green in broad daylight. Cultivators bound to answer the signal are climbing straight up a face of loose shale. {who} offers {name} a soldier's winter tent for smothering the beacon with a wet coat before the first climbers bring the slope down.
-- A wounded sentry lit the beacon from a hollow beneath it. Putting it out will seal the only air hole.
+- A wounded sentry lit it from below. Army orders say to seal the vent after a false alarm. His mates are trying to find an enemy before he runs out of air.
 - A pair of nesting birds dropped green signal powder into a charcoal fire. The sentry fled to avoid paying for the powder.
 
 ## On a mud bank miles inside the flooded plain a thin man of 60 has rolled himself in a sheet of oiled paper. The river is rising and an address in red ink runs across the parcel. {who} offers {name} a roll of good paper to push the man into the current before the mud traps the parcel.
@@ -1416,7 +1560,7 @@ drawn, and comes out when the matter turns.
 - The brushes write the last thoughts of people struck here. One candidate recognises a father's hand and wants directions to a buried strongbox.
 
 ## In a ravine three days above Hekou a woman is washing gravel in the lid of a bronze mirror case. A yellow streak runs round the rim and her partners have gone downstream to register the claim. {who} offers {name} a tenth of the find to spend the night diverting the brook before the district miners arrive.
-- The gold washed out of a grave upstream. The woman wants the dry stream bed searched for the rest of the ornaments.
+- The gold is a widow's award for faithful service. Find the matching pin upstream and the woman can prove her mother was free when she gave birth.
 - The woman found a rich seam under the waterfall. Her partners mean to sell the claim without ever seeing it.
 
 ## Deep in the reeds beyond the last rice terrace a search party has found the missing twins of 14 safe and well in a duck hunter's hut. Each party of searchers claims the reward and neither will let the twins leave. {who} offers {name} a punt to take the pair home through the marsh before the men settle it with poles.
@@ -1424,7 +1568,7 @@ drawn, and comes out when the matter turns.
 - The twins won a wager by finding the hut alone. Their schoolmates raised the reward in a panic and need the money back.
 
 ## On a high slope of yellow clay an exile is firing the first load of bowls made since the court cut off trade with the valley. Smoke is leaking from cracks along the kiln roof. {who} offers {name} a pack of fine bowls for climbing onto the hot clay with wet turf before the whole load cools unevenly and splits.
-- The exile built the kiln too quickly. The rear arch needs a prop before it takes another person's weight.
+- He built to the court plan he remembers from his examination. The answer that earned him exile was a prop under the rear arch. It needs one now.
 - The cracks were cut by a rival who wants the smoke seen from the watch hill. A patrol is climbing already.
 
 ## On a beach well beyond the Salt Coast villages a man and a woman have spent the morning gathering amber after a storm. The tide has turned and the pair still have one heavy lump wedged under a rock. {who} offers {name} half its sale price for reaching into the surf with a knife before the water covers it.
@@ -1432,7 +1576,7 @@ drawn, and comes out when the matter turns.
 - The amber contains a whole red flower prized at court. The woman has brought a jeweller's saw to divide it.
 
 ## Across a gorge in the western hills a rope maker has strung a sample of new hemp between two pines. A fort buyer wants to see two adults on it together before ordering a hundred coils. {who} offers {name} a silver tael to walk out to the middle with the maker before the buyer packs up camp.
-- The rope held four people yesterday. The buyer has greased the middle to win a lower price.
+- The rope carried four yesterday. The buyer greased it. His guild gets the chair traffic if a mortal porter cannot cross on foot.
 - The maker ran short of hemp and spliced in old straw under the outer braid. The join lies at the centre.
 
 ## In a tidal pool below a sheer cliff a pearl diver has come up with blood running from both ears. The other divers refuse to go down for the basket while the tide is out. {who} offers {name} first choice of the pearls for a dive through the narrow rock arch before the returning sea sweeps the basket away.
@@ -1444,7 +1588,7 @@ drawn, and comes out when the matter turns.
 - The daughter put out the lamps and crawled away through a flue. She wants time to join a passing survey party.
 
 ## At the head of a stony valley a banished judge has worn a path along the line of white posts marking the limit of his sentence. A visitor lies face down just beyond the line. {who} promises {name} a free defence in any mortal court for carrying the visitor over the scree before the vultures settle.
-- The visitor brings a pardon and fell from hunger within sight of the hut. A little broth will revive him.
+- He brings a pardon. He sold his post horse for the proper wrapping. A little broth will let him read it before the banished man has to feed him as an equal.
 - The visitor is a hired witness playing dead. The judge's successor pays if the judge crosses the line.
 
 ## On a ridge above the northern grass a fort scout is sighting along a bamboo tube at a distant cloud of dust. His hands shake too badly to draw the column below. {who} offers {name} a warm felt coat to lie in full view on the skyline and sketch the banners before the column enters the trees.
@@ -1452,7 +1596,7 @@ drawn, and comes out when the matter turns.
 - The banners belong to tea merchants coming south under escort. The scout plans to sell their route to raiders.
 
 ## In a cedar clearing far above the canal a hermit of 90 has set a table with places for six. Five grown children have come to divide the estate and found their father cooking. {who} offers {name} a jade cup to stay through supper as an independent witness to the division before the eldest takes everything down the mountain.
-- The father sent news of his death to get everyone together. He wants the hut given to whoever stays to nurse him.
+- Their father sent word of his death to see which child would come without waiting for mourning leave. That one gets the hut and will need it.
 - The eldest sent the news to bring the others within reach of a levy patrol. The father has laid a sixth place for the sergeant.
 
 ## In the remains of a burnt forest the people of a flooded village are digging pits to store their last grain. The first pit has filled with water and rain is falling again. {who} offers {name} a week's food to spend the afternoon hauling sacks up a charred watch tree before the camp floods too.
@@ -1464,11 +1608,11 @@ drawn, and comes out when the matter turns.
 - A runaway from the same mine recognised the cut of the steps. She has news of a general pardon.
 
 ## In a frozen birch wood a deer hunter has followed drops of blood to a hollow trunk. A man's voice inside offers double the district bounty for the hunter to go away. {who} offers {name} the whole bounty to crawl in through the roots and find the wounded deer before it bleeds out beyond reach.
-- The man keeps tame deer for their antlers and has a branded hind beside him. He fears a poaching charge.
+- He breeds deer for a clan whose sons must take a stag before they marry. The hind wears the brand of a bridegroom who came home empty last spring.
 - The hunter shot a man wearing a hide. His companion is trying to stop the bleeding with his belt.
 
 ## On a lake high above the rice country two survey parties are driving stakes into the ice for next year's reservoir. The lines meet at the tent where both parties sleep. {who} offers {name} a silver compass to walk the ice with a sounding pole before the men drive a last stake through the thin patch beneath their bedding.
-- A warm spring has eaten the ice from below. One surveyor has been using it to wash clothes after dark.
+- A surveyor has been washing in a warm spring below the ice. He will give up his fee to keep it off the map. His village already pays for a vein gone cold.
 - The ice is sound. A surveyor buried stolen wages beneath the bedding and wants the camp shifted without a search.
 
 ## In a remote meadow above Changping lengths of white cloth hang from every thorn bush. A cloth bleacher has seen smoke over the ridge and the wind is bringing down black flakes. {who} offers {name} a bolt of linen for running barefoot along the thorns gathering cloth before the ash spoils a palace order.
@@ -1488,11 +1632,11 @@ drawn, and comes out when the matter turns.
 - Every sheep belongs to the Throne now. The shepherd dyed the best breeding ewes with walnut husks overnight.
 
 ## In the hills behind Hekou a line of men at a mine mouth passes up bowls of muddy water. The foreman has heard a pick striking from the wrong side of a fall. {who} offers {name} a gold tael to wriggle through the drain with an air pipe before the water covers the opening.
-- Six miners shelter on a ledge. Their foreman has cut the wages of everyone who stopped work to help.
+- Six miners are alive on a ledge. The foreman docked the rescue gang to put them off duty. On duty the mine owns anything they bring up, men included.
 - The sound comes from thieves breaking into the mine from another shaft. They will seize the pipe and flood the drain.
 
 ## On a bare crag above the clouds a falconer has lowered a basket to a nest under the lip. An imperial hunting bird with a broken jess sits beside it and refuses the lure. {who} offers {name} a pair of thick gauntlets to descend by rope before the bird flies off and costs the falconer a post at court.
-- The bird recognises the falconer who starved it for training. It will step onto any other gloved hand.
+- It was trained to stoop to a civil sleeve. The falconer has taken army rank. Let a clerk hold out his wrist.
 - A rival tied a stuffed bird to the ledge last night. The living falcon is hooded in the rival's tent.
 
 ## Deep in the wet grass of a river island a woman has stretched fine nets between bamboo poles for the birds that eat the Granary's seed. A hundred small brown birds struggle in the mesh. {who} offers {name} a pot of eel fat to spend the morning freeing them before the overseer comes to pay by the beak.
@@ -1504,7 +1648,7 @@ drawn, and comes out when the matter turns.
 - The lashings hold a second raft below the first. The master hides untaxed hardwood there and will cut the vines to stop witnesses.
 
 ## In a snowbound hollow a party bound for the Cloud Stair has boiled the last of the leather straps. The strongest candidate wants to kill the pack pony and push on. {who} asks {name} for two days of provisions to get the weakest walkers back over the pass before the knife comes out, in exchange for the pony.
-- The pony belongs to a patron who will charge each survivor its full price if it dies.
+- The patron entered the pony as an officer's mount. Each survivor owes its full price if it dies. The officer walks beside it in shoes stuffed with straw.
 - The candidates stole the pony from a post yard. Its brand shows clearly once the winter hair is trimmed.
 
 ## In a backwater under drowned willows a physician stands thigh deep in mud collecting leeches for the army. The mud has set hard around both legs and the tide is coming up the river. {who} offers {name} a case of silver needles to lay a coat across the sucking mud and pull from close by before the water rises.
@@ -1512,11 +1656,11 @@ drawn, and comes out when the matter turns.
 - The physician tied weights round both ankles to stand against the current. The knots have swollen tight under water.
 
 ## On a misty shelf in the southern hills a tea grower has camped beside the first wild bushes to put out leaves. Two sisters from a rival garden are picking on the slope above. {who} offers {name} a season's tea to spend the cold night guarding the lower bushes before the sisters strip them for the first post south.
-- The sisters bought the picking rights last autumn. Their contract is sewn into the lining of the elder sister's hat.
+- The sisters bought the autumn picking. Their deed inside the elder's hat gives the first basket to the tax man. He will fight for his share if called.
 - The sisters have come for cuttings to start their own garden. They will gladly leave the new leaves in exchange for roots.
 
 ## At the bottom of a crater beyond the imperial kilns a potter is loading fine white clay into the panniers of a lame donkey. The animal sinks another inch with every spadeful. {who} offers {name} a set of cups to carry one pannier up the slippery slope before the donkey goes down and the pit fills with rain.
-- The potter needs the clay for a trial piece that could win a court appointment. The donkey can walk once unloaded.
+- The court wants a bowl that breaks in the hands of a liar. The potter needs this clay to make one that breaks in any hands. Unload the donkey and it can walk.
 - The pannier holds stolen porcelain packed in clay. The potter wants a stranger carrying it past the guards on the rim.
 
 ## Across a torrent in the mountains a party of pilgrims has laid two loose poles where a summer flood took the footbridge. Their guide crossed first and now refuses to come back. {who} offers {name} a string of silver beads to inch across with a hand rope before the oldest pilgrims try the bare poles alone.
@@ -1524,7 +1668,7 @@ drawn, and comes out when the matter turns.
 - The guide has collected all the fares and means to slip away. His brother waits downstream to charge for a rescue.
 
 ## In a stand of tall firs a group of women have built a refuge for wives fleeing the canal towns. A visitor at the outer fence knows the password and carries a magistrate's staff. {who} offers {name} a dry bunk for a week to go outside and learn the visitor's business before the women burn the huts and scatter.
-- The visitor took the staff from a sleeping bailiff and needs shelter. Her sister taught her the password last winter.
+- Her sister taught her the password. The staff is a bailiff's. She won it by paying off the last woman on his chain and demanding a receipt as long as the debt.
 - The visitor works for a husband who paid a former resident for the password. Men wait downhill with chains.
 
 ## At the edge of a great stretch of scree a wolf hunter has laid a dead ewe across a narrow run. A collared dog keeps coming back to pull the bait away. {who} offers {name} a winter pelt to catch the dog by hand before dusk when the hunter will set the spring bows along the run.
@@ -1532,7 +1676,7 @@ drawn, and comes out when the matter turns.
 - The dog belongs to a rival hunter who trained it to steal bait. A whistle will bring the rival within bowshot.
 
 ## In the shelter of a fallen pine two brothers have split their father's hunting gear down to the last arrow. They both want the brass pot in which a third brother is cooking supper. {who} offers {name} a sound bow to carry the boiling pot across the stream before the brothers chop it in half like the rest of the brass.
-- The third brother keeps their father's will under the false bottom. Steam has begun to loosen the solder.
+- Steam is loosening the false bottom over their father's will. The third brother paid for a copy with his name first. The old man kept both.
 - The pot belongs to the district armoury. The two brothers intend to melt down the mark before they return to duty.
 
 ## Far up a wooded spur a charcoal burner has fallen asleep beside a smoking mound. A red tongue of flame has broken through the earth and the rest of the camp is away cutting wood. {who} offers {name} three sacks of charcoal to tramp wet soil over the hot vents before a winter's earnings burn to ash.
@@ -1552,7 +1696,7 @@ drawn, and comes out when the matter turns.
 - The son saw a vein of copper and wants to go deeper with a hammer. His father forbade mining after losing two brothers.
 
 ## In the bed of a dry mountain river a jade dealer has struck a green boulder with a hammer and broken the head off the haft. A dozen hired carriers have heard the ring and want their pay in stone. {who} offers {name} a silver tael to stand between the men and the boulder until the dealer's scales arrive at dusk.
-- The dealer promised each man a hand's breadth of jade. The surface colour ends a finger deep.
+- The dealer promised each man a hand's breadth of jade. It runs a finger deep. The court carver buys thin faces to put on the seals of poor relations.
 - The dealer paid the men in advance. Their leader knows a palace buyer will take the boulder only if it reaches court whole.
 
 ## In a reed hut on a lonely spit an old soldier makes hunting horns from the horns of wild cattle. A call from the far bank has brought the soldier to the doorway with a spear. {who} offers {name} a fine horn to paddle out and answer from midstream before the caller tries to swim across in the dark.
@@ -1568,7 +1712,7 @@ drawn, and comes out when the matter turns.
 - The family followed a stolen plan to a rival's furnace. The owner is still inside feeding the fire.
 
 ## On a windblown saddle between two peaks a party of court astronomers has pitched a silk tent over a bronze sighting tube. A gale has pulled out three pegs and the tent is dragging the tube towards the drop. {who} offers {name} a gold tael to cut away the costly silk before the whole instrument goes over.
-- The astronomers finished their observations last night. Their chief will pay extra to save the notes sewn into the roof.
+- Their chief sewed the notes into the roof. His leave to study Stars ends at dawn. He needs a witness to the hour of the last observation.
 - The chief set the tube on the wrong peak. He needs the instrument lost before his deputy looks through it.
 
 ## In a sheltered inlet on an uninhabited island a shipwrecked cook is feeding a fire with the planks of the last good boat. A sail shows on the horizon and the other survivors are still asleep. {who} offers {name} a pearl ring to drag wet weed onto the fire for a smoke signal before the sail passes out of sight.
@@ -1576,7 +1720,7 @@ drawn, and comes out when the matter turns.
 - The cook recognised the customs junk that chased the ship onto the rocks. The survivors will hang if the officers find the cargo.
 
 ## Deep in a bank of yellow earth a badger the size of a plough ox has dug through the wall of a winter grain cache. The beast is backing out with a full sack between its teeth. {who} offers {name} a winter's millet to cut the sack open from above before the badger reaches its burrow.
-- The badger feeds a den of hungry levy deserters who will come out with spears to defend the grain.
+- The badger feeds levy deserters. They entered it as their company cook and will show the flour return to anyone who comes without a spear.
 - The badger wants the straw sack to line its bed and will gladly leave the millet behind.
 
 ## In the flooded woods beyond the Lesser River a white heron is spearing fish through the bottom of a submerged punt. Two pearl divers are taking turns breathing the air beneath it. {who} offers {name} a black pearl to swim under the stabbing beak and lead the divers to a hollow tree.
@@ -1592,11 +1736,11 @@ drawn, and comes out when the matter turns.
 - A levy captain chained a strongbox to the carp's tail. The diggers want the fish alive to pull the box out.
 
 ## On a limestone pinnacle an ape in a grey sect robe is demonstrating a sword form to a circle of younger apes. A wounded disciple below says the last stroke splits the rock underfoot. {who} offers {name} a silver sword guard to interrupt the lesson with a well aimed stone before the pinnacle falls on camp.
-- The ape repeats everything it sees. A simpler exercise performed in full view will occupy the troop until dark.
+- The ape copies the senior pupil. A bow to the youngest will keep the troop trying to settle precedence till dark.
 - The disciple's master took ape form to teach the troop to defend its ground and will demand the camp move.
 
 ## In a high valley of flowering beans a brown bear sleeps with a foreleg across a vein inspector's chest. Its breath flattens the flowers for ten paces. {who} asks {name} to crawl up from behind with a jar of honey and lay a trail away before the inspector stops breathing, for a month's pay.
-- The bear is blind and knows the inspector by smell. It will wake gently to the sound of a familiar voice.
+- The blind bear knows the inspector's voice. He used to read the Beastmastery papers to it. It passed before he did. Ask for the spring question.
 - The bear died from eating poisoned beans. Gas escaping from the swollen belly will fell anyone approaching from downwind.
 
 ## Under a granite shelf in the western hills a colony of red bats has hung itself from a prospector's long hair. Each bat draws a little blood through its feet. {who} promises {name} the first choice of blind stones for shaving the scalp clean before the prospector faints and wakes the colony.
@@ -1612,7 +1756,7 @@ drawn, and comes out when the matter turns.
 - The egg seals a vent in the rock. Lifting it will let boiling brine flood the whole spring.
 
 ## Among the highest firs two distant figures are exchanging blows across a valley. Each time their palms meet the snow slips another yard down the opposite slope. {who} offers {name} a good tent to cross a shaking snow bridge and bring back the camp axe before the avalanche cuts off the timber needed for a shelter.
-- The fighters are brothers settling an inheritance and will pause at the sight of their clan flag on the axe.
+- The brothers are settling which of them must marry out. Their clan flag on the axe will halt the bout. No son of the house may cut the crest.
 - The figures are reflections in ice of one master breaking up a glacier. The next blow will open a lake.
 
 ## On the flats below a remote salt cliff two cultivators on the skyline have been drawing the sea towards them in turn. A shell gatherer lies pinned beneath a rock exposed between waves. {who} offers {name} a basket of purple shells to help lever the rock up before the sea comes back.
@@ -1620,11 +1764,11 @@ drawn, and comes out when the matter turns.
 - The gatherer is bait laid by one cultivator to draw the other down within reach of a buried spear.
 
 ## Far above the tree line a dead swordswoman sits with an open letter on her knees. Her sword cuts a finger's breadth off anything that comes near the paper. {who} promises {name} the dead woman's pack for edging a polished blade over the letter to read the reflection before the snow covers it.
-- The letter names the pupil who poisoned the swordswoman. The pupil waits downhill to see who learns the name.
+- The letter names her poisoner as her best pupil. He needs it to inherit the school. The apothecary downhill knows what she meant by a quick study.
 - The letter gives the words that dismiss the sword. Its maker will pay dearly to have the blade back intact.
 
 ## At the bottom of a sinkhole a dead Granary disciple has a green rice shoot growing from each palm. A hungry village sent {who} to find this seed. They offer {name} half the first harvest to go down a fraying vine and take the shoots before the returning flood fills the hole.
-- The disciple carried flood rice wrapped in damp cloth. The village can plant it straight into standing water.
+- The damp rice can take root in standing water. The disciple died carrying it past a levy that counts seed as grain. Once it sprouts the village owes nothing.
 - The shoots feed on the disciple's remaining qi and will put roots through the hands of the next bearer.
 
 ## In a dry wash beyond the western forts a dead cultivator lies under a clear sheet of ice with a full waterskin beside him. The ice spreads towards every patch of shade. {who} offers {name} a jade thumb ring to smash the ice in full sun before it reaches the expedition's last pool.
@@ -1640,7 +1784,7 @@ drawn, and comes out when the matter turns.
 - A buried lake has burst through the turf. The gatherers know a bed of solid stone under the largest tent.
 
 ## On the high grasslands inside the northern frontier a strip of summer moves through the snow at walking pace. The levy scouts have followed it barefoot since their boots froze solid. {who} offers {name} a wolfskin to haul a sledge of spare boots across the thawing bog before the warm strip disappears.
-- The warmth follows a wounded Fire cultivator who plans to sit down and die at the next rise.
+- A wounded Fire cultivator means to die beyond the rise. His widow gets a pension only if he dies facing the wall. He needs somebody to turn him.
 - The ground thaws over a tunnelling beast. The scouts have been dropping meat to turn it away from their fort.
 
 ## In a western basin the wind has stripped the flesh off the windward side of three wild asses. A fourth stands alive in the lee of a survey tent that is tearing loose. {who} offers {name} a sound pack saddle to stake down the flapping corner before the last shelter goes.
@@ -1652,7 +1796,7 @@ drawn, and comes out when the matter turns.
 - The woman is testing a siege art for the army. Her assistants will record how far the rope carries a body.
 
 ## In a bowl of bare rock high above the river a fog has settled that takes the sound out of voices. A blind flute player is walking towards the rim with outstretched hands. {who} offers {name} a silver flute to enter the fog on a short tether and turn the player round before the drop.
-- The player follows a tune audible only through the feet and can lead the party to a vein of singing jade.
+- The player feels the tune through the soles. Follow it to singing jade. The mine dismissed her for claiming a musician could do a Metal scholar's work.
 - The player has lost all sense of direction and will cling hard enough to drag a rescuer over the edge.
 
 ## Where two dragon veins cross beneath a remote meadow the grass grows a hand taller every time somebody breathes in. Three sleeping surveyors are already buried. {who} offers {name} a fine sickle for cutting a passage on a single breath before the stalks close over the surveyors' air holes.
@@ -1660,7 +1804,7 @@ drawn, and comes out when the matter turns.
 - The grass follows the breathing of an ox asleep below the meadow. The survey marks point to its nostrils.
 
 ## At the head of a gorge a pool rich in qi has closed every wound on a hunter's body, including the cut through which a surgeon was drawing out an arrowhead. {who} offers {name} a deerskin coat to drag the struggling hunter up the slippery bank before the iron sets against bone.
-- The hunter begs to stay because the water has begun to restore a leg lost in the levy.
+- The water is growing back the hunter's lost leg. He begs to stay till it reaches the ankle. The levy surgeon has already stopped his pension at the knee.
 - The pool closes skin over anything it touches. The hunter is struggling to peel joined fingers apart.
 
 ## Deep beneath a ridge of white clay a pocket of Earth qi holds loose stones in the air. A fallen miner hangs among them and the smallest pebbles have begun to drop. {who} offers {name} a lump of pure silver to venture underneath with a hooked pole before the larger rocks come down.
@@ -1672,15 +1816,15 @@ drawn, and comes out when the matter turns.
 - The woman has always looked young here. The grandchildren ate lotus seeds that make strangers of everyone until morning.
 
 ## On an isolated ridge a seam of Metal qi draws every loose pin towards a crack in the rock. A veteran with an iron plate in his skull lies face down against it. {who} offers {name} the veteran's bay gelding to drive a wooden wedge under the plate before the seam pulls it free.
-- The plate is stitched to a leather cap. The veteran fears the sight of the scar more than the pain.
+- The plate is sewn to a cap. Under it is the mark of a levy substitute. The veteran's son has just passed on the strength of his father's service.
 - The plate covers a hole left by a mace. The veteran's wife has a wooden replacement ready in a padded box.
 
 ## In the ruins of a charcoal camp a spirit baked into the floor of a kiln has asked for one last firing to loosen the clay. {who} offers {name} a load of good charcoal to spend the night feeding the smoky kiln before imperial timber guards arrive to pull it down.
-- The spirit was a burner trapped by a collapse and wants to carry a final wage home to a helpless brother.
+- The dead burner owes a final wage to his brother. The paymaster will release it to a beast of burden. The spirit has been practising the walk of a laden mule.
 - The spirit started the fire that emptied the camp. The guards have been waiting for cold weather to break its prison safely.
 
 ## On a lonely bend of the Lesser River a woman made of yellow silt keeps rebuilding a little bank that the current washes flat. She says her eggs are under it. {who} offers {name} a pearl clasp to stand waist deep in the current with a hurdle until the eggs hatch or wash away.
-- The eggs hatch into river spirits that hold the banks in place. The mother will give each helper a safe crossing.
+- Her young hold the banks together. The dyke office buys the eggs as stone by the basket. She offers safe passage to anyone who will count the living at delivery.
 - A brood of hungry water snakes has bewitched the woman into tending its eggs. The first hatchlings will climb the hurdle.
 
 ## In a grove beyond the tea country a spirit with the face of an old man asks to hear Court speech before he dies. His lips are turning to bark. {who} offers {name} a brick of tea for reading a stolen palace order aloud despite the penalty for opening the seal.
@@ -1688,7 +1832,7 @@ drawn, and comes out when the matter turns.
 - The spirit needs an imperial command spoken aloud to release him from guarding the grove. The order sends all guards home.
 
 ## At a spring halfway up a sheer bluff the reflection of a woman asks for a pair of dry shoes to walk home in. Her feet are wearing away against the stones below the water. {who} offers {name} a coil of climbing silk for lowering a good pair into the spring before only the ankles remain.
-- The woman drowned on the way to her wedding and will carry word to other drowned people for the giver.
+- She drowned on her wedding journey. She carries letters to the drowned for a living bride's hairpin. The post still owes her family for the last bag.
 - The reflection belongs to a living fugitive hidden in a cave below. The shoes will float down through a narrow passage.
 
 ## At the edge of a burnt forest a spirit in a cracked clay mask has asked a party of resin gatherers to bury its face. The gatherers fear touching it and the cracks widen in the heat. {who} offers {name} a pot of pine pitch to take the mask off and dig a grave before it breaks.
@@ -1716,7 +1860,7 @@ drawn, and comes out when the matter turns.
 - The brothers are carrying a giant on a stretcher. It walks on its hands to spare their backs and needs a healer.
 
 ## In the middle of a frozen lake a line of fresh hoofprints circles a patch of clear ice from underneath. A cavalry scout recognises the crooked shoe of a missing mount. {who} offers {name} a fur lined hood to crawl over the cracking surface and chop a breathing hole before the tracks stop.
-- The horse walks inside an air pocket under tilted ice. The scout knows how to call it towards daylight.
+- The horse walks in air under tilted ice. The scout knows its Steppe call. Give him leave to shout it out of earshot of the officer who bought it as imperial stock.
 - The horse drowned yesterday and its rider is beating on the ice with a loose shoe from the saddlebag.
 
 ## Beyond the western poplar groves a trail of black ash crosses the dunes against the wind. A grieving widow recognises pieces of her husband's funeral urn among the ashes. {who} offers {name} a silver waist chain to follow the scorching trail barefoot where leather catches fire before the widow sets out alone.
@@ -1724,7 +1868,7 @@ drawn, and comes out when the matter turns.
 - The widow's relatives filled the urn with hot ash from a sect furnace and sold the body to a bone merchant.
 
 ## In a hollow high above the timber camps a line of axe cuts runs between two pines through empty air. An axeman has caught a wrist in the last cut and the edges are closing. {who} offers {name} a bundle of winter pelts to force a good blade into the gap before the hand comes off.
-- A concealed spirit has wrapped itself round the trees to save them. It will let go in return for the axe.
+- The spirit wants the axe that bears the forest seal. With it the grove can mark its own trees for cutting. It has a dead oak picked out.
 - The axeman cut into a hidden sect storehouse. The keeper inside will surrender the hand only when the stolen pelts come back.
 
 ## On a remote sandbar in the Great River a stranded river beast breathes through a hole large enough to take a man. A core buyer has dropped a purse down it and is readying a spear. {who} offers {name} half the silver to reach inside between breaths before the buyer kills the beast.
@@ -1744,11 +1888,11 @@ drawn, and comes out when the matter turns.
 - The family turned the ass loose to eat diseased plants. The youngest daughter has just found the disease in the centre too.
 
 ## On a gravel island far up the Lesser River two Granary juniors have been sent to bring back a sample of every rice that grows wild. They have filled the same sack from both banks. {who} promises {name} a full sack of white rice for sorting the grains by colour before the evening damp darkens them all.
-- The juniors mixed the grains by accident. Their tutor will give a year's seed to anyone who can tell the strains apart.
+- The tutor mixed the strains to find a successor. His best pupil can sort them by smell. She eats with the servants and has never been asked.
 - One junior bought the whole sack in Baizha. The other wants proof of the fraud before they return to the terraces.
 
 ## Among fallen firs above the snow line a mortal boxing master has dug sleeping pits for twelve pupils on a winter course with a cultivator. One pit is breathing steam and the snow roof is sagging. {who} asks {name} to crawl in with a support before it falls, in return for warm lodging.
-- The pupil has learnt to warm the ground with qi. The master will send the others in to learn beside him.
+- The pupil warms the ground with bare qi. His master calls it a beginner's trick. He will send the others in after dark when the visiting examiner has gone.
 - The pit broke into a hot spring. The cultivator will bury the opening again and come back alone to claim it.
 
 ## Five days into the reeds a poor cultivator has planted a row of fishing poles with strips of silk for lines. Each bite tears away another strip of a manual written on the lining of a robe. {who} offers {name} the catch for wading out to lift the poles before the last page goes.
@@ -1760,7 +1904,7 @@ drawn, and comes out when the matter turns.
 - The miners bricked up a rival gang's store of toll silver. Their chief wants the cultivator blamed for breaking in.
 
 ## In a pine basin beyond three steep passes a man and his wife take turns cultivating while the other crushes cones for oil. Since dawn neither has risen from the mat and their lamp is low. {who} offers {name} a flask of oil to work the pestle until one wakes or the frost kills their seedlings.
-- They agreed to give the longer sitter the last pill in the house. Both will stand up if somebody removes it.
+- The last pill goes to the longer sitter. Each promised a dying elder to let the other win. Take the pill away and both can keep faith.
 - Their lamp burns a resin that puts people to sleep. The oil seller will come at dusk to empty the hut.
 
 ## Far out on the salt flats a sect pupil sent for bitter crystals has worn the skin off both knees searching for a dropped ring. Without the ring the storekeeper will issue no food for the return. {who} offers {name} a share of the crystals to shade the ground with a coat before the glare blinds the searchers.
@@ -1768,7 +1912,7 @@ drawn, and comes out when the matter turns.
 - The storekeeper took the ring in payment for wine. He has left the pupil searching while he picks the best crystals.
 
 ## In a thicket of dwarf pears above the clouds a little family of cultivators has tied each ripe fruit inside a clay cup. Last night's hail broke half the cups and the birds are coming down. {who} will teach {name} to graft pears for helping bind the exposed fruit in spare cloth before the flock settles.
-- The cups mould fruit to fit a sick elder's mouth. His daughter will buy even bruised pears of the right size.
+- The cups grow pears to fit an elder's mouth. His daughter needs a whole fruit to prove at the ancestral feast that he can still eat without help and keep his seal.
 - The cups hide fruit stolen from a neighbour's orchard and tied to barren branches. The family expects a buyer for the trees.
 
 ## Beyond the last navigable reach of a mountain river a swordswoman has practised cutting falling water for thirty years. Today she has cut the stream in two and the smaller branch runs straight through camp. {who} asks {name} to dig beside them for a share of the dry stores before the flour sacks burst.
@@ -1780,7 +1924,7 @@ drawn, and comes out when the matter turns.
 - The dogs belong to a rival hunter. The captain plans to hold them until their owner gives up a winter's sinews.
 
 ## On a bare ridge inland from Cold Bay a junior has pitched a red tent to mark the landing ground for a master who travels by sword. The wind has pulled two pegs and the tent is sliding towards a precipice. {who} offers {name} a fur lining for catching a guy rope before the master lands in fog.
-- The master lost his sight last year and follows the sound of bells sewn into the hem. The junior will ring one by hand.
+- His sight went last winter. The junior rings the hem bells by hand to guide him. The school counts each ring as a correction and has kept the junior back a year.
 - The master ordered a white tent to hide his visit. The junior changed it to guide a party of waiting creditors.
 
 ## In a valley deep in the tea hills an old woman teaches six penniless cultivators in return for a daily combing of her hair. This morning the comb came away full of needles and nobody will take the next turn. {who} offers {name} a week of lessons to finish before the old woman sends everyone away.
@@ -1792,7 +1936,7 @@ drawn, and comes out when the matter turns.
 - They raided the garden during the flood. Its owners are following the floating mint downstream in two narrow boats.
 
 ## High on a slope of loose slate a Granary gardener has found a patch of soil deep enough to start a terrace. A handful of poor cultivators sleep there by turns to ease their lungs. {who} asks {name} to lie down beside them for a free night's treatment before the gardener drives in the first spade.
-- The gardener has orders to leave occupied ground alone. She will offer silver to anyone willing to move downhill.
+- The gardener may clear only empty ground. A sleeper counts as a tenant here since a governor lost his summer house during an afternoon nap.
 - The gardener came at the sleepers' request to grow medicinal rice. Their landlord wants to keep charging for bare ground.
 
 ## In a dry basin beyond the western watch fires a family has kept a pot of medicine simmering for eighty days on camel dung. A shower has soaked the last fuel and the boil is falling. {who} offers {name} the first spoonful for a wooden pack frame to burn before the batch spoils.
@@ -1800,11 +1944,11 @@ drawn, and comes out when the matter turns.
 - The brew strips grease from the fleeces used in sect winter coats. The family will demonstrate its value on a dirty collar.
 
 ## Deep in a grove of lacquer trees a solitary cultivator has painted a new coat on the wooden armour of six gang guards. Their captain insists on trying it against real arrows while the lacquer is wet. {who} offers {name} a breastpiece to shoot at an empty suit before the captain puts a man inside.
-- The coating needs a week to harden. The captain knows and wants a refund to cover a gambling loss.
+- The coat needs a week. The captain wants it tested wet so the yard will fail and his men can claim the work as an army trade.
 - The coating turns arrows while wet and cracks as it dries. The cultivator intends to leave before morning.
 
 ## In a cleft below a distant summit a young man has wedged a bronze mirror to bring daylight into the cave where his sisters study a carving of the five phases. The sun has shifted and the light now falls on their bedding. {who} promises {name} a rubbing for climbing up to turn the mirror before the quilts catch.
-- The sisters cut the carving last week to sell rubbings as a lost teaching. Their brother will pay to keep the chisel marks hidden.
+- The sisters cut it last week. Their brother has taught the lesson for years. He needs a dead master to quote before the school will let him teach it indoors.
 - The carving records a proven treatment for burns. The sisters have promised the first copy to the men who lost skin carrying the mirror.
 
 ## In a willow swamp days beyond the towpath a gang chief has brought a barrel of wine to the cultivator who keeps the peace at the docks. The hut stands empty and the chief's men have drawn the bung. {who} offers {name} a purse to drink the first cup before thirst gets the better of the whole company.
@@ -1816,11 +1960,11 @@ drawn, and comes out when the matter turns.
 - The rope frayed through on the arch. Her husband will offer their entire savings to anyone who climbs up to secure it.
 
 ## On an uninhabited island beyond the oyster beds a sect junior has to bring home a jar of spray from the first gale of autumn. A wave has packed the jar with sharp shell fragments. {who} offers {name} a pearl for straining the water through a sleeve before the next wave takes the jar.
-- The junior needs clean spray to wash a master's damaged eyes. She will ask for the cleanest silk available.
+- The junior washes her master's eyes with clean spray. The school doctor has forbidden it. He lost a patient to salt last year and will relent if he tastes it.
 - The master wants the fragments that cut through his boat last year. A boatbuilder has paid to keep them out of the sample.
 
 ## Far up a gorge of yellow stone a cultivator with little money has been renting out the echo to mortal singers who want to hear their own faults. Today a second voice finishes every line ahead of them. {who} will pay {name} the morning's fees to climb round the spur and stop it before the singers leave.
-- A former pupil knows every song and wants the teacher to pay back a deposit. She will settle for a written promise.
+- A former pupil wants her deposit back. She can sing every lesson. The master insists a woman who sings for money learnt a trade and owes him guild dues.
 - A split in the stone carries sound from the rehearsal camp above. The cultivator will buy blankets to stuff the crack.
 
 ## At the head of a valley choked with brambles two brothers have each spent a year growing a medicinal gourd for their mother's trial at the second realm. The vines have tangled and only one fruit has set. {who} offers {name} the seeds to trace the stem through the thorns before either brother cuts it.
@@ -1832,7 +1976,7 @@ drawn, and comes out when the matter turns.
 - The chest contains stolen copper images. The boxers' employer will run when the first rolling image breaks through the lid.
 
 ## Among tall pines on a spur above the mist a woman who makes wound dressings for a martial house has stretched clean linen between the trees. A cultivator practising with a flying knife has cut half of it into ribbons. {who} asks {name} to gather the strips for a free roll before the knife comes round again.
-- The woman hired the cultivator to cut even strips. She will pay only for those exactly two fingers wide.
+- She paid for strips exactly two fingers wide. The cutting test is for a Sword seat. The candidate has never held anything sharper than a weaver's shuttle.
 - The cultivator aims at the house badge on each sheet. His brother bled to death after its guards refused him a dressing.
 
 ## In a pool beneath a remote cataract a sect diver has found the bronze tablet that grants a family one day a year at a spring of qi. The family sent three generations to watch and none can swim. {who} promises {name} the next turn at the spring to take out a float before the diver sinks again.
@@ -1844,7 +1988,7 @@ drawn, and comes out when the matter turns.
 - He lost his sense of smell years ago. His pupil packed the bundles alike to make him admit it before taking another fee.
 
 ## On a remote shelf of frozen earth a family of cultivators has stacked snow round the body of a grandmother who died before naming an heir. Now the eldest son wants the body brought home through a thaw. {who} offers {name} a fine cloak to help cut a sledge free before the runners freeze in again tonight.
-- The eldest son wants a proper funeral. His sisters will lend dogs if he agrees to divide the garden first.
+- The son wants burial on the spot. His sisters know how far an ancestral grave puts the garden beyond a creditor's reach. They will lend dogs for a share.
 - The eldest son has hired a mimic to name him heir from inside the covered sledge. The driver will recognise the voice.
 
 ## Where a hot stream crosses a bed of white gravel far above the rice fields a retired sect cook boils eggs for cultivators living in nearby caves. Today the eggs have come out cold and the buyers have already paid. {who} offers {name} a dozen to feel upstream for a blockage before the hungry buyers empty the baskets.
@@ -1856,7 +2000,7 @@ drawn, and comes out when the matter turns.
 - The mare belongs to the courier. His saddle holds a sealed offer to buy every pony the family can catch.
 
 ## Deep under an overhang in the tea mountains a cultivator has carved a shallow bed to fit a crippled brother and filled it with warm medicinal mud. The brother has asked to be lifted out and the mud holds fast. {who} promises {name} the recipe for working a reed under the man's back before the mud sets hard.
-- The brother can move his legs for the first time in years. He wants to walk out before his wife arrives.
+- He can walk again. He wants his wife to come on foot too. She sold her place in a carrying guild for his cure and he means to carry her home.
 - The mud contains lime from the carving floor. The cultivator knows it burns and will pay to keep the mistake from other patients.
 
 ## On a pebble beach below an unbroken wall of cliffs a Granary junior has been sent to burn mouldy rice where nobody will eat it. A camp of hungry root hunters has taken the first sack and the junior is crying. {who} asks {name} to trade good food for the sack before supper in return for a sect favour.
@@ -1872,7 +2016,7 @@ drawn, and comes out when the matter turns.
 - The sisters feed the wild pigs to turn the soil. A rival cultivator has sawn through the post and waits for a fall.
 
 ## On a dry ledge halfway down a sinkhole a boy of fifteen has made paper copies of the hand positions his sect uses to gather Earth qi. The wind has scattered them among a camp of poor cultivators below. {who} promises {name} a copy for collecting the others before the tutor comes to inspect the ledge.
-- The tutor threw the pages down to see which pupils would share their lessons. She will take the names of willing teachers.
+- The tutor wants the names of pupils who share lessons. She has a school for mortals down the valley and can offer them board if they lose their sashes.
 - The boy copied the positions backwards. A woman below has already buried both arms to the elbow and needs digging out.
 
 ## In a basin of black mud well beyond the reed cutters a family has set a copper pan afloat to find the place where Fire qi warms the mire. The butter in the pan has just melted and the pan is drifting. {who} offers {name} a share of the warm ground for throwing a marker before the spot is lost.
@@ -1880,7 +2024,7 @@ drawn, and comes out when the matter turns.
 - A rival hid a coal under the pan to send the family digging in the wrong place. He is digging downstream alone.
 
 ## On a wooded island in a mountain lake a solitary teacher has promised the best pupil a pill to help reach the second realm. After six years of practice both pupils have asked to leave together with the money instead. {who} offers {name} a boat home for valuing the pill before the teacher throws it into the lake.
-- The teacher sold the pill long ago. He wants a witness to the loss of a clay ball wrapped in gold leaf.
+- The teacher sold the pill for a poor pupil's root tax. He needs a witness to the loss of a clay ball in gold leaf. The pupil did the gilding.
 - The pill is real and worth three farms. The pupils plan to buy a school where the teacher can live out his days.
 
 ## At the bottom of a windless chalk pit far from the kilns a party of mortal masons is cutting seats for a cultivating family. Their forewoman has fallen asleep standing up and two men have dropped beside her. {who} offers {name} the stone order's full price for hauling on the rescue line before the last mason falls.
@@ -1896,7 +2040,7 @@ drawn, and comes out when the matter turns.
 - The charcoal burner split the first stalk with a hidden cord. He wants the woman to go home happy and will show the trick privately.
 
 ## In a cedar hollow four days from the canal a root digger has uncovered a bronze planting pot stamped with the year of a reign that ended 300 years ago. Roots have split the bottom. {who} asks {name} to spend two days digging underneath for a third share before frost hardens the clay.
-- The pot held a burial offering of millet. A young medicinal root entered through the crack last summer.
+- A medicine root crept into the cracked pot last summer. The millet was for a dead physician. His apprentices want the root entered as his last prescription.
 - The pot holds the crown of a root running under three graves. The family tends it every winter.
 
 ## Above the last pines a cultivator has spent nine days preparing to take a pill for the second realm. A mountain rat has carried the wax case inside a narrow crack. {who} promises {name} a winter coat for reaching in past the teeth before the rat gnaws through the wax.
@@ -1916,7 +2060,7 @@ drawn, and comes out when the matter turns.
 - The bag holds all the water the dead man had left. The scavenger has already cut a small drinking slit.
 
 ## In a flooded forest a spirit otter pup has begun catching fish alone a day before a breeder arrives to buy it hand tame. A trapper is throwing back each catch. {who} offers {name} the pelt of a full-grown otter to dam the side pool with stones before the pup escapes downstream.
-- The breeder buys only hunters and has offered the trapper's partner twice the price for a public demonstration.
+- The breeder pays double for a public hunt. His daughter taught the pup to fetch by asking nicely. At the trial he needs somebody to crack the whip on cue.
 - The breeder wants a pet for a houseboat. The pup already knows how to open every latch on the trapper's cages.
 
 ## At a hot spring high in the limestone hills a widow has come to claim the hours of cultivation left by a dead husband. The family recognises only seats carved before the marriage and a rockfall has buried his. {who} offers {name} alternate mornings to shift the loose slabs before the clan meeting tonight.
@@ -1924,7 +2068,7 @@ drawn, and comes out when the matter turns.
 - The widow brought a chisel to add a date to a new seat. The stone dust still fills the folds of the cushion.
 
 ## Beyond a ridge of burnt firs a gardener is trying to put the smell of smoke back into a valley where medicinal plums have come into flower. Three parties of pickers camp downwind. {who} offers {name} a jar of plum paste to burn a spare blanket before the breeze reaches the tents.
-- The pickers have paid for this crop in advance. The gardener has promised it again to a sect physician.
+- The gardener sold the crop twice. The sect physician bought it standing. The pickers paid for everything that falls. The gardener is praying for hail.
 - The pickers killed the gardener's mother for the last crop. One still carries the old woman's pruning hook.
 
 ## On a bare spur above the clouds a magpie has worked a sect medal into the rim of a nest. The man who lost it has tied a rope round a pine stump. {who} offers {name} entry as a servant at the sect gate for swinging out before the nest breaks away.
@@ -1936,7 +2080,7 @@ drawn, and comes out when the matter turns.
 - The school admits no substitutes. The candidate wants the sister to make the journey and meet the father living there.
 
 ## In a gorge below a hanging glacier a corpse has thawed enough to show a second set of teeth pressed into the shoulder. A hunter knows the bite of a spirit hound. {who} promises {name} half the bounty to carry the stiff body uphill before the meltwater takes it.
-- The hunter made the marks with a jawbone to claim a reward for finding the hound's winter range.
+- The hunter made the marks with a jawbone. The reward for a winter range will keep the garrison from burning the wood for another season.
 - The hound belongs to the missing man's teacher and follows the scent of thawing blood to retrieve the body.
 
 ## In a stand of mountain bamboo an old cultivator has come to repay a loan of seed grain with the first harvest from a hidden field. The lender now wants the field instead. {who} offers {name} a sack of rice to help thresh all night before the lender takes possession at dawn.
@@ -1944,7 +2088,7 @@ drawn, and comes out when the matter turns.
 - The lender holds a deed to the crop alone. The old cultivator plans to leave a stranger beside the empty ears.
 
 ## On a chalk slope above a wild river a girl of 16 has found the wooden labels planted by five generations of herb keepers. A landslip has carried the labels downhill ahead of the beds. {who} offers {name} the youngest crop for a day's work matching broken stakes before the family digs up the wrong roots.
-- The dates mark the deaths of the keepers. Each planted a new bed on taking up the post.
+- Each keeper planted a bed on taking office. The dates record their deaths. A living keeper who can read the last one will know when to send for relief.
 - The dates mark the sowing exactly. The oldest keeper has moved one stake to reserve a hundred-year root for a grandson.
 
 ## Five days into the salt flats a cultivator has taken a pill for the second realm and begun sweating away the last water in camp. The physician needs shade until sunset. {who} promises {name} a pair of silver arm guards to stay and hold a cloak overhead while the rest march on.
@@ -1956,7 +2100,7 @@ drawn, and comes out when the matter turns.
 - One of the lost party set it to tire the others out before taking their roots. That picker has a second strip.
 
 ## In a deserted quarry far above the river a mason practises the hand movements from half a stone cutting manual. The last movement has shut a crack on the mason's sleeve. {who} offers {name} the manual to ruin a knife cutting the cloth free before the next slab settles.
-- The sleeve hides a broken wrist. The mason will need help getting home and knows a short way through the quarry.
+- The sleeve covers a broken wrist. The mason can get home by the quarry path if someone carries his guild hammer past the man who buys up injured men's shares.
 - The mason can free the sleeve at will and wants a witness carrying the forbidden book when the quarry guards arrive.
 
 ## On an island in the reed sea a dead cultivator's bag hangs inside a fish trap with the drawstring running back to shore. A fisherman has already hauled up one severed finger. {who} offers {name} the first pick of the bag to dive beneath the trap before the current pulls it loose.
@@ -1968,7 +2112,7 @@ drawn, and comes out when the matter turns.
 - The ice is clear to the rock. The ram was trained to strike mirrors by the sect that owns it.
 
 ## At a spring in a roofless cavern two cultivators share the qi by sitting on opposite banks for equal hours. A fallen tree has turned all the flow to one side. {who} offers {name} the dry seat for life to wade between the banks with an axe before the favoured partner wakes.
-- The sleeping partner felled the tree deliberately and tied a warning bell to the lowest submerged branch.
+- The sleeper felled it and tied a bell underneath. The last time they shared the spring a vein man came by water and billed them both for the whole flow.
 - The tree fell in a storm and blocked a sinkhole. The partner remembers losing a brother down it.
 
 ## In a high meadow a woman has spent 40 years hiding a garden under turf laid on wicker hurdles. The first snow has melted in neat squares over the warm beds. {who} offers {name} a basket of healing leaves to trample the whole meadow flat before the sect scouts reach the ridge.
@@ -1988,7 +2132,7 @@ drawn, and comes out when the matter turns.
 - The names belong to the dead man's pupils. The goatherd collects payment from heirs for directions to their teachers' remains.
 
 ## In a cave behind a waterfall an elderly woman has kept a lamp burning for a cultivator who once bought a winter's oil on credit. Today the debtor has returned with a purse and no memory of the bargain. {who} offers {name} a night's shelter to hear both accounts before the oil runs out.
-- The debtor paid for the oil with a lesson that restored the woman's sight. The woman remembers only the silver price.
+- The lesson restored her sight. She insists on silver. Accepting a lesson as payment makes her his pupil and puts him ahead of her in the family shrine.
 - The debtor is the original borrower's grandson and has brought every coin the family could raise to settle the account.
 
 ## In a grove of hollow willows an herb buyer has found a hundred annual cuts on a tree sheltering a single medicinal fern. The seller has begun to peel away the bark for tinder. {who} offers {name} a tael to climb inside the trunk and check the fern's roots before the evidence burns.
@@ -2004,7 +2148,7 @@ drawn, and comes out when the matter turns.
 - The hut stands empty and the strips still work. The pickers will pay for the whole line once awake.
 
 ## In a mountain basin a retired cook has spent the summer learning half a manual on keeping heat inside the hands. Now a touch boils water and the cook cannot dress a burnt palm. {who} offers {name} the lessons to stay and feed the cook until the first snow brings the teacher back.
-- The teacher died on the climb last spring. A pack beside the upper snowfield holds the cooling exercises.
+- The teacher died last spring. His pack above the snow holds the cooling exercises he learnt from a cook and dared not cite in the hall.
 - The teacher watches from the far slope and will come down once the cook gives away the stolen pages.
 
 ## At a dry waterhole deep in the hills a fox has dragged a dead man's travelling bag into a burrow. His companion has spent all morning catching coins pushed out with the earth. {who} offers {name} all the loose silver to dig down to the bag before the fox tears up the papers.
@@ -2028,7 +2172,7 @@ drawn, and comes out when the matter turns.
 - The medal admits a prisoner for questioning under medicine. The deserter cannot read the small characters beneath the clasp.
 
 ## At a lonely camp above the tree line a woman of 90 is writing a recommendation for the pupil who carried the tent all summer. The pupil has packed to leave before the old woman finishes. {who} offers {name} a silver brush to shoulder the tent and follow through the night with the letter.
-- The pupil wants to join a rival school and will pay more to have the letter delivered to a younger brother.
+- The pupil wants a rival school. His younger brother can use the letter. The writer recommended the eldest dutiful son and took care to leave the name out.
 - The pupil believes the woman intends to stay behind to die and has gone ahead to find two strong bearers.
 
 ## In a flooded sinkhole a dead diver floats face down with a map pricked into the shaved scalp. A companion has brought thin paper to take a rubbing and cannot keep the head still. {who} offers {name} a copy for getting into the cold water before the skin comes loose.
@@ -2044,7 +2188,7 @@ drawn, and comes out when the matter turns.
 - Both stalks feed one root. The buyer planted it as a novice and can recognise the forked scar underneath.
 
 ## In a windless hollow a failed candidate has ground a pill for the second realm into porridge for a toothless master. The master refuses food from a pupil who failed the trial. {who} offers {name} the master's spare quilt to serve the bowl as a stranger before the porridge sets.
-- The master recognises the smell of the pill and wants the pupil to eat it for another attempt next year.
+- The master knows the smell. He pawned his examination robes for that pill. If the pupil takes it he can afford to fail again next year.
 - The master spent the morning testing every dish for poison. The pupil has kept the empty wrapper as proof of purchase.
 
 ## At a cliff camp above a dry river a talisman keeps a rope stretched across the gap without a knot at either end. A family of herb carriers has crossed and the last load is stuck halfway. {who} offers {name} half the load to crawl out before the ink fades in full sun.
@@ -2054,3 +2198,19 @@ drawn, and comes out when the matter turns.
 ## In a stand of storm-flattened firs two old friends have each brought half a manual to trade for a full day's reading. One half has gone to pulp inside a wet pack. {who} promises {name} the dry pages to spend the last daylight separating wet sheets with a blade before the friends part for good.
 - The wet pages are blank practice sheets. Their owner has learnt every word and wants the other reader to admit needing a teacher.
 - The wet pages hold the only drawings of the footwork. The owner of the dry half brought oiled silk for tracing them.
+
+## A burial party has climbed all this way with the headstone facing west. At the grave the compass turns with it. {who} offers {name} the funeral wine to find a direction the dead man can sleep in before his sons start digging again.
+- He was a Metal master. His sons have buried his swords all over the hill to keep them out of the levy.
+- The stone came from a school of Fate. Turn it far enough and one can see the open grave of the person holding it.
+
+## A storm has pinned a party of herb pickers under a rock. Their teacher counts the gaps between flashes and sends them out one at a time. The last offers {name} half a basket to take her turn. She has seen what the teacher does after each crossing.
+- He takes the next stroke through his back into the rock. His knees have begun to give.
+- He marks the safe track with a hot heel. The last picker can read the marks and wants to go back for him.
+
+## A trapper has caught a man in a snare set for a white doe. The doe offers {name} a winter trail through the hills to cut him down. The trapper has gone to fetch witnesses to a case of Spirit Companions.
+- The man is a licensed beast keeper. He has been bringing the doe wages every month since she taught him to read a wind.
+- The trapper and the man are brothers. Both have sworn in court that their mother died in her bed and the doe knows their pet names.
+
+## In a clearing the timber men are sawing round a tree without touching it. A green cap has bought the shade. The foreman promises {name} a mule load of good wood to get the shade off the trunk by sunset or the whole gang loses its pay.
+- A lesson in Shadow runs the length of the trunk at dusk. The inspector has a licence to watch it and no master willing to come here.
+- The roots grow through a jar of burnt books. Whoever stands in the shade can see the writing on the underside of the leaves.

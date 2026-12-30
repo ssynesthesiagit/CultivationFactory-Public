@@ -3,7 +3,7 @@ name: Gongsun of the Long Breakwater
 order: clan
 size: great
 line: For nine hundred years one family has kept the sea out. When the wall gives way they stand in the gap.
-creed: We're building a wall to keep the sea out of Yanpu. You'll learn to brace your shield against a wave and hold it still while we mend a breach. On quiet days you'll lay stones for a tower your great-granddaughter might finish. Leave her a room in the plans. Somebody left you one.
+creed: Earth dams Water. Yanpu learns it standing on the dry side of our wall. You'll learn it on the wet side with a shield in your hands. Brace till the breach is mended. Then lay a stone for a tower your great-granddaughter might finish. Leave her a room. Somebody left you one.
 law: Add something to the wall before bed, even if it's only a pebble.
 trial: Stand in a gap in the outer wall through a spring tide. Hold a wooden chest full of wet mortar until it sets. Then you can swear for a blue work coat, a bunk inside the wall and paid work building it.
 host: a square woman with white lashes and lime in her hair
@@ -21,33 +21,33 @@ wants: relics
 4 | 83.4 44.3 | by the road along the inner face of the wall from Yanpu
 Pan Xiuqiao | An old woman of eighty-two with a silver comb the shape of a breaking wave. She owns the boats that bring the stone. | She knows the wall will close the passage to her quarry this year. She wants her grandsons taken on as builders before the last cargo comes through.
 The roofs of Second Tide lie below the level of the harbour at Yanpu. When the tide has gone out to sea the wells in the streets begin to rise. The village keeps its own hours.
-- At the first rise of the wells the neighbours lower baskets of live shellfish into the water to keep them fresh for market.
+- When the wells rise, shellfish go in to keep fresh. The ferry collector still charges for crossing the dry street above the old channel.
 - On their wedding day couples walk round the village to see which of their two houses stands higher before they move in.
 - Sailors home from a voyage sleep on the roofs for a night to hear the surf above the sound of water under the floor.
 
 # Places
 - house | Gongsun of the Long Breakwater | The wall runs from the hills behind Yanpu out beyond the last island. Through nine hundred years of building the family have lived in rooms cut into its thickness.
 - start | The Inn at Well Head | Candidates lie in high bunks over a well. On the plaster beside each pillow the landlord has drawn a line where the water reached in the worst storm of his life.
-- gate | The Caisson Slip | Open timber chests called caissons stand in a greased channel down to the sea. Candidates fit shoulder pads here to take the weight when the chests go into the wall.
+- gate | The Caisson Slip | Timber chests wait on a greased slip. Shoulder pads hang under the Earth plate. A pad with a name on it is worth a place in the family vault.
 - market | The Shell Steps | Oyster sellers occupy the lower steps. On the dry steps above, divers sell bronze fastenings stripped from the first wall to builders who want to know how long bronze lasts.
 - hall | The Hall of Soundings | Water rises in a glass tube beside the judge's seat. The clerk sends out the work gangs as the falling water uncovers the marks for the different stretches of shore.
 - mat | The Bunks at Low Water | Iron brackets carry two tiers of bunks against the seaward stone. The sound of shells scraping the outer face wakes the lower row an hour before the upper.
 - books | The Long Drawing Room | A single plan of the coast runs the length of the floor. To copy the soundings at the outer end a reader walks past the work of thirty generations.
 - chamber | The Well of Ballast | For twenty-five merit one can stand all night on a stone balanced on a point. The weight of the tide bears on each shoulder in turn and trains the breath to steady it.
 - ring | The Crane Walk | A wide beam of black oak spans the water between two lifting towers. The crews sit on the idle cranes with their legs hanging down to watch the bouts.
-- yards | The Masons' Tide Yard | Gates let the tide into a yard with a short wall across it. Crews practise stopping a breach while their families watch from the dry side.
-- kitchen | The Lime Burners' Hearth | The ovens share a wall with the great shell kilns. The cooks set out a hot meal for every change of tide, even when it comes in the middle of the night.
+- yards | The Masons' Tide Yard | Families watch the practice breach from the dry side. A shield pupil may call for a mason. A maker of formations must call through his trade master.
+- kitchen | The Lime Burners' Hearth | At the turn of the tide the Ao bring a bass in salt. Guests from Works watch the eldest Gongsun build a bank with his spoon right up to the eye.
 - more | The Bridal Measure | A sea channel runs through the family apartments. On her wedding morning each bride stands in it with a shield. Her name goes on the pillar at the height of the tide she holds back.
 - more | The South Gate Works | The river comes through two leaves of green bronze high as palace doors. Inside the hinges the workmen have built a little stair to reach the upper pins.
 
 # People
 - host | Gongsun Lumei | The Caisson Slip | A square woman of fifty-eight with white lashes. She tests each shoulder pad against the old bruises on her own shoulders. | Her first crew set a chest crooked. She has spent thirty years keeping the water out of the crack and wants to train a crew to replace it.
-- clerk | Gongsun Anshi | The Hall of Soundings | A man of twenty-nine with a handsome long face. He can read the marks in the glass from across the hall. | He has been sending his wife's people to work at the safest hours. His brother has kept the lists and wants his share of the quarry in return for silence.
+- clerk | Gongsun Anshi | The Hall of Soundings | A man of twenty-nine with a handsome long face. He can read the marks in the glass from across the hall. | Cover the eye and his branch must man the coast lights. He has kept his wife's kin on the safest tides. His brother will read the lists to Works unless he gets the quarry.
 - judge | Gongsun Zhenniang | The Hall of Soundings | The Slow Lord's niece is seventy-six and wears the pearl earrings of the oldest married woman in her branch. | Her husband disappeared at sea forty years ago. If she declares him dead her son's creditors can take his inheritance. She pays a lookout at every port.
 - inn | Meng Yuchao | The Inn at Well Head | A dark, wiry man of sixty-six with a fine tenor voice. He sings the depth of the well up to the sleepers. | Last night he woke with his hair in the water. He wants somebody to inspect the foundations before he has to empty the inn at the height of the trials.
-- mate | Pan Lusheng | The Bunks at Low Water | A boatman of twenty with the thick neck and flattened shoulder of a man who carries stone for a living. | His grandmother owns the quarry boats. He wants a hand in laying the last block across the passage so his family can claim a share of the wall tolls.
-- mate | Zuo Qingping | The Bunks at Low Water | A woman of thirty-four with a wide gap between her teeth. She can spit a chip of shell into a bucket across the room. | She lost her house when the Gongsun moved a sluice. She wants to read the old plans to find out which cousin got the dry land.
-- mate | Shan Jiuhe | The Bunks at Low Water | A tall boy of sixteen with a scholar's stoop. He draws plans of the bunks by moonlight for his letters home. | His father thinks he is studying for the examinations in Yanpu. He wants a place copying the family plans before the old man arrives to hear his results.
+- mate | Pan Lusheng | The Bunks at Low Water | A boatman of twenty with the thick neck and flattened shoulder of a man who carries stone for a living. | His grandmother owns the quarry boats. The wall toll goes to those who laid the last block. He wants her thumb under it even if he must carry her out himself.
+- mate | Zuo Qingping | The Bunks at Low Water | A woman of thirty-four with a wide gap between her teeth. She can spit a chip of shell into a bucket across the room. | Her house went under when they moved a sluice. She still pays Earth tax. She wants to bring the collector in a tub and make him measure the place.
+- mate | Shan Jiuhe | The Bunks at Low Water | A tall boy of sixteen with a scholar's stoop. He draws plans of the bunks by moonlight for his letters home. | His father thinks he's sitting the exams. He has found a leak in the model answer on dykes. Copying it correctly might get him a post. His own bunk lies below it.
 - master | Gongsun Jingshu | The Long Drawing Room | A woman of sixty-three who walks the plan barefoot. The skin on her heels has taken the blue of the ink. | Her great-grandmother drew a second wall through the town. She needs a pupil to trace which houses must come down before the family sells them to newcomers.
 - master | Gongsun Bochuan | The South Gate Works | A spare man of eighty-nine with a sailor's rolling walk. He knows the river pilots by the way they steer through the gates. | He let a fleet out against his father's orders and it never came back. He wants to teach a pilot how to follow it through the outer shoals.
 
@@ -88,7 +88,7 @@ Gongsun Bai brings a chair to the edge of the great plan for {name}. He asks the
 The Long Drawing Room | Way of Formations | 14
 She sets a row of shells on a sheet of wet silk. The pupil moves them until a weight laid on the weakest shell bears equally on all the others. Then they try it with houses.
 Takes: Somebody who saw a far window crack when a builder moved one post and made him put it back.
-Says: "We shall walk the length of the street before we touch that post again."
+Says: "The permit says a street. Walk to the last house before you shift a line."
 Forbids: Adding an inhabited house to a formation without telling its occupants what weight it must take.
 Leaves: She takes the pupil's house out of the practice plan and props up the roof herself until the work is done.
 
@@ -96,7 +96,7 @@ Leaves: She takes the pupil's house out of the practice plan and props up the ro
 The Masons' Tide Yard | Way of the Shield | 13
 She has the pupil hold a wicker shield against a sluice. Each day she takes out one strip of willow. At the end of the season the pupil holds back the water with an empty hoop.
 Takes: Somebody who turned a shield to cover a builder when the first stones came down.
-Says: "I shall stand behind you tomorrow. You can open the gate yourself."
+Says: "Metal at your back, Earth underfoot. Let the gate go."
 Forbids: Calling a position safe before somebody has stood behind the shield with a dry sleeve.
 Leaves: She weaves the willow back into the hoop and hangs the shield above the pupil's bunk.
 
@@ -104,7 +104,7 @@ Leaves: She weaves the willow back into the hoop and hangs the shield above the 
 The South Gate Works | Way of Water | 12
 He sends a paper boat through the open gates against the stream. His pupils learn to turn a thread of current under the keel without disturbing the reflection of the towers on either side.
 Takes: Somebody who brought a laden boat through without washing a single oyster basket off the steps.
-Says: "You looked behind you to see what your wake had done. Come at the turn of the tide."
+Says: "Turn round. A pilot who looks only ahead leaves a lot of widows."
 Forbids: Turning the current under a boat whose pilot cannot see the pupil.
 Leaves: He walks the riverbank with the pupil to show them where they can still practise without endangering the shipping.
 
@@ -112,7 +112,7 @@ Leaves: He walks the riverbank with the pupil to show them where they can still 
 ## A span for the night
 The South Gate Works | 6 | 2
 The people of Second Tide need their wells kept free of salt water as the tide turns. To win command of a section of the wall, take charge of the south gate tonight. Let the last boat carrying stone through and close both halves before the sea reaches the wells.
-- The boat is towing a broken fishing craft. Its crew refuse to cut loose because their families live aboard.
+- Salt water turns the village wells into state pans. A buyer has put earnest money down on the one beside his house.
 - One gate sticks on a coffin weighted with stone. A voice inside calls for the judge by her childhood name.
 - The pilot has brought the wrong stone. The builders demand he turn back in a channel scarcely wider than his boat.
 - The wells are rising early. The keeper offers to let the boat through if the new Master accepts the cost of a year's drinking water.
@@ -120,7 +120,7 @@ The people of Second Tide need their wells kept free of salt water as the tide t
 ## Draw the next hundred years
 The Long Drawing Room | 8 | 2
 Families will have to move to make room for the new wall. To earn a say in the plans, mark out a route that saves the inner harbour and get every household along it to agree to move before the quarry contracts are sealed tonight.
-- The straight course cuts through the main line's graves. The eldest cousin will admit the builders only over his body.
+- A school can be shifted only to the east. The teacher offers to fail the whole street and close for the year.
 - The tenants have agreed to move to high ground. The landowner has just sold it for a marriage portion.
 - A widow has a plan that saves every house by closing the harbour to warships. The admiral calls it treason.
 - A whole street rests on the old sea wall. Its tenants demand the cost of new foundations before they let the builders take their stones.
@@ -160,21 +160,21 @@ The judge asks the accused to lay a stone on the table for every household their
 ## The builder in the arch
 The South Gate Works | 4 | 2
 Since morning a builder has held a fallen stone on his back on the stairs by the gate hinge. {master} asks {name} to take his place under the stone long enough to prop up the arch before the gate moves.
-- The builder has already taken the weight off his son. He begs for the boy's work mark to be cut away before the inspector arrives.
+- The builder is serving a sentence on the wall. His guard wants the lost time made up by whoever takes his weight.
 - The foreman sold the timber for the props. He offers his own back if the pupil keeps quiet until payday.
 - The gate keeper has a ship of wounded men coming in and will start opening the gate as soon as he sees the sail.
 
 ## The last pebble
 The Bunks at Low Water | 2 | 1
 A mason dying in his bunk refuses to close his eyes until he has laid something on the wall. {master} asks {name} to find a part of his own work he can reach before the tide turns.
-- His sons have covered his work with their own marks to claim his wages. He wants them brought to see him lay the pebble.
+- He carved the little waste chute by his bed. The work book gives the credit to the governor's nephew.
 - He built the room above his bunk for his wife. She will open it if he acknowledges the daughter he sent away.
 - The only loose stone within reach seals a hiding place for smugglers. They offer to carry him up to the roof themselves.
 
 ## A marriage in the plans
 The Long Drawing Room | 3 | 1
 The house promised a tower to the first couple married on the outer island. Two couples arrive tonight to claim it. {master} asks {name} to find the slate where the witnesses cut the wedding date.
-- One couple married at sea on the way out. Their pilot cut the earlier date and is waiting for the promised share of the tower.
+- The slate gives the wedding day by a reign name forbidden on the mainland. The island wives can still sing the date.
 - The slate went down in a wreck. The sole surviving witness will name the couple if his diving debts are paid.
 - The first bride cut her name out after a beating. She wants the tower for her children and her husband kept on shore.
 
@@ -182,14 +182,14 @@ The house promised a tower to the first couple married on the outer island. Two 
 ## Buy back the gate pin
 The Shell Steps | 3 | 1
 A diver has found the bronze pin of the first sea gate. The family need its measurements to cast a replacement for the failing south hinge. Buy it before the bronze smith melts it down at noon.
-- The diver wants a place on the wall for her deaf son. The foreman refuses to hire anyone who cannot hear a warning.
+- The pin has the old sea toll cut into it. Revenue will pay the smith to shave it smooth.
 - The bronze smith has promised the metal for a bride's dowry. She will release him if the family recognises her marriage.
 - The mark on the pin proves a poor branch built the first gate. They want their names cut above the present one before they sell.
 
 ## Bring the bride a stool
 The Bridal Measure | 2 | 1
 A bride has held the tide at the pillar since dawn to win her husband command of a gate. Bring her the stool that signals she may rest before the rising water takes her off her feet.
-- Her husband has hidden the stool. His elder brother's bride held out until noon and he needs her to do better.
+- The stool belongs to the last commander. His widow wants a receipt for the gate before she lets it go.
 - She refuses to sit until the family offers the command to her. Her husband asks for help carrying his own chair up for her.
 - The pillar has sunk a foot since last winter. Her mother insists on a witness to measure it before the mark is cut.
 
@@ -203,7 +203,7 @@ Four crews are trapped in their quarry boats on the wrong side of the new wall. 
 ## Take down the first house
 The Masons' Tide Yard | 5 | 2
 Tomorrow the family will widen the practice yard to train a hundred new hands. Dismantle the first house beside it and carry the timbers uphill for the tenants to rebuild before the rains.
-- The house holds the next roof up. Its owner is willing to move too if the cousins surrender their summer rooms.
+- The tenants are backs. Their contract promises a roof only while they lift. They ask to carry the rafters themselves.
 - The tenants have barricaded the door. Their ground rent buys a place behind the wall for life and the new site lies outside it.
 - The beams were cut from a wreck and belong to the navy. An officer has brought soldiers to take them as soon as they come down.
 
@@ -298,6 +298,6 @@ Its rule: When a ship strikes the gates the tenant must take the strain until th
 - Her father died trying to break the gate for a band of smugglers. Her brothers have brought his tools and mean to finish his work as soon as the family get through.
 
 # Corners
-- A boy keeps a chalk line on the inn steps to show boatmen how deep the street has grown.
+- A dowry broker drops crumbs in the gutter to see which suitor's street drains first.
 - In a recess beside the shell kilns old women fit broken pieces of blue wedding tiles together by their edges.
 - On the highest roof a retired pilot has set a bench at the height from which he used to steer.

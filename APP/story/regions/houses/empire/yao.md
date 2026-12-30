@@ -31,23 +31,23 @@ The women of Wick End used to plait the wicks for all Wuying. When the Yao rebui
 - gate | The Steps of the Lamp Office | On these steps the lamp fillers used to put their jars down to rest. Candidates stand in the hollows the jars wore in the stone and wait to be called into the palace.
 - market | The White Arcade | The goldsmiths of Wuying keep open stalls here. Brides try on the gold their mothers wore and listen to the dealers tell their future husbands how often it has been in pawn.
 - hall | The Hall without Doors | From the Lady's low seat one sees through ten halls to the street. The clerk calls out the day's duties between hearings so that anybody with a grievance can see who is coming.
-- mat | The Near Ward | A row of rush mats runs down the middle of the palace hospital. The sick can reach out from either side and wake a retainer at any hour.
+- mat | The Near Ward | A patient can wake a helper by reaching out. Water roots get mats down the middle where the nurses can see both hands.
 - books | The Gallery of Judgements | White silk copies of the great judgements hang from the gallery roof. A stair runs up behind each sheet so that one can read, on the back, what became of the people.
 - chamber | The Pearl Well | The lower half of an enormous river pearl cups a spring. For thirty merit one may lie in it all night and watch the course of one's qi through the skin.
 - ring | The Court of Clear Water | An inch of water covers the white marble. From the high seats where the family watches, the first stain of blood is visible all the way to the last row.
-- yards | The Practice Street | The Yao have rebuilt here the street where their grandfather filled lamps. In the upper windows archers wait for the young retainers to come through with a litter.
-- kitchen | The Wedding Kitchen | On taking the palace the Lady opened the Duke's wedding kitchen to the sick. A hundred silver dishes go out at each meal under embroidered covers to keep the food hot.
+- yards | The Practice Street | The old street is exact down to the hook where a boy still hangs the bill for oil. His great-grandfather sold the road lamps to the family.
+- kitchen | The Wedding Kitchen | A hundred silver dishes go out from the Duke's old kitchen to the sick. At a Sun wedding the covers stay on till a captain has counted his company by the names embroidered on them.
 - more | The Lamp Fillers' Garden | The main line lies here beside its poorer cousins in long beds of white narcissus. Each grave has a lamp at its head. A single bronze pipe supplies them all with oil.
 - more | The Hall of First Service | The broadest of the eleven halls stands open on both sides to the hospital gardens. Here candidates speak their thoughts for a day and a night. Even the swallows cast no shadows.
 
 # People
 - host | Yao Shuyin | The Steps of the Lamp Office | The Lady's daughter is fifty, tall and grave. She can make a whole assembly hear her without disturbing a sleeper beside her. | Her mother taught her from infancy to hear a plea in a thousand voices and put her own wishes last. She asks each new retainer what they would have liked to be. She is collecting answers to try on herself.
-- clerk | Yao Jichuan | The Hall without Doors | A handsome widower of thirty-eight from the poor branch of the family. He reads every order twice for those who cannot read. | His cousins send their sons to him for safe duties before their weddings. He has begun reading out the names of the men who went in their places and never came home.
+- clerk | Yao Jichuan | The Hall without Doors | A handsome widower of thirty-eight from the poor branch of the family. He reads every order twice for those who cannot read. | His cousins buy safe posts for bridegrooms. He reads the names of their substitutes over the wedding dishes. A Sun guest who uncovers a plate can claim the man for river service.
 - judge | Yao Renshu | The Hall without Doors | The Lady's youngest uncle is eighty-nine, spare and stooped, with a lamp burn on each wrist. He gives the poorest speaker time. | He filled lamps beside his father and saw the old Duke's men take people away. He will hear a charge against any of those men, even one who helped his niece take the palace.
 - inn | Su Huilan | The Two Sisters Inn | A stout widow of sixty-seven with a magnificent head of black hair. She sings the candidates to sleep in the full light. | Her elder sister Ronglan sold her half of the inn to pay the families of men she judged wrongly. Huilan needs one more wedding feast to buy it back.
-- mate | Qiu Wenzhi | The Near Ward | A carter of nineteen with a cleft lip and very fine manners. He goes from bed to bed before he lies down. | His father went blind in the mines. He wants help learning the judgements by heart so he can argue the old man's case for a pension.
+- mate | Qiu Wenzhi | The Near Ward | A carter of nineteen with a cleft lip and very fine manners. He goes from bed to bed before he lies down. | His blind father lost his pension hearing. He stood in the light and heard the judge change his breathing. He needs a reader who can copy the pause exactly.
 - mate | Dai Shuanghe | The Near Ward | A woman of thirty with a soldier's cropped hair and a pale band where her wedding ring used to sit. | Her wife has taken service with the Suns. She wants a place on the next white barge south. She dreads the day the two houses order them to fight one another.
-- mate | Wen Aning | The Near Ward | An embroiderer of sixteen with round cheeks and short sight. She sits very close to anybody who is telling a story. | Her mother's people have carried dishes up the palace stairs for ten generations, first for the Nalan and now for the Yao. Aning wants to rise far enough to invite her to the family table.
+- mate | Wen Aning | The Near Ward | An embroiderer of sixteen with round cheeks and short sight. She sits very close to anybody who is telling a story. | For ten generations her mother's kin served the Nalan and then the Yao. Aning stitched her mother's place into the tablecloth. She's on plain hems until it wears out.
 - master | Yao Deyu | The Wedding Kitchen | A broad man of fifty-six in pearl grey silk, with the smooth pink hands of somebody who has never worked. He tends six ovens himself. | He burnt the doors off the Duke's granaries forty years ago. The families who ate that winter still come to thank him. He wants a pupil to take them to the graves of the guards who died inside.
 - master | Yao Mingxiu | The Practice Street | A small woman of sixty-two who walks with two sticks. When she stops, the men carrying the litter put it down at once. | She commanded the Duke's guard the morning they changed banners. She still pays the widows on both sides and will sell her share of the family lands before she lets either pension lapse.
 
@@ -88,7 +88,7 @@ The Hall of First Service | Way of Radiance | 14
 She seats her pupil among a hundred people talking at once. By drawing light to one face at a time they learn to hear one voice distinctly. At the end she asks what the quietest person said.
 Takes: Somebody who went back after a hearing to find out what a witness had been trying to say.
 Says: "You heard him the second time. I can teach you to hear him the first."
-Forbids: Turning the light on somebody who has asked to be left in peace.
+Forbids: Asking a witness to repeat the words everybody else used.
 Leaves: She finishes the lesson alone and returns the pupil's letters with the seals intact.
 
 ## Yao Deyu
@@ -96,7 +96,7 @@ The Wedding Kitchen | Way of Fire | 12
 He puts a green pear in the pupil's palm and closes their fingers round it. They learn to send heat through the flesh until the pips roast. He eats the pear and shows them every burnt place.
 Takes: Somebody who took time to cool a dying man's tea when everyone else thought him past drinking.
 Says: "My father could boil the oil in a lamp and leave the handle cold. Give me your hand."
-Forbids: Burning a house before walking through every room in it.
+Forbids: Letting a Sun guest trim the lamps in the bridal rooms.
 Leaves: He inspects the pupil's hands one last time and gives them his own jar of ointment for the deeper burns.
 
 ## Yao Mingxiu
@@ -104,14 +104,14 @@ The Practice Street | Way of Protection | 13
 She rides through a street of bowmen in an open litter. At first her pupils learn to turn arrows aside. Then she gets out and walks beside the litter, where most of the arrows went.
 Takes: Somebody who came under fire a second time to bring out a bearer.
 Says: "I was worth six men once. I should like you to meet their wives."
-Forbids: Letting the people who carry a litter go into danger without knowing who rides in it.
+Forbids: Stopping an arrow in the patch of light a bearer needs to see the step.
 Leaves: She takes the pupil's name off the escort roll and walks their next journey beside them herself, for the last time.
 
 # Tests
 ## A bride's own words
 The White Arcade | 4 | 1
 To earn the silver lamp of a Witness, hear a Yao bride give her consent in the light before both families. If she cannot say freely that she wants the marriage, stop the procession before it leaves the arcade.
-- Her father will lose his farm if the wedding fails. He tells his daughter that he will understand, then begins to cry.
+- Her father says he'll keep the farm either way. He believes it. The stain shows on the steward holding up his train.
 - The groom has come to beg her to refuse. His family will let her withdraw with honour and disown him if he does.
 - The Lady looked at the bride until she agreed to marry. Now she says yes in the Lady's voice and traces the word no on the Witness's palm.
 - She gladly consents. Then her younger sister claims the groom as her own husband and calls the goldsmith who sold them their rings.
@@ -119,7 +119,7 @@ To earn the silver lamp of a Witness, hear a Yao bride give her consent in the l
 ## The last tenant
 The Hall without Doors | 6 | 2
 To win a seat at the family table, settle a dispute over the ground the Yao want for a new hospital. By supper the last tenant must have a home he accepts and the sick must have their land.
-- He served the old dukes buried there. He will leave when somebody swears to tend their graves in his place.
+- He tends the old dukes' graves. He offers his cottage for the ward if the new beds face the names of the dead.
 - The clerk has offered him a fine house on the river. A boatman brings his family up to the hall to explain that they live in it.
 - He will share a house with his brother. The brother is coming with a sword to settle the quarrel that divided their father's land.
 - The Lady's cousin sent soldiers to pull the roof off at dawn. The tenant has taken their captain prisoner and wants the cousin tried first.
@@ -173,7 +173,7 @@ The Lady has ordered a deserter hanged at dawn. Her niece will hear his appeal t
 ## The weight of a promise
 The Near Ward | 5 | 2
 A dying guard once took a spear meant for {master}. In return he was promised burial among the Yao. The family has refused him a grave, so {master} asks {name} to win their consent while he can still hear it.
-- He took the spear while wearing Nalan colours. The Yao spearman's sons will fight anybody who lays him beside their father.
+- He wore Nalan colours. The spearman's sons want the coat lit up at the burial. It was their father who turned to run.
 - His wife asked the family to refuse. She has already paid for a double grave at home and wants to lie beside him.
 - The only vacant plot is the judge's. He will give it up if the guard tells him where the Duke's men buried his first wife.
 
@@ -209,7 +209,7 @@ Oil has stopped reaching the graves of the younger branch on the eve of the ance
 ## Hold the steps against the guard
 The Steps of the Lamp Office | 8 | 3
 The Lady has invited the families of the ninety officials she hanged to tell her where she was wrong. Her guard has barred the way because one mourner carries a sword. Get every family up the steps alive before sunset.
-- The swordswoman bought her father's blade back from a pawnbroker. His executioner, now captain of the guard, will kill her before she tells the Lady who sold it.
+- The blade was her father's last pay as a judge. The guard calls it a gift. She has brought the man who paid it and wants him to say what he got for his money.
 - The first widow to speak will name the guards who shared the bribes. Six are here, and their sons hold the bows on the roof.
 - The mourners have sworn to kill the first of their number who accepts compensation. An old man in the front rank needs the money for his wife's medicine.
 
@@ -298,5 +298,5 @@ Its rule: At daybreak the lodger must go to the Lady and tell her which person i
 
 # Corners
 - At the widows' landing, women wash the white coats of the dead until the brass lamps show through the wet linen.
-- At the end of the weavers' street, a low stool faces the palace for anybody too small to see over the looms.
+- A boy shuts his eyes to hear his mother pick her own words for the evening account.
 - Under the post house eaves a painter does portraits for travellers going home, with as much shadow as they ask for.

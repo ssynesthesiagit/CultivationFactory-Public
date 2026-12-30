@@ -11,7 +11,7 @@ contest: CON
 1 | Way of the Iron Fist
 Hamanobe Kichita | A broad boy of 18, he has the round face of a doll and knuckles the colour of old pans. | He came up from the beach with a pearl in his cheek. He is waiting for the search of the bedding to be over.
 In the yard behind the first wall there is a plank stall full of iron sand from the morning wash. Drive a fist down to the elbow and the drag on the way out schools the qi in the tendons.
-Its rule: There is a flat fish somewhere in the sand. At night it likes to have the sand taken off it with a little brush.
+Its rule: Brush the flat fish clear of sand at night. It slept here when the stall was a bay. The rent goes under its fin.
 
 ## The Eaves Runner
 2 | Way of the Monkey

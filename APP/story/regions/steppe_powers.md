@@ -6,13 +6,13 @@ Friend: Black Kettles' Fires | When a grass fire scattered the City's cattle, th
 
 ## Thousand Poles
 Lives: A family with a pole on the hill takes a tail hair from every horse it sells. Buyers pay the family to match a stolen animal against its hank of hair.
-Under: The Mud Swimmers | They lie flat in the mud after rain and slit the bottoms of purses as dealers wade to breakfast. They rake the mud for silver. An unlucky seller gets home with the price of a buckle. | The fair's oldest pole singer directs them for Boruldai's creditor. He wants the khan short of friends when his pole comes out and gives the swimmers the names of dealers who offer to lend him a mare.
+Under: The Mud Swimmers | A dealer who lends Boruldai a mare finds his own tail hair tied to a cheaper horse. The Mud Swimmers crawl under the horse ropes in the wet and switch the hanks. Tomorrow the buyers come to match their stolen stock. | The oldest pole singer owes the khan's creditor a herd. He'll name the lenders as thieves at the sale unless someone brings the wet hanks to the mares and lets them smell their foals.
 Foe: Iron Hoof | An old dun sold out of retirement recognised her smith at the fair. The smiths took her home. The fair families have seized six anvil carts against the price.
 Friend: Tea Gate | The chalk keepers guarantee forty bricks for a sound remount. Boruldai's sister lives among them as surety for the horses' health.
 
 ## Tea Gate
 Lives: Catchers stand shoulder to shoulder along the chalk to catch tea bricks thrown from the wall side. They keep the loose crumbs. An apprentice eats well until his hands improve.
-Under: The Split Stamps | They slice the stamped faces off good bricks and press them on to blocks of spent leaves. A buyer gets one decent bowl. The sellers have tea stains under both thumbnails. | The interpreters' eldest widow runs the presses for the fort paymaster. He keeps the middle of each brick to pay the soldiers for whom the Empire has sent no wages this winter.
+Under: The Split Stamps | A fort stamp peels off in the tea. Underneath is the mark of a winter gift. Tomorrow the chalk keepers will turn away the families they think sold the tea meant for guests. | The interpreters' eldest widow buys the gift bricks back for the fort paymaster. The soldiers have had no wages all winter. They'll swear to the trade if someone will carry their families north before the fort hears.
 Foe: Sky Eagle | A hunting eagle brought down a courier carrying the fort's offer for remounts. The market has stopped accepting pelts from the ridges until the letter comes back unopened.
 Friend: Thousand Poles | The fair khan's sister shares Odsarun's tent each selling season. She makes good any lameness from her own string of mares.
 
@@ -24,13 +24,13 @@ Friend: Sixty Wheels | Each fire receives an ox from the City every summer in re
 
 ## Sky Eagle
 Lives: Hunters sell fox skins without a single arrow hole. Courier companies pay the hood makers to teach young eagles the colour of a safe conduct sleeve before their first flight.
-Under: The Bare Wrists | They hire a trained bird for one flight and send it after a courier's purse. When the glove comes off there are no talon scars on the wrist. The runner owes the loss. | The ridge glove maker hires the birds for the imperial buyer of fox skins. He wants the rival buyers' purses emptied before the first winter pelts are laid out on the grass.
+Under: The Bare Wrists | Every courier takes off his glove to show a bare wrist. Someone has been hunting them with eagles due for release this spring. Tomorrow the hunters must let the birds fly free or admit they kept them too long. | The glove maker has promised the imperial fur buyer another season's pelts. He'll pay the couriers for their purses if they'll say the old birds came back of their own accord.
 Foe: Tea Gate | A ridge bird took the horse offer off a fort courier. Tea Gate refuses all ridge pelts until the letter comes back sealed. Berkut-Aai has already read it.
 Friend: Yak Stair | The load families carried the eagle perches over the pass after a landslip. Lost yak trains now get a search flight without charge.
 
 ## Iron Hoof
 Lives: Four hundred travelling forges shoe the frontier herds. An apprentice earns his first hammer fitting a retired horse with smooth plates for the climb to its own hill.
-Under: The Soft Nail Men | They take the sound nails out of newly shod hooves and hammer soft ones into the holes. A rider comes back on foot to buy a second set. Their nail bags rattle like coins. | The keeper of the retirement hill supplies the men with soft iron. He sells the good nails to the fort for oats because the smiths have sent him twice as many old horses as they paid for.
+Under: The Soft Nail Men | The old mares pick their feet up for strangers. Each has a loose nail. The Soft Nail Men offer to shoe them all again before tomorrow's climb, for the price of a sack of oats. | The hill keeper sold the good iron to the fort to feed the retired herd. He wants the apprentices to bring the owners up on foot. Let them see how little grass their mares have left.
 Foe: Thousand Poles | A smith found his retired mare for sale and rode her home. The pole families took six anvil carts. Temurbek has laid a challenge before each owner's tent.
 Friend: Red Threshold | The book-keeper's sister married Temurbek's heir. Their marriage settled the last claim for blood arising from a challenge at the forges.
 
@@ -54,19 +54,19 @@ Friend: Tea Gate | Tsetseg sheltered the chalk keepers through the iron snow. Ev
 
 ## Drum Ring
 Lives: Families pay a coat minder to keep a lost soul's favourite garment smelling of home. A good minder can keep a fisherman's shirt fit for the purpose through a whole dry summer.
-Under: The Green Hoops | They pass off young drums as having hung a full year in the woods. Green sap comes through the bindings. A family pays for a soul search and gets a good account of the trees. | The birch keeper orders the early cutting for a senior healer who has pledged a drum to every Tent by autumn. He has twelve apprentices coming to collect and only four seasoned hoops.
+Under: The Green Hoops | Families come back from a soul hunt with birch leaves in their coats. The drums took them to the wood where their hoops should still be hanging. Tomorrow twelve pupils leave with drums just like them. | The birch keeper cut early to save a healer's oath to supply every Tent. Only four hoops have heard a full year of voices in the wood. He wants the pupils to share those and ride in turns.
 Foe: Antler Camp | Reindeer drivers took down twelve drums to warn their herd off thin ice. The circle demands a year's hire. The drivers say the drums gave no warning at all.
 Friend: Long Reins' Rest | The star readers found Altai's wedding party in the dark. The circle sends a drummer to every summer marriage feast in return.
 
 ## Nine Cairns
 Lives: Advocates sell a plea short enough to finish on the sheltered side of a cairn in summer or a stone cart on the road. A poor rider buys the first circuit and learns the other two by walking behind a richer one.
-Under: The Blue Rag Buyers | They read wishes tied to the cairns and offer to keep quiet about them for a ewe. Their sleeves have blue threads caught in the seams. A second marriage generally costs a ram. | The eldest usher sorts the wishes for the head of a Long Reins marriage party. He pays best for the names of people who wish to be free of an engagement before the summer feast.
+Under: The Blue Rag Buyers | The buyers offer a ewe for a frayed blue ribbon and leave the new ones alone. At dusk they read out the wishes sewn in the hems to anyone looking for a wife. | The eldest usher knows which ribbons have hung here since the last marriage feast. His Long Reins patron wants proof his daughter asked to be freed before her betrothal. She wants her groom to hear it from her first.
 Foe: Long Reins' Rest | A groom walked three circuits and won release from an inherited marriage. The Long Reins demand the return of sixty gift mares before they recognise the judgement.
 Friend: Arrowstone | Flint cutters replaced Chulutai's lost front teeth after the peace walk. She hears their cases by hand signs, even in a gale.
 
 ## Long Reins' Rest
 Lives: Old guides earn a mare teaching the song for a distant marriage journey. They withhold the last verse until the groom can find the well at night with his eyes shut.
-Under: The Short Measure | These string sellers wet the cord before measuring it and let it shrink in the sun. A couple caught standing too close must buy the whole party supper. The sellers carry dripping saddlebags. | The feast steward's sons lay the cords for their father. He promised meat for ten days to secure his place and lost half the wedding flock to wolves on the way to the well.
+Under: The Short Measure | The cord between the bridal saddles gets shorter at every halt. By the well the couple will be riding knee to knee. Their kin will call them too close to marry and demand a feast to settle it. | Wolves took half the steward's flock. His sons soaked the cord so it would shrink. They need the couple to feed the guests for the last of the ten days their father promised.
 Foe: Nine Cairns | The walking judges released a groom from his father's marriage pledge. His family kept the sixty mares. Yisuldar has called home every guide serving the judges.
 Friend: Drum Ring | Odval found a wedding party whose souls had gone astray and led Altai to them. A drummer now attends the feast at no charge.
 
@@ -90,13 +90,13 @@ Friend: Wolf's Side | Ten guards owe their lives to the pack mother's family. Th
 
 ## Arrowstone
 Lives: The Flint chip points for every bow on the grass. Shoe sellers take the broken points in payment and bed them in the soles of climbing shoes for the winter ice.
-Under: The Laughing Guides | At the summer dig they lead loud visitors beyond the hearing of the quarry and charge a pair of shoes to show them the safe path back. A guide wears felt over his own soles. | The chief guide works for the quarry's largest buyer. He takes rival bidders out of earshot on the morning the cutters lay out the long points and brings them back when only chips remain.
+Under: The Laughing Guides | The guides have wrapped the clappers of the buyers' bells in felt. At dawn they'll lead the bidders out of earshot for a quiet look at the best stone. The sale starts when the first hammer rings. | The quarry's biggest buyer pays the chief guide in winter shoes. A deaf cutter who always takes bids by hand is riding out with the strangers. She has a saddlebag full of long points.
 Foe: Wolf's Side | The pack demanded a murder payment for a wounded wolf. The cutters refused. Wolves now follow the trains, and no driver will take a load without an escort.
 Friend: Dun Meadow | A thousand points went west with Jirgal's bride. His first thousand ride alongside the stone trains whenever they cross the high grass.
 
 ## Crane Ground
 Lives: Archers teach night shooting by dangling a sheep bone on a hair. A pupil pays for every bone he misses. Marsh shepherds sell the same bone through a whole course of lessons.
-Under: The White Quills | They shoot invitations into strangers' tent poles and collect a feast contribution at a ford on the way. Their white feathers run grey in rain. The guest arrives a sheep poorer and unexpected. | The dance leader's younger sister arranges the invitations for the captain of the second flight. He feeds the sheep to archers who will follow him if Togoruu declines to lead the next battle.
+Under: The White Quills | Arrows pin feast invitations to the tent poles. At the ford each guest hands over a sheep. Tonight the archers will eat well and the host will learn how many strangers he has to feed. | The dance leader's younger sister takes the sheep to the second flight. Its captain wants the archers to remember who fed them when they choose whose dance to follow if Togoruu stays home.
 Foe: Broken Stone Camp | The Splinters sheltered six archers who refused the battle dance. The Cranes want their bows returned. The Splinters have offered to return the arrows first.
 Friend: Reed Landing | Zagas brought the Cranes out of a marsh flood in hide boats. Their bowmen keep the fish racks clear of gulls at drying time.
 
@@ -108,13 +108,13 @@ Friend: Reed Landing | The Splinters patched the lake boats after the ice broke 
 
 ## Reed Landing
 Lives: Lake families teach horses to swim in pairs with a hide boat between them. Fish splitters pay the riders in dried tails for getting the catch ashore through the reeds.
-Under: The Fog Ferrymen | They answer calls from the floating tents in fog and offer strangers a passage out. A passenger pays a tea brick and lands at the next fish rack. The boatmen wear rushes round their caps. | The senior ferryman takes orders from the wife of the biggest fish debtor. She pays him to keep the khan's collectors going round the shore until her family has loaded the camels and left.
+Under: The Fog Ferrymen | In fog the ferrymen tow a floating tent round the same fish rack. Each time the collectors hail it a different family answers. They have paid a tea brick apiece for the ride. | The senior ferryman's sister owes the biggest catch. Her neighbours ate it in the ice and want to share the debt. At sunrise her husband will drive the loaded camels away unless Zagas hears them together.
 Foe: Camel Rest | The camel yard billed eleven clans for carrying winter fish that the lake horses delivered. Zagas has tied up the yard's boats until the freight money comes back.
 Friend: Crane Ground | The lake boats rescued the archers from a flood. A flight of Cranes now guards the drying racks from the first gull to the last.
 
 ## Camel Rest
 Lives: Drivers charge freight by the weight a camel will accept on its knees. Spring shearers buy the hair in advance and sell it back as bale rope before the camels stand up.
-Under: The Second Row Porters | They shift paid freight into the row reserved for unpaid loads and demand another fee. They wear their bell clappers on strings round their necks. A poor man's goods can go round for years in the second row. | The yard tallyman runs the porters for the family guarding the gap at Shimen Pass. He sends the extra fees south in cheese to feed the watch the fort has never paid for.
+Under: The Second Row Porters | A camel kneels for a load and gets up bare. The porters say it refused the weight and move the bale to the unpaid row. By nightfall the same beast has refused a sack of feathers. | The tallyman sends the extra fees in cheese to the unpaid watch at Shimen Pass. He wants the drivers to promise them a share of every crossing before tomorrow's weighing.
 Foe: Reed Landing | The yard sent freight bills for fish carried by swimming horses. Bolormaa says the camels stood ready all winter. The lake crews have seized the yard's boats.
 Friend: Red Threshold | Naran's family guarantees payment for bodies sent home from the wall. The caravan families carry their avengers' letters free of charge.
 

@@ -1,7 +1,7 @@
 # City
 name: Nalikera Shell
 size: town
-trades: Earn your keep sorting the cries in a rain pipe or buy a patch of garden guaranteed dry at the roots.
+trades: Every cry in a rain pipe has a price. Good ears earn a garden the wet can't get at.
 
 # Places
 - The Listening Orchard | Hollow reeds rise between rows of gourds. Put an ear to each for 1 CC and choose a bed free of complaints.
@@ -10,7 +10,7 @@ trades: Earn your keep sorting the cries in a rain pipe or buy a patch of garden
 - The Clay Choir | Pipe mouths set in a bank of clay let apprentices practise telling one cry from three. Correct guesses earn a lump of sealing clay.
 
 # People
-- Mayilatti | The Listening Orchard | This gourd grower of 50 has one green tooth and listens to a fruit before cutting its stalk. | A bed sold as quiet has begun to hiccup. She offers the first six gourds for the name of the pipe feeding it.
+- Mayilatti | The Listening Orchard | This gourd grower of 50 has one green tooth and listens to a fruit before cutting its stalk. | A quiet bed hiccups. Trace the pipe for the first six gourds. The tenant wants to charge the voice rent.
 - Tirumanni | The Clay Choir | A patient man of 63 with shell plugs through both ears, he teaches apprentices by singing into buried pots. | His class has started hearing his tune before he sings. He offers a day's pay for a map of the connections underground.
 - Vellacheri | The Roof of Dry Feet | At 29 this rain spirit has transparent ankles and a brisk way of counting toes into baskets. | A pair of baskets has filled from beneath. She offers 4 CC to climb under the eaves and catch the first drop.
 - Punaladi | The Crooked Ladle | A lanky cook of 41 with a loose wrist, he bends spoons over his knee while customers describe their reach. | One spoon twists itself straight every morning. He will feed anyone who can find the recovered owner and collect his last payment.
@@ -36,7 +36,7 @@ With: The Quiet Beds | The teachers mark sound land for letting and borrow plant
 - Two recovered men are comparing how straight they can hold yesterday's spoons.
 - A roof sitter is fishing for his left basket with a strip of litter cord.
 - The pupils have asked the cook to drop a lighter spoon for a very small earache.
-- A tenant has put a mat round a melon to see how it feels in the morning.
+- A melon grower has picked his own mother's voice out of the drain.
 
 # Schemes
 ## The examination supper

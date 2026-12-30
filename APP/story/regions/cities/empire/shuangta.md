@@ -19,8 +19,8 @@ trades: Hire a level bed by the inch or sell the wedge that kept a whole rack of
 # Powers
 ## The Fan Cutters
 a carpenters' guild | levelling wedges | Pan Shuqin | 3
-The cutters go out after every change of bells with a basket of wedges and a ball of string. A family can subscribe by the room. The cutters then come back after supper to see how the furniture has settled.
-Secret: Pan wants He to put his beds back on legs and buy a subscription for the entire house. She has paid a mason to draw a line on his wall showing how far the beam has moved since last winter.
+The cutters go out after every change of bells with a basket of wedges and a ball of string. A family can subscribe by the room. The cutters then come back after supper to see how the furniture has settled. A mason rules a line across He’s wall.
+Secret: The Pan builders will inherit the levelling office when the beam crosses the mason’s line. He can put legs back on his beds and subscribe for the house now or pay for every tilted inch since winter.
 Against: The Swinging Rooms | Every bed hung from a beam costs the cutters four regular wedges.
 With: The Swinging Rooms | He puts up country carpenters who come to help after a big shift.
 
@@ -33,10 +33,10 @@ With: The Fan Cutters | Pan fits blocks between the beam and the wall to keep th
 
 # Goings
 - A hen has dragged last year's surplus rope halfway across the ferry landing.
-- A guest has asked to exchange his sand sack for one that snores less.
-- The cook is paying a mason to sit on the high side of the soup bench.
-- Three eggs have rolled into a crack that took only two yesterday.
-- A carpenter has put a wedge under the yard wall to stop the bundles falling out.
+- Put a wedge under a guest’s cup before he sees his reflection tilt.
+- A mason sleeps level with his men and loses the rate for a master.
+- A tower guard changes the flags on the stump of the shorter mast.
+- Earth inspectors sleep across the slope so they can swear to it in the morning.
 
 # Schemes
 ## The heavy sleepers

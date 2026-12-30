@@ -3,24 +3,24 @@ Then what the leaf says, and what may be wrong with it. One of those is drawn ea
 
 ## Draw doorsteps for the empty houses
 The Wet Ward | 4 | 1
-Captain Udaya has a list of houses where nobody lives any more. Each doorstep needs the flour pattern that keeps things out. Draw nine turns without a gap before sunrise and don't look in at the windows.
-- In one of the empty houses somebody has drawn the step already, from inside, and has got the ninth turn wrong in an interesting way.
-- The list has a house on it in which people are living. They have only been forgotten, and they have begun to forget it themselves.
-- At the last house the flour is taken out of the hand quite gently, grain by grain, and laid down where it belongs.
+Captain Udaya pays for empty houses out of the watch purse. At sunrise the pay clerk strikes every bare step off his list. Draw all nine turns. If you see a face inside, ask who pays for that house.
+- At one house the ninth turn runs outwards. A tenant has drawn it from inside to keep the landlord from taking possession.
+- The people in a house on the list work nights outside the dome. The clerk has only ever called at noon.
+- The flour lifts grain by grain. The old house god is correcting the drawing. He wants his wages entered too.
 
 ## Carry stone up the third stair
 The Scaffold | 8 | 2
-Two pupils are needed to carry a block of stone up the third stair to the scaffold. There are four hundred steps and you can't put it down until you reach the last plank.
-- It is getting lighter. By the top it weighs as much as a loaf, and there is something in it that would like to be let out up there.
-- It was carried up last week as well. The mason's mark is still wet, and it is the carrier's own.
-- Somebody comes down toward them on the same stair with the same block, very tired, and asks whether one could swap.
+Two pupils must bring a block up the third stair before the masons leave. Four hundred steps. Keep it off the planks. A block set down counts as stone laid and the temple has paid for this one already.
+- The mason cut a hollow for a nesting god. It has eaten its way out through the base. It wants the pupils to ask before they close the hole.
+- The carrier's own wet mark is underneath. The masons pay for this journey in dreams and the carrier has spent the pay.
+- A tired pupil coming down with the same block asks for a swap. His teacher counts one descent as a lesson in taking back a mistake.
 
 ## Stir the great pot
 The Nine Thousand Kitchen | 5 | 1
-The cooks need somebody to stir the great pot with an oar. Work from the edge and keep stirring the same way round. Nobody is to sing while you do it.
-- Something down there is stirring back, the same way round, and a little faster.
-- There is a ring in the ladle, then a shoe. The kitchen father counts his people and comes to the right number, and counts again.
-- One of the nine thousand at the door has not opened her mouth to eat for a week. She takes the plate each day and carries it to somebody.
+Stir the great pot with the oar until the queue bends round the gate. Keep to the cook's stroke. The men at the back judge how much is left by the sound and will run if it changes.
+- A ladle rises against the stroke. The hungry dead want a turn before the living take the thick part.
+- A shoe comes up. The kitchen father counts his people twice. The owner is selling places in the queue by leaving shoes in it.
+- One of the nine thousand takes a plate each day to a woman who swore a week ago to eat only after the last guest.
 
 ## Sit with a lamp that is going out
 The Oil Shelf | 6 | 2
@@ -38,29 +38,29 @@ Potter Street has finished with its god and somebody has to tell him. Take off h
 
 ## Answer the questions of the ants
 The Ant Library | 5 | 1
-The ants in the library have eaten the last chapter of something and now they want to discuss it. Go and answer their questions and take notes as you talk.
-- They have all understood it differently, and the towers have declared war on each other, and each side has a quotation.
-- The chapter was a formula. They have carried it out, on a small scale, and it works, and it is getting larger.
-- They ask why the author has the same smell as the visitor.
+The ants have eaten the last chapter of a book on who can own a library. Read the opening to them. Write down their answers before the keeper sells the empty shelves.
+- The towers have each copied a different ending. Both sides claim the shelf between them as a road. Put a board across and watch who uses it.
+- The last chapter gives a formula for increasing shelf room. The cellar is spreading under the market. The ants want tenants.
+- They recognise the visitor's smell as the author's. They want the overdue rent for storing the book.
 
 ## Wash the crocodiles
 The Beast Court | 3 | 2
-The crocodiles at the Beast Court need washing. Use the long brush and work forwards from the tail, talking all the while so they know where you are.
-- One of them is made of wood, very well made, and has been in the pool since the last inspection.
-- The oldest has something behind the last tooth and will not say how it got there. It is a pupil's lamp, and it is burning.
-- They have been talking to each other, and they stopped when the brush came. One of them asks how many there are on the roof at night.
+The crocodiles will hear petitions while they wash. Read the notice at the gate. Brush from the tail forward and keep talking. When the brush stops the hearing ends.
+- One is a wooden proxy sent to keep a seat. Its maker wants a ruling on whether it enjoyed the bath.
+- The oldest has a pupil's burning lamp behind the last tooth. The pupil asked for a place to study where nobody could give him duties.
+- One asks how many sleep on the roof. The crocodiles want a dry bed there and have measured the stairs with the brush.
 
 ## Bring the clay for the cells
 The Reed Bank | 6 | 2
-The cells need two baskets of grey clay before evening. Dig it out below the water at the Reed Bank and bring it back without paying a toll.
-- The grey clay is somebody's grave, and they have been buying it back from the pupils for years, out of their own offerings.
-- The Soft Hands take no toll. They ask only whether one is sleeping well, and mean it.
-- There are prints in it of hands, small ones, on the underside, pressing upward.
+Bring two baskets of grey clay from below the Reed Bank before evening. Pay no toll. Collectors may open any cell built of taxed clay.
+- The bank is a grave. Its owner buys the clay back with offerings and asks for a place in the cell to hear the morning answer.
+- The Soft Hands ask how well one sleeps. They want the dreams of pupils sealed inside and offer to carry the baskets uphill.
+- A wet hand bars each basket. The clay wants the potters to explain why a cell that stays shut gets painted and a good one gets smashed.
 
 ## Settle a quarrel between two streets
 Banyan Market | 5 | 1
 Two streets in Banyan Market are quarrelling over a fig branch. Hear what both sides have to say, give your decision out loud and leave at once.
-- They have been waiting for somebody to decide it so that they can both be angry with the same person.
+- The losing street gets the shade money. Both sides bring axes and beg you to award them the figs.
 - There is a body in the tree, right in the fork, exactly on the line. Each of the streets is afraid that it is one of theirs.
 - The branch says that it does not belong to either of them.
 
@@ -73,10 +73,10 @@ A court that meets in dreams needs one more witness. Lie down at the Birth Offic
 
 ## Walk the wall at noon
 The Quiet Ward | 4 | 2
-The Quiet Ward needs to know which parts of the wall feel warm at noon. Walk all the way round the top with one hand on the bricks and report back. Don't answer the lamps.
-- They are warm at the height of a forehead, in a row, as if people were leaning against them from inside.
-- In there it is a market day. People look up and wave, and one of them holds up a price.
-- A brick is missing. It has been taken out from the city side, and on the ledge stands a plate with a warm supper.
+Walk the Quiet Ward wall at noon with one palm on the bricks. Mark every warm stretch for the flour carriers. They have enough for an extra line tonight if they know where to lay it. Do not answer the lamps.
+- The warm spots are level with a forehead. A voice behind each brick names the household that used to draw the step there.
+- A hawker sells space under the dome by the elbow. His customers sleep against the sunlit bricks. He offers a strip for leaving them off the list.
+- A warm plate stands in a gap cut from the city side. The cook wants a receipt before he sends supper through.
 
 ## Escort a bride to the third gate
 The Causeway | 7 | 2
@@ -101,17 +101,17 @@ The promises broken this year want to go home. Take the box of leaves they're wr
 
 ## Find out who is stealing lentils
 The Nine Thousand Kitchen | 5 | 1
-The Nine Thousand Kitchen is losing three sacks of lentils a week. Go down to the cellar and find out who's stealing them. Take a cat with you.
-- The cat knows him, and has been getting her share.
-- They are carried up. There is a trail of lentils on the ninth stair, and it does not stop at the last plank.
-- It is Little Uncle Bodh, who used to teach here. He is as small as a child of ten now, and is hungry all the time.
+Three sacks of lentils a week go missing. Tonight the cooks will take the loss out of the lampless pupils' bowls. Take a cat into the cellar. Ask her to name the thief.
+- The cat hired him. Her litter counts as a household at the granary and she has come to collect.
+- The trail goes up the ninth stair past the last plank. Someone in the cloud has begun paying for meals with missing stones.
+- Little Uncle Bodh, who taught here, is the size of a child of ten. His old pupils still send a teacher's portion. He needs it all.
 
 ## Catch a dream that has got out
 Banyan Market | 6 | 3
-People are walking into a dream among the market stalls and nobody's coming out. The jar that held it burst. Bring the stopper and catch the dream before anyone else goes in.
-- It is a nice one. There is a wedding in it, and they do not want to come out, and some of them have never been invited to one.
-- It has already been dreamed on by forty people, and it has got streets by now, and a wall watch.
-- Whoever holds the stopper is the one of whom it is dreaming.
+A jar burst among the stalls. Shoppers keep stepping into the dream and leaving purses behind. Take the stopper. The market will sell the purses for stall rent at dusk unless the owners come out.
+- A wedding is in progress. Guests left out of waking weddings want to stay until their names are read with the gifts.
+- Forty sleepers have built streets inside. The wall watch charges a gate fee to leave. Nobody brought money in.
+- The dream is about the one holding the stopper. Pass it to a sleeper inside and the market appears at the end of the street.
 
 ## Hold the plank for the night watch
 The Scaffold | 8 | 3

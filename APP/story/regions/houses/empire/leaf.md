@@ -3,7 +3,7 @@ name: Bitter Leaf Terraces
 order: sect
 size: middling
 line: They've kept two armies from fighting since spring. All they have to do is keep one kettle warm.
-creed: We get enemies to sit down together over tea. While the water stays warm they're bound to keep the peace. You'll pick leaves with us at dawn and learn to keep a kettle warm all winter with your hands. That sounds a long time until you've heard two captains argue over who ought to apologise first.
+creed: Water puts out Fire. That's why both armies will let a man in our apron walk between them with a kettle. While it stays warm they keep the peace. You'll learn to hold the heat in your palms all winter. Start now. Two captains have reached the question of who ought to apologise first.
 law: While the water in the kettle stays warm, no one may strike anyone.
 trial: You have six guests. None of them wants tea. Persuade all six to drink of their own accord before the kettle cools. You'll earn a rush cape, a mat in the picking shed and the lowest part in the morning song.
 host: a spare grey man with a tea stain shaped like a bib
@@ -21,31 +21,31 @@ wants: plants
 3 | 20.5 84.5 | twelve days west from Qianjie along the tea road with a change of porters at the cloud line
 Broker Guo Sui | A woman of 49 in a faded riding coat who makes room for everybody on a very short bench. | She has hired out the same six men as an honour guard to both armies. The officers on either side have remarked on the fine appearance of the enemy.
 A narrow saddle twelve days west of Qianjie, a tea shop at either end and the pickers' cottages in between. On the slopes below, the tents of two armies show through the morning mist like patches of unmelted snow.
-- The east shop serves what the west shop has brewed once already and does the better trade.
+- The east shop sells the second brew to Wood families. They like to think Water has saved the best for them.
 - The farrier pulls teeth for both armies during the talks and lets the men squeeze his hand as hard as they please.
 - At every wedding a pot of Plain Dealing, which gets the truth out of anybody, goes round after the papers are signed, beginning with the matchmaker.
 
 # Places
 - house | Bitter Leaf Terraces | Narrow green shelves rise in long curves over the saddle. Under the eaves of the highest roof hangs a black kettle big enough for a grown man to crawl into and scour.
-- start | The House of Long Talks | A steep thatched roof covers one long table. At night a row of mats goes down either side of it. Those engaged in talks send the dishes across on long poles.
+- start | The House of Long Talks | The army pays for a bed until a guest agrees to talk. The longest staying guest has had his bed made up as a writing desk.
 - gate | The Guest Stone | A slab across the spring in the village square bears six circles worn by wet cups. Candidates stand on the far bank to serve the six guests seated round it.
 - market | The Sample Steps | On the sheltered side of each step a dealer sits with a row of white saucers and a spitting pot. The steps get considerably steeper after a dozen tastings.
-- hall | The Hall of the Kettle | The spout of the great kettle comes through the window. The clerk hands out work beneath it. Beside her the judge feels the copper and flies two flags of truce while it stays warm.
+- hall | The Hall of the Kettle | Two truce flags fly while the kettle stays warm. War used to pay the peace clerk. Now the Lei do. He tests the copper with the finger he lost a nail from in their service.
 - mat | The Picking Shed | Sleeping mats lie between the empty baskets on a floor of split cane. From the terrace below comes the sound of the early pickers trying their voices out on the floorboards.
-- books | The Library of Wrappers | A tea brick sits in the middle of each book, wrapped in sheets of thin writing. Here the oldest treaties are kept. They flake at the corners and smell faintly of horses.
+- books | The Library of Wrappers | A treaty goes round the tea it bought. Old wrappers crack at the folds. A reader can lose a strip of grazing land opening one too quickly.
 - chamber | The Long Infusion | A cane chair hangs by four cords over a steaming well. Pupils learn to draw the warm vapour deep into their lungs and hold it there through a whole verse of the picking song.
 - ring | The Cold Saucer | At the top of the hill the wind chills a shallow stone bowl wide enough to fight in. The keeper on the rim holds the little kettle that decides when the fighting starts.
 - yards | The Listening Rows | Pickers sing their orders to the tea trees. At the right note the ripe tips drop into waiting baskets. A false note brings the branches down across the singers' shins.
-- kitchen | The Rice Crust | The pickers eat the brown crust off the pot with hot tea poured over it. At the end of the meal the two army cooks come in to argue over the scrapings.
+- kitchen | The Rice Crust | The two army cooks give the Lei the crust in the lid of the rice pot. Pickers bet their day's leaf on whether the guests will scrape it clean.
 - more | The Pavilion of Returned Guests | Two doors face each other across a tea table. Prisoners brought in by one army leave by the other door with their own captain's cup to show they are free.
 - more | The Bride's Plot | A hundred bushes grow in pairs on a sunny bank. Their leaves make Plain Dealing, the wedding tea that makes it impossible to tell a lie.
 
 # People
 - host | Master Hou of the First Water | The Guest Stone | A spare grey man of 67. He has a bib of tea stains down his front and a beautiful unhurried way of missing his mouth. | His son serves in one camp and his daughter in the other. He sits them together at the Guest Stone each morning under borrowed names so they can eat breakfast as a family.
-- clerk | Sister Zhen Reed Pen | The Hall of the Kettle | Twenty-eight, wearing the deep blue apron of a picker in good voice. She sings the dullest duties in a range very few can reach. | A captain in each camp has asked to marry her. She sent each a different song in confidence. She will refuse whichever man lets the pickers learn his verse.
+- clerk | Sister Zhen Reed Pen | The Hall of the Kettle | Twenty-eight, in the deep blue apron of a picker. She sings the rain song of the Lei with a verse about a very small cloud. | The Lei have long taxed the mist as rain. If their clerk turns the lid over for more he'll spill the drops she saved to have weighed before both armies.
 - judge | Dame Bai of the Saucer | The Hall of the Kettle | A square woman of 72 with a fringe cut straight across. She dries her palms on her knees before feeling the copper. | For six weeks she has fed the kettle her own warmth to keep the peace. Her feet are cold to the ankles. She needs another hand on the copper before she loses the use of them.
 - inn | Host Lu Golden Crust | The House of Long Talks | A retired camp cook of 59 with a pitted face. He addresses even the poorest guest by the rank he thinks they might have attained. | He sold both generals the same harvest of flour and has fed their envoys out of it ever since. There are six buns left. He needs a loan before either army comes for its share.
-- mate | Suan Meizi | The Picking Shed | A sturdy young woman of 21, with plumes of white down on her arms from the buds. She takes criticism well in song. | She wants a new part in the morning chorus. Her low note means to strip a row bare and her father's small holding comes into earshot tomorrow.
+- mate | Suan Meizi | The Picking Shed | A sturdy young woman of 21, with plumes of white down on her arms from the buds. She takes criticism well in song. | She sang the low camp's wounded through the rows after curfew. Her voice still brings them up. She's paid to pick with her mouth full.
 - mate | Gaojie of the Low Camp | The Picking Shed | A grey-haired man of 50 with very good teeth, who still makes an uncomfortable job of sitting cross-legged. | He exchanged an officer's pension for a look at a particular tea wrapper. He wants help reading what was agreed about the prisoners under his command twenty years ago.
 - mate | Pang Mumu | The Picking Shed | Seventeen, with enormous ears sticking out under a broad straw hat. He can tell the sex of a cricket by its footfall. | He wants help getting a cricket out of the kettle spout. It sings the very note that tells the flag bearers to lower the flags and let the armies fight.
 - master | Picker Sha Green Sleeves | The Listening Rows | A woman of 43, brown to the elbows, with a deep dimple in her chin. She can sing a buyer down across a valley. | Her sister grew a prize tea before she married. Sha claimed it as her own. Now every grower wants a cutting and her sister wants her name on the wrapper.
@@ -86,7 +86,7 @@ Dame Bai washes {name}'s right hand and dries it in her own lap. She lays it fla
 The Guest Stone | Way of Water | 14
 He pours from a great height while the pupil holds a cup. Halfway down he calls for a pause. The pupil learns to take hold of the falling water by the narrow part and wait for the word.
 Takes: A server who caught a spill before the guests had to move their knees.
-Says: "That was my good coat once. You can practise on it now."
+Says: "Water remembers. Taste it. Which captain had onions?"
 Forbids: Hurrying the last drop out of a spout by shaking it.
 Leaves: He sends the water they have kept waiting down the back of their neck, still warm.
 
@@ -138,9 +138,9 @@ Sing the order to change rows softly enough to let yesterday's bushes rest or th
 
 ## Mend the peace
 The Library of Wrappers | 2 | History
-Find the proper place for the loose corners of the treaty that put an end to the war over the stone bridge.
+Fit the loose scraps of the bridge treaty back round the tea brick. Follow the grain of the leaves through the paper.
 - An allowance of dry socks for the bridge watch turns up among the tea crumbs. The watch send {name} the first pair.
-- A loose corner says the other army owns the bridge after dark. Both toll collectors come to claim last night's takings.
+- A folded corner puts the toll in the shade of the bridge. Both collectors come running with men to move the awning.
 
 ## Skim the kettle
 The Hall of the Kettle | 3 | Athletics
@@ -169,8 +169,8 @@ A buyer ordered a branch in full bloom for his daughter's wedding. It has wilted
 The Rice Crust | 4 | 1
 The generals need tea that makes people tell the truth for tonight's talks. The only leaves of Plain Dealing left have been brewed twice. {master} asks {name} to try a third brew on a willing camp cook and ask who really made yesterday's prize rice.
 - The cooks have been exchanging pots for years. Both armies have given their own cook a medal for the scorched bit at the bottom.
-- The cook nearest the pot asks for a cup to take home instead. His daughter is being asked to marry a man with a very good account of himself.
-- Both cooks will drink if the man who taught them drinks too. He has kept his recipe for crisp rice out of their hands for forty years.
+- His daughter made it. War owes a cook's household grain for life. He needs a witness who'll eat in the kitchen with a mortal.
+- The cooks learnt it in each other's camp forty years ago. The truce allowed an exchange of seed. Both insist a grain of rice qualifies.
 
 ## The note above the top
 The Bride's Plot | 5 | 2
@@ -299,6 +299,6 @@ Its rule: a drop released by accident must be followed all the way to the bottom
 - {who} has a brother crossing the lines to come home tonight. They have already given all their warmth to the kettle. The whole cost will fall on {name}.
 
 # Corners
-- Beside the east shop a shallow trough holds the dregs of the best pots for the horses of important visitors.
+- The farrier draws a ration of tea for the peace clerk's horse. The clerk came on foot and so did his father.
 - A woman under the eaves darns pea-sized holes in rush capes with the red thread taken from treaty wrappers.
 - Above the saddle two sentries in different colours share the shade of a single enormous hat on a stick.

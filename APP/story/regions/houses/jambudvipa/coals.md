@@ -295,5 +295,5 @@ Its rule: When the kings come up for the reading of the rolls the lodger must le
 
 # Corners
 - At the bottom of the Firewood Road an old woman sells shoulder pads for the climb and buys them back at supper.
-- Under a potter's awning the street god holds out both hands while his new clay fingers dry in the sun.
+- Under the awning a potter is giving the cook god longer fingers. The men at the back want meat in their bowls too.
 - Where the railings stood, the cooks sit on the steps picking brass nails out of the soles of their sandals.

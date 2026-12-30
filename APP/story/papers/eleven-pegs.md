@@ -22,7 +22,7 @@ We found eleven pegs level with the top of the tallest man's head. I hung the li
 
 Below it a round room with one seat facing the wall. I put the glass to my eye. A woman in the seat looked round at me with her teeth full of bright points. I swung the glass to the wall where the faces had all been cut away. She was in every hole.
 
-Get the men up. Leave the dead boy's things where they are. I have his glass.
+Get the men up. Leave the dead boy's things where they are. I have his glass. Cut his name off the pack before the wind gets it. Sew it inside his shirt.
 
 ## To take a head apart | a grinder's drawing
 Lies: ocean, Glass Beach | office
@@ -42,4 +42,4 @@ Madam I can take a hinge out of the green crust while it still glows and put it 
 
 Unscrew the ring at the eye end over a folded coat. Let the little round glass drop out. Set it in a locket for the boy's people. You may look through the long piece that remains as much as you please.
 
-I return your earnest by the same hand. He will want feeding again before he goes.
+I return your earnest by the same hand. Feed him again. If he comes back with an order for Glass I can take it. The word you used belongs to the inspector of Illusion.

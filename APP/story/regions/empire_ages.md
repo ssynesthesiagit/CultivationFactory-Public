@@ -5,7 +5,7 @@ Signs pair what a stranger sees with its meaning. Below gives the levels, ground
 basins | 3201 | 1801 | none
 Who: The builders who left no names. Where the Dust lies now they had a sea. On the shores stood round houses of warm stone. A fishing boat could come in under the door if the crew lay flat. To get up the first step from the water took a ladder.
 Wanted: A place to put the sea each spring. In a bad year the water came sixty miles inland. They liked to live right down by the fish.
-Told: The sun drank the sea. The last few people followed the water out across the mud till they died of thirst.
+Told: The sun drank the sea. In the Dust a pupil who says Water quenches Fire must add that the sun acts for the Throne. Every spring the class goes down to the mud to look for the boats of the thirsty.
 True: For three hundred and one years they hollowed out a second shore beneath the first. Each spring the watchers let the flood down. Each autumn they brought it back. In the dry months quarry crews lived below in eleven storeys of rooms cut into the cliffs. One spring the foremen kept the crews at work. They sent up cut stone on the last boats in place of the men. The watchers counted the boats and let the flood down. When they saw men beating on the roofs below they ran to the rescue. Behind them the chairs stood empty and the whole sea went down.
 Signs:
 - A band of little shells runs round a warm stone doorpost. Some have both halves shut. | Prise out a shut pair. Look through the hole to see how high the water stands on the far side.
@@ -27,7 +27,7 @@ Last: The Eleven Shores Under the Dust
 sky | 1920 | 1099 | qi
 Who: Kite makers in the days of the open door. Their best pupils could take a knife up a kite string and cut a piece out of a clear day. They roofed their markets with white mica so light a porter could carry a street on his back.
 Wanted: To keep their good pupils at home. Once a pupil could fly, the family saw her once a year at a festival. They offered each one as much sky as she could sell.
-Told: On the night the door shut, all the silk broke at once. The sellers fell out of the sky like stones.
+Told: On the night the door shut, all the silk broke at once. The sellers fell like stones. A buyer of silk may still ask for the sky test. The merchant hangs his eldest son from a beam in a loop of the best stuff.
 True: They sold the sky over the dry seabed in one piece. Sixty thousand square miles of fair weather still hang over the mulberry groves in the folds below the silk estates. The sellers got a share of every crop. In return they caught the storms in cellars. At festival time their strongest kin came down to carry the storms away. Eleven hundred years ago the door shut. By spring the cellars were full. The sellers gave the first kings their whole stock of silk to take the storms away. The kings flew the cellar roofs over enemy towns, heavy with hail.
 Signs:
 - A white flake sticks out of a wall joint. Seen through it, the mortar is blue. | Look through the flake at the paving. Blue stones cover a storm cellar. The clear ones cover the way down beside it.
@@ -93,7 +93,7 @@ Last: The City at the End of the Cord
 clay | 774 | 289 | none
 Who: Nine hundred thousand diggers in gangs of nine. They cut the Long Canal by hand under the third and fourth emperors. Eleven hundred miles in forty years. Their camps mended the banks for nearly five centuries. By the end a cook could shut a city lock by putting her ladle down.
 Wanted: A dry grave. Two of every nine diggers went into the banks to hold the wet clay together. The other seven paid into a purse to buy high ground and one day dig their friends out.
-Told: The last cooks stole the burial money during the war of the two ledgers. People still look for it in the great iron pots.
+Told: The last cooks stole the burial money during the war of the two ledgers. The army still weighs a cook's pots when he takes service and again when he leaves. The difference comes out of his pay.
 True: The cooks bought a strip along each bank. They had barely raised enough to move the dead when the two claimants to the throne took the land for army graves. For eleven years the cooks sent the soldiers home by barge, each with his pay sewn into his coat. It took the whole purse. The winner bound the two ledgers together and gave the land to his officers. The cooks pulled down their kitchens. Two hundred thousand diggers still lie in the clay.
 Signs:
 - On the lip of a well nine long thumb marks run down the wet side. Two go right under the rim. | Hook two fingers under the rim at those marks. Pull out the clay bung to drain the cooks' passage.
@@ -115,7 +115,7 @@ Last: The Kitchens of the Two Hundred Thousand
 mourners | 318 | 158 | spirit
 Who: Actors who rehearsed army funerals. A general could hear what his officers would say over him and dismiss a few before the battle. The best actors had awakened the spirit. With a paper face and an account of a man's death they could bring him back to hear the speeches.
 Wanted: To have a living person at every burial who could say how the dead had died. A captain who killed his own men for running seldom mentioned the order to run.
-Told: In the Year of White Clay the players ate the paste off their scenery and lost the art of making the dead speak.
+Told: In the Year of White Clay the players ate the paste off their scenery and lost the art of making the dead speak. A green cap sits at the first performance of every new play in case the art comes back.
 True: Three hundred years ago the rival Audits sent out death warrants in pairs. The actors made paper men for the second hanging. When the two ledgers were bound together, four hundred thousand people who had never been born stood on the rolls. The actors sold the use of those names. In the drought the gardeners who fed four provinces called the hungry up by household. Twenty families claimed the same paper general as their father. He came to supper at all twenty houses. Each night he took another actor out to hang. Within two years the survivors had burnt their stages and fled.
 Signs:
 - A stone door has two faces in profile, nose to nose. One mouth has a hole right through to the other side. | Speak through the hole in the voice you mean to use inside. The doorkeeper will let that voice out again even if the face has changed.

@@ -19,8 +19,8 @@ trades: Buy live bait at sill height and hire a dry seat for the length of an ar
 # Powers
 ## The Double Seats
 a company of cooks | the hire of window seats | Deng Lihua | 2
-The cooks rent a span of sill from each family for a season. When the water rises the outside customers lift their feet onto the inside customers' knees. Both get a second helping for the inconvenience.
-Secret: Deng wants the pole men to give her a clear run along the kitchen windows. She is buying short offcuts to show the bank keepers how many long shafts now stick out across the supper route.
+The cooks rent a span of sill from each family for a season. When the water rises the outside customers lift their feet onto the inside customers' knees. Both get a second helping for the inconvenience. Deng buys up the short ends of poles.
+Secret: The Deng fish dealers have paid for a share in the bank patrol. Every offcut Deng brings in measures a shaft blocking the kitchen windows. The pole men can clear her supper route or pay a berth fee on each.
 Against: The Deep Ends | The longest poles sweep the customers' bowls into the street.
 With: The Deep Ends | The cooks feed the pole hands on credit and borrow shafts to prop up heavy sills.
 
@@ -32,11 +32,11 @@ Against: The Double Seats | The cooks drop bones into the holes where a pole sho
 With: The Double Seats | The guild supplies poles to the supper boats and uses their ledges to dry the shafts.
 
 # Goings
-- A diner has hooked a pole shoe out of his neighbour's supper.
-- The man at the longest reed has been invited inside through the wrong window.
-- A punt full of dry coats is waiting for the parlour floor to surface.
+- Pass a guest the bait below the sill and the supper above.
+- A cook buys from the boat under her floor. Her neighbours take up the ladder.
+- Water owns the space beneath a chair. An angler has to move his feet.
 - The cake maker has fried a ring of batter round a stubborn mooring peg.
-- A woman on the outside stool is taking fares for the inside one.
+- A pole man paints the mark for a bank washed away in his youth.
 
 # Schemes
 ## The standing supper

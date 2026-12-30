@@ -4,59 +4,59 @@ time, and only the game master is told.
 
 ## Steal a horse back
 Rope Street | 5 | 2
-A widow needs her horse stolen back from Rope Street. Look along the second rope for a bay with one white foot. Bring it to her and forget which cart was hers.
-- The widow has a husband. He is the one who sold it, and he is sleeping between its legs.
-- The horse does not want to go. It was she whom it had run away from.
-- There are two bays with a white foot. One of them has a rider in it, says the boy, and he does not mean on it.
+A widow says her husband's bay never made its last circuit of camp. Steal it off the second rope before the sale. One white foot. Let it choose the way.
+- Her husband sold the bay before he died. His buyer wants the widow's word that the horse will come back.
+- The bay has made its round. It turns straight towards the Grey Herd with the buyer's saddle.
+- Two bays lift a white foot. The groom says the husband's breath lives in one. Both answer to the widow's whistle.
 
 ## Walk the Rut before the crows do
 The Rut | 6 | 1
-The City passed through this morning and we have until noon to claim everything that fell off. Walk the Rut before the crows get there and bring us even the smallest scraps.
-- Something has fallen that breathes. It is in a hide, sewn up, and nobody has come back to look for it.
-- The children from the Tail have been there first, and have left one thing lying, and have put stones round it.
-- There is a wheel track beside the Rut, narrow, fresh, of a cart that went beside the City the whole night long.
+We get what the Tail leaves in the Rut till noon. Walk behind the City. Bring back every scrap of blue sash. A mother wants to know where her colt fell.
+- The colt lies sewn in a warm ox hide. He needs carrying to the moving healers before the skin cools.
+- The children left one sash inside a ring of stones. They want the fallen rider to have a mound that follows.
+- A narrow cart drove beside him all night. Its driver takes in fallen colts. She wants an ox for the return journey.
 
 ## Sit for a man who has to be seen
 The Milk Tents | 4 | 1
-A man needs people to think he's at the Milk Tents until midnight. Wear his coat and sit with your back to the door. Drink what he drinks and lose a little money.
-- Somebody comes in, sits down behind, and says in a low voice what he has been wanting to say for twenty years. It is an apology.
-- The coat has a hole in the back, neatly mended, and one before it, and one before that.
-- He is having himself seen in three places tonight, and in one of them he will be killed, and he has let the bones decide which.
+A gambler owes his place by the fire at midnight. Wear his coat and lose a little in the Milk Tents till then. He wants time to buy his bed back.
+- A woman apologises for taking his name at this table twenty years ago. Tonight she means to stake it again.
+- The patches cover old knife holes. The winner of the coat inherits the feud sewn into its lining.
+- He staked the same bed in three tents. One winner has arrived with a sleeping grandmother and all her furs.
 
 ## Bring somebody in from the wall
 The Rut | 8 | 3
 Eleven people from the forts followed the wheel tracks north on foot with a child and reached the Rut this evening. Get them past the Dun Horses by morning without lighting a fire.
 - One of the eleven is a clerk and is writing everything down in small letters inside his sleeve.
 - They were twelve. No one says it. They look at the child, and the child is looking back down the road.
-- The Dun Horses let them pass, all of them, and salute, and that is much worse.
+- The Dun Horses salute. Each deserter knows the face of the rider paid to bring them back.
 
 ## Dig where the grass is green
 The Moved River | 6 | 2
-A man wants something of his back from a grave beside the white stone at the Moved River. Dig three feet down where the grass is green and fill the grave in afterwards.
-- He is lying in it. He was standing beside the fire just now and gave the order.
-- There is nothing in it but a second shovel, still warm at the handle.
-- The hole goes on below. One hears a herd down there, and a bell.
+A rider paid for burial with a horse. His kin kept the saddle. Dig three feet down by the white stone at the Moved River. He wants his stirrups before the next crossing.
+- The rider who paid is in the grave. His feet are still walking in the earth.
+- A second shovel comes through. A herder below wants to borrow the irons to shoe a lame ox.
+- The herd below shies at daylight. A loose stirrup catches on a horn.
 
 ## Cut a braid
 The White Line | 4 | 2
-A woman wants her braid back from the White Line. Wait for the wind to drop and cut the braid with the blue bead from the third row at the ninth pole.
-- It is not hers. She wants to know who it is that has kept faith with him all this time.
-- When it is off the rope the others all swing round.
-- The driver of the cart that carries the ninth pole has been waiting for years for a person who would come to steal precisely this one.
+A woman wants the broken friendship braid at the ninth pole, third row. Cut it before her friend rides away. She wants him to see whose blue bead she wore.
+- Her friend hung it there himself. She kept her half of the promise and wants his excuse before sunrise.
+- The next braid twists round the knife. Both friends broke the same oath that night.
+- The ninth driver saw her hang it. He knows what happens to the teeth of anyone who hides a fallen braid.
 
 ## Lie down in a tent and be ill
 The Drum House | 7 | 2
-Somebody needs Udval away from her cart for one night. Lie down in a tent by the Drum House and pretend to be so ill that she rides out to see you.
-- She rides out, and comes back, and what she has got by the hand is not {name}'s.
-- She knows. She has been ill of waiting for a night on which somebody would rob her, and has left the thing on the table, with instructions.
-- While she is away the other drum begins, and it is coming up the ladder.
+A drummer's pupil wants Udval out of the Drum House for one night. Lie sick in the next tent. Say your shoulder feels light. He'll pay the sheep.
+- Udval brings a hare back to {name}. It jumps straight into the pupil's coat and he wakes up screaming.
+- She left her drum ready for him. She wants to see who keeps breathing for him when his spirit rides out alone.
+- He goes looking for a dead teacher. Her drum comes up the cart ramp without her.
 
 ## Give a horse a bad name
 Rope Street | 5 | 1
-Somebody wants Buri's black stallion to have a bad name by tomorrow. Get everyone on Rope Street saying he bites, even though he's never been one to bite.
-- He bites.
-- The little dun with the one ear has heard it, and makes a counter-offer, by stamping.
-- The buyer whom one is supposed to frighten off is a boy of nine who has saved up for it since he was four.
+A groom wants Buri's black stallion called a biter by morning. Tell the buyers before they ask the one-eared dun. She knows him too well.
+- He bites anyone carrying a whip. The groom has the scars.
+- The dun stamps out a higher bid. She wants her stablemate kept here till spring.
+- The buyer is nine. He has saved since he was four. The groom fears the stallion will outlive him.
 
 ## Take the envoy's boots
 The Stone House | 5 | 2
@@ -74,24 +74,24 @@ A dead man's clan must see him ride home. Tie him into the saddle with his hat o
 
 ## Count for the fort
 Downwind | 5 | 2
-A man with a sack needs someone to hold the scales for the fort at Downwind. He needs six pounds and pays by the pound. Leave everything else to him.
-- He pays in the Empire's coin, new, and on each there is a scratch, and Nergui has asked to see one.
-- Three have come of their own accord. They have reckoned out what is left to their children after it.
-- There is somebody in the sack who knows the scale-holder's name.
+The fort buys runaways by weight. A man Downwind says his last load came up six pounds short. Hold his scales tonight. Nergui wants to know what he puts on them.
+- Each new coin has a scratch for a runaway bought back. Nergui recognises the mark of a missing friend.
+- Three deserters offer their iron boots. The buyer will weigh them empty if the clerk looks away.
+- The clerk is hiding in the sack. He calls the scale holder by name.
 
 ## Keep the wolves company
 The Shoulder-Blade Heap | 6 | 1
 A woman wants to know what the wolves talk about when they come for marrow at midnight. Sit by the heap of shoulder blades and listen. Don't run.
-- They are talking about the town, cart by cart, and which of them is the heaviest.
+- They are talking about the camp, cart by cart, and which of them is the heaviest.
 - One of them sits down too close, and it has a braid behind its ear, with a white bead.
 - They fall silent, and the one in front puts a bone down at the listener's feet, with a fresh crack in it.
 
 ## Make a bride disappear
 The Felt Yard | 6 | 2
-A bride needs to slip away west without being seen. Wrap her in a roll of felt and load it onto a camel heading west. Don't let anyone sit on the roll.
-- Somebody sits down on it. It is her father. He strokes the felt and speaks to it, and gives it a purse.
-- There are three rolls. In all of them there is a bride.
-- She has a stone with her as heavy as herself, and she wants to stay here.
+A bride told her kin about her wolf blood before the third sunset. They shut her in the Felt Yard anyway. Hide her in a roll on the westbound camel before the moon rises.
+- Her father sits on the roll. He tucks a purse inside and tells her which pack will take her in.
+- Three brides have the family stripe. All want the same camel.
+- She packed her weight in stone. She means to stay and make the groom admit his own kin.
 
 ## Fetch the fourth-day man
 The Stranger's Tent | 4 | 3

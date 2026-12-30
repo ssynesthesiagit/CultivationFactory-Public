@@ -12,7 +12,7 @@ Bare feet, knees soft, eyes open. He walks round one and pushes, now and then, w
 ## Drink from the ninth sack
 The Milk Tents | 48 | 2 | Things-Dealer Ilbek
 Mare's milk that has been beaten for nine years without a pause, by nine families in turn. One bowl. After that one does not get off the horse for two days, whatever one sees.
-- The one who sees to it that the sack is beaten at night is not from any of the nine families.
+- The one on night duty was buried before the nine families fell out. He wants his turn to end.
 - One comes back on another horse. It is a better one, and no one has missed it.
 - It is quite ordinary milk. It is the two days without getting off that do it, and the horse knows that.
 
@@ -35,7 +35,7 @@ The Moved River | 40 | 2 | Uncle Buried
 Head upstream, stones on the hands, at the height of the chest it goes through one. It feels like being read. One must not drink, however much one hears it.
 - The river is still looking for its way back, and it has noticed that a person is a bed as well.
 - Those who drank are down there. They wave, and they look well, and their hair is streaming upstream.
-- Uncle Buried is lying in the next hollow and is saying quite quietly, in his sleep, what errand it was.
+- Uncle Buried calls out the crossings in his sleep. At each ford a wet hand reaches up to take the toll.
 
 ## Hang a year on the White Line
 The White Line | 24 | 2 | Knot-Reader Checheg
@@ -49,4 +49,4 @@ The Tail | 90 | 2 | Tail-Girl Zul
 No blanket, no bread, never sit down. On the sixth day somebody takes one's hand. One must not look who it is. On the ninth there is a second pulse.
 - Whoever does look sees nobody, and from then on the hand is gone, and the wind comes from all sides.
 - The hand belongs to the last person who lay down in the same spot. They walk it to its end at last, and that is what wakes.
-- Zul has done it more often than she says. Each time one other child was left behind.
+- Zul knows the hand. Each time she walks, one child left behind catches up.

@@ -1,7 +1,7 @@
 # City
 name: Velipalai
 size: town
-trades: Hire a dry pair of ears to hear a verdict and a wet shirt to appeal it in.
+trades: A dry ear hears the bench. A shirt still wet from the beating gets an appeal.
 
 # Places
 - The Listening Eaves | Steam beads on a brass gutter bent round the hearing tank. For 1 CC put an ear to the dry end and hear the names distinctly.
@@ -36,7 +36,7 @@ With: The Dry Ears | Their spoken copies settle which party owes the washing mon
 - A thin advocate has hired two stones to keep his papers flat.
 - The brass gutter gives a very good account of a marriage in the next tank.
 - Three jurors are dipping their fingers in the soup between courses.
-- A shirt has come back with the damages sewn into the hem.
+- A shirt is back on appeal. The stains have run.
 
 # Schemes
 ## The verdict in the sleeve

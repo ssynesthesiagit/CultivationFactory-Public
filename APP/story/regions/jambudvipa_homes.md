@@ -9,7 +9,7 @@ Seller: Maran | He is going to live with his son. He gave the village leave to c
 Better: garden 3 | The neighbour's girls will plant beans up the poles for half the crop.
 Better: bath 5 | Set a clay tub in the bank where the afternoon sun warms it.
 Better: wall 8 | Face the bank with broken pots to keep the water out.
-Trouble: A party of farmers arrives with spades. The bank is sound. The king wants to flood a field for a boat race.
+Trouble: Farmers come with spades. The bank has given way in the king's dream. His order to dig is wide awake.
 
 ## The Midwife's Verandah
 village | 2 | 60 | 2
@@ -25,11 +25,11 @@ Trouble: A queen in labour arrives in a covered cart. Her sister offers you a fi
 village | 3 | 120 | 4
 There are two serving windows. Through the high one a grey trunk offers you the first ripe mango of the season.
 Comes with: An elephant who helped build the kitchen eats here every evening. She remembers how your visitors behaved as children.
-Seller: Kovan | He has taken a post cooking for soldiers. He used the village feast money to buy his uniform.
+Seller: Kovan | He cooks for soldiers now. He spent the feast money feeding their mounts. The elephants voted to count that as the feast.
 Better: garden 16 | The elephant will water a row of sugar cane if you plant it along her path.
 Better: hall 30 | Take out the middle posts and she can dine indoors in the rains.
 Better: strongroom 12 | The base of the big grinding stone will hold three chests.
-Trouble: The village brings a hundred empty bowls for the feast. The elephant puts down a purse and asks you to call three witnesses before you touch it.
+Trouble: The village brings a hundred bowls. The elephant offers to cook if three witnesses will swear her calf eats here by right next year.
 
 ## The Weaver's Shade
 village | 2 | 90 | 3
@@ -45,21 +45,21 @@ Trouble: A boatman recognises the boats. Every one sank on the same crossing. He
 town | 1 | 75 | 3
 A warm smell of cane sugar comes up the stairs. The cook sends up the first batch of ginger sweets in a basket on a string.
 Comes with: A tooth puller rents the landing. He pays on time and leaves his chair out for you in the evening.
-Seller: Nalli | She needs a bigger kitchen. She has been selling the same patch of landing to a second tooth puller for the night trade.
+Seller: Nalli | She needs a bigger kitchen. She let the night tooth puller keep any gold he found. The day man owns everything that falls on the landing.
 Better: bath 18 | Run a pipe from the boiling shed to heat a copper bath.
 Better: strongroom 10 | A loose stair lifts out under the tooth puller's chair.
 Better: garden 6 | The cook will tend pots of ginger on your sill.
-Trouble: Both men knock before dawn. A minister left a gold tooth in the chair and has sent a soldier to collect it from each of them.
+Trouble: A minister's gold tooth fell at sunrise. Both men want the fee. The minister offers twice as much to keep his bite out of court till he denies a vow.
 
 ## The Courtyard of Wheels
 town | 4 | 360 | 12
 Roll your loaded cart straight through the arch. There's a patch of shade for each ox and a stair up to a bedroom with windows on all four sides.
 Comes with: An old wheelwright will mend anything you can roll to his bench. He likes to be paid in news of his sons.
-Seller: Pandan | He is joining a caravan. He lent the town watch his spare gate key to take a short cut through the yard.
+Seller: Pandan | He left with a caravan after giving the watch a key. They promised to bring any beast that knew his missing carters here first.
 Better: stable 50 | Add six stalls and a trough fed from the roof.
 Better: workshop 35 | Sink a pit so the wheelwright can work beneath a loaded cart.
 Better: guard 45 | Hire a retired drover who knows every team by its bells.
-Trouble: The watch drives a herd of seized cattle through at midnight. The wheelwright spots his younger son's brand and shuts the far gate.
+Trouble: The watch brings a calf calling the wheelwright Father. At dawn the herd goes to auction. The old man begs you to read his son's last letter to her and let her finish it.
 
 ## The House of Two Mornings
 town | 3 | 270 | 9
@@ -75,21 +75,21 @@ Trouble: A tax clerk brings a cage and a warrant for the crow. Half the market i
 town | 2 | 150 | 5
 Up a broad ladder is a dry room smelling of cedar. A bed built into the wall has little shelves for a lamp, a cup and the book you fell asleep over.
 Comes with: A salt worker keeps a pinch of good salt at your door for each tide.
-Seller: Adan | He wants a cow and a field inland. He took the floorboards from a street that went under the sea.
+Seller: Adan | He's buying a field inland. He stripped a drowned street for boards after a reader declared the whole ward dead.
 Better: strongroom 25 | Fit a second bottom to the salt bin. Even the hinges stay dry.
 Better: workshop 15 | Hang racks for curing fish beside the smoke hole.
 Better: bath 20 | Catch rain in a stone tank big enough to float in.
-Trouble: At high tide a wet sheet squeezes between the boards. A woman below calls up to ask why you have taken the roof off her bedroom.
+Trouble: A wet sheet rises through the floor. The woman below wants her roof back before high tide. Her neighbours will come up through the gap to prove they're alive.
 
 ## The Puppeteer's Rooms
 town | 3 | 450 | 15
 Pull a cord by the door and the dividing walls fold away. You can put on a play for the whole lane and still have your bedroom to yourself.
 Comes with: A chest holds leather figures of three generations of little kings, down to the moles on their noses.
-Seller: Madhi | She is taking a new play on tour. A prince paid her to burn the figure of his father.
+Seller: Madhi | She's touring the new play. A prince bought his father's puppet to stop it giving evidence at the succession hearing. She sold him the understudy.
 Better: hall 60 | Build rising benches so every seat has a clear view of the cloth.
 Better: workshop 25 | Fit a cutting table under the skylight for the fine work round the eyes.
 Better: wall 40 | Give the back yard a high wall for rehearsals.
-Trouble: A prince comes to watch in disguise. His father's shadow steps off the cloth and points out the man who put poison in his cup.
+Trouble: A prince in disguise bids for the whole chest. His father's shadow asks for a lamp till the judges come. At dawn the prince takes the throne.
 
 ## The Bridge Keeper's Windows
 town | 5 | 1050 | 35
@@ -105,31 +105,31 @@ Trouble: The river sends an advocate to demand a wider arch. She brings a saw an
 town | 6 | 1800 | 60
 A shaded walk surrounds a square of fine red earth. After practice you can step straight into a pool and float under the flowering trees.
 Comes with: A retired wrestler rakes the sand each morning. He can teach the gentlest way to fall.
-Seller: Vanathi | She wants to start a school for singers. She wagered the use of the yard for a year on her last bout and lost.
+Seller: Vanathi | She's opening a singing school. She lost a year's use of the yard in a bout. The judges let her keep the hours given to prayer.
 Better: bath 150 | Build a hot room for oil rubs beside the pool.
 Better: hall 240 | Lay a sprung timber floor for dancers over half the yard.
 Better: stable 95 | Turn the old spectators' shelter into stalls for visiting teams.
-Trouble: The winner arrives with twenty pupils and a magistrate. The old wrestler says he saw her shoulders touch first. The magistrate asks him to demonstrate.
+Trouble: The winner brings twenty pupils at dawn. Vanathi's singers begin a hymn. The wrestler asks you to hear her pupils name the god to whom they dedicate each throw.
 
 ## The Broad Step
 city | 1 | 210 | 7
 Three curtains enclose a landing on the temple stair. From bed you can see the lamps come out across the plain all the way to the river.
 Comes with: The family above ties your pots to the rail when rain is coming. You do the same for the tailor below.
-Seller: Seelan | His knees have given out. He let the tailor cut a cupboard into the stone under your pillow.
+Seller: Seelan | His knees gave out. He sold the tailor a shortcut for funeral parties who pay by the step. It ends under your pillow.
 Better: bath 24 | Screen off the spot where rain pours from a stone lion's mouth.
 Better: strongroom 40 | Fit an iron drawer inside the hollow handrail.
 Better: garden 15 | The tailor will sew pockets for mint along the curtains.
-Trouble: The tailor opens his cupboard and finds an extra flight of stairs. A procession is coming up with a dead man on a litter.
+Trouble: Bearers open the cupboard from below. The dead man paid to reach the highest step. His widow wants you to lift the bed so he can see it before the rain.
 
 ## The House with a Well for a Street
 city | 4 | 2400 | 80
 Step out of the bucket into a cool room cut into the shaft. Sunlight crosses the breakfast table for just long enough to peel an orange.
 Comes with: A naga porter carries your shopping down in return for an hour in the sun by your window.
-Seller: Meena | She misses the sky. In her sleep she said the word that opens a merchant's vault and the porter heard it.
+Seller: Meena | She misses the sky. She sold a night's sleep to a merchant who wanted to dream of his vault. The porter heard her say what opens it.
 Better: quiet 300 | Line the shaft door with wool to keep out the creak of ropes.
 Better: workshop 180 | Bring daylight down to a jeweller's bench with mirrors.
 Better: guard 240 | Engage a night listener to wake you if you talk in your sleep.
-Trouble: The merchant brings a locked box. He wants you to put it by the porter's bed tonight and tell him whether it opens.
+Trouble: The merchant brings a jar for the porter's memory. The porter offers to surrender it after his hour of sun. By then the vault's other owners will be here to question him.
 
 ## The Street Under the Fig Tree
 city | 7 | 3900 | 130
@@ -145,11 +145,11 @@ Trouble: The tree's advocate brings a bowl of figs and a demand for back rent. R
 city | 5 | 1500 | 50
 The kitchen wall stays warm all year. Bread rises on a shelf against it, and on wet days everybody brings their bedding here to dry.
 Comes with: An old woman draws your share of the city's protective flour pattern before dawn. She likes a cup of milk left beside the bowl.
-Seller: Arasi | She is moving in with her daughter. She has heard someone kneading dough beyond the wall, where the street was sealed up.
+Seller: Arasi | She's moving in with her daughter. She took milk money from the sealed street for years. Yesterday someone knocked from inside to ask for the old woman.
 Better: workshop 90 | Build a row of ovens along the warm bricks.
 Better: garden 70 | The old woman will raise pepper vines in the sheltered yard.
 Better: quiet 160 | Close the passage to the laundry and put a mat in the cool front room.
-Trouble: One morning the flour line runs straight through the wall. A hand comes through with an empty cup and waits for milk.
+Trouble: The flour line runs through the wall. A hand offers an empty cup. The old woman begs you to fill it before dawn or she'll have to go through to draw their share.
 
 ## The Rain Collector's Court
 city | 9 | 7200 | 240
@@ -175,31 +175,31 @@ Trouble: A mine widow brings a will leaving the sword a second room. Your right 
 city | 18 | 30000 | 1000
 Each west window looks out on a different sunset. Take supper from room to room and the light lasts until the lamps go out in the street.
 Comes with: A steward keeps a book of the views. He can find the evening before almost any birthday you care to name.
-Seller: Pari | He needs to pay his father's debts. He sold a judge the right to look through the windows during trials.
+Seller: Pari | He's paying his father's debts. A judge bought the right to see past evenings here. Pari let the condemned hire the same chair to question what they saw.
 Better: hall 2400 | Open three rooms into one where guests can dine beside three different seas.
 Better: strongroom 1800 | Set a vault behind the one window that looks onto a brick wall.
 Better: stable 900 | Restore the wide stalls where visiting elephants used to stay.
-Trouble: The judge brings a condemned man to see the night of the killing. In the window the man is eating with you at this very table.
+Trouble: The judge shows a prisoner the night of the killing. There he sits eating with you. He claims his turn in the chair now, before the executioners come, to ask which life you remember him from.
 
 ## The Spring Inside the Hill
 city | 32 | 60000 | 2000
 A clear spring rises through the white floor. Follow it past kitchens and music rooms to a little beach of smooth pebbles where you can sleep to the sound of water.
 Comes with: Nine gardeners share a cottage over the spring. Each knows how to coax one rare medicinal tree into fruit.
-Seller: Amudi | She is buying grain for three hungry wards. She promised the spring its freedom when the last tree bore fruit.
+Seller: Amudi | She has grain to buy for three wards. She pledged the spring to the grain men until harvest. She'd already promised to free it at the last fruit.
 Better: garden 4500 | The gardeners will plant a second orchard for the public dispensary.
 Better: quiet 6000 | Cut a chamber in the hill beyond the reach of music and running water.
 Better: guard 3000 | Keep a company of temple archers on the outer wall.
-Trouble: A gardener wakes you with a ripe plum. The spring is flowing uphill towards the gate and the streets below are full of sleeping people.
+Trouble: A gardener brings a ripe plum. Water is running uphill out of the city. He wants you to offer the spring his cottage before the grain men wake and close the gate.
 
 ## The Boat with a Bread Oven
 wild | 2 | 180 | 6
 The cabin roof is just high enough to stand under. A little clay oven warms the bed above it and a board folds out over the water for supper.
 Comes with: A river turtle knows the safe channels. Tell her something she hasn't heard and she'll guide you for a day.
-Seller: Oviya | She is going ashore to marry. She promised the crocodiles a loaf at every crossing and still owes them seven.
+Seller: Oviya | She's going ashore to marry. The crocodiles lent her seven loaves for the betrothal. The boat stands surety until the wedding.
 Better: workshop 24 | Fix a kneading trough between the ribs so the dough stays put in rough water.
 Better: garden 12 | Grow onions in boxes along the sunny rail.
 Better: strongroom 30 | Seal a dry locker behind the bricks of the oven.
-Trouble: Seven long noses rise beside the boat at dusk. The turtle says the treaty allows you to pay in fish. The crocodiles ask her to read the next line.
+Trouble: Seven noses rise at dusk. The turtle offers fish in place of bread. The crocodiles accept if you bake it here. They lent wedding loaves and mean to be guests.
 
 ## The Walking Camp
 wild | 2 | 300 | 10

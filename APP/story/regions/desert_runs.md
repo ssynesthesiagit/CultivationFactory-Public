@@ -6,21 +6,21 @@ One of the last three things goes wrong.
 Golden Forge | Silt End | six unstamped camel bars | 2 | 32
 Who: Lu Mai | A smith of 34 with a leather chin guard. | She stole her own pay in iron after the furnace closed.
 To: Wen Hai | A farmer of 62 with a wooden knee. | He means to let all three villages use the wheel despite his landlord's orders.
-What: {who} shows {name} a wooden axle split down the middle. The onion growers need iron to turn their water wheel again. The northern buyers own every stamped bar this season and the smiths may sell nothing until the order goes north.
+What: {who} fits the split axle round the wrist of {name}. The wheel stopped on the landlord's first draw. He claims his day of judgement lasts till the bucket rises. Every stamped bar belongs to northern buyers. Get plain iron to the growers before he hears their case tonight.
 Hide: The bars serve as the floor of a seed cart. Six clean ends show under the tailboard when it tips.
 Looks: Buyers' riders tap the wheels on the road and gate smiths lift the boards. The youngest smith will pass a cart in exchange for news of furnace work.
 - The landlord has posted his own man beside the broken wheel.
 - A smith has stamped one bar on the underside out of habit.
-- The axle split because somebody drove a wedge into it overnight.
+- The wedge in the axle bears the mark of a family due to lose its field tomorrow.
 
 ## Water Before the Abbot
 Cloud Comb Peak | Cold Hearth | twelve skins of cloud water | 1 | 18
 Who: An Ren | A climber of 26 with a wet braid. | He collected the water from combs his sister made at home.
 To: Sha Yue | A refuge cook of 57 with a cracked ladle. | She gives the first bowl to miners who cannot pay.
-What: {who} lets {name} taste the soot in the refuge water. The cook needs clean water to keep the miners eating. The abbey takes the first combing for its guests and forbids a single skin down the slope before their baths are full.
+What: {who} offers {name} water strained through a miner's cuff. The cook has promised clean broth to every crew that carries a body down. The abbey keeps the first combing for guest baths. By supper the men will have to leave their mates in the seam.
 Hide: The skins lie inside bolsters of black wool. A cold patch on each bolster wets a hand pressed against it.
 Looks: Abbey boys squeeze bedding on the descent and a clerk weighs it at the refuge. He wants a warm bolster for his own night watch.
-- A guest has followed the train hoping to buy back a bath.
+- A guest follows with a basin. His bath was meant to wash his father's body.
 - Two skins have frozen solid and knock like stones.
 - The cook has promised the whole load to a fever ward.
 
@@ -39,43 +39,43 @@ Looks: Seal readers feel for wax at road shelters and the gate watch unrolls emp
 Under the Ribs | Blue Clay | four curved pieces of beast bone | 2 | 40
 Who: Shi Tao | A roofer of 45 with a plastered wrist. | He cut the pieces off a fallen rib before the landlord measured it.
 To: He Min | A potter of 33 with blue palms. | She has orders for six flood cradles and materials for one.
-What: {who} draws a floating cradle in the dust for {name}. The potters lash jars between curved ribs to carry bedridden people out of floods. The shade landlord claims every chip of the beast and sells bone only to his own builders.
+What: {who} draws a floating cradle for {name}. Each family that gave the landlord a season of shade was promised a way out for anyone too ill to climb. He counts a burial sling as payment. The potters need curved bone before the flood reaches the beds.
 Hide: The curved pieces stiffen a camel saddle under felt. The cut ends smell of marrow when the camel sweats.
 Looks: Rent men prod saddles at shade stops and the gate carpenter examines loose stitching. He will overlook bone for a place on the first cradle for his wife.
 - A crack opens along one piece when the camel kneels.
-- The landlord offers twice the price for the pieces that fit his damaged arch.
+- The landlord offers twice the price if he can name the people who ride in the cradles.
 - The first flood has cut the road short of the potter's yard.
 
 ## Bread Without a Stamp
 Narin | The Reed Camp | twenty sacks of night flour | 1 | 14
 Who: Ru Hua | A baker of 40 with flour up her sleeves. | She milled the grain while the watch slept through a dust storm.
 To: Jin Shan | A weaver of 55 wearing a reed hat. | He feeds the families stranded on the wrong bank at his own expense.
-What: {who} gives {name} a loaf small enough to hide in a fist. That is all a family gets while the buried lake cuts off the ovens. The night watch forbids flour out of town until every sack has paid for a stamp.
+What: {who} breaks a loaf for {name}. Half goes to a dead miller's family while he turns the stone. The watch stamps every sack sold and calls the families' share a sale. Across the moving lake his children have been eating the stamps off their last sack.
 Hide: The sacks lie under reed offcuts in a mat wagon. A white line escapes through the weave on rough ground.
 Looks: Watchmen rake the offcuts at the mill road and camp toll boys feel underneath. The oldest boy would like a whole loaf for his grandmother.
 - The weaver has moved with the lake since the last well song was sung.
-- A miller demands half the bread for keeping quiet about the missing stamps.
+- A miller will waive the stamp if the family agrees to another winter at the stone.
 - Damp reeds have turned the bottom sack into dough.
 
 ## The Second Cut
 Tash | Hara | one partly cut blind stone | 3 | 95
 Who: Bo Kang | A cutter of 38 with a missing thumb. | He heard his partner offer the stone twice behind his back.
 To: An Suri | A glass worker of 49 with thick spectacles. | She wants to watch the rest opened through black glass before bidding.
-What: {who} puts a hand into the cut to show {name} how deep it goes. The pit owners forbid moving a stone once bidding starts. A glass worker will pay to see the next cut away from buyers who shout down every offer she makes.
+What: {who} guides the fingers of {name} along a cut that closes round a thumb. The pit owners forbid a second stroke away from the bids. A glass worker wants to look through black glass tonight. If a hand inside grips back she will pay for a burial.
 Hide: The stone sits inside a clay stove with ashes packed in the cut. The stove has no space left for a fire.
 Looks: Pit listeners strike the load at the first bend and gate cooks poke the ashes. A listener who lost money bidding wants a private look at the cut.
 - The top bidder has sent her son to follow the stove.
 - The clay splits as soon as the evening cold sets in.
-- The glass worker insists the original cutter must make the next stroke.
+- The glass worker wants the original cutter there to see whether the hand lacks a thumb.
 
 ## Bulbs Against the Levy
 Silt End | The Long Fair | thirty strings of seed onions | 2 | 22
 Who: Wen Yu | A gardener of 67 with a grass apron. | He saved the bulbs from fields his landlord declared barren.
 To: Lu Xue | A drover of 41 with a green headcloth. | She wants to plant a garden at both ends of the fair's yearly road.
-What: {who} tells {name} the raiders stripped the fair's winter gardens. The drovers need seed before they move again. The village guard forbids taking bulbs away while it counts food for a siege and the landlord has left these fields off the count.
+What: {who} shows {name} the bulbs kept for dead growers. Their landlord calls the plots barren so he can take the water. The guard counts even grave crops against a siege. The drovers will plant the bulbs at both ends of the road and keep the growers' names alive.
 Hide: Each string runs through a basket handle wrapped in rushes. Green tips poke through the wrapping after a day in sun.
 Looks: Village riders sniff baskets on the road and fair cooks tug the handles at entry. A rider will trade silence for a share in the winter crop.
-- The fair has voted to spend winter on different ground.
+- The fair has changed course. A widow offers her own tent floor for a garden.
 - The guard captain knows exactly how much seed the missing fields produced.
 - A hungry camel has learnt to unwrap the handles with its lips.
 
@@ -138,11 +138,11 @@ Looks: Hired keepers have dead porters knead sample loaves on the road and gate 
 Red Fold | Narin | three purses of confiscated silver | 2 | 35
 Who: Bo Jian | A rider of 32 with copper fringe on his sleeves. | He fined his uncle before hearing the tenants speak.
 To: Sha Ami | A mill cook of 60 with a wooden spoon. | She keeps the hungry awake until their grain is safely ground.
-What: {who} asks {name} to take the fines to a kitchen that feeds tenant families through the night. The flour watch turns away silver bearing the robbers' punch because the last landlord fined for stealing grain is the watch captain's father.
+What: {who} asks {name} to take silver to the mill kitchen before the dead start their shift. Their families must stay awake to count the turns they owe. The watch captain refuses every coin with the robbers' punch since his father was fined for charging the dead for supper.
 Hide: The coins fill hollow rolling pins inside a kitchen chest. They slide from end to end when a pin stands upright.
 Looks: Watch riders weigh kitchen gear at the ford and the night gate turns every pin upright. A rider wants his mother's name taken off the kitchen debt list.
 - The tenants have come to return the fine to the uncle.
-- The cook has gone to sleep and nobody else knows the chest key.
+- The cook sleeps beside a slate. Somebody has rubbed out a whole shift while she slept.
 - A watch rider offers clean coin at half the value before the gate.
 
 ## Mats for the Masterless Bank
@@ -182,11 +182,11 @@ Looks: The sons' riders shake out empty sacks on the road and gate hands inspect
 Kite Hollow | White Bench | twelve letters from the far bank | 1 | 13
 Who: Jin Yue | A post runner of 19 with a torn kite. | She opened one letter to see why it weighed as much as a stone.
 To: Ru Da | A court usher of 50 with a white sash. | He needs the letters to explain why twelve witnesses missed their turn.
-What: {who} asks {name} to walk the letters round the chasm. The post families forbid carrying paid mail on foot because they owe a refund for every kite that fails. The judges will dismiss a whole village's claim unless the replies arrive today.
+What: {who} asks {name} to walk the mail round the chasm. A court has bought the well till dusk. Tomorrow the man accused of stealing its water draws first and hears his own case. The post families owe a refund if even a single paid letter goes by foot.
 Hide: The letters lie flat between sheets of kite paper. Twelve little pools of wax show when the paper faces the sun.
 Looks: Post boys hold paper to the light at the crossing and a gate clerk checks seals. He would like his own undelivered letter brought home.
 - The heavy letter contains a handful of the disputed well's gravel.
-- A witness has overtaken the mail and wants to withdraw her reply.
+- A witness wants her letter back. Her dead husband's thumbprint is still damp on the seal.
 - The post families offer a refund large enough to buy another hearing.
 
 ## Jars That Remember Rain
@@ -204,44 +204,44 @@ Looks: Water Court readers listen for sloshing on the approach and pit clerks me
 The Empty Pens | Golden Forge | five silver hunting bells | 2 | 44
 Who: He Nara | A hunter of 31 with torn boots. | She took the bells off a trail set to lure cats towards a rival camp.
 To: Shi Ming | A smith of 46 with silver burns on his apron. | He can tell which silver came from his missing sister's saddle.
-What: {who} asks {name} to keep the bells wrapped until a smith sees them. His sister vanished while hunting and her saddle silver turned up on a cat trail. The northern guards forbid hunting bells near the herds after losing twelve calves in one night.
+What: {who} asks {name} to keep the bells wrapped. A smith can name the missing hunter by the silver on her saddle. His family refuse to bury an empty coat. The guards lost twelve calves to cats in one night and will melt any bell they find.
 Hide: Each bell sits inside a ball of wax for travellers' ears. Warm hands soften the wax and set the tongues loose.
 Looks: Herd riders shake baggage at the pasture line and gate boys cut wax for samples. One rider will risk the bells for a hunter to clear his camp.
 - A tongue works loose just as the train reaches cat tracks.
 - The smith's sister has sent word asking him to stop looking.
-- A calf owner has put a reward on the silver itself.
+- A calf owner says his dead wife made the bells. He wants to hear her mark before they go.
 
 ## Grafts Before Lightning
 Ash Orchard | Silt End | three live pear grafts | 4 | 235
 Who: Wen Ping | A grower of 59 with bark tied over his fingers. | He cut the grafts from trees pledged against a loan.
 To: Sha Rin | A gardener of 47 with blackened shears. | She wants to plant the pears on a bank far from the houses.
-What: {who} shows {name} where lightning follows a live pear branch. The onion villages want the next stroke to hit an empty bank instead of their roofs. The orchard lenders have sold every branch to a court and forbid taking even a bud.
+What: {who} shows {name} the path of a bolt down a pear twig. The villages want the next stroke on an empty bank. The court that bought the orchard's buds sells places there to people facing Heaven. Its buyers insist the lightning comes with the tree.
 Hide: The grafts lie in wet onion tops inside a reed tube. Fine sparks leap between the cut ends before a storm.
 Looks: Court cultivators carry glass rods along the road and gate guards look for sparks. Their captain wants a graft planted above the house where his parents sleep.
 - The empty bank is full of families hiding from raiders.
-- A lender has tied a copper thread to each stolen branch.
+- A lender follows the grafts with a customer already dressed for his last trial.
 - The gardener insists on testing a graft while the train is still unloading.
 
 ## A Patch of Noon
 Copper Shade | The Long Fair | two rolls of copper cloth | 1 | 16
 Who: Tan Suri | A seamstress of 28 with green nails. | She wove the cloth from filings swept up after work.
 To: Bo Tao | A camel doctor of 68 with a bent spoon. | He treats animals belonging to spouses who are fighting over the tent.
-What: {who} lets {name} feel how cool the cloth stays at noon. The camel doctor needs a shelter he can move between quarrelling households. The tent guild forbids loose cloth at the fair so drovers must hire a whole tent for every sick beast.
+What: {who} spreads cool cloth across the palms of {name}. Whoever accepts a tent from either spouse must speak for that spouse at the parting. The camel doctor has treated both herds. He needs his own shade before the guild can hire him a tent at noon.
 Hide: The rolls pass for bandages round two wooden splints. Their copper edges turn wet wool green at the ends.
 Looks: Guild hands unwrap splints at the last well and fair clerks count bandages. One clerk has a limping mare and would welcome a free visit.
 - A drover mistakes the splints for a promise to set a broken leg.
-- The doctor has lent his poles to the very guild collecting the fees.
+- The guild lent him poles. A witness swears a roof begins with the first upright.
 - The filings carry a rich customer's gold embroidery in the weave.
 
 ## Warmth Below the Steps
 Cold Hearth | The Low Steps | eight bricks of winter coal | 3 | 90
 Who: Ru Xue | A miner of 37 with split mittens. | She slipped the bricks out of a consignment meant for the toll house.
 To: Jin Kang | A cook of 61 with a shivering jaw. | He keeps the last communal pot below the stairs going through freezing nights.
-What: {who} tells {name} the spring owner forbids fires below the stairs so everyone must pay to climb to the warm hall. The cook has been burning stools to thaw the water. Tonight the last stool goes under the pot.
+What: {who} tells {name} the poor below the stairs buy water by the mouthful. Tonight it freezes before they can drink. The spring owner has banned fires below his warm hall. A cook is burning the stools the old people rest on between climbs.
 Hide: Coal fills hollow salt bricks sealed with brine. Black grains collect along the joint where the two halves meet.
 Looks: The owner's cultivators feel for heat on the cliff road and toll men lick the salt. One toll man still eats at the cook's table on credit.
 - The coal begins warming as soon as the salt gets wet.
-- The cook has offered his pot as security for a climb.
+- The cook pledged his pot to pay for a dead neighbour's last trip up.
 - Prisoners knock through the wall asking for heat on their side too.
 
 ## A Roll of Family Names
@@ -303,56 +303,56 @@ Looks: The sons hire listeners along the ravine and the pass guard makes each po
 The Sunken Yard | Needle Rock | two keys of green bronze | 2 | 31
 Who: Jin Feng | A locksmith of 69 with a stoop. | He made a second key so his daughter could leave the dig whenever she wished.
 To: Sen Hua | A reader of 32 with a dusty plait. | She has been sleeping inside a locked room to stop herself digging at night.
-What: {who} shows {name} scratches on the inside of a bronze lock. His daughter needs keys she can reach if the buried roof gives way. The dig owners forbid private keys because workers once carried a whole kitchen out while the watch slept.
+What: {who} shows {name} the scratches his daughter made trying to dig through bronze in her sleep. Tonight she wants the door locked from outside and a key within reach if the roof shifts. The owners allow only the night watch to decide who comes up.
 Hide: The keys serve as teeth in a broad wooden comb. Green stains mark the hair of anyone who uses it.
 Looks: Yard guards comb loose wool at the exit and diggers check metal at the shaft. One guard needs a key to his own locked pay box.
 - The daughter has started turning keys in her sleep.
-- A kitchen buyer knows which door the larger key opens.
+- A buyer recognises the kitchen key. He can open a way out through the old flue.
 - The watch changed the lock after hearing somebody scratching.
 
 ## Ash for the Pears
 Cold Hearth | Ash Orchard | six pots of red coal ash | 1 | 15
 Who: Tan Nara | A hearth tender of 61 with a red apron. | She saved the ash from the fire that warmed a stranded orchard crew.
 To: Ru Yu | A grower of 37 with scorched boots. | He plans to keep a single row of roots warm for families who lost their trees.
-What: {who} presses a warm pot into the hands of {name}. The pear roots freeze between strokes when lightning strips the bark. The refuge forbids selling hot ash while beds are cold and the growers have only one night to save the row.
+What: {who} warms the hands of {name} on a pot. The crew promised the refuge its first pears for a winter under cover. The last row freezes tonight unless hot ash reaches the roots. The refuge keeps every warm handful for beds already promised to travellers.
 Hide: The pots go under a tray of fresh flatbread. The bread stays hot long after the oven is out of sight.
 Looks: Hearth boys check cold ovens along the road and a gate cook counts trays. He wants a hot breakfast for his relief on the night watch.
 - One pot still holds a coal that burns through the tray.
 - The refuge has sent a freezing traveller to beg the ash back.
-- The grower has planted the row across a neighbour's boundary.
+- A neighbour has laid a burial cloth over the roots. His family owns the ground beneath them.
 
 ## Thread for the Cloud Combs
 Copper Shade | Cloud Comb Peak | four spools of copper thread | 2 | 28
 Who: An Tao | A wire drawer of 39 with deeply grooved thumbs. | He sold his guild tools to pay for the metal.
 To: Lu Sana | A comb maker of 50 with a missing braid. | She lost a sister climbing for water on the highest ledge.
-What: {who} draws a comb in the sand for {name}. Copper catches enough cloud on the lower ledge to spare the climbers another ascent. The abbey's silk supplier owns the approach well and forbids wire there to keep his yearly order.
+What: {who} shows {name} the braid a climber cut off to measure the reach of her dead sister's arm. A copper comb that long can catch mist below the ledge that killed her. The silk seller owns the approach well and fines anyone carrying wire at first draw.
 Hide: Copper winds round the wooden centres of silk spools. A needle pushed through the silk comes out with a bent point.
 Looks: Silk merchants probe spools at the well and novices unwind them at the gate. A novice will take wire in payment for repairing his mother's roof.
 - A climber wants the first comb tested in a lightning cloud.
 - The supplier offers silk for life to whoever names the wire drawer.
-- The spools are too broad for the lower ledge's narrow frame.
+- The frame fits the dead sister's reach. The woman who must hang it is shorter.
 
 ## Bark for the Burn Ward
 Ash Orchard | Golden Forge | ten strips of struck pear bark | 3 | 105
 Who: Sha Xue | A picker of 43 with a glass knife. | She stripped a tree marked for her own tribulation.
 To: Bo Kang | A furnace nurse of 58 with clean cuffs. | He has hidden three injured workers from the men counting furnace losses.
-What: {who} lets {name} watch a strip draw heat from a glowing iron until it cools. The furnace workers need the bark before their burns deepen. The orchard masters forbid cutting struck trees because rich cultivators pay to stand beneath them in storms.
+What: {who} cools a glowing bar with bark while {name} watches. The foreman counts a worker lost when the skin comes off with the apron. His keeper then comes to collect the body. The nurse needs bark tonight from trees reserved for people facing Heaven.
 Hide: The strips line wooden clogs under wool insoles. Frost forms on the toes when a wearer steps near a fire.
 Looks: Orchard readers run warm stones over footwear on the road and gate smiths heat the threshold. One reader has a brother among the missing furnace hands.
 - A rich pupil has followed the scent of his chosen tree.
 - The nurse needs the strips still cold and the furnace gate is burning hot.
-- One worker refuses treatment until his name appears on the pay roll.
+- One worker has already seen his widow paid. He wants her warned before he walks out.
 
 ## A Cat Without a Bell
 The Empty Pens | Narin | one trained grain cat | 2 | 42
 Who: Shi Da | A trapper of 55 with a scratched chin. | He trained the cat to hunt by the sound of chewing.
 To: Wen Rin | A grain owner of 34 with a sack over one shoulder. | She needs the cat to find where her missing grain goes every night.
-What: {who} shows {name} a cat that follows the sound of teeth through two walls. The millers forbid hunting cats after one tore through their floor chasing rats. A farmer thinks the same hole will lead to the room where the millers eat her wheat.
+What: {who} lets {name} watch the cat follow chewing through two walls. The millers charge a grain owner for feeding the dead at night. She wants the cat to find the mouths before dawn. The millers have barred cats since one tore up the floor.
 Hide: The cat sleeps in a hollow grain measure on a wool pad. A biscuit cracked nearby brings a paw through the lid.
 Looks: Mill patrols rattle bells at the road sheds and the gate man probes grain measures. He wants a cure for rats under his own bed.
 - The cat has taken a keen interest in a guard chewing seeds.
 - A second cat answers from beneath the mill floor.
-- The grain owner has brought the millers to watch the hunt.
+- The owner has invited the dead millers' families to claim any supper still on the table.
 
 ## A Jar for the First Bucket
 Blue Clay | White Bench | one narrow necked measuring jar | 4 | 140
@@ -391,23 +391,23 @@ Looks: White hoods dampen paper at the road shrine and gate washers count pages 
 Needle Rock | Tash | one pierced slab of black glass | 3 | 100
 Who: Sen Yu | A reader of 36 with a black ear trumpet. | He heard the pit owner tapping answers through the floor during bids.
 To: Shi Nara | A stone buyer of 54 with a worn purse. | She lost her household savings backing the wrong listener.
-What: {who} asks {name} to put an ear to the hole. It carries sounds from under the bench straight to a bidder. The pit owners forbid listening through the floor and a buyer wants to hear who tells their favourite where to bid.
+What: {who} holds the glass to the ear of {name}. A buyer hears her dead teacher bidding from below the bench. She sold her house on his advice. The pit owners ban listening through the floor. Tonight she wants to hear who taps the answers to him.
 Hide: The slab passes as a kneeling board inside a felt cover. The central hole whistles when the wind strikes the edge.
 Looks: Pit pupils blow across baggage on the road and gate listeners knock on every board. One pupil wants a seat at the next public cut.
 - The favourite has gone deaf in the ear nearest the tapping.
 - The hole carries every word spoken above the bench down to the cellar too.
-- A bidder offers the buyer her savings back to leave the slab outside.
+- The buyer will get her savings back if she agrees her teacher spoke of his own accord.
 
 ## A Bed Across Water
 The Reed Camp | The Low Steps | one folding reed bridge | 2 | 39
 Who: An Hua | A mat maker of 53 with a reed knife. | She built the bridge to fetch a friend who once carried her across the lake.
 To: Lu Feng | A porter of 45 with hollow cheeks. | He has been paying stair tolls for both himself and his injured wife.
-What: {who} unfolds a bed long enough for {name} to walk across a gap between two roofs. The porter can reach his wife without climbing down and paying to climb back. The stair owner forbids bridges because a whole street could follow him.
+What: {who} opens a bed across two roofs and invites {name} to walk it. The porter can afford to bring his wife up the stairs dead. A living passenger pays at every landing. The stair owner wants the bed seized before the whole street learns the crossing.
 Hide: The bridge folds into four sleeping mats. Bronze pins show at the corners when the mats are laid out separately.
 Looks: Toll riders bend bedding along the approach and roof guards search for pins. One guard wants to visit his sweetheart on the opposite roof without being seen.
 - The roof across the gap has lost a wall since the last measurement.
 - A queue of neighbours forms before the porter has driven the first pin.
-- The wife has taken a job collecting the stair toll.
+- The wife has taken a toll job so she can buy her husband a ride up for once.
 
 ## A Summons in a Saddle
 Red Fold | The Long Fair | one summons for a robber lord | 4 | 190
@@ -424,10 +424,10 @@ Looks: Red scarves stop saddlers at the pass and fair grooms turn over each sadd
 The Low Steps | Hara | five flasks of deep spring water | 2 | 25
 Who: Jin Ami | A spring diver of 33 with blue lips. | She filled the flasks below the owner's lowest measuring mark.
 To: Sha Tao | A bowl maker of 72 with a trembling hand. | He has one last chance to make a bowl his apprentice can sell.
-What: {who} shows {name} a flask still cold after a day in the sun. The glass workers need deep water to set a thin rim without cracks. The spring owner forbids private dives because he sells the lowest draw to the guild master alone.
+What: {who} lets {name} feel the cold of the lowest draw. A bowl maker needs it to set a rim thin enough for his deaf apprentice to feel a warning through his teeth. The guild master bought that depth for himself. Tomorrow the apprentice faces Heaven.
 Hide: The flasks hang inside empty oil jars from strings under the lids. Beads of water form outside in five narrow bands.
 Looks: Spring men inspect condensation at the last stair and guild boys dip sticks into oil jars. One boy wants lessons in setting a thin rim.
-- The guild master has sent his own apprentice to buy the water back.
+- The guild master's pupil wants the same water for a bowl his teacher promised him.
 - A string breaks and the first flask shatters inside the jar.
 - The bowl maker cannot hold the tongs steady without another pair of hands.
 
@@ -435,12 +435,12 @@ Looks: Spring men inspect condensation at the last stair and guild boys dip stic
 White Bench | Kuru | three veils of black gauze | 1 | 17
 Who: Tan Kang | A retired usher of 76 with a soft hat. | He cut the gauze from his own hearing screen.
 To: An Min | A wage clerk of 28 with salt on her cuffs. | She wants the cutters to identify short weights without knowing which foreman used them.
-What: {who} lets {name} see how the gauze hides a face while leaving both hands clear. Salt cutters will speak against a foreman if they can cover up. The pit owners ban veils at the scales because they want to know who complains.
+What: {who} holds gauze over the face of {name}. The cutters want a hearing like the ones at White Bench. Their dead still carry salt to pay off weights nobody will question barefaced. The owners search for veils before each weighing.
 Hide: The gauze wraps lumps of black dye for marking sacks. Held up to light it shows the eye holes cut by the usher.
 Looks: Company men check dye at the road store and pit clerks count face coverings. A clerk will take a little dye to freshen his faded mourning coat.
 - The first cutter to try a veil has a voice every foreman knows.
 - A foreman asks for the third veil so he can testify too.
-- The dye has left a black ring round the eyes of every witness.
+- The dye marks every witness. A washer offers to blacken the whole shift before dawn.
 
 ## Glass Eyes for a Blind Cat
 Hara | The Empty Pens | two hollow glass cat eyes | 3 | 78
@@ -479,11 +479,11 @@ Looks: The creditor's riders count hired feet on the road and a gate reader chec
 Silt End | The Sunken Yard | twelve trays of onion shoots | 1 | 11
 Who: Wen Ren | A gardener of 49 with a wet apron. | He grew the shoots in earth his daughter sent up from a buried courtyard.
 To: Jin Xue | A digger of 23 with a little brass spade. | She wants to prove the courtyard can feed people before it is sold for stone.
-What: {who} asks {name} to keep the shoots upright. Families below ground can claim a planted yard as a home before the auction. The stone buyers who own the lift ban green plants until they have bought the paving out from under the tenants.
+What: {who} asks {name} to keep the shoots upright. A yard that feeds living kin stays theirs. Once the last leaf dies the stone buyers can sell even the paving over family graves. They own the lift and have ordered every green thing tipped out at dawn.
 Hide: Each tray slides under a shallow box of tools. Onion tips poke up through the holes left for broken handles.
 Looks: Buyers' boys smell baggage at the shaft road and lift men shake toolboxes. One lift man wants fresh greens for his supper underground.
 - The lift tips sideways to pour every load down a chute.
-- A tenant has already sold his share of the garden to pay rent.
+- A tenant sold the shade over the garden. The buyer wants a roof up tonight.
 - The shoots turn towards a crack leading to a second courtyard.
 
 ## Dust from Six Beds
@@ -501,12 +501,12 @@ Looks: Sorters turn out pockets along the quarry road and gate men shake gloves 
 Narin | The Reed Camp | one small hand mill | 2 | 38
 Who: An Ping | A millwright of 46 with a wooden ruler. | He made the mill as payment for a winter of shelter on the lake.
 To: Lu Mai | A reed cutter of 66 with a flour sack. | She plans to let each raft grind enough for a day before passing it on.
-What: {who} turns the handle for {name} with a single finger. The lake moves faster than a loaded flour cart can follow and the camp needs to grind afloat. The night millers forbid taking working stones beyond the walls because they charge by the sack.
+What: {who} turns the mill for {name} with a finger. Children on the lake know their grandparents only by the flour they send from the night mill. The rafts want to grind afloat and bring the old hands home. Mill owners search every load for working stones.
 Hide: The two stones travel apart as weights for fishing nets. A square socket under the rope gives away the upper wheel.
 Looks: Mill hands try handles in round stones at the ford and camp agents weigh nets. A mill hand needs a raft berth for his pregnant wife.
 - The lower wheel is already pulling a loaded raft under.
 - A miller's agent has bought every sack of unground grain on the bank.
-- The cutter's rival wants the handle kept ashore until his raft goes first.
+- A rival raft wants the handle first. Its oldest miller has only a night of service left.
 
 ## The Tenant's Last Inch
 Under the Ribs | White Bench | one marked strip of giant rib | 4 | 165
@@ -523,23 +523,23 @@ Looks: Keepers send dead builders to measure cases along the shade road and gate
 Eren | Cold Hearth | eight bolts of imperial silk | 2 | 45
 Who: Ru Mei | A coat seller of 41 with a silver clasp. | She took payment in silk from a passenger who never collected his coat.
 To: He Kang | A miner of 52 with a coal black beard. | He wants to trade the silk for enough Steppe wool to line the refuge.
-What: {who} asks {name} to take the silk west while the refuge still has coal to trade for transport. The pass merchants forbid untaxed imperial cloth beyond the changing sheds. Paying their fee would leave the miners enough wool for just one wall.
+What: {who} asks {name} to take silk west before the refuge burns its freight coal. The silk will buy wool for the dead travellers laid outside until their names come in. The pass tax leaves enough for one wall. The miners have begun taking apart their own coats.
 Hide: Each bolt winds round a coal basket under a layer of black felt. Smooth silk slips out when the basket is lifted.
 Looks: Pass riders tug basket covers along the road and refuge clerks weigh empty baskets. One clerk wants a silk square for his daughter's wedding cap.
 - The missing passenger has come back wearing another man's coat.
-- A wool dealer refuses any bolt that smells of coal smoke.
+- A dealer smells smoke on the silk and thinks the passenger has already had a funeral.
 - The miners have used the promised transport coal to heat a stranded train.
 
 ## Snow for the Night Mill
 Cloud Comb Peak | Narin | four sealed chests of cloud snow | 3 | 55
 Who: Bo Da | A novice of 20 with ice on his cuffs. | He packed the snow just before the abbey sold the cloud to a water merchant.
 To: Shi Rin | A mill nurse of 59 with a wooden scoop. | She has hidden a dozen exhausted workers from the foreman in the grain cellar.
-What: {who} asks {name} to hurry before the snow melts. The night mill runs so hot the workers collapse and the nurse needs to cool the cellar. A water merchant has bought the whole cloud and bans any snow coming down except in his skins.
+What: {who} asks {name} to hurry. The mill nurse hides living hands too tired to stand among the dead at the stones. Their foreman will count them at dusk unless she can cool the cellar first. A merchant bought the whole cloud and claims even the snow.
 Hide: The chests sit inside bales of raw wool. Meltwater gathers in the wool below each sharp corner and freezes at night.
 Looks: The merchant's readers feel for cold air on the descent and gate porters press the wool. One reader wants his daughter taken off the next mill shift.
 - A chest has melted enough to drip on the flour underneath.
 - The foreman wants the snow for the bearings so the mill can turn faster.
-- The nurse has barred the cellar door from inside and fallen asleep.
+- The nurse barred the cellar and fell asleep. The only man who knows her knock died last winter.
 
 ## The Tooth in the Bar
 Golden Forge | Kite Hollow | one iron bar holding a tooth | 5 | 390

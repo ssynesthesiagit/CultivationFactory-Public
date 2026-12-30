@@ -16,7 +16,7 @@ Seen: At pay time he pushes a coin into a split in the wood. Somebody underneath
 Seen: He crawls under the seat with the spade held out in front of him. This time he comes out with a fistful of coins.
 Cover: He buys the right to go over a day's digging after the Court of Standards has taken the good metal.
 Knot: He found Judge Terek Vos and still has charge of his stool. He gives the pay of the men below to Yali Bek for the purchase of water.
-Wants: A strong back for the next move. The judge has begun insisting on taking his footrest along.
+Wants: A stool high enough to keep the judge's feet dry. Once they touch the first draw he claims the hearing belongs to him.
 Says: "He'll sit on anything in a pinch. Try getting him off it."
 Knows: The diggers leave a ledge of hard earth just under the lip of a cut. A man on that ledge can walk the length of a trench unseen from the camp.
 
@@ -36,7 +36,7 @@ Seen: She goes to the cook tent with the man still attached. She feeds him a spo
 Seen: At dusk the same man stands behind a stool with a floury thumb pressed down on a strip of wet clay.
 Cover: The Court of Standards sends her along when the men who counted the money have to come up and count it again.
 Knot: She gives Terek Vos the names of the old witnesses. She sends the marks of their hands to Soro Venn who can put them in the right order of rank.
-Wants: A small bag of the fine flour from Narin. The coarse meal gets into the joints of the jaw.
+Wants: Fine flour from Narin. The coarse sticks in a dead jaw. She wants to hear the men themselves say whether they enlisted alive.
 Says: "He's waiting for his dinner money. So am I."
 Knows: The old pay hands count by touch even in the dark. Give one a closed purse and he will lay out the shortfall in pebbles at your feet.
 
@@ -46,7 +46,7 @@ Seen: They read a complaint in six different voices. Each time the client hears 
 Seen: The client goes out pale. They wrap the strip with the biggest thumb mark in a veil and put it at the head of the bench.
 Cover: They teach poor witnesses how to get through a hearing without giving away their village in the first breath.
 Knot: They match Mera Tolk's thumb marks to the ranks cut into old pay stones. They send Iri Nask the name of the senior man at each well.
-Wants: Someone who grew up near the hill to listen to a voice that makes the older clients walk out.
+Wants: A private place to rehearse a dead captain's evidence. The last time they got his voice right his whole company stood up.
 Says: "Try saying it with a mouth full of dates. There, you own a camel already."
 Knows: The Veil Washers hang a judge's veil inside out when the hearing has moved. Look for the white ties before paying for a practice room.
 
@@ -66,6 +66,6 @@ Seen: At the top he pays for the first bucket in little coins packed hard with y
 Seen: Where the water runs off the last step a line of sandal prints fills slowly from the heel forward. He sets the stool facing them.
 Cover: The Stair Owners hire him to bring up people too stiff to ride on a man's back.
 Knot: He spends Vek Orun's buried pay on the places Iri Nask names. He has asked for the first living command when the army comes up.
-Wants: A lesson in riding before anyone finds out he has never been on a horse.
+Wants: Someone to carry him down if he falls. His men have sworn to follow him and he would like to settle which way.
 Says: "I've carried officers. I know how they sit."
 Knows: A narrow stair under the lip takes the empty carriers back down. The bottom door opens outwards and a full bucket left against it stops the whole line.

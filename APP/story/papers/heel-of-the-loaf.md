@@ -10,7 +10,7 @@ Looks: Grease has made a clear window in a page sewn into a flour sack.
 Text:
 Use yesterday's rice while the lumps still break up under your knuckle. A fist of sour flour to a bowl. Pepper in the heel because that's the end she gets first through the hatch. Let it stand till the dent you make fills up again. Always leave a hole for her thumb. She's got one hand on the boat.
 
-When we were very young we made up a way of asking in front of all her brothers. A cut along the bottom means shall we keep house. Across it means yes. I still ask her every year. I like the wait.
+We learnt to ask in front of her brothers. A cut along the bottom means shall we keep house. Across means yes. I still ask every year. If ever she says yes without first finding fault with the loaf I shall send for the doctor.
 
 ## To my big brother at the kilns | unsent letter
 Lies: jambudvipa, Shilpakuta | house

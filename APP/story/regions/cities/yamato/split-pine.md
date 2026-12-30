@@ -33,7 +33,7 @@ With: The Six Knots | The basket brings up the wet dye roots before the sun can 
 
 # Goings
 - A rider has come through the lane with three red bands round his waist and a bill for all three.
-- The tea man is combing a little thunder out of the moss with a fork.
+- The drummer's belly is raw. A farmer asks very kindly if he has a son.
 - A planter is sending a bowl of rain uphill to show how little there was in it.
 - Two men on opposite banks are arguing over which side of a pear counts as downhill.
 - A dinner basket has answered a clap with the sound of six loose lids.

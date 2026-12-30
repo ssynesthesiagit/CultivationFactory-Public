@@ -31,12 +31,12 @@ house | chalk
 Known for: Air, Alchemy
 Keeper: Erke | he, 27 | chalk up to his armpits | wants a fort clerk to teach him figures | gives prices in horses
 Stranger: Catch three tea bricks in a blanket. Read the first fold. | 1 | Persuasion
-Rule: Keep tea off the felt.
-- Two catchers turn the weighing beam to unroll the page for today's fort. Look up what a pound buys here.
-- A flap lifts to show how much damp tea loses beside a fire.
-- The fort buyer sits on the last fold. Under him are the weights his men accept when buying for themselves.
-Talk: "We rode to the next gate and got another mare."
-Secret: Erke sewed a pinch of each delivery into its page to settle complaints. Steep the black leaves from the west gate and the buyer's red dye stains the cup.
+Rule: Never let a buyer put a foot on the scales.
+- The beam rolls out a strip of felt. A horse stitched beside forty bricks shows the going rate for a remount.
+- Follow the chalk dust to see how a catcher turns a brick in the air without losing a crumb.
+- The fort buyer sits on the last fold. Beneath him a row of wet bricks shrinks to its true weight as the felt dries.
+Talk: "The mare weighed the same both mornings. The tea didn't."
+Secret: Erke took wet bricks for his sister's mare. The buyer leaves at dawn. Dry a brick on each end of the beam and the other sellers will see how much water they bought.
 
 ## The Nine Panniers
 house | clapper
@@ -67,25 +67,25 @@ house | dun
 Known for: Warleader, Formations
 Keeper: Borchu | he, 49 | sits between two saddle skirts | wants command of ten again | calls everyone by their place in line
 Stranger: Lead nine riders round a cart without scattering them. Study the first two battles. | 3 | Persuasion
-Rule: Leave the losing side in place.
-- Hooves pass inches from the leather armies. Red dots show where to turn a long line of riders.
-- Lift a buckle to see how six spare horses made a hill look defended.
-- A cut through both skirts gives the view of an archer lying in the grass.
-- Nine veterans demand a vote before showing how their tenth rider took a whole herd through a closing circle.
-Talk: "They still argue over which way the wind blew."
-Secret: Borchu drew himself at the head to win promotion. Wet the skirt and his first marks show through. The groom who led the escape still wants her share.
+Rule: Leave a place for every missing rider.
+- A leather army rides on each saddle skirt. Slip a thumb through the gap where the lead horse turned.
+- Under the buckle six empty saddles show how to draw pursuit away from a herd.
+- Look through the slit at grass level to see which riders a fallen archer can still reach.
+- Nine veterans hold the last skirt shut. Name their missing tenth and they'll show how to open a circle for a rider coming back.
+Talk: "Every night they still put his bowl out."
+Secret: Borchu counted a groom among the horses to bring his ten home complete. She's coming for her share tonight. Turn the skirt over to find her own mark beneath the lead mare.
 
 ## The Books of Knots
 house | ember
 Known for: Ice, Fire
 Keeper: Yesui | she, 57 | two bare fingers on each glove | wants news of a piebald yak | says how far in nights
 Stranger: Dry a wet load of salt for Yesui. She lets you feel the nearer pannier. | - | Persuasion
-Rule: Leave every knot tight.
-- Yak cords rasp between your fingers. Count the little loops to find fuel left along the climb.
-- A string stiff with salt records where drivers shed their loads to carry men instead.
-- The rescue chief wears the shortest cord round his waist. It leads to a warm cleft above the snow line.
-Talk: "I found enough dung there for three fires."
-Secret: Yesui tied fresh loops for fuel she used to keep a stranger alive. Take a sack up before the next crossing and he'll show you where he dropped his silver.
+Rule: Read by touch. Keep your mittens on the line.
+- The near cord has a fat knot for each night's fuel. Follow the thin stretches to see where the teams must walk till dawn.
+- A salt crust preserves the knots of the drivers who unloaded their yaks to carry the sick.
+- The rescue chief wears the last cord. Warm it between your palms to feel where a lost train turned off the pass.
+Talk: "That last knot moved under my thumb."
+Secret: Yesui's missing yak is still walking. Her family can't divide her husband's loads until it stops. The knot moves at his pace. Follow it tonight and catch him at the warm cleft.
 
 ## The Bag of Scraps
 house | ewes
@@ -104,36 +104,36 @@ house | flight
 Known for: Barrage, Fate
 Keeper: Arig | he, 23 | one white feather behind each ear | wants a partner his height | counts aloud even at supper
 Stranger: Dance one round on the grass without looking down. Try the first skin. | 1 | Persuasion
-Rule: Step off when the drum stops.
-- Touch the first painted heel and your legs learn to turn between two volleys.
-- A skin spread under the second cart teaches archers to shoot beneath a running horse's neck.
-- The captain stands on the last footprint. Lift her off to see which dancer takes the first arrow tomorrow.
-Talk: "My feet knew the dance for days afterwards."
-Secret: Arig switched places with his sister to spare her. His wet heel left a print on the wrong skin. Show the captain and she'll lend riders to try another approach.
+Rule: When the drum stops, leave both heels where they fell.
+- White footprints turn between two flights of arrows. Match the Crane step and feel where to duck.
+- A colt skin under the cart shows how to loose beneath a running horse without striking the rider.
+- The captain covers the last mark with her heel. Finish the dance on one leg to see whose feet will be there when the first shaft lands.
+Talk: "I knew my sister by the toe she broke."
+Secret: Arig promised to dance in his sister's place tomorrow. The skin still shows her uneven step. Teach him to land as she does before the captain names the front rank tonight.
 
 ## The Pattern Panniers
 house | flint
 Known for: Weapons, Unmaking
 Keeper: Togo | she, 45 | grey chips in her hair | wants a cutter who can work left-handed | taps out numbers
 Stranger: Sort a bowl of broken points by stone. Togo opens one pannier. | 1 | Persuasion
-Rule: Strike stone downwind of the asses.
-- Rawhide leaves knock together as two grey asses walk. Numbers give the order of blows for a hunting point.
-- A pierced leaf fits over a cracked blade to show how much good stone remains.
-- The old cutter holds the final leaf against his knee. Trade him a blade he likes for the pattern that splits a shield along the grain.
-Talk: "I made three little heads out of one broken spear."
-Secret: Togo drew the shield point from a wound in her own horse. Fit the chipped tip she kept to the captain's broken arrow and she can demand a remount.
+Rule: Speak with your hands while the asses are moving.
+- Two panniers open together. A cut on one leaf tells the left hand how to hold the flint pictured on the other.
+- A hole in the next hide frames the grain that will split a point on impact.
+- The old cutter taps his knee. Answer with the Flint sign for surrender and he'll show the stroke that opens a shield without cutting the arm behind it.
+Talk: "He asked for my knife with his little finger."
+Secret: Togo's left-handed pupil struck a surrendering rider yesterday. The lesson hides were hung on the wrong asses. Match the sweat stains before the pupil pays a horse for his teacher's mistake.
 
 ## The Wing Cloths
 house | jess
 Known for: Beastmastery, Air
 Keeper: Mergen | he, 32 | bare right arm burnt brown | wants his eagle weaned off couriers | whistles between sentences
 Stranger: Run the lure uphill for one flight. Stretch the first cloth between two saddles. | 2 | Persuasion
-Rule: Fold the linen with the stitches inside.
-- Each turn of the bird has a stitch. Follow the rising loops to find warm air above a bare ridge.
-- A courier's torn cuff marks the instant to duck under a striking bird.
-- A golden eagle grips the quiver holding the last cloth. Its lining gives the sleeve colour that buys safe passage.
-Talk: "The bird took my purse and left the letters."
-Secret: Mergen taught his eagle to fetch purses to pay for meat. Shake a handful of coins near his perch and she'll lead you to her cache.
+Rule: Hold the cloth where the eagle can see both ends.
+- A stitch rises for every wingbeat. The smooth stretch shows where warm air carries a bird up past the ridge.
+- A patch cut from a courier's sleeve shows how far a bird can turn after it sees safe colours.
+- The old eagle grips the last roll. Offer her an empty wrist to see which flight marks an eighth spring release.
+Talk: "She knew the cuff after I turned it inside out."
+Secret: Mergen freed his eagle last spring. She's been bringing him the gloves of couriers who still hunt with her. Match the cuffs before the buyers take her south tomorrow.
 
 ## The Forty Lists
 house | keys
@@ -153,13 +153,13 @@ house | ladle
 Known for: Hunger, Smoke
 Keeper: Batu | he, 58 | a round burn on his belly | wants dry fuel for the night fires | gives orders in pairs
 Stranger: Hold a lid up through the reading of a recipe. Stay for the first two pots. | - | Persuasion
-Rule: Feed the reader first.
-- Steam clears from burnt letters giving the measure of marrow for a sick rider.
-- Under the barley lid a cook has drawn the cheapest cuts for feeding a hundred.
-- A split cover shows how to carry coals through rain in a pan of ash.
-- Two cooks lean on the ox pot. Its lid teaches you to spread protective smoke across a whole battlefield.
-Talk: "We could see the smoke from both ends of the valley."
-Secret: Batu buried wet dung along the retreat to make smoke for his son's company. Light it early and the wounded on both sides can come out.
+Rule: Set a bowl out for the cook who taught the dish.
+- Steam clears a row of cuts. Each shows how far to thin a sick rider's broth before a rough crossing.
+- The barley lid measures how many stragglers a hundred mounted men can feed from their road sacks.
+- Turn a split cover in the wind to see how the cooks carry live coals through a ford.
+- Two old cooks lift the last lid together. The smoke line on it shows where to set the fires so both armies can see them.
+Talk: "We carried the wounded right through their lines."
+Secret: Batu moved the far fire to cover his son's retreat tonight. A bend now hides the other army's wounded. Set a wet dung fire on the ridge before either side rides.
 
 ## The Bark Sleeves
 house | moss
@@ -178,12 +178,12 @@ house | nets
 Known for: Water, Life
 Keeper: Naran | he, 41 | fish scales on his temples | wants a boat broad enough for his father | asks what you ate last winter
 Stranger: Row the keeper round the reed beds. He unrolls the first chart across his knees. | 1 | Persuasion
-Rule: Put the oar back within reach.
-- Water slaps the hull. Blue lines show where the current carries a lost net.
-- Knots drawn beside each fishing ground tell which families still owe dinners.
-- Eleven creditors grip a single oar. All must let go before you can read which debts buy a vote for Great Khan.
+Rule: Give the first helping to whoever admits eating fish last winter.
+- Wet the outer chart to see where a lost net drifts when the lake moves under the ice.
+- Knots beside the winter channels count the meals that kept each visiting tent alive.
+- Eleven creditors brace the last roll with an oar. Name who fed your camp and they'll show which debts buy a voice when the clans next choose a Great Khan.
 Talk: "Our winter came to half a vote."
-Secret: Naran took payment in secret from a camp too proud to admit it had starved. Their fish barrels still bear his mark. Find them and free their vote.
+Secret: Naran fed his father's camp in secret. The men who laughed at fish paid him twice to keep quiet. Their marked barrels go back tonight. Show them to the creditors before they count the debt again.
 
 ## The Ribs of the Law
 house | pack
@@ -214,7 +214,7 @@ house | reins
 Known for: Stars, Space, Music
 Keeper: Oyun | she, 48 | seven hems over one pair of boots | wants to hear her married daughter singing | holds the last note for you
 Stranger: Sing the road from your last camp. Oyun spreads the outer skirt for you. | 1 | Persuasion
-Rule: Walk beside the singer at her pace.
+Rule: Let the singer set the length of a mile.
 - Saddle bells keep time as Oyun sings the stitched turns to a summer well.
 - Silver stars inside a pleat show when two distant camps can see the same fire.
 - Oyun's daughter must sing the other half of the bridal song that brings two doorways together. She refuses to begin.
@@ -226,12 +226,12 @@ house | shards
 Known for: Glass, Shield
 Keeper: Gan | he, 19 | glass beads in his eyebrows | wants somebody to read a letter from the wall | sounds out long words
 Stranger: Pull up a stool beside the hide boat. The first collection is free. | - | Persuasion
-Rule: Make room for the next reader.
-- Sailcloth snaps above the kettles. Copied trade tables give the price of broken glass by colour.
-- Between the ribs lie pictures of fort badges that tell a runaway which patrol can demand papers.
-- Wait for the shield class to lower its joined arms to read the drill for stopping horsemen on foot.
-Talk: "Six of us held the bank against twenty."
-Secret: Gan pasted his sister's letter under the badge chart to hide it from a patrol. Read it through the sailcloth against daylight to learn where she plans to cross.
+Rule: Take a turn holding the boat steady for the next reader.
+- Glass chips stitched into the sail show which pieces a mender can melt together without a crack.
+- Bend the sail towards the wall. Patrol badges shine through the patches beside the marks for safe crossings.
+- A class links shields over the boat. Take a place under the rim to read how men on foot once stopped a mounted charge.
+Talk: "The shields held. The boat went over."
+Secret: Gan's sister stitched her crossing place under a patrol badge. She'll come down the wall tonight with a shield for a sled. Hold it to the light and Gan can meet her with the boat.
 
 ## The Pattern Chests
 house | shoes
@@ -299,35 +299,35 @@ city | Sky Eagle
 Known for: Air, Beastmastery
 Keeper: Khasar | he, 56 | a cloak of patched fox skins | wants a perch his old bird can climb | speaks low around hoods
 Stranger: Carry a perch through camp without disturbing the bird. Read the first row. | 1 | Persuasion
-Rule: Keep the hoods on.
-- Hunters scratch the day's catch into each perch. Buyers look for birds that leave a pelt whole.
-- Under the crossbars little fox tracks show where beaters should stand in a crosswind.
-- A bare perch lies across the khan's knees. Its cuts show where her oldest eagle drops things brought from another sky.
-Talk: "I bought a fox with two tails there."
-Secret: Khasar planted a second tail on a pelt to pay for his bird's winter feed. He'll guide the buyer to a real find if you can stop the man skinning his eagle.
+Rule: Ask the bird before lifting a hood.
+- Each nick on a perch records a fox taken without tearing the pelt. Run a finger along the winter cuts to feel when the bird tired.
+- A line of tracks under the bar shows how to turn prey across the wind for an old hunter.
+- The khan holds a bare perch. Name the year her bird went free and she'll show where it still drops gifts from another sky.
+Talk: "She brought back a fox with two tails."
+Secret: Khasar's old bird can't reach the perch to leave her gifts. The khan takes the empty bar for proof she's dead. Lower it tonight before the hunters divide her hunting gear.
 
 ## The Challenge Rugs
 city | Iron Hoof
 Known for: Metal, Shield
 Keeper: Ula | she, 31 | iron plates over one shoulder | wants a lighter coat for her father | names the smith before the work
 Stranger: Carry a roll of armour to the next forge. Try the outside layer. | 2 | Persuasion
-Rule: Lay horseshoes open side in.
-- Plates sewn on felt clatter as the rug opens. Chalk circles mark where spear thrusts got through.
-- Fold back a corner to learn how to overlap plates so a rider can bend.
-- A challenger guards the inner coat. Turn his hammer with your shoulder and he'll show the stitch that sheds a whole sleeve in a grapple.
-Talk: "He had my sleeve. I had his hammer."
-Secret: Ula used tin on her father's coat to ease his back. He's accepted a challenge in it. Lend him your armour and she'll fit it before dawn.
+Rule: Lay each shoe open towards the horse that wore it.
+- Soot circles on the outer felt show where iron gave way when a rider turned to help a fallen friend.
+- Fold a corner over your knees to learn the overlap that lets you reach a stirrup from the ground.
+- A challenger holds the inner coat. Give him your whole sleeve in a fall and he'll teach the seam that lets a rider slip free of a mounted grip.
+Talk: "He won the sleeve. I kept the horse."
+Secret: Ula's father accepted a challenge for calling the forge riders cowards who work under cover. His shoulder won't bear iron. Lend her a light plate before dawn and he'll have to name its maker in the ring.
 
 ## Grandmother's Yoke
 clan | The Bent Axle Tents
 Known for: Gravity
 Keeper: Little Crack | he, 21 | chipped tooth | wants a straight measuring cord | stops talking when timber creaks
 Stranger: Brace a wheel while he greases it. Study the yoke ends. | - | Persuasion
-Rule: Stand clear of the downhill wheel.
-- Finger holes worn into the wood teach where to grip a laden cart without trapping a thumb.
-- Bad Elbow shoulders the yoke. Match her lift to see the stance her mother held through a wedding.
+Rule: Give the downhill team room to kneel.
+- The yoke ends bear the finger marks of everyone who took an ox's weight when the wedding cart broke loose.
+- Bad Elbow shoulders the yoke. Match her mother's stance to feel how she held the cart through the whole marriage song.
 Talk: "She even bowed to the couple."
-Secret: Little Crack took a shaving from the shortened axle before the wheelwright painted it. Fit it against the fresh cut to show the khan why his cart leans.
+Secret: Little Crack wants the same load tried tonight. The khan claims his team held the cart alone. Match the cord to the worn grips before he takes the wedding oxen as his reward.
 
 ## The Turf Pockets
 clan | The Sour Peg Tents
@@ -345,22 +345,22 @@ clan | The Broken Brick Tents
 Known for: Alchemy
 Keeper: Crumb Nose | he, 73 | blue scar across his lip | wants his daughter's trust again | apologises before tasting
 Stranger: Gather crumbs along the chalk line. Join the first tasting. | - | Persuasion
-Rule: Give the camel first smell.
-- Little bags tied to a halter hold tea from every fort. Watch the nostrils widen at the strongest.
-- Bitter Tongue keeps the last cup covered until you name the fort. Its brew teaches the taste of willow through milk.
+Rule: Let the camel refuse before you drink.
+- On the halter a little bag from each fort holds the tea a sound horse bought there. The camel noses the bags in order of strength.
+- Bitter Tongue uncovers the last cup when you name the fort. Taste where willow ends and good leaf begins under the milk.
 Talk: "The camel spat on the clerk."
-Secret: Crumb Nose kept the clerk's discarded wrappers to light the stove. One still holds clean tea in a folded corner. Brew it beside the replacement in front of the buyers.
+Secret: Crumb Nose praised the new tea before his daughter tasted it. She lost a mare on his word. The camel saved one sound brick under its bedding. Brew both before the fort buyer leaves tonight.
 
 ## The Four Supper Stones
 clan | The Skim Spoon Tents
 Known for: Fire, Hunger
 Keeper: Thin Broth | she, 53 | red cheeks | wants goat meat before the hearing | can call across forty fires
 Stranger: Milk two goats for the singers. Learn the stones by the door. | - | Persuasion
-Rule: Pass a hot stone with the right hand.
-- Three stones tick as they cool. Cuts on each give the meal that keeps a singer's voice clear through one evening of law.
-- Pot Belly closes his fist over the fourth. Make him open it for the grip that lets one cook lift a full copper kettle.
-Talk: "I saw daylight under that pot."
-Secret: Thin Broth scraped the fat off a mutton stew to see who supplied it. A brass flock tag lay at the bottom. Show the singer which litigant tried to drive her away.
+Rule: Pass the hot stones to the right, even between enemies.
+- Three stones tick as they cool. Each has cuts for the portions that keep a law singer going through a whole evening without a break.
+- Pot Belly holds the fourth. Take his end of a full kettle to learn how he lifts it over the heads of both families when they quarrel.
+Talk: "He never spilled a drop on either side."
+Secret: Thin Broth needs goat tonight. The ram in the pot was the last payment in the very feud the singer will hear. Bring its brass tag to the bereaved before the cook serves it to the men who owed it.
 
 ## The Wind Hoods
 clan | The Split Hood Tents

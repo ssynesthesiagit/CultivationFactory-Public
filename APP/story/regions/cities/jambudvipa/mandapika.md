@@ -1,7 +1,7 @@
 # City
 name: Mandapika
 size: town
-trades: Buy the use of a corner for five different trades or sell your place in the queue for next season.
+trades: A corner earns five rents by the turn of a peg. A good place in next season's queue will feed you now.
 
 # Places
 - The Fifth Foot | Five painted footprints overlap on a patch of hard ground. For a copper a guide stands in the print of your season and points out your neighbours.
@@ -36,7 +36,7 @@ With: The Painted Toes | Only the guides remember which side of the cart faces t
 - A mender is holding a funeral for a peg that finally split into five equal widths.
 - The cook reads a line off a cabbage leaf before dropping it into the stew.
 - A guest has brought four beautifully turned bed legs and is bargaining for a second night.
-- The guide's cattle toe has worn through the paint before the first ox has been declared.
+- The peg men have let a corner to a god by night. He wants the first customers too.
 
 # Schemes
 ## The bed that sells directions

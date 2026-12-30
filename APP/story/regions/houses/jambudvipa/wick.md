@@ -296,4 +296,4 @@ Its rule: Once a night the lodger must go down to the court and name every perso
 # Corners
 - At a hole in the water wall the towmen rinse the salt out of the pads they wear under their ropes.
 - In Glass Cover Lanes a barber keeps a little brush to sweep moth dust off the neck before he shaves it.
-- Under the school stair a woman boils rice for the six readers who always miss supper waiting for one another.
+- Under the stair six readers share one pot with a ship's cook. They are teaching him to ask a moth for his boat back.

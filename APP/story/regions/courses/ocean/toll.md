@@ -54,3 +54,31 @@ Truth: A shaped current can be shifted a little while it lasts. Moving it leaves
 Lesson: Jin parts the breaker round a candle on a model quay. An Tu slides the current towards the treasury to clear a landing and the next wave puts the candle out. They cut a gutter in the sand before shifting the current again. This time water runs past both buildings and fills the waiting boat.
 Set: Make a model of a crowded quay and leave a clear outlet when the current moves away.
 Gives: to change the course of a breaker without flooding the next berth
+
+## Kiri Pao
+Manner: She taps a nail on the bottom of her cup before she drinks. If it rings true she passes it down the bench. If it rattles she buys it from the owner. She has enough cracked cups at home to give a wedding.
+Before: She tuned the patrol bells so a sick guard could call a relief from bed. On the night a ship went missing a pull on the rope woke the wrong pair of guards.
+Holds: The people paying for an escort ought to know whose boots to look for on the plank when the bell goes.
+Of others: She lets Jin Mai empty the dye tank for practice provided he catches the buttons. Once he sent a month's pay in brass straight down the gutter.
+Class: An Tu keeps such a shine on her boots that Kiri can watch the bell swing in them. Little Kun has offered enough new rope to hang a bell over every bunk. She wants to see the other end first.
+Year: She means to find out why a call can shake two beds and leave a ship unguarded. In spring she numbers the ropes at the quay. All summer the class follows each pull through the loft. On the anniversary of the loss she'll have the surviving crews try the bells from their old berths.
+### A Button in the Bath
+Truth: You can feel the shake of a small hard thing striking stone even under a heavy layer of wet cloth.
+Lesson: Little Kun fishes for a button in the dye till both arms come out yellow. Kiri tells him to put a finger against the tank while she treads the coats. He feels a little jump each time her heel comes down. He reaches under that heel and comes up with a brass button.
+Set: Drop a button under the washing and find which corner it rolls into with your eyes shut.
+Gives: to feel a small knock under water
+### The Trouble with Iron Bars
+Truth: A ringing note travels along joined iron. Everyone holding the same bar can feel it in the hand.
+Lesson: An Tu sends a warning up the bar to Huo Da. Every hand on the rail lets go and the guards go into the bath up to their belts. She follows the iron down to a separate footrest and sends the next note there. Huo Da lifts his boot to see what bit him.
+Set: Find a footrest that carries a tap to the dyer without disturbing the washers on the rail.
+Gives: to trace the iron that carries a warning
+### The Cup That Sang
+Truth: A clear ringing note can break brittle things. A cracked cup gives way very readily.
+Lesson: Kiri hangs a cracked cup inside an old coat and asks for the cup back in pieces. Little Kun swings a stick. The coat swallows the blow and swings back into his face. He listens to the cup rattle against a button and sends a ringing note into it. Kiri empties the bits out of the sleeve.
+Set: Break a cracked cup inside a folded coat and return the cloth to its owner whole.
+Gives: to reach a brittle vessel through padding
+### A Bell Under the Pillow
+Truth: After a night spent getting to know a bell you can send a note in a quiet room that only its bearer hears.
+Lesson: Huo Da takes the relief bell to bed. An Tu rings out the call and gets the whole loft on its feet demanding back pay. She spends the next night learning the bell's voice. At dawn Huo Da alone sits up. She sees him put his feet into his boots before she calls the ship.
+Set: Give the bell to a guard of the watch captain's choosing and wake the right sleeper without seeing the bed.
+Gives: to call a relief guard in a room full of sleepers

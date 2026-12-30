@@ -1,7 +1,7 @@
 # City
 name: Pushpusti
 size: town
-trades: Buy buds by the mile and a pair of sandals broken in by the fastest feet in the fields.
+trades: Buds go by the mile. A runner's old sandals fetch more than a cobbler's new ones.
 
 # Places
 - The Practice Mile | A track curls round a single enormous flower bed. For a copper a runner carries your sample round it until the first bud opens and calls the distance.
@@ -10,7 +10,7 @@ trades: Buy buds by the mile and a pair of sandals broken in by the fastest feet
 - The Bee Crossing | A yellow cord rises over the lane when the last laden bee gets home. For a copper a lookout will hold your place while you go to eat.
 
 # People
-- Adimelai | The Practice Mile | A runner of 36 with enormous calves, she counts the laps on her fingers and saves her breath for prices. | Her sample opened a mile early on the inside bend. She offers a silver piece to carry a second bunch along the outside and compare the two.
+- Adimelai | The Practice Mile | A runner of 36 with enormous calves, she counts the laps on her fingers and saves her breath for prices. | A bud opened a mile early. A silver piece to run a second bunch round the outside. If the two agree the sisterhood owes the field hands a rise.
 - Seruppanilan | The Heel Orchard | A cobbler of 52 with a handsome limp, he holds a sandal to his ear before quoting its previous owner's speed. | A winning pair has come back with four different heel marks. He offers new sandals to find who shared the last trial among friends.
 - Nanimuttu | The Red Cheeks | At 67 this dainty cook has crimson ears and a firm objection to anyone asking what goes into the filling. | A caller has ordered white dumplings for a feast of solemn witnesses. She offers 5 CC to try three batches and report the colour of each blush.
 - Sirutheni | The Bee Crossing | A speaking bee of 18 with one silver wing, she calls the passing families by name from a thimble on the post. | Her aunt went through twice with the same load. She offers a jar of comb for help spotting where the old lady turns back.
@@ -37,7 +37,7 @@ With: The Opening Lap | The trial track gives the family the only honest measure
 - Two customers behind the screens hold up their elbows for a comparison of colour.
 - A runner has stopped with both knees in the air to let the buyers settle which bud opened first.
 - A low branch is going round the orchard on the foot of an impatient customer.
-- The lap marker's prints have turned aside at the smell of hot dumplings.
+- A runner has outrun the scent. The flower buyers want a second trial.
 
 # Schemes
 ## The short woman's mile

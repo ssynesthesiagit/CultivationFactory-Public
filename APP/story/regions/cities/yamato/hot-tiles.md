@@ -52,7 +52,7 @@ With: The Red Barrows | The carriers can fill her spare beds with ferry crews wh
 # Goings
 - Three buyers at the Roof on the Ground are trying to get the same note out of a dozen tiles for the eaves of a music school.
 - A cook at the Rain Frame has taken a paper lid to Asakiyo with a wet patch exactly the shape of his family crest.
-- The empty barrow has brought up a man from the lighter who came to complain about the carriage charge.
+- The kiln boys lie under a roof they sold as sound. Their master has sent his own mat up to join them.
 - A row of travellers on the Supper Floor are turning over at every stroke of the Elder Tile.
 - Kurokusa has put the Woman's place at the fan makers' supper in the shade and laid a second fan beside it for a guest.
 

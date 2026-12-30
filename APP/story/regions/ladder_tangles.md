@@ -101,13 +101,13 @@ Truth C: The cross leads through a landlord's door. The rule there is "Those who
 People:
 ### Gao Sen
 captain of the company | beam | 16 body | he, 50
-Wants: Your cross on the next fall of snow before daylight. Knows: Exactly how many have set foot in the track. Hides: He sent his own mother up by basket. Says to a stranger: "Stand in my boots and see how they feel." If pressed: He kills the nearest witness and calls his file to arms.
+Wants: Your cross on fresh snow before daylight. Knows: The count from the tugs on his belt as each pilgrim steps in. Hides: He sent his mother by basket after she asked who would hold the tail rope. Says to a stranger: "Try the boots. I'll hold you." If pressed: He orders his file to seize the witness and breaks the man's neck himself.
 ### Qin Shu
 mistress of the pilgrim kitchens | rooms | 14 qi | she, 67
-Wants: The season's last pilgrims through before the stores run out. Knows: Which veterans wear a pilgrim coat over mail. Hides: She gave Gao a list of their companies for a promise of safe passage. Says to a stranger: "Take two. Come back for the pot." If pressed: She turns her cooks out with cleavers to get the first file back.
+Wants: Enough food to get the last pilgrims over. Knows: Which veterans hide mail under pilgrim coats. Hides: She traded Gao their companies' names for safe passage. She still lays out their exact shares. Says to a stranger: "Take two. Bring my pot back." If pressed: She leads her cooks out with cleavers to free the first file.
 ### Ma Du
 rear guard | cut | 4 body | he, 23
-Wants: A place in the front rank beside you. Knows: How high to lift a man to get his feet clear of the track. Hides: He has cut the cross off one heel. Says to a stranger: "I can carry you if you'll carry my things." If pressed: He takes you to the place where he found the bodies.
+Wants: To walk beside you and lift anyone who stumbles. Knows: How high a boot must clear the prints. Hides: He cut the cross off one heel so nobody could follow him to the dead. Says to a stranger: "Carry my pack. I'll carry you." If pressed: He shows you their last steps.
 ### Ji Qiao
 half-spirit keeper of thresholds | households | 10 spirit | she, 42
 Wants: The snow swept away from every door. Knows: Which doors will let a stranger take a guest out. Hides: She let Gao lodge a party here without hearing the rules. Says to a stranger: "Knock again. That was next door." If pressed: She takes you inside in her own name.
@@ -146,13 +146,13 @@ Truth C: The commander told a mule driver, "Ride east now and burn the monastery
 People:
 ### Sen Batu
 commander on the grass | throat | 19 body | he, 68
-Wants: His youngest riders to live to own a horse. Knows: Which horse in each column he has ridden. Hides: His eldest captain has been buying the votes to succeed him. Says to a stranger: "I used to try every one before I paid." If pressed: He gives the names of the men who will obey him a second time.
+Wants: Horses for his youngest riders to grow old on. Knows: Which mounts in each column know his voice. Hides: His eldest captain buys votes with horses the commander still rides. Says to a stranger: "I tried every one." If pressed: He names the riders who will obey a second call.
 ### Luo Shan
 cellarer of the pass monastery | fence | 17 qi | he, 53
-Wants: The roof mills turning again before the flour runs out. Knows: Who had the commander alone before the call. Hides: He ordered the bowmen to shoot the twelve after they put down their hooks. Says to a stranger: "There's a good view from the flour loft." If pressed: He will kill to keep the bowmen from talking to the riders.
+Wants: The roof mills clear to grind the last grain. Knows: Who saw the commander alone before the call. Hides: He ordered the twelve shot after they dropped their hooks. He thought they were reaching for the mill ropes. Says to a stranger: "Look down from the flour loft." If pressed: He kills to keep his bowmen away from the riders.
 ### Altan Sar
 interpreter for the horse fair | school | 6 spirit | she, 36
-Wants: The winter wells back in the hands of the camps. Knows: Which words the commander uses for fire and fodder in both tongues. Hides: She has a brother in each column and has sent them different accounts of the shooting. Says to a stranger: "Say the whole thing once before I start." If pressed: She will cross the border on a mule with one witness.
+Wants: The camps back at their winter wells. Knows: The commander's words for fire and fodder in both tongues. Hides: She wrote to a brother in each column. Each heard only what she thought would make him turn back. Says to a stranger: "Let me hear the whole order." If pressed: She takes one witness across by mule.
 ### Tan He
 tea factor | ground | 0 none | he, 46
 Wants: A single price for tea on both sides. Knows: Where the monks have put the guest. Hides: He buys news of the commander's meals from a dairy maid. Says to a stranger: "A cup before the climb costs half as much." If pressed: He offers to ransom the bowmen with a train of tea.
@@ -236,13 +236,13 @@ Truth C: The last shift got through to a village inside a fold. A hundred famili
 People:
 ### Zhu Ai
 physician to the winter wards | meadow | 11 qi | she, 58
-Wants: Every patient warm enough to shiver again. Knows: How many can travel in a basket. Hides: She has given up her own bedding and cannot feel her feet. Says to a stranger: "Take this one under your coat. Just the feet will do." If pressed: She draws up a list of those who can share one warm bed in shifts.
+Wants: Enough heat to make every patient shiver. Knows: Who can sit upright in a basket. Hides: She divided her quilt by the width of each patient's shoulders. She cannot feel her feet. Says to a stranger: "Put this one under your coat. Just the feet." If pressed: She pairs sleepers who can keep a bed warm in shifts.
 ### Bao Heng
 abbot of the lower monastery | rooms | 13 body | he, 75
-Wants: The patients and the pit hands all at one table at the thaw. Knows: How long spent mushroom beds stay warm. Hides: He has already promised the beds to families whose houses fell in the snow. Says to a stranger: "Take a cap off the top. The ones below are for seed." If pressed: He opens his own sleeping hall and takes the families in there.
+Wants: The pit hands eating beside the patients at thaw. Knows: How long spent mushroom beds give off heat. Hides: He promised the warm beds to families whose roofs fell in. They have already brought their hooks. Says to a stranger: "Take a cap. Leave the bottom for seed." If pressed: He gives the families his sleeping hall.
 ### Tao Jun
 shift caller | cut | 5 body | he, 32
-Wants: A cold path to the bottom for his search line. Knows: Which baskets came out of each length of seam. Hides: He was the first man out when the roof began to spit fire. Says to a stranger: "I left the tally on the nail. You can still read it." If pressed: He will kill to stop anyone sending another searcher down a burning shaft.
+Wants: A cool strip of floor for a search rope. Knows: Which seam supplied each basket. Hides: He ran out first when fire spat from the roof. Nobody has asked him to hold a line since. Says to a stranger: "The tally's on the nail." If pressed: He will kill to stop another descent through fire.
 ### Lan E
 bat demon who finds lost diggers | fork | 8 spirit | she, 47
 Wants: One quiet turn of the breath to hear the end of the message. Knows: Where the knocks leave the rock and cross a gap. Hides: Three hard knocks close up have cost her the hearing on one side. Says to a stranger: "Come round this side and say it again." If pressed: She guides a party for nothing if somebody will take her bad side.
@@ -282,13 +282,13 @@ Truth C: The knife never touches the great rope. The net hands rub the last burr
 People:
 ### Tang Ye
 seller of laying hens | rooms | 0 none | she, 46
-Wants: The judge to pay her before the hens eat up her winter crop. Knows: Which birds sleep facing the wall. Hides: She keeps a second flock under the stand to eat spilled grain. Says to a stranger: "Start at the fat end. There's a little room in there." If pressed: She pays in eggs and lets you choose the nest.
+Wants: Payment before her hens finish the winter grain. Knows: Which birds face the wall in their sleep. Hides: A second flock eats what falls through the seats. She claims those eggs by the law of the nets. Says to a stranger: "Open the fat end first." If pressed: She offers eggs from any nest you choose.
 ### Shen Lian
 head of the net hands | galleries | 7 body | she, 52
-Wants: The judge to take her word for all eighty. Knows: Where each woman stood when the first body came through. Hides: She put the thirty in separate rooms so they could tell thirty different stories. Says to a stranger: "Can you get another woman heard after me?" If pressed: She lends you her apron and takes your place at breakfast.
+Wants: A hearing for all eighty on her oath. Knows: Where each stood when the first body hit. Hides: She separated the thirty to get thirty accounts before anyone heard a neighbour's version. Says to a stranger: "How long can you stand on one leg?" If pressed: She swaps her apron for your breakfast seat.
 ### Fan De
 keeper of the cheese path | throat | 0 none | he, 39
-Wants: The school to leave room for two men carrying a round between them. Knows: How to shift the stand from below. Hides: His men were under it before the fall. Says to a stranger: "That's a whole day's milk on its side." If pressed: He gives you the keys to the sheds for a pass through the school.
+Wants: A lane wide enough for two men carrying cheese. Knows: How to move the stand from underneath. Hides: His crew worked below it before the fall. They paid the net hands in cheese for the space. Says to a stranger: "A day's milk in that round." If pressed: He trades shed keys for passage through school.
 ### Peng Lu
 master of falls | beam | 9 qi | he, 61
 Wants: The stands open in time for the wedding season. Knows: How to tell a practice fall by the knots. Hides: He sold every place twice over and let the ushers sort it out. Says to a stranger: "We can still put on a wedding for you." If pressed: He will kill to keep a party off the broken beams.
@@ -372,13 +372,13 @@ Truth C: A force from {foe} crossed the river a month ago. The garrison fought t
 People:
 ### He Ping
 surgeon of the company | line | 15 qi | she, 58
-Wants: You back with a thumb mark for every coat. Knows: How quickly a fatal wound takes hold. Hides: She has had the names of the last wearers picked out of the collars. Says to a stranger: "I can get you a place by the fire." If pressed: She will kill the first carrier to turn north with a full pack.
+Wants: A thumb mark against each coat. Knows: How long a dying wearer can still sign. Hides: She unpicked the old names because the crews know their relatives on the wall. Says to a stranger: "Warm yourself before you sign." If pressed: She kills the first carrier taking a full pack back north.
 ### Lou Yan
 captain of the timber rafts | reach | 13 body | he, 42
-Wants: His crews free of winter service at the fort. Knows: Which soldiers came down to the river under arms. Hides: He takes men away among the masts for a pelt apiece. Says to a stranger: "You'll have to lie very still." If pressed: He floats you past the watch tied to the underside of a raft.
+Wants: His crews excused winter duty at the fort. Knows: Which soldiers reached the river armed. Hides: For a pelt he hides a man among the masts. He hires a listener who knows the sound of frightened breathing. Says to a stranger: "Lie still when she taps." If pressed: He lashes you under a raft past the watch.
 ### Fang Mei
 burners' pay caller | cut | 0 none | she, 37
-Wants: Silver in the hands of the next shift. Knows: Which men wore the coats over bare skin. Hides: She had the first man put his on to shame the rest. Says to a stranger: "Show me how you'd button it." If pressed: She calls the crews out with their long rakes.
+Wants: Silver for the next shift. Knows: Who wore sable against bare skin. Hides: She told the first man his mates would never trust him on a rope unless he went first. Says to a stranger: "How would you button it?" If pressed: She brings the crews out with long rakes.
 ### Su Zhen
 pack mistress | school | 0 none | she, 29
 Wants: Her brother taken off the wall alive. Knows: Which pack came from each gate. Hides: She has sewn the scraps of name thread into her saddle. Says to a stranger: "Read this end while I pull." If pressed: She turns the whole train round if you take the lead rope.
@@ -417,13 +417,13 @@ Truth C: The mill hands have been safe on the grass since yesterday. They crawle
 People:
 ### Bai Xiang
 deputy to the prior | fence | 12 qi | she, 63
-Wants: The sail crews to wait for a count of the missing. Knows: Which sail took weight first. Hides: She has been calling the same eight names for an hour because she cannot bear to start on the next sheet. Says to a stranger: "Take the end with the small writing." If pressed: She gives you the order to stop the mills in her place.
+Wants: Every missing hand counted before the sails come down. Knows: Which sail sagged first. Hides: She keeps calling the same eight names. Her daughter's is next and nobody has heard an answer from that roof. Says to a stranger: "Read the small writing for me." If pressed: She hands you the order to stop the mills.
 ### Qara
 master of the fair ropes | school | 11 body | he, 48
-Wants: Bai to put the felt down before the stakes pull out of the turf. Knows: How to crawl upwind along a belly rope. Hides: He promised every camp a safe pitch on the wet grass. Says to a stranger: "Keep a knee over it when you change hands." If pressed: He will kill anyone who cuts a rope with people still on it.
+Wants: Bai to lower the felt before the stakes pull free. Knows: How to crawl upwind along a belly rope. Hides: He promised the wet pitches were safe. His own tent stands on gravel. Says to a stranger: "Knee down before you change hands." If pressed: He kills anyone cutting a loaded line.
 ### Yun Tao
 mender of broken legs | meadow | 0 none | he, 54
-Wants: Somebody on each side to agree on a landing place. Knows: How deep loose hay must lie to take a fall from a roof. Hides: His first patient got up and blew away again. Says to a stranger: "Sit on my coat while I take a look." If pressed: He gives you the tent cloths for a catching sheet.
+Wants: A landing place both sides can reach. Knows: How much hay breaks a fall from a roof. Hides: His first patient rose and blew away while he was fetching a hook. Says to a stranger: "Sit on my coat. I'm staying with you." If pressed: He strips the tents for a catching sheet.
 ### Naran
 felt maker from the grass | undersides | 0 none | she, 36
 Wants: The millers to let her unpick the sails in strips. Knows: How to trace the pull of a single body along a seam. Hides: She showed the prior how to double the cloth against a gale. Says to a stranger: "There are three grown men on this stitch." If pressed: She lends you the long needle she works with from below.
@@ -507,13 +507,13 @@ Truth C: The clay man is fighting his way out of a mirror hall. The old crystal 
 People:
 ### Qin Nuo
 hunter of breath crystal | scar | 30 qi | she, 68
-Wants: The three champions kept back until she gets near the clay man's head. Knows: Where the crystal comes to the surface behind his ear. Hides: She offered each of the nine the whole stone. Says to a stranger: "Stand in the hole his foot just made." If pressed: She will kill a rival with a chip of crystal through the eye.
+Wants: The three champions kept back till she reaches the crystal behind the clay man's ear. Knows: Where it breaks the surface. Hides: She promised each of the nine the whole stone. Each believed her because she held his line. Says to a stranger: "Stand in his footprint." If pressed: She kills a rival with a chip through the eye.
 ### Nan Ji
 old teacher without a school | turn | 31 body | she, 86
-Wants: The three heads of school brought up to see what their pupils face. Knows: How to go through the ice with every bone loose. Hides: She watched the first man die from a place where she might have reached him. Says to a stranger: "You're still holding your teeth together." If pressed: She lets you strike her once and feel where the strength goes.
+Wants: The three heads of school on the ice beside their pupils. Knows: How to go through it with loose limbs. Hides: She could have reached the first man. She waited for the senior hand to go ahead. Says to a stranger: "Loosen your jaw too." If pressed: She takes a blow to show where its force goes.
 ### Cheng Fan
 shield maker | cut | 21 qi | he, 60
-Wants: The schools to pay for a second rank of shields. Knows: How to light the pass with a single lamp. Hides: His own shield is black with soot on both sides. Says to a stranger: "Keep the bright side out." If pressed: He trades the way behind the wall for an escort down.
+Wants: The schools to buy a second rank of shields. Knows: How to light the pass with a single lamp. Hides: He blackened both faces of his own shield after seeing a stroke reflected in bronze. Says to a stranger: "Bright side out." If pressed: He trades the rear passage for an escort down.
 ### Qiu Bo
 champion of the upper caves | rib | 29 body | he, 49
 Wants: His two rivals to leave him the first blow. Knows: Which of the nine could put a spade through a mountain. Hides: He taught the man and has never been able to stop that stroke. Says to a stranger: "Take my coat down to the boys." If pressed: He will go in empty handed if you walk beside him.
@@ -687,13 +687,13 @@ Truth C: A master of breath can put an hour of his own life into a jar to hold t
 People:
 ### Lu Zhaoning
 keeper of the cold store | bottlers | 12 qi | she, 45
-Wants: A tally of everyone who came out before she gives back the key. Knows: Which shelves broke first. Hides: She let a company store jars under the public floor for a private fee. Says to a stranger: "You can still read the bottom row on your belly." If pressed: She goes in on a sled with a long hook.
+Wants: Everyone out counted before she surrenders the key. Knows: Which shelves gave way first. Hides: A company paid her to store jars under the floor. Her neighbours think that money came from selling her hook. Says to a stranger: "Lie flat. Read the bottom row." If pressed: She takes a long hook in by sled.
 ### Yan Wenju
 master of the warm door | turn | 29 spirit | he, 76
-Wants: His gardens left open to the sun. Knows: How long an hour lasts on either side of the door. Hides: He has a room full of people paying to wait out the cold at ten silver a head. Says to a stranger: "Stand here. You'll feel the peaches ripening." If pressed: He will kill the guide who points out the door.
+Wants: Sun on his gardens till the fruit sets. Knows: How long an hour lasts on either side of the door. Hides: He shelters paying guests at ten silver a head. Their warmth keeps the blossom alive. Says to a stranger: "Feel that peach." If pressed: He kills the guide who shows the door.
 ### Gu Xuelan
 teacher of the long count | snow | 30 qi | she, 68
-Wants: Every pupil back before the snow hardens. Knows: How to keep a breath in the mouth without taking it down. Hides: She taught the bottlers to stretch a little cold over a long road. Says to a stranger: "Watch the ends of my fingers." If pressed: She counts for you by tapping on your teeth.
+Wants: Her pupils home before the snow sets hard. Knows: How to hold breath in the mouth without swallowing. Hides: She taught bottlers to stretch cold for long journeys. She thought only fish would travel in it. Says to a stranger: "Watch my fingertips." If pressed: She taps the count on your teeth.
 ### Peng Laifu
 owner of the log drive | reach | 8 body | he, 50
 Wants: A clean run to the plain while timber is dear. Knows: Which tree at the front was a sapling this morning. Hides: His men tied the teacher up after she tried to put them to work in the cold. Says to a stranger: "You'll want the axe with the long handle." If pressed: He lends his fastest raft for a chase.

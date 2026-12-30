@@ -19,8 +19,8 @@ trades: Hire a good view of the burial rock and sell a true recollection of some
 # Powers
 ## The Barley Witnesses
 A company of brokers | the purchase of funeral recollections | Ren Songzhi | 1
-A broker puts a barley grain on the plank for each detail two strangers agree about. When the grains fill a spoon the teller gets a silver. People who shared a room on the wool road often come back together.
-Secret: Ren wants Pema to give him the height of the flock after each sentence of a difficult speech. He has lent her a boy to take down the readings and put a grain against every passage that brings the birds lower.
+A broker puts a barley grain on the plank for each detail two strangers agree about. When the grains fill a spoon the teller gets a silver. People who shared a room on the wool road often come back together. Pema gets a grain at each good line.
+Secret: The Ren landowners are buying the burial inquest. A grain put down at a passage asks Pema to mark how low the flock came. Ren needs to know which memories the birds will come down for before he buys any.
 Against: The White Measures | A watcher can earn another fee by declaring the birds too high to judge a speech today.
 With: The White Measures | The watchers tell the brokers which families need another visit to the plank before dark.
 
@@ -32,10 +32,10 @@ Against: The Barley Witnesses | Ren tells customers they can judge the height th
 With: The Barley Witnesses | The brokers supply the names that go on the drawings before the families leave.
 
 # Goings
-- A man at the far end of the plank remembers the deceased owing him precisely one spoon of barley.
-- A watcher is using her toes to count the turns of a second flock.
-- Two families have broken the same long loaf through a hole in the garden wall.
-- A nervous speaker has learnt his whole apron by heart including the price of the linen.
+- Water keeps a life entire. A witness has to give back the fee for forgetting a wart.
+- A boy scours the place for the late judge’s plate.
+- Pass the barley to the guest who knew the dead man hungry.
+- A niece remembers a beating. Her share of the feast goes to the birds.
 - Hou has moved a creditor three seats nearer after he remembered the breakfast bowl had a blue rim.
 
 # Schemes

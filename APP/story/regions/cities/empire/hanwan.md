@@ -19,8 +19,8 @@ trades: Buy a winter address by the fathom or sell a load of cold water under a 
 # Powers
 ## Plank Aunts
 a bridge family | street crossings | Bai Xuerong | 3
-The aunts carry the names of the streets on boards round their necks. When two streets part company a woman stands on either edge and calls the new distance. A pair of long boots buys a season of short crossings.
-Secret: Bai wants Kou to send his first ten sledges over her new crossing whilst the gap is narrow. She has bought a pile of chipped freight to freeze round the ends of the planks before the shore merchants see them shift.
+The aunts carry the names of the streets on boards round their necks. When two streets part company a woman stands on either edge and calls the new distance. A pair of long boots buys a season of short crossings. Kou gets a sample of chipped freight.
+Secret: The Bai ice kin bid for the winter roads. Kou’s first ten sledges will fix the crossing for the season. A gift of chipped freight asks him to wait till Bai has frozen the loose planks in place.
 Against: Cold Measure | The measurers cut their sample groove straight across the shortest way to the beach.
 With: Cold Measure | They tell the aunts how much ice will carry a loaded sledge.
 
@@ -33,10 +33,10 @@ With: Plank Aunts | The aunts record the hour each load leaves the floating stre
 
 # Goings
 - A new corner has brought the coat tree within beating distance of the fish plates.
-- A sledge dog is guarding a bone model of the capital delivery.
-- A diner has followed his supper through the floor into the next inn.
-- The beach clerk is waiting for a doorstep to come within reach of his seal.
-- Two aunts on opposite floes are exchanging street names by throwing their boards.
+- A clerk takes the toll on the summer road under the lake.
+- Give a visitor the inside bend while the corner is moving.
+- Water keeps the street plan on ice. A thaw sends the surveyors running.
+- A judge recognises a floating address. His own landlord adds a mooring fee.
 
 # Schemes
 ## The growing inch

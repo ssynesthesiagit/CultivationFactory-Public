@@ -3,7 +3,7 @@ name: Subtracted Temple
 order: temple
 size: small
 line: These monks can pull the fear out of your heart and sell it to somebody else.
-creed: We grow stronger by giving things up. You'll start by pulling nails out of the temple roof. Soon you'll be able to pull the fear out of your own heart just as neatly. You can sell either at market. Spend a winter sleeping where the roof used to be before you decide how badly you want the money.
+creed: Force is a child's exercise. Good. Children can pull nails. We'll start you on the roof. By winter you'll know how to pull the fear out of your heart and what it'll fetch on the road. Sleep up here in the snow before you part with the last thing that tells you to go indoors.
 law: Take one thing away every day. It mustn't belong to someone else.
 trial: You'll pass through six doors. Give up something of your own at each one. Can you still tell the elders who you are? Do that and you'll get a short coat, a mat outdoors and work taking the temple apart.
 host: a wide man with a narrow strip of beard and bare brows
@@ -22,32 +22,32 @@ wants: books
 Axle Grandad Hu | A man of 90. He sits on the end of a cart shaft with his little felt boots a foot off the ground and sets the price of timber. | He bought the temple roof in pieces. His sons want to sell it for firewood. He needs one more tile to roof the village school before the rains.
 Three families from the Iron Gate built here to be near the monks. Two took vows. The third has put up curtains across the standing house and lets out the squares to dealers who follow the monks with carts.
 - They put a flag where a house stood and charge for the ground under the patch of shade.
-- Each morning the dealers take turns driving the people who failed the trial back to the Iron Gate.
+- A man draws the curtains of the public bath at sundown. The spring went home with a governor's widow.
 - Two brothers who gave away their farm still come down to help the new owner bring in the barley.
 
 # Places
 - house | Subtracted Temple | A pattern of pale lines on the turf high up the slope. The monks come and go along them, turn square corners and duck under a very low lintel on their way into the open.
 - start | A Quarter of the House | Two curtains meet in the middle of a long bed. A candidate gets the end against the wall and puts a foot out under the curtain to order a meal.
-- gate | The Standing Door | The first of the six doors stands in a field of stumps. Candidates empty their packs on the grass to decide what they can spare.
+- gate | The Standing Door | At the first of six doors a boy demonstrates Force for the clerks. Grown men sit behind on little benches trying to get it right.
 - market | The Following Carts | Dealers come here to buy what the monks give up. They keep fine pairs of eyebrows alive in trays of wet moss until a buyer tries them on.
 - hall | The Obvious Hall | A clerk sits on the last floorboard with the duty list across his knees. At a hearing the two parties sit facing each other on the earth below him.
 - mat | The Narrow Ground | A line of mats is laid between two lines of white pebbles. Every evening the mats get a thread narrower. The oldest occupant sleeps very well on his side.
-- books | The Short Library | A single beam resting on forks holds the books clear of the grass. The editors go through each work in turn taking out what a reader ought to know by now.
+- books | The Short Library | Works buys the last sound beam out of every ruin. The temple keeps the plans folded down to the part of the house the buyer can still afford.
 - chamber | The Bottom of the Jar | For fifteen merit a monk sits all night on the base of a great buried jar. The weight of the earth presses on their chest until they learn to push it back with each breath.
 - ring | The Last Square | Four sockets show where the pillars of the fighting hall stood. Spectators sit outside the square they mark and push fallen fighters back on to their feet.
-- yards | The Small Quarry | Pupils take their own weight in stone from here and work it down to a good likeness of themselves. All round the yard the faces stick out of the wall at different depths.
-- kitchen | The Short Commons | The cook tips a great iron pot to fill the bowls. Since he gave up his ladle it takes two strong monks to serve dinner without scalding anybody.
+- yards | The Small Quarry | The quarry floor lifts on a hinge. Below it Unmaking and the Void share a schoolroom. Leave the hinge till last.
+- kitchen | The Short Commons | Two monks serve a mason from the Unfinished Mile his soup in a loaf. Friends come from all over the pass to see how long he can make the walls last.
 - more | The Seventh Seat | Six elders sit in hollows on the turf. The seventh gave up his body. He still answers questions here by tracing letters in the grass with an invisible finger.
 - more | The Foot of the Stair | Stone stairs in pairs face each other across a steep gully. A step has been taken out of every flight. One can tell the visitors by the length of the stride at the bottom.
 
 # People
 - host | Elder Shave | The Standing Door | A squat man of 59, very broad below the belt. He has left himself a strip of beard exactly as wide as his smile. | He bought back his fear after he let a candidate give away her last memory of home. Now he stops the trial whenever his hands shake.
-- clerk | Pinch Fuhao | The Obvious Hall | Thirty-six, thin, speaks very fast to get the whole day's business in before the shade moves off his bald spot. | He gave up the use of the number between six and eight last year. He pays a boy to read out the full council roll.
+- clerk | Pinch Fuhao | The Obvious Hall | Thirty-six, thin, speaks very fast to get the whole day's business in before the shade moves off his bald spot. | He gave up the number between six and eight. The Mile pays for every course left standing at supper. A boy counts the bread rings for him.
 - judge | Abbess End Grain | The Obvious Hall | A brawny woman of 62 with a sliver of marking charcoal behind one ear. She takes a long sight down anybody who bows. | She helped the seventh elder give up his body. He begged her to stop before the last cut. She alone knows he changed his mind.
 - inn | Old Lady Curtain | A Quarter of the House | A handsome woman of 55 with the only pair of eyebrows in the household. She can use them quite independently. | She keeps the candidates' names embroidered in the curtain against the day one comes back in need of something to answer to. The oldest name is her own.
-- mate | Brother Last Inch | The Narrow Ground | A tall lad of 20 with his hair cut straight across above the ears. He stoops to talk to short people and stays there. | He wants to lose an inch of height a day until he will fit the description of a younger brother excused from the levy.
+- mate | Brother Last Inch | The Narrow Ground | A tall lad of 20 with his hair cut straight across above the ears. He stoops to talk to short people and stays there. | His brother won leave on account of his height. The clerk who measured him will take an inch of the elder's for his own short son.
 - mate | Lu Little Knife | The Narrow Ground | A stocky woman of 25 with a trader's high call. She can whittle an apple down to the pips in one long curl. | She wants the monks to buy her father's cart so that he can retire. She has been pulling it uphill herself before dawn.
-- mate | The Monk by the Ditch | The Narrow Ground | A cheerful, round man of 47. People point him out to newcomers by where he sits. He has given up his name. | His wife sends letters addressed to the monk by the ditch. He wants a dry bed uphill, but he fears the post boy will never find him again.
+- mate | The Monk by the Ditch | The Narrow Ground | A cheerful, round man of 47. People point him out to newcomers by where he sits. He has given up his name. | He keeps the names people give up. His wife addresses him by a different one each week. The post boy gets a whole wage out of finding him.
 - master | Sister Paring | The Small Quarry | A woman of 43 with a pebbly face and an apron full of holes. She laughs through her nose at things coming apart. | She has nearly finished carving her own likeness. Her sight is failing and she wants a pupil to check the face before she cuts it free.
 - master | Empty Sleeve Zeng | The Seventh Seat | A neat man of 78 in a coat with both arms hanging loose. He works his hands in the warmth against his stomach. | He gave away his memories of life outside the temple. His daughter has bought back a year of family dinners and intends to return them before the council.
 
@@ -87,7 +87,7 @@ The Small Quarry | Way of Unmaking | 11
 She gives a pupil a lump of chalk and has them take the white out of it. She holds a black apron under their hands. Even a speck of chalk on the cloth means a fresh lump.
 Takes: Somebody who got the white out entire and had a use for it afterwards.
 Says: "You kept the chalk whole. Tomorrow we shall take the fever out of a man."
-Forbids: Taking a feeling from anyone who cannot say whether they want to keep it.
+Forbids: Removing the dread of a fall from a man still working on the roof.
 Leaves: She gives back the first lump of colourless chalk and sends the pupil to study alone.
 
 ## Empty Sleeve Zeng
@@ -95,7 +95,7 @@ The Seventh Seat | Way of the Void | 13
 Two pupils pull on opposite ends of a strip of cloth. He teaches them to take away the middle and still feel each other's pull. When they can do it, they can haul somebody across a gap without a rope.
 Takes: Someone who held on to a falling partner until help came.
 Says: "You held on until he was safe. Now we can try it across the gully."
-Forbids: Letting go until the other pupil has both feet on firm ground.
+Forbids: Showing a hole to a buyer until both ends are accounted for.
 Leaves: He takes his end of the cloth across the gully and cuts it in full view of the pupil.
 
 ## Abbess End Grain
@@ -118,7 +118,7 @@ The dealers leave tonight and they'll only buy a stone face in one piece. To bec
 ## The last useful prop
 The Obvious Hall | 6 | 3
 To join the council, accept ownership of the last timber holding up the bank below the hall. Replace it with stone before supper. If the bank slips it will bury the cart road and everyone waiting there.
-- A sawyer is cutting planks from the hollow prop. His legs are trapped and his mates want the prop split down the middle.
+- Works owns the beam down to the waterline. The sawyer's crew have dammed the stream to get a better price.
 - The carters built a widow's cottage against the lower end. She will let them dismantle it when she has somewhere dry to sleep.
 - The seventh elder has written in the grass that the bank is moving. The clerk refuses to clear the road until he sees it move himself.
 - The work has exposed army stores under the hill. The captain orders his archers to keep everyone away until his men have emptied them.
@@ -127,7 +127,7 @@ To join the council, accept ownership of the last timber holding up the bank bel
 ## Sort the day's leavings
 The Following Carts | 3 | Insight
 Before the carts leave, find out which visitors have come to buy and which are too ashamed to ask for their own gifts back.
-- A father gets his courage back in time to speak at his son's hearing. He promises to speak for {name} if ever they need him.
+- A clerk buys back his shame and blushes through a whole audit. He puts {name} down for a reward in his own hand.
 - A dealer buys a teamster's sense of direction before {name} can intervene. The teamster has to pay a boy to lead him home.
 
 ## Take a thread from each mat
@@ -183,7 +183,7 @@ A dealer bought the temple roof for a school. Now six elders say the seventh sti
 ## Find the owners of the nails
 Three Houses, One Standing | 3 | 1
 Two families dismantled their houses when they joined the temple. Their nails have lamed a cart horse. Sort the nails by the families' marks and get the owners to clear the road before the next team leaves.
-- One family has gone up the pass. Their eldest daughter will do the work alone if somebody minds her fruit stall.
+- One family's mark is the army arrow. Their daughter wants the nails out before the levy cart loses a wheel.
 - The best nails bear a third mark. A carpenter is pulling them from the standing house and will flee if he sees a monk.
 - A cobbler has laid the nails himself. He offers every monk a pair of thick soles for the right to leave them there.
 
@@ -211,7 +211,7 @@ A shepherd gave up his warning cry here. It still circles the hollow and his dog
 ## Take the weight off
 The Last Square | 8 | 3
 Rising water is pushing against the stone that seals the deep well under the ring. Seven elders shared its weight until six gave up their shares this morning. Hold the stone down until the seventh agrees to let the town drain the well.
-- The seventh needs the water for the lower farms. He will consent only if somebody gets the farmers out before the flood reaches them.
+- The seventh has sold the echo in the well to a widow. It still answers in her husband's voice. She wants to hear it agree to the sale.
 - Collectors have chained the stone to a cart to haul it away. The driver is deaf and a party of old women has boarded for market.
 - The well has broken through into the quarry. A mason trapped there begs the elders to lift the stone so he can swim out.
 
@@ -300,5 +300,5 @@ Its rule: When the seventh elder sends for somebody to claim a speechless candid
 
 # Corners
 - A post in the stubble has a letter box cut in it for the use of the two absent houses.
-- Behind the carts a woman has spread the coats sold that morning so that mothers can see whose sons passed.
+- A novice sits in the dust fitting the curls from a planing bench back into a picture of a door.
 - The smith sits under a pair of antlers beating the heads of old nails into very small coins.

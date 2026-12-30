@@ -15,7 +15,7 @@ Foe: Funazu | A ship carrying the Throne's gifts paid for passage under protest.
 Friend: Kumaki | The crews penned offshore during the fever lived on Kumaki's siege mats. Their captains endowed six beds for crater folk.
 
 ## Hot Sand
-Lives: The Hinokuni lease strips of ground by the heat of the sand. Tenants roll baked potatoes downhill to Kumaki buyers and let the beds overnight to bathers with stiff joints.
+Lives: The Hinokuni let the hottest beds twice. At dusk the bathers turn up to bury their aching legs. A tenant still digging potatoes must stand barefoot beside them till they leave.
 Under: The Supper Cousins | Men with a yellow chopstick behind one ear collect damages for quarrels settled at sundown. They call again at breakfast with a new grievance. A shopkeeper can lose a day's takings before opening. | Kumihiko, Renge's best hired opponent, recruits the cousins for Akitsura's sons. They pay him to keep both banks angry enough to refuse their father's offer of land at the next family supper.
 Foe: Kumaki | Akitsura promised half his estate to the other bank. His sons went to Kumaki and took rents on six farms with Shizuyo's leave. The Hinokuni have taken the potatoes in payment.
 Friend: Funazu | Funazu lent Akitsura the boats that replaced those he buried under rock. His family feeds their crews whenever the current strands them.
@@ -23,7 +23,7 @@ Friend: Funazu | Funazu lent Akitsura the boats that replaced those he buried un
 ## Funazu
 Rule: House of Uranobe | strait pilots | Lord Uranobe Toshikane | 12 | Toshikane took the three pirate flagships in one turn of the current and brought their captains to judgement on the same rope. The pilots chose him lord. His Body Refiners command the watch boats and settle claims for lost cargo. Mortal stitchers sew the price of passage into each ship's flag.
 Wants: Through an iron merchant Toshikane bought all three pirate fleets and hired Osei to keep their books separately. Each crew thinks the other two still hunt it. He needs a few attacks on unflagged ships to keep the flag money coming. Tomorrow the merchant will give all three captains the same sailing orders for the same stretch of water.
-Lives: A Funazu flag proves a ship has paid for safe passage. Sailmakers share the fee with the pilots who get her through before the current turns for the fourth time.
+Lives: Funazu pilots sew their own sleeve cloth into each paid flag. A wreck brings the bereaved straight to the right door. Tonight a pilot's widow is buying up flags before her son inherits his father's crossings.
 Under: The Crab Suppers | Cooks with crab claws for apron toggles take bets on which waiting skipper will survive his supper of poisonous puffer fish. A skipper favoured to die must buy the whole fish to see it cleaned. | Cook Namie sets the odds for the iron merchant who bought the fleets. He pays her to frighten independent captains into taking his pilots aboard. The pilots always bring their own supper.
 Foe: Hakata | Hakata impounded a flag seller's silver after he charged a ship bearing gifts from the Throne. Toshikane has withdrawn credit from every courier carrying the Shogun's seal.
 Friend: Lost Strait | The Mimiura played the drowned crews home and made the crossing safe. Funazu keeps their players in fresh strings for life.
@@ -37,7 +37,7 @@ Friend: Funazu | When Isanari sent the drowned fleet home, Funazu promised strin
 ## Minashio
 Rule: House of Mizuchi | island clan | Lady Mizuchi Fuyori | 11 | Fuyori came up smiling after the customary prayer under water, carrying the uncle who had held her down. The elders named her heir that evening. Now her cultivators patrol the eighty-eight temples and judge claims against estates. Mortal gatekeepers count pilgrims out and back and send a porter after anyone missing at dusk.
 Wants: Fuyori's elder brother drowned at his trial. His widow has gone round the temples backwards to meet him and ask who held him under. Fuyori pays the porters to follow Pilgrim Number Nine, who knows the path to the dead. Tonight she will find her brother first and beg him to spare their father, who held him under to give her the succession.
-Lives: Each household gives something to passing pilgrims. Orchard owners sell oranges by the circuit and sandal makers send a pair ahead to the temple where the last pair usually gives out.
+Lives: Sandal makers send fresh pairs ahead round the pilgrim circuit. The orchard hands go barefoot to give theirs away. Tomorrow the foreman will turn away anyone too sore to climb for oranges.
 Under: The Second Circuit | Guides wearing bells without clappers charge mourners a month's pay to meet the dead by walking the island backwards. A paid actor steps out before the first bend and asks for funeral money. | Kazue, the leading widow in the temple plays, runs the guides for Fuyori's father. He has given her a portrait of his dead son and promised her a house if she can turn his widow back.
 Foe: Lost Strait | The drowned took their wives' letters to the Mimiura tide wall and demanded boats. Isanari returned the letters. Fuyori now lets widows drop coins with them to pay the passage.
 Friend: Fish Bones | The Mizuchi gave shelter to the sleeping lord's wife. Her marriage settlement still pays for the little fish boat between the islands.
@@ -45,7 +45,7 @@ Friend: Fish Bones | The Mizuchi gave shelter to the sleeping lord's wife. Her m
 ## Susaki
 Rule: House of Kugai | ferry clan | Ferry-Lord Kugai Wataru | 11 | The Kugai swore to stay afloat until their cousin came home. Wataru won the succession by bringing all hundred boats through the great gale lashed together. His aunts, the strongest cultivators aboard, command the ferries and give judgement in his name. Mortal pursers collect a plank fee whenever a wedding blocks the usual way home.
 Wants: The cousin came home last spring. Wataru had him locked in the hold of the bridal ferry. The family likes living afloat and the Shogun collects rent only on occupied houses. Wataru pays the cousin's wife a tenth of the rent they save. She will bring a carpenter aboard to give him a window above water.
-Lives: The Kugai sell crossings from either end of their floating town. Rope makers earn twice the usual rate for a splice that will take a laden ferry out without disturbing a neighbour's kitchen.
+Lives: Nobody on a laden ferry likes to ask a neighbour to move his kitchen. The Kugai pay rope makers twice the usual wage to splice the lines while the cook holds a full pot over the join.
 Under: The Shore Sweepers | They keep the empty houses swept and let them to fugitives by the night. Their brooms have bells to warn the lodgers. Returning fishermen find their winter bedding full of fleas. | Tomohide, the cousin's brother, leads the sweepers. Through a lodging broker he has hired a family of shinobi salt boilers to search the holds. He can claim the family lands once he produces his brother alive.
 Foe: Fish Bones | A cat fell asleep on the plank of a departing ferry. Wataru had the plank put ashore with the cat aboard. The Nekoyama have detained the ferry for moving it.
 Friend: Toll Rock | The Kugai lent Takane their crews against the seven toll lords. Their widows still draw a share of every chain receipt.
@@ -69,7 +69,7 @@ Foe: Toll Rock | A captive pilot sold his route to a Sumikawa artist who put it 
 Friend: Sakaitsu | Isayo recovered eight thousand sailors' wages from the shipowners. Their crews bought her castle and still choose the readers who examine borrowers.
 
 ## Glue and Hair
-Lives: Fish skins from Sakaitsu keep the glue pots boiling. Wig makers pay brides for their hair and fit it to wooden copies hired to sit through dinners with the new family.
+Lives: Wig makers buy a bride's hair to dress the wooden copy that sits through her new family's dinners. Tonight a bride wants hers back. Her copy has been given the place of honour at her own table.
 Under: The Waiting Sons | Wooden copies of debtors turn up outside their homes in mourning clothes. They bow to every caller. Families pawn their good bedding to have the things taken away before a funeral. | Hair Broker Utsugi buys the locks for the collector Yukisato. The collector works for a rice house that means to buy the wig makers' street while its tenants are behind with the rent.
 Foe: Sakaitsu | Sakaitsu gave Morisada command of the harbour for life. When he ordered wooden crews aboard two warships the rice houses stopped paying for repairs. Both ships lie on the mud.
 Friend: Needle Street | The Sumikawa took prints of Morisada's brothers after the harbour fight. His house supplies wooden arms for their apprentices to practise on.
@@ -77,7 +77,7 @@ Friend: Needle Street | The Sumikawa took prints of Morisada's brothers after th
 ## Sakaitsu
 Rule: The Forty Rice Houses | merchant council | First Broker Kanesuzu Naokane | 13 | When the governor died, Naokane held the moat bridge alone until the forty houses agreed to leave the granary keys with the boatmen. They elected him for life. Cultivators of the forty command the hired guard and judge defaults. Mortal clerks fly the price flags. Bakers wait on the roof before cutting a loaf.
 Wants: Naokane paid Omasa through two agents for nine years of eleven lords' harvests. He wants the lords to believe they owe twice what they can grow. At the next reckoning each agent will offer to forgive half the debt in exchange for a seat for a rice merchant at the lord's council.
-Lives: Brokers lend against rice still in the ground. Roof boys earn a copper for every change of price they pass along the coast and a hot meal for flagging through rain.
+Lives: Brokers lend on standing rice. A roof boy gets a copper for each price he flags along the coast. His father makes him fly the fall in price first, even when it costs the family its crop.
 Under: The Inside Cuffs | Silk sewn inside a cotton cuff tells a runner which merchant will pay for news. The runners hold down a price flag long enough to buy a widow's rice at yesterday's price. | Flag master Ayao sells the delay to the boatmen who hold the granary keys. They buy on behalf of Noritsune's mother. Her kitchen feeds the hungry on the difference between the two prices.
 Foe: Glue and Hair | The rice houses granted Morisada the harbour command after he broke the southern fleet. They refuse to mend the two ships he chose for wooden crews until he guarantees the sailors' wages.
 Friend: Small Cups | Noritsune drank two hundred poisoned cups for the boatmen. They keep the keys to the granaries and put his mother's kitchen first at every distribution.
@@ -85,7 +85,7 @@ Friend: Small Cups | Noritsune drank two hundred poisoned cups for the boatmen. 
 ## Kyoto
 Rule: House of Tamafusa | reigning court | Empress Tamafusa Ikuho | 13 | At her accession Ikuho stood in the breach in the palace wall and turned back the rebel horse with her bare hands. The Shogun left her the city. Court cultivators judge blood claims and hold the gates. Mortal ushers seat petitioners by rank. A fishmonger can wait all winter behind the princes.
 Wants: The Shogun's rice barely feeds the guard. Ikuho sells ranks to buy the rest and Court Lady Ukon keeps the list. Three buyers have claimed the same hereditary seat. Ikuho has paid a carpenter to widen the bench and will summon every prince of the third degree to bring his own year's rice to the installation.
-Lives: Gardeners hire out seats from which to watch a court stone being moved. Poets pay for the first view and recover the fee by selling opening lines to guests at the evening receptions.
+Lives: Kyoto poets buy the first view of each stone moved in the court garden. This morning the carriers want their names in the poems. Until a poet agrees they mean to sit on the stone.
 Under: The Bark Princes | Men in paper underrobes strip cypress bark off the palace roof and sell it in the market as proof of royal kinship. A servant caught with a strip loses his place. | Palace roofer Chiyori runs the trade for Ukon's deputy. He sends the names of purchasers through a bookseller to shinobi posing as monks. They offer each buyer a place on the genuine list at double the court price.
 Foe: The Changing Rooms | The court promised pensions to six hundred dancers who escaped the rising. When the treasury paid only those still dancing their birth parts, the Omote took back every mask on loan.
 Friend: Ordinary Village | Tazuru brought the palace servants' families out of captivity. The court still taxes all two hundred Kagemori households at the kitchen garden rate.
@@ -97,7 +97,7 @@ Foe: Kyoto | Omote Chigusa saved six hundred dancers in the rising. The court st
 Friend: Ordinary Village | Tazuru's servants hid the dancers' families during the rising. The Omote now give departing servants places in the chorus until they find work.
 
 ## Small Cups
-Lives: The Shogun buys his porcelain here. Potters earn more replacing the single cup broken at a Suzuran supper than they get for the whole service, provided they can match the glaze by morning.
+Lives: The Shogun buys his porcelain here. At a Suzuran supper a broken cup goes home in the guest's sleeve. By breakfast he must find a potter who can match the glaze or admit whose hand shook.
 Under: The Left Temple | Touch the left temple to summon company on a sick journey. These companions wear plum ribbons and charge a family half the estate to swear the passenger lived long enough to change a will. | Kanayo sells the testimony to the younger sons of the potters. Sueno has recognised her ribbon on the man who booked a chair for his healthy brother and sent a bearer to fetch Noritsune.
 Foe: Rice Belly | A retired carrier died after a Suzuran supper. The tasters blame starvation and the Oiwa demand the cup. Noritsune has impounded the inn's meal accounts for the inquest.
 Friend: Sakaitsu | The boatmen owe Noritsune their lives. Their sons bring rice to his mother's kitchen even during a stoppage on the canal.
@@ -109,7 +109,7 @@ Foe: Sabiura | Tazuru found a family still serving for one sack of rice borrowed
 Friend: The Changing Rooms | The Kagemori hid the families of the fleeing court dancers. Omote Chigusa admits servants leaving a cruel master to her chorus.
 
 ## Rice Belly
-Lives: Porters carry pilgrims into Ise and offer a free trip to anyone who carries them back. The Oiwa hire their heaviest wrestlers to the inns on days when a caravan of strong men is expected.
+Lives: Porters carry pilgrims to Ise free if carried back. The Oiwa lend the inns their heaviest wrestlers. Today a pilgrim has asked to see his man's bare arms. He wants to know how many trips he owes the family.
 Under: The Goose Weights | Inn servants slip bags of goose fat under a carrier's belt before the spring weighing. A man who refuses gets thin broth until he can count his ribs through his coat. | Suzuho, who keeps the goose pens, supplies the bags to the richest inn on the road. Scale Mother Umeko pays her to prick each bag so a stain on the scales will prove the fraud.
 Foe: Small Cups | After a worn-out porter died at a Suzuran supper the tasters accused his inn of starving him. Tadatsune has demanded the drinking cup and sent his own cook to the inquest.
 Friend: Ise | Tadatsune held the crossing during the flood. Ise keeps the old toll houses stocked with rice for his carriers and their passengers.
@@ -143,7 +143,7 @@ Friend: One Field | The league gave Akinobu's fox kin shelter during the bounty 
 ## Kamisaki
 Rule: House of Inamori | Haikage land stewards | Lord Inamori Masachika | 10 | Masachika held the upper terrace on his shoulders while four hundred villagers rebuilt the retaining wall beneath it. The Haikage gave him the village for life. His cultivators command the ditch guard and judge water theft. Mortal Rice-Warden Otsune counts the sheaves and sounds the noon horn that lets everyone straighten up.
 Wants: Masachika borrowed seed from the lord driven out of One Field and pledged a third of each harvest. Otsune enters the payments as mice. If the Haikage learn whom they feed he will lose his post. He will pay Masaho's husband to raise the bank another foot tonight to hide the grain punts from the castle road.
-Lives: Four hundred people grow white rice for Sabiura and eat barley. Straw dealers buy back the brooms used to sweep ash from each leaf and sell them to the castle for polishing armour.
+Lives: Four hundred people grow white rice for Sabiura and eat barley. Tomorrow the castle will buy their ash brooms for polishing armour. The growers want the steward to eat a bowl of their barley before he sets the price.
 Under: The Straw Officers | They dress the scarecrows in old armour and collect a bowl of barley per field for a higher rank. Anyone who keeps a foot soldier finds the ditch guard watering his terrace last. | Matsuho, widow of the last ditch captain, runs the levy for Masachika's younger brother. He feeds the men building the new bank and promises them the flooded fields below it once the water recedes.
 Foe: One Field | The league wants the store opened to any hungry village. Masachika kept the key. Masaho threatened to shut the river gates and her husband came to build the village a bank.
 Friend: Sabiura | The House of Ash gave the village a well after the cistern slipped. Its garrison has first claim on the white rice.
@@ -151,7 +151,7 @@ Friend: Sabiura | The House of Ash gave the village a well after the cistern sli
 ## Tsuruno
 Rule: House of Kayatsuki | Castle household | Lady Kayatsuki Hatsuno | 13 | Forty years ago one fish killed the whole ruling clan. Hatsuno took possession that night and has turned back three armies without a casualty. Her Body Refiners judge behind the gate and hold the walls. Outside, mortal rent collectors take one sheaf in forty. Door-Warden Yahei slips petitions under the gate at dusk.
 Wants: Hatsuno and her family are foxes who learnt to take human shape in the castle kitchens. They want the Shogun to confirm their tenancy before he grants the valley to a favourite. Hatsuno pays a travelling player to teach her court manners. Tomorrow she will invite Yahei in to see whether she passes for a widow.
-Lives: Low rents leave enough rice for the valley to fatten geese on boiled grain. Tenant farmers sell the birds and earn almost as much again selling the long wing feathers to archers.
+Lives: Low rents let tenants fatten geese on boiled rice. Each archer gets the wing feathers of the farm his grandfather defended. Tonight a tenant is plucking the birds alive. His archer has been called up early.
 Under: The Soup Round | Men carrying nested bowls follow the free supper that appears on every new tenant's step. They collect a bedding tax of six coppers even from people sleeping on the floor. | Ayakichi, the rent collector's son, sends the money to his father. The old man paid for the last three visiting armies to eat on the way home and dares not present the bill at the gate.
 Foe: Fletching | House Yumishiro claimed the valley's geese after a wild crane caught a poultry sickness. Hatsuno refused the cull. Archers now shoot every goose that crosses the ridge.
 Friend: Shirasu | After the fatal supper the whalers supplied forty years of lamp oil in apology for selling the fish.
@@ -159,7 +159,7 @@ Friend: Shirasu | After the fatal supper the whalers supplied forty years of lam
 ## Shirasu
 Rule: House of Namioka | Whaling captains | Lady Namioka Tazune | 12 | Tazune cut her own fleet loose from a running whale to save the boats it was towing under. The crews gave her the headland and the drum. Her cultivators command the chase and judge claims to a kill. Mortal clerks under Net-Boss Gonta call each household up for its share of meat.
 Wants: Tazune recognised the crest on the whale Gonta killed last spring. Her father put the Awabi crest on it when their creditors at Breath Beach paid in advance for that particular whale. She spent the proceeds on new nets. She has paid Gonta's landlord to fetch the skin from under his mat before the creditors come to lay flowers.
-Lives: The grave keepers collect a copper per lamp from the oil boilers for a whale's funeral. They employ painters to put the same flowers on its grave board and the boat that killed it.
+Lives: Oil boilers pay the grave keepers a copper per lamp at a whale's funeral. The boat that killed it must wear its funeral flowers. Today her crew want the painter to cover the harpoon as well. It keeps turning out to sea.
 Under: The Second Drum | At a second roll from the headland these men go through the empty town with the barber's spare keys. A householder generally loses the silver out of the wedding combs. | Tsugito, the barber's apprentice, gives the best pieces to the headland watch captain. The captain buys back pawned shares in the boats with them and already owns a quarter of the chase.
 Foe: Breath Beach | When Natsue asked each household for a day's breath every winter to keep her divers alive, Tazune refused. The whalers have withdrawn their rescue boats from the pearl beds.
 Friend: Tsuruno | The whalers have just delivered the last jar of oil due for the fish that killed the castle household. The valley sent geese in return.
@@ -167,7 +167,7 @@ Friend: Tsuruno | The whalers have just delivered the last jar of oil due for th
 ## Fletching
 Lives: Ritsue pays marsh families to sort left wing feathers from right. A shaft dressed with both will veer, and a Yumishiro archer who misses has spent the day's one permitted shot.
 Under: The Noon Tongues | Before noon the archers must keep silent. Interpreters wearing split green cuffs accept a copper to speak for a visitor and two from his opponent to leave out his best witness. | Hanose, a punt owner, runs the interpreters for a shinobi family of reed cutters. Through a boat broker they sell the names of archers who have already shot to the admiral whose armed boats need to pass.
-Foe: Tsuruno | A crane took sick after feeding with the valley geese. When Hatsuno refused to have the flock killed, Kasanui posted archers to shoot geese crossing the ridge.
+Foe: Tsuruno | A crane fell ill among the valley geese. Hatsuno spared the flock. Kasanui ordered the ridge watched. A goose sent over at dawn can now cost an archer his shot for the day.
 Friend: Kamisaki | When fire took the marsh villages the farmers of Kamisaki put everybody up in their straw barns. The archers still thatch those barns each autumn.
 
 ## Breath Beach
@@ -187,7 +187,7 @@ Friend: Sabiura | People who have come home from the seven years go to the beach
 ## Shiomi Bay
 Rule: House of Shiomi | Great naval clan | Admiral Shiomi Kiyomune | 22 | Kiyomune drew thirty blockading ships onto a rock with empty fishing boats. The fishermen elected him admiral. From the flooded castle his cultivators command sixty ships and try cases of piracy. Mortal bell keepers follow Tide-Reader Asahi's tables. At the first stroke even the sick go upstairs, bed and all.
 Wants: Asahi told Kiyomune the next great tide would stay in. His nephew is marrying the owner of the only dry ridge within reach of the quays. Kiyomune pays her steward to keep other buyers away. Once the marriage marks are on their fingers he will sound the alarm and move the shipyards onto her land.
-Lives: Boatmen earn a winter wage carrying hot soup along the ranks of fighters standing up to their necks in the surf. The bowls have cork rims so a dropped dinner floats.
+Lives: Soup sellers float cork bowls out to the fighters training neck deep in the surf. A bowl that comes back full costs the man his place. His mates drink his share when his jaw has gone stiff.
 Under: The Stair Buyers | Men with blue chalk price the use of an upstairs landing during floods. A chalked stair costs a family three coppers a tide, including families who own the stair. | Hironao, a house agent, works for the bride's steward. He counts how many families pay on each street so the steward can fix the ground rents on the ridge before the wedding.
 Foe: Fletching | After nine fights with Sabiura, Kiyomune sent armed escorts up the marsh to protect the fishing fleet. Kasanui shot their sails down. The escorts now go under oars.
 Friend: Ebb Gate | Kiyomune keeps his fleet here and his hostage from Sabiura at Ebb Gate. Both shores answer for the young man's safety.
@@ -199,7 +199,7 @@ Foe: Sabiura | Since the exchange of hostages, House Haikage has refused Emina l
 Friend: Shiomi Bay | The admiral entrusted the Haikage hostage to his household here. Bay captains send their own sons in turn to keep him company.
 
 ## Last Lantern
-Lives: Pilgrims pay a copper for the lamps that guide them down. Yuzuka sells the oil and goose keepers supply birds that can repeat a wager to the gamblers in the cedars.
+Lives: Pilgrims buy a copper lamp for the descent. Yuzuka sells oil to gamblers too. Tonight they want her to put out every light in the cedars so the geese that repeat their wagers will go to sleep before their wives arrive.
 Under: The Gorge Snuffers | Guides with soot on both thumbs trim the lower lamp to go out early. For the price of a night's lodging they will fetch a stranded pilgrim down by a different path. | Utagiku, a lime burner's widow, leads the guides. She gives the spare oil to Sadanori's son at court to light the paths by which families leave settlements the army can now reach.
 Foe: The Straight Road | Aramaki soldiers followed the lime carriers up a new path and claimed it for the guard. Sadanori removed the climbing chains. A company is still up there.
 Friend: Clean Mats | Tsurusa paid for the iron chains on the steepest descent. Tenguya climbers carry pardons when floods take the post road.
@@ -207,7 +207,7 @@ Friend: Clean Mats | Tsurusa paid for the iron chains on the steepest descent. T
 ## Amahara
 Rule: House of Isohata | Cape diving family | Lady Isohata Mihoyo | 11 | At twenty Mihoyo brought up the boundary stones of the drowned village and won its shell beds for the cape. Her cultivators patrol the beds and judge marriages disputed at season's end. Mortal clerks sit beside the cooking fires to see who accepts a fish from last season's spouse and so renews the marriage.
 Wants: Since Okiku rang the drowned village bell somebody below has answered every evening. Mihoyo fears the villagers survived and will claim their beds. She has paid Okiku's boatman to take her out alone tonight. She will offer the people below half the catch if they let her keep the stones ashore.
-Lives: Women dive alone without lines for the big flat shells that grow inside the drowned houses. Their husbands boil out the meat and sell the polished halves in pairs to bridal parties.
+Lives: Women dive alone into the drowned houses for bridal shells. Their husbands polish them in pairs. A diver has brought up a pair still joined and wants the keeper to ask the old household if she may sell it.
 Under: The Fish Husbands | Men with a white scale stuck to the chin slip a renewal fish into a departing spouse's basket. A diver may have to share another season's earnings with a man she sent packing. | Motohisa, the marriage clerk, runs the business for his sister, the cape's biggest fishmonger. She lends husbands money against their wives' share of the catch and stands to lose it at every parting.
 Foe: Clean Mats | A condemned diver left her boat to a husband whose last fish she had refused. Yamano honoured her dying wish. Mihoyo has sent the man's crew home on foot.
 Friend: Breath Beach | Okiku gave Natsue's daughter a place at her fire. Awabi divers now bring spare breath to the cape after a wreck.
@@ -235,7 +235,7 @@ Friend: The Straight Road | The Shogun gave Fuyutaka all the gates after the bri
 ## Kitamori
 Rule: House of Fuyuhata | Winter road keepers | Lady Fuyuhata Sazue | 12 | Sazue was seventy when she broke through the roofs of nine buried streets and led the town out ahead of the flood. Her cultivators command the tunnel watch and judge disputed boundaries underground. Mortal clerks paint both street names on each hatch. Charcoal goes by the lower name until the thaw.
 Wants: Sazue's brother sold the same workshops twice, once under each street name. The southern buyers arrive at the thaw. Sazue has hired a shinobi family through a charcoal dealer to recover the purchase silver from her brother in Sendai. She will repay the buyers before they can evict the comb makers.
-Lives: Snowbound families carve combs through the winter and lacquer them in the damp lower streets. Dealers pay extra for boxes bearing the Kyoto shop names which the same families paint on the lids.
+Lives: Snowbound families carve combs for Kyoto shops. Dealers pay extra to have the lids painted here too. A carver has signed her own name under the lacquer. Tomorrow's thaw will show it on every box.
 Under: The Extra Place | A wooden spoon sticking out of a sleeve identifies a seller of places at public fires. For a sack of charcoal a runaway gets counted as the extra stranger nobody mentions in winter. | Yorihide, the bath keeper, sets the spoons out for Snow-Mother Fuki. She has hidden debtors at the expense of the fuel merchants for thirty years. This winter her missing husband took the spare place before she could fill it.
 Foe: Sendai | Sendai riders requisitioned the sled teams during the flood and returned only the harness. Kitamori has seized the saddles bound for the northern horse fair until the riders pay.
 Friend: Split Pine | Chisato drowned her own fields to save Kitamori. Each summer its families climb the hill to plant rice for the displaced farmers.
@@ -249,13 +249,13 @@ Friend: Sendai | When Akinobu replaced the capital's entire stock of swords, Mut
 ## Kurogane
 Rule: House of Kanemori | Furnace wardens | Lord Kanemori Tomotaka | 13 | Tomotaka carried the last live coals across the flooded valley in his hands and lit every furnace on the far bank. The smiths chose him warden. His cultivators guard the charcoal hills and judge thefts of steel. Mortal weighers issue ore to Bellows-Master Tetsu against the number of fires he kept overnight.
 Wants: Tomotaka's brother ordered the sword that sharpens itself, then fled with the furnace wages. For eleven years Tomotaka has paid Tetsu to keep it for him. Yesterday the best smelter offered to settle the debt for the sword and the right to work in women's clothes. Tomorrow Tomotaka will accept in front of the furnace.
-Lives: Smiths from rival clans rent adjoining yards to study each other's work through holes in the fences. Fence builders charge extra to set the holes at the height of a seated smith's eye.
+Lives: Rival smiths pay to watch each other through holes in the yard fences. A master has just knelt to work for the first time in his life. The fence builder wants his fee before he cuts the lower hole.
 Under: The Button Walk | Rag buyers drag strings of magnets along the furnace drains to steal iron filings. The missing weight comes off the washers' pay. A sleeveful of buttons follows them down the lane. | Katsuhiko, the weighers' foreman, buys the filings back himself. He sells them to a shinobi family through a needle merchant, sorted by forge so a rival smith can learn which yards have begun using foreign iron.
 Foe: Bellows Slope | When Tetsuhara dammed the left fork in a drought, the stream ran dry and two quenching sheds burnt down. The stone porters have stopped deliveries until the sheds are rebuilt.
 Friend: Kyoda | Rensuke defended the smiths' right to share a valley in a duel. Every Kyoda who breaks a blade here gets another free.
 
 ## Split Pine
-Lives: Farmers bid by knocking on the inn table for rain called down by the hill drum. Shohei's rounds with a bamboo measure determine which terraces get a second shower free.
+Lives: Farmers bid for rain from the hill drum by knocking on the inn table. Shohei measures the fall. Today he wants the drummer to come and see what a second free shower did to the graves below the terraces.
 Under: The Lower Lip | A nick in the lip of a rain cup lets the top finger of water drain away. Farmers who buy these cups get another shower at the expense of the terrace below. | Mitsunoe, the innkeeper, cuts the cups for Shohei's brother. He buys the extra water from the top farmers for a copper a cup and sells it twice as dear to the dry terraces.
 Foe: Saihate | Saihate horse breeders found survey stakes for a flood channel through their oldest village. Chisato promised a hearing. The breeders have driven their mares onto the proposed cutting.
 Friend: Kitamori | Kitamori sends planters uphill every summer in payment for the fields Chisato gave up to save the town from drowning.
@@ -263,7 +263,7 @@ Friend: Kitamori | Kitamori sends planters uphill every summer in payment for th
 ## Kyoda
 Rule: House of Kyoda | Clan of champions | Match-Lord Kyoda Rensuke | 16 | Rensuke fought sixty times in other men's colours and paid off the mortgages on every house facing the beach. His cousins gave him the clan sword. Kyoda cultivators umpire the duels and hear challenges to the terms. Mortal clerks take the funeral money from both clients before the tea stall opens.
 Wants: Rensuke has paid the beach doctor to find out which cousin can still close both hands after a long bout. He wants that cousin to beat him fairly and inherit the house. His steward will offer the next pair of clients both champions for one fee provided they agree to first blood.
-Lives: Both parties to a quarrel hire champions from the same family. The doctor charges by the stitch, and the tea seller rents cushions on the side of the beach away from the wind.
+Lives: Both sides hire champions from the same family. The tea seller now charges the doctor for his seat between the seconds. He can earn his fee before the tea cools by getting the cousins to agree to first blood.
 Under: The Clean Sleeve | Men with a spare cuff tucked into their belts wipe away a first scratch before the umpire sees it. A bout paid for to first blood can cost a family a funeral. | Rokuta, the cushion hirer's son, takes his orders from the clan steward. The steward has mortgaged his house again to bet on Rensuke and cannot afford to have him lose by a scratch.
 Foe: Hoshigura | A Kyoda cousin died fighting over which lord should cross the Red Bridge first. The Shogun impounded both fees. Rensuke refuses to supply champions to the court until the widow is paid.
 Friend: Kurogane | The valley smiths replace broken Kyoda blades without charge since Rensuke fought to keep their neighbours from driving them out.
@@ -287,13 +287,13 @@ Friend: Umibata | Northern elders pasture Saihate stallions through the winter. 
 ## Sendai
 Rule: House of Sendai | Northern riding clan | One-Eyed Lady Mutsuki | 20 | Mutsuki rode across the sea ice with grain for six starving garrisons and came back with their banners. The Shogun gave her the coast. Her cultivators command the black riders and judge claims to the pine islands. Mortal market clerks weigh rice and take one scoop per sack for the cavalry horses.
 Wants: The letter from the eastern marsh came from Mutsuki's elder sister, who settled there with a shipload of runaway tenants. She offers horses a winter's grazing in return for recognition of her title. Mutsuki has paid the shipwright to widen the loading door. She will land her cavalry before she answers her sister.
-Lives: Pilots sell maps of the eastern sea drawn from the tops of different pine islands. Shipwrights have had four years of steady wages fitting out Mutsuki's vessel behind closed doors.
+Lives: Pilots draw the eastern sea from the pine islands. After four years fitting out Mutsuki's ship in secret, the shipwrights want a chart each. Their families must know where to send the lantern boats if they fail.
 Under: The Gilt Spurs | Riders with gold on the inside of one heel exchange a sound post horse for a lame one in its own harness. The stable family pays the difference at inspection. | Kiyoharu, the remount clerk, sends the sound horses to Mutsuki's sister through a coastal drover. She pays him in eastern pasture for his own herd and now has enough mounts to meet a landing.
 Foe: Kitamori | The riders took sled teams in the flood and sent back the harness alone. Kitamori seized a consignment of saddles. Mutsuki has ordered the riders to attend the next fair bareback.
 Friend: Bellows Slope | Mutsuki lent Akinobu horses to carry replacement swords to the capital. Her officers choose their blades before the spring engagements begin.
 
 ## Door in the Drift
-Lives: Families dig stairs down from the winter street and earn fuel clearing chimneys marked with red socks. After dark they teach banished lords from Yukinaka to cook potatoes for a fee.
+Lives: Red socks mark buried chimneys. Families dig them out for fuel. An exile from Yukinaka has hung up a silk stocking. His neighbours are waiting for dark to teach him how to light his own stove without shaming him.
 Under: The Mitten Post | A mitten nailed above a hatch marks a place to buy first sight of the spring post. A creditor can be waiting on the step when a pardon frees a debtor to leave. | Yasue, the sharpener's wife, sells the news for Chihose's son so families hunting murderers know which doors to watch at the thaw. She will pay off the debt on Etsuro's oldest dog if he delivers the pardon he has hidden for eleven winters.
 Foe: Ribs | Yukimori sheltered the captain who stripped a whale bone refuge for boat repairs. Isana hunters followed him indoors with knives. Chihose has kept their weapons through two thaws.
 Friend: Yukinaka | The exiles gave Chihose first refusal on their forest rights. In return every door on the post road opens to them in snow.
@@ -315,7 +315,7 @@ Friend: Yukinaka | The exiles sent axes and men to help Harutsuru build the firs
 ## Hot Tiles
 Rule: The House of the Joined Roofs | Village kiln keepers | The Woman with the Clay Hands | 17 | When fire blew up the slipway she saved forty houses by taking the heat from the tiles above the pitch store before the barrels caught. The potters gave her the kiln ground. Three Body Refiners pull down burning rafters at her call. Mortal setters decide where to leave gaps between houses so she can cool one roof at a time. She gives Chihono the right to refuse any caller at her kitchen.
 Wants: The Woman used to enjoy an evening at the fan makers' supper. Since the last fire she has boiled the water in two foot baths and has asked Chihono to sell her place at table. Chihono found strips of fired clay across the gaps between the kilns. She needs to find who joined them before a single hot brick puts seven firings into the Woman's hands.
-Lives: Buyers choose roof tiles by the sound they make under a copper nail. The poorest houses let out warm patches of floor above the flues to travellers with bad backs.
+Lives: Buyers sound tiles with a copper nail. A cracked one goes over the flue in a poor house. Tonight the lodgers who pay to sleep on the warm floor are asking who gets the first warning when the smoke comes through.
 Under: The Third Brick | A carrier with one white palm hides a runaway under a platform of tiles. The customs man lifts three bricks to look for a hollow. For 2 ST he always lifts the same three. | Ebimatsu, the mate of the tile lighter, sends debtors to Susaki for a gold piece apiece. He pays the Shore Sweepers for empty houses there. The Eel Purses have offered him double to put the next boatload ashore at Sakaitsu instead.
 Foe: Sakaitsu | A rice house paid for a warehouse roof and joined it to three more before calling for help at a fire. The Woman could not eat for a season. The potters have refused to replace a single broken tile on that quay.
 Friend: Susaki | The ferry families took in all the night hands after the kiln fell. Their boats still carry the injured free and the potters line every new galley with firebrick at their own expense.
@@ -323,7 +323,7 @@ Friend: Susaki | The ferry families took in all the night hands after the kiln f
 ## Dog Ferry
 Rule: The Watch of Both Banks | River hunting families | The Man in the Footprints | 19 | He led the winter pack round the headland for nine nights while both banks moved their sick across the ice. The families gave him the ferry and the right to close the river. His two cultivators break the ice for the boat. Mortal breeders hear claims to lost dogs. He has left every request for a night's hunting to the judgement of Tonoharu in his kitchen.
 Wants: A woman escaped the court at Yukinaka with a list of tenants sold along with their fields. The Man stepped in her print to draw off the hounds. He means to stay dry until she can read the list to the elders at Umibata. His feet have split. Tonoharu has sent a runner ahead for a boat because someone has cut a channel across his path.
-Lives: Search dogs bred on both banks can bring a ferry to either landing by pulling the bell rope in the dark. A breeder takes half the fee in dried salmon and the rest when the dog brings somebody home.
+Lives: Dogs bred on either bank can ring for the ferry in the dark. A breeder takes half in dried salmon and the rest on the first rescue. Tonight he has tied his own boat up. He knows his son's way of pulling the bell.
 Under: The Third Bark | Men in caps of white dog hair hide in the reeds and bark twice. When a dog answers they pull the ferry bell and claim the dog called for a boat. A hunter can come home owing a dozen fares. | Tamanori, the reed cutter, shares the fares with the boatmen. He pays the Eel Purses for the names of southern debtors travelling with dogs so he can keep them on the bank until the collectors arrive.
 Foe: Yukinaka | The exiled lords claimed every pup born to a bitch pledged against winter seed. The breeders sent them a basket of teeth from the first litter. The court has put a price on the mother.
 Friend: Umibata | When the salmon boats froze in, the dogs carried lines out across the floes. Umibata sends the heads of the first catch upriver each year and the ferrymen keep a boat for the elders.

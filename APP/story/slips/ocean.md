@@ -2,7 +2,7 @@ On the Southern Ocean a bit of jade carries well in a wet pocket, so people send
 
 ## Wash the Cook First
 art | 8 | 1 | 2 | stall, inn, person
-Outside: A galley boy sells a greasy green button as a cure for burnt soup.
+Outside: A galley boy wears a greasy green button for the cook he owes.
 Inside: A pan of hot fat goes up in your face. You sweep a dipper of water over the cook and the fire goes out of his apron. He opens clear eyes and asks after his onions.
 Gives: Cleansing Water
 
@@ -14,13 +14,13 @@ Gives: Cutting Current
 
 ## Up on the Wet Side
 art | 7 | 1 | 4 | stall, sect, inn
-Outside: A dancer's green heel plate promises the trick that ends her act.
+Outside: A dancer stakes her green heel plate on staying up through a roll.
 Inside: You go down hard on a deck awash. Call the wash back under your hip and ride it to your feet. You slide past the outstretched hat and drop in a coin.
 Gives: Flowing Step
 
 ## A Private Fog
 art | 3 | - | 99 | hidden, sect, library
-Outside: A schoolgirl says the milky spot in this lens makes it useless for reading.
+Outside: A schoolgirl rents this milky lens to crews too poor to pay for an escort.
 Inside: You raise a cool white breath off the water tub. The men coming over the rail feel ahead with their toes. You can see the patches on their knees.
 Gives: Mist Veil
 
@@ -32,7 +32,7 @@ Gives: Pull of the River
 
 ## Three Boys Off a Yard
 art | 2 | 3 | 7 | hidden, clan, shrine
-Outside: A gull feather carved in jade hangs with the children's counting rhymes.
+Outside: A jade gull feather marks the height at which a fall counts as a wreck.
 Inside: You hear a crack above the sail. Three small mouths open against the sky. Breathe out under them and watch their shirts fill like three fat bellies on the long way down.
 Gives: Feather-Fall Breath
 
@@ -140,7 +140,7 @@ Gives: A breakthrough that goes badly wrong can leave you hurt and still teach y
 
 ## Two Open Hands, One Wheel
 lesson | 6 | 2 | 9 | sect, shrine, inn
-Outside: A potter says the little white wheel shows how to work twice as fast.
+Outside: A potter bets his white wheel you can't steer both ways at once.
 Inside: You open a Wheel and feel its movement come with it. Your teacher shows you the two ways it goes. When you try both together he puts a wet lump of clay into each of your hands.
 Gives: Opening a Wheel teaches its movement. You choose which form of that movement to use each time.
 
@@ -170,7 +170,7 @@ Gives: The Red Sashes | They practise on a copy of the Copper Fort gate and let 
 
 ## Every Man Signs Twice
 word | 5 | - | 18 | clan, library, stall
-Outside: A merchant calls this jade pen rest a guarantee of kindness at sea.
+Outside: A merchant packs this jade pen rest with the sick watch's broth.
 Inside: Your captain spoons broth between your teeth and begs you to live for your children. You tell him you have none. He wipes your chin and begs you to live for his.
 Gives: House Fen | The second payment depends on a living crew signing at the destination | -
 

@@ -4,11 +4,11 @@ Each thing for sale has its price, and last what only the game master knows of i
 
 ## The Turn of the Mattress
 Sedge End | 5 | 1 4 | under the drying racks at the end of the reed quay
-Keeper: Pali En | A woman of 53 with reed cuts across both palms. | She needs a storm to take the guild roof before anyone finds the bales she sold twice.
+Keeper: Pali En | A woman of 53 with reed cuts across both palms. | She promised the same dry bales to two crews. She needs the guild roof gone tonight so both can claim storm shelter instead.
 See: A hundred sleeping mats hang down to the water. Behind each sits a seller with a lamp between bare feet. When a buyer comes alongside, a hand lifts a corner just high enough to show the goods.
-Heard: The women who stuff pillows complain of working late every fifth night. Buy loose stuffing and bring it back wet with rain in a dry bag.
-Rules: A buyer must lie down on the mat before naming a price. Anybody who looks over the top goes home rolled up inside it on the outgoing tide.
-After: A guild weigher waits with dry scales. He knows the weight of every bag that went out and wants a share of the difference.
+Heard: Every fifth night the pillow hands stuff a dry bag with loose reed. Bring it back with rain inside and the bag still dry. They want proof a storm followed you.
+Rules: Lie on the mat to bid. A seller who hears rain under your head must tell you whose family first owed that storm a bed.
+After: The guild weigher weighs each bag again. He offers to buy the wet ones before the storm can follow a buyer home.
 - A tuft of sixty year old rain reed | A dry bed through the next named storm | The roots drink rain through a roof and swell enough to split a beam.
 - Half a lesson in sleeping afloat | A night steering a blind woman's boat | The missing half teaches the sleeper how to wake when the tide turns.
 - The last breath of a wind seller in a pillow | 9 ST | Her husband can pick her voice out across a bay and wants the pillow buried.
@@ -32,11 +32,11 @@ After: The Yard Moot floats a rope across the oar holes at dawn. A diner with bo
 
 ## The Moon on the Hull
 Glass Beach | 10 | 3 9 | in the shadow of a beached hull as the moon rises
-Keeper: Yori Shan | A woman of 39 who paints her eyelids black. | She sold the same glimpse of a wreck to six salvagers and needs a seventh to buy them out.
+Keeper: Yori Shan | A woman of 39 who paints her eyelids black. | Six salvagers paid to see the same wreck. She needs a seventh buyer to hire a boat and reach the crew before the hooks go down.
 See: Each seller stands a little further up the beach than the last. A lens on a stick casts an image of the goods against the hull. The real things lie buried in the sand under somebody else's feet.
-Heard: Lens grinders send customers with scorched eyebrows down to the beach after supper. Show a piece of glass through which the moon looks smaller than a grain of rice.
-Rules: Keep both feet planted until the keeper moves the stick. Anyone digging early must take the place of the stick and hold the lens until the moon clears the mast.
-After: Men with shovels follow the last customers. They pay well for the spot where a seller stood and poorly for help digging there.
+Heard: After supper the grinders send anyone with singed brows to the hull. Show them glass that shrinks the moon below a grain of rice. It can fit a whole wreck in view.
+Rules: Keep your feet still until the lens moves. Your heels mark where the goods lie. Dig early and you hold the glass while the others choose.
+After: The salvagers offer silver for the spot where the last seller stood. They saw a hand waving there and each wants first claim to the rescue.
 - A sliver of tomorrow's wreck lens | The name of the ship in it | The seller sees his own hands on the wheel whenever he looks.
 - A blind lookout's glass eye | 6 ST and a passage to Easting | The eye shuts a breath before lightning strikes the sand under its owner.
 - A page on bending light round a sail | A bolt of unmarked grey sailcloth | The mast stays in plain sight and throws a shadow twice as long.
@@ -46,11 +46,11 @@ After: Men with shovels follow the last customers. They pay well for the spot wh
 
 ## The Empty Descent
 Black Steps | 15 | 4 12 | on the first stair that stays wet at low water
-Keeper: Devu Kai | A man of 45 with iron bands above his knees. | His feet keep trying to walk downstairs while he sleeps and he wants somebody to follow them.
+Keeper: Devu Kai | A man of 45 with iron bands above his knees. | His feet walk the stair in his sleep. He wants a witness to see which crew below has been paying him in iron he wakes up wearing.
 See: Bare toes stick out of the water in two neat rows. The divers hang head down over the lip of the stair. Goods come up on little iron trays that settle on the soles of their feet.
-Heard: A sandal maker fits lead heels after dark for people who never wear shoes. Let him weigh both your feet and bring the heavier sandal to the stair.
-Rules: Pay into the water on the deep side. Whoever pockets a payment meant for the people below must walk down in person with twice the weight.
-After: A buyer's footprints fill with black water all the way home. The Foot Divers pay children to point out which houses have wet thresholds.
+Heard: The sandal maker weighs both feet after dark. Bring the heavier lead sandal to the stair. Its mate goes down ahead to reserve a tray.
+Rules: Drop payment on the deep side. A diver below feels the weight land. If it comes up light the buyer must carry twice as much down in person.
+After: Black water fills the buyer's tracks. The Foot Divers follow them home to ask which of their missing hands took the payment.
 - A heel bone worn flat on a thousand descents | Its weight in black iron | Set in a boot it carries the wearer down the stair even in sleep.
 - Three words of the speech used below | An answer from a living mouth | The last speaker brought up a mouthful of iron filings with every word.
 - A jar of air from the hundredth step | 4 GT | It lasts a diver an hour and rises hard enough to break a jaw if swallowed.
@@ -88,11 +88,11 @@ After: A boat without lights follows by the creak of the lashings. The pilots wi
 
 ## A Bite for the Seller
 Little Bream | 4 | 1 5 | round the live pots after the last kitchen shuts
-Keeper: Yemi Bu | A stout woman of 42 wears a spoon on a string through one ear. | Her tongue has gone numb from tasting for the Six Boats. She needs someone to tell her which pot did it.
+Keeper: Yemi Bu | A stout woman of 42 wears a spoon on a string through one ear. | She lost all taste testing catches for the Six Boats. Tonight she needs a stranger to pick out the pot that numbed her before the crews eat.
 See: A fish leaps out of the dark into a waiting pan. The buyer and seller sit cheek to cheek on a low stool. A cook runs a knife down the backbone and offers each a side.
-Heard: Order broth with the head facing out to sea. The cook will tell you at which pot to wait if you eat the eyes.
-Rules: The seller takes the first bite and the buyer chooses the side. Spit it out and the cook tips the pan into your lap.
-After: A rich man's taster waits outside with a clean spoon. He pays a copper to smell a breath and a silver tael to follow a sick buyer home.
+Heard: Order a head facing the sea and eat the eyes. The cook points out a pot whose owner will trust you to taste for both of you.
+Rules: The buyer chooses a side. The seller bites first. If either spits it out the cook keeps the live catch for the night boats to inspect.
+After: A rich man's taster pays a copper to smell a breath. He offers a silver tael to follow a sick buyer home and find which boats shared the pot.
 - A jar of roe that hatches in the mouth | 3 ST | Swallow too soon and the fry will spend a week swimming up the throat.
 - A cook's lesson in keeping a heart going on ice | Your pulse under her thumb till dawn | She can pick that pulse out through a ship's bottom afterwards.
 - A blue fin from the Race in a Barrel | A public apology to the losing boats | The fin still beats faster at the sound of a starting fork.
@@ -102,11 +102,11 @@ After: A rich man's taster waits outside with a clean spoon. He pays a copper to
 
 ## The Sale Before the Saw
 Sternfield | 9 | 2 6 | in a condemned cabin hung clear of the water between two cranes
-Keeper: Tevo Lin | A man of 61 has a square of carpet tied to each foot. | He lost the cabin at cards. He intends to sell it down to the last nail before the winner wakes.
+Keeper: Tevo Lin | A man of 61 has a square of carpet tied to each foot. | He lost the cabin at cards. The winner gets whatever still hangs when the tide turns. He wants the last nail sold by then.
 See: The bed goes out through the roof on a hook. A saw comes up through the floor to cut out the patch where it stood. The bidders draw their feet a little closer together.
-Heard: A man who measures cabins by moonlight buys old door keys. Show him one with sawdust in the teeth and he gives the hour of the first cut.
-Rules: Stand on what you bid for. A foot on two boards buys both. The sawyers cut along the chalk even if it goes across a toe.
-After: The last bidders go down with the floor. A boatman buys brass fittings from people who need both hands to swim.
+Heard: The man measuring cabins by moonlight buys old keys. Sawdust in the teeth proves a crew has started cutting. He tells the bearer when the saw reaches the floor.
+Rules: Stand on your bid. Straddle a seam and both boards are yours. A swimmer may bid from below by knocking before the saw comes through.
+After: The boatman takes brass fittings for a ride home. The last buyers have only floorboards. By dawn they have paddled the winner's floor back to his door.
 - The square where a master sat to break through | 2 GT | Under the carpet his heel has worn a path round the place he feared to sit.
 - A bunk with the Hound's Short Cut under it | A dog's leave to move it | The dog comes through each night to look for a boot.
 - A strip of wallpaper that peels off in bank notes | 8 ST | The Shell Bank will honour the notes if the buyer can bring in the wall.
@@ -130,11 +130,11 @@ After: Safe Conduct sends a dog down each row of berths. A boat that smells of w
 
 ## The Master's Wastepaper
 Chalk Isle | 8 | 1 7 | on the grey sail spread out to mend after evening class
-Keeper: Bemu Shi | A scholar of 34 keeps a brush tucked in the crook of each elbow. | He can write with either arm since his hands went stiff. He wants the page on which his teacher first noticed the stiffness.
+Keeper: Bemu Shi | A scholar of 34 keeps a brush tucked in the crook of each elbow. | His hands went stiff during a lesson. He writes with his elbows now and wants the first correction back before another crew tries that stroke.
 See: Pupils kneel on a sail covered with corrections in red. A little lamp shines up through each patch. In the light one can see what the teacher wrote first.
-Heard: Ask the last pupil out of class how much a mistake costs. A good one earns a seat by a lamp.
-Rules: Read out the mistake and let the whole company laugh before offering a correction. A pupil caught passing off a master's blunder as his own gets sewn into the next patch.
-After: An Ash School tutor asks each buyer the same easy question on the way down. He knows which answer came from which lamp.
+Heard: Ask the last pupil out what a mistake costs. Show one that might put a hand overboard and the pupil finds you a lamp.
+Rules: Read the mistake aloud before you mend it. Give the hand who made it first chance to explain. Even an expelled pupil may call a master down from the platform.
+After: An Ash School tutor gives each buyer the same easy stroke to copy. He follows the first stiff wrist back to the lamp that taught it.
 - A breath drawn the wrong way round a burn | 4 ST | It saved the first pupil's hand and put the heat into his teacher's elbows.
 - A scrap of the Cheap End of the Lesson in a box | A question worth a pearl | The dust falls into the shape of the last person to ask it.
 - A pen that crosses out a false name | 7 ST | It has crossed out every name in the seller's family book.

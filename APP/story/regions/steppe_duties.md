@@ -3,17 +3,17 @@ Then what is called out, and what may be wrong with it. One of those is drawn ea
 
 ## Walk ahead with the flags
 The Rut | 6 | 1
-Old Blue needs warning of soft ground along the Rut. Walk a mile ahead of him and plant a red flag wherever a wheel might sink. Don't look back at him.
-- There are flags already. They are very old, of a red that nobody dyes any more, and they are all in the right places.
-- Somebody is walking a mile ahead of the one who walks ahead, just as slowly, and does not turn round.
-- The ground gives in one place like a drum skin, and from below somebody is pushing it up again to help.
+Old Blue follows the old grazing road even under water. Walk a mile ahead. Flag the soft patches red so the drivers can swing the laden carts wide. Keep facing forward.
+- Old flags rise through the turf. A dead drover marked the road below. His soft spots are dry up here.
+- The scout a mile ahead pulls flags to clear a path for his own hungry herd.
+- A buried ox pushes up one soft patch. It wants Old Blue to hear its bell.
 
 ## Grease the wheels while they turn
 City That Walks | 5 | 2
-The City That Walks needs its wheels greased on the move. Lie on your back under the third ring with a pot of grease and a brush. Count the hubs as you work because they're all you'll see going past.
-- There is one wheel that turns the other way, and has always done so, and it carries nothing.
-- On the axle of the ninth wagon something is lying that is quite flat and warm, and has been riding along for years.
-- The grease has been stretched with something. In the evening three hubs scream like people.
+The third ring has used its grease ration for supper. Take a brush under the City while it rolls. Count the hubs and make the pot last. The cook wants his ladle back.
+- One wheel turns backwards to wind the kitchen spit. Grease it and the meat drops into the fire.
+- On the ninth axle a flattened rider catches the drips. He offers a year's news for a spoonful.
+- The cook used fish oil. Three teams smell Reed Lake and turn towards water.
 
 ## Feed the kettle fires
 The Kettle Wagons | 6 | 1
@@ -31,10 +31,10 @@ The Grey Herd needs a rider tonight on the side furthest from the City. Sing wha
 
 ## Take the blanket back
 The Tail | 7 | 1
-Somebody was left behind yesterday and there's a blanket to collect at the Tail. Go back and see if they still need it. If they do, sit with them a while.
-- He is sitting there in excellent health and is not alone. He asks for a second blanket, and will not say for whom.
-- She has walked, all night, in the wrong direction, on purpose. She knows of something out there, and she wants to die beside it.
-- The blanket is lying there neatly folded, and on it lies payment for it.
+The Tail needs yesterday's blanket for tonight's straggler. Ride back and see who still lies under it. Stay awhile if they need it. Nobody here says goodbye.
+- The man asks for a second blanket. A walker on the grass below has been keeping him warm from underneath.
+- She walked back all night to die where her mother's grave last caught up with camp. The mound went on without her.
+- A folded blanket holds a green debt bead. The walker wants a horse on credit.
 
 ## Carry the bowl to the Saddle
 The White Tent | 3 | 2
@@ -45,31 +45,31 @@ The white horse at the White Tent needs a bowl of mare's milk at sunset. Hold it
 
 ## Haul in the kites
 The Kite Baskets | 5 | 2
-A storm is coming and four kites are still up with people in the baskets. Help haul them in, all hands on one rope. Whoever's in the basket gives the orders.
-- There are five ropes. The fifth goes up as well, tight as a string, and nobody has let up a fifth kite.
-- The one in the last basket does not want to come down. She calls that she can see where the City is going.
-- The basket is down, and in it sits the one who went up, and he is forty years older and very glad.
+Four kites are still up. The storm will carry them onto the high grazing road. Haul together. Each rider can feel the turn of the wind before the rope moves.
+- Five ropes pull tight. The fifth belongs to a storm lancer trying to tow a stranded horse. Cut it and the horse falls.
+- The last rider can see the City heading into a herd. She wants to steer the leaders with her shadow.
+- The rider has aged forty years. He asks for the boots his son inherited this morning.
 
 ## Shoot for the pot
 Barley Stop | 7 | 1
-Barley Stop needs meat for the pot. Follow the tracks of the oven carts and shoot gazelle along the way. Don't sit down or eat anything while you're there.
-- The gazelles are grazing between the carts, and are not afraid of anybody, and the bakers have not cast a shadow since noon.
-- One of the bakers walks beside the rider along the line of carts and tries to say something, very slowly, and it takes until evening for it to become a word.
-- It is a good shot. The animal has seeds in its belly instead of a stomach, and they have already sprouted.
+Barley Stop needs gazelle before the oven carts reach the next harvest. Hunt along their tracks. Eat in the saddle. Leave any loaf with three marks for the bakers.
+- The gazelles graze among the carts. The bakers have been feeding them from the third sack. Each oven now has a tame herd.
+- A baker takes till evening to say “Run.” He has roots under his toenails and wants his horse led away before it eats the crumbs.
+- Barley sprouts from the kill. The bakers want the stomach buried on tomorrow's sunny slope before the frost.
 
 ## Bring the bride past the Dun Horses
 Sixty Wheels | 8 | 3
-A bride bound for the Flint needs a driver to take her past the Dun Horses in a closed cart. Follow twelve riders who all wear bells. You must wear none.
-- There is nobody in the closed cart. The bride is riding among the twelve, and she has not told anyone.
-- The Dun Horses know of it. They have paid for the bells.
-- She does not want to go to the Flint, and she has a knife and an offer, and she would settle for one hour's start.
+The Flint bride wants a quiet cart past the Dun Horses. Follow twelve riders wearing bells. Leave yours behind. Her brothers have sworn to chase the sound till dark.
+- The bride rides among the twelve. She wants to see which brother keeps his word after his horse tires.
+- The Dun Horses paid for the bells. Each belonged to a mare they claim as wedding cattle.
+- She wants one hour to tell the Flint about her wolf kin before the betrothal ends. She offers her wedding saddle for a faster team.
 
 ## Ask the bones about the well
 The Shoulder-Blade Heap | 5 | 1
-Somebody asked the bones about a well in the year of the red snow. Find the shoulder blade that carries the question without reading any of the others in the heap.
-- It is there, and somebody has been there before and has scratched out the answer, with fingernails.
-- The bone says where the well was. It says as well who would come to look for it, and describes them quite kindly.
-- The others all have the same crack on them, thousands of them, the same one, only it is getting longer from year to year.
+A winter guide needs the well named in the year of red snow. Find that shoulder blade before the herd leaves. Read no other answer. The owners paid for privacy.
+- The keeper scratched out the answer to keep raiders away. The groove still follows the turn in the road.
+- The bone names the last thirsty rider to reach the well. His daughter has come to finish the trip for him.
+- Thousands of bones bear the same lengthening crack. Lay them in order and they trace the river moving away from the well.
 
 ## Mend the rope of the White Line
 The White Line | 4 | 1
@@ -90,35 +90,35 @@ The Following Mounds | 6 | 2
 Berke got the number of mounds wrong and needs a fresh count. Take the stakes along and count the mounds before sunset, then count them again before sunrise.
 - He has not. There are twelve, and the twelfth has no stone yet, only a peg with a string on it to measure somebody by.
 - There are eleven. The one that is missing is found on the ride home, in front, between the rider and the City.
-- In the night the stakes are pulled out one by one and thrown quite a long way, with a certain vigour.
+- One by one the stakes fly out. Each lands where a khan's own tent ought to stand.
 
 ## Lead the salt in
 The Rut | 8 | 2
-An old man is bringing salt down the Rut from the south with nine yaks. Lead them in without stopping and make sure he speaks to nobody on the way.
-- He talks all the same. He says that they have been walking for nine days and have come past this place each morning.
-- One of the yaks carries no salt. There is somebody sitting in the bag, and he has a letter for the Saddle with the Khan's own thumbprint.
-- They stop, all nine of them, in the same place, and bow.
+A salt driver has nine yaks and a wife waiting to inherit. Lead the string up the Rut without a halt. Let the yaks reach her before anyone calls him dead.
+- For nine days he has passed this bend each morning. His wife moves her tent to keep the lead yak walking.
+- One sack holds a courier with the Khan's thumbprint on a letter for the Saddle. He wants the widow to recognise the hand.
+- All nine kneel. The widow sings the loading call through her tears.
 
 ## Teach the new horse its name
 Rope Street | 5 | 1
 Nobody can tell the horse bought yesterday what its name is. Go to Rope Street and try saying different names to it until it nods at one.
-- It nods at the name of somebody who is dead, and it shows no surprise.
+- It nods at a dead rider's name and turns to offer the empty stirrup.
 - It nods at each one. It would like to belong to anybody at all.
-- It has one already, and says it, once, clearly, and then never again.
+- It says one name, once. The groom drops the rope and comes.
 
 ## Hold the tent for the guest
 The Stranger's Tent | 8 | 3
-A guest is on his third day in the tent and nine of the Red Threshold are waiting very politely outside. Let nobody enter or leave until sunrise. After that it's none of our business.
-- He did it, and he is proud of it, and explains it in detail to whoever holds the door for him.
-- He is the wrong one. The nine know it. They need somebody by tomorrow, for otherwise it is their own brother.
-- In the night the guest makes an offer: he would like to be adopted. For that somebody has only to give him milk.
+Nine riders of the Red Threshold wait for a guest whose protection ends at sunrise. Hold the flap till then. Their bows are outside. Count the bows again whenever a rider moves.
+- He boasts that he killed their father. He wants the guard to repeat it at dawn so his younger brother goes free.
+- They know the guest paid nine horses. Their own brother drove the herd off. They want him back before their mother finds out.
+- He asks for milk from the host's bowl. His tent adopts a guest that way. By dawn the feud would belong to both families.
 
 ## Carry the drum home
 The Drum House | 4 | 2
-The drum has been mended in the City and needs carrying home to the Drum House. Hold the skin against your chest. If it starts beating, march in time with it.
-- It begins, and it is the rhythm of the carrier's own heart, and then it leaves out one beat.
-- Halfway there it is answered, from under the ground, and it wants to stay and listen.
-- Somebody walks along beside it the whole way and keeps on asking whether she may put a hand on it, only once.
+The City mended Udval's drum. Carry it against your chest to the Drum House. Match its pace. A drummer coming home in the dark needs to hear where to land.
+- It skips one beat at each cart. A lost drummer wants the carrier to stop where her body lies.
+- A drum below answers. A dead apprentice needs the beat slowed so she can ride alongside.
+- A woman begs to touch it once. She can feel her husband's pulse in the new hide.
 
 ## Learn a chapter by heart
 The Singers' Wagon | 6 | 1

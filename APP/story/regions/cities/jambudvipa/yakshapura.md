@@ -77,7 +77,7 @@ With: Palm and Pad | The readers know where a man's claim ends even when his sha
 
 # Goings
 - A tenant at the Downward Suburb has lowered a chair for the landlord and brought up four legs with a family of snails seated on each.
-- A surveyor on the Depth Walk has marked a dry season on the leg of a sleeping man and now has to follow him home to finish the line.
+- On the Depth Walk a surveyor marks the river's reach on a sleeper's leg. When the man gets up the tenants start cheering. Half the cellar is dry land now.
 - The fish have come in through both windows at the Downstairs Fair and a cook is asking three witnesses whether any of them gave a name.
 - A rigger has run a measuring cord over three tree crowns and the middle one has stood on tiptoe for the second reading.
 - The roots of a fig bought under guard from the foster gardeners of Amaravati have arrived at the gate and the crown has asked to come in as a dependant.

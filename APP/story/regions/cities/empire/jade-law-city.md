@@ -39,8 +39,8 @@ trades: Buy pears by the basket and lessons in telling faces apart by the evenin
 # Powers
 ## Heel Inquest
 a guild of paving cultivators | repairs to the blood alarm slabs | Gou Yanbo | 9
-A rush of stolen blood qi makes a slab ring under the bare hand of a trained paver. The guild opens the street at that point. Every shop pays a copper a pace for sound stone and a silver for each length of new alarm laid beneath it.
-Secret: Twelve pairs of shoes have arrived from the cobblers of Baizha. Each bears the same uphill footprint as the gutter. Gou needs the boots worn in the identification row for comparison. He has promised Yu a sound floor if she will let him test them before court.
+A rush of stolen blood qi makes a slab ring under the bare hand of a trained paver. The guild opens the street at that point. Every shop pays a copper a pace for sound stone and a silver for each length of new alarm laid beneath it. Yu gets a promise of a sound new floor.
+Secret: The Gou paving family is paying off the court ushers for their places. Twelve pairs from Baizha bear the uphill print in the gutter. A sound floor for Yu means a place for Gou before court to try the shoes on the men in the identification row.
 Against: White Fat Sheds | A grease channel under the slabs carries off the warning. Gou has paid for two fruit stalls where the alarm failed to reach the prefect.
 With: Sideways School | Chu makes a full-size drawing of every open trench. The guild always knows which stall to lift to get at a joint.
 
@@ -92,13 +92,13 @@ The runner throws a fair six-sided die. The warrant goes by two fair square rods
 - A runner has thrown his beef and onion over the gutter to save a moment and reached the other bank in time to catch the onion.
 - A skimmer at Fat Weir has brought up a white glove full of coins and three butchers are holding their hands out flat for a fitting.
 - A pupil at Sideways Window has eaten his way through a basket of mistakes and is begging the sitter to turn the other cheek.
-- The red tube for the far gate has rolled under a barrow and the man in the portrait is helping the runner to look for it.
+- A Metal judge cuts a pear down its seam to show the new clerks how little room a man has for error.
 - Two pavers are walking backwards out of the same pair of prints while a third man waits on one leg for room to turn round.
-- A barber has drawn a hump on the nose of the wooden judge and three sellers have taken their pears off the stage.
+- The court puts a bowl of water by the chair for an ordeal abolished when the last basin rusted through.
 - One of the professional innocents has brought a tiny silver knife to court and is eating round the worm so it can go on living in the pear.
-- The infirmary cook gives a bearer from Lean-To two bowls of curds when the man on his litter sits up to ask for a spoon.
+- A seller turns the speckled cheek of a pear to the buyer and leaves him the pleasure of discovering the good side.
 - A Pei servant barred from Front View is holding his shopping list up across the canal and a fruit apprentice is trying to draw his profile on a melon.
-- The smell of roast pear has brought all nine pupils to one hole in the paper wall at Sideways Window.
+- A witness says he knows a man by his laugh. The court sends him out. By the door he hears it again.
 - A woman at Nine Washes has washed half a charcoal nose onto her towel and is running back to the rail to see which half her accuser remembers.
 
 # Schemes

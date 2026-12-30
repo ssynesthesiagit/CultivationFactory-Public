@@ -92,7 +92,7 @@ The dealer lays out three saucers with cranes underneath and three with carp. Sh
 - one of each | 1.5 | 60
 
 # Goings
-- At the Elbow Market a buyer who hired half a table has brought a saw to settle which half.
+- At the Elbow Market a foreigner rents half a table. His interpreter bows to the empty half.
 - A noodle seller has chalked the price of silence beside the price of fish at the Listening Tables.
 - A bed has come free in the fever ward and three men are practising the speech of Kumaki on the steps.
 - The Ladder Widows are carrying a very stout doctor over the fence in a sling made from two siege mats.

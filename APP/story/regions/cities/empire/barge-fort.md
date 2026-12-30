@@ -19,8 +19,8 @@ trades: Hire a steady plank across the river village and buy a pot of rice that 
 # Powers
 ## The Barrel Feet
 A family of crossing guides | the hire of balanced gangways | Luo Cailin | 2
-Each guide carries a little bag of sand to put on the light end of a plank. A woman carrying soup crosses free if she will leave the guide a spoonful to show how level the passage was.
-Secret: Luo wants Su to pay for a guide at each end of the table on the evening round. She has marked the height of the soup in the bowls before they cross and measures it again at the last cabin.
+Each guide carries a little bag of sand to put on the light end of a plank. A woman carrying soup crosses free if she will leave the guide a spoonful to show how level the passage was. Soup rings dry inside the bowls.
+Secret: The Luo shipowners are buying the bridge patrol. Su can keep his evening round by paying a guide at each end. The tide marks in the soup bowls will decide what he pays.
 Against: The High Suppers | The bearers walk in step and set all three planks dipping together.
 With: The High Suppers | The bearers carry the guides' sand back upstream on the return journey.
 
@@ -32,10 +32,10 @@ Against: The Barrel Feet | A pause to change guides costs the bearers a whole de
 With: The Barrel Feet | The guides keep a crossing open to the outer boats even whilst the village changes its moorings.
 
 # Goings
-- A guide has balanced a wedding party with a single fat man carrying the feast pig.
-- The rear bearer is trying to find a rhyme for a particularly long order of salted greens.
-- A soldier at the Dry Oar has pulled the stone sack right through the cabin wall.
-- Three boats are following a red tassel that has come loose and caught on a duck.
+- Earth holds the bank. A guide lays turf on a plank before a wedding.
+- A corporal tours the moorings to turn a key in the lost fort’s lock.
+- A boat tips to give a visiting grandmother the high end of the table.
+- A back sits down with the captain. His old mess finds his bowl by the stove.
 - The smith is testing a new ear by hanging a pot from another pot all the way down to the water.
 
 # Schemes

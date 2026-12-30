@@ -54,8 +54,8 @@ Since: A shirt goes through the trough twice on hot days.
 
 # Matters
 ## Someone has run all the way from Heel Patch to tell {who} that the wet sand sets hard round a traveller’s ankle. They want a second opinion. They ask {name} to dig round the heel with a flat stick in full view of Tomu Tem. They can spare 3 CC and a shade cap. If the matter stands till supper, a porter will try to pull the man clear by force.
-- A builder dumped plaster in the cooling pit. One of the hands saw it happen and can show where.
-- A body refiner fell asleep practising how to hold ground. The people on the early shift saw the whole thing.
+- Burial plaster went into the pit. A row of bare heels under the crust points towards the gate.
+- A sleeping refiner holds the ground for a file due at noon. The road has washed out under the sand.
 ## At Mirror Stew a round hole burns through every lid at noon. {who} saw it happen and they have been telling the story all morning. They need {name} to hold a tile above the lid and trace the light in the company of Kora Min. The pay is 6 CC and a towel. If they have to wait another hour, the cook will lose another pot of stew.
-- Two cooks aim at the same pot to hurry dinner. A neighbour saw it from the far side and kept quiet.
-- A cut in the awning admits a beam through a discarded glass flask. A neighbour saw it from the far side and kept quiet.
+- Two cooks train their mirrors on the same pot. Each owes the first hot dinner to a different well judge.
+- A hole in the shade cloth lets sun through a flask. Patch it and the landlord can claim a full day's rent.

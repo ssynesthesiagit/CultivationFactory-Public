@@ -1,4 +1,4 @@
-Places rich in qi. Under each title come strength, path and who holds it, then the nearest town, distance in kilometres and the way there.
+Places rich in qi. Under each title come strength, path and who holds it, then the nearest camp, distance in kilometres and the way there.
 Signs lead to a hidden place. At a held place the host sets the price of a seat. At an open one the season and contest decide.
 Last come the place itself and the person who has a reason to come looking.
 

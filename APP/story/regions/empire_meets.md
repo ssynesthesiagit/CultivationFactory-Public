@@ -4,8 +4,8 @@ Each thing for sale has its price, and last what only the game master knows of i
 
 ## The Felt Carriers
 Slagmouth | 5 | 1 5 | inside the ring of spoil round whichever furnace went cold last
-Keeper: Tu Shanyin | She is a stout woman of sixty with white burns up both arms. | She wants to buy the furnace before the sect learns that a dragon vein has shifted under it.
-See: Men in wet felt carry customers across the crust on their backs. Inside the ring each seller has dug a little pit. A spoonful of filings dances in the pit nearest the furnace.
+Keeper: Tu Shanyin | She is a stout woman of sixty with white burns up both arms. | She wants to buy the furnace before the sect learns that a dragon vein has shifted under it. The cold seat is the one his rank entitles him to. There his spoon will lie still.
+See: Men in wet felt carry customers across the crust on their backs. Inside the ring each seller has dug a little pit. A spoonful of filings dances in the pit nearest the furnace. Tu has the smallest pit swept for the sect's ore master. She sets his spoon in cold ash.
 Heard: The men who dress burns tell patients where to buy cheap salve. Bring a strip of used dressing and let a carrier smell it for sulphur.
 Rules: Buyers may test ore with their own qi once the carrier stands clear. Anyone who breaks the crust pays the carrier his winter wages before the others bring a plank.
 After: The foreman buys scorched shoes by the pair. He fits them to the prints round the furnace to see which of his men goes trading.
@@ -18,7 +18,7 @@ After: The foreman buys scorched shoes by the pair. He fits them to the prints r
 
 ## The Dippers' Supper
 Well of Three Prices | 7 | 1 4 | beneath the long table where the water carriers eat
-Keeper: Qu Lianshu | He is a tall man of thirty with a split lip and a careful bow. | He is putting by enough spring water for his wife's next attempt at the second realm.
+Keeper: Qu Lianshu | He is a tall man of thirty with a split lip and a careful bow. | He is putting by enough spring water for his wife's next attempt at the second realm. The best dipper sets aside the last drop as a tasting fee. He still calls her his wife though the clan gave him his wedding money back.
 See: The carriers eat with their feet on the benches. Below the table a dozen people kneel on dry rushes behind a skirt of sacking. They pass stoppered gourds down the line and take a drop apiece.
 Heard: Ask a carrier why the dearest water leaves a white rim. He gives directions to anyone who can show him a cup with that deposit inside.
 Rules: Each taster supplies a clean pin to lift the drop. Anyone caught dipping twice must drink the rest in front of company and pay for the full gourd.
@@ -32,7 +32,7 @@ After: A woman sells hot broth at the corner. Her sons tip sleeping customers of
 
 ## The Starch Openings
 Changping | 10 | 1 6 | between the lengths of blue cloth drying above the dye yard
-Keeper: Ma Qiurong | She is a wiry woman of forty with blue nails and a soft voice. | She recognises the sect that buys each shade and means to trace a stolen mourning robe.
+Keeper: Ma Qiurong | She is a wiry woman of forty with blue nails and a soft voice. | She recognises the sect that buys each shade and means to trace a stolen mourning robe. She leaves the starch thin at the height of a widow's cuff. Her own mother wore the robe to court to plead for a living man.
 See: Buyers walk down one side of a length of silk and sellers down the other. A patch of fresh starch marks each opening where a hand can come through with a sample.
 Heard: The rinsers tell anyone whose talisman has run in the wash. Bring the spoilt paper pinned inside a cuff and show the pin to the night bleacher.
 Rules: Keep the silk between the two parties until both have taken payment. The bleachers put anyone who lifts a hem into the blue vat up to the eyebrows.
@@ -46,8 +46,8 @@ After: A disciple holds a white lamp over the lane. Stolen sect silk turns green
 
 ## The Spare Ranks
 Last Muster | 15 | 1 7 | among the straw men set out for night drill
-Keeper: Geng Housheng | He is a square man of fifty with one ear and a fine parade voice. | He wants six loose cultivators to take a post which killed his last six recruits.
-See: Straw men stand four deep in borrowed coats. At the end of each file a veteran calls out a fault in somebody's stance. Anyone who corrects it gets to hear the price of the coat's contents.
+Keeper: Geng Housheng | He is a square man of fifty with one ear and a fine parade voice. | He wants six loose cultivators to take a post which killed his last six recruits. He drills the straw in the faults the last six had. The inspector must recognise the file from last season or he will ask for the bodies.
+See: Straw men stand four deep in borrowed coats. At the end of each file a veteran calls out a fault in somebody's stance. Anyone who corrects it gets to hear the price of the coat's contents. The officer inspecting the line smiles each time a particular shoulder droops.
 Heard: Veterans at the pay office tell rejected recruits where they can still earn silver. Wear puttees wound from the knee down and take the place of a straw man.
 Rules: Give orders only to the straw men. A veteran who hears his old rank addressed aloud puts the speaker through the whole drill with a stone pack.
 After: A recruiting party waits on the parade road with wine and levy papers. The ditch behind the targets leads out under their horses.
@@ -60,7 +60,7 @@ After: A recruiting party waits on the parade road with wine and levy papers. Th
 
 ## The Flour Bids
 Kneading Yard | 5 | 1 3 | in the trough that stands empty while the bakers make the morning dough
-Keeper: Lu Banxia | She is a broad girl of seventeen with a floury plait. | She buys broken sect rice for the bakers who taught her to read recipes.
+Keeper: Lu Banxia | She is a broad girl of seventeen with a floury plait. | She buys broken sect rice for the bakers who taught her to read recipes. Their guild struck them off for teaching a mill hand's daughter. She stamps their old shop mark in the flour before each sale.
 See: A ladder leads into a wooden trough long enough for twenty bakers to tread dough abreast. Sellers work sums in the flour on its floor. A baker wipes each sum away with her heel.
 Heard: A baker gives the hour to customers who ask to buy the sweepings from the sect ovens. Bring a steamed bun split open to show an empty middle.
 Rules: Put every powder through the keeper's sieve before offering it. The bakers make anyone who brings in ground glass crawl over the siftings to the ladder.
@@ -88,7 +88,7 @@ After: A patrol walks the lane with a fresh lamp. The roof tiles run all the way
 
 ## The Gold Beaters' Sweep
 Gilt | 10 | 1 5 | on the felt laid down to catch scraps beneath the gilders' windows
-Keeper: Peng Xizhu | She is a small woman of eighty with a gold fleck in one eye. | She has spent nine years assembling a ward from the scraps off a clan shrine.
+Keeper: Peng Xizhu | She is a small woman of eighty with a gold fleck in one eye. | She has spent nine years assembling a ward from the scraps off a clan shrine. The shrine lets out protection by the roof beam. She has promised the apprentices a whole dry street if the last scrap fits.
 See: Apprentices turn the felt over at dusk. Beneath it lie paper packets weighted with teeth. Buyers crouch with their chins at ground level to see where one sheet of beaten gold ends and another begins.
 Heard: A tooth setter tells poor cultivators what the gilders pay for gold fillings. Bring a tooth wrapped in paper and lay it on the felt before kneeling.
 Rules: Cover the mouth before speaking over loose leaf. Whoever sneezes must stay until the apprentices have brushed the gold from every coat within reach and weighed it again.
@@ -102,8 +102,8 @@ After: Two gilders offer to weigh purchases free. Their scale pan has a second b
 
 ## The Empty Stage
 Bare Board | 15 | 1 6 | under the boards during the players' night rehearsal
-Keeper: Mo Tingquan | He is a young man of twenty with painted brows and a dragging foot. | He wants to learn which actor sold his footwork to a rival martial house.
-See: A row of stools faces the underside of the stage. Chalk dust falls at each footfall. A seller taps the buyer's knee in time with the steps overhead until the buyer can follow them alone.
+Keeper: Mo Tingquan | He is a young man of twenty with painted brows and a dragging foot. | He wants to learn which actor sold his footwork to a rival martial house. The house sent him a pair of dancing shoes in the colours of a senior pupil. If he puts them on, the footwork belongs to the house.
+See: A row of stools faces the underside of the stage. Chalk dust falls at each footfall. A seller taps the buyer's knee in time with the steps overhead until the buyer can follow them alone. A fine pair of shoes stands on the best stool. Mo keeps dusting the toes.
 Heard: A player at the tea stalls offers lessons to anyone who limps after sword practice. Tap out the opening of the sword dance on the stage supports.
 Rules: Learn one part for each fee paid. If a buyer moves along to follow a second dancer, the players drop a sandbag through the trap above the stool.
 After: A martial house pays a lame beggar to drop coins down the steps. He watches how each passer dodges them and calls out stolen steps.
@@ -130,7 +130,7 @@ After: An old woman offers the last bidder a meal. She wants help finding the ma
 
 ## The Hound Bath
 Kennel Gate | 7 | 1 5 | waist deep in the pond where the clan washes its tracking dogs
-Keeper: Bian Shouli | He is a bald man of forty with thick shoulders and a high laugh. | He is training a dog to find the well where his younger sister disappeared.
+Keeper: Bian Shouli | He is a bald man of forty with thick shoulders and a high laugh. | He is training a dog to find the well where his younger sister disappeared. The well answered once in her voice. His master will hear a hound's evidence of a scent. A brother who answers voices loses his pack.
 See: Dogs swim between two lines of bathers in straw hats. Each dog carries a different length of knotted cord in its mouth. A buyer takes the free end and follows the dog to its handler.
 Heard: Hunt servants tell anyone who pays to have a trail rubbed out. Show a piece of clothing a dog has followed for at least a mile.
 Rules: Let the dog go as soon as it takes fright. The handlers smear anyone who pulls a dog under with the grease they use to train the pack.
@@ -144,7 +144,7 @@ After: On the dry bank a clan steward offers silver for a sleeve still wet from 
 
 ## The Woollen Trumpets
 Bugle | 30 | 3 10 | in the hollow beneath the army stand after the last call
-Keeper: Cao Meizhen | She is a tall woman of thirty with a brass tooth and a soldier's cropped hair. | She sells the army's discarded signal calls to pay for a hearing cure for her mother.
+Keeper: Cao Meizhen | She is a tall woman of thirty with a brass tooth and a soldier's cropped hair. | She sells the army's discarded signal calls to pay for a hearing cure for her mother. The sentry's father wrote the calls. He has asked for the retreat to be played at his funeral and she means to let him hear it first.
 See: Trumpeters pack their bells with wool. Buyers put a palm on the brass to feel each call. On the stand above, a sentry walks hard enough to drown the sound of a dozen feet keeping time.
 Heard: Army healers give the date to patients who can still feel a drum through a bed board. Bring wool enough to stop the mouth of a horn.
 Rules: Sound no call into the open air. The sentry takes anyone who wakes the wall guard up to the captain to explain where the enemy was seen.
@@ -158,8 +158,8 @@ After: A retired officer waits with a cup of wine for anyone who knows the retre
 
 ## The Fur Lining
 Jiubao | 10 | 1 6 | inside the tent where the garrison airs its winter coats
-Keeper: Ren Xuepu | He is a stooped man of ninety with a red nose and steady hands. | He has found a pill sewn into an officer's coat and will buy every coat from the same chest.
-See: Coats hang shoulder to shoulder from a ridge rope. Each customer steps inside one and puts both hands through the sleeves. A tailor on the far side passes goods into the waiting hands.
+Keeper: Ren Xuepu | He is a stooped man of ninety with a red nose and steady hands. | He has found a pill sewn into an officer's coat and will buy every coat from the same chest. The tailor used a stitch for closing a dead man's collar. Ren means to learn how many officers the fort expects to lose this winter.
+See: Coats hang shoulder to shoulder from a ridge rope. Each customer steps inside one and puts both hands through the sleeves. A tailor on the far side passes goods into the waiting hands. The tailor bows to each coat before a buyer steps in.
 Heard: Pay clerks tell soldiers whose winter allowance has gone to the bank. Show a pawn ticket for a padded garment and ask to feel the lining before paying.
 Rules: Leave each coat on its hook until the tailor has emptied the pockets. Anyone who cuts a pocket out must stand outside in one shirt until the next watch.
 After: Bank runners offer cash for unopened parcels. A soldier who refused them last time was found sewn into his own coat with the sleeves tied.
@@ -214,7 +214,7 @@ After: A bailiff serves summonses on people rubbing cold hands together. A hot c
 
 ## The Salt Cradles
 Yanqiao | 10 | 1 6 | in the slings beneath the salt wharf while the tide is out
-Keeper: Zou Mingpu | He is a lean man of twenty with rope scars round both ankles. | He has cut one sling halfway through to drop a bank collector who took his father's boat.
+Keeper: Zou Mingpu | He is a lean man of twenty with rope scars round both ankles. | He has cut one sling halfway through to drop a bank collector who took his father's boat. He will catch the man on the lower beam. A wet bill of sale will give his father time to bring the old toll men as witnesses.
 See: Salt porters lower buyers over the edge in pairs. Beneath the wharf the sellers stand on the crossbeams with their trousers rolled up. The lowest beam already has a wet stripe along its top.
 Heard: A porter tells anyone who brings back an empty salt sack with both bank marks intact. Tie the sack round the waist and wait beside the smallest load.
 Rules: Leave the lifting ropes to the porters. If a buyer pulls another sling closer to hear a price, the porters lower both parties until the water reaches their chins.
@@ -228,7 +228,7 @@ After: Collectors search the stairs for salt carried above the duty paid. The ou
 
 ## The Hollow Ink Cakes
 Inkstone Row | 15 | 1 8 | in the recesses behind the ink makers' soot screens
-Keeper: Zhen Aiping | She is a short woman of thirty with a white streak through one eyebrow. | She can read the impressions left by a brush on its backing sheet and wants the missing end of a pill recipe.
+Keeper: Zhen Aiping | She is a short woman of thirty with a white streak through one eyebrow. | She can read the impressions left by a brush on its backing sheet and wants the missing end of a pill recipe. The physician put his fee in the last line. Without it the dispensary will claim her mother's cure as a gift to the Throne.
 See: Blackened fingers poke through the screens to tap cakes of ink against stone. The hollow cakes split along a seam. Inside each lies a roll of paper wound tight round a single brush hair.
 Heard: A brush mender gives directions when asked for a hair fine enough to write on a grain of rice. Bring a grain bearing all five phases in order.
 Rules: Read purchases by the shielded lamp. Anyone who carries a naked flame among the soot must buy the whole night's ink at the price of medicinal black.
@@ -242,7 +242,7 @@ After: A student offers to enlarge tiny writing for a copper. His master pays hi
 
 ## The Pole Bearers' Turn
 Under the Eaves | 7 | 1 4 | inside the rolled awnings hauled up under the bridge at night
-Keeper: Tian Fusheng | He is a long man of fifty who walks with two short sticks. | He hides runaway cultivators among the awning crews and needs a buyer for their work before rent day.
+Keeper: Tian Fusheng | He is a long man of fifty who walks with two short sticks. | He hides runaway cultivators among the awning crews and needs a buyer for their work before rent day. Every pole bears the name of a retired porter. His old mates collect the pension of anyone the watch sees at work again.
 See: Each awning sags between two poles like a hammock. A buyer lies down at one end and a seller at the other. They send small parcels sliding into the dip between their feet.
 Heard: The people who mend bridge silk tell sleepers whose patches have worn through. Bring a bent awning hook and ask the pole bearers for a turn lying down.
 Rules: Deal lying flat so the watch sees an empty bridge. Anyone who sits up gets tipped into the river as soon as the nearest boat has passed.
@@ -270,7 +270,7 @@ After: A broker offers patients cash to show fresh scars to a magistrate. His cl
 
 ## The Drowned Oars
 Ferry Penny | 10 | 1 6 | aboard the ferry that spends the night tied between the two banks
-Keeper: Ni Gaoshun | He is a wide man of sixty with a grey beard cut level with his chin. | He means to sink the ferry over a spring before a sect can drive its first piling there.
+Keeper: Ni Gaoshun | He is a wide man of sixty with a grey beard cut level with his chin. | He means to sink the ferry over a spring before a sect can drive its first piling there. The town grants wreck ground to the families of the drowned. His wife has been waiting under that ferry for years.
 See: Oars stand upright through holes in the deck. Every few breaths a wet hand comes up beside one with something for sale. Buyers lower their payment in small nets hung from the oar grips.
 Heard: The ferryman gives the hour to passengers who notice the bubbles holding steady against the current. Bring a stone heavy enough to take a purse to the bottom.
 Rules: Keep one hand on the oar while a diver trades below. Anyone who lets an oar go must dive to take the owner's place until the ferry bell sounds.
@@ -284,8 +284,8 @@ After: Sect carpenters row out before dawn to mark the spring. They pay for soun
 
 ## The Cup Breakers’ Benches
 Backstage | 7 | 1 7 | among the hired audience behind the musicians' curtain
-Keeper: Yu Shenglan | She is a plump woman of fifty with scarlet palms and a quiet cough. | She wants to buy a voice strong enough to break the binding oath that keeps her troupe here.
-See: Rows of veiled people clap at a nod from the keeper. During the noise a singer at each end of a bench demonstrates a single note. Buyers test it on wine cups set between their knees.
+Keeper: Yu Shenglan | She is a plump woman of fifty with scarlet palms and a quiet cough. | She wants to buy a voice strong enough to break the binding oath that keeps her troupe here. The oath binds them till a singer brings down the roof. She has paid the landlord to put up a little one over the benches.
+See: Rows of veiled people clap at a nod from the keeper. During the noise a singer at each end of a bench demonstrates a single note. Buyers test it on wine cups set between their knees. Fresh thatch tickles the taller singers behind the ears.
 Heard: A throat doctor sends singers here when their voices fail after a sect banquet. Bring the fee for a night's applause in small copper and take a vacant bench.
 Rules: Break only the cups between one's own knees. A singer who cracks an instrument must work behind the curtain until the musicians have earned enough to replace it.
 After: The troupe's patron sends a covered chair for the strongest voice. The last singer it carried still sings at every banquet without drawing pay.
@@ -312,7 +312,7 @@ After: A kitchen steward weighs the returning tubs. He offers a job to the hungr
 
 ## The Loose Rivets
 Keel Up | 15 | 2 8 | under the belly of the ship lying highest on the repair beach
-Keeper: Shen Yutao | She is a muscular woman of twenty with tar down one cheek. | She knows which ship carried off her family's spring stones and wants a berth on its return voyage.
+Keeper: Shen Yutao | She is a muscular woman of twenty with tar down one cheek. | She knows which ship carried off her family's spring stones and wants a berth on its return voyage. The owner has offered her the place of ship's daughter. She knows a daughter may go into the hold and cannot give evidence against her father.
 See: The hull rests on blocks taller than a man. Caulkers knock rivets out from inside. Through each hole a buyer can inspect a different compartment by the light of a lamp moving along the hold.
 Heard: Ship breakers pass the word to anyone who finds a ward under a coat of tar. Bring a shaving with the cut of the ward running through it.
 Rules: Plug each hole with wax after looking in. The caulkers make whoever leaves a hole open stand beneath it while the crew test the bilges with seawater.
@@ -326,7 +326,7 @@ After: A harbour officer checks outgoing bundles for imperial timber marks. The 
 
 ## The Ash Buyers' Mats
 Last Smoke | 30 | 2 9 | downwind of the chimney where the sect burns its failed pills
-Keeper: Duan Wensong | He is a pale man of eighty with a wet towel over his mouth. | He has tried for the second realm four times. Tonight he means to take the first whole pill that falls.
+Keeper: Duan Wensong | He is a pale man of eighty with a wet towel over his mouth. | He has tried for the second realm four times. Tonight he means to take the first whole pill that falls. His pupils paid the fireman to strike early. If he passes while the ash is still hot their school keeps its licence.
 See: White mats cover the slope. People in wet masks turn the ash over with porcelain spoons. When the fireman strikes the chimney with a pole, everyone looks up for the heavier pieces coming down together.
 Heard: The fireman's wife tells customers who buy vinegar for ash burns. Soak a towel in it and bring a clean mat with the edges turned up.
 Rules: What lands on a mat belongs to its owner until the ash cools. The fireman shakes a thief's mat out over the slope and lets the whole company pick through it.
@@ -337,3 +337,115 @@ After: The sect sends a physician down the road with antidotes. He treats anyone
 - A mat woven from hundred-year rushes | 7 ST | It draws the heat of falling ash into the weaver's knot.
 - A lesson in separating pill layers by smell | a winter's charcoal | The teacher lost her sense of smell last spring.
 - A physician's notes on surviving a failed attempt | a ride to the next town | His only surviving patient has yet to wake.
+
+## The Rain on the Rings
+Jade Seal City | 6 | 2 7 | in the sparrow court under the rain gutters of the seal cutters
+Keeper: Fan Shujiao | A woman with hennaed hair has a brass ring on every finger. | She buys back the bad impressions to keep her husband at the Nine Moulds out of gaol.
+See: A boy pulls a cord and a shower falls on a hundred outstretched hands. A bird hops down to each palm. Faces go up behind little straw roofs to read the marks on the legs.
+Heard: A bird catcher offers a wet feather in change. Take it to the court and imitate the call he makes as he counts the money.
+Rules: Open the hand after each bid. Close it on a bird and the catchers net the bidder till morning.
+After: A seal cutter with a tame kite takes back any ring still fresh enough to copy.
+- A rainproof Thread licence | 4 ST | The mark runs in sweat.
+- A green cap's receipt for a burnt book | 8 ST | The book is still in the post cellar under that number.
+- A sparrow that finds the owner's seal | a winter cage | It has two owners and visits the richer first.
+- A ring cut from a tablet of Fate | 2 GT | It bears tomorrow's date and a little dent where the buyer's finger will swell.
+- A trial stamp for a master of Glass | 6 ST | Every use leaves a faint bird track beside the mark.
+- An hour with a sentenced cutter | a letter to his sister | She is the woman who brought the charge.
+
+## The Nine Noses of the Pear
+Jade Law City | 9 | 1 6 | in the portrait school above the pear auction
+Keeper: Bai Wenzhi | A lean painter peers through a pear skin cut to fit his face. | He is trying to buy the first portrait he ever sold before its sitter sees what he added to the warrant.
+See: Eight buyers draw the ninth in charcoal. A turn of the stool brings a fresh face under the lamp. Sellers lay their goods beside whichever likeness they like best.
+Heard: Buy a bruised pear and ask for a sitting. A fruit seller draws the stairs on the wrapping and leaves a stick of charcoal inside.
+Rules: Take the likeness along with the purchase. Leave it behind and it goes up on the fruit stalls at dawn.
+After: A warrant runner holds the night's portraits up against the faces coming out into the light of the ovens.
+- A Blood physician's visiting pass | 9 ST | The inspector comes along on the second visit.
+- A set of noses for a wanted face | 3 ST | The artist always gets the nostrils right from below.
+- A pearwood block for printing pardons | a sitting without a mask | There is a crack across the word for life.
+- A page on paying another's debt by Karma | 1 GT | The seller has already written in the first creditor.
+- A portrait that blushes at a family name | 5 ST | It was cut from a register of adoptions.
+- A stallholder's night of clean testimony | a basket of winter pears | He remembers voices better than faces and will swear to every word.
+
+## The Long Watch for a Goose
+Luoyan | 5 | 1 5 | on the warm boards round a marsh nurse's bed
+Keeper: Huang Xuecan | An old nurse keeps her feet in a basket of down. | She lets a goose sleep through the sale in place of the one that died in her arms yesterday.
+See: A goose snores under a quilt. At each snore the nurse uncovers one dish. Two neighbours sit ready with wet brushes. Customers hide behind fans of shed feathers.
+Heard: Offer to relieve a watcher at her supper. She will show the dry path and lend a fan if both hands are warm.
+Rules: A bid lasts one breath of the goose. Wake it and buy its medicine at the nurse's price.
+After: A breeder waits with a wicker crate and a pair of cousins to search buyers for feathers from his prize bird.
+- A certificate of natural death | 8 ST | Both witnesses live on the buyer's side of the marsh and must be fed on the way back.
+- A down pad for practising Yin | 4 ST | It draws the heat out of the boards underneath as well.
+- A spoon trained to find a last breath | 6 ST | It turns towards the oldest breath in reach.
+- A night lesson in parting from a spirit | sit the next watch | The nurse wants the dead goose to hear a familiar voice.
+- A licence to tend sick beasts | a sound gander | It covers the yard that comes with the gander.
+- A jar of marsh fever tea | 2 ST | The doctor made it for a bird as heavy as a man.
+
+## The Loaves Turned Over
+Wuying | 4 | 1 4 | along the cooling shelf of the last oven to bake for the palace
+Keeper: Cheng Naimin | A short baker has a row of tiny burns across his brow. | He sells the names of idle hands to a clerk who must show a full shift to keep his post.
+See: Loaves travel from hand to hand overhead. Each has a name baked underneath. The buyers wear flour sacks with little windows at the chin so they can read the bread by tipping back their heads.
+Heard: Return a loaf with a name spelt wrong. The night baker puts a clean sack over the customer's head and walks them down the line.
+Rules: Keep the bread moving. Whoever holds up the line kneads the next batch alone.
+After: A bounty man dusts the shoulders of the last customers with black meal so his partners can follow them home.
+- A baker's licence for oven talismans | 3 ST | The signed corner is baked hard into the crust.
+- A crust that takes away hunger | one full supper tomorrow | The seller feels every pang until he eats.
+- An inspector's list of condemned flour | 2 ST | The last sack has been sold to the palace kitchen.
+- A peel that lifts a ward off an oven | 5 ST | It puts the ward down on the next hot thing it touches.
+- The burnt edge of a book of Hunger | 7 ST | The lesson continues on a second loaf already out for delivery.
+- A place on the bread cart | a morning at the mill | The carter can only take somebody who will answer to the name under the loaf.
+
+## The Wedding Without Guests
+Yanpu | 12 | 2 8 | between two salt sheds joined by a canopy of old lamp hoods
+Keeper: Deng Miaoqin | A matchmaker in a guard's boots has a beard painted on her veil. | Her sons work opposite watches. Each believes he is paying for the other's wedding.
+See: Partners turn in a wedding dance. At every bow a sleeve slides into the opposite sleeve. A pair of salt guards keeps time with the butts of their spears.
+Heard: Give the lamp mender a wedding present of fuel. He ties a hood on the buyer and teaches the first turn on the way over.
+Rules: The dancer who drops a bargain must dance with the guard who picks it up. His fee is everything in that sleeve.
+After: A rejected partner runs ahead to have the salt dogs smell the cuffs of the best dressed dancers.
+- A guard's marriage leave | 7 ST | The relief man expects a place at the wedding.
+- A salt pan licence in two names | 1 GT | One half goes to a widow who knows the night paths.
+- A sleeve cut to hide a Shadow lesson | a dance with the elder guard | He can read the stitches with his fingers.
+- A paper knot from a school of Fate | 6 ST | It tightens when the two people named on it travel apart.
+- A lamp hood that shows footprints in brine | 4 ST | The last prints stay on the inside till sunrise.
+- A crossing under the canopy | carry a cold stove | The stove holds a marriage book the matchmaker needs over the line.
+
+## The Drift of the Little Seals
+Hanwan | 8 | 3 9 | beside the runoff trough below the palace ice sheds
+Keeper: Luo Zechun | A thin sledger wears a horse blanket fastened with silver tongs. | She has pledged the same summer delivery to two palace buyers and wants one seal lost in the trough.
+See: Little blocks of ice race down separate grooves. Buyers in snow goggles hold warm pennies against the sides. A seal sinks through and lands in the palm underneath with a soft slap.
+Heard: A driver tells the hour to anyone who asks what an empty pannier weighs. Follow his sledge back uphill with a warm coin under the tongue.
+Rules: One groove to a buyer. Reach across the dividing board and the cutters put both hands in the trough to cool.
+After: A palace factor with a kettle waits to melt the last ice off a buyer's papers and read the address.
+- A palace freight seal | 1 GT | It is good for a load of any weight until the next thaw.
+- A sliver of the summer Yin book | 8 ST | A second buyer owns the writing on the back.
+- A straw wrap that keeps a pulse faint | 5 ST | The wearer wakes as soon as the straw gets wet.
+- A warrant for an empty winter house | repair the runner of a sledge | The family winters under the floor.
+- A lesson in reading memory in ice | a warm room till noon | The teacher must sleep through whatever the pupil sees.
+- The right to weigh the meltwater | 9 ST | The scale pan has a little hole covered by a plug of ice.
+
+## The Dictation Underfoot
+Upright | 7 | 2 10 | on the floorboards of a house with two listening holes
+Keeper: Cao Yansui | A clerk with wax in his eyebrows keeps a stylus behind each ear. | He has never heard a word through the ice. His wife under the next floor tells him when to nod.
+See: Visitors lie flat with their ears to the boards. A mittened hand pushes a wax tablet from face to face. Halfway down the room the same message comes up in an old man's voice.
+Heard: A widow lends out her place after she has heard the end of a quarrel. Take her empty cushion back by the stairs under the kitchen.
+Rules: Write the offer in wax. A voice above the boards owes the listeners a whole night's rent.
+After: A disappointed heir follows the tapping of a loose board to catch the buyer of his father's last words.
+- A drowned man's leave to open his chest | 5 ST | He gives the position of the chest in the next sentence.
+- A tablet used to teach Death | 2 GT | Warm it and the first farewell gives way to a much older one.
+- The use of a licensed Dreams room | a waking watch for a widow | The master wakes his pupils at the same word every night.
+- A dictation in a dead clerk's hand | 8 ST | His hand shakes at any mention of the Cen.
+- A plug that stills a speaking hole | 3 ST | The words come up through the nearest cooking pot.
+- A guide to a voice under the ice | a pair of dry boots | She recognises the voice as her own and wants a witness.
+
+## The Homeward Pull
+Songtao | 10 | 2 7 | on the night walk of the cut pines above the shipyards
+Keeper: Shi Zhenlu | A forest woman walks backwards with a collar round her waist. | She is taking money to lead one particular mast back to the stump that proves where it was stolen.
+See: Long trunks creep uphill against their collars. Each carries a little shop tied on top. Veiled runners match their steps to a branch stub to see what the merchant has for sale.
+Heard: Ask the collar maker for a strap worn smooth on the inside. Fasten it to the tail of the last pine as the cutters go to supper.
+Rules: Make the bargain on the move. Tie a trunk to a tree and the walkers hitch the buyer to the front for the rest of the climb.
+After: A shipwright sends his fastest axeman across the bend to take a buyer's collar and all that hangs from it.
+- A permit to fell a leaning pine | 6 ST | It measures the lean after the first cut.
+- A wooden tally for a spirit companion | teach the walkers a road song | The spirit will travel only as far as the voice carries.
+- A shaving that points towards home | 4 ST | It points to the house where its holder first went hungry.
+- A diagram of the Void between two steps | 1 GT | The last step is drawn on the stump.
+- A shipyard stamp for a mast of any length | 9 ST | The owner's thumbprint is in the pitch on the handle.
+- A night under a Guardian's roof | walk the oldest pine home | The roof is travelling downhill on the other side of the ridge.

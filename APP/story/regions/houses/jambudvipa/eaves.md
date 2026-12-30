@@ -301,5 +301,5 @@ Its rule: The lodger walks the lanes with Ambuja each night and wakes the family
 
 # Corners
 - Under the gate arch stands the warm empty stool of the Guest. People put down their loads all round it.
-- At the tailor's above the spice shops the seat of the fitting stool has six holes for tails.
+- Six holes for tails in a tailor's stool. Below in the Drip a tail pays a lodger's rent in rat work.
 - On the last stair down to the Drip a woman sells rice flour in two twists, one for each drawing of the doorstep.

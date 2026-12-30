@@ -38,8 +38,8 @@ trades: Buy pepper by the cup below the seams of a ship from Jambudvipa or a con
 # Powers
 ## Hungry Brush
 a clan of lacquer cultivators | final coats on medicine jars | Zhan Ruihua | 10
-A jar of forest medicine leaves the yard in imperial red with a painter's signature under the lip. The clan breathes qi over the last coat to set it clear. A speck of pepper caught under the surface costs the painter a day's wages.
-Secret: Zhan wants Lan's great sail hung across the loft windows to keep the pepper out. She has offered the players beds in the empty packing shed. She needs every jar signed today to pay back the ninety days of wages she borrowed from the bank.
+A jar of forest medicine leaves the yard in imperial red with a painter's signature under the lip. The clan breathes qi over the last coat to set it clear. A speck of pepper caught under the surface costs the painter a day's wages. Lan’s players sleep in the packing shed.
+Secret: The Zhan shipping kin want the medicine seal. Zhan borrowed ninety days of wages. Beds in the packing shed invite Lan’s players to hang the great sail over her windows. One speck of pepper under the last coat and the bank gets the loft.
 Against: Red Lid Bank | Guo has stopped further advances until the captain opens a jar in front of her. Zhan knows how little she will find inside.
 With: House in Flour | Wang can have an overseas captain's goods seized for unpaid wages. Zhan pays his interpreters by the number of her hands they can get heard.
 
@@ -97,17 +97,17 @@ Shuffle four tiles numbered one to four face down under a painter's cloth. Bet o
 - Three rises | 22 | 4.166667
 
 # Goings
-- A ship has come in on the tide and a sneeze has gone down the quay one shed ahead of the customs runner.
+- Fire owns the cure. A lacquerer must catch the noon light on the last coat before a jar can sail.
 - Two new painters are comparing the size of their hands against a loaf and the baker wants payment for the marks.
-- A customs man has swept a doorstep into a neat pile and is waiting for his deputy to come and carry him home.
-- The cook at Last Jar has hung a duck from the dinner spoon to prevent anybody sounding it early.
+- A clerk checks pepper against the weight of a mace head the customs house melted down in a famine.
+- At Danpu a buyer sneezes into his own sleeve before he ventures an opinion of his host’s pepper.
 - A carrier at the fiftieth shed has turned round to look for a missed coat and sixty men are calling the numbers of their sheds at once.
 - A woman from Chiyang is squeezing water out of a lump of salt in front of the bank window while a clerk tries to catch it in a lid.
 - A man on Coir Beach has put both arms through a rope loop to show the buyer how much of the seam he gets for a silver.
 - The brass hand outside a factor's door has run out of fingers and a new ship's ring is hanging from its wrist.
 - A horse dealer is asking every arriving captain whether the chain at Wet Stairs has come down far enough to let his army horses through.
 - A Red Lacquer Guild hand is giving the public weight its new coat and three pepper sellers have come to watch it gain a handful.
-- A diver at Anchor Bath has come up with a cotton plug in each nostril and a letter folded small enough to go in either one.
+- A physician quotes a sailor from Jambudvipa in his lecture on fevers. The benches empty. The sailors come back with stools.
 - Two players have crawled under the gaming sail to settle which of them felt the winning peppercorn land on his head first.
 
 # Schemes

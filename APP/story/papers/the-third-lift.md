@@ -28,4 +28,4 @@ Looks: A scrap of palm sheath holds a loop of cord with hard red glass caught in
 Text:
 From Pattavu of the Underpier slings, eighty cash. For a front stool through the hearing of the oil man and his brother and wine for the entire bench behind him until one should admit to watering the oil. Both did so before the first pot went round. Bench very sore about it.
 
-Returned to him his good belt. Still to go back when he pays for the stool he stood on and broke, the Pepper Lane crew cord, one paid haul at six, blank at seven. Hang it high. He has a very long reach when seated.
+Good belt returned. Hold the Pepper Lane crew cord for the stool he stood on and broke. One paid haul at six, blank at seven. He wants the stool heard on whether he was standing or dancing. Keep the cord high. He has a long reach sitting down.

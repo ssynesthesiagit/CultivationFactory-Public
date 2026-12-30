@@ -54,3 +54,31 @@ Truth: When a marked foe strikes at someone touching firm ground an earth worker
 Lesson: Batu stands on a loose board while a senior swings a padded pick. The bank rises beneath the board and tips him into the straw. An Bo sets Jaya on the solid lip instead. Batu marks the senior and waits for the swing. The pick buries itself in earth just below Jaya's hands.
 Set: Choose a place for a lookout on firm ground and test the cover with a slow swing from each side.
 Gives: to raise a bank under a falling stroke
+
+## Keldu
+Manner: He gives each pupil a house small enough to sit on a spoon. They may put it anywhere on the floor of the Rain House. Then a man on the rafters turns a bucket over and they find out what the neighbours think of the site.
+Before: He built the model Marshal Tura used to save the villages from a flood. He set his own family's village too high on the map and left it out of reach of the water he poured.
+Holds: A man who sends a flood round his farm ought to spend the night in the next house downhill.
+Of others: He borrows An Bo's little brass spoon to dig the rivers. An Bo charges him a spoonful of good soil for every day he keeps it.
+Class: Jaya puts broken houses back together for him. Batu likes to work the bucket from the rafters. Keldu makes him come down after each storm and find all the little people.
+Year: He means to put the village in his locked desk back on Tura's map. In spring the class measures the fall of the land from the river. In summer he gives them the missing houses to set out. Before the rains he wants Tura there to see which roofs go under.
+### Where to Milk a Cow
+Truth: A quick formation covers the ground round a point called the eye. Move the eye and the far edge of the pattern moves with it.
+Lesson: Batu sets a ring to shelter the cow from the bucket. The little woman on the milking stool washes into the next farm. He plants the eye halfway between her knees and the cow's nose. At the next downpour she stays on the stool and the cow keeps her nose dry.
+Set: Set a ring round a farmyard and show where the people can stand to get the animals in.
+Gives: to place the eye so a shelter covers the people doing the work
+### After the Bucket
+Truth: A pattern held in mind goes when your attention fails. A pattern prepared on firm anchors can last through a long watch.
+Lesson: Jaya holds the water off a village till somebody calls out that a roof has come loose. She turns to catch it and the street fills up to the windows. She drains the tray and beds pebbles deep at the corners. With the new pattern laid she can mend a roof while Batu pours.
+Set: Prepare a shelter before dinner and leave the bucket with a neighbour while you eat.
+Gives: to leave a village under cover while you work elsewhere
+### A River the Width of a Spoon
+Truth: You can stretch a formation into a narrow strip to follow a long straight bank.
+Lesson: A round shelter keeps the mill dry. Water goes round both sides and takes the road away from under a cart full of meal. Keldu hands Jaya a wet lump of flour. She sets the pebbles in a line along the road. On the next trip the carter gets paid for dry meal.
+Set: Lay a strip from a mill door to the high ground and run a loaded cart along it under the bucket.
+Gives: to carry a formation along a road
+### The Stone That Came Loose
+Truth: You can put strength into a failing anchor as it starts to break and keep the pattern standing a little longer.
+Lesson: The bank caves in round a pebble and a whole row of houses goes down the tray. Batu wants to glue the pebble in. Keldu gives him a cracked one instead. At the first little snap Batu pours his strength into the stone. Jaya gets the last family up the slope before it splits.
+Set: Hold a cracked anchor together while a partner clears the houses below it. Let them call when everyone is out.
+Gives: to save a failing corner long enough for an escape

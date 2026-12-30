@@ -8,13 +8,13 @@ Gives: Track-Speaking Sand
 
 ## A Dune in the Kitchen
 art | 7 | 1 | 3 | inn, stall
-Outside: The cook says this jade stopper keeps sand out of flour.
+Outside: The cook hides a jade stopper in the last flour ration.
 Inside: You're on a swept floor when the knives come out. Feel for the little gourd sewn inside your apron. The sand you put away this morning runs warm and ready into your palm.
 Gives: Hidden Cache of Grains
 
 ## Down on a Tray
 art | 4 | 3 | 27 | sect, person
-Outside: A brass tray has a jade thumb rest. A tea boy claims he never spills a drop.
+Outside: A tea boy stakes his draw on the jade thumb rest of a full tray.
 Inside: You take the steep side of the dune with the cups piled high. Let the top skin of sand slide under your feet. A hand snatches at your coat and comes away with a tassel.
 Gives: Sand Step & Dune Slide
 
@@ -26,13 +26,13 @@ Gives: Lens of the Honest Crack
 
 ## Keep Supper for Me
 art | 6 | 2 | 6 | inn, shrine
-Outside: A blackened leaf of jade is supposed to keep flies off cold meat.
+Outside: A black jade leaf goes to the last hand to leave a cold hearth.
 Inside: You tuck a sleeping spark into the kindling and go to meet the train. At the gate you crook a finger. By the time you reach the stove the little sticks are alight.
 Gives: Banked Ember
 
 ## Please Mind the Sweepings
 art | 1 | - | 2 | library, deep
-Outside: A green triangle serves as a dustpan corner. The clerk says it's too sharp for children.
+Outside: A clerk keeps this jade corner with the glass swept up after a well judgement.
 Inside: You sweep a broken window into the street. A mason claps once and you lift the pieces on edge, pane after pane. The man who threw the brick is suddenly in a room of his own.
 Gives: A Thousand Pieces Still Fit
 
@@ -206,7 +206,7 @@ Gives: Orun, he, sawyer, Tash | Wants help answering the knocks inside a half-cu
 
 ## My Other Coat
 person | 3 | 2 | 7 | inn, stall
-Outside: A jade toggle is offered as proof of an officer's rank.
+Outside: A jade toggle at Eren has outlasted its third officer.
 Inside: By the tenth try you know the name as well as the tired voice saying it. “I come home in rags and there's a man in my coat already. Ask him where the burn is. Ask before he takes it off.”
 Gives: Tavi, they, returning scout, Eren | Knows the hidden burn mark in the disputed coat
 

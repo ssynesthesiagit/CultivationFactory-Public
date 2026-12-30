@@ -19,8 +19,8 @@ trades: Sell a handful of green splinters and buy a door that swings on two piec
 # Powers
 ## The Green Elbows
 A hinge cutters' guild | the fitting of slag hinges | Zhen Lihua | 1
-The cutters test every pair with a door weighted by a full water skin. A buyer who can make it creak gets the water. People come with empty cups to watch the fitting of a particularly wide gate.
-Secret: Zhen wants Wu to let her pick over the large pieces before his men crush them. She has marked the shapes of good hinge blanks on the white sheet and promised the sorters a copper for each close fit.
+The cutters test every pair with a door weighted by a full water skin. A buyer who can make it creak gets the water. People come with empty cups to watch the fitting of a particularly wide gate. White cloth bears a row of outlines.
+Secret: A copper for a fit on the white sheet gets Zhen the hinge blanks before Wu’s crushers start. Her family has bid for the gate repairs. The size of the shapes tells Wu which gates will swing again.
 Against: The Third Shake | The crushers break the thick rounded edges that make the best turning pins.
 With: The Third Shake | Fine grit from the sieves wears a new pin smooth in its socket.
 
@@ -32,11 +32,11 @@ Against: The Green Elbows | The cutters rub the best grit into their sockets bef
 With: The Green Elbows | The cutters buy the green dust that stains a clear lens and leaves the grinders with a claim.
 
 # Goings
-- A wide door has swung open in the wind and a line of people with cups has followed it round.
-- The whey seller has put a little brown saucer over the only bright spot on her bench.
+- In the Fire court Glass outranks Blacksmith. A smith holds the door he hung for a pupil with a cut thumb.
+- A sorter teaches the pour from memory. His master wants a licence fee for every listener.
 - Two guides are tuning jars to opposite ends of a camel train that has yet to arrive.
-- Yu is asking a passer-by for permission to take a chip out of his sandal print.
-- A sieve has shaken out a glass tongue bearing the grade of the sack it fell from.
+- The men draw lots for a shift at a furnace now cold enough to grow mushrooms.
+- Open a new door towards yourself to take the first shower of chips.
 
 # Schemes
 ## The second skin

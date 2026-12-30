@@ -47,10 +47,10 @@ After: The overseer's clerk buys buttons by the scoop outside. His ledger gives 
 ## The Banked Coals
 Heitan | 5 | 1 7 | in the ash trench beyond the night shift braziers
 Keeper: Wen Ash Knee | a one-legged man of thirty with a scorched wooden foot | He has kept a seam fire out of the licensed workings by sending it towards the Loose Stones.
-See: Miners rake the ash into small circles. In each a seller buries a coal and a buyer times how long it takes the ground to smoke. The circles nearest the abandoned workings have begun smoking on their own.
-Heard: The men who empty the braziers tell anyone who finds hot ash in a cold pan. Carry a pan to the trench with both hands wrapped in wet rags.
-Rules: Quench each sample before opening the next circle. Anyone who leaves a coal alight must follow the heat underground with the crew sent to dig a firebreak.
-After: Loose Stones knock a steady call for help through the paving. A licensed foreman has set his men to breaking up the stones that carry the sound.
+See: A seller sets a cold pan on the ash. Buyers taste the first smoke for the hour to seal their kilns. Tonight a whole row of empty pans is cooking hot enough to fry eggs. Wen keeps moving his wooden foot.
+Heard: Ask the brazier hands why their ash goes uphill in covered pans. They lend wet rags for the handles and show the path to the trench.
+Rules: Each buyer must sit over his sample till it cools. Whoever leaves heat for the next shift owes that crew a turn digging the firebreak.
+After: Loose Stones tap for air under the hottest pan. The foreman offers a day's pay to anyone who can open a vent without drawing fire back into his pit.
 - A coal that burns without air | six silver | Water makes it spit hot chips.
 - A chalk line showing the firebreak | dig ten feet | Wen moved the last peg himself.
 - A canary carved from cold seam stone | a jar of oil | It sings when the air is already bad.
@@ -61,10 +61,10 @@ After: Loose Stones knock a steady call for help through the paving. A licensed 
 ## The Hollow Turnips
 Shuangjing | 10 | 1 4 | under the sorting tables at the mule fodder fair
 Keeper: Gao Two Tops | a freckled girl of seventeen with a turnip knife tied to her apron | She has hidden the proceeds of an unlicensed silver strike in her family's crop to buy back their mules.
-See: Growers slice the tops off enormous turnips and scoop out the centres. Diggers fit stolen samples inside and pin the tops back with thorns. Buyers underneath the tables catch the plugs to see how much room remains.
-Heard: The mule boys tell anyone asking why the roots are sold by girth. Bring a hollow root with its top still fitting well enough to hold water.
-Rules: Match each loaded root to a sound one of the same weight. A grower who leaves a difference pays the whole train's levy at the scales uphill.
-After: A weigher has brought a hungry mule to the road. It eats straight through the tops and spits the first hard thing into his waiting hand.
+See: Farmers pair turnips like loads on a mule. A driver cuts a plug out of the heavier root. Under the table a digger tries lumps of silver against the plug on a little balance. Gao keeps looking at the sale ring.
+Heard: Ask why a scrawny root fetches as much as a fat one. The driver hands you the lighter end of a carrying pole and walks you under the scales.
+Rules: A beast must feel the same pull on both sides. If it leans on the plank the packer goes uphill with the heavier basket on his own back.
+After: A weigher brings Gao's old lead mule to the gate. It kneels to let her empty the secret pocket she used to keep treats in.
 - A turnip full of native silver | redeem a pack saddle | The mine owner's mark is on the largest lump.
 - A thorn that stitches living roots | a basket of peelings | It takes hold in bare fingers.
 - A balance tested at the Toll Landing | two silver | The clerk tested it without its pans.
@@ -103,10 +103,10 @@ After: Guild men feel the palms of returning climbers for burns. They will pay f
 ## The River Weights
 Hedu | 30 | 2 8 | below the ferry staging in the cold mist off the river
 Keeper: Tan Waterline | a thickset woman of fifty with blue nails | She knows the Office of Weights Upward is dumping confiscated ore in the river for a private buyer downstream.
-See: Boatmen stand waist deep in the current holding baskets against the piles. Lead seals and lumps of silver roll in together. A clerk on the boards above calls out weights while the boatmen quietly divide the catch.
-Heard: Ferrymen tell passengers who notice the loaded boats ride higher on the return journey. Bring a stone weighing exactly as much as a sealed parcel and wade in upstream.
-Rules: Replace each catch with equal weight before letting the basket swing downstream. Anyone leaving a short load has to sit in the basket until the balance is restored.
-After: A man in a green cap waits where the mist lifts. His shoes slip on the stones so he pays dry-footed locals to chase anyone with wet sleeves.
+See: Baskets pass beneath the ferry with no hands on them. Each boatman takes a sealed lump out and drops a river stone in. A clerk overhead calls the depth. The men stop work each time he says dry ground.
+Heard: Ask a ferryman why the deepest stall pays rent on gravel. He'll weigh a stone against your purse and show you where to stand when the ferry lifts.
+Rules: Leave the basket riding at its old depth. If the rim shows above the water the hand that lightened it must ride along with the catch and explain the shortage.
+After: A buyer in a green cap rents the whole downstream bank by depth. His men are walking upstream with the stones and matching them to gaps in the stall floors.
 - A parcel bearing two official seals | find the first owner | The seals give different weights.
 - A river stone that gains weight uphill | six silver | It keeps gaining inside a pack.
 - A clerk's private reckoning of seized ore | take him across tonight | His partner is waiting on the far bank.
@@ -130,10 +130,10 @@ After: A collector has padlocked the top of the hoist. He charges the price of a
 ## The Guest With Two Left Feet
 Hedu | 3 | 1 5 | along the boot racks above the shallows
 Keeper: Yan Tall Sock | a bald inn servant in stockings up to his hips | He put a magistrate's foot in a thief's boot last winter. The thief is coming back for the warrant in the toe.
-See: Boots hang heel up over hot tiles. Sellers fish out what the guests hoped to take through the shallows dry. Downstairs a man keeps ringing for his shoes.
-Heard: Ask for a left boot twice. Go up behind the servant who brings you a right.
-Rules: Try everything on behind the drying sheet. A bare foot in view buys a round of foot washing for the room.
-After: A barefoot man has greased the stair. He checks the soles of everyone who comes down sitting.
+See: Dryers pair boots by the mud line that shows what depth of stall each guest rents. A man downstairs keeps getting left boots. Every time he rings the sellers open another heel.
+Heard: Bring a wet left boot to the rack. The dryer asks which bank you slept on before offering its mate.
+Rules: A buyer must stand in the owner's depth of water before trying a boot. A dry heel gives the stall keeper grounds to claim it back.
+After: The barefoot guest has flooded the stair to the line on his stocking. He stops each pair that makes a matching print.
 - A roll of dry warrants | 1 ST | The top one gives the buyer leave to search the magistrate.
 - A heel with a little door | 6 CC | Behind it is a live pearl that needs river water.
 - A pair of soles that float | 3 ST | They turn toe up in a strong current.
@@ -143,10 +143,10 @@ After: A barefoot man has greased the stair. He checks the soles of everyone who
 ## The Fence Reads First
 Fengkou | 5 | 1 7 | at the lee end of the letter fence
 Keeper: Shi Paste Thumb | a small woman with squares of paper over her bad eye | She has kept every refusal sent to her brother. He is about to set off to claim a job he never got.
-See: A gust fills the wire with letters. Sellers hold a lamp behind each one. Buyers pay extra to see the side with the address.
-Heard: Give a fence keeper a blank sheet to post uphill. Duck under the wire where the sheet sticks.
-Rules: Use the lamp at arm's length. A scorch on the paper puts the buyer in charge of delivering the news in person.
-After: A job hunter waits behind the flour bins with a flour scoop. He means to blind whoever carries the last letter out.
+See: Letters pinned to the fence flutter open over a row of lamps. Mill hands bid on jobs by the roof mark. A man with a packed bag waits for his sister to read him the answer.
+Heard: Ask the keeper what a copper buys when the letter blows back. Follow her to the sheltered end for a reading.
+Rules: The keeper still owes delivery. Scorch a letter and you must tell the family every word you read, standing in their kitchen.
+After: A man with a flour scoop is asking which roof hired him. He knows the mill by the taste of its grain.
 - A post in a roof mill | work the first gale for nothing | The mill lost its roof last week.
 - A stamp cut from a wind knot | 6 ST | Press it and the letter goes back against the wind.
 - An apology in a fine official hand | 5 CC | Hold it over steam to read the threat underneath.
@@ -156,10 +156,10 @@ After: A job hunter waits behind the flour bins with a flour scoop. He means to 
 ## A Watchman by the Inch
 Muzhai | 11 | 4 14 | on the inner walk behind the outward faces
 Keeper: Du Pine Gum | a scarred carver with a strip of bark over his nose | His own face has started looking inwards. He needs someone else to wear it when the fort makes its count.
-See: Trappers stand in slots in the wall with their chins on little shelves. Buyers on the walk bid by how far an approaching wolf backs away.
-Heard: Sell a paw for a finger of tallow. Rub it under your chin and show the shine at the last slot.
-Rules: Keep your eyes outside while a bid stands. Look in and the watch nails a copy of what frightened you above your bunk.
-After: A guard walks backwards holding a mirror at eye level. He wants to turn a face before its buyer gets clear.
+See: Trappers rest their chins in slots beside the carved guards. Buyers stand outside with a wolf on a line. A face earns another inch of pay each time the wolf backs away.
+Heard: Ask who feeds the wolf. Rub a finger of tallow under your chin and wait beside the last empty slot.
+Rules: Face out till the buyer counts the tracks. Turn inwards and the fort keeps your likeness for the inside watch without paying for winter service.
+After: A guard holds up a mirror to catch the new face looking home. The carver owes him a replacement before dawn.
 - A pine cheek full of old winters | 3 ST | Frost settles here first when a storm comes.
 - A chin rest with teeth underneath | 8 CC | The teeth count the living on the walk.
 - The face that drove back a bear | stand watch in the carver's place | The bear has brought its mate to look.
@@ -169,10 +169,10 @@ After: A guard walks backwards holding a mirror at eye level. He wants to turn a
 ## A Bargain Up to the Shoulder
 Lingjiao | 4 | 2 9 | in the long sleeve stretched between two mule stalls
 Keeper: Lu Blue Cuff | a broad broker with a purple wooden thumb | He has lost the use of his fingers and pays a washerwoman to make his bids from below.
-See: A silk tube runs the length of the yard. Arms go in at slits on either side. In the middle a hot dumpling changes hands at a furious rate.
-Heard: Ask for room to bargain over a whole train. Follow the seam until a hand reaches out for yours.
-Rules: Squeeze once to buy. A tickle puts the whole row of purchases on the joker's account.
-After: A jealous broker has hired a wrestler to hold the last hand in the silk until its owner tells him who else bid.
+See: A hot dumpling travels down a long silk sleeve. Dealers pass it along with their bids. A hand comes up through the floor to catch it whenever it reaches Lu's wooden thumb.
+Heard: Order a train too long for the common sleeve. The washerwoman measures your reach from underneath the bench.
+Rules: Squeeze once to buy. A hand that drops the dumpling must settle every bid made since the last mouthful reached the far end.
+After: A broker has hired a wrestler to keep the last wrist still. He wants to feel which fingers keep bidding after their owner goes home.
 - A thumb stained plum purple | 7 CC | Twist the nail to find the last price scratched on bone.
 - A dumpling with the day's lowest bid inside | 2 CC | It has been round the yard since noon.
 - A sleeve lined with a buyer's pulse | 5 ST | It races whenever the seller tells the truth.

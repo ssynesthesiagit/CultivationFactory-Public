@@ -20,7 +20,7 @@ Looks: A carter has carried this home inside a broad bargaining sleeve.
 Text:
 I dried boots on that stair nine years. When the water begins to spit little brown stones against the boards you can get a man out of bed by telling him his stall is going. Then he goes straight down to hold on to it.
 
-This time I took one of each while they slept and put the sack under my partner's bed. I thought we could give them back after breakfast. When I saw his long cap out on the peg I knew we were both out of work. He never took it off even to sleep.
+This time I took one of each and put the sack under my partner's bed till breakfast. The old hands said it always spat stones. I know. I used to count to a hundred between the first stone and the water. Today I got to ten. Then I saw his long cap on the peg. He never took it off even to sleep.
 
 ## Case for the new hand | doctor's daybook
 Lies: ladder, Shuangjing | house

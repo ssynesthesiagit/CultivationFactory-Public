@@ -39,8 +39,8 @@ trades: Bid for tomorrow's washing under the cloud, sell it back to a palace tai
 # Powers
 ## Below the Hem
 an association of fishers | rights to falling laundry | Ni Xuemei | 5
-Each balcony owner gives the fishers first sale of whatever cloth falls from the rail. The fishers sell the next day's netful at Drop Gallery and keep one copper in ten. A numbered coat goes to Minister Shen, who pays better than any bidder.
-Secret: Ni keeps finding empty spoon loops in the nets under a balcony where the palace servants throw out their coats. She wants the routes of the gambling chairs that go under the rail. She has the minister's lost cushion hanging in her window and has sent the gaming master the tassel.
+Each balcony owner gives the fishers first sale of whatever cloth falls from the rail. The fishers sell the next day's netful at Drop Gallery and keep one copper in ten. A numbered coat goes to Minister Shen, who pays better than any bidder. A cushion tassel goes to the gaming master.
+Secret: The Ni cloth merchants are buying the palace laundry warrants. Empty spoon loops keep falling from the servants’ balcony. The gaming master can have the minister’s cushion to match his tassel for the routes of the chairs that pass below it.
 Against: Borrowed Collar | Qin wants plain coats by the hundred at a copper each. Ni can get two at the pool even for one with a single sleeve.
 With: Turning Families | Rao brings the dry bundles up at half rate and has first pick of the thick shoulder pads.
 
@@ -89,14 +89,14 @@ Six ivory chairs stand in line numbered one to six. Stake multiples of five and 
 - One place apart | 3.2 | 27.777778
 
 # Goings
-- A palace cook has come down to the nets for the third time to ask whether a particular stain survived the fall.
-- Old Mo holds the last sound of a double surname while a counter runs for another stick of ink.
+- Fire rules the palace approaches. A dyer holds a minister’s smalls up to the sun before he lets them pass.
+- A porter gets his winter boots for walking an edict to a gate bricked up in his grandfather’s day.
 - A woman at Drop Gallery has recognised the hem she sewed for her missing husband and is bidding against his other wife.
-- A porter has let the rest under his left heel to a man taking a single egg up to a sick aunt.
+- In Yongjing the better the chair the farther from it your host pretends to recognise you on foot.
 - Six chairs of the same rank have met in Pillar Gardens and the dealers are playing for the right to go round the dogs first.
 - A man from Off Duty has laid the court's order on the cutting board and the tailors are taking the sword loops off nine servants' belts.
 - At Number Bench three generations of one family are trying to remember which of their neighbours they came to complain about.
-- A court gardener puts his ear to the biggest melon while a polish boy rubs the other side of the bronze pillar.
+- A guard gives a half-spirit his own place in the shade. His next post is on a roof where even the tiles sweat.
 - A petitioner has paid two coppers for earplugs and is trying to remember the worry he meant to keep before he puts them in.
 - The company at the Minute Theatre has taken a whole evening over the examination of a man whose bucket has a hole in it.
 - Four relatives from Stipend Lane sit below the lowest door eating the mourning rice that Minister Shen will no longer let them take upstairs.

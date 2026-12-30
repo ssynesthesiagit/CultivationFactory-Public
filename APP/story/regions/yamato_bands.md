@@ -16,7 +16,7 @@ Now: Maki has promised a collector a complete pair of swords with the crest on b
 ### A Scabbard Full of Beeswax
 an inn above the practice fields | 3 | 1
 A captain says the bamboo sword we sold him is too light. He'll tell everyone at the inn we robbed him unless we fix it by supper. Add wax to the tip for weight and collect his old blade as agreed. I'll give you the sharpening money.
-- His wife has weighed both swords and wants the difference made up in silver.
+- His wife weighs both swords. The missing silver was her dowry.
 - The captain means to draw at supper to show his men how poor their lord keeps them.
 - The inn cat has carried the bamboo up into the rafters after a rat.
 ### Cut the Right Cord
@@ -57,10 +57,10 @@ Law: Each rider keeps one mount. Sales pay for barley first and the balance goes
 Now: Muneto has sold the lady a stallion Naho trained to throw its rider at a whistle. Naho wants to cut out the whistle call at once. Four riders want to keep it until the lady frees their fathers.
 ### Dinner for a Grey
 the lower cavalry pasture | 3 | 2
-Our grey mare ran back to her army stable and they'll brand her at dawn. She'll follow her pig, so take it to the lower fence at feeding time and lead them both home. You can ride her until we sell her.
-- The pig has grown too heavy to lift over the stile.
-- A sentry recognises the pig and offers two horses for his share of the reward.
-- The mare has foaled in a ditch and bites anyone who touches the foal.
+Our grey ran home to the army. At dawn they'll brand her and the groom who lost her will have to name the thief. He's my eldest. Take her pig to the fence and lead her off. Ride her till the sale.
+- The groom has promised never to open that gate again. He'll lift the pig over.
+- A sentry offers two horses for the pig. His family bred the sow.
+- The mare kneels for the old mounting prayer. The officer who knows it wants his saddle back.
 ### A Sale on Foot
 the barley fair | 5 | 1
 The farmers think every horse we bring has a trick to it. Walk our plough team down in ox yokes and let them pull a furrow before the bidding. Anything above ten silver pieces is yours.
@@ -99,10 +99,10 @@ Law: The swimmer who frees the rudder chooses one bale. The others draw lots for
 Now: Ritsu has taken the rudder off a ship carrying her old crew to trial. Yasumune hears chains below. Half the swimmers want to tow her clear and half have kin among the people those prisoners robbed.
 ### Listen for Millet
 the outer anchorage | 3 | 1
-Our cook paid for millet and got sand instead. Swim under the grain boats and hold the brass cup to each hull to hear what the porters pour in. Mark the boat they're filling with sand and the cook will give you hot breakfasts all winter.
-- The porters use sand to dry a wet hold before loading good grain.
-- The cook's brother sells the sand and knows the sound of a cup scraping planks.
-- A deaf skipper pays his crew to stamp in time while they work.
+Our cook owes the families of the drowned a winter's millet. Last year they found sand in the bowls they set before the dead. Take the brass cup under the grain boats and listen as they load. Find the cheat and eat here all winter.
+- A widow orders sand for ballast. She means to take her man's bowl out to the wreck.
+- The cook's brother loads by ear too. He stops pouring whenever he hears a swimmer.
+- The skipper insists on tasting each sack himself. His crew have left him the good end.
 ### Steer with the Feet
 the narrow western channel | 4 | 3
 A pilot paid us in silk to steer his boat and now the rudder's split. Hang from the rope at the stern with a board strapped to each foot and steer with your feet until the current eases. You get a bolt of silk for each foot.
@@ -141,9 +141,9 @@ Law: Each gets a bowl for every mouth at home. Surplus buys roofing straw. Keep 
 Now: Chiyo's daughters face a second rent after yesterday's raid. She wants their sacks returned. Kanta has already shared them out and the families have put the rice to soak for a wedding.
 ### A Bride's Breakfast
 the wedding shed above the terraces | 3 | 1
-The bride's father recognised the castle dye on the sacks of rice we brought for the wedding. Before the rent collector sees them, empty the rice into the steaming tubs and cut the sacks into kitchen rags. You'll sit beside the bride.
-- The dye comes out in steam and stains the wedding cakes blue.
-- The rent man is the bride's uncle and has come early to help.
+The bride's father spotted the castle dye on our rent sacks. If the collector sees them he'll take the rice before the couple can share a cup. Steam it now and cut up the sacks. The bride saved you a seat.
+- Blue dye seeps through the tub. The groom's mother offers her wedding coat for a lining.
+- The collector arrives early. As go-between he must pay if the match fails.
 - The bride wants the sacks intact to prove her family paid once already.
 ### Drive the Wrong Flock
 the castle goose pond | 4 | 2
@@ -183,9 +183,9 @@ Law: Carriers split the hire equally after the potter takes a tile in ten. Alway
 Now: Tose plans to demonstrate the bad glaze over the cook fire tonight. Hachiro has asked the carriers to smash the samples first. Three have mothers sleeping under tiles from the same firing.
 ### A Roof for Swallows
 the deserted kiln hamlet | 4 | 1
-The last family left the hamlet this morning and our buyer wants us to move their roof before it rains. Shift the swallows' nest along the beam a little at a time so they'll follow it when we lift the roof. I'll give you the brass wind bells.
-- The birds follow a painted beam too rotten to travel.
-- The buyer keeps a hawk tied above his new doorway.
+A family on the kiln slope lost their roof last night. They'll take this one if the swallows come too. The last fire started the day their birds left. Move the nest along the beam till they follow. Keep the brass bells.
+- The birds will follow only the old painted beam. The departing family want it for a shrine.
+- A hawk sits on the new door. Its owner dares nobody to shift his lord's bird.
 - The last tenant has climbed back up to retrieve coins hidden under the nest.
 ### Shoulder the Corner
 the crooked kiln stair | 3 | 2
@@ -225,9 +225,9 @@ Law: Each tunnel crew keeps half its catch and sends the rest to the kitchen. Ma
 Now: Fuyuki wants the main tunnel opened to families snowed in on the ridge. Natsu buried three resisting drivers under its floor. Her diggers are knocking out the props at the far end.
 ### A Crutch Too Many
 the birch cutting | 2 | 1
-We let anyone on crutches cross the ridge free and now every driver carries one. Track down the seller and buy up his stock before the fish sledges arrive. Keep the copper tips and we'll use the wood to prop up our tunnels.
-- The seller lends crutches for the crossing and his wife collects them beyond the cutting.
-- A driver with a wooden leg has taken the last pair on credit.
+Every fish driver carries a crutch now for free passage. Fuyuki won't make a lame man walk to prove his need. Buy the seller out before the sledges come. Keep the copper tips. We need the shafts for props.
+- The seller calls the crutches gifts. Drivers leave fish for his family on the way back.
+- An old soldier offers his wooden leg as pledge for the last pair. He needs both hands to climb home.
 - The ferrules carry the mark of a military infirmary looking for stolen stores.
 ### A Hole for Oil
 the whale oil track | 4 | 2
@@ -351,10 +351,10 @@ Law: The pair split the finder's fee. Shell money feeds the whole ledge. Always 
 Now: Mine wants the slowest pair ashore before the deep harvest. Sadakichi's wife has caught him cooling her kettle. She wants a trial against Mine tomorrow and the others are staking their baskets on it.
 ### The Bride's Parting
 the comb reef | 3 | 1
-A bride wants the rest of her comb before she leaves the bay. Let your hair loose and swim along the rocks till the teeth catch. She offers a silver pin for every piece that fits the break.
-- The bride's sister scattered pieces of a cheaper comb to keep the original for herself.
-- A nest of little eels winds into loose hair at the first stroke.
-- The teeth are still caught in a wig weighed down with lead.
+A bride broke her mother's comb diving for her own wedding shells. She wants the teeth back before the women dress her hair tonight. Swim with yours loose to catch them. She pays a silver pin a piece.
+- Her sister wants the comb left broken. Both daughters promised to wear it first.
+- The teeth have caught in the hair of a drowned diver. Her keeper is still ashore.
+- A tooth pricks a swimmer who passes the house where the bride's mother was born.
 ### Keep the Spout Clear
 the kettle ledge at dawn | 2 | 2
 Our divers rely on the kettles whistling and yesterday we nearly lost two divers when one stayed silent. Boil each kettle dry over sand before the next dive to find the spout blocked with salt. Keep the old copper if we need a replacement.
@@ -393,10 +393,10 @@ Law: Every household gets seed first. The harvest goes by days worked. Use full 
 Now: Iori has won an invitation to eat with the lords again if he brings the seed crop as tribute. Hanae has packed it for the south. The farmers are choosing which sledges to harness.
 ### A Suitable Dish
 the banishment road | 3 | 1
-Our lord won't eat roots unless they look like something he ate at court. Carve this long one into a sea bream before his cook passes on the road. He pays in salt for anything that reminds him of home.
+Our lord has sent his dinner back untouched since his exile. The cook begs for a sea bream like the ones at court. Carve him a turnip fish before supper. There's salt in it for us if he eats.
 - The cook knows the lord was banished for throwing a bream at a minister.
-- A hare has eaten a hole through the middle of the root.
-- The cook insists on watching the fish swim before accepting it.
+- The lord's old carver claims the right to cut the cheeks. He has brought his sword.
+- The cook wants the head for the family dead. The lord always starts there.
 ### Greens Beneath His Lordship
 the upper snow benches | 4 | 2
 We could grow greens early on the patch of ground that stays warm all winter under the lord's seat. Dig in from the side while the court is sitting and see how far the warmth spreads. We'll give you the first planting bed there.
@@ -504,7 +504,7 @@ the last camp before Ise | 3 | 2
 An inn buys our burnt crust to flavour its expensive pilgrim tea. Find out how much tea a handful makes before we settle next year's price. Bring back a pot brewed their way and take a share of the contract.
 - The inn burns whole rice cakes to disguise how little crust it buys.
 - The brewer will teach anyone who can carry a hot pot on one bare palm.
-- A rival cook is buying up every cup to keep the strength a secret.
+- A rival cook is buying the cups. His clan's crest is under the glaze.
 
 ## The Iron Bathers
 sand washers | word | Kurogane | water | 0 3 | 7 body
@@ -519,10 +519,10 @@ Law: The smith buys by tub and the people who stamped it split the price. Wash u
 Now: Tsuru has agreed to stake her own sword on the quality of tomorrow's load. Hayato wants the fighters to scrape the fine sand off their legs and give it back. They want a second payment.
 ### A Spoon of Steel
 the smith's trial hearth | 3 | 1
-A smith says our black sand gives him brittle iron. Take a spoonful from each tub and fire them separately in his hearth before he mixes the load. Find the bad tub and you can sell the good samples.
-- The smith uses damp charcoal and the heat never reaches the middle samples.
-- A bather has tipped broken needles into her tub to bring the weight up.
-- The smith's apprentice switches the spoons to hide a fault in his own batch.
+A smith snapped a blade before his lord. He blames our sand and wants Tsuru's sword in payment. Fire a spoon from each tub at his hearth before he mixes them. You can sell the good samples.
+- The smith will use only charcoal his father laid down. The bottom sacks are wet.
+- A fighter wants her tub left out. Her shins have taken all the fine iron.
+- The apprentice brings the broken blade. His master's crest comes away on his thumb.
 ### Wicker for a Giant
 the willow bend | 4 | 2
 A wrestler broke two tubs just sitting down. Cut willow long enough to weave a bath round him while he stands in the stream. He'll teach you how to keep your footing against a heavier opponent if it holds.
@@ -561,10 +561,10 @@ Law: The sender pays for breakage. Swimmers and sealers take equal shares of pos
 Now: Yoriaki has received six angry letters from a captain whose new recruits brought hoes. Kae has asked the swimmers to sink the replies. The farm hands have built a shelter on the beach and want wages.
 ### A Pair of Moons
 the headland signal fire | 2 | 2
-Our swimmers steer by two white plates on the headland at dusk. Someone's put another pair above the watchmen's net to lead them straight into it. Climb up before dark and turn the false plates inland. Keep their silver hooks.
-- The plates are polished mirrors that show the watchers every approach from below.
+Two white plates guide our swimmers home. Tonight another pair shines over the watch net. Turn those plates inland before dusk. The men coming in have letters for families who swear they've no kin abroad. Keep the silver hooks.
+- The watch have borrowed the plates from the shrine. Its keeper wants them back whole for supper.
 - The watch captain has copied the signal to bring her own missing husband ashore.
-- A swimmer already heading for the wrong pair carries all the evening's postage.
+- A swimmer makes for the net on purpose. Her father has promised the watch a catch.
 ### Find a Matching Rim
 the pot breakers' strand | 4 | 1
 A lonely merchant gave us his finest wedding dish to carry a letter home. We need another dish with a matching rim to seal the letter inside. Search the discarded crockery before the tide covers it. He'll teach you his wife's way of mending china with gold thread.
@@ -687,10 +687,10 @@ Law: Rent buys rice first and the breakers divide the rest by nights on guard. G
 Now: Sayo has chosen the largest of the three houses Juro promised to spare. He has sent the carpenters to bar it. Their wives are already outside with the beds.
 ### The Garden Approach
 at the lower plum wall | 3 | 2
-The steward knows how hard I can hit a gate. He's put his best men there. Take the bean poles out of the kitchen garden and get six of us over the wall. First choice of quarters goes to the climbers.
-- The poles hold up a gallery where the old mistress takes the air.
-- The gardener will open a wicket if his family can keep their cottage.
-- A guard can drive his spear through the plaster by ear alone.
+The steward has his best men at the gate. They swore to hold it till the sea came over the sill. Take six of us over the garden wall on bean poles and we'll open the house from inside. Climbers choose their rooms.
+- The poles prop up the mistress's gallery. She offers her back as a step if the sick go first.
+- The gardener will let the beds in if the bearers take their crests off at the wicket.
+- A guard offers to fight in the garden. The steward can hear blows from his bed.
 ### A Place Above Water
 on the flooded steps | 4 | 1
 We need to know how many people will need beds above the flood tonight. Take a stick as tall as our lowest floor to each landing and measure the water. Ferry anyone standing that deep for free and bring home the fares from everyone else.
@@ -729,9 +729,9 @@ Law: The groom gets a tenth and the boat shares the rest equally. Give guests wa
 Now: A captive has named the teacher who ordered Shun's beating. Shun wants him brought here. Fusa is offering the rowers steady school wages to take Shun there instead. The mare is already harnessed.
 ### The Merchants Dine Together
 outside the porcelain hall | 3 | 1
-We need to know which host pays us for private boat rides. The cup merchants are dining with their wives tonight, so get work clearing the tables and look for the mark of his household. Bring it back and the first silver he sends is yours.
-- The wives have hired their own benches to visit the gambling shed.
-- The host pays with a cup that every servant recognises as stolen.
+A cup merchant pays for our boat rides in secret. Tonight his rivals want his name. Get work clearing their supper and bring me a rubbing of the crest under the host's cup. His first silver buys your silence.
+- The wives exchange cups on purpose. They arranged the rides to keep a marriage bargain quiet.
+- The host drinks from a chipped cup reserved for a man who hears spirits. Nobody will say whose.
 - A merchant remembers the new table hand from a previous ride under the quilt.
 ### Take the Long Bench
 below the third bend | 4 | 2
@@ -771,10 +771,10 @@ Law: Every hand gets one night's water for a field of their choice. Sell the spa
 Now: Ren has walked the dry lower ditch and found three new cuts into Kinu's land. He wants the gates filled with stone tonight. Her husband's brothers have come down with hoes to keep them open.
 ### Riders at Rest
 beside the sheaf crossing | 2 | 2
-We need silver to buy a night's water for the fields on your bank. The riders change horses here at noon. Slip in among the people tying sheaves and pull the pins from the old saddles before the fresh horses arrive. Each long pin buys someone a night of water.
-- The riders have sewn bells into the bottoms of the bags.
-- A binder needs one long pin to hold the crossing together.
-- The old horses know the way home and bolt at the smell of fresh straw.
+Our bank has gone dry. The riders who guard the sluice pins change mounts at noon. Get among the binders and take the pins from the old saddles. Each long one opens a gate for a night. Your family's field goes first.
+- The riders tie shrine bells to the bags. The binders kneel at the first chime.
+- A binder needs one pin for the bridge his family must keep open for the loan boys going home.
+- The old horses kneel for men wearing their lord's crest. A binder offers his funeral coat.
 ### A Trial Run
 along the bottom channel | 4 | 1
 We sold a farmer a night's water for her fields and she says the flow stopped after half an hour. Float a rice cake down the ditch from her gate and follow it with a lamp. Find where the water escapes and we'll give you her fee.
@@ -813,10 +813,10 @@ Law: One pot goes to the widows and the rest by equal measure to all hands. Wait
 Now: Tama's daughter has roped six boats together to fight the next boarding. Iwao means to pull the whole string under. The boilers have sons in four of those boats and have hidden his deep hooks.
 ### Paint Below Water
 in the outer rock pools | 3 | 1
-Even in fog the creatures we hunt recognise our boat by its red underside. Take a sample board to the painters and buy the grey paint the shore fleet uses. You'll get a bag of oil when we can pass for one of their boats.
+The whales turn at the sight of our red hull. Buy the grey paint the shore crews use before the widows come for their oil. They count on us for the lamps at the whale graves. A bag of oil is yours.
 - The grey shows a red clan crest as soon as salt dries on it.
-- A painter wants a ride on the first raid to see how her colour fares.
-- The shore fleet changed to white while the paint was drying.
+- The painter asks to ride under the new colour. Her father went down under the old one.
+- The shore crews wear white for a lost boat. They have painted their hulls to match.
 ### The First Cut
 outside the tongue rocks | 5 | 3
 The carcass is drifting onto the reef and both crews want to work on the sheltered side. Sink a hook into the far lip and turn the head as we climb aboard the carcass. Sell the tongue in town and you'll eat for a month.
@@ -897,10 +897,10 @@ Law: The shoulders under the rock earn two shares to each guard's one. Let villa
 Now: Chisa wants to split the slab and drop it on the empty slope below. Gen can feel people cutting caves into that slope. His relief refuses another shift unless the quarry hands strike tonight.
 ### The Missing Lunch
 on the lower zigzag | 3 | 1
-The village sends two baskets of millet every day. Lately we get one and a lot of sorry looks. Walk up with the carriers and find where the other goes. There's a hot meal in it for everyone on watch.
-- The carriers have been feeding a band of diggers through a crack in the cliff.
-- One guard charges a basket to let the other through.
-- The village has lost half its crop and padded the spare basket with straw.
+The village owes us two baskets of millet a day for holding up the cliff. We get one. Gen won't ask where his share goes while he can still stand. Walk with the carriers today. We'll eat together.
+- The carriers feed the men digging a shrine below. They mean to put Gen in it when he dies.
+- One guard takes a basket home. His mother held the slab before Gen.
+- The villagers packed straw under the grain. Their headman promised never to send a light load.
 ### A Voice for Relief
 outside the listening coop | 2 | 1
 The guards due to take over from us sleep through my loudest shout. Hire a goose that can repeat Gen's order to get up and teach it the way to their beds. I'll pay for every guard it gets on his feet before dawn.
@@ -1065,10 +1065,10 @@ Law: A finder gets the price of one knee from each tree and the camp divides the
 Now: Kei has sold the bent grove for mine props to meet a claim from the survivors. Rin has shown the sisters what those bends will fetch in twenty years. They have taken the saw teeth off the blades.
 ### The Ferry Pattern
 in the grandfather yard | 2 | 1
-The ferry master wants a curved wooden brace exactly like the one his grandfather had. Rub a sheet over the old tool marks to copy them and measure the inside angle with string. When the new brace fits, we'll get the old oak for tool handles.
-- The grandfather owned three ferries and the clerk has mixed up their models.
-- A shipwright has shaved the inner face to hide a split.
-- The old knee holds up the yard roof and shifts when touched.
+The ferry master wants his grandfather's brace copied down to the adze cuts. He swore the old man would know his boat on Lantern Tide. Rub paper over the cuts and take the angle in string. We get the old oak for handles.
+- Three ferries come in with the same name. Each son claims the old man's boat.
+- A shipwright has planed off a split. His son offers his own back for the test crossing.
+- The old brace holds up the shrine roof. A keeper wants the new one fitted there first.
 ### A Bend Under Snow
 on the high saddle | 6 | 2
 We need two big wooden braces that curve in opposite directions to support the ferry. Search the sheltered slope where the first snow bends the branches downhill. Mark two bends with matching grain and take the reward for finding both.
@@ -1149,9 +1149,9 @@ Law: Gatherers take a copper for each hand of sound feather and divide the dress
 Now: Minoru has made a cage tall enough for a white cock to turn in. Hatsu will break it up for splints tonight. The novices want him on stage because he has promised them places in the dance.
 ### The First Loose Quill
 on the courtship ridge | 3 | 1
-We need to know when the birds start shedding their tail feathers so we can choose our fitting days first. Watch for the first male dragging his tail instead of lifting it. Follow him until a feather falls and bring it back with the date.
-- The cock drags his train because a dressmaker has tied a weight to it.
-- A fox is following the same bird along the ridge.
+Court dancers won't dress till the white cock sheds his train. The mistress says he taught her family the dance. Follow the first male that drags his tail and bring her a loose quill today. We get first choice of fitting days.
+- A dressmaker tied a weight to the train. Her daughter loses her turn if the dance is late.
+- A retired dancer follows barefoot to prove she can still keep pace. The bird waits for her.
 - The first loose feather falls inside the rail of the shrine of the pause.
 ### A Tube for Two
 in the bamboo gully | 4 | 2
@@ -1191,10 +1191,10 @@ Law: Dogs eat before diggers and each driver keeps a share for the team. Divide 
 Now: Fumi wants to open her seam beneath the dog shed before the first deep snow. Sane says the fumes will follow the town stairs down. The drivers have taken payment to move the kennels and the diggers are still sleeping below.
 ### The First Bare Patch
 above the chimney line | 4 | 2
-We find fresh sulphur where heat from the ground melts snow. It snowed last night, so climb the ridge before the sun reaches it and put a black stick in each bare patch. You can claim the first tray from any new seam we work this winter.
-- Black sticks from last winter are coming up through the thin crust.
-- One warm patch moves uphill as the snow settles behind it.
-- A rival party have spread hot kitchen ashes over the safest approach.
+The town needs sulphur to smoke the winter bedding. Find where the snow melted overnight and mark each patch before the sun gets up. Leave the dog graves clear or the drivers won't haul for us. Take the first tray from a new seam.
+- Last winter's stakes rise through the crust. A widow recognises her husband's claim by the knots.
+- One warm patch moves. A kennel dog is digging up the team it used to lead.
+- A rival has scattered hot ash to hide the place where his father sank through.
 ### Boots for the Lead Pair
 at the dog ceiling | 2 | 1
 Our two lead dogs came home with sore paws. Crawl under the shed roof while the team sleeps and fit them with felt boots. If the boots stay on for a circuit of the stair we'll buy a set for every dog you handle.
@@ -1275,10 +1275,10 @@ Law: Set aside the little bulbs for planting and pay the cook in broken roots. D
 Now: Roku has promised the shoulder porters a thousand meals during the autumn rush. Only Asa's young planting can fill the order. Her sons have quit the carrying line to sit over the roots with their digging poles.
 ### The Tangled Vine
 along the chestnut path | 3 | 1
-We won't be able to find our root vines among the chestnuts once the leaves fall, and they're already turning. Tie straw round every stem thicker than your thumb. Wherever you find two roots growing together, the smaller one is yours.
-- A pilgrim has tied identical straw bands to mark his way home.
-- The thickest vine runs through the sleeve of a sleeping porter.
-- Wild pigs follow the smell of the fresh straw to the marked roots.
+Tie straw round the thick yam vines before the leaves fall. The porters who carried our fathers to Ise eat free here tomorrow. If two roots share a hole you can take the smaller one for your own people.
+- A pilgrim tied the same knots on his way up. His blind mother follows them home by touch.
+- A porter has put his sleeve round the fattest vine. He claims the meal his father never collected.
+- Pigs nose out each marked root. Their keeper offers to lead them off for a ride to Ise.
 ### Dig Round the Stone
 above the homeward road | 5 | 2
 We found a yam as thick as a thigh under the stone where pilgrims set their porters down to rest. Dig in from the woods and ease it out between stops. If the yam comes out whole the cook will put your name above the counter.

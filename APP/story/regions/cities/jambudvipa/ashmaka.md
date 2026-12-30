@@ -1,7 +1,7 @@
 # City
 name: Ashmaka
 size: town
-trades: Buy a pair of iron shod knee cups or sell the right to tell the story of your crossing.
+trades: Iron cups on your knees get you across. Tell it well and the Brothers may buy your crossing twice.
 
 # Places
 - The Kneeling Street | Two parallel rows of dents lead up to a row of smiths sitting cross legged. For 2 CC they beat a cup to fit each knee.
@@ -36,7 +36,7 @@ With: The Hollow Caps | A smith can tell the singers which way a man went down f
 - The clerk below the street calls out the name of a mule and six men answer.
 - A singer is trying to rhyme the name of a new rivet with the cry of a bereaved aunt.
 - The broth on the bottom step has set hard enough to take a heel print.
-- A woman carrying her husband's cups has stopped to put them on her elbows.
+- A woman on her knees has overtaken the priest explaining why she must crawl.
 
 # Schemes
 ## The applause underfoot

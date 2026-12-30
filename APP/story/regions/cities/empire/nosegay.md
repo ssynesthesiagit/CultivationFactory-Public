@@ -19,8 +19,8 @@ trades: Buy a chest that keeps out camphor or sell the last breath of wind off t
 # Powers
 ## The Clay Dowries
 a keepers' guild | sealed clothing storage | Qiu Xilan | 2
-The keepers bury each chest up to its lip and plant a row of leeks between neighbours. Anyone who digs across a boundary leaves the kitchen short of leeks. The cook reports the loss to the families at breakfast.
-Secret: Qiu needs Yu to let her draw clean air straight down the stair into her new vault. She has borrowed the price of the pipes from three brides and is sending them to ask him about delivery every morning.
+The keepers bury each chest up to its lip and plant a row of leeks between neighbours. Anyone who digs across a boundary leaves the kitchen short of leeks. The cook reports the loss to the families at breakfast. Brides call on Yu about the pipes.
+Secret: The Qiu chest makers borrowed from three brides for the pipes. Their fathers hold the stair leases the family needs to buy the air office. Each morning call on Yu gives him a chance to grant a draught before the weddings.
 Against: The River Lungs | The sail men charge by the chest even when one breath serves a whole vault.
 With: The River Lungs | Only the stair can clear a chest of a previous tenant's perfume in time for a second letting.
 
@@ -32,11 +32,11 @@ Against: The Clay Dowries | Their new pipes would take the wind out of the upsta
 With: The Clay Dowries | The keepers lend stone weights for the sail whenever the wind turns inland.
 
 # Goings
-- A prince's secretary is counting leeks before he lets his master sign a receipt.
-- The onion cook has refused a cutter who wants a certificate of dinner without eating.
-- A sailor has had both ears copied and is waiting to hear which sells first.
+- A witness with a blocked nose gives back his fee. Nobody asks him to smell again.
+- Wood claims the river wind. A licensed Air pupil tests the vault with a sprig of mint.
+- A sweeper dusts the shelf for camphor in a room built to keep it out.
 - Two brothers have tied their evidence sleeve into a bow that neither can reach.
-- A bride has brought a spade and a little stool for the root to grow round.
+- To praise a chest, ask the bride if she has brought it yet.
 
 # Schemes
 ## The wind in the clay

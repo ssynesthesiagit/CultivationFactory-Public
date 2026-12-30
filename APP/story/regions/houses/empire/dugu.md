@@ -3,7 +3,7 @@ name: Dugu of the Open Gate
 order: clan
 size: great
 line: Anyone can dine with the Host, even a man who's come to kill him. Ten of them are buried uphill.
-creed: We feed whoever walks in. We took the gates off our hall so a man with a grudge can come right up to the table. That's where you'll learn to wrestle. Soon you'll be strong enough to lift a man in armour over your head between the benches. Mind the soup. Some of us are still eating.
+creed: Lower Earth. That's us. Ask a gentleman where a wrestler eats and he'll point to the yard. We took the gates off. Now his lordship eats out here too. Give him a cake. If he goes for his sword, lift him high enough to clear the benches. Mind the soup.
 law: Let every newcomer eat before you ask their name.
 trial: Start at the foot of the long table. You've one evening to get past everyone seated there and reach the head. Swear to the Dugu and you'll get an apricot silk coat, a mattress in the hall and the right to receive guests.
 host: a tall woman with a boxer's ears and a magnificent singing voice
@@ -22,32 +22,32 @@ wants: beasts
 Grandfather Wei Jintong | A man of ninety in a blue wedding coat. He sits under a great fig tree listening to people who would like to marry into the house. | He brought the Host's daughter down the mountain when she left. He knows which of the suitors she has sent to find out how many of the old families would follow her.
 Above the free bridge on the road from Qianjie the houses have their backs to the mountain. Their front rooms open into a single paved yard where travellers can sleep under the awnings of seventeen families.
 - On the morning after a feud ends the two families come down to breakfast and the neighbours take the barricades out of their street.
-- When the weather closes the pass the fur dealers spread their best skins under the sleepers and take their payment in stories from the road.
+- Every year the gate captain oils the hinges in a box and reports both gates standing open.
 - A bride coming up from Qianjie may stop at any house in the yard and send a message home in private before she goes on.
 
 # Places
 - house | Dugu of the Open Gate | A single roof of yellow tiles covers the summit. Between the pillars where the gates once hung one can see a table laid for dinner all the way to the far cliff.
 - start | The Seventeen Awnings | The inn occupies the whole south side of the yard. Each family keeps one guest bed here and takes its turn to sit up with late arrivals.
-- gate | The Foot of the Table | The lower end of the long table comes down the steps into the yard. Candidates wait here with their sleeves bound tight while the first diners take their seats.
+- gate | The Foot of the Table | The table begins in the road. Set your heel against the Earth peg before you lift a guest. The slope has carried off men with better manners.
 - market | The Mule Wedding | Breeders lead their great mountain beasts round the fig tree in bridal harness. A buyer takes the reins and a loud crowd follows to see how far the beast will go.
 - hall | The Hall of Ten Thousand Guests | Halfway up the long table a gap between two leaves gives the clerk room to pass out the duties. During a hearing the judge stands in the gap with the disputants on either side.
-- mat | The Wall of Coats | Mattresses lie beneath the travelling coats of those who came to dinner and stayed for life. A new hand sleeps under the coat of the guest who last died here.
+- mat | The Wall of Coats | New hands sleep under the coat of the last guest who died here. A rank coat entitles its wearer to the same mattress as a mule boy.
 - books | The Books of Peace | Along a gallery above the table the settlements of seventeen families lie open for their grandchildren to read. The signatures grow steadier as the years go by.
 - chamber | The Room under the Bench | For fifteen merit a retainer may lie under the Host's own bench and follow the rise and fall of his breath until theirs is deep enough to shake the boards.
 - ring | The Broken Benches | A square of beaten earth lies between the pillars that held the great gates. Splintered benches from the year's bouts stand on end round the edge to keep spectators back.
 - yards | The Porters' Stair | A stair of a hundred shallow steps leads from the last bend of the road to the hall. Retainers learn to fall here with a full pack and a passenger.
-- kitchen | The First Mouthful | The first ovens stand so near the road that a traveller can reach in for a hot cake without dismounting. At dinner the carvers work their way uphill beside the table.
+- kitchen | The First Mouthful | A rider can take a cake hot from the oven. At the far end the Host tastes the pork that comes up from the Open Bowl and sends it straight back down.
 - more | The Free Bridge | A white stone bridge crosses the river below the yard. On the bank lie the two great doors that once spanned it, each still wide enough to drive a cart across.
 - more | The Guests' Terrace | Ten fine tombs look down on the head of the table. Every morning the Host's own kin carry up breakfast for the people who tried to kill him.
 
 # People
 - host | Dugu Shuangyan | The Foot of the Table | A tall woman of fifty-five with thickened ears. Her voice carries the last verse of the evening song all the way up the mountain. | She has heard her elder sister singing the answer from across the river. She wants to send a new hand down to learn which of the brothers her sister fears.
-- clerk | Dugu Zhikai | The Hall of Ten Thousand Guests | A young man of twenty-four with a broad red face and the clean cuffs of a very quick writer. | He has sold the duty of sitting beside the Host to a merchant who wants a title. The merchant means to announce his purchase at dinner. The clerk needs somebody to buy it back.
+- clerk | Dugu Zhikai | The Hall of Ten Thousand Guests | A young man of twenty-four with a broad red face and the clean cuffs of a very quick writer. | He paid the ward officer to clear the bridge for a merchant. The Host has bitten into the beggars' pork. He needs to buy the man's seat back before the guests arrive.
 - judge | Dugu Pingsu | The Hall of Ten Thousand Guests | A woman of eighty with a great fall of black hair. She has a bench brought for anyone who has walked from the valley. | Her people held the last toll house. She has been paying back the families of murdered travellers out of her dowry and needs the last toll book to finish.
 - inn | Wei Cuilan | The Seventeen Awnings | A widow of forty-nine with a gold tooth. She moves sleeping guests into the shade without disturbing their dreams. | She has kept her father's wedding bed for the Host's daughter all these years. She fears the brothers will recognise their sister by where she sleeps.
-- mate | Du Yongnian | The Wall of Coats | A shy wrestler of twenty-two with a neck wider than his face. He makes space for other people's elbows at meals. | His people want him to break the arm of the man who beat his father. He wants a posting on the bridge to warn the man away.
-- mate | Jiang Ruxi | The Wall of Coats | A woman of thirty-five with a singer's clear voice and the short nails of a woman who works dough. | Her mother came up the mountain for one meal and stayed. She wants help finding the coat whose lining holds the deed to their house in Qianjie.
-- mate | Lou Sanchun | The Wall of Coats | A former mule boy of eighteen with a long straight back. He walks in his sleep and always heads downhill. | He carried a fugitive over the pass for the price of a mule. He wants the fugitive taken into service before the bounty hunters reach the yard.
+- mate | Du Yongnian | The Wall of Coats | A shy wrestler of twenty-two with a neck wider than his face. He makes space for other people's elbows at meals. | His kin have leave for revenge. He wants bridge duty so he can feed the man first. His father says he'll take the broken arm out of him instead.
+- mate | Jiang Ruxi | The Wall of Coats | A woman of thirty-five with a singer's clear voice and the short nails of a woman who works dough. | The Qianjie deed is in a coat lining. Her mother wants it left there. A woman without an address gets to stay here till somebody can name her street.
+- mate | Lou Sanchun | The Wall of Coats | A former mule boy of eighteen with a long straight back. He walks in his sleep and always heads downhill. | He carried a fugitive for the price of a mule. Now he wants the man entered as a bearer. The bounty men never look under the poles.
 - master | Dugu Hequan | The Broken Benches | A big man of sixty with a deep cleft in his chin. His hands are gentle enough to lift a moth by the wings. | He broke the Host's daughter's wrist when she went for her father. He wants somebody to teach her the escape from that hold before she comes back.
 - master | Dugu Lianpo | The Porters' Stair | A woman of seventy-two with the build of a gate pillar. She carries two passengers up together whenever the road is busy. | Her brother has begun charging people to be carried. She needs a pupil he has never seen to travel up from Qianjie and catch him taking the money.
 
@@ -88,7 +88,7 @@ The Host rises when {name} approaches and waits until they are seated to sit aga
 The Foot of the Table | Way of the Drunken Master | 13
 She fills a cup to the brim and gives it to a pupil on the lowest step. As she trips them from behind she shows them how to follow the wine back to their feet.
 Takes: Somebody who fell among the diners and came up holding a stranger's bowl the right way up.
-Says: "That was a beautiful fall. Now we shall see whether you can do it sober."
+Says: "Lower Water runs under the table. Fetch my cup while you're there."
 Forbids: Pretending to be drunk to get a guest to speak freely.
 Leaves: She fills the pupil's last cup with water and asks them to find their own way down the steps.
 
@@ -96,7 +96,7 @@ Leaves: She fills the pupil's last cup with water and asks them to find their ow
 The Broken Benches | Way of Wrestling | 14
 He shows a pupil where a guest puts their weight when they rise from a bench. A touch under the elbow at the right moment can seat the heaviest man at the table again.
 Takes: Somebody who stopped a fight without making either fighter lose face before their people.
-Says: "You gave him time to think he had sat down of his own accord."
+Says: "See how neatly a prefect sits when you fold the rank out of him."
 Forbids: Holding a guest down after they have asked to go home.
 Leaves: He bows from the waist and puts both hands behind his back to let the pupil walk past him.
 
@@ -104,7 +104,7 @@ Leaves: He bows from the waist and puts both hands behind his back to let the pu
 The Porters' Stair | Way of the Brute | 12
 She has a pupil carry her up one step and put her down again without a jar to her knees. Each morning she adds another step until the pupil can run the whole stair.
 Takes: Somebody who went down a second time for an enemy too hurt to climb.
-Says: "I shall be a great deal heavier tomorrow. You may eat at my end of the table tonight."
+Says: "The pay clerk reckons me at a mule and a half. Pick up the half first."
 Forbids: Taking payment from anyone who needs carrying up the mountain.
 Leaves: She carries the pupil to the bottom of the stair and waits to see which way they go.
 
@@ -112,7 +112,7 @@ Leaves: She carries the pupil to the bottom of the stair and waits to see which 
 ## A bench for two widows
 The Hall of Ten Thousand Guests | 4 | 1
 To take charge of a bench, seat the widows of two brothers who killed each other over a field. Both must eat and both must leave in peace before their sons come in from the harvest.
-- The elder widow has brought the deed to give to the other. Her sons have already sold the field to pay for the funeral.
+- Both women are Metal by widowhood. Each brings a knife to cut the field out of the same barley cake.
 - The widows wish to share a house. Their sons have hired a wrestler to carry the younger one home before she can agree.
 - One widow has put poison in her own cup. She means to have the other widow hanged for her death and calls for a toast.
 - A third woman comes in wearing mourning for both men. She owns the field and wants the harvest delivered to her house.
@@ -120,7 +120,7 @@ To take charge of a bench, seat the widows of two brothers who killed each other
 ## A welcome for the toll keeper
 The Free Bridge | 7 | 3
 To sit at the family table, bring the last keeper of the old toll road across the bridge to dinner. Seventeen families have sent people to hear him account for the travellers who disappeared on his watch.
-- He wants to name the cousin who ordered the killings. That cousin's grandsons stand at the bridge with bows.
+- The road keeper has put his last toll on his own head. The families quarrel over who gets to pay it.
 - The families have agreed to forgive him if he brings their dead home. He can show them the pit only while the water is low.
 - He comes with a prisoner who has spent sixty years paying off a toll. The old man begs to be carried to his own village first.
 - The keeper's daughter has taken his place in the litter. She means to answer for him while he flees downriver.
@@ -160,21 +160,21 @@ The judge seats the accused at the narrow end of the table facing the person the
 ## The coat that came down
 The Wall of Coats | 3 | 1
 An old guest has died and his coat came down from the wall today. The steward gives a dead guest's bed to his nearest relation. {master} asks {name} to find the old man's family before a stranger gets the bed tonight.
-- He is alive in the fever room. His sons have taken the coat down to persuade the steward to release their inheritance.
+- A village claims him as father by a famine adoption. The steward needs to know which house fed him first.
 - He was the last of his line. The woman who mended the coat every winter wants to be named his widow before the bed goes.
 - His people have come for the lining alone. He stitched the names of the men who sold their village into the hem.
 
 ## An invitation to the terrace
 The Guests' Terrace | 5 | 2
 The family of a man who tried to kill the Host have come to move his grave. {master} asks {name} to get them to breakfast before the Host's sons go up with swords to defend the tomb.
-- The visitors have brought an empty coffin for the son who killed him. They will carry it into the hall unless he apologises.
+- The dead man won a title after death. His kin must feed every commoner on the road before they may carry him past.
 - The dead man's wife wants him beside her at home. The Host's sons buried their mother's jewels with him to keep them from a creditor.
 - The visitors are his former employers. They want the contract for the killing back before the family discover who signed it.
 
 ## A place for an old enemy
 The Seventeen Awnings | 3 | 1
 A dying road captain wants one night under the awning of the family he fought for thirty years. {master} asks {name} to secure him a bed there before his own sons come to take him away.
-- The youngest woman there is his daughter. Her mother will risk the scandal of saying so if the captain gives her his name.
+- He knows the old password for shelter. His sons have bought the right to change it from the road office.
 - He has hidden the money from the last toll under that bed. His sons want it to pay the people he robbed.
 - He wants to die where his first wife died. Her brothers have promised the same bed to the man she chose after she left him.
 
@@ -182,7 +182,7 @@ A dying road captain wants one night under the awning of the family he fought fo
 ## Feed the men in irons
 The First Mouthful | 2 | 1
 Six prisoners have come up the road in irons with a magistrate. His clerk won't pay for their food until he's gone through their names at the stairs. Get all six something to eat before he even starts reading the list.
-- The clerk has put his brother's name on the list to collect a seventh allowance. He needs one man to answer twice.
+- The magistrate's clerk takes a copper for each prisoner fed. Slip him six and he'll read the family trees first.
 - The prisoners are fasting until the magistrate tells them why they were taken. Their wives have brought the food themselves.
 - One man cannot eat with his hands bound behind him. The guard lost the key in a wager and wants the irons kept out of sight.
 
@@ -196,14 +196,14 @@ A bride's mule came into the yard alone with the wedding coat across its back. F
 ## Clear a path to breakfast
 Everybody's Yard | 5 | 2
 Two families agreed last night to end their feud at breakfast. Armed men have filled the yard between their awnings. Bring the two grandmothers together before the young men wake and see who is outside.
-- The men are hired guards owed thirty years' wages. They will let the women pass once somebody pays them off.
+- Each grandmother has brought a warrant of revenge for the other. Justice sent the same man to witness both.
 - The men are sons cast out for marrying across the feud. They want their children entered in both registers before the peace is signed.
 - The men have come to arrest a grandmother for murder. Her opposite number offers to take her place if the warrant is read aloud.
 
 ## Carry the wounded guest down
 The Porters' Stair | 4 | 2
 A guest has asked to be carried home after losing a bout. His host wants him kept until he can walk out proudly. Get him to the bridge before his family come up to free him.
-- The guest is the only witness to a killing in the ring. The killer waits at the bottom of the steps with his brothers.
+- His family hired him out as a back. If he walks they can hire him out again tonight.
 - The guest has a broken back. The physician needs a door to carry him flat and the nearest doors lie across the bridge.
 - The host owes the guest his life. He swore to keep the man here until the bounty on his head was withdrawn.
 
@@ -298,6 +298,6 @@ Its rule: The tenant must leave a clear way from the stair to the empty chair ev
 - The eldest brother plans to show the Host a finished grave and tell him his daughter died on the way home. He will bury the digger in it once the work is done.
 
 # Corners
-- In the shade of the fig tree a marriage broker lets nervous suitors practise their greetings on his sleeping dog.
+- At the last oven a woman prints the word guest on cakes for people who cannot say it.
 - Beneath the bridge two old toll keepers play at dice on the flat stone where they used to count the money.
 - On a ledge beside the awnings a traveller has carved a map of the road home deep enough to follow by touch.

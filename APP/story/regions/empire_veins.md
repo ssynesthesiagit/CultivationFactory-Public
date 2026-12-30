@@ -7,35 +7,35 @@ Last come the place itself and the person who has a reason to come looking.
 Xiazhou | 7 | beside the racks where the umbrella makers test their work
 Signs: Rain leaves a dry stripe on a dog. | The stripe passes over a ditch without a drop falling in it. | Follow it under the racks to a patch of powdery earth.
 About: Until the works closed, hundreds of open umbrellas hid the one strip of ground where rain never falls. Sit in the dust and each breath lays a cool spray inside your cheeks that takes away your thirst.
-Trouble: Fei Lan, a paper maker, comes to find out why umbrellas that passed the test here leak in town. Help her test the rest outdoors before she loses her contract and she will keep the racks standing over you.
+Trouble: Fei Lan, a paper maker, has orders to supply rainproof umbrellas for the bridal train. The groom's steward picked this rack for the test and wants her to sign first. Test the rest outdoors before she loses the contract and she will leave the racks standing over you.
 
 ## The Sixth Colour
 2 | body | hidden
 Changping | 12 | below the bend where the five streams of dye run together
 Signs: A washerman has one purple arm. | Purple handprints climb the bank from a stretch of brown water. | Rub the mud off the lowest print to uncover a ledge of violet stone.
 About: Nobody has dared sit in a stream of dye that eats through a pole in a week. On the violet ledge each breath brings a rush of blood to your hands until you can feel the weave of silk through gloves.
-Trouble: Guo, the washerman, comes back to scrub his arm before his wedding. Bring oil and bran to lift the stain and he will tell his mates it came from a torn sack of dye.
+Trouble: Guo, the washerman, has been promised a seat with his bride's kin if the colour comes off. Her brothers know the mark of a working back. Bring bran and oil and he will tell his mates it was a torn dye sack.
 
 ## The Fallen Column
 1 | soul | hidden
 Wufeng | 6 | over the lip of the bowl above the charcoal yards
 Signs: Soot falls on only one side of the hill. | A column of smoke bends flat as it clears the rim. | Follow its shadow to a bare oval in the heather.
 About: The smoke hides the hollow from below and the wind blows climbers off the rim before they see it from above. Lie in the heather and breathe until you can hear the tiny catch in a man's voice when he lies.
-Trouble: Shen Yi, a tea grower, comes to trace the smoke that killed her bushes. Find the guilty charcoal burner and she can claim damages without sending a magistrate up the hill.
+Trouble: Shen Yi grows tribute tea. A charcoal burner owes her for bushes killed by smoke. Find him and she can settle before the magistrate comes up. He gets the ground if she misses a picking.
 
 ## The Reed Mattress
 3 | qi | hidden
 Tinglu | 18 | along the ditch where flute cutters throw crooked reeds
 Signs: One bundle floats against the current. | Cut ends draw water in and spit it out together. | Roll the bundle aside to expose a flat stone with a hole in the middle.
 About: A buffalo broke through the mat of reeds this morning and exposed the stone for the first time since the cutters settled here. Sit over the hole and a single cool breath runs all the way up your spine to your nose.
-Trouble: Wen, a rice farmer, comes with a spade to clear the ditch before his paddy dries. Help him cut a side channel and he will leave the reeds to grow over your seat again.
+Trouble: Wen's water turn runs from the first cock till the post drum. The rice is drying and the post has hired a drummer with a fast mule. Help him cut a side channel and he will grow reeds over the seat again.
 
 ## The Narrow Country
 1 | body | hidden
 Sanhui | 9 | along the wall that keeps the two rivers apart
 Signs: Two sentries fish with the same line. | It runs between the stones and comes up dry in the middle. | Pull up the loose coping where the line goes slack.
 About: The guards on either bank shoot at anyone climbing high enough to see the strip of turf inside the wall. Stretch out there and each breath opens your ribs wider until you can hold enough air to swim under the wall.
-Trouble: Du Fang, a sentry, comes to pass a note to her brother on the other bank. Take his watch so they can eat together for the first time in a year and both will look away when you climb.
+Trouble: Sentry Du Fang wants to dine with her brother across the water for the first time in a year. The fort lets kin relieve each other. Stand his watch as a cousin and both will overlook the climb. She has a family tree ready to recite.
 
 ## The Light Load
 2 | qi | hidden
@@ -70,7 +70,7 @@ Trouble: Cai Min, a widow denied her mother's land, comes to count the rings on 
 Wuying | 5 | beside the trench where the lamp wardens empty their pans
 Signs: A duck comes out black and sleek. | Drops of oil run off its back in hard little balls. | Sweep the balls from the bank to uncover steps of packed wick ends.
 About: The wardens rake the surface for sparks and leave the foul sludge at the bottom alone. Breathe the sesame scent at the foot of the steps and even a stiff knee bends as smoothly as a freshly oiled hinge.
-Trouble: Luo, a night watchman, comes to steal enough oil to keep his lane lit through an inspection. Help him skim a potful before dusk and he will turn his lamp away when you go down.
+Trouble: Luo's lane won a prize for thrift. They cut his lamp oil by the amount he saved. Skim him a pot for the inspection at dusk and he will turn his lamp away when you go down.
 
 ## The Plumb Line
 3 | body | hidden
@@ -84,7 +84,7 @@ Trouble: Bai Xiu, a dismissed apprentice, comes to prove she built straight. Han
 Luoyan | 20 | by punt to the marsh where the goose catchers set their nets
 Signs: A goose sits through the whole summer. | Her nest rides high even when she leaves it. | Look beneath the straw for a white knob on a sunken log.
 About: The catchers come only for the autumn flight, when a thousand geese hide the log. Cup the white knob in both hands and one breath sends enough warmth up your wrists to dry your sleeves.
-Trouble: Hu, a poultry keeper, comes carrying eggs from a nest his dog wrecked. Slip them under the sitting goose while she feeds and he will move his autumn nets to the next creek.
+Trouble: Hu's dog wrecked the nest. The clutch belongs to a widow whose goose eggs count towards the levy. Slip them under the sitting goose at feeding time and Hu will shift his autumn nets to the next creek.
 
 ## The Ninth Customs House
 2 | soul | hidden
@@ -98,7 +98,7 @@ Trouble: Ma Ning, a shipowner facing ruin, comes to prove her family paid duty t
 Jiubao | 37 | behind the empty forts on the sheltered side of the road
 Signs: Horses sweat in a crosswind. | Snow melts in the shape of a long sleeve. | Dig at the cuff to find a felt flap pegged to the ground.
 About: A drift buried the supply tent while the garrison marched south, and only this morning did the thaw reach the flap. Breathe beside the barley sprouting from frozen sacks and heat runs from your bones until the frost steams off your coat.
-Trouble: Qiu, the paymaster who left the wages behind, comes with a shovel and a mule. Help him get the chest back to the fort before muster and he will swear the rest of the stores went south with him.
+Trouble: Qiu has a mule and a shovel for the pay chest he left on retreat. His men elected him to carry their petition against himself. Get the chest to the fort before muster and he will swear he took the other stores south.
 
 ## The Uphill Spill
 2 | body | hidden
@@ -121,7 +121,7 @@ Huangjing | 19 | across the Dust to the bone dealers' camp
 Host: Yu Qin | clan | 8 | Her sons watch from the eye sockets of a skull the size of a cottage.
 Seat: rent 3 GT a day | Pay in weighed gold before entering. Her sons seize a trespasser's pack against the fee.
 About: Ribs arch over sand fine as flour. With each breath you feel the shape of the great animal more clearly until you know where its feet once fell.
-Trouble: Tang, a bone dealer down to his last mule, comes hunting for a second skeleton. Mark the direction of the animal's tracks and he will hide you under his empty panniers on the way in.
+Trouble: Tang sold the first skeleton to an examiner as the bones of a beast unknown to the schools. The examiner needs a mate before he dare publish. Mark the tracks and ride under the bone dealer's empty panniers on his last mule.
 
 ## The Load Shelf
 1 | qi | held
@@ -129,7 +129,7 @@ Qianjie | 4 | up the freight stair to the first cloud bank
 Host: Old Zeng | crew | 4 | Porters stack their loads across the mouth of a recess.
 Seat: service | Take a sick porter's load the last hundred steps. Freeloaders have their baggage sent back down.
 About: Cloud gathers on a shelf of rough granite. Lean in and breathe until a cool belt of damp circles your waist and takes the strain of your pack off your back.
-Trouble: Meng Li, a porter, comes to fetch her father's coffin before the morning traffic fills the stair. Find six strong backs to help her and she will leave the recess unguarded for the descent.
+Trouble: A porter may carry her father down the stair for nothing. The guild charges her a day's wage for stopping. Find Meng Li six strong backs for his coffin before morning traffic and she will leave the recess open on the descent.
 
 ## The Seed Pan
 4 | qi | held
@@ -137,7 +137,7 @@ Luzhen | 26 | down the inner rim of the Lotus Caldera
 Host: Su Lan | sect | 21 | Her disciples pole iron boats round a single pan of boiling mud.
 Seat: rent 24 GT a day | Buy a season's medicine for a burnt picker. The boats tow trespassers out on the end of a chain.
 About: Lotus seeds leap out of the mud and burst overhead. Under a shelter of iron leaves one breath brings sweat out through the thick skin of your heels.
-Trouble: Gao, a grower whose entire crop boiled in the mud, comes looking for a seed that survived. Lend him a long spoon and a shield and he will take you back in his boat under the empty seed trays.
+Trouble: Gao's crop boiled in the mud. The grain office wants a live seed as a sample before it will issue fresh stock. Lend him a long spoon and a shield. His empty seed trays will cover you on the boat back.
 
 ## The Vacant Shrine
 2 | soul | held
@@ -145,7 +145,7 @@ Heshan | 10 | up the hill of temples endowed by rival cooks
 Host: Mo Jin | hermit | 7 | He sleeps in the doorway with a cleaver under his head.
 Seat: service | Cook a meal both guilds will eat together. He locks intruders in the pantry until the cooks agree on a fine.
 About: A hollow in the altar holds the scent of every offering. Breathe slowly and you can tell which dish a guest misses most from home.
-Trouble: Pan Yu, a cook, comes to smell the dish her father died before he could teach her. Bring her a bowl from the rival guild's table and she will pass you off as her kitchen hand.
+Trouble: Cook Pan Yu needs the smell of the dish her father died before teaching her. The rival guild serves it at his memorial under the name of a living cook. Bring a bowl from their table and go in as her kitchen hand.
 
 ## The Chest Boards
 1 | body | held
@@ -153,7 +153,7 @@ Zhangmu | 13 | along the forest track to the camphor seasoning sheds
 Host: He Rong | clan | 4 | Her daughters keep three great saws moving across the approach.
 Seat: rent 1 GT a day | Pay towards a poor bride's chest. Uninvited guests leave their best coat as a wedding gift.
 About: The camphor planks bend into deep curves as they dry. Lie along one and each breath draws a satisfying crack from another joint in your spine.
-Trouble: Wu, a widowed carpenter, comes for a board wide enough to make his wife's coffin in one piece. Help him turn the bottom plank and he will pile the offcuts high enough to hide you.
+Trouble: Wu needs one board the width of his wife's coffin. Her clan will count each joint as a repair and say the widowed carpenter buried her in a used box. Turn the bottom plank with him. He will hide you behind the offcuts.
 
 ## The Stone Escort
 3 | soul | held
@@ -177,7 +177,7 @@ Wanghai | 12 | along the cliff to the last royal lookout
 Host: Lu Shan | hermit | 15 | He keeps a hawk on the path and a bow across his knees.
 Seat: bout | Hit a tossed copper before it falls below the cliff edge. He cuts the bowstrings of intruders and drives them off.
 About: A stone seat faces the route of the missing ship. Breathe into the wind and the horizon draws close enough to see men knotting ropes.
-Trouble: Song Ai, a pilot, comes looking for the patched sail of her overdue family boat. Give her the seat at dawn and she will show you the path up the cliff below the hawk's perch.
+Trouble: Song Ai wants the dawn seat to look for her family's patched sail. At noon the insurers will burn a little copy of the boat and pay her as sole survivor. Give the pilot her turn and she will show you the path below the hawk.
 
 ## The Divers' Table
 1 | body | open
@@ -201,7 +201,7 @@ Chiyang | 5 | across the river from the Sun family's training ground
 Days: 2 | in the Season of Spring Equinox, during the public bouts
 Seats: 6 | The first fighter beaten in each class names a spectator to take a seat.
 About: Red clay carries the stamp of every foot across the river. Sit barefoot and breathe evenly. You feel the instant a fighter commits to a blow.
-Trouble: Sun Pei, a boxing teacher, comes to see why her brother keeps falling at the first blow. Watch his rear foot for her while she studies his hands and she will ask him to name you for the bank.
+Trouble: Sun Pei's brother falls at the first blow whenever a Sword pupil visits. The boxing teacher suspects a paid courtesy. Watch his rear foot while she studies his hands and she will ask him to name you for the bank.
 
 ## The Ink Flowers
 3 | soul | open
@@ -217,7 +217,7 @@ Hanwan | 14 | out on the bay along the palace ice road
 Days: 3 | in the Season of Greater Cold, when the first blocks leave for the palace
 Seats: 10 | Each cutting gang draws lots among those who hauled its first block ashore.
 About: The exposed ice has long red hairs trapped inside it. Sit with your heels on the cut and breathe out until your toes turn hot inside your boots.
-Trouble: Luo Jin, an ice cutter, comes to prove a costly block split after it left her gang's hands. Match the broken edge to the cart's iron rail for the pay clerk and she will put your name in the draw.
+Trouble: The court likes its ice whole. The pay clerk has charged Luo Jin's gang for the split block and sent both halves to dinner. Match the break to the cart rail before they melt and the cutter will enter you in the draw.
 
 ## The Mast Cradles
 2 | any | open

@@ -17,7 +17,7 @@ Seen: She puts a stone in the cup and asks a new hook hand to tell her the insta
 Seen: When he nods she lets go. The stone drops straight through the net and the cup stays where it was.
 Cover: She sorts what the rich drop from the upper rungs and can catch a purse by the string in thick fog.
 Knot: She has the first catch. Her partner Ye can tell her which part of a falling load is going to hurt somebody.
-Wants: Find the owner of a cup with a deep dent on the inside. It came down out of a gallery empty for years.
+Wants: A mate to hold the catch while she asks the ledge below if it will take a load. The ledge above said yes.
 Says: "People always tell you when they're ready. Listen for when they stop being ready."
 Knows: A net hung below the old audience gallery catches wax before it catches coins. The wax gives a night's warning of a large hearing.
 
@@ -27,7 +27,7 @@ Seen: A woman lets a stone go through a net above him. He points at a patch of b
 Seen: He puts the basket down against that patch and picks out a single cup with a crack too fine to see in daylight.
 Cover: The Hook Guild sends him first up a ladder after a rockfall. He has brought every partner home alive.
 Knot: He hears where the weight wants to go. Qu takes the first strain. He remembers hearing a man laugh when the toll house went over.
-Wants: Get him a hearing with the guild before they nail a new rung into the crack behind his cheek mark.
+Wants: A man who heard the laugh through stone. He needs to know which side of the wall the collectors were on.
 Says: "That sound's your back next winter. Move the basket."
 Knows: The old hooks ring clear all the way down to the first loose bolt. Tap the top one before trusting a repaired run.
 
@@ -47,7 +47,7 @@ Seen: A customer argues over short measure. She spreads the grain on a blanket a
 Seen: He lets go in a hurry. The blanket settles across the yard with the grain spread evenly from hem to hem.
 Cover: She can divide a sack between forty nosebags without going back to the scales. Mule men hire her for the long trains.
 Knot: She spreads the weight after Ding turns it. She sent her first summons to Luo in a feed sack sewn shut with old rope.
-Wants: Borrow forty empty nosebags for a trial with gravel. She is afraid the old class has lost the trick of sharing.
+Wants: A pinch from each survivor's feed sack. She means to make up the teacher's share down to the last husk.
 Says: "You can have the light corner. You'll have to go wherever it goes."
 Knows: The beasts refuse grain from the trough nearest the cliff before a stone comes down. Their teeth pick up the shaking through the wood.
 
@@ -67,6 +67,6 @@ Seen: A trader asks for the trick. Wen takes him upstairs and makes him spend th
 Seen: That evening the trader sits down too quickly. Every boot in the room jumps and the stool sinks a finger into the floor.
 Cover: He matches boots by the way they land. Lady Zuo's guards pay him to settle disputes over identical pairs.
 Knot: He gives the weight back to the ground. Luo holds it for him. He knows whose chair went through the toll house floor first.
-Wants: Get the old collector who lives above the ford to lend him that chair for a lesson on the sand bar.
+Wants: A boot from the deep. He won't send anybody down after a man. He might after a good pair of boots.
 Says: "The last inch is where you pay for the whole mountain."
 Knows: The ford has a bed of packed felt under the busiest stalls. It will take a loaded wagon until the first stakes come out at dusk.

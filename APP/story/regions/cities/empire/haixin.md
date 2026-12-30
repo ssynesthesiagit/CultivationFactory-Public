@@ -19,8 +19,8 @@ trades: Bring a pearl to have its faults read aloud and its interest worked out 
 # Powers
 ## Cuttle Hands
 a drying guild | writing ink | Shao Zhiming | 3
-Members carry a flat stone in each pocket to press the sheets on windy days. The prison takes the first black of the catch. On lean mornings the petitions come out grey and the answers take a great deal longer.
-Secret: Shao needs Yin to certify a handful of small pearls as fit to pay his squid boats. He has saved the blackest sheets for her new book of faults and sent the boatmen to admire the binding at her desk.
+Members carry a flat stone in each pocket to press the sheets on windy days. The prison takes the first black of the catch. On lean mornings the petitions come out grey and the answers take a great deal longer. Yin gets ink black as a shut eye.
+Secret: The Shao boat families want the assay desk. Black sheets for Yin’s book of faults offer her a lifetime of ink for a good word about the small pearls. Shao’s squid crews are waiting at her desk for pay.
 Against: The Rolling Eye | The readers charge a full fee for each pearl in a handful.
 With: The Rolling Eye | They lend the dryers silver between catches on the strength of the prison order.
 
@@ -32,10 +32,10 @@ Against: Cuttle Hands | Poor ink lets a buyer rub out the most expensive faults.
 With: Cuttle Hands | The dryers supply black sheets for finding pale seams in a pearl.
 
 # Goings
-- A swimmer has written an apology up the wrong sleeve.
-- A squid boat is flying a judgement for a sail whilst the ink dries.
-- Two brothers are rolling their inheritance in opposite directions.
-- A prisoner has asked the bench keeper to turn her back on a recitation of his early verse.
+- Water keeps accounts below the tide line.
+- A clerk dries the fins of the tax fish cast in brass.
+- A buyer inks his own thumb before pointing out a flaw.
+- A pearl diver gives a sea beast its share. The boatmen charge her for the trip.
 - The desk sweeper is trying to sell a perfectly round pea to a tutor.
 
 # Schemes

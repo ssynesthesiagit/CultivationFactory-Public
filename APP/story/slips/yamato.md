@@ -14,7 +14,7 @@ Gives: Centerline Counter
 
 ## Crossing the Kitchen
 art | 3 | - | 86 | clan, hidden, library
-Outside: The cook keeps this green square among the floor tiles for anyone who needs to match the colour.
+Outside: A green tile from a castle kitchen. The cook asks which lord you hope to serve and which to get past.
 Inside: You cuff the boy at the chopping block and slide past him as he turns. The girl at the stove gets your other hand on her shoulder. She laughs and calls for the next pair to come in with full bowls.
 Gives: Crane-Step Combination
 

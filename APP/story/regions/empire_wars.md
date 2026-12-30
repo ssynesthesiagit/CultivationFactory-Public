@@ -5,10 +5,10 @@ has lost.
 
 ## The Salt Boats
 The Old Lock | 18 | 60 | 75 | Fighter off the salt boats, with a hooked pole | Captain of the salt boats, with one ear and a hooked pole twice their own length
-Before: Word has come down the canal that the salt boats are gathering above the third lock, and that they want the old one in Baizha. The Wet Rope is buying up lamp oil.
+Before: Word has come down the canal that the salt boats are gathering above the third lock, and that they want the old one in Baizha. The Wet Rope is buying up lamp oil. The salt factor has sent wicks cut to the length used at a wake.
 Eleven salt boats have come down the canal without lamps, and they want the old lock. Whoever has it has the one way into Baizha that no clerk writes down. The Wet Rope has asked the whole town to stand on the lock wall tonight, haulers, lock guards and grey robes side by side, and nobody is asked for papers.
-- Under the salt in the holds lie people, asleep and breathing, and the buyer who has paid for them lives in Baizha.
-- The Wet Rope drowned the captain's brother in this lock for a debt of nine taels, and has told nobody on the wall about it.
+- Under the salt lie people sold for arrears. The factor bought them. He wants the wake held tonight so the Audit will close their accounts before they step ashore.
+- The Wet Rope drowned the captain's brother here for a debt of nine taels. The factor has paid for mourning at the lock every year. This year the captain means to attend.
 - The boats are running from something that comes down the canal behind them, and this lock is the only gate they could shut on it.
 Held: The salt boats burned at the old lock, and the town has kept its gate. The canal will taste of salt for a week.
 Lost: The salt boats have taken the old lock. What comes in at night comes in past them now, and the Wet Rope pays them for every knot it ties.
@@ -25,11 +25,11 @@ Lost: The drowned garrison keeps a post on the dike now, and lets nobody by with
 
 ## The People of the Reeds
 The Tow Road | 10 | 55 | 60 | Half-spirit of the reeds, with green in the hair and a fishing spear | Eldest of the reed people, taller than a door, with a spear of black reed
-Before: Reeds stand in ditches along the tow road where there were none last week, in rows. The haulers sleep in the sheds now, with their hooks beside them.
+Before: Reeds stand in rows along the tow road. The haulers sleep beside their hooks. A girl from the marsh spent all morning at the gate asking where a guest should tie up her boat. The guard took her to the pens.
 Half a mile of the tow road is gone since last night, dug up to the clay, and reeds stand where the oxen walked. The reed people have never come this far out of the marsh. No grain gets by, so the sect and the haulers have called for everybody with qi and two feet.
-- When the road was widened in spring, the stones for it were taken from their graves.
-- Something is drying up the marsh behind them, pool by pool, and their children are already lying in the ditch beside the road.
-- A clerk at the Registry Hall sold them the land along the canal, with a seal on it, and then sold it to the haulers as well.
+- The paving came from their graves. The road office paid the full price for a disturbed nest. The eldest has brought the money back in a basket with his mother's bones.
+- The marsh is drying up. A mortal ditch man let them cut a channel to the road. He has lost his place and is still down there showing them how to shore it up.
+- A clerk at the Registry Hall sold them the bank under seal. His successor found the deed among the fish leases and quite properly let the dry ground to the haulers.
 Held: The tow road has been laid again, stone by stone, and the grain comes through. After dark the oxen will not walk on it.
 Lost: The reeds have the tow road. The grain goes round by the hills, four days longer, and bread costs a copper more in Baizha.
 
@@ -38,7 +38,7 @@ The Seventh Fence | 20 | 45 | 50 | Night reaper from above the fence, in a clean
 Before: The guards at the seventh fence are changed three times a night now. Somebody up there has learned to call them by their names, and it sounds like a list.
 All the seals on the seventh fence came off in the same hour. Those who cut the rice up there at night are walking down to the lit terraces with their sickles, in step with the drum. The sect has sent for everybody who can stand, its own and whoever comes up the stair, and asks for no names.
 - The harvest they cut is weighed every month, this month's was short, and they have been told to make up the weight.
-- One of them has remembered their own name, and has told it to all the others.
+- One has remembered their own name. At roll call the others answered to it too. Inside the fence a single wage is coming due for every hand that ever cut there.
 - Somebody on this side of the fence took the seals off by hand, one after the other, to get a single person out.
 Held: The night reapers were driven back above the seventh fence, and there are new seals on it. Some of those who drove them say that the reapers wept.
 Lost: The night reapers have cut the lit terraces down to the third, in one night and without spilling a grain. The fence stands two terraces lower now.
@@ -55,10 +55,10 @@ Lost: The Vermilion Audit has carried off the harvest of the lower terraces. The
 
 ## The Monks of the Empty Bowl
 Nine Stoves | 14 | 40 | 55 | Monk of the Empty Bowl, shaved and thin, with an iron alms bowl on a chain | Abbot of the Empty Bowl, who leaves no tracks in the mud, with an iron bowl as wide as a shield
-Before: People with handcarts come down the tow road from the hills. The monks of the Empty Bowl have been to their village, they say, and they were very polite.
+Before: People with handcarts come down the tow road from the hills. The monks of the Empty Bowl have been to their village, they say, and were very polite. At each door they asked how the headman liked his new roof.
 The monks of the Empty Bowl have come down from the hills. They ask at every door three times, politely, and then they take what there is, down to the stove. Two villages are bare already. Nine Stoves has sent for help to the sect, to the temple and to the Green Lamp, and has cooked for everybody who comes.
 - They have sworn to eat nothing before the whole world has eaten, and on the way the vow has turned round in them.
 - Whatever they gather goes to one who sits in their kitchen and grows, and the abbot has not seen the back wall of that room for a year.
-- The headman hid the grain of all three villages in his well, and sold it yesterday.
+- The headman hid the grain of all three villages in his well and sold it yesterday. The buyer sent him a ridge tile from the provincial store. The monks know whose roof goes on next.
 Held: The monks of the Empty Bowl went back into the hills and left their bowls in a row beside the well at Nine Stoves. Nobody there drinks from them.
 Lost: The monks of the Empty Bowl took everything in Nine Stoves, and thanked every house by name. The nine stoves are cold, and the children sleep in other people's barns.

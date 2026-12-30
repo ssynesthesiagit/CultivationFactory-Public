@@ -295,6 +295,6 @@ Its rule: If the old cow goes down on both knees at once the lodger must get und
 - The debt is real. At the ramp a man from the sledge yard waits to offer a shorter term if {who} will promise him a second pair of hands tonight.
 
 # Corners
-- In a hollow under the sledge road a barber shaves the drivers while they wait for the elephants to cool down.
+- Under the sledge road a barber keeps a bowl of water on the ground. A ripple means the elders have the floor.
 - At the blue paint stall the widows practise a family mark backwards for the far side of a boundary.
 - A woman on the lower stair rents out her shoulder to short people who want to speak into an elephant's ear.

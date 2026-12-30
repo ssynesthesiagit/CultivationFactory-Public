@@ -292,5 +292,5 @@ Its rule: Each year on the day of the six weddings the tenant sings all six brid
 
 # Corners
 - At the back of Jar Market a potter keeps a shelf of handles broken off during the first quarrel after a wedding.
-- Behind the gate a line of ants runs along the white flour that joins the seven guard houses before sunrise.
+- The seven guard houses sent their singer to the gate. A carrier outside knows a verse they lost.
 - Beside the baths a blind onion seller can name the well of each passing carrier by the squeak of the yoke.

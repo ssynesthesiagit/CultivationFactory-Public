@@ -870,7 +870,7 @@ Take: She teaches the answering likeness. It tells callers the truth even when i
 5 | down a disused canal lock by a stair carved with pictures of the mouth
 Teacher Ollamma | A woman of 72 taps a tooth with a silver nail before each sentence. | She taught the canal workers to keep their wages secret and now cannot tell her sister where the savings lie.
 At the foot of the stair a man calls up in Canal dialect. Halfway up his words become a stream of gravel. Three steps have worn through under it. A mason with both shins in splints draws a picture of a closed mouth in dust.
-- A deaf foreman has brought a gang to break the lock for building stone.
+- A deaf foreman has brought the diggers' hand signs to appeal the finding that they quit.
 - A singer wants the workers' marching song and has lost two teeth trying the opening line.
 - The sister has sold the buried wages to a grain merchant who brought scales and six guards.
 Left there: to give one spoken order the weight of a cartload of stone
@@ -1088,7 +1088,7 @@ Goatherd Ellani | A woman of 23 has plugged one nostril with a twist of grass. |
 In a hollow of red earth a dog paws at a ball of dust. It smells of a hundred goats. Higher up the hill a leopard sneezes in the scrub and a young woman starts beating a brass milk pot with a stick.
 - The hunter has rolled the smell towards a pit and caught the wrong village's goats.
 - Pilgrims have bought all the cooking smells and the hungry leopard is following them.
-- The dog has learnt the smell of silver and keeps digging up a robber's hoard.
+- The dog noses out the silver paid in tax. The clerk counted the smell as a flock too.
 Left there: to roll the scent off a fresh trail and carry it away between two fingers
 Who: Ellani could gather a whole day's grazing into a pinch of dust by smell alone. She settled here to sell hunters the scents of beasts they feared to approach. Yesterday she sold the flock's scent for a new milk cow. She wants the dog led up to her before the leopard finds him.
 Rule: Dry soil gathers smells into balls that roll downhill. A drop of water breaks a ball and puts the smell on whatever got wet.
@@ -1338,8 +1338,8 @@ Take: Nembatti teaches the ground peel. Her pupil must return at sowing to mend 
 14 | across the salt flats where a running gazelle hangs in the air between strides
 Pulse Keeper Odiyan | A man of 39 taps two fingers alternately on his neck and his wrist. | He has kept a fever from reaching his village for nine years by holding a caravan between beats.
 The gazelle's shadow has travelled twice the length of the animal. Behind it a caravan stands with every hoof in the air. A crack an inch wide runs across the salt in front of the lead ox. Inside the crack a river has cut a gorge a mile deep.
-- One driver has learnt to move his eyes and is begging passers-by to kill the lead ox.
-- A salt buyer has chipped a block from under the caravan and sold it to a racing stable.
+- One driver blinks out a divorce plea. His wife at home is still bound to feed his ox.
+- A salt buyer sells chips to men due in court. The hearing lasts a blink. The sentence does too.
 - The fever has burnt itself out in the last wagon and the survivors want to go home.
 Left there: to stretch the space between two heartbeats long enough to walk through a flight of arrows
 Who: Odiyan tended the men who cut salt at the edge of the gorge. He learnt to wait out a fever by matching his pulse to the slow salt. When a sick caravan approached he slowed the whole train. His own pulse is failing now and he needs a physician to decide how much time to give them.

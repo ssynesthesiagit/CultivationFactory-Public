@@ -392,7 +392,7 @@ Take: Grandmother shows the rolling knot after tea. She expects her pupils to tu
 Ferry Aunt Ponniya | A round woman of 62 with a carp's whiskers wears a white boatman's coat. | She wants to get her brother's overturned fruit boat upright before the temple buyers see the bruises.
 Limes roll up the sloping bank and drop into a boat tied to a fig tree. The boatman has tied himself to the same tree. His sister says the worst hurt last season was a black eye from a coconut.
 - A temple buyer has come early and is tasting fruit from the water with a long spoon.
-- The boatman's wife has sold the same cargo twice and needs another boatful by dusk.
+- The boatman's wife sold the crop twice. She reckons fruit that comes back has been born again.
 - A buffalo magistrate is grazing through the mooring rope while his clerk tries to find a witness.
 Left there: to turn a laden boat in its own length
 Who: A floating lime tree roots in the silt caught between two halves of a ferry wreck. Ponniya has ferried its fruit to the temple for thirty years. Her brother took a whole harvest at once and capsized beside the wreck when the loose fruit came rolling back.

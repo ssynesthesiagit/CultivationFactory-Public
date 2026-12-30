@@ -11,7 +11,7 @@ Berke says nobody opened the mound from outside, yet its north side has stood op
 ## Down the hole behind the vat
 The Grease Yard | 8 | 3
 Sarnai moved the great vat for the first time and uncovered a shaft deeper than a rope can reach. Climb down the clean, greased rungs towards the ticking. Sarnai must cover the shaft again by evening or the fat will go cold.
-- There is a wheel down there as large as the town, and it is standing still, and somebody has put a shoe in the spokes.
+- There is a wheel down there as large as the camp, and it is standing still, and somebody has put a shoe in the spokes.
 - Down there it is a yard like the one above, with a vat and a woman, and she has only now moved hers aside as well.
 - The rungs are ribs, and it is not so very far, and it breathes out.
 
@@ -25,9 +25,9 @@ A frozen lake a mile across appeared to the west this morning, whatever the seas
 ## Behind the seventh cushion
 The Singers' Wagon | 8 | 2
 A real book with pages appeared on the empty seventh cushion this morning. The other singers have turned their faces to the wall. Read it before sunset when they say she'll take it back.
-- Each page tells the story of whoever reads it, up to that moment, and there are a great many pages after it.
+- Each page tells the reader's life so far. The rest is in the hand of whoever inherits their braids.
 - It is the last chapter. Whoever reads it aloud to the end will get up afterwards and walk into the Rut, and is glad to.
-- It is blank. It writes with. In the end it will be known by heart by somebody, and the cushion will no longer be empty.
+- The pages stay blank until a listener sings a line back. Each word leaves the page for good. By dusk the singer needs a seat.
 
 ## Through the herd to the one in the middle
 The Grey Herd | 8 | 3

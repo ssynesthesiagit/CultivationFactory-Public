@@ -19,8 +19,8 @@ trades: Buy a name for a newly spoken snake or sell a jar whose tenant has learn
 # Powers
 ## Hundred Replies
 a family of tutors | naming young snakes | Lei Cuiping | 2
-The tutors set out bowls of egg under the shelf and call each pupil to its own portion. A snake that answers to two names eats twice. The family sell those to innkeepers who need somebody to greet the guests by night.
-Secret: Lei wants Bao to give her first choice of shed skins so she can show buyers how big each family grows. She has sent him a pupil trained to call out the bath charge whenever a customer reaches for a towel.
+The tutors set out bowls of egg under the shelf and call each pupil to its own portion. A snake that answers to two names eats twice. The family sell those to innkeepers who need somebody to greet the guests by night. A pupil calls the price of each bath.
+Secret: The Lei bathhouse kin want the keeper of beasts’ chair. Each towel Bao lets the pupil price aloud concedes Lei a first pick of skins. She can tell a buyer how much shelf a family of snakes will need when grown.
 Against: Root Washers | A bath can take the painted name off a pupil before it learns to answer.
 With: Root Washers | The keepers hear the first clear words after a difficult moult.
 
@@ -32,11 +32,11 @@ Against: Hundred Replies | Tutors cut a piece out of the finest skins to paste o
 With: Hundred Replies | Lei supplies the family names that make a skin worth keeping.
 
 # Goings
-- A snake has asked for its egg under a third name.
+- Wood counts the talking snakes by the jar.
 - A bride has turned both spoons towards her future father in law.
-- One step is complaining of cold feet in the rain.
-- A skin drying above the baths has caught a leech in each eye.
-- The rice seller is showing her teeth to a jar of very interested hatchlings.
+- A clerk seals lids on the old open pens.
+- Warm a guest’s lid under your arm.
+- A bath boy calls a snake sir. The owner docks him for letting it bargain.
 
 # Schemes
 ## The names that came off

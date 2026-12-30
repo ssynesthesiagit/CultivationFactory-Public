@@ -1,7 +1,7 @@
 # City
 name: Vaishali
 size: town
-trades: Hire a quiet room by the river to settle what you meant before you pay to have anybody hear it.
+trades: Pay for a quiet room before you speak. Once the river hears you it costs a fortune to explain.
 
 # Places
 - The Two Cup Rooms | Thick wool hangs between pairs of stools facing the river. For 2 CC the keeper counts you both in and sits outside turning away thirds.
@@ -37,7 +37,7 @@ With: The Paired Stools | Private rooms let two claimants agree which of them wi
 - Three uncles are practising the loss of the same front tooth at the oven.
 - An ambassador has tied both his boots to the outside of a stool.
 - The baker turns round for the first time today and finds a full bench taking notes.
-- A borrowed aunt recognises a real nephew on the opposite bank and charges for the crossing.
+- A hired aunt has jumped into the river to stop the otter hearing the end of a vow.
 
 # Schemes
 ## The silent funeral

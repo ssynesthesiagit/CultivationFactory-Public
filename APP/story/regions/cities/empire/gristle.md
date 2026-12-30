@@ -19,8 +19,8 @@ trades: Buy a fence to keep a particular pig at home or sell an honest account o
 # Powers
 ## The Inward Hinges
 a fitters' guild | pig gates | Bao Qiaoshen | 2
-The fitters take a gate out on trial behind a cart and put it across the first gap a pig tries. A customer pays after three failures to pass. The pig gets a boiled turnip for each honest attempt.
-Secret: Bao wants Ren to recognise a successful gate trial as grounds for dismissing a garden claim. She has brought her old sow to his bench every afternoon and let him see how little interest it takes in fresh turnips.
+The fitters take a gate out on trial behind a cart and put it across the first gap a pig tries. A customer pays after three failures to pass. The pig gets a boiled turnip for each honest attempt. Ren has a turnip beside his bench.
+Secret: The Bao pork merchants are bidding for the garden court. Turnips beside Ren’s bench offer him the winter feed contract if he lets a sound gate answer a garden claim. Bao’s sow has eaten well before each trial.
 Against: The Hoof Ledger | Garden claims keep coming in long after the gate has passed its trial.
 With: The Hoof Ledger | The fitters need a print to set the bottom gap for the smallest pig in a household.
 
@@ -32,11 +32,11 @@ Against: The Inward Hinges | A trial sow gets paid to stop trying at the third t
 With: The Inward Hinges | Bao lends the scribes a gate to keep claimants out of the garden during a count.
 
 # Goings
-- A sow has gone round the free end of the Backward Gate and is waiting for her turnip.
-- A gardener has brought a bean row into court rolled up like a sleeping mat.
+- Wood keeps the herd book. A prize boar has a longer pedigree than his keeper.
+- A bailiff inspects the tusks on a carved survivor of the old stock.
 - The messenger is learning to throw a notice through a window from the back of a running pig.
-- A brush buyer has asked for a night on the stock before choosing a handle.
-- The twelfth turnip has a bite out of it exactly the width of a clerk's front teeth.
+- A guest scratches the sow before asking which end of the gate opens.
+- A breeder lists the talking pig as a partner. His sons must buy him out.
 
 # Schemes
 ## The clean feet

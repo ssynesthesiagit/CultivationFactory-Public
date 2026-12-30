@@ -12,7 +12,7 @@ My daughters agree on the value of the grey. Each says the brown is good enough 
 
 I have told them often enough what it cost me to make a pair. They will find the exact sum missing from the sleeve.
 
-The plank belongs to the convent. I should have given it back last spring.
+The plank belongs to the convent. I should have given it back last spring. Let my daughters carry it up between them. A man learns a good deal about his heirs at the lower end.
 
 ## How to get to our wedding supper | invitation
 Lies: ladder, Tiesuo | house

@@ -19,7 +19,7 @@ Bones that are broken in the right order grow together differently. Rokusuke has
 ## Go down on the bell rope
 Shrine of the Drowned Bell | 12 | 3 | Koto of the Bell
 At the lowest tide of the month one can go down the rope as far as the bell, and lay one's forehead to it, and it is struck once.
-- It is struck from within.
+- A fist inside strikes back.
 - Koto goes down first and is a long time. The one who comes up and says that it is safe has dry feet.
 - It shakes loose whatever is stuck in a person. In two out of three it was the qi. The third had forgotten what it had been so careful to forget.
 

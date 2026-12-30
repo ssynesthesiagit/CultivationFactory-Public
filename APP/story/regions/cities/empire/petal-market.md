@@ -19,8 +19,8 @@ trades: Sell the remains of a great dinner by the basket or buy a button with an
 # Powers
 ## The Beds Remade
 a sweepers' guild | dinner salvage | Ma Qinglan | 2
-The sweepers keep a plan of each great garden on a roll behind the cart seat. A new path in the capital means a morning with a hoe down here. Servants come to see where their masters went after supper.
-Secret: Ma needs Ji to stop selling finds until the servants have had a chance to claim them. She has borrowed a tray of plain brass buttons and is asking every scullion in the lane to identify one before witnesses.
+The sweepers keep a plan of each great garden on a roll behind the cart seat. A new path in the capital means a morning with a hoe down here. Servants come to see where their masters went after supper. Scullions pick buttons off a tray.
+Secret: The Ma provisioners hope to buy the right to clear state dinners. A tray of plain brass lets Ji count how many servants will swear to a button. Waiting for their claims costs less than a roomful of witnesses.
 Against: The Willow Sieves | A jewel sold before breakfast costs Ma the next invitation to sweep.
 With: The Willow Sieves | Ji pays the cart hire out of his first sale each morning.
 
@@ -33,10 +33,10 @@ With: The Beds Remade | The sweepers know which dinners use real pearls in the t
 
 # Goings
 - A footman has found both his buckles three beds apart and wants the plan corrected.
-- The omelette cook is trying to turn a whole garden party away with one shovel.
-- A runner has tied her bell to a pigeon while she eats.
-- Two paper makers are arguing over the exact pink of a minister's retirement.
-- A widow has paid to walk through the same dinner backwards in her stocking feet.
+- Fire proves descent. A button held to a lamp shows a crest under the grease.
+- Return a button stitched to a scrap of your own cuff.
+- A servant lays out the fish knives for a pond long since paved over.
+- A scullion claims the crest on his own account. His master demands the coat back.
 
 # Schemes
 ## The morning claims

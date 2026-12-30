@@ -6,8 +6,8 @@ trades: Buy keeping onions in clay and supper from the village that lost the wat
 # Places
 - Skin Court | Onion peel blows across a circle of clay seats where villagers bet on which guard will sneeze. Neighbours pay in bread.
 - Mud Pocket | Bulbs sleep in little pockets built up round the outside of each house until only the door shows. Two can share a place for 1 CC.
-- Pan Bridge | A single long griddle spans a ditch between gardens and each side turns the other side’s cakes. A silver piece hires the whole place till dusk.
-- String Hill | Neighbours braid onion tops over the crest of a low hill and pull the finished strings home downhill. The early hands get breakfast with their pay.
+- Pan Bridge | A single long griddle spans a ditch between gardens and each side turns the other side’s cakes. A silver piece hires it all till dusk. The ditch gets the crumbs.
+- String Hill | Neighbours braid onion tops over the crest of a low hill and pull the finished strings home downhill. The early hands get breakfast with pay and weep all the way through it.
 
 # People
 - Nori Uri | Skin Court | The head of the Peel Seats has a nose broken twice in the same place. At 58 she puts a hand out before naming a price. | She is teaching a niece how to win back a season of onions before her sisters hear. There is a clay seat for anyone who stays till dark.
@@ -54,8 +54,8 @@ Since: The watch sits facing the gardens.
 
 # Matters
 ## {who} has a bet running at Pan Bridge. They say a cake bears a perfect map of the third garden. They have come to ask {name} to lay a fresh cake on the cold iron with Sumi Osh. They have put aside 6 CC and a clay seat. If the matter stands till supper, the watch will scrape the pan bare.
-- A guard scratched the plan on the iron to teach the watch. The marks are easiest to see in the early light.
-- Onion roots under the thin cake were laid out as a joke. A neighbour saw it from the far side and kept quiet.
+- A guard scored the plan in the pan to teach a relief watch without calling out the gates.
+- The baker laid onion roots along the buried water runs. She wants the garden split by thirst at the next hearing.
 ## Someone has run all the way from String Hill to tell {who} that a heavy string comes back with every bulb neatly peeled. They want a second opinion. They need {name} to crawl up beside the next string with a light with Runa Kir. The fee comes to 3 CC and a clay basket. Unless someone settles it by dusk, a household will send its whole winter store over the crest.
-- A hungry watchman took the outer layers for broth. The marks are easiest to see in the early light.
-- The braid went through a tight crack in the crest and shed its skins. A close look from below will show how it works.
+- The watch boiled the skins for broth. Look in the pot for the skins marked with the names of absent growers.
+- The braid passes through a slit lined with the teeth of a harrow. The hill keeps the skins for burial dye.

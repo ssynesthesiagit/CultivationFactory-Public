@@ -31,11 +31,11 @@ Trick: The singer still rehearses the missing verse when he thinks he is alone. 
 ## A Judge on the Move
 2 | 3 | theft
 Temur | he, 50 | a driver beside the rolling Braid Bench
-He asks for a purse of silver to weigh down the hero's papers while the judge hears cases on the move.
-True: He slides purses through a slit in the felt seat to his son beneath the cart.
-Yes: The judge lifts the papers. The hero has to run beside the cart to report the theft.
-No: The driver lets the papers fly. A herder brings them back in exchange for news.
-Trick: A silver trail follows the left wheel. Stop the cart and find the son's torn pocket full of other people's money.
+He asks the hero to put up silver for a sheep. He says the judges fine anyone whose horse fouls the rolling bench.
+True: The judge rides past the dung every morning. Temur buys back his own sheep with each fine.
+Yes: The sheep trots under the bench. At the next halt he sells it to another rider.
+No: He calls for the judge. She asks why he keeps feeding his ewe under her seat.
+Trick: The ewe answers to his whistle. Have the judge call her from the other end of the cart and watch where she goes.
 
 ## The Yak That Kept Walking
 3 | 4 | blood
@@ -49,11 +49,11 @@ Trick: Her rope bears the buyer's knot. Follow his herd and use the knife to ide
 ## The Well Keeper's Price
 1 | 0 | tax
 Chuluun | he, 63 | a well keeper with a wet leather bucket
-He demands a watering fee for each horse in the hero's string before he lowers the bucket.
-True: A keeper may never refuse water. He wants enough to follow the White Ewes when they move tomorrow.
-Yes: He rides off with them. The next caravan finds the bucket gone.
-No: He draws water for every horse and asks for a place by the hero's fire.
-Trick: His packed saddle carries a second bucket. Offer to take over until dusk and he leaves both behind.
+He hands the hero a full bucket and demands a tax on the shade beside it.
+True: He must give water freely. He sold the shade of his cart to pay for a sick ox and now owes a camel driver the use of it.
+Yes: The camel driver arrives at noon and unhitches the cart with the hero still underneath.
+No: Chuluun walks the ox round the well to move the shade out from under the driver.
+Trick: The man's bargain was for shade while he drinks. Lend him a cup and the ox can rest.
 
 ## Seven Fox Tails
 2 | 2 | beg
@@ -67,38 +67,38 @@ Trick: The eagle answers the squeak of her glove. Ride east with her and call it
 ## Red Ink at High Summer
 3 | 5 | threat
 Erdene | he, 45 | a bookkeeper in clean white felt
-He wants payment to strike the hero's name from the Red Threshold's revenge book before the fifteen days of peace end.
-True: He owes a death himself and wants to hire guards for the sixteenth morning.
-Yes: His guards ride beside him. The avengers take the hero for their captain.
-No: He hides under the singers' cart. His enemies surround it before the last song ends.
-Trick: A black bead hangs in his own braid. Ask whom he promised to kill and he shows the page that started the feud.
+He offers to cross the hero's name out in red if paid before the last night of the summer peace.
+True: The entry names the hero as the stranger who'll lend his enemy a horse to escape at sunrise.
+Yes: He hires the fastest horse himself. His enemy leaves on a pony lent by the hero's neighbours.
+No: He follows the hero to the horse line. His enemy is already waiting with a spare saddle.
+Trick: Every name on that page has a mount beside it. Ask for a turn on the borrowed horse and ride out together.
 
 ## A Pot on Either Side
 2 | 3 | trade
 Naran | she, 54 | a Black Kettles cook with two ladles
-She needs two herds of fat sheep to feed opposing armies. She offers the hero all the wool.
-True: Both commanders have ordered supper from her clan. Neither will attack her wagons.
-Yes: The hero's wool travels safely through both camps. Each commander sends back a request for socks.
-No: She buys shorn sheep. The soldiers go into winter wrapping their feet in saddle felt.
-Trick: Both armies leave their old tents with her for repairs. Trade sewing for a place on the wagons through the lines.
+She offers all the wool if the hero will buy a flock and drive it twice between two armies before supper.
+True: Both captains boast they fed the other side. She wants each to see his gift arrive before he orders a charge.
+Yes: The captains ride over to inspect their gifts. Naran seats them together and the armies eat.
+No: She divides the flock in sight of both camps. The captains call for their arrows after supper.
+Trick: Half the sheep wear a different mark on each flank. Turn the flock at the fire and let both captains see who paid.
 
 ## Hooves Under the Bed
 1 | 1 | threat
 Mergen | he, 28 | a drummer with bells sewn to his sleeves
-He says the herd grazing upside down beneath the Steppe will break through under the hero's tent unless paid to turn aside.
-True: He buried a drum under the felt and taps it with his heel. He wants the tent moved off his father's grave.
-Yes: He digs up the drum at night and leaves the grave exposed.
-No: He pounds until the nearest horses bolt with the hero's washing.
-Trick: His bells keep perfect time with the hooves. Ask him to walk away and he shows where his father's stone pillow lies.
+He demands silver to move the hero's bed. Hooves sound under it each time the last cart rolls east.
+True: His father's grave followed the camp and stopped under the tent. Mergen can't admit how badly he wants it to stay.
+Yes: He pitches his own tent there. By morning the mound is following the hero again.
+No: He sits up telling his father the year's news. The hoofbeats stop when he gets to his wedding.
+Trick: The pillow stone is warm. Set it beside Mergen's fire and see which way the grass bends overnight.
 
 ## The City Turns South
 3 | 6 | tax
 Bolor | she, 48 | a clerk riding beside the Bureau's Stone House
-She collects for a road wide enough for the moving city of Sixty Wheels. She promises the hero a toll on every cart.
-True: The Empire's envoy wants the city to roll past his tent so he can claim the khans came to visit.
-Yes: The road goes south. The city goes north and the envoy sends the hero to fetch it.
-No: The clerks drag the Stone House after the city and lose a wheel in a rut.
-Trick: The ox drivers have already hung their route ribbons north of camp. Sell the envoy directions for a letter of passage through the wall.
+She wants a road tax for turning the City That Walks south. She shows the hero a map with the great wheel tracks freshly inked.
+True: The City circles Sixty Wheels. Bolor needs it to pass the survey cart before dusk so her chief will believe the camp has settled.
+Yes: She hires teams to drag the Stone House across the rut just ahead of the City. The chief stamps the map.
+No: The surveyors chase the last wagon on foot. At sunset the chief strikes a whole town from his list.
+Trick: Her ink still rubs off. Trace the next bend for her and she can meet the City without hiring an ox.
 
 ## The Mare's Bad Shoulder
 2 | 2 | debt
@@ -121,11 +121,11 @@ Trick: The groom's sheep tally records the last repayment. Show him the paw mark
 ## The Eleventh Mound
 2 | 4 | theft
 Dorji | he, 34 | a scout carrying a square of green turf
-He offers to bury the hero's savings in a khan's mound that follows the moving city half a day behind.
-True: He cuts turf from ordinary hills and rides away while clients wait for their money to catch up.
-Yes: Eleven mounds arrive. The hero's marker still stands on yesterday's hill.
-No: He takes a merchant's purse and the merchant hires the hero to track him.
-Trick: A marmot beneath the cut turf has a nest lined with purse strings. Dig beside it to recover his last haul.
+He offers to carry the hero's silver in the eleventh mound. A following grave never loses the City, he says.
+True: He needs a stranger's gift to wake his mother's grave. He'll take the rest to hire a cart if she stays behind.
+Yes: A small mound follows the hero at dawn. Dorji leaves with the purse and his mother's bedding.
+No: He tries his own last copper. The mound turns towards the sound of his voice.
+Trick: A strand of grey hair threads the turf. Ask him to introduce his mother before she carries a stranger's load.
 
 ## The Empty Saddle's Blanket
 1 | 1 | beg

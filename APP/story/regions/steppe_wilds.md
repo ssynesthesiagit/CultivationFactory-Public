@@ -1,4 +1,4 @@
-Wild country. Beneath each name: the town nearest by, the country, how bad it is from one to five, and the way in.
+Wild country. Beneath each name: the camp nearest by, the country, how bad it is from one to five, and the way in.
 Then what one sees, what people say, what one lives on and eight spots in there.
 
 ## The Button Downs
@@ -413,7 +413,7 @@ See: Narrow paths wind up through blue grass to a broad hilltop. Old horses graz
 Said: The smiths lead retired horses up here in summer and give a speech for each. A mare walked home during hers and beat the speaker back by half a day. Two toothless geldings stay through winter with a man who chews their barley.
 Live: Drink from the hill spring, gather wild rye and sleep in the hay shelters. Smiths buy long tail hairs for threading beads.
 - Short Speech: A girl of fourteen offers a new rasp for help fitting eleven campaigns into one breath.
-- Rye Loft: A hay roof keeps the spring terrace dry above an acre of ripe rye.
+- Rye Loft: The keeper sleeps on the rye to hear which old horse goes hungry.
 - Old Campaigner: A blind gelding follows the sound of a hammer and has led six mares downhill.
 - Blue Manger: Grass pulled from this trough comes up with a neat iron shoe on each root.
 - Comb Stone: A porcupine sleeps under the rock where horses come to scratch their tails.

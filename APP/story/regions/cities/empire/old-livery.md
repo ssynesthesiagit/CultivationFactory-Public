@@ -19,8 +19,8 @@ trades: Hire a courtly way of leaving a room and buy the right to trail a yard o
 # Powers
 ## The Brothers of the Retreat Carpet
 a brotherhood of footmen | the teaching of court retreats | Shi Anqing | 2
-The brothers wear their slippers with the heel patches showing above the toes. A successful pupil receives a small square of carpet to keep in his shoe and a list of doors through which he may safely retire.
-Secret: Shi wants Yuan to supply short practice trains at the price of scrap silk. He has put a chalk mark on the long ones where each beginner first steps on his own hire and falls over.
+The brothers wear their slippers with the heel patches showing above the toes. A successful pupil receives a small square of carpet to keep in his shoe and a list of doors through which he may safely retire. Chalk marks the first fall on the silk.
+Secret: Shi’s silk cousins are buying the court wardrobe. Chalk on a beginner’s train tells Yuan where to cut the practice lengths. Sell them as scraps and he can have the rest of the yard for himself.
 Against: The Cane Ends | Yuan bills the footmen for every yard torn on the stairs.
 With: The Cane Ends | The footmen recommend a fresh dressing after every fall and get the old rice water to settle the carpet dust.
 
@@ -32,11 +32,11 @@ Against: The Brothers of the Retreat Carpet | Shi cuts off the ragged ends befor
 With: The Brothers of the Retreat Carpet | The dressers stiffen the brothers' collars and hire the best pupils to demonstrate a long turn.
 
 # Goings
-- A retired usher has backed the whole length of the bread queue out of habit.
-- Three nieces are taking turns to leave the same footprint.
+- Earth fixes the length of a train by the width of the threshold.
+- A page gathers the skirts of a court gown now cut into flags.
 - A pupil in the feather bed is asking whether he may rise in the Duke's presence.
-- The baker has sent a very thin loaf through a shutter meant for letters.
-- Two trains have drifted together and the owners are waiting for the herald to give precedence.
+- A caller trails just enough silk to sweep out his own footprints.
+- A pupil turns his back so his teacher can get up unseen. He has to start the course again.
 
 # Schemes
 ## The short audience

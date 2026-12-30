@@ -294,6 +294,6 @@ Its rule: Loosen the ropes whenever the old channel shifts. If the ward grounds,
 - The thread workers are up to their necks already. The nurse has rented two of the three beds to her own family as floating storehouses. She will help carry the one patient ashore rather than have the night watch look under the covers.
 
 # Corners
-- By the paper sheds a little girl practises the letter for her mother's name with her toe in the mud.
+- A girl by the sheds writes her mother's name in mud. She wants the turtles to see it before the doctors do.
 - Under the bridge the oldest boats have hollows worn in their sides where turtles rest their chins to talk.
 - At a low window a woman washes her father's hair in a basin. His beard has been the same length for fifty years.

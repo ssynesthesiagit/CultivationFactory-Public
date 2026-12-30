@@ -13,20 +13,20 @@ Trick: Offer the crow a slice and ask who taught him the words. He names Mala an
 ## Oil for the Lower Hinge
 2 | 2 | tax
 Dev | he, 60 | the keeper of a gate hinge under the northern cliffs
-He asks the hero to pay for oil before the monks move the wall tonight. He shows a curl of brass as long as a finger.
-True: His family inherited the lower hinge. It has begun to shave itself away with every turn.
-Yes: The wall turns cleanly. His family lets the hero take a laden cart through before the morning crush.
-No: The hinge sticks halfway. The hero's pack train spends the night split between two streets.
-Trick: Oil runs down the outside of the upper hinge. A strip of palm leaf will carry it straight to the lower one until morning.
+Dev holds out a brass curl. "Tonight the monks turn the wall. Will you pay for oil or explain to your oxen why their heads got through first?"
+True: His family inherited the lower hinge. The monks oil only the upper one. Each turn shaves a little off his inheritance.
+Yes: Dev names the hero a partner. The cart gets through early. At dawn a cousin comes to divide the upkeep.
+No: The hinge sticks. For two streets the hero's pack train has to march sideways with the wall.
+Trick: A palm leaf fits the groove between hinges. Catch the monks' dripping oil there and Dev can claim his family's share by morning.
 
 ## The Fourth Gate Porter
 1 | 1 | theft
 Kamala | she, 24 | a porter with a brass gate badge
-She offers to carry the hero's silver through the fourth gate of Navadvara while the cattle fair blocks the Causeway. She asks for her fee in advance.
-True: The fourth gate is shut. She means to pass the silver over a courtyard wall to her aunt.
-Yes: The hero waits at a shut gate while the aunt buys two fine cows with the silver.
-No: She takes a cattle dealer's bag. His men block the Causeway all afternoon looking for it.
-Trick: Her badge shows a pair of horns. Ask the fair porters whose badge she borrowed and they lead the hero to the aunt's yard.
+Kamala offers to carry the hero's silver through the fourth gate of Navadvara before dusk. She wants her fee while the gate god can still see the sun.
+True: The gate is shut. Her aunt takes bags over the courtyard wall and buys cattle before the god can witness a claim.
+Yes: The aunt buys two cows. Kamala comes back with a receipt for feeding the gate god.
+No: A dealer takes the offer. His men hold up the Causeway demanding the god come out and answer.
+Trick: The horns on her badge give her away. Fair porters know which yard takes cattle for a god who has nowhere to graze them.
 
 ## A Bench in the Shade
 3 | 6 | trade
@@ -58,20 +58,20 @@ Trick: The gap matches the split in his sandal. Fit it into the print before the
 ## A Mirror for the Dancers
 2 | 2 | trade
 Leela | she, 29 | a dancer at the Lodge of the Sun
-She asks the hero to buy a tall mirror from the Sun clan. She offers half the fee for a dance that seems to fill the whole Causeway.
-True: Her troupe left over unpaid wages. The mirror will show the audience two dancers where twelve were promised.
-Yes: The crowd demands its money back. The hero gets to keep a mirror too tall for the cart.
-No: She rejoins the troupe on their terms. They perform the dance at a rival's feast.
-Trick: Eleven ankle bells lie in pawn beside the Lodge. Redeem them as part of the wages and the dancers agree to perform for the hero first.
+Leela asks the hero to buy a Sun mirror. She'll give half her fee for a dance on the Causeway if the hero can make the reflections bow to her teacher.
+True: The Lodge pays two dancers to teach and charges twelve to learn. Her troupe walked out when the masters claimed the dance.
+Yes: The reflections bow to the Sun lord behind the glass. He collects the teaching fee. The hero gets the mirror.
+No: Leela takes her troupe to a rival feast. The Lodge sends a pupil to copy their feet.
+Trick: Eleven bells lie in pawn. Redeem them and the dancers will teach the steps in public before the Lodge can charge.
 
 ## The Drum Between Cities
 1 | 1 | beg
 Banu | he, 41 | a road watchman carrying a torn drumskin
-He needs a new skin for the drum at the halfway post. Each city says the other owes it this time.
-True: A beast tore the skin last night. The next caravan needs the sound to find the safe ring in the rain.
-Yes: Every cart reaches the ring. The watch keeps a place inside for the hero all wet season.
-No: The carts turn back at dusk. The hero's grain goes home with them.
-Trick: The tear lies close to the rim. A saddle maker can stretch the skin over a smaller hoop and have it sounding by sunset.
+Banu asks for a drumskin before dusk. One city owns the post by daylight. The other insists the night watch starts with the first beat.
+True: A beast tore the drum before it sounded. Neither city admits the people waiting in the rain belong to its watch.
+Yes: The carts reach the ring. Banu beats the hero's name at every change of watch all wet season.
+No: Both gates shut on time. The hero's grain spends the night outside with the carts.
+Trick: The tear skirts the rim. A saddle maker can fit a smaller hoop. Make the daylight guard strike it before he leaves.
 
 ## The Debt at the Wedding
 3 | 4 | debt
@@ -94,20 +94,20 @@ Trick: The river has fallen below the stone ford. Ask the carp to mark the deep 
 ## The Arm Above the Crowd
 1 | 2 | trade
 Rani | she, 38 | a debater with one shoulder bound
-She wants the hero to stake her next public debate. She says she can hold one arm up longer than any man in the square.
-True: Her opponent is her husband. They mean to share the stake after she lets her arm fall.
-Yes: She loses in three breaths. That evening the couple buys the tea stall the hero wanted.
-No: He takes another challenger. The argument lasts till dark and the hero can buy the stall first.
-Trick: Both have the same stall key tied to a wrist. Ask the grandmother judging to choose another opponent and Rani returns the stake.
+Rani asks the hero to stake her debate. Whoever keeps an arm raised longest gets the last word. She's had hers bound upright since breakfast.
+True: Her husband is the other speaker. He'll ask her to swear the arm went up unaided. She means to yield and share the winnings.
+Yes: She lowers it in three breaths. He claims the stake and they buy the tea stall together.
+No: He has to face a temple faster whose arm has been up since spring. The hero can buy the stall before dark.
+Trick: Both wear keys to the same stall on their wrists. Ask the judge to pick a stranger as opponent. Rani withdraws before the wager.
 
 ## The Horn at Tasila
 3 | 7 | blood
 Gopal | he, 50 | a hunter with a horn cup
-He knows the hero took a horn from a dead scout west of Tasila. He asks for a third of the hero's spare money for the scout's hunting party.
-True: The party paid the scout in full. Gopal wants to buy his way back into a fort after deserting the watch.
-Yes: He buys his post back. The next time the ground shakes he leaves the hero alone at the bell.
-No: He tells the hunters where the horn went. They invite the hero to finish the scout's last hunt.
-Trick: The cup fits the sawn end of the horn. Show the matching pieces at the fort and the hunters identify the man who deserted.
+Gopal puts his cup to the horn the hero took from a dead scout west of Tasila. He asks a third of the hero's spare money to buy the hunting party a voice at roll call.
+True: The scout drew full pay. Gopal deserted. The fort reads out the name of anyone who endows a watch, even a man struck off the rolls.
+Yes: The bell sounds. Gopal hears his name from the gate and runs before the guard can call him in.
+No: The hunters come for the horn. They offer the hero the scout's share for taking his last watch.
+Trick: Fit the cup to the cut end. The hunters know which half went to the man sworn to bring the scout home.
 
 ## The First Rain Meal
 2 | 3 | threat
@@ -130,8 +130,8 @@ Trick: Its ears prick when the brother calls for his dog. Repeat the dog's name 
 ## A Roof Inside the Fort
 2 | 4 | beg
 Vani | she, 57 | a mason on the western trail
-She wants to roof the space between the fort well and the bell. "When the herd passes we have to crawl there under our shields."
-True: The great beasts kick stones over the timber wall. The bell keeper has a dent in his shield as deep as a bowl.
-Yes: The keeper reaches the bell through the next shower of stones. The hero has time to bring the horses inside.
-No: The keeper waits for quiet. By the time he rings the bell the herd has scattered the hero's mounts.
-Trick: The old gate lies flat behind the well. Set it on four posts and it shelters the whole path for the price of a morning's labour.
+Vani asks for a roof from the fort well to the bell. "The company covered every tub of roots. Go and see what the bell keeper wears."
+True: Stones kicked up by the herd dented his shield a bowl deep. The company pays for damage to cargo alone.
+Yes: He reaches the bell under cover. The hero gets the horses into the ring before the stones fall.
+No: The keeper waits for quiet. The roots come through sound. The hero spends tomorrow rounding up horses.
+Trick: The old gate fits on four posts. Store a tub under it and the company will pay for the whole walk.

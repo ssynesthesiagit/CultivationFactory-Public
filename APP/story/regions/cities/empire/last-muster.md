@@ -19,8 +19,8 @@ trades: Buy nine equal shares of a kettle or hire a tenth pair of shoulders for 
 # Powers
 ## Joint Supper
 a tinsmiths' family | divided cookware | Zheng Qiaoniang | 2
-Each member of a party carries one piece of the common pot stamped with the name of a household at home. A late arrival can find the others by asking at the oven which door is still waiting for its share.
-Secret: Zheng wants Gao to collect the pieces left behind at the first halt for less than the price of a new pot. She has made him a light pan that folds over the shoulder and leaves both hands free for poles.
+Each member of a party carries one piece of the common pot stamped with the name of a household at home. A late arrival can find the others by asking at the oven which door is still waiting for its share. Gao tries on a folding pan for size.
+Secret: Zheng’s brothers have paid for the right to gather army scrap and want the muster seal with it. Gao’s folding pan leaves room for his poles. If he carries the pieces home cheap his name stays on the roll.
 Against: Home Poles | A walker charges nine fares for the pieces of a single kettle.
 With: Home Poles | The walkers return the stamped pieces to the right kitchens after a party breaks up.
 
@@ -32,10 +32,10 @@ Against: Joint Supper | The handles of the pans catch on the window poles and br
 With: Joint Supper | The smiths put metal shoes on poles worn short by the pass.
 
 # Goings
-- A guide is putting his shoes on the wrong feet to see if the sand tells a different story.
-- A widow has brought nine crusts to the oven for a second firing.
-- A kettle lid has arrived home on a pole with eight empty hooks.
-- The baker is saluting a loaf that has come out through two doors at once.
+- A veteran wants the same load as a back. At the first halt he has to hire one to carry him.
+- The muster cook skims the froth for a regiment folded into another.
+- Offer a tired bearer the cool side of your pan.
+- Metal divides the kettle. Each man gets a piece of the maker’s stamp.
 - A pair of walkers are carrying a single mountain flower between them in a shoulder print of flour.
 
 # Schemes

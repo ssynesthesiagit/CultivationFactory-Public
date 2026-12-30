@@ -19,8 +19,8 @@ trades: Sell a floorboard by the sound it makes under a bare heel.
 # Powers
 ## The Plank Sisters
 a sisterhood | training doorstep guides | Pan Xiulian | 2
-A woman with a strip of floorboard tucked under her arm is entitled to stop a householder and ask for a turn on the sill. Each spring the sisters give a public crossing with their ears stopped.
-Secret: The sisters need the builders to leave one old tread at every door for guides coming back after illness. They are paying convalescents to mark the houses they miss with a dab of eel grease on the jamb.
+A woman with a strip of floorboard tucked under her arm is entitled to stop a householder and ask for a turn on the sill. Each spring the sisters give a public crossing with their ears stopped. Eel grease shines on missed doors.
+Secret: The Pan sisters promise their timber cousins the street guides’ posts as soon as the family pays for them. Eel grease on a jamb marks a house a sick guide missed. The builders must leave one familiar tread at every door.
 Against: The Sand Stair | New steps cost a guide a week of practice.
 With: The Sand Stair | The builders lend them samples from every job.
 
@@ -32,11 +32,11 @@ Against: The Plank Sisters | Grease on a door costs the builder his final paymen
 With: The Plank Sisters | The guides test each flight before the guild puts its seal on it.
 
 # Goings
-- A guide takes three steps on the bridge and asks who moved the baker.
-- A lame stool is waiting outside the cupboard ahead of two men.
+- A builder leaves a warped step for a blind tenant. His seal goes back.
+- Metal hears a fault. A Sound man waits outside for his wages.
 - The eel cook counts customers by the gaps between the washing stones.
-- A builder tips sand out of his sleeves into a bride's new doorstep.
-- Someone has put felt slippers on the legs of the crier's chair.
+- A guide stamps the spot where the toll board used to creak.
+- At a sick call bare the heel your friend knows best.
 
 # Schemes
 ## The stairs in the soup

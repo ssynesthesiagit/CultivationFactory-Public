@@ -3,7 +3,7 @@ name: Duanmu of the Milestones
 order: clan
 size: middling
 line: The Duanmu can get you to the capital in an hour and keep your pursuers on the road for generations.
-creed: When a village needs a doctor, we can bring the town surgery within a few steps of the sickbed. You'll learn to ask our kin under the white milestones to shorten the road. They remember walking miles for help. We walk every mile ourselves so we know how much to ask for. How are your feet?
+creed: Earth keeps a road where it belongs. Water knows how far it felt to a man going for a doctor. Our kin under the white stones remember. Ask them well and the surgery comes within a few steps of the bed. You'll walk every mile yourself before you ask. Let's see those heels.
 law: No member of the house may ever take a short cut.
 trial: You have just one mile to walk between two white stones. Get there on the day you set out. Swear to serve the family and you'll have good shoes, a mat in the foot house and a stretch of road to keep.
 host: a lean young woman with very dark skin and a cloud of black curls
@@ -22,32 +22,32 @@ wants: books
 Ma Huizhen | A former midwife of eighty with a long stride and a bright yellow umbrella. She collects the toll under it in all weathers. | Her daughter went over the ridge to marry. She asks every traveller for news of a birth there because her daughter's husband has forbidden the family to tell her when to come.
 A white stone level with the paving marks the place from which roads are measured in this rainy village outside Xiazhou. All day travellers stand in a ring round it telling the news in payment for their passage.
 - The umbrella painters draw a traveller's route on the lining so it can be read in the rain.
-- When a family funeral comes down the road the pavers fall in behind the coffin with their tools on their shoulders.
+- The pavers follow each coffin with their tools. Two post boys change horses across a gutter once a day's ride wide.
 - Matchmakers walk to the proposed husband's door with the bride's mother to see how often the two women will be able to meet.
 
 # Places
 - house | Duanmu of the Milestones | Four white way-houses stand in a garden behind the long low family hall. Across the pond a person in one can see a neighbour set out a day before they arrive.
 - start | The End of the Rain | An inn at the foot of the garden wall gives candidates dry bedding and the use of a covered walk exactly a hundred paces long to try their shoes.
-- gate | The Stone of Departure | A white pillar rises beside the toll keeper's umbrella. From its foot one can read the great red characters on the stone at the far end of the trial mile.
+- gate | The Stone of Departure | Under the toll umbrella by the white pillar count the great red strokes a trial mile off. Riders count twice. A horse has a hungry mile and a tired one.
 - market | The Covered Mile | Sellers of travelling gear have put up a continuous roof of oiled paper over the street. The men who hire out litters keep a list of the places that moved in the night.
-- hall | The Court of the First Mile | The clerk lays out a strip of road on the floor for each day's duties. At a hearing the judge walks with the disputants along the very ground they quarrel over.
+- hall | The Court of the First Mile | A strip of road on the floor carries the day's work. The judge walks the very ground in dispute. At a shift in the post road one party may end up shouting from the garden.
 - mat | The Foot House | Low beds of matting stand above a stream led through a tiled channel. A walker can sit on the edge of a bed and soak both feet before lying down.
 - books | The Books of Going and Returning | Every journey has two accounts on facing pages. A traveller who can no longer make the return journey sends a letter to be pasted on the empty side.
 - chamber | The Room of the Long Breath | For twenty-five merit a walker spends a night on a strip of road that lengthens with every breath drawn in. They learn to bring the far wall back within reach as they breathe out.
 - ring | The Meeting of the Roads | Two strips of pale paving cross in a square of grass. The audience sits on the bank above the crossing to see which fighter will make the other step aside.
 - yards | The Garden of Four Days | The paths between the four way-houses curve round a pond bright with carp. Each takes a full day on foot. Young retainers carry the meals out a day in advance.
 - kitchen | The House of Provisions | Cooks pack rice in lotus leaves for the road. A separate hearth stays hot for the travellers who arrive years after the family set out a meal for them.
-- more | The Yard of Rolled Roads | Under a tiled roof the family keeps the roads it has taken up, rolled like great carpets with the paving inside. A label on each end names the towns once joined by it.
+- more | The Yard of Rolled Roads | Roads rolled like mats bear a town's name at each end. Under the Space warrant the post inspector pins both ends before a lesson. At dusk he takes the pin out of his boot.
 - more | The Ground of the Unplaced | On a gentle slope lie the dead still waiting for a mile of their own. At each head stands a white stone with a space for the name of the place it will serve.
 
 # People
 - host | Duanmu Qingsha | The Stone of Departure | A lean young woman of twenty-four, brown from the road, with black curls that come loose in the rain. She walks barefoot beside the slowest candidate. | Her father lies under the trial stone. She has begun to recognise his limp in the feet of exhausted candidates and fears he wants to walk away with one of them.
-- clerk | Duanmu Jihe | The Court of the First Mile | A square man of fifty-six with a pleasant reading voice. He announces a change of distance twice for the benefit of the old. | The poor branch pays him to put their villages close to the grain market at harvest. He adds the miles they save to the road his own wife walks to visit her mother.
+- clerk | Duanmu Jihe | The Court of the First Mile | A square man of fifty-six with a pleasant reading voice. He announces a change of distance twice for the benefit of the old. | He gives the poor branch a short road at harvest. The miles go on his wife's journey home. She's invited Nine Doors to tea and ordered a kettle that boils in a blink.
 - judge | Duanmu Shulan | The Court of the First Mile | The Lord's cousin of eighty-nine has white brows and a broad red face. She asks each witness to come in wearing their travelling shoes. | She put her husband's village a year away when he took another wife. He has been coming to appeal ever since. She wants him heard by somebody else.
 - inn | Han Zicheng | The End of the Rain | A handsome man of forty with the slow careful movements of a former litter bearer. He washes each guest's shoes himself. | He once carried the Lord's daughter to a house that has since lost its road. He wants a letter carried to her asking whether the other three bearers ever got home.
-- mate | Zeng Qiulu | The Foot House | A tall woman of twenty-two with a weathered face. She measures every new acquaintance's stride against her own. | Her twin brother took the trial a year ago and is still walking. She wants two companions to go in at the far end and find him.
-- mate | Tao Baosheng | The Foot House | A stout man of thirty-six with a narrow moustache, he tells long stories to keep the other walkers awake while he dresses their blisters. | His wife died giving birth beyond the ridge. He wants the family to accept a stranger's grave so he can give her village the mile she needed.
-- mate | Nie Yuer | The Foot House | A girl of seventeen with a fine ear for accents. She can tell which side of a river a traveller comes from. | Her people have taken news at the stone for ten generations. She wants to find out why reports of the same wedding are still coming in twenty years apart.
+- mate | Zeng Qiulu | The Foot House | A tall woman of twenty-two with a weathered face. She measures every new acquaintance's stride against her own. | Her twin has walked for a year. She needs two walkers whose travel slips give different birthplaces. A road can keep a family together far too well.
+- mate | Tao Baosheng | The Foot House | A stout man of thirty-six with a narrow moustache, he tells long stories to keep the other walkers awake while he dresses their blisters. | He wants his wife's grave to shorten the way to the midwife. He's given up his own place under a stone to prove a stranger's bones will do.
+- mate | Nie Yuer | The Foot House | A girl of seventeen with a fine ear for accents. She can tell which side of a river a traveller comes from. | Ten generations of her kin have taken news here. The same wedding comes round twenty years apart. Each telling carries a fresh demand for the bride's root tax.
 - master | Duanmu Zhaolin | The Yard of Rolled Roads | A little man of sixty-four with a deep crease across his forehead from carrying loads on a head strap. He likes company at his work. | He taught the Lord's daughter how to fold wet paving without cracking it. He has promised her that nobody will learn from him how to unfold her road.
 - master | Duanmu Yunchao | The Ground of the Unplaced | A powerful woman of fifty-one with close-cropped hair and white dust in the creases of her palms. She sings while she digs. | Her sons have sold three promises of burial under her name. She wants to choose her own mile while she can still walk it.
 
@@ -87,7 +87,7 @@ Duanmu Heng walks the last few steps to supper on {name}'s arm. Two cousins rise
 The Yard of Rolled Roads | Way of Space | 14
 He unrolls a yard of a mountain pass and sends a pupil across it to fetch his coat. They learn to let out just enough of the pass to walk without bringing down loose rock.
 Takes: A traveller who walked all the way back to lead a lost funeral party over a pass.
-Says: "Tomorrow you shall bring the pass down to them. You will still have to walk it."
+Says: "Fold it inside the pin. Outside it you're carrying off a piece of the Throne."
 Forbids: Rolling a road up before the last person on it has stepped off.
 Leaves: He walks the pupil to the far end of their first practice road and rolls it up between them.
 
@@ -95,7 +95,7 @@ Leaves: He walks the pupil to the far end of their first practice road and rolls
 The Ground of the Unplaced | Way of Earth | 12
 She lays a pupil flat on the grass beneath a slab of white stone. They learn to spread its weight through the earth until they can turn over without bending a single blade beneath their cheek.
 Takes: Someone who stayed after a burial to tamp down the loose soil before the rain.
-Says: "You have left them a dry bed. I will show you how to keep it dry when a river runs over it."
+Says: "Earth holds. Put your cheek to it and tell me who has been asking to go home."
 Forbids: Moving a bone before the dead person's nearest living kin has been told where it will go.
 Leaves: She sets aside the slab they practised under and gives them time to choose what she will carve on it.
 
@@ -103,7 +103,7 @@ Leaves: She sets aside the slab they practised under and gives them time to choo
 The Stone of Departure | Way of the Flowing River | 9
 She walks upstream in ankle-deep water with a pupil at her shoulder. By matching the return of each little wave they learn to take the next step with the strength of the one before.
 Takes: Somebody who slowed down to walk beside a tired stranger without offering to carry them.
-Says: "You have found his pace. I should like to see you keep it across a river."
+Says: "They give this walk to foot soldiers. Try keeping up with a letter of recall."
 Forbids: Stepping on a fallen companion to keep the rhythm of a march.
 Leaves: She gives the pupil her dry shoes and walks home in the water alone.
 
@@ -111,7 +111,7 @@ Leaves: She gives the pupil her dry shoes and walks home in the water alone.
 ## The parting of the chairs
 The Meeting of the Roads | 4 | 1
 A bride must bow to her dead mother before entering her husband's village or her brothers will call off the marriage. To become a Keeper, arrange for the men carrying the bridal chair and the mother's funeral chair to reach the crossing together at noon.
-- The bride has ordered the bearers to turn back. She wants to walk the full year of mourning before she marries.
+- The bride's mother lies under a road for official use. A runner lends his bag if the bride will serve a summons on her groom.
 - One brother has put an empty chair on the road. He will say where the body lies when the bride gives him her orchard.
 - The funeral bearers have taken a short cut across the fields. Following them breaks house law and the proper road takes another hour.
 - The mother died owing the toll keeper news of her son's regiment. He refuses passage until he hears whether his own boy lives.
@@ -119,7 +119,7 @@ A bride must bow to her dead mother before entering her husband's village or her
 ## The choice of a grave
 The Ground of the Unplaced | 6 | 2
 Two villages each claim a dead Keeper's mile of road. He promised a stone to each, and both sent young men to die defending the road. Decide which village gets the mile before the pavers seal his grave tonight to earn a place at the family table.
-- His widow will let the pavers divide the grave if each village promises to take her in for half the year.
+- His last mile was walked in irons. Justice claims the distance from the gate to the block.
 - One village drove the other off its land during the war. Its elders have brought both sets of seals to claim the mile.
 - The Keeper is still breathing. He begs to be carried to the village he betrayed so he can beg forgiveness before he dies.
 - The villages stand on opposite banks. A bridge would serve both, but the ferrymen have brought axes to keep their living.
@@ -159,21 +159,21 @@ The judge lays out the road on which the wrong was done and walks back along it 
 ## A letter for the missing bearers
 The End of the Rain | 3 | 1
 Three bearers vanished when the Lord's daughter rolled up the road to her house like a carpet. Their families want the pensions due if they're dead. Get the fourth bearer's account for {master} before the judge takes their names off the list of the living tonight.
-- The fourth man collected their wages for eleven years. He will show where he buried them after a landslide if their families forgive the debt.
+- The fourth man swore the chair was empty to spare his mistress the gate tax. His story has cost the others their wages.
 - The other bearers are inside the roll. He can hear them knocking at night and wants the road opened before he gives evidence.
 - The three carried the daughter away from a marriage arranged by her father. They will come out of hiding if Heng pardons them in writing.
 
 ## The river over the grave
 The Ground of the Unplaced | 5 | 2
 A flood has uncovered the coffin of the woman who taught {master} how to roll up a road like a carpet. Move her to higher ground before the water rises again tonight. Her sons insist that her coffin must stay on this slope.
-- The sons are holding the bank with spears because their mother begged them to keep her bones together when the Lord began dividing graves.
+- Each rise in the water brings the coffin nearer the county line. Across it her sons owe burial duty again.
 - The coffin is empty. A paver took the bones to buy his village a road and offers to lie in her place.
 - The teacher's husband is buried beneath her. He holds the coffin fast from below and will let go if the two are moved together.
 
 ## One more journey together
 The Covered Mile | 4 | 1
 An old couple who carried {master} as a child want to go home to Xiazhou before the husband dies. Hire a litter wide enough for both before the rain begins. He can breathe easily only when she holds him upright.
-- Their daughter has hired every litter in the market. She wants him to stay until he signs the family house over to her.
+- Chair law puts the husband in front. The bearers will take them side by side under a single invalid's pass.
 - The litter bearers refuse to carry a dying man over the stone where their own father lies. They ask for a different road.
 - The wife has packed a burial gown for herself as well. She will tell {name} how ill she is if her husband falls asleep.
 
@@ -181,7 +181,7 @@ An old couple who carried {master} as a child want to go home to Xiazhou before 
 ## Take the news home
 Zero Stone | 2 | 1
 A soldier paid his toll with news of a whole company of men believed dead for years. They're coming home tonight. Tell their families before the evening rites or their wives will burn the papers that keep them married.
-- The soldier knows only the company flag. A widow recognises his description of the captain as the man who defeated them.
+- The levy clerk has sold their places to substitutes. He wants the papers burnt before his captain sees double ranks.
 - One wife is to marry again tomorrow. She offers a house in Xiazhou to have the news delayed until the vows are spoken.
 - The men have been walking home for thirty years. The woman waiting in the captain's house is his granddaughter and nobody has told him.
 
@@ -195,7 +195,7 @@ A bride from Xiazhou had the road to her mother's door painted inside her umbrel
 ## Unroll the road to market
 The Yard of Rolled Roads | 5 | 2
 Ever since a town refused the Lord a drink, its neighbours have been a year's walk away. Now he'll let you unroll the road to market again. Lay it out before the grain carts turn back tonight or the town will go hungry.
-- The town grew over the place where the road ended. The last turn will run straight through a house full of sick people.
+- The market is at a toll gate on the old plan. Works has sold the road by the foot since then.
 - The men who refused the water are waiting with torches. They sell grain from their own stores for ten times the market price.
 - A column of troops has waited on the far end of the roll for a year. The captain demands the first passage to collect arrears of tax.
 
@@ -209,7 +209,7 @@ A young woman from the poor branch of the family died keeping a mountain pass op
 ## Keep the road beneath them
 The Court of the First Mile | 8 | 3
 Refugees are still on the last mile of road outside a city that broke its treaty with the Duanmu. The judge is already rolling the road up like a carpet. Hold the near end down until they're clear or they'll be trapped inside.
-- The city's cavalry are riding among the refugees in stolen clothes. A woman points out the officer who burnt her street.
+- The city offers to take the carts as baggage. Anyone who admits to a root must stay on the rolling road for assessment.
 - The refugees have turned back to fetch a litter of sick men. The judge will wait if someone puts their hand between the folds beside hers.
 - The far end has caught fire. The pavers can cut away the burning stretch if the last families abandon their carts and run.
 
@@ -297,6 +297,6 @@ Its rule: Every night the tenant must name any road on which a footfall has ceas
 - The woman has taken on the distance of a whole company of deserters. They are within a mile of the village and will have to walk the rest themselves if she leaves. Their captain has heard her calling too.
 
 # Corners
-- On a low wall by the toll stone a child lays out pebbles for each day until her father comes home.
+- Behind the post stable a woman sells the last inch of the capital road to homesick men.
 - Under the bridge two women dry a strip of road over a brazier before they roll it up for winter.
 - At the door of the last shoemaker a single embroidered slipper waits for a woman who set out wearing its fellow.

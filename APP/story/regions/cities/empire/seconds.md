@@ -19,8 +19,8 @@ trades: Buy a practice hand in wax and a breakfast that will keep until your qua
 # Powers
 ## The Willow Hands
 A modellers' guild | the hire of practice hands | Ren Baoshu | 2
-The modellers put a twist of red thread round the finger that carries most of the strain. For a silver a master may take a branch home for a fortnight. It comes with a boy to keep the flies off.
-Secret: Ren wants Liu to pay him for each fan copied from his stock. He has pressed a sesame seed into the palm of every new model and sent a pupil to buy a fan showing the little oval scar.
+The modellers put a twist of red thread round the finger that carries most of the strain. For a silver a master may take a branch home for a fortnight. It comes with a boy to keep the flies off. Each palm has an oval pock.
+Secret: Look for an oval scar in the fan picture. Ren put a sesame seed in each wax palm to catch Liu copying them. His rich kin need Liu’s share of the fan sales to complete their purchase of the duelling ground.
 Against: The Open Fans | A paper hand costs less than an afternoon with a branch for a whole class.
 With: The Open Fans | Liu's drawings tell Ren where to put the creases when he replaces a damaged cast.
 
@@ -32,11 +32,11 @@ Against: The Willow Hands | Ren insists on selling the likeness of a hand long a
 With: The Willow Hands | The modellers send pupils who cannot afford a branch to the fan booth for homework.
 
 # Goings
-- A goose has laid an egg in the drawer reserved for a general who seldom comes back before noon.
-- Wei has bowed two litters into the middle of the lane and is trying to bow one backwards.
+- Metal settles a quarrel. A wax hand lies open on the breakfast cloth to take the challenge.
+- A duellist pays both seconds to go home. His school keeps his sword over the door.
 - A pupil has disarmed the willow of an entire branch.
-- A lady is opening a duel one fold at a time whilst the loser corrects her pace.
-- A wax finger points straight at the man who came to complain about the likeness.
+- A second measures the space for a weapon nobody has carried in a hundred years.
+- Lend a guest the use of your good hand while his porridge cools.
 
 # Schemes
 ## The little pit

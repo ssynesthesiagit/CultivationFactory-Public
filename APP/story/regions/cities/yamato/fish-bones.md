@@ -10,7 +10,7 @@ trades: Hire a patch of sun for an old cat or sell the smell of your breakfast t
 - The Narrow Mile | Two roof ridges run close enough together to walk with one foot on each. Earn 3 CC carrying baskets over the heads of the fish guards.
 
 # People
-- Misaharu | The Moving Noon | A brisk woman of 54 with a fringe cut level by eye, she directs the sun boards. | One board casts a shadow shaped like a dog. She offers a day on the rails for help taking its measurements from below.
+- Misaharu | The Moving Noon | A brisk woman of 54 with a fringe cut level by eye, she directs the sun boards. | One board shades a dog too stiff to move. She gives a day on the rails to anyone who can get the guard to let an old enemy die in the sun.
 - Tobikane | The Breakfast Bank | The bait master of 40 has a magnificent nose and takes his meals with his eyes shut. | His best trough smells of ginger and every boat wants it. He offers free dipping for the name of the cook responsible.
 - Hatsuneho | Shrine of the High Step | At 19 the shrine keeper has a brown stripe across her insteps and climbs without looking down. | The stair has admitted three baskets and refused their owners. She pays a copper apiece for help identifying the fish by their bones.
 - Nagamichi | The Narrow Mile | A roof porter of 62 with bowed legs, he addresses everybody as though across a wide channel. | He dropped a basket through a roof and got it back full of buttons. He offers half for help returning them to the right attic.
@@ -36,7 +36,7 @@ With: The Sun Slats | The keepers know which houses served fish before the pails
 - A porter is walking the ridges with a whole breakfast balanced on his head.
 - A woman has brought a spine to the shrine with a net bell still attached.
 - The ginger trough has been asked to provide bait for a wedding.
-- A gull is trying to swallow a reflected fish on the underside of a sun board.
+- A sentry salutes a tail sticking out of a basket. He waits for its mate before obeying.
 
 # Schemes
 ## The second sunrise

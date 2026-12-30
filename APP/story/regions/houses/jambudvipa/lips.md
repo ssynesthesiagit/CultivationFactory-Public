@@ -291,6 +291,6 @@ Its rule: Keep the south side of the bed clear even of a lamp. When the doors tu
 - The bed belongs to the woman who offered the food. She means to lie in it and take the pain herself. {who} knows and has promised to hold her still.
 
 # Corners
-- At the first arch a tailor sells hems cut from shortened robes by the length of a man's stride.
+- At the first arch a tailor buys short hems from the cured. By dusk he knows which carriers to visit with broth.
 - Beside the chair road a baker stamps a council mark into each loaf with the end of his old carrying pole.
 - In the rain ditch seven men sit with their heels out of the water watching a cramp go by.

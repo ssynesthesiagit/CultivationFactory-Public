@@ -3,7 +3,7 @@ name: Pavilion of the Cut String
 order: sect
 size: small
 line: Pay them to draw the fort beyond the northern wall. Their spies can see right into it from a silk kite.
-creed: We fly over the wall to draw what the guards won't let you see. First you'll spend your mornings hauling us back. Soon you'll feel a change of wind through half a mile of wet rope. Then you can cut loose and steer the wind yourself. Cut too soon and you'll go through a roof. Our founder got it right forty years ago. He's still up there.
+creed: Air is Wood. An examiner will show you a winged seed. A reel man will show you where half a mile of wet line took root in his palms. You'll learn to fly over the wall and draw a fort down to the last privy. War pays by the head. Our founder cut loose forty years ago. We still count him.
 law: Every knot you tie must come undone with one hand.
 trial: Ride a kite high over Long Tether. Bring it down inside the white furrow, however hard the wind pulls. Walk out and you get a blue coat, a mat among the reels and your share of the hauling.
 host: a delighted little woman with white plaits sticking straight out behind her
@@ -22,32 +22,32 @@ wants: relics
 Bending Fu | A bowyer of 62, bent nearly double himself, who sights along a length of cane and tells the customer how high they can afford to go. | He marks each spar with the weight of its flier and sells the figures to a Steppe captain. She knows which kite carries the best archer and pays double for his next flight.
 The road from the Iron Gate comes to a mile of turf between two streets. Crews stretch their lines across it to dry. A tall stranger gets asked to hold up the middle before anyone asks where he is going.
 - When a flier goes through a roof the householder gets the silk, and in the poorer street the thatch is laid very thin.
-- The women who scour wool hang a black fleece out when the levy comes looking for men, and air it well until they go.
+- When a steppe party comes to trade the wool women take in their washing. A loose shirt counts as a tent on an army map.
 - At dinner the families of missing fliers lay out a white cloth on the turf so anybody coming home in the dark can find the field.
 
 # Places
 - house | Pavilion of the Cut String | A low shed on the long hill above the village opens right across its front. Inside, a red centipede kite with a seat at every seventh joint takes up most of the rafters.
 - start | The Soft Roof | There is millet straw six feet deep over the beds. On the underside of the beams a guest can read the names of those who have come in that way since the place opened.
 - gate | The Running Plough | An ox draws a white furrow round the turf each morning. Candidates run beside the plough once to see how much room they have to land.
-- market | The Sky Fair | Merchants spread lengths of silk against the sun for buyers to look through. Behind the silk a customer can show a clerk on a map just whose house they would like to see into.
-- hall | The Floor Map | The north of the Empire lies in coloured plaster underfoot. The clerk puts each customer's fee on the spot they want drawn. At hearings the judge makes the crew show exactly where they flew.
+- market | The Sky Fair | War has bought the morning view as far as the wall. A flier who turns in the air can still sell the country behind him twice.
+- hall | The Floor Map | Officers take off their boots to walk the plaster frontier. The steppe is smooth enough to skate on. Nobody has bothered to put in the wells.
 - mat | The Reel Shed | Eight great reels lie on their sides with a mat inside each rim. Boots go into the spokes, and at first light the first crew rolls the beds out into the yard.
-- books | The Long Drawer | A drawer the length of the building runs out of the end wall on greased runners. Plans of wings lie flat in it under stones, each with the weight of the intended passenger scratched on top.
+- books | The Long Drawer | Thread pupils copy the hems of captured banners. The scholars upstairs get the writing. Down here you can tell how many winters a unit has served.
 - chamber | The Breast Pocket | A draught from a crack in the hill inflates two sheets of silk around a hanging seat. Practise breathing against the pressure here and the high winds above the wall will never take your breath away.
 - ring | The Trimming Frame | A bamboo frame the breadth of a cart road hangs flat by its middle over a dung heap. Round the edge the silkwomen sit with their sewing and give odds on the side that will dip.
 - yards | The Mile of Knives | Parallel paths run downhill between rows of posts where pupils practise cutting taut lines. At a shout of 'Low!' everybody lies flat till the strings have passed.
-- kitchen | The Paste Pot | Two cauldrons stand in a draught under the same chimney. The paste for sticking paper to silk gets the better flour. A spoon left in either stands up till the morning.
+- kitchen | The Paste Pot | Two cauldrons share a chimney. For the Running Post long noodles stretch straight across the table. Every old flier takes a turn with the shears.
 - more | The Founder's Peg | Forty years ago the founder cut loose here. Six inches of cord still stand upright on the leaning red stake. His old friends watch from here for a signal to bring him down.
 - more | The Upside Down Town | Behind the hill stand the floors of six model courtyards, furnished down to the last slop jar. Disciples flying over have the length of one sneeze to spot what has been moved.
 
 # People
 - host | Mistress Bu Yunchi | The Running Plough | A woman of 74 with cheekbones burnt the colour of saddle leather. She laughs on the inward breath and can keep it up through a whole descent. | She was flying just below the founder when he cut loose forty years ago. He signalled her to follow. She lost her nerve and came down. She wants somebody to go with her if he asks again.
-- clerk | Hooknose Miao | The Floor Map | A young man of 31 with a straight nose and a crooked stick. He can fish a coin out from under a boot with it. | He has been shifting the border by a finger a week with plaster and a wet rag. His father's village is nearly inside the line at which the Pavilion will come to its defence.
+- clerk | Hooknose Miao | The Floor Map | A young man of 31 with a straight nose and a crooked stick. He measures the Post guests' noodles before they eat. | War pays the older house for each route. He moves the plaster border a finger a week. When his father's village falls inside it he needs a runner to swear how short the road has grown.
 - judge | Tether Aunt Qu | The Floor Map | A tall woman of 55 with one arm and an exceptionally good set of teeth. She holds the ends for people doing up parcels. | Four women in the levy barracks asked her to teach them to untie their marriage cords one-handed. She knows they plan to leave together and has booked them seats on a wool cart.
 - inn | Boiled Peng | The Soft Roof | At 49 he has pink shiny cheeks and carries his own stool from guest to guest, to hear the rest of the story. | He stuffs the roof with scraps of the spies' drawings meant for the fire pit. For a fee he will show a guest exactly where to dig for a particular fort.
 - mate | Tu Nine Yards | The Reel Shed | A ropemaker of 22 with both palms in salve, always willing to show how it happened and generally needing fresh salve afterwards. | He wants to splice a flight line that will carry a tug round a corner. His sweetheart in the next street has had the window facing his bricked up by her family.
 - mate | Xiang Doudou | The Reel Shed | Fourteen, a round girl with a brush behind each ear, who has learnt to write upside down to save moving round the table. | She wants to work with the map makers. She has drawn their locked room from the shadows at the sill and needs someone who has been inside to mark her mistakes.
-- mate | Niu West Wind | The Reel Shed | A former drover of 38, big in the belly, who shouts encouragement to a kite in exactly the words he used for a reluctant cow. | He needs to fly over the stock pens before the next sale. He recognised his own mark on the hide stretched across the judge's chair and his herd was taken by men in blue.
+- mate | Niu West Wind | The Reel Shed | A former drover of 38, big in the belly, who shouts encouragement to a kite in exactly the words he used for a reluctant cow. | He grew up at a steppe well and put it on the map. His brother drove the stock away before War arrived. Neither side will hire him now.
 - master | Uncle Through the Sleeve | The Upside Down Town | A bald man of 61 with lovely wrists and a smile that widens while he takes aim. He cuts his own hair with a bow. | A general pays him to shoot through the general's window at supper. He shows the officers each arrow to frighten them into giving more to the widows of the fort. Last night a second arrow came in.
 - master | Sui Lanying | The Long Drawer | A dress cutter of 46 with a split thumbnail, who measures the distance between two people as they talk and allows a little for shrinkage. | Her mother sewed the founder's seat. Sui has tested the thread left on her mother's reel and it snaps under a touch. She needs a flier to take up a new strap.
 
@@ -102,7 +102,7 @@ Leaves: He posts the trousers to their family with the price of each hole writte
 The Long Drawer | Way of Thread | 8
 She has a pupil turn a sleeve inside out by pulling one stitch from across the room. At first she pins the sleeve to a board. Later she wears it and goes about her business in the market.
 Takes: A hand that has found and undone a wet knot in the dark with a man's weight on it.
-Says: "Take the other end in your teeth. I like to know when it hurts."
+Says: "Silk has a trade seal. Your teeth are free. Bite here."
 Forbids: Sewing a dead person's cuffs shut.
 Leaves: She cuts their stitches out of her coat and sends back the thread wound neatly on a bobbin.
 
@@ -138,9 +138,9 @@ Unwind the lines that crossed the wall yesterday and tease out the little fish h
 
 ## Make a poor likeness
 The Upside Down Town | 4 | Deception
-Dress a straw officer for the spotters and give him one small fault that would show from above.
-- All three Ribs spot the boot on the wrong foot. The captain asks {name} to make a whole false camp for his enemies to count.
-- A hawk settles on the officer and pulls out a field mouse before the first flight. Even the mouse gets into the reports.
+Dress a straw officer for the spotters. Give him a rank his family could never have bought.
+- Three Ribs pick out the wrong plume. A captain hires {name} to fly over his own camp before the paymaster gets there.
+- Every flier salutes. War puts the officer on strength and asks who stood surety for his horse.
 
 ## Smell the crosswind
 The Mile of Knives | 2 | Nature
@@ -184,8 +184,8 @@ A missing scout sent home half a map on a little swallow kite. Before the south 
 The Sky Fair | 3 | 1
 The crews who flew at dawn need paying for the views they drew from the air. Sell the drawings by the yard before the wool carts leave and pay each crew for its own view. Cut between households or the artist loses a day's pay.
 - A mother thinks she sees her missing son among the levy. She needs an inch of the next yard to recognise his ears.
-- An officer has paid for the whole strip uncut. He means to trace the escape route of a family the crew flew to safety.
-- The women at the well are signalling for help. Every crew denies flying there because the well stands over the border.
+- War wants the privies uncut. A captain has drawn a whole company in his own yard and put in a single seat.
+- The well lies outside the plaster line. A woman there holds up a levy coat with the number plain. Her village pays twice.
 
 ## Let out a wedding
 The Running Plough | 4 | 1
@@ -299,6 +299,6 @@ Its rule: Answer a pull from above with one from below, even at midnight. This i
 - {who} stole the hook from the Pavilion and lost it on a flight. They know the kite above belongs to a Steppe spy who will pay them to let him go.
 
 # Corners
-- At the end of the wool street a barber cuts hair to the line left by a tight chin strap.
+- A boy runs the founder's landing slip out to the field each time the wind changes.
 - A small shed on runners follows the shade of the centipede across the turf, selling cold curds.
-- Behind the last house a row of straw men holds the places where the villagers mean to build next spring.
+- A map pupil lays a bean on each roof he missed. His supper is getting cold.

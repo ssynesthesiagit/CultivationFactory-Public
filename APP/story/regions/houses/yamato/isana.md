@@ -300,6 +300,6 @@ Its rule: On the day of the sinking light a lamp for each boat under the water. 
 - The eye belongs to the whale Fuyune's mother killed. The hunter put his own name on the pot to claim the reward. Fuyune will recognise the scar on the lid.
 
 # Corners
-- A bone stand by the beach holds the oars of crews who went inland to tell a family of a loss.
+- At the bone stand the bereaved take an oar each. A captain who comes home alone must carry the lot.
 - In the name yard seven-year-olds stand on stools and practise saying the long names of the whales they will be called after.
 - Under the arches is a fat white dog with the only teeth on the island that nobody has a use for.

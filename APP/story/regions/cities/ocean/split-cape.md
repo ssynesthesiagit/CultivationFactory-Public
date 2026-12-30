@@ -10,7 +10,7 @@ trades: Borrow a crew on a good name and sell the same voyage to three different
 - The Coat Leap | A narrow gap between the walks lets a tailor toss a finished coat across without leaving his stool. Catch it clean for a free cuff.
 
 # People
-- Peli Tor | The Price Bridge | A rehearsal mistress of 49 with a steady gaze, she can make a rich man stumble by lifting one eyebrow. | Her best pupil quoted three different sums by accident. She offers a free rehearsal for a listener who can say where his voice changed.
+- Peli Tor | The Price Bridge | A rehearsal mistress of 49 with a steady gaze, she can make a rich man stumble by lifting one eyebrow. | Her pupil gave three prices. Each sister asked what he'd pay to get a different hand back. A free rehearsal for whoever heard the names.
 - Navo Silk | The Hammock Rack | The crew lender is 36 with broad hips and a slow smile that starts on the left. | His fastest pair have hired themselves to opposite sides of a race. He offers a passage for someone who can get them in one boat.
 - Rumi Fal | The Third Dish | At 60 the pie cutter wears a thimble on each thumb and saves the crust for late arrivals. | A sister has sent back the same third twice. She offers a whole pie for the name of the person eating the filling on the bridge.
 - Seno Tam | The Coat Leap | This tailor of 28 has long arms and keeps his needles in a pad strapped under his chin. | He stitched a promise into a lining for the Bridge Brokers. He offers a fitted coat for a chance to pick it out before the next meeting.

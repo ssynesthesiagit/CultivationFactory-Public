@@ -7,7 +7,7 @@ Shape: This is not a ladder at all in spirit. Walk a little farther apart each m
 Counts: free paces
 
 ## 1. The Smell by the Post | 0 | 87
-Day: Sit on the warm side of the post in the Great Yards. Peel the burnt bottoms off the cakes. Put a bit down and go away to sell dung. Come back in the same clothes. It takes her all morning to get used to a clean shirt.
+Day: Sit by the post in the Great Yards and peel the burnt bottoms off the cakes. The dung sellers hold court on whether putting a foot on one makes it hers. Leave it there. By the time they call you as a witness she may have eaten the evidence.
 May: Sleep inside the ring of posts and send a visitor outside the curve of her reach even if he owns the yard.
 Task: A baker has pressed his thumb too deep into a hand cake. The hole whistles as the wind comes up the drag. Find what makes her tuck her trunk away each time he passes with the tray before he starts shouting his price. | Wisdom | She comes out for the broken fingers. | He sells the whole tray to the drivers. | 1
 Task: The dung woman wants her barrow back. Its wheel has gone down a hole beside the post. Lift it out with a shoulder under the axle while she holds the loose iron rim clear of the stones on the way up. | Strength | Vellukari walks out to smell the hole. | The rim strikes a stone and she goes back against the post. | 1
@@ -37,7 +37,7 @@ Case: The family on the first skid cannot afford another breakfast out. They off
 Falls: Hide a hook in the small of your back and use it to hurry her through a turn. Next morning she will only come near you seated.
 
 ## 3. The Far End of a Log | 17 | 54
-Day: At the pool put an ear to the hollow log. Listen to the bathers talking over one another. Now and then the wood gives a little jump against your cheek. Take the long way home so she can get there first and surprise you.
+Day: Put an ear to the hollow log. The bathers are trying to settle whether an answer through wood counts as speech in public. A little jump against your cheek shuts them up. Take the long way back. She likes to get there first.
 May: Bring a speaker of the Herd of the Nine Lids to question her in the pool and put a hiring off until the speaker has heard her answer.
 Task: A puller at Dantapura shows you two dents in a strip of soft wood. One came from a sore tooth. Make a pad that will take the same marks from her mouth while he holds the sample up where she can see it. | Dexterity | She bites on both sides and goes over for a look at his arm. | She swallows the pad and he charges for the lost wood. | 1
 Task: A hind from Mrigavana knows a call that gets a whole herd out of thick cover. Work out which stretch of the log carries the low end of it into the water by watching the rings round a floating lime as she calls. | Intelligence | Vellukari comes up the bank to answer. | The bathers spend an hour looking for a deer in the pool. | 2
@@ -52,7 +52,7 @@ Case: The cook comes back with a question. Did she hear him call to her from ins
 Falls: Speak into the wet end yourself to supply a missing answer. The bathers turn the log round and she waits for you at the gate again.
 
 ## 4. Late Footsteps | 28 | 32
-Day: Let her get out of sight. Walk behind looking for the little crescent her left heel makes in soft ground. Pay for anything she ate off a stall out of the hauling money. Ask for a bite yourself before you agree on the price.
+Day: Follow the left heel print. At a half eaten stall pay out of the hauling money. Ask which side of the gate the fruit lay on. Out there they'll take your money. Inside they may want to wait till they can sue her in her own name.
 May: Hire a guide from the Herd of the Wet Stones to keep a path clear ahead of her and call off a search when you find her track going home.
 Task: A guide at Mrigavana has to read the neck names aloud for a visiting bowman. Pick out the breaks in his reading that mark a large animal moving through the line so you can get the bowman round to the other side. | Wisdom | She comes clear with a hind on either side. | The bowman goes up a tree and hires the guide for another day. | 2
 Task: A banana seller has followed her with a bill for a whole roof. Spread the leaves out with him and fit the torn edges to the holes in his neighbour's new kitchen before he takes you to the Two Cutting Yards for payment. | Intelligence | You pay for a fringe and she gets the next one free. | The neighbour gets a second roof at her expense. | 1

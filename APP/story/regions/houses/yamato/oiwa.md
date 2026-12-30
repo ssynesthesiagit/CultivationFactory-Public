@@ -300,5 +300,5 @@ Its rule: When the champion coughs, brace the post. The room hangs directly abov
 
 # Corners
 - The Carrier's Rest: a stone with two hollows worn by the feet of a pilgrim who comes every spring to be carried.
-- The Third Scale: a pair of brass pans under a willow with a string running up into the leaves from each.
+- The Third Scale: a wrestler compares dinners in a pair of pans. A thumb on the guest's side is good manners.
 - The White Hats: a row of straw hats drying on the bank under a cloud of geese shaking salt out of their feathers.

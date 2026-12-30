@@ -54,3 +54,31 @@ Truth: A weight laid on an unwilling runner can shorten a leap and upset balance
 Lesson: Kai plays a collector trying to board the moving chair. Fan De bears down on him as he jumps from a low step. Kai lands short and rolls on to the mat. On the next attempt he drives through the weight and sits in the chair. The bearers learn to pull the boarding step in too.
 Set: Measure the leap of a rested partner and leave a gap wide enough for their best attempt.
 Gives: to judge the reach of a runner who resists added weight
+
+## Bati Kelu
+Manner: She sits on the edge of a plank with her hen beside her. Pupils slide the plank out over a drop and prop it as they go. When the hen gets up Bati advises the class to consider what a hen knows about falling.
+Before: She built masts for the sisters. She can tell which ship has come in by the creak it makes going under the bridge.
+Holds: Anyone about to take a prop out owes the man underneath a shout and time to get out from under it.
+Of others: She likes Jia Po's little bridges better than Kai Cho does. She buys the broken ones from him by weight and gets a good deal of her own wood back.
+Class: Rui can read the burnt marks of every yard on the cape. Fan De knows which captains will let a woman up the mast with a measuring string. He offers to keep the hen below.
+Year: She wants to know where the missing length of every mast went. In spring she buys up the scraps sold for well covers. In summer the class matches each to its ship. Before the year's accounts close she means to lay the short measure before all the sisters under her own yard mark.
+### A House for a Hen
+Truth: A formation runs between fixed points. A loose board makes a poor anchor however sound the wood.
+Lesson: Jia Po sets the corners of a little house on the ends of the floorboards. The hen steps off the near end and the far end kicks the roof away. He pins the boards to the beach before he lays the pattern again. The hen goes straight in to see what fell through the cracks.
+Set: Build on scraps of unequal length and let a friend walk round the edges in heavy shoes.
+Gives: to test each anchor under a shifting load
+### The Part That Lays the Egg
+Truth: The eye is the point that holds a formation together. Losing it brings down the whole pattern however many props still stand.
+Lesson: Bati takes the floor from under the sitting hen. Rui pulls out the little block that holds the eye and gets a lapful of furious bird. She beds the eye in the sill instead. This time she can slide the floor out and watch an egg arrive in midair.
+Set: Show a partner which piece must stay when the little house comes apart. Use a boiled egg for practice.
+Gives: to put the eye clear of work that has to come down
+### The Night Carpenter
+Truth: A pattern laid slowly on solid anchors can hold through a watch after the builder goes to bed.
+Lesson: Fan De holds a model ship upright on a stump till he nods off. The mast tips into his ear. He spends the rest of the evening laying a lasting formation round the stump. At dawn the ship still stands and somebody has hung a wet shirt from the little crossbar on the mast.
+Set: Leave a loaded model standing overnight and ask the watch to mark any lean on the shed wall.
+Gives: to prepare a support that will outlast your attention
+### The Theatre Goes to Sea
+Truth: A row of standing pillars can serve as the anchors of a long narrow formation.
+Lesson: The crew bring a mast through the little theatre yard. Jia Po's round pattern holds the middle beautifully while the tip tears a hole in the painted sea at the back of the stage. Rui runs the formation down the row of roof posts. The men take their hands away and Bati measures the mast from end to end.
+Set: Lay a strip the length of the stage and hold a spar level while a carpenter tries a scrap against the cut.
+Gives: to use a building's own posts to support a long load

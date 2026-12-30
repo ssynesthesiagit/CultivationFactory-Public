@@ -33,9 +33,9 @@ With: The Bone Measures | The measures send every rider who protests a saddle st
 
 # Goings
 - A guest has put his feet through the inspection felt and is waiting for a judgement on his boots.
-- Two diners have turned their spoons round to give each other a little peace.
+- Two enemies lift their spoons. Each has a hand free to catch the other's wrist.
 - A black fleece has yielded the first half of a name and three families are bidding for the rest.
-- The mare has rubbed her nose on a fresh coat while its wearer was taking it off.
+- A mare wipes her nose on a clean coat. The rider goes home to change before taking revenge.
 - A tailor is sewing the dust of two roads into separate corners of a hem.
 
 # Schemes

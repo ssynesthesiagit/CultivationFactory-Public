@@ -43,7 +43,7 @@ With: The Rag Partners | The sorters have offered to settle the leather bill, wh
 
 # Goings
 - At the Borrowed Street a widow is laying the banker's stool outside the line of her house and taking the cord in a little further each time he sits down.
-- A digger has laid a white rag under his chin to prove he can sneeze without blowing a single hair off the cart.
+- A digger is holding a tuft of yellow roots to his ear. His wife has asked him to listen to the ground before he buys her a roof.
 - The cook has asked for his roof back from two men practising how to carry him in it.
 - A letter at the Four Wheels has room for three more words and a whole household has come to vote on them.
 - The lookout is beating a spoon against the signal pan to show the captain how fast the knocks are coming under the well.

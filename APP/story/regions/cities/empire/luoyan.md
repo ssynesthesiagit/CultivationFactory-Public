@@ -19,8 +19,8 @@ trades: Buy a night beside a failing goose or hire enough roof cord to hold an a
 # Powers
 ## The Sleeping Beam
 a nurses' society | the weighing of sick geese | Bai Xuelian | 2
-Each nurse carries a little stone in her apron equal to the weight of her last good egg. Families bring the daily figures to the beam before deciding how many neighbours to ask to sit up that night.
-Secret: Bai wants Ruan to put nets under the scales so that a waking bird can flap clear without losing a feather. She has saved the bent quills from the last weighing to show him what the damage costs.
+Each nurse carries a little stone in her apron equal to the weight of her last good egg. Families bring the daily figures to the beam before deciding how many neighbours to ask to sit up that night. Ruan gets a fan of bent quills.
+Secret: Bai’s goose merchants will pay the weighing master to retire if Ruan nets the scales. Each bent quill in the packet is a feather he must pay for should a bird wake and beat its way out before then.
 Against: The Sack Flight | Ruan charges for a full roof to cover a single wicker bed.
 With: The Sack Flight | The nurses weigh the test sacks and the testers lend dry rushes for the beds.
 
@@ -32,11 +32,11 @@ Against: The Sleeping Beam | The nurses insist on testing for the weight of a we
 With: The Sleeping Beam | The testers send bruised birds to the beam and buy worn bed wicker for their practice eaves.
 
 # Goings
-- A goose is following the stone girl in the apparent belief that she has laid an egg.
-- A barley loaf has come out bearing a father's permission to marry.
-- Three neighbours have brought their own bells to a contest of hearing between the boats.
+- A wife cuts her best roof line to free a bird. Her husband hires sky for the night.
+- Make a call beside a failing goose with the down turned in on your cuffs.
+- Under Metal the autumn sky goes on the scales with the goose. A boy weighs the cord alone.
 - The last sack on the roof has refused to roll until a nurse sings.
-- A net buyer is balancing his bowl on a hat with a very deep brim.
+- A clerk counts eggs for a flock that has flown wild for years.
 
 # Schemes
 ## The winter load

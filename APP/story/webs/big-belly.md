@@ -16,7 +16,7 @@ Seen: She drops a loop over a green gourd hardly bigger than her fist. Below her
 Seen: At harvest a team of men ease a huge brown belly down through a hole in the roof. The cord has sunk right into the neck.
 Cover: The High Beam Owners give her the first walk because she once bought an entire crop after a hailstorm.
 Knot: She ties up the likeliest vines for Gopi Velan. She will turn down a purse of gold if Rana Peth says the stem is weak.
-Wants: A steady pair of hands to reach a neck beyond the last sound beam before the king's men arrive.
+Wants: A grower beyond the dome willing to bring a vine in to sue for its broken neck. The king has asked for a second bass.
 Says: "I can grow you a deeper note. How long can you keep him out of the room?"
 Knows: The frames along the shaded wall ripen a fortnight late. A buyer who missed the fair can still get a cart of sound bottles there.
 
@@ -26,7 +26,7 @@ Seen: He splints a green stem with two pieces of broken spoon and asks the growe
 Seen: At the first creak he slashes the sling under a prize fruit. It drops a finger's width into a second sling below.
 Cover: When the road bottles start falling early the owners send for him and pay by the neck saved.
 Knot: He tells Jivi Marot how much weight a vine will bear. He buys failed slings from Bela Jorai to work out where the strain came on.
-Wants: A spoon of the old soft wood that bends a little with the wind. The new spoons bite through.
+Wants: A beetle hole the size of the one in his figures. The garden judge has heard the figures and now wants the beetle.
 Says: "That sound there is a month's wages starting to go."
 Knows: A pot of water poured at the foot of the outer post runs straight to the roots of the inner row. Pay the inner grower for watering and you pay twice.
 
@@ -46,7 +46,7 @@ Seen: He makes the bearers wade out till the water comes through the hole. A rou
 Seen: On shore he raps the dome with his knuckles. All four bearers lift their poles at the same instant.
 Cover: The Split Culm Guild give him the poles too springy to stand in a scaffold.
 Knot: He builds round Bela Jorai's sling. Gopi Velan pays him a copper for every pace a note lasts on the move, up to the palace gate.
-Wants: Four bearers of much the same height who can keep step when the ground starts to shake.
+Wants: A bearer with a good argument for stopping at the gate. His wage ends there and the king likes to come in very slowly.
 Says: "If you put it down you'll have to lift the king out of his shoes."
 Knows: The floating yards keep a lane open under the new rooms for poles coming in end first. A narrow boat can get through even on market day.
 
@@ -66,6 +66,6 @@ Seen: A pigeon comes down to drink. At the twitch of a foot the water rises in a
 Seen: The player walks out with a wet pigeon on one shoulder. A little king on the steps asks how soon they can start.
 Cover: Choirs pay them to hold the low note while the rest go out for a breath.
 Knot: They buy the first bass from Gopi Velan each year. They can play it hard enough to bring tiles down and charge more to leave the roof whole.
-Wants: A clock from Bronze Vessel Row that can stand on the same floor as the bass without losing a drop. A company in Yamato wants a bass for the death of Uncle Pike.
+Wants: A clock from Bronze Vessel Row that can stand beside a bass. A company in Yamato wants Uncle Pike dead on the beat. The players here let him argue till the roof goes.
 Says: "How firmly is His Grace attached to that hat?"
 Knows: The Tank Bottom Court hears a complaint about a short measure while the clock in question runs. Bring the largest vessel in the set if you need a long hearing.

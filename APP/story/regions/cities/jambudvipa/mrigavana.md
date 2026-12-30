@@ -1,7 +1,7 @@
 # City
 name: Mrigavana
 size: town
-trades: Buy a neck case that will keep your citizenship dry through a swim and legible through a change of coat.
+trades: A citizen may change coats in midstream. The makers of neck cases swear your rights will come out dry.
 
 # Places
 - The Low Mirror | A polished sheet of bronze lies flat under a pear tree. For 1 CC a citizen can read the underside of her own collar and have a loose letter sewn down.
@@ -37,7 +37,7 @@ With: The White Ear Stitchers | The stitchers know which citizens have grown too
 - A clay mouth in the bean rows has caught a bird by the tail and is waiting for the farmer.
 - A guide has marked a wet hoof on her map and the owner is asking for it back.
 - Three lodgers are following a trickle of water with their bedding on their heads.
-- A tiger has sent a basket of beans back with a polite request for the price in meat.
+- A tiger has sent his old coat in to vote. It still has its papers.
 
 # Schemes
 ## The tooth inside the name

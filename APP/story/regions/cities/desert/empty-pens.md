@@ -5,8 +5,8 @@ trades: Hire a bait pen by the night and buy the parts of a kill the hunters lea
 
 # Places
 - Eye Cup | The cook floats eyes in cups of broth so a buyer can judge their size without touching them. A copper buys a turn.
-- Tooth Rail | Hunters slot teeth into cuts in the pen rail to show how large a mouth their fence will hold. A silver piece hires the whole place till dusk.
-- Bait Loft | Live bait eats on a raised floor with a hole for each leg and a ladder for the herder. It costs a copper to bring a beast inside.
+- Tooth Rail | Hunters slot teeth into cuts in the pen rail to show how large a mouth their fence will hold. A silver piece till dusk buys the whole pen. Test the gaps with a jaw.
+- Bait Loft | Live bait eats on a raised floor with a hole for each leg and a ladder for the herder. For a copper your beast eats up here. Count its legs as it leaves.
 - Hide Drum | Hunters stretch a wet skin over an empty pen to hear where a beast walks on the roof. The last turn goes for half a loaf.
 
 # People
@@ -54,8 +54,8 @@ Since: Fence tests include the height of a leap.
 
 # Matters
 ## {who} has a bet running at Bait Loft. They say a goat pulls all four feet up before the bell rings. They have come to ask {name} to watch the bucket from behind the loft with Arda Rem. For the trouble they offer 6 CC and a broth flask. If nobody goes, a hunter will stake his life on the goat’s warning.
-- The goat sees a cat in the polished bottom of the bucket. Ask the last person there before breakfast for the rest.
-- The herder taught it to kneel for a mouthful of salt. The marks are easiest to see in the early light.
+- A cat crouches in the bucket's shine. Its bell is packed with the blue wax that went missing with the shepherd.
+- The goat feels the buried clapper through its hooves. The herder has learnt to jump with it.
 ## At Hide Drum the skin beats from below in full daylight. {who} saw it happen and they have been telling the story all morning. They ask {name} to lift the rim with a fork from outside in the company of Luma Tesh. The fee comes to 6 CC and a fence hook. Unless someone gets there first, a hunter will put a spear through the skin.
-- A trapped hunter is striking it with the butt of a spear. The people on the early shift saw the whole thing.
-- The skin has dried against a loose rail that springs in the heat. The first customer of the day can swear to it.
+- A trapped hunter beats out his home road. He wants his bones carried there even if the search comes late.
+- The skin pulls a rail loose in the heat. Below it the hunters keep a roll of names they dare not call.
