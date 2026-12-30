@@ -6,7 +6,7 @@ import pytest
 from combat import aspect_versions
 from creation.forging import PIECES
 from creation.ways import Ways
-from story import arts, atlas, beasts, body, calling, cores, creeds, danger, dao, days, delves, feasts, fight, folds, games, gm, great, ground, heights, hidden, houses, insight, lessons, lives, meets, models, mortal, mysteries, own, pace, papers, pictures, powers, realm, roots, sagas, sect, slip, souls, standing, table, tales, treasures, trial, walkers, walking, webs
+from story import arts, atlas, beasts, body, calling, cores, creeds, danger, dao, days, delves, eyes, feasts, fight, folds, games, gm, great, ground, heights, hidden, houses, insight, lessons, lives, meets, models, mortal, mysteries, own, pace, papers, pictures, powers, realm, roots, sagas, sect, slip, souls, standing, table, tales, treasures, trial, walkers, walking, webs
 
 
 QI = "Qi Cultivation"  # the path that everybody walks here who wakes
@@ -177,12 +177,22 @@ def begun(*names):
 @pytest.fixture
 def play(tmp_path, monkeypatch):
     """A table whose game master answers from a script: one passage, then its records, for each turn."""
-    script, prompts = [], []
+    script, prompts, chosen = [], [], []
 
     def ask(model, system, talk, on_text=None, **_):
+        if chosen and system not in (gm.PLAYER, eyes.TELLS):  # everybody there has the same choices
+            chosen.clear()
+            script.pop(0)
         coming = str((script or [""])[0]).split(" ")[0]  # choices are scripted only where a test looks at them
-        if system == gm.PLAYER and coming not in gm.OFFERS:
+        if system == gm.PLAYER:
+            if coming in gm.OFFERS:
+                chosen.append(script[0])
+                prompts.append("\n".join(talk))
+                on_text(script[0])
+                return script[0]
             return ""
+        if system == eyes.TELLS:  # whoever else is there reads it with their own name before it
+            return re.search(r"who is \"you\" on the (?:new )?page: (.+?),", talk[-1])[1] + " reads: " + (re.search(r"WHO COMES IN: (.+?),|THE PASSAGE, WRITTEN FOR .+?\n(.+?)\n\nNow write this moment", talk[-1], re.S).expand(r"\1\2"))
         if system == calling.PICK and coming != "Way":
             return "\n".join(f"{name} | It is yours." for name in re.findall(r"^(Way of .+?) \(", talk[-1], re.M)[:calling.MANY])
         for judge, said, otherwise in ((delves.END, "A B C D E", "NONE"), (delves.HOW, "Athletics", "Survival PLAIN"), (lives.JUDGE, "LIFE", "NO"), (lives.FALL, "YES", "NO"), (papers.JUDGE, "READ COPY CLOSE GIVE SELL LOSE END", "NO"), (creeds.ARGUE, "ARGUE", "NO"), (creeds.DEED, "YES", "NO"),
@@ -193,7 +203,7 @@ def play(tmp_path, monkeypatch):
                 return otherwise
         if system == pace.TURNS_TO:
             other = talk[-1].removeprefix("Also there: ").partition(",")[0]
-            return other if "I ask her" in talk[-1] or f"How it stands: {other} find them" in talk[-1] else "nobody"
+            return other if "I ask her" in talk[-1] or " reads: You find them" in talk[-1] else "nobody"
         if system == delves.STEPS:
             steps, does = talk[-1].partition("The steps:\n")[2].split("\nWhat they do: ")
             return next((line[0] for line in steps.split("\n") if line[3:].removesuffix(" (walked before)") in does), "NONE")
@@ -249,6 +259,7 @@ def play(tmp_path, monkeypatch):
         def _run(self, answers, start):
             script.extend(answers)
             out = start()
+            begun("(play)")  # whoever begins a tale together with others comes after them
             with self.game.changed:
                 self.game.changed.wait_for(lambda: not any(one["busy"] for one in self.game.live.values()))
             begun("_turn", "_goes")

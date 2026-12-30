@@ -331,7 +331,7 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     beside = play.act(friend, "He nods.", "TIME | 1 minute", text="I lean over and look.")["great"]
     assert beside["lot"] == first["lot"] and first["lot"]["name"] in play.asked[-2] and "is done in this passage" not in play.asked[-2]  # a sale is there for everybody who came
     play.act(friend, "They look at each other.", "HOLD | I nod.", "TIME | 1 minute", text="I ask her who she is.")
-    assert f"Stop before {my} has answered" in play.asked[-3]  # and what they say to each other is theirs there too
+    assert f"Stop before {my} has answered" in play.asked[-4]  # and what they say to each other is theirs there too
     seen = play.act(who, kind="bid", text=str(merit))
     assert (seen["great"]["waits"], seen["great"]["most"], play.game.view(friend["party"], friend["player"])["great"]["named"]) == ([world.thing(friend["player"])["name"]], merit, [my])  # two who want it name their most, and the hammer waits for both
     seen = play.act(who, "Sold for nine merit.", "TIME | 1 minute", kind="bid", text=str(merit))  # or they do not wait
@@ -497,7 +497,7 @@ def test_players_characters_meet_in_blood_in_a_bout_and_in_a_tournament(play, mo
     assert play.game.view(apart, friend["player"])["elsewhere"][0]["doing"] == look(who)["great"]["name"]
     play._run(["YES", "Back again.", "TIME | 1 minute"], lambda: play.game.play(apart, friend["player"], f"I run back to {my}."))
     assert world.thing(friend["player"])["data"]["party"] == who["party"] and all(text in play.asked[-2] for text in (f"({name} has come over from ", "are about to go at each other there", f"I run back to {my}."))
-    assert look(who)["great"]["number"] == 1 and name in look(friend)["lines"][-3]["text"] + look(friend)["lines"][-4]["text"]
+    assert look(who)["great"]["number"] == 1 and look(friend)["lines"][-3]["text"] == f"You come to {my}"
 
     play.act(who, "The barn.", "TIME | 13 hours")
     assert "has gone on without" in look(who)["lines"][-1]["text"] and not look(who)["fight"]  # their own time goes by for them in the middle of it, and it goes on without them

@@ -320,8 +320,9 @@ async function play(player) {
     try { live = await call(`/lives/${player}/live?seen=${seen}`); } catch { await new Promise(done => setTimeout(done, 1000)); continue; }
     if (mine !== playing) return;
     if (live.turn === seen) continue;
-    const settled = seen >= 0 && !live.busy;
+    const settled = seen >= 0 && (!live.busy || live.who !== view.you.id && live.who !== telling);  // a friend may begin before this page has seen the end of what came first
     seen = live.turn;
+    if (live.busy && !settled && live.who !== view.you.id) continue;  // nothing of it is told here before it has happened
     if (settled) wrong("");
     if (live.error) { wrong(live.error); if (live.lost && !box.value) { box.value = live.lost; grow(); } }
     if (settled) {
@@ -396,14 +397,14 @@ function show() {
 /** What the game master offers after the last passage. Typing something else always works. */
 function choices() {
   if (view.game) return document.querySelector("#choices").replaceChildren(el("strong", {}, view.game.score), ...view.game.moves.map(text => button(view.game.beats[text] ? text + " · beats " + view.game.beats[text] : text, () => send("you", text), "choice")));
-  const last = view.lines.findLast(line => line.kind === "gm")?.data;
-  const offered = last?.who === view.you.id && !document.querySelector("#composer").hidden ? last.choices : [], asked = view.you.question;
+  const last = view.lines.findLast(line => line.kind === "gm"), named = id => view.others.find(one => one.id === id)?.name, to = last?.data?.to;
+  const offered = !document.querySelector("#composer").hidden && last?.data?.choices || [], asked = view.you.question;
   const controls = el("div", { className: "act-row" },
     view.delves.here && upright() && !view.fight && openings(view.delves),
     !view.delves.here && offered.length > 0 && !asked && view.lines.findLast(line => line.kind === "gm" || line.kind === "look" && line.who === view.you.id).kind === "gm" && button("Take a good look around", () => send("look", ""), "quiet"),
     view.arts && !view.you.awakened && button("What can I do?", aboutYou, "quiet"),
     view.skip && button("Let time go by until something happens", () => send("skip", ""), "quiet"));
-  document.querySelector("#choices").replaceChildren(...(view.offer ? [same(`way ${view.you.id} ${view.offer.ways.map(one => one.name)}`, reading)] : "open" in view.you ? [same(`form ${view.you.id}`, forming)] : [view.great?.lot && bidding(), blind(), signboard(), asked?.number === 1 && el("p", {}, `${view.you.school ? "This is the lesson before the waking." : view.you.way ? "Something in you has opened, and it has the shape of everything you did." : "It is over. Someone has written down everything you did."} What you answer now decides which Ways come to you.`), asked && el("p", {}, `Question ${asked.number} of ${asked.of}. `, el("strong", {}, asked.text)), ...(!view.fight && !document.querySelector("#composer").hidden ? view.search.map(one => button(`Search ${one.name}`, () => send("search", String(one.id)), "choice")) : []), ...offered.map(text => button(text, () => send("you", text), "choice")), controls.childElementCount && controls, view.you.awakened && waking(), calm() && view.journal?.fight.length && same(`saw ${view.you.id} ${JSON.stringify(view.journal.fight)}`, sights)].filter(Boolean)));
+  document.querySelector("#choices").replaceChildren(...(view.offer ? [same(`way ${view.you.id} ${view.offer.ways.map(one => one.name)}`, reading)] : "open" in view.you ? [same(`form ${view.you.id}`, forming)] : [view.great?.lot && bidding(), blind(), signboard(), asked?.number === 1 && el("p", {}, `${view.you.school ? "This is the lesson before the waking." : view.you.way ? "Something in you has opened, and it has the shape of everything you did." : "It is over. Someone has written down everything you did."} What you answer now decides which Ways come to you.`), asked && el("p", {}, `Question ${asked.number} of ${asked.of}. `, el("strong", {}, asked.text)), ...(!view.fight && !document.querySelector("#composer").hidden ? view.search.map(one => button(`Search ${one.name}`, () => send("search", String(one.id)), "choice")) : []), (to === view.you.id ? named(last.who) : named(to)) && !document.querySelector("#composer").hidden && el("p", { className: "muted" }, to === view.you.id ? `${named(last.who)} is waiting for what you say.` : `It is for ${named(to)} to answer. You can wait for that, or do something else.`), ...offered.map(text => button(text, () => send("you", text), "choice")), controls.childElementCount && controls, view.you.awakened && waking(), calm() && view.journal?.fight.length && same(`saw ${view.you.id} ${JSON.stringify(view.journal.fight)}`, sights)].filter(Boolean)));
   document.querySelector("#say").placeholder = asked ? "Or say it in your own words" : offered.length ? "Or do something else" : "What do you do?";
 }
 
@@ -598,9 +599,8 @@ function self(idle) {
 
 async function before() {
   const box = document.querySelector("#scroll"), from = box.scrollHeight - box.scrollTop;
-  const { lines } = await call(`/lives/${view.you.id}?before=${(older[0] || view.lines[0]).id}`);
-  const done = lines.length < 60;
-  older = [...lines, ...older]; older.done = done;
+  const { lines, more } = await call(`/lives/${view.you.id}?before=${(older[0] || view.lines[0]).id}`);
+  older = [...lines, ...older]; older.done = !more;
   show(); box.scrollTop = box.scrollHeight - from;
 }
 
@@ -751,14 +751,15 @@ function signboard() {
 function now(live) {
   const inside = [];
   if (live.busy) {
-    if (live.you) inside.push(live.kind === "ask" ? el("p", { className: "said aside" }, live.you) : said([view.you, ...view.others].find(one => one.id === live.who)?.name, live.you));
+    if (live.you) inside.push(live.kind === "ask" ? el("p", { className: "said aside" }, live.you) : said(view.you.name, live.you));
     inside.push(...live.rolls.map(rolled));
-    inside.push(live.text ? passage(live.text) : el("p", { className: "thinking" }, live.kind === "open" ? "The game master is setting the scene" : live.kind === "fight" ? "The fight is under way" : live.rolls.length ? "The game master is seeing it through" : "The game master is deciding"));
+    if (live.who !== view.you.id) inside.push(el("p", { className: "thinking" }, `${view.others.find(one => one.id === live.who)?.name || "Somebody"} is doing something`));
+    else inside.push(live.text ? passage(live.text) : el("p", { className: "thinking" }, live.kind === "open" ? "The game master is setting the scene" : live.kind === "fight" ? "The fight is under way" : live.rolls.length ? "The game master is seeing it through" : "The game master is deciding"));
   }
   const box = document.querySelector("#scroll"), turn = document.querySelector("#now");
   if (live.busy && !turn.firstElementChild && box.scrollHeight - box.scrollTop - box.clientHeight < 140) follows = true; // a new turn, and nobody is reading further up
   turn.replaceChildren(...inside);
-  document.querySelector("#choices").hidden = Boolean(live.busy);
+  document.querySelector("#choices").hidden = live.busy && live.who === view.you.id;
   if (live.busy && !document.querySelector("#composer").hidden) document.querySelector("#instead").hidden = true;
   telling = live.busy ? live.who : 0;
   still();

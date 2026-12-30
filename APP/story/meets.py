@@ -55,7 +55,7 @@ def hears(scene, prose: str) -> None:
     for title, one in every(land).items():
         if plain(title) in said:
             row = world.one("SELECT id FROM thing WHERE region=? AND name=? AND json_extract(data,'$.meet')", land, title)
-            world.learns(scene.ids, row["id"] if row else world.add("rumour", title, f"In {one['town']}, {one['where']}.", region=land, data={"meet": True}))
+            world.learns([scene.actor["id"]], row["id"] if row else world.add("rumour", title, f"In {one['town']}, {one['where']}.", region=land, data={"meet": True}))
 
 
 def left(scene, one: dict) -> int:

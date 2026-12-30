@@ -16,7 +16,7 @@ from fastapi import Body, FastAPI, HTTPException
 from fastapi.responses import FileResponse, HTMLResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import gm, models, mortal, own, peoples, sect, slip, tales, voice, writing
+from . import eyes, gm, models, mortal, own, peoples, sect, slip, tales, voice, writing
 from .body import Bodies
 from .table import Table
 from .world import SPAN
@@ -170,7 +170,7 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
     @app.get("/api/story/lives/{player}/live")
     def live(player: int, seen: int = 0) -> dict:
         game = table(player)
-        return game.wait(game.world.thing(player)["data"]["party"], seen)
+        return game.wait(game.world.thing(player)["data"]["party"], player, seen)
 
     @app.get("/api/story/lives/{player}/pictures/{name}")
     def picture(player: int, name: str):
@@ -187,12 +187,13 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
     def hear(player: int, by: str, line: int):
         """A passage read aloud: from its file, or while it is being spoken for the first time."""
         world = table(player).world
-        path = world.folder / "voice" / f"line-{line}-{by}.mp3"
+        row = world.one("SELECT * FROM line WHERE id=?", line)
+        path = world.folder / "voice" / f"line-{line}-{by if row['who'] == player else f'{player}-{by}'}.mp3"
         if path.exists():
             return FileResponse(path, headers={"Cache-Control": "private, max-age=31536000"})
         if not voice.PYTHON.exists():
             raise HTTPException(503, "The voice cannot run now.")
-        return StreamingResponse(voice.listen(player, path, world.one("SELECT text FROM line WHERE id=?", line)["text"], by), media_type="audio/mpeg")
+        return StreamingResponse(voice.listen(player, path, eyes.reads(row, player, world.thing(player)["name"])["text"], by), media_type="audio/mpeg")
 
     @app.put("/api/story/things/{thing}/pin")
     def pin(thing: int, body: dict = Body()) -> dict:

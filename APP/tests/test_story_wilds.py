@@ -445,7 +445,7 @@ def test_whoever_does_what_breaks_a_divine_beast_has_an_animal_before_them(play,
     assert stands()[0] == before[0] + 1 and f"WHERE {name}, {friends} and " in play.asked[-2] and seen["standing"]["errand"]["lead"] == name and not seen["standing"]["board"]  # a friend is out on it as well, and takes it further like whoever has taken it on
     before = stands()
     play.act(who, "They look at each other.", "HOLD | I nod.", "TIME | 1 hour", text="I ask her who she is.")
-    assert stands() == before and f"Stop before {friends} has answered" in play.asked[-3]  # what they say to each other uses up nothing of it
+    assert stands() == before and f"Stop before {friends} has answered" in play.asked[-4]  # what they say to each other uses up nothing of it
     scene = gm.Scene(world, who["party"], who["player"])
     for name in ("The Distance Between Blade and Child", "The Beast That Walks Behind You", one["name"]):  # whatever it is called, it is one, and nobody else
         with world.saving():

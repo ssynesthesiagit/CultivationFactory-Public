@@ -1,6 +1,7 @@
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
 import io
+import json
 import itertools
 import random
 import sys
@@ -219,7 +220,7 @@ def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play, mo
     play.game.world.change(who["player"], data=play.game.world.thing(who["player"])["data"] | {"coin": 5})
     seen = play.game.view(who["party"], who["player"])
     assert seen["lines"][0]["text"] == "A gate.\n\nA bunk is nine merit."
-    assert seen["lines"][0]["data"] == {"who": who["player"], "choices": ["I knock.", "I climb the wall."], "ways": {"I knock.": "RUSH", "I climb the wall.": "BEND"}}
+    assert seen["lines"][0]["data"] == {"choices": ["I knock.", "I climb the wall."], "ways": {"I knock.": "RUSH", "I climb the wall.": "BEND"}}
     assert not [line for line in seen["lines"] if line["kind"] == "mark"]  # a price is not yet a payment
     purse = seen["you"]["coin"]
     assert gm.Scene(play.game.world, who["party"], who["player"]).paid('She gives you the peel. "You can sell it on Ladle Lane."', None) == []  # no coin is spoken of, and nobody is asked
@@ -236,9 +237,11 @@ def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play, mo
     left, friend = lambda: play.game.world.thing(who["party"])["data"]["scene"], play.born("She looks up.", "TIME | 1 minute", party=who["party"])["player"]
     assert left() == 6 and (name := play.game.world.thing(friend)["name"])
     seen = play.act(who, "The others look round.", "HOLD | I nod.", "TIME | 1 minute", text="I ask her who she is.")
-    assert seen["lines"][-1]["data"] == {"who": friend, "choices": ["I nod."], "ways": {"I nod.": "HOLD"}} and f"Stop before {name} has answered" in play.asked[-3] and left() == 6
-    assert "I ask her who she is." in (four := play.asked[-2].rpartition("What could the character do next?")[2]) and "AWAY" not in four
-    assert "Secret:" in play.asked[-3] and "Secret:" not in play.asked[-2]  # the choices know what the player knows
+    passage, *four = play.asked[-4:-1]  # everybody there has choices of their own, and only hers answer what she was asked
+    assert seen["lines"][-1]["data"] == {"to": friend, "choices": ["I nod."], "ways": {"I nod.": "HOLD"}} and f"Stop before {name} has answered" in passage and left() == 6
+    back = [one for one in four if "I ask her who she is." in one.rpartition("What could the character do next?")[2]]
+    assert len(back) == 1 and "AWAY" not in back[0].rpartition("What could the character do next?")[2]
+    assert "Secret:" in passage and "Secret:" not in "".join(four)  # the choices know what the player knows
     play.act(who, "The clerk yawns.", "TIME | 1 minute")
     assert f"leave it to their player what {name} says" in play.asked[-2] and left() == 5
     assert gm.named("He Yun", "Yun looks up.") and not gm.named("He Yun", "He looks up.")  # a family name can be a word
@@ -259,15 +262,45 @@ def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play, mo
             with pytest.raises(ValueError, match="still answering"):
                 play.game.play(alone, friend, str(who["player"]), "join")
     play._run(("You find them asleep.", "TIME | 1 minute"), goes)
-    assert now()["party"] == who["party"] and all(text in play.asked[-2] for text in ("The clerk sleeps.", "whom they know well")) and "The ferry leaves." not in play.asked[-2]
+    assert now()["party"] == who["party"] and all(text in play.asked[-2] for text in ("The ferry leaves.", "The clerk sleeps.", f'"You" in it is {world.thing(who["player"])["name"]}', "whom they know well"))
     assert "The ferry leaves. " in (mine := told(now())) and "You find them asleep." in mine and "The clerk sleeps." not in mine
-    assert "The clerk sleeps. " in (theirs := told(who)) and "You find them asleep." in theirs and "The ferry leaves." not in theirs and f"{name} goes to " not in mine and f"{name} comes to " in mine and theirs.count(f"{name} comes to ") == 2
+    assert "The clerk sleeps. " in (theirs := told(who)) and "You find them asleep." in theirs and "The ferry leaves." not in theirs and f"{name} goes to " not in mine and "You come to " in mine and "comes to " not in theirs
     with monkeypatch.context() as soon:
         soon.setattr(gm, "ENOUGH", 9), soon.setattr(gm, "KEEP", 1)
         play.act(who, "They sit up.", "TIME | 1 minute", "The clerk slept until a friend came.", text="I wake her.")  # the "you" of the last passage is whoever it was told to
     assert f"Stop before {name} has answered" in play.asked[-3]
     play.act(now(), "The river once more.", "TIME | 1 minute", kind="part")  # a summary of what they were not there for does not go with them, and what it covers is not lost to them
     assert "The clerk slept until" not in play.asked[-2] and all(text in play.asked[-2] for text in ("The ferry leaves.", "You find them asleep."))
+
+
+def test_everybody_reads_the_story_through_their_own_eyes_and_has_choices_of_their_own(play):
+    who = play.born()
+    party, me = who["party"], who["player"]
+    lines = lambda player: play.game.view(party, player)["lines"]
+    texts = lambda player: [line["text"] for line in lines(player)]
+    named = lambda player: play.game.world.thing(player)["name"]
+    mine = named(me)
+    play.act(who, "You knock.", "TIME | 1 minute", text="I knock, and think of my debts.")
+    other = play.born("You have left the goose farm.", "TIME | 1 minute", party=party)["player"]
+    assert texts(other) == [f"You come to {mine}", "You have left the goose farm."]  # what was told before they came is not theirs
+    comes = f"{mine} reads: {named(other)}"  # who somebody was before stays theirs to tell
+    assert texts(me)[-2:] == ["You knock.", comes]
+    play.act({"party": party, "player": other}, "You wave.", "HOLD | I nod.", "TIME | 1 minute", text="I wave, and think of geese.")
+    assert texts(other)[-2:] == ["I wave, and think of geese.", "You wave."] and texts(me)[-2:] == [comes, f"{mine} reads: You wave."]
+    assert lines(me)[-1]["data"]["choices"] == lines(other)[-1]["data"]["choices"] == ["I nod."]  # whoever has acted last
+    before = texts(me)
+    play.act({"party": party, "player": other}, "No.", kind="ask", text="Can I fly?")
+    assert texts(me) == before and texts(other)[-2:] == ["Can I fly?", "No."]
+    with play.game.world.saving():  # as it was kept when they shared one page
+        play.game.world.db.execute("UPDATE line SET data=? WHERE kind='gm' AND who=?", (json.dumps({"who": me, "choices": ["I bow."], "ways": {"I bow.": "BEND"}}), other))
+    play.game._begun()
+    assert "You have left the goose farm." not in texts(me) and lines(me)[-1]["data"] == {"choices": ["I bow."], "ways": {"I bow.": "BEND"}}
+    now = lambda player: play.game._now(party, player)
+    with play.game.changed:
+        play.game._takes(party, other, "I sing.", "you")
+    assert (now(other)["you"], now(me)["you"], now(me)["busy"]) == ("I sing.", "", True)
+    play.game._show(party, busy=False, eyes=[me])
+    assert now(me)["busy"] and not now(other)["busy"]  # it is still being told anew
 
 
 def test_a_moment_worth_it_is_painted_and_whoever_comes_back_looks_the_same(play, monkeypatch):
@@ -359,7 +392,7 @@ def test_a_turn_cut_off_by_a_restart_is_played_when_the_game_is_back(play, tmp_p
     play.left.extend(("It rings.", "TIME | 1 minute"))
     again = table.Table(tmp_path, play.game.world.bodies)
     while play.left or again.live[who["party"]]["busy"]:
-        again.wait(who["party"], again.live[who["party"]]["turn"], 0.05)
+        again.wait(who["party"], who["player"], again.live[who["party"]]["turn"], 0.05)
     with again.world.turn:
         assert [line["text"] for line in again.view(who["party"], who["player"])["lines"]][-2:] == ["I ring the bell.", "It rings."]
     assert not again.world.setting("playing")
