@@ -55,6 +55,9 @@ LOOK = """{name} looks around. In 40 to 70 words say where you stand, what you c
 
 LOOKS = re.compile(r"(i |let me )?(take|have)?( a)?( good| long| quick| close| careful| proper)* ?look (around|about)( me| here)?|where am i|what (do|can) i (see|know)( here)?|what do i make of (this|it|all this)|(i )?think (it|this) over|take stock", re.I)
 ASIDE = """That is said to you outside the story. Answer in one to three sentences. The purse holds {purse}. Read the answer off the game, say when something is only a claim, and correct any mistake in what you told them. Nothing in this answer changes the game."""
+TODAY = """Help somebody remember what they did today. Give one to seven short, plain sentences in order, speaking to them as "you". Group related results. Only recorded outcomes tell what happened. A choice is an attempt, a failed roll means it did not work, and a speaker's claim stays their claim. Keep names, prices and results. No advice or guesses. Write only:
+DID | the time given | what you did and how it turned out"""
+TODAY_SHAPE = 'root ::= ("DID | " field " | " field "\\n"){1,7}\nfield ::= [^|\\n]+'
 PLEDGE = re.compile(r"^(?:I (?:promise|swear|pledge|vow|give (?:you )?my word)|You have my word)\b", re.I)
 COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)}
 OFFERS = (*OWN_TIME, *dao.WAYS, "AWAY", *calling.KINDS)
@@ -77,6 +80,11 @@ ARRIVED = """root ::= one (gap one){4,14} "\\n\\n" {me} (gap one){6,24}
 gap ::= " " | "\\n\\n\"""" + ONE
 JOINED = """root ::= {me} " " one (" " one)? "\\n\\n" one " {there}" text+ [.!?] (" " one){0,2}""" + ONE  # who comes in, and whom they see there, both by name
 ME = "You are {name}, {age}, from {home}."  # stands in the shape word for word: left to the model, home and family now and then ran into each other
+
+
+def day(told: str) -> list[list[str]]:
+    """The day's telling. The game already knows the current place and open duties."""
+    return [[at.strip().removeprefix("Today, ").capitalize(), what.strip()] for at, what in re.findall(r"^\W*DID *\| *([^|\n]+) *\| *(.+)$", told, re.M)]
 
 
 def sentences(low: int, high: int) -> str:
@@ -413,15 +421,17 @@ class Scene:
                 yield line["at"], f'You chose “{text}”'
             elif kind in ("roll", "mark", "note"):
                 yield line["at"], text
+            elif kind == "gm" and (said := (line["data"] or {}).get("said")):
+                yield line["at"], said
 
     def today(self) -> dict:
         one, now = self.actor, self.world.now
-        rows = self.world.rows(f"SELECT * FROM line WHERE {tale(one)} ORDER BY id DESC LIMIT 80")
-        lines = [read for row in reversed(rows) if (read := eyes.reads(row, one["id"], one["name"]))]
-        did = [[clock_label(at), text] for at, text in self.outcomes(lines)]
+        rows = self.world.rows(f"SELECT * FROM line WHERE {tale(one)} AND at>=? ORDER BY id", now // DAY * DAY)
+        lines = (read for row in rows if (read := eyes.reads(row, one["id"], one["name"])))
+        did = [[clock_label(at).split(", ")[1].capitalize(), text] for at, text in self.outcomes(lines)]
         todo = [self.leads["data"]["errand"]["title"]] if self.leads else []
-        return {"now": f"{clock_label(now)}. {one['name']} is at {self.place['name']}.",
-                "did": did[-7:], "open": todo + [f"{p['name']}: {p['about']}" for p in self.promises()]}
+        return {"now": f"{clock_label(now)}. You are at {self.place['name']}.",
+                "did": did, "open": todo + [f"{p['name']}: {p['about']}" for p in self.promises()]}
 
     def sheet(self, one: dict, *, secrets=True) -> str:
         data, has, things = one["data"], one["body"], self.items(one["id"])
@@ -853,14 +863,17 @@ class Scene:
     def remember(self, records, picture):
         """Identify people before their belongings or words. A description never changes an existing thing."""
         marks, here, seen = [], self.place["id"], self.last + " " + picture.introduction
-        for kind, name, look, *more in sorted(records, key=lambda row: row[0] != "PERSON"):
-            if kind != "SAID" and look.lower().rstrip(".") not in (seen if kind == "PERSON" else self.last).lower():
+        spoken = []
+        for kind, name, *words in sorted(records, key=lambda row: row[0] != "PERSON"):
+            look, *more = words or [""]
+            if kind != "SAID" and (look == "-" or look.lower().rstrip(".") not in (seen if kind == "PERSON" else self.last).lower()):
                 look = ""
             if kind == "SAID":
                 who, _, to = name.partition(" to ")
                 speaker = self.world.named(who, "person", near=here)
                 if speaker and speaker["place"] == here and named(who, self.last) and look in (q[2] for q in eyes.QUOTE.finditer(self.last)):
                     self.world.note(speaker["id"], f'Said “{look}”')
+                    spoken.append(f'{speaker["name"]} said “{look}”')
                     if self._who(to):
                         self.pledge(marks, name, look)
             elif kind == "PERSON" and named(name, seen):
@@ -872,6 +885,8 @@ class Scene:
                 name = picture.item(name)
                 if not any(r.kind == "buy" and r.name == name for r in picture.here):
                     self.on_prop(marks, name, look, more[0])
+        if spoken:
+            self.world.db.execute("UPDATE line SET data=json_set(data,'$.said',?) WHERE id=?", (" ".join(spoken), self.party["data"]["unrecorded"]["line"]))
         return marks
 
     def on_prop(self, marks, name, about, who, *_) -> None:

@@ -1611,7 +1611,15 @@ class Table:
                 self.world._index(f"s{row}", text)
 
     def today(self, player_id: int) -> dict:
-        return gm.Scene(self.world, self.world.thing(player_id)["data"]["party"], player_id).today()
+        records = gm.Scene(self.world, self.world.thing(player_id)["data"]["party"], player_id).today()
+        if records["did"]:
+            source = "\n".join(f"{at} | {what}" for at, what in records["did"])
+            try:
+                told = self._says(self.model(), gm.TODAY, [source], heat=0.3, shape=gm.TODAY_SHAPE)
+                records["did"] = gm.day(told) or records["did"]
+            except OSError:
+                pass  # the recorded list still answers the button
+        return records
 
     def view(self, party_id: int, player_id: int, before: int | None = None) -> dict:
         world = self.world

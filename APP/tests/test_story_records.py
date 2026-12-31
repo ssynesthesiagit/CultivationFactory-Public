@@ -902,18 +902,34 @@ def test_what_happened_today_is_told_without_a_move(play, monkeypatch):
     play.act(who, "Yes, both of them.", kind="ask", text="Is the ladder still there?")
     with world.saving():
         world.set("clock", world.now + 3 * 1440)
+    play.act(who, 'Old Fu says, “The ferry leaves at noon.”', "PERSON | Old Fu\nSAID | Old Fu to you | The ferry leaves at noon.", text="I ask Old Fu when to cross.")
+    assert world.named("Old Fu", "person")["about"] == ""
+    play.stage(who, ("PROMISE", "you to Old Fu", "Return his oar"))
+    with world.saving():
+        for _ in range(81):
+            play.game._line(who["party"], "gm", who["player"], "Rain.")
         play.game._line(who["party"], "you", who["player"], "I try to buy the inn.")
         play.game._line(who["party"], "gm", who["player"], "You own the inn now, for ten coppers.")
         play.game._line(who["party"], "note", who["player"], "Two copper for a meal.", {"type": "coin"})
     now, lines, calls = world.now, len(world.rows("SELECT id FROM line")), len(play.asked)
+    play.left[:] = ["NOW | You're back at the inn.\nDID | Afternoon | Old Fu said the ferry leaves at noon.\nDID | Afternoon | You paid two copper for a meal.\nOPEN | Buy an inn.", OSError()]
     recap = play.game.today(who["player"])
-    assert recap["did"][-1][1] == "Two copper for a meal." and "You chose" in recap["did"][-2][1]
-    assert "own the inn" not in str(recap) and "ladder" not in str(recap) and len(play.asked) == calls
-    assert gm.Scene(world, who["party"]).place["name"] in recap["now"] and not recap["open"]
+    assert recap == {"now": gm.Scene(world, who["party"]).today()["now"], "did": [["Afternoon", "Old Fu said the ferry leaves at noon."], ["Afternoon", "You paid two copper for a meal."]], "open": ["you to Old Fu: Return his oar"]}
+    source = play.asked[-1]
+    assert 'Old Fu said “The ferry leaves at noon.”' in source and "Two copper for a meal." in source and "You chose" in source
+    assert all(word not in source for word in ("own the inn", "ladder", "Rain.", "I sit for five minutes."))
+    plain = play.game.today(who["player"])
+    assert plain["did"][-1][1] == "Two copper for a meal." and gm.Scene(world, who["party"]).place["name"] in plain["now"]
+    assert len(play.asked) == calls + 2 and not play.left
     assert (world.now, len(world.rows("SELECT id FROM line"))) == (now, lines)
     monkeypatch.setattr(gm, "ENOUGH", 2), monkeypatch.setattr(gm, "KEEP", 1)
     with world.saving():
         play.game._line(who["party"], "gm", who["player"], "The inn is yours.")
     play.game._tidy(gm.Scene(world, who["party"]))
     saved = world.one("SELECT text FROM summary WHERE party=? ORDER BY id DESC", who["player"])["text"]
-    assert "I try to buy the inn." in saved and "Two copper for a meal." in saved and "own the inn" not in saved and len(play.asked) == calls
+    assert "I try to buy the inn." in saved and "Two copper for a meal." in saved and "own the inn" not in saved
+    assert 'Old Fu said “The ferry leaves at noon.”' in saved and len(play.asked) == calls + 2
+    with world.saving():
+        world.set("clock", world.now + 7 * gm.DAY)
+    assert 'Old Fu said “The ferry leaves at noon.”' in gm.Scene(world, who["party"]).story()
+    assert not play.game.today(who["player"])["did"] and len(play.asked) == calls + 2
