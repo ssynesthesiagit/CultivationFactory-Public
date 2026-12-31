@@ -79,10 +79,11 @@ def test_a_place_at_school_for_two_without_a_trial(play, monkeypatch):
     assert world.thing(friend["player"])["data"]["trial"] == "weighing" and "came to the trial" not in play.asked[-2]
     wake(friend)
     mat = land["standing"]["disciple"]["mat"]
-    for record in ("", f"\nGO | {mat}"):
-        seen = play.act(who, "There is a lamp.", "PLACE | I go to my bed.", "TIME | 5 minutes" + record, text="I go to my bed." if record else "I examine the lamp.")
-        assert (f"has never yet seen the place where they will sleep from now on: {mat}" in play.asked[-3]) == bool(record)  # only a trip to bed brings the sleeping quarters into the telling
-        assert mat in play.asked[-2] and "awakened" not in seen["you"]  # the page about their powers goes with the first thing they do
+    seen = play.act(who, "There is a lamp.", "PLACE | I go to my bed.", "TIME | 5 minutes", text="I examine the lamp.")
+    assert "has never yet seen the place where they will sleep" not in play.asked[-3]
+    assert mat in play.asked[-1] and "awakened" not in seen["you"]
+    seen = play.act(who, "They show you your bed.", f"TIME | 5 minutes\nGO | {mat}", text="I go to my bed.")
+    assert f"has never yet seen the place where they will sleep from now on: {mat}" in play.asked[-2]
     assert world.thing(who["player"])["data"]["house"]["home"]
     other = world.thing(friend["player"])["data"]
     assert not other["house"].get("home") and other["party"] != who["party"]
@@ -109,7 +110,7 @@ def test_a_place_at_school_for_two_without_a_trial(play, monkeypatch):
     seen = play.act(who, "A passerby.", "TIME | 1 minute", kind="sleep")
     assert seen["skip"]
     assert seen["place"]["id"] == before
-    assert "nobody presses them" in play.asked[-2] and "how the one has led to the other" in play.asked[-2]
+    assert "the day is their own" in play.asked[-2] and "Nobody sends for them" in play.asked[-2]
 
 
 CHAKRA_WAYS = {"Way of Vitality": 2, "Way of Predator": 2, "Way of Phasing": 2, "Way of Chakra Imbuement": 2, "Way of Drain": 4}
@@ -133,7 +134,7 @@ def test_who_is_to_be_woken_hears_what_the_ways_are_and_takes_one_that_is_theirs
     assert all(any(play.asked[0].count(one["does"]) for one in calling.told().values() if one["kind"] == kind) for kind in ("plain", "power")) and seen["you"]["question"] == {"number": 1, "of": 4, "text": calling.QUESTIONS[0]}
     offers = "TELL | I once caught a hare.\nASK | I ask what it costs.\n"
     seen = play.act(who, "ASK", "She shows you a snare.", offers, "TIME | 2 hours\nGO | Reed Lane", text="What can the Way of Traps do?")  # asking uses up no question
-    assert f"Way of Traps (a plain skill): {calling.told()['Way of Traps']['does']}" in play.asked[-3] and "still stands" in play.asked[-3] and land["host"] in play.asked[-3] and f"has been asked: {calling.QUESTIONS[0]}" in play.asked[-2]
+    assert f"Way of Traps (a plain skill): {calling.told()['Way of Traps']['does']}" in play.asked[-3] and "still stands" in play.asked[-3] and land["host"] in play.asked[-3] and f"has been asked: {calling.QUESTIONS[0]}" in play.asked[-1]
     assert (stands(seen), seen["you"]["trial"], seen["clock"], seen["place"]["name"], seen["lines"][-1]["data"]["choices"]) == (1, "weighing", began, land["start"], ["I once caught a hare.", "I ask what it costs."])
     purse, seen = seen["you"]["coin"], play.act(who, "An hour a day. She pays you two copper for the snare.", "TIME | 1 minute", "got for the snare | +2 CC", text="I ask what it costs.")
     assert (stands(seen), seen["you"]["coin"]) == (1, purse + 2)  # what the game has offered as a question is one, and what they earn on the way is theirs
@@ -671,12 +672,13 @@ def test_what_somebody_has_lived_through_is_understood_by_cultivating_and_carrie
     seen = sits(text="6 | dying 0 | ")
     assert (seen["sits"]["left"], seen["sits"]["mulls"][0]["sat"], gathered(seen)) == (4, 6, 6) and "lay dying at the Salt Stair. It has not come together yet" in play.asked[-2]
     dice(False)
-    assert play.act(who, "YES", "It gathers.", "TIME | 1 minute", text="I cultivate for four hours and think of the Salt Stair")["sits"]["mulls"][0]["sat"] == 4 and "It was nearly there" in play.asked[-2]  # half of it has to be gone over again
+    seen = play.act(who, "YES", "Cold Water Over Stone", "It gathers.", "TIME | 1 minute", text="I cultivate for four hours and think of the Salt Stair")
+    assert seen["you"]["light"] == [{"name": "Cold Water Over Stone", "from": "lay dying at the Salt Stair", "die": "1d6"}] and 'they call it "Cold Water Over Stone"' in play.asked[-2]
+    assert all(line["kind"] != "roll" for line in seen["lines"][-3:])
     lives()
     dice(True)
-    seen = sits("Cold Water Over Stone", text="4 | dying 0 | chamber")
-    assert (gathered(seen), seen["standing"]["merit"], seen["place"]["name"]) == (10 + 8, 35, "The Spirit Chambers")  # twice as much in a chamber that is paid for
-    assert seen["you"]["light"] == [{"name": "Cold Water Over Stone", "from": "lay dying at the Salt Stair", "die": "1d6"}] and "they call it \"Cold Water Over Stone\"" in play.asked[-2]
+    seen = sits(text="4 | win 1 | chamber")
+    assert (gathered(seen), seen["standing"]["merit"], seen["place"]["name"]) == (10 + 8, 35, "The Spirit Chambers")
     lives(lambda one: insight.dying(one, "the Reed Gate"))
     assert [one["key"] for one in play.game.view(who["party"], who["player"])["sits"]["mulls"]] == ["win 1"]  # nobody understands the same thing twice
 
@@ -698,7 +700,7 @@ def test_what_somebody_has_lived_through_is_understood_by_cultivating_and_carrie
     dice(False)
     before = gathered(play.game.view(who["party"], who["player"]))
     seen = sits(text="3 | | ")
-    assert (seen["sits"]["left"], gathered(seen), seen["sits"]["mulls"][0]["sat"]) == (9, before, 0) and "came too near" in play.asked[-2]
+    assert (seen["sits"]["left"], gathered(seen), seen["sits"]["mulls"][0]["sat"]) == (9, before, 4) and "came too near" in play.asked[-2]
 
 
 def test_a_core_forms_in_somebody_who_should_have_died_and_in_hardly_anybody_else(play, monkeypatch):
@@ -726,7 +728,7 @@ def test_a_core_forms_in_somebody_who_should_have_died_and_in_hardly_anybody_els
     assert (seen["core"]["kind"], seen["core"]["name"], seen["you"]["hp"], play.game.world.bodies.cores[name]) == ("Demonic Core", "Kiln Lung", 1, "flame.mend") and "the last ember of the stove at home" in seen["core"]["from"]
     assert "went as wrong as it can" in play.asked[-2] and "the last ember of the stove at home" in play.asked[-2] and "Demonic Core" not in play.asked[-2]
 
-    falls = lambda *said: play.act(who, "Constitution | fair | death | nobody | plain | to hold the beam", *said, "The roof comes down.", "TIME | 1 minute", text="I hold the beam until the boy is out.")
+    falls = lambda *said: play.act(who, "Constitution | desperate | death | nobody | plain | to hold the beam", *said, "The roof comes down.", "TIME | 1 minute", text="I hold the beam until the boy is out.")
     ready(hurt=seen["you"]["max_hp"] - 1)
     faces[:] = [1]
     falls()

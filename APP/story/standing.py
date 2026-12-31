@@ -158,11 +158,14 @@ def levels(scene, many: int) -> list[int]:
     return days.met(rungs(scene), many)
 
 
-def company(scene, levels: list[int], but=(), friends: bool = False) -> list[dict]:
+def company(scene, levels: list[int], but=(), friends: bool = False, pupils: bool = False) -> list[dict]:
     """For each of these levels somebody from where such people live who is in one piece, or a stranger. ``friends`` of the character come first, whatever their level."""
     world, one, kind = scene.world, scene.actor, of(scene)
     here = [each for each in days.able(world, scene.land, world.named(kind["at"], "place")["id"], rungs(scene)[0], rungs(scene)[-1]) if each["id"] not in but and world.now - each["data"].get("fought", -DAY) >= DAY]
     mortal.chance.shuffle(here)
+    if pupils:
+        here = [each for each in here if "disciple" in each["about"].lower()]
+        here.sort(key=lambda each: -world.bond(each["id"], one["id"]))
     likes = {each["id"]: friends and world.bond(each["id"], one["id"]) for each in here}
     here, out = sorted(here, key=lambda each: -likes[each["id"]]), []
     for level in levels:
@@ -170,6 +173,8 @@ def company(scene, levels: list[int], but=(), friends: bool = False) -> list[dic
         if fit:
             here.remove(fit)
             world.change(fit["id"], data={**fit["data"], "level": mind.level(fit)})
+        elif pupils:
+            continue
         out.append(fit or scene.stranger(kind["bouts"]["comer"], level, 13 + 4 * level + mortal.chance.randrange(4), world.named(kind.get("mat") or kind["at"], "place")["id"]))
     return out
 
@@ -197,7 +202,8 @@ def _work(scene, kind: dict) -> list[dict]:
                     left = available - set(bands.heads(world, title)["done"])
                     one = world.fresh.take(house, title, lambda job: job["title"] in left if left else job["title"] not in taken)
                 else:
-                    one = world.fresh.take(house, "town" if town else kind["errands"])
+                    need = next((n for n in (1, 3) if not any(job["danger"] == n for job in rows)), 0) if not town and kind["errands"] == "duties" else 0
+                    one = world.fresh.take(house, "town" if town else kind["errands"], lambda job: not need or job["danger"] == need)
                 rows.append({**one, "place": one["place"].format(town=town.replace("The ", "the ", 1))})
             world.set("work", every | {whose: [since, rows]})
     return rows
@@ -367,10 +373,18 @@ def take(scene, marks: list[dict], title: str) -> str:
             one["data"]["errand"]["eased"], one["data"]["house"]["eased"] = one["data"]["house"]["eased"], 0
     if opens:
         days.over(world, kind["sale"]["at"], world.now // DAY)
-    one["data"]["errand"]["find"] = treasures.perhaps(world, *((1, 1) if opens else treasures.FOUND[errand["danger"]]), scene.place["id"], scene.land["key"])
-    if opens and (others := [other for other in days.able(world, scene.land, town) if other["id"] != mate["id"]]):
-        rival = mortal.chance.choice(others)
-        one["data"]["errand"]["rival"] = [rival["id"], rival["place"]]
+    if "pay" in kind:
+        on, site = one["data"]["errand"], scene.place["id"]
+        here = treasures.unknown(scene, treasures.among(scene.items(site)))
+        if opens and "opening" not in errand:
+            # Opening day has one prize even when the player stays home.
+            land = scene.land["key"]
+            prize = here[0]["id"] if here else treasures.lay(world, days.offered(world, "opening", kind["sale"]["at"], world.now, land)[-1], site, land)
+            on["is"] = errand | {"opening": prize}
+            world.set("opens", world.setting("opens") | {f"{land} {world.now // DAY // days.SEASON}": on["is"]})
+            on["find"] = prize
+        elif here:
+            on["find"] = next((item["id"] for item in here if not opens or item["id"] == errand["opening"]), None)
     pay = f" It pays {_worth(kind, errand)}." if "pay" in kind else ""
     if hired:
         pay += f" What it is like in {hired}: {mortal.chance.choice(scene.city['lines'])}"
@@ -405,14 +419,34 @@ def now(scene, look: bool = False) -> str:
     if "rooms" in errand:
         return f"({_far(scene, errand, mate, on['wrong'])}{hidden.passage(on, look)})"
     how = mind.HOW[mind.toward(scene, mate, mortal.chance.choice(mind.PRESSED))]
-    find = FIND if before_last and on.get("find") and "teaches" not in errand and treasures.unknown(scene, [there := world.thing(on["find"])]) else ""
-    if find:  # it is where they are by now
-        with world.saving():
-            world.change(there["id"], holder=scene.place["id"])
-            if "rival" in on:
-                rival = world.thing(on["rival"][0])
-                find += RIVAL.format(rival=rival["name"], act=mind.HOW[mind.toward(scene, rival, "weaker")])
-                world.change(rival["id"], place=scene.place["id"])
+    find = ""
+    if before_last and on.get("find") and "teaches" not in errand:
+        there = world.thing(on["find"])
+        if "at" in errand and there["holder"] is None:  # the destination of a distant expedition
+            with world.saving():
+                world.change(there["id"], holder=scene.place["id"])
+            there = world.thing(on["find"])
+        if not there["state"] and there["holder"] == scene.place["id"] and treasures.unknown(scene, [there]):
+            find = FIND
+        elif "at" not in errand:
+            on.pop("find")
+    if find and "opening" in errand and "rival" not in on:
+        grudges = world.rows("SELECT person,why FROM bond WHERE toward=? AND score<0 ORDER BY score,person", one["id"])
+        if grudges:
+            local = {other["id"]: other for other in days.able(world, scene.land, scene.place["id"])}
+            for grudge in grudges:
+                rival = local.get(grudge["person"])
+                if not rival or rival["id"] == mate["id"] or rival["data"].get("lies", 0) > world.now or days.needed(world, scene.land, rival):
+                    continue
+                pressure = "stronger" if mind.level(mate) > mind.level(rival) else mind.before(rival, one)
+                if (act := mind.toward(scene, rival, pressure)) not in (0, 2):
+                    continue
+                on["rival"] = [rival["id"], rival["place"]]
+                with world.saving():
+                    world.change(rival["id"], place=scene.place["id"])
+                find += RIVAL.format(rival=f"{rival['name']}, level {mind.level(rival)},", act=mind.HOW[act]) + " They still hold this against {name}: {grievance}."
+                on = on | {"grievance": grudge["why"]}
+                break
     frame = _far(scene, errand, mate, on["wrong"]) if "at" in errand else FRAME
     return "(" + (frame + PARTS[on["part"] - 1] + find).format(**on | {"name": one["name"], "all": _all(scene, mate), "mate": mate["name"], "about": errand["about"], "how": how, "what": find and treasures.told([there])}) + ")"
 
@@ -523,9 +557,8 @@ def robbed(scene, marks, foe):
 
 
 def _heat(scene, more: int = 0) -> int:
-    """How much those who hunt people without papers have heard of them in this land, and more of it. It stays where it was earned. Once people feel at once what
-    somebody is (heights.seen), nobody asks for papers."""
-    if heights.seen(scene.actor["data"].get("seems", scene.actor["body"]["level"])):
+    """Heat follows the crime. Only those beyond Foundation are above the patrols."""
+    if mortal.realm(scene.actor["data"].get("seems", scene.actor["body"]["level"])) > 1:
         return 0
     heat, land = scene.actor["data"].setdefault("heat", {}), scene.land["key"]
     heat[land] = heat.get(land, 0) + more
@@ -1079,7 +1112,7 @@ def breath(scene, one, chamber=False, grove=False, path="", hours=0, marks=None)
 
 
 def called(scene, chosen: str, ask) -> str:
-    """The name of the insight that these hours may bring, before anybody has thrown for it. "" if it takes longer."""
+    """The name of the insight that these hours will bring. "" if it takes longer."""
     hours, key = [part.strip() for part in f"{chosen} | ".split("|")][:2]
     return insight.named(scene.actor, key, min(int(hours), left(scene.actor)), dao.every()[dao.leads(scene.actor)]["nature"], ask)
 
@@ -1108,7 +1141,7 @@ def cultivate(scene, marks: list[dict], chosen: str, answer: str = "") -> tuple[
             return mortal.staked(watch, f"{many(hours)} without anybody coming near"), BROKEN.format(started="began to practise" if work else "sat down to cultivate", name=one["name"], place=scene.place["name"], hours=many(gone), when=clock_label(world.now))
         marks.append({"type": "done", "text": f"Nobody has come near: {watch['skill']} {watch['total']} against {watch['dc']}"})
     cave = not work and home(scene) and caves.held(world, one)
-    sits = f"found a quiet place at {scene.place['name']}"
+    sits = f"stayed at {scene.place['name']}" + (" alone" if len(scene.living) == 1 and not scene.people() else "")
     if where == "chamber":
         pay(scene, marks, -kind["costs"]["chamber"], f"{many(hours)} in {kind['chamber']}")
         sits = "had a friend keep watch" if jungle.inside(scene) else f"shut the door of {kind['chamber']} behind them"
@@ -1128,13 +1161,13 @@ def cultivate(scene, marks: list[dict], chosen: str, answer: str = "") -> tuple[
             points, _, _ = breath(scene, each, where == "chamber", bool(gift) and each is one, hours=long, marks=marks)
             marks += gain(each, points)
     scene.on_time(marks, many(hours))
-    roll, over = None, ""
+    over = ""
     if this := insight.turned(one, key):
-        roll, got, over = insight.dawns(one, this, hours, name)
+        got, over = insight.dawns(one, this, hours, name)
         marks += got
     if work:
-        return roll, f"({jungle.practice(one, wheel)} They kept at it for {many(hours)}.{back} It is {clock_label(world.now)}.{over} {gift})"
-    return roll, CULTIVATES.format(name=one["name"], where=sits, hours=many(hours), back=back, when=clock_label(world.now), nature=dao.every()[dao.leads(one)]["nature"], over=over) + (f" ({gift})" if gift else "")
+        return None, f"({jungle.practice(one, wheel)} They kept at it for {many(hours)}.{back} It is {clock_label(world.now)}.{over} {gift})"
+    return None, CULTIVATES.format(name=one["name"], where=sits, hours=many(hours), back=back, when=clock_label(world.now), nature=dao.every()[dao.leads(one)]["nature"], over=over) + (f" ({gift})" if gift else "")
 
 
 def sits(scene) -> dict | None:
@@ -1148,7 +1181,7 @@ def sits(scene) -> dict | None:
     if len(one["body"]["paths"]) > 1 and (path := ripe(one)):
         bonus = breath(scene, one, path=path)[1]
     return {"left": left(one), "hour": rate, "practices": practices, "site": bonus, "calm": calm, "grove": groves.sits(scene), "cave": here and caves.held(scene.world, one), "chamber": here and kind.get("chamber"), "watch": 0 if _quiet(scene) else _watch(scene),
-            "back": not one["data"].get("filled"), "bonus": mortal.able(one, "Cultivation")[2], "mulls": insight.view(one)}
+            "back": not one["data"].get("filled"), "mulls": insight.view(one)}
 
 
 def prepare(scene, marks: list[dict], how: str) -> tuple[dict | None, str]:
@@ -1217,7 +1250,8 @@ def _grown(scene, path: str, reach: list[str], word: str = "town") -> tuple[str,
     rung = mortal.rung(now["paths"][path]["level"]) + _on(one, path)
     scene.world.happened(f"{one['name']} broke through to {rung}.", place=scene.place["id"], region=scene.party["region"], reach=word, about=scene.ids)
     new = " ".join(f"{each['name']}: {each['about']}" for key, each in can().items() if key not in had)
-    return f"{rung}, with {f'{more} more hit points' if (more := now['hp'] - has['hp']) else f'room for {now['pools'][pool] - has['pools'][pool]} more {pool}'}", f"This has come with it. {new}{SCHOOL.format(**school) if school else ''}{arts.taken(one, has['versions'])}"
+    reception = "People who gave orders now rise and offer a seat. Old enemies hold their tongues. A senior asks to hear the news." if mortal.realm(now["level"]) > mortal.realm(has["level"]) else "Show one former equal changing the way they address the one who advanced."
+    return f"{rung}, with {f'{more} more hit points' if (more := now['hp'] - has['hp']) else f'room for {now['pools'][pool] - has['pools'][pool]} more {pool}'}", f"This has come with it. {new}{SCHOOL.format(**school) if school else ''}{arts.taken(one, has['versions'])} {reception}"
 
 
 # What the player sees

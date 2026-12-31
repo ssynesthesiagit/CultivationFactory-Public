@@ -22,13 +22,11 @@ STAYS = ("you", "ask", "look", "fight", "open", "join", "again", "part", "cling"
 AWAY = "I turn away from {foe} and leave it at that."
 
 ASKED = "Who: {who}\nThere: {there}\nBefore: {before}\nWhat they do: {does}\nAnswer:"
-JUDGE = """You keep the dice for a story in a hard, corrupt and dangerous world. You read who is there, what has just been told and what somebody does, and answer with NO or with one line for a roll. You are neither kind nor cruel. You say what is so.
-NO: it simply happens, and what others make of it is theirs to say. They ask, answer, tell the truth, say what they think, offer, agree, refuse, help, give, pay the price that was named, take what lies there for them, sign, promise, set out for a place, climb a stair or a path that anybody walks, look, listen, wait, eat, rest, or do work that they know.
-A roll: they try something that could go wrong here, and it would cost them something if it did. They slip past, hide, steal, climb, jump, run, fight, force, carry or hold on, bear pain or fear, treat a wound, search for what is hidden, read what is hard to read, use qi on what resists it, or bring somebody by a lie, a threat, a plea or haggling to what that one does not want. The line has six parts:
-skill | fair, hard or desperate | what a failure costs | who it is done against, or nobody | plain, advantage or disadvantage | what is at stake, in three to ten words
+JUDGE = """Does something important depend on an uncertain outcome? Answer NO for ordinary movement, work, study, practice, honest talk, shopping and care. Even a difficult exercise can simply take time. Roll only for a real contest, secret or danger.
+skill | fair, hard or desperate | what a failure costs | who it is done against, or nobody | plain, advantage or disadvantage | what is at stake
 Skills: Athletics, Acrobatics, Sleight of Hand, Stealth, Arcana, History, Investigation, Nature, Religion, Animal Handling, Insight, Medicine, Perception, Survival, Deception, Intimidation, Performance, Persuasion; Cultivation for an art of qi used against somebody or on something that resists; Strength for a brawl, Constitution to endure.
 Fair is what somebody trained for it does more often than not, hard is what even they often fail at, and desperate is what nobody would bet on. How strong the other one is does not count here; the game adds that.
-What a failure costs is the worst that would really come of it there: scratch (a fist, a burn, a fall from a cart), wound (a knife, a club, a dog, a fall from a roof), death (a sword, several at once, deep water, a cliff, a beast, poison), bout (nothing worse than losing, where they ask for a bout or stand in one that ends as soon as one of the two is down), money (a fine, a theft, a bad bargain), time (hours are gone, and something goes on without them) or name (they are laughed at, despised, or not trusted any more). Whoever goes against people who are armed or violent is wounded at least, also with words. It follows from what was told before: a fall ends on what is told to lie below them, and a blow comes from what somebody there is told to have in their hands. It is death only where what was told before shows plainly what it is that could kill them.
+Cost: time for a setback, name for a slight, money for a loss, bout for a friendly fight. Scratch or wound only for violence or danger. Desperate with death only when they knowingly take a risk already shown to be deadly.
 Advantage only for what they really have: a tool made for it, a treasure that gives it, somebody's help, a weakness they know of, a law of the place that they turn to their use. Disadvantage if they are drunk, tied, blind, in the dark, outnumbered or badly placed.
 
 """ + "\n\n".join(ASKED.format(who=who, there=there, before=before, does=does) + " " + answer for who, there, before, does, answer in (
@@ -37,18 +35,9 @@ Advantage only for what they really have: a tool made for it, a treasure that gi
     ("Shen Lan, a mortal", "Gao Pin, a guard, a mortal", "Gao Pin leans on his spear and yawns. \"Nobody goes in after dark.\"", "I tell him that the captain has sent me for the lamp", "Deception | fair | scratch | Gao Pin | plain | that the guard lets them through"),
     ("Shen Lan, a mortal", "Gao Pin, a guard, a mortal", "Gao Pin leans on his spear and yawns. \"Nobody goes in after dark.\"", "I tell him the truth, that my brother lies in there with a fever", "NO"),
     ("Shen Lan, a mortal", "Gao Pin, a guard, a mortal", "Gao Pin leans on his spear and yawns. \"Nobody goes in after dark.\"", "I look for a place where the wall is lower and climb over", "Athletics | fair | wound | nobody | disadvantage | to get over the wall in the dark"),
-    ("Wen Rao, a cultivator, level 2", "Widow Hu, a mortal", "The jar stands on the top shelf, behind the widow's back. She is counting beans.", "I ask what is in the jar", "NO"),
     ("Wen Rao, a cultivator, level 2", "Widow Hu, a mortal", "The jar stands on the top shelf, behind the widow's back. She is counting beans.", "I put the jar under my coat while she counts", "Sleight of Hand | hard | name | Widow Hu | plain | the jar, without her seeing it"),
-    ("Wen Rao, a cultivator, level 2", "Deng, a carter, a mortal", "Deng is grey in the face, and the cloth around his leg is black. \"It's nothing,\" he says.", "I sit down beside him and give him the rest of my water", "NO"),
     ("Wen Rao, a cultivator, level 2. Carries Nine-Leaf Salve: advantage on treating wounds", "Deng, a carter, a mortal", "Deng is grey in the face, and the cloth around his leg is black. \"It's nothing,\" he says.", "I cut the cloth off and clean the wound", "Medicine | hard | time | nobody | advantage | Deng's leg"),
-    ("Bai Shu, a mortal", "the clerk, a mortal", "\"Either you sign,\" says the clerk, \"or you go home.\" He holds out the brush.", "I refuse, and tell him what I think of his ledger", "NO"),
-    ("Bai Shu, a mortal", "the clerk, a mortal", "\"Either you sign,\" says the clerk, \"or you go home.\" He holds out the brush.", "I sign with somebody else's name", "Deception | fair | name | the clerk | plain | that the clerk believes the name"),
-    ("Bai Shu, a mortal", "a boy, a mortal", "The letter has been in the water, and half of the ink has run. The boy watches your face.", "I try to make out who wrote it", "Investigation | hard | time | nobody | plain | the name under the letter"),
-    ("Bai Shu, a mortal", "a boy, a mortal", "The letter has been in the water, and half of the ink has run. The boy watches your face.", "I tell the boy that his father is dead", "NO"),
     ("Bai Shu, a mortal", "the drummer, a cultivator, level 1", "The drummer spins a stick on her palm. \"Nobody in this yard is any good,\" she says.", "I ask her for one bout, first to fall, and put up my fists", "Strength | fair | bout | the drummer | plain | to stay on their feet against her"),
-    ("Mu Qing, a cultivator, level 3", "Elder Brother Tan, a cultivator, level 6", "Tan has laid his sabre across the table, and his sleeve lies on your letter. \"You were saying,\" he says.", "I take the letter from under his sleeve while he drinks", "Sleight of Hand | desperate | death | Elder Brother Tan | plain | the letter from under his sleeve"),
-    ("Mu Qing, a cultivator, level 3", "Elder Brother Tan, a cultivator, level 6", "Tan has laid his sabre across the table, and his sleeve lies on your letter. \"You were saying,\" he says.", "I tell him that my master knows where I am tonight, and that he should think about it", "Intimidation | hard | wound | Elder Brother Tan | plain | that Tan lets them go"),
-    ("Mu Qing, a cultivator, level 3", "nobody", "Mu Qing carries the buckets up from the river, two at a time.", "I want to try my luck, and go down to the gambling house", "NO"),
     ("Mu Qing, a cultivator, level 3", "nobody", "The bridge is gone. Below, the river goes white between the rocks, and the far side is a long way off.", "I run and jump", "Athletics | desperate | death | nobody | plain | the far side of the gorge"),
     ("Old Fei, a mortal", "Ma the Elder, a mortal; Ma the Younger, a mortal", "The brothers stand in the lane, and the older one has a knife. \"The purse,\" he says.", "I throw the purse over the wall and run", "Athletics | fair | wound | Ma the Elder | disadvantage | to be out of the lane before the knife"),
     ("Old Fei, a mortal", "Ma the Elder, a mortal; Ma the Younger, a mortal", "The brothers stand in the lane, and the older one has a knife. \"The purse,\" he says.", "I give him the purse", "NO"))) + "\n"
@@ -75,6 +64,8 @@ YES: anything else. The other one refuses, walks away, runs, bargains, lies, put
 
 def asked(scene, does: str, ask, sure: bool = False) -> list[str] | None:
     """What kind of roll this takes, if any: skill, how hard, what a failure costs, against whom, with what edge, what is at stake, the level of the place that it is rolled against, and whether they do what breaks the beast there. ``sure`` if the dice decide in any case."""
+    if not sure and not scene.leads and re.search(r"\b(breath(?:e|ing|s)?|footwork|practi[cs](?:e|ing)|stretching|meditat\w*|graft\w*|sketch\w*)\b", does, re.I):
+        return
     one = scene.actor
     is_ = lambda each: f"a cultivator, level {fight.level(each)}" if fight.level(each) else "a mortal"
     gives = [item for item in treasures.among(scene.items(one["id"])) if "advantage" in item["about"].lower()]
@@ -133,7 +124,10 @@ def rolled(scene, kind: list, threat: dict | None = None, does: str = "") -> tup
     if cost == "bout" and foe:
         roll["text"] += f". {foe['name']} puts {name} on the ground"
         return roll, f"\n({fight.lost(scene, scene.marks, foe, True)})"
-    if cost in HARM or far:
+    risk = scene.leads and scene.leads["data"]["errand"]["is"].get("danger", 0) >= 3
+    if cost in HARM and not (far or foe or risk or cost == "death" and ease == "desperate"):
+        roll.update(hours=1, text=roll["text"] + ". The setback costs an hour")
+    elif cost in HARM or far:
         dice, sides = HARM.get(cost, HARM["scratch"])
         _hurt(scene, roll, far and roads.harm(far, one) or f"{dice + (fight.level(foe) if foe else 0)}d{sides}")
         scene.cause = f"failed at this: {stake}"

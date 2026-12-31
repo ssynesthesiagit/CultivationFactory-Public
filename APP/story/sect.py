@@ -31,8 +31,7 @@ ASKED = {"medicine": "to be seen by the physician", "leave": "for leave", "backu
 CALL = "Word has come from the {sect}, by whoever carries such things there, and it is said so that others hear it: {name} is to stand before {judge} within {days} days and answer for this: {what}. How such a thing ends is told in low voices."
 GONE = "Word has come from the {sect}. {judge} has waited for {name}, and has settled it without them. {out} {name} is one of theirs no longer, and people here already know it."
 LOST = "{master} is no longer {name}'s master. {leaves}"
-CHORE = """({name} has done a turn of duty: {title}, at {place}, {hours} hours of it. {about} {came}{seen} It is {when}. Write the work in two or three sentences, what it does to the hands or the back, and then this one thing close up. 100 to 160 words.)"""
-SEEN = (" {who} has seen it and thinks the worse of {name} for it.", " {who} has seen how {name} works, and thinks the better of them for it.")
+CHORE = """({name} has finished {title} at {place} in {hours} hours. {about} {came}{seen} It is {when}. Give the result in two sentences.)"""
 HEARING = """({name} stands before {judge}, at {at}, to answer for this: {what}. How it is done there: {how} {name} {plea}{held}.{speaks} So it ends: {ends} It is {when}. Write all of it, with who has come to look on, what {judge} says, and how it ends. 160 to 240 words.)"""
 FREE = "{judge} lets {name} go, and what was written down is struck out."
 PUPIL = """({name} has gone to {master}, at {place}, and has asked to be taken as a pupil. Whom {master} takes: {takes} {came} It is {when}. Write how it was asked, what {master} looked at before they answered, and the answer.)"""
@@ -283,25 +282,22 @@ def _pays(turn: dict) -> int:
     return 1 + (turn["hours"] >= 5)
 
 
-def chore(scene, marks: list[dict], title: str) -> tuple[dict, str]:
+def chore(scene, marks: list[dict], title: str) -> str:
     """Hours of work that somebody has to do. It counts as a service, pays next to nothing, and is done where others see it."""
     one, world, has = scene.actor, scene.world, of(scene.actor)
     turn, week = next(turn for turn in roster(scene) if turn["title"] == title), world.now // DAY // 7
     has["turns"] = [week, [*(has["turns"][1] if has["turns"][0] == week else []), title]]
     scene.on_go(marks, turn["place"])
     scene.on_time(marks, f"{turn['hours']} hours")
-    roll = mortal.staked(scene.check(turn["skill"], 12), f"to do it well: {title}")
     serves(one)
-    if roll["passed"]:
-        scene.on_merit(marks, one["name"], f"+{_pays(turn)} merit", f"for {title}")
-    if who := next(iter(_others(scene)), None):
-        world.feels(who["id"], one["id"], 1 if roll["passed"] else -1, f"{'did it well' if roll['passed'] else 'made a mess of it'}: {title}")
-        world.learns([one["id"]], who["id"])
-    return roll, CHORE.format(name=one["name"], title=title, place=turn["place"], hours=turn["hours"], about=turn["about"], came=turn["came"][roll["passed"]].format(name=one["name"]),
-                              seen=SEEN[roll["passed"]].format(who=who["name"], name=one["name"]) if who else "", when=clock_label(world.now))
+    scene.on_merit(marks, one["name"], f"+{_pays(turn)} merit", f"for {title}")
+    who = next(iter(_others(scene)), None)
+    if who:
+        world.feels(who["id"], one["id"], 1, f"did the work: {title}")
+        scene.learns(who["id"])
+    return CHORE.format(name=one["name"], title=title, place=turn["place"], hours=turn["hours"], about=turn["about"], came=turn["came"][1].format(name=one["name"]),
+                        seen=f" {who['name']} saw them through it." if who else "", when=clock_label(world.now))
 
-
-# The next rank
 
 def _lacks(one: dict) -> list[str]:
     """What is still missing before they can be tried for the next rank."""
@@ -510,6 +506,9 @@ def page(scene) -> str:
         return ""
     one, has, name = scene.actor, of(scene.actor), scene.actor["name"]
     out = [PAGE.format(name=name, sect=scene.land["sect"], rank=rank(one)["name"], rights=rank(one)["rights"])]
+    if home(scene):
+        out.append("In the inner court a master's favourites trade places and introductions. A polite slight can cost a friend. A few will risk the loss to stand by a junior." if has["court"] else
+                   "Most outer pupils work for their place. A few clan heirs bring servants and fine pills, call elders uncle and expect the first turn. Inner pupils can walk right through the queue.")
     if master := _master(scene.world, one):
         out.append(f"Their master is {master['name']}, who works at {_own(one, master['name'])['place']} and forbids a pupil this: {_own(one, master['name'])['forbids']}")
     return "\n".join(filter(None, (" ".join(out), _circles(scene))))

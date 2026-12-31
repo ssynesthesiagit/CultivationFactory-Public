@@ -581,7 +581,7 @@ def test_a_town_buys_less_and_keeps_a_piece_for_a_year(play, monkeypatch):
     assert seen["you"]["coin"] == had
     scene_is(play, who, 0)
     seen = play.act(who, "Somebody sits down.", "AWAY | I stand up.", "TIME | 1 minute", kind="skip", text="")
-    assert seen["you"]["coin"] < had and f"more than the {mortal.coins(seen['you']['coin'])} in the purse" in play.asked[-2]
+    assert seen["you"]["coin"] < had and f"Stay within {mortal.coins(seen['you']['coin'])}." in play.asked[-1]
     seen = play.act(who, "One more tally.", "TIME | 1 minute", kind="instalment", text=f"{order['id']} 40")
     assert seen["money"]["orders"][0]["due"] == 120
     seen = play.act(who, "She hands it over.", "TIME | 1 minute", kind="instalment", text=str(order["id"]))

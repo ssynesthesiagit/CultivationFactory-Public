@@ -696,7 +696,7 @@ function drawn(lines) {
   const out = [];
   for (const line of lines) {
     if (line.kind === "gm") out.push(Object.assign(passage(line.text, line.id), { theirs: line.who && line.who !== view.you.id }), ...line.data?.picture ? [picture(line.id)] : []);
-    else if (line.kind === "look") out.push(passage(line.text, line.id));
+    else if (line.kind === "look" || line.data?.type === "talk") out.push(passage(line.text, line.id));
     else if (line.kind === "you") out.push(said(line.by, line.text));
     else if (line.kind === "ask") out.push(el("p", { className: "said aside" }, line.text));
     else if (line.kind === "aside") out.push(el("div", { className: "aside-answer" }, el("p", { className: "muted" }, "The game master, outside the story"), ...prose(line.text)));
@@ -1068,14 +1068,15 @@ function sect() {
     master ? el("section", { className: "group" }, el("h3", {}, `Your master: ${master.name}`), el("p", {}, `${master.way}, level ${master.level}. Works at ${master.place}. At every level you reach they teach you something, and you roll twice and keep the better one.`), el("p", {}, `A pupil may never do this: ${master.forbids}`),
       master.ask ? el("div", { className: "entry" }, ...task(master.ask), small(`They wait for it ${days(master.days)} more.`), idle && button("Do it for them", () => send("errand", master.ask.title))) : small("They have asked nothing of you at the moment."),
       free && el("details", {}, el("summary", {}, "Leave this master"), el("p", {}, "They will not forget it."), button("Tell them", () => send("quit", "master")))) : null,
+    free && button("Spar with a disciple of my level · one hour", () => send("you", "I ask for a friendly bout.")),
     group("Afternoon classes", view.sect.courses.map(one => {
-      const work = view.journal?.work.find(row => row.name === one.name);
+      const follow = one.follow ? "Stop following" : "Follow";
       return el("li", { className: "entry" }, el("strong", {}, `${one.name} · ${one.way}`), el("p", {}, one.about),
         one.manner && el("p", {}, one.manner), one.holds && el("p", {}, one.holds),
         ...one.lessons.map(lesson => el("p", {}, el("strong", {}, `${lesson.title}. `), `You learned ${lesson.gives}.`)),
         one.finished && small("You have finished this course."),
-        work && el("p", {}, el("strong", {}, work.done ? "Ready to show. " : "For next time. "), work.about),
-        free && work && !work.done && button("Do the work", () => send("homework", work.about)),
+        one.next && small(`Next you learn ${one.next}. Two hours including the exercise. One merit and advantage the next time you practise an art.`),
+        free && !one.finished && button(`${follow} these classes`, () => send("course", `${follow.toLowerCase()} | ${one.name}`)),
         free && view.sect.afternoon === one.name && button(`Go to class this afternoon at ${one.place}`, () => send("course", one.name)));
     })),
     group("Who takes pupils", masters.map(one => el("li", { className: "entry" }, el("strong", {}, one.name), el("p", {}, `${one.way}, level ${one.level}. Works at ${one.place}.`), el("p", {}, one.takes),
@@ -1341,7 +1342,7 @@ function grows(idle) {
 
 /** Hours of cultivation: how many, where, and what to turn over meanwhile. */
 function sitting() {
-  const { left, hour, cave, chamber, watch, back, bonus, mulls, grove, practices } = view.sits, { costs } = view.standing, qi = view.arts.pools.map(pool => pool.name).join(" and ");
+  const { left, hour, cave, chamber, watch, back, mulls, grove, practices } = view.sits, { costs } = view.standing, qi = view.arts.pools.map(pool => pool.name).join(" and ");
   if (!left) return el("section", { className: "group" }, el("h3", {}, "Cultivate"), el("p", { className: "muted" }, "You have cultivated for ten hours since you last slept. A body bears no more between two nights."));
   const form = same(`sit ${view.you.id} ${JSON.stringify(view.sits)}`, () => el("form", { className: "entry" },
     el("label", { htmlFor: "sitting" }, `For how many hours? You have ${left} left before you sleep.`), el("input", { id: "sitting", type: "number", min: 1, max: left, value: Math.min(left, 2), required: true, inputMode: "numeric" }),
@@ -1349,7 +1350,7 @@ function sitting() {
       Object.entries(practices).map(([wheel, work]) => el("option", { value: wheel }, work)))) : null,
     grove ? el("label", {}, "What do you give here?", el("input", { name: "deed", type: "text" })) : null,
     mulls.length ? el("fieldset", {}, el("legend", {}, "What do you turn over meanwhile?"), mulls.map((one, index) => el("label", { className: "tick" }, el("input", { type: "radio", name: "mull", value: one.key, checked: !index }),
-      el("span", {}, `You ${one.what}. `, el("span", { className: "muted" }, `${one.sat} of ${one.takes} hours, then Cultivation ${bonus < 0 ? "−" : "+"}${Math.abs(bonus)} against ${one.dc}, for ${one.die}.`))))) : null));
+      el("span", {}, `You ${one.what}. `, el("span", { className: "muted" }, `${one.sat} of ${one.takes} hours towards +${one.die} on every breakthrough.`))))) : null));
   const sits = where => form.reportValidity() && send("cultivate", `${form.querySelector("#sitting").value} | ${form.querySelector("input:checked")?.value || ""} | ${where}${form.elements.wheel ? ` | ${form.elements.wheel.value}` : ""}${grove ? ` | ${form.elements.deed.value}` : ""}`);
   form.onsubmit = event => { event.preventDefault(); sits(""); };
   return el("section", { className: "group" }, el("h3", {}, "Cultivate"),
@@ -1752,7 +1753,7 @@ function journal() {
       group("Roads learned by heart", view.lanes.filter(match).map(one => el("li", { className: "entry" }, el("strong", {}, one.name), el("p", { className: "verse" }, one.about.replaceAll(" / ", "\n")), button("Recite", () => suggest(`I recite the road to ${one.name}: ${one.about}`))))),
       group("Kept in mind", view.known.filter(one => one.pinned && match(one)).map(one => row(one, one.about))),
       group("Hidden", view.soul.hidden.filter(match).map(one => el("li", { className: "row" }, el("strong", {}, one.things), el("span", {}, `${one.place}: ${one.about}`)))),
-      group("For the next class", (view.journal?.work || []).filter(match).map(one => el("li", { className: "row" }, el("strong", {}, one.about), el("span", {}, `${one.name}${one.done ? ", ready to show" : ""}`)))),
+      group("Earlier exercises · optional", (view.journal?.work || []).filter(match).map(one => el("li", { className: "row" }, el("strong", {}, one.about), el("span", {}, `${one.name}${one.done ? ", ready to show" : ""}`)))),
       group("Promises", view.promises.filter(match).map(one => el("li", { className: "row" }, el("strong", {}, one.about), el("span", {}, [one.name, one.state && `${one.state}`].filter(Boolean).join(", "))))),
       group("People", of("person").map(one => row(one, note(one)))), group("Places", of("place").map(one => row(one))),
       group("Powers", of("faction").map(one => row(one))), group("Things", of("item").map(one => row(one, note(one)))),

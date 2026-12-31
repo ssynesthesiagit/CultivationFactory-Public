@@ -15,7 +15,9 @@ NIGHT = re.compile(r"\b(sleep|bed|bunk|nap|(?:rest|wait|stay|lie|sit|meditate|cu
 DAWN = re.compile(r"\b(?:(?P<stays>for|until|till) (?:the |next )*(?:morning|night|dawn|first light)|in the morning|next (?:morning|day)|at (?:dawn|first light)|tomorrow)\b", re.I)
 SITS = re.compile(r"\b(meditat|cultivat|circulat|gather)\w*\b", re.I)
 WORKS = re.compile(r"[^.!?]*\b(hours?|day|night|practi[cs]e|cultivat\w*)\b[^.!?]*[.!?]*", re.I)  # a Wheel turns at work, so all that they say of it is the practice
-FREE = """This time is {name}'s own, and nobody but them decides what it is for. Show the result and one usable detail. No errand, interruption or time jump. {length}."""
+DRILL = re.compile(r"^(?:I )?(?:(?:practi[cs]e|train|work on|drill|spend .*? practi[cs]ing)\b.*?\b(?:breath\w*|qi|sword\w*|guard|footwork|stances?|blade|forms?|meditation|balance|body)|use qi sensing)\b", re.I)
+DAILY = re.compile(r"^(?:I )?(?:(write|finish|draft) (?:a |my |the )?letter\b|(?:eat|have|share|take|make|cook|finish) (?:a |my |the |some )?(?:breakfast|lunch|dinner|supper|meal|tea|porridge|rice|gruel)\b)", re.I)
+FREE = """Finish what {name} set out to do. Show the result and one usable detail. If they ask how, give that as much attention as they ask for. {length}."""
 HOME = """ {name} has never yet seen the place where they will sleep from now on: {mat}. {about} If they arrive here, show them their bed. Daily life here: {custom}."""
 MORNING = """{name} wakes, and the day is their own. Show where they are and one thing worth doing here, alone if they wish. Nobody sends for them. 70 to 120 words. Today: {today}"""
 UNFOLDS = """{name} has chosen to take this on. First what they do and what comes of it. Let one thing they do or learn here open the way further. Stay with that act and the people involved. 70 to 120 words."""
@@ -59,7 +61,7 @@ ANSWERS = """It is {name}'s turn now, whose player reads this too: "I" is {name}
 BEGIN = "I go to the gate and take the trial."
 
 ARRIVALS = {"homeward", "sleep", "gate", "cross", "travel", "walk", "fathom", "track", "roam", "camp", "leave", "gather", "quit", "part"}
-FINISHED = ARRIVALS | {"eat", "fight", "challenge", "errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone", "hall", "sign", "cave", "door", "trace", "accuse", "side", "chore", "pupil", "petition", "hearing", "cut", "deal"}
+FINISHED = ARRIVALS | {"spar", "course", "homework", "work", "routine", "cultivate", "visit", "rest", "buy", "sell", "read", "practise", "eat", "fight", "challenge", "errand", "climb", "vow", "bouts", "sale", "war", "yard", "stone", "hall", "sign", "cave", "door", "trace", "accuse", "side", "chore", "pupil", "petition", "hearing", "cut", "deal"}
 
 
 def free(scene) -> bool:
@@ -110,7 +112,11 @@ def entries(scene, words):
     if scene.leads and not forbidden.inside(scene):
         return
     work = jungle.practices(scene, scene.actor)
-    if not (WORKS if work else SITS).search(words):
+    drill = DRILL.search(words) and not (work or scene.leads or ASKS.search(words) or scene.out)
+    if not work and not scene.leads and (drill and not fight.level(scene.actor) or DAILY.search(words)):
+        yield Entry("routine", words, direct=True)
+        return
+    if not drill and not (WORKS if work else SITS).search(words):
         return
     said = re.search(rf"\b(\d+|{'|'.join(COUNT)}) hours?\b", words.lower())
     hours = standing.SITS if re.search(r"\b(all|whole|spend the) day\b", words.lower()) else max(1, int(COUNT.get(said[1], said[1]))) if said else 2
@@ -118,7 +124,48 @@ def entries(scene, words):
     turns = max(mulls, key=lambda one: len(about & {*re.findall(r"\w{4,}", one["what"].lower())}), default={"key": ""})
     for wheel, name in (work or {"": "Cultivate or meditate now"}).items():
         yield Entry("cultivate", name, terms=f"{hours} hours", closed="no hours left today" if standing.left(scene.actor) <= 0 else "",
-                    code=wheel or "SIT", value=f"{hours} | {turns['key']}" + (f" |  | {wheel}" if wheel else ""))
+                    code=wheel or "SIT", direct=bool(drill), value=f"{hours} | {turns['key']}" + (f" |  | {wheel}" if wheel else ""))
+
+
+def spar(scene, marks, _):
+    """Go to the yard by choice. Nobody comes looking for the player."""
+    one, world = scene.actor, scene.world
+    yard = standing.of(scene)["bouts"]["at"]
+    scene.on_go(marks, yard)
+    partners = standing.company(scene, [fight.level(one)], pupils=True)
+    if not partners:
+        return None, f"({one['name']} asks for a friendly bout at {yard}. Nobody of their level takes it up.)"
+    peer, = partners
+    scene.learns(peer["id"])
+    world.change(peer["id"], place=scene.place["id"])
+    scene.on_time(marks, "1 hour")
+    return None, f"(An hour on the practice floor against {peer['name']}. A friendly bout. Stop before the first blow.) " + fight.begins(scene, [[one], [peer]], "bout", told=True)
+
+
+def inquire(scene, marks, event):
+    """Trace a public story here. A visit to its source is a separate choice."""
+    world = scene.world
+    row = world.one("SELECT text,place FROM event WHERE id=?", event)
+    people = world.rows("SELECT id,name FROM thing JOIN part ON thing.id=part.thing WHERE event=? AND kind='person' AND state=''", event)
+    witness = next((p for p in people if named(p["name"], row["text"])), None)
+    where = world.thing(row["place"])["name"]
+    world.learns([scene.actor["id"]], row["place"])
+    scene.on_time(marks, "20 minutes")
+    if witness:
+        world.learns([scene.actor["id"]], witness["id"])
+    lead = f"{witness['name']} was there." if witness else f"Ask at {where} for someone who saw it."
+    scene.account = f"At {scene.place['name']} you spend twenty minutes tracing the story. “{row['text']}”\n\n{lead}"
+    return None, scene.account
+
+
+def routine(scene, marks, words):
+    meal = DAILY.search(words)
+    result = "Practice finished" if not meal else "Letter ready to send" if meal[1] else "A full meal"
+    scene.on_time(marks, "1 hour")
+    if meal and meal[1]:
+        scene.on_item(marks, "Letter", words, scene.actor["name"])
+    marks.append({"type": "done", "text": result + " · 1 hour"})
+    return None, f"(One hour later. {result}. Show it finished in one short paragraph.)"
 
 
 def talk(scene, other):
@@ -155,12 +202,12 @@ def beat(scene, words: str, turns: bool) -> dict:
             return {"order": TURN.format(name=name, turn=_turn(scene, words)), "left": 1}
         else:
             return {"order": ANSWERED.format(name=name), "left": left - 1, "acts": mind.acts(scene, words)}
-    elif choice == "WONDER" or turns:
+    elif turns or choice == "WONDER" and scene.secret(words):
         data.update(behind=scene.secret(words) or data.get("behind", ""), known=0)
         return {"order": UNFOLDS.format(name=name), "unfolds": True, "left": moves(scene), "acts": mind.acts(scene, words)}
     data.pop("behind", None)
     brief = bool(ASKS.search(words) or re.match(r"(I )?(look|glance|watch|listen|inspect|examine|say|tell|reply|hand|give)\b", words, re.I))
-    length = "One short paragraph, 40 to 70 words" if brief else "Two short paragraphs, 70 to 120 words"
+    length = "One short paragraph, 40 to 70 words"
     return {"order": FREE.format(name=name, length=length) + home(scene, words), "left": 0, "loose": True, "brief": brief, "acts": mind.acts(scene, words)}
 
 
@@ -413,15 +460,14 @@ def wakes(scene, marks: list[dict], dawn: str = "", *, arrival=False) -> str:
     called = _crew(scene) or audience(scene)
     if not called and dawn == "then":
         return "Then they do what they have said they would do in the morning."
-    strangers = arrival or day > one["at"] // DAY + 2 and hidden.falls(1 / 3)
-    if matter := called or _matter(scene, scene.world.now, strangers):
+    if matter := called or _matter(scene, scene.world.now, arrival):
         text, place, more = matter
         if "seen" in more:
             scene.on_go(marks, place["name"])
         marks += begins(scene, more)
         return text
     today = ["It is the first morning at school." if one["data"].get("school") == day else "",
-             tales.morning(scene), great.page(scene), meets.page(scene), *(row["text"] for row in scene.news()), *scene.corners()]
+             tales.morning(scene), great.page(scene), meets.page(scene), *scene.corners()]
     return MORNING.format(name=one["name"], today=" ".join(filter(None, today)))
 
 

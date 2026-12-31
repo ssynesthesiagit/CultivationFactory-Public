@@ -55,6 +55,20 @@ def sheet(one: dict) -> list[str]:
     return [f"What the {dao.leads(one)} is in them, always and at no cost: " + " ".join(f"{gift['name']}: {gift['about']}" for gift in own)] if (own := gifts(one)) else []
 
 
+def meeting(player, name, level):
+    """The difference people can actually see, including a disguise they saw through."""
+    data, ours = player["data"], player["body"]["level"]
+    shown = ours if data.get("peered", {}).get(name) else data.get("seems", ours)
+    if shown == level:
+        return ""
+    high, low = max(shown, level), min(shown, level)
+    above = player["name"] if shown > level else name
+    gap = mortal.realm(high) - mortal.realm(low)
+    manner = ("others scarcely dare look up" if gap > 1 else "voices drop, the proud bow, the merchant opens the back room" if gap else
+              "even a group of beginners makes way" if high - low >= 2 else "a junior lets them speak first and a rival notices")
+    return f" {above} is stronger here. Show this in conduct: {manner}. No numbers in speech."
+
+
 def met(one: dict) -> str:
     """The end of the order to write. It stands there and not on the sheet, or what was said to them last week weighs more."""
     level = one["body"]["level"]
@@ -67,6 +81,8 @@ def met(one: dict) -> str:
 
 def seen(level: int) -> str:
     """What people make of somebody at this level."""
+    if mortal.realm(level) == 1:
+        return "A town knows the names of those who have built a Foundation. People stop haggling, stand back and make room."
     return realms().get(mortal.REALMS[mortal.realm(level)], {}).get("Seen", "")
 
 

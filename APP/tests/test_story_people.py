@@ -184,7 +184,7 @@ def test_a_matter_ends_and_only_the_player_skips_ahead(play, monkeypatch):
     seen = play.act(who, "The bell.", last, text="I let time go by until something happens.")
     assert seen["gate"] and seen["clock"] == "Day 2, early morning" and "Then the bell is struck" in play.asked[-2]
     seen = play.act(who, "The road.", "TIME | 3 hours", text="I go home.")
-    assert "nobody but them decides" in play.asked[-2] and seen["skip"]
+    assert "Finish what" in play.asked[-2] and seen["skip"]
     seen = play.act(who, "The bell again.", last, kind="skip", text="")
     assert seen["gate"] and seen["clock"] == "Day 3, early morning"
     monkeypatch.setattr(mortal.chance, "random", lambda: .3)  # the next morning, and people who have something between them
@@ -237,12 +237,12 @@ def test_the_player_can_take_their_time_and_follow_a_loose_end(play, monkeypatch
     wonder = "I open the locked tin."
     secret = "It was made for the ferryman."
     play.act(who, "A locked tin.", f"WONDER | {wonder}", f"TIME | 2 minutes\nITEM | Locked tin | Brass | you\nSECRET | Locked tin | {secret}")
-    assert gm.LOOSE in play.asked[-1]
+    assert gm.LOOSE in play.asked[-2]
     scene = gm.Scene(world, who["party"], who["player"])
     scene.page(None)
     assert secret in scene.brought(wonder, None) and secret not in scene.seen()
     seen = play.act(who, "Inside is a letter.", "AWAY | I put it down.", "TIME | 2 minutes", text=wonder)
-    assert not seen["skip"] and party()["behind"] == secret and secret not in play.asked[-2] and "has chosen to take this on" in play.asked[-3]
+    assert not seen["skip"] and party()["behind"] == secret and secret not in play.asked[-1] and "has chosen to take this on" in play.asked[-3]
     seen = play.act(who, "Tea again.", "TIME | 1 minute", text="I put it down.")
     assert seen["skip"] and not party().get("behind")
     play.act(who, "YES", "You follow him.", "TIME | 3 minutes", text="I follow the ferryman.")

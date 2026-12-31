@@ -6,6 +6,61 @@ from tests.story_play import pick, LEFT, QI, Sheets, charts, comes, disciple, ev
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
 
+def test_news_reaches_a_disciple_once_and_has_somewhere_to_follow_it(play, monkeypatch):
+    who, world = disciple(play)
+    scene = lambda: gm.Scene(world, who["party"], who["player"])
+    with world.saving():
+        host = scene()
+        sect.of(host.actor)["home"] = True
+        host.keep()
+        story = "Senior Sister Kuang saw two stewards duel over a sack of rice. The shorter one won."
+        speaker = world.named("Senior Sister Kuang", "person")
+        world.change(speaker["id"], place=host.place["id"])
+        event = world.happened(story, place=host.place["id"], region="empire", reach="town", at=world.now - gm.HOUR, about=[speaker["id"]])
+        world.happened("The private wager.", place=host.place["id"], region="empire", reach="here")
+    monkeypatch.setattr(pace, "left", LEFT)
+    scene_is(play, who, 0)
+    quiet = play.act(who, "You eat alone.", "TIME | 1 minute", text="I have breakfast.")
+    assert not quiet["news"]
+    seen = play.act(who, "Senior Sister Kuang takes the last bench.", "TIME | 1 minute", text="I make room for Kuang.")
+    heard = [line for line in seen["lines"] if (line.get("data") or {}).get("event") == event]
+    assert len(heard) == 1 and story in heard[0]["text"] and seen["news"][0]["text"] == story
+    assert all(row["id"] != event for row in scene().news(60))
+    ask = next(move for move in scene().offered()["choices"] if "confirm that story" in move)
+    before = world.now
+    place = seen["place"]["id"]
+    seen = play.act(who, "TIME | 1 minute", text=ask)
+    assert world.now == before + 20 and len(seen["news"]) == 1 and seen["place"]["id"] == place
+    assert story in scene().last and speaker["name"] in scene().last and "The private wager" not in scene().last
+
+
+def test_sparring_is_open_and_only_starts_when_asked(play, monkeypatch):
+    monkeypatch.setattr(pace, "left", LEFT)
+    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
+    who, world = disciple(play, aspect="Way of the Sword")
+    scene = lambda: gm.Scene(world, who["party"], who["player"])
+    with world.saving():
+        pupil = scene()
+        sect.of(pupil.actor)["home"] = True
+        pupil.keep()
+    first = scene().offered()["choices"]
+    before = world.now
+    seen = play.act(who, "You finish your guard practice.", "TIME | 1 minute", text="I practise my sword guard for two hours.")
+    assert world.now == before + 120 and gathered(seen) and not scene().actor["data"]["hurt"]
+    assert {1, 3} <= {post["danger"] for post in seen["standing"]["board"]}
+    assert any("spar" in offer for offer in first + scene().offered()["choices"])
+    with world.saving():
+        world.set("clock", world.now + gm.DAY)
+    seen = play.act(who, "The bowls are stacked.", "TIME | 1 minute", text="I eat breakfast.")
+    assert not seen["fight"] and not any("my practice hour" in line["text"] for line in seen["lines"])
+    seen = play.act(who, "We put on the practice guards.", "TIME | 1 minute", text="I ask for a friendly bout.")
+    bout = scene().party["data"]["fight"]
+    assert bout["bout"] and seen["fight"]["sides"][1]
+    assert mind.level(world.thing(bout["sides"][1][0])) == scene().actor["body"]["level"]
+    seen = play.act(who, kind="fight", text="board")
+    assert seen["fight"]["match"] and world.bodies.fights[-1][-1]
+
+
 def test_a_duty_is_done_with_somebody_and_ends_in_merit(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
