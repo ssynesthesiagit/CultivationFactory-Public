@@ -481,27 +481,3 @@ def view(scene):
     known = scene.actor["data"].get("sketch", {}).get(one["title"], {}) | {name: state["holds"][name]}
     rooms = [dict(name=n, depth=one["rooms"][n]["depth"], side=holder, ways={w["to"]: w["status"] for w in _ways(scene, one, state, n) if w["to"] in known}) for n, holder in known.items()]
     return dict(title=one["title"], painting=one["painting"], rooms=rooms, ways=list(_ways(scene, one, state, name)), offers=[(key, how) for key, _, how in _offers(scene, one, state, one["rooms"][name])])
-
-
-def record(scene, records):
-    if not (one := here(scene)):
-        return
-    world, name = scene.world, scene.place["name"]
-    state = _state(world, one)
-    for kind, *parts in records:
-        if kind == "FACT" and re.search(r"\b(opened|unlocked|cleared)\b", " ".join(parts), re.I):
-            state["opened"].append(name)
-        if kind in ("FACT", "GONE") and re.search(r"\b(broke|broken|smashed|destroyed)\b", " ".join(parts), re.I):
-            state["broken"].append(name)
-        if (kind == "ITEM" and parts[0].lower() in one["rooms"][name]["Worth"].lower()) or kind == "FACT" and re.search(r"\b(taken|stolen|removed)\b", " ".join(parts), re.I):
-            state["taken"].append(name)
-        if kind in ("FEELS", "GONE") and (person := world.named(parts[0], "person", near=scene.place["id"])) and (side := person["data"].get("side_of")):
-            if kind == "FEELS":
-                world.feels(side, scene.actor["id"], int(re.search(r"[+-]?\d+", parts[1])[0]), parts[-1])
-            elif person["state"] == "dead":
-                world.feels(side, scene.actor["id"], -3, "one of theirs killed")
-                for power, chief in list(state["chiefs"].items()):
-                    if person["id"] == chief:
-                        del state["chiefs"][power]
-                        state["dead"].append(power)
-    _save(world, one, state)

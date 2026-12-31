@@ -167,7 +167,8 @@ def test_whoever_stands_by_may_come_in_and_whoever_hates_their_own_side_turns(pl
     who, world = disciple(play)
     friend, _ = disciple(play, party=who["party"])
     sheets, my, names = play.game.world.bodies, world.thing(who["player"])["name"], ("Kuang Ren", "Lu Shan", "Tan Bo")
-    play.act(who, "Kuang Ren, Lu Shan and Tan Bo wait by the gate.", "TIME | 1 minute" + "".join(f"\nPERSON | {name} | a tall disciple, twenty-two | | here" for name in names), text="I walk on.")
+    play.stage(who, *(("PERSON", name, "a tall disciple, twenty-two", "", "here") for name in names))
+    play.act(who, "Kuang Ren, Lu Shan and Tan Bo wait by the gate.", "NONE", text="I walk on.")
     ren, lu, tan = (world.named(name, "person")["id"] for name in names)
     with world.saving():
         world.add("person", "Kiln-Sister Hong", "a senior", place=world.thing(ren)["place"], region="empire", data={"level": 8})
@@ -202,10 +203,16 @@ def test_only_the_blow_begins_the_bout(play, monkeypatch, strike):
     assert not fight.strikes(scene, words, lambda *_: "NO")
     assert not danger.asked(scene, words, lambda *_: "NO")
     assert "bout" not in danger.COSTS and "time" not in danger.COSTS
-    for skill, stake in (("Persuasion", "whether he agrees"), ("Insight", "what his heels give away")):
-        roll, blows = danger.rolled(scene, [skill, "hard", "miss", "Kuang Ren", "plain", stake, 0, False])
+    ren = world.named("Kuang Ren", "person")["id"]
+    bond = world.bond(ren, who["player"])
+    for skill, die, change in (("Insight", 1, 0), ("Persuasion", 1, -1), ("Persuasion", 20, 1)):
+        with monkeypatch.context() as luck:
+            luck.setattr(mortal.chance, "randint", lambda low, high: die)
+            roll, blows = danger.rolled(scene, [skill, "hard", "miss", "Kuang Ren", "plain", "whether he agrees", 0, False], does=words)
+        assert not blows and roll["passed"] == (die == 20) and world.bond(ren, who["player"]) == bond
         danger.booked(scene, roll)
-        assert not roll["passed"] and not blows and "minds" not in roll
+        bond += change
+        assert world.bond(ren, who["player"]) == bond
     assert before == (world.now, mortal.hp(scene.actor)) and "fight" not in scene.party["data"]
     answers = iter(["BLOWS", "Answer: me | Kuang Ren | bout"])
     assert fight.strikes(scene, strike, lambda *_: next(answers))
@@ -592,7 +599,7 @@ def test_a_saddle_keeper_answers_to_a_court_and_brings_their_own_body(play, monk
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     who, world = disciple(play, land="desert")
     world.bodies.kept[world.thing(who["player"])["name"]]["level"] = 9
-    play.act(who, "Two dead men rub Gong Kun's feet.", "TIME | 1 minute\nPERSON | Gong Kun | Loose cultivator. Knot keeper with two dead men, in a torn coat | | here")
+    play.act(who, "Gong Kun, a knot keeper with two dead men, in a torn coat, sits down.", "PERSON | Gong Kun | a knot keeper with two dead men, in a torn coat")
     keeper = world.named("Gong Kun", "person")
     assert body.frame(keeper)["animal"] == "knot_keeper" and "torn coat" in keeper["about"]
     seen = play.engage(who, "you | the saddle keeper | bout", "A rider challenges you.", "I spar with the saddle keeper.")

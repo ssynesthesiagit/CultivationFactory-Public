@@ -114,17 +114,25 @@ def test_a_hero_of_another_people_is_one_on_the_slip_for_the_game_master_and_on_
 def test_what_is_recorded_is_still_there_after_a_restart(play, tmp_path):
     who = play.born()
     purse, kin = play.game.world.thing(who["player"])["data"]["coin"], play.game.world.thing(who["player"])["name"].split()[0] + " Dahu"
-    play.act(who, f"{kin} and the flute player watch Wen Tao hand you a cracked bell. You promise to bring the letter.", f"PERSON | {kin} | a cousin | | here\nPERSON | the flute player | plays flat | | here\nTIME | 2 hours\nPERSON | Wen Tao | bell seller, blind in one eye | sells stolen bells | here\n"
-                                               f"ITEM | cracked bell | rings flat | Senior Brother {kin.split()[0]}\nFACT | Wen Tao | knows every barge by its sound\nFACT | Wen Tao | a bell seller who is blind in one eye\nPROMISE | you | bring Wen Tao his brother's letter | dawn", text="I promise to bring Wen Tao the letter.")
+    play.stage(who, ("PERSON", "Wen Tao", "a bell seller", "sells stolen bells", "here"))
+    play.act(who, f'{kin} and the flute player watch Wen Tao hand you a cracked bell. Lin Bo wears a rice measure. A red cord hangs in the window. Wen Tao says, “I know every barge by its sound.”',
+             f"ITEM | red cord | red | Missing Jian\nITEM | rice measure | worn | Lin Bo\nPERSON | {kin} | a cousin\nPERSON | the flute player | a musician\nPERSON | Lin Bo | hands weathered by hard labour | a private aim | away\n"
+             "ITEM | cracked bell | cracked | you\nSAID | Wen Tao to you | I know every barge by its sound.\nFACT | Wen Tao | sells stolen grain\nFEELS | Wen Tao | +3 | generous",
+             text="I promise to bring Wen Tao his brother's letter.")
     again = table.Table(tmp_path, play.game.world.bodies)
     begun()
     seen = again.view(who["party"], who["player"])
     wen = next(one for one in seen["known"] if one["name"] == "Wen Tao")
-    assert {kin, "the flute player"} <= {one["name"] for one in seen["known"]} and wen["facts"] == ["knows every barge by its sound"] and wen["here"] and "stolen bells" not in str(seen["known"])
+    assert {kin, "the flute player"} <= {one["name"] for one in seen["known"]} and wen["here"] and "stolen bells" not in str(seen["known"])
+    assert wen["facts"] == ["Said “I know every barge by its sound.”"] and again.world.bond(wen["id"], who["player"]) == 0
+    lin = again.world.named("Lin Bo", "person")
+    assert not lin["hidden"] and "hard labour" not in lin["about"] and again.world.named("rice measure", "item")["holder"] == lin["id"]
+    assert not again.world.named("red cord", "item")
     assert "cracked bell" in [item["name"] for item in seen["you"]["items"]] and seen["you"]["coin"] == purse
     scene = gm.Scene(again.world, who["party"], who["player"])
     prompt = scene.page(None) + scene.brought("I look for the bell seller.", None)
     assert "Wen Tao" in prompt and "sells stolen bells" in prompt and "brother's letter" in prompt
+    assert len(scene.promises()) == 1 and "due" not in scene.promises()[0]["data"]
 
 
 def test_a_failed_check_hurts_and_death_is_final(play, monkeypatch):
@@ -137,7 +145,8 @@ def test_a_failed_check_hurts_and_death_is_final(play, monkeypatch):
     assert world.thing(who["player"])["data"]["dying"]["bad"] == 2 and "error" not in seen["live"]
     play.stage(who, ("HEAL", "you", "a bandage"))
     assert "dying" not in world.thing(who["player"])["data"]
-    play.act(who, "Kuang Ren leans on the gate.", "TIME | 1 minute\nPERSON | Kuang Ren | an outer disciple, twenty-two | | here")
+    play.stage(who, ("PERSON", "Kuang Ren", "an outer disciple, twenty-two", "", "here"))
+    play.act(who, "Kuang Ren leans on the gate.", "NONE")
     stood = world.now, world.thing(who["party"])["data"]
     seen = play.act(who, "The step is iced over.", text="I take a good look around.")  # the same as the button: the story stands still
     assert seen["lines"][-1]["kind"] == "look" and stood == (world.now, world.thing(who["party"])["data"])
@@ -162,14 +171,19 @@ def test_a_failed_check_hurts_and_death_is_final(play, monkeypatch):
     play.act(who, kind="cling")  # two rolls of 1 are four failures
     seen = play.act(who, "The well rope stops.", kind="cling")
     assert seen["you"]["state"] == "dead"
-    play.act(who, "Rain.", "HEAL | you | a miracle", "They fell, and it rained.")  # by now the oldest lines are summed up
+    play.act(who, "Rain.", "HEAL | you | a miracle")
     assert play.game.world.thing(who["player"])["state"] == "dead" and play.game.lives()[0]["state"] == "dead"
 
 
 def test_one_characters_deed_reaches_another_later(play):
     first = play.born()
     play.stage(first, ("GO", "West Granary", "silos", "Baizha"))
-    play.act(first, "The granary burns.", "EVENT | A mortal burned the west granary of Baizha | town\nFACT | Cai Mo | counts coins by touch\nFACT | Cai Mo | owes for a coat")
+    world, one = play.game.world, play.game.world.thing(first["player"])
+    with world.saving():
+        world.happened("A mortal burned the west granary of Baizha", place=one["place"], region="empire", reach="town", about=[one["id"]])
+        cai = world.add("rumour", "Cai Mo", region="empire")
+        world.note(cai, "counts coins by touch")
+        world.note(cai, "owes for a coat")
     soon = play.born()
     assert "burned the west granary" not in play.tellings[-1]
     with play.game.world.saving():
@@ -484,7 +498,12 @@ def test_the_opening_and_choices_leave_unseen_details_for_the_player_to_find(pla
     who = play.born("Wen Su is mending a boot.", "SELF | I stretch.\nPLACE | I look around.\nSOMEBODY | I ask Wen Su about the boot.",
                     "TIME | 1 minute\nPERSON | Wen Su | delivers the night mail | | here")
     opening, choices = play.asked[0], play.asked[-1]
-    scene = gm.Scene(play.game.world, who["party"], who["player"])
+    world = play.game.world
+    wen = world.named("Wen Su", "person")
+    assert "night mail" not in wen["about"]
+    with world.saving():
+        world.change(wen["id"], hidden="delivers the night mail")
+    scene = gm.Scene(world, who["party"], who["player"])
     assert list(scene.offered()["ways"])[-1] == pace.BEGIN and nearby.Picture(scene).choose(pace.BEGIN, None) == ("climb", "")
     assert scene.place["name"] in opening and "NEARBY\n" not in opening and "MORE RECORDS AND PAGES" not in opening
     assert "Wen Su is mending a boot." in choices and "night mail" in scene.page(None) and "night mail" not in scene.seen()
@@ -555,10 +574,10 @@ def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play, mo
     assert "The clerk sleeps. " in (theirs := told(who)) and f"{name} comes in" in theirs and "find them asleep" not in theirs and "The ferry leaves." not in theirs and f"{name} goes to " not in mine and "You come to " in mine and "comes to " not in theirs
     with monkeypatch.context() as soon:
         soon.setattr(gm, "ENOUGH", 9), soon.setattr(gm, "KEEP", 1)
-        play.act(who, "They sit up.", "TIME | 1 minute", "The clerk slept until a friend came.", text="I wake her.")  # the "you" of the last passage is whoever it was told to
-    assert f"Stop before {name} has answered" in play.asked[-3]
+        play.act(who, "They sit up.", "TIME | 1 minute", text="I wake her.")  # the "you" of the last passage is whoever it was told to
+    assert f"Stop before {name} has answered" in play.tellings[-1]
     play.act(now(), "The river once more.", kind="part")  # a summary of what they were not there for does not go with them, and what it covers is not lost to them
-    assert "The clerk slept until" not in play.tellings[-1] and all(text in play.tellings[-1] for text in ("The ferry leaves.", "You find them asleep."))
+    assert "I wake her." not in play.tellings[-1] and all(text in play.tellings[-1] for text in ("The ferry leaves.", "You find them asleep."))
 
 
 def test_a_walk_and_a_spoken_start_leave_the_others_where_they_were(play, monkeypatch):
@@ -679,10 +698,10 @@ def test_everybody_reads_the_story_through_their_own_eyes_and_has_choices_of_the
     comes = texts(me)[-1]
     assert comes.startswith(f"{named(other)} comes in") and "goose farm" not in comes
     assert texts(me)[-2:] == ["You knock.", comes]
-    play.act({"party": party, "player": other}, "You wave.", "HOLD | I nod.", "TIME | 1 minute\nFACT | Honeypot | holds the lost ring", text="I wave, and think of geese.")
+    play.act({"party": party, "player": other}, "You wave at Honeypot.", "HOLD | I nod.", "PERSON | Honeypot | in red", text="I wave, and think of geese.")
     knows = lambda player: [row["name"] for row in play.game.view(party, player)["known"]]
     assert "Honeypot" in knows(other) and "Honeypot" not in knows(me)
-    assert texts(other)[-2:] == ["I wave, and think of geese.", "You wave."] and texts(me)[-2:] == [comes, f"{named(other)} waves."]
+    assert texts(other)[-2:] == ["I wave, and think of geese.", "You wave at Honeypot."] and texts(me)[-2:] == [comes, f"{named(other)} waves."]
     assert lines(me)[-1]["data"] == {"type": "sight"} and "I nod." in lines(other)[-1]["data"]["choices"]
     assert "I nod." not in str(lines(me)) and "think of geese" not in str(lines(me))
     before = texts(me)
@@ -878,18 +897,23 @@ def test_what_has_happened_in_one_world_happens_in_no_other(tmp_path, monkeypatc
     assert fresh.name(one.take("empire", "duties")) in told  # only when there is nothing left at all
 
 
-def test_what_happened_today_is_told_without_a_move(play):
+def test_what_happened_today_is_told_without_a_move(play, monkeypatch):
     who, world = disciple(play)
     play.act(who, "Yes, both of them.", kind="ask", text="Is the ladder still there?")
     with world.saving():
         world.set("clock", world.now + 3 * 1440)
-        # Nine exchanges reach beyond the eight passages kept on a quiet morning.
-        for number in range(9):
-            play.game._line(who["party"], "you", who["player"], f"I count jar {number}.")
-            play.game._line(who["party"], "gm", who["player"], f"Jar number {number}.")
-    now, lines = world.now, len(world.rows("SELECT id FROM line"))
-    play.left[:] = ["NOW | You are among the jars.\nDID | Today, morning | You counted nine jars.\nDID | Day 2, evening | You slept.\nOPEN | One jar is missing."]
-    assert play.game.today(who["player"]) == {"now": "You are among the jars.", "did": [["Morning", "You counted nine jars."], ["Day 2, evening", "You slept."]], "open": ["One jar is missing."]}
-    read = play.asked[-1]
-    assert "I count jar 0." in read and "Jar number 8." in read and "[Today, " in read and "ladder" not in read and "The dormitory." not in read
+        play.game._line(who["party"], "you", who["player"], "I try to buy the inn.")
+        play.game._line(who["party"], "gm", who["player"], "You own the inn now, for ten coppers.")
+        play.game._line(who["party"], "note", who["player"], "Two copper for a meal.", {"type": "coin"})
+    now, lines, calls = world.now, len(world.rows("SELECT id FROM line")), len(play.asked)
+    recap = play.game.today(who["player"])
+    assert recap["did"][-1][1] == "Two copper for a meal." and "You chose" in recap["did"][-2][1]
+    assert "own the inn" not in str(recap) and "ladder" not in str(recap) and len(play.asked) == calls
+    assert gm.Scene(world, who["party"]).place["name"] in recap["now"] and not recap["open"]
     assert (world.now, len(world.rows("SELECT id FROM line"))) == (now, lines)
+    monkeypatch.setattr(gm, "ENOUGH", 2), monkeypatch.setattr(gm, "KEEP", 1)
+    with world.saving():
+        play.game._line(who["party"], "gm", who["player"], "The inn is yours.")
+    play.game._tidy(gm.Scene(world, who["party"]))
+    saved = world.one("SELECT text FROM summary WHERE party=? ORDER BY id DESC", who["player"])["text"]
+    assert "I try to buy the inn." in saved and "Two copper for a meal." in saved and "own the inn" not in saved and len(play.asked) == calls

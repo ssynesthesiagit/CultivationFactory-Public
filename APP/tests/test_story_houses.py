@@ -418,7 +418,7 @@ def test_a_signboard_is_fought_for_in_two_bouts_and_taken_or_handed_back(play, m
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
     monkeypatch.setattr(mind, "does", lambda *_: 1)  # and nobody comes after a signboard
     who, world = disciple(play)
-    play.act(who, "Grey water.", "What was before.", kind="cross", text=mortal.region("empire")["crossings"]["yamato"]["title"])
+    play.act(who, "Grey water.", kind="cross", text=mortal.region("empire")["crossings"]["yamato"]["title"])
     charts(world, who, "yamato")
     my, home, day = world.thing(who["player"])["name"], mortal.region("yamato")["standing"]["sectless"]["at"], lambda: world.now // 1440
     hall = lambda seen, title: next(one for one in seen["halls"] if one["title"] == title)

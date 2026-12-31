@@ -700,7 +700,7 @@ class Table:
                         for waiting in self.live.keys() - {party_id}:
                             self._show(waiting)
                 self._show(party_id)
-                self._tidy(gm.Scene(world, party_id, player_id), model)
+                self._tidy(gm.Scene(world, party_id, player_id))
                 days.born(world, gm.Scene(world, party_id, player_id).people(), self._embed)
                 self._prepare(gm.Scene(world, party_id, player_id))
             except OSError:
@@ -863,6 +863,7 @@ class Table:
             if deed:
                 if not (on or leap or world.now != scene.listening):
                     scene.on_time(marks, words if re.search(r"\b(?:wait|stay|spend|work|until|for)\b", words, re.I) else "10 minutes")
+                scene.pledge(marks, "you", deed)
                 marks += losses
                 creeds.settle(scene, belief, deed)
                 if taken != "NO":
@@ -870,7 +871,6 @@ class Table:
                 if called:
                     marks += scene.save(called)
                     rolls.extend(heights.read(scene, called))
-                    vast.record(scene, called)
             if deed or kind == "contact":
                 webs.settle(scene, verdict)
             if spring:
@@ -1409,6 +1409,8 @@ class Table:
         elif kind == "hand":
             item, holder = text
             scene.hand(scene.marks, item, holder)
+            if holder["kind"] == "person":
+                self.world.feels(holder["id"], scene.actor["id"], 1, f"gave them {item['name']}")
             if item["holder"] == scene.place["id"]:
                 kind, text = "answer", f"You pick up {treasures.the(item['name'])}."
             else:
@@ -1448,6 +1450,8 @@ class Table:
         scene.on_coin(scene.marks, "you", "-" + amount, "to " + person["name"])
         if person["id"] in scene.ids:
             scene.on_coin(scene.marks, person["name"], amount, "from " + scene.actor["name"])
+        else:
+            self.world.feels(person["id"], scene.actor["id"], 1, f"gave them {amount}")
         return f"({scene.actor['name']} hands {amount} to {person['name']}.)"
 
     def _lesson(self, party_id: int, scene: gm.Scene, heard: tuple) -> str:
@@ -1594,28 +1598,20 @@ class Table:
         except OSError:
             pass  # after the next turn it tries again
 
-    def _tidy(self, scene: gm.Scene, model: dict) -> None:
-        """Give new records their meaning, and fold old lines into a summary."""
+    def _tidy(self, scene: gm.Scene) -> None:
+        """Keep old choices and results in order, without asking the teller to reconstruct them."""
         self._read()
-        try:
-            told = scene.lines
-            old = [line for line in told if line["id"] <= scene.party["data"].get("ashore", 0)]  # whoever has gone to another land has left all that behind
-            if old or len(told) > gm.ENOUGH:
-                old = old or told[:-gm.KEEP]
-                text = self._says(model, gm.RECAP, ["\n\n".join(scene.said(line) for line in old if line["kind"] not in ("ask", "aside", "note"))], limit=220, heat=0.3)
-                with self.world.saving():
-                    row = self.world.db.execute("INSERT INTO summary(party,upto,at,text) VALUES(?,?,?,?)",
-                                                (scene.actor["id"], old[-1]["id"], old[0]["at"], text.strip())).lastrowid
-                    self.world._index(f"s{row}", text)
-        except OSError:
-            pass  # the next turn tries again
-
-    # What the player may see
+        old = [line for line in scene.lines if line["id"] <= scene.party["data"].get("ashore", 0)]
+        if old or len(scene.lines) > gm.ENOUGH:
+            old = old or scene.lines[:-gm.KEEP]
+            text = "\n".join(word for _, word in scene.outcomes(old))
+            with self.world.saving():
+                row = self.world.db.execute("INSERT INTO summary(party,upto,at,text) VALUES(?,?,?,?)",
+                                            (scene.actor["id"], old[-1]["id"], old[0]["at"], text)).lastrowid
+                self.world._index(f"s{row}", text)
 
     def today(self, player_id: int) -> dict:
-        """Where they are and what they did today, for whoever has looked away. It is no move, and nothing of it goes into the story."""
-        scene = gm.Scene(self.world, self.world.thing(player_id)["data"]["party"], player_id)
-        return gm.day(self._says(self.model(), gm.TODAY, [scene.today()], heat=0.3, shape=gm.TODAY_SHAPE))
+        return gm.Scene(self.world, self.world.thing(player_id)["data"]["party"], player_id).today()
 
     def view(self, party_id: int, player_id: int, before: int | None = None) -> dict:
         world = self.world

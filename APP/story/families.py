@@ -113,7 +113,7 @@ def met(scene, prose: str) -> None:
 
 
 def asks(scene) -> dict[str, dict]:
-    """An errand offered in person, for real help (+2 in FEELS) or trust earned over time."""
+    """An errand offered in person, for real help or trust earned over time."""
     world, one = scene.world, scene.actor
     near = [each for each in scene.people() if "family" in each["data"]]
     if not near or scene.leads or season(world, world.now // DAY) >= atlas.YEAR:
@@ -136,6 +136,8 @@ def changed(scene, title: str, what: str) -> None:
     if title not in helped and season(world, world.now // DAY) < atlas.YEAR:
         world.set("helped", helped | {title: what})
         ids = _people(world, key).get(title, [])
+        for person in ids:
+            world.feels(person, scene.actor["id"], 2, what)
         world.happened(f"{title}: {what}", place=scene.place["id"], region=key, reach="town", about=[*scene.ids, *ids])
 
 

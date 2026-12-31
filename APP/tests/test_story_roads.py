@@ -146,11 +146,11 @@ def test_crossing_a_land_added_to_an_older_world(monkeypatch, tmp_path, home, ne
     begun()
     world = play.game.world
     assert world.setting(f"lived {new}") == world.now // gm.DAY
-    voyage = ("Land ahead.", "The voyage.") if new == "ocean" else ("A train.", "A long road.")
+    voyage = "Land ahead." if new == "ocean" else "A train."
     for land, to in ((home, new), (new, onward)):
         title, start = mortal.region(land)["crossings"][to]["title"], world.now // gm.DAY
         shown = next(way["days"] for way in play.game.view(who["party"], who["player"])["crossings"] if way["title"] == title)
-        seen = play.act(who, *voyage, kind="cross", text=title)
+        seen = play.act(who, voyage, kind="cross", text=title)
         assert seen["region"]["key"] == to and seen["place"]["name"] == mortal.region(to)["start"]
         assert world.now // gm.DAY - start == shown
         if new == "desert":
