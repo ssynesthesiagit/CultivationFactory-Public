@@ -6,13 +6,14 @@ All of it lies in the world's own folder under ``pictures``: a portrait as ``<id
 """
 from __future__ import annotations
 
+import base64
 import io
 import json
 from pathlib import Path
 import re
 
 from combat.portraits import LOOKS as WORN, paint_scene
-from PIL import Image
+from PIL import Image, ImageDraw
 
 from . import peoples
 
@@ -99,7 +100,7 @@ def unnamed(seen: str, people: list[dict]) -> str:
     return seen
 
 
-def paint(moment: dict, name: str, done) -> None:
+def paint(moment: dict, name: str | None, done) -> None:
     """Paint it, and before it the portrait of whoever has none yet. ``done`` is called when the picture lies in the folder, and never if the card is busy."""
     folder, land, people = moment["folder"], moment["land"], moment["people"]
     folder.mkdir(exist_ok=True)
@@ -116,4 +117,22 @@ def paint(moment: dict, name: str, done) -> None:
     for path, looks in people:
         if not path.exists():
             return paint_scene(PORTRAIT.format(looks), [], keep(path.stem, lambda: paint(moment, name, done)), width=768, height=1152, land=land)
+    if name is None:
+        return done()
     paint_scene(moment["seen"], people, keep(name, done), land=land)
+
+
+def face(path: Path, look: str) -> dict:
+    """Cut the head from the portrait, in parts of its width just as on the sheet."""
+    def png(image):
+        out = io.BytesIO()
+        image.save(out, "PNG")
+        return base64.b64encode(out.getvalue()).decode()
+
+    image, circle = Image.open(path), dict(x=0.5, y=0.195, r=0.2)
+    x, y, r = (v * image.width for v in circle.values())
+    token = image.convert("RGBA").crop((x - r, y - r, x + r, y + r)).resize((512, 512))
+    mask = Image.new("L", token.size, 255)
+    ImageDraw.Draw(mask).ellipse((0, 0, 511, 511), fill=0)
+    token.paste((0, 0, 0, 0), mask=mask)
+    return dict(picture=png(image), token=png(token), circle=circle, look=look)

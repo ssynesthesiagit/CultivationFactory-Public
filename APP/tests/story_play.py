@@ -272,6 +272,7 @@ def make_play(tmp_path, monkeypatch):
 
     class Play:
         game = table.Table(tmp_path, Sheets(tmp_path))
+        game._token = lambda *_: None  # no card at this table
         asked, left, tellings = prompts, script, passages
 
         def born(self, *answers, party=None, past=None, land="empire"):
