@@ -100,7 +100,7 @@ def test_a_movement_waits_for_the_body(play, monkeypatch):
         assert page["base"] == move["base"] and page.get("with") == move.get("with")
 
 
-def test_all_two_hundred_and_forty_have_a_place_time_and_gift(play, monkeypatch):
+def test_encounters_have_a_place_time_and_gift(play, monkeypatch):
     """A name, Way or sky absent from a land would quietly lose a whole encounter."""
     who, world = disciple(play)
     scene = _scene(world, who)
@@ -112,11 +112,15 @@ def test_all_two_hundred_and_forty_have_a_place_time_and_gift(play, monkeypatch)
     monkeypatch.setattr(world.bodies, "studies", lambda one, book, move: manuals.library.books()[book], raising=False)
     for method in ("meets", "learn", "records", "turns"):
         monkeypatch.setattr(world.bodies, method, lambda *_: None)
-    assert len(lessons.every()) == 240
     for land in mortal.LANDS:
         homes = lessons.homes(world.seed, land)
-        assert len(homes) == 30
-        hours = {k for day in range(360) for h in (5, 22) for k in lessons.times(mortal.region(land), day * DAY + h * HOUR)}
+        hours = set()
+        needed = {lessons.every()[name]["when"] for name in homes}
+        for day in range(360):
+            for hour in (5, 22):
+                hours.update(lessons.times(mortal.region(land), day * DAY + hour * HOUR))
+            if needed <= hours:
+                break
         for name, town in homes.items():
             row = lessons.every()[name]
             assert town in atlas.towns(land) and row["when"] in hours

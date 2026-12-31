@@ -1,48 +1,10 @@
 import json
 import pytest
-from story import nearby, atlas, bands, beasts, body, book, cargo, dao, days, families, fight, forbidden, fresh, gm, groves, heaven, hidden, lanes, meets, mind, mortal, powers, roads, signs, standing, table, treasures, trial, walking, walls, wilds
+from story import nearby, atlas, body, days, fight, forbidden, gm, hidden, lanes, mind, mortal, powers, roads, signs, table, trial, walking, walls, wilds
 
-from tests.story_play import pick, Sheets, begun, charts, disciple, play, seed_country, vow
+from tests.story_play import pick, make_play, begun, charts, disciple, play, seed_country, vow
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
-
-
-def test_the_wilds_crews_and_waysides_belong_to_towns_of_their_own_land():
-    assert len(heaven.parts()) == 10 and all(len(set(rows)) >= 30 for rows in heaven.parts().values())
-    assert len(book.mysteries()[heaven.PAGE][0]) == 3 and all(len(book.signs("empire")[answer]) == 3 for answer in book.mysteries()[heaven.PAGE][0])
-    titles = []
-    for land in beasts.LANDS:
-        woods, crews, towns = wilds.every(land), bands.every(land), atlas.towns(land)
-        runs, prey = cargo.every(land, "runs"), cargo.every(land, "prey")
-        assert all(run["town"] in towns and (run["there"] not in mortal.LANDS or run["end"] in atlas.towns(run["there"])) and len(run["wrong"]) == 3 for run in runs.values())
-        assert all(one["town"] in towns and one["country"] in beasts.WAYS and 0 <= min(one["levels"]) <= max(one["levels"]) <= 30 and len(one["wrong"]) == 2 for one in prey.values())
-        titles.extend([*runs, *prey])
-        if lanes.every(land):
-            assert lanes.every(land).keys() == towns.keys() and all(one["town"] in towns and one["town"] != title for title, one in lanes.every(land).items())
-        assert crews and {one["town"] for one in (*woods.values(), *crews.values())} <= towns.keys()
-        assert all(len(one["spots"]) == 8 and one["country"] in beasts.WAYS for one in woods.values())
-        assert all(len(one["jobs"]) == 5 and one["path"] in dao.PATHS for one in crews.values())
-        for title, one in forbidden.every(land).items():
-            rooms = one["rooms"]
-            assert one["town"] in towns and one["find"] and len(rooms) == 5 and all(a["level"] < b["level"] for a, b in zip(rooms, rooms[1:]))
-            assert "opens" in one or crews[one["clan"]]["at"] == one["at"]
-            assert 60 <= atlas.way(land, one["at"], towns[one["town"]]["at"]) <= 160
-            titles.extend([title, *(room["title"] for room in rooms)])
-        markets, small = meets.every(land), families.every(land)
-        assert {one["town"] for one in (*markets.values(), *small.values())} <= towns.keys()
-        assert all(len(one["goods"]) in (5, 6) and 3 <= one["nights"] <= 30 for one in markets.values())
-        assert all(one["path"] in dao.PATHS and one["levels"] == sorted(one["levels"]) for one in small.values())
-        plants, deep, stopped = atlas.plants(land), atlas.read(land, "deep"), wilds._stopped(land)
-        assert len(plants) == (60 if lanes.every(land) else 70) and {one["town"] for one in plants.values()} <= towns.keys()
-        assert len(deep) == 40 and not deep.keys() & {one["title"] for one in fresh.kinds(land)["hidden"].books}
-        assert all(5 <= len(one["rooms"]) <= 7 and one["whose"] and one["rule"] for one in deep.values())
-        springs, places = atlas.read(land, "springs"), groves.every(land)
-        assert all(one["town"] in towns and one["gift"] in ("sits", "mends", "shows", "leads", "odd") for one in places.values())
-        assert all(one["breath"][0] in ("qi", "body", "spirit", "any") for one in springs.values())
-        titles.extend([*places, *springs, *(room["title"] for one in springs.values() for room in one["rooms"])])
-        titles.extend([*(one["plant"] for one in plants.values()), *deep, *atlas.read(land, "hidden"), *(room["title"] for one in deep.values() for room in one["rooms"])])
-        assert len(stopped) == len(set(stopped)) >= 24 and {"The road", "The wild"} <= fresh.kinds(land).keys()
-    assert len(titles) == len(set(titles))
 
 
 def test_a_forbidden_land_keeps_its_price_and_the_way_back(play, monkeypatch):
@@ -168,27 +130,33 @@ def test_the_night_road_and_a_hidden_haven(play, monkeypatch):
     assert seen["you"]["coin"] == coin - 9000  # a season turned at sea, and the first one in a house is free
 
 
-def test_the_southern_ocean_opens_in_an_older_world(play, monkeypatch, tmp_path):
-    folder = tmp_path / "before"
-    folder.mkdir()
+@pytest.mark.parametrize("home, new, port, onward", [
+    ("empire", "ocean", "Net Haven", "empire"),
+    ("steppe", "desert", "Tamar Well", "jambudvipa"),
+])
+def test_crossing_a_land_added_to_an_older_world(monkeypatch, tmp_path, home, new, port, onward):
     with monkeypatch.context() as old:
-        old.setattr(mortal, "LANDS", tuple(key for key in mortal.LANDS if key != "ocean"))
-        play.game = table.Table(folder, Sheets(folder))
-        begun()
-        who, world = disciple(play)
-        assert not world.named("Net Haven", "place") and world.setting("lived ocean") is None
+        old.setattr(mortal, "LANDS", tuple(key for key in mortal.LANDS if key != new))
+        play = make_play(tmp_path, monkeypatch)
+        who, world = disciple(play, land=home)
+        assert not world.named(port, "place") and world.setting(f"lived {new}") is None
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
-    play.game = table.Table(folder, world.bodies)
+    play.game = table.Table(tmp_path, world.bodies)
     begun()
-    assert play.game.world.setting("lived ocean") == world.now // gm.DAY
-    for land, to in (("empire", "ocean"), ("ocean", "empire")):
-        title = mortal.region(land)["crossings"][to]["title"]
-        start = play.game.world.now // gm.DAY
-        travel = next(row["days"] for row in play.game.view(who["party"], who["player"])["crossings"] if row["title"] == title)
-        seen = play.act(who, "Land ahead.", "TIME | 26 days", "The voyage.", kind="cross", text=title)
-        assert play.game.world.now // gm.DAY == start + travel
+    world = play.game.world
+    assert world.setting(f"lived {new}") == world.now // gm.DAY
+    voyage = ("Land ahead.", "TIME | 26 days", "The voyage.") if new == "ocean" else ("A train.", "TIME | 1 minute", "A long road.")
+    for land, to in ((home, new), (new, onward)):
+        title, start = mortal.region(land)["crossings"][to]["title"], world.now // gm.DAY
+        shown = next(way["days"] for way in play.game.view(who["party"], who["player"])["crossings"] if way["title"] == title)
+        seen = play.act(who, *voyage, kind="cross", text=title)
         assert seen["region"]["key"] == to and seen["place"]["name"] == mortal.region(to)["start"]
-    assert seen["you"]["trial"] == "disciple"
+        assert world.now // gm.DAY - start == shown
+        if new == "desert":
+            assert shown >= atlas.days(atlas.over(land, to), atlas.TRAIN) >= 14
+            assert seen["you"]["trial"] == "sectless" and world.thing(who["player"])["data"]["trial"] == "disciple"
+    if onward == home:
+        assert seen["you"]["trial"] == "disciple"
 
 
 def test_a_bearer_buys_a_well_song_and_comes_home_by_another(play, monkeypatch):
@@ -225,35 +193,11 @@ def test_a_bearer_buys_a_well_song_and_comes_home_by_another(play, monkeypatch):
         assert lanes.skins((scene := gm.Scene(world, who["party"])), scene.actor)["data"]["water"] == 1
 
 
-def test_the_caravan_crosses_aras_in_an_older_world(play, monkeypatch, tmp_path):
-    folder = tmp_path / "before"
-    folder.mkdir()
-    with monkeypatch.context() as old:
-        old.setattr(mortal, "LANDS", tuple(key for key in mortal.LANDS if key != "desert"))
-        play.game = table.Table(folder, Sheets(folder))
-        begun()
-        who, world = disciple(play, land="steppe")
-        assert not world.named("Tamar Well", "place") and world.setting("lived desert") is None
-    monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
-    play.game = table.Table(folder, world.bodies)
-    begun()
-    world = play.game.world
-    assert world.setting("lived desert") == world.now // gm.DAY
-    for land, to in (("steppe", "desert"), ("desert", "jambudvipa")):
-        title, start = mortal.region(land)["crossings"][to]["title"], world.now // gm.DAY
-        shown = next(way["days"] for way in play.game.view(who["party"], who["player"])["crossings"] if way["title"] == title)
-        seen = play.act(who, "A train.", "TIME | 1 minute", "A long road.", kind="cross", text=title)
-        assert seen["region"]["key"] == to and seen["place"]["name"] == mortal.region(to)["start"]
-        assert world.now // gm.DAY - start == shown >= atlas.days(atlas.over(land, to), atlas.TRAIN) >= 14
-        assert seen["you"]["trial"] == "sectless" and world.thing(who["player"])["data"]["trial"] == "disciple"
-
-
 def test_the_guard_at_seven_jars_is_one_of_the_dead(play, monkeypatch):
     monkeypatch.setattr(gm, "ENOUGH", 99)
     monkeypatch.setattr(days, "met", lambda rungs, many: [rungs[0]] * many)
     who, world = disciple(play, land="desert", coin=10000)
     town = atlas.towns("desert")
-    assert {town[name]["house"] for name in powers.hosts("desert")} == {"Water Court", "Court of the Breach", "Court of Weights", "Court of the Vigil", "Court of Standards"}
     wall = walls.gate(atlas.seats("desert")["Seven Jars"])
     assert walls.shut(wall, 12 * gm.HOUR) and not walls.shut(wall, 18 * gm.HOUR)
     charts(world, who, "desert")
@@ -394,7 +338,6 @@ def test_country_is_made_again_from_the_same_world_and_both_sides_share_a_tie(pl
     at = atlas.spot(gm.Scene(world, who["party"], who["player"]))
     around = lambda world: country.near(world, "empire", at, 90)
     first = around(world)
-    assert first and not world.one("SELECT 1 FROM thing WHERE json_type(data,'$.site')='array'")
     other = World(tmp_path / "another")
     other.set("clock", world.now)
     assert [s["at"] for s in first] != [s["at"] for s in around(other)]

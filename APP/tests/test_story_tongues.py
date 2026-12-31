@@ -4,9 +4,12 @@ from story.world import DAY
 from tests.story_play import play
 
 
-def stranger(play):
+def stranger(play, *, check_home=False):
     who, world = play.born(land="steppe"), play.game.world
     scene = gm.Scene(world, who["party"])
+    if check_home:
+        assert not tongues.page(scene) and not tongues.harder(scene, "Persuasion")
+        assert not tongues.view(scene)["hire"]
     with world.saving():
         scene.actor["data"].update(region="yamato", trained=[], coin=20000)
         scene.actor["data"]["abilities"]["INT"] = 10
@@ -15,7 +18,7 @@ def stranger(play):
 
 
 def test_a_stranger_learns_to_speak_in_fifteen_days(play):
-    who, world = stranger(play)
+    who, world = stranger(play, check_home=True)
     scene = gm.Scene(world, who["party"])
     assert "only sounds" in scene.page(None) and "a stranger here, from Yamato" in scene.page(None)
     assert tongues.view(scene)["school"][0]["name"] == "Steppe speech"
@@ -55,26 +58,19 @@ def test_an_interpreter_goes_along_then_a_friend_speaks_for_you(play):
     assert tongues.harder(scene, "Persuasion", None, "") == 0
 
 
-def test_only_somebody_who_follows_the_words_hears_the_secret(play):
+def test_only_somebody_who_follows_the_words_hears_the_secret(play, monkeypatch):
     who, world = stranger(play)
     scene = gm.Scene(world, who["party"])
-    for line in range(100):
-        scene.lines[-1]["id"] = line
-        if heard := tongues.overheard(scene):
-            break
+
+    class Conversation(tongues.Random):
+        def randrange(self, *args):
+            return 0 if args == (10,) else super().randrange(*args)
+
+    monkeypatch.setattr(tongues, "Random", Conversation)
+    heard = tongues.overheard(scene)
     rows = [row.split(" | ")[1] for row in tongues.pages()["Steppe speech"]["Overheard"]]
     assert "does not follow it" in heard and not any(what in heard for what in rows)
     scene.actor["data"]["tongues"] = {"Steppe speech": 15}
     first, second = tongues.overheard(scene), tongues.overheard(scene)
     told = [next(what for what in rows if what in heard) for heard in (first, second)]
     assert told[0] != told[1]
-
-
-def test_at_home_the_storyteller_gets_the_same_page(play, monkeypatch):
-    who = play.born()
-    scene = gm.Scene(play.game.world, who["party"])
-    assert not tongues.page(scene)
-    page = scene.page(None)
-    monkeypatch.setattr(tongues, "page", lambda scene: "")
-    monkeypatch.setattr(tongues, "follows", lambda scene: True)
-    assert scene.page(None) == page

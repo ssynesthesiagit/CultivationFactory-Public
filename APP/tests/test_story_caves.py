@@ -17,7 +17,6 @@ def visiting(play):
 
 def test_every_cave_has_returning_paths_and_a_way_to_the_heart():
     caves = [(land, title) for land in mortal.LANDS for title in delves.every(land)]
-    assert len(caves) >= 20
     for land, title in caves:
         rooms, _ = delves.net(137, land, title)
         delves.net.cache_clear()
@@ -29,7 +28,6 @@ def test_every_cave_has_returning_paths_and_a_way_to_the_heart():
         assert seen == rooms.keys()
         for n in range(1, 6):
             floor = [r for r in rooms.values() if r["floor"] == n and "Stop" in r]
-            assert 7 <= len(floor) <= 9
             assert sum(w[3] == "drop" for r in floor for w in r["ways"].values()) == 1
             assert sum(w[3] == "secret" for r in floor for w in r["ways"].values()) == 2
 

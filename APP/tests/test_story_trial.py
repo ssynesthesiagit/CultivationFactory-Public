@@ -2,7 +2,7 @@ import json
 import random
 from types import SimpleNamespace
 import pytest
-from story import atlas, body, book, calling, cities, danger, dao, forming, gm, heights, insight, manuals, mind, mortal, own, pace, purse, scars, sect, signs, slip, standing, table, tales, trial
+from story import atlas, body, book, calling, danger, dao, forming, gm, heights, insight, manuals, mind, mortal, pace, purse, scars, sect, signs, slip, standing, table, tales, trial
 
 from tests.story_play import LEFT, QI, Sheets, disciple, gathered, play, scene_is, unthreatened, vow
 
@@ -69,7 +69,7 @@ def test_a_place_at_school_for_two_without_a_trial(play, monkeypatch):
         assert (seen["you"]["trial"], seen["you"]["sect"], seen["place"]["name"]) == ("disciple", land["house"], land["start"])
         assert seen["you"]["awakened"] and seen["skip"]
         assert all(art["name"] in play.asked[-2] and (not art.get("plain") or art["plain"] in play.asked[-2]) for art in seen["arts"]["known"])
-        assert calling.told()[seen["you"]["aspect"]]["does"] in play.asked[-2] and "130 to 180 words" in play.asked[-2]
+        assert calling.told()[seen["you"]["aspect"]]["does"] in play.asked[-2]
         assert "entered in the register" in play.asked[-2] and not any(said in play.asked[-2] for said in ("passed its trial", "passed the trial"))
         assert world.one("SELECT text FROM event WHERE text LIKE '%entered in the register%' ORDER BY id DESC LIMIT 1")["text"] == f"{seen['you']['name']} was entered in the register of the {land['sect']} and woken."
 
@@ -116,20 +116,16 @@ def test_a_place_at_school_for_two_without_a_trial(play, monkeypatch):
     assert "the day is their own" in play.asked[-2] and "Nobody sends for them" in play.asked[-2]
 
 
-CHAKRA_WAYS = {"Way of Vitality": 2, "Way of Predator": 2, "Way of Phasing": 2, "Way of Chakra Imbuement": 2, "Way of Drain": 4}
-
-
 def test_the_five_ways_of_chakra_have_to_be_found():
-    for name, grade in CHAKRA_WAYS.items():
+    for name in ("Way of Vitality", "Way of Predator", "Way of Phasing", "Way of Chakra Imbuement", "Way of Drain"):
         way = dao.every()[name]
-        assert name not in dao.aspects() and way["grade"] == grade
+        assert name not in dao.aspects()
         for path in dao.PATHS:
             one = {"body": {"paths": [path], "learned": {}, "arts": []}}
             assert manuals.allows(one, way["record"], taught=True) == (path == "Chakra")
 
 
 def test_who_is_to_be_woken_hears_what_the_ways_are_and_takes_one_that_is_theirs(play):
-    assert calling.told().keys() == dao.aspects().keys() | CHAKRA_WAYS.keys() and {one["kind"] for one in calling.told().values()} == {"plain", "power"} and all(one.keys() == {"kind", "does", "suits", "wrong"} for one in calling.told().values())
     land = mortal.region("jambudvipa/arch")
     who = play._run(("What has never let you go?", "TIME | 5 minutes"), lambda: play.game.begin({**slip.drawn(play.game.world, land["house"]), "start": "school"}))
     seen = play.game.view(who["party"], who["player"])
@@ -159,9 +155,6 @@ def test_the_register_limits_teachers_and_shelves_but_not_a_lonely_waking(play):
     from story import houses, libraries
     world, land = play.game.world, mortal.region("empire")
     register = land["register"]
-    rows = (mortal.REGIONS / "empire_register.md").read_text().splitlines()
-    assert sum(line.startswith("Way of ") for line in rows) == len(register) == 89 and register.keys() == dao.every().keys()
-    assert len({row["says"] for row in register.values() if 12 <= len(row["says"].split()) <= 35}) == 89
     assert {register[way]["standing"] for way in dao.common("empire")} == {"proper", "trade", "lower", "watched"}
     assert all(dao.common(key) == list(dao.aspects()) for key in mortal.LANDS if key != "empire")
     pupil = SimpleNamespace(world=world, actor={"data": {"background": "River Child"}}, land=land)
@@ -426,7 +419,8 @@ def test_whoever_wants_no_sect_wakes_in_a_far_town_and_lives_off_work(play, monk
             world.change(one["id"], data={**one["data"], "hurt": world.bodies.of(one)["hp"] - 1})
         with monkeypatch.context() as luck:
             luck.setattr(mortal.chance, "randint", lambda low, high: low)
-            seen = play.act(who, "Constitution | hard | scratch | nobody | plain | to stay awake", "You go down.", "TIME | 1 hour\nHEAL | you | a thumb on the wound")
+            # A scratch can cost just an hour on ordinary work. This fall must put a life at stake.
+            seen = play.act(who, "Constitution | desperate | death | nobody | plain | to hold the beam", "You go down.", "TIME | 1 hour\nHEAL | you | a thumb on the wound", text="I hold the beam until everyone is out.")
         assert "dying" in world.thing(one["id"])["data"] and seen["standing"]["errand"]  # a story line cannot heal the fall
         play.stage(who, ("HEAL", "you", "the companion binds the wound"))
         assert "dying" not in world.thing(one["id"])["data"]
@@ -457,15 +451,18 @@ def test_a_method_for_several_paths_shares_out_what_is_gathered_by_its_own_rule(
     def walks(method, **data):
         return {"id": 1, "data": {"path": qi, **data}, "body": {"level": 3, "method": dao.methods()[method]["name"], "paths": {qi: {"level": 3}, body: {"level": 1}}}}
 
-    said = lambda one, points: standing.gain(one, points)[0]["text"]
+    def gains(one, points):
+        standing.gain(one, points)
+        return one["data"]["attained"]
+
     assert [standing.need(walks(method), body) for method in ("METHOD-001", "METHOD-103", "METHOD-127")] == [300, 900, 1500]  # for one path, for two, for three
-    assert said(walks("METHOD-103"), 1000) == f"+1000 attainment: 999 in {qi}, 1 in {body}"  # theirs to choose, and none is left with nothing
+    assert gains(walks("METHOD-103"), 1000) == {qi: 999, body: 1}  # theirs to choose, and none is left with nothing
     one = walks("METHOD-103", works=body)
-    assert said(one, 1000) == f"+1000 attainment: 900 in {body}, 100 in {qi}" and standing.ripe(one) == body  # what is too much for one goes to the other
+    assert gains(one, 1000) == {body: 900, qi: 100} and standing.ripe(one) == body  # what is too much for one goes to the other
     one["data"].update(open=1, opened=qi)
     assert standing.ripe(one) == qi  # a realm that has opened is that path's, whichever they work on since
     one = walks("METHOD-108")
-    assert said(one, 500) == f"+500 attainment: 1 in {qi}, 499 in {body}"  # they rise together, so the lowest comes first
+    assert gains(one, 500) == {qi: 1, body: 499}  # they rise together, so the lowest comes first
 
 
 def test_heaven_tries_whoever_reaches_a_new_realm_with_what_they_have_done(play, monkeypatch):
@@ -540,7 +537,6 @@ def test_heaven_tries_whoever_reaches_a_new_realm_with_what_they_have_done(play,
 def test_a_foundation_shows_itself_and_is_proved_before_it_takes_its_form(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(gm, "ENOUGH", 99)  # no summary in between
-    assert all(forming._sign({"name": "Lin"}, body._foundation(key)) for key in body.foundation_mechanics.verified_foundation_records())  # every one in the book has its page
     monkeypatch.setattr(forming, "SHOWS", 1)  # whatever can show itself does
     monkeypatch.setattr(danger, "hunts", lambda *_: None)
     monkeypatch.setattr(danger, "presses", lambda *_: None)

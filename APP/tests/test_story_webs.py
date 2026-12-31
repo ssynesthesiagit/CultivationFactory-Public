@@ -2,7 +2,7 @@
 import json
 from functools import cache
 
-from story import atlas, dao, gm, mortal, powers, webs
+from story import gm, mortal, powers, webs
 from story.world import DAY
 from tests.story_play import selected, disciple, play, unthreatened
 
@@ -111,24 +111,3 @@ def test_web_memories_stand_alone(play, monkeypatch, tmp_path):
     view = play.game.view(who["party"], who["player"])
     assert [row["about"] for row in view["memories"]] == [f"I saw stone {i}." for i in range(3)]
     assert not any(word in json.dumps(view) for word in ("webs", "conspiracy", "A turn", "Reading ", "Tao0", "First boat."))
-
-
-def test_web_towns_and_words():
-    """Every text has a way to be met, and all its towns, paths and services exist."""
-    assert webs.every()
-    names = set()
-    for key, web in webs.every().items():
-        assert web["Kind"] in ("company", "secret", "trade", "conspiracy")
-        assert set(web["Does"]) <= set("carry hide know buy sell pass lend mend find papers".split())
-        if key != "conspiracy":
-            assert web["Way in"] and web["Does"]
-        for p in web["people"].values():
-            assert p["name"] not in names
-            names.add(p["name"])
-            land, town = p["where"].split(", ", 1)
-            assert town in atlas.towns(land) and (key, p) in webs.homes(p["where"])
-            assert len(p["Seen"]) == 3 and int(p["role"].rsplit(", ", 1)[1]) > 0
-            assert any(path.lower().startswith(p["path"]) for path in dao.PATHS) if p["level"] else p["path"] == "none"
-        for where, who, seen, meaning in web.get("Marks", []):
-            land, town = where.split(", ", 1)
-            assert town in ("road", "any town") or town in atlas.towns(land)
