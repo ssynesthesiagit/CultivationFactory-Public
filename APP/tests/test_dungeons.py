@@ -174,8 +174,7 @@ def test_one_studio_paints_the_whole_floor_once_while_a_fight_opens(tmp_path, mo
     state = SimpleNamespace(agent_seats=SimpleNamespace(table=table, start_fight=begin))
 
     @contextmanager
-    def studio(processor):
-        assert not processor
+    def studio():
         sessions.append(True)
         with (tmp_path / "turn").open("w") as turn:
             yield "test", turn
@@ -213,6 +212,40 @@ def test_one_studio_paints_the_whole_floor_once_while_a_fight_opens(tmp_path, mo
             assert picture.size == (512, 512) and picture.getpixel((0, 0))[3] == 0
     tokens.prepare(state, plan)
     assert tokens._worker is None and len(sessions) == 1
+
+
+def test_a_busy_card_leaves_the_floor_to_the_processor_one_picture_a_time(tmp_path, monkeypatch):
+    import io
+    from contextlib import contextmanager
+    from PIL import Image
+    from combat import portraits
+    from combat.tabletop_service import TabletopService
+    from dungeons import tokens
+
+    card, sizes = [], []
+
+    @contextmanager
+    def studio():
+        card.append(len(card) == 2)  # the other program ends after the second picture
+        with (tmp_path / "turn").open("w") as turn:
+            yield "test", turn if card[-1] else None
+
+    def paint(url, graph, timeout):
+        sizes.append(graph["6"]["inputs"]["width"])
+        output = io.BytesIO()
+        Image.new("RGB", (128, 128), "navy").save(output, "PNG")
+        return output.getvalue()
+
+    monkeypatch.setattr(portraits, "_brief_studio", studio)
+    monkeypatch.setattr(portraits, "_painted", paint)
+    plan = generate("glacier", "2", 12, 10, "hard")
+    count = len(list(tokens.nearby(plan)))
+    tokens.prepare(SimpleNamespace(agent_seats=SimpleNamespace(table=TabletopService(None, tmp_path))), plan)
+    worker = tokens._worker
+    if worker:
+        worker.join(10)
+    assert card == [False, False, True] and not tokens._pending
+    assert sizes == [448, 448] + [768] * (count - 2)
 
 
 def test_summons_use_their_kind_even_when_a_power_renames_the_group(tmp_path):

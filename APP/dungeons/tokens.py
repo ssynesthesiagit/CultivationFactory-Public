@@ -4,7 +4,6 @@ from functools import partial
 import logging
 import subprocess
 import threading
-import time
 
 from combat import fight_stream, portraits
 from creatures import beast
@@ -75,9 +74,11 @@ def _jobs():
             if not _pending:
                 return
             path, job = next(iter(_pending.items()))
-        yield job
-        with _lock:
-            del _pending[path]
+        try:
+            yield job
+        finally:
+            with _lock:
+                _pending.pop(path, None)
 
 
 def _paint():
@@ -89,8 +90,7 @@ def _paint():
                 return
             first = next(iter(_pending))
         try:
-            if not portraits.paint_batch(_jobs()):
-                time.sleep(15)  # Wait only when the card belongs to another program.
+            portraits.paint_batch(_jobs())
         except (OSError, subprocess.SubprocessError, portraits.TabletopError):
             logging.exception("Could not start Anima for %s", first)
             with _lock:
