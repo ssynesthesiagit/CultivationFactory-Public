@@ -824,6 +824,8 @@ async function loadFactoryFighters() {
     return;
   }
   const {canAddFighter} = await import("/static/tabletop/limits.js");
+  const {setupControlHtml, savePlayer} = await import("/static/tabletop/seats.js");
+  const {providers} = await api("/api/tabletop/providers");
   const label = character => [character.display_name, character.path, character.cultivation_level ? `CL ${character.cultivation_level}` : ""].filter(Boolean).join(" · ");
   const teams = [];
   const grid = document.createElement("div"); grid.className = "fight-builder-teams";
@@ -840,12 +842,22 @@ async function loadFactoryFighters() {
       who.appendChild(Object.assign(document.createElement("option"), {value: "", textContent: "— choose a character —"}));
       for (const character of characters) who.appendChild(Object.assign(document.createElement("option"), {value: character.project_id, textContent: label(character)}));
       const remove = Object.assign(document.createElement("button"), {type: "button", textContent: "Remove", title: "Remove this fighter"});
-      const slot = {who, row};
+      const control = document.createElement("select");
+      control.setAttribute("aria-label", "Who plays this fighter");
+      control.innerHTML = setupControlHtml(providers);
+      const fighter = () => characters.find(row => row.project_id === who.value);
+      who.onchange = () => {
+        control.value = fighter()?.who_plays || (index === 0 ? "MANUAL" : "LOCAL_AUTO");
+        if (!control.value) control.value = "LOCAL_AUTO";
+      };
+      who.onchange();
+      control.onchange = () => { if (who.value) savePlayer(fighter(), control.value).catch(combatError); };
+      const slot = {who, control, row};
       remove.addEventListener("click", () => {
         if (team.slots.length <= 1) { who.value = ""; return; }
         team.slots.splice(team.slots.indexOf(slot), 1); row.remove(); add.disabled = false;
       });
-      row.append(who, remove);
+      row.append(who, control, remove);
       slots.appendChild(row); team.slots.push(slot);
       add.disabled = !canAddFighter(team.slots.length);
     };
@@ -869,7 +881,7 @@ async function loadFactoryFighters() {
   } catch (error) { /* the server's default arena is used */ }
   const start = Object.assign(document.createElement("button"), {type: "button", className: "primary-action", textContent: "Create Fight"});
   start.addEventListener("click", async () => {
-    const picked = teams.map(team => team.slots.filter(slot => slot.who.value).map(slot => ({pid: slot.who.value})));
+    const picked = teams.map(team => team.slots.filter(slot => slot.who.value).map(slot => ({pid: slot.who.value, mode: slot.control.value})));
     if (!picked[0].length || !picked[1].length) { combatError(new Error("Choose at least one character for each team.")); return; }
     const all = [...picked[0], ...picked[1]].map(row => row.pid);
     if (new Set(all).size !== all.length) { combatError(new Error("A character can only fight once per fight; choose different characters.")); return; }
@@ -877,6 +889,7 @@ async function loadFactoryFighters() {
     try {
       const view = await api("/api/combat/factory-matches", {method: "POST", body: JSON.stringify({
         project_ids: picked[0].map(row => row.pid), opponent_actor_ids: picked[1].map(row => `actor:factory.${row.pid}`),
+        who_plays: Object.fromEntries(picked.flat().map(row => [row.pid, row.mode])),
         display_name: name.value.trim() || null, arena_id: arena.value || null})});
       location.assign(`/tabletop?match=${encodeURIComponent(view.match_id)}`);
     } catch (error) { combatError(error); } finally { start.disabled = false; }

@@ -542,18 +542,21 @@ def create_app(
         return [row for row in combat.list_matches() if row["match_id"] not in hidden_matches
                 and encode_match_directory_name(row["match_id"]) not in hidden_matches]
 
+    def lineup(rows):
+        return [row | {"who_plays": choice} if (choice := tabletop.buttons.get(row["project_id"]).get("who_plays")) else row for row in rows]
+
     @app.get("/api/combat/factory-characters")
     def combat_factory_characters() -> list[dict[str, Any]]:
         archived_project_ids = character_library_archives.archived_project_ids() | hidden_project_ids(db)
         rows = [row for row in combat.factory_characters() if row["project_id"] not in archived_project_ids]
         tokens = tabletop.token_urls([row["project_id"] for row in rows])  # the fighter picker's cards (read-only)
-        return [{**row, "token_url": tokens[row["project_id"]]} if row["project_id"] in tokens else row for row in rows]
+        return lineup([{**row, "token_url": tokens[row["project_id"]]} if row["project_id"] in tokens else row for row in rows])
 
     @app.get("/api/combat/creatures")
     def combat_creatures() -> dict[str, Any]:
         from combat.creatures import beast, bodies, divinities, kinds
 
-        return {"kinds": kinds(), "bodies": bodies(), "divinities": divinities(), "made": combat.creatures_made(), "credit": beast.FAUNA["attribution"]}
+        return {"kinds": kinds(), "bodies": bodies(), "divinities": divinities(), "made": lineup(combat.creatures_made()), "credit": beast.FAUNA["attribution"]}
 
     @app.get("/api/combat/creatures/forms")
     def combat_creature_forms(animal: str, adult: bool = False) -> list[dict[str, Any]]:
@@ -579,11 +582,17 @@ def create_app(
     @app.post("/api/combat/factory-matches")
     def combat_factory_match_create(body: CombatFactoryMatchRequest) -> dict[str, Any]:
         from combat.fight_rules import start
-        return start(combat, **body.model_dump())
+        if body.who_plays is not None:
+            return _tabletop(lambda: seats.start_fight(**body.model_dump()))
+        return start(combat, **body.model_dump(exclude={"who_plays", "defer_seats"}))
 
     @app.post("/api/combat/factory-matches/prepare", status_code=204)
     def combat_factory_match_prepare(body: CombatFactoryLineupRequest) -> None:
-        combat.prepare_factory_match(body.project_ids)
+        if body.who_plays:
+            for pid in body.project_ids:
+                tabletop.buttons.save_player(pid, body.who_plays)
+        else:
+            combat.prepare_factory_match(body.project_ids)
 
     @app.get("/api/combat/factory-prefight/{project_id}")
     def combat_factory_prefight(project_id: str) -> dict[str, Any]:

@@ -25,7 +25,7 @@ from combat.control_modes import ai_controlled
 from combat.gate3_storage import Gate3MatchStore
 from combat.gate4_models import ReactionContext
 from combat.tabletop import TabletopError
-from combat.tabletop_service import MANUAL_MODES, _existing_fight_lock, _existing_fight_table_lock, _match_lock
+from combat.tabletop_service import FACTORY_PREFIX, MANUAL_MODES, _existing_fight_lock, _existing_fight_table_lock, _match_lock
 from .choices import decision_payload
 from .decision_records import append as append_decision
 from .providers import ProviderRegistry, complete
@@ -120,6 +120,34 @@ class SeatRunner:
         self._calls = threading.BoundedSemaphore(4)
         table.decision_driver = self
 
+    def start_fight(self, who_plays, *, defer_seats=False, **setup):
+        """Resolve a lineup once for the table, Factory and dungeons. Model seats play through manual controls."""
+        from combat.fight_rules import start
+
+        modes, players, models = {}, {}, {}
+        computers = {"LOCAL_AUTO": "mixed", "LOCAL_TACTICS": "tactics", "LOCAL_DAOHEART": "daoheart"}
+        for pid, choice in who_plays.items():
+            aid = FACTORY_PREFIX + pid
+            if choice.startswith("MODEL:"):
+                modes[aid] = "MANUAL"
+                models[aid] = choice.removeprefix("MODEL:")
+            elif choice in computers:
+                modes[aid] = "LOCAL_AUTO"
+                players[aid] = computers[choice]
+            else:
+                modes[aid] = choice
+        view = start(self.table.combat, **(setup | dict(control_modes=modes, computer_players=players)))
+        if models:
+            if defer_seats:  # The table opens its existing retry dialog on an interrupted seat assignment.
+                view["model_seats"] = models
+            else:
+                mid = view["match_id"]
+                self.set_paused(mid, True)
+                for actor, provider in models.items():
+                    self.set_seat(mid, actor, "MODEL", provider)
+                self.set_paused(mid, False)
+        return view
+
     def _path(self, mid):
         return self.table._match_dir(mid) / "Agent_Seats.json"
 
@@ -196,6 +224,8 @@ class SeatRunner:
                 temporary.write_text(json.dumps(rows, indent=2) + "\n", encoding="utf-8")
                 temporary.replace(path)
             self._plans.pop(mid, None)
+        choice = "LOCAL_AUTO" if control == "AI" else control
+        self.table.remember_player(actor_id, "MODEL:" + provider_id if control == "MODEL" else choice)
         self._publish_status(mid)
         # No model I/O here, even when enabling a seat during a pending reaction.
         self.table.state(mid)

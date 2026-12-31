@@ -187,7 +187,7 @@ test("a pick from the picker creates the same fight as the old dropdown", async 
   assert.deepEqual(old.posts.at(-1).surprised, ["actor:factory.b"], "a side taken by surprise names its fighters");
   assert.equal(old.picker.skill.value, "5");
   assert.deepEqual(old.posts.at(-1).computer_skill, {"actor:factory.a": 5, "actor:factory.b": 5, "actor:factory.c": 5}, "the computer plays its best unless one says otherwise");
-  assert.deepEqual(old.posts.at(-1).computer_players, {"actor:factory.a": "mixed", "actor:factory.b": "mixed"});
+  assert.deepEqual(old.posts.at(-1).who_plays, {a: "LOCAL_AUTO", c: "MANUAL", b: "LOCAL_AUTO"});
 
   // New way: click the slot face / "+ Add fighter", then a card in the picker.
   const now = await builder();
@@ -220,7 +220,7 @@ test("a pick from the picker creates the same fight as the old dropdown", async 
   assert.deepEqual(now.posts, old.posts);
   assert.deepEqual(now.posts[0].project_ids, ["a", "c"]);
   assert.deepEqual(now.posts[0].opponent_actor_ids, ["actor:factory.b"]);
-  assert.deepEqual(now.posts[0].control_modes, {"actor:factory.a": "LOCAL_AUTO", "actor:factory.c": "MANUAL", "actor:factory.b": "LOCAL_AUTO"});
+  assert.deepEqual(now.posts[0].who_plays, {a: "LOCAL_AUTO", c: "MANUAL", b: "LOCAL_AUTO"});
 });
 
 test("+ Add fighter: closing the picker without a pick takes the new slot away; Keep open adds a slot per pick", async () => {
@@ -287,7 +287,6 @@ test("Mixed, Tactics and Daoheart use local seats and keep explicit choices on a
   }
   picker.skill.value = "personal";  // each keeps the effort the server gave it
   await create.click();
-  assert.deepEqual(posts[0].computer_players, {"actor:factory.a": "daoheart", "actor:factory.b": "tactics", "actor:factory.c": "mixed"});
-  assert.deepEqual(posts[0].control_modes, {"actor:factory.a": "LOCAL_AUTO", "actor:factory.b": "LOCAL_AUTO", "actor:factory.c": "LOCAL_AUTO"});
+  assert.deepEqual(posts[0].who_plays, {a: "LOCAL_DAOHEART", b: "LOCAL_TACTICS", c: "LOCAL_AUTO"});
   assert.deepEqual(posts[0].computer_skill, {});
 });
