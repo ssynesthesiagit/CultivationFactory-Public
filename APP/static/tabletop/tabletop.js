@@ -1084,10 +1084,16 @@ function tokenImage(actor) {
 }
 
 // The face of a creature: its token art when it has one, else its initials, ringed in its team colour.
-function faceOf(actor) {
-  const image = tokenImage(actor), letters = initials(actor.display_name);
-  return h("span", {class: "tt-face", style: {"--team": TEAM_COLORS[teamIndex(actor)] || TEAM_COLORS[0]}},
-    image ? h("img", {src: image, alt: "", onerror: event => event.target.replaceWith(letters)}) : letters);
+function faceOf(actor, face = h("span", {class: "tt-face"})) {
+  const image = tokenImage(actor);
+  face.style.setProperty("--team", TEAM_COLORS[teamIndex(actor)] || TEAM_COLORS[0]);
+  // Anima can finish after the turn strip and the inspector are already on screen.
+  if (face.portrait !== image) {
+    face.portrait = image;
+    const letters = initials(actor.display_name);
+    face.replaceChildren(image ? h("img", {src: image, alt: "", onerror: event => event.target.replaceWith(letters)}) : letters);
+  }
+  return face;
 }
 
 const lifeWord = actor => ({DYING: "Dying", CONSCIOUS: "Conscious at 0 HP"})[actor.life_state] || (actor.life_state ? "Stable" : "");
@@ -1097,7 +1103,7 @@ const lifeWord = actor => ({DYING: "Dying", CONSCIOUS: "Conscious at 0 HP"})[act
 function chipFor(actor) {
   const id = actor.entity_id;
   if (!app.chips.has(id)) {
-    const chip = {numbers: h("small"), meter: h("i"), face: faceOf(actor)};
+    const chip = {numbers: h("small"), meter: h("i"), face: h("span", {class: "tt-face"})};
     chip.button = h("button", {type: "button", onclick: () => { selectActor(id); if (phone.on) return phone.aim(id); const {x, y} = actorById(id).position; board.centerOn(x, y); }},
       chip.face, h("span", null, h("b", null, actor.display_name), chip.numbers, h("span", {class: "meter", "aria-hidden": "true"}, chip.meter)));
     chip.node = h("li", null, chip.button);
@@ -1112,7 +1118,7 @@ function renderInitiative() {
   const chips = rows.map(actor => {
     const chip = chipFor(actor), {current, maximum} = actor.hit_points, now = !p.terminal && actor.entity_id === p.current_actor_id;
     put(chip.numbers, [`HP ${current}`, lifeWord(actor)].filter(Boolean).join(" · "));
-    chip.face.style.setProperty("--team", TEAM_COLORS[teamIndex(actor)] || TEAM_COLORS[0]);  // a fighter can change sides
+    faceOf(actor, chip.face);
     chip.meter.style.setProperty("--fill", maximum ? Math.min(1, current / maximum) : 0);
     chip.node.className = `${now ? "is-current" : ""} ${actor.active ? "" : "is-down"}`;
     chip.button.setAttribute("aria-current", String(now));
@@ -1158,8 +1164,8 @@ function showCreature(place, actor, plate, body) {
     const button = (name, label, attrs) => h("button", {type: "button", class: "icon-btn", "aria-label": label, title: label, ...attrs}, icon(name));
     const vitals = createVitals(sheet, row => void pressButton(row, id)), pips = place === "picked" ? createPips() : null;
     const controls = h("div");
-    shown = app.shown[place] = {id, sheet, team: actor.team_id, vitals, pips, controls, name: h("p"), rest: h("div")};
-    plate.replaceChildren(...[h("div", {class: "tt-plate-head"}, faceOf(actor), h("h2", null, actor.display_name), shown.name,
+    shown = app.shown[place] = {id, sheet, team: actor.team_id, vitals, pips, controls, face: h("span", {class: "tt-face"}), name: h("p"), rest: h("div")};
+    plate.replaceChildren(...[h("div", {class: "tt-plate-head"}, shown.face, h("h2", null, actor.display_name), shown.name,
       h("div", {class: "tt-plate-tools"}, primary && button("person", "Who plays this fighter, and on which side", {popovertarget: `ttWho-${place}`}),
         primary && projectOf(id) && button("sheet", "Open the full sheet", {onclick: () => openSheetFor(id)}),
         place === "picked" && button("close", "Close", {"data-opens": "", onclick: () => { app.picked = null; renderInspector(); }}))), vitals.numbers,
@@ -1168,6 +1174,7 @@ function showCreature(place, actor, plate, body) {
     const parts = [pips?.node, vitals.state, shown.rest].filter(Boolean);
     if (plate === body) body.append(...parts); else body.replaceChildren(...parts);
   }
+  faceOf(actor, shown.face);
   const {vitals, pips, rest, controls} = shown, live = liveOf(actor);
   vitals.update(live);
   pips?.update(live);
@@ -3368,7 +3375,15 @@ function renderObservedState(state) {
   if (reconcileViewerIdentity() && app.state) renderTokens();
   // Compare against the state as received, not the movement-expanded copy render() stored.
   const drawn = app.receivedState?.shown === app.state ? app.receivedState : {received: app.state};
-  if (app.state && JSON.stringify(state) === JSON.stringify(drawn.received)) {
+  if (app.state && JSON.stringify({...state, tokens: drawn.received.tokens}) === JSON.stringify(drawn.received)) {
+    // A new portrait must not cancel a target pick or rebuild the action bar.
+    if (JSON.stringify(state.tokens) !== JSON.stringify(drawn.received.tokens)) {
+      app.state.tokens = drawn.received.tokens = state.tokens;
+      renderTokens();
+      renderInitiative();
+      renderInspector();
+      phone.update();
+    }
     if (app.menu?.manual) {
       // Keep the player's rules, focus, scroll and target pick intact. Playback
       // is separate from combat state; only its existing status text can change.

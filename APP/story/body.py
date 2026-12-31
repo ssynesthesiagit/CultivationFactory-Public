@@ -427,6 +427,10 @@ class Bodies:
 
     # Fighting
 
+    def prepare_dungeon(self, plan: dict) -> None:
+        from dungeons import tokens
+        tokens.prepare(self.state, plan)
+
     def foe(self, person: dict, level: int) -> dict:
         """Somebody the player fights has a character of their own, and it grows up to the level they are to be fought at. A beast is as strong as it came."""
         own, pick = person["data"], mortal.chance.choice

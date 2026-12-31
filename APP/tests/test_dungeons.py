@@ -44,6 +44,7 @@ def test_only_found_doors_reach_the_page_and_the_search_survives_reload(tmp_path
     opts = dict(style="kiln", seed="glow", level=3, size=7)
     floor = generate(**opts)
     room = next(r for r in floor["rooms"].values() if r["hidden"] and r["kind"] != "secret")
+    monkeypatch.setattr(run.tokens, "prepare", lambda *_: None)
     first = run.start(state, opts | dict(party=["one"]))
     direction = next(d for d, k in floor["rooms"][first["here"]]["exits"].items() if k == room["id"])
     here = run.act(state, first["id"], "go:" + direction)
@@ -153,3 +154,73 @@ def test_a_model_gets_a_manual_slot_and_its_own_seat_before_play(tmp_path):
     runner.start_fight({"scout-01": "MODEL:local"})
     assert requests == [{"control_modes": {"actor:factory.scout-01": "MANUAL"}, "computer_players": {}},
                         True, ("room", "actor:factory.scout-01", "MODEL", "local"), False]
+
+
+def test_one_studio_paints_the_whole_floor_once_while_a_fight_opens(tmp_path, monkeypatch):
+    import io
+    import threading
+    from contextlib import contextmanager
+    from PIL import Image
+    from combat import portraits
+    from combat.tabletop_service import TabletopService
+    from dungeons import tokens
+
+    started, release = threading.Event(), threading.Event()
+    paints, sessions, matches = [], [], []
+    table = TabletopService(None, tmp_path)
+    def begin(**kwargs):
+        matches.append(kwargs)
+        return {"match_id": "battle"}
+    state = SimpleNamespace(agent_seats=SimpleNamespace(table=table, start_fight=begin))
+
+    @contextmanager
+    def studio(processor):
+        assert not processor
+        sessions.append(True)
+        with (tmp_path / "turn").open("w") as turn:
+            yield "test", turn
+
+    def paint(url, graph, timeout):
+        paints.append(graph["7"]["inputs"]["seed"])
+        started.set()
+        assert release.wait(10)
+        output = io.BytesIO()
+        Image.new("RGB", (128, 128), "navy").save(output, "PNG")
+        return output.getvalue()
+
+    monkeypatch.setattr(portraits, "_brief_studio", studio)
+    monkeypatch.setattr(portraits, "_painted", paint)
+    plan = generate("glacier", "2", 12, 10, "hard")
+    room = next(r for r in plan["rooms"].values() if r["kind"] == "battle")
+    foes = list(tokens.nearby(plan))
+    tokens.prepare(state, plan)
+    worker = tokens._worker
+    try:
+        assert started.wait(5)
+        tokens.prepare(state, plan)
+        party = dict(party=[], cover={}, opened=[], id="run", seed="3")
+        run._fight(state, party, room)
+        faces = matches[0]["battlefield"]["tabletop"]["dungeon_tokens"]
+        assert party["match"] == "battle" and not table._tokens_for(list(faces), faces)
+    finally:
+        release.set()
+        worker.join(10)
+    assert not worker.is_alive()
+    assert paints == [foe["seed"] for foe in foes]
+    assert len(table._tokens_for(list(faces), faces)) == len(room["foes"])
+    for foe in foes:
+        with Image.open(table.token_path(tokens.key(foe))) as picture:
+            assert picture.size == (512, 512) and picture.getpixel((0, 0))[3] == 0
+    tokens.prepare(state, plan)
+    assert tokens._worker is None and len(sessions) == 1
+
+
+def test_summons_use_their_kind_even_when_a_power_renames_the_group(tmp_path):
+    from combat import summons
+    from combat.tabletop_service import TabletopService
+    source, row = next((k, r) for k, r in summons.rules()["sources"].items() if r.get("group") == "second_bonded_spirit")
+    actors = {i: SimpleNamespace(entity_id=i, summon=s) for i, s in (
+        ("spirit", {"group": row["group"], "source": source}), ("pet", {"group": "beast1.cat"}))}
+    urls = TabletopService(None, tmp_path)._summon_tokens("fight", SimpleNamespace(state=SimpleNamespace(actors=actors)))
+    assert "/" + row["creature"] + "/" in urls["spirit"]
+    assert urls["pet"].endswith("/cat.webp")

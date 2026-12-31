@@ -13,7 +13,9 @@ Generation is local; nothing leaves the machine.
 from __future__ import annotations
 
 import fcntl
+import io
 import json
+import logging
 import os
 import random
 import re
@@ -28,7 +30,7 @@ import urllib.request
 import uuid
 from contextlib import contextmanager
 from pathlib import Path
-from typing import Any, Callable, Iterator, Sequence
+from typing import Any, Callable, Sequence
 
 from .busy import busy
 from .tabletop import TabletopError, _atomic_write, fighter_file
@@ -152,14 +154,19 @@ def _card_has_room() -> bool:
 
 
 @contextmanager
-def _brief_studio(processor: bool = True) -> Iterator[bool]:
-    """Anima for as long as one picture takes, and whether it paints on the card. Without ``processor`` it only starts on the card."""
+def _brief_studio(processor: bool = True):
+    """Hold the painter lock. Only the caller that started the studio stops it."""
     with PAINTER_TURN.open("w") as turn:
         fcntl.flock(turn, fcntl.LOCK_EX)
-        subprocess.run(["systemctl", "--user", "stop", BRIEF_UNIT], check=False, stderr=subprocess.DEVNULL)  # one left by a restart of the game
+        if _answers(BRIEF_URL):  # a dungeon lent us its warm studio between portraits
+            yield BRIEF_URL, turn
+            return
+        if processor and _answers(ANIMA_URL):
+            yield ANIMA_URL, turn
+            return
         on_card = _card_has_room()
         if not (on_card or processor):
-            yield False
+            yield None, None
             return
         subprocess.run(["systemd-run", "--user", "--quiet", "--collect", f"--unit={BRIEF_UNIT}", f"--working-directory={STUDIO / 'ComfyUI'}",
                         "--property=MemoryMax=16G", "--property=Nice=5", "--property=RuntimeMaxSec=900",
@@ -176,12 +183,46 @@ def _brief_studio(processor: bool = True) -> Iterator[bool]:
                 if time.monotonic() > deadline:
                     raise TabletopError("TABLETOP_ANIMA_UNAVAILABLE", "Anima did not start. Try again.", 503)
                 time.sleep(0.5)
-            yield on_card
+            yield BRIEF_URL, turn if on_card else None
         finally:
             subprocess.run(["systemctl", "--user", "stop", BRIEF_UNIT], check=False)
             deadline = time.monotonic() + 5
             while on_card and not _card_has_room() and time.monotonic() < deadline:
                 time.sleep(0.1)  # the card gives the memory back a moment after the program has ended
+
+
+def round_token(png: bytes) -> bytes:
+    """The sheet's circular 512 px cut, centered on a square portrait."""
+    from PIL import Image, ImageDraw
+    image = Image.open(io.BytesIO(png)).convert("RGBA")
+    mask = Image.new("L", image.size)
+    ImageDraw.Draw(mask).ellipse((0, 0, image.width-1, image.height-1), fill=255)
+    image.putalpha(mask)
+    output = io.BytesIO()
+    image.resize((512, 512), Image.Resampling.LANCZOS).save(output, "PNG")
+    return output.getvalue()
+
+
+@busy()
+def paint_batch(jobs):
+    """Keep the model warm but let a waiting character or scene take the next turn."""
+    with _brief_studio(processor=False) as (url, turn):
+        if not turn:
+            return False
+        for store, key, seed, prompt, ready in jobs:
+            if not store.path(key).is_file():
+                graph = _graph(prompt(), seed, 768, 768, 12, "tianxia_token")
+                graph["9"] = {"class_type": "PreviewImage", "inputs": {"images": ["8", 0]}}
+                try:
+                    store.save(key, round_token(_painted(url, graph, 240.0)))
+                except (OSError, TabletopError):
+                    logging.exception("Could not paint %s", key)
+                else:
+                    ready(key)
+            fcntl.flock(turn, fcntl.LOCK_UN)
+            time.sleep(0)
+            fcntl.flock(turn, fcntl.LOCK_EX)
+    return True
 
 
 @busy()
@@ -190,10 +231,8 @@ def anima_generate(prompt: str, seed: int, *, framing: str = "portrait") -> byte
     _, width, height = FRAMINGS[framing]
     prefix = "tianxia_token" if framing == "portrait" else "tianxia_picture"
     full = _graph(prompt, seed, width, height, 12, prefix)
-    if _answers(ANIMA_URL):
-        return _painted(ANIMA_URL, full, 240.0)
-    with _brief_studio() as on_card:
-        return _painted(BRIEF_URL, full if on_card else _graph(prompt, seed, width * 7 // 12, height * 7 // 12, 8, prefix), 800.0)
+    with _brief_studio() as (url, on_card):
+        return _painted(url, full if on_card else _graph(prompt, seed, width * 7 // 12, height * 7 // 12, 8, prefix), 800.0)
 
 
 def paint_scene(words: str, people: Sequence[tuple[Path, str]], done: Callable[[bytes | None], None], *,
@@ -218,7 +257,7 @@ def _scene(words: str, people: Sequence[tuple[Path, str]], width: int, height: i
     cast = ("", ", solo", ", 2people, one continuous scene, detailed background behind both")[len(looks)]
     graph = _graph(f"masterpiece, best quality, score_7, safe, anime illustration, {land}{cast}. {words.strip()} {who}",
                    random.getrandbits(32), width, height, 12, "tianxia_scene")
-    with _brief_studio(processor=False) as on_card:
+    with _brief_studio(processor=False) as (url, on_card):
         if not on_card:
             return None
         for place, (picture, _) in enumerate(people):
@@ -230,7 +269,7 @@ def _scene(words: str, people: Sequence[tuple[Path, str]], width: int, height: i
             graph["13"] = {"class_type": "AnimaRefAdapter", "inputs": {"model": ["1", 0], "vae": ["3", 0], "image": ["12", 0], "ref_guidance": 1.0,
                                                                        "lora_name": "anima_ref_adapter_v2_r64.safetensors", "correction": "apg"}}
             graph["7"]["inputs"]["model"] = ["13", 0]
-        return _painted(BRIEF_URL, graph, 240.0)
+        return _painted(url, graph, 240.0)
 
 
 def _painted(base_url: str, graph: dict[str, Any], timeout: float) -> bytes:

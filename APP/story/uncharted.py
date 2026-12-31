@@ -28,6 +28,7 @@ def generate(scene, style="", *, seed=None, size=10, difficulty="standard"):
         style = Random(seed).choice([k for k, v in styles.items() if v["land"] == land])
     recipe = [style, seed, level, size, difficulty]
     plan = floor(*recipe)
+    world.bodies.prepare_dungeon(plan)
     base = title = f"{plan['title']} at {town}"
     site = dict(place=place, town=town, recipe=recipe)
     with world.saving():
@@ -71,7 +72,7 @@ def net(*recipe):
         through = room["challenge"]
         look = room["clue"] or " ".join(f"A hidden passage opens to the {d.lower()}." for d in room["hidden"])
         here = rooms[name] = dict(floor=1, ways=ways, goods=[], See=room["text"], Look=look,
-                                  ground=room["plan"], stash=room["stash"], find=room["find"], x=room["x"], y=room["y"])
+                                  ground=room["plan"] | {"dungeon_style": plan["style"]}, stash=room["stash"], find=room["find"], x=room["x"], y=room["y"])
         if room["clue"]:
             here["reveals"] = all_rooms[room["reveals"]]["name"]
         if through:
@@ -85,6 +86,8 @@ def net(*recipe):
 
 
 def outfit(world, foe, data):
+    from dungeons import tokens
+    data["dungeon_token"] = tokens.key(foe)
     if "animal" in foe:
         data.update(beast=foe["build"], eats=beasts.kind(foe["animal"])["eats"])
         return []

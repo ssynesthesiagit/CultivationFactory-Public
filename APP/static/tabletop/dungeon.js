@@ -142,10 +142,34 @@ function setup(data) {
   }
 }
 
+function portrait(row) {
+  return h("span", {class: "tt-face"}, row.portrait ? h("img", {src: row.portrait, alt: ""}) : row.name[0]);
+}
+
+// While Anima paints, only refresh the faces still on this page. Leave choices and map position alone.
+async function showFoes(run) {
+  const rows = run.foes.map(foe => h("div", {}, portrait(foe), foe.name));
+  $("foes").replaceChildren(...rows);
+  let shown = run;
+  while (shown.painting) {
+    await new Promise(resolve => setTimeout(resolve, 5000));
+    if (!rows[0].isConnected) return;
+    if (document.hidden) continue;
+    const next = await api(`${base}/${enc(run.id)}?portraits=true`).catch(error => {
+      if (rows[0].isConnected) $("error").textContent = error.message;
+    });
+    if (next?.here !== run.here) return;
+    next.foes.forEach((foe, i) => {
+      if (foe.portrait !== shown.foes[i].portrait) rows[i].firstChild.replaceWith(portrait(foe));
+    });
+    shown = next;
+  }
+}
+
 function member(row) {
   const pools = Object.entries(row.pools).map(([name, value]) => `${name} ${value}`);
   return h("a", {class: "member", href: `/tabletop/sheet?project=${enc(row.id)}`, target: "_blank"},
-    h("span", {class: "tt-face"}, row.portrait ? h("img", {src: row.portrait, alt: ""}) : row.name[0]),
+    portrait(row),
     h("div", {}, h("div", {class: "row"}, h("b", {}, row.name), h("span", {}, `${row.hp} / ${row.max} HP`)),
       h("progress", {value: row.hp, max: row.max, "aria-label": "Health"}),
       h("div", {class: "tt-muted"}, pools.join(" · ")),
@@ -162,6 +186,7 @@ function showRun(run) {
   $("title").textContent = run.title;
   $("description").textContent = `${status[run.status]} · Level ${run.level} · ${run.difficulty} · Seed ${run.seed}`;
   $("condition").replaceChildren(...run.party.flatMap(row => [member(row), player(row)]));
+  showFoes(run);
   const here = run.rooms.find(room => room.id === run.here);
   $("where").textContent = here.name;
   $("story").textContent = run.text;

@@ -1168,7 +1168,7 @@ class Table:
         self.booked[scene.party["id"]] = {key: had.get(key) or self._books(scene, sides) for sides in wanted for key in [self._as_they_are(scene, sides)]}
         if now and "match" not in now and not fight.watched(scene) and self._as_they_are(scene, now["sides"]) not in had:
             for one in sum(self._people(scene), []):
-                if not body.frame(one):
+                if not body.frame(one) and "dungeon_token" not in one["data"]:  # those are painted with their dungeon
                     self.pen.submit(self._token, scene, one, self.made.get(one["id"]))
 
     def _token(self, scene, one, sheet):

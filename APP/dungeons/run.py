@@ -10,7 +10,7 @@ from combat.tabletop import SingleTeamPresetStore, _atomic_write, to_battlefield
 from creation import sheet
 from story import arena, arts, dao, danger, mortal, roads
 
-from . import DIFFICULTIES, STYLES, draft, generate
+from . import DIFFICULTIES, STYLES, draft, generate, tokens
 
 
 def routes(app):
@@ -26,7 +26,10 @@ def routes(app):
         return start(state, body)
 
     @app.get(base + "/{key}")
-    def show(key: str):
+    def show(key: str, portraits: bool = False):
+        if portraits:
+            run = json.loads(_file(state, key).read_text())
+            return _faces(state, _floor(run)["rooms"][run["here"]])
         return view(state, key)
 
     @app.post(base + "/{key}/act")
@@ -90,6 +93,7 @@ def start(state, options):
                party=[dict(_hero(state.combat, pid), portrait=portraits.get(pid)) for pid in options["party"]], status="exploring", match=None,
                seen=[], cover={}, searched=[], opened=[], rested=[], solved=[], loot=[], roll=None, message="")
     floor = _floor(run)
+    tokens.prepare(state, floor)
     run["here"] = floor["entrance"]
     run["seen"].append(run["here"])
     _save(state, run)
@@ -131,6 +135,7 @@ def _fight(state, run, room):
     # The ordinary map builder may add cover when a sight line is too open.
     run["cover"][room["id"]] = [[int(p["x"]), int(p["y"])] for p in board["props"]]
     field = to_battlefield(board)
+    field["tabletop"]["dungeon_tokens"] = {aid: tokens.key(foe) for aid, foe in zip(guests, room["foes"])}
     field["tabletop"]["dungeon"] = dict(id=run["id"], room=room["name"])
     match = state.agent_seats.start_fight(
         who_plays={h["id"]: _player(state, h) for h in run["party"] if arena.actor(h) in starts},
@@ -273,5 +278,18 @@ def _show(state, run, floor):
     text = (t["about"] + " " if room["kind"] == "entrance" else "") + room["text"]
     if room["challenge"] and room["id"] not in run["solved"]:
         text += " " + room["challenge"]["text"] + " Choose a skill to get through or turn back."
-    return dict(**_heading(run), here=run["here"], match=run["match"], party=party, rooms=rooms, color=t["color"], ground=t["ground"],
+    if room["foes"]:
+        tokens.prepare(state, floor, room)
+    return dict(**_heading(run), **_faces(state, room), match=run["match"], party=party, rooms=rooms, color=t["color"], ground=t["ground"],
                 text=text, message=run["message"], loot=run["loot"], roll=run["roll"], actions=_actions(run, room))
+
+
+def _faces(state, room):
+    foes = room["foes"]
+    if not foes:
+        return dict(here=room["id"], foes=[], painting=False)
+    table = state.agent_seats.table
+    painting = tokens.painting(table, foes)
+    faces = table.token_urls([tokens.key(f) for f in foes])
+    return dict(here=room["id"], painting=painting,
+                foes=[dict(name=f["name"], portrait=faces.get(tokens.key(f))) for f in foes])
