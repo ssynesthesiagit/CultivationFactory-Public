@@ -213,7 +213,7 @@ def test_a_matter_ends_and_only_the_player_skips_ahead(play, monkeypatch):
     assert f"9 days ago this happened: {one['name']} sold a bell" in play.tellings[-1]
     assert seen["skip"] and seen["place"]["id"] == place and not world.thing(who["party"])["data"].get("threat")
     scene_is(play, who, 3)
-    seen = play.act(who, "Insight | easy | time | nobody | plain | whose bell it is", "You know that bell.", text="I look at the bell from close by.")
+    seen = play.act(who, "Insight | easy | miss | nobody | plain | whose bell it is", "You know that bell.", text="I look at the bell from close by.")
     assert "before anybody tells them: it goes back to something" in play.tellings[-1] and ("You have found out what is behind it", who["player"]) in [(line["text"], line["who"]) for line in seen["lines"]]
     play.act(who, "They stop talking.")
     assert "has found that out by themselves" in play.tellings[-1] and not world.thing(who["party"])["data"].get("behind")

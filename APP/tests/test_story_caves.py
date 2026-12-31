@@ -147,4 +147,5 @@ def test_going_to_bed_beside_a_cave_is_a_night_in_the_dormitory(play, monkeypatc
     seen = play.act(who, "YES", "Light.", text="I go back to my bed and lie down. In the morning I go down to the well.")
     assert seen["place"]["name"] == mat and 4 * 60 <= world.now % 1440 < 10 * 60
     assert len(heard) == 1 and "I go back to my bed and lie down" in heard[0] and "down to the well" not in heard[0]
-    assert world.thing(who["player"])["data"]["next"] == "I go down to the well."
+    assert "next" not in world.thing(who["player"])["data"]
+    assert next(line for line in reversed(seen["lines"]) if line["kind"] == "gm")["data"]["choices"][0] == "I go down to the well."

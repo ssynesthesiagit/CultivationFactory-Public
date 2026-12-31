@@ -60,7 +60,7 @@ Lesson: A pupil who has never wrestled learns from the teacher how to free a wri
 
 ## Two Heels
 Truth: Some people follow a particular version of a Way. Two days with a complete and true account will teach you how that version goes. Once the Way is yours you may take up the version with your next level.
-Lesson: Two seniors wear their sandals out in quite different places though both follow the same Way. The teacher gives the class two days to learn from the wear how each senior comes down on a slope. A pupil tries to walk with one heel after each senior and goes round in a small circle. For the climb back the pupil picks one pair.
+Lesson: Two seniors wear their sandals out in quite different places though both follow the same Way. The teacher lays both pairs soles up and asks the class to show how each senior walks. A pupil tries to walk with one heel after each senior and goes round in a small circle. In ten minutes the pupil has come back to the same spot often enough to pick one pair.
 
 ## The Night Breath
 Truth: The scripture you live by governs how much strength you can hold and may help or hinder a breakthrough. Give a new scripture suited to your path a week to take hold. If you find yourself breathing the old way at the end you will be weary and must wait a week to try again.

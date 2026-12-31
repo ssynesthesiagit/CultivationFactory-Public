@@ -121,7 +121,7 @@ def morning(scene, day=None) -> str:
     turn, at = divmod(day, len(lessons))
     random.Random(f"{scene.world.reign} {scene.land['house']} {turn}").shuffle(lessons)
     name, truth, lesson = lessons[at]
-    return f"{name}, with somebody of the house who knows the subject. {lesson} What every pupil has understood at the end of it, because the teacher says it outright, in the words of this world: {truth}"
+    return f"{name}, here at {scene.place['name']}, with somebody of the house who knows the subject. {lesson} What every pupil has understood at the end of it, because the teacher says it outright, in the words of this world: {truth}"
 
 
 def attends(scene) -> dict:

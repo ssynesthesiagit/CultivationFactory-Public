@@ -13,10 +13,13 @@ import re
 from . import dead, arts, bands, beasts, bets, cargo, caves, cores, days, doors, great, halls, insight, journal, mind, mortal, powers, purse, standing, treasures, vast, veins, war
 from .world import COUNT, DAY, listed
 
-BLOWS = re.compile(r"\b(fight\w*|fought|duels?|bouts?|spar(?:ring|s)?|attack\w*|strik\w+|struck|hits?|brawl\w*|clash\w*|stab\w*|slash\w*|punch\w*|kick\w*|sw[iu]ng\w*|lung\w+|blades?|swords?|sabres?|spears?|kni(?:fe|ves)|daggers?|fists?|blows?|stances?|draw(?:s|n)?|go(?:es)? (?:at|for)|cuts?|thrust\w*|ram(?:s|med)?|slam\w*|smash\w*|dr[io]ves?|charg(?:es?|ing)|throws? (?:my|him|her|them)sel(?:f|ves)|chok\w+|strangl\w+|ambush\w*|clubs?|cudgels?|sta(?:ff|ves)|axes?|hatchets?|hammers?|hooks?|arrows?|weapons?|masks?|masked|pounc\w+|leaps?|tackl\w+|beat\w*|kill\w*|murder\w*|headbutt\w*|knock\w*|shov\w+|blast\w*|rush\w*|r[ua]n(?:s|ning)? at)\b", re.I)
+BLOWS = re.compile(r"\b(fight\w*|fought|duels?|bouts?|spar(?:ring|s)?|touch(?:es|ing)?|taps?|jab\w*|lash\w*|attack\w*|strik\w+|struck|hits?|brawl\w*|clash\w*|stab\w*|slash\w*|punch\w*|kick\w*|sw[iu]ng\w*|lung\w+|blades?|swords?|sabres?|spears?|kni(?:fe|ves)|daggers?|fists?|blows?|stances?|draw(?:s|n)?|go(?:es)? (?:at|for)|cuts?|thrust\w*|ram(?:s|med)?|slam\w*|smash\w*|dr[io]ves?|charg(?:es?|ing)|throws? (?:my|him|her|them)sel(?:f|ves)|chok\w+|strangl\w+|ambush\w*|clubs?|cudgels?|sta(?:ff|ves)|axes?|hatchets?|hammers?|hooks?|arrows?|weapons?|masks?|masked|pounc\w+|leaps?|tackl\w+|beat\w*|kill\w*|murder\w*|headbutt\w*|knock\w*|shov\w+|blast\w*|rush\w*|r[ua]n(?:s|ning)? at)\b", re.I)
 CASES = (  # somebody's own words, and who fights whom with them, if anybody does
     ("Cook Hu, Shen Lan, Brother Qi", "Shen Lan blocks the door with her sabre across her knees.", "I kick the stool from under her and go for her throat.", "me | Shen Lan | blood"),
     ("Cook Hu, Shen Lan, Brother Qi", "Cook Hu asks what happened to your hand.", "I tell him about the night I stabbed a man at the ferry.", ""),
+    ("Shen Lan, Brother Qi", "Shen Lan lowers her hands.", "I challenge Shen Lan to a rematch. First touch wins?", ""),
+    ("Shen Lan, Brother Qi", "Shen Lan nods. First touch wins.", "I tap her shoulder before she can move.", "me | Shen Lan | bout"),
+    ("Shen Lan, Brother Qi", "Brother Qi squares up for the next round.", "I use White Crane against Brother Qi.", "me | Brother Qi | bout"),
     ("Cook Hu, Shen Lan, Brother Qi", "Brother Qi says you hold your spear like a broom.", "I ask him to show me, one bout, first to fall. Then I come at him.", "me | Brother Qi | bout"),
     ("Cook Hu, Shen Lan, Old Supper (a boar as high as a cart, with one tusk)", "The reeds part on the other side of the ditch, and a wet snout comes out.", "I jump over and run my spear in behind its shoulder.", "me | Old Supper | blood"),
     ("Cook Hu, Shen Lan, Brother Qi", "Brother Qi has Cook Hu by the collar.", "I hit Cook Hu before he can say my name.", "me | Cook Hu | blood"),
@@ -44,11 +47,11 @@ CASES = (  # somebody's own words, and who fights whom with them, if anybody doe
     ("Cook Hu, Shen Lan, Brother Qi", "Brother Qi asks what you have learned.", "I let him spar with Shen Lan first, so that I can see how he moves.", "Brother Qi | Shen Lan | bout"))
 ASKED = "There: {there}\nBefore: {before}\nNow: {now}\nAnswer:"
 JUDGE = """You read what somebody in a story does next, and answer one question: does a fight start with it, with weapons, with blows or with an art that harms?
-BLOWS: they go at somebody, or set out to, alone or with others. Or others go at each other while they look on, or because they have them do it.
-NO: anything else. They ask somebody to hurt another one. They stop a fight or walk away from it, talk of one, remember one, threaten, warn, draw or clean a weapon, practise alone, or strike a thing.
+BLOWS: they go at somebody now, alone or with others. A first touch in a bout counts, as does using an art against a fighter. Or others go at each other while they look on, or because they have them do it.
+NO: anything else. A question, challenge or request for a rematch without a blow is NO. They ask somebody to hurt another one. They stop a fight or walk away from it, talk of one, remember one, threaten, warn, draw or clean a weapon, practise alone, or strike a thing.
 
 """ + "\n\n".join(ASKED.format(there=there, before=before, now=now) + (" BLOWS" if sides else " NO") for there, before, now, sides in CASES)
-SIDES = """You read a story in which it comes to blows. Say who fights whom: everybody on the one side | everybody on the other side | bout, ambush or blood. People who go at each other stand on different sides, and whoever goes at one of two who fight already stands with the other one. A bout is a duel, a trial or practice. Whoever is only saved, shielded or told to run stands on neither side. An ambush falls on people who know of no danger, because they sleep, do not see who is there, or trust them, and whoever springs it stands first. Anything else is blood.
+SIDES = """You read a story in which it comes to blows. Say who fights whom: everybody on the one side | everybody on the other side | bout, ambush or blood. People who go at each other stand on different sides, and whoever goes at one of two who fight already stands with the other one. A bout is a duel, a trial or practice, including first touch. Whoever is only saved, shielded or told to run stands on neither side. An ambush falls on people who know of no danger, because they sleep, do not see who is there, or trust them, and whoever springs it stands first. Anything else is blood.
 Call them by name, and call the one who says "I" me, if they are in it themselves; "we" is me and whoever is with them. Somebody without a name is called by what they are, a disciple, a guard, a carter, and by what can be seen of them: the disciple with the scar, three guards with cudgels. Of many, say how many.
 
 """ + "\n\n".join(ASKED.format(there=there, before=before, now=now) + f" {sides}" for there, before, now, sides in CASES if sides)
@@ -190,7 +193,7 @@ def lays(scene, words: str, ask) -> str:
 
 def strikes(scene, words: str, ask) -> str:
     """Do the player's own words start a fight, their own or one that they look on at? Returns what the game master is told if they do."""
-    if not near(scene) or not (BLOWS.search(words) or arts.harms(scene.actor, words)):
+    if not near(scene) or not (BLOWS.search(words) or arts.harms(scene.actor, words) or re.search(r"\buse\b.+\bagainst\b", words, re.I)):
         return ""
     # mortals and whoever is named but elsewhere as well, or a blow at one of them would be taken for one at the cultivator who is here
     away = scene.elsewhere(words)

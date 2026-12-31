@@ -147,11 +147,11 @@ def test_a_failed_check_hurts_and_death_is_final(play, monkeypatch):
     assert " against 22: failure" in play.tellings[-1] and "Kuang Ren thinks less of" in seen["lines"][-2]["text"] and world.bond(ren, who["player"]) == -1  # a mortal lays hands on a cultivator
     purse, now = seen["you"]["coin"], world.now
     seen = play.act(who, "Persuasion | fair | money | nobody | plain | a lower price", "It costs more now.")
-    seen = play.act(who, "Persuasion | hard | time | nobody | plain | to be let in", "You wait.")  # the game has counted both, and nothing is counted twice
-    assert (seen["you"]["coin"], world.now) == (purse - -(-purse * 60 // 100), now + 10 + 6 * 60) and " against 16: failure" in seen["lines"][-2]["text"]
+    seen = play.act(who, "Persuasion | hard | miss | nobody | plain | to be let in", "You wait.", text="I ask to be let in.")
+    assert (seen["you"]["coin"], world.now) == (purse - -(-purse * 60 // 100), now + 20) and " against 16: failure" in seen["lines"][-2]["text"]
     scene = gm.Scene(world, who["party"], who["player"])
     slip, blows = danger.rolled(scene, ["Athletics", "fair", "wound", "nobody", "plain", "the jump", 0, False])
-    assert slip["hours"] == 1 and not blows and not scene.fell and mortal.hp(scene.actor) == seen["you"]["max_hp"]
+    assert "hours" not in slip and not blows and not scene.fell and mortal.hp(scene.actor) == seen["you"]["max_hp"]
     seen = play.act(who, "Athletics | desperate | death | nobody | plain | the jump", OSError())
     assert seen["you"]["state"] != "dead" and seen["you"]["hp"] == seen["you"]["max_hp"]
     with world.saving():
@@ -290,7 +290,7 @@ def test_a_trade_keeps_each_side_and_the_next_act_belongs_to_the_player(play, mo
         play.game._line(who["party"], "note", who["player"], f"The clerk to {name}: Sign the slip if {old}", {"type": "promise"})
     assert old in nearby.Picture(scene).personal()
     monkeypatch.setattr(delves, "nearby", lambda _: list(delves.every("empire").values()))
-    for whole in ('I tell her: "First we eat, then we go."', "If he draws his knife, then I run."):
+    for whole in ('I tell her: "First we eat, then we go."', "If he draws his knife, then I run.", "I wait for his heels to rise, then strike at his sleeve."):
         assert nearby.steps(whole) == (whole, "")
     stake = nearby.Entry("play", "Dice", code="PLAY 0", args=' " " [0-9]+', value=int)
     assert nearby.choose(scene, "I roll.", lambda *_: "PLAY 0 10", [stake]) == ("play", 10)
@@ -306,11 +306,31 @@ def test_a_trade_keeps_each_side_and_the_next_act_belongs_to_the_player(play, mo
     play.act(who, "The clerk files the last bill.", "SOMEBODY | I ask for a box.\nWONDER | I check the stamp.", text=f"{first}, then use the library slip.")
     assert world.now == before + gm.HOUR
     scene = gm.Scene(world, who["party"], who["player"])
-    assert not scene.promises() and scene.actor["data"]["next"] == later
-    assert later not in nearby.Picture(scene).records() and later not in gm.records(scene.last)[1]
+    assert not scene.promises() and "next" not in scene.actor["data"]
+    assert later not in nearby.Picture(scene).personal() and later not in gm.records(scene.last)[1]
     assert old not in nearby.Picture(scene).personal() and work not in play.asked[-1].partition("STILL TO DO")[-1].partition("\n\n")[0]
     assert scene.offered()["choices"][0] == later == "I use the library slip."
     assert scene.actor["body"]["method"] in scene.seen() and not delves.here(scene)
+    monkeypatch.setattr(pace, "left", LEFT)
+    play.act(who, "The bell strikes.", kind="rest", text="")
+    assert later not in gm.Scene(world, who["party"], who["player"]).offered()["choices"]
+
+
+def test_a_challenge_holds_the_menu_until_i_leave(play, monkeypatch):
+    who, world = disciple(play)
+    monkeypatch.setattr(pace, "left", LEFT)
+    scene_is(play, who, 0)
+    play.stage(who, ("PERSON", "Geng Shoupu", "a disciple, nineteen", "", "here"))
+    reply = "NEXT | I take the centre.\nSOMEBODY | I ask Geng to name the stakes.\nWONDER | I watch his feet."
+    play.act(who, "FACE", "Geng bows and steps into the ring.", reply, text="I ask Geng Shoupu for a rematch.")
+    scene = gm.Scene(world, who["party"], who["player"])
+    picture, moves = nearby.Picture(scene), scene.offered()["choices"]
+    assert picture.current[0].kind == "exchange" and "Scripture Pavilion" not in picture.choices()
+    assert len(moves) == 4 and moves[0] == "I take the centre." and moves[-1] == "I step back and leave it at that."
+    assert not any(line["kind"] == "roll" for line in scene.lines[-3:])
+    play.act(who, "Geng steps aside.", text=moves[-1])
+    scene = gm.Scene(world, who["party"], who["player"])
+    assert not nearby.Picture(scene).current and "spar" in " ".join(scene.offered()["choices"])
 
 
 def test_giving_ones_word_closes_exactly_that_promise_in_one_move(play, monkeypatch):

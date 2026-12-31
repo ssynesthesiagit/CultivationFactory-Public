@@ -216,6 +216,7 @@ def sleep(scene, marks, bed, inn=""):
         return ""
     if inn:
         scene.on_go(marks, inn)
+        bed = bed or "Common floor"
     if home := inns.home(scene):
         if "quiet" in home["done"] and one["body"]["level"]:
             marks += standing.gain(one, standing.breath(scene, one, chamber=True, hours=2, marks=marks)[0])
@@ -225,9 +226,7 @@ def sleep(scene, marks, bed, inn=""):
         return f"They slept under their own roof for nothing. {visit}"
     if bed and not inns.here(scene, "inns") and (inn := inns.lodging(scene, bed)):
         scene.on_go(marks, inn["name"])
-    if inns.here(scene, "inns"):
-        bed = bed or "Common floor"
-    elif at_home(scene):
+    if at_home(scene) and not inns.here(scene, "inns"):
         if sect.home(scene) and not caves.held(scene.world, one):
             scene.on_go(marks, standing.of(scene)["mat"])
         return "They slept in their own bed for nothing."

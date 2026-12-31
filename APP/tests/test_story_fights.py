@@ -192,6 +192,26 @@ def test_whoever_stands_by_may_come_in_and_whoever_hates_their_own_side_turns(pl
     assert world.bond(ren, who["player"]) == before + 3 and world.bond(ren, friend["player"]) == other
 
 
+@pytest.mark.parametrize("strike", ["I tap Kuang Ren on the wrist for first touch.", "I use White Crane against Kuang Ren."])
+def test_only_the_blow_begins_the_bout(play, monkeypatch, strike):
+    who, world = disciple(play)
+    scene = play.stage(who, ("PERSON", "Kuang Ren", "a tall disciple, twenty-two", "", "here"))
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: low)
+    before = world.now, mortal.hp(scene.actor)
+    words = "I challenge Kuang Ren to another bout. First touch?"
+    assert not fight.strikes(scene, words, lambda *_: "NO")
+    assert not danger.asked(scene, words, lambda *_: "NO")
+    assert "bout" not in danger.COSTS and "time" not in danger.COSTS
+    for skill, stake in (("Persuasion", "whether he agrees"), ("Insight", "what his heels give away")):
+        roll, blows = danger.rolled(scene, [skill, "hard", "miss", "Kuang Ren", "plain", stake, 0, False])
+        danger.booked(scene, roll)
+        assert not roll["passed"] and not blows and "minds" not in roll
+    assert before == (world.now, mortal.hp(scene.actor)) and "fight" not in scene.party["data"]
+    answers = iter(["BLOWS", "Answer: me | Kuang Ren | bout"])
+    assert fight.strikes(scene, strike, lambda *_: next(answers))
+    assert scene.party["data"]["fight"]["bout"]
+
+
 def test_whoever_would_use_force_has_their_way_or_strikes_and_hate_comes_back(play, monkeypatch):
     for of, name, value in ((gm, "ENOUGH", 99), (pace, "left", LEFT), (danger, "HUNTS", 0), (danger, "AVENGES", 1), (pace, "days", SimpleNamespace(**vars(days) | {"people": lambda *_: []})), (mind, "does", lambda *_: 0), (mind, "toward", lambda *_: 0),  # strangers come, and all of them take what they want
                             (table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))):
@@ -229,8 +249,8 @@ def test_whoever_would_use_force_has_their_way_or_strikes_and_hate_comes_back(pl
     before, foe = seen["you"]["hp"], world.thing(threat()["who"])["name"]
     seen = play.act(who, "They are faster.", kind="sleep", text="")  # whatever else they do with a button turns away from it
     assert f"I turn away from {foe}" in play.tellings[-1] and f"{foe} goes for" in play.tellings[-1] and seen["you"]["hp"] == before - 1 and not threat()  # a mortal's fists, and it is over with them
-    seen = play.act(who, f"Athletics | fair | bout | {foe} | plain | to stay on their feet", "You are down.", text="I ask them for one bout.")
-    assert f"{foe} puts " in play.tellings[-1] and "the bout is over" in play.tellings[-1] and (seen["you"]["hp"], seen["you"]["state"]) == (1, "")  # nobody dies of losing a bout
+    seen = play.act(who, "They shake their head.", text="I ask them for one bout.")
+    assert "At stake" not in play.tellings[-1].rpartition("NOW\n")[2] and seen["you"]["hp"] == before - 1
     settled()
     luck(True)
     foe, before = world.thing(threat()["who"])["name"], world.now

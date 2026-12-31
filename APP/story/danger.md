@@ -1,9 +1,9 @@
 # When to roll
-Does something important depend on an uncertain outcome? Answer NO for ordinary movement, work, study, practice, honest talk, shopping and care. Even a difficult exercise can simply take time. Roll only for a real contest, secret or danger.
+Does something important depend on an uncertain outcome? Answer NO for ordinary movement, work, study, practice, honest talk, shopping and care. Even a difficult exercise can simply take time. Roll only for a real contest, secret or danger. Settle only what they try now. Asking a question, challenging someone or asking for a rematch does not play out the fight. If they must win somebody over, only the answer is at stake.
 skill | fair, hard or desperate | what a failure costs | who it is done against, or nobody | plain, advantage or disadvantage | what is at stake
 Skills: Athletics, Acrobatics, Sleight of Hand, Stealth, Arcana, History, Investigation, Nature, Religion, Animal Handling, Insight, Medicine, Perception, Survival, Deception, Intimidation, Performance, Persuasion; Cultivation for an art of qi used against somebody or on something that resists; Strength for a brawl, Constitution to endure.
 Fair is what somebody trained for it does more often than not, hard is what even they often fail at, and desperate is what nobody would bet on. How strong the other one is does not count here; the game adds that.
-Cost: time for a setback, name for a slight, money for a loss, bout for a friendly fight. Scratch or wound only for violence or danger. Desperate with death only when they knowingly take a risk already shown to be deadly.
+Cost: miss if the attempt fails without further loss, name for a slight, money for a loss. The game keeps time. Scratch or wound only for violence or danger. Desperate with death only when they knowingly take a risk already shown to be deadly.
 Advantage only for what they really have: a tool made for it, a treasure that gives it, somebody's help, a weakness they know of, a law of the place that they turn to their use. Disadvantage if they are drunk, tied, blind, in the dark, outnumbered or badly placed.
 
 Who: Shen Lan, a mortal
@@ -46,13 +46,19 @@ Who: Wen Rao, a cultivator, level 2. Carries Nine-Leaf Salve: advantage on treat
 There: Deng, a carter, a mortal
 Before: Deng is grey in the face, and the cloth around his leg is black. "It's nothing," he says.
 What they do: I cut the cloth off and clean the wound
-Answer: Medicine | hard | time | nobody | advantage | Deng's leg
+Answer: Medicine | hard | miss | nobody | advantage | Deng's leg
 
 Who: Bai Shu, a mortal
 There: the drummer, a cultivator, level 1
 Before: The drummer spins a stick on her palm. "Nobody in this yard is any good," she says.
 What they do: I ask her for one bout, first to fall, and put up my fists
-Answer: Strength | fair | bout | the drummer | plain | to stay on their feet against her
+Answer: NO
+
+Who: Bai Shu, a mortal
+There: the drummer, a cultivator, level 1
+Before: "You had your chance," she says, packing up her sticks.
+What they do: I offer to carry her drum all the way home if she gives me a rematch
+Answer: Persuasion | fair | miss | the drummer | plain | whether she agrees to another bout
 
 Who: Mu Qing, a cultivator, level 3
 There: nobody
