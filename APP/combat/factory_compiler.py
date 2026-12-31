@@ -2525,7 +2525,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
                       summon_plan: dict[str, Any] | None = None, left_behind: list[str] | None = None,
                       attuned: list[str] | None = None, equipment: FightEquipment | None = None, only_owned: bool = False) -> dict[str, Any]:
     """``equipment``: this fighter's already resolved kit when compiling a whole roster.
-    ``only_owned``: no more than what the character has, by id, and the numbers it uses them with: what an Immortal Art is made from.
+    ``only_owned``: no more than what the character has, by id, and the numbers it uses them with: what Forged Techniques and Immortal Arts are made from.
     ``summon_plan``: the owner's pick of this character's creatures (combat/summons.py: {group: count, "beasts": [...]}).
     ``held_weapons``: the other fighters' weapons in the same fight ({"owner_action", "row"} from their bundles'
     "weapons"), compiled with this character's own numbers and offered only while it holds one it took."""
@@ -2786,7 +2786,8 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
     who = {"cl": int(numbers["cl"]), "pb": pb, "mod": int(numbers["key_mod"]), "pool": max(pools.values()),
            "major": [aspect for aspect, gifts in dao.daos.items() if "Dao Body" in gifts]}
     if only_owned:
-        return {"mechanics": {**{key: mechanics[key] for key in ids if key in mechanics}, **immortal.held(owner_sheet, mechanics)}, "who": who, "numbers": numbers, "aspect_names": authority["aspect_names"]}
+        return {"mechanics": {**{key: mechanics[key] for key in ids if key in mechanics}, **immortal.held(owner_sheet, mechanics)}, "who": who,
+                "numbers": numbers, "actor_numbers": {**numbers, "ability_mods": mods}, "weapons": equipment.weapons, "aspect_names": authority["aspect_names"]}
     arts = immortal.arts(owner_sheet, mechanics, who, ids)
     from . import manuals
 

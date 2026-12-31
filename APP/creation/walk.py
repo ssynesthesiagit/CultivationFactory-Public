@@ -105,6 +105,7 @@ class Walk:
         self.origin()
         self.body()
         self.note(1, (row["id"] for row in self.menus.aspects), lambda key: self.why_aspect(key, known_is_fine=True))
+        self.walk_paths(1)
         self.dao()
         self.library()
         for cl in range(1, self.level + 1):
@@ -260,7 +261,8 @@ class Walk:
 
     def grow(self, cl: int) -> None:
         self.have.update(cl=cl, pb=proficiency_bonus(cl))
-        self.walk_paths(cl)
+        if cl > 1:
+            self.walk_paths(cl)
         if cl >= 5 and self.have["paths"]:
             self.foundation(cl)
         if cl in RISE_LEVELS:
@@ -600,7 +602,12 @@ class Walk:
             return f"Needs {row['option']['group']}."
         if row["minimum"] > self.have["cl"]:
             return f"Needs level {row['minimum']}."
-        status = table_advance.talent_status(row["record"], self.have, won=won)
+        record = row["record"]
+        if wheels := record.get("required_wheels"):
+            opened = feature_choices.wheels(self.built, self.have["cl"])["open"]
+            if len(wheels.intersection(opened)) < record["wheel_count"]:
+                return f"Needs {record['raw_prerequisite_text']}."
+        status = table_advance.talent_status(record, self.have, won=won)
         if not status["legal"]:
             return sentence(status["reasons"])
         refused = path_access.blocked(record_id, self.have["paths"], owned_ids=self.have["talents"], learned=self.have["aspects"])

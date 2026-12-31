@@ -201,3 +201,47 @@ def test_no_search_when_a_living_enemy_is_already_located():
     for player in (TacticsController(), DaoheartController()):
         scores = player.choose_primary_action(ctx).record.scored_alternatives
         assert next(s.total for s in scores if s.candidate_id == art.candidate_id) <= 0
+
+
+def test_close_on_a_distant_report_before_spending_a_short_sense():
+    from combat.daoheart.controller import DaoheartController
+    from combat.target_knowledge import learn
+    from tests.test_sol175_search import context
+
+    e, me, _, foe = fight(1)
+    hide(e, foe, "invisible")
+    foe.position = foe.position.model_copy(update={"x": 11})
+    learn(e, [me], foe)
+    # Same report, different unseen moves. One would put the enemy in range already.
+    walks = []
+    for x in (8, 12):
+        foe.position = foe.position.model_copy(update={"x": x})
+        ctx = context(e)
+        walk = DaoheartController().choose_primary_action(ctx).intent
+        assert walk.candidate_id == ctx.search_move_candidate_id
+        walks.append(walk.destination)
+    assert walks[0] == walks[1]
+    e.execute_intent(walk)
+    ctx = context(e)
+    cast = DaoheartController().choose_primary_action(ctx).intent
+    assert next(c.display_name for c in ctx.legal_candidates if c.candidate_id == cast.candidate_id) == "Clap in the Dark"
+    e.execute_intent(cast)
+    assert me.action_available and located(e, me, foe)
+
+
+def test_a_bonus_search_keeps_the_action_to_strike_after_walking():
+    from combat.daoheart.controller import DaoheartController
+    from combat.target_knowledge import learn
+    from tests.test_sol175_search import context
+
+    e, me, _, foe = fight(1)
+    hide(e, foe, "invisible")
+    learn(e, [me], foe)
+    foe.position = foe.position.model_copy(update={"y": 5})
+    me.movement_remaining_ft = 0
+    player = DaoheartController()
+    ctx = context(e)
+    cast = player.choose_primary_action(ctx).intent
+    assert next(c.display_name for c in ctx.legal_candidates if c.candidate_id == cast.candidate_id) == "Clap in the Dark"
+    e.execute_intent(cast)
+    assert FOE in player.choose_primary_action(context(e)).intent.target_ids

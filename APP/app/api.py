@@ -1165,22 +1165,8 @@ def create_app(
 
     register_story_routes(app, settings=settings, tabletop=tabletop)
 
-    def _warm_list_caches() -> None:
-        # Fill the per-project list caches once at startup so the first visit to the
-        # builder or Character Sheets after a restart is not a multi-minute wait.
-        def fighters() -> None:
-            # Brings every finished character up to the installed rules and loads what a fighter is compiled from.
-            for row in combat.factory_characters():
-                combat.factory_prefight_options(row["project_id"])
-
-        for warm in (app.state.creation.warm, character_library, fighters):
-            try:
-                warm()
-            except Exception:  # noqa: BLE001 - a warm-up only; the request path reports real errors
-                pass
-
     if os.environ.get("TIANXIA_WARM_LIST_CACHES") == "1":  # set by packaging/linux/run-factory.sh
-        threading.Thread(target=_warm_list_caches, name="list-cache-warm", daemon=True).start()
+        threading.Thread(target=character_library, name="list-cache-warm", daemon=True).start()
 
     static_dir = settings.root_dir / "static"
     app.mount("/static", StaticFiles(directory=static_dir), name="static")

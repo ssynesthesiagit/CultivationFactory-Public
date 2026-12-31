@@ -86,3 +86,19 @@ def test_a_beast_counts_as_the_level_it_is_a_match_for():
         numbers = creatures.sheet({"animal": kind, "core": "base"})["own_numbers"].values()
         assert {row["cl"] for row in numbers} == {card["cultivation_level"]}
     assert card["cultivation_level"] > 4
+
+
+def test_declared_protection_reduces_the_doubled_hit_once():
+    from combat.typed_executor import Context, _deal
+
+    engine, dealer, target = duel(4)
+    target.maximum_hp = max(100, target.maximum_hp)
+    target.current_hp = 100
+    action = engine.action_catalog[SOURCE]
+    ctx = Context(engine, dealer, action, None, action.parameters["typed"], [target], target)
+    response = {"feature_id": SOURCE, "effects": [{"type": "damage_modifier", "flat": 10}]}
+    ctx.damage_cache["covered", target.entity_id, "FIRE"] = (target, response)
+    _deal(ctx, target, 30, "FIRE")
+    assert target.current_hp == 50, target.current_hp
+    _deal(ctx, target, 5, "FIRE")
+    assert target.current_hp == 40

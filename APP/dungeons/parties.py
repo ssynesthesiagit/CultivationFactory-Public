@@ -112,6 +112,13 @@ def search(floor, party, remaining):
     return out
 
 
+def prize(floor, party, effect):
+    claims = claim(floor, party, "stash")["claims"] if effect["success"] else []
+    if effect["give"]:
+        claims.insert(0, dict(who=living(party)[0].get("id"), room=party["here"], find=effect["give"]))
+    return claims
+
+
 def challenge(floor, party, remaining, action):
     key = party["here"]
     room = floor["rooms"][key]
@@ -124,10 +131,10 @@ def challenge(floor, party, remaining, action):
     if not effect["rest"]:
         party["rested"].append(key)
     out["take"] = effect["take"]
-    if effect["give"]:
-        out["claims"].append(dict(who=living(party)[0].get("id"), room=key, find=effect["give"]))
-    if effect["success"] and room["stash"]:
-        out["claims"].extend(claim(floor, party, "stash")["claims"])
+    if effect["fight"]:
+        party["prize"] = {k: effect[k] for k in ("give", "success")}
+    else:
+        out["claims"] = prize(floor, party, effect)
     count, sides = danger.HARM["scratch"]
     for hero in effect["hurt"]:
         loss, _ = mortal.roll(roads.harm(party["level"], hero) or f"{count}d{sides}")
@@ -237,7 +244,10 @@ def finish(floor, party, engine, opponent=None):
         key = party["here"]
         watch = party.pop("watch", None)
         party.pop("solo", None)
-        if winner == arena.TEAMS[0] and not watch:
+        won = party.pop("prize", None)
+        if winner == arena.TEAMS[0] and watch:
+            out["claims"] = prize(floor, party, won)
+        elif winner == arena.TEAMS[0]:
             floor["cleared"].append(key)
         elif not winner and watch:
             floor["solved"].remove(key)

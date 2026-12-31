@@ -385,3 +385,13 @@ def test_the_story_rolls_an_elders_arts_and_gear_once_and_the_gear_can_be_taken(
     assert not items() and not bodies.owned.items(project)
     assert not any(row.get("treasure") for row in equipment_list(bodies._sheet(project))["items"])
     world.db.close()
+
+
+def test_strength_phase_waits_for_the_furnace_wheel(catalog_environment):
+    rules = create_app(catalog_environment["settings"]).state.creation.rules()
+    choices = {"path": ["tianxia.path.chakra"], "aspect": ["tianxia.aspect.phasing"],
+               "pick:tianxia.path.chakra.feature.primary_wheel": ["water"]}
+    for wheel, legal in (("root", False), ("furnace", True)):
+        choices["pick:tianxia.path.chakra.feature.open_wheel_2"] = [wheel]
+        walk = Walk(rules, rules.menus, {"level": 5, "choices": choices, "power": "heroic"})
+        assert (walk.why_talent("tianxia.talent.phasing.strength_phase") is None) == legal

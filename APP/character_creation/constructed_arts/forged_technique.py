@@ -18,6 +18,7 @@ from typing import Any, Mapping, Sequence
 
 from app.core import FoundryError, canonical_json, sha256_json
 from combat.forged import price
+from combat.typed_numbers import authority_mechanics as design_mechanics
 
 from .forging_authority import (
     augment as _augment_row,
@@ -528,12 +529,6 @@ def validate_forged_design(technique):
     if issues:
         raise FoundryError("FORGING_DESIGN_REJECTED", "Choose a different form, source effect or Augment: this design cannot deliver a meaningful payoff with one roll.", details={"issues": issues})
     return mechanic
-
-
-def design_mechanics():
-    from pathlib import Path
-    from rule_files import rule_json
-    return rule_json(Path(__file__).resolve().parents[2] / "authority" / "Tianxia_Typed_Mechanics_Authority_R1.json")["mechanics"]
 
 
 def _default_name(rng: random.Random, form: Mapping[str, Any], primary: Mapping[str, Any], secondary: Sequence[Mapping[str, Any]]) -> str:

@@ -441,6 +441,37 @@ def _exposed_bodies(engine, actor):
     return result
 
 
+def _search_chance(engine, actor, missing, typed, effects, info):
+    """Estimate coverage of personal sightings using the senses this action grants."""
+    from . import senses
+    from .space import position
+
+    kinds = senses.rules()["kinds"]
+    grants = [(name, feet) for e in effects if e.get("applies_to") == "self"
+              for name, feet in (e.get("rule") or {}).get("senses", {}).items()]
+    grants.extend((e["sense"], senses._range(e, typed["numbers"]["cl"])) for e in effects
+                  if e.get("type") == "gain_sense" and e.get("applies_to") != "ally")
+
+    def covers(point, name, feet):
+        kind = kinds[name]
+        if _distance(actor.position, point) > feet:
+            return False
+        return kind.get("pinpoints") or kind.get("sees_hidden") and (
+            "walls" in kind["through"] or engine.grid.line_of_sight(actor.position, position(point)))
+
+    if grants:
+        if any(covers(a.position, name, feet) for a in missing for name, feet in grants):
+            return .5
+        # Close first, while the action to exploit a short-lived sense is still available.
+        return 0. if actor.movement_remaining_ft else .25
+    if info.get("area") and missing:
+        # A sweep already ruled out these remembered squares. Walk before spending an area on them.
+        live = senses.of(engine, actor, unrestricted_only=True)
+        if all(any(covers(a.position, name, row["range_ft"]) for name, row in live.items()) for a in missing):
+            return 0.
+    return .5 if any(_distance(actor.position, a.position) <= max(30, info["range"]) for a in missing) else .25
+
+
 def _remembered_guesses(engine, actor, known_actors, own_frame):
     from .senses import perceives_cell
 
@@ -585,8 +616,8 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                     _works_against(typed["effects"]) if effects else strike) else {}),
             }
             if aid in offered and effects and finds(typed["effects"]):
-                near = any(_distance(actor.position, a.position) <= max(30, actions[aid]["range"]) for a in missing)
-                actions[aid]["locate"] = (.5 if near else .25) * (.5 if "save" in kinds else 1.) if missing or not foes else 0.
+                chance = _search_chance(engine, actor, missing, typed, effects, actions[aid]) if missing or not foes else 0.
+                actions[aid]["locate"] = chance * (.5 if "save" in kinds else 1.)
             if aid in offered and any(e.get("type") == "creature_passage" and e.get("requires_mark") for e in effects):
                 actions[aid]["crossings"] = list(_crossings(engine, actor, foes, candidates))
             if aid in offered and "extra_targets" in kinds and action.target_kind == "HOSTILE_ENTITY" and damage:

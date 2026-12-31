@@ -1,7 +1,6 @@
 """The routes of the character creation page, under /api/creation."""
 from __future__ import annotations
 
-import gc
 import threading
 import uuid
 from typing import Any
@@ -38,15 +37,6 @@ class Creation:
     def writer(self) -> dict[str, Any]:
         """The AI that designs characters."""
         return models.helper(self.state.settings.data_dir / "story")
-
-    def warm(self) -> None:
-        """Work out once, when the server starts, what every character reads, so that the first one is as quick as the next."""
-        rules = self.rules()
-        rules.training
-        for path in rules.menus.paths:
-            core.look(rules, core.fill(rules, {"level": 20, "power": "heroic", "choices": {"path": [path["id"]]}}, seed=1))
-        gc.collect()
-        gc.freeze()  # the rules stay as long as the server runs: the garbage collector need not walk them again
 
     def make(self, draft: dict[str, Any]) -> str:
         """A finished character from a draft; what is still open is rolled first."""

@@ -3502,7 +3502,7 @@ class Gate2Engine:
 
     def _commit_damage(self, target, amount, damage_type, source_definition_id, source_actor_id, intent,
                        *, reaction_depth, attack_context=None, pressure_kind='damage', source_flags=(),
-                       components=(), damage_label=None):
+                       components=(), damage_label=None, cover=None):
         """Return legacy HP damage; optionally fill a caller-owned finalized receipt.
 
         Portable attack/area consumers need damage dealt, including Temporary HP,
@@ -3528,7 +3528,7 @@ class Gate2Engine:
             with scope(self, target, amount, damage_type, source_definition_id, source_actor_id,
                        pressure_kind=pressure_kind, source_flags=source_flags):
                 return self._commit_damage_packet(target, amount, damage_type, source_definition_id, source_actor_id,
-                    intent, reaction_depth=reaction_depth, components=components)
+                    intent, reaction_depth=reaction_depth, components=components, cover=cover)
         finally:
             self._damage_packet_context = previous
             self._damage_packet_label = previous_label
@@ -3544,6 +3544,7 @@ class Gate2Engine:
         *,
         reaction_depth: int,
         components=(),
+        cover=None,
     ) -> int:
         """Consume typed bonuses (e.g. acid) once per packet, including flat damage."""
         if target.summon is not None:
@@ -3604,6 +3605,8 @@ class Gate2Engine:
             pending = 0
         elif any(m.target_field == "damage_resistance" and str(m.value) == typed_kind for m in target.modifiers.values()):
             pending //= 2
+        if cover:
+            pending = typed_reactions.apply_declared_cover(self, striker, target, pending, cover, intent)
         self._append_event("REACTION_WINDOW_OPENED", source_definition_id, actor_id=source_actor_id, target_ids=(target.entity_id,), payload={"checkpoint":"DAMAGE_APPLICATION","pending_damage":pending,"reaction_depth":reaction_depth})
         if intent is not None and reaction_depth <= 2:
             if typed_target:

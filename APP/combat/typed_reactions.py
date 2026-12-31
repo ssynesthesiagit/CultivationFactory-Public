@@ -3691,6 +3691,19 @@ def _protected_if(engine: Any, reactor: Any, who: Any, want: dict[str, Any]) -> 
     return False
 
 
+def apply_declared_cover(engine, attacker, target, pending, cover, intent):
+    """Settle protection already paid for at declaration against this recipient's defended hit."""
+    owner, response = cover
+    budget = []
+    reduced, rest = _generic_damage_reduction(engine, owner, response, pending, protected=target,
+                                               budget=budget, attacker=attacker, source_actor_id=attacker.entity_id)
+    reduced, rest = _commit_damage_reduction_values(engine, owner, target, response, pending,
+                                                     reduced, budget, rest, attacker)
+    if owner is target:
+        _run_generic_effects(engine, owner, attacker, response, rest, intent)
+    return reduced
+
+
 def _generic_damage_reduction(engine: Any, actor: Any, row: dict[str, Any], pending: int, protected: Any = None,
                               *, budget: list | None = None, attacker: Any = None,
                               source_actor_id: str | None = None) -> tuple[int, list[dict[str, Any]]]:
