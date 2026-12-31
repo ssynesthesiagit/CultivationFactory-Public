@@ -37,7 +37,7 @@ Every book reflects the current live Factory rules:
 | **Hit Points** | One HP/Hit Die progression at Overall CL using the largest Hit Die among Paths above level 0 (d12 for Body, d10 for Chakra, d8 for Qi/Spirit). |
 | **CP Pools & Floors** | Tracked separately per Path: Body Stamina = `Body CL × CON mod` (min 0); Qi = `Qi CL × INT or CHA mod` (min `2 × Qi CL`); Spirit Resonance = `Spirit CL × WIS mod` (min `2 × Spirit CL`), Chakra Points = `Chakra CL × chosen CON or WIS mod` (min 0). |
 | **Reaching 0 CP** | Dropping any CP pool from above 0 to 0 gives **1 level of Exhaustion** (applies in and out of combat). |
-| **Starting Talents** | At CL 1 with an active Background: **3 baseline talents** (Background talent + Sect-Trial Aspect talent + CL 1 level talent). Total free talents at CL `n` = **`n + 2`**. Up to 3 trained choices per new highest CL. |
+| **Starting Talents** | At CL 1 with an active Background: **3 baseline talents** (Background talent + Sect-Trial Aspect talent + CL 1 level talent). Total free talents at CL `n` = **`n + 2`**. Up to 5 trained choices per new highest CL. |
 | **Skills, Origins, Foundations** | 2 nonduplicate skills per Path first attained above 0; 1 mandatory Origin Insight; 1 Foundation required at CL 5+; ASI or Cultivation Insight at overall CL 4, 8, 12, 16, 19 (once per character). |
 | **Realms & Ability Caps** | Mortal (1–4, cap 22), Foundation (5–9, cap 22), Core Formation (10–14, cap 23), Nascent Soul (15–19, cap 24), **Immortal** (20, cap 26), plus Mythic CL 21–40 (Void 28, Dao Lord 30, Heavenly Emperor 32, Primordial 34, Transcendence 40). |
 | **Immortal Arts** | Unlock at **CL 15** (1 new Immortal Art per CL from 15 onward). |

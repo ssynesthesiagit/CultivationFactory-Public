@@ -5,11 +5,14 @@ import {agreed, taking, withKept} from "../static/create/draft.js";
 
 // A wrong place wastes a level: an art of level 1 in the place of level 5 leaves no room for one that opens at 5.
 test("an art goes into the lowest free place it fits, extras last, and a second tap lets it go", () => {
-  const slots = [{slot: "extra", needs: 3, level: 1, optional: true}, {slot: "one", needs: 1, level: 1}, {slot: "sword", needs: 1, level: 1, group: "Sword"}, {slot: "five", needs: 1, level: 5}];
+  const slots = [{slot: "extra", needs: 5, level: 1, optional: true}, {slot: "one", needs: 1, level: 1}, {slot: "sword", needs: 1, level: 1, group: "Sword"}, {slot: "five", needs: 1, level: 5}];
   assert.deepEqual(taking(slots, {}, {id: "a", group: "Sword"}), {slot: "sword", picks: ["a"]});
   assert.deepEqual(taking(slots, {}, {id: "b", group: "Fire"}), {slot: "one", picks: ["b"]});
   assert.deepEqual(taking(slots, {}, {id: "c", cl: 5}), {slot: "five", picks: ["c"]});
   assert.deepEqual(taking(slots, {one: ["b"], five: ["c"]}, {id: "d"}), {slot: "extra", picks: ["d"]});
+  const full = {one: ["b"], five: ["c"], extra: ["d", "e", "f", "g"]};
+  assert.deepEqual(taking(slots, full, {id: "h"}), {slot: "extra", picks: [...full.extra, "h"]});
+  assert.equal(taking(slots, {...full, extra: [...full.extra, "h"]}, {id: "i"}), null);
   assert.equal(taking(slots, {five: ["c"]}, {id: "d", cl: 5}), null);
   assert.deepEqual(taking(slots, {extra: ["d", "e"]}, {id: "d"}), {slot: "extra", picks: ["e"]});
   assert.deepEqual(taking([{slot: "path", needs: 1}], {path: ["body"]}, {id: "qi"}), {slot: "path", picks: ["qi"]});

@@ -1,7 +1,7 @@
 """What a cultivator can do with qi: the arts of their path, of their Aspects, and what they have learned, as their sheet has them.
 
 The game master is told each art in a sentence or two and may invent none. The game knows what an art costs and what is left to
-pay with. Waking brings the first arts. Every level brings another for nothing, and practice up to three more, for days and a roll.
+pay with. Waking brings the first arts. Every level brings another for nothing, and practice up to five more, for days and a roll.
 """
 from __future__ import annotations
 
@@ -13,6 +13,7 @@ from combat import manuals
 from combat.factory_compiler import compile_character
 from combat.body_variants import inward_line
 from creation.ways import CLOSED
+from creation_training_authority import CREATION_TRAINING_MAX_PER_CL as PRACTISED
 from factory_authoring.record_display import record_display
 from rule_files import rule_json
 from . import dao, mortal, scars
@@ -103,7 +104,6 @@ TOLD = {  # the arts that a path brings by itself, in the words of a story
     "the_herald_of_the_decree": "They name a friend or a bound spirit in their land as their herald. When their law punishes an enemy near the herald, the herald is there at once and strikes as well.",
     "the_fragment_stands_in": "When a friend in their land ought to fall, the piece of soul that they have sent out steps into the wound and is gone, and the friend stays standing. It does so once in a fight for each of them.",
     "every_name_in_the_world": "Once in a fight they call every friend in their world by name. All of them get up, healed and free of whatever an enemy has put on them, and strike."}
-PRACTISED = 3  # arts that practice can add at each level
 CAME = {True: "and now it comes when they call it. Write the days in passing, what the practice did to the body and who complained of it, and then the first time it comes right",
         False: "and it will not come yet. Write the days in passing, what the practice did to the body and who has been watching, and then the best attempt, and how near it was"}
 NO_ART = re.compile(r"Training|Initiation|Affinity|Stat Block|Limits?$|DC$|Package|illing Creature|[:(]")  # headings among the arts of an Aspect that are none

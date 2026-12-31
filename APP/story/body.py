@@ -366,7 +366,7 @@ class Bodies:
         grows, insight = [row["id"] for row in rows.get("rise", ())], walk.menus.insight_rise
         told = lambda key, asked, card="": [{**option, "text": arts.choice(key, option["id"]) or arts.printed(card)} for option in _asks(asked)]
         return {"arts": [arts.art(row["id"], *one["body"]["walks"]) | {"asks": told(row["id"], feature_choices.acquisition_menu(sheet, row["id"]))} for row in rows.get("talent", ())],
-                "study": study,
+                "study": study, "study_limit": arts.PRACTISED if level > one["body"]["level"] else arts.spare(one),
                 "many": steps["talent"]["needs"] if "talent" in steps else 0,
                 "versions": _versions(rows.get("versions", [])),
                 "schools": self._schools(one, walk, path, rows["subpath"]) if "subpath" in rows else [],

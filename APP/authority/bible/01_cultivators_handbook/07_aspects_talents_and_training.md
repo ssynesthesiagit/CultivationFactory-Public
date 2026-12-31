@@ -13,7 +13,7 @@ For the full rules of all 90 Aspects—rebalanced to the high-power xianxia stan
 | **Background (CL 1)** | 1 Background Aspect + 1 Background Talent *(active at CL 1 once supported)* | No |
 | **Sect Trial (CL 1)** | 1 Sect-Trial Dao Aspect (Base Abilities + 1 Talent) | No |
 | **Level Talent** | **1 free talent at every new Overall CL** (including CL 1) from any Aspect you know *(banked for later if none remain)* | No |
-| **Downtime Training** | Up to **3 trained choices per new Overall CL** (new Aspect, extra talent, or Recorded Art) | Yes |
+| **Downtime Training** | Up to **5 trained choices per new Overall CL** (new Aspect, extra talent, or Recorded Art) | Yes |
 | **New-Aspect Bonus** | **+1 free first talent** every time you learn a genuinely new Aspect | No |
 
 ### Baseline Free Talent Formula
@@ -25,7 +25,7 @@ With an active Background Aspect, a character at Overall CL **`n`** receives **`
 
 **Duplicate Aspects:** If two sources grant the same Aspect (for example, your Background and Sect Trial both grant Way of the Sword), you know that Aspect once and simply pick a non-duplicate talent. You do not gain an extra bonus Aspect.
 
-**No Aspect Cap:** There is no hard cap on how many Aspects a cultivator can learn. Breadth is naturally bounded by your 3 trained choices per CL and rising New-Aspect Training DCs.
+**No Aspect Cap:** There is no hard cap on how many Aspects a cultivator can learn. Breadth is naturally bounded by your 5 trained choices per CL and rising New-Aspect Training DCs.
 
 ---
 
@@ -43,7 +43,7 @@ New Aspects you do not yet walk and **Optional Cultivation Variants** (alternate
 
 ## Training New Aspects & Talents
 
-Ambitious cultivators pull ahead of their peers through disciplined downtime training. At each new Overall CL, you may complete up to **3 trained choices**. Each trained choice can be:
+Ambitious cultivators pull ahead of their peers through disciplined downtime training. At each new Overall CL, you may complete up to **5 trained choices**. Each trained choice can be:
 - Learning **1 new Aspect** (grants its Base Abilities + 1 free bonus talent from that Aspect) or adopting an **Optional Cultivation Variant**. Requires the entry to be **Open** in your **Cultivation Journal** (via a teacher, manual, jade slip, inscription, beast core, place of power, or post-fight reflection).
 - Learning **1 new Talent** from any Aspect you already know (no outside teacher required unless the talent is Secret, Restricted, or Forbidden).
 - Learning **1 Recorded Art** from a manual or inheritance (see Chapter 9).

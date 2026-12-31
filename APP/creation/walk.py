@@ -13,6 +13,7 @@ from combat import aspect_versions, manuals, table_advance, table_foundation, ta
 from combat.realm_bands import TOP
 from combat.resource_labels import resource_name
 from combat.table_levelup import source
+from creation_training_authority import CREATION_TRAINING_MAX_PER_CL as TRAINING_LIMIT
 from creatures import peoples
 from factory_authoring import path_access, treasure_armor, treasure_catalog, treasure_weapons
 from factory_authoring.starting_kits import choice_menus, deterministic_kit_coin_cc, highest_path, item_definition, kit_places
@@ -365,7 +366,7 @@ class Walk:
     def study(self, cl: int) -> list[str]:
         """The techniques it learns out of its manuals at this level, each in the place of an extra art."""
         waiting = [row for row in self.menus.techniques if row["book"] in self.books and row["cl"] <= cl and row["id"] not in self.studied]
-        places = 3 - len(self.wanted.get(f"training:{cl}", []))
+        places = TRAINING_LIMIT - len(self.wanted.get(f"training:{cl}", []))
         if not waiting or places < 1:
             return []
         name = f"study:{cl}"
@@ -376,8 +377,8 @@ class Walk:
         return picked
 
     def train(self, cl: int) -> None:
-        """Up to three extra arts: a new Aspect with one of its talents, another talent, an art out of the journal without its Aspect, or a technique out of a manual."""
-        places = 3 - len(self.study(cl))
+        """Extra arts: a new Aspect with one of its talents, another talent, an art out of the journal without its Aspect, or a technique out of a manual."""
+        places = TRAINING_LIMIT - len(self.study(cl))
         name, label = f"training:{cl}", f"Extra arts of level {cl}"
         wanted = sorted(self.wanted.get(name, []), key=lambda key: key in self.menus.talents)
         picked: list[str] = []

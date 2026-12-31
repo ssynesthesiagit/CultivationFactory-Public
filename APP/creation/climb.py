@@ -33,7 +33,7 @@ PURPOSE = {
     "foundation": "What your power stands on from now on.",
     "rise": "Raise one score by 2, two scores by 1, or take an Insight. From level 22 on, a Secret Inheritance may come instead.",
     "rise_ability": "The Insight raises one score too.",
-    "training": "Up to three more arts, if you trained for them: talents of your Aspects, new Aspects, and what stands open in your journal.",
+    "training": "Up to five more arts, if you trained for them: talents of your Aspects, new Aspects, and what stands open in your journal.",
     "study": "A technique out of one of your manuals takes the place of one of the extra arts. You can do it just as it is written, and in no other way.",
     "bonus": "A new Aspect brings one of its talents.",
     "talent": "One new talent from an Aspect you know.",

@@ -79,7 +79,7 @@ One 2-hour Full Cultivation Session restores **all** active Path pools if your p
 Tianxia uses a **gestalt-style independent Path model**:
 1. **All four Paths exist at level 0.** You advance a Path from 0 to 1 through a legal **Method initiation** (never by inventing a level-0 AP cost).
 2. **Each Path tracks its own attained level** (for example, `Qi 5 / Body 2 / Spirit 0 / Chakra 0`).
-3. **Overall CL equals your highest attained Path level.** Overall CL drives your Proficiency Bonus, Realm, Hit Points, Ability Cap, Concentration Limit, Level Talents (`n + 2`), Trained Choices (up to 3 per new highest CL), ASI/Insight milestones (CL 4, 8, 12, 16, 19), Foundation access (CL 5+), and Immortal Arts (CL 15+).
+3. **Overall CL equals your highest attained Path level.** Overall CL drives your Proficiency Bonus, Realm, Hit Points, Ability Cap, Concentration Limit, Level Talents (`n + 2`), Trained Choices (up to 5 per new highest CL), ASI/Insight milestones (CL 4, 8, 12, 16, 19), Foundation access (CL 5+), and Immortal Arts (CL 15+).
 4. **Each Path grants features at its own attained levels.** Choose a Subpath at Path level 3 with tiers at 6, 10, 14, and 18. Chakra opens Wheels at 1, 5, 10, 15, and 20 instead.
 5. **No duplicate stacking.** If two Paths grant the same universal benefit (such as Extra Attack or adding PB to a saving throw), take the stronger version rather than stacking them.
 6. **Catching up a lower Path does not repeat character-level grants.** If you are `Qi 5 / Body 2` and raise Body to 4, you gain Body's CL 3 Subpath and CL 4 Body state, but you do *not* get a second CL 4 ASI/Insight or extra Level Talents.

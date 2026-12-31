@@ -10,7 +10,7 @@ All universal rules live here once so individual Aspect entries stay short and p
 
 - **New Aspect Bonus Talent:** Whenever you legally learn a new Aspect (through your Sect Trial, downtime training, a manual, or another feature), you gain its **Base Abilities** plus **1 free talent** from that Aspect for which you meet the prerequisites.
 - **Level Talents:** At CL 1 (with an active Background) you start with **3 free talents** (Background Talent + Sect-Trial Talent + CL 1 Level Talent), then **+1 Level Talent** at every new Overall CL (`n + 2` total free talents at CL `n`). You may spend Level Talents on any Aspect you currently know; if none of your known Aspects have eligible talents left to grant, keep the Level Talent banked for later (see *Cultivator's Handbook, Chapter 7*).
-- **No Cap on Known Aspects:** There is no hard ceiling on how many Aspects you can learn; your limit is your training budget (up to **3 trained choices per new highest CL**).
+- **No Cap on Known Aspects:** There is no hard ceiling on how many Aspects you can learn; your limit is your training budget (up to **5 trained choices per new highest CL**).
 
 ---
 

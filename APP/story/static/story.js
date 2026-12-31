@@ -1113,9 +1113,9 @@ function greatDay(free) {
 }
 
 /** What the next level lets the character choose: an art, and at some levels a school of their path, an insight or a higher score, a form of what their path brings, or an art of theirs that a Dao raises. */
-function reaching({ level, arts, study = [], many, schools, scores, insights, versions: rows, forms, raised }) {
-  const pages = study.map(one => el("label", { className: "tick" }, el("input", { type: "checkbox", value: one.id, onchange: () => {
-    const full = chosen().length === 3;
+function reaching({ level, arts, study = [], study_limit, many, schools, scores, insights, versions: rows, forms, raised }) {
+  const pages = (study_limit ? study : []).map(one => el("label", { className: "tick" }, el("input", { type: "checkbox", value: one.id, onchange: () => {
+    const full = chosen().length === study_limit;
     for (const label of pages) label.firstChild.disabled = full && !label.firstChild.checked;
   }}), one.name + " · " + one.line));
   const chosen = () => pages.filter(label => label.firstChild.checked).map(label => label.firstChild.value);
@@ -1134,7 +1134,7 @@ function reaching({ level, arts, study = [], many, schools, scores, insights, ve
     walks.fill(Object.keys(rows), picks.map(({ art }) => art.chosen));
   }
   ability(); fits();
-  return { all: [...many ? picks.flatMap(({ art, of }) => [art, of]) : [el("p", {}, level > view.you.level ? "Your Ways have no art left for this level. It waits until you have come across another Way." : "This path is catching up with a higher one of yours, and a level like that brings no new art.")], ...pages.length ? [el("p", {}, "Up to three techniques from your books, each in the place of an art you could practise"), ...pages] : [], walks.all, ...shapes.map(one => one.of), high, school, more, which],
+  return { all: [...many ? picks.flatMap(({ art, of }) => [art, of]) : [el("p", {}, level > view.you.level ? "Your Ways have no art left for this level. It waits until you have come across another Way." : "This path is catching up with a higher one of yours, and a level like that brings no new art.")], ...pages.length ? [el("p", {}, `Techniques from your books (up to ${study_limit}), each in the place of an art you could practise`), ...pages] : [], walks.all, ...shapes.map(one => one.of), high, school, more, which],
     text: (form = "") => [picks.map(({ art, of }) => `${art.chosen}=${of.chosen}`).join(" "), school.chosen, ...which.chosen ? [more.chosen, which.chosen] : ["", more.chosen], form, walks.text(), shapes.map(({ id, of }) => `${id}=${of.chosen}`).join(" "), high.chosen, chosen().join(" ")].join(" | ") };
 }
 

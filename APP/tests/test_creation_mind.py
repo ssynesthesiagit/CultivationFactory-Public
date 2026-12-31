@@ -367,7 +367,7 @@ def test_the_story_rolls_an_elders_arts_and_gear_once_and_the_gear_can_be_taken(
         elder = world.thing(world.add("person", "Ru", "A sect elder", region="empire", data={"level": 9, "dao": "Way of Fire", "path": "Qi Cultivation", "background": mortal.backgrounds()[0]["name"]}))
     bodies.outfit(world, elder)
     draft = elder["data"]["draft"]
-    assert draft["power"] == "rival/boss" and len(draft["choices"]["training:1"]) == 3
+    assert draft["power"] == "rival/boss" and len(draft["choices"]["training:1"]) == 5
     items = lambda: world.things("kind='item' AND holder=?", elder["id"])
     worn = items()
     assert {"weapon", "armour"} <= {row["data"]["treasure"]["kind"] for row in worn}

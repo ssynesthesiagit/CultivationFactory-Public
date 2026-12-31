@@ -8,12 +8,13 @@ from combat import manuals
 from combat.factory_compiler import aspect_weapons
 from combat.realm_bands import REALMS
 from combat.table_advance import base_ability_index, default_spread
+from creation_training_authority import CREATION_TRAINING_MAX_PER_CL as TRAINING_LIMIT
 from factory_authoring import names, path_access
 
 from .menus import JOBS, jobs
 from .rows import ABILITIES, SKILL_ABILITY, numbers
 
-EXTRA = {"supporting": (1, 2), "heroic": (2, 2), "rival/boss": (3, 3)}
+EXTRA = {"supporting": (1, 2), "heroic": (2, 2), "rival/boss": (TRAINING_LIMIT, TRAINING_LIMIT)}
 
 
 class Dice:

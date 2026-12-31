@@ -12,13 +12,14 @@ from pathlib import Path
 from typing import Any
 
 from app.power_band import DEFAULT_POWER_BAND
+from creation_training_authority import CREATION_TRAINING_MAX_PER_CL as TRAINING_LIMIT
 
 from . import core, mind
 
 ENDED = {"finished", "failed", "ready", "needs_review", "interrupted"}
 # The words of the creation form, and the slots of a draft they answer.
 SELECTIONS = {"path_choice": "path", "background_choice": "background", "background_talent_choice": "background_talent", "origin_insight_choice": "origin"}
-ANSWERS = {"method_choice": "method", "creation_training:1:1": "training:1", "ordinary_talent:1": "talent:1", "starting_kit_option": "kit"}
+ANSWERS = {"method_choice": "method", "ordinary_talent:1": "talent:1", "starting_kit_option": "kit"}
 
 
 def drafted(form: dict[str, Any], level: int, power: str) -> dict[str, Any]:
@@ -26,6 +27,9 @@ def drafted(form: dict[str, Any], level: int, power: str) -> dict[str, Any]:
     answers = form.get("autogen_answers") or {}
     choices = {SELECTIONS[key]: picks for key, picks in (form.get("selections") or {}).items() if key in SELECTIONS}
     choices.update({ANSWERS[key]: picks for key, picks in answers.items() if key in ANSWERS})
+    for slot in range(1, TRAINING_LIMIT + 1):
+        if (key := f"creation_training:1:{slot}") in answers:
+            choices.setdefault("training:1", []).extend(answers[key])
     for key, picks in answers.items():
         name, _, rest = key.partition(":")
         if name == "path_key_ability":
