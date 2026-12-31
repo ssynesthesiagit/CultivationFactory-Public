@@ -514,7 +514,7 @@ class Table:
                 lesson, turns = meant and meant[0] == "morning", meant and meant[0] == "turn"
                 talk = pace.talk(scene, meant[1]) if meant and meant[0] == "talk" else {}
                 duty = meant[1].get(text, "typed") if meant and meant[0] == "duty" else ""
-                exchange = meant and meant[0] == "face" and meant[1]
+                scene.exchange = meant and meant[0] == "face" and meant[1]
                 if lesson or turns or talk or duty or meant and meant[0] == "face":
                     meant = None
                 if later and not meant:
@@ -658,13 +658,19 @@ class Table:
                     data = {"eyes": {}, **({"to": beat["next"]} if "next" in beat else {})}
                     if settled or complete:
                         data["settled"] = True
-                    elif exchange and not (trial.failed(rolls) or beat.get("ends")):
+                    elif scene.exchange and not (trial.failed(rolls) or beat.get("ends")):
                         data["exchange"] = True
                     line = self._line(party_id, {"ask": "aside", "look": "look"}.get(kind, "gm"), player_id, passage, data)  # they are the "you" in it, and the others have not read it yet
                     webs.kept(scene.actor).pop("next", None)
                     papers.found(scene)
                     feasts.hear(scene, passage)
                     self._meet(scene, passage)
+                    if news := scene.talk:
+                        world.db.execute("INSERT INTO heard VALUES(?,?)", (player_id, news["event"]))
+                        scene.learns(news["speaker"])
+                        scene.marks.append(news)
+                    if kind not in APART:
+                        scene.marks.extend({"type": "talk", "text": word} for word in scene.actor["data"].pop("word", []))
                     self._marks(party_id, scene.marks + journal.hears(scene, passage) + tales.keeps(scene))
                     self._marks(party_id, deed.get("marks", []), player_id)
                     if kind not in APART:
@@ -823,8 +829,6 @@ class Table:
             marks += trial.stay(scene, others)
             if answers := scene.actor["data"].get("reflection"):
                 marks.append({"type": "talk", "text": answers[0] + " Choose a reply or write “I answer…”"})
-            else:
-                marks += scene.overheard()
             self._marks(party_id, marks, owed["who"])
             del scene.party["data"]["unrecorded"]
             scene.keep()
@@ -1088,16 +1092,21 @@ class Table:
         page = scene.seen() if climbing else scene.arrival() if starts else ""
         if kind not in APART and scene.fell != "dead":
             self._resolve(scene, kind, said if kind == "contact" else text, rolls, beat, paid, used, decided, leap)
+        company = beat.get("loose") or kind in ("eat", "routine", "visit", "course", "attend", "rest", "skip")
+        alongside = ""
+        if company and not (scene.exchange or scene.offered().get("exchange") or threat or blows or rolls or scene.fell or scene.stopped) and (news := scene.overheard(said)):
+            alongside = f"(Beside them, printed separately after this passage: {news['text']} Do not repeat it.)\n"
+            scene.talk = news
         if not threat and kind == "course":
-            return self._says(model, gm.RULES, [text], shape=gm.BRIEF, tells=True), rolls, leap
+            return self._says(model, gm.RULES, [alongside + text], shape=gm.BRIEF, tells=True), rolls, leap
         if not threat and (kind == "reflect" or kind == "cultivate" and scene.actor["data"].get("reflection")):
             return self._says(model, standing.INWARD, [text], shape=gm.BRIEF, tells=True), rolls, leap
         compact = kind not in ("you", "ask", "look", "open", "join", "part")
         base = (page or scene.page(None, said if compact and said else text, self._about(text) if kind in ("you", "ask") and not compact else None, compact=compact)) + faith + "NOW\n"
         if scene.marks:
-            action += "\n" + "\n".join(mark["text"] for mark in scene.marks)
+            action += "\n" + "\n".join(mark["text"] for mark in scene.marks if mark.get("who", one["id"]) == one["id"])
         outcome = f"\n“{text}” {one['name']} {scene.settlement}" if scene.settlement else ""
-        asked = base + action + "".join(f"\n({roll['text']})" for roll in rolls) + blows + beyond + "\n\n" + prompt + others + gm.PLAINLY * (kind != "ask") + outcome
+        asked = base + alongside + action + "".join(f"\n({roll['text']})" for roll in rolls) + blows + beyond + "\n\n" + prompt + others + gm.PLAINLY * (kind != "ask") + outcome
         shape = gm.BRIEF if kind == "ask" else opens if kind == "open" else gm.TOLD
         if kind in ("look", "lesson", "visit", "care") or "next" in beat or beat.get("brief"):
             shape = gm.BRIEF

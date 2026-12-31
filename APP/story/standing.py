@@ -350,7 +350,7 @@ def now(scene, look=False, duty=False) -> str:
     """What the game master has to know of the errand for the passage it is about to write, or of who has come for somebody without papers."""
     one, world = scene.actor, scene.world
     if not (lead := scene.leads):
-        return sect.tells(scene) or _hunted(scene)
+        return _hunted(scene)
     on = lead["data"]["errand"]
     if "price" in on["is"]:
         return forbidden.now(on, look)
