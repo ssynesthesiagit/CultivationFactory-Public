@@ -365,6 +365,23 @@ def test_challenge_spends_time_once_and_reports_the_fallen(monkeypatch):
     assert not parties.challenge(floor, b, 10, "try:Sleight of Hand")["elapsed"]
 
 
+def test_the_champions_purse_waits_for_the_win(monkeypatch):
+    monkeypatch.setattr(run.arena, "uses", lambda *_: {})
+    purse = dict(success=True, text="They square off.", hurt=[], rest=False, give="Purse", take=False, fight="rivals")
+    for winner, claims in ((None, []), (run.arena.TEAMS[0], ["Purse"])):
+        floor = parties.floor(generate("kiln", "21", 3, 7))
+        room = next(r for r in floor["rooms"].values() if r["challenge"])
+        room["stash"] = ""
+        party = parties.enter(floor, [1], _scout)
+        party["here"] = room["id"]
+        monkeypatch.setattr(parties.events, "attempt", lambda *_: dict(purse, solo=party["party"][0]))
+        assert not parties.challenge(floor, party, 10, "champion")["claims"]
+        actors = {run.arena.actor(party["party"][0]): SimpleNamespace(current_hp=6, resources={})}
+        terminal = SimpleNamespace(winning_team_id=winner, reason="")
+        out = parties.finish(floor, party, SimpleNamespace(state=SimpleNamespace(actors=actors, terminal_result=terminal), events=[]))
+        assert [c["find"] for c in out["claims"]] == claims
+
+
 def test_authored_ground_replaces_only_the_chosen_room():
     plan = generate("kiln", "fire", 3, 7)
     key = plan["entrance"]

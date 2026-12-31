@@ -71,7 +71,13 @@ def _printed_catalog(document):
     for row in document["aspects"]:
         chapter = sections[row["source_provenance"]["source_path"]]["1"]["text"]
         row["full_exact_source_text"] = re.sub(r"(?m)^- \*\*Trigrams:\*\* .*\n", "", chapter)
+    by_name = {(row["owning_canonical_aspect_id"], row["display_name"]): row["canonical_talent_id"] for row in document["talents"]}
     for row in document["talents"]:
+        # An inheritance can require a learned art as well as its scripture.
+        if row["acquisition_provenance_required"] and not any(rule["kind"] == "talent" for rule in row["typed_prerequisites"]):
+            for name in row["raw_prerequisite_text"].split(", "):
+                if target := by_name.get((row["owning_canonical_aspect_id"], name)):
+                    row["typed_prerequisites"].append({"kind": "talent", "scope": "acquisition", "target_id": target, "display_name": name})
         row["full_exact_source_text"] = text = rules[row["canonical_talent_id"]]
         row["full_description"] = text.partition(row["exact_heading"])[2].strip("\n #")
     for row in document["insights"]:

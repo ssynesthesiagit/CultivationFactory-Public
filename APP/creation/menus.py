@@ -8,10 +8,11 @@ from itertools import permutations
 from typing import Any
 
 import path_keys
+from character_creation import feature_choices
 from character_creation.starting_proficiency_authority import build_starting_proficiency_choice_contract
 from combat.factory_compiler import TYPED_AUTHORITY
 from combat import aspect_versions, manuals, senses, summons
-from combat.table_advance import base_abilities, base_ability_index
+from combat.table_advance import base_ability_index
 from combat.table_foundation import fm
 from combat.table_levelup import ROOT
 from creatures import beast, peoples
@@ -197,7 +198,8 @@ def jobs(record_id: str) -> list[str]:
     row = mechanics.get(record_id) or {}
     done: set[str] = set()
     for part in (row, *(mechanics[key] for key in row.get("split_into") or [])):
-        does = {name for name, types in PURPOSES if types & _effect_types([part.get(key) for key in ("effects", "options", "while_active", "answers")], set())}
+        effects = _effect_types([part.get(key) for key in ("effects", "options", "while_active", "answers")], set())
+        does = {name for name, types in PURPOSES if types & effects}
         done |= {job for job, name in (("strike", "Attack"), ("guard", "Protect"), ("move", "Move"), ("help", "Heal")) if name in does}
         if "Attack" in does and part.get("area"):
             done.add("many")
@@ -250,6 +252,8 @@ class Menus:
                                      f"Teaches {' or '.join(dict.fromkeys(r['background_aspect_name'] for r in self.routes(row['id'])))}."})
         self.talents: dict[str, dict[str, Any]] = {}
         printed = rule_json(TYPED_AUTHORITY.parent / "typed_mechanics/rules_text.json")
+        openings = next(row["options"] for row in feature_choices.contracts().values() if row.get("pool") == "open_wheels")
+        wheels = {option["id"] for option in openings}
         for row in rules.catalog.list_talents()["records"]:
             if row["automatic_grant"] or row["background_only"]:
                 continue
@@ -258,6 +262,11 @@ class Menus:
             kind = KINDS.search(printed[row["canonical_talent_id"]])
             name = re.sub(r"\s*\*\([^)]*\)\*", "", row["display_name"])
             arts = arts_in(row["canonical_talent_id"], name)
+            clause, opening, _ = row["raw_prerequisite_text"].partition(" open")
+            if opening:
+                every = "all seven Wheels" in clause
+                row["required_wheels"] = wheels if every else wheels.intersection(clause.lower().replace(",", "").split())
+                row["wheel_count"] = len(wheels) if every else 1
             self.talents[row["canonical_talent_id"]] = {
                 "kind": kind[1] if kind else "",
                 "record": row, "aspect": row["owning_canonical_aspect_id"], "open": is_open, "minimum": row.get("minimum_cl") or 1,
@@ -352,7 +361,7 @@ class Menus:
 
     def _allies_from(self, aspect_id: str) -> int | None:
         """The level from which an Aspect gives companions that stay: by its base abilities, or as one that starts the fight beside you."""
-        if allies() & set(base_abilities(aspect_id, rule_json(TYPED_AUTHORITY)["mechanics"])):
+        if allies().intersection(base_ability_index().get(aspect_id, ())):
             return 1
         stay = {key.partition("#")[0] for key, source in summons.rules()["sources"].items() if source.get("arrives", "start") == "start"}
         first = min((self.talents[key]["minimum"] for key in self.talents_of.get(aspect_id, ()) if key in stay), default=None)

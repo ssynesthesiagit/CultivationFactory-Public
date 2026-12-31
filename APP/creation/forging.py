@@ -7,11 +7,11 @@ whether it does anything in this technique is asked of the compiler, and what th
 """
 from __future__ import annotations
 
-import json
 import random as chance
 import re
 from collections import Counter
 from functools import cached_property, lru_cache
+from itertools import islice
 from typing import Any, Iterable
 
 from character_creation.constructed_arts import forging_authority as printed
@@ -28,7 +28,7 @@ from factory_authoring.typed_mechanics import dice_for_cl
 Design = dict[str, Any]
 FIRST = {"primary": "", "form": "", "secondaries": [], "augments": [], "drawbacks": [], "choices": {}, "name": "", "idea": "", "job": "", "picture": ""}
 LISTS = ("secondaries", "augments", "drawbacks")  # in this order: an Augment may work on what a second art brings
-PIECES = ("primary", "form", "secondaries", "augments", "drawbacks", "choices")
+PIECES = ("primary", "form", *LISTS, "choices")
 HINDRANCES = ("minor_hindrance", "major_condition", "severe_hindrance")
 DAMAGE = ("damage", "extra_damage")
 #: Pieces that say when it is used, not what it does.
@@ -115,8 +115,8 @@ class Forge:
 
     @cached_property
     def bundle(self) -> dict[str, Any]:
-        """The character as a fight has it."""
-        return compile_character(self._sheet, actor_id=self.request["project_id"])
+        """The combat numbers and weapons used to assess a design."""
+        return compile_character(self._sheet, actor_id=self.request["project_id"], only_owned=True)
 
     @property
     def numbers(self) -> dict[str, Any]:
@@ -177,7 +177,7 @@ class Forge:
             "table_choices": design["choices"], "design_policy": "single_resolution_v1"}
 
     def compiled(self, design: Design) -> dict[str, Any] | None:
-        key = json.dumps([design[piece] for piece in PIECES], sort_keys=True)
+        key = (design["primary"], design["form"], *(tuple(design[kind]) for kind in LISTS), frozenset(design["choices"].items()))
         if key not in self._done:
             made = delivered_design(self.rough(design))
             self._done[key] = made and {**made, "effects": forged.reached(made["effects"], self.cl)}
@@ -426,20 +426,21 @@ class Forge:
         used = arts_of(apart)
         others = [key for key in self.brings if key not in used and self.asks(key, job)]
         others, most = random.sample(others, min(8, len(others))), 1 if self.limit < 8 else 2  # one idea bears one further Aspect, a great one two
-        while self.cost(design)["complexity"] < self.limit:
+        while (complexity := self.cost(design)["complexity"]) < self.limit:
             now, better = self.serves(design, job), []
             pieces = [("augments", key) for key in self.augments if job in table[key]["serves"] and key not in design["augments"] and key not in heavy]
             pieces += [("secondaries", key) for key in others if len(design["secondaries"]) < most]
             for kind, key in pieces:
                 made = self.with_piece(design, kind, key)
                 if made and not self.problem(made[0]):
-                    gain = (self.serves(made[0], job) - now) * min(2.0, 0.5 + made[1]) / (self.cost(made[0])["complexity"] - self.cost(design)["complexity"])
-                    if gain > 0.03 * now and not self.idle(made[0]):
+                    gain = (self.serves(made[0], job) - now) * min(2.0, 0.5 + made[1]) / (self.cost(made[0])["complexity"] - complexity)
+                    if gain > 0.03 * now:
                         better.append((gain, made[0]))
-            if not better:
+            better.sort(key=lambda row: -row[0])
+            best = list(islice((row for row in better if not self.idle(row[1])), 4))
+            if not best:
                 break
-            better = sorted(better, key=lambda row: -row[0])[:4]
-            design = random.choices([row[1] for row in better], [row[0] for row in better])[0]
+            design = random.choices([row[1] for row in best], [row[0] for row in best])[0]
         return self.eased(design)
 
     def eased(self, design: Design) -> Design:

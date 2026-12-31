@@ -1979,16 +1979,6 @@ def _deal_in_chain(ctx: Context, subject: ActorState, amount: int, damage_type: 
                 amount += heat(ctx, subject, damage_type)
             # Reduce the combined amount once, preserving rounding and the shared cached roll.
             amount //= divisor
-            if cover := ctx.damage_cache.pop(("covered", subject.entity_id, damage_type), None):
-                from . import typed_reactions as reactions
-                owner, response = cover
-                budget = []
-                reduced, rest = reactions._generic_damage_reduction(ctx.engine, owner, response, amount, protected=subject,
-                    budget=budget, attacker=ctx.actor, source_actor_id=ctx.actor.entity_id)
-                amount, rest = reactions._commit_damage_reduction_values(ctx.engine, owner, subject, response, amount,
-                                                                          reduced, budget, rest, ctx.actor)
-                if owner is subject:
-                    reactions._run_generic_effects(ctx.engine, owner, ctx.actor, response, rest, ctx.intent)
             if ctx.origin_save and ctx.origin_save.get("heal_instead") and not ctx.failed_save:
                 ctx.engine._heal(subject, amount, ctx.source, ctx.origin_save["heal_instead"], notify_healed=True)
                 return
@@ -2010,7 +2000,8 @@ def _deal_in_chain(ctx: Context, subject: ActorState, amount: int, damage_type: 
             with packet_defenses(ctx.engine, ctx.attack_defense_spec), damage_scope(ctx, subject):
                 ctx.engine._commit_damage(subject, amount, damage_type, ctx.damage_source, ctx.actor.entity_id, ctx.intent,
                     reaction_depth=0, attack_context=provenance, source_flags=ctx.damage_source_flags,
-                    pressure_kind=ctx.damage_pressure_kind, damage_label=ctx.damage_label)
+                    pressure_kind=ctx.damage_pressure_kind, damage_label=ctx.damage_label,
+                    cover=ctx.damage_cache.pop(("covered", subject.entity_id, damage_type), None))
         finally:
             ctx.engine._typed_pending_damage_type = previous
             ctx.engine._typed_damage_packet = previous_packet

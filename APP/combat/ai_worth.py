@@ -68,6 +68,11 @@ def opportunity(context, actor, info, candidate, parts):
     # Strike before a pinpoint or a fresh report goes stale. A report is still a blind aim.
     if info.get("attack") and (context.tactics.get("reported") or context.tactics.get("unseen")):
         reported = set(candidate.target_ids).intersection(context.tactics.get("reported", ()))
+        # A bonus search can turn a blind shot into an aimed one without spending the attack.
+        if reported and info["economy"] == "ACTION" and any(
+                i["economy"] == "BONUS_ACTION" and "locate" in i and (i["locate"] or context.search_move_candidate_id)
+                for i in context.tactics["actions"].values()):
+            return True
         if reported or set(candidate.target_ids).intersection(context.tactics.get("unseen", ())):
             parts["search"] = fleeting_aim(actor, info)
             return bool(reported)
@@ -80,6 +85,10 @@ def opportunity(context, actor, info, candidate, parts):
                 if i["attack"] and i["ready"] and all(actor.resources.get(k, 0) >= n for k, n in i["costs"])), default=0)
     friends = sum(a.active and a.entity_id != actor.entity_id and relation(context, actor, a) == ALLY for a in context.actors)
     parts["search"] = chance * LIFE * (min(1, blow / actor.maximum_hp) + FOE_TURN * friends)
+    # With no free walk left, look before paying the attack for more movement.
+    if (info["economy"] == "BONUS_ACTION" and actor.action_available and blow
+            and not context.search_move_candidate_id and not context.tactics["foes"]):
+        parts["search"] += SEARCH
     return not info["damage"]
 
 

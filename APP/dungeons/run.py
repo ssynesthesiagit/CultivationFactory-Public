@@ -143,6 +143,7 @@ def view(state, key):
         out = parties.finish(_floor(run, floor), run, engine)
         if out["winner"] == arena.TEAMS[0]:
             run["message"] = "The room is clear."
+            _collect(run, out)
             _advance(run, floor, "solve" if watch else "fight")
         elif run["status"] == "lost":
             run["message"] = "Defeat. " + out["reason"]
