@@ -1251,7 +1251,7 @@ class CombatService:
         """Build the chosen fighters while the player is still on the setup page, so Start finds them ready."""
         self._lineup([FACTORY_ACTOR_PREFIX + pid for pid in project_ids], preparing=True)
 
-    def _lineup(self, actor_ids: list[str], *, preparing: bool = False) -> tuple[dict[str, Any], list[dict[str, Any]]]:
+    def _lineup(self, actor_ids: list[str], *, preparing: bool = False, guests=None) -> tuple[dict[str, Any], list[dict[str, Any]]]:
         """Every fighter's sheet and compiled bundle, each knowing the others' weapons (it may take one up)."""
         from factory_authoring.owner_items import OwnerItemStore
 
@@ -1269,7 +1269,7 @@ class CombatService:
                     settings = buttons.get(pid)
                 except TabletopError:  # A character unknown to the button store has no saved choices.
                     settings = {}
-                sheets[aid] = sheet = self._factory_owner_sheet(pid, table_settings=settings)
+                sheets[aid] = sheet = guests[aid] if guests and aid in guests else self._factory_owner_sheet(pid, table_settings=settings)
                 self._dao_policies.pop(aid, None)  # their Dao may have grown since their last fight
                 choices[aid] = settings
                 attuned = settings.get("attuned")
@@ -1302,6 +1302,7 @@ class CombatService:
         computer_players: dict[str, str] | None = None,
         light: str | None = None,
         more_fights: bool = False,
+        guests: dict[str, dict] | None = None, battlefield: dict | None = None,
     ) -> dict[str, Any]:
         """A fight with finished Factory characters (playtest combat).
 
@@ -1341,7 +1342,7 @@ class CombatService:
             raise self._error("COMBAT_UI_DATA_INVALID", "An opponent is not a known fighter.", subsystem="combat.factory",
                               retry_safe=True, recommended_action="Choose opponents from the combat catalog or your finished characters.",
                               details={"unknown": unknown})
-        sheets, bundles = self._lineup(factory_ids + factory_foes + factory_neutrals)
+        sheets, bundles = self._lineup(factory_ids + factory_foes + factory_neutrals, guests=guests)
         named, animals = computer_players or {}, {aid for aid, sheet in sheets.items() if sheet.get("instinct")}
         computer_players = {aid: assignment(aid) if named.get(aid) == MIXED else named.get(aid, HEART) for aid in sheets if aid not in animals}
         computer_skill = {**{aid: effort(aid) for aid in named}, **(computer_skill or {}), **{aid: ANIMAL for aid in animals}}
@@ -1353,7 +1354,7 @@ class CombatService:
         from . import lighting
         from .gate2_grid import SquareGrid
 
-        arena = self.factory_arena(arena_id or DEFAULT_FACTORY_ARENA)
+        arena = battlefield or self.factory_arena(arena_id or DEFAULT_FACTORY_ARENA)
         if arena is None:
             raise self._error("COMBAT_UI_DATA_INVALID", "That arena is not available.", subsystem="combat.factory",
                               retry_safe=True, recommended_action="Choose one of the listed arenas.",

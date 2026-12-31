@@ -1,0 +1,134 @@
+{
+  "kiln": {
+    "templates": ["dire", "elder", "desolate", "ancient-desolate"],
+    "name": "The Red Kilns", "color": "#dc6c40", "land": "empire", "habitat": "stone",
+    "place": "furnace_hall", "hazards": ["fire", "ash", "lava"], "shape": "hall", "aspects": ["Fire", "Metal", "Ash"],
+    "about": "The last firing has lasted a hundred years. The founders still owe a sword.",
+    "rooms": ["Bellows", "Casting Pit", "Slag Run", "Annealing Vault", "Crucible"],
+    "details": ["A hammer strikes every seventh breath.", "The bricks sweat beads of iron.", "Clay moulds hang like empty coats."],
+    "finds": ["a blade still soft at the edge", "a copper tally for a missing sword", "a packet of smokeless coal"],
+    "lord": "Keeper of the Last Heat", "aim": "keep the furnace fed until the debt is paid",
+    "trial": ["trap", "A trip wire runs through the bellows. One puff will scatter burning filings.", "Pin the leather cheek before cutting the wire.", "Sleight of Hand", "Investigation"]
+  },
+  "glacier": {
+    "templates": ["dire", "elder", "ancient", "primordial"],
+    "name": "Blue Ice Warrens", "color": "#70bedc", "land": "steppe", "habitat": "snow",
+    "place": "ice_cave", "hazards": ["ice", "rubble"], "shape": "warren", "aspects": ["Ice", "Air"],
+    "about": "A winter caravan vanished beneath the glacier. At dusk its bells still ring.",
+    "rooms": ["Crevasse", "Ice Shelf", "Sled Track", "Melt Pool", "Bell Shaft"],
+    "details": ["A harness hangs frozen in the ceiling.", "Blue light runs deep below the floor.", "The ice clicks like teeth."],
+    "finds": ["a silver sleigh bell", "a map sewn into a mitten", "a vial of summer rain"],
+    "lord": "Guide of the Lost Caravan", "aim": "guard the sleepers until the thaw",
+    "trial": ["barrier", "A loaded sled hangs above a split in the ice. Its rope is fraying.", "Pull the runners crosswise to bridge the split.", "Athletics", "Survival"]
+  },
+  "tide": {
+    "templates": ["dire", "elder", "ancient", "imperial", "primordial"],
+    "name": "The Drowned Customs House", "color": "#39b6ab", "land": "ocean", "habitat": "sea",
+    "place": "lake_cave", "hazards": ["deep_sand", "rubble"], "shape": "gallery", "aspects": ["Water", "Weather"],
+    "about": "The tide brings unpaid cargo through the sea gate twice a day.",
+    "rooms": ["Dry Dock", "Weigh House", "Brine Pool", "Chain Walk", "Shell Wharf"],
+    "details": ["Barnacles seal the shutters.", "Something heavy rolls in the undertow.", "A line of salt cuts the murals in half."],
+    "finds": ["a pearl with a customs seal", "a roll of oiled charts", "a brass diver's weight"],
+    "lord": "Collector of the Ninth Tide", "aim": "collect a toll on everything the sea returns",
+    "trial": ["bargain", "A ferryman offers a sealed case for the name of the ship that lost it.", "The painted prow on his oar matches the stamp on the case.", "Persuasion", "History"]
+  },
+  "sand": {
+    "templates": ["dire", "elder", "desolate", "ancient-desolate", "primordial"],
+    "name": "The Buried Observatory", "color": "#deb262", "land": "desert", "habitat": "sand",
+    "place": "dunes", "hazards": ["deep_sand", "obsidian"], "shape": "hall", "aspects": ["Sand", "Glass", "Earth"],
+    "about": "A brass sky turns under the dunes. Its stars mark the wells that still hold water.",
+    "rooms": ["Sun Dial", "Glass Well", "Star Chamber", "Meridian", "Dust Bowl"],
+    "details": ["The sand pours upwards into a funnel.", "A bronze moon is caught in its track.", "Mirrors throw a thin line of noon across the dark."],
+    "finds": ["a compass that points down", "a brass star with six holes", "a lens of smoked glass"],
+    "lord": "Reader of Dry Stars", "aim": "erase every route to the last well",
+    "trial": ["puzzle", "Three suns turn above an empty bowl. Their shadows have different lengths.", "Turn the shortest shadow to the well mark.", "Investigation", "Nature"]
+  },
+  "roots": {
+    "templates": ["dire", "elder", "ancient", "sacred", "primordial"],
+    "name": "Orchard Under the Hill", "color": "#8cb764", "land": "jungle", "habitat": "wood",
+    "place": "hollow_tree", "hazards": ["rubble", "deep_sand"], "shape": "warren", "aspects": ["Verdant Growth", "Flowers"],
+    "about": "The trees fruit underground. The gardeners have sworn to let no seed see daylight.",
+    "rooms": ["Sap Well", "Root Cellar", "Graft House", "Nursery", "Heartwood"],
+    "details": ["A branch curls around a dropped knife.", "Pale fruit creaks on its stems.", "A damp ladder has put out leaves."],
+    "finds": ["a seed wrapped in gold foil", "a jade pruning hook", "a bottle of moonfruit sap"],
+    "lord": "Gardener of the First Tree", "aim": "keep the new grafts alive",
+    "trial": ["trial", "A thorn vine holds a chick by one wing. Every tug draws it tighter.", "Feed sap to the young tips until the vine opens.", "Animal Handling", "Nature"]
+  },
+  "silk": {
+    "templates": ["dire", "elder", "ancient", "imperial"],
+    "name": "The Night Looms", "color": "#b293d8", "land": "yamato", "habitat": "wood",
+    "place": "mushroom_cave", "hazards": ["ash", "rubble"], "shape": "gallery", "aspects": ["Thread", "Shadow"],
+    "about": "In a grove of giant fungi the weavers spin shrouds from stolen shadows.",
+    "rooms": ["Loom", "Dye Vat", "Spindle", "Silk Loft", "Cocoon"],
+    "details": ["A shuttle clacks in the dark.", "Black thread trails from the cap of a mushroom.", "A gauze curtain stirs against the draught."],
+    "finds": ["a bone shuttle", "a spool of shadow silk", "a thimble set with an opal"],
+    "lord": "Weaver of the Long Night", "aim": "finish the last shroud before dawn",
+    "trial": ["lock", "The latch is woven shut. Three threads run to a row of little blades.", "Unweave the loose weft without pulling the warp.", "Sleight of Hand", "Perception"]
+  },
+  "tomb": {
+    "templates": ["dire", "elder", "ancient", "desolate", "ancient-desolate"],
+    "name": "The Court of Empty Chairs", "color": "#aaa3bd", "land": "jambudvipa", "habitat": "stone",
+    "place": "mausoleum", "hazards": ["ash", "rubble"], "shape": "hall", "aspects": ["Death", "Shadow"],
+    "about": "The judges died in session. Each morning someone sets out fresh ink for the verdict.",
+    "rooms": ["Petition Hall", "Bone Archive", "Witness Box", "Seal Room", "Tribunal"],
+    "details": ["Sandalwood smoke hangs at knee height.", "A brush trembles over a blank scroll.", "Every carved face has its eyes covered."],
+    "finds": ["a judge's broken seal", "a confession on silk", "a bone inkstone"],
+    "lord": "Judge of the Unburied", "aim": "silence the remaining witnesses",
+    "trial": ["bargain", "A clay clerk wants a witness to speak for someone whose name was cut from the rolls.", "Read the impression on the next leaf and speak the name.", "Insight", "Persuasion"]
+  },
+  "storm": {
+    "templates": ["dire", "elder", "desolate", "primordial"],
+    "name": "Thunder on the High Walk", "color": "#829fec", "land": "ladder", "habitat": "height",
+    "place": "lightning_peak", "hazards": ["obsidian", "fire"], "shape": "gallery", "aspects": ["Lightning", "Weather"],
+    "about": "Copper kites draw lightning down to the mountain. A crew of runners races each strike.",
+    "rooms": ["Kite Mast", "Wire Bridge", "Thunder Drum", "Cloud Shelf", "Copper Spire"],
+    "details": ["A blue spark leaps between two nails.", "A rope hums a rising note.", "The smell of rain comes before a flash."],
+    "finds": ["a coil of braided copper", "a scorched kite tail", "a drumstick split by lightning"],
+    "lord": "Caller of the White Bolt", "aim": "catch the first bolt of the new storm",
+    "trial": ["trial", "A copper bridge rings once before each strike. An iron coffer sits at its centre.", "Cross on the echo while the charge drains.", "Acrobatics", "Perception"]
+  },
+  "vow": {
+    "templates": ["dire", "elder", "ancient", "sacred"],
+    "name": "Abbey of the Broken Vow", "color": "#d2ae79", "land": "ladder", "habitat": "stone",
+    "place": "mountain_monastery", "hazards": ["ice", "rubble"], "shape": "hall", "aspects": ["Protection", "Radiance"],
+    "about": "Disciples stand watch over a sealed letter that could end their order.",
+    "rooms": ["Gatehouse", "Prayer Hall", "Bell Tower", "Scriptorium", "Training Yard"],
+    "details": ["Bare footprints cross the frost.", "A prayer wheel turns the wrong way.", "A split spear holds the shutters open."],
+    "finds": ["a prayer bead carved from a spear", "a wax impression of the seal", "a scroll of forbidden footwork"],
+    "lord": "Abbot of the Sealed Letter", "aim": "keep the oath even after the order falls",
+    "trial": ["barrier", "A stone disciple bars the alcove with a spear. Its stance copies yours.", "Bow low enough for the spear to touch the ground.", "Religion", "Acrobatics"]
+  },
+  "stage": {
+    "templates": ["dire", "elder", "ancient", "imperial"],
+    "name": "The Lantern Opera", "color": "#e47896", "land": "empire", "habitat": "open",
+    "place": "theatre", "hazards": ["fire", "ash"], "shape": "gallery", "aspects": ["Music", "Illusion", "Sound"],
+    "about": "The audience fled years ago. Behind the curtains the company rehearses a different ending.",
+    "rooms": ["Orchestra Pit", "Mask Loft", "Fly Tower", "Green Room", "Balcony"],
+    "details": ["A paper audience rustles in its seats.", "A painted moon sways overhead.", "A red lamp signals the next entrance."],
+    "finds": ["a gilded fox mask", "a score with the last bar missing", "a pearl-tipped baton"],
+    "lord": "Director of the Final Act", "aim": "hold the stage until the curtain falls",
+    "trial": ["puzzle", "A music box repeats a tune with the last beat missing. A mask opens its mouth on the silence.", "Supply the missing beat with a clap.", "Performance", "Insight"]
+  },
+  "prism": {
+    "templates": ["dire", "elder", "desolate", "ancient-desolate"],
+    "name": "The Singing Vein", "color": "#7ed4cc", "land": "steppe", "habitat": "stone",
+    "place": "crystal_cave", "hazards": ["obsidian", "rubble"], "shape": "warren", "aspects": ["Glass", "Sound", "Earth"],
+    "about": "Miners dug into a vein of singing crystal. Now every pick stroke brings the roof closer.",
+    "rooms": ["Geode", "Ore Chute", "Echo Pit", "Split Seam", "Mirror Face"],
+    "details": ["A trapped echo taps for help.", "The crystals ring when you breathe.", "A line of green runs through a broken pick."],
+    "finds": ["a shard that remembers a voice", "a tuning fork of green jade", "a miner's silver whistle"],
+    "lord": "Master of the Deep Note", "aim": "keep the singing vein in tune",
+    "trial": ["trap", "A cracked support whistles under the weight of the roof. A satchel hangs from its peg.", "Brace the beam where the whistle is loudest.", "Athletics", "Investigation"]
+  },
+  "hunt": {
+    "templates": ["dire", "elder", "ancient", "imperial", "primordial"],
+    "name": "The Jade Menagerie", "color": "#62ae86", "land": "jambudvipa", "habitat": "open",
+    "place": "beast_den", "hazards": ["deep_sand", "rubble"], "shape": "warren", "aspects": ["Beastmastery", "Blood"],
+    "about": "The cages stand open. The royal hunt has changed sides.",
+    "rooms": ["Feeding Pit", "Keeper's Walk", "Water Hole", "Bone Yard", "Royal Blind"],
+    "details": ["Fresh tracks circle a snapped chain.", "Something has gnawed the ivory bars.", "Grass grows through a discarded crown."],
+    "finds": ["an ivory whistle", "a green tooth on a chain", "a royal hunting token"],
+    "lord": "Warden of the Open Cages", "aim": "drive out the last of the hunters",
+    "trial": ["lock", "A jaw-shaped lock grips a bag of medicine. The steel teeth twitch at a touch.", "Ease the spring from behind the hinge.", "Sleight of Hand", "Animal Handling"]
+  }
+}

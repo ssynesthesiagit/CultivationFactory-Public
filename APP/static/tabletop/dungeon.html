@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en" data-surface="table">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Dungeon · Tianxia Table</title>
+  <link rel="stylesheet" href="/static/themes.css">
+  <script src="/static/appearance-boot.js"></script>
+  <link rel="stylesheet" href="/static/tabletop/tabletop.css">
+  <link rel="stylesheet" href="/static/tabletop/phone.css" media="(max-width: 699px), (max-height: 500px)">
+  <link rel="stylesheet" href="/static/tabletop/dungeon.css">
+  <script type="module" src="/static/tabletop/dungeon.js"></script>
+</head>
+<body class="tt-app dungeon">
+  <header class="tt-top">
+    <a class="tt-brand" href="/" aria-label="Back to the Factory">天</a>
+    <a class="tt-tool" href="/tabletop">Table</a>
+    <a class="tt-tool" id="runs" href="/tabletop/dungeons">Dungeons</a>
+    <select aria-label="Look" id="look"></select>
+  </header>
+  <main>
+    <p id="error" role="alert"></p>
+    <form id="setup" hidden>
+      <header class="banner">
+        <div><h1>New dungeon</h1><p>Explore with your party. Wounds and finds stay in this run.</p></div>
+        <button id="enter" class="tt-tool tt-primary">Enter the dungeon</button>
+      </header>
+      <div class="columns">
+        <section class="panel">
+          <fieldset>
+            <legend>Style</legend>
+            <div id="styles" class="choices"></div>
+            <p id="styleNote" class="tt-muted" aria-live="polite"></p>
+          </fieldset>
+          <fieldset>
+            <legend>Difficulty</legend>
+            <div id="difficulties" class="choices"></div>
+            <p id="difficultyNote" class="tt-muted" aria-live="polite"></p>
+          </fieldset>
+          <div class="settings">
+            <label>Level<input id="level" type="number" min="1" max="20" required></label>
+            <label>Size<select id="size">
+              <option value="7">Small</option>
+              <option value="10" selected>Medium</option>
+              <option value="14">Large</option>
+            </select></label>
+            <label>Seed<input id="seed" type="text" required></label>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="row"><h2>Party</h2><select id="teams" aria-label="Saved teams" hidden><option value="">Saved teams</option></select></div>
+          <div id="fighters"></div>
+          <button id="add" class="tt-tool" type="button">+ Add fighter</button>
+          <label class="computer"><input id="auto" type="checkbox"> Let the computer play my party in fights</label>
+        </section>
+      </div>
+      <section id="saved" class="panel" hidden><h2>Saved dungeons</h2></section>
+    </form>
+    <article id="run" hidden>
+      <header class="banner">
+        <div><h1 id="title"></h1><p id="description"></p></div>
+        <a class="tt-tool" href="/tabletop/dungeons">New dungeon</a>
+      </header>
+      <div class="columns">
+        <section class="chart">
+          <div id="plan"></div>
+          <div class="row">
+            <span id="position"></span>
+            <button id="fit" class="tt-tool" type="button" aria-pressed="false">Fit map</button>
+          </div>
+        </section>
+        <section class="panel" id="party"><h2>Party</h2><div id="condition"></div></section>
+        <section class="panel" id="room">
+          <div aria-live="polite"><h2 id="where"></h2><p id="story"></p><p id="message"></p><div id="roll"></div></div>
+          <div id="actions"></div>
+          <div id="loot"></div>
+        </section>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

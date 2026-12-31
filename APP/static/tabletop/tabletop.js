@@ -1431,7 +1431,12 @@ function renderActionBar() {
     // Shown once when a fight ends; the button reopens it.
     maybeOpenFightSummary();
     bar.querySelector(".tt-muted").textContent = `${result.reason || ""} ${result.winning_team_id ? `Winner: ${(p.teams || []).find(team => team.team_id === result.winning_team_id)?.display_name || "Winning team"}` : ""}`;
-    bar.querySelector("[data-lobby]").addEventListener("click", openLobby);
+    const next = bar.querySelector("[data-lobby]");
+    const dungeon = app.state.map?.dungeon;
+    if (dungeon) {
+      next.textContent = "Back to the dungeon";
+      next.onclick = () => location.assign(`/tabletop/dungeons?run=${enc(dungeon.id)}`);
+    } else next.addEventListener("click", openLobby);
     return;
   }
   const current = actorById(p.current_actor_id);

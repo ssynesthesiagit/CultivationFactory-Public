@@ -731,7 +731,11 @@ def create_app(
     from creation.quick import QuickBuilds
     from creation.routes import Creation, routes as creation_routes
 
+    from dungeons.run import routes as dungeon_routes
+
     app.state.creation = Creation(app.state)
+    app.state.factory_characters = combat_factory_characters
+    dungeon_routes(app)
     app.state.quick_builds = quick_builds = QuickBuilds(app.state.creation, settings.data_dir / "quick_builds")
     app.include_router(creation_routes(app.state.creation))
     leveling = Leveling(app.state.creation)
@@ -781,6 +785,10 @@ def create_app(
     # Last registered middleware runs first: compression must also cover stamped assets returned by
     # tabletop_revalidate, and loopback_security (registered last, below) surrounds both.
     app.add_middleware(GZipMiddleware, minimum_size=1000)
+
+    @app.get("/tabletop/dungeons", include_in_schema=False)
+    def dungeon_page():
+        return static_build.response_for("/tabletop/dungeons")
 
     @app.get("/tabletop", include_in_schema=False)
     def tabletop_page() -> Response:

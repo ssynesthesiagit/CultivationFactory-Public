@@ -1,4 +1,4 @@
-from story import atlas, dao, delves, gm, mortal, nearby, pace, roads
+from story import atlas, dao, delves, fight, gm, ground, mortal, nearby, pace, roads
 from tests.story_play import disciple, play
 
 CAVE = next(iter(delves.every("desert").values()))
@@ -149,3 +149,65 @@ def test_going_to_bed_beside_a_cave_is_a_night_in_the_dormitory(play, monkeypatc
     assert len(heard) == 1 and "I go back to my bed and lie down" in heard[0] and "down to the well" not in heard[0]
     assert "next" not in world.thing(who["player"])["data"]
     assert next(line for line in reversed(seen["lines"]) if line["kind"] == "gm")["data"]["choices"][0] == "I go down to the well."
+
+
+def test_uncharted_entrance_uses_the_town_and_keeps_the_same_floor(play):
+    who, scene = visiting(play)
+    entry = "Enter an uncharted dungeon"
+    assert any(entry in options for options in delves.view(scene)["sites"].values())
+    assert not scene.world.setting("dungeons")
+    entered = play.act(who, "Steps descend.", kind="delve", text=entry)["delves"]
+    plan = delves.generate(scene)
+    assert plan["level"] == scene.city["level"] and plan["style"] == "sand"
+    assert TITLE in delves.view(scene)["sites"]
+    assert entered["here"] == plan["rooms"][plan["entrance"]]["name"]
+    play.act(who, "Daylight.", kind="delve", text=delves.BACK)
+    again = play.act(who, "Steps descend.", kind="delve", text="Enter " + plan["title"])["delves"]
+    assert entered["rooms"] == again["rooms"]
+
+
+def test_uncharted_search_reveals_a_way_on_both_maps_and_a_find_only_once(play):
+    who, scene = visiting(play)
+    plan = delves.generate(scene, "a red kiln", seed="cinder")
+    title = plan["title"]
+    with scene.world.saving():
+        delves.act(scene, [], delves.OIL)
+        delves.act(scene, [], "Enter " + title)
+        crawl = delves.Crawl(scene, title)
+        room = next(r for r in plan["rooms"].values() if r["hidden"] and r["kind"] != "secret")
+        crawl.arrive([], room["name"])
+        scene.world.set(crawl.key, crawl.state)
+        crawl = delves.Crawl(scene, title)
+        crawl.ground()
+        door = room["hidden"][0]
+        other = plan["rooms"][room["exits"][door]]["name"]
+        assert other in crawl.page() and other not in str(delves.view(scene))
+        assert door not in delves.view(scene)["ways"] and door not in scene.place["data"]["ground"]["chamber"]["doors"]
+        delves.act(scene, [], delves.LOOK)
+        assert door in delves.view(scene)["ways"] and door in scene.place["data"]["ground"]["chamber"]["doors"]
+        assert other not in str(delves.view(scene))
+        stash = next(r for r in plan["rooms"].values() if r["stash"])
+        crawl = delves.Crawl(scene, title)
+        crawl.arrive([], stash["name"])
+        scene.world.set(crawl.key, crawl.state)
+        for _ in range(2):
+            delves.act(scene, [], delves.LOOK)
+        assert [item["name"] for item in scene.items(who["player"])].count(stash["stash"]) == 1
+
+
+def test_uncharted_watch_enters_the_fight_together_on_the_chamber_ground(play):
+    who, world = disciple(play)
+    scene = gm.Scene(world, who["party"], who["player"])
+    plan = delves.generate(scene, "kiln", seed="watch")
+    room = next(r for r in plan["rooms"].values() if r["kind"] == "battle" and "animal" in r["foes"][0])
+    with world.saving():
+        delves.act(scene, [], "Enter " + plan["title"])
+        crawl = delves.Crawl(scene, plan["title"])
+        crawl.arrive([], room["name"])
+        world.set(crawl.key, crawl.state)
+        delves.elapsed(scene, world.now)
+        lead = world.thing(scene.party["data"]["threat"]["who"])
+        fight.begins(scene, [[lead], scene.living], "blood")
+        company = [world.thing(key) for key in scene.party["data"]["fight"]["sides"][0]]
+        assert [one["data"]["beast"] for one in company] == [foe["build"] for foe in room["foes"]]
+        assert ground.now(world.thing(scene.place["id"]), scene.land, world.now)["plan"]["chamber"] == room["plan"]["chamber"]

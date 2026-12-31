@@ -1,0 +1,254 @@
+import {api, enc} from "./api.js";
+import {h, icon, signed} from "./dom.js";
+import {fighterPicker} from "./fighter-picker.js";
+import {canAddFighter} from "./limits.js";
+import {pictureOf} from "./gallery.js";
+import catalog from "../scene/catalog.json" with {type: "json"};
+
+const $ = id => document.getElementById(id);
+const base = "/api/tabletop/dungeons";
+const runUrl = id => `/tabletop/dungeons?run=${enc(id)}`;
+const fightUrl = id => `/tabletop?match=${enc(id)}`;
+const terrain = id => catalog.ground.find(row => row.id === id || row.aka?.includes(id));
+const status = {exploring: "Exploring", fighting: "In a fight", won: "Victory", lost: "Expedition ended"};
+const appearance = window.TianxiaAppearance;
+$("look").append(...appearance.STYLES.map(item => new Option(item.name, item.id)));
+$("look").value = appearance.current().style;
+$("look").onchange = () => appearance.setStyle($("look").value);
+appearance.onChange(() => { $("look").value = appearance.current().style; });
+
+async function load(path, body) {
+  const main = document.querySelector("main");
+  main.inert = true;
+  $("error").textContent = "";
+  try {
+    const data = await api(path, {body});
+    if (!data.id) return setup(data);
+    if (path === base) {
+      history.replaceState(null, "", runUrl(data.id));
+      window.scrollTo(0, 0);
+    }
+    if (body && data.match) return location.assign(fightUrl(data.match));
+    showRun(data);
+  } catch (error) {
+    $("error").textContent = error.message;
+    $("error").scrollIntoView({block: "nearest"});
+  } finally {
+    main.inert = false;
+  }
+}
+
+function choices(container, name, rows, selected) {
+  for (const row of rows) {
+    const choose = () => {
+      $(name + "Note").textContent = row.about;
+      if (row.color) document.body.style.setProperty("--stone", row.color);
+    };
+    $(container).append(h("label", {},
+      h("input", {type: "radio", name, value: row.id, checked: row.id === selected, onchange: choose}),
+      row.ground && h("span", {class: "sample", style: {"--stone": row.color,
+        "background-image": `url("${pictureOf(terrain(row.ground).file)}")`}}), row.name));
+    if (row.id === selected) choose();
+  }
+}
+
+function setup(data) {
+  $("setup").hidden = false;
+  $("seed").value = data.seed;
+  $("level").value = data.level;
+  choices("styles", "style", data.styles, data.style);
+  choices("difficulties", "difficulty", data.difficulties, "standard");
+  const fighters = new Map(data.fighters.map(row => [row.project_id, row]));
+  let party = data.party;
+  let choseLevel = false;
+  $("level").oninput = () => { choseLevel = true; };
+  function pick(index) {
+    fighterPicker.open({characters: data.fighters, teamName: "your party", mode: null, taken: new Set(party),
+      onPick({pid}) {
+        party[index++] = pid;
+        $("teams").value = "";
+        renderParty();
+        return index === party.length && canAddFighter(index);
+      }});
+  }
+  function renderParty(changed = true) {
+    if (changed && party.length && !choseLevel) {
+      const total = party.reduce((sum, id) => sum + fighters.get(id).cultivation_level, 0);
+      $("level").value = Math.max(1, Math.min(20, Math.round(total / party.length)));
+    }
+    $("fighters").replaceChildren(...party.map((id, index) => {
+      const face = h("button", {type: "button", class: "tt-slot-face", onclick: () => pick(index)});
+      fighterPicker.fillSlotFace(face, fighters.get(id), "your party");
+      const remove = h("button", {class: "tt-tool", type: "button", "aria-label": `Remove ${fighters.get(id).display_name}`,
+        onclick() { party.splice(index, 1); $("teams").value = ""; renderParty(); }}, icon("close"));
+      return h("div", {class: "row"}, face, remove);
+    }));
+    $("add").disabled = !canAddFighter(party.length);
+    $("enter").disabled = !party.length;
+  }
+  if (data.teams.length) {
+    $("teams").hidden = false;
+    $("teams").append(...data.teams.map(team => new Option(team.name, team.name)));
+    $("teams").onchange = () => {
+      const team = data.teams.find(row => row.name === $("teams").value);
+      if (!team) return;
+      party = team.members.map(row => row.pid).filter(id => fighters.has(id));
+      renderParty();
+    };
+  }
+  $("add").onclick = () => pick(party.length);
+  renderParty(false);
+  if (!fighters.size) {
+    $("add").replaceWith(h("a", {class: "tt-tool", href: "/create"}, "Create a fighter"));
+  }
+  $("setup").onsubmit = event => {
+    event.preventDefault();
+    const {style, difficulty} = Object.fromEntries(new FormData(event.target));
+    load(base, {style, difficulty, party, seed: $("seed").value, level: +$("level").value,
+      size: +$("size").value, auto: $("auto").checked});
+  };
+  if (data.runs.length) {
+    $("runs").href = "#saved";
+    $("runs").textContent = "Saved runs";
+    $("saved").hidden = false;
+    for (const run of data.runs) {
+      $("saved").append(h("a", {class: "row", href: runUrl(run.id)},
+        h("div", {}, h("b", {}, run.title),
+          h("div", {class: "tt-muted"}, `Level ${run.level} · ${run.difficulty} · Seed ${run.seed}`)),
+        h("span", {}, status[run.status], " ›")));
+    }
+  }
+}
+
+function member(row) {
+  const pools = Object.entries(row.pools).map(([name, value]) => `${name} ${value}`);
+  return h("a", {class: "member", href: `/tabletop/sheet?project=${enc(row.id)}`, target: "_blank"},
+    h("span", {class: "tt-face"}, row.portrait ? h("img", {src: row.portrait, alt: ""}) : row.name[0]),
+    h("div", {}, h("div", {class: "row"}, h("b", {}, row.name), h("span", {}, `${row.hp} / ${row.max} HP`)),
+      h("progress", {value: row.hp, max: row.max, "aria-label": "Health"}),
+      h("div", {class: "tt-muted"}, pools.join(" · ")),
+      row.used.length > 0 && h("div", {class: "tt-muted"}, "Spent · ", row.used.join(", "))));
+}
+
+function showRun(run) {
+  $("setup").hidden = true;
+  $("run").hidden = false;
+  $("runs").href = "/tabletop/dungeons";
+  $("runs").textContent = "Dungeons";
+  document.body.style.setProperty("--stone", run.color);
+  document.title = `${run.title} · Tianxia Table`;
+  $("title").textContent = run.title;
+  $("description").textContent = `${status[run.status]} · Level ${run.level} · ${run.difficulty} · Seed ${run.seed}`;
+  $("condition").replaceChildren(...run.party.map(member));
+  const here = run.rooms.find(room => room.id === run.here);
+  $("where").textContent = here.name;
+  $("story").textContent = run.text;
+  $("message").textContent = run.message;
+  const roll = run.roll;
+  $("roll").replaceChildren();
+  if (roll) {
+    $("roll").append(h("b", {class: roll.passed ? "passed" : "failed"}, roll.passed ? "Success" : "Failure"),
+      ` ${roll.skill} · d20 (${roll.kept}) ${signed(roll.bonus)} → ${roll.total} vs DC ${roll.dc}`);
+    if (roll.edge) $("roll").append(h("div", {}, `Rolled ${roll.dice.join(" and ")} with ${roll.edge}.`));
+    if (roll.gift) $("roll").append(h("div", {}, roll.gift));
+  }
+  $("loot").replaceChildren();
+  if (run.loot.length) $("loot").append(h("h3", {}, "Finds"), h("ul", {}, run.loot.map(item => h("li", {}, item))));
+  const act = action => load(`${base}/${enc(run.id)}/act`, {action});
+  if (run.match) {
+    $("actions").replaceChildren(h("a", {class: "tt-tool tt-primary", href: fightUrl(run.match)}, "Go on with the fight"));
+  } else {
+    $("actions").replaceChildren(...run.actions.map(action =>
+      h("button", {class: "tt-tool", onclick: () => act(action.id)}, action.label,
+        action.detail && h("small", {class: "tt-muted"}, action.detail))));
+  }
+  floorPlan(run, here, act);
+}
+
+function svg(tag, attrs, ...children) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+  node.append(...children);
+  return node;
+}
+
+// Draw only the rooms the party has seen. Each patch of floor uses the fight's own square coordinates.
+function floorPlan(run, here, act) {
+  const plan = $("plan");
+  const tile = terrain(run.ground);
+  const paper = svg("svg", {"aria-label": "Explored floor"});
+  const size = tile.squares;
+  paper.append(svg("defs", {},
+    svg("pattern", {id: "ground", patternUnits: "userSpaceOnUse", width: size, height: size},
+      svg("image", {href: pictureOf(tile.file), width: size, height: size * 2, preserveAspectRatio: "none"})),
+    svg("pattern", {id: "grid", patternUnits: "userSpaceOnUse", width: 1, height: 1},
+      svg("path", {d: "M1 0H0V1", fill: "none", stroke: "var(--cf-deep-text)", "stroke-opacity": .24, "stroke-width": .08}))));
+  const paths = svg("g", {});
+  paper.append(paths);
+  const directions = {North: [0,-1], East: [1,0], South: [0,1], West: [-1,0]};
+  const exits = Object.entries(here.exits);
+  function route(node, direction) {
+    const action = !run.match && run.actions.find(item => item.id === "go:" + direction);
+    if (!action) return;
+    node.setAttribute("class", "walk");
+    node.append(svg("title", {}, action.label));
+    node.onclick = () => act(action.id);
+  }
+  let current;
+  for (const room of run.rooms) {
+    const x = room.x * 38, y = room.y * 32, w = room.width, h = room.height;
+    const group = svg("g", {transform: `translate(${x - w / 2} ${y - h / 2})`});
+    const points = room.outline.join(" ");
+    const hereNow = room === here;
+    const floor = svg("g", {class: hereNow ? "here" : "seen"},
+      svg("polygon", {points, class: "wall"}), svg("polygon", {points, fill: "url(#grid)"}));
+    group.append(floor);
+    if (hereNow) current = group;
+    else route(group, exits.find(([, id]) => id === room.id)?.[0]);
+    for (const [direction, destination] of Object.entries(room.exits)) {
+      const [dx, dy] = directions[direction];
+      const door = dx ? w / 2 : h / 2;
+      const end = destination ? (dx ? 19 : 16) : door + 4;
+      const passage = svg("g", {transform: `translate(${x} ${y}) rotate(${Math.atan2(dy, dx) * 180 / Math.PI})`},
+        svg("path", {class: "tunnel", d: `M${door - 1} 0H${end}`}),
+        svg("path", {class: "edge", d: `M${door - 1} -1.5H${end} M${door - 1} 1.5H${end}`}));
+      if (!destination) {
+        passage.append(svg("path", {class: "arrow", d: `M${end - 2.6} -1.1l1.4 1.1 -1.4 1.1`}));
+        if (hereNow) route(passage, direction);
+      }
+      paths.append(passage);
+      floor.append(svg("path", {class: "tunnel", d: `M${w / 2 + dx * (door - 1)} ${h / 2 + dy * (door - 1)}l${dx * 2} ${dy * 2}`}));
+    }
+    for (const [x, y] of room.cover) floor.append(svg("rect", {x, y, width: 1, height: 1, class: "cover"}));
+    for (const [x, y] of room.hazards) floor.append(svg("path", {class: "hazard", d: `M${x} ${y + 1}l.5 -1 .5 1z`}));
+    const lines = [""];
+    for (const word of room.name.split(" ")) {
+      if (lines.at(-1).length + word.length > 17) lines.push("");
+      lines[lines.length - 1] = (lines.at(-1) + " " + word).trim();
+    }
+    if (hereNow) lines.unshift("◆ You");
+    lines.forEach((line, i) => floor.append(svg("text", {x: w / 2, y: h / 2 + .65 + (i - (lines.length - 1) / 2) * 2.4}, line)));
+    paper.append(group);
+  }
+  plan.replaceChildren(paper);
+  const bounds = paper.getBBox(), width = bounds.width + 5, height = bounds.height + 5;
+  paper.setAttribute("viewBox", `${bounds.x - 2.5} ${bounds.y - 2.5} ${width} ${height}`);
+  paper.style.setProperty("--width", `${width * 7.8}px`);
+  paper.style.setProperty("--height", `${height * 7.8}px`);
+  function center() {
+    const box = current.getBoundingClientRect(), frame = plan.getBoundingClientRect();
+    plan.scrollBy(box.x + box.width / 2 - frame.x - frame.width / 2, box.y + box.height / 2 - frame.y - frame.height / 2);
+  }
+  $("position").textContent = "◆ " + here.name;
+  $("fit").onclick = () => {
+    const fit = plan.classList.toggle("fit");
+    $("fit").setAttribute("aria-pressed", String(fit));
+    $("fit").textContent = fit ? "Follow party" : "Fit map";
+    center();
+  };
+  center();
+}
+
+const run = new URLSearchParams(location.search).get("run");
+load(run ? `${base}/${enc(run)}` : base);
+window.addEventListener("pageshow", event => { if (event.persisted) location.reload(); });

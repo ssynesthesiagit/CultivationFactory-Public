@@ -3,7 +3,8 @@ from functools import lru_cache
 from random import Random
 import re
 
-from . import atlas, bands, beasts, danger, hidden, insight, mortal, roads, standing, treasures
+from . import atlas, bands, beasts, danger, hidden, insight, mortal, roads, standing, treasures, uncharted
+from .uncharted import generate
 
 BACK, OUT, LOOK, ON = "Back the way you came", "All the way out", "Search the chamber", "Try to get through"
 OIL, SIDE = "Buy lamp oil", "Follow the thin draught"
@@ -110,18 +111,26 @@ def lamps(scene):
 
 def nearby(scene):
     caves = every(scene.land["key"])
-    if not caves or here(scene) or scene.stays or scene.leads or not standing.of(scene):
+    if here(scene) or scene.stays or scene.leads or not standing.of(scene):
         return []
     near = atlas.near(scene, atlas.spot(scene)) | atlas.near(scene)
-    return [c for c in caves.values() if c["town"] in near or c["house"] == scene.land["sect"] and standing.home(scene)]
+    sites = [c for c in caves.values() if c["town"] in near or c["house"] == scene.land["sect"] and standing.home(scene)]
+    generated = uncharted.sites(scene)
+    return sites + (generated or ([uncharted.NEW] if scene.city else []))
 
 
 class Crawl:
     def __init__(self, scene, title):
         self.scene, self.world, self.land = scene, scene.world, scene.land["key"]
-        self.cave = every(self.land)[title]
         self.key, self.name = "delve " + title, scene.place["name"]
-        self.rooms, self.rounds = net(self.world.seed, self.land, title)
+        if title in every(self.land):
+            self.cave = every(self.land)[title]
+            self.rooms, self.rounds = net(self.world.seed, self.land, title)
+        elif title == uncharted.NEW["title"]:
+            self.cave, self.rooms, self.rounds = uncharted.NEW, {}, {}
+        else:
+            self.cave = uncharted.entrance(title, self.world.setting("dungeons")[title])
+            self.rooms, self.rounds = uncharted.net(*self.cave["recipe"])
         self.state = self.world.setting(self.key, dict(places={}, opened=[], searched=[], people={}, dead={}, moved={}, jobs={}, trails=[]))
         self.room = self.rooms.get(self.name, {})
         self.floor = self.cave["floors"][self.room.get("floor", 1) - 1]
@@ -149,12 +158,14 @@ class Crawl:
         return [name for name, place in self.state["places"].items() if place in met]
 
     def paths(self, name):
+        known = self.state["searched"] + self.state.get("revealed", [])
         return {to: way for to, way in self.rooms[name]["ways"].items()
-                if way[3] != "secret" or name in self.state["searched"] or to in self.state["searched"]}
+                if way[3] != "secret" or name in known or to in known}
 
     def meet(self, since):
         scene, world, state = self.scene, self.world, self.state
         now, place = world.now // 60, scene.place["id"]
+        company = []
         for key, one in self.rounds.items():
             if key in state["dead"] or one["floor"] != self.room["floor"]:
                 continue
@@ -166,20 +177,42 @@ class Crawl:
                 if present and who != scene.party["data"].get("threat", {}).get("who"):
                     world.change(who, place=None)
                 continue
-            if present:
+            if present and "foe" not in one:
                 continue
             animal = one["animal"]
             if not who:
-                data, name, about = dict(level=one["level"], patrol=key), key, one["about"]
-                if animal:
+                data, name, about, gear = dict(level=one["level"], patrol=key), key, one["about"], []
+                if "foe" in one:
+                    name = one["foe"]["name"]
+                    gear = uncharted.outfit(world, one["foe"], data)
+                elif animal:
                     dice = Random(f"{world.seed} {key}")
                     data.update(beast=dict(animal=animal, cl=min(20, one["level"]), seed=dice.randrange(10**6)), eats=beasts.kind(animal)["eats"])
                     trait, detail = dice.choice(beasts._lines("Odd")).split(" | ")  # to tell it from the others of its kind
                     name, about = beasts._called(world, data["beast"], self.name, trait), f"{about} What marks this one: {detail}."
                 who = state["people"][key] = world.add("person", name, about, region=self.land, data=data)
-            world.change(who, place=place)
-            if animal and beasts.kind(animal)["eats"] == "m" and not {"fight", "threat"} & scene.party["data"].keys():
+                for item in gear:
+                    treasures.lay(world, item, who, self.land)
+            if not present:
+                world.change(who, place=place)
+            if "foe" in one:
+                if not present or scene.began["id"] != place:
+                    company.append(who)
+            elif animal and beasts.kind(animal)["eats"] == "m" and not {"fight", "threat"} & scene.party["data"].keys():
                 scene.party["data"]["threat"] = danger.comes(scene, dict(who=who, now=True, wants=one["about"]))
+
+        if company and not {"fight", "threat"} & scene.party["data"].keys():
+            scene.party["data"]["threat"] = {"who": company[0], "with": company[1:], "now": True, "wants": world.thing(company[0])["about"]}
+
+    def ground(self):
+        place = self.scene.place
+        if "ground" in self.room:
+            plan = self.room["ground"]
+            doors = [way[0] for way in self.paths(self.name).values()]
+            ground = plan | {"chamber": plan["chamber"] | {"doors": doors}}
+            if place["data"].get("ground") != ground:
+                place["data"]["ground"] = ground
+                self.world.change(place["id"], data=place["data"])
 
     def arrive(self, marks, name):
         scene, places = self.scene, self.state["places"]
@@ -206,6 +239,8 @@ class Crawl:
             if self.name in s["searched"] and piece in self.cave:
                 lines.append("Known to you alone. " + self.cave[piece])
         paths = self.paths(self.name)
+        if "ground" in r:
+            lines.extend(uncharted.facts(self, paths))
         lines.append(WAYS.format(ways=" ".join(way[0] for way in paths.values())))
         lines += list(dict.fromkeys(one["trace"] for key, one in self.rounds.items() if key not in s["dead"] and self.position(key, self.world.now // 60) in paths))
         return " ".join(" ".join(lines).split()[:240])
@@ -316,6 +351,15 @@ class Crawl:
             if name in s["searched"]:
                 return "They have already searched here."
             s["searched"].append(name)
+            if "ground" in r:
+                if "reveals" in r:
+                    s.setdefault("revealed", []).append(r["reveals"])
+                self.ground()
+                for item in (r["stash"], r["find"] if "Stop" not in r else ""):
+                    if item:
+                        gift = treasures.made(dict(kind="lot", name=item, text=r["See"], value_gt=roads.grade(self.floor)))
+                        scene.hand(marks, self.world.thing(treasures.lay(self.world, gift, scene.place["id"], self.land)), hero)
+                        clue += " They find " + item + "."
             return hidden.LOOK + " " + clue
         if choice.startswith("End ") and "end" not in s:
             s["end"] = int(choice[4:])
@@ -370,6 +414,10 @@ def view(scene):
             paths, depth = crawl.paths(name), crawl.rooms[name]["floor"]
             ways = {to: "open" if sorted([name, to]) in s["trails"] else "untried" for to in paths if to in walked}
             rooms.append(dict(name=name, depth=depth, side=crawl.cave["floors"][depth-1]["name"], ways=ways, unknown=len(paths)-len(ways)))
+        if "recipe" in crawl.cave:
+            for room in rooms:
+                room["depth"] = crawl.rooms[room["name"]]["y"]
+            rooms.sort(key=lambda r: crawl.rooms[r["name"]]["x"])
         return dict(title=title, here=crawl.name, rooms=rooms, oil=oil, ways={k: to if k in (BACK, OUT) or to in walked else "" for k, to in crawl.choices().items() if k != ON})  # whoever goes on tries what bars the way
     sites = {c["title"]: Crawl(scene, c["title"]).choices() for c in nearby(scene)}
     guide = hidden.SHORT if sites and not scene.out and atlas.read(scene.land["key"], "deep").keys() - scene.world.setting("found", {}).keys() else ""
@@ -403,6 +451,8 @@ def act(scene, marks, choice):
     title = here(scene) or next((c["title"] for c in nearby(scene) if choice in Crawl(scene, c["title"]).choices()), None)
     if not title:
         return ""
+    if title == uncharted.NEW["title"]:
+        title = generate(scene)["title"]
     crawl = Crawl(scene, title)
     told = crawl.act(marks, choice)
     crawl.progress()
@@ -421,6 +471,7 @@ def elapsed(scene, since):
             left -= use
             item["data"]["oil"] -= use
             scene.world.change(item["id"], data=item["data"], state="" if item["data"]["oil"] else "gone")
+        crawl.ground()
         crawl.meet(since // 60 if scene.place == scene.began else scene.world.now // 60)
         crawl.progress()
         scene.world.set(crawl.key, crawl.state)
