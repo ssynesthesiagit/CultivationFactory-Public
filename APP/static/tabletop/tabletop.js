@@ -37,7 +37,7 @@ import {objectOn, tableObjectTokens} from "./object-presentation.js?v=afterimage
 import {createPrefightRow, renderPrefightList} from "./prefight_row.js?v=variants25-l40";
 import {automaticTurn} from "./automatic-turn.js";
 import {createFightStream} from "./fight-stream.js";
-import {controlOf, isModelSeat, modelOwner, pickerHtml, playedByHtml, providerLabel, serverDriving, styleHtml, styleToSend, MODEL_PREFIX, setupControlHtml, splitSetupControl, refreshSetupControl} from "./seats.js?v=mixed-1";
+import {controlOf, isModelSeat, modelOwner, pickerHtml, playedByHtml, providerLabel, serverDriving, styleHtml, styleToSend, MODEL_PREFIX, savePlayer, setupControlHtml, splitSetupControl, refreshSetupControl} from "./seats.js?v=mixed-1";
 import {createProviderList} from "./provider-list.js";
 import {fightSummaryHtml, summaryAutoOpen} from "./fight-summary.js?v=tablelook1";
 import {canAddFighter, MAX_FIGHTERS_PER_SIDE} from "./limits.js?v=r25";
@@ -1410,6 +1410,7 @@ function openSeatPicker(actorId) {
     apply.disabled = true;
     try {
       await api(`/api/tabletop/matches/${enc(app.matchId)}/seat`, {body: {actor_id: actorId, control: "MODEL", provider_id: chosen, style}});
+      app.playerChanged?.(actorId, MODEL_PREFIX + chosen);
       dialog.close();
       toast(`${actor.display_name} is now played by ${providerLabel(app.providers, chosen)}.`);
       await loadSeats();
@@ -3453,6 +3454,7 @@ async function setControl(actorId, mode) {
     } else {
       await api(`/api/combat/matches/${enc(app.matchId)}/controller-mode`, {body: {actor_id: actorId, controller_mode: mode}});
     }
+    app.playerChanged?.(actorId, mode);
     toast(`${actorById(actorId)?.display_name} is now played by ${PLAYERS[mode]}.`);
     await refresh();
     // A fighter handed to Local AI on its current turn should not wait for Play
@@ -4181,6 +4183,14 @@ async function buildFightBuilder() {
   teams.className = "tt-teams";
   const sides = [];
   const teamBars = [];
+  app.playerChanged = (actorId, mode) => {
+    const row = characters.find(row => FACTORY + row.project_id === actorId);
+    if (!row) return;
+    row.who_plays = mode;
+    for (const slot of sides.flatMap(side => side.slots)) {
+      if (slot.who.value === row.project_id) slot.control.value = mode;
+    }
+  };
   // Once the line-up stands for a moment the server builds its fighters, so Start finds them ready.
   let lineupTimer = null;
   const lineupChanged = () => {
@@ -4245,6 +4255,10 @@ async function buildFightBuilder() {
       const buffs = document.createElement("div");
       buffs.className = "tt-prefight";
       const entry = {who, control, slot, prefight: null, side};
+      control.addEventListener("change", () => {
+        const row = characters.find(row => row.project_id === who.value);
+        if (row) savePlayer(row, control.value).catch(error => toast(error.message, true));
+      });
       entry.showWho = () => fighterPicker.fillSlotFace(face, characters.find(row => row.project_id === who.value), title);
       entry.drop = () => { side.slots.splice(side.slots.indexOf(entry), 1); slot.remove(); updateAddButton(); };
       remove.addEventListener("click", () => { if (side.slots.length > 1 || optional) entry.drop(); else { who.value = ""; entry.showWho(); loadPrefight(entry, buffs); } updatePresetSaveButtons(side); side.changed(); });
@@ -4271,9 +4285,15 @@ async function buildFightBuilder() {
           if (!target) target = addSlot();
           if (!target) return false;
           const prior = target.control.value;
-          applyPick(target, pick);
-          // Picking AI again preserves the computer player or installed model chosen for this slot.
-          if (pick.mode === "LOCAL_AUTO" && (prior.startsWith(MODEL_PREFIX) || prior in COMPUTER_PLAYERS)) target.control.value = prior;
+          const row = characters.find(row => row.project_id === pick.pid);
+          const changing = target.who.value && target.who.value !== pick.pid;
+          let mode = pick.mode;
+          if (!pick.override && row?.who_plays) mode = row.who_plays;
+          else if (!pick.override && changing) mode = index === 0 ? "MANUAL" : "LOCAL_AUTO";
+          else if (mode === "LOCAL_AUTO" && !changing && (prior.startsWith(MODEL_PREFIX) || prior.startsWith("LOCAL_"))) mode = prior;
+          applyPick(target, {...pick, mode});
+          if (!target.control.value) target.control.value = "LOCAL_AUTO";
+          if (pick.override) target.control.dispatchEvent(new Event("change"));
           target = null;
           return canAddFighter(side.slots.length);
         },
@@ -4409,13 +4429,6 @@ async function buildFightBuilder() {
     if (!pendingSetup && (!picked[0].length || !picked[1].length)) return toast("Choose at least one fighter for each team.", true);
     const all = picked.flat().map(row => row.pid);
     if (!pendingSetup && new Set(all).size !== all.length) return toast("A character can only be in a fight once.", true);
-    const modes = Object.fromEntries(picked.flat().map(row => {
-      const control = splitSetupControl(row.mode);
-      return [FACTORY + row.pid, control.provider ? "MANUAL" : control.mode];
-    }));
-    const modelSeats = picked.flat().map(row => ({actor_id: FACTORY + row.pid, provider_id: splitSetupControl(row.mode).provider,
-      name: characters.find(character => character.project_id === row.pid)?.display_name || "This fighter"}))
-      .filter(row => row.provider_id);
     // Buffs cast before the fight: the checklist's picks; a fighter whose list did not load gets the AI's.
     const prefight = Object.fromEntries(sides.flatMap(side => side.slots.filter(slot => slot.who.value && slot.prefight)
       .map(slot => [FACTORY + slot.who.value, serializePrefight(slot)])));
@@ -4424,13 +4437,15 @@ async function buildFightBuilder() {
       if (!pendingSetup) {
         const view = await api("/api/combat/factory-matches", {body: {
           project_ids: picked[0].map(row => row.pid), opponent_actor_ids: picked[1].map(row => FACTORY + row.pid), neutral_actor_ids: picked[2].map(row => FACTORY + row.pid),
-          control_modes: modes, display_name: name.value.trim() || null, arena_id: mapSelect.value || null, light: lightSelect.value || null, prefight,
+          who_plays: Object.fromEntries(picked.flat().map(row => [row.pid, row.mode])), defer_seats: true,
+          display_name: name.value.trim() || null, arena_id: mapSelect.value || null, light: lightSelect.value || null, prefight,
           fight_rules: ruleChecks.filter(box => box.checked).map(box => box.value),
           surprised: picked.flatMap((team, index) => sides[index].surprised.checked ? team.map(row => FACTORY + row.pid) : []),
-          computer_players: Object.fromEntries(picked.flat().filter(row => row.mode in COMPUTER_PLAYERS)
-            .map(row => [FACTORY + row.pid, COMPUTER_PLAYERS[row.mode]])),
           computer_skill: skillSelect.value === "personal" ? {} : Object.fromEntries(all.map(pid => [FACTORY + pid, Number(skillSelect.value)])),
         }});
+        const modelSeats = Object.entries(view.model_seats || {}).map(([actor_id, provider_id]) => ({
+          actor_id, provider_id, name: characters.find(row => FACTORY + row.project_id === actor_id)?.display_name || "This fighter",
+        }));
         pendingSetup = {matchId: view.match_id, modelSeats, resolved: new Set()};
       }
       const setup = pendingSetup;
@@ -4499,7 +4514,6 @@ const FIGHT_LIGHTS = {
 };
 
 // Who plays, and how well: combat/computer_players.py. The levels count from 1.
-const COMPUTER_PLAYERS = {LOCAL_AUTO: "mixed", LOCAL_TACTICS: "tactics", LOCAL_DAOHEART: "daoheart"};
 const COMPUTER_SKILLS = [
   ["1 · Common", "Thinks of a move or two, often picks the wrong one and does not look after its friends."],
   ["2 · Trained", "Thinks of a few good moves and still misjudges many."],

@@ -2631,9 +2631,12 @@ def serialized_write(method):
     return wrapper
 
 
+FIGHTER_ID = re.compile(r"[0-9a-z_.-]{8,64}")
+
+
 def fighter_file(root: Path, project_id: str, suffix: str) -> Path:
     """The file kept under ``root`` for a character or a creature; its id comes from the address of a page."""
-    if not re.fullmatch(r"[0-9a-z_.-]{8,64}", project_id or ""):
+    if not FIGHTER_ID.fullmatch(project_id or ""):
         raise TabletopError("CHARACTER_UNKNOWN", "Unknown character.", 404)
     return root / f"{project_id}{suffix}"
 
@@ -2670,11 +2673,17 @@ class ButtonStore:
         normalized["summons"] = current.get("summons") or {}
         if current.get("display_name"):
             normalized["display_name"] = current["display_name"]
-        for key in ("advancement", "notes_undo", "token_look", "token_circle", "left_behind", "attuned"):
+        for key in ("advancement", "notes_undo", "token_look", "token_circle", "left_behind", "attuned", "who_plays"):
             if current.get(key):
                 normalized[key] = current[key]
         _atomic_write(self._path(project_id), (json.dumps(normalized, indent=1) + "\n").encode("utf-8"))
         return normalized
+
+    @serialized_write
+    def save_player(self, project_id: str, choice: str) -> None:
+        current = self.get(project_id)
+        current["who_plays"] = choice
+        _atomic_write(self._path(project_id), (json.dumps(current, indent=1) + "\n").encode("utf-8"))
 
     @serialized_write
     def save_attunement(self, project_id: str, keys: list[str] | None) -> None:

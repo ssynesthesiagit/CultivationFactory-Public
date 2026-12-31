@@ -109,7 +109,12 @@ async function harness({providers = [{id: 'model', label: 'Helpful model'}], fai
       if (url.endsWith('combat/creatures')) return {kinds: [], made: []};
       if (url.endsWith('/maps')) return {maps: [], fight_rules: {"east_wind": "Eastward gale", "ring_out": "Ring out"}, builtin: []};
       const body = options?.body;
-      if (url.endsWith('factory-matches')) { calls.push(['create', clone(body)]); creates++; return {match_id: 'new'}; }
+      if (url.endsWith('factory-matches')) {
+        calls.push(['create', clone(body)]); creates++;
+        const model_seats = Object.fromEntries(Object.entries(body.who_plays)
+          .filter(([, mode]) => mode.startsWith(MODEL_PREFIX)).map(([pid, mode]) => ['actor:factory.' + pid, mode.slice(MODEL_PREFIX.length)]));
+        return {match_id: 'new', model_seats};
+      }
       if (url.endsWith('/playback')) {
         if (faults.failPause && body.paused) throw Error('Could not pause playback');
         if (faults.failRelease && !body.paused) throw Error('Could not release playback');
@@ -187,7 +192,7 @@ test('all model seats are installed while paused, before the table opens', async
   const h = await harness({deferred});
   h.sides.forEach(side => {side.slots[0].control.value = 'MODEL:model';});
   const creating = h.create.click(); await settle();
-  assert.deepEqual(h.calls[0][1].control_modes, {'actor:factory.a': 'MANUAL', 'actor:factory.b': 'MANUAL'});
+  assert.deepEqual(h.calls[0][1].who_plays, {a: 'MODEL:model', b: 'MODEL:model'});
   assert.deepEqual(h.calls.slice(1), [['pause', true], ['seat', 'actor:factory.a'], ['seat', 'actor:factory.b']]);
   assert.equal(h.sequence(), 0);
   assert.equal(h.create.disabled, true);
@@ -201,7 +206,7 @@ test('seat failure names the fighter and leaves that fighter in player control',
   const h = await harness({failSeat: 'actor:factory.b'});
   h.sides.forEach(side => {side.slots[0].control.value = 'MODEL:model';});
   await h.create.click();
-  assert.equal(h.calls[0][1].control_modes['actor:factory.b'], 'MANUAL');
+  assert.equal(h.calls[0][1].who_plays.b, 'MODEL:model');
   assert.equal(h.seats['actor:factory.b'], undefined);
   assert.match(h.notices[0], /Bob.*You now play Bob/);
   assert.equal(h.calls.at(-1), 'open');
@@ -332,7 +337,7 @@ test('when every model seat fails all model fighters stay manual and playback is
   h.sides[0].slots[0].control.value = 'MODEL:model';
   await h.create.click();
   assert.equal(Object.keys(h.seats).length, 0);
-  assert.equal(h.calls[0][1].control_modes['actor:factory.a'], 'MANUAL');
+  assert.equal(h.calls[0][1].who_plays.a, 'MODEL:model');
   assert.deepEqual(h.calls.slice(-3), [['pause', false], 'close', 'open']);
   assert.match(h.notices[0], /You now play Alice/);
 });
@@ -350,7 +355,7 @@ for (const [store, removed] of [['team', false], ['team', true], ['preset', fals
     await bar.querySelector(`[data-${store}-load]`).click();
     assert.equal(side.slots[0].control.value, removed ? 'LOCAL_AUTO' : 'MODEL:model');
     await h.create.click();
-    assert.equal(h.calls[0][1].control_modes['actor:factory.a'], removed ? 'LOCAL_AUTO' : 'MANUAL');
+    assert.equal(h.calls[0][1].who_plays.a, removed ? 'LOCAL_AUTO' : 'MODEL:model');
     assert.equal(Boolean(h.seats['actor:factory.a']), !removed);
   });
 }
@@ -359,15 +364,15 @@ test('re-picking keeps a model on AI selection and respects an explicit You sele
   const h = await harness(), entry = h.sides[0].slots[0];
   entry.control.value = 'MODEL:model';
   const face = entry.slot.children.find(child => child.className === 'tt-slot-face');
-  face.click(); h.picker.at(-1).onPick({project_id: 'a', mode: 'LOCAL_AUTO'});
+  face.click(); h.picker.at(-1).onPick({pid: 'a', mode: 'LOCAL_AUTO'});
   assert.equal(entry.control.value, 'MODEL:model');
-  face.click(); h.picker.at(-1).onPick({project_id: 'a', mode: 'MANUAL'});
+  face.click(); h.picker.at(-1).onPick({pid: 'a', mode: 'MANUAL'});
   assert.equal(entry.control.value, 'MANUAL');
 });
 
 test('no-model setup retains You/AI modes and makes no seat or playback requests', async () => {
   const h = await harness({providers: []}); await h.create.click();
-  assert.deepEqual(h.calls[0][1].control_modes, {'actor:factory.a': 'MANUAL', 'actor:factory.b': 'LOCAL_AUTO'});
+  assert.deepEqual(h.calls[0][1].who_plays, {a: 'MANUAL', b: 'LOCAL_AUTO'});
   assert.deepEqual(h.calls.slice(1), ['close', 'open']);
 });
 

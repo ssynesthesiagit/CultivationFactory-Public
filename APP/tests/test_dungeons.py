@@ -37,7 +37,7 @@ def test_fight_uses_the_room_the_party_walked_into():
 
 
 def test_only_found_doors_reach_the_page_and_the_search_survives_reload(tmp_path, monkeypatch):
-    table = SimpleNamespace(token_urls=lambda ids: {"one": "scout.png"})
+    table = SimpleNamespace(buttons=SimpleNamespace(get=lambda pid: {}), token_urls=lambda ids: {"one": "scout.png"})
     state = SimpleNamespace(combat=SimpleNamespace(userdata_root=tmp_path), agent_seats=SimpleNamespace(table=table))
     hero = dict(id="one", name="Scout", body=dict(hp=12, level=3, skills={"Perception": 7}, scores=dict.fromkeys(run.mortal.ABILITIES, 16), pools={}), data={})
     monkeypatch.setattr(run, "_hero", lambda combat, pid: hero)
@@ -106,13 +106,50 @@ def test_a_drawn_fight_sends_the_party_back_a_room(tmp_path, monkeypatch):
     held = next(r for r in floor["rooms"].values() if r["foes"])
     before = next(k for d, k in held["exits"].items() if d not in held["hidden"])
     hero = dict(id="one", name="Scout", portrait="", body=dict(hp=12, level=3, skills={}, scores=dict.fromkeys(run.mortal.ABILITIES, 10), pools={}), data={"project": "one"})
-    saved = dict(id="r", style="kiln", seed="glow", level=3, size=7, difficulty="standard", auto=True, party=[hero], status="fighting", match="m",
+    saved = dict(id="r", style="kiln", seed="glow", level=3, size=7, difficulty="standard", party=[hero], status="fighting", match="m",
                  seen=[before, held["id"]], here=held["id"], cover={}, searched=[], opened=[], rested=[], solved=[], loot=[], roll=None, message="")
     result = SimpleNamespace(winning_team_id=None, reason="Maximum round limit reached.")
     engine = SimpleNamespace(state=SimpleNamespace(actors={}, terminal_result=result))
     state = SimpleNamespace(combat=SimpleNamespace(userdata_root=tmp_path, _load_session=lambda match: SimpleNamespace(engine=engine)))
+    state.agent_seats = SimpleNamespace(table=SimpleNamespace(buttons=SimpleNamespace(get=lambda pid: {})))
     monkeypatch.setattr(run.arena, "over", lambda combat, match: True)
     run._save(state, saved)
     page = run.view(state, "r")
     assert (page["here"], page["status"], page["match"]) == (before, "exploring", None)
     assert any(a["id"].startswith("go:") and run._doors(saved, floor["rooms"][before])[a["id"][3:]] == held["id"] for a in page["actions"])
+
+
+def test_each_room_uses_the_partys_current_players_and_leaves_foes_to_the_ai(tmp_path, monkeypatch):
+    from agent_seats import SeatRunner
+    from tests.test_hunt5_player_choices import PLAYER, fixture
+
+    combat, table, mid, *_ = fixture(tmp_path, "TAL_FLOWING_RIVER_FLOWING_RESPONSE", melee_attack=True)
+    state = SimpleNamespace(agent_seats=SeatRunner(table, background=False))
+    table.buttons.save_player("scout-02", "LOCAL_TACTICS")
+    party = [dict(id=pid, body=dict(level=3, hp=20, pools={}), data={"project": pid}) for pid in ("h5-player", "scout-02")]
+    expedition = dict(id="test", seed="glow", party=party, opened=[], cover={})
+    rooms = [r for r in generate("kiln", "glow", 3, 14)["rooms"].values() if r["foes"] and all("build" in f for f in r["foes"])]
+    matches = []
+    monkeypatch.setattr(combat, "create_factory_match", lambda **kwargs: matches.append(kwargs) or {"match_id": mid})
+    run._fight(state, expedition, rooms[0])
+    scout = run.arena.actor(party[1])
+    assert matches[0]["control_modes"] == {PLAYER: "MANUAL", scout: "LOCAL_AUTO"}
+    assert matches[0]["computer_players"] == {scout: "tactics"}
+    assert matches[0]["opponent_actor_ids"] == [f"actor:factory.guest-{foe['seed']}" for foe in rooms[0]["foes"]]
+
+    table.control(mid, actor_id=PLAYER, controller_mode="SUGGESTED")
+    run._fight(state, expedition, rooms[1])
+    assert matches[1]["control_modes"] == {PLAYER: "SUGGESTED", scout: "LOCAL_AUTO"}
+
+
+def test_a_model_gets_a_manual_slot_and_its_own_seat_before_play(tmp_path):
+    from agent_seats import SeatRunner
+
+    requests = []
+    combat = SimpleNamespace(create_factory_match=lambda **kw: requests.append(kw) or {"match_id": "room"})
+    runner = SeatRunner(SimpleNamespace(combat=combat), background=False)
+    runner.set_paused = lambda mid, paused: requests.append(paused)
+    runner.set_seat = lambda *seat: requests.append(seat)
+    runner.start_fight({"scout-01": "MODEL:local"})
+    assert requests == [{"control_modes": {"actor:factory.scout-01": "MANUAL"}, "computer_players": {}},
+                        True, ("room", "actor:factory.scout-01", "MODEL", "local"), False]

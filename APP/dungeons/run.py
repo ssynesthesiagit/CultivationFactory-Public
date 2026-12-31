@@ -81,16 +81,19 @@ def start(state, options):
     if not all(options.get(k) for k in ("party", "level", "style", "seed")):
         defaults = lobby(state)
         options = {**options, **{k: defaults[k] for k in ("party", "level", "style", "seed") if not options.get(k)}}
-    portraits = state.agent_seats.table.token_urls(options["party"])
+    table = state.agent_seats.table
+    for pid, choice in options.get("who_plays", {}).items():
+        table.buttons.save_player(pid, choice)
+    portraits = table.token_urls(options["party"])
     run = dict(id=token_hex(8), style=options["style"], seed=options["seed"], level=options["level"],
-               size=options.get("size", 10), difficulty=options.get("difficulty", "standard"), auto=options.get("auto", False),
+               size=options.get("size", 10), difficulty=options.get("difficulty", "standard"),
                party=[dict(_hero(state.combat, pid), portrait=portraits.get(pid)) for pid in options["party"]], status="exploring", match=None,
                seen=[], cover={}, searched=[], opened=[], rested=[], solved=[], loot=[], roll=None, message="")
     floor = _floor(run)
     run["here"] = floor["entrance"]
     run["seen"].append(run["here"])
     _save(state, run)
-    return _show(run, floor)
+    return _show(state, run, floor)
 
 
 def _doors(run, room):
@@ -129,10 +132,11 @@ def _fight(state, run, room):
     run["cover"][room["id"]] = [[int(p["x"]), int(p["y"])] for p in board["props"]]
     field = to_battlefield(board)
     field["tabletop"]["dungeon"] = dict(id=run["id"], room=room["name"])
-    match = state.combat.create_factory_match(
+    match = state.agent_seats.start_fight(
+        who_plays={h["id"]: _player(state, h) for h in run["party"] if arena.actor(h) in starts},
         project_ids=[h["id"] for h in run["party"] if arena.actor(h) in starts], opponent_actor_ids=list(guests),
         starts=starts, guests=guests, battlefield=field, more_fights=True, display_name=room["name"],
-        match_seed=f'{run["seed"]}-{room["id"]}', control_modes={} if run["auto"] else {aid: "MANUAL" for aid in starts})
+        match_seed=f'{run["seed"]}-{room["id"]}')
     run.update(status="fighting", match=match["match_id"])
 
 
@@ -158,7 +162,7 @@ def view(state, key):
             run.update(status="won", message="The keeper falls. You have won the dungeon.")
             run["loot"].append(floor["rooms"][run["here"]]["find"])
         _save(state, run)
-    return _show(run, floor)
+    return _show(state, run, floor)
 
 
 def _best(run, skill):
@@ -193,7 +197,7 @@ def act(state, key, action):
     floor = _floor(run)
     room = floor["rooms"][run["here"]]
     if action not in {a["id"] for a in _actions(run, room)}:
-        return _show(run, floor)
+        return _show(state, run, floor)
     run.update(message="", roll=None)
     move, _, what = action.partition(":")
     if move == "go":
@@ -229,7 +233,7 @@ def act(state, key, action):
             if not any(map(mortal.hp, run["party"])):
                 run["status"] = "lost"
     _save(state, run)
-    return _show(run, floor)
+    return _show(state, run, floor)
 
 
 def _actions(run, room):
@@ -251,7 +255,11 @@ def _actions(run, room):
     return actions
 
 
-def _show(run, floor):
+def _player(state, hero):
+    return state.agent_seats.table.buttons.get(hero["id"]).get("who_plays", "MANUAL")
+
+
+def _show(state, run, floor):
     rooms = []
     for key in run["seen"]:
         r = floor["rooms"][key]
@@ -259,7 +267,7 @@ def _show(run, floor):
         ch = r["plan"]["chamber"]
         rooms.append(dict(id=key, name=r["name"], x=r["x"], y=r["y"], width=w, height=h, outline=ch["outline"],
                           cover=run["cover"].get(key, ch["cover"]), hazards=ch["hazards"], exits={d: k if k in run["seen"] else None for d, k in _doors(run, r).items()}))
-    party = [dict(id=h["id"], name=h["name"], hp=mortal.hp(h), max=h["body"]["hp"], pools=arts.left(h), portrait=h["portrait"],
+    party = [dict(id=h["id"], name=h["name"], who_plays=_player(state, h), hp=mortal.hp(h), max=h["body"]["hp"], pools=arts.left(h), portrait=h["portrait"],
                   used=[v[2] for v in h["data"].get("used_up", {}).values()]) for h in run["party"]]
     room, t = floor["rooms"][run["here"]], STYLES[run["style"]]
     text = (t["about"] + " " if room["kind"] == "entrance" else "") + room["text"]

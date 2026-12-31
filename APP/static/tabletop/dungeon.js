@@ -1,6 +1,7 @@
 import {api, enc} from "./api.js";
 import {h, icon, signed} from "./dom.js";
 import {fighterPicker} from "./fighter-picker.js";
+import {setupControlHtml, savePlayer} from "./seats.js";
 import {canAddFighter} from "./limits.js";
 import {pictureOf} from "./gallery.js";
 import catalog from "../scene/catalog.json" with {type: "json"};
@@ -52,6 +53,23 @@ function choices(container, name, rows, selected) {
   }
 }
 
+function player(row, teamPlayers) {
+  const control = h("select", {class: "player", "aria-label": "Who plays " + (row.display_name || row.name)});
+  control.innerHTML = setupControlHtml(providers);
+  control.value = teamPlayers?.get(row.project_id) || row.who_plays || "MANUAL";
+  if (!control.value) control.value = "LOCAL_AUTO";
+  if (teamPlayers?.has(row.project_id)) teamPlayers.set(row.project_id, control.value);
+  control.onchange = async () => {
+    teamPlayers?.delete(row.project_id);
+    const main = document.querySelector("main");
+    main.inert = true;
+    try { await savePlayer(row, control.value); }
+    catch (error) { $("error").textContent = error.message; }
+    finally { main.inert = false; }
+  };
+  return control;
+}
+
 function setup(data) {
   $("setup").hidden = false;
   $("seed").value = data.seed;
@@ -60,6 +78,7 @@ function setup(data) {
   choices("difficulties", "difficulty", data.difficulties, "standard");
   const fighters = new Map(data.fighters.map(row => [row.project_id, row]));
   let party = data.party;
+  const teamPlayers = new Map();
   let choseLevel = false;
   $("level").oninput = () => { choseLevel = true; };
   function pick(index) {
@@ -81,7 +100,7 @@ function setup(data) {
       fighterPicker.fillSlotFace(face, fighters.get(id), "your party");
       const remove = h("button", {class: "tt-tool", type: "button", "aria-label": `Remove ${fighters.get(id).display_name}`,
         onclick() { party.splice(index, 1); $("teams").value = ""; renderParty(); }}, icon("close"));
-      return h("div", {class: "row"}, face, remove);
+      return h("div", {class: "row"}, face, player(fighters.get(id), teamPlayers), remove);
     }));
     $("add").disabled = !canAddFighter(party.length);
     $("enter").disabled = !party.length;
@@ -92,7 +111,10 @@ function setup(data) {
     $("teams").onchange = () => {
       const team = data.teams.find(row => row.name === $("teams").value);
       if (!team) return;
-      party = team.members.map(row => row.pid).filter(id => fighters.has(id));
+      const members = team.members.filter(row => fighters.has(row.pid));
+      party = members.map(row => row.pid);
+      teamPlayers.clear();
+      for (const row of members) teamPlayers.set(row.pid, row.mode);
       renderParty();
     };
   }
@@ -105,7 +127,7 @@ function setup(data) {
     event.preventDefault();
     const {style, difficulty} = Object.fromEntries(new FormData(event.target));
     load(base, {style, difficulty, party, seed: $("seed").value, level: +$("level").value,
-      size: +$("size").value, auto: $("auto").checked});
+      size: +$("size").value, who_plays: Object.fromEntries([...teamPlayers].filter(([id]) => party.includes(id)))});
   };
   if (data.runs.length) {
     $("runs").href = "#saved";
@@ -139,7 +161,7 @@ function showRun(run) {
   document.title = `${run.title} · Tianxia Table`;
   $("title").textContent = run.title;
   $("description").textContent = `${status[run.status]} · Level ${run.level} · ${run.difficulty} · Seed ${run.seed}`;
-  $("condition").replaceChildren(...run.party.map(member));
+  $("condition").replaceChildren(...run.party.flatMap(row => [member(row), player(row)]));
   const here = run.rooms.find(room => room.id === run.here);
   $("where").textContent = here.name;
   $("story").textContent = run.text;
@@ -249,6 +271,7 @@ function floorPlan(run, here, act) {
   center();
 }
 
+const {providers} = await api("/api/tabletop/providers");
 const run = new URLSearchParams(location.search).get("run");
 load(run ? `${base}/${enc(run)}` : base);
 window.addEventListener("pageshow", event => { if (event.persisted) location.reload(); });

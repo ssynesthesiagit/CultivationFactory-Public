@@ -81,6 +81,20 @@ def test_the_list_route_adds_the_table_token_only_for_characters_that_have_one(t
     assert rows[PID]["subpath"] == "Iron Body Disciple"
 
 
+def test_who_plays_is_saved_before_a_fight_and_offered_by_both_setups(tmp_path):
+    from app.api import create_app
+    from app.core import Settings
+    from app.models import CombatFactoryLineupRequest
+    from dungeons.run import lobby
+
+    app = create_app(settings=Settings.from_env(ROOT, tmp_path))
+    _install(tmp_path, PID, SUBPATH_SHEET)
+    prepare = next(r.endpoint for r in app.routes if r.path == "/api/combat/factory-matches/prepare")
+    prepare(CombatFactoryLineupRequest(project_ids=[PID], who_plays="LOCAL_TACTICS"))
+    assert app.state.factory_characters()[0]["who_plays"] == "LOCAL_TACTICS"
+    assert lobby(app.state)["fighters"][0]["who_plays"] == "LOCAL_TACTICS"
+
+
 @pytest.mark.skipif(shutil.which("node") is None, reason="node is not installed")
 def test_picker_and_fight_builder_node_checks():
     for script in ("tests/fighter_picker.test.mjs", "tests/fight_setup.test.mjs"):

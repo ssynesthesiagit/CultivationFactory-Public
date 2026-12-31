@@ -57,6 +57,8 @@ class CombatFactoryMatchRequest(StrictModel):
     project_ids: list[str] = Field(min_length=1, max_length=MAX_FIGHTERS_PER_SIDE)
     opponent_actor_ids: list[str] | None = Field(default=None, max_length=MAX_FIGHTERS_PER_SIDE)
     neutral_actor_ids: list[str] | None = None
+    who_plays: dict[str, str] | None = None
+    defer_seats: bool = False
     control_modes: dict[str, str] | None = None
     match_seed: str | None = Field(default=None, max_length=200)
     display_name: str | None = Field(default=None, max_length=240)
@@ -75,6 +77,7 @@ class CombatFactoryLineupRequest(StrictModel):
     """The fighters now on the setup page, first team first."""
 
     project_ids: list[str] = Field(min_length=1, max_length=2 * MAX_FIGHTERS_PER_SIDE)
+    who_plays: str | None = None
 
 
 class CombatControllerModeRequest(StrictModel):

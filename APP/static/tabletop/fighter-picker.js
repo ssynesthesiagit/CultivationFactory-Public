@@ -272,6 +272,8 @@ function open({characters, creatures = [], divinities = {}, credit = "", teamNam
   const modes = el("div", "tt-picker-field", "Who plays them");
   modes.setAttribute("role", "radiogroup");
   modes.setAttribute("aria-label", "Who plays them");
+  let override = false;
+  modes.addEventListener("click", () => { override = true; });
   const modeInputs = {};
   for (const [value, words, help] of [["MANUAL", "You", "You choose every move with the action buttons."], ["LOCAL_AUTO", "AI", "The Local AI plays them, following the character's Dao."]]) {
     const label = el("label");
@@ -410,7 +412,7 @@ function open({characters, creatures = [], divinities = {}, credit = "", teamNam
 
   function take(pid) {
     picked = true;
-    const more = onPick({pid, mode: currentMode()});
+    const more = onPick({pid, mode: currentMode(), override});
     used.add(pid);
     if (keep.checked && more) {
       render();

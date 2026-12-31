@@ -29,6 +29,7 @@ from .history_feed import format_history_feed
 from .status_text import printed_rules as _rules_texts
 from .tabletop import (
     ButtonStore,
+    FIGHTER_ID,
     serialized_write,
     TabletopError,
     auto_buttons,
@@ -2211,6 +2212,12 @@ class TabletopService:
         return self.act(match_id, candidate_id, decision_id, state_version, after, reactions,
                         source=None, movement_path=waypoints, movement_mode=movement_mode, actor_id=actor_id, defer_menu=defer_menu, menu_read=menu_read)
 
+    def remember_player(self, actor_id, choice):
+        # Only Factory fighters have character settings. Guests exist just for this bout.
+        pid = actor_id.removeprefix(FACTORY_PREFIX)
+        if pid != actor_id and not pid.startswith("guest-") and FIGHTER_ID.fullmatch(pid):
+            self.buttons.save_player(pid, choice)
+
     @_one_at_a_time
     @_pending_writer
     def control(self, match_id, **kwargs):
@@ -2221,6 +2228,7 @@ class TabletopService:
         edit; the execution binding sees its changed durable input revision.
         """
         result = self.combat.set_controller_mode(match_id, **kwargs)
+        self.remember_player(kwargs["actor_id"], kwargs["controller_mode"])
         fight_stream.publish_changed(match_id)
         return result
 

@@ -2,6 +2,8 @@
 // the owner configured (API, local server or signed-in CLI; APP/agent_seats/README.md). The server runs model turns
 // and answers model-owned reactions; this file only shows who plays whom and what the model decided.
 
+import {api} from "./api.js";
+
 const esc = text => String(text ?? "").replace(/[&<>"']/g, ch => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[ch]));
 
 // The saved seat of one fighter: "MANUAL", "AI" or "MODEL" (with its provider), from /seat-status.
@@ -94,6 +96,11 @@ export function styleHtml(provider, currentStyle) {
 
 // Fight setup "Who plays" dropdown: You, AI, then each installed model as "MODEL:<provider id>".
 // Create keeps model fighters manual and pauses playback while their seats are installed.
+export async function savePlayer(row, choice) {
+  await api("/api/combat/factory-matches/prepare", {body: {project_ids: [row.project_id || row.id], who_plays: choice}});
+  row.who_plays = choice;
+}
+
 export const MODEL_PREFIX = "MODEL:";
 
 export function setupControlHtml(providers) {
