@@ -17,3 +17,7 @@ def scene_conditions_end(engine):
 def effective_level(engine, actor):
     from .prefight import numbers
     return int(numbers(engine, actor).get("cl") or 1)
+
+
+def damage_multiplier(dealer_level, target_level):
+    return 2 if dealer_level - target_level >= 3 else 1

@@ -88,7 +88,7 @@ def test_disadvantage_taken_off(dice, total, marks):
 @pytest.mark.parametrize("marked", [True, False])
 def test_armour_against_marked_foes(marked, monkeypatch):
     armed = h1_support.bundle([], actor_id=FOE, cl=12, kit={"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.ji", "name": "Ji", "quantity": 1}]}})
-    monkeypatch.setattr(h1_support, "foe_bundle", lambda: armed)
+    monkeypatch.setattr(h1_support, "foe_bundle", lambda cl: armed)
     f = fight("tianxia.talent.karma.karma_sovereign_incarnation_court_arbiter_apex", cl=16)
     press(f, next(name for name, _ in buttons(f) if name.startswith("Karma")))
     if marked:

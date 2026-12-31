@@ -211,7 +211,7 @@ def test_lightning_god_speed_and_reflex(choice, speed, saved):
 
 @pytest.mark.parametrize("owned, dice, balance", [(False, [], 20), (True, [18, 17, 2], 18), (True, [18, 2, 10], 19)])
 def test_counter_chant_reaches_seventy_feet(owned, dice, balance):
-    f = Fight([CHANT] + [I + "counter-chant-specialist"] * owned, qi=20)
+    f = Fight([CHANT] + [I + "counter-chant-specialist"] * owned, qi=20, foe_cl=1)
     f.foe.position = f.foe.position.model_copy(update={"x": 17})
     f.me.reaction_available, f.e.state.current_actor_id = True, FOE
     start = len(f.e.events)

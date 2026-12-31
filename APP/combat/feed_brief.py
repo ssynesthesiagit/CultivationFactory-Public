@@ -22,6 +22,7 @@ from typing import Any, Callable
 from .history_text import reaction_words
 from .turn_uses import CONDITION as USED_THIS_ROUND
 
+LEVEL_REASON = "damage doubled because the dealer is at least three cultivation levels higher"
 _MODE = {"ADVANTAGE": " with Advantage", "DISADVANTAGE": " with Disadvantage"}
 # The outcomes a clause names its cause for (with a plainly named condition): damage, healing, temporary HP.
 _DAMAGE = frozenset({"DAMAGE_COMMITTED", "UNAVOIDABLE_DAMAGE_COMMITTED"})
@@ -129,6 +130,8 @@ def _clause(event_type: str, payload: dict[str, Any], roll: dict[str, Any] | Non
         text = f"{subject}{'dealt ' if subject else ''}{amount} {f'{kind} ' if kind else ''}damage"
         text += f" to {aimed}" if aimed else ""
         notes = ["critical hit"] if payload.get("critical") is True else []
+        if payload.get("level_doubled"):
+            notes.append(LEVEL_REASON)
         if extra := additions(payload, label):
             notes.append(extra)
         absorbed, remaining = payload.get("temporary_hp_absorbed"), payload.get("remaining_hp")

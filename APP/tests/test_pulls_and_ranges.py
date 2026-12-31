@@ -61,7 +61,7 @@ def _bundle(aspect: str, talents: list[str], *, dc: int = 16, **kwargs) -> dict:
 
 def _engine(bundle: dict, *, foe_at: tuple[int, int]) -> Gate4ControllerEngine:
     """The caster at 3,6 on its own turn (every action ready), the foe at ``foe_at`` with an AC nothing misses."""
-    engine = Gate4ControllerEngine(ROOT, match_seed="PULLS", typed_bundles=(bundle, foe_bundle()),
+    engine = Gate4ControllerEngine(ROOT, match_seed="PULLS", typed_bundles=(bundle, foe_bundle(cl=bundle["cl"])),
                                    roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
                                                  "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": foe_at[0], "y": foe_at[1]}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)

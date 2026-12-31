@@ -13,8 +13,8 @@ SWAPS, VESSELS = P + "core_stagecraft_substitutions#", P + "multi_vessel_control
 THEATER, THOUSAND = P + "puppet_theater_domain", P + "thousand_puppet_incarnation_sovereign_form"
 
 
-def _fight(*talents, puppet=(4, 6), foe=(3, 5)):
-    engine = _engine([RAISE, STRIKE, *talents])
+def _fight(*talents, foe_cl=10, puppet=(4, 6), foe=(3, 5)):
+    engine = _engine([RAISE, STRIKE, *talents], foe_cl=foe_cl)
     owner, enemy = engine.state.actors[OWNER], engine.state.actors[FOE]
     enemy.position = Position(x=foe[0], y=foe[1])
     enemy.maximum_hp = 300
@@ -81,7 +81,7 @@ def test_a_form_offers_its_own_action_only_while_it_runs():
     (SWAPS + "marionette_substitution_body", {}, 0, 0, 24, True),
 ])
 def test_a_puppet_takes_the_blow(talent, attack, marks, owner_loses, puppet_loses, swapped):
-    engine, owner, enemy, vessel = _fight(talent)
+    engine, owner, enemy, vessel = _fight(talent, foe_cl=1)  # Match the vessel that can become the attack target.
     if marks:
         engine._apply_condition(enemy, mark_condition_id("Tension Mark", OWNER), "test", OWNER, expires_on="UNTIL_REMOVED")
     before = owner.position, vessel.position

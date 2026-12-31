@@ -28,7 +28,7 @@ def bundle(ids, **kw):
     return compile_character(sheet, actor_id=ACTOR)
 
 def engine_for(b):
-    return Gate2Engine(APP, match_seed='AUDIT-20260926', typed_bundles=(b, foe_bundle()),
+    return Gate2Engine(APP, match_seed='AUDIT-20260926', typed_bundles=(b, foe_bundle(cl=b["cl"])),
                       roster_setup={'primary_actor_ids':[ACTOR,FOE], 'team_by_actor':{ACTOR:'team:a',FOE:'team:b'}})
 
 def action(e, name):

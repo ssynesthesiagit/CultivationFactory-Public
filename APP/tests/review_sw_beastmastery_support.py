@@ -32,7 +32,7 @@ def engine(b, foe_at=(4, 6), ally_at=None, seed="SW-BM"):
     ids = [ME, FOE] + ([ALLY] if ally_at else [])
     teams = {ME: "team:a", FOE: "team:b", **({ALLY: "team:a"} if ally_at else {})}
     cells = {ME: {"x": 3, "y": 6}, FOE: {"x": foe_at[0], "y": foe_at[1]}, **({ALLY: {"x": ally_at[0], "y": ally_at[1]}} if ally_at else {})}
-    bundles = (copy.deepcopy(b), foe_bundle()) + ((bundle(None, [], actor=ALLY),) if ally_at else ())
+    bundles = (copy.deepcopy(b), foe_bundle(cl=b["cl"])) + ((bundle(None, [], actor=ALLY),) if ally_at else ())
     e = Gate4ControllerEngine(ROOT, match_seed=seed, typed_bundles=bundles,
                               roster_setup={"primary_actor_ids": ids, "team_by_actor": teams, "starting_positions": cells})
     e.state.current_slot_index = e.state.initiative_order.index(ME)

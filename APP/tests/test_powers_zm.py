@@ -230,7 +230,7 @@ def test_a_line_from_a_foes_space_strikes_that_foe():
 @pytest.mark.parametrize("poisoned", [False, True])
 def test_a_struck_skin_burns_an_affliction_away_only_where_there_is_one(poisoned):
     """Catches: a new Cast-Off Self shed from nothing, one after another, or none for a real affliction."""
-    f = fight("leave_the_skin_standing", "burn_away_the_lesser_self", "molt_the_mortal_name", primary="Resonance", cl=23)
+    f = fight("leave_the_skin_standing", "burn_away_the_lesser_self", "molt_the_mortal_name", primary="Resonance", cl=23, foe_cl=1)
     f.save(ME, "WIS", success=False, condition="frightened")
     with picking("Frightened", "USE", "Poisoned"):
         f.me_uses("Burn Away the Lesser Self")

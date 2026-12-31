@@ -5260,7 +5260,7 @@ def test_needle_modifier_once_after_table_commit_reload(tmp_path, monkeypatch, c
         if ability['ability'] != 'INT':
             ability.update(score=12, modifier=1)
     bundles = [compile_character(attacker, actor_id=PLAYER),
-               compile_character(sheet([]), actor_id=_R22_FOE)]
+               compile_character(sheet([], cl=cl), actor_id=_R22_FOE)]
     combat = CombatService(ROOT, tmp_path)
     table = TabletopService(combat, tmp_path)
     mid = combat._finish_factory_match(

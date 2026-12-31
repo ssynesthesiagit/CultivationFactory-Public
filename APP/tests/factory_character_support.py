@@ -49,7 +49,7 @@ def factory_engine(seed, *, foes=(FOE, FOE2, FOE3), foe_hp=200, **engine_options
     """Gate2 engine seating the compiled SHEET character (ACTOR) against ``foes``: the sibling of ``_duel`` for
     tests that take the engine's own placement and initiative. Each foe is the generic foe bundle with its
     hit points raised to ``foe_hp`` so one probe's damage does not end the fight. ACTOR is the current actor."""
-    bundles = (compile_character(SHEET, actor_id=ACTOR), *(foe_bundle(foe) for foe in foes))
+    bundles = (compile_character(SHEET, actor_id=ACTOR), *(foe_bundle(foe, cl=SHEET["identity"]["cultivation_level"]) for foe in foes))
     engine = Gate2Engine(ROOT, match_seed=seed, typed_bundles=bundles,
                          roster_setup={"primary_actor_ids": [ACTOR, *foes],
                                        "team_by_actor": {ACTOR: "team:factory", **{foe: "team:opponents" for foe in foes}}},
@@ -65,7 +65,7 @@ def factory_match(persistence, seed, *, foes=(FOE,), **options):
     """Start a saved fight through ``persistence`` with the compiled SHEET character (ACTOR, manual control)
     against ``foes`` (LOCAL_AUTO, each on its own square). The saved-fight sibling of ``factory_engine``:
     no built-in practice fighter is seated. ``options`` pass through to ``create_match`` (maximum_rounds, battlefield)."""
-    bundles = (compile_character(SHEET, actor_id=ACTOR), *(foe_bundle(foe) for foe in foes))
+    bundles = (compile_character(SHEET, actor_id=ACTOR), *(foe_bundle(foe, cl=SHEET["identity"]["cultivation_level"]) for foe in foes))
     return persistence.create_match(
         match_seed=seed,
         typed_bundles=bundles,

@@ -610,7 +610,10 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
     for row in _rows(engine, actor.entity_id, "damage_soak"):
         dice, sides = soak_dice(engine, actor, row)
         guards[row["resource_id"]] = [row["max_spend"], dice * (sides + 1) / 2]
-    return {"map_centre": [engine.grid.width // 2, engine.grid.height // 2, 0],
+    from .source_authority import effective_level
+    levels = {key: level for key in sorted({actor.entity_id, *(a.entity_id for a in known_actors)})
+              if (level := effective_level(engine, engine.state.actors[key])) != 1}
+    return {**({"levels": levels} if levels else {}), "map_centre": [engine.grid.width // 2, engine.grid.height // 2, 0],
             **({"guards": guards} if guards else {}),
             **({"flank_positions": flank_positions} if flank_positions else {}),
             **({"exposed_bodies": bodies} if bodies else {}),
@@ -1037,3 +1040,9 @@ def _activation_allowed(engine, actor, action, source, targets, catches):
                 and any(c.source_actor_id == actor.entity_id and same(c.source_definition_id) for c in subject.conditions.values())):
             return False  # what it would leave on that creature is still there
     return None
+
+
+def damage_factor(profile, dealer, target):
+    from .source_authority import damage_multiplier
+    levels = profile.get("levels", {})
+    return damage_multiplier(levels.get(dealer, 1), levels.get(target, 1))

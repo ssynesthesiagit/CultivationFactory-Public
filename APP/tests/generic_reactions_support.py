@@ -61,8 +61,9 @@ FOE_SHEET = {
 }
 
 
-def foe_bundle(actor_id: str = FOE):
-    return compile_character(FOE_SHEET, actor_id=actor_id)
+def foe_bundle(actor_id: str = FOE, *, cl=1):
+    """Match the sparring partner to the fighter when measuring an ability's own damage."""
+    return compile_character({**FOE_SHEET, "identity": {**FOE_SHEET["identity"], "cultivation_level": cl}}, actor_id=actor_id)
 
 
 # ------------------------------------------------------------------ engine hooks

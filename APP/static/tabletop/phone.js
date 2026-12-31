@@ -227,7 +227,7 @@ export function createPhone(table) {
         continue;
       }
       const aimedAt = ways.map(row => ({...row, option: row.group?.options?.find(option => option.target_ids.includes(id))})).filter(row => row.option);
-      if (aimedAt.length) hits.push({entry, ways: aimedAt, damage: Math.max(...aimedAt.map(({way, option}) => way.now.row.detail?.damage && option.expected_damage || 0)),
+      if (aimedAt.length) hits.push({entry, ways: aimedAt, damage: Math.max(...aimedAt.map(({way, option}) => way.now.row.detail?.damage && (option.roll_previews?.[id]?.expected_damage ?? option.expected_damage) || 0)),
         mode: aimedAt[0].option.roll_previews?.[id]?.mode || ""});
     }
     hits.sort((a, b) => (a.mode === "DISADVANTAGE") - (b.mode === "DISADVANTAGE") || b.damage - a.damage);

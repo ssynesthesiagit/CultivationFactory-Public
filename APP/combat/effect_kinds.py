@@ -1345,6 +1345,8 @@ def on_summon(ctx: Any, eff: dict[str, Any]) -> None:
         if eff.get("for_target"):
             typed_executor.run_effects(replace(ctx, damage_cache={**ctx.damage_cache, "hp_of_" + eff["summon"]: creature.current_hp}), eff["for_target"])
         picked = ctx.on_hit_context(creature)
+        if eff.get("only_if_miss"):  # The vessel absorbs the blow that missed its ward.
+            picked = replace(picked, damage_source_flags=(*picked.damage_source_flags, "transferred"))
         if ctx.target:
             picked.damage_cache["_first_target"] = ctx.target.entity_id
         typed_executor.run_effects(picked, eff.get("effects") or [])

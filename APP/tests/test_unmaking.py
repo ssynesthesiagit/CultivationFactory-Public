@@ -19,7 +19,7 @@ def _engine(talents=("TAL_UNMAKING_BLACK_TRACE", "TAL_UNMAKING_RUIN_CHANNEL")):
              "aspects_and_talents": {"aspect_record_ids": ["tianxia.aspect.unmaking"],
                                      "learned_talent_record_ids": list(talents)}}
     bundle = compile_character(sheet, actor_id=ME)
-    engine = Gate4ControllerEngine(ROOT, match_seed="RUIN", typed_bundles=(bundle, foe_bundle()),
+    engine = Gate4ControllerEngine(ROOT, match_seed="RUIN", typed_bundles=(bundle, foe_bundle(cl=bundle["cl"])),
                                    roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
                                                  "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)

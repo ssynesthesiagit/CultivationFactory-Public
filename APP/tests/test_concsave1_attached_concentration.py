@@ -16,7 +16,7 @@ from tests.test_auto_docket import DARK, ME, ROOT, _my_turn, _sheet
 def _engine():
     sheet = _sheet([*DARK, "TAL_DARK_DARKVISION", "TAL_DARK_CLEARSIGHT"])
     sheet = {**sheet, "identity": {**sheet["identity"], "cultivation_level": 5}}
-    engine = Gate4ControllerEngine(ROOT, match_seed="CONCSAVE1", typed_bundles=(compile_character(sheet, actor_id=ME), foe_bundle()),
+    engine = Gate4ControllerEngine(ROOT, match_seed="CONCSAVE1", typed_bundles=(compile_character(sheet, actor_id=ME), foe_bundle(cl=5)),
                                    roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
                                                  "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}}})
     _my_turn(engine)

@@ -38,7 +38,7 @@ def test_save_advantage(ability, condition, on_fail):
 
 
 def test_mountain_core_stops_one_weaker_push_and_shortens_the_rest():
-    f = Fight(["insight.mountain-core-stability"])
+    f = Fight(["insight.mountain-core-stability"], foe_cl=1)
     start = f.me.position
     f.e.state.current_actor_id = FOE
     for squares in (0, 1):  # a foe of a lower level cannot move it once a round; after that 15 feet are one 5-foot square, not three

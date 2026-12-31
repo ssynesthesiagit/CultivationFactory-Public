@@ -107,7 +107,7 @@ def test_eyes_in_the_wings_presses_once_a_round(how):
 
 
 def test_burn_away_ends_the_chosen_affliction():
-    f = spirit("seraphic_molter.feature.burn_away_the_lesser_self")
+    f = spirit("seraphic_molter.feature.burn_away_the_lesser_self", foe_cl=1)
     f.save(ME, "WIS", success=False, condition="charmed")
     f.foe.position = f.foe.position.model_copy(update={"x": 11})  # far from whoever caused it, who is marked all the same
     with picking("Charmed"):

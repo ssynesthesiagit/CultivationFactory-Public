@@ -618,6 +618,7 @@ class TabletopService:
             targets = list(candidate.get("target_ids") or [])
             area = candidate.get("area") or None
             previews = {}
+            expected = (candidate.get("metadata") or {}).get("expected_damage")
             if engine is not None and actor is not None:
                 from .roll_reasons import attack_preview
                 action = engine.action_catalog.get(source)
@@ -636,6 +637,11 @@ class TabletopService:
                                     roll_preview_cache[key] = {'mode': None, 'mode_sources': [],
                                         'text': 'Roll mode preview unavailable. The action will validate its effects before rolling.'}
                             preview = roll_preview_cache[key]
+                            from .source_authority import damage_multiplier, effective_level
+                            if expected and damage_multiplier(effective_level(engine, actor), effective_level(engine, target)) == 2:
+                                text = f"About {2 * expected} damage (doubled for cultivation level)."
+                                preview = {**(preview or {}), "text": f"{preview['text']} {text}" if preview else text,
+                                           "expected_damage": 2 * expected}
                             if preview is not None:
                                 previews[target_id] = preview
             group["options"].append({
@@ -647,7 +653,7 @@ class TabletopService:
                 **({'effect_origin': candidate['metadata']['effect_origin']}
                    if (candidate.get('metadata') or {}).get('effect_origin') else {}),
                 "area": area, "label": (candidate.get('metadata') or {}).get('target_label') or candidate.get("display_name"),
-                "expected_damage": (candidate.get("metadata") or {}).get("expected_damage"),
+                "expected_damage": previews.get(targets[0], {}).get("expected_damage", expected) if len(targets) == 1 else expected,
                 "roll_previews": previews,
             })
         return {

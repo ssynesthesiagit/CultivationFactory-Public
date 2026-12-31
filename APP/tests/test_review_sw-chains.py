@@ -40,11 +40,11 @@ def _compiled(aspect, talents, dc=FAILS, cl=17):
         reaction_plan={'options': {'TAL_DARK_NIGHT_THAT_SWALLOWS_THE_LANTERN': 0}})
 
 
-def _fight(aspect, *talents, dc=FAILS, cl=17, foe_at=(4, 6)):
+def _fight(aspect, *talents, dc=FAILS, cl=17, foe_at=(4, 6), foe_cl=None):
     if aspect == 'daemonic_cultivation':
         talents = (*talents, 'TAL_DAEMONIC_CULTIVATION_DEMON_SEED')
     bundle = copy.deepcopy(_compiled(aspect, talents, dc, cl))
-    engine = _engine(bundle, foe_at=foe_at)
+    engine = _engine(bundle, foe_at=foe_at, foe_cl=foe_cl)
     engine.state.actors[FOE].maximum_hp = engine.state.actors[FOE].current_hp = TOUGH
     return bundle, engine
 
@@ -341,7 +341,7 @@ def test_world_maw_mark_expires_and_nonlethal_use_does_not_award_kill_rewards():
 
 def test_steal_heaven_does_not_apply_both_contested_outcomes_automatically():
     talent = 'tianxia.talent.daemonic_cultivation.steal_the_enemy_s_heaven_ten_thousand_demon_sutra#steal_the_enemy_s_heaven'
-    bundle, engine = _fight('daemonic_cultivation', talent)
+    bundle, engine = _fight('daemonic_cultivation', talent, foe_cl=1)
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     before = dict(me.resources)
     row, = (r for r in bundle['typed_reactions'] if r['feature_id'] == talent)

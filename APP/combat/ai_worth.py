@@ -12,6 +12,7 @@ from __future__ import annotations
 
 from collections import Counter
 
+from .ai_tactics import damage_factor
 from .gate2_grid import SquareGrid
 from .gate2_runtime_models import LegalCandidate
 from .gate4_models import ComponentScore
@@ -79,7 +80,11 @@ class Worth:
         # What one enemy's turn against it would cost: next to nothing while it is healthy, everything once a single hit ends it.
         # Its fighting friends share the blows; alone it cannot win by staying away.
         left = max(1, self.actor.current_hp + self.actor.temporary_hp)
-        self.deadly = LIFE / 2 * min(1, FOE_TURN * self.actor.maximum_hp / left) ** 2 * (0.6 if self.fighting_friends else 0.2)
+        self.danger = {f.entity_id: damage_factor(self.profile, f.entity_id, self.actor.entity_id) for f in self.foes}
+        def deadly(factor):
+            return LIFE / 2 * min(1, FOE_TURN * self.actor.maximum_hp / left * factor) ** 2 * (0.6 if self.fighting_friends else 0.2)
+        self.deadly = deadly(1)
+        self.peril = {key: deadly(factor) for key, factor in self.danger.items()}
         self.saving = saving(self.profile, self.actor, self.life, self.friends)
         weights = (policy.stress_weights if self.missing * 100 >= 100 - (policy.stress_triggers or {}).get("hp_pct", 0)
                    else None) or policy.weights
@@ -125,6 +130,7 @@ class Worth:
 
     def harm(self, damage, foe):
         left, maximum, _armor = self.life[foe.entity_id]
+        damage *= damage_factor(self.profile, self.actor.entity_id, foe.entity_id)
         worth = self._share(damage, left, maximum) * self.dao["finish" if damage >= left else "harm"]
         return worth * self.target_weight[foe.entity_id]
 
@@ -185,7 +191,7 @@ class Worth:
 
     def _exposed(self, foe, feet):
         """How much one foe that far away threatens to end it."""
-        return self.deadly * (1 if foe.primary_combatant else SUMMON) * max(0.3, 1 - feet / 120)
+        return self.peril[foe.entity_id] * (1 if foe.primary_combatant else SUMMON) * max(0.3, 1 - feet / 120)
 
     def _off(self, feet):
         """How far that is from where it likes to fight; every step nearer counts, over any distance."""
@@ -221,7 +227,7 @@ class Worth:
             parts["reach"] = self.walk_target
         parts["step"] = -STEP - candidate.movement_cost_ft / 20
         if not facts.get("teleport"):
-            parts["risk"] = -sum(self.own_harm(self.actor.maximum_hp / 8) for aid in facts.get("reaction_exposure") or ()
+            parts["risk"] = -sum(self.own_harm(self.actor.maximum_hp / 8 * self.danger[aid]) for aid in facts.get("reaction_exposure") or ()
                                  if aid in self.life)
         if facts.get("hazard_exposure") or facts.get("zone_hazard_exposure"):
             parts["risk"] = parts.get("risk", 0) - self.own_harm(self.actor.maximum_hp / 5)

@@ -3553,6 +3553,16 @@ class Gate2Engine:
         from . import penalty_instances
         from .typed_executor import condition_rules
         striker = self.state.actors.get(source_actor_id)
+        from .pending_damage import current
+        packet = current(self)
+        from .damage_context import frame, LASTING
+        from .source_authority import damage_multiplier, effective_level
+        factor = 1
+        if pending and striker is not None and "transferred" not in packet.source_flags and frame(self)["hazard"] in ("", LASTING):
+            factor = damage_multiplier(effective_level(self, striker), effective_level(self, target))
+        if factor == 2:
+            pending *= factor
+            components = tuple((factor * n, kind) for n, kind in components)
         if striker is not None and any(rule.get("weapon_damage_halved") for rule in condition_rules(striker)) \
                 and typed_reactions._typed(self, source_definition_id).get("weapon"):
             pending //= 2
@@ -3560,8 +3570,9 @@ class Gate2Engine:
             for held in list(target.conditions.values()):
                 if held.condition_id == penalty_instances.CONDITION and held.data.get("damage_type"):
                     self._remove_condition_instance(target, held.instance_id, source_definition_id)
-                    components = (*(components or ((pending, damage_type),)), (held.data["amount"], held.data["damage_type"]))
-                    pending += held.data["amount"]
+                    bonus = factor * held.data["amount"]
+                    components = (*(components or ((pending, damage_type),)), (bonus, held.data["damage_type"]))
+                    pending += bonus
         # A mixed hit's components must add up to the packet's value: an increase lands on the first
         # component, and a decrease is taken off the components in order so none goes negative.
         if components:
@@ -3576,8 +3587,6 @@ class Gate2Engine:
                     need -= taken
                     parts.append((n - taken, kind))
                 components = tuple(parts)
-        from .pending_damage import current
-        packet = current(self)
         bypass_temp = packet is not None and 'bypass_temporary_hp' in packet.source_flags
         def temporary_buffer():
             return 0 if bypass_temp else target.temporary_hp
@@ -3638,7 +3647,7 @@ class Gate2Engine:
                 share = pending // 2
                 pending -= share
                 self._commit_damage(partner, share, damage_type, bond.source_definition_id, source_actor_id, None,
-                                    reaction_depth=reaction_depth + 1, source_flags=("unreducible",))
+                                    reaction_depth=reaction_depth + 1, source_flags=("unreducible", "transferred"))
                 break
         pending = store(self, target, pending, source_definition_id, source_actor_id)
         # Typed substitutions see only what is left to lose now, after rescues, reductions and the bearer's own store.
@@ -3676,6 +3685,7 @@ class Gate2Engine:
             **packet_metadata(self, source_definition_id, self.damage_context(), getattr(self, "_damage_packet_label", None)),
             **pressure_receipt,
             "rolled_or_pending_damage": amount,
+            **({"level_doubled": True} if factor == 2 else {}),
             **({'damage_components':[{'amount':n,'damage_type':kind} for n,kind in components],
                 'defended_components':[{'amount':n,'damage_type':kind} for n,kind in defended_components]} if components else {}),
             "reduced_to": pending,

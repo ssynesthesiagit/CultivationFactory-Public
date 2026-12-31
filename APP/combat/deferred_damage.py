@@ -130,4 +130,4 @@ def on_turn_ended(engine: Any, actor: Any) -> None:
 def land(engine: Any, actor: Any, row: Any) -> None:
     engine._remove_condition_instance(actor, row.instance_id, row.source_definition_id)
     engine._commit_damage(actor, row.data["amount"], "UNTYPED", CONDITION, row.data["from"], None, reaction_depth=0,
-                          damage_label=row.data["name"])
+                          damage_label=row.data["name"], source_flags=("transferred",))
