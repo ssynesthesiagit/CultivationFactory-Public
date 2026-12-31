@@ -31,7 +31,10 @@ def build(plan: dict, seed: int) -> tuple[dict, dict, list[str]]:
     if not place.get("indoors") and place["patches"]:   # snow and rain change the ground and what grows on it
         place = {**place, **DATA["weather"].get(plan["weather"], {})}
     site = Site(plan, rng, place)
-    LAYOUTS[place["layout"]](site)
+    if "chamber" in plan:
+        chamber(site)
+    else:
+        LAYOUTS[place["layout"]](site)
     dark, indoors = place.get("dark"), place.get("indoors")
     doc = {
         "map_id": f"{_slug(plan['name'])}-{seed}", "display_name": plan["name"], "description": plan["description"], "natural_haze": plan["weather"] == "mist",
@@ -44,3 +47,27 @@ def build(plan: dict, seed: int) -> tuple[dict, dict, list[str]]:
     }
     doc, report, wrong = mend(doc, site.starts, rng, place)
     return smashable(doc, site.starts), report, wrong
+
+
+def chamber(site):
+    """Draw the same cut corners, doorways and squares the party saw on the floor plan."""
+    room = site.plan["chamber"]
+    site.floor = room["ground"]
+    w, h = site.w, site.h
+    points = room["outline"]
+    for i, (direction, corner) in enumerate(zip(("North", "East", "South", "West"), ((0, 0), (w, 0), (w, h), (0, h)))):
+        start, end = points[2*i:2*i+2]
+        site.cliff([points[2*i-1], corner, start])
+        if direction in room["doors"]:
+            dx, dy = ((1, 0), (0, 1), (-1, 0), (0, -1))[i]
+            x, y = (w + dy*w)//2, (h - dx*h)//2
+            site.wall([start, (x-2*dx, y-2*dy)], "rock_cliff")
+            site.wall([(x+2*dx, y+2*dy), end], "rock_cliff")
+        else:
+            site.wall([start, end], "rock_cliff")
+    hazard = DATA["hazards"][site.plan["hazard"]]
+    for x, y in room["cover"]:
+        site.put("pillar", x+.5, y+.5, rot=0, scale=.8)
+    for x, y in room["hazards"]:
+        site.ground(hazard["floor"], area=[[x, y], [x+1, y], [x+1, y+1], [x, y+1]])
+    site.materials.append({"material": f"terrain:{hazard['terrain']}", "cells": room["hazards"]})

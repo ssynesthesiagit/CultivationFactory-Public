@@ -18,7 +18,11 @@ import re
 from pathlib import Path
 
 BUILD_HEADER = "X-Factory-Build"
-PAGES = {"/tabletop": "tabletop/tabletop.html", "/create": "create/create.html"}
+PAGES = {
+    "/tabletop": "tabletop/tabletop.html",
+    "/tabletop/dungeons": "tabletop/dungeon.html",
+    "/create": "create/create.html",
+}
 TABLE_DIRS = ("tabletop", "create", "level", "scene")
 
 # import ... from "./x.js?v=y"  |  import("/static/tabletop/x.js")  |  import "./x.js"

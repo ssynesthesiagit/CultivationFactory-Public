@@ -638,3 +638,4 @@ APP/tests/test_turn_prices.py	Later hits, area reach, held dice, unarmed sequenc
 APP/tests/test_chakra_path.py	Burning starts at half, removes only own shelter, adds to a single hit and cannot spend the last HP	APP/authority/bible/01_cultivators_handbook/06a_chakra.md:102
 APP/tests/test_story_caves.py	Seeded caves, patrols, lasting discoveries, delivery and heart choices	APP/story/delves.py
 APP/tests/test_finding_arts.py	Ten finding arts in creation and training, who can locate hidden creatures and when the effect ends	APP/combat/senses.py
+APP/tests/test_dungeons.py	Seed replay, room and battle layouts, hidden routes, party condition and beast strength across difficulties	APP/dungeons/__init__.py, APP/dungeons/run.py

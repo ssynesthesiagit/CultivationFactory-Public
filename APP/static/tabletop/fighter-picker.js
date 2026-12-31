@@ -289,7 +289,7 @@ function open({characters, creatures = [], divinities = {}, credit = "", teamNam
   keepLabel.title = "Leave this panel open after a pick, to add several fighters to this side in a row.";
   const clear = el("button", "tt-tool", "Clear filters");
   clear.type = "button";
-  bar.append(search, pathLabel, clLabel, sortLabel, modes, keepLabel, clear);
+  bar.append(search, pathLabel, clLabel, sortLabel, ...(mode ? [modes] : []), keepLabel, clear);
   function showList() {
     for (const [value, button] of Object.entries(listButtons)) button.setAttribute("aria-pressed", String(value === remembered.list));
     const kinds = pathOptions(rows());
