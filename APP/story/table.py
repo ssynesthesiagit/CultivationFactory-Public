@@ -21,7 +21,7 @@ from .world import DAY, GONE, HOUR, SPAN, World, clock_label, counted, listed, n
 
 # Turns with something of their own to do in a town, without a spring or a sight on the side
 LOCAL = {"reflect": standing.reply, "gossip": pace.inquire, "spar": pace.spar, "routine": pace.routine, "attend": lessons.attend, "contact": webs.contact, "feast": feasts.act, "game": games.act, "livelihood": lives.act, "paper": papers.act}
-SMALL = (*LOCAL, "walker", "quote", "work", "answer", "hand", "pay", "assertion", "steal")
+SMALL = (*LOCAL, "relic", "walker", "quote", "work", "answer", "hand", "pay", "assertion", "steal")
 
 # One selected action, one rules call. Only actions with additional steps need a method on Table.
 SET_ACTION = {
@@ -32,7 +32,7 @@ SET_ACTION = {
     "accuse": mysteries.accuses, "sign": halls.decides, "course": courses.attend, "homework": courses.work,
     "chore": sect.chore, "petition": sect.petition, "quit": sect.quits, "know": standing.know,
     "hide": souls.hide, "unearth": souls.unearth, "tablet": souls.learn,
-    "aside": purse.aside, "instalment": purse.instalment, "smith": purse.smith, "search": treasures.search,
+    "aside": purse.aside, "instalment": purse.instalment, "smith": purse.smith, "search": treasures.search, "relic": treasures.use,
     "delve": delves.act, "tongue": tongues.act, "settle": standing.settle,
 }
 ROLL_ACTION = {
@@ -91,6 +91,7 @@ class Table:
             for place in self.world.things("kind='place' AND region=? AND place IS NULL", land):
                 if place["id"] in visited or "keeper" in place["data"]:
                     roads.settle_city(self.world, land, place["name"])
+        treasures.bequeath(self.world)
         threading.Thread(target=self._wake, daemon=True).start()
         for turn in (self.world.setting("playing") or {}).values():  # the game was stopped in the middle of these turns
             self.play(self._party(turn[0]), *turn)
@@ -585,6 +586,15 @@ class Table:
                                     scene.on_time([], "until " + when[1])
                                 elif re.search(r"\b(?:minutes?|hours?)\b", said, re.I):
                                     scene.on_time([], said)
+                        elif kind == "answer":
+                            scene.on_time([], "10 minutes")
+                        elif kind == "hand":
+                            item, holder = text
+                            scene.hand(scene.marks, item, holder)
+                            if item["holder"] == scene.place["id"]:
+                                kind, text = "answer", f"You pick up {treasures.the(item['name'])}."
+                            else:
+                                text = f"({item['name']} is now with {holder['name']}.)"
                         elif kind == "work":
                             text, key = text
                             scene.on_time([], text.partition(" (by ")[0])
@@ -678,7 +688,7 @@ class Table:
                         scene.party["data"]["scene"] = pace.left(scene, kind, beat, comes)
                         next_ = beat.get("next") or fight.helpless(scene) and next((p["id"] for p in scene.living if p["id"] not in scene.party["data"]["mercy"]), None)
                         owed = scene.party["data"]["unrecorded"] = {"line": line, "who": player_id, "settled": kind not in ("open", "you", "join"),
-                              "next": next_ or player_id, "look": kind == "linger", "kind": kind, "complete": kind in ("assertion", "quote", "answer", "closed") or climbing}
+                              "next": next_ or player_id, "look": kind == "linger", "kind": kind, "complete": kind in ("relic", "assertion", "quote", "answer", "closed") or climbing}
                     self._keep(scene)
                     self._playing(player_id)
             except Exception as problem:
@@ -1391,19 +1401,10 @@ class Table:
         scene.on_item(scene.marks, name, "", "you")
         return f"({scene.actor['name']} has taken {name} off the shelf without paying.)"
 
-    def _answer(self, party_id, scene, answer):
-        scene.on_time([], "10 minutes")
-        return answer
-
     def _care(self, party_id, scene, who):
         scene.on_heal(scene.marks, who)
         scene.on_time([], "10 minutes")
         return f"({scene.marks[-1]['text']}. The wound has been tended.)"
-
-    def _hand(self, party_id, scene, choice):
-        item, holder = choice
-        scene.hand(scene.marks, item, holder)
-        return f"({item['name']} is now with {holder['name']}.)"
 
     def _pay(self, party_id, scene, choice):
         amount, person = choice
@@ -1606,7 +1607,7 @@ class Table:
             return {"id": row["id"], "kind": row["kind"], "name": row["name"], "about": row["about"], "state": row["state"], "pinned": row["pinned"],
                     "at": at and at["name"], "held": bool(at) and at["kind"] in ("person", "player"), "facts": world.notes(row["id"], "fact", 20), "history": world.notes(row["id"], "change", 20), "bond": bond,
                     **({"cargo": row["about"]} if "cargo" in row["data"] else {}),
-                    **({"treasure": slips.card(one, row) if row["data"]["treasure"]["kind"] == "slip" else treasures.text(row), "jade": row["data"]["treasure"]["kind"] == "slip", "label": treasures.label(row), "eat": "gift" in row["data"]["treasure"]} if "treasure" in row["data"] else {}),
+                    **({"treasure": slips.card(one, row) if row["data"]["treasure"]["kind"] == "slip" else treasures.text(row, one), "workings": treasures.recognized(one, row), "jade": row["data"]["treasure"]["kind"] == "slip", "label": treasures.label(row), "eat": "gift" in row["data"]["treasure"]} if "treasure" in row["data"] else {}),
                     "events": [event["text"] for event in world.remembers(row["id"], 8, one["id"])] if row["kind"] in ("person", "item") else [],
                     "here": row["place"] == place["id"] and row["state"] not in GONE, "face": str(row["id"]) in painted}
 

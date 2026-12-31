@@ -373,7 +373,7 @@ def take(scene, marks: list[dict], title: str) -> str:
         days.over(world, kind["sale"]["at"], world.now // DAY)
     if "pay" in kind:
         on, site = one["data"]["errand"], scene.place["id"]
-        here = treasures.unknown(scene, treasures.among(scene.items(site)))
+        here = treasures.prizes(scene, site)
         if opens and "opening" not in errand:
             # Opening day has one prize even when the player stays home.
             land = scene.land["key"]

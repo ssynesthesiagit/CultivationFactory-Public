@@ -136,6 +136,7 @@ def go_on(world: World, land: dict, embed) -> None:
                 _held(world, land, day - 1)
         for late in world.things("kind='promise' AND state='' AND json_extract(data,'$.due')<?", world.now - GRACE):
             settled(world, late, "broken")
+        treasures.reclaimed(world, land["key"])
         families.goes_on(world, land, lived, today)
         if not world.setting(f"ranges {land['key']}"):
             beasts.ranges(world, land)

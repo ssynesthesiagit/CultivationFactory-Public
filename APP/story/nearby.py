@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import json
 import re
 
-from . import arts, atlas, beasts, cargo, caves, courses, creeds, crossing, delves, doors, families, folds, forbidden, forming, great, halls, heaven, herbs, hidden, inns, journal, libraries, manuals, meets, mortal, mysteries, pace, powers, purse, roads, sect, souls, standing, stones, tales, tongues, treasures, vast, veins, wilds, writing
+from . import arts, atlas, beasts, cargo, caves, cities, courses, creeds, crossing, delves, doors, families, folds, forbidden, forming, great, halls, heaven, herbs, hidden, inns, journal, libraries, manuals, meets, mortal, mysteries, pace, powers, purse, roads, sect, souls, standing, stones, tales, tongues, treasures, vast, veins, wilds, writing
 from . import bands, bets, cores, dao, feasts, fight, games, groves, heights, insight, jungle, lessons, lives, own, papers, peoples, scars, signs, spirits, springs, walkers, walking, walls, webs
 from .world import DAY, HOUR, clock_label, named, plain
 
@@ -549,7 +549,7 @@ class Picture:
             spots = {spot["name"] for spot in scene.nearby() if self.place(spot["name"]) == spot["name"]}
             if words:
                 spots.update(p["name"] for p in scene.world.things("kind='place' AND region=? AND state='' AND instr(lower(?), lower(name))", scene.land["key"], words)
-                             if scene.world.town(p["id"]) == scene.world.town(scene.place["id"]))
+                             if scene.world.town(p["id"]) in cities.roots(scene, cities.here(scene)))
             if town == scene.land["map"]["town"]:
                 local = {town, scene.land["sect"]} if sect.home(scene) else {town}
                 spots.update(row["name"] for row in scene.land["places"] if row.get("in") in local)
@@ -767,6 +767,8 @@ class Picture:
                 f"HERE AND NEARBY: {names}\nAlready recorded: {matters}\n{news}\nThe player: {first}")
 
     def choose(self, words, ask, away=()):
+        if action := treasures.trying(self.scene, words):
+            return action
         if "reflection" in self.scene.actor["data"] and (answer := re.fullmatch(r"(?:my answer is|I answer|answer)[:, ]+(.+)", words, re.I)):
             return "reflect", answer[1]
         if (match := re.fullmatch(r"(?:I )?(follow|stop following) (.+?)['’]s (?:lessons|classes)\.?", words, re.I)) and sect.home(self.scene):

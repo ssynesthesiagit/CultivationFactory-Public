@@ -42,19 +42,8 @@ QUIT = """({name} has given back what belongs to the {sect} and has walked out b
 PAGE = """{name} IN THE {sect}: {rank}. What goes with it: {rights} Ranks, stipends, masters, hearings and who is put out are settled by the game when the player asks for it by a button. Until then people talk of them, and nobody grants, takes or promises any."""
 BREACH = """BREACH | {who} | what they did, as in: struck a cook (only if {name} did something in this passage, before somebody who will say so, for which a disciple has to answer: struck or robbed one of their own, or broke its one law, "{law}"{or_})"""
 
-FITS = """You know what a master looks for in a pupil, and what somebody has done when it counted. Say whether the master would see it in them.
-FITS: one of the deeds at least is of that kind, in its spirit, though it happened elsewhere and to other people.
-AGAINST: the deeds show the opposite of it.
-NEITHER: they say nothing about it.
-
-""" + "\n\n".join(f"What the master looks for: {takes}\nWhat the other has done: {deeds}\nAnswer: {verdict}" for takes, deeds, verdict in (
-    ("Somebody who puts the ladder back where it was.", "stayed behind to sweep up the glass; told the miller that the sack had a hole", "FITS"),
-    ("Somebody who puts the ladder back where it was.", "ran off with the boat before anybody was awake; let the porter take the blame", "AGAINST"),
-    ("Somebody who puts the ladder back where it was.", "jumped the wall first; asked the widow about her son", "NEITHER"),
-    ("Whoever laughs when the kettle boils over on them.", "made a joke of the broken wrist so that the child stopped crying", "FITS"),
-    ("Whoever laughs when the kettle boils over on them.", "nothing yet", "NEITHER"),
-    ("A pupil who will not drink before the horses have.", "gave the last of the water to a dog; paid for the cart themselves", "FITS"),
-    ("A pupil who will not drink before the horses have.", "took the bread out of the boy's hand", "AGAINST")))
+TEXT = houses.parts(mortal.REGIONS.parent / "sect.md")
+FITS = TEXT["FITS"].rstrip("\n")
 VERDICT = 'root ::= "FITS" | "AGAINST" | "NEITHER"'
 EASIER = {"FITS": 4, "AGAINST": -4, "NEITHER": 0}
 

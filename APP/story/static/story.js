@@ -1166,7 +1166,8 @@ function waking() {
 }
 
 const treasure = (one, idle) => el("li", {}, el("details", { name: "arts" }, el("summary", {}, el("strong", {}, one.label)), ...lines(one.treasure),
-  el("div", { className: "act-row" }, one.jade ? idle && button("Read it", () => send("train", "jade " + one.id)) : one.eat ? idle && button("Eat it", () => send("eat", one.name)) : idle || view.standing?.errand ? button("Use it", () => suggest(`I use the ${one.name} `)) : null, idle && view.standing?.buys?.[one.name] ? button(`Sell it, ${view.standing.buys[one.name]}`, () => send("sell", one.name)) : null, button("More", () => open(one.id)))));
+  ...Array.from({ length: idle && one.workings }, (_, i) => button("Use " + (i + 1), () => send("you", `I use ${one.name}, working ${i + 1}.`))),
+  el("div", { className: "act-row" }, one.workings ? null : one.jade ? idle && button("Read it", () => send("train", "jade " + one.id)) : one.eat ? idle && button("Eat it", () => send("eat", one.name)) : idle || view.standing?.errand ? button("Use it", () => suggest(`I use the ${one.name} `)) : null, idle && view.standing?.buys?.[one.name] ? button(`Sell it, ${view.standing.buys[one.name]}`, () => send("sell", one.name)) : null, button("More", () => open(one.id)))));
 function arts(idle) {
   const { known, versions, practice, lesson, open, insights, method: carried, foundation } = view.arts;
   return [
