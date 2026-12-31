@@ -1674,7 +1674,7 @@ def defend(engine: Any, target: Any, amount: int, damage_type: str, source_defin
             kind = damage_type.upper()
             ward = next((m for m in target.modifiers.values() if m.target_field == field and m.value == kind), None)
             dc = effect_endings._dc(ctx, ward, {}) if ward else effect_endings.cultivation_dc(engine, target)
-            margin = roll_aspect(ctx, "Destruction Check", dc, against=target).total - dc
+            margin = roll_aspect(ctx, "Destruction Check", dc, against=target, foe=ward).total - dc
             if margin >= 0:
                 found.update(immune=False, resist=layer == "immune")
             if margin >= 5:
@@ -3809,15 +3809,15 @@ def _generic_damage_reduction(engine: Any, actor: Any, row: dict[str, Any], pend
 
 def outmatches(ctx: Any, source: Any) -> bool:
     """Whether a protection holds against ``source``: always, or against a higher Realm by a Cultivation Check against its Save DC."""
-    from .effect_endings import cultivation_dc
     from .on_hit_data import roll_aspect
     from .realm_bands import higher
     from .unmaking import cultivation_level
 
     if source is None or not higher(cultivation_level(ctx.engine, source), int(ctx.numbers.get("cl") or 1)):
         return True
-    dc = cultivation_dc(ctx.engine, source)
-    return roll_aspect(ctx, "Cultivation Check", dc).total >= dc
+    from .on_hit_data import trigger_dc
+    dc, foe = trigger_dc(ctx, source)
+    return roll_aspect(ctx, "Cultivation Check", dc, foe=foe).total >= dc
 
 
 def _reduction_holds(engine, actor, source, row):
@@ -3830,8 +3830,8 @@ def _reduction_holds(engine, actor, source, row):
     if source is None:
         return False
     ctx = generic_reaction_context(engine, actor, source, row)
-    dc = trigger_dc(ctx, source)
-    return roll_aspect(ctx, check, dc).total >= dc
+    dc, foe = trigger_dc(ctx, source)
+    return roll_aspect(ctx, check, dc, foe=foe).total >= dc
 
 
 def _added_reduction(engine, actor, row, effect, rolled):
@@ -6524,14 +6524,14 @@ def anchor_holds(engine: Any, holder: Any, source: Any, what: str) -> bool:
         if rule.get("check") and (level is None or level >= held.data["numbers"]["cl"]):
             from .source_expressions import cultivation_check_detail, numbers_of
 
-            return cultivation_check_detail(engine, holder, numbers_of(engine, holder), numbers_of(engine, source)["save_dc"], held.source_definition_id)[1]
+            return cultivation_check_detail(engine, holder, numbers_of(engine, holder), numbers_of(engine, source)["save_dc"], held.source_definition_id, foe=numbers_of(engine, source))[1]
         if level is not None and level < (rule.get("below") or held.data["numbers"]["cl"] + bool(rule.get("equal"))):
             return True
         if rule.get("contest") and what != "prone":
             from .source_expressions import cultivation_check_detail, numbers_of
 
             roll, _ = cultivation_check_detail(engine, source, numbers_of(engine, source), 0, held.source_definition_id)
-            if cultivation_check_detail(engine, holder, numbers_of(engine, holder), roll.total, held.source_definition_id)[1]:
+            if cultivation_check_detail(engine, holder, numbers_of(engine, holder), roll.total, held.source_definition_id, foe=numbers_of(engine, source))[1]:
                 return True
     return False
 

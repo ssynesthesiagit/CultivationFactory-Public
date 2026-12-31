@@ -175,7 +175,7 @@ def stepped_over_marks(engine: Any, mover: Any, start: Any, end: Any) -> None:
         for maker_id, bearer in [(mark.condition_id[len(prefix):], bearer) for bearer in engine.state.actors.values()
                                  for mark in bearer.conditions.values() if mark.condition_id.startswith(prefix)]:
             if mover.entity_id not in (maker_id, bearer.entity_id) and _crosses(engine.state.actors[maker_id].position, bearer.position, start, end):
-                on_creature_event(engine, mover, "line_crossed", line_owner=maker_id, line=[name])
+                on_creature_event(engine, mover, "line_crossed", line_owner=maker_id, line=[name], line_bearer=bearer)
 
 
 def _side(a: Any, b: Any, p: Any) -> int:

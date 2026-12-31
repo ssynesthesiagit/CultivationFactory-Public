@@ -67,6 +67,7 @@ Snap a whipping ribbon of pressurized water (**Cultivation Attack**):
 - **Pressure Lance *(Action, 90-ft line × 5 ft wide, 1 CP)*:** High-pressure hydro-beam: Dex save (`5d8` Piercing/Bludgeoning, `7d8` CL 11, `9d8` CL 17; half on save) + **double damage to Barriers and structures**.
 - **Mirror-Water Reply *(Reaction, 1 CP)*:** Turn a ranged attack or lone technique back at its source (opposed Cultivation Check). On a miss, shift either party 10 ft or Soak the attacker for Advantage on the next attack.
 - **Drown the Flame *(0 CP on Basin/Current create or move, or Reaction)*:** Extinguish ordinary flames automatically and contest magical flames or a non-Secret Fire spell/hazard in a **20-ft radius** (`4d8` steam scalding to Fire elementals/casters).
+- **The Pool Counts Feet *(Action, Range: 60 ft, Area: 20-ft radius, Duration: Concentration, up to 1 minute, Cost: 3 CP)*:** You spread a sheet of water over the ground around a point in range. While touching the sheet, you and your allies pinpoint every creature touching the same sheet, even in darkness or while it is Hidden or Invisible. A creature that leaves the water stops making ripples immediately.
 
 ---
 

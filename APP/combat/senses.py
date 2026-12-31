@@ -181,7 +181,7 @@ def of(engine: Any, actor: Any, *, unrestricted_only: bool = False, seen: Any = 
     for row in rows:
         if unrestricted_only and row.get("against_conditions"):
             continue
-        if row.get("against_kinds") and (unrestricted_only or not matches(seen, row["against_kinds"])):  # Ghost Sight: only spirits and the dead
+        if row.get("against_kinds") and (unrestricted_only or not is_creature(seen) or not matches(seen, row["against_kinds"])):  # Ghost Sight: only spirits and the dead
             continue
         when = row.get("when") or "always"
         if when == "echolocation":
@@ -568,6 +568,56 @@ def _sight_ray(engine: Any, viewer: Any, seen: Any) -> bool:
         viewer_cells, target))
 
 
+def learn_space(ctx, row):
+    """A single observation stays at that square when the subject moves."""
+    from .target_knowledge import learn
+    from .event_filters import _in_state
+    e, actor = ctx.engine, ctx.actor
+    if feet := row.get("listeners_ft"):
+        listeners = [a for a in e.state.actors.values() if a.active and a is not actor
+                     and _within(e, a, actor, feet) and _in_state(e, actor, a, "hearing")]
+        if listeners:
+            learn(e, listeners, actor)
+    else:
+        learn(e, [actor], ctx.target)
+
+
+def seen_enemies(engine, scout):
+    from .relation_models import opposed
+    return {a.entity_id: a.display_name for a in engine.state.actors.values()
+            if a.active and opposed(scout, a) and sees_hidden(engine, scout, a)}
+
+
+def share_sighting(ctx, row):
+    from . import save_context, speech, typed_executor
+    e, caller, scout = ctx.engine, ctx.actor, ctx.target
+    foes = seen_enemies(e, scout)
+    chosen, = save_context.pick(e, caller, "sighting", ctx.action.display_name, list(foes), labels=foes, subject=scout, optional=False)
+    for speaker in (caller, scout):
+        speech.announce(e, speaker, ctx.source, ctx.action.display_name)
+    hearers = [a.entity_id for a in e.state.actors.values() if a.team_id == caller.team_id
+               and _within(e, caller, a, row["range_ft"]) and speech.can_hear_from(e, scout, a)]
+    typed_executor.state(ctx.on_hit_context(e.state.actors[chosen]), {**row, "name": "reported_position", "applies_to": "target",
+                         "rule": {"witness": scout.entity_id, "hearers": hearers}})
+
+
+def ringing_items(engine, bearer):
+    from . import armour, carry, typed_executor
+    quiet = {r["silent_item"] for r in typed_executor.condition_rules(bearer) if "silent_item" in r}
+    return {i["key"]: i["name"] for i in (carry.carrying_of(engine, bearer.entity_id) or {}).get("items", ())
+            if (i.get("weapon_action") or armour.is_worn_body_armor(i)) and carry.is_metal(i["item_id"])
+            and i.get("material_id") not in carry._not_metal() and i["key"] not in quiet
+            and carry.item_location(engine, bearer, i)[0] == bearer.entity_id}
+
+
+def silence_item(ctx, row):
+    from . import save_context, typed_executor
+    items = ringing_items(ctx.engine, ctx.target)
+    item, = save_context.pick(ctx.engine, ctx.actor, "silence_item", ctx.action.display_name, list(items),
+                              labels=items, subject=ctx.target, optional=False)
+    typed_executor.state(ctx, {**row, "name": "silent_item", "applies_to": "target", "rule": {"silent_item": item}})
+
+
 def pinpoints(engine: Any, viewer: Any, seen: Any) -> bool:
     """Whether a sense that pinpoints (Tremorsense, Spiritual Truesight) reaches ``seen``, or it bears an effect of the viewer's
     whose rule says ``traced`` (its place is known to them within that many feet), or it stands in an area of the viewer's own
@@ -576,11 +626,23 @@ def pinpoints(engine: Any, viewer: Any, seen: Any) -> bool:
     from .event_filters import _in_state
     from .typed_executor import condition_rule_instances, condition_rules
 
-    if not engine._looks_on(viewer) or not engine._on_battlefield(seen):
+    if not is_creature(seen) or not engine._looks_on(viewer) or not engine._on_battlefield(seen):
         return False
-    if is_creature(seen) and any(rule.get("traced") and held.source_actor_id == viewer.entity_id and _within(engine, viewer, seen, rule["traced"])
-                                 for held, rule in condition_rule_instances(seen)):
-        return True
+    from . import zones
+    for zone in engine.state.zones.values():
+        if not zone.active:
+            continue
+        for pair in zone.trigger_profile.get("profile", {}).get("pinpoints", ()):
+            if all((spec["who"] == "self" or zones._inside(engine, who, zone)) and zones._applies(engine, zone, who, spec)
+                   for who, spec in ((viewer, pair["viewer"]), (seen, pair["subject"]))):
+                return True
+    for held, rule in condition_rule_instances(seen):
+        if rule.get("traced") and held.source_actor_id == viewer.entity_id and _within(engine, viewer, seen, rule["traced"]):
+            return True
+        if rule.get("audible_ft") and _within(engine, viewer, seen, rule["audible_ft"]) and _in_state(engine, seen, viewer, rule["listeners"]):
+            return True
+        if viewer.entity_id in rule.get("hearers", ()) and sees_hidden(engine, engine.state.actors[rule["witness"]], seen):
+            return True
     if any(_in_state(engine, viewer, seen, f"inside {rule['pinpoints_in']}") for rule in condition_rules(viewer) if rule.get("pinpoints_in")):
         return True
     spotting = {f"condition:typed.state.{rule['spotter']}" for rule in condition_rules(viewer) if rule.get("spotter")}

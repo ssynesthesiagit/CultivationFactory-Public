@@ -176,7 +176,7 @@ def attempt(engine: Any, mover: Any, position: Any) -> dict[str, Any] | None:
         zone = obstacle(engine, point(position), rule)
         dc = rule["dc"] + zone.trigger_profile["numbers"]["cl"] // 2
         held = next(c for c in mover.conditions.values() if c.data.get("rule", {}).get("phases") is rule)
-        if not cultivation_check_detail(engine, mover, held.data["numbers"], dc, held.source_definition_id)[1]:
+        if not cultivation_check_detail(engine, mover, held.data["numbers"], dc, held.source_definition_id, foe=zone)[1]:
             ctx = generic_reaction_context(engine, mover, mover, {"feature_id": held.source_definition_id, "numbers": held.data["numbers"]})
             run_effects(ctx, rule["on_fail"])
             return {"stop": True, "source_id": ctx.source, "label": f"{mover.display_name} stops at the barrier."}
@@ -192,7 +192,7 @@ def attempt(engine: Any, mover: Any, position: Any) -> dict[str, Any] | None:
             dc = 15  # the Bible's Difficulty Class where nobody opposes
             if against is not None:
                 dc = cultivation_check_detail(engine, against, zone.trigger_profile["numbers"], 0, source)[0].total + 1
-            mover.turn_flags[key] = cultivation_check_detail(engine, mover, numbers_of(engine, mover), dc, source)[1]
+            mover.turn_flags[key] = cultivation_check_detail(engine, mover, numbers_of(engine, mover), dc, source, foe=zone)[1]
         if not mover.turn_flags[key]:
             return {"stop": True, "source_id": "system:combat.move", "label": f"{mover.display_name} cannot pass this barrier this turn."}
     return None

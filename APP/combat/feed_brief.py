@@ -85,6 +85,9 @@ def brief(event: dict[str, Any], event_type: str, payload: dict[str, Any], roll:
 def _clause(event_type: str, payload: dict[str, Any], roll: dict[str, Any] | None, summary: str, *,
             subject: str, actor: str, aimed: str, targets: str, source: str, actor_names: dict[str, str],
             label: Callable[[Any], str], condition: str | None, condition_line: str | None) -> str:
+    if event_type == "CHECK_ROLLED" and any(r["effect"] == "Source CL" for side in ("actor", "target")
+                                             for r in (payload.get(side) or {}).get("mode_sources", ())):
+        return summary
     if event_type == "ATTACK_ROLLED":
         hit = payload.get("provisional_hit")
         if type(hit) is not bool:

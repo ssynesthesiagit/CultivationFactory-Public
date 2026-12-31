@@ -106,7 +106,7 @@ def alter(ctx, row):
     obj, data = found[picked[0]]
     if row.get('check'):
         dc = break_dc(obj, data)
-        roll, success = cultivation_check_detail(engine, actor, ctx.numbers, dc, ctx.source, row['check'])
+        roll, success = cultivation_check_detail(engine, actor, ctx.numbers, dc, ctx.source, row['check'], foe=getattr(obj, 'zone', None) or object_interaction.bound(obj) or data)
         if roll.total >= dc + 5:
             row = {**row, **row.get('by_five', {})}
         elif not success:

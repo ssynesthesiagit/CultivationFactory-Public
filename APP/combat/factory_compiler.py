@@ -3402,6 +3402,7 @@ def _compile_character(owner_sheet: dict[str, Any], *, actor_id: str, typed_auth
             continue
         action_effects = _variable_spend_effects(name_damage_effects(mechanic.get("effects") or [], mechanic["name"]), variable)
         typed = {"effects": action_effects, "numbers": action_numbers,
+                 **{k: mechanic[k] for k in ("requires_perception", "through_solid") if mechanic.get(k)},
                  **({"other_ally": True} if (mechanic.get("target") or {}).get("other_ally") else {}),
                  **({"move": mechanic["move"], "move_source": mechanic.get("immortal_from", mechanic_id), "paid_form": mechanic.get("paid_form", bool(costs)), "seated": mechanic.get("seated")} if mechanic.get("move") else {}),
                  "weapon": None, "duration": mechanic.get("duration") or {"kind": "instant"},

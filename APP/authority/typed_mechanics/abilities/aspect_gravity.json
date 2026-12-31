@@ -6417,5 +6417,92 @@
     }
    ]
   }
+ },
+ "tianxia.talent.gravity.weigh_the_empty_sky": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 6
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 90
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "name": "Weigh the Empty Sky",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 30,
+    "follows_owner": false,
+    "profile": {
+     "pinpoints": [
+      {
+       "viewer": {
+        "who": "self"
+       },
+       "subject": {
+        "who": "any",
+        "is": "airborne enemy"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "area": {
+   "size_ft": 30,
+   "shape": "sphere",
+   "centered_on_self": false
+  },
+  "while_active": [
+   {
+    "name": "Draw Down",
+    "economy": "bonus_action",
+    "state": "standing weigh the empty sky",
+    "activation": {
+     "needs_target": [
+      "inside weigh the empty sky",
+      "airborne enemy"
+     ]
+    },
+    "range": {
+     "kind": "unlimited"
+    },
+    "target": {
+     "kind": "any_creature"
+    },
+    "requires_perception": true,
+    "effects": [
+     {
+      "type": "save",
+      "ability": "str",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "forced_movement",
+        "applies_to": "target",
+        "direction": "down",
+        "distance_ft": 30,
+        "optional_distance_ft": true
+       }
+      ],
+      "on_success": []
+     }
+    ]
+   }
+  ]
  }
 }

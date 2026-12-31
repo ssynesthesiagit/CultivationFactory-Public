@@ -115,7 +115,7 @@ def force_seal(engine, actor, obj, way, source):
         modes = check_modes(actor, ability, skill or None, engine=engine)
     if seal.get("check_mode"):
         modes = {*modes, seal["check_mode"]}
-    if cultivation_check_detail(engine, actor, numbers, dc, source, FORCE[way], modes)[1]:
+    if cultivation_check_detail(engine, actor, numbers, dc, source, FORCE[way], modes, foe=zone if way == "cultivation" else None)[1]:
         zones.fire_trigger(engine, zone, actor, 'forced_open')
         zones.remove(engine, zone, 'FORCED')
         if not seals(engine, obj):

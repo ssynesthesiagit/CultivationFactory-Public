@@ -4520,5 +4520,44 @@
     "tianxia.talent.sound.sovereign_sound_cataclysms#voice_heard_across_the_mountain_sea"
    ]
   }
+ },
+ "tianxia.talent.sound.clap_in_the_dark": {
+  "activation": {
+   "economy": "bonus_action",
+   "needs": [
+    "hearing"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "until_end_of_current_turn"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "clap_in_the_dark",
+    "applies_to": "self",
+    "duration": "until_end_of_current_turn",
+    "rule": {
+     "senses": {
+      "blindsight": 30
+     }
+    }
+   },
+   {
+    "type": "learn_space",
+    "listeners_ft": 90
+   }
+  ]
  }
 }

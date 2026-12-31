@@ -4753,5 +4753,39 @@
     "tianxia.talent.thread.sovereign_thread_arts#borrowed_limb_scripture"
    ]
   }
+ },
+ "tianxia.talent.thread.pluck_the_line": {
+  "activation": {
+   "economy": "passive"
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant"
+  },
+  "effects": [
+   {
+    "type": "on_event",
+    "event": "line_crossed",
+    "by": "enemy",
+    "line": "thread line",
+    "optional": true,
+    "name": "Pluck the Line",
+    "effects": [
+     {
+      "type": "spend_mark",
+      "mark": "Thread Line",
+      "crossed": true,
+      "applies_to": "target"
+     },
+     {
+      "type": "learn_space",
+      "applies_to": "target"
+     }
+    ]
+   }
+  ]
  }
 }

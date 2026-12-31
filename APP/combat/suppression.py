@@ -21,6 +21,7 @@ from .effect_endings import CONDITION_PREFIX
 from .history_feed import note
 from .observer_information import catalog_action, is_secret_inheritance
 from .realm_bands import higher
+from .source_expressions import can_dispel, numbers_of
 
 KEY = "suppresses"
 # Nothing magical is left of the first two; the rest is the table's own bookkeeping.
@@ -50,13 +51,13 @@ def _superior(zone: Any, action: Any, cl: int) -> bool:
     return is_secret_inheritance(action) or higher(cl, int(zone.trigger_profile["numbers"].get("cl") or 1))
 
 
-def _roll(engine: Any, creature: Any, numbers: dict[str, Any], dc: int, name: str) -> int:
+def _roll(engine: Any, creature: Any, numbers: dict[str, Any], dc: int, name: str, foe=None, shared=None) -> int:
     from .on_hit_data import roll_aspect
     from .typed_executor import Context
 
     action = engine.action_catalog.get(name)
     ctx = Context(engine, creature, action, None, {**_typed(action), "numbers": numbers}, [])
-    return roll_aspect(ctx, "Cultivation Check", dc).total
+    return roll_aspect(ctx, "Cultivation Check", dc, foe=foe, shared=shared).total
 
 
 # ------------------------------------------------------------------------------------------------ what is already there
@@ -71,32 +72,26 @@ class _Judge:
     def __init__(self, engine: Any, zone: Any) -> None:
         self.engine, self.zone, self.row = engine, zone, zone.trigger_profile[KEY]
         self.owner = engine.state.actors[zone.owner_id]
-        self.withstood, self.total = list(self.row.get("withstood") or ()), None
+        self.withstood, self.shared = list(self.row.get("withstood") or ()), {}
 
-    def stops(self, key: str, dc: int, superior: bool, maker: Any, cl: int | None = None) -> bool:
+    def stops(self, key: str, dc: int, superior: bool, maker: Any, cl: int | None = None, foe=None) -> bool:
         if key in self.withstood:
             return False
         numbers, source = self.zone.trigger_profile["numbers"], self.zone.source_definition_id
+        if not can_dispel(self.engine, numbers, foe):
+            return False
         if (self.row.get("check") or {}).get("lower_cl") and cl is not None and cl < int(numbers.get("cl") or 1):
             stopped = True
         elif self.row.get("check"):
-            if self.total is None:
-                self.total = _roll(self.engine, self.owner, numbers, dc, source)
-            stopped = self.total >= dc
+            stopped = _roll(self.engine, self.owner, numbers, dc, source, foe, self.shared) >= dc
         elif superior and maker is not None:
-            theirs = _roll(self.engine, maker, _numbers(self.engine, maker), dc, source)
-            stopped = _roll(self.engine, self.owner, numbers, theirs, source) >= theirs
+            theirs = _roll(self.engine, maker, numbers_of(self.engine, maker), dc, source)
+            stopped = _roll(self.engine, self.owner, numbers, theirs, source, foe) >= theirs
         else:
             stopped = True
         if not stopped:
             self.withstood.append(key)
         return stopped
-
-
-def _numbers(engine: Any, creature: Any) -> dict[str, Any]:
-    from .source_expressions import numbers_of
-
-    return numbers_of(engine, creature)
 
 
 def standing(engine: Any) -> None:
@@ -125,31 +120,27 @@ def _creature(judge: _Judge, creature: Any, mark: Any) -> None:
             continue
         numbers, maker = _typed(action).get("numbers") or {}, engine.state.actors.get(str(item.source_actor_id or ""))
         if judge.stops(f"{item.source_actor_id}|{item.source_definition_id}", int(numbers.get("save_dc") or 10),
-                       _superior(zone, action, int(numbers.get("cl") or 1)), maker):
+                       _superior(zone, action, int(numbers.get("cl") or 1)), maker, foe=item):
             label = effect_endings.describe(engine, kind, item)
             gate2_engine.suppress(engine, judge.owner, creature, f"{kind}:{key}", zone.source_definition_id, label, bound)
     if "any" not in row["kinds"]:
         return
     rule = dict(mark.data.get("rule") or {})
     summoner = engine.state.actors.get(str((creature.summon or {}).get("owner") or ""))
-    if summoner is not None and not rule.get("no_actions") and (row["select"] == "any" or opposed(summoner, judge.owner)) and \
-            judge.stops(f"summon|{creature.entity_id}", area_safety._summoning_dc(engine, creature),
-                        _superior(zone, None, int(_numbers(engine, summoner).get("cl") or 1)), summoner):
-        rule.update(no_actions=True, no_reactions=True, speed_zero=True)
-        note(engine, zone.source_definition_id, judge.owner, f"{creature.display_name} is suppressed.", (creature,))
+    if summoner is not None and not rule.get("no_actions") and (row["select"] == "any" or opposed(summoner, judge.owner)):
+        dc, summoning = area_safety._summoning(engine, creature)
+        if judge.stops(f"summon|{creature.entity_id}", dc, _superior(zone, None, numbers_of(engine, summoner).get("cl", 1)), summoner, foe=summoning):
+            rule.update(no_actions=True, no_reactions=True, speed_zero=True)
+            note(engine, zone.source_definition_id, judge.owner, f"{creature.display_name} is suppressed.", (creature,))
     if row["select"] == "any" or opposed(creature, judge.owner):
         dc = effect_endings.cultivation_dc(engine, creature)
-        quiet = [key for key in _magic_items(engine, creature) if judge.stops(f"item|{creature.entity_id}|{key}", dc, False, creature)]
+        from .carry import carrying_of
+        quiet = [item["key"] for item in (carrying_of(engine, creature.entity_id) or {}).get("items", []) if item.get("cultivated_properties")
+                 and judge.stops(f"item|{creature.entity_id}|{item['key']}", dc, False, creature, foe=item)]
         if quiet:
             rule["items_suppressed"] = quiet
     if rule != (mark.data.get("rule") or {}):
         engine._update_condition_data(creature, mark, {**mark.data, "rule": rule}, zone.source_definition_id)
-
-
-def _magic_items(engine: Any, creature: Any) -> list[str]:
-    from .carry import carrying_of
-
-    return [item["key"] for item in (carrying_of(engine, creature.entity_id) or {}).get("items", []) if item.get("cultivated_properties")]
 
 
 def _token(zone_id: str) -> str:
@@ -180,7 +171,7 @@ def _overlaps(judge: _Judge) -> None:
                 or not _covers(row, _typed(action)) or (row["select"] != "any" and maker.team_id == judge.owner.team_id):
             continue
         cl = int((zone.trigger_profile.get("numbers") or {}).get("cl") or 1)
-        if judge.stops(f"zone|{zone.zone_id}", area_safety.save_dc(engine, zone), _superior(area, action, cl), maker, cl):
+        if judge.stops(f"zone|{zone.zone_id}", area_safety.save_dc(engine, zone), _superior(area, action, cl), maker, cl, zone):
             area_safety.suppress(engine, judge.owner, zone, _token(area.zone_id), area.source_definition_id, cells)
             note(engine, area.source_definition_id, judge.owner, f"{area_safety._label(engine, zone)} does nothing inside {area_safety._label(engine, area)}.")
 
@@ -224,10 +215,10 @@ def technique_starts(engine: Any, caster: Any, targets: list[Any], typed: dict[s
         numbers, theirs = zone.trigger_profile["numbers"], typed.get("numbers") or {}
         if row.get("check"):
             dc = int(numbers.get("save_dc") or 10)
-            through = _roll(engine, caster, theirs, dc, zone.source_definition_id) >= dc
+            through = _roll(engine, caster, theirs, dc, zone.source_definition_id, zone) >= dc
         elif _superior(zone, action, int(theirs.get("cl") or 1)):
             dc = _roll(engine, owner, numbers, 10, zone.source_definition_id)
-            through = _roll(engine, caster, theirs, dc, zone.source_definition_id) > dc
+            through = _roll(engine, caster, theirs, dc + 1, zone.source_definition_id, zone) > dc
         else:
             through = False
         if through:

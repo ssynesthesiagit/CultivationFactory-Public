@@ -166,7 +166,7 @@ def put_out_lights(ctx: Any, row: dict[str, Any]) -> None:
         for condition in [held for held in actor.conditions.values() if held.condition_id == LIGHT and lit_here(actor.position.x, actor.position.y)]:
             end = lambda actor=actor, condition=condition: engine._remove_condition_instance(actor, condition.instance_id, ctx.source)  # noqa: E731
             if (condition.data or {}).get("magical") is True:
-                magical.append((condition.source_actor_id, end))
+                magical.append((condition.source_actor_id, condition, end))
             else:
                 end()
     for zone in list(zones.typed_zones(engine)):
@@ -174,15 +174,15 @@ def put_out_lights(ctx: Any, row: dict[str, Any]) -> None:
         if zone.zone_id in engine.state.zones and isinstance(light, dict) and any(lit_here(cell.x, cell.y) for cell in zone.affected_cells):
             end = lambda zone=zone: area_safety.end_area(engine, zone)  # noqa: E731
             if light.get("magical") is True:
-                magical.append((zone.owner_id, end))
+                magical.append((zone.owner_id, zone, end))
             else:
                 end()
-    for maker, end in magical:
+    for maker, light, end in magical:
         if row.get("magical"):
             end()
         elif row.get("check"):
             dc = int(numbers_of(engine, engine.state.actors[maker]).get("save_dc") or 10)
-            if roll_aspect(ctx, row["check"], dc).total >= dc:
+            if roll_aspect(ctx, row["check"], dc, foe=light).total >= dc:
                 end()
             break
     out = [str(lamp.get("id") or f"light:{index}") for index, lamp in enumerate(_tabletop(engine).get("lights") or ())

@@ -179,10 +179,14 @@ JOBS = {"strike": "hurts one enemy", "many": "hurts several at once", "guard": "
 
 
 def finds(row: Any) -> bool:
-    """Whether a sense it gives shows where the hidden and those in magical darkness are."""
+    """Whether it reveals a concealed creature or gives its location."""
     if isinstance(row, dict):
         kind = senses.rules()["kinds"].get(str(row.get("sense"))) or {}
-        return bool("darkness" in kind.get("through", ()) or kind.get("pinpoints")) or any(map(finds, row.values()))
+        return bool("darkness" in kind.get("through", ()) or kind.get("pinpoints") or row.get("pinpoints")
+                    or row.get("type") in ("learn_space", "share_sighting") or row.get("pinpoints_in") or row.get("traced")
+                    or row.get("suppress_hide") or row.get("exposed_to_team") or row.get("suppress_hide_invisibility_against_source")
+                    or {"hidden", "invisible"}.intersection(row.get("no_benefit_from", ()))
+                    or any(finds({"sense": name}) for name in row.get("senses", {}))) or any(map(finds, row.values()))
     return isinstance(row, list) and any(map(finds, row))
 
 

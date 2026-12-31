@@ -40,6 +40,7 @@
 - **Redirecting Shield *(Deflect, Counter, expend Focus)*:** When a weapon attack misses a creature benefiting from your *Active Defense*, redirect the original attack roll into **another legal enemy** within the attacker's reach/range.
 - **Sacrificial Shield *(Deflect)*:** When a **Critical Hit** lands, crack your Shield to turn the crit into a normal hit (repaired on a Long Rest with Smith's/crafting tools).
 - **Reactive Defense *(Counter)*:** Whenever you take the **Dodge** action while holding a Shield, make **1 Reaction melee attack** against an enemy that misses you before your next turn.
+- **Ring the Rim *(Reaction, Trigger: A creature misses you with a melee attack while you wield a shield, Range: Self, Duration: Until the end of your next turn, Cost: Expend Martial Focus)*:** You catch the blow on the rim and follow the vibrations through your shield arm. You gain **Blindsight 15 feet** for the duration.
 
 ### Cover, Stance & Mobility Talents
 - **Blockade:** Use *Active Defense* on a Dexterity save for half damage—add your **Shield Bonus** to the save and take **0 damage on a success**.

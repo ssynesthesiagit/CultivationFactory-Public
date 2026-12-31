@@ -83,6 +83,10 @@ Interpose a flash of furnace vapor, reducing damage by **`1d10 + key mod`** (`2d
 - **Ingredient Substitution:** Replace one required ingredient with a compatible narrative-appropriate ingredient of equal value (`+2` to Alchemy Check DC per substitution).
 - **Sealed Dose Method & Bitter Dregs:** Increase max Reagent Stock by **`+PB`**; allies may carry and administer one prepared *Sealed Dose* (*Medicinal Smoke*, *Healing Pill*, *Antidote Pill*, or safe field recipe) as an Action; failed Broken products salvage into **Bitter Dregs** (`+PB` damage on your next *Field Formula*).
 
+### Flour of the White Shell
+**Action** | **Range:** 30 ft | **Area:** 10-ft radius | **Duration:** Until the start of your next turn | **Cost:** 1 CP
+You break a vial of white powder at a point in range. Each creature in the burst, including you and your allies, makes a Dexterity save. On a failure it leaves a white outline that anyone who can see the powder can follow. It loses the benefits of being Hidden or Invisible for the duration. The powder gives off no light.
+
 ---
 
 ## Foundation Realm Talents (CL 5+)

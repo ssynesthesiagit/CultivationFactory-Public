@@ -903,6 +903,8 @@ def format_history_feed(
             elif payload.get("check") == "Perception":
                 summary = f"{actor} searched for {targets or 'someone hidden'}: Perception {total}, {'found' if payload.get('success') else 'not found'}."
             else:
+                if roll.get("mode_sources"):
+                    total = f"{_roll_text(roll)} vs DC {payload.get('dc', '?')}"
                 summary = f"{actor} made a check for {source}: {total}, {outcome}."
         else:
             detailed = False

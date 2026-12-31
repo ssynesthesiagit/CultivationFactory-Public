@@ -4190,5 +4190,65 @@
     }
    ]
   }
+ },
+ "tianxia.talent.life.lend_a_heartbeat": {
+  "activation": {
+   "economy": "action",
+   "needs_target": [
+    "living"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 5
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "choose_willing",
+    "target_only": true,
+    "range_ft": 5,
+    "effects": [
+     {
+      "type": "gain_sense",
+      "applies_to": "ally",
+      "sense": "blindsight",
+      "range_ft": 30,
+      "against_kinds": [
+       "living"
+      ]
+     },
+     {
+      "type": "state",
+      "name": "audible_heartbeat",
+      "applies_to": "self",
+      "duration": "concentration",
+      "rule": {
+       "audible_ft": 30,
+       "listeners": [
+        "living enemy",
+        "hearing"
+       ]
+      }
+     }
+    ],
+    "allow_hostile_target": true
+   }
+  ],
+  "target": {
+   "kind": "ally_or_self"
+  }
  }
 }

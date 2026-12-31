@@ -83,6 +83,10 @@ Flood an enemy's pattern with overwhelming vital pressure (ranged or melee **Cul
 - **One-Breath Resuscitation (Action, Touch, 3 CP):** Revive a creature that died within the **last round** with `PB` HP (gains 1 Exhaustion).
 - **Contagion Reversal *(Forbidden)*:** Throw a removed condition/poison/disease onto a living enemy within range (Constitution save or suffer it for 1 round + **`3d8` Necrotic**).
 
+### Lend a Heartbeat
+**Prerequisite:** CL 5+ | **Action** | **Range:** Touch | **Duration:** Concentration, up to 1 minute | **Cost:** 3 CP
+You press a palm to a willing living creature and let it hear other hearts through yours. The recipient gains **Blindsight 30 feet** against living creatures. While the link lasts, your own heartbeat is audible to every living enemy within 30 feet of you. Each such enemy that can hear you knows your exact space.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)

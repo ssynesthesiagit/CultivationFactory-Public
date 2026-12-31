@@ -51,6 +51,7 @@ Fire a weighted strand, hook, or Qi filament at a creature, object, or surface (
 - **Surgeon's Stitch *(Action Touch, 1 CP or Focus)*:** Willing ally spends 1 Hit Die (`+key mod` HP, 1/Short Rest per target) and immediately stops Bleed/open wounds. **Cultivation Use:** At GM discretion, can also temporarily stabilize a leaking meridian, torn dantian casing, or damaged spiritual channel until proper treatment.
 - **Threaded Guard *(Reaction when you or a tethered ally is hit, 1 CP or Focus)*:** Reduce damage by **`1d8 + PB`** (`2d8` CL 5, `3d8` CL 11, `4d8` CL 17).
 - **Weight on a String, Thread the Weapon & Unseen Hem:** Bonus Action fine retrieval/bell-ringing along lines; designate 1 weapon as permanently thread-eligible (Reaction recall on miss); place a 1-hour invisible tracking thread (Advantage tracking within the area).
+- **Pluck the Line *(No Action, Trigger: An enemy crosses one of your Thread Lines, Range: The crossed line, Prerequisite: Listen Through Tension)*:** You snap the line and feel exactly where the enemy crossed it. End that line to pinpoint the crossing space, even in darkness or if the enemy is Hidden or Invisible. You learn nothing of its next step.
 
 ---
 

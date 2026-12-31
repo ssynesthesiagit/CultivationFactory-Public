@@ -275,9 +275,10 @@ def test_a_finished_character_climbs_levels_with_a_second_path_and_comes_back_do
     table.undo_level(made)
 
     # When the Aspects they know have no art left, the level's own art waits; it is owed as soon as another Aspect has one for them.
-    water = "tianxia.aspect.water"  # it has nine arts below level 10: one with the Aspect, one from the life before and one for each level
+    water = "tianxia.aspect.water"  # ten arts below level 10, including one learned through training
     before = next(row for one in menus.backgrounds for row in menus.routes(one["id"]) if row["canonical_aspect_id"] == water)
     chosen = {"path": ["tianxia.path.spirit_awakening"], "aspect": [water], "background_talent": [before["background_talent_choice_id"]], **{f"training:{cl}": [] for cl in range(1, 8)}}
+    chosen["training:5"] = ["tianxia.talent.water.the_pool_counts_feet"]
     few = state.creation.make(core.fill(rules, {"id": "few", "level": 7, "power": "heroic", "choices": chosen}, seed=3))
     leveling.rise(few, 8, leveling.look(few, 8, {"training:8": []}, fill=True)["choices"])
     assert leveling.stand(few)["saved"]["levels"][-1]["waiting"] == 1

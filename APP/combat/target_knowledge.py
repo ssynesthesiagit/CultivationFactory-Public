@@ -120,6 +120,9 @@ def _unseen_clause_allows(engine: Any, viewer: Any, target: Any, action: Any) ->
         return False
     if not engine._looks_on(viewer) or not engine._on_battlefield(target) or not target_allowed(engine, target):
         return False
+    if clause.get('hearing'):
+        from .event_filters import _in_state
+        return _in_state(engine, viewer, target, "hearing")
     mark = clause.get('mark')
     if not mark or clause.get('owner', 'caster') != 'caster':
         return False

@@ -3937,5 +3937,45 @@
     }
    }
   ]
+ },
+ "tianxia.talent.shield.ring_the_rim": {
+  "activation": {
+   "economy": "reaction",
+   "trigger": "A creature misses you with a melee attack while you wield a shield",
+   "requires_shield": true,
+   "trigger_reading": {
+    "kind": "missed",
+    "where": {
+     "melee": true
+    }
+   }
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "until_end_of_your_next_turn"
+  },
+  "effects": [
+   {
+    "type": "state",
+    "name": "ring_the_rim",
+    "applies_to": "self",
+    "duration": "until_end_of_your_next_turn",
+    "rule": {
+     "senses": {
+      "blindsight": 15
+     }
+    }
+   }
+  ]
  }
 }

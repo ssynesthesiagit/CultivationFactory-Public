@@ -209,15 +209,22 @@ def test_lightning_god_speed_and_reflex(choice, speed, saved):
     assert results == saved
 
 
-@pytest.mark.parametrize("owned", [True, False])
-def test_counter_chant_reaches_seventy_feet(owned):
+@pytest.mark.parametrize("owned, dice, balance", [(False, [], 20), (True, [18, 17, 2], 18), (True, [18, 2, 10], 19)])
+def test_counter_chant_reaches_seventy_feet(owned, dice, balance):
     f = Fight([CHANT] + [I + "counter-chant-specialist"] * owned, qi=20)
     f.foe.position = f.foe.position.model_copy(update={"x": 17})
     f.me.reaction_available, f.e.state.current_actor_id = True, FOE
-    script(f.e, [18, 2])
+    start = len(f.e.events)
+    script(f.e, dice)  # CL 1 rolls twice against CL 10, then the specialist answers
     typed_reactions.on_creature_event(f.e, f.foe, "technique_used", by=f.foe,
                                       source_id="TAL_SOUND_THUNDER_CLAP", hearing=True)
-    assert f.pool("qi") == (18 if owned else 20)
+    assert [p["amount"] for p in since(f, start, "RESOURCE_SPENT")] == ([2] if owned else [])
+    checks = since(f, start, "CHECK_ROLLED")
+    assert len(checks) == int(owned)
+    if owned:
+        assert checks[0]["target"]["mode"] == "DISADVANTAGE"
+        assert checks[0]["success"] is (balance == 19)  # only a win refunds 1 Qi
+    assert f.pool("qi") == balance
 
 
 @pytest.mark.parametrize("owned", [True, False])

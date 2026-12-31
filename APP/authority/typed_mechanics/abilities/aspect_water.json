@@ -5286,5 +5286,55 @@
     "tianxia.talent.water.living_current_water_pressure#water_shield": 5
    }
   }
+ },
+ "tianxia.talent.water.the_pool_counts_feet": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 3
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1,
+   "concentration": true
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "name": "The Pool Counts Feet",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 20,
+    "follows_owner": false,
+    "profile": {
+     "pinpoints": [
+      {
+       "viewer": {
+        "who": "ally",
+        "is": "grounded"
+       },
+       "subject": {
+        "who": "any",
+        "is": "grounded"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "area": {
+   "size_ft": 20,
+   "shape": "sphere",
+   "centered_on_self": false
+  }
  }
 }

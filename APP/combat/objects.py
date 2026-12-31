@@ -1154,7 +1154,7 @@ def _break_outright(ctx: Any, obj: Any, how: Any) -> None:
     secret = zone is not None and protected_power(*(stored_power(engine, zone.source_definition_id) or ({}, "")))
     if how is not True or secret:
         dc = int(numbers_of(engine, maker).get("save_dc") or obj.ac) if maker else int(obj.ac)
-        if roll_aspect(ctx, how if isinstance(how, str) else "Cultivation Check", dc).total < dc:
+        if roll_aspect(ctx, how if isinstance(how, str) else "Cultivation Check", dc, foe=zone or obj.component).total < dc:
             return
     if zone is None:
         deal(engine, ctx.actor, obj, [(obj.current_hp, "FORCE")], ctx.source, ignore_threshold=True, ignore_resistance=True)
@@ -1683,7 +1683,7 @@ def _yields(ctx: Any, obj: Any) -> bool:
     if maker is None or cultivation_level(ctx.engine, maker) < int(ctx.numbers.get("cl") or 1):
         return True
     dc = cultivation_dc(ctx.engine, maker)
-    return roll_aspect(ctx, "Cultivation Check", dc).total >= dc
+    return roll_aspect(ctx, "Cultivation Check", dc, foe=obj.zone).total >= dc
 
 
 def technique_damage_row(effects):

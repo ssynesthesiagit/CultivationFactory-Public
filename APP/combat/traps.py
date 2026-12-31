@@ -128,8 +128,8 @@ def find(ctx: Any, row: dict[str, Any]) -> None:
             and min(engine.grid.distance_ft(actor.position, cell) for cell in zone.affected_cells) <= int(row["range_ft"])]
     if near and not row.get("automatic"):
         dcs = {zone.zone_id: int(zone.trigger_profile["numbers"]["save_dc"]) for zone in near}
-        total = roll_aspect(ctx, "Cultivation Check", min(dcs.values()), row).total
-        near = [zone for zone in near if total >= dcs[zone.zone_id]]
+        shared = {}
+        near = [z for z in near if roll_aspect(ctx, "Cultivation Check", dcs[z.zone_id], row, foe=z, shared=shared).total >= dcs[z.zone_id]]
     for zone in near:
         zone.trigger_profile["trap"] = {**zone.trigger_profile["trap"], "found_by": [actor.team_id]}
         republish(engine, zone, zone.source_definition_id)

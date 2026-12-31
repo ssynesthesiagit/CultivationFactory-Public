@@ -4792,6 +4792,8 @@ def block_spend_mark(ctx: Context, effect: dict[str, Any]) -> None:
     ``party``: the target and enough willing bearers of the same grant to reach ``count`` each pay one before ``effects``.
     "or_wall": a ring enclosing the bearer can pay instead (e.g. "2*cl" Hit Points)."""
     name = effect["mark"]
+    if effect.get("crossed"):
+        ctx = ctx.on_hit_context(ctx.engine._event_told["line_bearer"])
     if effect.get("consume_origin"):
         from .zones import remove
         mark = next(c for c in ctx.target.conditions.values() if c.condition_id == mark_condition_id(name, ctx.actor.entity_id))
@@ -5649,7 +5651,7 @@ def teleport_warded(ctx: Any, actor: ActorState, destination: Any) -> bool:
         dc = area.trigger_profile["numbers"]["save_dc"]
         if not kept.get("keep"):
             zones.remove(engine, area, "TRIGGERED")
-        if roll_aspect(ctx, "Cultivation Check", dc).total < dc:
+        if roll_aspect(ctx, "Cultivation Check", dc, foe=area).total < dc:
             zones.note(engine, area.source_definition_id, ctx.actor, f"{ctx.actor.display_name}'s teleport fails at the ward.")
             return True
     return False
@@ -5694,7 +5696,7 @@ def teleport_save_held(engine: Any, actor: ActorState, source: str, destination:
         if rule.get("check"):
             from .source_expressions import cultivation_check
 
-            passed = cultivation_check(engine, actor, numbers_of(engine, actor), numbers["save_dc"], by)
+            passed = cultivation_check(engine, actor, numbers_of(engine, actor), numbers["save_dc"], by, foe=area or numbers)
         else:
             dc = rule.get("dc") or numbers["save_dc"]  # a printed DC, else its holder's own
             ability = max(rule["ability"].upper().split("_OR_"), key=lambda one: actor.saving_throws.get(one, 0))
@@ -5733,7 +5735,7 @@ def _sealed_way_holds(engine: Any, actor: ActorState, source: str, destination: 
         if zone.active and (zone.trigger_profile.get("wall") or {}).get("object") and owner is not None and opposed(owner, actor) \
                 and way & {(c.x, c.y) for c in zone.affected_cells} and any(rule.get("unbreakable_barriers") == "teleport_check" for rule in condition_rules(owner)):
             dc = zone.trigger_profile["numbers"]["save_dc"]
-            if roll_aspect(zones.context(engine, actor, source, numbers_of(engine, actor), []), "Cultivation Check", dc).total < dc:
+            if roll_aspect(zones.context(engine, actor, source, numbers_of(engine, actor), []), "Cultivation Check", dc, foe=zone).total < dc:
                 zones.note(engine, source, actor, f"{actor.display_name} cannot teleport past the unbreakable Barrier.")
                 return True
             continue
@@ -6239,7 +6241,7 @@ def _restored(engine: Any, subject: ActorState, healer: Any, source: str) -> boo
             continue
         maker, numbers = numbers_of(engine, engine.state.actors[held.source_actor_id]), numbers_of(engine, healer)
         action = engine.action_catalog.get(source) or engine.action_catalog[held.source_definition_id]
-        if check == "failed" or roll_aspect(Context(engine, healer, action, None, {"numbers": numbers, "source": source}, [subject], subject), "Cultivation Check", int(maker["save_dc"])).total < int(maker["save_dc"]):
+        if check == "failed" or roll_aspect(Context(engine, healer, action, None, {"numbers": numbers, "source": source}, [subject], subject), "Cultivation Check", int(maker["save_dc"]), foe=held).total < int(maker["save_dc"]):
             if check == "once_below" and maker["cl"] > numbers["cl"]:
                 engine._apply_condition(subject, PREFIX + "restoration_failed", held.source_definition_id, held.source_actor_id,
                                         expires_on="UNTIL_REMOVED", data={"label": "Cannot be restored", "rule": {"healing_check": "failed"}})
@@ -7663,6 +7665,13 @@ def resolve_opposed_check(ctx: Context, target: ActorState, actor_check: dict[st
     actor_check = {**actor_check, 'metadata': metadata_document(actor_check.get('metadata'))}
     target_check = {**target_check, 'metadata': metadata_document(target_check.get('metadata'))}
 
+    if actor_check.get("kind") == target_check.get("kind") == "cultivation":
+        from .source_expressions import opposed_modes
+        from .event_filters import in_flight
+        incoming = in_flight(ctx.engine)
+        rival = incoming.numbers if incoming and incoming.actor is target else numbers_of(ctx.engine, target)
+        actor_check["contest"], target_check["contest"] = opposed_modes(ctx.numbers, rival)
+
     def check(subject: ActorState, opponent: ActorState, spec: dict[str, Any]) -> RollRecord:
         numbers = ctx.numbers if subject is ctx.actor else numbers_of(ctx.engine, subject)
         sub = replace(ctx, actor=subject, targets=[opponent], target=opponent,
@@ -7675,7 +7684,7 @@ def resolve_opposed_check(ctx: Context, target: ActorState, actor_check: dict[st
         bonus += eased(ctx.engine, subject, condition_check_penalty(subject, numbers))  # a condition rule's printed check penalty
         modes = check_modes(subject, ability, skill, engine=ctx.engine, against_creature=opponent,
                             hazards=tuple(str(h) for h in (spec.get("hazards") or ())), metadata=sub.check_metadata)
-        modes.update(m for m in (spec.get("mode"),) if m in ("ADVANTAGE", "DISADVANTAGE"))
+        modes.update(m for m in (spec.get("mode"), spec.get("contest")) if m in ("ADVANTAGE", "DISADVANTAGE"))
         ctx.engine._check_pending = subject.entity_id
         try:
             shaped = typed_reactions.on_d20_pending(ctx.engine, subject, "check", ability=spec.get("ability"), source_id=ctx.source,
@@ -7708,6 +7717,8 @@ def resolve_opposed_check(ctx: Context, target: ActorState, actor_check: dict[st
                                    "named": sorted(_at_stake(save_fail_effects)) if subject is target else [],
                                    "hazards": [str(h) for h in (spec.get("hazards") or ())]}):
             roll = rewrite_d20(ctx.engine, roll)
+            if reasons := getattr(spec.get("contest"), "mode_sources", None):
+                roll = roll.model_copy(update={"mode_sources": reasons})
             roll = floored(ctx.engine, subject, roll, dc)
         ctx.engine._record_roll(roll)
         return roll
@@ -7822,10 +7833,6 @@ def resolve_opposed_check(ctx: Context, target: ActorState, actor_check: dict[st
     typed_reactions.on_event(ctx.engine, {"kind": "check_won" if result.success else "check_lost", "actor": ctx.actor,
                                           "subject": target, "source_id": ctx.source, "amount": abs(result.margin)})
     return result
-
-
-def _contest(ctx: Context, against: int, reason: str, description: str, mode: str = "NORMAL") -> bool:
-    return _contest_margin(ctx, against, reason, description, mode) >= 0
 
 
 def _contest_margin(ctx: Context, against: int, reason: str, description: str, mode: str = "NORMAL") -> int:
@@ -8048,12 +8055,11 @@ def block_counter_technique(ctx: Context, effect: dict[str, Any]) -> None:
         ctx.engine._typed_countered = False
         _turn_back(ctx, used, seized=True)
         return
-    technique = pending.get("action_name") or "technique"
     dc, check = published_total(pending.get("save_dc"), default=10), effect.get("check")
     hard = bool(used.numbers.get("counter_disadvantage"))
     if check:
         dc = effect_endings.pattern_dc(ctx.engine, used.action, int(used.numbers.get("cl") or 1), dc)
-        success = effect_endings.beats_pattern(ctx, {**check, "disadvantage": True} if hard else check, dc, caster)
+        success = effect_endings._margin(ctx, {**check, "disadvantage": True} if hard else check, dc, caster, used) >= 0
     else:
         theirs = used.numbers
         if effect.get("against") == "cost":
@@ -8062,9 +8068,9 @@ def block_counter_technique(ctx: Context, effect: dict[str, Any]) -> None:
             roll = ctx.engine.roll_check(modifier=int(theirs.get("attack_bonus") or 0), actor_id=caster.entity_id, reason="REACTION_COUNTER")
             ctx.engine._record_roll(roll)
             dc = roll.total
-        success = effect.get("against") == "nothing" or _contest(ctx, dc, "REACTION_COUNTER", f"ability check for {ctx.action.display_name} to counter "
-                           f"{caster.display_name if caster else 'the creature'}'s {technique}",
-                           "DISADVANTAGE" if hard else "NORMAL")
+        from .on_hit_data import roll_aspect
+        counter = {"fixed": ctx.numbers["attack_bonus"] + condition_check_penalty(ctx.actor, ctx.numbers), "disadvantage": hard}
+        success = effect.get("against") == "nothing" or roll_aspect(ctx, "Cultivation Check", dc, counter, foe=used).total >= dc
     if success and effect.get("on_win"):
         run_effects(ctx, effect["on_win"])
         return
@@ -9568,7 +9574,7 @@ def resolve_action_escape(ctx, key, condition):
         return True
     if check := rule.get("check"):
         from .on_hit_data import roll_aspect
-        if roll_aspect(ctx, check, rule["dc"]).total < rule["dc"]:
+        if roll_aspect(ctx, check, rule["dc"], foe=condition).total < rule["dc"]:
             return False
         remove_instance(ctx.engine, ctx.actor, key, ctx.source)
         return True
@@ -10153,7 +10159,7 @@ def records(engine: Any, target: Any, amount: int, healer: Any, source: str, kin
         if data.get("contest") and healer and source in engine.action_catalog:
             dc = numbers_of(engine, owner)["save_dc"]
             check = context(engine, healer, source, numbers_of(engine, healer), [target])
-            if roll_aspect(check, data["contest"], dc).total >= dc:
+            if roll_aspect(check, data["contest"], dc, foe=record).total >= dc:
                 continue
         cut = data["reduce"]
         if dice := data.get("dice"):
@@ -10162,7 +10168,7 @@ def records(engine: Any, target: Any, amount: int, healer: Any, source: str, kin
                 action = engine.action_catalog.get(source)
                 numbers = (action.parameters.get("typed") or {}).get("numbers", {}) if action else {}
                 dc = numbers.get("save_dc") or cultivation_dc(engine, healer or target)
-                if roll_aspect(ctx, data["check"], dc).total < dc:
+                if roll_aspect(ctx, data["check"], dc, foe=action).total < dc:
                     continue
             if data.get("save"):
                 dc = ctx.numbers["save_dc"]
