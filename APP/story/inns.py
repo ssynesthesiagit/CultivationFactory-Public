@@ -117,6 +117,12 @@ def home(scene):
             return held
 
 
+def lodging(scene, bed=""):
+    """The same local inn whether asking at the door or paying for the night."""
+    choices = (row for row in near(scene).values() if row["kind"] == "inns" and (bed != "Quiet chamber" or row["quiet"] != "-"))
+    return min(choices, key=lambda row: row["band"], default=None)
+
+
 def beds(scene, level):
     inn = here(scene, "inns")
     if not inn:
@@ -207,6 +213,8 @@ def act(scene, marks, choice, ask):
     one, world = scene.actor, scene.world
     if action == "visit":
         scene.on_go(marks, value)
+        if scene.place["name"] != value:
+            return f"(The way to {value} is closed. They remain at {scene.place['name']}.)"
         bed = "A bed is paid for when they lie down in it: until then the host names the price and shows the room. " if here(scene, "inns") else ""
         return f"({one['name']} steps into {value}. {bed}Let them meet whoever is there, and have what they came for answered.)"
     row = here(scene)

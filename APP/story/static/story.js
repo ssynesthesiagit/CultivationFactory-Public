@@ -435,7 +435,8 @@ async function send(kind, text = document.querySelector("#say").value.trim()) {
   const mine = playing, next = document.querySelector("#next");
   next.hidden = !telling || telling === view.you.id; // while a friend is being answered, this waits and comes next
   sending = true; still();
-  const refused = await call(`/lives/${view.you.id}/turn`, { text, kind }).then(() => "", problem => problem.message);
+  const marked = kind === "you" ? document.querySelector("[data-decision], #rise")?.marked() : undefined;
+  const refused = await call(`/lives/${view.you.id}/turn`, { text, kind, marked }).then(() => "", problem => problem.message);
   if (mine !== playing) return;
   next.hidden = true; sending = false; still();
   if (refused) return wrong(refused);
@@ -641,11 +642,13 @@ function reading() {
   }
   const turn = () => { path.fill(way().paths.map(one => ({ key: one, name: one, means: `${PATHS[one].means} It rests on your ${rests[one]}. ${odd[one] || ""}` }))); paths(); };
   const form = el("form", { className: "reading", onchange: event => { if (event.target.name === "way") turn(); },
-    onsubmit: event => { event.preventDefault(); send("vow", [taken("way"), path.chosen, taken("book"), taken("kit"), home.chosen, first.chosen, second.chosen, plainly(known.value)].join(" | ")); } },
+    onsubmit: event => { event.preventDefault(); send("vow", form.marked().vow); } },
   el("fieldset", {}, el("legend", {}, "These Ways come closest to who you are. Take one, or say that none of them is yours."), ways.map((one, at) => card("way", one.name, !at, `${one.name}, ${one.kind === "plain" ? "a plain skill" : "a power"}`,
     one.why && el("span", { className: "deed" }, one.why), el("span", {}, one.does), el("span", { className: "muted" }, `When it goes wrong: ${one.wrong}`)))),
   el("div", { className: "group" }, el("label", { htmlFor: "none" }, "None of them is yours? Say what you want instead, and others come. Or ask about any Way."), none, button("Say it", () => none.value.trim() ? send("you", plainly(none.value)) : none.focus())),
   path, books, kit, home, first, second, el("div", { className: "group" }, el("label", { htmlFor: "known" }, "What do you know about yourself by now? You may leave it empty."), known), el("button", { className: "primary" }, alone || view.you.school ? "Wake" : "Swallow it"));
+  form.dataset.decision = "vow";
+  form.marked = () => ({ vow: [taken("way"), path.chosen, taken("book"), taken("kit"), home.chosen, first.chosen, second.chosen, plainly(known.value)].join(" | ") });
   turn();
   return form;
 }
@@ -653,13 +656,15 @@ function reading() {
 /** After Heaven's storm: the Foundation that everything stands on, or in a higher realm what forms in them there, and what else the level brings. */
 function forming() {
   const { foundations, form: high } = view.standing.ripe, reach = reaching(view.standing.ripe);
-  const form = el("form", { className: "reading", onsubmit: event => { event.preventDefault(); send("settle", reach.text(form.querySelector("[name=form]:checked")?.value)); } },
+  const form = el("form", { className: "reading", onsubmit: event => { event.preventDefault(); send("settle", form.marked().settle); } },
     el("p", { className: "dao" }, "The storm is over, and something in you is open and waits for a form."),
     high ? el("section", { className: "group" }, el("h3", {}, `The ${high.realm.replace(/^The /, "")}`), el("p", {}, `This is how it is told: ${high.is}`), high.gift ? el("p", {}, el("strong", {}, `${high.gift.name}, which is always there`)) : null, ...high.gift ? lines(high.gift.text) : [])
       : el("fieldset", {}, el("legend", {}, "This will be your Foundation. You choose it once. A crack makes the next breakthroughs harder until days of treatment have closed it."), foundations.map((one, at) => el("label", { className: "way" }, el("input", { type: "radio", name: "form", value: one.id, checked: !at }),
       el("span", {}, el("strong", {}, one.name), el("span", {}, one.about), el("span", { className: "muted" }, `${one.saying} Grade: ${one.grade}.`.trim()),
         el("span", { className: one.crack ? "at-odds" : "deed" }, one.crack ? `You have not proved it, so it forms with a crack. ${one.crack}` : "It takes its form whole."), does(one))))),
     reach.all, el("button", { className: "primary" }, "Let it take this form"));
+  form.dataset.decision = "settle";
+  form.marked = () => ({ settle: reach.text(form.querySelector("[name=form]:checked")?.value) });
   return form;
 }
 const does = one => el("details", {}, el("summary", {}, "What it does"), one.does.map(each => el("p", {}, el("strong", {}, `${each.name}${each.from > 1 ? `, from level ${each.from}` : ""}. `), each.text)));
@@ -862,8 +867,7 @@ function composer() {
     el("p", { className: "tally" }, `Successes ${you.dying.good} of 3. Failures ${you.dying.bad} of 3.`), button("Hold on", () => send("cling", ""), "primary")];
   else if (view.fight) inside = [blows()];
   else if (you.beaten) inside = [el("section", { className: "blows" }, el("p", {}, "You lie there beaten and helpless. You can speak, and what becomes of you is for whoever still stands to say. If nobody does anything to you, you are back on your feet in an hour."), el("div", { className: "act-row" }, button("Lie still for an hour", () => send("rest", ""))))];
-  else if (you.trial === "offered" || "open" in you) inside = [];
-  document.querySelector("#composer").hidden = Boolean(inside) && !(inside[0]?.className === "blows" && !view.fight?.match);
+  document.querySelector("#composer").hidden = Boolean(inside) && !you.dying && !(inside[0]?.className === "blows" && !view.fight?.match);
   document.querySelector("#climb").hidden = !view.gate;
   instead.hidden = !inside?.length;
   const tried = document.querySelector("#trial"), { climb, storm } = you, errand = view.standing?.errand;
@@ -1004,7 +1008,7 @@ function standing() {
   const { kind, merit, heat, paths, shares, works, ripe, home, city, camp, errand, board, costs, shelf, wants, books, chamber } = view.standing, { dc, bonus, astray } = view.standing.wall || {}, { purse, light = [] } = view.you, dice = light.map(one => one.die), words = STANDING[kind], fed = paths.filter(one => one.fed && one.needed);
   const still = !errand && upright(), rises = still || errand?.depth && upright(), free = home && still, door = view.door, crew = view.crew, member = camp && crew?.title === camp;
   const given = camp ? { ...STANDING.sectless, board: member ? `Jobs for ${camp}` : `Joining ${camp}`, take: member ? "Take this job" : "Ask to be taken in" } : city ? { ...STANDING.sectless, board: `Work in ${city.name.replace(/^The /, "the ")}, from ${city.clerk}` } : words;
-  const reach = ripe && rises && !ripe.gate && same(`next ${view.you.id} ${JSON.stringify(ripe)}`, () => reaching(ripe)), goes = where => send("rise", `${where} | ${reach ? reach.text() : ""}`);
+  const reach = ripe && rises && !ripe.gate && same(`next ${view.you.id} ${JSON.stringify(ripe)}`, () => reaching(ripe)), marked = () => ({ rise: reach ? reach.text() : "" }), goes = where => send("rise", `${where} | ${marked().rise}`);
   const rooms = view.caves.rooms.toSorted((a, b) => b.mine - a.mine), mine = rooms.find(one => one.mine);
   const question = el("input", { id: "question", required: true, autocomplete: "off", placeholder: "Who shut the old gate, and why?" });
   return [kind === "refused" ? el("p", {}, "A body can be woken without a sect. It is against the law, and nobody will help you if it goes wrong.") : el("div", { className: "ledger" }, el("p", {}, el("strong", {}, kind === "disciple" ? merit : view.money.inside ? "Carry your share" : purse), kind === "disciple" ? " merit" : ""),
@@ -1027,7 +1031,7 @@ function standing() {
     view.sits?.site ? el("p", {}, "The roll includes +" + view.sits.site + " from this place.") : null,
     el("p", {}, ripe.gate ? "Failing costs half of your attainment, and it always leaves something in the body." : "Failing costs half of your attainment. Whoever misses by 5 or more carries something away from it in the body."),
     el("p", { className: astray ? "at-odds" : "muted" }, astray ? `${astray}: your qi has gone the wrong way. You roll twice and keep the worse one, or once where nothing disturbs you. Treat it first.` : "Where nothing disturbs you, you roll twice and keep the better one."),
-    el("div", { className: "act-row" }, button(!home ? "Try where you are" : mine ? `Try in ${the(mine.title)}` : words.mat, () => goes("mat")), home ? bought(chamber, costs.chamber, () => goes("chamber")) : null)) : null,
+    el("div", { className: "act-row" }, Object.assign(button(!home ? "Try where you are" : mine ? `Try in ${the(mine.title)}` : words.mat, () => goes("mat")), { marked, id: "rise" }), home ? bought(chamber, costs.chamber, () => goes("chamber")) : null)) : null,
   still && door ? el("section", { className: "group" }, el("h3", {}, `The gate of the ${door.sect}`), el("p", {}, door.line), door.entry && el("p", {}, door.entry), el("p", {}, door.creed), el("p", {}, el("strong", {}, "The one law."), ` ${door.law}`),
     door.trial ? el("p", {}, el("strong", {}, "The trial."), ` ${door.trial}`) : el("p", {}, "You have qi already, so there is no trial for you. One of theirs who has come as far as you meets you in the ring, and if you win that bout they take you in."),
     door.shut ? el("p", { className: "muted" }, door.shut) : el("div", { className: "act-row" }, button(door.trial ? "Ask for the trial" : "Ask to be taken in", () => send("door", "")))) : null,

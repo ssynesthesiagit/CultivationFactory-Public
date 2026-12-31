@@ -92,7 +92,6 @@ def taught(scene, marks, title, pupil, source):
         if here(scene) != lane["town"] or one["data"]["coin"] < lane["price"]:
             return
         if lane["price"]:
-            scene.party["data"]["unrecorded"]["settled"].append("COIN")
             scene.on_coin(marks, one["name"], f"-{lane['price']} CC", f"to {lane['pilot']} for the road to {title}")
         else:
             scene.on_time(marks, "2 hours")

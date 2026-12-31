@@ -108,7 +108,8 @@ def entries(scene, words):
         inn = next((name for name, row in inns.near(scene).items() if row["kind"] == "inns" and roads.called(name, words)), "")
         dawn = list(DAWN.finditer(words))
         when = "then" if any(not one["stays"] for one in dawn) else "until" if dawn else ""
-        yield Entry("sleep", "Spend the night", terms=bed, place=inn, value=f"{bed} | {inn} | {when}", code="SLEEP")
+        yield Entry("sleep", "Spend the night", terms=bed, place=inn, value=f"{bed} | {inn} | {when}", code="SLEEP",
+                    direct=bool(re.fullmatch(r"(?:i )?(?:(?:go|head|return)(?: back)? (?:to|for) (?:my |the )?(?:room|bed|bunk|mat|lodgings|dormitory) and )?(?:go to )?sleep(?: (?:until|till) (?:dawn|morning))?", words.strip(" .!"), re.I)))
     if scene.leads and not forbidden.inside(scene):
         return
     work = jungle.practices(scene, scene.actor)

@@ -79,19 +79,22 @@ def test_a_place_at_school_for_two_without_a_trial(play, monkeypatch):
     assert world.thing(friend["player"])["data"]["trial"] == "weighing" and "came to the trial" not in play.asked[-2]
     wake(friend)
     mat = land["standing"]["disciple"]["mat"]
-    seen = play.act(who, "There is a lamp.", "PLACE | I go to my bed.", "TIME | 5 minutes", text="I examine the lamp.")
-    assert "has never yet seen the place where they will sleep" not in play.asked[-3]
-    assert mat in play.asked[-1] and "awakened" not in seen["you"]
-    seen = play.act(who, "They show you your bed.", f"TIME | 5 minutes\nGO | {mat}", text="I go to my bed.")
-    assert f"has never yet seen the place where they will sleep from now on: {mat}" in play.asked[-2]
+    seen = play.act(who, "There is a lamp.", "SOMEBODY | I look at the wick.", "NONE", text="I examine the lamp.")
+    bed = f"{mat} · your bed"
+    assert "has never yet seen the place" not in play.asked[-3] and bed not in play.asked[-3]
+    assert bed in play.asked[-1] and "awakened" not in seen["you"]
+    assert all(not world.thing(p["player"])["data"]["house"].get("home") for p in (who, friend))
+    seen = play.act(who, "They show you your bed.", "NONE", text="I go to my bed.")
+    assert seen["place"]["name"] == mat and f"has never yet seen the place where they will sleep from now on: {mat}" in play.asked[-2]
     assert world.thing(who["player"])["data"]["house"]["home"]
     other = world.thing(friend["player"])["data"]
     assert not other["house"].get("home") and other["party"] != who["party"]
+    assert bed in gm.Scene(world, other["party"], friend["player"]).seen()
     play.join(friend, who)
     assert world.thing(friend["player"])["data"]["house"]["home"]
     play.act(friend, "I sit down.", "TIME | 1 minute")
-    assert "has never yet seen the place" not in play.asked[-2]
-    assert play.act(who, "Down again.", f"TIME | 1 minute\nGO | {land['start']}", text="I go down.")["place"]["name"] == land["start"]
+    assert "has never yet seen the place" not in play.asked[-2] and bed not in gm.Scene(world, friend["party"], friend["player"]).seen()
+    assert play.act(who, "Down again.", "NONE", text=f"I go down to {land['start']}.")["place"]["name"] == land["start"]
     seen = play.act(who, "The first lesson.", "TIME | 1 minute", kind="sleep", text="")
     assert seen["place"]["name"] == mat and seen["clock"].endswith("morning") and not any(one["school"] for one in play.game.lives())
     assert seen["skip"]
@@ -136,8 +139,8 @@ def test_who_is_to_be_woken_hears_what_the_ways_are_and_takes_one_that_is_theirs
     seen = play.act(who, "ASK", "She shows you a snare.", offers, "TIME | 2 hours\nGO | Reed Lane", text="What can the Way of Traps do?")  # asking uses up no question
     assert f"Way of Traps (a plain skill): {calling.told()['Way of Traps']['does']}" in play.asked[-3] and "still stands" in play.asked[-3] and land["host"] in play.asked[-3] and f"has been asked: {calling.QUESTIONS[0]}" in play.asked[-1]
     assert (stands(seen), seen["you"]["trial"], seen["clock"], seen["place"]["name"], seen["lines"][-1]["data"]["choices"]) == (1, "weighing", began, land["start"], ["I once caught a hare.", "I ask what it costs."])
-    purse, seen = seen["you"]["coin"], play.act(who, "An hour a day. She pays you two copper for the snare.", "TIME | 1 minute", "got for the snare | +2 CC", text="I ask what it costs.")
-    assert (stands(seen), seen["you"]["coin"]) == (1, purse + 2)  # what the game has offered as a question is one, and what they earn on the way is theirs
+    purse, seen = seen["you"]["coin"], play.act(who, "An hour a day. She offers two copper for the snare.", "COIN | you | +2 CC | for the snare", text="I ask what it costs.")
+    assert (stands(seen), seen["you"]["coin"]) == (1, purse)  # an offer is not a payment
     for number in (2, 3, 4):
         seen = play.act(who, f"Question {number}.", "TIME | 1 minute", text=f"Answer {number - 1}.")
         assert stands(seen) == number and "That was an answer." in play.asked[-2] and calling.QUESTIONS[number - 1] in play.asked[-2]
@@ -235,7 +238,7 @@ def test_a_prepared_beginning_brings_friends_a_dream_and_things_that_lie_hidden(
     seen = play.act(who, "Morning.", "TIME | 1 minute", kind="sleep")
     fox = world.named("Damp Ember", "person")
     assert "◇ Shen Yue dreams\n\nA stove breathes." in [line["text"] for line in seen["lines"]] and "The fox is there." in play.asked[-2] and "Shen Yue gets all of it" in play.asked[-1] + play.asked[-2] and fox["place"] == seen["place"]["id"]
-    play.act(who, "The ferry.", "TIME | 1 hour\nGO | Baizha")
+    play.act(who, "The ferry.", "NONE", text="I walk to Baizha.")
     assert world.thing(fox["id"])["place"] == world.thing(who["party"])["place"]  # whoever stays with her comes along
     seen = play.act(who, "Eels.", "TIME | 5 minutes", text="I buy an eel.")
     assert "known to you alone" in play.asked[-2] and not world.setting("tale")["found"]
@@ -407,11 +410,11 @@ def test_whoever_wants_no_sect_wakes_in_a_far_town_and_lives_off_work(play, monk
     assert life["against"] in play.asked[0] and f"{first['title']}, at {first['place']}, with {first['who']}" in play.asked[0] and "No errand or interruption" in play.asked[0]  # the first evening is their own, with word of a way that they can take
     town = scene.city["title"]  # any but the sect's, which is too far away to take its trial after all
     assert first["title"] in book.errands("town", "ways") and world.town(world.named(first["who"], "person")["place"]) == scene.place["id"] and not pace.eligible(scene)
-    for way, last in ((first, "LEFT | was afraid"), (second, "")):
+    for way in (first, second):
         seen = play.act(who, "It begins.", "TIME | 1 hour", kind="errand", text=way["title"])
         assert (seen["standing"]["errand"]["mate"], seen["place"]["name"]) == (way["who"], way["place"])
-        if last:
-            play.act(who, "It goes on.", "TIME | 1 hour\n" + last)
+        if way is first:
+            play.act(who, "I turn back.", "NONE", text="I abandon the errand.")
             seen = play.act(who, "Nothing moves.", "TIME | 1 hour", text=f"I {way['title']} once more.")
             assert any("shut to them for good" in asked for asked in play.asked[-3:])  # whoever does it again is told of that, and is not taken to another one
             assert (seen["you"]["trial"], seen["standing"]["errand"]) == ("refused", None) and way["title"] not in str(seen["standing"]["board"])
@@ -424,7 +427,9 @@ def test_whoever_wants_no_sect_wakes_in_a_far_town_and_lives_off_work(play, monk
         with monkeypatch.context() as luck:
             luck.setattr(mortal.chance, "randint", lambda low, high: low)
             seen = play.act(who, "Constitution | hard | scratch | nobody | plain | to stay awake", "You go down.", "TIME | 1 hour\nHEAL | you | a thumb on the wound")
-        assert "dying" not in world.thing(one["id"])["data"] and seen["standing"]["errand"]  # saved at once, but how it ends is still to be told
+        assert "dying" in world.thing(one["id"])["data"] and seen["standing"]["errand"]  # a story line cannot heal the fall
+        play.stage(who, ("HEAL", "you", "the companion binds the wound"))
+        assert "dying" not in world.thing(one["id"])["data"]
         assert play.act(who, "It is over.", "Heat.", "TIME | 1 hour")["you"]["trial"] == "weighing"
     seen = play.ways(who)
     aspect = seen["offer"]["ways"][0]["name"]
@@ -639,7 +644,7 @@ def test_a_soul_from_the_foundation_realm_wakes_in_another_body_and_finds_what_i
     with world.saving():
         life = world.thing(new["player"])["data"] | {"trial": "disciple", "path": "Qi Cultivation", "aspect": "Way of Air", "house": sect.enters(world)}
         world.change(new["player"], data=life | {"project": world.bodies.build({"name": "New", "data": life})})
-    seen = play.act(new, "Stones.", "TIME | 5 minutes\nGO | Disciples' Terrace")
+    play.stage(new, ("GO", "Disciples' Terrace"))
     assert not play.act(new, *told, text="I look at the sky.")["soul"]["tablets"]
     seen = play.act(new, "CACHE 0", *told, text="I lift the third stone.")
     assert "I lift the third stone." in play.asked[-2] and "hid something on" in play.asked[-2]

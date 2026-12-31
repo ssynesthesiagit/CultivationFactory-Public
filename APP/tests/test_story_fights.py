@@ -13,10 +13,13 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     who, world = disciple(play, coin=500)
-    sheets, blows = play.game.world.bodies, ("Kuang Ren swings at you.", "TIME | 1 minute\nPERSON | Kuang Ren | a tall disciple, twenty-two | | here\nFIGHT | Kuang Ren | you | blood\nLIGHT | pitch dark")
+    sheets = play.game.world.bodies
+    play.stage(who, ("PERSON", "Kuang Ren", "a tall disciple, twenty-two", "", "here"))
+    blows = ("Kuang Ren | you | blood", "Kuang Ren swings at you.")
     my, yard = world.thing(who["player"])["name"], "Disciples' Terrace"
-    seen = play.act(who, *blows)
-    assert "FIGHT | who" in play.asked[-1] and (seen["fight"]["sides"][0], seen["fight"]["mine"], seen["fight"]["match"]) == ("Kuang Ren, level 2", 1, None)
+    play.stage(who, ("FIGHT", "Kuang Ren", "you", "blood"), ("LIGHT", "pitch dark"))
+    seen = play.game.view(who["party"], who["player"])
+    assert "FIGHT | who" not in play.asked[-1] and (seen["fight"]["sides"][0], seen["fight"]["mine"], seen["fight"]["match"]) == ("Kuang Ren, level 2", 1, None)
     seen = play.act(who, kind="fight", text="board")  # the player fights it themselves, and nothing is told before it is over
     assert sheets.fights == [(["Kuang Ren"], [my], yard, by_hand) for by_hand in (False, True)] and (seen["fight"]["match"], sheets.how["light"]) == ("MATCH-2", "pitch dark")
     day, night = (ground.now(world.named(yard, "place"), mortal.region("empire"), hour * 60)["plan"] for hour in (12, 23))  # the place keeps its ground
@@ -37,8 +40,9 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     seen = play.act(who, "He limps away.", "TIME | 1 minute", text="I let him go.")
     assert world.bond(ren["id"], who["player"]) == 1 and gathered(seen) == before + (50 + 25) * 2
     assert [(one["what"], one["die"]) for one in seen["sits"]["mulls"]] == [(f"beat Kuang Ren at {yard}", "1d6")]  # he stood a level above
-    assert not play.act(who, *blows)["fight"]  # nobody who was beaten today comes back for more
-    seen = play.act(who, "Lu Shan goes for him instead.", "TIME | 1 minute\nPERSON | Lu Shan | an outer disciple, twenty | | here\nFIGHT | Lu Shan | Kuang Ren | blood")
+    assert not play.engage(who, *blows)["fight"]  # nobody who was beaten today comes back for more
+    play.stage(who, ("PERSON", "Lu Shan", "an outer disciple, twenty", "", "here"))
+    seen = play.engage(who, "Lu Shan | Kuang Ren | blood", "Lu Shan goes for him instead.", "I watch the two fight.")
     assert seen["fight"]["names"][1] == "Kuang Ren" and world.thing(who["party"])["data"]["fight"]["hurt"] == {str(ren["id"]): 1}  # somebody else can still have him today, as hurt as he is
 
     def later():
@@ -49,7 +53,7 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     monkeypatch.setattr(mind, "does", lambda *_: robs)
     later()
     sheets.goes = {"won": 1}
-    seen = play.act(who, "Three of them have Kuang Ren and Lu Shan against the wall.", "TIME | 1 minute\nPERSON | Lu Shan | an outer disciple, twenty | | here\nFIGHT | three outer disciples | Kuang Ren and Lu Shan | blood")
+    seen = play.engage(who, "three outer disciples | Kuang Ren and Lu Shan | blood", "Three of them have Kuang Ren and Lu Shan against the wall.", "I watch the disciples fight.")
     assert seen["fight"]["mine"] is None and seen["fight"]["joins"] and seen["fight"]["names"][1] == "Kuang Ren and Lu Shan"
     three = seen["fight"]["sides"][0].split(", ")[::2]
     assert all(world.named(name, "person")["data"].get("crowd") for name in three) and "crowd" not in world.named("Kuang Ren", "person")["data"]
@@ -60,7 +64,7 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     sheets.goes = {"won": 1, my: {"hp": 0}, "Kuang Ren": {"hp": 0}}  # a warhorse has finished it alone
     with monkeypatch.context() as luck:
         luck.setattr(mortal.chance, "randint", lambda low, high: high)
-        seen = play.act(who, "Lu Shan smiles at him.", "TIME | 1 minute\nFIGHT | Lu Shan | Kuang Ren | ambush")
+        seen = play.engage(who, "Lu Shan | Kuang Ren | ambush", "Lu Shan smiles at him.", "I watch the fight.")
         assert "Kuang Ren has noticed nothing" in seen["fight"]["sprung"]
         luck.setattr(mortal.chance, "randint", lambda low, high: low)
         assert "Kuang Ren noticed it in time" in danger.fight.sprung([world.named("Lu Shan", "person")], [ren], [])["sprung"]
@@ -86,18 +90,22 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
         play.act(who, "BLOWS", "Answer: me | Kuang Ren | blood", "He sees you coming.", "TIME | 1 minute", text="I look for Kuang Ren in the hall and stab him.")
     with world.saving():
         world.change(ren["id"], place=None)
-    play.act(who, "A boy looks on. Kuang Ren leans on the gate.", "TIME | 1 minute\nPERSON | Tan Yuzhong | seventeen, thin | | here", "YES")  # nobody wrote down that he came
-    seen = play.act(who, "BLOWS", "Answer: me | Tan Yuzhong | bout", "Tan Yuzhong ducks in his new grey robe.", "TIME | 1 minute", "new disciple", text="I hit Tan Yuzhong.")
-    assert not seen["fight"] and mind.level(world.named("Tan Yuzhong")) == 1  # a mortal is left to the dice, until a sect takes him in
+    play.act(who, "Tan Yuzhong looks on. Kuang Ren leans on the gate.", "PERSON | Tan Yuzhong | seventeen, thin | | here\nPERSON | Kuang Ren | | | here")
+    assert world.thing(ren["id"])["place"] is None  # prose cannot move an existing fighter
+    with world.saving():
+        world.change(ren["id"], place=world.named(yard, "place")["id"])
+    seen = play.act(who, "BLOWS", "Answer: me | Tan Yuzhong | bout", "Tan Yuzhong ducks in his new grey robe.", "NONE", text="I hit Tan Yuzhong.")
+    assert not seen["fight"] and not mind.level(world.named("Tan Yuzhong"))  # a new robe cannot promote a mortal
     seen = play.act(who, "BLOWS", "Answer: me | Kuang Ren | blood", "Kuang Ren turns.", "TIME | 1 minute\nGO | The dark stair", text="I go at Kuang Ren.")  # the player strikes first
-    assert world.thing(ren["id"])["place"] == world.named("The dark stair", "place")["id"]
-    assert "It comes to blows between" in play.asked[-2] and "FIGHT | who" not in play.asked[-1] and "LIGHT | none" in play.asked[-1] and seen["fight"]["sides"][1] == "Kuang Ren, level 2"
+    assert world.thing(ren["id"])["place"] == seen["place"]["id"] == world.named(yard, "place")["id"]
+    assert "It comes to blows between" in play.asked[-2] and "FIGHT | who" not in play.asked[-1] and "LIGHT | none" not in play.asked[-1] and seen["fight"]["sides"][1] == "Kuang Ren, level 2"
     sheets.goes, robs = {"won": 1, "Kuang Ren": {"hp": 0}}, 2
     seen = play.act(who, "Dark.", "TIME | 1 minute", kind="fight", text="")
     assert sheets.fights[-1] == ([my], ["Kuang Ren"], yard, False) and "Kuang Ren had gone down as well" in play.asked[-2] and "is gone with it" in play.asked[-2]
     me = world.thing(who["player"])["data"]
     assert me["coin"] == 0 and me["dying"] == {"good": 0, "bad": 0}
 
+    play.stage(who, ("GO", "The dark stair"))
     friend, _ = disciple(play, party=who["party"])  # two players: whoever steps in is in it like the one who began, whatever comes of it
     both, name = (who, friend), world.thing(friend["player"])["name"]
     with world.saving():
@@ -105,8 +113,8 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     play.join(who, friend)  # the friend went to the dormitory
     for won in (1, 0):
         later()
-        play.act(who, "She is back.", "TIME | 1 minute\nFIGHT | Lu Shan | you | blood")
-        assert any("Lu Shan is helpless" in each for each in play.asked[-4:]) == (not won)  # whom the friend has beaten lies there for both of them
+        play.engage(who, "Lu Shan | you | blood", "She is back.")
+        assert not world.thing(who["party"])["data"].get("mercy")  # after two days the defeated have got up
         with pytest.raises(ValueError, match="comes first"):
             play.act(friend, text="I look at the sky.")
         seen = play.game.view(friend["party"], friend["player"])
@@ -119,6 +127,8 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
         left = [play.game.view(one["party"], one["player"]) for one in both]
         assert [one["you"]["hp"] for one in left] == [4 * won, 3 * won] and ["dying" in one["you"] for one in left] == [not won] * 2
         assert [gathered(now) > had for now, had in zip(left, before)] == [bool(won)] * 2
+        if won:
+            assert world.thing(who["party"])["data"]["mercy"] == [world.named("Lu Shan", "person")["id"]]
 
 def test_what_a_fight_uses_up_is_gone_until_the_rest_that_brings_it_back(play, monkeypatch):
     monkeypatch.setattr(gm, "ENOUGH", 99)
@@ -130,7 +140,8 @@ def test_what_a_fight_uses_up_is_gone_until_the_rest_that_brings_it_back(play, m
     left = lambda name: {pool: use[0] for pool, use in mortal.uses(world.named(name, "person") if name != my else world.thing(who["player"]), world.now).items()}
 
     def fights(name):
-        play.act(who, f"{name} swings at you.", f"TIME | 1 minute\nPERSON | {name} | a tall disciple, twenty-two | | here\nFIGHT | {name} | you | blood")
+        play.stage(who, ("PERSON", name, "a tall disciple, twenty-two", "", "here"))
+        play.engage(who, f"{name} | you | blood", f"{name} swings at you.")
         return play.act(who, "It is over.", "TIME | 1 minute", kind="fight", text="")
 
     sheets.goes = {"won": 1, my: {"hp": 5, "uses": has_used}, "Kuang Ren": {"uses": has_used}}
@@ -171,7 +182,7 @@ def test_whoever_stands_by_may_come_in_and_whoever_hates_their_own_side_turns(pl
         world.feels(tan, who["player"], 4, "they carried him home")
         world.feels(tan, ren, -5, "he burned the boat")
     sheets.goes = {"won": 1, "Lu Shan": {"on": 1}, "Tan Bo": {"on": 1}}
-    seen = play.act(who, "Two of them draw.", "TIME | 1 minute\nFIGHT | Kuang Ren, Lu Shan | you | blood", text="I walk on.")
+    seen = play.engage(who, "Kuang Ren, Lu Shan | you | blood", "Two of them draw.")
     play.act(who, "He goes down.", "TIME | 1 minute", kind="fight", text="")
     assert seen["fight"]["aside"].startswith("Tan Bo") and sheets.how["aside"][0] == tan and sheets.how["turns"] == {str(lu): [1, ren], str(tan): [1, who["player"]]}
     assert play.asked[-2].count("Lu Shan began on the side of Kuang Ren and then turned on them (he sold her brother). Tan Bo only stood by at first, and then came into it to help " + my) == 2  # in the notes, and again in what the passage has to tell
@@ -257,7 +268,7 @@ def test_whoever_would_use_force_has_their_way_or_strikes_and_hate_comes_back(pl
     assert seen["fight"]["sides"][1] == f"{foe['name']}, level 1, {more}, level 2" and not threat()  # whoever came along is in it too
     play.act(who, "They are down.", "TIME | 1 minute", kind="fight", text="")
     scene_is(play, who, 2)
-    play.act(who, "It is done.", f"TIME | 1 minute\nGONE | {foe['name']} | killed by you", text="I kill them.")
+    play.act(who, "YES", "It is done.", "NONE", text="I kill them.")
     kin = world.rows("SELECT person FROM bond JOIN thing ON id=person WHERE toward=? AND score<=? AND state=''", me, danger.fight.SWORN)
     assert len(kin) == 1 and foe["name"] in (kin := world.thing(kin[0]["person"]))["about"] and kin["data"]["level"] == 2  # nobody had heard of them
     with world.saving():
@@ -280,12 +291,12 @@ def test_an_elders_gear_passes_to_the_victor_and_the_house_hears_of_it(play, mon
         for piece in (blade, armour):
             piece["data"]["outfit"] = True
             treasures.lay(world, piece, elder, "empire")
-    play.act(who, "Old Ru draws.", "TIME | 1 minute\nFIGHT | you | Old Ru | blood")
+    play.engage(who, "you | Old Ru | blood", "Old Ru draws.", "I attack Old Ru.")
     assert all(piece["name"].rsplit(" +", 1)[0] in play.asked[-2] for piece in (blade, armour))
     seen = play.act(who, "He falls.", "TIME | 1 minute", kind="fight", text="")
     assert seen["search"] == [{"name": "Old Ru", "id": elder}]
     sword, coat = blade["name"], armour["name"]
-    seen = play.act(who, "You take his weapon.", f"TIME | 1 minute\nITEM | {sword} | | you", "now in your hand | YOU", text="I take his weapon.")
+    seen = play.act(who, "You take his weapon.", "NONE", text=f"I take {sword} from Old Ru.")
     assert sword in world.bodies.borne[scene.actor["name"]] and world.bodies.borne["Old Ru"] == [coat]
     seen = play.act(who, "The coat comes off.", "TIME | 1 minute", kind="search", text=str(elder))
     assert not seen["search"] and not world.bodies.borne["Old Ru"]
@@ -343,7 +354,7 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     assert find["name"] in play.asked[-2] and "has come for it as well" in play.asked[-2] and "took the last prize from under their nose" in play.asked[-2]
     rival, home = world.thing(who["player"])["data"]["errand"]["rival"]
     assert (rival, home) == (other["id"], other["place"]) and world.thing(rival)["place"] == seen["place"]["id"] != home
-    play.act(who, "You turn back.", "The way home.", "TIME | 1 hour\nLEFT | went home")
+    play.act(who, "You turn back.", "The way home.", "NONE", text="I give up the errand.")
     assert world.thing(rival)["place"] == home
 
     friend, _ = disciple(play, party=who["party"], merit=900)
@@ -378,12 +389,13 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     assert play.act(who, "He clears his throat.", "TIME | 1 minute", text="I wait for the next.")["great"]["number"] == 4  # and for the living it goes on
     with world.saving():
         world.change(friend["player"], state="gone")
-    seen = play.act(who, "Stairs.", "TIME | 1 minute\nGO | Disciples' Terrace")
+    seen = play.act(who, "Stairs.", "NONE", text="I walk to Disciples' Terrace.")
     assert not seen["great"].get("lot") and "goes on without" not in str(seen["great"])
     play.act(who, "A shadow.", "TIME | 1 minute")
     assert "and went away without it, has followed" in play.asked[-2]
     won, merit = world.named(prize, "item"), seen["standing"]["merit"]
-    play.act(who, "The hall.", "TIME | 1 minute\nGO | Merit Hall")
+    at = play.act(who, "NO", "The hall.", "NONE", text="I go to Merit Hall.")
+    assert at["place"]["name"] == "Merit Hall"
     seen = play.act(who, "Weighed: nine merit.", "TIME | 1 minute", text=f"Sell {won['name']}")  # said in words
     assert won["name"] not in has(seen) and seen["standing"]["merit"] == merit + treasures.price(won) // 2 // 100
 
@@ -424,7 +436,7 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     play.act(who, "A ladder.", "TIME | 1 minute", kind="bouts", text="")
     for _ in range(2):
         seen = play.act(who, "Down.", "TIME | 1 minute", kind="fight", text="")
-    play.act(who, "Stairs.", "TIME | 1 minute\nGO | The Green Lamp", text="I go before the last bout.")
+    play.act(who, "Stairs.", "NONE", text="I go to The Green Lamp before the last bout.")
     assert world.thing(world.named(held["prize"]["name"], "item")["holder"])["name"] == seen["fight"]["names"][1]  # who has won it that way
     comes(play, who, "bouts")
     sheets.goes = {"won": 1}
@@ -450,7 +462,8 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     comes(play, who, "bouts")
     play.act(who, "A ladder.", "TIME | 1 minute", kind="bouts", text="Watch")
     play.act(who, "Down.", "TIME | 1 minute", kind="fight", text="")
-    assert not play.act(who, "The street.", "TIME | 1 minute\nGO | Kiln Street | wet | Baizha")["fight"]  # and it goes on without them
+    left = play.act(who, "The hall.", "NONE", text="I go to Merit Hall.")
+    assert left["place"]["name"] == "Merit Hall" and not left["fight"]  # the bouts go on without them
     ((loser,), (last,), at, _), news = sheets.fights[-1], [row["text"] for row in world.rows("SELECT text FROM event WHERE text LIKE '% won Low Water, %' ORDER BY id")]
     assert at == "The Old Lock" and news[-1].startswith(f"{last} won Low Water, the last bout of it against {loser}")
     assert not any((play.act(who, kind=kind, text=text)["live"] or {}).get("error") for kind, text in (("fight", ""), ("bid", "5")))  # pressed while that was being written down
@@ -531,12 +544,12 @@ def test_players_characters_meet_in_blood_in_a_bout_and_in_a_tournament(play, mo
     assert world.thing(friend["player"])["data"]["party"] == who["party"] and all(text in play.asked[-2] for text in (f"({name} has come over from ", "are about to go at each other there", f"I run back to {my}."))
     assert look(who)["great"]["number"] == 1 and look(friend)["lines"][-3]["text"] == f"You come to {my}"
 
-    play.act(who, "The barn.", "TIME | 13 hours")
+    play.act(who, "The barn.", "NONE", text="I wait for 13 hours.")
     assert "has gone on without" in look(who)["lines"][-1]["text"] and not look(who)["fight"]  # their own time goes by for them in the middle of it, and it goes on without them
     comes(play, who, "opening")  # a new day, on which they fight again
     goes_at("blood")
     play.act(who, "Down.", "TIME | 1 minute", kind="fight", text="")
-    play.act(who, "The blade comes down.", f"TIME | 1 minute\nGONE | {name} | killed by {my}", text="I kill them.")
+    play.act(who, "YES", "The blade comes down.", "NONE", text="I kill them.")
     assert (look(friend)["you"]["state"], world.thing(friend["player"])["state"], look(who)["fight"]) == ("dead", "dead", None)
 
 
@@ -548,7 +561,7 @@ def test_a_saddle_keeper_answers_to_a_court_and_brings_their_own_body(play, monk
     play.act(who, "Two dead men rub Gong Kun's feet.", "TIME | 1 minute\nPERSON | Gong Kun | Loose cultivator. Knot keeper with two dead men, in a torn coat | | here")
     keeper = world.named("Gong Kun", "person")
     assert body.frame(keeper)["animal"] == "knot_keeper" and "torn coat" in keeper["about"]
-    seen = play.act(who, "A rider challenges you.", "TIME | 1 minute\nFIGHT | you | the saddle keeper | bout")
+    seen = play.engage(who, "you | the saddle keeper | bout", "A rider challenges you.", "I spar with the saddle keeper.")
     rider = world.named(seen["fight"]["names"][1], "person")
     assert rider["data"]["sect"] in {court["house"] for court in powers.hosts("desert").values()}
     assert rider["data"]["wants"] and rider["data"]["being"] and fight.level(rider) == 9

@@ -73,15 +73,7 @@ NO: they strike or grab one of the two, step between them, shout at them to stop
 """ + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
     ("I lean on the rail and watch their feet.", "YES"), ("I step between them with my hands up.", "NO"), ("I put two coppers on the tall one", "YES"), ("I tell them that the elder is coming.", "NO"),
     ("I leave them to it and go to the kitchen", "NO"), ("I ask the woman beside me who taught him that stance.", "YES"), ("I throw my cup at his head", "NO"), ("Stand well back and see who wins", "YES")))
-KILLED = """You read a passage of a story that is told to "you", and answer one question about somebody who lay beaten and helpless when it began: are they dead when it ends, YES or NO?
-
-""" + "\n\n".join(f"Who: {who}\nPassage: {passage}\nAnswer: {answer}" for who, passage, answer in (
-    ("Shen Lan", "The spear goes in under her ear, and her heels stop drumming on the boards. Cook Hu goes for a bucket.", "YES"),
-    ("Shen Lan", "You hold the point at her throat until she has said the name. Then you put it up and go, and behind you she spits blood and laughs.", "NO"),
-    ("Old Supper", "You cut the tusk out of the boar's jaw while it is still warm. The village comes out with baskets and knives.", "YES"),
-    ("Old Supper", "The boar gets its legs under it, looks at you for a long time and goes back into the reeds.", "NO"),
-    ("Shen Lan", "\"Do it,\" says Shen Lan. You wipe the blade on her sleeve and ask Cook Hu what there is to eat.", "NO"),
-    ("Shen Lan", "You turn your back. When you look round, Cook Hu is standing over her with the cleaver, and nobody in the yard says anything. \"Somebody had to,\" he says.", "YES")))
+KILLED = """Does the victor deliberately kill this helpless opponent now? A threat, a question or a demand is NO. Answer YES or NO."""
 BREATH = """Write the breath before it and nothing more, 60 to 80 words, in short paragraphs of full sentences: how {foe} sees {name} coming, what {foe} says or reaches for, and what whoever stands around them does. {name} is "you" and is still on the way when it ends."""
 FACES = """Write the breath before it and nothing more, 60 to 100 words, in short paragraphs of full sentences: how {ours} and {foe} face each other, what is said between them, and what whoever stands around does. {name} is "you" and only looks on. No blow has fallen when it ends."""
 RULE = " If a disciple, a cultivator, one of the dead or a beast with a name of its own goes at {name}, or two of them go at each other, write up to the moment before the first blow lands and stop there: the game fights it out."
@@ -92,11 +84,7 @@ STRUCK = """What {name} tried has failed, as the roll says. Write what came of i
 FELLED = "\n({foe} stands a whole realm above {name}. It takes {foe} one movement. {end})"
 FAR = "\n({foe} stands a whole realm above {name}. It takes {foe} one movement, and {name} is on the ground, hardly able to stand, and alive because {foe} let it be so. Write that.)"  # two others
 SPENT = "\n({name} and {foe} have had it out today already, and it does not come to blows again. Write what keeps them apart.)"
-RECORD = """FIGHT. If the passage stops where a disciple, a cultivator, one of the dead or a beast with a name of its own goes at somebody with blows or arts, or is about to land the first one, write FIGHT | who | whom | bout, ambush or blood. On each side stands everybody who fights there, by name or as the passage calls them, with commas between them: the scarred disciple, three outer disciples, forty rogue cultivators. {name} is on a side only if they are in it themselves, and people who go at each other stand on different sides. A bout is agreed on and follows the local custom. It is an ambush only if the second side learns of the danger as the first blow is already on its way, because they saw nobody or trusted them; the side that lay in wait stands first. Where the two sides have faced each other, or a threat was spoken, it is blood. If nobody fights, or only mortals do, write FIGHT | none"""
-SHAPE = '"FIGHT | " cell " | " cell " | " ("bout" | "ambush" | "blood")'
-# How the game master calls the light of a fight, what the board calls it, and the lamps that go with it (combat/land)
 LIGHTS = {"bright as day": ("day", {"time": "day", "lights": "many"}), "half light": ("dusk", {"time": "dusk"}), "moonlight": ("moonlight", {"time": "night"}), "pitch dark": ("night", {"time": "night", "lights": "none"})}
-LIGHT = """LIGHT. The game knows the hour and lights the place by it: daylight, lamps at night, dimmer under a roof. Write LIGHT | none if that fits the passage, if it says nothing of the light, or if nobody fights. Write LIGHT | bright as day only for a dark place or a dark hour that is lit up like that, LIGHT | half light if smoke, fog or a few lamps let them see only shapes, LIGHT | moonlight if they fight by the moon, and LIGHT | pitch dark if no lamp burns and nobody sees who stands where"""
 TOLD = """({ours} and {foes} have fought{by}, and this is exactly how it went.{sprung}
 
 {story}
@@ -615,13 +603,12 @@ def lie(scene) -> str:
     return LIES.format(beaten=listed(beaten), are="is" if len(beaten) == 1 else "are", name=scene.actor["name"]) if beaten else ""
 
 
-def slain(scene, beaten: list[int], called: list[list[str]], passage: str, ask) -> list[list[str]]:
-    """The records for those who lay at the character's mercy and die in this ``passage``, if the game master has ``called`` none. ``ask`` puts the question by itself."""
+def slain(scene, beaten, words, ask):
+    """Only a victor's action can finish somebody lying at their mercy."""
     if scene.actor["id"] in beaten:
         return []
-    gone = " ".join(row[1] for row in called if row[0] == "GONE")
     return [["GONE", one["name"], f"killed by {scene.actor['name']}"] for one in map(scene.world.thing, beaten)
-            if not one["state"] and one["name"] not in gone and ask(KILLED, f"Who: {one['name']}\nPassage: {passage}\nAnswer:", 'root ::= "YES" | "NO"') == "YES"]
+            if not one["state"] and ask(KILLED, f"Who: {one['name']}\nDeed: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES"]
 
 
 def spared(scene, beaten: list[int]) -> list[dict]:

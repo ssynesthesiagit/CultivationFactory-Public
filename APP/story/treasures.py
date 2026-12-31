@@ -52,22 +52,6 @@ SEARCHES = """Is the player actually searching for hidden belongings? Answer THE
     ("nobody", "I read the notice on the board", "NO"),
     ("Deng (an old porter)", "I look around for anything that has been left here", "THE PLACE")))
 REST = re.compile(r" (?:of|for|that|who|you|with|without|on|in|from|off|to|the|nobody|everyone|heard|looking|fed|cut|signed|dated|broken in)\b.*", re.I)
-WHOSE = """You read a passage of a story that is told to "you" and answer one question about a thing in it: does it pass into other hands? Say in a few words where it still is or where it is now, when the passage ends, and then who has it. That is NO if nothing has changed: as long as it is only touched, shown, offered, named or priced, as long as it lies where it lay, and if the passage is about another thing. It is NOBODY if it is left behind.
-
-""" + "\n\n".join(f"The thing: {thing}\nWho has it so far: {has}\nBefore: {before}\nPassage: {passage}\nAnswer: {answer}" for thing, has, before, passage, answer in (
-    ("Sect-Signal Lantern", "NOBODY", "I take the lantern off its hook", "The hook gives with a small complaint, and the lantern is heavier than it looks. Behind you the old man goes on snoring.", "now in your hand | YOU"),
-    ("Sect-Signal Lantern", "Old Fei", "I ask what he wants for the lantern", "Old Fei turns the lantern so that the light runs up his sleeve. \"For this? More than you have,\" he says.", "still in Old Fei's hands | NO"),
-    ("Hidden-Sheath Jian", "NOBODY", "I look under the boards", "Under the third board, in oiled cloth, lies a sword: the Hidden-Sheath Jian. Nobody has touched it for years.", "still under the board | NO"),
-    ("Hidden-Sheath Jian", "NOBODY", "I leave it where it is", "Deng has seen it too. He is on his knees before you can speak, and when he stands up the jian is under his arm.", "now under Deng's arm | Deng"),
-    ("Hidden-Sheath Jian", "Deng", "I tell him to listen", "Something scrapes along the outside of the door. Deng's hand goes to the jian, and he looks at you.", "still at Deng's side | NO"),
-    ("Hidden-Sheath Jian", "Deng", "I slide it out from under his arm", "Deng turns over and goes on breathing. The jian is colder than the room, and it pulls to the left. Nobody has moved.", "now in your hand while Deng sleeps | YOU"),
-    ("Horn Comb of the Second Wife", "Widow Tan", "I ask what she has and what it costs", "Widow Tan goes along the row with one finger. \"The lamp, two silver. Horn Comb of the Second Wife, nine copper.\" By the door the porter puts down his load. \"What does this one want?\" he says.", "still for sale in Widow Tan's row | NO"),
-    ("Horn Comb of the Second Wife", "YOU", "I ask her what she would give me for the comb", "Widow Tan holds it to the light, turns it over and lays it down between you. \"Four copper,\" she says. \"Three, if you go on looking at me like that.\"", "still yours and not sold | NO"),
-    ("Horn Comb of the Second Wife", "YOU", "I sell her the comb for the four copper", "Four coins go down on the wood, one after another, and the comb goes into the row beside the lamp. The porter has come closer. \"That comb,\" he says to you. \"I saw it first. Half of what she paid is mine.\"", "now sold and in Widow Tan's row | Widow Tan"),
-    ("Sect-Signal Lantern", "YOU", "I set it down by the gate and run", "Behind you the lantern burns on beside the gate, small, and then smaller. The boatman has already cast off.", "now by the gate without you | NOBODY"),
-    ("Folded-Sleeve Satchel", "Hu Lan", "I hold out my hand for the satchel", "Hu Lan looks at your hand. Then she passes the satchel over your head to Old Fei. \"He carried me when I was sick,\" she says.", "now given to Old Fei | Old Fei"),
-    ("Folded-Sleeve Satchel", "YOU", "I give the satchel to Old Fei and tell him to keep it", "For a while Old Fei says nothing. His thumb goes back and forth over the buckle. Hu Lan stares at the place on your shoulder where the strap was.", "now given to Old Fei | Old Fei"),
-    ("Folded-Sleeve Satchel", "Hu Lan", "I pay her what she asks", "Hu Lan counts twice. Then she pushes the satchel across the table with one finger and looks at something else.", "now in front of you and paid for | YOU")))
 HEALS = re.compile(r"regains? `?(\d+d\d+(?: \+ \d+)?)`? Hit Points")
 RETURNS = re.compile(r"Regain expended CP, Stamina, or Resonance equal to (twice )?your Proficiency Bonus")
 
@@ -329,9 +313,14 @@ def found(scene, words: str, ask) -> str:
                 from . import purse
                 purse.wear(scene, one, world.thing(key))
     if one and (items := spoils(scene, one)):
-        return f"({scene.actor['name']} searches {where} and finds it all. They can take any of it without a roll. Name what they take. {told(items)})"
+        with world.saving():
+            for item in items:
+                scene.learns(item["id"])
+        return f"({scene.actor['name']} sees what {where} carries. They may search the body to take it. {told(items)})"
     if where == "NO" or not (here := hidden(holder)):
         return ""
+    with world.saving():
+        scene.learns(here[0]["id"])
     return f"({scene.actor['name']} searches{f' {where}' * bool(one)} and finds it, and there is nothing to roll for. Show where it was and what it looks like up close, and call it by its name. {told(here[:1])})"
 
 
@@ -421,26 +410,4 @@ def spend(scene, use: dict) -> list[dict]:
         back = min(spent[pool], one["body"]["pb"] * (2 if returns[1] else 1))
         spent[pool] -= back
         marks += [{"type": "heal", "text": f"+{back} {pool}"}] * (back > 0)
-    return marks
-
-
-def passed(scene, passage: str, ask, counted) -> list[dict]:
-    """A treasure that comes up in a passage may be in other hands when it ends. If the records name them, the question is only whether that is so.
-    What an errand leads to is asked about by whatever name: "the rolled road" is a yard of old road too.
-    A pill or charm that has just been used comes up because of that, and what is left of it is counted already."""
-    marks: list[dict] = []
-    before = scene.before()[1]
-    around = scene.hands()
-    called = lambda one: ["NOBODY"] if one["kind"] == "place" else ["YOU"] if one["id"] == scene.actor["id"] else [one["name"], one["name"].split()[-1]]
-    near = [item for item in among([item for where in around for item in scene.items(where["id"])]) if not counted(item)]
-    hidden = {item["id"] for item in unknown(scene, near)}
-    for item in near:
-        if item["id"] in scene.moved or item["id"] == scene.sought or item["id"] not in hidden | scene.given and spoken(item, passage):
-            has = scene.world.thing(item["holder"])
-            hands = {name: one for one in ([has, scene.moved[item["id"]]] if item["id"] in scene.moved else around) for name in called(one)}  # it may come back to whoever had it
-            who = ask(WHOSE, f"The thing: {item['name']}\nWho has it so far: {called(has)[0]}\nBefore: {before}\nPassage: {passage}\nAnswer:",
-                      "root ::= (\"still \" | \"now \") [^|\\n.,:;?()—]+ \" | \" (" + " | ".join(json.dumps(name, ensure_ascii=False) for name in ("NO", *hands)) + ")").rpartition(" | ")[2]
-            if who in hands and hands[who]["id"] != has["id"]:  # a game master who is not held to the shape may name somebody else
-                with scene.world.saving():
-                    scene.hand(marks, item, hands[who])
     return marks

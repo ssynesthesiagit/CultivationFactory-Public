@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import re
 
-from . import beasts, cargo, days, fight, forbidden, lanes, mind, mortal, roads, standing, treasures, walls
+from . import houses, beasts, cargo, days, fight, forbidden, lanes, mind, mortal, roads, standing, treasures, walls
 from .world import DAY, HOUR, listed, named
 
 EASE = {"fair": 13, "hard": 16, "desperate": 19}
@@ -18,46 +18,17 @@ BODILY = {"Cultivation", "Strength", "Dexterity", "Constitution", "Animal Handli
 AVENGES = 1 / 2  # how often somebody comes for whoever has killed a beaten one
 HUNTS = 1 / 3  # how often a matter is that somebody who hates the character has come for them
 FORCED = ((0, 1, 2, 3, 4, 6, 9), (8, 4, 3, 2, 1, 1, .5))  # how strong strangers are who live by force, whoever they meet
-STAYS = ("you", "ask", "look", "fight", "open", "join", "again", "part", "cling")  # whatever else the player does with a button turns away from what is before them
+STAYS = ("you", "ask", "look", "fight", "open", "join", "again", "part", "cling", "camp")  # whatever else the player does with a button turns away from what is before them
 AWAY = "I turn away from {foe} and leave it at that."
 
 ASKED = "Who: {who}\nThere: {there}\nBefore: {before}\nWhat they do: {does}\nAnswer:"
-JUDGE = """Does something important depend on an uncertain outcome? Answer NO for ordinary movement, work, study, practice, honest talk, shopping and care. Even a difficult exercise can simply take time. Roll only for a real contest, secret or danger.
-skill | fair, hard or desperate | what a failure costs | who it is done against, or nobody | plain, advantage or disadvantage | what is at stake
-Skills: Athletics, Acrobatics, Sleight of Hand, Stealth, Arcana, History, Investigation, Nature, Religion, Animal Handling, Insight, Medicine, Perception, Survival, Deception, Intimidation, Performance, Persuasion; Cultivation for an art of qi used against somebody or on something that resists; Strength for a brawl, Constitution to endure.
-Fair is what somebody trained for it does more often than not, hard is what even they often fail at, and desperate is what nobody would bet on. How strong the other one is does not count here; the game adds that.
-Cost: time for a setback, name for a slight, money for a loss, bout for a friendly fight. Scratch or wound only for violence or danger. Desperate with death only when they knowingly take a risk already shown to be deadly.
-Advantage only for what they really have: a tool made for it, a treasure that gives it, somebody's help, a weakness they know of, a law of the place that they turn to their use. Disadvantage if they are drunk, tied, blind, in the dark, outnumbered or badly placed.
-
-""" + "\n\n".join(ASKED.format(who=who, there=there, before=before, does=does) + " " + answer for who, there, before, does, answer in (
-    ("Shen Lan, a mortal", "the hat seller, a mortal", "\"Three copper,\" says the hat seller. \"For you, three.\"", "I pay her and ask who wore it before me", "NO"),
-    ("Shen Lan, a mortal", "the hat seller, a mortal", "\"Three copper,\" says the hat seller. \"For you, three.\"", "I tell her that it is worth one, and that everybody on this street knows it", "Persuasion | fair | money | the hat seller | plain | the hat for one copper"),
-    ("Shen Lan, a mortal", "Gao Pin, a guard, a mortal", "Gao Pin leans on his spear and yawns. \"Nobody goes in after dark.\"", "I tell him that the captain has sent me for the lamp", "Deception | fair | scratch | Gao Pin | plain | that the guard lets them through"),
-    ("Shen Lan, a mortal", "Gao Pin, a guard, a mortal", "Gao Pin leans on his spear and yawns. \"Nobody goes in after dark.\"", "I tell him the truth, that my brother lies in there with a fever", "NO"),
-    ("Shen Lan, a mortal", "Gao Pin, a guard, a mortal", "Gao Pin leans on his spear and yawns. \"Nobody goes in after dark.\"", "I look for a place where the wall is lower and climb over", "Athletics | fair | wound | nobody | disadvantage | to get over the wall in the dark"),
-    ("Wen Rao, a cultivator, level 2", "Widow Hu, a mortal", "The jar stands on the top shelf, behind the widow's back. She is counting beans.", "I put the jar under my coat while she counts", "Sleight of Hand | hard | name | Widow Hu | plain | the jar, without her seeing it"),
-    ("Wen Rao, a cultivator, level 2. Carries Nine-Leaf Salve: advantage on treating wounds", "Deng, a carter, a mortal", "Deng is grey in the face, and the cloth around his leg is black. \"It's nothing,\" he says.", "I cut the cloth off and clean the wound", "Medicine | hard | time | nobody | advantage | Deng's leg"),
-    ("Bai Shu, a mortal", "the drummer, a cultivator, level 1", "The drummer spins a stick on her palm. \"Nobody in this yard is any good,\" she says.", "I ask her for one bout, first to fall, and put up my fists", "Strength | fair | bout | the drummer | plain | to stay on their feet against her"),
-    ("Mu Qing, a cultivator, level 3", "nobody", "The bridge is gone. Below, the river goes white between the rocks, and the far side is a long way off.", "I run and jump", "Athletics | desperate | death | nobody | plain | the far side of the gorge"),
-    ("Old Fei, a mortal", "Ma the Elder, a mortal; Ma the Younger, a mortal", "The brothers stand in the lane, and the older one has a knife. \"The purse,\" he says.", "I throw the purse over the wall and run", "Athletics | fair | wound | Ma the Elder | disadvantage | to be out of the lane before the knife"),
-    ("Old Fei, a mortal", "Ma the Elder, a mortal; Ma the Younger, a mortal", "The brothers stand in the lane, and the older one has a knife. \"The purse,\" he says.", "I give him the purse", "NO"))) + "\n"
+WORDS = houses.parts(mortal.REGIONS.parent / "danger.md")
+JUDGE = WORDS["When to roll"].rstrip("\n") + "\n"
 ANY = "\nThe dice decide this one in any case: answer with the line, never with NO."
 SKILL = '("%s")' % '" | "'.join((*mortal.SKILLS, "Cultivation", "Strength", "Constitution"))
 LINE = SKILL + ' " | " ("fair" | "hard" | "desperate") " | " ("%s") " | " cell " | " ("plain" | "advantage" | "disadvantage") " | " cell\ncell ::= [^|\\n]+' % '" | "'.join(COSTS)
 
-GETS = """Somebody in a story wants something from somebody else, and is ready to use force to get it. You read what it is, what has just been told, and what the other one does now. Is there still a reason to use force: YES or NO?
-NO: they get what they want now, or have it already, it is promised to them in earnest, somebody has settled it with them, or they have given it up themselves.
-YES: anything else. The other one refuses, walks away, runs, bargains, lies, puts it off, strikes, asks for help, or does something else altogether.
-
-""" + "\n\n".join(f"What {who} wants: {wants}\nBefore: {before}\nWhat the other one does: {does}\nAnswer: {answer}" for who, wants, before, does, answer in (
-    ("Gao Pin", "Gao Pin wants the letter that the boy has given to Shen Lan, before the magistrate reads it.", "\"The letter,\" says Gao Pin, and his thumb pushes the sword a finger out of its sheath.", "I put it into his hand", "NO"),
-    ("Gao Pin", "Gao Pin wants the letter that the boy has given to Shen Lan, before the magistrate reads it.", "\"The letter,\" says Gao Pin, and his thumb pushes the sword a finger out of its sheath.", "I tell him that I have burned it", "YES"),
-    ("Gao Pin", "Gao Pin wants the letter that the boy has given to Shen Lan, before the magistrate reads it.", "Gao Pin holds the letter over the lamp until nothing is left, and nods to you. \"I owe you a cup,\" he says.", "I go home", "NO"),
-    ("Ma Sanniang", "Ma Sanniang wants forty copper for the use of her bridge.", "\"Forty,\" says Ma Sanniang. Behind her, two men get up from the bench.", "I offer her ten and a song", "YES"),
-    ("Ma Sanniang", "Ma Sanniang wants forty copper for the use of her bridge.", "\"Forty,\" says Ma Sanniang. Behind her, two men get up from the bench.", "I count forty into her palm", "NO"),
-    ("Ma Sanniang", "Ma Sanniang wants forty copper for the use of her bridge.", "\"Forty,\" says Ma Sanniang. Behind her, two men get up from the bench.", "I turn around and look for a ford", "YES"),
-    ("Tan", "Tan wants Mu Qing to say before the elders that she stole the pill.", "\"Tomorrow,\" says Tan, \"when they ask you.\" He has not let go of your wrist.", "I swear to him that I will say it", "NO"),
-    ("Tan", "Tan wants Mu Qing to say before the elders that she stole the pill.", "\"Tomorrow,\" says Tan, \"when they ask you.\" He has not let go of your wrist.", "We will see tomorrow, I say, and go to bed", "YES"))) + "\n"
+GETS = WORDS["When a threat stands"].rstrip("\n") + "\n"
 
 
 # The roll

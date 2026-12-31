@@ -27,7 +27,7 @@ def test_the_first_wheel_turns_at_work_after_the_flood(play, monkeypatch):
     assert data()["wheels"] == ["Root"] and data()["attained"]["Chakra"] == 2 and set(seen["sits"]["practices"]) == {"Root"}
     world.bodies.kept[seen["you"]["name"]]["level"] = 5
     assert set(play.game.view(who["party"], who["player"])["sits"]["practices"]) == {"Root"}
-    play.act(who, "Luni calls you her own.", f"TIME | 1 minute\nKIN | {seen['you']['name']} | Reed Bend | adopted", text="I take the family spoon.")
+    play.act(who, f"KIN | {seen['you']['name']} | Reed Bend | adopted", "Luni calls you her own.", "NONE", text="I take the family spoon.")
     seen = play.act(who, "Heart", "Mudi stirs.", "TIME | 1 minute", text="For an hour I carry the sick calf about and nurse it.")
     assert data()["wheels"] == ["Root", "Heart"]
     scene = gm.Scene(world, who["party"])
@@ -48,7 +48,7 @@ def test_a_guest_has_one_hearth_and_a_song_home(play, monkeypatch):
     enter = mortal.region("jambudvipa")["crossings"]["jungle"]["title"]
     seen = play.act(who, "They walk back.", "TIME | 1 minute", kind="cross", text=enter)
     assert seen["region"]["key"] == "jambudvipa" and "cord" not in data()
-    play.act(who, "Luni sends Niru.", f"TIME | 1 minute\nKNOT | {seen['you']['name']} | Mother Luni | Reed Bend", text="I bring the third load of wood.")
+    play.act(who, f"KNOT | {seen['you']['name']} | Mother Luni | Reed Bend", "Luni sends Niru.", "NONE", text="I bring the third load of wood.")
     assert data()["cord"] == {"Reed Bend": "Mother Luni"}
     seen = play.act(who, "The rafts.", "TIME | 1 minute", "The walk.", kind="cross", text=enter)
     assert seen["place"]["name"] == "Thread Market" and len(seen["crossings"]) == 1
@@ -66,7 +66,7 @@ def test_a_guest_has_one_hearth_and_a_song_home(play, monkeypatch):
         assert lanes.here(gm.Scene(world, who["party"])) == town
         if town == "Reed Bend":
             assert not seen["crossings"]
-            play.act(who, "Luni takes the bowl.", f"TIME | 1 minute\nKIN | {seen['you']['name']} | Reed Bend | adopted", text="I accept in front of the neighbours.")
+            play.act(who, f"KIN | {seen['you']['name']} | Reed Bend | adopted", "Luni takes the bowl.", "NONE", text="I accept in front of the neighbours.")
             assert data()["kinship"] == {"Reed Bend": "adopted"}
     assert {"Reed Bend", "Thread Market"} <= data()["lanes"]["jungle"].keys()
     seen = play.act(who, "Home.", "TIME | 1 minute", "The city.", kind="cross", text=seen["crossings"][0]["title"])

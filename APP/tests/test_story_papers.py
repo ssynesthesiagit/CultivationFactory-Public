@@ -134,18 +134,18 @@ def test_creed_neighbours_and_price(play, monkeypatch, tmp_path):
     monkeypatch.setattr(creeds, "belief", lambda s, p: "The Ferrymen" if p["name"] in ("Ren Lu", "Pei Min") else None)
     with world.saving():
         ids = [world.add("person", name, "boatman", place=scene.place["id"], region="empire") for name in ("Ren Lu", "Pei Min")]
-    play.act(who, "ARGUE 0", "Ren Lu admits defeat before the crowd.", "TIME | 1 minute", "YES 0", text="I argue with Ren Lu about the fare.")
+    play.act(who, "ARGUE 0", "YES 0", "Ren Lu admits defeat before the crowd.", "NONE", text="I argue with Ren Lu about the fare.")
     assert [world.bond(i, who["player"]) for i in ids] == [-2, -1]
     assert any("What of the drowned?" in q and "Which bank" in q for q in play.asked)
     words = "I return a passenger's fare."
-    seen = play.act(who, "The passenger takes it.", "TIME | 1 minute", "YES 0", text=words)
+    seen = play.act(who, "YES 0", "The passenger takes it.", "NONE", text=words)
     assert seen["you"]["creeds"] == {"The Ferrymen": words}
     assert all(secret not in json.dumps(seen) for secret in ("What of the drowned?", "There is one ferry."))
     scene = gm.Scene(world, who["party"])
     with world.saving():
         scene.place = world.thing(powers._place(world, "empire", "Slagmouth"))
         assert "free crossing" in creeds.page(scene, "I ask for a boat.", None)
-    seen = play.act(who, "They pay again.", "TIME | 1 minute", "YES 0", text="I charge twice.")
+    seen = play.act(who, "YES 0", "They pay again.", "NONE", text="I charge twice.")
     assert not seen["you"]["creeds"]
     assert "Pay for both banks" in creeds.page(gm.Scene(world, who["party"]), "I walk.", None)
 

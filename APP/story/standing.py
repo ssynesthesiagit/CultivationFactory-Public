@@ -89,8 +89,6 @@ SCHOOL = " From now on they belong to a school, {name}: {about} Show who or what
 AGREES = re.compile(r"(?:^|[.,!?“\x22]\s*)I(?:['’]ll| will| want to| ask to| offer to)? (?:accept|agree|sign|take|do|start|undertake|volunteer|join|pledge|apprentice|become|be taken in|work (?:for|as))\b"
                     r"|\b(?:count me in|hire me|sign me up|take me (on|as|in)|accept me as|let me join|I.m in)\b", re.I)
 SELLS = re.compile(r"\b(?:sell|sold|trade|pawn|barter)", re.I)
-RECORDS = """{name} was in the middle of this: {title}. Only if {name} gave it up, ran off from it or betrayed it, one more line:
-LEFT | why"""
 
 
 def of(scene) -> dict | None:
@@ -596,7 +594,6 @@ def after(scene, called: list[list[str]], stumbles: int, fell: bool, look: bool 
         return marks
     steps = _steps(on)
     on["failed"] += stumbles
-    scene.sought = on["part"] >= steps - 1 and on.get("find")
     if fell or any("dying" in each["data"] for each in scene.living) or "fight" in scene.party["data"]:
         return marks  # this one is over when they have come to, and its end is still to be told, also if somebody saved them at once. After blows, too
     on["part"] += 1
@@ -827,7 +824,7 @@ def shelved(scene, name: str) -> dict | None:
 def buy(scene, marks: list[dict], name: str) -> str:
     """One of the things on the shelf."""
     if "market" in scene.party["data"]:
-        item = next((item for item in meets.stock(scene) if item["name"] == name and item["price"]), None)
+        item = next((item for item in meets.stock(scene) if item["name"] == name), None)
         return meets.take(scene, marks, item) if item else ""
     world, one, kind = scene.world, scene.actor, shop(scene)
     this = shelved(scene, name)

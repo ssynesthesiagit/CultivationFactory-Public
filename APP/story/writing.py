@@ -132,7 +132,6 @@ def _give(scene, marks, item):
     world, one = scene.world, scene.actor
     number = treasures.lay(world, item, one["id"], scene.land["key"])
     world.learns([one["id"]], number)
-    scene.given.add(number)
     marks.append({"type": "got", "text": f"{one['name']} now carries {item['name']}"})
 
 

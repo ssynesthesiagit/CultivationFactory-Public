@@ -215,13 +215,13 @@ def contact(scene, marks, choice):
     return None, f"{name}: {p['Cover']} {p['Says']}"
 
 
-def judge(scene, ask):
+def judge(scene, ask, said=""):
     state, world = kept(scene.actor), scene.world
     if sight := state.pop("remember", ""):
         state["memories"][-1]["text"] = ask(NOTE, sight, r'root ::= [^\n]+')
     if not state:
         return
-    cases, said = [], scene.before()[1]
+    cases = []
     told = f"{said} {scene.last}"
     for key in state.get("trust", []) if re.search(TELLS, said, re.I) else ():
         cases.append(("sold", key, f"Betrayed or sold out {every()[key]['title']}: {every()[key]['True']}"))
@@ -247,7 +247,7 @@ def judge(scene, ask):
         return
     numbers = " | ".join(f'"YES {i}"' for i in range(len(cases)))
     question = "\n".join(f"{i}. {case}" for i, (_, _, case) in enumerate(cases))
-    reply = ask(DEED, f"{question}\nPlayer: {said}\nPassage: {scene.last}\nAnswer:", f'root ::= {numbers} | "NO"')
+    reply = ask(DEED, f"{question}\nBefore: {scene.last[-400:]}\nDeed: {said}\nAnswer:", f'root ::= {numbers} | "NO"')
     if (said := re.match(r"YES (\d+)", reply)) and int(said[1]) < len(cases):
         return cases[int(said[1])][:2]
 

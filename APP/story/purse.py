@@ -223,10 +223,8 @@ def sleep(scene, marks, bed, inn=""):
             one["data"]["pills"] = max(0, one["data"].get("pills", 0) - 1)
         visit = inns.here(scene).get("trouble", "") if mortal.chance.randrange(8) == 0 else ""
         return f"They slept under their own roof for nothing. {visit}"
-    if bed and not inns.here(scene, "inns"):
-        choices = [row for row in inns.near(scene).values() if row["kind"] == "inns" and (bed != "Quiet chamber" or row["quiet"] != "-")]
-        if choices:
-            scene.on_go(marks, min(choices, key=lambda row: row["band"])["name"])
+    if bed and not inns.here(scene, "inns") and (inn := inns.lodging(scene, bed)):
+        scene.on_go(marks, inn["name"])
     if inns.here(scene, "inns"):
         bed = bed or "Common floor"
     elif at_home(scene):

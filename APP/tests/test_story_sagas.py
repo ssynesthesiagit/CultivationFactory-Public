@@ -121,9 +121,10 @@ def test_a_saga_question_turns_the_world_and_the_town_remembers(play, monkeypatc
     with world.saving():
         start(world, monkeypatch)
         scene = gm.Scene(world, who["party"])
-        question, shape = gm.records(scene, "They rang it.")
-        assert f"1. Has {scene.actor['name']} rung the bell?" in question and '"SAGA | " [0-1]' in shape
-        scene.save(gm.split("TIME | 5 minutes\nSAGA | 1")[1], [])
+        def answer(system, question, shape):
+            assert system == gm.DEED and f"1. Has {scene.actor['name']} rung the bell?" in question and '"SAGA | " [0-1]' in shape
+            return "SAGA | 1"
+        scene.save(gm.deeds(scene, "I ring the bell.", [], answer))
         assert world.setting("sagas")["ended"]["0"]["act"] == "B"
         assert "They keep watch in pairs." in sagas.here(scene)
         assert world.notes(powers._place(world, "empire", "Baizha"), "fact")[-1] == f"{scene.actor['name']} has rung the bell."
@@ -144,7 +145,7 @@ def test_saga_meetings_are_each_players_own_and_the_player_sees_only_the_first_s
         view = play.game.view(left["party"], left["player"])
         assert view["memories"] == [dict(name=f"Day 6, {a.place['name']}", about="Wen Pei holds out the rope.")]
         assert all(word not in str(view) for word in ("The Bell Founder", "A false bottom", "The rope wakes", "Follow one cracked mould"))
-        a.save([["SAGA", "1"]], [])
+        a.save([["SAGA", "1"]])
         assert not sagas.meet(b, "Bao", world.now) and "They keep watch in pairs." in sagas.here(b)
 
 
