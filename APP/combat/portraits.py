@@ -205,24 +205,26 @@ def round_token(png: bytes) -> bytes:
 
 @busy()
 def paint_batch(jobs):
-    """Keep the model warm but let a waiting character or scene take the next turn."""
-    with _brief_studio(processor=False) as (url, turn):
-        if not turn:
-            return False
+    """On the card, keep the model warm but let a waiting character or scene take the next turn. The slow processor
+    paints one smaller picture, and the next call looks at the card again."""
+    with _brief_studio() as (url, turn):
+        size, steps, limit = (768, 12, 240.0) if turn else (448, 8, 800.0)
         for store, key, seed, prompt, ready in jobs:
             if not store.path(key).is_file():
-                graph = _graph(prompt(), seed, 768, 768, 12, "tianxia_token")
+                graph = _graph(prompt(), seed, size, size, steps, "tianxia_token")
                 graph["9"] = {"class_type": "PreviewImage", "inputs": {"images": ["8", 0]}}
                 try:
-                    store.save(key, round_token(_painted(url, graph, 240.0)))
+                    store.save(key, round_token(_painted(url, graph, limit)))
                 except (OSError, TabletopError):
                     logging.exception("Could not paint %s", key)
                 else:
                     ready(key)
-            fcntl.flock(turn, fcntl.LOCK_UN)
-            time.sleep(0)
-            fcntl.flock(turn, fcntl.LOCK_EX)
-    return True
+                if not turn:
+                    return
+            if turn:
+                fcntl.flock(turn, fcntl.LOCK_UN)
+                time.sleep(0)
+                fcntl.flock(turn, fcntl.LOCK_EX)
 
 
 @busy()
