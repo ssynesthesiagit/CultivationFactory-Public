@@ -20,11 +20,33 @@ from . import afar, arena, arts, atlas, bands, beasts, bets, book, calling, carg
 from .world import DAY, GONE, HOUR, SPAN, World, clock_label, counted, listed, named, plain, tale
 
 # Turns with something of their own to do in a town, without a spring or a sight on the side
-LOCAL = {"attend": lessons.attend, "contact": webs.contact, "feast": feasts.act, "game": games.act, "livelihood": lives.act, "paper": papers.act}
+LOCAL = {"gossip": pace.inquire, "spar": pace.spar, "routine": pace.routine, "attend": lessons.attend, "contact": webs.contact, "feast": feasts.act, "game": games.act, "livelihood": lives.act, "paper": papers.act}
 SMALL = (*LOCAL, "walker", "quote", "work")
+
+# One selected action, one rules call. Only actions with additional steps need a method on Table.
+SET_ACTION = {
+    "again": standing.again, "cross": crossing.go, "camp": wilds.brought, "leave": bands.leaves,
+    "challenge": bands.challenge, "walk": walking.walk, "travel": crossing.travels, "market": meets.go,
+    "buy": standing.buy, "sell": standing.sell, "bouts": great.enter, "bid": great.bid,
+    "stone": stones.buy, "hall": halls.goes, "trail": hidden.sign, "eat": herbs.eat,
+    "accuse": mysteries.accuses, "sign": halls.decides, "course": courses.attend, "homework": courses.work,
+    "chore": sect.chore, "petition": sect.petition, "quit": sect.quits, "know": standing.know,
+    "hide": souls.hide, "unearth": souls.unearth, "tablet": souls.learn,
+}
+ROLL_ACTION = {
+    "depth": forbidden.act, "steer": crossing.steer, "local": walking.local, "cave": caves.goes,
+    "fathom": folds.fathom, "track": beasts.track, "cargo": cargo.act, "roam": wilds.roam,
+    "gather": herbs.gather, "trace": mysteries.looks, "practise": arts.practise, "examine": manuals.examine,
+    "mend": manuals.mend, "train": manuals.train, "ponder": journal.ponder, "learn": journal.learn,
+    "library": libraries.act, "seek": journal.seek, "forge": own.forge, "taught": manuals.taught,
+    "treat": scars.treat, "hearing": sect.hearing, "pupil": sect.pupil,
+}
 
 # What the game itself has settled before a passage of this kind is told, so that no record may count it again. USES: what pills and charms are left
 SETTLED = {
+    "gossip": ["TIME", "GO", "HEARD", "FIGHT"],
+    "spar": ["TIME", "REST", "GO", "FEELS", "FIGHT"],
+    "routine": ["TIME", "REST", "HEAL", "COIN", "ITEM", "GONE", "GO"],
     "closed": ["GO", "COIN", "ITEM", "ADMIT", "MERIT"],
     **dict.fromkeys(("livelihood", "work"), ["TIME", "REST", "COIN", "GO"]),
     "paper": ["ITEM", "GONE", "COIN", "TIME"],
@@ -80,7 +102,8 @@ SETTLED = {
     **dict.fromkeys(("walk", "cross", "travel", "steer", "camp", "fathom", "track", "roam", "gather", "vast"), ["TIME", "REST", "GO", "COIN"]),
     "eat": ["TIME", "REST", "HEAL"],
     **dict.fromkeys(("hide", "unearth", "inscribe", "tablet"), ["TIME", "REST", "GO", "ITEM", "GONE", "COIN"])}
-ROOM = {"lesson": "40 to 70 words", **dict.fromkeys(("cross", "travel", "roam", "cave", "accuse"), "110 to 160 words")}
+ROOM = {**dict.fromkeys(("lesson", "course", "chore", "homework", "buy", "sell", "routine", "visit", "work", "travel", "rest", "sleep", "practise"), "35 to 65 words"),
+        **dict.fromkeys(("cross", "roam", "cave", "accuse"), "110 to 160 words")}
 
 COMES = """({name} has come over from {left} to {place}, to {there}, {known}. Describe where {name} arrives and how {there} looks. Only their appearance and words spoken here are public. {name} knows nothing of the others' business.{fights})"""
 
@@ -585,8 +608,6 @@ class Table:
                     text = f"{self._judge(dao.HOLDS, dao.claim(scene.actor, text), dao.VERDICT)} {text}"
                 if kind == "cultivate":
                     text = self._sitting(scene, text, words)
-                if kind == "homework":
-                    text = f"{self._judge(courses.SKILL, f'Work: {text}\nAnswer:', 'root ::= ' + danger.SKILL)} | {text}"
                 if kind == "pupil":
                     text = f"{self._judge(sect.FITS, sect.claim(scene, text), sect.VERDICT)} {text}"
                 if kind == "game":
@@ -602,17 +623,17 @@ class Table:
                             scene.departed = lessons.town(scene)
                         if kind in ("walk", "vast", "roam", "gather", "track", "fathom") and jungle.barred(scene, ""):
                             text = jungle.BACK
-                        elif kind in LOCAL:
-                            text = self._rolled(party_id, scene, LOCAL[kind], text)
                         elif kind in ("visit", "quote"):
                             text = self._doorway(party_id, scene, "visit | " + text)
                         elif kind == "work":
-                            scene.on_time([], text)
+                            scene.on_time([], text.partition(" (by ")[0])
+                            if any(row["about"] == text for row in scene.promises()):
+                                scene.on_done(scene.marks, text)
                             text = f"(They finish what they owed: {text}. It is now {clock_label(world.now)}. Show it finished. No extra pay, merit or gifts.)"
                         elif kind in ("peace", "grove") and meant:
                             text = self._told_and_marked(party_id, scene, springs.peace if kind == "peace" else groves.use, text)
                         else:
-                            text = getattr(self, "_" + kind)(party_id, scene, text)
+                            text = self._resolve(party_id, scene, kind, text)
                         if meant and text and kind in ("visit", "travel"):
                             # Only an explicit command at the destination can be part of the same move.
                             actions = nearby._trade(scene) if re.search(r"\b(buy|sell)\b", said, re.I) else nearby._entries(veins.meant(scene, said))
@@ -620,12 +641,12 @@ class Table:
                                 if plain(row.name) == plain(said.rpartition(". ")[2]) or row.kind in said.lower() and row.name.lower() in said.lower():
                                     price = row.kind == "buy" and standing.unheard(scene, row.name)
                                     action, item = row.command()
-                                    text += "\n" + (price or getattr(self, "_" + action)(party_id, scene, item))
+                                    text += "\n" + (price or self._resolve(party_id, scene, action, item))
                                     break
+                            else:
+                                text += "\nNothing more that they want to do there is paid, agreed or done yet."
                         if text and (remembered := lessons.remembered(scene)):
                             text += "\n" + remembered
-                        if meant and text and kind in ("travel", "visit"):
-                            text += "\nNothing more that they want to do there is paid, agreed or done yet."
                         if meant:
                             text = f"> {scene.actor['name']}: {said}\n{text}"
                         if text:  # it has happened, and if nobody answers now, the next passage tells it
@@ -720,7 +741,7 @@ class Table:
                             settled += ["GO"]  # the rooms are all in the same place
                         jungle.seen(scene)
                         scene.party["data"]["scene"] = pace.left(scene, kind, beat, comes)
-                        scene.party["data"]["unrecorded"] = {"line": line, "loose": bool(beat.get("loose") or kind in pace.ARRIVALS or kind == "open" and pace.free(scene) or scene.place["id"] != scene.began["id"] and not leap), "at": began, "who": player_id, "next": beat.get("next") or fight.helpless(scene) and next((one["id"] for one in scene.living if one["id"] not in scene.party["data"]["mercy"]), None) or player_id, "asked": asked, "stumbles": trial.failed(rolls), "fell": bool(rolls and scene.fell), "errand": bool(errand), "look": stays, "mercy": scene.party["data"].pop("mercy") if decided else None,
+                        owed = scene.party["data"]["unrecorded"] = {"line": line, "loose": bool(beat.get("loose") or kind in pace.ARRIVALS or kind == "open" and pace.free(scene) or scene.place["id"] != scene.began["id"] and not leap), "at": began, "who": player_id, "next": beat.get("next") or fight.helpless(scene) and next((one["id"] for one in scene.living if one["id"] not in scene.party["data"]["mercy"]), None) or player_id, "asked": asked, "stumbles": trial.failed(rolls), "fell": bool(rolls and scene.fell), "errand": bool(errand), "look": stays, "mercy": scene.party["data"].pop("mercy") if decided else None,
                                                               "settled": settled + ["TIME", "REST"] * bool(scene.leads) + ["FIGHT"] * bool(errand and not stays and standing.last(scene)) + (["COIN"] if scene.marks or great.busy(scene) or errand and standing.pays(errand) else []) + ["TIME"] * any("hours" in roll for roll in rolls) + ["ITEM"] * bool(scene.find) + (["HEAL"] if used else []), "used": used and used["name"]}
                     self._keep(scene)
                     self._playing(player_id)
@@ -731,8 +752,11 @@ class Table:
                 self.write(key)
             try:
                 if kind not in APART:
-                    self._each(party_id, model, line, said if typed else "" if kind in ("open", "join") else None, scene.began["id"])
+                    readers = self._each(party_id, model, line, said if typed else "" if kind in ("open", "join") else None, scene.began["id"], owed)
                     self._record(party_id, model)
+                    for player in readers:
+                        if not self.next[there := self._party(player)]:
+                            self._offer(there, model, player, owed)
                     self._go_on(mortal.region(scene.land["key"]))
                     if world.now // HOUR > scene.listening // HOUR:
                         for waiting in self.live.keys() - {party_id}:
@@ -756,12 +780,12 @@ class Table:
         """What was asked last, and the passage that answered it."""
         return [owed["asked"], self.world.one("SELECT text FROM line WHERE id=?", owed["line"])["text"]]
 
-    def _each(self, party_id: int, model: dict, line: int, words: str | None, where: int) -> None:
-        """Everybody ``where`` it began reads the passage through their own eyes, and has things of their own to do next. All of it is asked for at the same time."""
+    def _each(self, party_id: int, model: dict, line: int, words: str | None, where: int, owed: dict) -> list[int]:
+        """Show only what was visible where it began. Offer choices once the new situation is known."""
         world = self.world
         actor = {**world.thing(self.live[party_id]["who"]), "place": where}
 
-        def one(reader: dict) -> None:
+        def one(reader: dict) -> int | None:
             with world.turn:
                 player, there = reader["id"], reader["data"]["party"]
                 if there != party_id or player in self.live[party_id]["eyes"]:
@@ -781,10 +805,9 @@ class Table:
                         self._meet(scene, told)
                         scene.keep()
                     self._show(party_id, eyes=[who for who in self.live[party_id]["eyes"] if who != player])
-                    if not told or player != world.thing(party_id)["data"]["unrecorded"]["next"]:
+                    if not told or player != owed["next"]:
                         return
-                if not self.next[party_id]:
-                    self._offer(party_id, model, player)
+                return player
 
         players = [p for p in world.things("kind='player' AND state='' AND (place=? OR json_extract(data,'$.party')=?)", where, party_id)
                    if p["data"]["party"] == party_id or words and eyes.together(actor, p)]
@@ -792,18 +815,16 @@ class Table:
             jobs = [all_.submit(one, reader) for reader in players]
             with world.waiting():
                 wait(jobs)
-        for job in jobs:
-            job.result()
+        return [player for job in jobs if (player := job.result())]
 
-    def _offer(self, party_id: int, model: dict, player: int) -> None:
+    def _offer(self, party_id: int, model: dict, player: int, owed: dict) -> None:
         """Four things that one of those who are there could do next. The player has each one as soon as it is written."""
         world = self.world
-        owed = world.thing(party_id)["data"]["unrecorded"]
         scene = gm.Scene(world, party_id, player)
         one, offered, acted, read = scene.actor, [], player == owed["who"], eyes.told(world, scene.actor, 9)
         tried, stumbles = ordeal(one), owed["stumbles"] * acted
         over = tried and not tried.lost(one, stumbles) and tried.last(one)
-        if not read or "game" in scene.party["data"] or one["state"] == "dead" or one["data"].get("dying") or one["data"]["trial"] == "offered" or over and tried is realm:
+        if not read or "game" in scene.party["data"] or "fight" in scene.party["data"] or one["state"] == "dead" or one["data"].get("dying") or one["data"]["trial"] == "offered" or over and tried is realm:
             return  # there is nothing to choose
 
         waiting = pace.called(scene) and not scene.party["data"].get("threat")
@@ -828,16 +849,18 @@ class Table:
             question, shape = f"In my way now: {scene.last}\n{trial.OFFER}", dao.shape(("BEAR", "BEND", "GIVE", "DARE"))
         elif not (asker or beaten) and (waiting or pace.free(scene)):
             place = pace.mat(scene)
+            plans = picture.plans()
+            if len(plans) == 4 and (not place or scene.place["name"] != scene.land["start"]) and not any(row.kind in ("promise", "plan", "summons") and not row.move for row in picture.todo):
+                first = [["NEXT", row.move] for row in plans]
+                return show("\n")
             home = f", or ask where to sleep (use the name {place['name']} only if the player has read it)" if place else ""
-            if task := picture.next_move():
+            if task := picture.next_move() or (plans[0] if plans and not picture.todo else None):
                 first = [["NEXT", task.move]]
             kinds = (["NEXT"] * min(2, len(picture.todo)) + ["SOMEBODY", "WONDER", "SELF", "PLACE"])[len(first):4 - waiting]
             passed = roads._said(" ".join(picture.unused))
             work = [row for row in picture.todo if row is not task]
             work.sort(key=lambda row: (len(passed & roads._said(row.line())) >= 2, row.place != scene.place["name"]))
-            company = "A sound here to listen for. Say what it is and where."
-            if first and task.who or any(named(person["name"], scene.last) for person in scene.people()):
-                company = "A person still beside me. Ask about something that just happened."
+            company = "Resolve a question with somebody still here." if any(named(person["name"], scene.last) for person in scene.people()) else "Find someone who can teach me or give me paid work."
             four = "\n".join(f"{kind} | " + gm.OWN_TIME[kind].format(home=home, company=company, task=work[i].line() if kind == "NEXT" else "") for i, kind in enumerate(kinds))
             question, shape = gm.OFFER.format(four=four, purse=purse_now), dao.shape(kinds)
         else:
@@ -855,7 +878,7 @@ class Table:
         if first:
             question = f"First move already offered: {task.move} Give different moves.\n" + question
             if task.who:
-                question += f"\nSOMEBODY is a question to {task.who} about how much time I have here."
+                question += f"\nGive a different goal from the one involving {task.who}."
         show(self._says(model, gm.PLAYER, [scene.seen(picture) + question], show, heat=0.5, shape=shape) + "\n")  # without the game master's page, or its secrets end up in the choices
 
     def _counts(self, scene: gm.Scene, more: int = 0) -> bool:
@@ -907,6 +930,7 @@ class Table:
                     player["data"]["last_bill"] = note
             changed += trial.stay(scene, others) + libraries.due(scene) + great.after(scene) + sect.goes_on(scene) + bands.rises(scene) + bands.shares(scene)
             lanes.belongs(scene, changed)
+            changed += scene.overheard()
             self._marks(party_id, changed, owed["who"])
             del scene.party["data"]["unrecorded"]
             scene.party["data"]["last"] = world.now
@@ -1045,6 +1069,8 @@ class Table:
         """What was asked, the game master's passage, the lines that came with it, the dice rolled before it, and where the story has gone on by the end of it.
         ``threat`` is somebody who strikes now if the dice do not get the character away from them, ``deed`` what comes of it that this answer counted,
         ``missed`` the roll and the blows if they have just failed to get away."""
+        if kind == "gossip":
+            return text, scene.account, [], [], None
         if kind == "quote" and (stock := list(nearby._trade(scene))):
             shown = [row for row in stock if plain(row.name.removeprefix("Sell ")) in plain(text)] or stock
             return text, f"The prices at {scene.place['name']} are written on the counter.\n\n" + "\n".join(row.posted() for row in shown), [], [], None
@@ -1092,7 +1118,7 @@ class Table:
                     + (tried.rule(scene, rolls) if tried else f"{beat['order']}{found} {one['name']} is \"you\", and every sentence must be new." if beat else
                        f"{ROOM.get('gate' if kind in ('cross', 'travel') and walls.barred(scene) else kind, '70 to 120 words')}, in short paragraphs of full sentences. {one['name']} is \"you\". Go on from where the story stands; every sentence must be new.")
                     + (fight.RULE.format(name=one["name"]) if fights and not blows else "") + (fight.lie(scene) if kind == "you" and not blows else "")
-                    + ("" if blows else heights.met(one) + (fate.get(scene.fell, "") or dao.WITH.format(name=one["name"]) * bool(deed.get("with") and not rolls)) + deed.get("order", "")))
+                    + ("" if blows else (heights.met(one) if "seems" in one["data"] else "") + (fate.get(scene.fell, "") or dao.WITH.format(name=one["name"]) * bool(deed.get("with") and not rolls)) + deed.get("order", "")))
 
         def show(so_far: str) -> None:
             self._show(party_id, text=gm.split(so_far, partly=True)[0])
@@ -1418,49 +1444,16 @@ class Table:
     def _lesson(self, party_id: int, scene: gm.Scene, heard: tuple) -> str:
         return calling.answers(scene, *heard)
 
-    def _depth(self, party_id: int, scene: gm.Scene, choice: str) -> str:
-        return self._rolled(party_id, scene, forbidden.act, choice)
-
     def _errand(self, party_id: int, scene: gm.Scene, title: str) -> str:
         if title == hidden.SHORT:
             title = hidden.commission(scene)
         return self._told_and_marked(party_id, scene, standing.take, title)
 
-    def _again(self, party_id: int, scene: gm.Scene, title: str) -> str:
-        return self._told_and_marked(party_id, scene, standing.again, title)
-
-    def _cross(self, party_id: int, scene: gm.Scene, title: str) -> str:
-        return self._told_and_marked(party_id, scene, crossing.go, title)
-
-    def _camp(self, party_id: int, scene: gm.Scene, title: str) -> str:
-        return self._told_and_marked(party_id, scene, wilds.brought, title)
-
-    def _leave(self, party_id: int, scene: gm.Scene, title: str) -> str:
-        return self._told_and_marked(party_id, scene, bands.leaves, title)
-
-    def _challenge(self, party_id: int, scene: gm.Scene, title: str) -> str:
-        return self._told_and_marked(party_id, scene, bands.challenge, title)
-
-    def _steer(self, party_id: int, scene: gm.Scene, answer: str) -> str:
-        return self._rolled(party_id, scene, crossing.steer, answer)
-
     def _walker(self, party_id, scene, choice):
         return self._told_and_marked(party_id, scene, walkers.act, *choice)
 
-    def _walk(self, party_id: int, scene: gm.Scene, text: str) -> str:
-        return self._told_and_marked(party_id, scene, walking.walk, text)
-
-    def _local(self, party_id: int, scene: gm.Scene, text: str) -> str:
-        return self._rolled(party_id, scene, walking.local, text)
-
-    def _travel(self, party_id: int, scene: gm.Scene, title: str) -> str:
-        return self._told_and_marked(party_id, scene, crossing.travels, title)
-
     def _pill(self, party_id: int, scene: gm.Scene, _) -> str:
         return self._rolled(party_id, scene, standing.swallow)
-
-    def _market(self, party_id: int, scene: gm.Scene, title: str) -> str:
-        return self._told_and_marked(party_id, scene, meets.go, title)
 
     def _homeward(self, party_id: int, scene: gm.Scene, words: str) -> str:
         return self._told_and_marked(party_id, scene, meets.home, words, self._judge)
@@ -1494,23 +1487,11 @@ class Table:
         pace.clear(scene)
         return told
 
-    def _buy(self, party_id: int, scene: gm.Scene, name: str) -> str:
-        return self._told_and_marked(party_id, scene, standing.buy, name)
-
     def _search(self, party_id, scene, who):
         return self._told_and_marked(party_id, scene, treasures.search, who)
 
-    def _sell(self, party_id: int, scene: gm.Scene, name: str) -> str:
-        return self._told_and_marked(party_id, scene, standing.sell, name)
-
-    def _bouts(self, party_id: int, scene: gm.Scene, how: str) -> str:
-        return self._told_and_marked(party_id, scene, great.enter, how)
-
     def _sale(self, party_id: int, scene: gm.Scene, _) -> str:
         return self._told_and_marked(party_id, scene, great.visit)
-
-    def _bid(self, party_id: int, scene: gm.Scene, most: str) -> str:
-        return self._told_and_marked(party_id, scene, great.bid, most)
 
     def _war(self, party_id: int, scene: gm.Scene, _) -> str:
         return self._told_and_marked(party_id, scene, war.goes)
@@ -1518,17 +1499,11 @@ class Table:
     def _yard(self, party_id: int, scene: gm.Scene, _) -> str:
         return self._told_and_marked(party_id, scene, stones.comes)
 
-    def _stone(self, party_id: int, scene: gm.Scene, name: str) -> str:
-        return self._told_and_marked(party_id, scene, stones.buy, name)
-
     def _cut(self, party_id: int, scene: gm.Scene, _) -> str:
         return self._told_and_marked(party_id, scene, stones.cut)
 
     def _deal(self, party_id: int, scene: gm.Scene, _) -> str:
         return self._told_and_marked(party_id, scene, stones.cut, True)
-
-    def _hall(self, party_id: int, scene: gm.Scene, title: str) -> str:
-        return self._told_and_marked(party_id, scene, halls.goes, title)
 
     def _sitting(self, scene: gm.Scene, hours: str, words: str) -> tuple:
         return f"{standing.called(scene, hours, self._judge)} | {hours}", groves.judge(scene, words, self._judge, sits=True)
@@ -1536,23 +1511,8 @@ class Table:
     def _vein(self, party_id: int, scene: gm.Scene, choice: str) -> str:
         return self._rolled(party_id, scene, veins.act, choice, self._judge)
 
-    def _trail(self, party_id: int, scene: gm.Scene, choice: str) -> str:
-        return self._told_and_marked(party_id, scene, hidden.sign, choice)
-
-    def _cave(self, party_id: int, scene: gm.Scene, title: str) -> str:
-        return self._rolled(party_id, scene, caves.goes, title)
-
     def _door(self, party_id: int, scene: gm.Scene, _) -> str:
         return self._told_and_marked(party_id, scene, doors.asks, "")
-
-    def _fathom(self, party_id: int, scene: gm.Scene, title: str) -> str:
-        return self._rolled(party_id, scene, folds.fathom, title)
-
-    def _track(self, party_id: int, scene: gm.Scene, title: str) -> str:
-        return self._rolled(party_id, scene, beasts.track, title)
-
-    def _cargo(self, party_id: int, scene: gm.Scene, choice: str) -> str:
-        return self._rolled(party_id, scene, cargo.act, choice)
 
     def _delve(self, party_id, scene, choice):
         return self._told_and_marked(party_id, scene, delves.act, choice)
@@ -1564,56 +1524,14 @@ class Table:
             told += f"\n({roll['text']})"
         return told
 
-    def _roam(self, party_id: int, scene: gm.Scene, title: str) -> str:
-        return self._rolled(party_id, scene, wilds.roam, title)
-
-    def _gather(self, party_id: int, scene: gm.Scene, title: str) -> str:
-        return self._rolled(party_id, scene, herbs.gather, title)
-
-    def _eat(self, party_id: int, scene: gm.Scene, name: str) -> str:
-        return self._told_and_marked(party_id, scene, herbs.eat, name)
-
-    def _trace(self, party_id: int, scene: gm.Scene, title: str) -> str:
-        return self._rolled(party_id, scene, mysteries.looks, title)
-
-    def _accuse(self, party_id: int, scene: gm.Scene, name: str) -> str:
-        return self._told_and_marked(party_id, scene, mysteries.accuses, name)
-
     def _side(self, party_id: int, scene: gm.Scene, title: str) -> str:
         return self._told_and_marked(party_id, scene, heaven.sides, title) or self._told_and_marked(party_id, scene, powers.sides, title)
-
-    def _sign(self, party_id: int, scene: gm.Scene, how: str) -> str:
-        return self._told_and_marked(party_id, scene, halls.decides, how)
 
     def _study(self, party_id: int, scene: gm.Scene, question: str) -> str:
         return self._told_and_marked(party_id, scene, standing.study, question, self._about(question))
 
-    def _practise(self, party_id: int, scene: gm.Scene, name: str) -> str:
-        return self._rolled(party_id, scene, arts.practise, name)
-
-    def _examine(self, party_id: int, scene: gm.Scene, book: str) -> str:
-        return self._rolled(party_id, scene, manuals.examine, book)
-
-    def _mend(self, party_id: int, scene: gm.Scene, book: str) -> str:
-        return self._rolled(party_id, scene, manuals.mend, book)
-
-    def _train(self, party_id: int, scene: gm.Scene, book: str) -> str:
-        return self._rolled(party_id, scene, manuals.train, book)
-
-    def _ponder(self, party_id: int, scene: gm.Scene, what: str) -> str:
-        return self._rolled(party_id, scene, journal.ponder, what)
-
-    def _learn(self, party_id: int, scene: gm.Scene, what: str) -> str:
-        return self._rolled(party_id, scene, journal.learn, what)
-
     def _tongue(self, party_id, scene, what):
         return self._told_and_marked(party_id, scene, tongues.act, what)
-
-    def _library(self, party_id: int, scene: gm.Scene, what: str) -> str:
-        return self._rolled(party_id, scene, libraries.act, what)
-
-    def _seek(self, party_id: int, scene: gm.Scene, what: str) -> str:
-        return self._rolled(party_id, scene, journal.seek, what)
 
     def _note(self, party_id: int, scene: gm.Scene, text: str) -> str:
         """What the player writes in the journal themselves, or strikes out of it. Nobody sees it, so nothing is told."""
@@ -1646,12 +1564,6 @@ class Table:
     def _donate(self, party_id, scene, item):
         return self._rolled(party_id, scene, writing.leave, item)
 
-    def _forge(self, party_id: int, scene: gm.Scene, design: str) -> str:
-        return self._rolled(party_id, scene, own.forge, design)
-
-    def _taught(self, party_id: int, scene: gm.Scene, what: str) -> str:
-        return self._rolled(party_id, scene, manuals.taught, what)
-
     def _rise(self, party_id: int, scene: gm.Scene, chosen: str) -> str:
         """The attempt at the next level, where they sleep or where it is quiet."""
         return self._rolled(party_id, scene, standing.climb, chosen, self._judge)
@@ -1664,52 +1576,19 @@ class Table:
         """Ask in a town what is forming in the character."""
         return self._rolled(party_id, scene, forming.asked, _)
 
-    def _treat(self, party_id: int, scene: gm.Scene, name: str) -> str:
-        return self._rolled(party_id, scene, scars.treat, name)
-
-    def _course(self, party_id: int, scene: gm.Scene, name: str) -> str:
-        rolls, told = self._told_and_marked(party_id, scene, courses.attend, name)
-        for who, roll in rolls:
-            self._line(party_id, "roll", who, roll["text"], roll)
-        return told
-
-    def _homework(self, party_id: int, scene: gm.Scene, chosen: str) -> str:
-        skill, what = chosen.split(" | ", 1)
-        return self._told_and_marked(party_id, scene, courses.work, what, skill)
-
-    def _chore(self, party_id: int, scene: gm.Scene, title: str) -> str:
-        return self._rolled(party_id, scene, sect.chore, title)
-
-    def _hearing(self, party_id: int, scene: gm.Scene, how: str) -> str:
-        return self._rolled(party_id, scene, sect.hearing, how)
-
-    def _pupil(self, party_id: int, scene: gm.Scene, chosen: str) -> str:
-        return self._rolled(party_id, scene, sect.pupil, chosen)
-
-    def _petition(self, party_id: int, scene: gm.Scene, what: str) -> str:
-        return self._told_and_marked(party_id, scene, sect.petition, what)
-
-    def _quit(self, party_id: int, scene: gm.Scene, what: str) -> str:
-        return self._told_and_marked(party_id, scene, sect.quits, what)
-
-    def _know(self, party_id: int, scene: gm.Scene, said: str) -> str:
-        return self._told_and_marked(party_id, scene, standing.know, said)
-
     def _settle(self, party_id: int, scene: gm.Scene, chosen: str) -> str:
         """After Heaven's storm, the form that the new realm takes."""
         return self._told_and_marked(party_id, scene, standing.settle, chosen)
 
-    def _hide(self, party_id: int, scene: gm.Scene, chosen: str) -> str:
-        return self._told_and_marked(party_id, scene, souls.hide, chosen)
-
-    def _unearth(self, party_id: int, scene: gm.Scene, which: str) -> str:
-        return self._told_and_marked(party_id, scene, souls.unearth, which)
-
     def _inscribe(self, party_id: int, scene: gm.Scene, _) -> str:
         return self._told_and_marked(party_id, scene, souls.inscribe)
 
-    def _tablet(self, party_id: int, scene: gm.Scene, which: str) -> str:
-        return self._told_and_marked(party_id, scene, souls.learn, which)
+    def _resolve(self, party_id, scene, kind, text):
+        if does := SET_ACTION.get(kind):
+            return self._told_and_marked(party_id, scene, does, text)
+        if does := LOCAL.get(kind) or ROLL_ACTION.get(kind):
+            return self._rolled(party_id, scene, does, text)
+        return getattr(self, "_" + kind)(party_id, scene, text)
 
     def _rolled(self, party_id: int, scene: gm.Scene, does, *asked) -> str:
         roll, text = self._told_and_marked(party_id, scene, does, *asked)

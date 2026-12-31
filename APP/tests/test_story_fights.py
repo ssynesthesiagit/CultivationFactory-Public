@@ -329,10 +329,20 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     assert len(board) == 4 and board[0]["place"] in book.errands("empire", "openings")[board[0]["title"]]["place"]
     seen = play.act(who, "The way there.", "TIME | 1 hour", kind="errand", text=board[0]["title"])
     play.act(who, "It comes out.", "TIME | 1 hour")
-    play.act(who, "It comes to a head.", "TIME | 1 hour")
-    assert "In the middle of it something comes to light" in play.asked[-2] and "has come for it as well" in play.asked[-2]
+    scene = gm.Scene(world, who["party"], who["player"])
+    on = scene.actor["data"]["errand"]
+    find = world.thing(on["find"])
+    assert find["holder"] == seen["place"]["id"] and "rival" not in on
+    other = next(one for one in days.able(world, scene.land, find["holder"]) if one["id"] != on["mate"] and one["place"] != find["holder"]
+                 and one["data"].get("lies", 0) <= world.now and not days.needed(world, scene.land, one))
+    with world.saving():
+        world.feels(other["id"], who["player"], -4, "took the last prize from under their nose")
+    with monkeypatch.context() as m:
+        m.setattr(mind, "toward", lambda *_: 2)  # this rival looks for a way round them
+        play.act(who, "It comes to a head.", "TIME | 1 hour")
+    assert find["name"] in play.asked[-2] and "has come for it as well" in play.asked[-2] and "took the last prize from under their nose" in play.asked[-2]
     rival, home = world.thing(who["player"])["data"]["errand"]["rival"]
-    assert world.thing(rival)["place"] == seen["place"]["id"] != home
+    assert (rival, home) == (other["id"], other["place"]) and world.thing(rival)["place"] == seen["place"]["id"] != home
     play.act(who, "You turn back.", "The way home.", "TIME | 1 hour\nLEFT | went home")
     assert world.thing(rival)["place"] == home
 

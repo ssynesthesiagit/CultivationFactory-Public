@@ -1,7 +1,7 @@
 """What somebody has lived through, and what they come to understand of it while they cultivate.
 
 A win over somebody as strong, the edge of death, a war to its end, a book, a teacher, a far place or a loss stays with whoever has qi (``keeps``). They turn one
-of these over while they gather qi (standing.cultivate), and after enough hours a roll decides whether it comes together (``dawns``). What does is an insight, and
+of these over while they gather qi (standing.cultivate), and after enough hours it comes together (``dawns``). The insight is
 theirs for good: a name, what it comes from, and a die that is thrown with every breakthrough from then on. The dice are the Bible's; a fall, a storm and a grave
 wound that has healed give one at once (``gains``).
 """
@@ -58,32 +58,23 @@ def turned(one: dict, key: str = "") -> dict | None:
     return next((each for each in mulls if each["key"] == key), mulls[0] if mulls else None)
 
 
-def against(one: dict, this: dict) -> int:
-    """What the roll for it is against. The more there is in it, and the more somebody has understood already, the harder."""
-    return 12 + 2 * DICE.index(this["die"]) + len(one["data"].get("light", []))
-
-
 def named(one: dict, key: str, hours: int, image: str, ask) -> str:
     """The name of the insight that may come of these hours. "" if it takes longer."""
     this = turned(one, key)
     return ask(NAMES, f"What it was: {one['name']} {this['what']}\nThe image of their Way: {image}\nNames they have given before: {'; '.join(each['name'] for each in one['data'].get('light', [])) or 'none'}\nThe insight:", "root ::= [A-Z] [A-Za-z ,'-]{5,40}").strip(" ,'-") if this and this["sat"] + hours >= TAKES[this["die"]] else ""
 
 
-def dawns(one: dict, this: dict, hours: int, name: str) -> tuple[dict | None, list[dict], str]:
-    """So many hours more with it. Returns the roll, if they were enough for one, what the player should be told, and what the game master is."""
+def dawns(one: dict, this: dict, hours: int, name: str) -> tuple[list[dict], str]:
+    """Finishing the practice earns a lasting die on breakthroughs."""
     data, who = one["data"], one["name"]
     data["mulls"] = [this, *(each for each in data["mulls"] if each is not this)]
     this["sat"] += hours
     over = f" All the while they turned one thing over: {who} {this['what']}."
     if this["sat"] < TAKES[this["die"]]:
-        return None, [], over + " It has not come together yet. Show one thing about it that they had not noticed before."
-    roll = mortal.staked(mortal.check(one, "Cultivation", against(one, this)), f"an insight for good, {this['die']} on every later breakthrough")
-    if not roll["passed"]:
-        this["sat"] = TAKES[this["die"]] // 2
-        return roll, [], over + " It was nearly there, and then it was gone, and they will have to go over half of it again. Show what they almost had hold of."
+        return [], over + " It has not come together yet. Show one thing about it that they had not noticed before."
     data["mulls"].remove(this)
     data["drew"] = [*data.get("drew", []), this["key"]]
-    return roll, gains(one, name, this["what"], this["die"]), over + f" In the last of those hours it came together, and they call it \"{name}\". Show that moment up close: the one small thing in what happened that it all hung on, and what they know now about how qi moves that they did not know before."
+    return gains(one, name, this["what"], this["die"]), over + f" In the last of those hours it came together, and they call it \"{name}\". Show that moment up close: the one small thing in what happened that it all hung on, and what they know now about how qi moves that they did not know before."
 
 
 def sheet(one: dict) -> list[str]:
@@ -93,4 +84,4 @@ def sheet(one: dict) -> list[str]:
 
 def view(one: dict) -> list[dict]:
     """What the player can turn over, the one that they are at first."""
-    return [{**each, "takes": TAKES[each["die"]], "dc": against(one, each)} for each in one["data"].get("mulls", [])]
+    return [{**each, "takes": TAKES[each["die"]]} for each in one["data"].get("mulls", [])]

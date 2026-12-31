@@ -184,6 +184,9 @@ def play(tmp_path, monkeypatch):
             chosen.clear()
             script.pop(0)
         coming = str((script or [""])[0]).split(" ")[0]  # choices are scripted only where a test looks at them
+        if system.startswith("Record only events") and coming in gm.OFFERS and len(script) > 1:
+            prompts.append("\n".join(talk))
+            return script.pop(1)
         if system == gm.PLAYER:
             if coming in gm.OFFERS:
                 chosen.append(script[0])
@@ -290,6 +293,9 @@ def play(tmp_path, monkeypatch):
             begun("_turn", "_goes")
             self.game.away.submit(lambda: None).result()  # what is fought where no player is has been fought as well
             with self.game.world.turn:
+                if chosen:
+                    chosen.clear()
+                    script.pop(0)
                 assert not script, f"the turn asked fewer times than expected: {[one.get('error') for one in self.game.live.values()]}, left {script[:3]}"
             return out
 

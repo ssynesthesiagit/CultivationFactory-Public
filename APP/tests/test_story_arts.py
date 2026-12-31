@@ -262,27 +262,26 @@ def test_an_overheard_technique_leads_to_its_manual(play):
     assert "What the House Left Behind" in next(row["note"] for row in found["journal"]["closed"] if row["name"] == lead["name"])
 
 
-def test_a_teacher_takes_up_the_work_at_the_next_class(play, monkeypatch):
+def test_a_class_includes_the_exercise_and_earns_credit_at_once(play):
     key = "jambudvipa/coats"
     who, world = disciple(play, land=key)
     name = play.game.view(who["party"], who["player"])["sect"]["afternoon"]
     teacher = world.named(name, "person")["id"]
     first, second, *_ = courses.read(key)[name]["lessons"]
+    before = world.now
     seen = play.act(who, "The benches fill.", "TIME | 1 hour", text="I go to the afternoon class.")
     assert not seen["sect"]["afternoon"] and seen["arts"]["lesson"] == first["gives"]
-    work, = seen["journal"]["work"]
-    assert work == {"name": name, "about": first["set"], "done": False}
-    seen = play.act(who, "Sleight of Hand", "I finish it.", "TIME | 1 hour", kind="homework", text=work["about"])
-    assert seen["journal"]["work"][0]["done"]
+    assert seen["journal"]["work"] == [] and seen["standing"]["merit"] == 1
+    assert world.now == before + 2 * gm.HOUR and not any(line["kind"] == "roll" for line in seen["lines"])
+    assert next(row for row in seen["sect"]["courses"] if row["name"] == name)["next"] == second["gives"]
     with world.saving():
         world.set("clock", (world.now // gm.DAY + len(courses.read(key))) * gm.DAY + 10 * gm.HOUR)
     before = world.bond(teacher, who["player"])
-    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
     seen = play.act(who, "The work is passed round.", "TIME | 1 hour", kind="course", text=name)
     card = next(row for row in seen["sect"]["courses"] if row["name"] == name)
     assert card["manner"] and not card["holds"] and card["lessons"] == [{"title": row["title"], "gives": row["gives"]} for row in (first, second)]
-    assert seen["arts"]["lesson"] == second["gives"] and seen["journal"]["work"] == [{"name": name, "about": second["set"], "done": False}]
-    assert world.bond(teacher, who["player"]) == before + 1 and seen["standing"]["merit"] == 1
+    assert seen["arts"]["lesson"] == second["gives"] and not seen["journal"]["work"]
+    assert world.bond(teacher, who["player"]) == before + 1 and seen["standing"]["merit"] == 2
     assert world.remembers(teacher, known_to=who["player"])
 
 

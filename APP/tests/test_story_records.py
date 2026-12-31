@@ -10,7 +10,7 @@ from types import SimpleNamespace
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
-from story import atlas, book, courses, dao, days, delves, eyes, fresh, friends, gm, libraries, models, mortal, nearby, pace, peoples, pictures, powers, purse, roots, routes, slip, table, voice
+from story import atlas, book, courses, danger, dao, days, delves, eyes, fresh, friends, gm, libraries, models, mortal, nearby, pace, peoples, pictures, powers, purse, roots, routes, slip, table, voice
 
 from tests.story_play import LEFT, QI, Sheets, begun, disciple, every_house, pick, play, scene_is, vow
 
@@ -149,11 +149,15 @@ def test_a_failed_check_hurts_and_death_is_final(play, monkeypatch):
     seen = play.act(who, "Persuasion | fair | money | nobody | plain | a lower price", "It costs more now.", "TIME | 1 minute")
     seen = play.act(who, "Persuasion | hard | time | nobody | plain | to be let in", "You wait.", "TIME | 1 day")  # the game has counted both, and nothing is counted twice
     assert (seen["you"]["coin"], world.now) == (purse - -(-purse * 60 // 100), now + 1 + 6 * 60) and " against 16: failure" in seen["lines"][-2]["text"]
-    seen = play.act(who, "Athletics | fair | death | nobody | plain | the jump", OSError())  # the game master falls silent after a killing roll
+    scene = gm.Scene(world, who["party"], who["player"])
+    slip, blows = danger.rolled(scene, ["Athletics", "fair", "wound", "nobody", "plain", "the jump", 0, False])
+    assert slip["hours"] == 1 and not blows and not scene.fell and mortal.hp(scene.actor) == seen["you"]["max_hp"]
+    seen = play.act(who, "Athletics | desperate | death | nobody | plain | the jump", OSError())
     assert seen["you"]["state"] != "dead" and seen["you"]["hp"] == seen["you"]["max_hp"]
     with world.saving():
         world.change(who["player"], data={**world.thing(who["player"])["data"], "hurt": 1})
-    seen = play.act(who, "Athletics | fair | wound | nobody | plain | the jump", "You fall.", "TIME | 1 minute")
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: 3 if high == 6 else low)  # 9 damage, enough to put them down alive
+    seen = play.act(who, "Athletics | desperate | death | nobody | plain | the jump", "You fall.", "TIME | 1 minute", text="I jump the gorge anyway.")
     assert seen["you"]["hp"] == 0 and "is down, dying" in play.asked[-2] and "You fall." in [line["text"] for line in seen["lines"]]
     play.act(who, kind="cling")  # two rolls of 1 are four failures
     seen = play.act(who, "The well rope stops.", "TIME | 1 minute", kind="cling")
@@ -169,7 +173,7 @@ def test_one_characters_deed_reaches_another_later(play):
     assert "burned the west granary" not in play.asked[-2]
     with play.game.world.saving():
         play.game.world.set("clock", play.game.world.now + 120)
-    assert play.act(soon, "People talk.", "TIME | 5 minutes\nGO | Cai Mo's lane | narrow | Baizha")["place"]["name"] == "Cai Mo's lane"  # not what is known of Cai Mo
+    assert play.act(soon, "People talk.", "TIME | 5 minutes\nGO | Cai Mo's lane | narrow | Baizha", text="I ask what news has reached the town.")["place"]["name"] == "Cai Mo's lane"  # not what is known of Cai Mo
     assert "burned the west granary" in play.asked[-2] and play.game.world.thing(first["player"])["name"] not in play.asked[-2]
     play.game.delete(first["player"])
     with play.game.world.saving():
@@ -273,9 +277,24 @@ def test_a_trade_keeps_each_side_and_the_next_act_belongs_to_the_player(play, mo
     scene = gm.Scene(world, who["party"], who["player"])
     assert not scene.promises() and scene.actor["data"]["next"] == later
     assert later not in nearby.Picture(scene).records() and later not in gm.records(scene, scene.last)[1]
-    assert old not in nearby.Picture(scene).personal()
+    assert old not in nearby.Picture(scene).personal() and work not in play.asked[-1].partition("STILL TO DO")[-1].partition("\n\n")[0]
     assert scene.offered()["choices"][0] == later == "I use the library slip."
     assert scene.actor["body"]["method"] in scene.seen() and not delves.here(scene)
+
+
+def test_giving_ones_word_closes_exactly_that_promise_in_one_move(play, monkeypatch):
+    monkeypatch.setattr(pace, "left", LEFT)
+    who, world = disciple(play)
+    scene = gm.Scene(world, who["party"], who["player"])
+    title = "Bear witness that the baker returned the key"
+    with world.saving():
+        scene.on_promise([], f"{scene.actor['name']} to Keeper Ren", title)
+    action = nearby.Picture(scene).next_move().move
+    before = world.now
+    seen = play.act(who, "The keeper writes down your account.", "TIME | 1 minute", text=action)
+    assert 0 < world.now - before < gm.HOUR and not scene.promises()
+    assert any(title in row["text"] and row["text"].startswith("Promise kept") for row in seen["lines"])
+    assert action not in gm.Scene(world, who["party"], who["player"]).offered()["choices"]
 
 
 def test_a_word_in_a_learned_way_is_not_a_request_for_a_shop(play):
@@ -337,20 +356,24 @@ def test_looking_at_the_board_is_not_taking_a_turn_of_duty(play):
 
 
 def test_school_hours_and_finished_work_change_the_same_choices(play):
-    """The same teacher's class should close after attendance while only unfinished work stays on the list."""
+    """Only a teacher the player follows reserves a place in their list. Their exercises finish in class."""
     who, world = disciple(play)
     scene = gm.Scene(world, who["party"], who["player"])
     teacher = courses.afternoon(scene)
-    assert teacher and any(entry.who == teacher and entry.kind == "course" for entry in nearby.Picture(scene).todo)
+    assert teacher and not any(entry.kind == "course" for entry in nearby.Picture(scene).todo)
     with world.saving():
+        picture = nearby.Picture(scene)
+        kind, choice = picture.choose(f"I follow {teacher}'s classes.", None)
+        assert (kind, choice) == ("course", "follow | " + teacher)
+        courses.attend(scene, [], choice)
+        entry = next(r for r in nearby.Picture(scene).todo if r.kind == "course")
+        assert entry.who == teacher and nearby.Picture(scene).choose(entry.move, None) == ("course", teacher)
         courses.attend(scene, [], teacher)
-        task = next(row for row in courses.due(scene.actor) if row["name"] == teacher)
         after = nearby.Picture(scene)
-        assert task["about"] in after.personal() and "already attended" in after.page()
-        assert not any(entry.kind == "course" for entry in after.todo)
+        assert "already attended" in after.page() and not any(r.kind in ("course", "homework") for r in after.todo)
         assert after.choose("I go to class.", pick("Afternoon class"))[0] == "closed"
-        courses.work(scene, [], task["about"], "Athletics")
-        assert task["about"] not in nearby.Picture(scene).personal()
+        courses.attend(scene, [], "stop following | " + teacher)
+        assert not courses._had(scene.actor, teacher)["follow"]
 
 
 def test_an_empty_day_has_four_choices_without_random_ways(play, monkeypatch):
@@ -367,10 +390,10 @@ def test_an_empty_day_has_four_choices_without_random_ways(play, monkeypatch):
     play.act(who, "The gateman yawns.", replies, "TIME | 1 minute")
     scene = gm.Scene(world, who["party"], who["player"])
     assert not nearby.Picture(scene).todo and scene.offered()["choices"] == choices
-    assert "NEXT |" not in play.asked[-2] and "PLACE |" in play.asked[-2]
+    assert "NEXT |" not in play.asked[-1] and "PLACE |" in play.asked[-1]
     assert "NEXT" in dao.four(scene, 10, False, True)[1] and "NEXT" not in dao.four(scene, 10, True, True)[1]
     play.act(who, "He nods.", replies, "TIME | 1 minute", text=choices[0])
-    passed = play.asked[-2].partition("Passed up last time.")[2].partition("\n")[0]
+    passed = play.asked[-1].partition("Passed up last time.")[2].partition("\n")[0]
     assert "speak to the gateman" not in passed and all(move[2:-1] in passed for move in choices[1:])
     assert not any(move in passed for move in choices)
     # The previous passage cannot supply an old move to the recorder either.
@@ -381,7 +404,7 @@ def test_an_empty_day_has_four_choices_without_random_ways(play, monkeypatch):
 def test_the_opening_and_choices_leave_unseen_details_for_the_player_to_find(play):
     who = play.born("Wen Su is mending a boot.", "SELF | I stretch.\nPLACE | I look around.\nSOMEBODY | I ask Wen Su about the boot.",
                     "TIME | 1 minute\nPERSON | Wen Su | delivers the night mail | | here")
-    opening, choices = play.asked[:2]
+    opening, choices = play.asked[0], play.asked[-1]
     scene = gm.Scene(play.game.world, who["party"], who["player"])
     assert list(scene.offered()["ways"])[-1] == pace.BEGIN and nearby.Picture(scene).choose(pace.BEGIN, None) == ("climb", "")
     assert scene.place["name"] in opening and "NEARBY\n" not in opening and "MORE RECORDS AND PAGES" not in opening
@@ -410,7 +433,7 @@ def test_choices_come_with_every_passage_and_a_mistake_can_be_put_right(play, mo
     left, friend = lambda: play.game.world.thing(who["party"])["data"]["scene"], play.born("She looks up.", "TIME | 1 minute", party=who["party"])["player"]
     assert left() == 6 and (name := play.game.world.thing(friend)["name"])
     seen = play.act(who, "The others look round.", "HOLD | I nod.", "TIME | 1 minute", text="I ask her who she is.")
-    passage, *four = play.asked[-4:-1]  # everybody there has choices of their own, and only hers answer what she was asked
+    passage, _, *four = play.asked[-4:]  # everybody there has choices of their own, and only hers answer what she was asked
     assert seen["lines"][-1]["data"] == {"to": friend, "choices": ["I nod."], "ways": {"I nod.": "HOLD"}} and f"Stop before {name} has answered" in passage and left() == 6
     back = [one for one in four if "asks who you are." in one.rpartition("What could the character do next?")[2]]
     assert len(back) == 1 and "AWAY" not in back[0].rpartition("What could the character do next?")[2]

@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import json
 import re
 
-from . import arts, atlas, beasts, cargo, caves, courses, creeds, crossing, delves, doors, families, folds, forbidden, forming, great, halls, heaven, herbs, hidden, inns, journal, libraries, manuals, meets, mortal, mysteries, pace, powers, purse, roads, sect, souls, standing, stones, tales, tongues, treasures, vast, veins, wilds, writing
+from . import arts, atlas, beasts, cargo, caves, courses, creeds, crossing, delves, doors, families, folds, forbidden, forming, great, halls, heaven, herbs, hidden, inns, journal, jungle, libraries, manuals, meets, mortal, mysteries, pace, powers, purse, roads, sect, souls, standing, stones, tales, tongues, treasures, vast, veins, wilds, writing
 from . import feasts, games, lessons, lives, papers, walkers, walking, webs
 from .world import DAY, HOUR, clock_label, named, plain
 
@@ -65,11 +65,14 @@ def _own(scene):
     for row in sorted(scene.promises(), key=lambda row: (row["data"].get("due", float("inf")), -row["id"])):
         giver, _, whom = row["name"].partition(" to ")
         mine = scene._who(giver) == one
-        yield Entry("promise", row["about"], terms=scene.left(row).lstrip(". "), who=f"for {whom}" if mine and whom else row["name"], work=mine)
+        words = row["about"].partition(" (by ")[0]
+        statement = mine and whom and re.match(r"(?:bear witness|testify|give (?:evidence|testimony)|report|tell|explain|announce|confirm)\b", words, re.I)
+        move = f"I keep my word to {whom} and {words[:1].lower() + words[1:]}." if statement else ""
+        yield Entry("promise", row["about"], terms=scene.left(row).lstrip(". "), who=f"for {whom}" if mine and whom else row["name"], work=mine, move=move)
     if has := sect.of(one):
         for task in courses.due(one):
             if not task["done"]:
-                yield Entry("homework", task["about"], "homework assignment", "one hour", sect._own(one, task["name"])["place"], task["name"], work=True)
+                yield Entry("homework", task["about"], "homework assignment", "one hour", sect._own(one, task["name"])["place"], task["name"])
         if has["called"]:
             days = max(1, has["called"] - scene.world.now // DAY)
             yield Entry("summons", "Answer the summons", terms=f"within {days} days", place=sect._here(scene), who=sect._judge(scene, one), work=True)
@@ -85,13 +88,26 @@ def _school(scene):
     one = scene.actor
     if not sect.home(scene):
         return
+    yard = standing.of(scene)["bouts"]["at"]
+    yield Entry("spar", "Friendly spar", "spar sparring practice bout", "one hour against a disciple of my level", yard,
+                value="spar", move=f"I spar with a disciple of my level at {yard}.")
     teacher, closed = courses.today(scene)
     if teacher:
-        place = sect._own(one, teacher)["place"]
-        yield Entry("course", "Afternoon class", "lesson class teacher afternoon", "today before six", place, teacher, closed, teacher,
-                    work=one in courses._pupils(scene, teacher), move=f"I go to {place} for {teacher}'s afternoon class.")
+        master, had = sect._own(one, teacher), courses._had(one, teacher)
+        if had["had"] < len(master["course"]["lessons"]):
+            gain = master["course"]["lessons"][had["had"]]["gives"]
+            yield Entry("course", "Afternoon class", "lesson class teacher afternoon", f"learn {gain}, one merit and advantage at practice", master["place"], teacher,
+                        closed, teacher, work=had.get("follow", False), move=f"I go to {teacher}'s class and learn {gain}.")
     for turn in sect.roster(scene):
-        yield Entry("chore", turn["title"], "turn duty chore work", f"{turn['hours']} hours for {sect._pays(turn)} merit", turn["place"], agree=True)
+        yield Entry("chore", turn["title"], "turn duty chore work", f"{turn['hours']} hours for {sect._pays(turn)} merit", turn["place"], agree=True,
+                    move=f"I take the shift “{turn['title']}” for {sect._pays(turn)} merit.")
+    if art := next((art for art in arts.open_to(one) if not art["asks"]), None):
+        yield Entry("practise", art["name"], "practise learn art", value=art["name"] + "=", move=f"I train to learn {art['name']}.")
+    if (hours := min(standing.left(one), 4)) and not jungle.practices(scene, one):
+        yield Entry("cultivate", "Cultivation", "cultivate", value=f"{hours} | ",
+                    move=f"I cultivate for {hours} hour{'s' if hours != 1 else ''} to advance my {one['data']['path']}.")
+    else:
+        yield Entry("sleep", "Rest", "sleep until dawn", value=" |  | until", move="I sleep until dawn to recover my strength.")
     for task in (sect.tests(scene) | sect.asks(scene)).values():
         yield Entry("errand", task["title"], "test rank" if task["own"] == "rank" else "asked", task["what"], task["place"], work=True)
     yield from _entries(sect.meant(scene))
@@ -125,13 +141,14 @@ def _shelves(scene):
             terms += f" Present {note['name']} for the lower shelves."
         yield Entry("library", title, "library shelves scripture pavilion archive", terms, title, keeper,
                     value="visit | " + title, work=bool(note), private=libraries.page(scene) if lib == here else "",
-                    move=f"I use my {note['name'].lower()} to enter {title} and see the shelves." if note else "")
+                    move=f"I use my {note['name'].lower()} to enter {title} and see the shelves." if note else f"I go to {title} and choose a book." if up and lib != here and libraries._own(one, lib) else "")
         if up < len(lib["floors"]):
             yield Entry("library", f"Floor {up + 1} of {title}", "upstairs higher upper floor", place=title, who=keeper,
                         closed="needs a higher rank or leave from the keeper" if up else libraries._terms(lib))
     if here:
         for label, (command, words, terms) in libraries._offers(scene).items():
-            yield Entry("library", label, words, terms, here["title"], value=command)
+            yield Entry("library", label, words, terms, here["title"], value=command,
+                        move="I " + label[0].lower() + label[1:] + "." if command.startswith(("read |", "return |", "train |")) else "")
 
 
 def _trade(scene):
@@ -167,8 +184,10 @@ def _board(scene):
             continue
         asks = "pays " + standing._worth(giver, job) if "pay" in giver and "own" not in job else ""
         words = "duty job errand board work accept join crew take on" if "pay" in giver else job["title"].partition(" ")[2]
-        yield Entry("errand", job["title"], words, " ".join(filter(None, (asks, job["about"]))),
-                    job["place"], job.get("who", ""), agree="pay" in giver or job.get("own") == "crew")
+        risk = ("", "quiet", "risky", "dangerous")[job["danger"]]
+        move = f"I take the {risk} duty “{job['title']}” for {standing._worth(giver, job)}." if giver.get("errands") == "duties" and asks else ""
+        yield Entry("errand", job["title"], words, " ".join(filter(None, (risk, asks, job["about"]))),
+                    job["place"], job.get("who", ""), agree="pay" in giver or job.get("own") == "crew", move=move)
     for job in standing.closed(scene):
         yield Entry("again", job["title"], terms=job["about"], place=job["place"], who=job["who"])
     if crew := scene.actor["data"].get("crew"):
@@ -182,6 +201,13 @@ def _places(scene):
     yield from _streets(scene)
     yield from _shelves(scene)
     yield from _school(scene)
+    for line in reversed(scene.lines):
+        if line["kind"] == "gm":
+            break
+        if (detail := line.get("data")) and detail.get("event") and detail["type"] == "talk":
+            place = detail["where"]
+            yield Entry("gossip", "Ask about the news", value=detail["event"], move=f"I ask around here who can confirm that story from {place}.")
+            break
     for name in creeds.here(scene):
         yield Entry("rite", name, terms=creeds.every()[name]["Daily"])
     yield from _board(scene)
@@ -273,10 +299,22 @@ class Picture:
         last = next((r["data"]["choices"] for r in reversed(scene.lines) if r["kind"] == "gm" and (r["data"] or {}).get("choices")), [])
         self.unused = [choice for choice in last if choice != scene.before()[1]]
 
+    def plans(self):
+        """Use the same playable actions for today's choices and for typed moves."""
+        options = [row for row in self.here if row.move and not row.closed]
+        # Rotate the invitations, keeping any promise and taking only one job or book at a time.
+        work = [row for row in self.todo if row.move and row.move not in self.unused]
+        options.sort(key=lambda row: (row.move in self.unused, row.kind == "spar" and self.scene.before()[1] == row.move,
+                                      row.kind != "gossip", row.kind != "library", "dangerous duty" not in row.move, row.kind == "chore"))
+        picks = {}
+        for row in work[:1] + options:
+            picks.setdefault(row.kind, row)
+        return list(picks.values())[:4]
+
     def next_move(self):
         """Start with a real action in hand when the story is at its door."""
         here = self.place(self.scene.place["name"])
-        return next((row for row in self.todo if row.move and row.move not in self.unused and (row.kind == "plan" or row.place == here)), None)
+        return next((row for row in self.todo if row.move and row.move not in self.unused and (row.kind in ("plan", "promise") or row.place == here)), None)
 
     def personal(self, deferred=""):
         carries = ", ".join(row.line() for row in self.own if row.kind == "item")
@@ -336,6 +374,13 @@ class Picture:
                 f"HERE AND NEARBY: {names}\n{self.personal(later)}\n{news}\nThe player: {first}")
 
     def choose(self, words, ask, away=()):
+        if (match := re.fullmatch(r"(?:I )?(follow|stop following) (.+?)['’]s (?:lessons|classes)\.?", words, re.I)) and sect.home(self.scene):
+            for name in courses.read(self.scene.land["house"]):
+                if name.lower() == match[2].lower():
+                    return "course", f"{match[1].lower()} | {name}"
+        if any(row.kind == "spar" for row in self.here):
+            if re.match(r"^(?:I )?(?:(?:want to |go (?:to )?|would like to )?spar\b|look for a sparring partner\b|ask for a (?:friendly |practice )?bout\b)", words, re.I):
+                return "spar", "spar"
         beside = [Entry("talk", one["name"], terms="address this player here", value=one, code=f"TALK {i}") for i, one in enumerate(pace.others(self.scene))]
         visit = [Entry("join", one["name"], terms="go and join this player", value=one["id"], code=f"APPROACH {i}") for i, one in enumerate(away) if named(one["name"], words)]
         return choose(self.scene, words, ask, (*self.here, *self.own, *beside, *visit), self.personal())
@@ -356,8 +401,12 @@ def choose(scene, words, ask, entries, personal=""):
     said = roads._said(words)
     said -= {term for row in entries if row.kind == "known" and row.name.lower() in words.lower() for term in roads._said(row.name)}
     for row in entries:
+        if row.kind == "promise" and row.move and words == row.move:
+            return "work", row.name
         if row.direct or row.kind == "climb" and words == row.name or row.move and row.kind != "plan" and words == row.move:
             return row.command()
+        if row.move and row.kind in ("cultivate", "practise", "sleep", "spar", "gossip"):
+            continue  # these buttons have their own commands; typed practice can specify a duration
         if row.kind == "promise" and row.work and re.search(r"\b(?:spend\w*|for) (?:\w+ ){1,3}(?:hours?|minutes?)\b", row.name, re.I):
             row = Entry("work", row.name, row.name, who=row.who)
         if row.kind in PERSONAL or row.kind == "sell" and not standing.SELLS.search(words):

@@ -52,7 +52,7 @@ First, in a few sentences, who they are, what they left and why they came to the
 Then, in a few sentences, how {name} comes into {place} just now: what kind of place it is, and who is there. {text}"""
 MOMENT = """Show this in 40 to 70 words from where {name} stands: {text}. Explain who is there and why. Stop before {name} acts."""
 
-PLAYER = """Offer distinct, specific first-person moves using only what the player has read or carries. Use their names for things. Speak to and watch only those still here at the END of the last passage. Anyone left behind is out of reach. Continue the business at hand. The previous move is over. Take a new step. Use what I know, never send me to find or learn it again. No new facts, motives, memories or outcomes. Make each 5 to 16 words. Answer with the lines asked for and nothing else, each written as they are: the word in capitals, a bar |, then the move beginning with I."""
+PLAYER = """Write distinct first-person goals, 6 to 18 words each. Each move should be worth spending a turn on. One may continue what just happened. Use people still here and names I have read. Keep what I already know and have finished in mind. Use the requested capital word, then | then I and the move."""
 
 AWAKES = """This is {name}'s waking. Show the moment the power opens, what they now sense and what they can do with it. {teller}
 The player can read the details beside the story. Use only what matters here:
@@ -63,16 +63,16 @@ TOLD_ALONE = """Alone, {name} discovers two everyday uses of the power and what 
 
 LOOSE = """Record the things the passage actually shows that the player could follow up (PERSON, ITEM or FACT about the place). If something lies behind one, add SECRET | its name | what is really going on, who wants what and why. What you write there is true from now on."""
 OWN_TIME = {
-    "NEXT": "Unfinished work. Go to the person or place involved and do your part unless just done: {task}",
+    "NEXT": "Finish this commitment, naming the person or place and what I owe: {task}",
     "SOMEBODY": "{company}",
-    "WONDER": "A detail within reach. Name it and how to examine it.",
-    "SELF": "One thing from the bag and what to do with it here. Name the thing.",
-    "PLACE": "One part of this place to explore. Say what to look for there{home}.",
+    "WONDER": "Settle an unanswered question or take on a new challenge. Say what I want to find out.",
+    "SELF": "Train for a real gain, earn money, or recover strength. Say which.",
+    "PLACE": "Go somewhere I can name to do a particular job{home}.",
 }
 
-OFFER = """What could the character do next? Turn each direction into a specific move in their own words:
+OFFER = """Offer a different goal on each line. A whole undertaking, never a step or gesture. Only one may continue settled business.
 {four}
-Take up what just happened. Each move is different, short and specific, 5 to 18 words. They can ask, try, refuse or act. No move costs more than the {purse} in the purse."""
+Use 6 to 18 words. Say what I want to achieve. Stay within {purse}."""
 
 SINCE = """What stands before the line with ◇ is over and out of reach. All four are about what is before the character now:
 {text}"""
@@ -614,6 +614,8 @@ class Scene:
         world = self.world
         text = f"- {one['name']}: {one['about']}"
         level = mind.level(one)
+        if one["place"] == self.place["id"]:
+            text += heights.meeting(self.actor, one["name"], level)
         if "file" in one["data"]:
             return text + f" Fights at {mortal.rung(level)}. Speak to the keeper."
         if level:
@@ -681,7 +683,7 @@ class Scene:
         pages = self.pages([*sure, *world.recall(self.last, meaning, self.books)], PAGES)
         out = ["FROM THE WORLD BOOK: what is true in this land. The RECORDS outrank it. Use what the moment calls for, in your own words. "
                "Rumours are no facts: someone may say one aloud, and you never state one yourself. Whatever follows Secret: is yours alone; nobody says it, and at most a sign of it shows. "
-               "What follows On their mind: is this person's own business of these days. They mention it only if asked, and hold back only what would get them into trouble. Somebody who looks for work, news or a quarrel finds the people in the RECORDS and their business first. Once it is dealt with, it is over.\n" + "\n".join(pages.values())]
+               "What follows On their mind: is this person's own business of these days. They speak of it when it matters to them and hold back what would get them into trouble. Somebody who looks for work, news or a quarrel finds the people in the RECORDS and their business first. Once it is dealt with, it is over.\n" + "\n".join(pages.values())]
         ruined = self.city.get("title") in world.setting("ruins", [])
         if not self.far and not ruined and not vast.here(self) and not delves.here(self) and "site" not in place["data"]:
             out.append("ONLY IF THE PLAYER GOES SOMEWHERE NEW\n" + "\n".join(f"- {seed}" for seed in self.corners()))
@@ -689,8 +691,8 @@ class Scene:
             out.append("ONLY IF THE PLAYER SEEKS A STRANGER\n" + "\n".join(f"- {seed}" for seed in self.strangers()))
         if language := tongues.page(self):
             out.append(language)
-        if news := self.news():
-            out.append("LOCAL NEWS, only where it touches what is going on, from somebody who has a reason to speak of it.\n"
+        if action and journal.ASKS.search(action) and (news := self.news()):
+            out.append("If asked for news, let someone tell one of these, as they see it.\n"
                        + "\n".join(f"- {row['id']}: {courses.news(self, row)} ({ago(world.now - row['at'])}, {world.thing(row['place'])['name']})" for row in news))
 
         out.append("RECORDS\n\nTHE CHARACTER ACTING\n" + self.sheet(self.actor))
@@ -743,8 +745,10 @@ class Scene:
             sights = [row["text"] for row in self.lines if (row["data"] or {}).get("type") == "sight" and row["id"] > last]
             return f"{one['name']} carries: {carries}. {mortal.coins(one['data']['coin'])}.\n" + "\n".join(sights[-1:]) + "\n"
         picture = picture or nearby.Picture(self)
+        stronger = [p["name"] for p in self.in_view() if mind.level(p) > one["body"]["level"]]
+        warning = f"\nDanger. {', '.join(stronger)} outrank me in cultivation. Offer a way out. No casual challenges." if stronger else ""
         return (f"{one['name']}, {one['data']['background']}. {clock_label(self.world.now)}. {place['name']}: {place['about']}\n"
-                f"{picture.personal()}\n{picture.choices()}\n\nHere now: {self.last}\n\n")
+                f"{picture.personal()}\n{picture.choices()}\n\nHere now: {self.last}{warning}\n\n")
 
     @cached_property
     def secrets(self):
@@ -1418,6 +1422,26 @@ class Scene:
                  if row["name"].lower() in text.lower()]
         if text:
             self.world.happened(text, place=self.place["id"], region=self.party["region"], reach=reach, about={self.actor["id"], *here, *named})
+
+    def overheard(self) -> list[dict]:
+        """Only someone speaking here can pass on a public event they know about."""
+        if not pace.free(self) or self.out or not tongues.follows(self):
+            return []
+        present = {p["id"]: p for p in self.people() if named(p["name"], self.last) and "beast" not in p["data"]}
+        if not present:
+            return []
+        news = self.news(12)
+        involved = {(r["event"], r["thing"]) for r in self.world.rows(
+            f"SELECT event,thing FROM part WHERE event IN ({','.join('?' for _ in news)})", *(row["id"] for row in news))}
+        for row in news:
+            speaker = next((p for key, p in present.items() if (row["id"], key) in involved or row["place"] == self.place["id"]), None)
+            if speaker:
+                self.on_heard([], str(row["id"]))
+                where = self.world.thing(row["place"])["name"]
+                name, words = speaker["name"], row["text"]
+                told = f'{name} describes what happened at {where}. “{words}”' if (row["id"], speaker["id"]) in involved else f'“{words}” {name} points out the spot.'
+                return [{"type": "talk", "text": told, "event": row["id"], "where": where}]
+        return []
 
     def on_heard(self, marks, number, *_) -> None:
         if (found := re.search(r"\d+", number)) and tongues.follows(self):

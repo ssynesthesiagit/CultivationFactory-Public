@@ -16,20 +16,8 @@ TALK = ("{name} has begun looking for help among the pupils.",
         "The pupils who took on work for {name} have come to the last and hardest part.")
 PLAN = " Secret: {name} has reached the {step} of these three steps. {year} If it comes up, tell just what the pupils can see of this step, never the plan."
 ASKS = re.compile(r"\?|\b(ask|tell|talk|speak|before|about|past|teachers)\b", re.I)
-CLASS = """(This afternoon at {place}, {teacher} teaches {title}. In this class: {class_}
-{review}Then show the lesson from beginning to end, with {pupils} in the middle of it. {lesson}
-What it shows, in what goes right and what goes wrong: {truth} Show how it feels when they first manage {gives}. {end} It is {when} now. Write just the class, in 180 to 240 words.)"""
-WORK = """({name} spends an hour on what {teacher} set the class: {work} Show how they go about it. How well it was done comes out only when {teacher} looks at it next time. It is {when} now.)"""
-SKILL = """Which one skill does the work set by a teacher call for most? Answer with its name. For directing qi itself say Cultivation.
-
-Work: Bring a thumb joint carved to fit the doll.
-Answer: Sleight of Hand
-
-Work: Follow the doe home without being heard.
-Answer: Stealth
-
-Work: Draw a mark through a brick with a bare finger.
-Answer: Cultivation"""
+CLASS = """(At {place}, {teacher} teaches {title} through one exercise. {truth}
+{lesson} {name} finished the class and the exercise in two hours. Show the result in one short paragraph. They learned {gives}. It is {when}.)"""
 
 
 @lru_cache(maxsize=None)
@@ -107,7 +95,7 @@ def _had(one: dict, teacher: str) -> dict:
 
 
 def due(one: dict) -> list[dict]:
-    """What each teacher will ask to see next time. No work is due after the last lesson."""
+    """Optional exercises left from classes taken before the work was part of the lesson."""
     return [{"name": name, "about": course["lessons"][had["set"]]["set"], "done": bool(had["work"])}
             for name, course in read(one["data"]["sect"]).items() if "work" in (had := _had(one, name))]
 
@@ -117,8 +105,10 @@ def cards(one: dict, masters: list[dict]) -> list[dict]:
     for master in masters:
         if course := master.get("course"):
             name = master["name"]
-            n = _had(one, name)["had"]
+            row = _had(one, name)
+            n = row["had"]
             out.append({"name": name, "about": master["about"], "way": master["way"], "place": master["place"],
+                        "follow": row.get("follow", False), "next": course["lessons"][n]["gives"] if n < len(course["lessons"]) else "",
                         "manner": re.split(r"(?<=[.!?]) ", course["manner"], 1)[0] if n else "", "holds": course["holds"] if n >= 3 else "",
                         "lessons": [{"title": row["title"], "gives": row["gives"]} for row in course["lessons"][:n]], "finished": n == len(course["lessons"])})
     return out
@@ -133,7 +123,7 @@ def today(scene) -> tuple[str, str]:
     name = list(teachers)[day % len(teachers)]
     if day < scene.actor["data"].get("school", 0):
         return name, "classes have not begun yet"
-    if not _pupils(scene, name):
+    if (had := _had(scene.actor, name)).get("day") == day or had["had"] == len(teachers[name]["lessons"]):
         return name, "already attended"
     if world.named(name, "person")["state"]:
         return name, "teacher away"
@@ -145,62 +135,37 @@ def afternoon(scene) -> str:
     return "" if closed else name
 
 
-def _pupils(scene, name: str) -> list[dict]:
-    key = scene.land["house"]
-    last = len(read(key)[name]["lessons"])
-    return [one for one in scene.living if sect.of(one) and one["data"]["sect"] == key and (had := _had(one, name)).get("day") != scene.world.now // DAY and had["had"] < last]
-
-
-def work(scene, marks: list[dict], what: str, skill: str) -> str:
+def work(scene, marks: list[dict], what: str) -> str:
     one = scene.actor
-    if not (name := next((row["name"] for row in due(one) if row["about"] == what and not row["done"]), "")):
-        return ""
-    _had(one, name)["work"] = skill
+    name = next(row["name"] for row in due(one) if row["about"] == what)
+    _had(one, name).pop("work")
     scene.on_time(marks, "1 hour")
-    marks.append({"type": "done", "text": f"Ready for {name}: {what}"})
-    return WORK.format(name=one["name"], teacher=name, work=what, when=clock_label(scene.world.now))
+    scene.on_merit(marks, one["name"], "+1 merit", f"for {name}'s exercise")
+    return f"({one['name']} has completed {name}'s exercise in an hour. Show what they learnt from it: {what})"
 
 
-def _review(scene, one: dict, teacher: dict, lesson: dict, skill: str, marks: list, rolls: list) -> str:
-    world, who, pupil = scene.world, teacher["id"], one["id"]
-    change, result = -2, "did none of the work"
-    if skill:
-        roll = mortal.staked(mortal.check(one, skill, 12), f"{teacher['name']} looks at {one['name']}'s work: {lesson['title']}")
-        rolls.append((pupil, roll))
-        change, result = (1, "did the work well") if roll["passed"] else (-1, "did the work badly")
-        if roll["passed"]:
-            scene.on_merit(marks, one["name"], "+1 merit", f"for {lesson['title']}")
-    world.feels(who, pupil, change, f"{result} for {lesson['title']}")
-    world.happened(f"{teacher['name']} saw that {one['name']} {result} for {lesson['title']}.", place=scene.place["id"], region=scene.party["region"], about=(who, pupil))
-    return f"{one['name']} {result}. What was asked: {lesson['set']}"
-
-
-def attend(scene, marks: list[dict], name: str) -> tuple[list, str]:
-    """The class goes at the pace of the pupil who has had fewest lessons."""
+def attend(scene, marks: list[dict], choice: str) -> str:
+    world, one = scene.world, scene.actor
+    how, _, name = choice.rpartition(" | ")
+    if how:
+        course = one["data"].setdefault("courses", {}).setdefault(name, {"had": 0})
+        course["follow"] = how == "follow"
+        return f"({one['name']} will {how} {name}'s classes. Only a preference for their own timetable.)"
     if not name or name != afternoon(scene):
-        return [], ""
-    world, pupils, teacher = scene.world, _pupils(scene, name), scene.world.named(name, "person")
-    master = sect._own(scene.actor, name)
-    course = master["course"]
-    lessons = course["lessons"]
-    at = min(_had(one, name)["had"] for one in pupils)
-    lesson, rolls, review = lessons[at], [], []
+        return ""
+    master, teacher = sect._own(one, name), world.named(name, "person")
+    had = one["data"].setdefault("courses", {}).setdefault(name, {"had": 0})
+    lesson = master["course"]["lessons"][had["had"]]
     scene.on_go(marks, master["place"])
     world.change(teacher["id"], place=scene.place["id"])
+    world.set("clock", max(world.now, world.now // DAY * DAY + 13 * HOUR) + 2 * HOUR)
     scene.learns(teacher["id"])
-    world.set("clock", max(world.now, world.now // DAY * DAY + 13 * HOUR) + HOUR)
-    for one in pupils:
-        had = one["data"].setdefault("courses", {}).setdefault(name, {"had": 0})
-        had["day"] = world.now // DAY
-        if "work" in had:
-            review.append(_review(scene, one, teacher, lessons[had["set"]], had.pop("work"), marks, rolls))
-        if had["had"] == at:
-            had["had"] += 1
-            one["data"]["lesson"] = lesson["gives"]  # the next practice, as in a deep place
-            marks.append({"type": "got", "who": one["id"], "text": f"{lesson['title']}: {lesson['gives']}"})
-        if at + 1 < len(lessons):
-            had.update(set=at, work="")
-            marks.append({"type": "promise", "who": one["id"], "text": f"For {name}: {lesson['set']}"})
-    first = f"First show how {name} takes up the work. {' '.join(review)} " if review else ""
-    end = f"At the end {name} sets this for next time: {lesson['set']}" if at + 1 < len(lessons) else f"At the end {name} tells them in their own way that they have taught them all they have to teach."
-    return rolls, CLASS.format(teacher=name, place=master["place"], class_=course["class"], pupils=listed(pupils), review=first, end=end, when=clock_label(world.now), **lesson)
+    if had.pop("work", ""):
+        scene.on_merit(marks, one["name"], "+1 merit", f"for the earlier work for {name}")
+    had.update(day=world.now // DAY, had=had["had"] + 1)
+    one["data"]["lesson"] = lesson["gives"]
+    world.feels(teacher["id"], one["id"], 1, f"completed {lesson['title']}")
+    world.happened(f"{one['name']} completed {lesson['title']} with {name}.", place=scene.place["id"], region=scene.party["region"], about=(teacher["id"], one["id"]))
+    scene.on_merit(marks, one["name"], "+1 merit", f"for {lesson['title']} and its exercise")
+    marks.append({"type": "got", "text": f"You learned {lesson['gives']}. Advantage on your next art practice."})
+    return CLASS.format(name=one["name"], teacher=name, place=master["place"], when=clock_label(world.now), **lesson)
