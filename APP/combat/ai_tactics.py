@@ -455,6 +455,10 @@ def _remembered_guesses(engine, actor, known_actors, own_frame):
                   and not perceives_cell(engine, actor, a.position))
 
 
+def long_rest(row):
+    return "long rest" in str(row.get("use_limit")).lower().replace("_", " ")
+
+
 def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=None):
     """Own-sheet and current cover receipt, using only the projected known roster."""
     from .gate2_engine import ac_now
@@ -540,7 +544,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                 "economy": action.economy.value, "setup": setup,
                 "defense": action.resolution_kind == "DODGE",
                 "guard": action.resolution_kind in {"DODGE", "DISENGAGE"},
-                "long_rest": "long rest" in str(typed.get("use_limit")).lower().replace("_", " "),
+                "long_rest": long_rest(typed),
                 "conditions": [c for c in conditions if isinstance(c, str)],
                 **({"commands": True} if "command_summons" in kinds else {}),
                 **({"calls": True} if damage and "summon" in kinds else {}),

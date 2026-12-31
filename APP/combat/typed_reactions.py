@@ -2857,6 +2857,21 @@ def _consent(engine: Any, row: dict[str, Any], reactor: Any, checkpoint: str, *,
 
         with trigger_scope(engine, checkpoint, **trigger):
             return _consent(engine, row, reactor, checkpoint, intent=intent)
+    survival = any(isinstance(effect, dict) and effect.get("type") == "hold_at_1hp" for effect in row.get("effects") or [])
+    if getattr(engine, "more_fights", False) and not survival and _uses_reaction(row):
+        from .ai_tactics import long_rest
+        from .control_modes import ai_controlled
+        if long_rest(row) and ai_controlled(engine, reactor):
+            from .ai_worth import saving
+            from .knowledge_policy import roster
+            from .relations import ALLY, ENEMY, relation
+            from .target_knowledge import located
+            known = [a for a in roster(engine, reactor) if a.active and a.current_hp > 0]
+            friends = {a.entity_id: a for a in known if relation(engine, reactor, a) == ALLY}
+            life = {a.entity_id: (a.current_hp + a.temporary_hp,) for a in known
+                    if relation(engine, reactor, a) == ENEMY and located(engine, reactor, engine.state.actors[a.entity_id])}
+            if saving({"more_fights": engine.more_fights}, reactor, life, friends):
+                return False
     if options := row.get("prices"):
         choice = wheel_moves.payment(engine, reactor, row["name"], options, reaction=True,
                                      attack=row.get("kind") == "own_hit")
@@ -2874,7 +2889,7 @@ def _consent(engine: Any, row: dict[str, Any], reactor: Any, checkpoint: str, *,
             reactor.entity_id, row["consent_source_id"])
         if mode_decision is None or mode_decision.selection != "USE":
             return False
-    if any(isinstance(effect, dict) and effect.get("type") == "hold_at_1hp" for effect in row.get("effects") or []):
+    if survival:
         from .life_state import survival_consent
 
         return survival_consent(engine, row, reactor, checkpoint)

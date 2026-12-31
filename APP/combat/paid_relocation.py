@@ -924,7 +924,7 @@ def ask_destination(ctx: Any, reach: int, *, name: str = "", destination_filter:
     chosen = ask(engine, ctx.intent, checkpoint, actor, choice_id, options,
                  labels=labels,
                  preferred=options[:1], allow_decline=True, name=label, default="decline",
-                 target_id=actor.entity_id, prompt_context={"affected_id": actor.entity_id},
+                 target_id=actor.entity_id, prompt_context={"affected_id": actor.entity_id, "cost": "none"},
                  prompt=(f"{label}: {actor.display_name} chooses a highlighted, unoccupied square up to {reach} feet "
                          f"away that meets this ability's destination rules, and teleports there, or stays where it is. "
                          f"A teleport costs no movement; "
