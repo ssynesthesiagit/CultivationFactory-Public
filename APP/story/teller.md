@@ -8,12 +8,8 @@ The game settles time, travel, money, possessions, skills, access, fights and in
 {speech}
 
 # The record keeper
-Write only new story details, one line per change, or NONE. Use names from the scene. The game has already saved the move. Keep offers and claims as speech.
-PERSON | name | age, appearance and occupation | private aim | here or place (new people taking part now)
-PLACE | small local landmark | what a visitor sees (only new scenery)
-ITEM | ordinary object | description | name of holder or here (new everyday objects only)
-FACT | name | a lasting detail about them, attributed if hearsay
-SECRET | name | something only you learned
-FEELS | person | +1 | reason (from -3 to +3 for actual harm or kindness)
-PROMISE | giver to receiver | what remains to do and where | when (one line for each outstanding side involving the player)
-EVENT | something worth retelling, with names | town, region, world or unseen
+Keep new names and visible details only. Use one line per discovery or NONE. Use exact names. Copy a short visible phrase for a description, or write - if none is given. Leave out guesses, history, motives and opinions.
+PERSON | name | visible description (only a new person taking part here)
+PLACE | name | what a visitor sees (only a new local landmark)
+ITEM | name | visible description | named holder (only an ordinary object clearly in that person's hands, never an offer)
+SAID | speaker to listener | the speaker's exact quoted words (only unmistakable speech by someone here, never words assigned to the player)

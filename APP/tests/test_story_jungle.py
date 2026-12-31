@@ -48,7 +48,7 @@ def test_a_guest_has_one_hearth_and_a_song_home(play, monkeypatch):
     assert seen["region"]["key"] == "jambudvipa" and "cord" not in data()
     play.act(who, f"KNOT | {seen['you']['name']} | Mother Luni | Reed Bend", "Luni sends Niru.", text="I bring the third load of wood.")
     assert data()["cord"] == {"Reed Bend": "Mother Luni"}
-    seen = play.act(who, "The rafts.", "The walk.", kind="cross", text=enter)
+    seen = play.act(who, "The rafts.", kind="cross", text=enter)
     assert seen["place"]["name"] == "Thread Market" and len(seen["crossings"]) == 1
     friend = play.born("They make room.", party=who["party"], land="jambudvipa")
     assert world.thing(friend["player"])["data"]["cord"] == data()["cord"]
@@ -67,7 +67,7 @@ def test_a_guest_has_one_hearth_and_a_song_home(play, monkeypatch):
             play.act(who, f"KIN | {seen['you']['name']} | Reed Bend | adopted", "Luni takes the bowl.", text="I accept in front of the neighbours.")
             assert data()["kinship"] == {"Reed Bend": "adopted"}
     assert {"Reed Bend", "Thread Market"} <= data()["lanes"]["jungle"].keys()
-    seen = play.act(who, "Home.", "The city.", kind="cross", text=seen["crossings"][0]["title"])
+    seen = play.act(who, "Home.", kind="cross", text=seen["crossings"][0]["title"])
     assert seen["region"]["key"] == "jambudvipa" and "cord" not in data()
 
 

@@ -38,7 +38,7 @@ def test_six_answers_end_the_trial_and_the_way_that_is_taken_makes_a_disciple(pl
     *gear, coin = seen["offer"]["kits"][path]["option_a"].split("; ")
     seen = play.act(who, "You wake.",
                     "Zou Youdai | IN | A ferry girl of nineteen with a gap in her teeth. | She wants to fly between the terraces. | 2 | held up the wet sheet for them\n"
-                    "Jiang Xuantang | OUT | A man of eighteen from a temple. | He wants a bed of his own. | 1 | could not get up any more", "The climb, summed up.", kind="vow", text=vow(seen, names[1], path, "option_a", "I answer for it | always."))  # by now the old lines are folded
+                    "Jiang Xuantang | OUT | A man of eighteen from a temple. | He wants a bed of his own. | 1 | could not get up any more", kind="vow", text=vow(seen, names[1], path, "option_a", "I answer for it | always."))  # by now the old lines are folded
     you = seen["you"]
     assert all("another weapon" in thing or {item["name"] for item in you["items"]} & {thing, *thing.split(" or ")} for thing in gear) and you["coin"] == purse + 10 * int(coin.split()[0])  # of some there is a choice
     assert (you["trial"], you["level"], you["aspect"], seen["nature"]["words"]) == ("disciple", 1, names[1], "I answer for it | always.") and seen["place"]["name"] == "The Bell Ridge"

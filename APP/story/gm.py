@@ -6,7 +6,6 @@ from __future__ import annotations
 from contextlib import contextmanager
 import copy
 from functools import cached_property, lru_cache
-from itertools import groupby
 import json
 import random
 import re
@@ -56,15 +55,7 @@ LOOK = """{name} looks around. In 40 to 70 words say where you stand, what you c
 
 LOOKS = re.compile(r"(i |let me )?(take|have)?( a)?( good| long| quick| close| careful| proper)* ?look (around|about)( me| here)?|where am i|what (do|can) i (see|know)( here)?|what do i make of (this|it|all this)|(i )?think (it|this) over|take stock", re.I)
 ASIDE = """That is said to you outside the story. Answer in one to three sentences. The purse holds {purse}. Read the answer off the game, say when something is only a claim, and correct any mistake in what you told them. Nothing in this answer changes the game."""
-TODAY = """Somebody comes back to their story after a break, or has followed it with half an eye, and wants to know where they are and what they did. You get how things stand now and what they have read, oldest first, under the time it happened. Tell it to them as "you", for somebody who remembers none of it. Answer in these lines and nothing else:
-NOW | where they are and with whom, what they are trying to do there, for whom and why, in two short sentences
-DID | the time above it | one thing they did or that befell them, and what came of it
-OPEN | one thing that they still have to do, answer or pay, or that somebody owes them
-Write one NOW, three to seven DID in the order it happened, and up to three OPEN. The latest things matter most, so most of the DID are about them. Put small things together and leave out what led nowhere.
-It is read at a glance: plain words, one short sentence to a line, twenty words at most. The reader has forgotten every name and every thing: say in a few words who or what it is when it first comes up, and what a duty is about. Tell only what the lines tell: no advice, no guess at what lies behind it, and what somebody only claimed stays their claim."""
-TODAY_SHAPE = 'root ::= "NOW | " line ("DID | " line)+ ("OPEN | " line)*\nline ::= [^\\n]+ "\\n"'
-RECAP = """Write down what a game master must remember from these lines, in at most 90 words of plain past-tense sentences: who did what, what was said or agreed, what is still open. What somebody only claimed stays their claim. Use the names. No commentary."""
-
+PLEDGE = re.compile(r"^(?:I (?:promise|swear|pledge|vow|give (?:you )?my word)|You have my word)\b", re.I)
 COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)}
 OFFERS = (*OWN_TIME, *dao.WAYS, "AWAY", *calling.KINDS)
 RECORD = re.compile(rf"^[\s*`>-]*({'|'.join([*COLUMNS, *OFFERS])})\s*\|(.*)$")
@@ -86,12 +77,6 @@ ARRIVED = """root ::= one (gap one){4,14} "\\n\\n" {me} (gap one){6,24}
 gap ::= " " | "\\n\\n\"""" + ONE
 JOINED = """root ::= {me} " " one (" " one)? "\\n\\n" one " {there}" text+ [.!?] (" " one){0,2}""" + ONE  # who comes in, and whom they see there, both by name
 ME = "You are {name}, {age}, from {home}."  # stands in the shape word for word: left to the model, home and family now and then ran into each other
-
-
-def day(told: str) -> dict:
-    """What the game master has made of somebody's day, for the page."""
-    rows = re.findall(r"^\W*(NOW|DID|OPEN) *\| *(.+)$", told, re.M)
-    return {"now": " ".join(text for key, text in rows if key == "NOW"), "did": [[at.strip().removeprefix("Today, ").capitalize(), did.strip()] for key, text in rows if key == "DID" for at, _, did in [text.partition("|")]], "open": [text for key, text in rows if key == "OPEN"]}
 
 
 def sentences(low: int, high: int) -> str:
@@ -149,13 +134,12 @@ CELL = """cell ::= ([^|\\n.!?(—] | [.!?]+ [0-9"',;])+ [.!?]*"""  # one sentenc
 def records(told: str):
     """New details of an opening or a free move."""
     kinds = {key: f'"{key}"' + ' " | " cell' * count for key, count in COLUMNS.items()}
-    kinds["FEELS"] = '"FEELS | " cell " | " [+-] [1-3] " | " cell'
-    kinds["PROMISE"] = '"PROMISE | " cell " to " cell " | " cell " | " ("no day named" | "in " [1-9] [0-9]? " " ("hours" | "days" | "weeks") | ("today " | "tomorrow ") hour)'
-    if not re.search(r"\b(?:promise\w*|swear\w*|vow\w*|oath|pledge\w*|agree\w*|owe[sd]?|in return|my word|your word|i'll|i will)\b", told, re.I):
-        del kinds["PROMISE"]
-    question = "\n".join(line for line in RECORDS.splitlines() if line.split()[0] not in COLUMNS or line.split()[0] in kinds)
-    return question, f"""root ::= "NONE" | record ("\\n" record)*
-hour ::= {" | ".join(f'"{word}"' for word in HOURS)}
+    quotes = [json.dumps(m[2], ensure_ascii=False) for m in eyes.QUOTE.finditer(told)]
+    if quotes:
+        kinds["SAID"] = '"SAID | " cell " | " (' + " | ".join(quotes) + ")"
+    else:
+        del kinds["SAID"]
+    return RECORDS, f"""root ::= "NONE" | record ("\\n" record)*
 record ::= {" | ".join(kinds.values())}
 {CELL}""", kinds.keys()
 
@@ -421,17 +405,23 @@ class Scene:
         recent = [self.said(line) for line in self.lines if line["kind"] not in ("ask", "aside")]
         return "\n\n".join([*parts, "THE STORY SO FAR", *(recent or ["(This is the opening.)"])])
 
-    def today(self) -> str:
-        """How things stand for this player and what they have read since the day began. A day that is still young takes in what came before it."""
-        one, now, on = self.actor, self.world.now, self.leads and self.leads["data"]["errand"]
-        rows = self.world.rows(f"SELECT * FROM (SELECT * FROM line WHERE {tale(one)} AND kind NOT IN ('ask','aside') ORDER BY id DESC LIMIT 400) ORDER BY id")
-        lines = [read for row in rows if (read := eyes.reads(row, one["id"], one["name"]))]
-        when = lambda at: clock_label(at).replace(f"Day {now // DAY + 1}, ", "Today, ")
-        begins = min(now // DAY * DAY, *[line["at"] for line in lines if line["kind"] == "gm"][-8:][:1])
-        stands = [f"NOW it is {when(now)}, and {one['name']} is at {self.place['name']}.", *(f"{other['name']} is in the party." for other in self.living if other is not one),
-                  *([f"On hand: {on['title']}. {on['is'].get('about', '')}"] if on else []), *(f"Promised, {owed['name']}: {owed['about']}" for owed in self.promises())]
-        read = [f"[{at}]\n\n" + "\n\n".join(map(self.said, some)) for at, some in groupby((line for line in lines if line["at"] >= begins), lambda line: when(line["at"]))]
-        return "\n".join(stands) + "\n\nWHAT THEY HAVE READ\n\n" + "\n\n".join(read)
+    def outcomes(self, lines):
+        """A choice stays a choice. Only the game says what came of it."""
+        for line in lines:
+            kind, text = line["kind"], line["text"]
+            if kind == "you":
+                yield line["at"], f'You chose “{text}”'
+            elif kind in ("roll", "mark", "note"):
+                yield line["at"], text
+
+    def today(self) -> dict:
+        one, now = self.actor, self.world.now
+        rows = self.world.rows(f"SELECT * FROM line WHERE {tale(one)} ORDER BY id DESC LIMIT 80")
+        lines = [read for row in reversed(rows) if (read := eyes.reads(row, one["id"], one["name"]))]
+        did = [[clock_label(at), text] for at, text in self.outcomes(lines)]
+        todo = [self.leads["data"]["errand"]["title"]] if self.leads else []
+        return {"now": f"{clock_label(now)}. {one['name']} is at {self.place['name']}.",
+                "did": did[-7:], "open": todo + [f"{p['name']}: {p['about']}" for p in self.promises()]}
 
     def sheet(self, one: dict, *, secrets=True) -> str:
         data, has, things = one["data"], one["body"], self.items(one["id"])
@@ -838,7 +828,7 @@ class Scene:
     def write(self, records: list[list[str]]) -> list[dict]:
         """Write the records into the world. Returns what the player should be told."""
         marks: list[dict] = []
-        order = {"GO": 0, "TIME": 1, "PERSON": 3, "ITEM": 4, "SECRET": 6}
+        order = {"GO": 0, "TIME": 1, "PERSON": 3, "ITEM": 4}
         picture = None
         for key, *parts in sorted(records, key=lambda row: order.get(row[0], 5)):
             if key == "GO" and parts:
@@ -861,34 +851,39 @@ class Scene:
         return self.write(records)
 
     def remember(self, records, picture):
-        """A new prop never confers game rights or moves a real object."""
-        notes = []
-        for key, *parts in records:
-            if key in ("ITEM", "PLACE", "PERSON") and parts and not named(parts[0], self.last):
-                if key != "PERSON" or not named(parts[0], picture.introduction):
-                    continue
-            if key == "PERSON" and parts and self.world.named(parts[0], "person", near=self.place["id"]):
-                continue  # meeting somebody again does not change their identity or post
-            if key == "ITEM" and parts:
-                name = picture.item(parts[0])
-                if self._item(name) or any(r.kind == "buy" and r.name == name for r in picture.here):
-                    continue
-                key = "PROP"
-            if key == "PLACE" and parts:
-                parts[0] = picture.place(parts[0])
-            notes.append([key, *parts])
-        return self.write(notes)
+        """Identify people before their belongings or words. A description never changes an existing thing."""
+        marks, here, seen = [], self.place["id"], self.last + " " + picture.introduction
+        for kind, name, look, *more in sorted(records, key=lambda row: row[0] != "PERSON"):
+            if kind != "SAID" and look.lower().rstrip(".") not in (seen if kind == "PERSON" else self.last).lower():
+                look = ""
+            if kind == "SAID":
+                who, _, to = name.partition(" to ")
+                speaker = self.world.named(who, "person", near=here)
+                if speaker and speaker["place"] == here and named(who, self.last) and look in (q[2] for q in eyes.QUOTE.finditer(self.last)):
+                    self.world.note(speaker["id"], f'Said “{look}”')
+                    if self._who(to):
+                        self.pledge(marks, name, look)
+            elif kind == "PERSON" and named(name, seen):
+                if not self.world.named(name, "person", near=here):
+                    self.on_person(marks, name, look)
+            elif kind == "PLACE" and named(name, self.last):
+                self.on_place(marks, picture.place(name), look)
+            elif kind == "ITEM" and named(name, self.last) and more:
+                name = picture.item(name)
+                if not any(r.kind == "buy" and r.name == name for r in picture.here):
+                    self.on_prop(marks, name, look, more[0])
+        return marks
+
+    def on_prop(self, marks, name, about, who, *_) -> None:
+        holder = self._holder(who)
+        if holder and holder["place"] == self.place["id"] and not MERE.fullmatch(name) and not self._item(name):
+            self.learns(self.world.add("item", name, about, holder=holder["id"], region=self.party["region"], data={"prop": True}))
+            if holder["id"] in self.ids:
+                marks.append({"type": "got", "text": f"{holder['name']} now carries: {name}"})
 
     def on_place(self, marks, name, about="", *_) -> None:
         if not self._known(name, "place"):
             self.learns(self._lies(None, name, about, self.world.town(self.place["id"])))
-
-    def on_prop(self, marks, name, about="", who="", *_) -> None:
-        if not MERE.fullmatch(name) and not self._item(name):
-            holder = self._holder(who)
-            self.learns(self.world.add("item", name, about, holder=holder["id"], region=self.party["region"], data={"prop": True}))
-            if holder["id"] in self.ids:
-                marks.append({"type": "got", "text": f"{holder['name']} now carries: {name}"})
 
     def keep(self, due: bool = False) -> None:
         """Write the characters and the party back as they stand now. A season that is over is ``due`` once the game itself has let the time pass: in the middle of a matter the player still reckons with what they have been told."""
@@ -1037,8 +1032,8 @@ class Scene:
             found = {"id": world.add("person", name, about, hidden=hidden, place=spot and spot["id"], region=self.party["region"])}
         self.learns(found["id"])
 
-    def _holder(self, who: str) -> dict:
-        return self._who(who) or self.world.named(who, "person", near=self.place["id"]) or self.place
+    def _holder(self, who: str) -> dict | None:
+        return self._who(who) or self.world.named(who, "person", near=self.place["id"])
 
     def _item(self, name: str) -> dict | None:
         """The thing in reach with this name; "knife" is the work knife if there is only one knife."""
@@ -1066,7 +1061,9 @@ class Scene:
     def on_item(self, marks, name, about="", who="", *_) -> None:
         if MERE.fullmatch(name):
             return
-        world, holder = self.world, self._holder(who)
+        world, holder = self.world, self.place if who == "here" else self._holder(who)
+        if not holder:
+            return
         if "market" in self.party["data"] and holder["id"] == self.actor["id"]:
             if item := next((item for item in meets.stock(self) if plain(item["name"]) == plain(name)), None):
                 meets.take(self, marks, item)
@@ -1159,25 +1156,13 @@ class Scene:
         """Somebody new, who stays in the world from now on."""
         return days.stranger(self.world, self.land, what, level, age, home or self.place["id"], **more)
 
-    def _about(self, name: str) -> dict | None:
-        return self._who(name) or self.world.named(name, near=self.place["id"], land=self.land["key"])
-
-    def on_fact(self, marks, name, text="", *_) -> None:
-        found = self._about(name) or {"id": self.world.add("rumour", name, region=self.party["region"])}
-        known = set(plain(" ".join([found.get("about", ""), *self.world.notes(found["id"], "fact", 40)])).split())
-        if (words := set(plain(text).split())) and len(words - known) > len(words) / 4:  # the model likes to write down again what it was shown
-            self.world.note(found["id"], text.rstrip("."))
-            self.learns(found["id"])
-
-    def on_secret(self, marks, name, text="", *_) -> None:
-        if (found := self._about(name)) and text:
-            self.world.change(found["id"], hidden=f"{found['hidden']} {text}".strip())
-
-    def on_feels(self, marks, name, change="", why="", *_) -> None:
-        found = self.world.named(name, "person", near=self.place["id"])
-        number = re.findall(r"[+-]?\d", change)
-        if found and found["place"] == self.place["id"] and number:
-            self.world.feels(found["id"], self.actor["id"], int(number[-1]), why)
+    def pledge(self, marks, who, words):
+        spoken = [words, *(q[2] for q in eyes.QUOTE.finditer(words) if q[1] is not None)]
+        if vow := next((s for s in spoken if PLEDGE.match(s)), ""):
+            if who == "you" and (other := next((p for p in self.in_view(words) if named(p["name"], words)), None)):
+                who += " to " + other["name"]
+            when = re.search(r"\b(?:by|at|within|in|before|today|tonight|tomorrow)\b.*", vow, re.I)
+            self.on_promise(marks, who, vow, when[0] if when else "")
 
     def on_promise(self, marks, who, what="", when="", *_) -> None:
         if what:
@@ -1266,14 +1251,6 @@ class Scene:
         if long and self.land["key"] == "desert" and (place.get("camp") or "site" in place and not place["country"]["souls"]):
             marks.append({"type": "odds", "text": lanes.water(self, marks, 1, 0, atlas.WALKS).rstrip(".")})
         marks.append({"type": "heal", "text": "Rested " + ("an hour" if not long else ("through the night" if slept == night else "eight hours") + ", and meditated for two hours" * sits)})
-
-    def on_event(self, marks, text, reach="", *_) -> None:
-        reach = next((word for word in ("world", "region") if word in reach.lower()), "here" if "unseen" in reach.lower() else "town")
-        here = [one["id"] for one in self.people()]
-        named = [row["id"] for row in self.world.rows("SELECT id,name FROM thing WHERE kind IN ('person','faction','place','item') AND length(name)>3")
-                 if row["name"].lower() in text.lower()]
-        if text:
-            self.world.happened(text, place=self.place["id"], region=self.party["region"], reach=reach, about={self.actor["id"], *here, *named})
 
     def overheard(self, words):
         """A neighbour can pass along public news. People take an interest in their peers."""

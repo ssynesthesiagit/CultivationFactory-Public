@@ -9,7 +9,7 @@ pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExce
 
 def test_whoever_turns_up_has_a_life_and_acts_on_it(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
-    who = play.born("Old Shen stands by the gate.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | wants his boat back | here")
+    who = play.born("Old Shen, a ferryman, sixty, stands by the gate.", "PERSON | Old Shen | a ferryman, sixty")
     before = play.game.world.named("Old Shen", "person")["data"]
     assert len(before["older"]) == 6  # sixty: two years as a child, one young, two grown, and something lately
     lately = [one["data"]["older"][-1].partition(",")[0] for one in play.game.world.things("kind='person' AND json_extract(data,'$.older') IS NOT NULL")]
@@ -123,7 +123,9 @@ def test_a_spirit_keeps_to_its_rules_and_the_player_sees_what_it_does(play, monk
         for one in world.things("kind='person'"):
             world.change(one["id"], place=there if one["name"] in ("Old Shen", spirit["name"]) else None)
     seen = lambda: [text for one in play.game.view(who["party"], who["player"])["known"] if one["name"] == spirit["name"] for text in one["events"]]
-    play.act(who, f"Shen talks with {spirit['name']} at the well.", f"TIME | 5 minutes\nEVENT | {spirit['name']} has taken Old Shen's shadow in payment | town", text=f"I ask {spirit['name']} what it wants.")
+    with world.saving():
+        world.happened(f"{spirit['name']} has taken Old Shen's shadow in payment", place=there, region="empire", reach="town", about=[who["player"], spirit["id"]])
+    play.act(who, f"Shen talks with {spirit['name']} at the well.", "EVENT | Old Shen gave another shadow | town", text=f"I ask {spirit['name']} what it wants.")
     assert spirit["hidden"] in play.tellings[-1] and len(seen()) == 1
 
 
@@ -236,7 +238,10 @@ def test_the_player_can_take_their_time_and_follow_a_loose_end(play, monkeypatch
         assert seen["skip"] and not party()["scene"] and world.now == before + 40 + (i + 1) * 3
     wonder = "I open the locked tin."
     secret = "It was made for the ferryman."
-    play.act(who, "A locked tin.", f"WONDER | {wonder}", f"TIME | 2 minutes\nITEM | Locked tin | Brass | you\nSECRET | Locked tin | {secret}")
+    play.stage(who, ("ITEM", "Locked tin", "Brass", "you"))
+    with world.saving():
+        world.change(world.named("Locked tin", "item")["id"], hidden=secret)
+    play.act(who, "A locked tin.", f"WONDER | {wonder}", "SECRET | Locked tin | A made-up second secret")
     scene = gm.Scene(world, who["party"], who["player"])
     scene.page(None)
     assert secret in scene.brought(wonder, None) and secret not in scene.seen()
@@ -447,22 +452,24 @@ def test_what_the_powerful_do_is_seen_by_nobody_who_does_not_look_and_changes_wh
 
 def test_a_promise_falls_due_and_is_broken_if_nobody_keeps_it(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
-    who = play.born("Old Shen and a man and a woman of the ferry exchange promises at the gate.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | | here\nPERSON | a man and a woman of the ferry | wait | | here\nPROMISE | you | bring Old Shen his oar | in 3 days\nPROMISE | Old Shen to you | feed you and a friend of yours for a day | in 4 days")
+    who = play.born("Old Shen, a ferryman, stands at the gate.", "PERSON | Old Shen | a ferryman")
+    play.act(who, 'Old Shen says, “I promise to feed you and a friend in 4 days.”',
+             "SAID | Old Shen to you | I promise to feed you and a friend in 4 days.", text="I promise to bring Old Shen his oar in 3 days.")
     world, shen = play.game.world, play.game.world.named("Old Shen", "person")
     assert "Time left: 3 days" in gm.Scene(world, who["party"]).page(None)
     play.act(who, "Rain.", text="I spend 3 days here.")
     assert "The time is up" not in play.tellings[-1]
     play.act(who, "Shen is here.")
-    assert "The time is up for a promise. you: bring Old Shen his oar" in play.tellings[-1]
+    assert "The time is up for a promise. you to Old Shen: I promise to bring Old Shen his oar" in play.tellings[-1]
     play.act(who, "Rain.", text="I spend 4 days here.")
     assert "The time is up" not in play.tellings[-1]  # he came today
     assert [one["state"] for one in play.game.view(who["party"], who["player"])["promises"]] == ["broken"] * 2 and world.bond(shen["id"], who["player"]) == -3
-    assert [one["about"].partition(" (")[0] for one in world.broke(world.thing(who["player"]))] == ["bring Old Shen his oar"]  # the meal that he did not give them is nothing that Heaven holds against them
+    assert [one["about"].partition(" (")[0] for one in world.broke(world.thing(who["player"]))] == ["I promise to bring Old Shen his oar in 3 days."]  # the meal that he did not give them is nothing that Heaven holds against them
     assert any("Old Shen did not keep a promise to" in row["text"] for row in world.rows("SELECT text FROM event"))
 
 
 def test_a_small_house_asks_in_private_and_their_fortunes_change(play, monkeypatch):
-    who, world = disciple(play)
+    who, world = disciple(play, coin=40)
     one = next(iter(families.every("empire").values()))
     town, title = one["town"], one["title"]
     head, other = [one[key].partition(" | ")[0] for key in ("head", "other")]
@@ -478,7 +485,12 @@ def test_a_small_house_asks_in_private_and_their_fortunes_change(play, monkeypat
     with world.saving():
         senior = scene().stranger("a passing teacher", 6, 39, scene().place["id"])
     seen = play.act(who, f"PEER | {senior['name']}", f"{head} accepts your help.", f"FEELS | {head} | +2 | mended the roof", text="I mend the roof.")
-    assert set(seen["you"]["peered"]) == {senior["name"]}
+    assert set(seen["you"]["peered"]) == {senior["name"]} and not families.asks(scene())
+    person = world.named(head, "person")["id"]
+    assert world.bond(person, who["player"]) == 0
+    play.act(who, "The coins change hands.", text=f"I give 2 CC to {head}.")
+    play.act(who, "They put the food away.", text=f"I give Rations to {head}.")
+    assert world.bond(person, who["player"]) == 2
     assert title in families.asks(scene()) and title not in str(seen["standing"]["board"])
     seen = play.act(who, "You go together.", text=f"I accept the errand for {title}.")
     assert seen["standing"]["errand"]["mate"] == head and one["presses"] not in str(seen)
@@ -487,6 +499,7 @@ def test_a_small_house_asks_in_private_and_their_fortunes_change(play, monkeypat
         play.act(who, "DUTY", "You follow the buyer.", text="I follow the buyer to the shop.")
     seen = play.act(who, "DUTY", "You bring them back.", "You receive a finger of charged gold.", text="I open the cupboard and bring them back.")
     assert not seen["standing"]["errand"] and title in world.setting("helped") and not families.asks(scene())
+    assert world.bond(person, who["player"]) == 4
     gift, = world.things("kind='item' AND name='Charged gold'")
     assert (gift["holder"], gift["about"]) == (who["player"], "a finger")
     name = world.thing(who["player"])["name"]
@@ -725,7 +738,7 @@ def test_four_who_play_at_the_same_time_in_one_place_wait_for_nobody(play, monke
         if tells:
             at_once.wait()  # the game master is asked for all four passages before the first one is there
             return f"The bell rings for {talk[-1].rpartition('> ')[2].partition(':')[0]}."
-        return "NONE" if system.startswith(gm.RECORDS.splitlines()[0]) else "They came." if system == gm.RECAP else stub(model, system, talk, on_text, **how)
+        return "NONE" if system.startswith(gm.RECORDS.splitlines()[0]) else stub(model, system, talk, on_text, **how)
 
     monkeypatch.setattr(models, "ask", ask)
     hall = world.thing(four[0]["party"])["place"]

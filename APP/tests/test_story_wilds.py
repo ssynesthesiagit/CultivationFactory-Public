@@ -477,13 +477,13 @@ def test_over_the_sea_a_disciple_is_a_stranger_and_at_home_still_a_disciple(play
     sea = atlas.days(atlas.over("empire", "yamato"))
     with world.saving():
         world.change(who["player"], data=world.thing(who["player"])["data"] | {"coin": 20 * sea + 1, "heat": {"empire": 4}})
-    seen = play.act(who, "Grey water.", "At home, summed up.", kind="cross", text=way["title"])
+    seen = play.act(who, "Grey water.", kind="cross", text=way["title"])
     assert (seen["region"]["key"], seen["place"]["name"], seen["you"]["coin"], world.now // 1440) == ("yamato", there["start"], 0, start // 1440 + sea) and seen["you"]["poor"]  # the last copper went on living
     assert "counts for nothing here" in play.tellings[-1] and there["paths"]["Qi Cultivation"] in play.tellings[-1] and "never seen them before" in play.tellings[-1]
     assert seen["you"]["trial"] == "sectless" and {one["title"] for one in seen["standing"]["board"]} <= book.errands("yamato", "jobs").keys() and not seen["standing"]["heat"]
-    seen = play.act(who, "Grey water again.", "Abroad, summed up.", kind="cross", text=there["crossings"]["empire"]["title"])
+    seen = play.act(who, "Grey water again.", kind="cross", text=there["crossings"]["empire"]["title"])
     assert there["crossings"]["empire"]["work"] in play.tellings[-1] and "has been here before" in play.tellings[-1]  # no money for the way back
-    assert "At home, summed up." in play.tellings[-1] and "The dormitory." not in play.tellings[-1]  # what lies over the sea is told in short
+    assert "I sit for five minutes." in play.tellings[-1] and "The dormitory." not in play.tellings[-1]  # what lies over the sea is told in short
     assert (seen["region"]["key"], seen["you"]["trial"]) == ("empire", "disciple") and {one["title"] for one in seen["standing"]["board"]} <= book.errands("empire", "duties").keys() and seen["standing"]["heat"] == 4
 
 

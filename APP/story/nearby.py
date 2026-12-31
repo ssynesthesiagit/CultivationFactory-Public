@@ -792,7 +792,7 @@ class Picture:
         scene = self.scene
         names = "; ".join(dict.fromkeys([*self.company, *(r.name for r in self.here if r.name == r.place and r.name and named(r.name, scene.last))]))
         matters = "; ".join(r.line() for r in self.todo if r.kind == "promise" or r.name == r.place)
-        earlier = f"Just before, for names only: {self.introduction}\n" if self.introduction else ""
+        earlier = f"Just before, for names and looks only: {self.introduction}\n" if self.introduction else ""
         return (f"RECORDS for {scene.actor['name']} at {scene.place['name']}, {clock_label(scene.world.now)}.\n"
                 f"HERE AND NEARBY: {names}\nAlready recorded: {matters}\n{earlier}The player: {self.last_move}")
 

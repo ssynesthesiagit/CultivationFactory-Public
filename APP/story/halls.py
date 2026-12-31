@@ -98,7 +98,7 @@ def fought(scene, marks: list[dict], won: bool) -> str:
     now = one["data"]["hall"]
     if not won:
         one["data"]["halls"] = one["data"].get("halls", {}) | {now["event"]: one["body"]["level"]}
-        scene.on_fact(marks, one["name"], f"has a short bar cut into the left arm, for {now['event']}, where they asked for the signboard and lost")
+        world.note(one["id"], f"has a short bar cut into the left arm, for {now['event']}, where they asked for the signboard and lost")
         return LOSES.format(**words, way=leaves(scene, marks))
     now["round"] += 1
     if now["round"] == 2:

@@ -97,12 +97,16 @@ def rolled(scene, kind: list, threat: dict | None = None, does: str = "") -> tup
         scene.marks.append({"type": "note", "text": f"House help · {roll['skill']} {roll['total']} against {dc}. Roll again."})
         roll = scene.check(skill, dc, edge, foe, f"{does} {stake}")
     mortal.staked(roll, stake)
+    if skill == "Persuasion" and foe:
+        roll.update(minds=[foe["id"]], change=1 if roll["passed"] else -1, why=("was won over" if roll["passed"] else "would not be won over") + f": {stake}")
     if roll["passed"]:
         if breaks:
             roll |= (came := beasts.broken(scene)) | {"text": roll["text"] + came["text"]}
         if threat:
             del scene.party["data"]["threat"]
-            roll.update(text=f"{roll['text']}. {foe['name']} does not get hold of {name}", minds=[foe["id"]], why="was left standing by them and got nothing")
+            roll["text"] += f". {foe['name']} does not get hold of {name}"
+            if skill != "Persuasion":
+                roll.update(minds=[foe["id"]], why="was left standing by them and got nothing")
         return roll, ""
     if threat and "search" in threat:
         return roll, cargo.caught(scene, roll, threat, foe)
@@ -120,7 +124,7 @@ def rolled(scene, kind: list, threat: dict | None = None, does: str = "") -> tup
         lost = -(-coin * mortal.chance.randint(20, 60) // 100)
         scene.on_coin(scene.marks, name, f"-{lost} CC", "for nothing")
         roll["text"] += f". It costs {name} {mortal.coins(lost)}"
-    elif cost == "name" and (minds := [foe] if foe else [each for each in scene.people() if named(each["name"], scene.last)]):
+    elif cost == "name" and skill != "Persuasion" and (minds := [foe] if foe else [each for each in scene.people() if named(each["name"], scene.last)]):
         roll.update(minds=[each["id"] for each in minds], why=f"saw them fail at this: {stake}")
         roll["text"] += f". {listed(minds)} {'thinks' if len(minds) == 1 else 'think'} less of {name} for it"
     return roll, ""
@@ -143,7 +147,7 @@ def booked(scene, roll: dict) -> None:
     if "stills" in roll:
         beasts.stills(scene.world, roll["stills"])
     for one in roll.get("minds", ()):
-        scene.world.feels(one, scene.actor["id"], -1, roll["why"])
+        scene.world.feels(one, scene.actor["id"], roll.get("change", -1), roll["why"])
 
 
 def _hurt(scene, roll: dict, dice: str) -> None:
