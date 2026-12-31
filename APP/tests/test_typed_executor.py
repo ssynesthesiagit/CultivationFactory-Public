@@ -322,7 +322,7 @@ def test_the_history_feed_spells_out_typed_ability_events():
     text = [row["summary"] for row in rows]
     assert text[0] == "Mountain Palm: " + events[0]["payload"]["rider"]
     assert "healed Lian Feng for 7; HP 10 → 17" in text[1]
-    assert "automatically failed the DEX save against Mountain Palm" in text[2]
+    assert "automatically failed the Dexterity save against Mountain Palm" in text[2]
     assert all("not recorded" not in line for line in text)
 
 

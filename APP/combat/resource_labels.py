@@ -9,10 +9,11 @@ def exhausted_uses_reason() -> str:
             "unless your character starts it with this ability already used up")
 
 
-def resource_name(resource_id: str) -> str:
-    if resource_id in BY_RESOURCE:
-        return PATHS[BY_RESOURCE[resource_id]]["points"]
-    known = {'resource:core.cp': 'Cultivation Points (CP)', **POOL_NAMES,
+def resource_name(resource_id: str, amount=None) -> str:
+    if resource_id in BY_RESOURCE or resource_id in POOL_NAMES:
+        pool = POOL_NAMES[resource_id] if resource_id in POOL_NAMES else PATHS[BY_RESOURCE[resource_id]]["points"]
+        return pool.removesuffix("s") if amount == 1 and pool.endswith(" Points") else pool
+    known = {'resource:core.cp': 'Cultivation Points (CP)',
              'resource:core.martial_focus': 'Martial Focus'}
     if resource_id in known:
         return known[resource_id]
@@ -31,20 +32,26 @@ POOL_IDS = {*POOLS, "resource:core.cp"}
 CP_TOKEN = re.compile(r"\bCP\b(?: \(your Path resource\))*|\bcultivation points?(?: \(your Path resource\))+", re.I)
 
 
+def _record_pools(catalog):
+    pools = {}
+    for action in catalog.values():
+        source = (action.parameters.get("typed") or {}).get("source")
+        if source:
+            pools.setdefault((action.owner_id, source), set()).update(r for r, _ in getattr(action, "costs", ()) if r in POOL_IDS)
+    return pools
+
+
 def paying_pool(engine, holder, row, record=""):
     catalog = getattr(engine, "action_catalog", {})
     action = catalog.get(row.get("source_definition_id"))
     owner_id = action.owner_id if action else row.get("source_actor_id") or row.get("owner_id")
     owner = engine.state.actors.get(owner_id) if owner_id else None
-    def pools(actions):
-        return {r for a in actions for r, _ in getattr(a, "costs", ()) if r in POOL_IDS}
-    bound = pools([action]) if action else set()
+    bound = {r for r, _ in getattr(action, "costs", ()) if r in POOL_IDS} if action else set()
     if bound:
         return next(iter(bound)) if len(bound) == 1 else ""
     if record and owner is not None and catalog:
-        from .catalog_queries import owned_actions
-        related = pools(a for a in owned_actions(engine, getattr(owner, "entity_id", owner_id))
-                        if ((a.parameters or {}).get("typed") or {}).get("source") == record)
+        from .catalog_queries import catalog_fact
+        related = catalog_fact(engine, "record_pools", _record_pools).get((getattr(owner, "entity_id", owner_id), record))
         if related:
             return next(iter(related)) if len(related) == 1 else ""
     retained = set(getattr(owner, "resources", {})) & POOL_IDS

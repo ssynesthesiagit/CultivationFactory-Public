@@ -30,8 +30,8 @@ Nothing here is saved. The map's lights and ambient live in the arena document t
 lives in that area's trigger_profile.visual.light (spec §3). A fight whose map declares no light and whose creatures
 carry none answers BRIGHT everywhere, so every existing save and replay behaves exactly as it did.
 
-Every read here is pure: no events, no state, no mutation. Answers are shared inside a read-only frame through
-combat/read_queries.shared_query and die with the next recorded change (spec §6.1); nothing is cached on the engine,
+Only the compiled ability's Darkness flag lives with the catalog. Light on the map is shared through
+combat/read_queries.shared_query inside a read-only frame until the next recorded change (spec §6.1),
 so an unrecorded edit (an editor session, a GM toggle written straight to the document) is seen by the next pass.
 
 Public surface (spec §4):
@@ -789,7 +789,14 @@ def darkness_maker(engine: Any, actor: Any, action: Any) -> dict[str, bool] | No
     parameters (the compiled ``typed.zone_spec.visual``); the scan covers the whole tree, so a nested area spec is
     still classified by its own field. No typed field, no answer: None.
     """
-    stack = [getattr(action, "parameters", None)]
+    from .catalog_queries import catalog_fact
+
+    source = action.source_definition_id
+    return catalog_fact(engine, ("darkness_maker", source), lambda catalog: _darkness(catalog[source]))
+
+
+def _darkness(action):
+    stack = [action.parameters]
     while stack:
         item = stack.pop()
         if isinstance(item, dict):

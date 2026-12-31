@@ -107,6 +107,18 @@ def test_actions_and_reactions_of_other_creatures():
     assert _fired(engine)
 
 
+def test_an_extra_reaction_can_answer_a_counter_with_the_same_power():
+    from combat.prepared_attack import act_begins
+
+    row = _row("creature_acts", range_ft=30, economies=["BONUS_ACTION", "REACTION"], any_subject=True)
+    extra = {"block": "reaction_economy", "feature_id": "extra", "grant": "extra", "covers": {"any": True}}
+    engine = _engine([row, extra])
+    engine.typed_reaction_rows[FOE] = [row]
+    act_begins(engine, engine.state.actors[FOE], "BONUS_ACTION", "test")
+    assert [e.actor_id for e in engine.events if e.event_type == "REACTION_WINDOW_OPENED"] == [REACTOR, FOE, REACTOR]
+    assert all(not engine.state.actors[who].reaction_available for who in (REACTOR, FOE))
+
+
 def test_an_ally_about_to_drop_to_zero_can_be_saved():
     heal = [{"type": "damage_modifier", "flat": 10, "applies_to": "ally", "evidence": "reduce the damage by 10"}]
     engine = _engine([_row("ally_drop_to_zero", heal, range_ft=30)])

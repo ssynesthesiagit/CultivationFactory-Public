@@ -446,3 +446,20 @@ def test_dragon_felling_chop_asks_no_save_of_an_unmounted_target_your_size():
 # (Beastback Relay / Great Beast Charge constants for the stripped tests live in
 # reference/addons/tests/test_mounts.py; the Dragon-Felling Chop tests above use
 # the athletics helper module's own STRIKE.)
+
+
+def test_world_shield_cures_the_horse_without_dismounting_its_rider(plain_bundle, monkeypatch):
+    from combat import wheel_moves, zones
+
+    e = fight(plain_bundle)
+    rider, horse, foe = actors(e)
+    e._apply_condition(horse, "condition:typed.poisoned", "test:venom", foe.entity_id, expires_on="UNTIL_REMOVED")
+    monkeypatch.setattr(zones, "owned", lambda *_: ["world"])
+    monkeypatch.setattr(zones, "_inside", lambda *_: True)
+    rider.turn_flags["once_per_round:river"] = e.state.round_number
+    action = next(iter(e.action_catalog.values()))
+    ctx = typed_executor.Context(e, rider, action, e._active_intent, {}, [horse], horse)
+    wheel_moves.share(ctx, {"world": True, "territory": "world"}, 40, None)
+    assert not e._has_condition(horse, "condition:typed.poisoned")
+    assert mounts.rider_of(e, horse) is rider
+    e._assert_invariants()

@@ -33,7 +33,7 @@ from .relation_models import opposed
 from .effect_rows import walk_effects
 from .gate2_runtime_models import ActionDefinition, ActorState, DiceSpec, LegalCandidate, ActionIntent, Position, RollRecord
 from rule_files import rule_json
-from .read_queries import shared_query
+from .read_queries import candidate_engine, invariant_query, shared_query
 from .on_hit_data import require_on_hit
 from .sheet_fields import published_total
 from . import damage_context, effect_cover, save_context, zones as areas
@@ -242,6 +242,15 @@ def condition_rule_instances(actor: ActorState, *, engine: Any = None) -> list[t
     same rows, same order as ``condition_rules``; that function keeps its bare rows,
     so no existing reader changes.
     """
+    # The same held rules are read for each art, cost and recipient. Sight-qualified
+    # answers still use the exact engine and positions supplied by the caller.
+    if engine is None and (view := candidate_engine()) is not None:
+        return invariant_query(view, ('held_rules', id(actor.conditions)),
+                               lambda: _held_rules(actor, None), refs=(actor.conditions,)).copy()
+    return _held_rules(actor, engine)
+
+
+def _held_rules(actor, engine):
     out = []
     for c in actor.conditions.values():
         printed = _printed_rule(c.condition_id)
@@ -8675,7 +8684,10 @@ def _area_targets(engine: Any, actor: ActorState, center, area: dict[str, Any], 
 
 def _left_out(engine: Any, actor: ActorState, other: ActorState) -> bool:
     """A rule's ``closed_areas``: whoever it is ``closed_to`` cannot place an area so that it takes in this creature either."""
-    return any(rule.get("closed_areas") and _in_state(engine, other, actor, rule["closed_to"]) for rule in condition_rules(other))
+    rules = invariant_query(engine, ('closed_areas', id(other.conditions)),
+                            lambda: [rule for rule in condition_rules(other) if rule.get("closed_areas")],
+                            refs=(other.conditions,))
+    return any(_in_state(engine, other, actor, rule["closed_to"]) for rule in rules)
 
 
 def _area_recipient_matches(actor: ActorState, other: ActorState, recipients: str, *, include_self: bool = False) -> bool:
@@ -9616,7 +9628,11 @@ RETURN = 'condition:typed.spatial_return'
 
 
 def absent(actor):
-    return any(c.condition_id in (ABSENT, RETURN) for c in actor.conditions.values())
+    def check():
+        return any(c.condition_id in (ABSENT, RETURN) for c in actor.conditions.values())
+    if (view := candidate_engine()) is None:
+        return check()
+    return invariant_query(view, ('absent', id(actor.conditions)), check, refs=(actor.conditions,))
 
 
 def host_of(actor):

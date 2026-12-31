@@ -551,8 +551,7 @@ def toggle_actions(info: dict[str, Any], row: dict[str, Any], *, carry: bool = F
                                   "duration": {"kind": "instant"}, **({"min_cl": int(row["min_cl"])} if row.get("min_cl") else {})},
                         "expected_damage": 0, "player_only": True, "menu_toggle": row["id"], "menu_option": label,
                         **({"menu_row": row} if carry else {}),
-                        "description": f"{row.get('label') or 'Choose'} for your next {row.get('name')} (free; it stays until you change it). "
-                                       f"Choosing one that is not chosen replaces the one chosen longest ago."}))
+                        "description": f"Select {label} for your next {row['name']}. A new selection replaces your oldest one."}))
     return out
 
 

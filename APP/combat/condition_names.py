@@ -53,7 +53,7 @@ _NOT_A_NAME = re.compile(
 # The owner segment a stamped condition carries: which creature or copy it belongs
 # to ("...actor:factory.4f3a-...", "...:prepared:3", "...:2").
 _OWNER_SEGMENT = re.compile(
-    r"^(?:actor|owner|holder|source|summon|mount|minion|companion|beast\w*|prepared|"
+    r"^(?:actor|owner|holder|source|summon|mount|minion|companion|beast\d*|prepared|"
     r"instance|staged|rank|level|index|copy)$", re.I)
 
 # The owner's own wording, for the conditions whose slug is not readable English.

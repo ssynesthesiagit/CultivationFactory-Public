@@ -39,10 +39,10 @@ def plain(text: Any) -> str:
     return re.sub(r"\bCL\b", "cultivation level", "\n".join(lines).strip())
 
 
-def resource_name(resource: str) -> str:
+def resource_name(resource: str, amount=None) -> str:
     if resource.startswith("resource:uses.") or resource.startswith("resource:typed."):
         return "use"
-    return resource_labels.resource_name(resource)
+    return resource_labels.resource_name(resource, amount)
 
 
 def is_second_person(name: Any) -> bool:
@@ -62,7 +62,7 @@ def costs_text(costs: Any) -> str:
     for cost in costs or []:
         resource, amount = cost_parts(cost)
         if amount:
-            out.append(f"{amount} {resource_name(str(resource))}")
+            out.append(f"{amount} {resource_name(str(resource), amount)}")
     return " + ".join(out)
 
 
@@ -99,7 +99,7 @@ def _one_charge(costs: Any) -> tuple[int, str] | None:
     A limited-use charge (``resource:uses.*``) is counted and printed by the use limit itself, and a
     charge spread over two pools has no single figure to state, so neither becomes a printed total.
     """
-    charged = [(amount, resource_name(str(resource)))
+    charged = [(amount, resource_name(str(resource), amount))
                for resource, amount in (cost_parts(cost) for cost in costs or [])
                if amount and not str(resource).startswith("resource:uses.")]
     return charged[0] if len(charged) == 1 else None

@@ -48,7 +48,7 @@ def _humanize(value: str | None) -> str:
     if not value:
         return ""
     tail = str(value).split(":")[-1].split(".")[-1]
-    return " ".join(part.capitalize() for part in tail.replace("-", "_").split("_") if part)
+    return " ".join(part.capitalize() for part in tail.replace("-", "_").split("_") if part).replace(" S ", "'s ")
 
 
 def _condition_name(condition_id: str) -> str:

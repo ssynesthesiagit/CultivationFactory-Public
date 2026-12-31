@@ -1763,20 +1763,14 @@ def spend_reaction(engine: Any, actor: Any, row: dict[str, Any], *, notify: bool
     """Reserve accepted economy, pay any native cost, then commit the Reaction.
 
     Use reaction_resolution around the response's entire effect block. Typed
-    windows may reserve before costs with notify=False; their transaction-bound
-    waiver receipt avoids charging a grant twice. Free responses do not notify.
+    windows reserve before costs. Each response keeps its own reservation,
+    even when the same power answers a counter. Free responses do not notify.
     """
-    from .paid_relocation import preserve_pending
-    preserve_pending(engine, "_typed_reaction_waived")
     actor = engine.state.actors[row["reacting_for"]] if row.get("reacting_for") else actor
     if row.get("free"):
         return bool(actor.active)
-    key = (actor.entity_id, str(row.get("feature_id") or ""))
-    decided = engine.__dict__.setdefault("_typed_reaction_waived", {}).pop(key, None)
-    if decided is not None and decided[0] == getattr(engine, "_transaction_id", None):
-        if not decided[1]:
-            actor.reaction_available = False
-    else:
+    frame = _REACTION_RESOLUTION.get()
+    if frame is None or frame.get("reserved") != (actor.entity_id, row["feature_id"]):
         if _row_refused(engine, actor, row):
             raise ValueError("This reaction is not available")
         if not actor.active or reaction_denied(actor) or any(rule.get("no_reactions") for rule in condition_rules(actor)):
@@ -2036,19 +2030,13 @@ def _open(engine: Any, row: dict[str, Any], actor: Any, target_ids: tuple[str, .
     actor = engine.state.actors[row["reacting_for"]] if row.get("reacting_for") else actor
     if _row_refused(engine, actor, row):
         raise ValueError("This reaction is not available")
-    from .paid_relocation import preserve_pending
-    preserve_pending(engine, "_typed_reaction_waived")
     uses = _uses_reaction(row)
     if uses:
-        # Spent before anything else can answer this one ("a creature uses a reaction" below let
-        # Charged Countermeasure force Jia's Constitution save, and Nascent Soul answered it with the Reaction she was
-        # already using -- two Reactions between her turns, three rounds running). Callers still clear it themselves
-        # (spend_reaction). A waived use (reaction_waived) keeps the Reaction; the callers see the same answer.
-        waived = bool(row.get("feature_id")) and reaction_waived(engine, actor, row, commit=True)
-        engine.__dict__.setdefault("_typed_reaction_waived", {})[(actor.entity_id, str(row.get("feature_id") or ""))] = \
-            (getattr(engine, "_transaction_id", None), waived)
-        if not waived:
+        # Reserve before counters run. A nested use of the same power has its own resolution.
+        if not (row.get("feature_id") and reaction_waived(engine, actor, row, commit=True)):
             actor.reaction_available = False
+        if (frame := _REACTION_RESOLUTION.get()) is not None:
+            frame.setdefault("reserved", (actor.entity_id, row["feature_id"]))
     engine._append_event("REACTION_WINDOW_OPENED", row["feature_id"], actor_id=actor.entity_id, target_ids=target_ids,
                          payload={"checkpoint": checkpoint, **(extra or {})})
     if uses:

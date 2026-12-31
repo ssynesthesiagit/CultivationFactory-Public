@@ -1,7 +1,7 @@
 """Build a fresh tactical plan at every decision. Only the first step can be committed."""
 from __future__ import annotations
 
-from ..ai_worth import saving
+from ..ai_worth import saving, weigh_search
 from ..gate2_grid import SquareGrid
 from ..gate2_runtime_models import LegalCandidate
 from ..gate4_models import ComponentScore
@@ -56,7 +56,7 @@ WORDS = {
     "sightline": "moving into close combat would put the next shot at risk",
     "shade": "the light will suit its Dao",
     "dash": "it needs more ground to reach the enemy",
-    "search": "it looks for the one behind the veil",
+    "search": "it finds a missing enemy or strikes while its position is known",
     "guess": "it can try the last place the enemy was seen",
     "scout": "it checks the approach to an earlier sighting",
     "patrol": "it returns to the crossing after an unsuccessful search",
@@ -330,4 +330,4 @@ class Turn:
                 if part.component in ("repeated_setting", "observed_area_stay") and part.value:
                     parts[part.component] = part.value
             out.append(receipt(s, parts))
-        return out
+        return weigh_search(out, self.ctx.search_move_candidate_id)

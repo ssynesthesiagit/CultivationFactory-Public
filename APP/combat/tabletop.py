@@ -1835,6 +1835,7 @@ def damage_text(typed: dict[str, Any], cl: int) -> str:
                     if isinstance(dice, dict) and dice.get("sides"):
                         bonus = int(dice.get("bonus") or 0) + int(effect.get("flat") or 0) + (take_first_hit() if on_attack_hit else 0)
                         unresolved = []
+                        addition = stored = ""
                         for field, formula in (("bonus_formula", dice.get("bonus_formula")),
                                                ("count_formula", dice.get("count_formula")),
                                                ("formula", effect.get("formula"))):
@@ -1843,6 +1844,16 @@ def damage_text(typed: dict[str, Any], cl: int) -> str:
                             # Context.dice only consults count_formula for a missing count.
                             if field == "count_formula" and dice.get("count") is not None:
                                 continue
+                            if field == "count_formula" and str(formula).startswith("held_in_"):
+                                stored = formula.removeprefix("held_in_").replace("_", " ").title()
+                                continue
+                            if field == "formula":
+                                addition = {"mount_str": "your mount's Strength modifier", "trigger_damage": "the triggering damage",
+                                            "excess": "the unused damage reduction"}.get(formula)
+                                if str(formula).startswith("self_mod_") and not numbers.get("ability_mods"):
+                                    addition = f"your {ABILITY_NAMES[formula.removeprefix('self_mod_').upper()]} modifier"
+                                if addition:
+                                    continue
                             try:
                                 value = display_formula_value(str(formula), numbers,
                                                                attack_ability_modifier=weapon.get("ability_modifier"))
@@ -1854,7 +1865,9 @@ def damage_text(typed: dict[str, Any], cl: int) -> str:
                                 log_display_formula_once(str(formula), exc)
                                 unresolved.append(field)
                         count = int(dice.get("count") or 0)
-                        if "count_formula" in unresolved:
+                        if stored:
+                            label = f"1d{dice['sides']} per point stored in {stored}{_signed(bonus) if bonus else ''}"
+                        elif "count_formula" in unresolved:
                             label = f"damage dice decided when it hits{_signed(bonus) if bonus else ''}"
                         elif count < 1 or int(dice["sides"]) < 2:
                             label = str(bonus)
@@ -1862,7 +1875,11 @@ def damage_text(typed: dict[str, Any], cl: int) -> str:
                             label = f"{count}d{dice['sides']}{_signed(bonus) if bonus else ''}"
                         if any(field != "count_formula" for field in unresolved):
                             label += " + a bonus decided when it hits"
-                        texts.append(f"{label} {type_choice(effect.get('damage_types'))}".strip())
+                        kinds = type_choice(effect.get("damage_types"))
+                        if addition:
+                            label = f"{label} + {addition}" if label != "0" else addition
+                            kinds = f"({kinds})" if kinds else ""
+                        texts.append(f"{label} {kinds}".strip())
                     elif effect.get("flat") == "$drained":
                         texts.append(f"as much {type_choice(effect.get('damage_types'))} as it drained")
                     elif effect.get("flat"):
@@ -2459,7 +2476,7 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
             "to_hit": _signed(attack_to_hit(typed)) if attack else None,
             "attacks": int(attack.get("count") or 1) if attack else None,
             "save": saving_throw_text(save, numbers),
-            "damage": damage_text({**typed, "effects": shown}, cl) or None,
+            "damage": damage_text({**typed, "effects": shown, "numbers": {**bundle.get("actor_numbers", {}), **numbers}}, cl) or None,
             "range": f"{row['range_ft']} ft{_measured_from(effects, names)}" if row.get("range_ft") else ("Self" if row.get("target_kind") == "SELF" else "Touch"),
             "area": _area_text(typed, cl),
             "cost": _cost_text(row.get("costs")) or None,

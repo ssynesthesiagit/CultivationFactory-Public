@@ -125,7 +125,7 @@ def actor_positions(engine, actor):
     No Position or footprint is retained in saved state.
     """
     key = ('volume_positions', id(actor), point(actor.position))
-    return memo(engine, key, lambda: (actor, positions(engine._actor_volume(actor), position)))[1]
+    return shared_query(engine, key, lambda: (actor, positions(engine._actor_volume(actor), position)))[1]
 
 
 def zone_contains(engine, actor, zone, *, at=None):
@@ -137,6 +137,11 @@ def zone_contains(engine, actor, zone, *, at=None):
     it never invents altitude, so a retained wall section or single space still
     reports membership strictly inside its own recorded extent.
     """
+    if at is None and not zone.affected_cells and uses_shape(zone):
+        spec = _grown(zone)
+        if not spec.get('footprint_is_authoritative') and not spec.get('suppressed'):
+            vertex = position(spec['area_vertex']) if 'area_vertex' in spec else zone.center
+            return actor_in_area(engine, actor, vertex, zone.center, spec)
     if not presentation_active(engine):
         return positions_inside_zone(engine, engine._actor_volume(actor, at), zone)
     positions = tuple(engine._actor_volume(actor, at))

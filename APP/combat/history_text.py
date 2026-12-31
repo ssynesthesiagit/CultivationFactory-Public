@@ -161,7 +161,7 @@ _FIELDS = {
     "damage_resistance": "resistance to", "damage_immunity": "immunity to",
     "damage_vulnerability": "vulnerability to", "condition_immunity": "immunity to",
     "healing_reduction": "healing received", "speed_halved": "Speed",
-    "speed_multiplier": "Speed", "damage_resistance_next": "resistance to the next damage of type",
+    "speed_multiplier": "Speed", "damage_resistance_next": "resistance to the next instance of",
     "resistance_suppressed": "resistance ignored for",
     "next_qualifying_attack_damage": "next qualifying attack's damage",
 }
@@ -250,6 +250,8 @@ effect on the character; those rows stay in raw events, outside the visible log.
         effect = f"{label} halved"
     elif operation in ("ADVANTAGE", "DISADVANTAGE"):
         effect = f"{operation.lower()} on {label}"
+    elif field == "speed_ft" and value == -999:
+        effect = f"{label} becomes 0 feet"
     elif field == "speed_multiplier":
         effect = f"Speed multiplied by {value}" if isinstance(value, int) else "Speed multiplier not described in this record"
     elif field == "healing_reduction" and str(value).removeprefix("next:").removesuffix(":temp_hp") in ("half", "none"):
@@ -269,7 +271,9 @@ effect on the character; those rows stay in raw events, outside the visible log.
         effect = f"{label} {change}" if operation == "ADD" else f"{label} becomes {value}{units}" if operation == "SET" else f"{label} changes by {value}{units}"
     elif value in ("ADVANTAGE", "DISADVANTAGE"):
         effect = f"{str(value).lower()} on {label}"
-    elif field.startswith("damage_") or field in ("condition_immunity", "resistance_suppressed"):
+    elif field in ("damage_resistance", "damage_vulnerability", "damage_immunity", "damage_resistance_next", "resistance_suppressed"):
+        effect = f"{label} {str(value).replace('_', ' ').lower()} damage"
+    elif field.startswith("damage_") or field == "condition_immunity":
         effect = f"{label} {history_name(str(value), {})}"
     else:
         return f"{source} affects {who}'s {label}{duration_clause(duration)}."

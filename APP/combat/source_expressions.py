@@ -124,6 +124,7 @@ def technique_source(engine, foe):
 
 def can_dispel(engine, numbers, foe):
     """Ordinary dispels cannot undo the Domain or Secret Inheritance of a higher Realm."""
+    from .area_safety import kinds
     from .observer_information import is_secret_inheritance
     from .realm_bands import higher
 
@@ -132,7 +133,9 @@ def can_dispel(engine, numbers, foe):
     if not level or not own or not higher(level, own):
         return True
     tags = (data.get("source_profile") or {}).get("source_tags") or ()
-    return not (data.get("domain") or "Domain" in tags or "domain" in tags or is_secret_inheritance(action))
+    domain = data.get("domain") or "Domain" in tags or "domain" in tags or (
+        getattr(foe, "trigger_profile", None) and "domain" in kinds(engine, foe))
+    return not (domain or is_secret_inheritance(action))
 
 
 def contest(ctx, foe):

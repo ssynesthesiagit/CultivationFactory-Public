@@ -53,6 +53,7 @@ def attack_mode(engine, actor, target):
 def bind(engine, actor, other, source, guarded=False, share_space=False):
     engine._apply_condition(actor, CONDITION, source, actor.entity_id, expires_on='UNTIL_REMOVED',
         data={'carrier_id': other.entity_id, 'guarded': guarded, 'share_space': share_space, 'offset_x': 0, 'offset_y': 0, 'offset_z': 0,
+              'name': 'Sharing space' if share_space else 'Clinging',
               'label': f'Sharing space with {other.display_name}' if share_space else f'Clinging to {other.display_name}; move outside its space or be dislodged to let go.'})
 
 

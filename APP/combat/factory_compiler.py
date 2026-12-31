@@ -47,6 +47,7 @@ import path_keys
 from .creature_types import from_record as printed_creature_types
 from .creatures import core_abilities
 from .display_text import augment_toggle_label
+from .resource_labels import resource_name
 from .effect_rows import walk_effects as _walk
 from .gate2_runtime_models import ActionDefinition, ActorTemplate, DiceSpec, EconomyKind, ResourceDefinition
 from .on_hit_data import require_on_hit
@@ -63,7 +64,6 @@ TYPED_AUTHORITY = APP / "authority/Tianxia_Typed_Mechanics_Authority_R1.json"
 SCHEMA = "TianxiaTypedCharacterBundle.v1"
 PATH_POOLS = path_keys.POOLS
 RESOURCE_IDS = {**path_keys.CORE_IDS, "martial_focus": "resource:core.martial_focus"}
-_POOL_NAMES = path_keys.POOL_NAMES
 _HARMFUL = {"save", "attack", "damage", "extra_damage", "condition", "forced_movement", "reaction_denied"}
 
 
@@ -1110,7 +1110,6 @@ def _insight_grant_label(row: dict[str, Any], insight_name: str) -> str:
     the reviewer's effect supplies, so the sentence says what it does and not only
     when it fires.
     """
-    from .resource_labels import resource_name
 
     block = str(row.get("block") or "")
     kind = str(row.get("kind") or row.get("type") or "")
@@ -1129,7 +1128,7 @@ def _insight_grant_label(row: dict[str, Any], insight_name: str) -> str:
         return ("Advantage on saving throws against " + ", ".join(subjects)) if subjects else "Advantage on the saving throws it lists"
     if block == "generic":
         trigger = _INSIGHT_REACTION_TRIGGERS.get(kind, "when its printed condition is met")
-        paid = [f"{part['amount']} {resource_name(str(part['resource_id']))}" for part in row.get("costs") or []
+        paid = [f"{part['amount']} {resource_name(str(part['resource_id']), part['amount'])}" for part in row.get("costs") or []
                 if isinstance(part, dict) and part.get("resource_id") and part.get("amount")]
         outcomes = _insight_effect_outcomes(row.get("effects"))
         return (f"a Reaction {trigger}" + (f" costing {', '.join(paid)}" if paid else "")
@@ -1159,11 +1158,10 @@ def _insight_modifier_label(row: dict[str, Any], insight_name: str, modifier: di
 
 def _insight_action_label(action: ActionDefinition) -> str:
     """One plain phrase naming a compiled Insight button, its economy, price and effect."""
-    from .resource_labels import resource_name
 
     economy = {"ACTION": "an Action", "BONUS_ACTION": "a Bonus Action", "REACTION": "a Reaction",
                "FREE": "a Free action", "NONE": "an always-available action"}.get(str(action.economy), "an action")
-    paid = [f"{amount} {resource_name(resource)}" for resource, amount in action.costs if amount]
+    paid = [f"{amount} {resource_name(resource, amount)}" for resource, amount in action.costs if amount]
     typed = (action.parameters or {}).get("typed") or {}
     outcomes = _insight_effect_outcomes(typed.get("effects")) + _insight_effect_outcomes(typed.get("modifiers"))
     return (f"{economy} button for {action.display_name}" + (f", costing {', '.join(paid)}" if paid else "")
@@ -2023,7 +2021,7 @@ def _way_words(costs: list[tuple[str, int]], foundation_resource: Any) -> str:
     named = {row["resource_id"]: row["name"] for row in _named_list(foundation_resource)}
     focus = RESOURCE_IDS["martial_focus"]
     return " + ".join(("Martial Focus" if amount == 1 else f"{amount} Martial Focus") if resource == focus
-                      else f"{amount} {_POOL_NAMES.get(resource) or named.get(resource) or resource.rsplit('.', 1)[-1]}"
+                      else f"{amount} {named.get(resource) or resource_name(resource, amount)}"
                       for resource, amount in costs)
 
 
@@ -5410,7 +5408,13 @@ def _shape_summary(rows: list[dict[str, Any]]) -> str:
             text = [f"{mode.title()} on {'/'.join(codes)} saves{' & checks' if checks else ''}" for mode, codes in modes.items()]
             if rule.get("muffles"):
                 text.append("sound dimmed")
-            parts.append(f"Inside: {'; '.join(text)}")
+            if rule.get("modifiers"):
+                for change in rule["modifiers"]:
+                    if change["field"] == "armor_class":
+                        text.append(f"Allies gain {change['value']:+d} AC")
+            if rule["rule"].get("away_extra_ft"):
+                text.append(f"Moving away costs enemies {rule['rule']['away_extra_ft']} extra feet per square")
+            parts.append("Inside: " + ("; ".join(text) or rule["reading"].rstrip(".")))
     return "; ".join(parts)
 
 
@@ -7269,7 +7273,6 @@ def _modifier_payments(modifier: dict[str, Any], base_costs: list[tuple[str, int
             return [(paid, max(due + amount, min(due, 1)) if paid == resource else due) for paid, due in costs]
         return [*costs, (resource, amount)]
 
-    named_names = {row["resource_id"]: row["name"] for row in _named_list(foundation_resource)}
     alternatives = modifier.get("cost")
     if not alternatives:
         costs = add(list(base_costs), pool, int(modifier["extra_cp"])) if modifier.get("extra_cp") else list(base_costs)
@@ -7296,10 +7299,7 @@ def _modifier_payments(modifier: dict[str, Any], base_costs: list[tuple[str, int
             costs, paid = add(costs, resource, int(amount)), [*paid, (resource, int(amount))]
         if usable and tuple(sorted(costs)) not in seen:
             seen.add(tuple(sorted(costs)))
-            words = [("Martial Focus" if amount == 1 else f"{amount} Martial Focus") if resource == focus
-                     else f"{amount} {_POOL_NAMES.get(resource) or named_names.get(resource) or resource}"
-                     for resource, amount in paid]
-            payments.append((number, costs, " + ".join(words)))
+            payments.append((number, costs, _way_words(paid, foundation_resource)))
     return payments
 
 

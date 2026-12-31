@@ -35,7 +35,7 @@ READIED = 0.5        # a blow held for the moment it shows itself
 CROWDED = 0.7        # a shot with an enemy beside the shooter
 EXHAUSTED = 60       # the level of Exhaustion for emptying a CP pool: about half a lost turn over the rest of a fight
 # What each part of a move's worth is, in the words of its reason.
-WORDS = {"harm": "it hurts the enemy most for what it costs", "control": "it holds an enemy back",
+WORDS = {"search": "it lets the side strike a missing enemy", "harm": "it hurts the enemy most for what it costs", "control": "it holds an enemy back",
          "command": "it brings its creatures into the fight", "setup": "it makes the next moves stronger",
          "help": "it helps a creature that needs it", "guard": "it keeps this fighter safer",
          "reach": "more can be done from there", "danger": "it is safer there", "ground": "it is better ground to fight from",
@@ -55,6 +55,40 @@ def saving(profile, actor, life, friends):
     """With more fights ahead that day, a power that only a Long Rest brings back waits while the enemy is far weaker than its side."""
     return bool(profile.get("more_fights") and 2 * actor.current_hp > actor.maximum_hp
                 and 2 * sum(row[0] for row in life.values()) < sum(a.current_hp for a in friends.values()))
+
+
+def fleeting_aim(actor, info):
+    return READIED * LIFE * info["damage"] / actor.maximum_hp
+
+
+def opportunity(context, actor, info, candidate, parts):
+    """Price finding and using a position. Stop when the printed control is only information or unusable passage."""
+    if "crossings" in info:
+        return not set(candidate.target_ids).intersection(info["crossings"])
+    # Strike before a pinpoint or a fresh report goes stale. A report is still a blind aim.
+    if info.get("attack") and (context.tactics.get("reported") or context.tactics.get("unseen")):
+        reported = set(candidate.target_ids).intersection(context.tactics.get("reported", ()))
+        if reported or set(candidate.target_ids).intersection(context.tactics.get("unseen", ())):
+            parts["search"] = fleeting_aim(actor, info)
+            return bool(reported)
+    if not info.get("locate"):
+        return "locate" in info and not info["damage"]
+    chance = info["locate"]
+    if info.get("aim") == "ALLY_OR_SELF" and actor.entity_id in candidate.target_ids and candidate.kind == "ACTION":
+        chance *= NEXT_TURN
+    blow = max((i["damage"] * i["hit_percent"] / 100 for i in context.tactics["actions"].values()
+                if i["attack"] and i["ready"] and all(actor.resources.get(k, 0) >= n for k, n in i["costs"])), default=0)
+    friends = sum(a.active and a.entity_id != actor.entity_id and relation(context, actor, a) == ALLY for a in context.actors)
+    parts["search"] = chance * LIFE * (min(1, blow / actor.maximum_hp) + FOE_TURN * friends)
+    return not info["damage"]
+
+
+def weigh_search(scores, path):
+    """A free search walk can wait when an art is worth using here."""
+    if path and any(s.total > STEP and any(p.component == "search" for p in s.components) for s in scores):
+        return [s.model_copy(update={"total": STEP, "components": (s.components[0].model_copy(update={"value": STEP}),)})
+                if s.components and s.components[0].component in ("search_unknown_opponent", "scout", "patrol") else s for s in scores]
+    return scores
 
 
 class Worth:
@@ -247,6 +281,8 @@ class Worth:
         facts, info = candidate.metadata, self.actions.get(candidate.source_definition_id) or {}
         costs = facts.get("compiled_costs") or info.get("costs") or ()
         parts = {"cost": -self.cost(costs) - info.get("lost", 0) * LIFE / self.actor.maximum_hp - LIFE * bool(self.saving and info.get("long_rest"))}
+        if opportunity(self.context, self.actor, info, candidate, parts):
+            return parts
         if info.get("bars_offence"):
             return parts  # Scouting leaves the fighter unable to attack or force saves.
         if info.get("return_to_body"):
@@ -309,7 +345,7 @@ class Worth:
             parts["allies"] = parts.get("allies", 0) - 150 * int(facts["nonenemy_area_count"])
         if info.get("guard") or candidate.source_definition_id == "system:combat.dash":
             parts.pop("setup", None)
-            parts["guard"] = self.guard(candidate, info)
+            parts["guard"] = 0 if not info.get("guard") and self.context.search_move_candidate_id else self.guard(candidate, info)
         if facts.get("teleport"):
             parts.update({name: value for name, value in self.move(candidate).items() if name != "step"})
         return parts
@@ -407,4 +443,4 @@ class Worth:
         return legacy.model_copy(update={"components": rows, "total": sum(row.value for row in rows)})
 
     def with_self_followups(self, scores, _candidates):
-        return scores
+        return weigh_search(scores, self.context.search_move_candidate_id)

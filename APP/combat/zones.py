@@ -843,7 +843,11 @@ def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_i
         wall = {**wall, "aim": {"x": 2 * center.x - origin.x, "y": 2 * center.y - origin.y}}
     from .source_compilation import sees_own_areas
 
-    source_profile = zone_sources.capture(spec.get("source_profile"), ctx.numbers)
+    # For a preview the compiled source and artwork are read-only. Only a
+    # placed area needs to capture the activation's numbers and own its art.
+    source_profile = spec.get("source_profile") if preview else zone_sources.capture(spec.get("source_profile"), ctx.numbers)
+    visual = spec.get("visual") or {"material": "generic"}
+    inside = [*(spec.get("inside") or []), *((wall or {}).get("inside") or [])]
     zone = ZoneState(
         zone_id=zone_id, source_definition_id=ctx.source, owner_id=actor.entity_id, center=center,
         radius_cells=0 if wall else max(0, spec_size_ft(spec) // engine.grid.square_size_ft), affected_cells=(),
@@ -910,8 +914,10 @@ def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_i
                          # or re-centered area covers the same squares it did when it was cast (a plain 1, never a
                          # float or object: the fight state is JSON-canonical).
                          **({"placed": 1} if spec.get("placed") else {}),
-                         "triggers": copy.deepcopy(spec.get("triggers") or []), "move_through": spec.get("move_through"),
-                         "talents": list(spec.get("talents") or []), "inside": copy.deepcopy([*(spec.get("inside") or []), *((wall or {}).get("inside") or [])]),
+                         # A preview only reads the rules. A placed zone owns its copy.
+                         "triggers": (spec.get("triggers") or []) if preview else copy.deepcopy(spec.get("triggers") or []),
+                         "move_through": spec.get("move_through"), "talents": list(spec.get("talents") or []),
+                         "inside": inside if preview else copy.deepcopy(inside),
                          **({"modified_by": list(spec["modified_by"])} if spec.get("modified_by") else {}),
                          **({"inside_text": list(spec.get("inside_text") or [])} if spec.get("inside_text") else {}),
                          "augments": str((ctx.typed.get("modifier") or {}).get("name") or "").split(" + ") if ctx.typed.get("augments") else [],
@@ -919,7 +925,7 @@ def prospective_zone(ctx: Any, spec: dict[str, Any], center: Position, *, zone_i
                          # can tell which typed rows shaped the area without matching the display names above.
                          "augment_ids": [str(key) for key in ctx.typed.get("augments") or []],
                          **({"deals": spec["deals"]} if spec.get("deals") else {}),
-                         "visual": copy.deepcopy(spec.get("visual") or {"material": "generic"}),
+                         "visual": visual if preview else copy.deepcopy(visual),
                          # A plug-in's own configuration for this area (the material a Ward excludes, the families it
                          # repels). A plain JSON dict copied onto the zone and recorded by the ZONE_CREATED event like
                          # every other profile field, so a saved fight reloads with it; absent for every other area.
@@ -1053,7 +1059,14 @@ def prospective_effects(engine: Any, zone: ZoneState, creature: ActorState) -> l
     group represents a possible exposure, not every future turn summed.
 
     """
-    if not subject_allowed(engine, zone, creature):
+    # A surface-bound field cares about the aim's height. Its trigger radius
+    # and other position-dependent tests still run for each individual aim.
+    from .read_queries import invariant_query
+    profile = zone.trigger_profile
+    key = ('zone_subject', zone.source_definition_id, zone.owner_id, profile['name'],
+           tuple(profile['terrain']), tuple(profile.get('spared_ids', ())), zone.center.z,
+           id(creature), point(creature.position))
+    if not invariant_query(engine, key, lambda: subject_allowed(engine, zone, creature), refs=(creature,)):
         return []
     groups = [trigger.get('effects') or [] for trigger in zone.trigger_profile.get('triggers') or []
               if _applies(engine, zone, creature, trigger)]

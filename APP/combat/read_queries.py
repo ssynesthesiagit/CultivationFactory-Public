@@ -224,6 +224,12 @@ def projected_pass(engine, projection):
         _PASS.reset(token)
 
 
+def candidate_engine():
+    """The current read-only pass, for readers of actor data without an engine argument."""
+    frame = _PASS.get()
+    return frame[0] if frame is not None else None
+
+
 def enumeration_cache(engine):
     """Transient cache for declared enumeration-invariant queries, or None.
 

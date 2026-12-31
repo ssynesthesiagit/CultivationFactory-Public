@@ -501,7 +501,7 @@ def shared_saves(engine, results):
 
 
 def share(ctx, rule, amount, direction):
-    from .typed_executor import run_effects
+    from .typed_executor import CONDITION_PREFIX, rules as typed_rules, run_effects
     from .zones import owned, _inside
     engine, actor = ctx.engine, ctx.actor
     fields = owned(engine, actor, rule["territory"])
@@ -514,7 +514,8 @@ def share(ctx, rule, amount, direction):
         flags["once_per_round:world"] = turn
         for ally in allies:
             engine._grant_temp_hp(ally, amount, ctx.source, actor.entity_id)
-            names = [c.condition_id.split(".")[-1] for c in ally.conditions.values() if c.condition_id.startswith("condition:typed.")]
+            names = [name for c in ally.conditions.values()
+                     if (name := c.condition_id.removeprefix(CONDITION_PREFIX)) in typed_rules()["bible"]]
             if names:
                 run_effects(replace(ctx, actor=ally, target=ally, targets=[ally]), [
                     {"type": "remove_condition", "applies_to": "self", "conditions": names, "count": 1}])

@@ -9,7 +9,7 @@ from __future__ import annotations
 import re
 import random as chance
 from collections import Counter
-from functools import cached_property
+from functools import cache, cached_property
 from typing import Any, Iterable
 
 from combat import action_text, immortal, rider_value
@@ -19,6 +19,9 @@ from combat.factory_compiler import _expected_damage, compile_character
 Design = dict[str, Any]
 FIRST = {**immortal.OPTIONAL, "name": "", "idea": "", "job": "", "picture": "", "source": "", "dao": "", "factors": [], "burdens": []}
 JOBS = {  # what an Art is for, and how much of harm, hindrance and help that asks
+    "find": ("Finding foes", "to uncover those who hide", {"control": 1, "help": 1, "damage": 0.3}),
+    "break": ("Breaking wards", "to strip a foe of protection", {"control": 1, "damage": 0.7}),
+    "escape": ("Getting clear", "to slip out of reach", {"help": 1, "damage": 0.5}),
     "close": ("Closing in", "to stand among them before they can answer", {"damage": 1, "control": 1, "help": 1}),
     "finish": ("Ending one foe", "to end one foe", {"damage": 1, "control": 0.5, "help": 0.3}),
     "sweep": ("Striking many", "to strike everyone who stands together", {"damage": 1, "control": 0.8, "help": 0.2}),
@@ -32,6 +35,23 @@ SPREAD = ("targets", "friends", "area", "range_times", "die_step", "economy")  #
 WORDS = ("name", "idea", "picture")
 DEAR = ("Its refinement", "It costs")  # reasons that a burden can answer
 PLAIN = {"once_per_long_rest", "concentration_required", "short_duration", "touch_required"}  # burdens any Divinity could ask for
+
+
+SPECIAL = {"find": "hold", "break": "hold", "escape": "shelter"}
+
+
+@cache
+def specialties(dao: str, job: str) -> set[str]:
+    """Factors that do the job themselves, even on a source that cannot."""
+    def fits(does):
+        if job == "find":
+            return any(row.get("name") == "location_found" for row in immortal._nested(does, "state"))
+        if job == "break":
+            return any(row.get("select") == "beneficial" for row in does.get("foe", ()) if row["type"] == "end_effect")
+        return any(row.get("applies_to") == "self" for row in immortal._nested(does, "teleport"))
+
+    return {key for key, part in immortal.divinities()[dao]["factors"].items()
+            if SPECIAL[job] in part["jobs"] and fits(part["does"])}
 
 
 def crowd(area: dict[str, Any] | None) -> float:
@@ -289,6 +309,8 @@ class Workshop:
         art = self.art(design)
         if not art:
             return 0.0
+        if design["job"] in SPECIAL and not specialties(design["dao"], design["job"]).intersection(design["factors"]):
+            return 0.0
         parts = self.worth(art)
         if design["job"] in MUST and parts[MUST[design["job"]]] <= 0 or design["job"] == "answer" and art["activation"]["economy"] != "reaction":
             return 0.0
@@ -317,11 +339,14 @@ class Workshop:
         """The design with the pieces that make it better at its job, and a price its owner can pay; None when it comes to nothing.
         What the owner's other Arts do already (``spent``) is not done again."""
         dao, best = immortal.pieces(design)[0], 0.0
-        bare = self._bare(design)
-        serving = [part for part in dao["factors"].values() if part.get("does") and design["job"] in part["jobs"] and (part.get("general") or part["id"] not in spent)]
+        job = design["job"]
+        bare = 0.0 if job in SPECIAL else self._bare(design)
+        serving = [part for part in dao["factors"].values() if part.get("does") and SPECIAL.get(design["job"], design["job"]) in part["jobs"] and (part.get("general") or part["id"] not in spent)]
         while len(design["factors"]) < 3:
             better = []
             for part in serving:
+                if not design["factors"] and job in SPECIAL and part["id"] not in specialties(design["dao"], job):
+                    continue
                 if part["id"] in design["factors"] or design["factors"] and self._again(part, design):
                     continue
                 made = self.payable({**design, "factors": [*design["factors"], part["id"]]}, random)
@@ -384,7 +409,7 @@ class Workshop:
         offered = {}
         for part in immortal.pieces(design)[0]["burdens"].values():
             made = {**design, "burdens": [*design["burdens"], part["id"]]}
-            if "does" in part and part["id"] not in design["burdens"] and design["job"] in part["jobs"] and all(
+            if "does" in part and part["id"] not in design["burdens"] and SPECIAL.get(design["job"], design["job"]) in part["jobs"] and all(
                     reason.startswith(DEAR) for reason in self.why_not(made)):
                 offered[part["id"]] = (0.4 if part["id"] in PLAIN else 1.5) * part["stability"]
         if not offered:
@@ -426,6 +451,14 @@ class Workshop:
         whole = lambda key: key.partition("#")[0].partition("@")[0]
         return whole(self.forged.get(whole(key), key))
 
+    def delivery(self, design: Design) -> tuple:
+        """What a player can do differently with another Art for the same job."""
+        art = self.art(design)
+        reach, area, target = art.get("range") or {}, art.get("area") or {}, art.get("target") or {}
+        saves = frozenset(row.get("ability") for row in immortal._nested(art["effects"], "save"))
+        return (art["activation"]["economy"], reach.get("feet") or 0, area.get("shape"), area.get("size_ft"),
+                target.get("kind"), saves, any(immortal._nested(art["effects"], "extra_targets")))
+
     def best(self, job: str, random: chance.Random, *, apart: Iterable[Design] = (), count: int = 1, look: int = 6) -> list[Design]:
         """The best finished Arts for one job, each on a source of its own; none like those ``apart``."""
         apart = list(apart)
@@ -433,10 +466,12 @@ class Workshop:
         used, raised = Counter(each["dao"] for each in apart), Counter(called for called, _ in taken)
         fresh, again, far = {}, {}, {}
         for key, source in self.sources.items():
-            if job not in self.jobs(key):
+            if SPECIAL.get(job, job) not in self.jobs(key):
                 continue
             strength, close = (1 + self._bare({**FIRST, "job": job, "source": key}) / self.swing) * self.near(source) ** 2, self.daos(source)
             for dao in immortal.divinities():
+                if job in SPECIAL and not specialties(dao, job):
+                    continue
                 if (self._called(key), dao) not in taken:
                     ways = far if dao not in close else again if raised[self._called(key)] else fresh
                     ways[key, dao] = strength * close.get(dao, 1.0) / (1 + 3 * used[dao]) / (1 + 3 * raised[self._called(key)])
@@ -456,7 +491,14 @@ class Workshop:
         for at, (_, design) in enumerate(found):  # each by another Divinity first
             found[at] = (daos[design["dao"]], design)
             daos[design["dao"]] += 1
-        return [self.named(self.fused(design, spent), [each["name"] for each in apart]) for _, design in sorted(found, key=lambda row: row[0])[:count]]
+        deliveries = {self.delivery(each) for each in apart if each["job"] == job}
+        new, like = [], []  # one that comes as another Art for this job does only where nothing else is left
+        for _, design in sorted(found, key=lambda row: row[0]):
+            made = self.fused(design, spent)
+            (like if deliveries and self.delivery(made) in deliveries else new).append(made)
+            if len(new) == count:
+                break
+        return [self.named(made, [each["name"] for each in apart]) for made in [*new, *like][:count]]
 
     def fused(self, design: Design, spent: set[str]) -> Design:
         """Try one piece of another fitting Dao only on the finished suggestions."""
@@ -464,9 +506,9 @@ class Workshop:
         if not partners:
             return design
         best, score = design, self.serves(design) * 1.08
-        for key in partners & self.daos(self.sources[design["source"]]).keys():
+        for key in sorted(partners & self.daos(self.sources[design["source"]]).keys()):
             for part in immortal.divinities()[key]["factors"].values():
-                if not part.get("does") or part.get("general") or part["id"] in spent or design["job"] not in part["jobs"] or self._again(part, design):
+                if not part.get("does") or part.get("general") or part["id"] in spent or SPECIAL.get(design["job"], design["job"]) not in part["jobs"] or self._again(part, design):
                     continue
                 made = {**design, "second_dao": key, "factors": [*design["factors"], part["id"]]}
                 if (points := self.serves(made)) > score:
@@ -477,7 +519,7 @@ class Workshop:
         """The same Art with one piece changed for another that serves it nearly as well."""
         dao, good, found = immortal.pieces(design)[0], self.serves(design), []
         for part in dao["factors"].values():
-            if not part.get("does") or part["id"] in design["factors"] or design["job"] not in part["jobs"] or part["id"] in spent and not part.get("general"):
+            if not part.get("does") or part["id"] in design["factors"] or SPECIAL.get(design["job"], design["job"]) not in part["jobs"] or part["id"] in spent and not part.get("general"):
                 continue
             for at in range(len(design["factors"])):
                 rest = {**design, "factors": [*design["factors"][:at], *design["factors"][at + 1:]], "burdens": []}
@@ -497,12 +539,16 @@ class Workshop:
             jobs = self.jobs(key)
             for at, job in enumerate(jobs):
                 lean[job] += self.near(source) ** 2 / (1 + at) / len(source.get("options") or [1])
+        if self.places > 6:
+            for job, base in SPECIAL.items():
+                if lean[base]:
+                    lean[job] = lean[base] / 2
         return dict(lean)
 
     def tasks(self, have: Iterable[Design] = ()) -> tuple[list[str], list[str]]:
         """The jobs none of its Arts has yet, and all of them; what the character is best at first."""
         jobs, done = sorted(self.leaning, key=self.leaning.get, reverse=True), {design["job"] for design in have}
-        return [job for job in jobs if job not in done], jobs
+        return [job for job in jobs if job not in done], [job for job in jobs if job not in SPECIAL]
 
     def compose(self, count: int, random: chance.Random, have: Iterable[Design] = ()) -> list[Design]:
         """``count`` Arts in all, each with a job, a source and, where it can, a Divinity of its own."""

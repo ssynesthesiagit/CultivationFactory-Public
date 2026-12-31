@@ -4,6 +4,7 @@ from copy import deepcopy
 from typing import Any, Iterator
 from .typed_executor import is_active_typed_condition
 from .event_filters import _in_state
+from .read_queries import invariant_query
 
 
 # Passive traits: source-agnostic,
@@ -206,9 +207,13 @@ def _trait_rows(engine: Any, actor: Any) -> Iterator[tuple[str, Any]]:
 
 def _traits(engine: Any, actor: Any, kind: str) -> Iterator[dict[str, Any]]:
     """Read retained passive rows and held-condition traits, never the current source map."""
-    for feature_id, value in _trait_rows(engine, actor):
-        if not isinstance(value, dict) or value.get("kind") != kind:
-            continue
+    # Only the source rows are fixed during enumeration. Test their state at each projected position.
+    def matching():
+        return [(feature, row) for feature, row in _trait_rows(engine, actor)
+                if isinstance(row, dict) and row.get("kind") == kind]
+
+    key = ("trait_rows", actor.entity_id, id(actor.conditions), kind)
+    for feature_id, value in invariant_query(engine, key, matching, refs=(actor.conditions,)):
         # Bundle compilers may add display metadata such as name. Only the
         # documented trait config can affect a query; malformed rows are inert.
         if value.get("self") and not _in_state(engine, actor, actor, value["self"]):
