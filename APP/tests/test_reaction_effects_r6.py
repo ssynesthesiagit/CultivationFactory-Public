@@ -108,6 +108,19 @@ def test_a_countered_technique_does_nothing():
     assert not engine.state.actors[REACTOR].reaction_available
 
 
+def test_auto_reserves_its_reaction_only_when_the_guard_still_leaves_lethal_damage():
+    pool = "resource:core.qi"
+    guard = dict(block="damage_soak", feature_id="TEST_GUARD", resource_id=pool, die=6, max_spend=1, minimum_damage=1)
+    recovery = _row("drop_to_zero", [{"type": "hold_at_1hp", "keep": 1}], costs=[[pool, 2]])
+    for damage, cost in ((70, 2), (60, 1)):
+        engine = _engine([guard, recovery])
+        engine.typed_control_modes = {REACTOR: "LOCAL_AUTO"}
+        target = engine.state.actors[REACTOR]
+        left = typed_reactions.on_damage(engine, target, damage, 0, "test", FOE)
+        assert left < target.current_hp
+        assert target.resources[pool] == 20 - cost
+
+
 def test_hold_at_1hp_and_taking_an_allys_damage():
     engine = _engine([_row("ally_drop_to_zero", [{"type": "hold_at_1hp", "keep": 1}], range_ft=30)])
     ally = engine.state.actors[ALLY]
