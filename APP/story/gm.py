@@ -451,7 +451,7 @@ class Scene:
         if secrets:
             lines += [f"{item['name']}. Secret: {item['hidden']}" for item in things if item["hidden"]]
         if rare := treasures.among(things):
-            lines.append("Treasures, which do what is said here and nothing more: " + treasures.told(rare)
+            lines.append("Treasures, which do what is said here and nothing more: " + treasures.told(rare, one)
                          + " What they are worth, of which a buyer gives half: " + ", ".join(f"{item['name']} {mortal.coins(treasures.price(item))}" for item in rare) + ".")
         if has["pools"]:
             lines += arts.sheet(one)
@@ -615,8 +615,8 @@ class Scene:
             hidden = treasures.unknown(self, treasures.among(lying))
             if goods := ", ".join(i["name"] for i in lying if i not in hidden):
                 here.append("Lying here: " + goods)
-            if hidden:
-                here.append("Hidden here until found: " + treasures.told(hidden))
+            if hints := [item for item in hidden if "origin" not in item["data"]]:
+                here.append("Hidden here until found: " + treasures.told(hints))
             if not vast.here(self) and not delves.here(self):
                 out += filter(None, (tales.page(self), sect.page(self), great.page(self), mysteries.page(self), manuals.page(self), writing.page(self), journal.page(self), stones.page(self), roads.page(self), veins.page(self), beasts.page(self), herbs.page(self), halls.page(self), doors.page(self), crossing.page(self), tangles.page(self)))
                 if re.search(r"\b(rule|ruler|lord|power|official|office|politics|magistrate)\b", words, re.I):
@@ -1100,6 +1100,8 @@ class Scene:
         """This is somebody else's now, or lies there."""
         before = self.world.thing(item["holder"])
         self.world.change(item["id"], f"Passed from {before['name']} to {holder['name']}", holder=holder["id"])
+        if "origin" in item["data"] and before["kind"] == "person":
+            self.world.change(item["id"], data={**item["data"], "last": before["id"]})
         self.changed_hands.update(one["id"] for one in (before, holder) if one["kind"] == "person")
         if holder["id"] in self.ids and (who := item["data"].get("taken", {}).get("who")):
             foe = self.world.thing(who)

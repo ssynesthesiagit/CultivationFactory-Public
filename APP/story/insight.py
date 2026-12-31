@@ -7,19 +7,12 @@ wound that has healed give one at once (``gains``).
 """
 from __future__ import annotations
 
-from . import mortal
+from . import houses, mortal
 
 DICE = ("1d4", "1d6", "1d8", "1d10")
 TAKES = dict(zip(DICE, (4, 8, 16, 24)))  # hours of sitting until it can come together
-NAMES = """Somebody has sat for hours with a thing that they have lived through, and understands something about cultivation now that they did not before. You read what it was and the image of their Way, and give the insight its name, as they would say it to a friend: three to six words, with something in it that one can see, hear or touch, taken out of what happened. No names of people, and nothing that is in a name they have given before.
-
-""" + "\n\n".join(f"What it was: {what}\nThe image of their Way: {image}\nNames they have given before: {had}\nThe insight: {name}" for what, image, had, name in (
-    ("Shen Lan beat Han Bo, level 7, at the Reed Gate", "Wind-Wood", "none", "The Fist That Arrived Late"),
-    ("Kuro lay dying at the Salt Stair", "Mountain", "The Wall Before Level 3", "Nine Breaths on Wet Stone"),
-    ("Mei Ruo read the Ledger of Cinders to its end", "Fire", "Ash on a White Sleeve; The Lamp Nobody Lit", "The Missing Eleventh Leaf"),
-    ("Batu lost Old Hu", "Earth", "none", "A Cup Still Warm"),
-    ("Ishana came through the Drowned Orchard", "Water", "Two Oars, One Splash", "Apples Under the Ice"),
-    ("Tan Wei learned from Mother Quill, who sat beside them for days", "Thunder", "none", "Count the Rain, Then Strike")))
+TEXT = houses.parts(mortal.REGIONS.parent / "insight.md")
+NAMES = TEXT["NAMES"].rstrip("\n")
 
 
 def gains(one: dict, name: str, source: str, die: str) -> list[dict]:

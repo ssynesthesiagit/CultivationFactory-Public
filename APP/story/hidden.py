@@ -8,23 +8,15 @@ and the others are in ``regions/*_hidden.md``.
 """
 from __future__ import annotations
 
-from . import atlas, folds, groves, mortal, roads, standing, tongues, veins, wilds
+from . import atlas, folds, groves, houses, mortal, roads, standing, tongues, veins, wilds
 
 CORNER, DEEP = 1 / 40, 1 / 4
 MOUTH = """{name} has come upon something that is on no map and that nobody has ever spoken of: {title}. Whoever wants to go in has to go {by}, and {name} has not done so: they stand outside, before the first step of it, and see through the opening what there is to see. {about} Before it sits {who}. They found it two days ago, have not dared to go in alone, and tell what they have seen go in and come out since then. \
 Leave nothing out of what can be seen here, and make it neither milder nor worse. 120 to 180 words, in short paragraphs. Stop with {name}, who is "you", still outside, before they have said or done anything about it."""
 SAT = "{looks} Found {title} before anybody else, and has sat before it since then"
 
-ON = """Somebody is in a room in a story. Are they doing something meant to get them on, even if it comes to nothing? YES for an attempt to get through or to deal with what bars the way. NO for looking, talking, resting, waiting to see or trying some small thing to find out what it does.
-
-""" + "\n\n".join(f"What bars the way: {stop}\nWhat they do: {does}\nAnswer: {answer}" for stop, does, answer in (
-    ("Hot pans hang low over the steps.", "I look closely at the pans and count them", "NO"),
-    ("A man sleeps across the sill with a knife in his lap.", "I step over the sleeper and hold my breath", "YES"),
-    ("The bridge shakes under anybody who hurries.", "I ask Tan what her mother told her about this place", "NO"),
-    ("Water stands in the passage up to the chin.", "I go on", "YES"),
-    ("A goat eats every rope that is thrown across the gap.", "I give the goat my straw hat and tie the rope while it chews", "YES"),
-    ("A woman with a net stands in the door.", "I sit down and wait until the lamp goes out", "NO"),
-    ("The scale holds the gate shut until something dear lies on it.", "I put my mother's ring into the pan", "YES"))) + "\n"
+TEXT = houses.parts(mortal.REGIONS.parent / "hidden.md")
+ON = TEXT["ON"].rstrip("\n") + "\n"
 INSIDE = "Whose place it was, to come out a little at a time: {whose} What holds in every room, known to you alone: {rule} Nobody there knows the rule or says it aloud. Show it only in what happens."
 BEHIND = "Behind them, {title}: {see}"
 ENTER = "Tell how they get in and show the mouth from inside."

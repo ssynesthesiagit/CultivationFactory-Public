@@ -462,6 +462,7 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     comes(play, who, "bouts")
     play.act(who, "A ladder.", "TIME | 1 minute", kind="bouts", text="Watch")
     play.act(who, "Down.", "TIME | 1 minute", kind="fight", text="")
+    monkeypatch.setattr(gm.Scene, "nearby", lambda self: [])  # the named door is not among today’s suggestions
     left = play.act(who, "The hall.", "NONE", text="I go to Merit Hall.")
     assert left["place"]["name"] == "Merit Hall" and not left["fight"]  # the bouts go on without them
     ((loser,), (last,), at, _), news = sheets.fights[-1], [row["text"] for row in world.rows("SELECT text FROM event WHERE text LIKE '% won Low Water, %' ORDER BY id")]

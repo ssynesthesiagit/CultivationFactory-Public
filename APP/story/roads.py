@@ -183,7 +183,7 @@ def prize(scene, road: dict, place: dict) -> int:
                 return treasures.lay(scene.world, jade, None, land)
         dead = None if "left" in road else manuals.legacy(scene, grade(road), road.get("way", ""))
         return road.get("left") or treasures.lay(scene.world, treasures.made(dead[0], **dead[1]) if dead else new(), None, scene.land["key"])
-    if left := treasures.unknown(scene, treasures.among(scene.items(place["id"]))):
+    if left := treasures.prizes(scene, place["id"]):
         return left[0]["id"]
     if "beast" in road:  # what somebody has left there who came for it
         return treasures.perhaps(scene.world, treasures.FOUND[3][0], grade(road), place["id"], scene.land["key"])

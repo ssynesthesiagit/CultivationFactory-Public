@@ -440,6 +440,32 @@ def test_four_pieces_of_a_jade_tablet_teach_an_inheritance(play, monkeypatch):
     assert any(key in dao.versions() for key in arts.met(gm.Scene(world, who["party"], who["player"]).actor))
 
 
+def test_a_keepers_discovery_and_the_price_stay_with_them(play):
+    who, world = disciple(play)
+    one = world.thing(who["player"])
+    name, tale = next((k, row) for k, row in treasures.divine().items() if row["land"] == "empire" and row["layers"][0][:2] == ["teach", "hour"])
+    drawn = world.setting("bequests")
+    treasures.bequeath(world)
+    assert world.setting("bequests") == drawn
+    with world.saving():
+        item = next((key for key in drawn if world.thing(key)["name"] == name), None)
+        if item:
+            world.change(item, holder=one["place"])
+        else:
+            item = treasures.lay(world, treasures.made({"kind": "strange", "item_name": name}, origin=one["place"]), one["place"], "empire")
+    search = play.act(who, "THE PLACE", "You reach under the mat.", "NONE", text="I search under the mats.")
+    assert name in str(search["known"]) and tale["title"] not in str(search) and world.thing(item)["holder"] == one["place"]
+    picked = play.act(who, text=f"I pick up {name}.")
+    assert world.thing(item)["holder"] == one["id"] and name in picked["lines"][-1]["text"]
+    now = world.now
+    seen = play.act(who, "A question stirs.", text=f"I examine {name}.")
+    card = next(row for row in seen["you"]["items"] if row["id"] == item)
+    assert tale["layers"][0][2] in card["treasure"] and "one hour" in card["treasure"] and tale["maker"] not in str(seen) and world.now == now
+    seen = play.act(who, "You catch the motion.", text=f"I use {name}, working 1.")
+    assert world.now == now + gm.HOUR and seen["arts"]["lesson"] and tale["title"] not in str(seen)
+    assert tale["voice"] not in treasures.text(world.thing(item), one)
+
+
 def test_a_treasure_is_found_used_up_bought_and_left_by_the_dead(play, monkeypatch):
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
     who, world = disciple(play, merit=210, hurt=5)
@@ -451,7 +477,7 @@ def test_a_treasure_is_found_used_up_bought_and_left_by_the_dead(play, monkeypat
     assert "Hidden here" in play.asked[-2] and pill["name"] not in str(seen | {"standing": seen["standing"] | {"shelf": []}})  # another of the same kind is for sale
     seen = play.act(who, "THE PLACE", "Under the third mat lies a Nine-Breath Recovery Pill.", "NONE", text="I look under the mats.")
     assert "searches and finds it" in play.asked[-2] and not has(seen)
-    seen = play.act(who, "It fits into your palm.", "NONE", text="I pick up Nine-Breath Recovery Pill.")
+    seen = play.act(who, text="I pick up Nine-Breath Recovery Pill.")
     assert has(seen) == ["Nine-Breath Recovery Pill (2 left)"]
     swallow = lambda: play.act(who, "Nine-Breath Recovery Pill", "It is bitter.", "TIME | 1 minute\nHEAL | you | the pill\nGONE | recovery pill | swallowed", text="I swallow one of the pills.")
     with world.saving():
@@ -496,8 +522,8 @@ def test_a_treasure_is_found_used_up_bought_and_left_by_the_dead(play, monkeypat
     scene_is(play, who, 1)
     seen = play.act(who, "THE PLACE", f"The {pill['name']} lies underneath.", "NONE", text="I look under him.")
     assert has(seen) == [wonder["name"]]
-    play.act(who, "You lift the blade.", "NONE", text=f"I pick up {blade['name']}.")
-    seen = play.act(who, "You have it.", "NONE", text=f"I pick up {pill['name']}.")
+    play.act(who, text=f"I pick up {blade['name']}.")
+    seen = play.act(who, text=f"I pick up {pill['name']}.")
     assert set(has(seen)) == {wonder["name"], blade["name"], f"{pill['name']} (2 left)"} and seen["skip"]
 
 
