@@ -4305,6 +4305,22 @@ def on_damage_final(engine, target, pending, damage_type, source_id, source_acto
         engine._typed_pending_damage_type = previous
 
 
+def _reserve_reaction(engine, target, attacker, row, pending, reduced, source_actor_id):
+    """Keep the Reaction for a usable HP floor if even the expected reduction leaves a lethal hit."""
+    from .control_modes import ai_controlled
+    from .damage_allocation import lethal_threshold
+    from .damage_pipeline import replacement_allowed
+
+    if (reduced < target.current_hp or not _uses_reaction(row) or not ai_controlled(engine, target)
+            or lethal_threshold(engine, target, reduced, source_actor_id) < target.current_hp
+            or not replacement_allowed(engine, target, pending, source_actor_id)):
+        return False
+    return any(_uses_reaction(other) and any(e["type"] == "hold_at_1hp" for e in other["effects"])
+               and _can_trigger(engine, target, other) and _generic_affordable(engine, target, other)
+               and _damage_ok(engine, target, other, attacker, target) and _subject_ok(engine, target, attacker, other)
+               for other in _ordered_generic_rows(engine, target.entity_id, "drop_to_zero"))
+
+
 def _generic_damage_responses(engine: Any, target: Any, attacker: Any | None, pending: int, reaction_depth: int,
                               source_actor_id: str | None, damage_info: dict[str, Any], *, free_only: bool) -> tuple[int, bool]:
     """"When you take damage" rows: at most one that spends the Reaction, and every free one (each with its own
@@ -4324,6 +4340,8 @@ def _generic_damage_responses(engine: Any, target: Any, attacker: Any | None, pe
                 continue  # the owner's order: a more important reaction answers this damage
             budget: list = []
             reduced, rest = _generic_damage_reduction(engine, target, row, pending, budget=budget, attacker=attacker, source_actor_id=source_actor_id)
+            if _reserve_reaction(engine, target, attacker, row, pending, reduced, source_actor_id):
+                continue
             attacker_ids = (source_actor_id,) if source_actor_id else ()
             if not _consent(engine, row, target, "DAMAGE_APPLICATION", trigger={
                     "actor_id": source_actor_id, "target_id": target.entity_id, "damage_amount": pending}):
@@ -4487,6 +4505,10 @@ def _damage_window(engine: Any, target: Any, pending: int, reaction_depth: int, 
             continue
         if _outranked(engine, target, attacker, row, 2, damage_info):
             continue  # the owner's order: a more important reaction answers this damage
+        count, sides = _dice(row["dice"])
+        expected = row["bonus"] + count * (sides + 1) // 2
+        if _reserve_reaction(engine, target, attacker, row, pending, pending - expected, source_actor_id):
+            continue
         attacker_ids = (source_actor_id,) if source_actor_id else ()
         if not _consent(engine, row, target, "DAMAGE_APPLICATION", trigger={
                 "actor_id": source_actor_id, "target_id": target.entity_id,
@@ -4501,7 +4523,6 @@ def _damage_window(engine: Any, target: Any, pending: int, reaction_depth: int, 
                 if not reaction_completed(engine, target, row["feature_id"]):
                     continue
             spend_reaction(engine, target, row)
-            count, sides = _dice(row["dice"])
             reduction = row["bonus"]
             if count and sides:
                 roll = engine.roller.roll(DiceSpec(count=count, sides=sides, modifier=row["bonus"]), actor_id=target.entity_id,
@@ -4573,6 +4594,9 @@ def _soak(engine: Any, reactor: Any, target: Any, attacker: Any, row: dict[str, 
     count, die = soak_dice(engine, reactor, row)
     extra = int(guard.get("extra_dice") or 0) if guard else 0
     spend = max(1, min(row["max_spend"], available, math.ceil(pending / (count * (die + 1) / 2))))
+    expected = spend * count * (die + 1) // 2
+    if reactor is target and _reserve_reaction(engine, target, attacker, row, pending, pending - expected, source_actor_id):
+        return None
     from .alternative_payments import choose_spend
 
     spend = choose_spend(engine, row, reactor, "DAMAGE_APPLICATION", min(row["max_spend"], available), spend,
