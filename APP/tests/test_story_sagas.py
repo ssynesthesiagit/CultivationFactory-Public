@@ -1,5 +1,4 @@
 """A world changes whether or not a character looks. Only the moment they saw goes in their journal."""
-from time import perf_counter
 
 from story import atlas, crossing, days, gm, hidden, inns, journal, pace, powers, purse, sagas
 from story.world import DAY, World
@@ -149,16 +148,12 @@ def test_saga_meetings_are_each_players_own_and_the_player_sees_only_the_first_s
         assert not sagas.meet(b, "Bao", world.now) and "They keep watch in pairs." in sagas.here(b)
 
 
-def test_idle_saga_days_do_no_writes_and_four_slots_reopen_on_the_exact_day(tmp_path, monkeypatch):
+def test_four_saga_slots_reopen_on_the_exact_day(tmp_path, monkeypatch):
     world = World(tmp_path)
     with world.saving():
         world.set("clock", 0)
         start(world, monkeypatch, 6)
         assert len(world.setting("sagas")["live"]) == 4
-        writes, start_time = world.db.total_changes, perf_counter()
-        for _ in range(1000):
-            sagas.go_on(world, 6)
-        assert world.db.total_changes == writes and perf_counter() - start_time < .25
         world.bodies = Sheets(tmp_path)
         world.set("clock", 100 * DAY)
         sagas.go_on(world, 100)

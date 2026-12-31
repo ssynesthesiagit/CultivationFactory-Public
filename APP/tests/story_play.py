@@ -6,7 +6,7 @@ import pytest
 from combat import aspect_versions
 from creation.forging import PIECES
 from creation.ways import Ways
-from story import nearby, arts, atlas, beasts, body, calling, cores, creeds, danger, dao, days, delves, eyes, fight, gm, ground, heights, hidden, houses, insight, lives, meets, models, mortal, mysteries, own, pace, pictures, powers, realm, sagas, sect, slip, table, treasures, trial, webs
+from story import nearby, arts, atlas, beasts, body, calling, cores, creeds, danger, dao, days, delves, eyes, fight, gm, ground, heights, hidden, insight, lives, meets, models, mortal, mysteries, own, pace, pictures, powers, realm, sagas, sect, slip, table, treasures, trial, webs
 
 
 QI = "Qi Cultivation"  # the path that everybody walks here who wakes
@@ -176,6 +176,10 @@ def begun(*names):
 
 @pytest.fixture
 def play(tmp_path, monkeypatch):
+    return make_play(tmp_path, monkeypatch)
+
+
+def make_play(tmp_path, monkeypatch):
     """A table whose game master answers from a script: one passage, then its records, for each turn."""
     script, prompts, chosen = [], [], []
 
@@ -351,11 +355,6 @@ def disciple(play, aspect="Way of Air", learned=(), land="empire", party=None, *
     play.stage(who, ("GO", mortal.region(land)["standing"]["disciple"]["mat"]))
     play.act(who, "The dormitory.", "NONE", text="I sit for five minutes.")
     return who, world
-
-
-def every_house():
-    """By their keys, in every land its own and all the others."""
-    return [house for land in mortal.LANDS for house in (land, *houses.every(land))]
 
 
 def charts(world, who, land):

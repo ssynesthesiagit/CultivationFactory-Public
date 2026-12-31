@@ -113,7 +113,8 @@ def test_one_technique_waits_for_its_level(play, monkeypatch):
     """The harder technique must wait even when the first page is open."""
     who, world = disciple(play)
     scene = _scene(world, who)
-    source = next(iter(manuals.library.books().values()))
+    source = next(book for book in manuals.library.books().values() if book["cl"] == 1 and len(book["techniques"]) >= 2 and manuals.describe(book)["grade"] == 1)
+    monkeypatch.setattr(manuals, "subject", manuals.subject.__wrapped__)  # keep synthetic pages out of the shared cache
     pages = [dict(row, id=f"manual.test.{i}", cl=level) for i, (row, level) in enumerate(zip(source["techniques"], (1, 5)))]
     book = dict(source, id="manual.test", form="paper", techniques=pages, land="empire")
     monkeypatch.setitem(manuals.library.books(), book["id"], book)

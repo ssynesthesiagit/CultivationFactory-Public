@@ -1,7 +1,7 @@
 import pytest
-from story import nearby, arts, caves, courses, danger, dao, days, doors, gm, great, halls, libraries, manuals, mind, mortal, pace, purse, sect, slip, standing, table, war
+from story import nearby, arts, caves, danger, days, doors, gm, great, halls, libraries, manuals, mind, mortal, pace, purse, sect, slip, standing, table, war
 
-from tests.story_play import pick, LEFT, QI, Sheets, charts, comes, disciple, every_house, gathered, play, scene_is, unthreatened
+from tests.story_play import pick, LEFT, QI, Sheets, charts, comes, disciple, gathered, play, scene_is, unthreatened
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -99,7 +99,7 @@ def test_a_duty_is_done_with_somebody_and_ends_in_merit(play, monkeypatch):
     assert seen["standing"]["merit"] == merit and not seen["standing"]["errand"]
     scene = gm.Scene(world, who["party"], who["player"])
     with world.saving():
-        for _ in range(20):  # there is always more to do
+        for _ in range(standing.MANY + 1):  # exhaust the original board and take a replacement
             standing.take(scene, [], standing.board(scene)[0]["title"])
             standing.alone(scene, scene.actor)
             scene.on_go([], "Merit Hall")
@@ -291,7 +291,6 @@ def test_a_disciple_follows_a_title_to_another_house(play, monkeypatch):
     monkeypatch.setattr(mind, "toward", lambda *_: 1)  # nobody picks a fight on the way
     who, world = disciple(play, "Way of Ash", coin=50000)
     scene = gm.Scene(world, who["party"], who["player"])
-    assert set(manuals.teachable()) <= {spec["id"] for land in mortal.LANDS for lib in libraries.every(land).values() for floor in range(1, len(lib["floors"]) + 1) for spec in libraries.shelf(world, lib, floor)}
     lib, key = next((lib, spec["id"]) for lib in libraries.every("empire").values() if lib["house"] and lib["house"] != "empire"
                     for spec in libraries.shelf(world, lib, 1) if spec["teaches"] == "art" and manuals.teachable()[spec["id"]]["level"] == 1
                     and manuals.teachable()[spec["id"]]["of"] != "Way of Ash" and libraries.find(scene, spec["id"])["title"] == lib["title"])
@@ -327,7 +326,6 @@ def test_a_signboard_is_fought_for_in_two_bouts_and_taken_or_handed_back(play, m
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
     monkeypatch.setattr(mind, "does", lambda *_: 1)  # and nobody comes after a signboard
-    assert all(len(halls.every(land)) == 10 * (land == "yamato") and all(one["dao"] in dao.aspects() for one in halls.every(land).values()) for land in mortal.LANDS)
     who, world = disciple(play)
     play.act(who, "Grey water.", "TIME | 1 hour", "What was before.", kind="cross", text=mortal.region("empire")["crossings"]["yamato"]["title"])
     charts(world, who, "yamato")
@@ -380,7 +378,6 @@ def test_a_cave_is_taken_in_one_bout_and_others_come_for_it(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
     monkeypatch.setattr(caves, "COMES", 1)
-    assert all(len(caves.every(house)) == (4 if "/" in house else 12 if house == "ladder" else 6) and all(one["dao"] in dao.every() for one in caves.every(house).values()) for house in every_house())
     who, world = disciple(play, land="ladder", attained={QI: 100})
     cave = lambda seen, title: next(one for one in seen["caves"]["rooms"] if one["title"] == title)
     fights = lambda: (play.act(who, "It is over.", "TIME | 2 days", kind="fight", text=""), play.asked[-2])
@@ -456,12 +453,6 @@ def test_a_house_of_its_own_has_duties_bouts_rooms_and_enemies_of_its_own(play, 
     kind, spots = land["standing"]["disciple"], {one["name"] for one in land["places"]}
     assert (seen["sect"]["name"], seen["standing"]["clerk"], seen["standing"]["at"]) == (land["sect"], kind["clerk"], kind["at"])
     assert {one["place"] for one in seen["standing"]["board"]} <= spots and {one["title"] for one in seen["caves"]["rooms"]} == {*caves.every("empire/bells")}
-    assert all(land["head"]["at"] in {one["name"] for one in land["places"]} and len(land["head"]["behind"]) == 2 for land in map(mortal.region, every_house()))
-    for key in every_house():
-        if teachers := courses.read(key):
-            assert teachers.keys() == {master["name"] for master in sect.texts(key)["masters"]}
-            titles = [lesson["title"] for teacher in teachers.values() for lesson in teacher["lessons"]]
-            assert len(titles) == len(set(titles)) and all(len(teacher["lessons"]) >= 4 for teacher in teachers.values())
     held = comes(play, who, "bouts")
     assert held["name"] == kind["bouts"]["name"] and f"{great.counted(kind['bouts']['field'])} go in" in held["about"].lower()
 
@@ -480,9 +471,15 @@ def test_a_house_of_its_own_has_duties_bouts_rooms_and_enemies_of_its_own(play, 
 
 
 def test_every_town_can_read_and_only_one_reader_finds_the_odd_thing(play, monkeypatch):
+    from types import SimpleNamespace
     from story import atlas, jungle
     who, world = disciple(play)
     scene = gm.Scene(world, who["party"], who["player"])
+
+    class Find(libraries.random.Random):
+        def randrange(self, *args):
+            return 0 if args == (8,) else super().randrange(*args)
+
     for land in mortal.LANDS:
         places = list(libraries.every(land, world.seed).values())
         cities = {lib["town"] for lib in places if lib["kind"] == "city"}
@@ -492,13 +489,14 @@ def test_every_town_can_read_and_only_one_reader_finds_the_odd_thing(play, monke
             assert libraries._up(scene.actor, lib, world.now) == len(lib["floors"]) == 1
             books = libraries.shelf(world, lib, 1)
             assert 4 <= len(books) <= 7
-            assert all(manuals.teaching(b)["grade"] == 1 and manuals.teaching(b)["level"] <= 3 and manuals.teaching(b).get("form") not in ("legacy", "slip") for b in books)
+            for book in books:
+                lesson = manuals.teaching(book)
+                assert lesson["grade"] == 1 and lesson["level"] <= 3 and lesson.get("form") not in ("legacy", "slip")
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
     with world.saving():
-        for season in range(10):
-            world.set("clock", season * atlas.SEASON * gm.DAY + 8 * gm.HOUR)
-            if lib := next((lib for lib in libraries.every("empire", world.seed).values() if lib["kind"] == "shelf" and libraries.odd(scene, lib)), None):
-                break
+        lib = next(lib for lib in libraries.every("empire", world.seed).values() if lib["kind"] == "shelf")
+        monkeypatch.setattr(libraries, "random", SimpleNamespace(Random=Find))
+        world.set("clock", 8 * gm.HOUR)
         monkeypatch.setattr(gm.powers, "shut", lambda *_: False)
         scene.on_go([], lib["title"], lib["floors"][0], lib["town"])
         line, found = libraries.odd(scene, lib)

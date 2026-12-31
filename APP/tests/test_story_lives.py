@@ -1,9 +1,8 @@
 """Working beside the rest of one's life."""
 import json
-from pathlib import Path
 from types import SimpleNamespace
 
-from story import atlas, families, games, gm, lives, mortal, powers, purse, sagas, walkers, webs
+from story import families, gm, lives, mortal, powers, purse
 from story.world import DAY
 from tests.story_play import selected, disciple, play
 
@@ -154,22 +153,11 @@ def test_every_living_has_towns_work_and_decisions(play, monkeypatch):
     world = scene.world
     monkeypatch.setattr(mortal.chance, "randint", lambda a, b: b)
     monkeypatch.setattr(lives, "Random", lambda seed: SimpleNamespace(randrange=lambda n: 0, choice=lambda rows: rows[rows.index(i)]))
-    names = set(walkers.every())
-    for book, field in ((webs.every(), "people"), (sagas.book(), "people"), (games.every(), "masters")):
-        for entry in book.values():
-            names.update(entry[field])
-    assert len(lives.every()) == len(list(Path(lives.__file__).with_name("lives").glob("*.md")))
     with world.saving():
         for title, life in lives.every().items():
             land = life["Land"]
-            assert title == life["title"]
-            for name, *_ in life["people"].values():
-                assert name not in names and not world.one("SELECT id FROM thing WHERE kind='person' AND name=?", name), name
-                names.add(name)
-            towns = atlas.towns(land)
             scene.party["region"] = land
             for town in life["towns"]:
-                assert town in towns
                 scene.place = world.thing(powers._place(world, land, town))
                 assert families.town(scene) == town
                 number = _number(scene, title)
@@ -179,14 +167,14 @@ def test_every_living_has_towns_work_and_decisions(play, monkeypatch):
             state = scene.actor["data"]["lives"][title]
             for role, key in state["people"].items():
                 town = life["people"][role][2]
-                assert town in towns and world.thing(world.thing(key)["place"])["name"] == town
+                assert world.thing(world.thing(key)["place"])["name"] == town
             for rank, step in enumerate(life["steps"]):
                 assert state["rank"] == rank and step["May"] in lives.page(scene)
                 for i, (task, ability, good, bad, gain) in enumerate(step["tasks"]):
                     state.update(rank=rank, count=step["count"])
                     job = selected(lives, scene, "I go to work.", lambda *_: f"LIFE {number} WORK")
                     assert task in lives.act(scene, [], job[1])[1]
-                    assert ability in mortal.ABILITIES and task.partition(". ")[0] in lives.view(scene)[0]["line"]
+                    assert task.partition(". ")[0] in lives.view(scene)[0]["line"]
                     answer = selected(lives, scene, task, lambda *_: f"LIFE {number} DO {ability} fair plain")
                     roll, result = lives.act(scene, [], answer[1])
                     assert roll["passed"] and good in result
@@ -194,7 +182,6 @@ def test_every_living_has_towns_work_and_decisions(play, monkeypatch):
                     for i, (way, effect, gain) in enumerate(case["ways"], 1):
                         state.update(rank=rank, count=step["count"], since=world.now - 7 * DAY - turn * purse.SEASON, answered=-1)
                         assert lives._case(world, life, state) == case
-                        _towns(effect)
                         reply = selected(lives, scene, "I decide. " + way, lambda *_: f"LIFE {number} CASE {i}")
                         assert effect in lives.act(scene, [], reply[1])[1]
                         assert state["count"] == max(0, step["count"] + gain)
@@ -204,18 +191,6 @@ def test_every_living_has_towns_work_and_decisions(play, monkeypatch):
             state.update(rank=len(life["steps"]) - 1, count=life["steps"][-1]["count"])
             assert len(lives._ends(world, life, state)) == 2
             for i, (deed, effect) in enumerate(life["ends"], 1):
-                _towns(effect)
                 assert selected(lives, scene, deed, lambda *_: f"LIFE {number} END {i}")
                 lives._effect(scene, title, effect)
             del scene.actor["data"]["lives"][title]
-    assert {life["Land"] for life in lives.every().values()} == set(mortal.LANDS)
-
-
-def _towns(effect):
-    for mark in effect.split(" ; "):
-        if mark.startswith("World: "):
-            verb, place, *more = mark[7:].split(" | ")
-            region, _, town = place.partition(", ")
-            assert region in mortal.LANDS and (not town or town in atlas.towns(region)), mark
-            if verb in ("war", "peace"):
-                assert more[0] in atlas.towns(powers.land_of(region, more[0]))

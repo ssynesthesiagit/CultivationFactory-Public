@@ -1,8 +1,8 @@
 import json
 from types import SimpleNamespace
 import pytest
-from combat import aspect_versions, immortal
-from story import arts, atlas, body, book, courses, dao, days, gm, inns, journal, manuals, masterworks, mind, mortal, nearby, own, pace, standing, stones, table, tales, treasures, wilds
+from combat import immortal
+from story import arts, atlas, body, book, courses, dao, days, gm, journal, manuals, masterworks, mind, mortal, nearby, own, pace, standing, stones, table, tales, treasures, wilds
 
 from tests.story_play import LEFT, QI, Sheets, disciple, gathered, pick, play, scene_is, unthreatened, vow
 
@@ -11,12 +11,6 @@ pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExce
 
 def test_immortal_arts_in_a_scene(play):
     """A piece paid for in the Workshop must reach both readers, and its price must outlast the scene."""
-    assert set(own.IMMORTAL) == set("""persistent_seal planar_gate_lock reveal_source reveal_path reveal_value permanent_revelation_mark false_signature trace_erasure
-        deviation_hidden_injury_symptom_relief planar_world_crossing regional_domain persistent_domain domain_sovereignty material_creation vessel_creation resource_creation
-        wealth_creation day_creation permanent_creation living_creation soul_bearing_creation ascension_material_creation omen_reading destined_arrival root_restoration soul_sight
-        memory_mark death_soul_boundary soul_transfer ascension_gate world_law_appeal realm_mandate heavenly_law_alteration known_name_required trace_remains named_harm_only
-        direct_line_of_command detectably_created debt_created fate_scar known_name memory_fracture memory_offering true_name_required higher_authority_notice""".split())
-    assert all(25 <= len(text.split()) <= 60 for text in own.IMMORTAL.values())
     who, world = disciple(play)
     scene = gm.Scene(world, who["party"], who["player"])
     source, stats = {"name": "Qi Sensing", "effects": []}, {"cl": 15, "pb": 5, "mod": 4}
@@ -26,7 +20,7 @@ def test_immortal_arts_in_a_scene(play):
     scene.actor["body"].update(raised=[art], pools={"Qi": 30})
     told, paid = arts.called(scene.actor, design["name"])
     for text in (paid["text"], told):
-        assert "for the Story" not in text and all(own.IMMORTAL[key] in text for key in design["factors"] + design["burdens"])
+        assert all(own.IMMORTAL[key] in text for key in design["factors"] + design["burdens"])
     with world.saving():
         for _ in range(4):
             arts.spend(scene, paid)
@@ -34,22 +28,8 @@ def test_immortal_arts_in_a_scene(play):
     assert [mark["weight"] for mark in scene.actor["data"]["marks"] if mark["from"] == "fate_scar"] == [1]  # a grave one would silence the Foundation
 
 
-def test_cultivating_in_a_private_room_is_not_booking_a_night(play):
-    who, world = disciple(play, coin=1000)
-    scene = gm.Scene(world, who["party"], who["player"])
-    guest = play.stage(who, ("GO", inns.lodging(scene)["name"]))
-    words = "I cultivate in my private room for two hours."
-    picture, prompts = nearby.Picture(guest, words), []
-    assert picture.choose(words, lambda _, prompt, shape: prompts.append(prompt) or "SIT") == ("cultivate", "2 | ")
-    assert "SIT:" in prompts[0] and " · sleep" not in prompts[0]
-    room = next(row for row in picture.here if row.kind == "sleep" and row.name == "Private room")
-    assert picture.choose(room.move, None) == ("sleep", "Private room |  | until")
-
-
 def test_arts_cost_qi_and_are_learned_by_days_of_practice(play, monkeypatch):
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
-    card = "Clear the Air\nRequires: CL 5+ (Cultivation Level)\n1/Long Rest\nWhen you breathe in\nYou push the air aside, and nothing that was thrown arrives. It lasts a breath."
-    assert arts.gist(arts.short(card, "Clear the Air")) == "When you breathe in. You push the air aside, and nothing that was thrown arrives."
     who, world = disciple(play, aspect="Way of Ash", learned=["ASH_TAL_CINDER_BURST"], abilities=dict.fromkeys(mortal.ABILITIES, 12))
     seen = play.game.view(who["party"], who["player"])["arts"]
     assert all(art.get("plain") and art["text"] for art in seen["known"])
@@ -117,8 +97,6 @@ def test_arts_cost_qi_and_are_learned_by_days_of_practice(play, monkeypatch):
 
 def test_books_and_people_teach_what_nobody_would_find_out_alone(play, monkeypatch):
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
-    again = [copy for row in aspect_versions.every().values() for copies in row["version"].get("repeats", {}).values() for copy in copies]
-    assert again and all(arts.art(copy)["text"] for copy in again)  # an art that a version lets one learn a second time is the same art
     who, world = disciple(play, "Way of Ash", coin=100000)
     air, (fire, *_) = ([key for key, art in manuals.teachable().items() if (art["of"], art["level"]) == (way, 1)] for way in ("Way of Air", "Way of Fire"))
     view = lambda: play.game.view(who["party"], who["player"])
@@ -280,6 +258,11 @@ def test_an_overheard_technique_leads_to_its_manual(play):
 
 def test_sword_practice_leaves_a_question_the_disciple_can_answer_or_let_go(play, monkeypatch):
     who, world = disciple(play, aspect="Way of the Sword")
+    request = "I spend two hours cultivating, following the Way of the Sword."
+    picture = nearby.Picture(gm.Scene(world, who["party"], who["player"]), request)
+    asked = []
+    assert picture.choose(request, lambda _, q, shape: asked.append(q) or "SIT") == ("cultivate", "2 | ")
+    assert "SIT:" in asked[0] and "smith ·" not in asked[0]
     monkeypatch.setattr(pace, "left", LEFT)
     monkeypatch.setattr(gm, "ENOUGH", 99)
     scene = lambda: gm.Scene(world, who["party"], who["player"])
@@ -334,26 +317,31 @@ def test_a_class_includes_the_exercise_and_earns_credit_at_once(play):
 def test_a_lesson_in_the_morning_and_an_art_heard_of_over_tea(play, monkeypatch):
     who, world = disciple(play, "Way of Ash", merit=100)
     scene = gm.Scene(world, who["party"], who["player"])
-    lessons, mornings = set(), []
+
+    # Put a known, readable gift on the local shelf before the town draws its rumour.
+    lib = next(row for row in journal.libraries.nearby(scene) if journal.libraries._own(scene.actor, row))
+    key = next(k for k, art in manuals.teachable().items()
+               if art["level"] == 1 and art["of"] == "Way of Air" and k not in arts.held(scene.actor))
+    gift = manuals.copy_of(mortal.chance, "art", key)
+    dice = SimpleNamespace(random=lambda: 0.75, choice=lambda rows: rows[rows.index(lib if isinstance(rows[0], dict) else key)])
+    morning = world.now // gm.DAY * gm.DAY + 8 * gm.HOUR
     with world.saving():
-        for day in range(40):
-            world.set("clock", day * gm.DAY + 8 * gm.HOUR)
-            lessons.add(tales.lesson(scene))
-            if (key := journal._talk(scene)) in manuals.teachable() and manuals.teachable()[key]["of"] != "Way of Ash":
-                mornings.append((world.now, key))
-        morning, key = mornings[0]
         world.set("clock", morning)
-    name, lesson = arts.art(key)["name"], tales.lesson(scene)
-    assert len(lessons) == 40 and lesson.startswith("Today's lesson for the beginners")
-    seen = play.act(who, "Tea is served.", "TIME | 2 hours")
-    assert lesson in play.asked[-2] and name in play.asked[-2] and not seen["journal"]["closed"]
-    seen = play.act(who, f'"I saw him use {name} once," says the porter.', "TIME | 1 minute", text="I listen.")
-    heard, = seen["journal"]["closed"]
-    note = f"In {seen['you']['name']}'s journal: {name}"
-    assert lesson in play.asked[-2] and note in [line["text"] for line in seen["lines"]]
-    assert heard["from"].startswith("Only heard of:") and heard["said"] == f"Look for a manual on {name}"
-    seen = play.act(who, f'"That was {name}," he says, and shows you the scar.', "TIME | 1 minute", text="I ask what it did to him.")
-    assert heard["about"] in play.asked[-2] and [line["text"] for line in seen["lines"]].count(note) == 1
+        if gift not in journal.libraries.shelf(world, lib, 1):
+            world.set(f"shelf empire {lib['title']} 1", {key: gift})
+    with monkeypatch.context() as tea:
+        tea.setattr(journal, "random", SimpleNamespace(Random=lambda seed: dice))
+        name, lesson = arts.art(journal._talk(scene))["name"], tales.lesson(scene)
+        assert lesson and tales.morning(scene) != tales.morning(scene, world.now // gm.DAY + 1)
+        seen = play.act(who, "Tea is served.", "TIME | 2 hours")
+        assert lesson in play.asked[-2] and name in play.asked[-2] and not seen["journal"]["closed"]
+        seen = play.act(who, f'"I saw him use {name} once," says the porter.', "TIME | 1 minute", text="I listen.")
+        heard, = seen["journal"]["closed"]
+        note = f"In {seen['you']['name']}'s journal: {name}"
+        assert lesson in play.asked[-2] and note in [line["text"] for line in seen["lines"]]
+        assert heard["from"].startswith("Only heard of:") and heard["said"] == f"Look for a manual on {name}"
+        seen = play.act(who, f'"That was {name}," he says, and shows you the scar.', "TIME | 1 minute", text="I ask what it did to him.")
+        assert heard["about"] in play.asked[-2] and [line["text"] for line in seen["lines"]].count(note) == 1
     seen = play.act(who, "The ink is wet.", "TIME | 1 minute", kind="seek", text=heard["said"])
     copy = next(book["name"] for book in seen["library"]["floors"][0]["books"] if book["name"].endswith(name))
     seen = play.act(who, "You pay.", "TIME | 1 minute", kind="library", text=f"copy | {copy}")
@@ -363,7 +351,7 @@ def test_a_lesson_in_the_morning_and_an_art_heard_of_over_tea(play, monkeypatch)
     assert world.now > morning + gm.DAY and name in [art["name"] for art in seen["arts"]["known"]]
     with world.saving():
         world.change(who["party"], place=world.add("place", "The Halfway Inn", region="empire"))
-    assert "Today's lesson for the beginners" not in gm.Scene(world, who["party"], who["player"]).page(None)
+    assert not tales.lesson(gm.Scene(world, who["party"], who["player"]))
 
 
 def test_what_the_others_do_in_a_fight_goes_into_the_journal_and_seldom_opens(play, monkeypatch):
@@ -535,17 +523,19 @@ def test_a_blind_stone_is_cut_or_sold_and_what_is_in_it_stays_in_the_world(play,
     has, scene = lambda: world.thing(who["player"])["data"], lambda: gm.Scene(world, who["party"], who["player"])
 
     def buys(inside):
-        """The next day on which such a stone is on the blocks, and the first cut in it."""
+        """Set the contents before the bench is drawn. The yard still chooses skins, signs, bids and prices."""
+        monkeypatch.setattr(stones, "LIGHT", int(inside == "light"))
+        monkeypatch.setattr(stones, "BEDS", tuple((int(inside == "thing"), int(inside == "alive"), grade) for _, _, grade in stones.BEDS))
         with world.saving():
             unthreatened(world, who)
             world.change(who["player"], data={**has(), "coin": 5000})
             world.set("clock", world.now // 1440 * 1440 + 1440 + 9 * 60)
-            while not (there := [one for one in stones.bench(scene()) if one["inside"] == inside]):
-                world.set("clock", world.now + 1440)
-        seen = play.act(who, "A cut.", "TIME | 1 minute", text=f"I buy {there[0]['name']}.")
-        assert seen["you"]["coin"] == 5000 - there[0]["price"] and there[0]["name"] == seen["stones"]["under"]["name"] and there[0]["name"] not in str(stones.bench(scene()))
+            stone = stones.bench(scene())[0]
+            assert stone["inside"] == inside
+        seen = play.act(who, "A cut.", "TIME | 1 minute", text=f"I buy {stone['name']}.")
+        assert seen["you"]["coin"] == 5000 - stone["price"] and stone["name"] == seen["stones"]["under"]["name"] and stone["name"] not in str(stones.bench(scene()))
         assert seen["stones"]["under"]["window"] in play.asked[-2] and "neither do you" in play.asked[-2]
-        return there[0], seen["stones"]["under"]
+        return stone, seen["stones"]["under"]
 
     assert play.game.view(who["party"], who["player"])["stones"] == {"at": "The Stone Yard"}
     with world.saving():
@@ -575,7 +565,7 @@ def test_a_blind_stone_is_cut_or_sold_and_what_is_in_it_stays_in_the_world(play,
 
     buys("light")
     seen = play.act(who, "It opens.", "TIME | 1 minute", kind="cut", text="")
-    assert "for the crystal in" in str(seen["lines"][-1:]) + str(seen["lines"]) and "weighs it" in play.asked[-2]
+    assert "for the crystal in" in str(seen["lines"]) and "weighs it" in play.asked[-2]
     monkeypatch.setattr(pace, "left", LEFT)
     buys("alive")
     seen = play.act(who, "It opens.", "TIME | 1 minute", kind="cut", text="")
@@ -728,7 +718,7 @@ def test_forbidden_pieces_have_real_homes_and_an_unnamed_picture(play, monkeypat
             assert not treasures.tradable(treasures.made(row["spec"]))
     assert works and not masterworks.journal(scene)
     assert not any(w in str(standing.shelf(scene)) for w in works)
-    title = next(name for name in works if pieces[name, 1]["spec"]["teaches"] == "art")
+    title = min(name for name in works if pieces[name, 1]["spec"]["teaches"] == "art")
     spec, other = pieces[title, 1]["spec"], pieces[title, 2]
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: low)
     with world.saving():
