@@ -225,7 +225,7 @@ class SeatRunner:
                 temporary.replace(path)
             self._plans.pop(mid, None)
         choice = "LOCAL_AUTO" if control == "AI" else control
-        self.table.remember_player(actor_id, "MODEL:" + provider_id if control == "MODEL" else choice)
+        self.table.remember_player(mid, actor_id, "MODEL:" + provider_id if control == "MODEL" else choice)
         self._publish_status(mid)
         # No model I/O here, even when enabling a seat during a pending reaction.
         self.table.state(mid)

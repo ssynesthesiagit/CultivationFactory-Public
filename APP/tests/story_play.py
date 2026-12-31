@@ -126,6 +126,9 @@ class Sheets:
 
     # Fights: how the next one goes is set by the test
 
+    def prepare_dungeon(self, plan):
+        pass
+
     def outfit(self, world, person):
         pass
 

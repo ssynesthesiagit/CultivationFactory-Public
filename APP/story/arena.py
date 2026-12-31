@@ -18,7 +18,7 @@ from combat.factory_compiler import USES, is_per_target, printed_limit
 from combat.fight_rules import start
 from combat.gate5_service import FACTORY_ACTOR_PREFIX, CombatService, CombatServiceError
 from combat.land import make_map
-from combat.tabletop import MAP_PREFIX
+from combat.tabletop import MAP_PREFIX, to_battlefield
 from combat.tabletop_service import TabletopService
 from . import arts, fight, mortal
 
@@ -56,15 +56,25 @@ def begin(combat: CombatService, sides: list[list[dict]], ground: dict, how: dic
             starts.setdefault(actor(one), {}).setdefault("cp", {}).update(used)
     maps = combat.tabletop_maps
     light, lamps = fight.LIGHTS.get(how.get("light"), (None, {}))
-    land = maps.save(make_map(ground["plan"] | lamps, ground["seed"]))["map_id"]
+    board = make_map(ground["plan"] | lamps, ground["seed"])
+    land = None
+    if "dungeon_style" in ground["plan"]:
+        field = to_battlefield(board)
+        field["tabletop"]["dungeon_tokens"] = {actor(one): one["data"]["dungeon_token"]
+                                                for one in everybody.values() if "dungeon_token" in one["data"]}
+        site = {"battlefield": field}
+    else:
+        land = maps.save(board)["map_id"]
+        site = {"arena_id": MAP_PREFIX + land}
     try:
         match = start(combat, fight_rules=how.get("fight_rules", []),
-            project_ids=[one["data"]["project"] for one in ours], opponent_actor_ids=[actor(one) for one in foes], neutral_actor_ids=[actor(one) for one in sum(aside, [])], arena_id=MAP_PREFIX + land, light=light, display_name=f"{ours[0]['name']} and {foes[0]['name']}",
+            project_ids=[one["data"]["project"] for one in ours], opponent_actor_ids=[actor(one) for one in foes], neutral_actor_ids=[actor(one) for one in sum(aside, [])], **site, light=light, display_name=f"{ours[0]['name']} and {foes[0]['name']}",
             starts=starts, control_modes={actor(one): "MANUAL" for one in played if by_hand}, surprised=[actor(everybody[each]) for each in how.get("caught", ())],
             turns={actor(everybody[int(who)]): {"team": TEAMS[to], "when": actor(everybody[whom])} for who, (to, whom) in how.get("turns", {}).items()}, computer_skill={actor(one): skill(one) for one in everybody.values()},
             more_fights=True, computer_players={actor(one): TACTICS if one["data"].get("crowd") else HEART for one in everybody.values()})["match_id"]
     finally:
-        maps.delete(land)
+        if land:
+            maps.delete(land)
     combat.controller.canon(match, {one["data"]["project"]: one["data"].get("pages", []) for one in everybody.values()})
     return match
 

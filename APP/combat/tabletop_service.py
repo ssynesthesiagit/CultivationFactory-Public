@@ -1029,6 +1029,10 @@ class TabletopService:
                                 if row.get('information') or row.get('information_text')}
         remembered = (self._remembered_in_match(match_id, engine, fog, fog_view, fog_actor_ids, presentation,
                                                 remembered_ids) if engine is not None else None)
+        section = self._map_section(match_id)
+        guests = (section or {}).get("dungeon_tokens")
+        if guests:
+            section = {k: v for k, v in section.items() if k != "dungeon_tokens"}
         return {
             "schema": "TianxiaTabletopState.v1",
             "match_id": match_id,
@@ -1040,7 +1044,7 @@ class TabletopService:
             **({"remembered_in_match": remembered}
                if remembered is not None else {}),
             **({"summary": self._fight_summary(match_id, engine)} if presentation.get("terminal") else {}),
-            "map": self._map_section(match_id),
+            "map": section,
             "terrain_occlusion_policy": engine.grid.occluder_policy if engine is not None else 'cell-v1',
             # What every ground material and named terrain is called and what it does, in plain
             # words (combat/ground_text.py). The
@@ -1080,7 +1084,7 @@ class TabletopService:
             # creature from its kind's pool.
             "tokens": {**(self._summon_tokens(match_id, engine) if engine is not None else {}),
                        **self._tokens_for([str(actor.get("entity_id")) for actor in (presentation.get("actors") or [])
-                                           if isinstance(actor, dict)])},
+                                           if isinstance(actor, dict)], guests)},
             "last_sequence": journal_feed.last_sequence(self._match_dir(match_id)),
         }
 
@@ -1810,6 +1814,14 @@ class TabletopService:
                 continue
             kind = group.rsplit(".", 1)[-1]  # "mount.warhorse" / "beast0.wolf" -> creature kind
             found = self._summon_token_pool(kind)
+            if not found or found[0] == self.GENERIC_SUMMON_KIND:
+                from . import summons
+                if kind in creatures.beast.ANIMALS:
+                    out[actor.entity_id] = creatures._picture(kind)
+                    continue
+                source = summons.rules()["sources"].get(summon.get("source"), {})
+                if "creature" in source:
+                    found = self._summon_token_pool(source["creature"])
             if not found:
                 continue
             folder, pool = found
@@ -2212,7 +2224,10 @@ class TabletopService:
         return self.act(match_id, candidate_id, decision_id, state_version, after, reactions,
                         source=None, movement_path=waypoints, movement_mode=movement_mode, actor_id=actor_id, defer_menu=defer_menu, menu_read=menu_read)
 
-    def remember_player(self, actor_id, choice):
+    def remember_player(self, match_id, actor_id, choice):
+        from .daoheart.controller import PAST
+        if (self._match_dir(match_id) / PAST).is_file():
+            return
         # Only Factory fighters have character settings. Guests exist just for this bout.
         pid = actor_id.removeprefix(FACTORY_PREFIX)
         if pid != actor_id and not pid.startswith("guest-") and FIGHTER_ID.fullmatch(pid):
@@ -2228,7 +2243,7 @@ class TabletopService:
         edit; the execution binding sees its changed durable input revision.
         """
         result = self.combat.set_controller_mode(match_id, **kwargs)
-        self.remember_player(kwargs["actor_id"], kwargs["controller_mode"])
+        self.remember_player(match_id, kwargs["actor_id"], kwargs["controller_mode"])
         fight_stream.publish_changed(match_id)
         return result
 
@@ -3379,14 +3394,14 @@ class TabletopService:
         urls = self._tokens_for([FACTORY_PREFIX + project_id for project_id in project_ids])
         return {actor_id[len(FACTORY_PREFIX):]: url for actor_id, url in urls.items()}
 
-    def _tokens_for(self, actor_ids: list[str]) -> dict[str, str]:
+    def _tokens_for(self, actor_ids: list[str], guests: dict[str, str] | None = None) -> dict[str, str]:
         store, out = self._token_store(), {}
         for actor_id in actor_ids:
             project_id = actor_id[len(FACTORY_PREFIX):] if actor_id.startswith(FACTORY_PREFIX) else ""
             of_its_kind = creatures.picture(project_id)
             if of_its_kind or project_id and "." not in project_id:
                 try:
-                    url = store.url(project_id)
+                    url = store.url(guests.get(actor_id, project_id) if guests else project_id)
                 except TabletopError:
                     url = None
                 if url := url or of_its_kind:
