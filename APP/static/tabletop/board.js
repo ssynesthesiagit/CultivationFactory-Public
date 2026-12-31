@@ -1156,7 +1156,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   // until the player zooms, pans or centres the view themselves.
   let fitted = false, pane = {width: 0, height: 0};
   const measure = () => { const {width, height} = viewport.getBoundingClientRect(); pane = {width, height}; };
-  if (globalThis.ResizeObserver) new ResizeObserver(() => { measure(); if (fitted) fit(); else showView(view); }).observe(viewport);
+  if (globalThis.ResizeObserver) new ResizeObserver(() => { measure(); if (fitted) fit(fitted); else showView(view); }).observe(viewport);
 
   function zoomBy(factor, clientX, clientY) {
     fitted = false;
@@ -1170,14 +1170,26 @@ export function createBoard(viewport, handlers = {}, options = {}) {
     applyView();
   }
 
-  function fit() {
-    fitted = true;
+  function fit({x = 0, y = 0, width = map.width, height = map.height} = {}) {
+    fitted = {x, y, width, height};
     const rect = viewport.getBoundingClientRect();
-    const zoom = clampZoom(Math.min(rect.width / (map.width * CELL), rect.height / (map.height * CELL)) * 0.96);
+    const zoom = clampZoom(Math.min(rect.width / (width * CELL), rect.height / (height * CELL)) * 0.96);
     view.zoom = zoom;
-    view.x = (rect.width - map.width * CELL * zoom) / 2;
-    view.y = (rect.height - map.height * CELL * zoom) / 2;
+    view.x = rect.width / 2 - (x + width / 2) * CELL * zoom;
+    view.y = rect.height / 2 - (y + height / 2) * CELL * zoom;
     applyView();
+  }
+
+  function frameFighters() {
+    const visible = [...tokens.values()].map(t => t.data).filter(t => !t.hidden && !t.object && !t.item);
+    if (!visible.length) return fit();
+    const bounds = (axis, size, limit) => [
+      Math.max(0, Math.min(...visible.map(t => t[axis])) - 4),
+      Math.min(limit, Math.max(...visible.map(t => t[axis] + t[size])) + 4),
+    ];
+    const [x, right] = bounds("x", "size", map.width);
+    const [y, bottom] = bounds("y", "height", map.height);
+    fit({x, y, width: right - x, height: bottom - y});
   }
 
   function centerOn(x, y) {
@@ -1331,7 +1343,7 @@ export function createBoard(viewport, handlers = {}, options = {}) {
   applyView();
   return {
     element: board, viewport, setMap, setTokens, setRoofView, closeHoverCard, setZones, setRulesOverlay, setMovementExplanation, animateMove, recall, setHighlights, setFog, setLight, setRemembered, showTip, hideTip, zonesAt, blockersAt, thingAt, strikes, glide, floatText, setDraft,
-    wipe: scene.wipe, firstMap: scene.first, zoomBy, panBy, fit, centerOn, cellAt, heightAtCell, get view() { return {...view}; }, get map() { return map; }, get roofs() { return roofFades; },  // how much each painted roof covers now, 0 to 1
+    wipe: scene.wipe, firstMap: scene.first, zoomBy, panBy, fit, frameFighters, centerOn, cellAt, heightAtCell, get view() { return {...view}; }, get map() { return map; }, get roofs() { return roofFades; },  // how much each painted roof covers now, 0 to 1
     tokenNode: id => tokens.get(id)?.node,
   };
 }

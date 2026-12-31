@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from .nature import chambers
+from .nature import chambers, extend_banks
 from .parts import BUSY, PROPS, centre, corner, corners, fields, grow, hazards, heaps, house, huts, inside, lamps, patches, planks, road, shores, walkway
 from .rooms import furnish
 from .shapes import away, blob, normals, rectangle, ribbon, smooth, trace
@@ -60,7 +60,7 @@ def slope(s, row):
     path = lambda k: line(k + 1, -2.1 if k < count - 1 else -1.8)
     at = lambda k, x: (x, level(k + 1)(x) - (2.1 if k < count - 1 else 1.8))
     a, b = (count - 1) // 2, count // 2
-    s.starts, s.middle = [at(a, 4.5), at(b, w - 4.5)], (w / 2, h / 2)
+    s.starts, s.middle = [at(a, s.left), at(b, s.right)], (w / 2, h / 2)
     stairs = {}
     for k in range(1, count):
         n = 2 if w < 40 else 3
@@ -123,12 +123,12 @@ def rings(s, row):
     within, cx, cy = row.get("start") == "floor", w / 2, h / 2
     bow = row["bow"]
     loop = lambda rx, ry: smooth([(cx + math.copysign(abs(math.cos(a)) ** bow, math.cos(a)) * rx, cy + math.copysign(abs(math.sin(a)) ** bow, math.sin(a)) * ry) for a in (math.tau * k / 32 for k in range(32))], .5, closed=True)
-    wide, high = (w / 2 - 5.4, h / 2 - 4.6) if within else (w / 2 - 8.6, h / 2 - 3.8)
+    wide, high = (s.span / 2 - 5.4, h / 2 - 4.6) if within else (s.span / 2 - 8.6, h / 2 - 3.8)
     wide *= row.get("wide", 1)
     count = 1 if within else 2 if h < 38 else 3
     radii = [(wide - 3.3 * k, high - 2.9 * k) for k in range(count) if high - 2.9 * k > 2.4]
     s.middle = (cx, cy)
-    s.starts = [(cx - wide + 3.6, cy), (cx + wide - 3.6, cy)] if within else [(4.5, cy), (w - 4.5, cy)]
+    s.starts = [(cx - wide + 3.6, cy), (cx + wide - 3.6, cy)] if within else [(s.left, cy), (s.right, cy)]
     reach = DATA["centres"][plan["centre"]]["reach"]
     if within:
         off = min(high - 1.8, reach + 1.6)
@@ -290,7 +290,7 @@ def canals(s):
     lines = [0, *ys, h]
     home = max(range(len(lines) - 1), key=lambda k: lines[k + 1] - lines[k])
     mid = [(a + b) / 2 for a, b in zip(lines, lines[1:])]
-    s.starts, s.middle = [(4.5, mid[home]), (w - 4.5, mid[home])], (w / 2, mid[home])
+    s.starts, s.middle = [(s.left, mid[home]), (s.right, mid[home])], (w / 2, mid[home])
     bridges, big = [], lines[home + 1] - lines[home] > 14   # a wide row of blocks has two streets
     streets = [(k, y) for k, y in enumerate(mid) if k != home or not big] + ([(home, mid[home] + side * (lines[home + 1] - lines[home]) * .27) for side in (-1, 1)] if big else [])
     for k, y in streets:
@@ -355,9 +355,9 @@ def basin(s):
     rng, w, h, plan, place = s.rng, s.w, s.h, s.plan, s.place
     out, deep = max(4, w * .08), place["canals"]["wide"] / 2
     cx, cy = w * rng.uniform(.45, .55), h * rng.uniform(.45, .55)
-    rx, ry = w * rng.uniform(.23, .28), h * {"open": .28, "mixed": .26, "tight": .23}[plan["space"]]
+    rx, ry = s.span * rng.uniform(.23, .28), h * {"open": .28, "mixed": .26, "tight": .23}[plan["space"]]
     ix, iy = max(3.2, rx * .3), max(2.6, ry * .42)
-    s.starts, s.middle = [(4.5, cy), (w - 4.5, cy)], (cx, cy)
+    s.starts, s.middle = [(s.left, cy), (s.right, cy)], (cx, cy)
     turn = rng.choice((-1, 1))
     canals = [(cx + turn * rx * rng.uniform(.45, .7), -1), (cx - turn * rx * rng.uniform(.45, .7), 1)]
     west, east, north, south = cx - rx - 3, cx + rx + 3, cy - ry - 3, cy + ry + 3
@@ -549,7 +549,7 @@ def ledges(s):
             spots[k][1] = (wall + h) / 2
     else:
         for k in (0, 1):
-            spots[k][2:] = [w * .17, h * .9]
+            spots[k][2:] = [s.span * .17, h * .9]
         for spot in spots[2:]:
             spot[2:] = spot[2] * .72, spot[3] * .8
     for i in (0, 1):
@@ -570,8 +570,9 @@ def ledges(s):
             ends = [line[0] if links[k][0] == i else line[-1] for k, line in enumerate(walk) if i in links[k]]
             s.lane([(spots[i][0], min(y for _, y in ends)), (spots[i][0], max(y for _, y in ends))], 2.6)
     s.begin(2.6)
+    extend_banks(s, spots)
     rock = lambda x, y: max([(1 - math.hypot((x - u) / a, (y - v) / b)) * min(a, b) for k, (u, v, a, b) in enumerate(spots) if k not in decks and (k > 1 or row["cliff"])]
-                            + ([w * .24 - min(x, w - x)] if not row["cliff"] else [])) + (noise.at(x, y, 4) - .5) * 3
+                            + ([s.margin + s.span * .24 - min(x, w - x)] if not row["cliff"] else [])) + (noise.at(x, y, 4) - .5) * 3
     s.ground(s.floor, area=rectangle(-1, -1, w + 1, h + 1), terrain=s.under, bit=WATER)
     land = s.pick(s.place["land"])
     for loop, hole in trace(lambda x, y: rock(x, y) + .7, w, h):

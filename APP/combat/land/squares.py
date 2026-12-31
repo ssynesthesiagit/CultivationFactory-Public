@@ -22,10 +22,10 @@ def ranks(s):
     commander's tent, tents in straight ranks along them, and a drill ground in one quarter."""
     rng, plan, w, h = s.rng, s.plan, s.w, s.h
     out = rng.choice((-1, 1))   # the side where a way leads round the rampart
-    x0, x1 = 8.5, w - 8.5
+    x0, x1 = s.left + 4, s.right - 4
     y0, y1 = (4.5, h - 1.5) if out < 0 else (1.5, h - 4.5)
     cx, cy = round(w / 2 + rng.uniform(-3, 3)) + .5, round((y0 + y1) / 2) + .5
-    s.starts, s.middle = [(4.5, cy), (w - 4.5, cy)], (cx, cy)
+    s.starts, s.middle = [(s.left, cy), (s.right, cy)], (cx, cy)
     reach = DATA["centres"][plan["centre"]]["reach"] if plan["centre"] != "none" else 0
     far = y0 if out < 0 else y1
     for side in (-1, 1):

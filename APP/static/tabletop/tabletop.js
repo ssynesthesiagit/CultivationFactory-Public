@@ -662,7 +662,7 @@ function render(state, {fit = false} = {}) {
     board.setMap(map);
     app.mapKey = key;
     app.explored = new Uint8Array(map.width * map.height);
-    if (fit) requestAnimationFrame(() => phone.on ? phone.frame() : board.fit());
+    if (fit) requestAnimationFrame(() => phone.on ? phone.frame() : board.frameFighters());
   }
   // Ambient changes redraw in place without resetting explored fog or the view.
   if (map.ambient?.time_of_day !== board.map?.ambient?.time_of_day) board.setMap(map);

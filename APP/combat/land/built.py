@@ -21,7 +21,7 @@ def town(s):
     step = rng.choice((-2, -1, 1, 2)) if s.w > 40 else 0   # the street has a kink, so it is never one straight line
     bend = s.w * rng.uniform(.4, .6)
     level = lambda x: mid + (step if x > bend else 0)
-    s.starts = [(4.2, level(0)), (s.w - 4.2, level(s.w))]
+    s.starts = [(s.left, level(0)), (s.right, level(s.w))]
     s.middle = (s.w / 2 + rng.uniform(-3, 3), mid + step / 2)
     line = smooth([(0, level(0)), (bend - 5, level(0)), (bend + 5, level(s.w)), (s.w, level(s.w))])
     s.lane(line, street - 2.4)
@@ -139,7 +139,7 @@ def market(s):
     wide = h * {"open": .62, "mixed": .56, "tight": .48}[plan["space"]]
     rise = lambda t: max(0, min(1, t)) ** 2 * (3 - 2 * max(0, min(1, t)))
     half = lambda x: (narrow + (wide - narrow) * rise((x / w - .1) / .22) * rise((.9 - x / w) / .22)) / 2
-    s.starts, s.middle = [(4.2, mid), (w - 4.2, mid)], (w / 2 + rng.uniform(-1.5, 1.5), mid)
+    s.starts, s.middle = [(s.left, mid), (s.right, mid)], (w / 2 + rng.uniform(-1.5, 1.5), mid)
     rows = max(1, int((wide - 2.6) / 5.8))
     apart = (wide - 1) / (rows + 1)
     for k in range(rows + 1):   # the ways between the rows of stalls
@@ -549,7 +549,7 @@ def fortress(s):
     x = w * .5 + rng.uniform(-1, 1)
     lean = rng.uniform(-2.5, 2.5)
     at = lambda y: x + lean * (y / h - .5) * 2
-    s.starts = [(4.6, mid), (w - 4.6, mid)]
+    s.starts = [(s.left, mid), (s.right, mid)]
     s.middle = (x, mid)
     holes = [(mid, 2.1)] + [(h * t + rng.uniform(-1.5, 1.5), rng.uniform(1.9, 2.4)) for t in ((.17, .83) if plan["space"] != "tight" and h > 28 else (rng.choice((.15, .85)),))]
     for y, _ in holes:
@@ -640,9 +640,8 @@ def camp(s):
     """A camp behind a palisade: three gates, tents in a ring round the fire, the chief's hall, watchtowers."""
     rng, plan = s.rng, s.plan
     w, h = s.w, s.h
-    s.starts, s.middle = [(4.5, h / 2), (w - 4.5, h / 2)], (w / 2, h / 2)
     cx, cy = s.middle
-    rx, ry = w * .5 - 7.6, h * .5 - 3.4
+    rx, ry = s.span * .5 - 7.6, h * .5 - 3.4
     third = rng.choice((-1, 1))
     gates = [(cx - rx, cy), (cx + rx, cy), (cx + rng.uniform(-3, 3), cy + third * ry)]
     reach = max(2.5, DATA["centres"][plan["centre"]]["reach"])

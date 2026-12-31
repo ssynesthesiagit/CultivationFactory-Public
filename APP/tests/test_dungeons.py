@@ -313,3 +313,11 @@ def test_summons_use_their_kind_even_when_a_power_renames_the_group(tmp_path):
     urls = TabletopService(None, tmp_path)._summon_tokens("fight", SimpleNamespace(state=SimpleNamespace(actors=actors)))
     assert "/" + row["creature"] + "/" in urls["spirit"]
     assert urls["pet"].endswith("/cat.webp")
+
+
+def test_open_ground_keeps_duel_distance_and_room_behind_both_sides():
+    for size, gap in (("small", 23), ("medium", 35), ("large", 51)):
+        board, report, _ = build(dict(place="meadow", size=size), 370)
+        west, east = (side[0][0] for side in board["starts"].values())
+        assert report["way"] and east - west == gap
+        assert min(west, board["width_squares"] - east - 1) >= (14 if size == "large" else 16)
