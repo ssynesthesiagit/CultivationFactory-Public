@@ -138,7 +138,8 @@ def test_a_copy_brings_half_as_much_after_a_sale(play, monkeypatch):
     """Changing towns must keep the discount while only the first town knows the author's style."""
     who, world = disciple(play, learned=[AIR, GALE], coin=10000)
     scene = _scene(world, who)
-    kind, draft = writing.meant(scene, "I write down how I throw the wind with Gale Push in it", lambda *_: "Wind Lash")
+    from tests.story_play import pick, selected
+    kind, draft = selected(writing, scene, "I write down how I throw the wind with Gale Push in it", pick("Wind Lash"))
     assert kind == "scribe" and json.loads(draft)["with"] == [GALE + "#gale_push"]
     with world.saving():
         writing.record(scene, [], draft)

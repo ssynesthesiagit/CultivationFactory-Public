@@ -1,9 +1,9 @@
 import itertools
 import random
 import pytest
-from story import atlas, bands, beasts, book, cities, crossing, danger, dao, days, folds, gm, halls, herbs, hidden, houses, lanes, manuals, mind, mortal, own, pace, purse, roads, slips, standing, table, treasures, wilds
+from story import nearby, atlas, bands, beasts, book, cities, crossing, danger, dao, days, folds, gm, halls, herbs, hidden, houses, lanes, manuals, mind, mortal, own, pace, purse, roads, slips, standing, table, treasures, wilds
 
-from tests.story_play import LEFT, charts, disciple, gathered, play, scene_is, unthreatened
+from tests.story_play import pick, LEFT, charts, disciple, gathered, play, scene_is, spoken_price, unthreatened
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -64,8 +64,8 @@ def test_a_map_is_earned_and_every_town_on_it_can_be_travelled_to(play, monkeypa
     seen = play.act(who, "Umbrellas again.", "TIME | 1 hour", kind="travel", text="Xiazhou")  # in any other town the one whom everybody there knows has work, for gold, and for a disciple too
     job, before = seen["standing"]["board"][0], seen["you"]["coin"]
     assert len(seen["standing"]["board"]) == 3 and job["place"].endswith("Xiazhou") and seen["standing"]["city"] == {"name": "Xiazhou", "clerk": keeper} and not seen["standing"]["home"]
-    assert f"JOBS THAT {keeper} HAS at Xiazhou" in (told := standing.offers(gm.Scene(world, who["party"], who["player"]))) and job["about"] in told
-    assert seen["standing"]["shelf"] and all(f"{one['name']} ({one['cost']['text']})" in told for one in seen["standing"]["shelf"])  # what the page asks for a thing is what the storyteller says
+    assert f"JOBS THAT {keeper} HAS at Xiazhou" in (told := nearby.Picture(gm.Scene(world, who["party"], who["player"])).page()) and job["about"] in told
+    assert seen["standing"]["shelf"] and all(spoken_price(one) in told for one in seen["standing"]["shelf"])  # what the page asks for a thing is what the storyteller says
     seen = play.act(who, "The way there.", "TIME | 1 hour", text=f"I take this work: {job['title']}.")
     assert (seen["place"]["name"], seen["place"]["in"], seen["standing"]["errand"]["title"], seen["standing"]["city"]["name"]) == (job["place"], "Xiazhou", job["title"], "Xiazhou")
     play.act(who, "It comes out.", "TIME | 1 hour")
@@ -177,7 +177,7 @@ def test_what_is_on_no_map_is_stumbled_on_and_closes_behind_whoever_comes_throug
     monkeypatch.setattr(hidden, "falls", lambda chance: False)
     monkeypatch.setattr(roads, "harm", lambda *_: "")
     scene = gm.Scene(world, who["party"], who["player"])
-    assert standing.meant(scene, "I go in.", lambda *_: deep["title"], {}) == ("errand", deep["title"]) and f"STANDS BEFORE {deep['title']}" in roads.page(scene)
+    assert nearby.Picture(scene).choose("I go in.", pick(deep["title"])) == ("errand", deep["title"]) and f"STANDS BEFORE {deep['title']}" in roads.page(scene)
     other = play.born()
     theirs = lambda: roads.alone(gm.Scene(world, other["party"], other["player"]))
     with world.saving():
@@ -275,7 +275,7 @@ def test_a_fold_opens_for_whoever_finds_out_how_and_has_a_law_and_a_clock_of_its
     assert seen["place"]["name"] != title and fold["entry"] not in str(seen)  # it is told of in passing, and nobody is taken there
     assert (shown(seen)["level"], shown(seen)["riddle"]["dc"], shown(seen)["days"]) == ("?", 16, 0)
     scene, start = gm.Scene(world, who["party"], who["player"]), world.now
-    assert not standing.take(scene, [], title) and standing.meant(scene, f"I go to {title}.", lambda *_: title, folds.meant(scene, f"I go to {title}.")) == ("fathom", title)
+    assert not standing.take(scene, [], title) and nearby.Picture(scene, title).choose(f"I go to {title}.", pick(title)) == ("fathom", title)
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: low)
     with world.saving():
         world.change(who["party"], place=world.named(scene.land["standing"]["disciple"]["at"], "place")["id"])
@@ -283,7 +283,7 @@ def test_a_fold_opens_for_whoever_finds_out_how_and_has_a_law_and_a_clock_of_its
     assert (shown(seen)["riddle"]["dc"], world.now) == (13, start + 360) and fold["entry"] in play.asked[-2] and fold["entry"] not in str(seen)
     assert "find out what opens it" in roads.offers(gm.Scene(world, who["party"], who["player"]))
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: 20 if (low, high) == (1, 20) else low)  # however deep it goes
-    seen = play.act(who, "YES", "Warm air, and then not.", "TIME | 9 hours", text="I do the one thing that opens it.")  # they have thought of it themselves
+    seen = play.act(who, "OPEN", "Warm air, and then not.", "TIME | 9 hours", text="I do the one thing that opens it.")  # they have thought of it themselves
     assert fold["entry"] in play.asked[-2] and fold["law"] in play.asked[-2] and not seen["standing"]["errand"]["law"]
     assert world.now == start + 360 + fold["hours"] * 15  # what passes in there is not what passes outside
     for _ in range(2):  # what holds in there shows itself first, and then it can be used
@@ -525,7 +525,7 @@ def test_somebody_with_nothing_can_live_in_the_wild_and_find_the_way_back(play, 
     wild = near(bands.every("empire"))
     words = f"I go into {wild['title']} for three days to hunt"
     chosen = f"{wild['title']} for 3 days to hunt"
-    assert standing.meant(scene, words, lambda *_: chosen, wilds.meant(scene, words)) == ("roam", chosen)
+    assert nearby.Picture(scene, words).choose(words, pick(chosen)) == ("roam", chosen)
     assert wilds.meant(scene, "I go out exploring") and not wilds.meant(scene, "I explore the temple")
     seen = play.act(who, "Reeds.", "TIME | 1 minute", kind="roam", text=chosen)
     assert next(one for one in seen["wilds"] if one["here"])["title"] == wild["title"]

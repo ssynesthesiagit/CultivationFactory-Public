@@ -10,77 +10,11 @@ from . import atlas, bands, book, cargo, cities, danger, dao, days, eyes, fight,
 from .world import COUNT, DAY, HOUR, named
 
 SKIP = re.compile(r"(?:i )?(?:(?:skip(?: ahead| forward)?(?: in time)?|let time (?:go by|pass))(?: (?:until|till) something happens)?|wait (?:until|till) (?:something happens|the next (?:event|matter)|the bell(?: rings)?|the trial(?: begins)?))", re.I)
-TAKES_ON = """You read what somebody does next in a story and answer one question: do they take something on with it: something that can go wrong, or that changes how things stand, YES or NO?
-YES: follow a stranger, open what is locked, go after a thing that nobody has explained, look for whoever makes that sound at night, challenge somebody to a real bout, court somebody's favour for something that matters, bargain with a spirit for a bond, steal, stand up to somebody stronger, start a business of their own.
-NO: ask somebody how they are, eat, look at the market, try a power out, practise, have the lay of the place explained, a bout in fun, go to bed."""
-LEAVES = """You read what is going on around somebody in a story and what they do next, and answer one question: do they let it be and do something else, YES or NO? NO as long as what they do still has to do with it, even if they go somewhere for it.
-
-""" + "\n\n".join(f"What goes on: {goes}\nWhat they do: {does}\nAnswer: {answer}" for goes, does, answer in (
-    ("Hu Lan wants her two silver back before the boats leave, or she goes to the magistrate.", "I go to the pawnshop and sell my lamp to pay her", "NO"),
-    ("Hu Lan wants her two silver back before the boats leave, or she goes to the magistrate.", "I leave her standing there and look for a bed for the night", "YES"),
-    ("A washerwoman asks you to help her wring out a sheet.", "I stay here and try my power on the steam", "YES"),
-    ("A washerwoman asks you to help her wring out a sheet.", "I ask the boy beside me what he is reading", "YES"),
-    ("A washerwoman asks you to help her wring out a sheet.", "I lie down by the stove", "YES"),
-    ("Two porters fight over a jar, and one of them asks you who had it first.", "I walk between them and take the jar", "NO"),
-    ("Two porters fight over a jar, and one of them asks you who had it first.", "I go down to the river and ask the boatmen for work", "YES"),
-    ("The clerk says that your name is on the list twice, and somebody has already signed for you.", "I go and find whoever signed", "NO"),
-    ("The clerk says that your name is on the list twice, and somebody has already signed for you.", "I shrug and go to the market for a knife", "YES")))
 ASKS = re.compile(r"\?|\bask", re.I)
 NIGHT = re.compile(r"\b(sleep|bed|bunk|nap|(?:rest|wait|stay|lie|sit|meditate|cultivate|rooms?)\b.*?\b(?:until|till|for the (?:bell|morning|night|dawn)))\b", re.I)
-DAWN = re.compile(r"\b(?:(?P<stays>for|until|till) (?:the |next )*(?:morning|night|dawn)|in the morning|next (?:morning|day)|at (?:dawn|first light)|tomorrow)\b", re.I)
-SLEEPS = """Does the player actually go to sleep now, spend the night or wait for morning? Answer YES only for a decision to do so. Asking about sleep, finding a bed, looking around a room or making plans still leaves them awake. Working or standing guard through the night also counts as NO.
-
-""" + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
-    ("I sleep until the bell", "YES"), ("I go upstairs to see where I can sleep", "NO"), ("I take the bunk by the wall and close my eyes, with my knife under the blanket", "YES"),
-    ("I pretend to sleep and listen to the two of them", "NO"), ("I wait on the steps until it is light", "YES"), ("I give the boy my bed", "NO"), ("I put my bundle on the bunk and go down again", "NO"),
-    ("I have had enough for today and go to bed", "YES"), ("I wait until the clerk is alone", "NO"), ("I tell him that I sleep badly", "NO"), ("I take the job and keep watch on the boat till dawn", "NO"),
-    ("I take the best room in the inn for the night", "YES"), ("In the morning I look for the carter", "YES"), ("I tell her that I will come back in the morning", "NO")))
-SEEKS = """You read what somebody in a story does next and answer one question: do they go now to the other one, who is somewhere else in the same town, YES or NO?
-
-""" + "\n\n".join(f"The other one: {other}\nWhat they do: {does}\nAnswer: {answer}" for other, does, answer in (
-    ("Lin Hua", "I go and find Lin Hua", "YES"), ("Bao Ren", "I ask the porter where Bao Ren is", "NO"), ("Sun Ai", "I look for Sun Ai in the dormitory and sit down beside them", "YES"), ("Lin Hua", "I write to Lin Hua that I need help", "NO"),
-    ("Goro", "I tell the clerk what Goro said", "NO"), ("Bao Ren", "I run to Bao Ren as fast as I can and shout that they are coming", "YES"), ("Sun Ai", "I wait at the gate for Sun Ai", "NO"), ("Goro", "I wash the blood off at the well and think of Goro", "NO"),
-    ("Lin Hua", "I meet Lin Hua at the river", "YES"), ("Goro", "I follow the man who asked about Goro", "NO"), ("Bao Ren", "I challenge Bao Ren to a bout", "YES"), ("Sun Ai", "I ask Sun Ai to come along to the ferry", "YES")))
+DAWN = re.compile(r"\b(?:(?P<stays>for|until|till) (?:the |next )*(?:morning|night|dawn|first light)|in the morning|next (?:morning|day)|at (?:dawn|first light)|tomorrow)\b", re.I)
 SITS = re.compile(r"\b(meditat|cultivat|circulat|gather)\w*\b", re.I)
 WORKS = re.compile(r"[^.!?]*\b(hours?|day|night|practi[cs]e|cultivat\w*)\b[^.!?]*[.!?]*", re.I)  # a Wheel turns at work, so all that they say of it is the practice
-MEDITATES = """You read what somebody in a story does next and answer one question: do they sit down now and cultivate or meditate, for an hour or longer, YES or NO?
-
-""" + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
-    ("I meditate for two hours", "YES"), ("I ask her how she meditates", "NO"), ("I find a quiet spot behind the wall and cultivate until my qi is back", "YES"), ("I sit down beside the monk and pretend to meditate, and listen", "NO"),
-    ("Go meditate under a tree for a few hours", "YES"), ("I gather my qi in my fist and hit the door", "NO"), ("I tell him that I have cultivated for six years", "NO"), ("I sit and circulate my qi for a while", "YES"), ("I close my eyes and gather myself for a breath", "NO"),
-    ("I look for somewhere quiet where I could meditate tonight", "NO"), ("I spend the whole day cultivating", "YES"), ("I sit down for six hours and turn over how I beat him while my qi gathers", "YES"), ("I offer to cultivate beside her tomorrow", "NO")))
-TRIES = "The trial: {is_}\nWhat goes on: {goes}\nWhat they do: {does}\nAnswer:"
-BELL, SHEET = "The bell has been struck. Whoever keeps the gate asks you: now, or tomorrow with the next ones?", "A washerwoman holds out one end of a wet sheet to you and asks you to wring it with her."
-LOFT, HORSE = "The innkeeper says that the loft is full, and that somebody up there has a knife.", "Two grooms want to know which of their horses limps, and ask you to sit on one after the other."
-STARTS = """Somebody has come to take a sect's trial and has not begun it yet. You read what the trial is, what goes on around them and what they do next. Answer with one word: BEGINS if they go into the trial itself with it. BEFORE if they only go to see the place, ask about it, get ready or wait for it. ELSE if it has to do with the people and things around them, even if they climb, stand, step or sit for that as one does in the trial.
-
-""" + "\n\n".join(f"{TRIES.format(is_=is_, goes=goes, does=does)} {answer}" for is_, goes, does, answer in (
-    ("a climb up a long stair", BELL, "I climb", "BEGINS"), ("a climb up a long stair", LOFT, "I climb to the loft and tell the one with the knife that there is room for two", "ELSE"),
-    ("a climb up a long stair", LOFT, "I go to the foot of the stair to see who climbs it before dawn", "BEFORE"), ("a day's ride on a strange horse", HORSE, "I sit on the first horse and ride it once around the well", "ELSE"),
-    ("a day's ride on a strange horse", HORSE, "I leave the grooms to it, take the horse that nobody wants and ride out with the first of them", "BEGINS"),
-    ("a day's ride on a strange horse", LOFT, "I sleep by the fire and go out to the horses with the first of them when the bell is struck", "BEGINS"),
-    ("a day and a night on a square of sand", BELL, "I step over the rope beside the girl with the burnt hand", "BEGINS"), ("a day and a night on a square of sand", BELL, "I ask what becomes of those who step off it, and say that tomorrow is soon enough", "BEFORE"),
-    ("questions that are asked in a river", SHEET, "I step into the water beside her and take the other end", "ELSE"), ("questions that are asked in a river", SHEET, "I wring it with her, then I walk down into the water and take my place in the row", "BEGINS"),
-    ("questions that are asked in a river", SHEET, "I pay her for what they ask down there", "BEFORE")))
-
-MEANT = "Also there: {there}\nHow it stands: {stands}\nWhat they do: {does}\nTo whom:"
-TEA, LOCK = "Wen Daiyu, woman of 20, Tea Picker. Small and quick, a scarf over her hair.", "Hu Tao, man of 33, Lock Diver. Broad and always wet, a rope over his shoulder."
-TURNS_TO = """You read how a story stands and what somebody in it does next. Say to whom they turn with it, by the name or in a word or two: whom they speak to, ask, give something, take something from or lay hands on. It may be somebody who is also there, or somebody else, or nobody.
-
-""" + "\n\n".join(f"{MEANT.format(there=there, stands=stands, does=does)} {whom}" for there, stands, does, whom in (
-    (TEA, "The clerk holds out the paper and waits. Wen Daiyu counts her copper behind you.", "I ask her whether it is enough for the two of us", "Wen Daiyu"),
-    (TEA, "The clerk holds out the paper and waits. Wen Daiyu counts her copper behind you.", "I take it out of his hand and sign", "the clerk"),
-    (TEA, "\"Three copper for the bunk,\" says Auntie Shi. \"Each.\"", "I ask her if five would do for both", "Auntie Shi"),
-    (LOCK, "The boatman takes Hu Tao's hand and holds it too long.", "I pay the boatman and get in", "the boatman"),
-    (LOCK, "The rain has stopped, and the well is free again.", "I give Tao half of my rice", "Hu Tao"),
-    (LOCK, "The boatman wants an answer before the lock opens.", "I tell him that Tao pays for himself", "the boatman"),
-    (LOCK, "The boatman takes Hu Tao's hand and holds it too long.", "I ask him if he knows that man", "Hu Tao"),
-    (LOCK, "The well is free again, and a boy lets the bucket down.", "I sit down beside the wet man with the rope and ask where he is from", "Hu Tao"),
-    (TEA, "The rain has stopped, and the well is free again.", "I take the purse out of Daiyu's sleeve while she sleeps", "Wen Daiyu"),
-    (LOCK, "The boatman wants an answer before the lock opens.", "We go on board and look for a dry corner", "nobody"),
-    (TEA, "The baker's girl holds out a bun and will not say what is in it.", "I stroke the girl's hair", "the baker's girl"),
-    (LOCK, "\"Then swim,\" says the boatman.", "shall we?", "Hu Tao")))
-
 FREE = """This time is {name}'s own, and nobody but them decides what it is for. Show the result and one usable detail. No errand, interruption or time jump. {length}."""
 HOME = """ {name} has never yet seen the place where they will sleep from now on: {mat}. {about} If they arrive here, show them their bed. Daily life here: {custom}."""
 MORNING = """{name} wakes, and the day is their own. Show where they are and one thing worth doing here, alone if they wish. Nobody sends for them. 70 to 120 words. Today: {today}"""
@@ -164,68 +98,31 @@ def eligible(scene) -> bool:
     return scene.rank in ("waiting", "refused") and not atlas.where(scene)
 
 
-def climbs(scene, words: str, ask) -> tuple[str, str] | None:
-    """The player's own words may begin the trial, just as the button does."""
-    if eligible(scene) and (words == BEGIN or re.search(rf"\b(trial|{scene.land['trial']['words']})\b", words, re.I) and ask(STARTS, TRIES.format(is_=scene.land["trial"]["is"], goes=" ".join(scene.last.split()[-60:]), does=words), 'root ::= "BEGINS" | "BEFORE" | "ELSE"') == "BEGINS"):
-        return "climb", ""
-
-
-def sleeps(scene, words: str, ask) -> tuple[str, str] | None:
-    """Whether the player's own words end the day, as the button does. On a duty the night is part of the work."""
-    if not scene.leads and (NIGHT.search(words) or DAWN.search(words) and not 4 * HOUR <= scene.world.now % DAY < 10 * HOUR) and ask(SLEEPS, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES":
+def entries(scene, words):
+    """Rest, a night's lodging, or an actual period of cultivation."""
+    from .nearby import Entry
+    if not scene.leads and (NIGHT.search(words) or DAWN.search(words) and not 4 * HOUR <= scene.world.now % DAY < 10 * HOUR):
         bed = "Quiet chamber" if re.search(r"quiet|chamber|undisturbed", words, re.I) else "Private room" if re.search(r"room|inn", words, re.I) else "Common floor" if "floor" in words.lower() else ""
         inn = next((name for name, row in inns.near(scene).items() if row["kind"] == "inns" and roads.called(name, words)), "")
         dawn = list(DAWN.finditer(words))
-        return "sleep", f"{bed} | {inn} | {'then' * any(not one['stays'] for one in dawn) or 'until' * bool(dawn)}"
-
-
-def seeks(friend: dict, words: str, ask) -> bool:
-    """Whether the player's own words take them to another player's character, as the button does."""
-    return named(friend["name"], words) and ask(SEEKS, f"The other one: {friend['name']}\nWhat they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES"
-
-
-def meditates(scene, words: str, ask) -> tuple[str, str] | None:
-    """Whether the player's own words are hours of cultivation, and how many: two if they do not say. They turn over what their words are about, or else whatever they were at."""
-    if (scene.leads and not forbidden.inside(scene)) or standing.left(scene.actor) <= 0:
+        when = "then" if any(not one["stays"] for one in dawn) else "until" if dawn else ""
+        yield Entry("sleep", "Spend the night", terms=bed, place=inn, value=f"{bed} | {inn} | {when}", code="SLEEP")
+    if scene.leads and not forbidden.inside(scene):
         return
-    wheel = ""
-    if work := jungle.practices(scene, scene.actor):
-        if not WORKS.search(words):
-            return
-        choices = "\n".join(f"{key}: {what}" for key, what in work.items())
-        wheel = ask(jungle.WORK, f"{choices}\nWhat they do: {words}\nAnswer:", 'root ::= "NONE" | ' + " | ".join(f'"{key}"' for key in work))
-        if wheel == "NONE":
-            return
-    if wheel or SITS.search(words) and ask(MEDITATES, f"What they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES":
-        said = re.search(rf"\b(\d+|{'|'.join(COUNT)}) hours?\b", words.lower())
-        about, mulls = {*re.findall(r"\w{4,}", words.lower())}, scene.actor["data"].get("mulls", [])
-        turns = max(mulls, key=lambda one: len(about & {*re.findall(r"\w{4,}", one["what"].lower())}), default={"key": ""})
-        return "cultivate", f"{standing.SITS if re.search(r"\b(all|whole|spend the) day\b", words.lower()) else max(1, int(COUNT.get(said[1], said[1]))) if said else 2} | {turns['key']}" + (f" |  | {wheel}" if wheel else "")
+    work = jungle.practices(scene, scene.actor)
+    if not (WORKS if work else SITS).search(words):
+        return
+    said = re.search(rf"\b(\d+|{'|'.join(COUNT)}) hours?\b", words.lower())
+    hours = standing.SITS if re.search(r"\b(all|whole|spend the) day\b", words.lower()) else max(1, int(COUNT.get(said[1], said[1]))) if said else 2
+    about, mulls = {*re.findall(r"\w{4,}", words.lower())}, scene.actor["data"].get("mulls", [])
+    turns = max(mulls, key=lambda one: len(about & {*re.findall(r"\w{4,}", one["what"].lower())}), default={"key": ""})
+    for wheel, name in (work or {"": "Cultivate or meditate now"}).items():
+        yield Entry("cultivate", name, terms=f"{hours} hours", closed="no hours left today" if standing.left(scene.actor) <= 0 else "",
+                    code=wheel or "SIT", value=f"{hours} | {turns['key']}" + (f" |  | {wheel}" if wheel else ""))
 
 
-def rests(scene, words: str, ask, done) -> list:
-    """The night or the hours of meditation in what the player says, whichever comes first, between what they say up to it and what after it. A night comes once in a turn, and so does meditation.
-    What leads up to it is left whole: "I go back to my bed", never "I go back to my"."""
-    found = []
-    if "sleep" not in done and (deed := sleeps(scene, words, ask)):
-        start, upto = (NIGHT.search(words) or DAWN.search(words)).span()
-        found.append((start, upto, next((dawn.end() for dawn in DAWN.finditer(words, start) if not dawn["stays"]), upto), deed))
-    if "cultivate" not in done and (deed := meditates(scene, words, ask)):
-        start, end = (sits := SITS.search(words) or WORKS.search(words)).span()
-        found.append((start, end if sits.re is SITS else start, end, deed))
-    if not found:
-        return [words]
-    start, upto, end, deed = min(found, key=lambda one: one[0])
-    return [part for part in (" " in words[:start].strip() and words[:upto], deed, words[end:]) if part == deed or part and " " in part.strip()]
-
-def talk(scene, words: str, ask) -> dict:
-    """What this passage is if they turn to another player's character. What the players have to say to each other is theirs, and as long as they like."""
-    if not (there := others(scene)):
-        return {}
-    who = " ".join(f"{one['name']}, wearing {one['data']['wears']}." for one in there)
-    whom = ask(TURNS_TO, MEANT.format(there=who, stands=scene.last, does=words), "root ::= [a-zA-Z] [a-zA-Z' -]{1,60}")
-    other = next((one for one in there if named(one["name"], whom)), None)
-    return other and {"order": BESIDE.format(name=scene.actor["name"], other=other["name"]), "left": scene.party["data"].get("scene", 0), "next": other["id"]} or {}
+def talk(scene, other):
+    return {"order": BESIDE.format(name=scene.actor["name"], other=other["name"]), "left": scene.party["data"].get("scene", 0), "next": other["id"]}
 
 
 def moves(scene) -> int:
@@ -239,17 +136,15 @@ def clear(scene):
         data.pop(key, None)
 
 
-def beat(scene, words: str, ask) -> dict:
+def beat(scene, words: str, turns: bool) -> dict:
     """A question costs no move. Only a player who takes something on begins a matter."""
     data, name = scene.party["data"], scene.actor["name"]
     if "prey" in data or scene.city.get("title") in scene.world.setting("ruins", []):
         return {"order": ANSWERED.format(name=name), "left": 0}
     left, offered = data.get("scene", 0), scene.offered()
     choice = offered.get("ways", {}).get(words)
-    question = f"What goes on: {' '.join(scene.last.split()[-100:])}\nWhat they do: {words}\nAnswer:"
-    yes = lambda judge: ask(judge, question, 'root ::= "YES" | "NO"') == "YES"
     if left:
-        if choice == "AWAY" or yes(LEAVES):
+        if choice == "AWAY" or turns:
             clear(scene)
         elif not choice and ASKS.search(words):
             return {"order": ANSWERED.format(name=name), "left": left, "brief": True, "acts": mind.acts(scene, words)}
@@ -260,7 +155,7 @@ def beat(scene, words: str, ask) -> dict:
             return {"order": TURN.format(name=name, turn=_turn(scene, words)), "left": 1}
         else:
             return {"order": ANSWERED.format(name=name), "left": left - 1, "acts": mind.acts(scene, words)}
-    elif choice == "WONDER" or yes(TAKES_ON):
+    elif choice == "WONDER" or turns:
         data.update(behind=scene.secret(words) or data.get("behind", ""), known=0)
         return {"order": UNFOLDS.format(name=name), "unfolds": True, "left": moves(scene), "acts": mind.acts(scene, words)}
     data.pop("behind", None)

@@ -26,18 +26,6 @@ ABOUT = """THE LIFE BEFORE, a secret between you and the player
 Let it show: once in a passage at most, when something here touches it, a smell, a grip or a turn of speech brings back a piece of that life. The arts and the rank died with {past}.
 To everybody else this is {name}, who lay dead and sat up again. They speak to {name}, whose home, debts and friends are real, and they fear or pity {name}. The name of {past} means to them only a dead cultivator whom {name} never met, and a question about {past} strikes them as odd. Not one of them can guess who is in there, until {name} shows them what only {past} could know."""
 
-JUDGE = """Somebody has hidden things in a secret spot and is near it now. You read what they do and answer one question: do they reach for the spot, YES or NO?
-
-""" + "\n\n".join(f"The spot: {spot}\nWhat they do: {does}\nAnswer: {answer}" for spot, does, answer in (
-    ("under the third floorboard by the stove", "I kneel by the stove and count the floorboards.", "YES"),
-    ("under the third floorboard by the stove", "I warm my hands at the stove and ask her about the harvest.", "NO"),
-    ("in the hollow of the old plum tree", "I look for the thing I left here.", "YES"),
-    ("in the hollow of the old plum tree", "I make sure nobody is looking, then I reach into the hollow.", "YES"),
-    ("in the hollow of the old plum tree", "I walk past the tree without looking at it.", "NO"),
-    ("in the hollow of the old plum tree", "I sit down under the plum tree and wait for him.", "NO"),
-    ("in the hollow of the old plum tree", "I hide behind the wall until she comes back alone, and then I hit her.", "NO")))
-SHAPE = 'root ::= "YES" | "NO"'
-
 
 def free(one: dict) -> bool:
     """Can this one's soul come round again? It does so once."""
@@ -120,11 +108,6 @@ def hide(scene, marks: list[dict], chosen: str) -> str:
     put = next(left["things"] for left in hidden(scene) if left["id"] == cache)
     marks.append({"type": "gave", "text": f"Hidden in {place['name']}, {where}: {put}"})
     return f"({one['name']} hides this in {place['name']}, {where}, for a life that has not begun yet: {put}. It takes an hour, and nobody sees it. Write how it is done, what the hands remember of each thing, and how the place looks as if nothing had happened.)"
-
-
-def reached(scene, does: str, ask) -> tuple[str, str] | None:
-    """What was hidden here, as the kind of turn that takes it back, if the player's own words reach for it. Told as a story alone, the things would be found and stay hidden as well."""
-    return next((("unearth", left["id"]) for left in hidden(scene) if left["here"] and "YES" in ask(JUDGE, f"The spot: {left['about']}\nWhat they do: {does}\nAnswer:", SHAPE)), None)
 
 
 def unearth(scene, marks: list[dict], which: str) -> str:

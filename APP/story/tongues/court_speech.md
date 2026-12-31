@@ -142,7 +142,7 @@ A steward and his niece | The house pays a reward for the original inventory wit
 Two auditors | The bridge count includes the funeral party twice. The return book proves it.
 A reader and a maid | The eldest daughter can identify the false letter by the way it addresses her mother.
 Two clerks | The household can avoid a second levy by showing last winter's stove receipt before noon.
-A guard and a secretary | The inner library admits a reader with a borrowed robe and the owner's note.
+A guard and a secretary | A reader asks the keeper whose signature belongs on a borrowed book.
 Two patrons | The visiting master will judge a demonstration in the small court after breakfast.
 A courier and a groom | The sealed reply leaves at dusk. A rider can still add a second enclosure.
 Two treasurers | The missing silver went into roof tiles. Ask the mason for his weights.

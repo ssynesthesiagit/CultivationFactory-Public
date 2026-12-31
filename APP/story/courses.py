@@ -124,16 +124,25 @@ def cards(one: dict, masters: list[dict]) -> list[dict]:
     return out
 
 
-def afternoon(scene) -> str:
-    """Who has the class today, if the party can still go to it."""
+def today(scene) -> tuple[str, str]:
+    """The rota and the reason a pupil cannot take today's class, if any."""
     world, key = scene.world, scene.land["house"]
     day, now = divmod(world.now, DAY)
-    if not (teachers := read(key)) or not sect.home(scene) or scene.leads or now >= 18 * HOUR or day < scene.actor["data"].get("school", 0):
-        return ""
+    if not (teachers := read(key)) or not sect.home(scene) or scene.leads:
+        return "", ""
     name = list(teachers)[day % len(teachers)]
-    if not _pupils(scene, name) or world.named(name, "person")["state"]:
-        return ""
-    return name
+    if day < scene.actor["data"].get("school", 0):
+        return name, "classes have not begun yet"
+    if not _pupils(scene, name):
+        return name, "already attended"
+    if world.named(name, "person")["state"]:
+        return name, "teacher away"
+    return name, "class ended at six" if now >= 18 * HOUR else ""
+
+
+def afternoon(scene) -> str:
+    name, closed = today(scene)
+    return "" if closed else name
 
 
 def _pupils(scene, name: str) -> list[dict]:

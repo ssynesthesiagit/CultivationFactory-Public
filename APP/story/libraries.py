@@ -82,12 +82,12 @@ def _own(one, lib):
 
 
 def _up(one, lib, now):
-    return max(one["data"].get("gifts", {}).get(lib["title"], 0), _leave_to_read(one, lib, now))
+    leave = one["data"].get("passes", {}).get(lib["title"], 0)
+    floors, until = (leave["floors"], leave["until"]) if isinstance(leave, dict) else (len(lib["floors"]), leave)
+    return max(one["data"].get("gifts", {}).get(lib["title"], 0), _leave_to_read(one, lib), floors if until > now else 0)
 
 
-def _leave_to_read(one, lib, now):
-    if one["data"].get("passes", {}).get(lib["title"], 0) > now:
-        return len(lib["floors"])
+def _leave_to_read(one, lib):
     if _own(one, lib):
         return sum(one["body"]["level"] >= level and sect.of(one)["court"] >= min(i, 2) for i, level in enumerate(LEVELS))
     if lib["kind"] != "clan" and not lib["price"] and re.search(r"walk in|freely|floors are free|anyone may|open to all", lib["terms"], re.I):
@@ -362,7 +362,7 @@ def view(scene):
 def _offers(scene) -> dict[str, tuple[str, str, str]]:
     """What can be done here, as the player may say it: the act, the words that name it, and what it asks for."""
     now, said = view(scene), {"read": "Read {} for two hours", "borrow": "Borrow {}", "copy": "Pay for a copy of {}", "reserve": "Lay aside a copy of {}"}
-    out = {f"Go into {title}": (f"visit | {title}", title, "") for title in now["places"]}
+    out = {}
     if "title" not in now:
         return out
     lib = here(scene)
@@ -385,19 +385,38 @@ def _offers(scene) -> dict[str, tuple[str, str, str]]:
     return out
 
 
-def meant(scene, words: str) -> dict[str, tuple[str, str, str]]:
-    """What the player's own words can take up in a library or on the way into one."""
-    return {said: ("library", f"{name * roads.called(name, words)} library" if act.startswith("visit") else name, asks) for said, (act, name, asks) in _offers(scene).items()}
+def note(scene, lib):
+    """A letter of introduction names its library, or the reader's house if unnamed."""
+    for item in scene.items(scene.actor["id"]):
+        if "presented" in item["data"] or not re.search(r"\b(note|slip|pass|permit|letter)\b", item["name"], re.I):
+            continue
+        words = item["name"] + " " + item["about"]
+        if lib["title"].lower() in words.lower() or _own(scene.actor, lib) and re.search(r"\blibrary\b", words, re.I):
+            return item
+
+
+def admit(scene, marks, lib):
+    """A day's leave from a clerk reaches the lower two floors. Longer passes still open the whole house."""
+    title, one = lib["title"], scene.actor
+    if _up(one, lib, scene.world.now) >= min(2, len(lib["floors"])):
+        return
+    until = (scene.world.now // DAY + 1) * DAY
+    one["data"].setdefault("passes", {})[title] = {"until": until, "floors": 2}
+    if item := note(scene, lib):
+        scene.world.change(item["id"], data={**item["data"], "presented": title})
+    marks.append({"type": "note", "text": f"{title}: the lower shelves are open to {one['name']} today."})
 
 
 def _visit(scene, marks, lib):
     title = lib["title"]
     scene.on_go(marks, title, lib["floors"][0], lib["town"])
-    return None, f"({scene.actor['name']} has come to {title}. Show the keeper and the stairs.)"
+    return None, f"({scene.actor['name']} has come to {title}. Show the keeper, the stairs and an actual title on an open shelf.)"
 
 
-def arrived(scene):
+def arrived(scene, marks):
     world, lib = scene.world, here(scene)
+    if lib and note(scene, lib):
+        admit(scene, marks, lib)
     if lib and lib["kind"] == "shelf":
         name, _, trait = lib["keeper"].partition(", ")
         if not scene.world.one("SELECT id FROM thing WHERE kind='person' AND place=? AND name=?", scene.place["id"], name):

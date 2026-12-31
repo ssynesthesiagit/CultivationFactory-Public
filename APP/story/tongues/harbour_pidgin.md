@@ -126,13 +126,13 @@ A cook and a diver | Tonight's stew prize goes to whoever finds the ladle at low
 Two sail hands | The cabin boy tied his father's letter home to the wrong kite. Help it clear the mast.
 A pilot and her pupil | The old captain can steer by the smell of breakfast. Move the pan to test him.
 Two islanders | The door vote is tied. A carpenter with a spare hinge can settle it before dusk.
-A baker and a deck hand | The bread raft is alongside for one hour. Bring butter and eat free.
+A baker and a deck hand | The bread raft came up against the butter boat at dawn. We ate the evidence.
 Two swimmers | The race judge forgot to say which side of the rock. Take the short way.
 A barber and a gunner | The captain's new beard is tied on with sail thread. Get him out of the wind.
 Two cooks | The lobster has escaped into the clean shirts. Shake them out before parade.
 A pearl sorter and a child | The shell that whistles is in the reject basket. Ask before it's ground up.
 Two mates | The new lookout thinks the moon is a stern lamp. Let him take bearings tonight.
-A school sailor and a potter | The free lesson today is whistling through a broken cup. Bring a bad one.
+A school sailor and a potter | I can whistle through a broken cup. Give me a whole one and I can't get a note.
 Two porters | The merchant pays by the height of the stack. Fetch the short measuring boy.
 A buyer and a diver | Keep the shell closed until the buyer names a price for the sand inside.
 Two net hands | A rescued sailor can work off a life debt by taking tonight's outside watch and saving someone.
@@ -144,7 +144,7 @@ A kite runner and a clerk | The reply line comes down on the eastern beach at du
 Two rowers | The escort fee drops by half if the spare mast stays ashore.
 A widow and a diver | The family table pays out before the wreck auction. Bring the dead hand's bowl.
 Two pilots | The narrow green streak stays deep at low tide all the way to the bell.
-A quartermaster and a tailor | The book fleet will trade a lesson for a sound sail patch tonight.
+A quartermaster and a tailor | See that patch on the sail? The tailor worked his own name into the seam.
 Two fishers | The red shoal split at dawn. Take the smaller boats round the south end.
 A steward and a sailor | The merchant pays the second half when the last living hand signs. Find the sick mate upstairs.
 Two castaways | The letter boat takes a prisoner's message free before the officer sails.

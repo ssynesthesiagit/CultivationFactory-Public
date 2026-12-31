@@ -136,7 +136,7 @@ A dyer and a singer | Anyone wearing green gets into tonight's chorus. The dye w
 Two gardeners | The fruit drops into the neighbour's courtyard at sunset. He'll trade it for a ladder.
 A miller and his niece | The broken mill still has a sack of fine flour for doorstep work.
 Two gate hands | The south arch will open early for the oil convoy. Walk beside the last cart.
-A school cook and a pupil | The teacher takes kitchen work in payment for the first breathing lesson.
+A school cook and a pupil | You can tell who watched the teacher breathe. Their bowls of soup are still hot.
 Two scribes | The only witness who saw the sale from above roosts by the brass pole.
 A boatman and a washerman | The river has uncovered the old stone steps beside the dye vats.
 Two widows | The birth reader knows the old family song. Test him on the missing verse tonight.
@@ -144,7 +144,7 @@ A porter and a banker | The pawned necklace comes up for sale tomorrow under the
 Two traders | The spice tax drops after the morning hearing. Leave the sacks aboard.
 A healer and a dancer | The snake folk have spare cooling mats at the riverside hall.
 Two apprentices | The flour line dries faster under an upturned basket. Borrow one before the rain.
-A monk and a guest | The free beds upstairs go to people willing to argue for the losing side.
+A monk and a guest | The two upstairs have changed sides in their argument twice since supper.
 Two dream sellers | The buyer wants the sound of a certain ferry bell. Take him down at dusk.
 A weaver and a guard | The lost traveller left a loom token at the north gate. The weavers meet tonight.
 Two neighbours | The judge will hear a promise withdrawn if all three witnesses come before sunset.
@@ -152,7 +152,7 @@ Two flour sellers | Someone mixed sand into the morning flour. Test a pinch befo
 A wall keeper and a boy | A wet cartwheel has cut through six doorsteps in the copper lane.
 Two hunters | A beast outside the east gate calls for help in a child's voice after dark.
 A clerk and a creditor | They'll bring in a third listener just as the stranger repeats the price.
-Two students | The forbidden lesson starts under the empty water tank. The last pupil is still asleep.
+Two students | The last pupil fell asleep against the empty water tank. You could hear him snore in the next street.
 A mother and a healer | A feverish child is hidden above the oil press until the gate inspection ends.
 Two guards | The night patrol has been sent to a false breach. The real hole is behind the kilns.
 A dream broker and a thief | Tonight's buyer will recognise his own locked room in the stolen dream.

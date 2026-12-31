@@ -250,31 +250,23 @@ def road(scene, marks, town, way):
         return f"Still on the way to {title}. {intro} " + p["Road"].replace("{name}", scene.actor["name"])
 
 
-JUDGE = """Does the player approach one of these travellers or take up their offer? NO for a passing mention or anything else.
-Answer WALK number meet for conversation, along to go with them to their next stop, attack for violence, or the offered verb
-only when the player actually accepts the price or does what is asked. For services append | subject | town | payment.
-Subject is the exact thing sold, repaired or carried, Letter: and its text, or the foe to fight against. Town is for delivery.
-Payment is the exact item handed over, promise and what they owe if deferred, or done for work already performed.
-Use - for cash or empty fields.
-For getting a traveller to stay longer, answer WALK number wait | number of extra days agreed."""
+NEEDS = "add | the thing sold, repaired or carried, or Letter: and its text, or the foe | town for delivery | payment: the item handed over, promise and what they owe, or done if they have worked for it. Use - for cash or nothing"
 
 
-def meant(scene, words, ask):
+def entries(scene, words):
+    from .nearby import Entry
     choices = []
     for p, trip, kind in nearby(scene):
         if kind == "Here" and (named(p["name"], words) or named(p["alias"], words) or
                                lessons._nouns(words) & lessons._nouns(p["Looks"] + " " + p["role"] + " " + p["alias"]) or
                                named(p["name"], scene.last) and re.search(r"\b(her|him|them|you|follow|together)\b", words, re.I)):
             choices.append((p, trip))
-    if not choices:
-        return
-    lines = [f"{i}. {p['name']}, {p['alias']}. {p['Looks']} Next {trip.there}. {p['offers']}" for i, (p, trip) in enumerate(choices)]
-    reply = ask(JUDGE, "\n".join([*lines, f"Carrying: {', '.join(i['name'] for i in scene.items(scene.actor['id']))}",
-                                  f"Last: {scene.last}", f"Player: {words}", "Answer:"]), r'root ::= "NO" | "WALK " [0-9]+ " " [a-z]+ (" | " [^\n]+)?')
-    if (m := re.fullmatch(r"WALK (\d+) (\w+)(?: \| (.+))?", reply.strip())) and int(m[1]) < len(choices):
-        p, trip = choices[int(m[1])]
-        if m[2] in ("meet", "along", "attack", *p["offers"]) or m[2] == "wait" and re.fullmatch("[1-9][0-9]?", m[3] or ""):
-            return "walker", (p, trip, words, m[2], *((m[3] or "").split(" | ") + ["", ""])[:3])
+    for i, (p, trip) in enumerate(choices):
+        for verb in ("meet", "along", "attack", "wait", *p["offers"]):
+            terms = "add | extra days agreed" if verb == "wait" else f"{p['offers'][verb]} {NEEDS}" if verb in p["offers"] else ""
+            yield Entry("walker", f"{p['name']}, {p['alias']}: {verb}", terms=terms, place=trip.there, code=f"WALK {i} {verb}",
+                        args=' " | " [1-9] [0-9]?' if verb == "wait" else r' " | " [^\n]+' if terms else "",
+                        value=lambda extra, p=p, trip=trip, v=verb: (p, trip, words, v, *((extra.removeprefix("| ").split(" | ") + ["", ""])[:3])))
 
 
 def sent(scene, who, where):

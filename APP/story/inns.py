@@ -5,7 +5,7 @@ from functools import lru_cache
 from random import Random
 import re
 
-from . import atlas, families, jungle, mortal, purse, roads, tongues, treasures
+from . import atlas, families, jungle, mortal, purse, tongues, treasures
 from .world import DAY
 
 PRICES = (0, .8, 1, 1.25)
@@ -13,7 +13,7 @@ FLOORS = 0, 2, 3, 5
 TRADE = {"pills": ("Heal", "Restore qi", "Break through", "Gather attainment"), "oils": ("Fight",),
          "baths": ("Clear the dregs", "Meditate"), "smith": ("weapon", "armour"), "dealer": ("wondrous", "strange", "flags"), "books": ("manual",)}
 CALLED = {"inns": ("inn", "inn tavern lodging"), "homes": ("home to let or buy", "house home rent let"), "deed": ("their own home", "home house"), "pills": ("shop with pills", "shop pill pills medicine"),
-          "oils": ("shop with oils for a fight", "shop oil oils"), "baths": ("bath house", "bath baths bathhouse"), "smith": ("smith", "smith shop weapon weapons sword armour"),
+          "oils": ("shop with oils for a fight", "shop oil oils"), "baths": ("bath house", "bath baths bathhouse"), "smith": ("smith", "smith blacksmith workshop forge weapon weapons sword armour"),
           "dealer": ("shop with treasures", "shop treasure treasures"), "books": ("shop with books", "shop book books bookshop"), "pawn": ("pawnshop", "pawn pawnshop shop sell")}
 BARGAIN = """Here is the keeper's rule and what a visitor does. Answer LOWER only if the visitor meets the cheaper terms, HIGHER if they meet the dearer ones, or SAME if neither. A promise to do something is not doing it."""
 FAVOUR = """Here is what an innkeeper wants and what a guest has done. Has the guest earned the free month by doing that? Answer YES or NO."""
@@ -81,21 +81,6 @@ def near(scene):
         bought = scene.actor["data"].get("estate", {})
         return doors | {name: dict(kind="deed", name=name, about="Their own place, bought at the sale.") for name, at in bought.items() if at == town}
     return {}
-
-
-def meant(scene, words):
-    """The doors of the street, by most of their name or by what one goes there for. Whoever stands in a shop means that one, unless they name another or want what it has not got."""
-    out, inside = {}, here(scene)
-    for name, row in near(scene).items():
-        if name == scene.place["name"]:
-            continue
-        sort, calls = CALLED[row.get("trade") or row["kind"]]
-        if inside and not roads.called(name, words):
-            if sort == CALLED[inside.get("trade") or inside["kind"]][0]:
-                continue
-            calls = re.sub(r"\b(shop|sell)\b", "", calls)
-        out[name] = ("visit", f"{name * roads.called(name, words)} {calls}", " ".join(filter(None, (("", "cheap", "good", "dear")[row.get("band", 0)], sort, "with a quiet chamber" * (row.get("quiet", "-") != "-")))))
-    return out | {choice: ("doorway", f"{choice} {'keys lease month season' if choice.startswith('rent') else 'own' if choice.startswith('buy') else 'add build better'}", f"costs {mortal.coins(cost)}") for choice, cost in deals(scene).items()}
 
 
 def deals(scene):
@@ -169,7 +154,7 @@ def page(scene):
         prices = ", ".join(f"{bed.lower()} {mortal.coins(price) if price else 'free'}" for bed, price in purse.beds(scene).items())
         return f"{name}. Host: {row['host']}. {row['common']} {row['room']} {row['quiet']} At table: {row['table']} A night costs: {prices}."
     if row["kind"] == "shops":
-        return f"{name}, a {CALLED[row['trade']][0]}. Keeper: {row['keeper']}. {row['goods']} Never: {row['never']} Price: {row['price']} In line: {row['queue']} Secret: {row['secret']}"
+        return f"{name}, a {CALLED[row['trade']][0]}. Keeper: {row['keeper']}. Never: {row['never']} Bargaining: {row['price']} In line: {row['queue']} Secret: {row['secret']}"
     _, held = lease(scene, name)
     terms = "" if held else f"The key costs {mortal.coins(row['rent'])} for a season of 15 days, and the place is theirs for good at {mortal.coins(row['buy'])}. Those two are the prices. "
     return f"{name}. {row['about']} {row['comes with']} Seller: {row['seller']}. {terms}" + " ".join(row["better"][work][1] for work in held.get("done", []))

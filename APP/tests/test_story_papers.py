@@ -4,7 +4,7 @@ import json
 from unittest.mock import Mock
 
 from story import atlas, creeds, gm, mortal, papers, powers
-from tests.story_play import disciple, play, unthreatened
+from tests.story_play import selected, disciple, play, unthreatened
 
 
 def _ford(play, monkeypatch, tmp_path):
@@ -85,7 +85,7 @@ def test_paper_on_the_wall(play, monkeypatch, tmp_path):
     scene = gm.Scene(world, who["party"])
     assert papers.posted(scene) == ["Ferry rates"]
     assert not papers.find(scene, "sleep", "inn")
-    assert not papers.meant(scene, "I sell the notice.", lambda *_: "SELL 0")
+    assert not selected(papers, scene, "I sell the notice.", lambda *_: "SELL 0")
     assert not papers.matters(scene, "I go fishing.")
     assert "pocketed" in papers.matters(scene, "I think about Ferry rates.")
     monkeypatch.setattr(mortal.chance, "randint", lambda a, b: b)
@@ -105,10 +105,10 @@ def test_paper_passes_and_ends_once(play, monkeypatch, tmp_path):
     with world.saving():
         papers.take(scene, "Fare paid")
         papers.read(scene, [], "Fare paid")
-        assert not papers.meant(scene, words, lambda *_: "END 0")
+        assert not selected(papers, scene, words, lambda *_: "END 0")
         guest = world.add("person", "Lin Sewen", "a cook", region="empire", place=scene.place["id"])
         def do(words, reply):
-            kind, choice = papers.meant(scene, words, lambda *_: reply)
+            kind, choice = selected(papers, scene, words, lambda *_: reply)
             assert kind == "paper"
             return papers.act(scene, [], choice)
         do("I give the pink slip to Lin Sewen", "GIVE 1")
@@ -120,11 +120,11 @@ def test_paper_passes_and_ends_once(play, monkeypatch, tmp_path):
         assert not any("paper" in i["data"] for i in scene.items(one["id"]))
         papers.read(scene, [], "Ferry rates")
         assert [row["name"] for row in papers.view(one)] == ["Fare paid", "Ferry rates"]
-        assert not papers.meant(scene, words, lambda *_: "END 23")
+        assert not selected(papers, scene, words, lambda *_: "END 23")
         coin = one["data"]["coin"]
         assert "shoe" in do(words, "END 0")[1]
         assert one["data"]["coin"] == coin + 40
-        assert not papers.meant(scene, words, lambda *_: "END 0")
+        assert not selected(papers, scene, words, lambda *_: "END 0")
 
 
 def test_creed_neighbours_and_price(play, monkeypatch, tmp_path):
@@ -183,7 +183,7 @@ def test_every_paper_and_creed(play, monkeypatch):
             land, town = at.split(", ", 1)
             assert town in atlas.towns(land)
             arrive(land, town)
-            _, choice = papers.meant(scene, how, lambda _, q, shape: next(line.split(":")[0] for line in q.splitlines() if line.endswith(how)))
+            _, choice = selected(papers, scene, how, lambda _, q, shape: next(line.partition(":")[0] for line in q.splitlines() if line.startswith("END ") and line.partition(": ")[2].partition(" · ")[0] == how))
             assert text in papers.act(scene, [], choice)[1]
         beliefs = creeds.every()
         assert len(beliefs) == 56

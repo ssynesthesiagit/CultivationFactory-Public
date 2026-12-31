@@ -7,14 +7,7 @@ from . import atlas, bands, beasts, danger, hidden, insight, mortal, roads, stan
 
 BACK, OUT, LOOK, ON = "Back the way you came", "All the way out", "Search the chamber", "Try to get through"
 OIL, SIDE = "Buy lamp oil", "Follow the thin draught"
-GOES = re.compile(r"\b(in|into|inside|enter|under|down|through|go|follow|descend|climb)\b", re.I)
 WAYS = "They stay in this chamber as long as the passage lasts. The ways on from it, as one sees them, and there are no others: {ways}"
-STEPS = """A player says what their character does at or in a cave. Which of the listed steps do they take with it, however they put it?
-"Deeper", "on" or "further" is the first way that is not walked yet. "Back" is the way they came, one chamber. "Out" is all the way out where that is listed, and otherwise the way they came.
-Whoever only looks at something, asks, talks, waits, fights, works on something or uses a power where they stand takes none of them. Answer with the letter alone, or NONE."""
-ENTERS = """There are caves near somebody in a story. You read what has just gone on, what the caves are called and how they look from outside, and what the player says that their character does next. Which cave do they go into with it now?
-They have to mean the cave: they name it or say cave, they go after something at its mouth or a sound out of it, or they stand before it already and go in or down, alone or behind somebody. Whoever goes for a walk, goes home, goes after a person elsewhere or goes into a house, a hall or a street goes into none, and neither does whoever only looks, asks or gets ready.
-Answer with the letter alone, or NONE."""
 HOW = """Somebody tries to get past what bars the way in a cave. Which one skill does their way of doing it call for most? For directing qi itself say Cultivation.
 After it write FITS if it is one of the ways that work or another good use of what is there, and PLAIN if they just push on."""
 END = """Read the deed at the heart of a cave. Which of the letters says what they have done?
@@ -383,20 +376,11 @@ def view(scene):
     return dict(sites=sites, oil=oil, guide=guide, buy=bool(sites and not scene.out and scene.actor["data"]["coin"] >= 5))
 
 
-def _step(scene, words, steps, ask, asks=STEPS, what="steps"):
-    """Which of the steps the player's own words are. The page's buttons say it outright."""
-    letters = dict(zip("ABCDEFGHIJKL", steps))
-    told = "\n".join(f"{letter}: {steps[step] or step}" for letter, step in letters.items())
-    said = ask(asks, f"What goes on: {' '.join(scene.last.split()[-80:])}\nThe {what}:\n{told}\nWhat they do: {words}\nAnswer:", 'root ::= "NONE"' + "".join(f' | "{letter}"' for letter in letters))
-    return ("delve", letters[said]) if said in letters else None
-
-
-def meant(scene, words, ask):
+def obstacle(scene, words, ask):
+    """Resolve an attempt at a barrier or the deed at the heart after movement is settled."""
     if title := here(scene):
         crawl = Crawl(scene, title)
-        choices, walked = crawl.choices(), crawl.walked()
-        if move := _step(scene, words, {k: k + " (walked before)" * (to in walked) for k, to in choices.items() if k != ON}, ask):
-            return move
+        choices = crawl.choices()
         r = crawl.room
         if "threat" in scene.party["data"]:
             return
@@ -407,11 +391,6 @@ def meant(scene, words, ask):
             said = ask(END, f"{r['Wants']}\n{ends}\nDeed: {words}", 'root ::= "NONE"' + ''.join(f' | "{k}"' for k in ends))
             if said in ends:
                 return "delve", "End " + str(list(ends).index(said))
-    else:
-        choices = {k: ("delve", k, v) for c in nearby(scene) for k, v in Crawl(scene, c["title"]).choices().items()}
-        if choices:
-            return (standing._means(words, ask, choices | {OIL: ("delve", "lamp oil torch", "")})
-                    or GOES.search(words) and _step(scene, words, {"Enter " + c["title"]: c["title"] + ". " + c["Mouth"] for c in nearby(scene)}, ask, ENTERS, "caves") or None)
 
 
 def act(scene, marks, choice):

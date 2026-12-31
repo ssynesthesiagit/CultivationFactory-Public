@@ -238,7 +238,7 @@ def test_a_prepared_beginning_brings_friends_a_dream_and_things_that_lie_hidden(
     assert world.thing(fox["id"])["place"] == world.thing(who["party"])["place"]  # whoever stays with her comes along
     seen = play.act(who, "Eels.", "TIME | 5 minutes", text="I buy an eel.")
     assert "known to you alone" in play.asked[-2] and not world.setting("tale")["found"]
-    seen = play.act(who, "YES", "Cork.", "TIME | 5 minutes\nITEM | a bit of cork | | you", text=f"I feel inside the post of the ferry bell. {seen['standing']['board'][0]['title']}")  # which is no chore
+    seen = play.act(who, "FIND", "Cork.", "TIME | 5 minutes\nITEM | a bit of cork | | you", text=f"I feel inside the post of the ferry bell. {seen['standing']['board'][0]['title']}")  # which is no chore
     assert not seen["standing"]["errand"] and "A name is cut into it." in play.asked[-2] and "Wet hands." in play.asked[-2] and "A clapper of cork" in str(seen["you"]["items"]) and "Shen Yue now carries: A clapper of cork" in str(seen["lines"]) and "a bit of cork" not in str(seen["you"])
     assert "A name is cut into it." not in tales.page(friend)
     seen = play.act(who, "Three reeds.", "TIME | 5 minutes", text="I draw from the deck.")
@@ -405,12 +405,7 @@ def test_whoever_wants_no_sect_wakes_in_a_far_town_and_lives_off_work(play, monk
     scene = gm.Scene(world, who["party"], who["player"])
     assert life["against"] in play.asked[0] and f"{first['title']}, at {first['place']}, with {first['who']}" in play.asked[0] and "No errand or interruption" in play.asked[0]  # the first evening is their own, with word of a way that they can take
     town = scene.city["title"]  # any but the sect's, which is too far away to take its trial after all
-    assert first["title"] in book.errands("town", "ways") and world.town(world.named(first["who"], "person")["place"]) == scene.place["id"] and not pace.climbs(scene, "I climb after all.", lambda *_: "BEGINS")
-    way = dict(title="Lie down among the graves", place="Burial ground", who="Old Li", about="The grass has lived on it for a long time.")
-    choices = {way["title"]: standing._way("errand", way)}
-    assert not standing._means("I tap my drum to keep time.", None, choices)
-    assert not standing._means("I ask Old Li for directions to the burial ground.", None, choices)
-    assert standing._means("I lie down among the graves.", lambda *_: way["title"], choices) == ("errand", way["title"])
+    assert first["title"] in book.errands("town", "ways") and world.town(world.named(first["who"], "person")["place"]) == scene.place["id"] and not pace.eligible(scene)
     for way, last in ((first, "LEFT | was afraid"), (second, "")):
         seen = play.act(who, "It begins.", "TIME | 1 hour", kind="errand", text=way["title"])
         assert (seen["standing"]["errand"]["mate"], seen["place"]["name"]) == (way["who"], way["place"])
@@ -645,7 +640,7 @@ def test_a_soul_from_the_foundation_realm_wakes_in_another_body_and_finds_what_i
         world.change(new["player"], data=life | {"project": world.bodies.build({"name": "New", "data": life})})
     seen = play.act(new, "Stones.", "TIME | 5 minutes\nGO | Disciples' Terrace")
     assert not play.act(new, *told, text="I look at the sky.")["soul"]["tablets"]
-    seen = play.act(new, "YES", *told, text="I lift the third stone.")
+    seen = play.act(new, "CACHE 0", *told, text="I lift the third stone.")
     assert "I lift the third stone." in play.asked[-2] and "hid something on" in play.asked[-2]
     assert {lamp, tablet} <= {item["id"] for item in seen["you"]["items"]} and seen["you"]["coin"] >= 300 and not seen["soul"]["hidden"]
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: low)

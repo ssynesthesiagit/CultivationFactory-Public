@@ -6,7 +6,7 @@ from __future__ import annotations
 from functools import lru_cache
 import re
 
-from . import atlas, book, dao, days, houses, mind, mortal, mysteries, powers, roads, treasures
+from . import atlas, book, dao, days, houses, mind, mortal, mysteries, powers, treasures
 from .world import DAY, clock_label
 
 YEAR = atlas.SEASON * atlas.YEAR
@@ -395,11 +395,10 @@ def view(scene):
 
 
 def meant(scene, words):
-    seen = scene.world.setting("odd", [])
-    n = len(scene.actor["data"].get("traces", []))
+    seen, n = scene.world.setting("odd", []), len(scene.actor["data"].get("traces", []))
     if n < len(seen):
         row = seen[n]
-        if _near(scene, row) and (mysteries.LOOKS.search(words) or roads.called(row["title"], words) or powers.KNOWS.search(words) and powers._words(words) & powers._words(row["about"])):
+        if _near(scene, row) and powers.follows(words, row["title"], row["about"]):
             return {f"Look into {row['title']}": ("trace", words, row["about"])}
     if n == 5:
         return {act: ("side", act, "") for act in view(scene)[0].get("sides", [])}

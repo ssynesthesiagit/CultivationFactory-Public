@@ -22,8 +22,8 @@ from pathlib import Path
 import random
 import re
 
-from . import atlas, book, courses, mortal, sect
-from .world import DAY, HOUR, named
+from . import atlas, book, mortal, sect
+from .world import DAY
 
 AGAIN, OPEN, NEAR = .4, 3, 6  # how often a night brings a dream, how many may be waiting for an answer, and how far above their level a find may lie before it is seldom dreamt of
 
@@ -31,25 +31,10 @@ OPENING = """In 110 words, show {name}, who is "you", one thing an older pupil d
 DREAM = " {name} has just read their own dream: {dream} Go on with the waking. Nobody explains it."
 LESSON = """This passage is the lesson of today, from its beginning to its end, and nothing else comes into it: {lesson}
 Leave out the way there. First, in two or three sentences, where it is held, who teaches it, and who else sits there. Then how it goes, with {name} in the middle of it: what they have to do, and how they get on with it. Last the teacher says outright what there is to understand in it, so plainly that {name} could make use of it tomorrow, and answers what {name} has asked, if they have. Nobody picks a quarrel, and nobody wants anything of {name}. 90 to 120 words, in short paragraphs."""
-ATTENDS = """You read what a pupil at a school does and answer one question: are they at the lesson with that, YES or NO?
-
-""" + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
-    ("I hurry to the morning lesson and sit down at the back.", "YES"), ("After the lesson I ask Hu Tao to eat with me.", "NO"), ("I raise my hand in class and ask why the flame leans.", "YES"),
-    ("I skip class and climb the wall.", "NO"), ("We listen to the teacher until the lesson is over.", "YES"), ("I ask Auntie Shi what the lesson was about yesterday.", "NO")))
 FOUND = """({actor} finds it, and there is nothing to roll for. It was here: {spot}. What it is, and call it that: {name}. {look} What {actor} finds out by turning it over: {clue} Tell where it was, how it looks up close, and then that, as something seen and felt with the fingers. Say it all outright, and leave what it means to the player.{feeling})"""
 FEELING = " The moment {dreamer} holds it, this goes through them, all at once and without a word: {feeling}"
 DRAWN = """({holder} draws from the {deck}, and the game has shuffled. This is what comes, in this order: {cards}
 Show each card as it is turned, with its picture. What is said to it is what readers take it for: let it be about what has been asked, and about what stands in the RECORDS and is true. The cards never lie and never say all. Nobody explains the whole of it.)"""
-REACHES = """Something is hidden in a spot in a town, and nobody has told the character. You read what they do and answer one question: do they come to that very spot and look there, or search for something in just such a place, YES or NO?
-
-""" + "\n\n".join(f"The spot: {spot}\nWhat they do: {does}\nAnswer: {answer}" for spot, does, answer in (
-    ("behind the loose tile over the third oven of the bakers' lane", "I feel along the tiles above the ovens for one that gives.", "YES"),
-    ("behind the loose tile over the third oven of the bakers' lane", "I buy a loaf in the bakers' lane and ask who bakes at night.", "NO"),
-    ("under the lowest step of the river stairs, where the rope has worn a groove", "I dreamt of a groove in wet stone. I go down the river stairs and look at every step.", "YES"),
-    ("under the lowest step of the river stairs, where the rope has worn a groove", "I sit down on the river stairs and wait for the boat.", "NO"),
-    ("in the drum of the watch tower", "I search the whole tower from top to bottom.", "YES"),
-    ("in the drum of the watch tower", "We ask the watchman what he has seen tonight.", "NO")))
-SHAPE = 'root ::= "YES" | "NO"'
 TURNS = "(draw|pull|turn|lay|read|ask|shuffle|cut|spread|consult|say|tell|show)(s|ing|ting)?"
 
 
@@ -139,35 +124,25 @@ def morning(scene, day=None) -> str:
     return f"{name}, with somebody of the house who knows the subject. {lesson} What every pupil has understood at the end of it, because the teacher says it outright, in the words of this world: {truth}"
 
 
-def afternoon(scene, words: str, ask) -> str:
-    """An afternoon class is settled like a turn of duty, before the passage is written."""
-    if not re.search(r"\b(lessons?|class)\b", words, re.I) or not (teacher := courses.afternoon(scene)):
-        return ""
-    if "afternoon" in words.lower() or named(teacher, words.title()) or scene.world.now % DAY >= 13 * HOUR and not re.search(r"morning|common", words, re.I):
-        return teacher if ask(ATTENDS, f"What they do: {words}\nAnswer:", SHAPE) == "YES" else ""
-    return ""
-
-
-def attends(scene, words: str, ask) -> dict:
-    """What this passage is if they go to the lesson of the day: whatever else goes on has as many moves left as before."""
-    if not re.search(r"\b(lessons?|class)\b", words, re.I) or not (lesson := morning(scene)) or ask(ATTENDS, f"What they do: {words}\nAnswer:", SHAPE) != "YES":
-        return {}
+def attends(scene) -> dict:
+    lesson = morning(scene)
     return {"order": LESSON.format(name=scene.actor["name"], lesson=lesson), "left": scene.party["data"].get("scene", 0)}
+
+
+def lesson(scene) -> str:
+    return (today := morning(scene)) and f"Today's lesson for the beginners, in the morning, if they go to it or pass by: {today}"
 
 
 def page(scene) -> str:
     tale, own = of(scene.world)
-    lesson = (today := morning(scene)) and f"Today's lesson for the beginners, in the morning, if they go to it or pass by: {today}"
     if not tale:
-        return lesson
+        return ""
     out, town = [f"THE TALE THEY ARE IN, for you alone. {tale['page']}"], _town(scene)
     finds = {find["town"]: find for find in tale["finds"]}
     known = {item["name"] for item in scene.world.things("kind='item' AND id IN (SELECT thing FROM knows WHERE who=?)", scene.actor["id"])}
     found = [town for town in own["found"] if finds[town]["name"] in known]
     if truth := [text for count, text in tale["truth"] if count <= len(found)]:
         out.append("What lies behind it, as far as anybody could have found out by now. There is more, and as long as it does not stand here you do not know it either: say so, if somebody would have to tell it.\n" + "\n".join(f"- {text}" for text in truth))
-    if lesson:
-        out.append(lesson)
     if scene.actor["id"] == own["heroes"][tale["dreamer"]] and (waits := [finds[name] for name in own["dreamt"] if name not in own["found"]]):
         out.append(f"Dreams of {tale['dreamer']} that still wait for an answer. Each is about a town. {tale['dreamer']} does not know which, and somebody who has been there knows it again by what is in the dream, if they are told of it:\n"
                    + "\n".join(f"- {find['town']}{'' if find['land'] == scene.land['key'] else f', in {mortal.region(find['land'])['name']}'}: {find['dream']}" for find in waits))
@@ -222,13 +197,14 @@ def dreamt(scene, dream: dict | None) -> None:
 
 # What they find, and what they draw
 
-def reached(scene, words: str, ask) -> str:
-    """What lies hidden in this town, if the character's own words come to the spot. It is theirs once it has been told (``keeps``)."""
+def spot(scene):
     tale, own = of(scene.world)
     town = _town(scene)
-    find = next((find for find in tale.get("finds", []) if find["town"] == town and town not in own["found"]), None)
-    if not find or "YES" not in ask(REACHES, f"The spot: {find['spot']}\nWhat they do: {words}\nAnswer:", SHAPE):
-        return ""
+    return next((find for find in tale.get("finds", []) if find["town"] == town and town not in own["found"]), None)
+
+
+def found(scene, find):
+    tale, own = of(scene.world)
     scene.find = find
     feels = scene.actor["id"] == own["heroes"][tale["dreamer"]]
     return FOUND.format(actor=scene.actor["name"], spot=find["spot"], name=find["name"], look=find["look"], clue=find["clue"], feeling=FEELING.format(dreamer=tale["dreamer"], feeling=find["feeling"]) * feels)

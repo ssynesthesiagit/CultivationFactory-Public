@@ -4,7 +4,7 @@ import json
 
 from story import atlas, families, gm, mortal, walkers
 from story.world import DAY
-from tests.story_play import disciple, play, unthreatened
+from tests.story_play import selected, disciple, play, unthreatened
 
 
 def pair(play, monkeypatch, tmp_path):
@@ -46,8 +46,8 @@ def test_walker_letters(play, monkeypatch, tmp_path):
     who, scene, day = pair(play, monkeypatch, tmp_path)
     world = scene.world
     assert not walkers.people(world) and "red cap" in walkers.page(scene)
-    assert not walkers.meant(scene, "I eat rice.", None)
-    assert not walkers.meant(scene, "I ask Na Lan.", lambda *_: "WALK 0 hire")
+    assert not selected(walkers, scene, "I eat rice.", None)
+    assert not selected(walkers, scene, "I ask Na Lan.", lambda *_: "WALK 0 hire")
     seen = play.act(who, "WALK 0 carry | Letter: Come home | Slagmouth", "She pockets the letter.", "TIME | 1 minute",
                     text="I give Na Lan two copper to take a letter to Slagmouth.")
     assert seen["you"]["coin"] == 298 and "stolen map" not in json.dumps(seen)

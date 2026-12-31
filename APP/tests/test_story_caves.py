@@ -1,4 +1,4 @@
-from story import atlas, dao, delves, gm, mortal, roads
+from story import atlas, dao, delves, gm, mortal, nearby, pace, roads
 from tests.story_play import disciple, play
 
 CAVE = next(iter(delves.every("desert").values()))
@@ -71,6 +71,10 @@ def test_cave_search_and_spoils_stay_taken_for_the_next_hero(play, monkeypatch):
     moved = play.act(who, "A passage.", "TIME | 1 minute", text="I follow this opening. " + next(iter(open_room["ways"])))["delves"]
     assert moved["here"] != first["here"] and moved["oil"] < open_room["oil"]
     assert moved["ways"][delves.BACK] == first["here"]
+    with monkeypatch.context() as beside:
+        beside.setattr(pace, "others", lambda _: [scene.actor])
+        seen = play.act(who, "She points at the wall.", "TIME | 1 minute", text="I ask her what she sees.")
+    assert seen["delves"]["here"] == moved["here"] and seen["lines"][-1]["text"] == "She points at the wall."
     assert step(next(k for k, to in moved["ways"].items() if to == first["here"]))["here"] == first["here"]
     assert "sites" in step(delves.BACK)  # by the chamber's own way back, and then out
     who, other = visiting(play)
@@ -98,8 +102,8 @@ def test_cave_commission_pays_only_on_the_first_delivery(play, monkeypatch):
         scene.party["data"]["returning"] = [scene.place["id"]]
         crawl.arrive([], next(name for name, r in crawl.rooms.items() if goal[6:] in r["goods"]))
         scene.world.set(crawl.key, crawl.state)
-        answers = {delves.STEPS: "NONE", delves.HOW: "Athletics FITS"}
-        _, deed = delves.meant(scene, "I use what lies here.", lambda prompt, *_: answers.get(prompt, "YES"))
+        answers = {delves.HOW: "Athletics FITS"}
+        _, deed = delves.obstacle(scene, "I use what lies here.", lambda prompt, *_: answers.get(prompt, "YES"))
         rolls = []
         monkeypatch.setattr(delves.danger, "rolled", lambda scene, kind: rolls.append(kind) or ({"passed": True, "text": ""}, ""))
         act(deed)
@@ -117,8 +121,8 @@ def test_cave_heart_changes_the_round_and_the_story_for_good(play):
         scene.party["data"]["returning"] = [scene.place["id"]]
         crawl.arrive([], CAVE["heart"]["The Heart"])
         scene.world.set(crawl.key, crawl.state)
-        assert delves.meant(scene, "I wait.", lambda *_: "NONE") is None
-        _, deed = delves.meant(scene, CAVE["ends"][0][0], lambda prompt, *_: "A" if prompt == delves.END else "NOTHING")
+        assert delves.obstacle(scene, "I wait.", lambda *_: "NONE") is None
+        _, deed = delves.obstacle(scene, CAVE["ends"][0][0], lambda prompt, *_: "A" if prompt == delves.END else "NOTHING")
         delves.act(scene, [], deed)
         after = delves.Crawl(scene, TITLE)
         key = next(iter(crawl.rounds))
@@ -126,15 +130,23 @@ def test_cave_heart_changes_the_round_and_the_story_for_good(play):
         assert CAVE["ends"][0][1] in after.page()
         gift, *thing = CAVE["ends"][0][2:]  # a favour is owed, only a thing is carried
         assert thing in [[], *([item["name"]] for item in scene.items(who["player"]))] and (thing or gift in [row["about"] for row in scene.promises()])
-        assert delves.meant(scene, CAVE["ends"][1][0], lambda *_: "NOTHING") is None
+        assert delves.obstacle(scene, CAVE["ends"][1][0], lambda *_: "NOTHING") is None
 
 
 def test_going_to_bed_beside_a_cave_is_a_night_in_the_dormitory(play, monkeypatch):
     who, world = disciple(play)
     heard, mat = [], mortal.region("empire")["standing"]["disciple"]["mat"]
     monkeypatch.setattr(delves, "nearby", lambda _: list(delves.every("empire").values()))
-    monkeypatch.setattr(delves, "_step", lambda scene, words, *_: heard.append(words))
     play.act(who, "Steam.", "TIME | 1 minute\nGO | The Weight Room")
+    judge = play.game._judge
+
+    def listen(system, question, shape):
+        if system == nearby.INTENT:
+            heard.append(question)
+        return judge(system, question, shape)
+
+    monkeypatch.setattr(play.game, "_judge", listen)
     seen = play.act(who, "YES", "Light.", "TIME | 1 minute", text="I go back to my bed and lie down. In the morning I go down to the well.")
     assert seen["place"]["name"] == mat and 4 * 60 <= world.now % 1440 < 10 * 60
-    assert heard == ["I go back to my bed", " I go down to the well."]  # nobody is asked about half a sentence
+    assert len(heard) == 1 and "I go back to my bed and lie down" in heard[0] and "down to the well" not in heard[0]
+    assert world.thing(who["player"])["data"]["next"] == "I go down to the well."

@@ -7,14 +7,6 @@ import re
 from . import danger, families, great, jungle, lessons, mortal, purse, sagas, standing
 from .world import DAY
 
-JUDGE = """Which of these deeds does the player actually do? NO if unrelated, just asking or considering.
-Start with LIFE and the number of the trade, then the deed. Example: LIFE 2 WORK.
-JOIN takes up the work. WORK reports for duty. DO answers the task: give DO, the usual ability unless the
-method uses another, then fair, hard or desperate, then plain, advantage for real help or a fitting tool,
-or disadvantage for a hindrance. For example LIFE 1 DO DEX fair advantage.
-CASE or END and the number for a decision matching one in spirit. For a different decision on the case
-give OWN, its effect on their standing (-1, 0 or 1), then | and one sentence saying what changes.
-Never choose an end without a clear decision. Use only the deeds shown."""
 SUFFIX = {
     "DO": ' " " ("STR" | "DEX" | "CON" | "INT" | "WIS" | "CHA") (" fair" | " hard" | " desperate") (" plain" | " advantage" | " disadvantage")',
     "OWN": r' " " ("-1" | "0" | "1") " | " [^\n]+',
@@ -170,10 +162,11 @@ def _choices(scene, life):
     return choices
 
 
-def meant(scene, words, ask):
+def entries(scene, words):
+    from .nearby import Entry
     if scene.actor["state"] or scene.leads or great.busy(scene) or not (local := _here(scene)):
         return
-    offers, lines, shapes = {}, [], ['"NO"']
+    offers, lines = {}, []
     joining = JOIN.search(words) and standing.AGREES.search(words)
     for i, life in enumerate(local, 1):
         choices = _choices(scene, life)
@@ -183,20 +176,17 @@ def meant(scene, words, ask):
         lines.append(f"LIFE {i}: {life['title']}")
         for key, text in choices.items():
             lines.append(f"{key}: {text}")
-            shapes.append(f'"LIFE {i} {key}"' + SUFFIX.get(key, ""))
     offered = "\n".join(lines)
     nouns = lessons._nouns(offered)
     if not offers or not (joining or INTENT.search(words) or lessons._nouns(words) & nouns or
             (any({"DO", "OWN"} & c.keys() for _, c in offers.values()) and lessons._nouns(scene.last) & nouns)):
         return
-    reply = ask(JUDGE, f"{offered}\nLast: {scene.last}\nPlayer: {words}\nAnswer:", "root ::= " + " | ".join(shapes))
-    if (match := re.fullmatch(r"LIFE (\d+) (.+)", reply)) and match[1] in offers:
-        title, choices = offers[match[1]]
-        deed = match[2]
-        if (deed in choices and deed not in SUFFIX or
-                "DO" in choices and re.fullmatch(r"DO (STR|DEX|CON|INT|WIS|CHA) (fair|hard|desperate) (plain|advantage|disadvantage)", deed) or
-                "OWN" in choices and re.fullmatch(r"OWN [+-]?[01] \| .+", deed)):
-            return "livelihood", (title, deed, words)
+    for i, (title, choices) in offers.items():
+        for key, text in choices.items():
+            terms = {"DO": "add ability, fair/hard/desperate and plain/advantage/disadvantage",
+                     "OWN": "add change of standing (-1, 0 or 1) | decision"}.get(key, "")
+            yield Entry("livelihood", f"{title}: {text}", terms=terms, code=f"LIFE {i} {key}", args=SUFFIX.get(key, ""),
+                        value=lambda extra, k=key, t=title: (t, (k + " " + extra).strip(), words))
 
 
 def _workers(world, life):

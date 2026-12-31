@@ -49,12 +49,6 @@ THEN = "Then the next thing is brought: {lot} Stop there; nobody bids on it yet.
 CLOSES = "That was the last of it, and the lamps are put out."
 LOOKS = "({event} is at this, and nobody bids on it in this passage: {lot})"
 FOLLOWS = "({foe}, who wanted the {what} and went away without it, has followed {name}, and will take it by force or by threat. This passage brings them, close and concrete. Stop at the moment before {name} decides.)"
-BIDS = """You read what a player says their character does in a sale and answer one question: up to how much does the character bid now, as a number? NOTHING if they only look, talk, wait or ask.
-
-""" + "\n\n".join(f"What they do: {does}\nAnswer: {answer}" for does, answer in (
-    ("I raise my hand. Thirty.", "30"), ("I ask who owned it", "NOTHING"), ("I go up to 45 merit for the lamp and no further", "45"), ("I look at the two who are bidding", "NOTHING"),
-    ("I lay a hundred and twenty tallies on the scale", "120"), ("I say that I paid 12 for a better one last year", "NOTHING")))
-FIGURE = 'root ::= "NOTHING" | [1-9] [0-9]? [0-9]? [0-9]? [0-9]?'
 NUMBER = re.compile(r"\d|\b(?:bid|offer|raise|tall(?:y|ies)|merit|gold|taels?|(?:thir|four|fif|six|seven|eigh|nine)teen|t(?:en|welve|wenty)|(?:thir|for|fif|six|seven|eigh|nine)ty|hundred)\b", re.I)
 
 
@@ -378,12 +372,8 @@ def _buyers(scene) -> list[dict]:
     return buy
 
 
-def bids(scene, words: str, ask) -> str:
-    """How much the player's own words bid on what is being sold now."""
-    if "sale" not in scene.party["data"] or not NUMBER.search(words) or scene.actor not in _buyers(scene):
-        return ""
-    said = ask(BIDS, f"What they do: {words}\nAnswer:", FIGURE)
-    return said if said.isdigit() else ""
+def bidding(scene):
+    return "sale" in scene.party["data"] and scene.actor in _buyers(scene)
 
 
 def bid(scene, marks: list[dict], says: str) -> str:

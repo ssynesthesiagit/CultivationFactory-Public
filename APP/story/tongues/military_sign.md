@@ -107,17 +107,17 @@ A corporal and a cook | They need a judge for the dumpling match before the offi
 Two levy men | The new boots squeak in tune on the stair. They plan a concert at relief.
 Two archers | A chicken has laid an egg in the prize helmet. The winner gets both at dusk.
 A flag bearer and a tailor | The general's banner is upside down. They have until the wind changes to fix it.
-Two stable hands | The colonel pays a copper for each mouse caught tonight. The barn cat will trade for fish.
+Two stable hands | The colonel has put the barn cat on the strength. That makes twelve of us.
 Two messengers | Their footrace ends at the bathhouse. The loser carries both uniforms back.
 A veteran and a boy on drum duty | The old man will swap his best marching story for a seat at the puppet show.
-Two gate guards | The west wicket admits travellers on foot during the noon cart count.
+Two gate guards | At the noon cart count he counted the same wheel twice. No one will tell him.
 A quartermaster and a runner | They need a civilian mule for the morning bread run and can pay in silver.
 Two scouts | The ford below the willows is knee deep today. The upper one takes a horse to the neck.
 A captain and a clerk | The recruits paid twice for blankets can collect the difference before the chest leaves at dawn.
 Two bowmen | The fletcher sells bent shafts for a copper a bundle after practice. Most have sound heads.
 A surgeon and a guard | The fort doctor will set civilian bones after the last dressing tonight.
 Two wall walkers | The missing pack hangs on the outside of the north wall by its strap.
-A courier and a groom | The post stable has fresh horses again. The inn still charges double to find one.
+A courier and a groom | Three fresh horses at the post stable and all three answer to the name of Plum.
 Two shield bearers | The captain wants a witness who saw the levy cart arrive empty this morning.
 A cook and a sentry | The old road opens at sunrise for the salt convoy. Anyone walking with it gets an escort.
 A clerk and a corporal | A lost pass turned up in the drill book. Its owner can claim it by naming the seal.
