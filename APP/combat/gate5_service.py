@@ -1291,7 +1291,7 @@ class CombatService:
 
     def create_factory_match(
         self, *, project_ids: list[str], opponent_actor_ids: list[str] | None = None,
-        neutral_actor_ids: list[str] | None = None,
+        neutral_actor_ids: list[str] | None = None, relations: dict | None = None,
         control_modes: dict[str, str] | None = None, match_seed: str | None = None,
         display_name: str | None = None, maximum_rounds: int = 20, arena_id: str | None = None,
         prefight: dict[str, list[str]] | None = None,
@@ -1393,7 +1393,7 @@ class CombatService:
                     positions[aid] = {"x": spot[0], "y": spot[1]}
             return self._finish_factory_match(bundles, primary, teams, positions, arena, factory_ids, opponents,
                                               control_modes=control_modes, match_seed=match_seed, display_name=display_name,
-                                              maximum_rounds=maximum_rounds, surprised=surprised, turns=turns, computer_skill=computer_skill,
+                                              maximum_rounds=maximum_rounds, surprised=surprised, turns=turns, relations=relations, computer_skill=computer_skill,
                                               computer_players=computer_players, more_fights=more_fights)
         fixture_positions = {aid: (spot.x, spot.y) for aid, spot in grid.starting_positions.items() if aid in opponents}
         occupied: set[tuple[int, int]] = set()
@@ -1447,7 +1447,7 @@ class CombatService:
             positions[aid] = {'x': spot[0], 'y': spot[1]}
         return self._finish_factory_match(bundles, primary, teams, positions, arena, factory_ids, opponents,
                                           control_modes=control_modes, match_seed=match_seed, display_name=display_name,
-                                          maximum_rounds=maximum_rounds, surprised=surprised, turns=turns, computer_skill=computer_skill,
+                                          maximum_rounds=maximum_rounds, surprised=surprised, turns=turns, relations=relations, computer_skill=computer_skill,
                                           computer_players=computer_players, more_fights=more_fights)
 
     def _refuse_crowded_setup(self, arena: dict[str, Any], count: int, whose: str) -> None:
@@ -1565,13 +1565,14 @@ class CombatService:
                 "pools": prefight.starting_pools(bundle)}
 
     def _finish_factory_match(self, bundles, primary, teams, positions, arena, factory_ids, opponents, *, control_modes,
-                              match_seed, display_name, maximum_rounds, surprised=None, turns=None, computer_skill=None, computer_players=None, more_fights=False) -> dict[str, Any]:
+                              match_seed, display_name, maximum_rounds, surprised=None, turns=None, relations=None, computer_skill=None, computer_players=None, more_fights=False) -> dict[str, Any]:
         from .settings_service import presets_for_roster
         presets = presets_for_roster(self, primary)
         seed = (match_seed or f"FACTORY-{secrets.token_hex(12)}").strip()[:200]
         session = self.persistence.create_match(
             match_seed=seed, maximum_rounds=maximum_rounds,
             roster_setup={"primary_actor_ids": primary, "team_by_actor": teams, "starting_positions": positions,
+                          **({"relations": relations} if relations else {}),
                           **({"settings_presets_v1": presets} if presets else {}), "surprised": surprised or [], "turns": turns or {},
                           "rules": {"zero_hp": "dying_2024", "finalized_turns": "skip_finalized_v1"},
                           "participant_control_modes": {aid: (control_modes or {}).get(aid, "LOCAL_AUTO") for aid in primary}},

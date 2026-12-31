@@ -1,0 +1,179 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "desolate",
+  "ancient-desolate"
+ ],
+ "name": "The Singing Vein",
+ "color": "#7ed4cc",
+ "land": "steppe",
+ "ground": "dark_rock",
+ "habitat": "stone",
+ "place": "crystal_cave",
+ "hazards": [
+  "obsidian",
+  "rubble"
+ ],
+ "shape": "warren",
+ "aspects": [
+  "Glass",
+  "Sound",
+  "Earth"
+ ],
+ "about": "Miners dug into a vein of singing crystal. Now every pick stroke brings the roof closer.",
+ "rooms": [
+  "Geode",
+  "Ore Chute",
+  "Echo Pit",
+  "Split Seam",
+  "Mirror Face",
+  "Sorting Floor",
+  "Pitch Bench",
+  "Prop Yard",
+  "Test Bore",
+  "Cart Turn"
+ ],
+ "details": [
+  "A trapped echo taps for help.",
+  "The crystals ring when you breathe.",
+  "A line of green runs through a broken pick.",
+  "A lamp flame bends toward a hairline crack.",
+  "A seam plays back the scrape of a shovel.",
+  "Felt wraps every hammer head.",
+  "A line of chalk dust jumps with each footfall.",
+  "Water in a tin cup forms little rings.",
+  "A beam bows under a cluster of points.",
+  "A cart wheel spins without a sound.",
+  "Someone has marked the ceiling height each day.",
+  "A single loud knock comes from inside a gem.",
+  "Splinters of light dance on a work glove.",
+  "Copper wire holds a cracked column together."
+ ],
+ "finds": [
+  "a shard that remembers a voice",
+  "a tuning fork of green jade",
+  "a miner's silver whistle",
+  "a singing ingot",
+  "a crystal ear trumpet",
+  "a roll of felt wedges",
+  "a pair of wax earplugs",
+  "a hand drill with a diamond tip",
+  "a surveyor's plumb line",
+  "a stone that hums in a fist",
+  "a list of unsafe shafts",
+  "a little brass ore scale"
+ ],
+ "lord": "Master of the Deep Note",
+ "aim": "keep the singing vein in tune",
+ "challenges": {
+  "trap": {
+   "text": "A cracked support whistles under the weight of the roof.",
+   "skills": [
+    "Athletics",
+    "Investigation"
+   ],
+   "answer": "Brace the beam where the whistle is loudest."
+  },
+  "barrier": {
+   "text": "An ore cart has wedged sideways in the split seam.",
+   "skills": [
+    "Athletics",
+    "Investigation"
+   ],
+   "answer": "Unload its tray and set it back on the rails."
+  },
+  "lock": {
+   "text": "A geode case has three dials shaped like minerals.",
+   "skills": [
+    "Sleight of Hand",
+    "Nature"
+   ],
+   "answer": "The latch backs out of the stone.",
+   "clue": "A chalk sample label gives Quartz, Salt, Flint in that order."
+  },
+  "puzzle": {
+   "text": "Pure ore weighs three times as much as an equal piece of slag. A piece of slag balances two stones. What balances two pieces of pure ore?",
+   "skills": [
+    "Nature",
+    "Investigation"
+   ],
+   "answer": "Two pieces of ore balance twelve stones.",
+   "options": [
+    "Twelve stones",
+    "Six stones",
+    "Eight stones"
+   ]
+  },
+  "trial": {
+   "text": "A miner asks one volunteer to test a seam by ear before anyone drives a wedge.",
+   "skills": [
+    "Perception",
+    "Investigation"
+   ],
+   "answer": "The hollow ring marks the loose section."
+  },
+  "bargain": {
+   "text": "A sorter offers a bench by the ore stove for something recovered in the mine.",
+   "skills": [
+    "Persuasion",
+    "Insight"
+   ],
+   "answer": "The sorter shifts the baskets off a bench."
+  }
+ },
+ "places": [
+  "crystal_cave",
+  "mine",
+  "quarry",
+  "stone_cave",
+  "gorge"
+ ],
+ "layouts": [
+  "nest",
+  "descent",
+  "spiral",
+  "loop_of_loops",
+  "maze"
+ ],
+ "denizens": [
+  "forge_brothers",
+  "treasure_eaters",
+  "exiles",
+  "puppet_masters",
+  "rival_party",
+  "hive"
+ ],
+ "plots": [
+  "race_with_rivals",
+  "lost_expedition",
+  "rescue",
+  "theft",
+  "waking_beast",
+  "siege",
+  "broken_ritual"
+ ],
+ "look": "green crystal reflections on black rock dust",
+ "lords": [
+  {
+   "name": "Master of the Deep Note",
+   "sign": "A low hum shakes dust from the props.",
+   "aim": "keep the singing vein in tune"
+  },
+  {
+   "name": "The Felt Foreman",
+   "sign": "Even the cart wheels wear soft boots.",
+   "aim": "silence the mine until the roof is shored up"
+  },
+  {
+   "name": "The Splitter",
+   "sign": "Pairs of wedges bite into the thickest pillars.",
+   "aim": "break the great crystal out in one piece"
+  },
+  {
+   "name": "Echo Buyer",
+   "sign": "Prices in chalk rise with the pitch of the stones.",
+   "aim": "buy up every shard that can repeat a name"
+  }
+ ]
+}

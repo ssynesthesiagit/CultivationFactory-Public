@@ -1,0 +1,176 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "desolate",
+  "imperial"
+ ],
+ "name": "Fort of the Salt Road",
+ "color": "#cfbca7",
+ "land": "desert",
+ "habitat": "sand",
+ "place": "fortress_wall",
+ "hazards": [
+  "deep_sand",
+  "rubble"
+ ],
+ "shape": "hall",
+ "aspects": [
+  "Earth",
+  "Metal",
+  "the Shield"
+ ],
+ "about": "The fort takes a slice from every salt block that passes. Its walls are made of tolls and the first rain in years has begun to fall.",
+ "places": [
+  "fortress_wall",
+  "salt_waste",
+  "border_wall",
+  "caravanserai",
+  "army_camp"
+ ],
+ "layouts": [
+  "gauntlet",
+  "twin",
+  "great_hall",
+  "tower"
+ ],
+ "denizens": [
+  "soldiers",
+  "bandits",
+  "smugglers",
+  "escaped_prisoners",
+  "sand_nomads",
+  "two_enemies"
+ ],
+ "plots": [
+  "siege",
+  "prison_break",
+  "theft",
+  "flooding",
+  "two_masters",
+  "betrayal"
+ ],
+ "look": "grey rainlight on pink blocks of salt",
+ "rooms": [
+  "Toll Arch",
+  "Saw Pit",
+  "Brine Ditch",
+  "Cart Scale",
+  "Slab Yard",
+  "Rain Tower",
+  "Salt Steps",
+  "Patrol Walk",
+  "Dry Magazine",
+  "Stamp Bench"
+ ],
+ "details": [
+  "Rain has cut a groove a finger deep in the wall.",
+  "A white beard of salt hangs under a drain.",
+  "Two saw cuts cross an old toll stamp.",
+  "A mule licks a corner round.",
+  "A cart rut runs straight into solid salt.",
+  "A guard holds a cloak over a joint.",
+  "Water drips pink into a bucket.",
+  "A mason taps a block and listens.",
+  "A smooth slab shows the shadow of a wheel inside.",
+  "A line of handcarts waits under oilcloth.",
+  "A wet thumbprint eats into a seal.",
+  "A ledger curls in the damp.",
+  "A ditch foams with brine.",
+  "A salt brick bears half a merchant's name."
+ ],
+ "finds": [
+  "a saw with replaceable teeth",
+  "a pink slab with a toll seal",
+  "a roll of waterproof cloth",
+  "a mason's string",
+  "a brass stamp on a chain",
+  "a cart pass good for one axle",
+  "a pouch of dry lime",
+  "a guard's rain hood",
+  "a folding toll gauge",
+  "a silver mule bell",
+  "a tin of joint wax",
+  "a list of exempt wagons"
+ ],
+ "lords": [
+  {
+   "name": "Mason of the Toll",
+   "sign": "Fresh blocks bear the prints of wet gloves.",
+   "aim": "finish a second wall before the rain sets in"
+  },
+  {
+   "name": "The Salt Captain",
+   "sign": "Spears prop up a sagging arch.",
+   "aim": "hold the road until the wagons pass"
+  },
+  {
+   "name": "Cutter of False Seals",
+   "sign": "The same broken letter appears on rival stamps.",
+   "aim": "pass a stolen load under borrowed marks"
+  },
+  {
+   "name": "Leader of the Cart Line",
+   "sign": "Wagon tongues point at the softest wall.",
+   "aim": "free the drivers held for unpaid tolls"
+  }
+ ],
+ "lord": "Mason of the Toll",
+ "aim": "finish a second wall before the rain sets in",
+ "challenges": {
+  "trap": {
+   "text": "A leaking spout has hollowed out the salt under the cart scale.",
+   "skills": [
+    "Investigation",
+    "Perception"
+   ],
+   "answer": "A plank across the wheel tracks spans the hollow."
+  },
+  "barrier": {
+   "text": "A wet salt block has slumped against the gate. The drain still runs past it.",
+   "skills": [
+    "Athletics",
+    "Survival"
+   ],
+   "answer": "A channel directs the runoff through the base until the block breaks loose."
+  },
+  "lock": {
+   "text": "The toll stamp is pinned under a clamp with three numbered teeth.",
+   "skills": [
+    "Sleight of Hand",
+    "Investigation"
+   ],
+   "answer": "The clamp opens around the stamp.",
+   "clue": "A cutter's wax print gives the teeth to lift. Two, One, Three."
+  },
+  "puzzle": {
+   "text": "A toll cut split a camel stamp, leaving its head facing left on the wall half. Which half belongs on the cart?",
+   "skills": [
+    "Investigation",
+    "Perception"
+   ],
+   "answer": "The rest of a left-facing camel lies to the right of its head.",
+   "options": [
+    "A body to the right of the cut",
+    "A body to the left of the cut",
+    "A second head"
+   ]
+  },
+  "trial": {
+   "text": "One driver must ease a loaded cart onto a narrow dry strip between two soft ruts.",
+   "skills": [
+    "Animal Handling",
+    "Survival"
+   ],
+   "answer": "The wheels hold the dry strip all the way across."
+  },
+  "bargain": {
+   "text": "A guard offers a bunk over the dry stores for a find worth showing the toll master.",
+   "skills": [
+    "Deception",
+    "Persuasion"
+   ],
+   "answer": "The guard shakes salt from a blanket and hands it over."
+  }
+ }
+}

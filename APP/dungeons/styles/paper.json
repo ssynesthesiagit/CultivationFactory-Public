@@ -1,0 +1,174 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial"
+ ],
+ "name": "The River of Deeds",
+ "color": "#dec795",
+ "land": "yamato",
+ "ground": "pale_wood",
+ "habitat": "wood",
+ "shape": "warren",
+ "hazards": [
+  "fire",
+  "ash"
+ ],
+ "aspects": [
+  "Thread",
+  "Water",
+  "Verdant Growth"
+ ],
+ "about": "The tax office sent the town's land deeds for pulping. Farmers are fishing their fields out of the vats one strip at a time.",
+ "challenges": {
+  "trap": {
+   "text": "A scrap of bright red paper covers the trigger of the pounding beam.",
+   "skills": [
+    "Perception",
+    "Investigation"
+   ],
+   "answer": "Block the beam with a log before lifting the scrap."
+  },
+  "barrier": {
+   "text": "Fresh sheets seal the walkway from wall to wall. Tearing them will split the names.",
+   "skills": [
+    "Sleight of Hand",
+    "Survival"
+   ],
+   "answer": "Roll the damp sheets around bamboo poles."
+  },
+  "lock": {
+   "text": "Three stamp blocks hold the deed press shut.",
+   "skills": [
+    "History",
+    "Investigation"
+   ],
+   "answer": "The press lifts without smearing the ink.",
+   "clue": "A practice strip bears the marks leaf, root, flower in order."
+  },
+  "puzzle": {
+   "text": "A deed puts the pond south of the road. The mill mark points south and sits at the top of this map. Which scrap fits?",
+   "skills": [
+    "Investigation",
+    "Survival"
+   ],
+   "answer": "The upstream road must be above the pond.",
+   "options": [
+    "Pond above road",
+    "Road above pond",
+    "Two roads"
+   ]
+  },
+  "trial": {
+   "text": "An old farmer needs a wet signature lifted whole from the vat.",
+   "skills": [
+    "Sleight of Hand",
+    "Perception"
+   ],
+   "answer": "A fine screen lifts every stroke together."
+  },
+  "bargain": {
+   "text": "A rag picker offers a warm drying loft for a find worth selling.",
+   "skills": [
+    "Persuasion",
+    "Insight"
+   ],
+   "answer": "The picker hangs a sheet across the loft entrance."
+  }
+ },
+ "places": [
+  "farm_village",
+  "warehouse",
+  "mill_village",
+  "bamboo_grove"
+ ],
+ "layouts": [
+  "loop_of_loops",
+  "twin",
+  "spine",
+  "islands"
+ ],
+ "denizens": [
+  "exiles",
+  "smugglers",
+  "soldiers",
+  "rival_party",
+  "oathkeepers"
+ ],
+ "plots": [
+  "theft",
+  "burning",
+  "race_with_rivals",
+  "betrayal",
+  "siege"
+ ],
+ "place": "farm_village",
+ "look": "sun through cream paper on bamboo frames",
+ "rooms": [
+  "Bark Yard",
+  "Pulp Vat",
+  "Press Bed",
+  "Drying Fence",
+  "Stamp Desk",
+  "Rag Store",
+  "Sizing Pot",
+  "Sheet Loft",
+  "Sorting Table",
+  "Wash Race"
+ ],
+ "details": [
+  "A red seal swims in grey pulp.",
+  "A farmer pins scraps to a sleeve.",
+  "Bamboo screens drip in the sun.",
+  "A pestle pounds a street name flat.",
+  "Three field lines meet at a torn edge.",
+  "A torn corner clings to a duck.",
+  "Wet sheets slap together in the wind.",
+  "Someone reads numbers through a reed tube.",
+  "A house plan shows through a fresh sheet.",
+  "Red ink stains the wash water.",
+  "A basket of rags smells of mulberry.",
+  "A press screw squeals.",
+  "A hand skims a signature off the foam.",
+  "A drying line sags under a whole village map."
+ ],
+ "finds": [
+  "a strip bearing a field boundary",
+  "a mulberry bark sheet",
+  "a seal cut in half",
+  "a bamboo dipping screen",
+  "a book of rent receipts",
+  "a paste brush",
+  "a town plan in four pieces",
+  "a press screw handle",
+  "a deed to a pear orchard",
+  "a bundle of drying clips",
+  "a rag with a name in ink",
+  "a tax stamp wrapped in leaves"
+ ],
+ "lords": [
+  {
+   "name": "Buyer of Blank Land",
+   "sign": "New stakes claim farms with missing papers.",
+   "aim": "buy every field that loses its deed"
+  },
+  {
+   "name": "Widow of the Pear Orchard",
+   "sign": "Pear blossoms pin scraps together.",
+   "aim": "prove the orchard belongs to her daughters"
+  },
+  {
+   "name": "Master of Fine Paper",
+   "sign": "Orders for white sheets cover the doors.",
+   "aim": "pulp the last coloured scrap before inspection"
+  },
+  {
+   "name": "Village Surveyor",
+   "sign": "Wet maps hang beside fresh measurements.",
+   "aim": "join the boundary lines before the ink runs"
+  }
+ ],
+ "lord": "Buyer of Blank Land",
+ "aim": "buy every field that loses its deed"
+}

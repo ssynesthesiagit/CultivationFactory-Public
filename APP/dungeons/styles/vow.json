@@ -1,0 +1,175 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "sacred"
+ ],
+ "name": "Abbey of the Broken Vow",
+ "color": "#d2ae79",
+ "land": "ladder",
+ "habitat": "stone",
+ "place": "mountain_monastery",
+ "hazards": [
+  "ice",
+  "rubble"
+ ],
+ "shape": "hall",
+ "aspects": [
+  "Protection",
+  "Radiance"
+ ],
+ "about": "Disciples stand watch over a sealed letter that could end their order.",
+ "rooms": [
+  "Gatehouse",
+  "Prayer Hall",
+  "Bell Tower",
+  "Scriptorium",
+  "Training Yard",
+  "Wax Kitchen",
+  "Novice Steps",
+  "Letter Press",
+  "Silent Cloister",
+  "Messenger's Cell"
+ ],
+ "details": [
+  "Bare footprints cross the frost.",
+  "A prayer wheel turns the wrong way.",
+  "A split spear holds the shutters open.",
+  "A novice bows as the bell rope starts to move.",
+  "A row of folded letters has no writing inside.",
+  "Red wax gathers under a locked door.",
+  "A spear point dips in time with a visitor's shadow.",
+  "A prayer mat covers a loose stone the size of a letter.",
+  "Old ink shows through a freshly scraped vow.",
+  "A courier's boots stand ready with their laces spread.",
+  "A cold thumbprint dents a pool of sealing wax.",
+  "The youngest names on the roll have been rubbed out.",
+  "A wooden hand models the sign for silence.",
+  "A passage in the rule book has been sewn shut."
+ ],
+ "finds": [
+  "a prayer bead carved from a spear",
+  "a wax impression of the seal",
+  "a scroll of forbidden footwork",
+  "a bronze tongue from a cracked bell",
+  "a bowl of incense pearls",
+  "a courier's empty tube",
+  "a novice's slate with a farewell on it",
+  "a block of red sealing wax",
+  "a wooden hand with jointed fingers",
+  "a page sewn through with gold thread",
+  "a pair of felt spear tips",
+  "a list of names hidden in a sandal"
+ ],
+ "lord": "Abbot of the Sealed Letter",
+ "aim": "keep the oath even after the order falls",
+ "challenges": {
+  "trap": {
+   "text": "A snapped bell rope is tied to a rack of falling practice spears.",
+   "skills": [
+    "Perception",
+    "Sleight of Hand"
+   ],
+   "answer": "Secure the rack before stepping over the rope."
+  },
+  "barrier": {
+   "text": "A stone disciple bars the alcove with a spear. Its stance copies yours.",
+   "skills": [
+    "Religion",
+    "Acrobatics"
+   ],
+   "answer": "Bow low enough for its spear to touch the ground."
+  },
+  "lock": {
+   "text": "The scriptorium press locks with three rotating vow stamps.",
+   "skills": [
+    "Sleight of Hand",
+    "Religion"
+   ],
+   "answer": "The stamped latch loosens its teeth.",
+   "clue": "A practice sheet reads Silence, Service, Study in that order."
+  },
+  "puzzle": {
+   "text": "A novice must greet the abbot before the first bell without breaking the vow of silence. What should the novice do?",
+   "skills": [
+    "Religion",
+    "Insight"
+   ],
+   "answer": "A bow makes the greeting in silence.",
+   "options": [
+    "Bow now",
+    "Whisper now",
+    "Bow after the bell"
+   ]
+  },
+  "trial": {
+   "text": "A novice asks one volunteer to finish a sparring form without striking.",
+   "skills": [
+    "Acrobatics",
+    "Performance"
+   ],
+   "answer": "The form ends with both palms open."
+  },
+  "bargain": {
+   "text": "An attendant offers sleeping mats for something recovered in the abbey.",
+   "skills": [
+    "Persuasion",
+    "Religion"
+   ],
+   "answer": "The attendant brings mats from the prayer hall."
+  }
+ },
+ "places": [
+  "mountain_monastery",
+  "sutra_hall",
+  "sect_court",
+  "cliff_temple",
+  "great_library"
+ ],
+ "layouts": [
+  "great_hall",
+  "ring",
+  "tower",
+  "spokes"
+ ],
+ "denizens": [
+  "oathkeepers",
+  "exiles",
+  "duelists",
+  "escaped_prisoners",
+  "mad_pilgrims"
+ ],
+ "plots": [
+  "last_disciple",
+  "betrayal",
+  "siege",
+  "theft",
+  "two_masters",
+  "prison_break",
+  "trial_of_the_dead"
+ ],
+ "look": "butter lamps on frost-dusted sandstone",
+ "lords": [
+  {
+   "name": "Abbot of the Sealed Letter",
+   "sign": "A second seal covers every order to open the gate.",
+   "aim": "keep the oath even after the order falls"
+  },
+  {
+   "name": "Keeper of the First Draft",
+   "sign": "Strips of scraped parchment dry on a line.",
+   "aim": "restore the words cut from the vow"
+  },
+  {
+   "name": "Captain of the Novices",
+   "sign": "Small sandals stand in ranks by the gate.",
+   "aim": "get the youngest disciples out before the letter is read"
+  },
+  {
+   "name": "The Silent Courier",
+   "sign": "A knotted cord marks the route to the pass.",
+   "aim": "deliver the letter to the one witness still alive"
+  }
+ ]
+}

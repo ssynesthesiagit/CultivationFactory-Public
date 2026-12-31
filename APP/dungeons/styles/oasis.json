@@ -1,0 +1,176 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "imperial",
+  "sacred"
+ ],
+ "name": "The Inn of Another Night",
+ "color": "#49b9a3",
+ "land": "desert",
+ "habitat": "open",
+ "place": "oasis",
+ "hazards": [
+  "deep_sand",
+  "fire"
+ ],
+ "shape": "hall",
+ "aspects": [
+  "Illusion",
+  "Beauty",
+  "the Scoundrel"
+ ],
+ "about": "Nobody leaves this oasis. Every evening the hosts move the road signs and every morning the guests set out in a circle.",
+ "places": [
+  "oasis",
+  "caravanserai",
+  "nomad_camp",
+  "village",
+  "desert"
+ ],
+ "layouts": [
+  "ring",
+  "loop_of_loops",
+  "maze",
+  "nest"
+ ],
+ "denizens": [
+  "sand_nomads",
+  "smugglers",
+  "mad_pilgrims",
+  "escaped_prisoners",
+  "shadow_troupe"
+ ],
+ "plots": [
+  "escape_only",
+  "prison_break",
+  "betrayal",
+  "lost_expedition",
+  "wedding_or_funeral",
+  "rescue",
+  "the_hunt"
+ ],
+ "look": "gold lanterns reflected in a black palm pool",
+ "rooms": [
+  "Welcome Porch",
+  "Guest Book",
+  "Camel Line",
+  "Sign Shed",
+  "Palm Pool",
+  "Tea Pavilion",
+  "Farewell Arch",
+  "Date Kitchen",
+  "Sand Road",
+  "Guest Tents"
+ ],
+ "details": [
+  "A welcome banner says farewell on the back.",
+  "A porter turns a sign with a long pole.",
+  "The guest book has a hundred pages in one hand.",
+  "A line of fresh tracks crosses itself.",
+  "A kettle boils beside a row of packed bags.",
+  "A camel walks straight to its usual peg.",
+  "A child practises a welcome speech.",
+  "The same blue trunk appears in portraits years apart.",
+  "Every tent flap faces the pool.",
+  "A road marker stands in a pot on wheels.",
+  "New sand covers yesterday's arrows.",
+  "A guest has cut a tally into every date palm.",
+  "A dusty pair of boots waits beside a full bath.",
+  "A cook sets out bowls before the guests come into view."
+ ],
+ "finds": [
+  "a farewell gift still wrapped",
+  "a room key worn smooth",
+  "a compass sewn into a belt",
+  "a map drawn on a tea cloth",
+  "a signpost pin",
+  "a bundle of old guest bills",
+  "a sandal with a crescent heel",
+  "a cup with a name under the rim",
+  "a bag of dates for the road",
+  "a miniature painted camel",
+  "a page of crossed-out arrivals",
+  "a brass luggage tag"
+ ],
+ "lords": [
+  {
+   "name": "Host of a Thousand Returns",
+   "sign": "A fresh bill waits beside every cup.",
+   "aim": "keep every room full for another year"
+  },
+  {
+   "name": "The First Guest",
+   "sign": "An old pair of sandals has worn a track around the pool.",
+   "aim": "find a road the hosts have forgotten"
+  },
+  {
+   "name": "Mistress of Farewells",
+   "sign": "Porters rehearse a tearful wave.",
+   "aim": "turn the wedding party back before sunset"
+  },
+  {
+   "name": "Painter of Arrows",
+   "sign": "Wet green paint stains the palm trunks.",
+   "aim": "move the last true sign into the inn"
+  }
+ ],
+ "lord": "Host of a Thousand Returns",
+ "aim": "keep every room full for another year",
+ "challenges": {
+  "trap": {
+   "text": "A welcome mat hides the pivot of a heavy revolving sign. A baggage cart is about to roll over it.",
+   "skills": [
+    "Perception",
+    "Investigation"
+   ],
+   "answer": "A luggage peg pins the sign before it swings."
+  },
+  "barrier": {
+   "text": "A row of loaded camels kneels across the road at the sound of a tea bell.",
+   "skills": [
+    "Animal Handling",
+    "Performance"
+   ],
+   "answer": "A driver's call brings the line back to its feet."
+  },
+  "lock": {
+   "text": "A guest's travel case has three dials painted with the meals of the day.",
+   "skills": [
+    "Insight",
+    "Sleight of Hand"
+   ],
+   "answer": "The lid springs up over a neatly packed bag.",
+   "clue": "The guest's bill lists the dial settings in order. Tea, Supper, Tea."
+  },
+  "puzzle": {
+   "text": "Before the hosts turned every arrow at dusk, a traveller cut a notch on the side of a palm facing the road. What still shows the way tonight?",
+   "skills": [
+    "Survival",
+    "Investigation"
+   ],
+   "answer": "The cut in the living tree stays put when the signs turn.",
+   "options": [
+    "The notch in the palm",
+    "The farewell arrow",
+    "The arrow to the next well"
+   ]
+  },
+  "trial": {
+   "text": "One guest must pick out yesterday's footprints among a crowd of new arrivals. A crescent is missing from the guest's heel.",
+   "skills": [
+    "Survival",
+    "Perception"
+   ],
+   "answer": "A trail of prints with a crescent gap leads back to the same tent."
+  },
+  "bargain": {
+   "text": "The innkeeper offers another night's lodging in exchange for a souvenir of the road.",
+   "skills": [
+    "Insight",
+    "Persuasion"
+   ],
+   "answer": "The innkeeper sets out the usual slippers."
+  }
+ }
+}

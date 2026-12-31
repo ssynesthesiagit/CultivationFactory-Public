@@ -1,0 +1,176 @@
+{
+ "name": "The Winter Muster",
+ "color": "#a5bacd",
+ "land": "steppe",
+ "habitat": "snow",
+ "shape": "hall",
+ "hazards": [
+  "ice",
+  "rubble"
+ ],
+ "aspects": [
+  "Ice",
+  "the Warleader",
+  "the Spear"
+ ],
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial"
+ ],
+ "about": "An army froze in mid-charge. At each bugle call the ranks take one more step toward the village.",
+ "rooms": [
+  "Pike Front",
+  "Standard Hill",
+  "Supply Line",
+  "Bugler's Bank",
+  "Shield Ring",
+  "Ice Trench",
+  "Drum Sled",
+  "Scout Post",
+  "Rear Guard",
+  "Command Tent"
+ ],
+ "details": [
+  "Snow fills an open mouth.",
+  "A raised boot hangs above a mouse track.",
+  "Ice splits at a soldier's knee.",
+  "A red tassel shakes on a still lance.",
+  "A rank of shields leans into the wind.",
+  "The nearest footprints all end in a deep heel mark.",
+  "A scrap of orders circles a pike.",
+  "A thin note carries over the snow.",
+  "A horse hangs in midair.",
+  "Every spear points at the same chimney.",
+  "A mitten grips a broken bugle.",
+  "Dark eyes move behind a frozen visor.",
+  "A cook holds a ladle over solid broth.",
+  "Frost falls from a row of bent elbows."
+ ],
+ "finds": [
+  "a bugle mouthpiece",
+  "a captain's stop order",
+  "a blue wool sash",
+  "a little lead spearman",
+  "a strip of frostbitten silk",
+  "a bronze shield boss",
+  "a map of the village wells",
+  "a leather ear guard",
+  "a packet of dry broth",
+  "a carved rank badge",
+  "a wax tablet of names",
+  "a white flag under seal"
+ ],
+ "places": [
+  "battlefield",
+  "snow_fort",
+  "snowfield",
+  "frozen_lake",
+  "army_camp",
+  "snow_village"
+ ],
+ "layouts": [
+  "great_hall",
+  "gauntlet",
+  "twin",
+  "spokes"
+ ],
+ "denizens": [
+  "soldiers",
+  "ice_born",
+  "oathkeepers",
+  "puppet_masters",
+  "death_cult"
+ ],
+ "plots": [
+  "siege",
+  "waking_beast",
+  "broken_ritual",
+  "trial_of_the_dead",
+  "escape_only",
+  "two_masters"
+ ],
+ "place": "battlefield",
+ "look": "white glare on blue steel under windblown snow",
+ "lords": [
+  {
+   "name": "General of the Last Pace",
+   "sign": "A furrow from a dragging sword leads toward the village.",
+   "aim": "finish the charge ordered long ago"
+  },
+  {
+   "name": "The Mute Bugler",
+   "sign": "Wool plugs the mouths of the horns.",
+   "aim": "hold the ranks still until spring"
+  },
+  {
+   "name": "The Standard Thief",
+   "sign": "Boot prints lead away from a bare flagstaff.",
+   "aim": "turn the army against its old commanders"
+  },
+  {
+   "name": "The Quartermaster in White",
+   "sign": "Bread rations sit beside frozen hands.",
+   "aim": "bring the company home for supper"
+  }
+ ],
+ "lord": "General of the Last Pace",
+ "aim": "finish the charge ordered long ago",
+ "challenges": {
+  "trap": {
+   "text": "A cord under loose snow runs to a bell that signals a volley.",
+   "skills": [
+    "Perception",
+    "Survival"
+   ],
+   "answer": "Wrap the clapper in a strip of wool."
+  },
+  "barrier": {
+   "text": "Locked shields close the lane from knee to chin.",
+   "skills": [
+    "Athletics",
+    "Acrobatics"
+   ],
+   "answer": "Tilt one shield on its frozen grip to open a gap."
+  },
+  "lock": {
+   "text": "The orders tube bears three small flags on pivots.",
+   "skills": [
+    "Sleight of Hand",
+    "History"
+   ],
+   "answer": "The flags line up and the cap comes free.",
+   "clue": "A drill card gives the courier signal, high, low, low."
+  },
+  "puzzle": {
+   "text": "A high call moves the front rank, a low call moves the rear and a trill moves both. Which call widens the gap between them as they march forward?",
+   "skills": [
+    "History",
+    "Insight"
+   ],
+   "answer": "The front advances alone and leaves the rear behind.",
+   "options": [
+    "High call",
+    "Low call",
+    "Trill"
+   ]
+  },
+  "trial": {
+   "text": "A scout stands in the path of the next step. There is room for one person to crawl under the spears.",
+   "skills": [
+    "Acrobatics",
+    "Athletics"
+   ],
+   "answer": "The scout rolls clear just before a boot comes down."
+  },
+  "bargain": {
+   "text": "A field cook offers a place by the soup fire in exchange for a keepsake to send home.",
+   "skills": [
+    "Persuasion",
+    "Insight"
+   ],
+   "answer": "The cook passes a steaming bowl across the fire."
+  }
+ }
+}

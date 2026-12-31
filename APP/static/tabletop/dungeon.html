@@ -25,11 +25,17 @@
         <div><h1>New dungeon</h1><p>Explore with your party. Wounds and finds stay in this run.</p></div>
         <button id="enter" class="tt-tool tt-primary">Enter the dungeon</button>
       </header>
+      <p id="working" role="status"></p>
       <div class="columns">
         <section class="panel">
           <fieldset>
             <legend>Style</legend>
-            <div id="styles" class="choices"></div>
+            <select id="styles" name="style" aria-label="Dungeon style">
+              <option value="">Surprise me</option>
+              <option value="invent">Invent a new one</option>
+            </select>
+            <input id="wish" name="wish" aria-label="Optional wish" placeholder="Optional wish for the game master" hidden disabled>
+            <details id="custom" hidden><summary>Choose the details</summary><div id="pins"></div></details>
             <p id="styleNote" class="tt-muted" aria-live="polite"></p>
           </fieldset>
           <fieldset>
@@ -57,7 +63,7 @@
     </form>
     <article id="run" hidden>
       <header class="banner">
-        <div><h1 id="title"></h1><p id="description"></p></div>
+        <div><h1 id="title"></h1><p id="description"></p><p id="goal"></p></div>
         <a class="tt-tool" href="/tabletop/dungeons">New dungeon</a>
       </header>
       <div class="columns">

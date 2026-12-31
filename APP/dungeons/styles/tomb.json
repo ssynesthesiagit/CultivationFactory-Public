@@ -1,0 +1,176 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "desolate",
+  "ancient-desolate"
+ ],
+ "name": "The Court of Empty Chairs",
+ "color": "#aaa3bd",
+ "land": "jambudvipa",
+ "ground": "dungeon_slabs",
+ "habitat": "stone",
+ "place": "mausoleum",
+ "hazards": [
+  "ash",
+  "rubble"
+ ],
+ "shape": "hall",
+ "aspects": [
+  "Death",
+  "Shadow"
+ ],
+ "about": "The judges died in session. Each morning someone sets out fresh ink for the verdict.",
+ "rooms": [
+  "Petition Hall",
+  "Bone Archive",
+  "Witness Box",
+  "Seal Room",
+  "Tribunal",
+  "Appeal Stair",
+  "Clerks' Gallery",
+  "Jury Bench",
+  "Ink Kitchen",
+  "Prisoners' Rail"
+ ],
+ "details": [
+  "Sandalwood smoke hangs at knee height.",
+  "A brush trembles over a blank scroll.",
+  "Every carved face has its eyes covered.",
+  "A chain rattles under an empty chair.",
+  "A thumbprint bleeds through a page.",
+  "The same case number fills a shelf.",
+  "A clay hand holds a fresh summons.",
+  "A line of ants carries off the sealing wax.",
+  "A little door admits only folded papers.",
+  "One chair faces the wall.",
+  "A clerk's stool still rocks.",
+  "A bronze ear hangs above the rail.",
+  "White cords tie two case rolls together.",
+  "A neat pile of ashes sits on a cushion."
+ ],
+ "finds": [
+  "a judge's broken seal",
+  "a confession on silk",
+  "a bone inkstone",
+  "an acquittal signed in ash",
+  "a jade witness token",
+  "a summons dated tomorrow",
+  "a bronze ear trumpet",
+  "a clerk's second key",
+  "a roll of red verdict slips",
+  "a portrait with the eyes cut out",
+  "a silk cord tied in a court knot",
+  "a tablet of unpaid witness fees"
+ ],
+ "lord": "Judge of the Unburied",
+ "aim": "silence the remaining witnesses",
+ "challenges": {
+  "trap": {
+   "text": "An unweighted witness tile swings a stone bench across the aisle.",
+   "skills": [
+    "Investigation",
+    "Athletics"
+   ],
+   "answer": "Keep the witness tile down until everyone passes."
+  },
+  "barrier": {
+   "text": "A slab bearing a rejected petition blocks the lower archive.",
+   "skills": [
+    "Athletics",
+    "History"
+   ],
+   "answer": "Raise the slab clear of the archive steps."
+  },
+  "lock": {
+   "text": "A records drawer has three rotating seals.",
+   "skills": [
+    "Sleight of Hand",
+    "History"
+   ],
+   "answer": "The drawer opens without breaking the seals.",
+   "clue": "A clerk's slip reads Witness, Clerk, Judge in that order."
+  },
+  "puzzle": {
+   "text": "Of three witnesses only one lies. Two say the seal was taken before dusk. One says after dark. Whose account must be false?",
+   "skills": [
+    "History",
+    "Insight"
+   ],
+   "answer": "The two matching accounts cannot both be lies.",
+   "options": [
+    "The lone witness",
+    "Both early witnesses",
+    "All three"
+   ]
+  },
+  "trial": {
+   "text": "A clay clerk asks one volunteer to read a name cut out of the rolls.",
+   "skills": [
+    "Investigation",
+    "History"
+   ],
+   "answer": "The name is legible in the impression on the next leaf."
+  },
+  "bargain": {
+   "text": "A custodian offers the waiting room for something recovered from the court.",
+   "skills": [
+    "Persuasion",
+    "Insight"
+   ],
+   "answer": "The custodian opens the quiet waiting room."
+  }
+ },
+ "places": [
+  "mausoleum",
+  "stone_tomb",
+  "great_library",
+  "ancestral_hall",
+  "prison"
+ ],
+ "layouts": [
+  "great_hall",
+  "spine",
+  "nest",
+  "descent"
+ ],
+ "denizens": [
+  "death_cult",
+  "oathkeepers",
+  "tomb_robbers",
+  "escaped_prisoners",
+  "shadow_troupe"
+ ],
+ "plots": [
+  "trial_of_the_dead",
+  "prison_break",
+  "broken_ritual",
+  "betrayal",
+  "theft",
+  "last_disciple"
+ ],
+ "look": "cold violet light on ivory and dark sandalwood",
+ "lords": [
+  {
+   "name": "Judge of the Unburied",
+   "sign": "Black ink covers the names of the living.",
+   "aim": "silence the remaining witnesses"
+  },
+  {
+   "name": "Clerk of Appeals",
+   "sign": "Red string leads from the archive to a single case.",
+   "aim": "bring a dead prisoner back for a new hearing"
+  },
+  {
+   "name": "The Last Juror",
+   "sign": "One chair has a cushion worn down to the wood.",
+   "aim": "hold the court until every vote is counted"
+  },
+  {
+   "name": "Bailiff of the Bone Rail",
+   "sign": "A heavy chain has worn a groove across the tiles.",
+   "aim": "bring the judges to trial in their own court"
+  }
+ ]
+}

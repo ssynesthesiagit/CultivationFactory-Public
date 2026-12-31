@@ -1,0 +1,176 @@
+{
+ "templates": [
+  "elder",
+  "ancient",
+  "sacred",
+  "primordial"
+ ],
+ "name": "Temple of the Absent River",
+ "color": "#799bbe",
+ "land": "jambudvipa",
+ "ground": "cracked_mud",
+ "habitat": "stone",
+ "place": "river_ferry",
+ "hazards": [
+  "deep_sand",
+  "rubble"
+ ],
+ "shape": "hall",
+ "aspects": [
+  "the Flowing River",
+  "Earth",
+  "Spirit Companions"
+ ],
+ "about": "The river moved a mile east. Its temple still runs a ferry across the dry bed for people whose names appear on the old bank.",
+ "places": [
+  "river_ferry",
+  "temple_hall",
+  "reed_marsh",
+  "ruin_camp",
+  "water_town"
+ ],
+ "layouts": [
+  "islands",
+  "twin",
+  "sunken",
+  "spine"
+ ],
+ "denizens": [
+  "mad_pilgrims",
+  "sunken_crew",
+  "hermit_and_beasts",
+  "oathkeepers",
+  "pirates"
+ ],
+ "plots": [
+  "broken_ritual",
+  "wedding_or_funeral",
+  "lost_expedition",
+  "rescue",
+  "last_disciple",
+  "flooding"
+ ],
+ "look": "white sun on blue tiles and cracked silt",
+ "rooms": [
+  "Ferry Shrine",
+  "Mud Flats",
+  "Reed Pulpit",
+  "Passenger Steps",
+  "Buoy Yard",
+  "Painted Bank",
+  "Pilot's Cell",
+  "Stranded Barge",
+  "Net Chapel",
+  "Oar Porch"
+ ],
+ "details": [
+  "A ferry rope runs through the dust.",
+  "A painted fish points upstream.",
+  "A gull pecks at a stone clam.",
+  "Names curl across dry flakes of mud.",
+  "A boat rocks on wooden rollers.",
+  "A priest sweeps a channel in the sand.",
+  "The tide marks have little roofs of their own.",
+  "A toll bowl holds dry scales.",
+  "A rudder cuts a furrow through grass.",
+  "A mud nest fills a mooring ring.",
+  "A line of sandals waits at the bank.",
+  "A blue tile shows the river taking a sharp turn.",
+  "A sail fills with warm dust.",
+  "Old oars prop up the eaves."
+ ],
+ "finds": [
+  "a ferry ticket in fired clay",
+  "a rubbing of a name in silt",
+  "a blue tile from a river map",
+  "a waxed boat roller",
+  "a net full of dry shells",
+  "a copper sounding weight",
+  "a reed pen with blue ink",
+  "a folded pilgrim flag",
+  "a tiny anchor of lead",
+  "a jar of river mud",
+  "a passenger list on bark",
+  "a wooden fish with a moving tail"
+ ],
+ "lords": [
+  {
+   "name": "Pilot of the Dust Ferry",
+   "sign": "Twin tracks lead from bank to bank.",
+   "aim": "carry the last name across the bed"
+  },
+  {
+   "name": "Priest of the East Bend",
+   "sign": "Blue arrows point away from the shrine.",
+   "aim": "move the altar to running water"
+  },
+  {
+   "name": "Keeper of the Old Course",
+   "sign": "Shovels stand in a freshly dug ditch.",
+   "aim": "bring the river back through the temple"
+  },
+  {
+   "name": "The Unlisted Passenger",
+   "sign": "A blank ticket is pinned to each post.",
+   "aim": "scrape every name off the bank"
+  }
+ ],
+ "lord": "Pilot of the Dust Ferry",
+ "aim": "carry the last name across the bed",
+ "challenges": {
+  "trap": {
+   "text": "A tow rope buried in silt snaps tight whenever the ferry rolls.",
+   "skills": [
+    "Perception",
+    "Acrobatics"
+   ],
+   "answer": "A white rag marks the rope high enough to step over."
+  },
+  "barrier": {
+   "text": "A barge sits broadside in the arch with its rollers scattered.",
+   "skills": [
+    "Athletics",
+    "Survival"
+   ],
+   "answer": "The rollers go back under the hull and the barge rolls clear."
+  },
+  "lock": {
+   "text": "The shrine doors carry a small tiller that swings between two banks.",
+   "skills": [
+    "Religion",
+    "Sleight of Hand"
+   ],
+   "answer": "The little ferry docks and the doors part.",
+   "clue": "A wall painting shows the tiller pointing East, West, East."
+  },
+  "puzzle": {
+   "text": "The boat takes only names written in mud on the old bank. Which passenger can board?",
+   "skills": [
+    "Religion",
+    "Investigation"
+   ],
+   "answer": "The mud print on the old bank counts as a name.",
+   "options": [
+    "A potter named in the old bank's clay",
+    "A priest named on a sail",
+    "A pilot named on the new bank"
+   ]
+  },
+  "trial": {
+   "text": "A name is peeling away in flakes. One steady hand could lift the whole patch onto a board.",
+   "skills": [
+    "Sleight of Hand",
+    "Investigation"
+   ],
+   "answer": "Every stroke comes away intact."
+  },
+  "bargain": {
+   "text": "A ferryman offers his shaded cabin for a relic of the river.",
+   "skills": [
+    "History",
+    "Persuasion"
+   ],
+   "answer": "He draws the reed blinds and leaves a jug of tea."
+  }
+ }
+}

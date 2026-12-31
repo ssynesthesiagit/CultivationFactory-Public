@@ -1,0 +1,175 @@
+{
+ "name": "The Unmoored Gaol",
+ "color": "#798fa4",
+ "land": "ocean",
+ "ground": "wet_stones",
+ "habitat": "sea",
+ "shape": "gallery",
+ "hazards": [
+  "rubble",
+  "fire"
+ ],
+ "aspects": [
+  "Chains",
+  "the Guardian",
+  "Shadow"
+ ],
+ "templates": [
+  "dire",
+  "elder",
+  "imperial"
+ ],
+ "about": "The prison ship has slipped its moorings. Every pair of inmates shares an oar, and the two banks are rowing for different ports.",
+ "rooms": [
+  "Port Oars",
+  "Starboard Oars",
+  "Shackle Bench",
+  "Key Cage",
+  "Pardon Desk",
+  "Water Ration",
+  "Drum Seat",
+  "Warders' Mess",
+  "Steering Flat",
+  "Punishment Hold"
+ ],
+ "details": [
+  "The deck leans hard to port.",
+  "An oar knocks out of time.",
+  "A file sticks out of a loaf.",
+  "Iron rings score the benches.",
+  "A striped sleeve plugs a leak.",
+  "Two different beats sound through the deck.",
+  "A gull rides on the tiller.",
+  "A cup passes through a slot.",
+  "Fresh names cover the release board.",
+  "A chain snakes through a row of shoes.",
+  "An empty uniform hangs by the wheel.",
+  "Someone has drawn a harbour in crumbs.",
+  "A drumstick rolls into the scuppers.",
+  "A voice counts strokes in the dark."
+ ],
+ "finds": [
+  "a pardon with a blank name",
+  "a hollow bread knife",
+  "a pair of linked cuffs",
+  "a warder's striped sash",
+  "a chart of safe ports",
+  "a file wrapped in dough",
+  "a hidden letter home",
+  "a chipped rowing token",
+  "a key cast in soap",
+  "a ration of lime juice",
+  "a drummer's wrist strap",
+  "a pair of padded ankle wraps"
+ ],
+ "places": [
+  "prison",
+  "ship_deck",
+  "river_ferry",
+  "fortress",
+  "warehouse"
+ ],
+ "layouts": [
+  "twin",
+  "gauntlet",
+  "spine",
+  "loop_of_loops"
+ ],
+ "denizens": [
+  "escaped_prisoners",
+  "soldiers",
+  "pirates",
+  "oathkeepers",
+  "two_enemies"
+ ],
+ "plots": [
+  "prison_break",
+  "escape_only",
+  "siege",
+  "two_masters",
+  "betrayal",
+  "rescue"
+ ],
+ "place": "prison",
+ "look": "grey sea glare between iron bars on wet planks",
+ "lords": [
+  {
+   "name": "The Bench Captain",
+   "sign": "A spoon beats time against the bars.",
+   "aim": "turn the ship toward the free port"
+  },
+  {
+   "name": "Warden of the Oars",
+   "sign": "A whistle cuts across every change of rhythm.",
+   "aim": "bring the gaol back to its mooring"
+  },
+  {
+   "name": "The Pardon Clerk",
+   "sign": "Wet ink smears the names of the condemned.",
+   "aim": "sell the last blank pardons"
+  },
+  {
+   "name": "The Galley Twin",
+   "sign": "Two sets of footprints drag a chain between them.",
+   "aim": "free the rowers on the other bank"
+  }
+ ],
+ "lord": "The Bench Captain",
+ "aim": "turn the ship toward the free port",
+ "challenges": {
+  "trap": {
+   "text": "A slack chain runs across the deck to a moving oar.",
+   "skills": [
+    "Perception",
+    "Acrobatics"
+   ],
+   "answer": "Hook the chain above ankle height between strokes."
+  },
+  "barrier": {
+   "text": "An oar driven through the bars pins the cell door shut.",
+   "skills": [
+    "Athletics",
+    "Investigation"
+   ],
+   "answer": "A backward stroke pulls the blade clear."
+  },
+  "lock": {
+   "text": "A ring of numbered cuffs holds the key cage closed.",
+   "skills": [
+    "Sleight of Hand",
+    "Investigation"
+   ],
+   "answer": "The cuffs drop open in turn.",
+   "clue": "A warder's cuff lists the key cage numbers, four, one, six."
+  },
+  "puzzle": {
+   "text": "The ship runs straight when both banks pull together. Port pulls on every drumbeat and starboard on every second beat. What change keeps the ship straight?",
+   "skills": [
+    "Performance",
+    "Insight"
+   ],
+   "answer": "Both banks now pull on the same even beats.",
+   "options": [
+    "Port skips odd beats",
+    "Port skips even beats",
+    "Starboard stops"
+   ]
+  },
+  "trial": {
+   "text": "Two chained rowers are fighting over the stroke. One caller must win both ears.",
+   "skills": [
+    "Performance",
+    "Intimidation"
+   ],
+   "answer": "The oar dips cleanly to a single count."
+  },
+  "bargain": {
+   "text": "A trusty offers a night in the empty warders' mess for a find to trade ashore.",
+   "skills": [
+    "Persuasion",
+    "Deception"
+   ],
+   "answer": "The trusty slips the bolt and lays out clean blankets."
+  }
+ }
+}

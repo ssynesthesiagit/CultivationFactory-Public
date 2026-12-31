@@ -1,0 +1,174 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "primordial"
+ ],
+ "name": "Blue Ice Warrens",
+ "color": "#70bedc",
+ "land": "steppe",
+ "habitat": "snow",
+ "place": "ice_cave",
+ "hazards": [
+  "ice",
+  "rubble"
+ ],
+ "shape": "warren",
+ "aspects": [
+  "Ice",
+  "Air"
+ ],
+ "about": "A winter caravan vanished beneath the glacier. At dusk its bells still ring.",
+ "rooms": [
+  "Crevasse",
+  "Ice Shelf",
+  "Sled Track",
+  "Melt Pool",
+  "Bell Shaft",
+  "Dog Run",
+  "Blanket Cache",
+  "Wheel Ruts",
+  "Snow Tunnel",
+  "Drover's Camp"
+ ],
+ "details": [
+  "A harness hangs frozen in the ceiling.",
+  "Blue light runs deep below the floor.",
+  "The ice clicks like teeth.",
+  "A row of boots sticks out of a snowbank.",
+  "Meltwater drips into a copper pot.",
+  "The runner marks divide around a dark patch.",
+  "A red scarf shows through six feet of ice.",
+  "A dog barks twice far below.",
+  "Straw pokes through the seams of a bedroll.",
+  "A cookfire lies upside down in the ice.",
+  "A thawing knot slips a little with each drip.",
+  "A sled stands on end against a wall.",
+  "A fur hood turns slowly in the current.",
+  "Small bubbles leave a trail from a buried tent."
+ ],
+ "finds": [
+  "a silver sleigh bell",
+  "a map sewn into a mitten",
+  "a vial of summer rain",
+  "an ivory ice pick",
+  "a compass frozen at midnight",
+  "a pair of smoked snow goggles",
+  "a bone toggle carved like a dog",
+  "a twist of dried meat",
+  "a spool of harness thread",
+  "a waxed fire drill",
+  "a tally of sleeping passengers",
+  "a boot lined with hare fur"
+ ],
+ "lord": "Guide of the Lost Caravan",
+ "aim": "guard the sleepers until the thaw",
+ "challenges": {
+  "trap": {
+   "text": "A cracked ice step pulls a rack of icicles down when weighted.",
+   "skills": [
+    "Perception",
+    "Acrobatics"
+   ],
+   "answer": "Wedge the step clear of the release line."
+  },
+  "barrier": {
+   "text": "A loaded sled hangs above a split in the ice. Its rope is fraying.",
+   "skills": [
+    "Athletics",
+    "Survival"
+   ],
+   "answer": "Pull the runners crosswise to bridge the split."
+  },
+  "lock": {
+   "text": "The guide's cache has three bell pulls.",
+   "skills": [
+    "Sleight of Hand",
+    "History"
+   ],
+   "answer": "The bells sound and the cache springs open.",
+   "clue": "A frozen mitten bears the sequence Low, High, Low."
+  },
+  "puzzle": {
+   "text": "Two bells ring together every fourth step. A third rings every third step. How many bells sound on step nine?",
+   "skills": [
+    "Perception",
+    "Survival"
+   ],
+   "answer": "Only the third bell rings on the ninth step.",
+   "options": [
+    "One ring",
+    "Three rings",
+    "Silence"
+   ]
+  },
+  "trial": {
+   "text": "A tethered sled dog snaps whenever someone nears its frozen paw.",
+   "skills": [
+    "Animal Handling",
+    "Medicine"
+   ],
+   "answer": "The dog lets the volunteer free its paw."
+  },
+  "bargain": {
+   "text": "A caravan cook trades a place by the stove for recovered supplies.",
+   "skills": [
+    "Persuasion",
+    "Survival"
+   ],
+   "answer": "The cook makes room beside the stove."
+  }
+ },
+ "places": [
+  "ice_cave",
+  "frozen_falls",
+  "frozen_lake",
+  "ice_waste",
+  "snow_village"
+ ],
+ "layouts": [
+  "descent",
+  "sunken",
+  "spine",
+  "maze"
+ ],
+ "denizens": [
+  "ice_born",
+  "beast_tamers",
+  "predators",
+  "hermit_and_beasts",
+  "exiles"
+ ],
+ "plots": [
+  "lost_expedition",
+  "rescue",
+  "waking_beast",
+  "escape_only",
+  "the_hunt",
+  "last_disciple"
+ ],
+ "look": "blue dusk through thick ice and wool fringe",
+ "lords": [
+  {
+   "name": "Guide of the Lost Caravan",
+   "sign": "A blue mitten points the way at every fork.",
+   "aim": "guard the sleepers until the thaw"
+  },
+  {
+   "name": "The Last Drover",
+   "sign": "A fresh braid of rawhide joins each broken trace.",
+   "aim": "bring every dog back to camp"
+  },
+  {
+   "name": "The Stove Bearer",
+   "sign": "Little puddles smell of burning pine.",
+   "aim": "melt a way down to the buried wagons"
+  },
+  {
+   "name": "White Hood",
+   "sign": "Someone has stuffed the bells with wool.",
+   "aim": "keep the searchers from hearing the caravan"
+  }
+ ]
+}

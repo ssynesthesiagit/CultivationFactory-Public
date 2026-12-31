@@ -1,0 +1,175 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "desolate",
+  "primordial"
+ ],
+ "name": "The Dune That Calls the Wind",
+ "color": "#e2ae76",
+ "land": "desert",
+ "habitat": "sand",
+ "place": "dunes",
+ "hazards": [
+  "deep_sand",
+  "rubble"
+ ],
+ "shape": "warren",
+ "aspects": [
+  "Sound",
+  "Sand",
+  "Air"
+ ],
+ "about": "Sliding sand makes the dune sing. Guides use short slides to call across the ridges, but a long note brings the whole slope down.",
+ "places": [
+  "dunes",
+  "desert",
+  "nomad_camp",
+  "badlands",
+  "cliff_camp"
+ ],
+ "layouts": [
+  "spine",
+  "spiral",
+  "descent",
+  "islands"
+ ],
+ "denizens": [
+  "sand_nomads",
+  "storm_chasers",
+  "predators",
+  "hermit_and_beasts",
+  "rival_party"
+ ],
+ "plots": [
+  "lost_expedition",
+  "the_hunt",
+  "waking_beast",
+  "race_with_rivals",
+  "rescue",
+  "escape_only"
+ ],
+ "look": "raking sunset on rippled copper sand",
+ "rooms": [
+  "Humming Crest",
+  "Slip Face",
+  "Drum Hollow",
+  "Wind Saddle",
+  "Quiet Pocket",
+  "Sand Apron",
+  "Rope Camp",
+  "Echo Ridge",
+  "Buried Tent",
+  "Whistle Pass"
+ ],
+ "details": [
+  "A thin stream of grains gives a low hum.",
+  "A tent pole shakes in time with the slope.",
+  "Felt soles lie beside a pair of boots.",
+  "A lizard freezes as the pitch rises.",
+  "A drum skin jumps without a touch.",
+  "A rope of knotted wool marks a path.",
+  "A little slide answers from far away.",
+  "Wind has filled the mouth of a horn.",
+  "A ridge falls silent under a damp rug.",
+  "Someone has cut steps with a shallow scoop.",
+  "A bowl of sand dances on a pack.",
+  "A scarf flutters from a buried pole.",
+  "A camel kneels with its ears covered.",
+  "Two voices trade short notes across the sand."
+ ],
+ "finds": [
+  "a pair of felt overshoes",
+  "a guide's signal horn",
+  "a scoop cut from a gourd",
+  "a scarf lined with wool",
+  "a map of quiet hollows",
+  "a bundle of tent pegs",
+  "a reed full of singing grains",
+  "a drum with a split rim",
+  "a leather ear cover",
+  "a knot chart on hide",
+  "a copper wind vane",
+  "a bottle of heavy black sand"
+ ],
+ "lords": [
+  {
+   "name": "Singer of the Long Note",
+   "sign": "A single deep track cuts each ridge.",
+   "aim": "bury the trail behind the caravan"
+  },
+  {
+   "name": "Guide of the Quiet Feet",
+   "sign": "Felt strips cover the hard stones.",
+   "aim": "lead the missing children home by sound"
+  },
+  {
+   "name": "The Wind Hunter",
+   "sign": "Little flags point towards a rising hum.",
+   "aim": "follow the storm to its birthplace"
+  },
+  {
+   "name": "Drummer Beneath the Sand",
+   "sign": "A muffled beat comes up through the soles of boots.",
+   "aim": "call the buried camp to the surface"
+  }
+ ],
+ "lord": "Singer of the Long Note",
+ "aim": "bury the trail behind the caravan",
+ "challenges": {
+  "trap": {
+   "text": "Sand pours through a torn sack onto a steep face. The hum grows louder by the breath.",
+   "skills": [
+    "Survival",
+    "Sleight of Hand"
+   ],
+   "answer": "A knot stops the stream before the face gives way."
+  },
+  "barrier": {
+   "text": "A singing slope hangs over a narrow cut. Loose grains slide at the lightest step.",
+   "skills": [
+    "Survival",
+    "Acrobatics"
+   ],
+   "answer": "A row of mats spreads the weight across the cut."
+  },
+  "lock": {
+   "text": "A guide's water chest has a whistle lock with two finger holes.",
+   "skills": [
+    "Performance",
+    "Sleight of Hand"
+   ],
+   "answer": "A low click answers the last whistle.",
+   "clue": "A tune sewn into the strap reads High, Low, Low."
+  },
+  "puzzle": {
+   "text": "One short slide calls for help, a second cancels it and a long slide starts a fall. After one short call, how can another scout keep it in force?",
+   "skills": [
+    "Performance",
+    "Survival"
+   ],
+   "answer": "Silence leaves the first call standing.",
+   "options": [
+    "Stay silent",
+    "Make a second short slide",
+    "Start a long slide"
+   ]
+  },
+  "trial": {
+   "text": "One climber must plant a signal flag on a lip of sand without starting a slide.",
+   "skills": [
+    "Acrobatics",
+    "Survival"
+   ],
+   "answer": "The flag stands and the sand stays quiet."
+  },
+  "bargain": {
+   "text": "A guide trades a bed in a soundless hollow for something found on the dune.",
+   "skills": [
+    "Persuasion",
+    "Performance"
+   ],
+   "answer": "The guide spreads a heavy rug over the humming sand."
+  }
+ }
+}

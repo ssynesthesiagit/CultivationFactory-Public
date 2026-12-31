@@ -1,0 +1,178 @@
+{
+ "name": "The Lashed Borough",
+ "color": "#b98251",
+ "land": "ocean",
+ "habitat": "sea",
+ "shape": "gallery",
+ "hazards": [
+  "rubble",
+  "fire"
+ ],
+ "aspects": [
+  "Chains",
+  "Thread",
+  "the Scoundrel"
+ ],
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial"
+ ],
+ "about": "A town of wrecks rides on one great knot. The houses are pulling apart, and each street wants its own anchor.",
+ "rooms": [
+  "Keel Street",
+  "Mast Market",
+  "Anchor Square",
+  "Galley Lane",
+  "Hull Chapel",
+  "Rope Yard",
+  "Sail School",
+  "Figurehead Row",
+  "Bilge Gardens",
+  "Tavern Barge"
+ ],
+ "details": [
+  "Two doorsteps grind together on each swell.",
+  "A child fishes through a kitchen floor.",
+  "Cabbages grow in a split canoe.",
+  "A mast carries washing from five houses.",
+  "A butcher uses a rudder for a bench.",
+  "A plank bears a street name at either end.",
+  "A jagged gap opens between two rugs.",
+  "Tar drips from a tight new splice.",
+  "A ferry waits in a gap between roofs.",
+  "A painted prow peers through a window.",
+  "A shopkeeper lashes cups to their hooks.",
+  "One anchor cable hangs slack.",
+  "A pot of stew swings over three hearths.",
+  "An axe lies beside a rope thick as a waist."
+ ],
+ "finds": [
+  "a deed to half a hull",
+  "a folding gangplank",
+  "a jar of warm pitch",
+  "a brass street number",
+  "a long splicing spike",
+  "a cup with a rope handle",
+  "a purse of ferry tokens",
+  "a little anchor on a chain",
+  "a charred ship's register",
+  "a sailmaker's palm",
+  "a carved mermaid hand",
+  "a bundle of cork floats"
+ ],
+ "places": [
+  "ship_deck",
+  "stilt_houses",
+  "water_town",
+  "rope_gorge",
+  "market_street",
+  "warehouse"
+ ],
+ "layouts": [
+  "islands",
+  "twin",
+  "loop_of_loops",
+  "spine"
+ ],
+ "denizens": [
+  "pirates",
+  "smugglers",
+  "exiles",
+  "bandits",
+  "two_enemies",
+  "sunken_crew"
+ ],
+ "plots": [
+  "siege",
+  "two_masters",
+  "betrayal",
+  "burning",
+  "rescue",
+  "wedding_or_funeral",
+  "theft"
+ ],
+ "place": "ship_deck",
+ "look": "late sun through torn sails on tarred oak",
+ "lords": [
+  {
+   "name": "Mayor of Nine Wrecks",
+   "sign": "Nine different flags fly from a single staff.",
+   "aim": "hold the town together through the gale"
+  },
+  {
+   "name": "The Keel Widow",
+   "sign": "White paint marks the ropes to be cut.",
+   "aim": "set the chapel ship free"
+  },
+  {
+   "name": "The Rope Seller",
+   "sign": "Even the short ends bear price tags.",
+   "aim": "buy the only bridge to market"
+  },
+  {
+   "name": "Skipper of the Kitchens",
+   "sign": "Soup bowls hang on the ends of towlines.",
+   "aim": "tow the cooks away until the town pays up"
+  }
+ ],
+ "lord": "Mayor of Nine Wrecks",
+ "aim": "hold the town together through the gale",
+ "challenges": {
+  "trap": {
+   "text": "A loose plank rides on a taut rope. A step will whip it through the crowd.",
+   "skills": [
+    "Perception",
+    "Acrobatics"
+   ],
+   "answer": "Loop the rope around a post to take the pull off the plank."
+  },
+  "barrier": {
+   "text": "The two halves of a street roll out of reach of each other.",
+   "skills": [
+    "Athletics",
+    "Survival"
+   ],
+   "answer": "A loop over both bollards draws the halves together."
+  },
+  "lock": {
+   "text": "A salvage locker has a row of brass hooks for knots.",
+   "skills": [
+    "Sleight of Hand",
+    "Survival"
+   ],
+   "answer": "The hooked knots lift the bar inside.",
+   "clue": "A rope lesson shows the locker knots in order, loop, loop, hitch."
+  },
+  "puzzle": {
+   "text": "Three hulls run in a line from the inn through the school to the mill. Which hull needs two bridges to keep both neighbours in reach?",
+   "skills": [
+    "Investigation",
+    "Survival"
+   ],
+   "answer": "The school sits between the other two.",
+   "options": [
+    "School",
+    "Mill",
+    "Inn"
+   ]
+  },
+  "trial": {
+   "text": "A roofer dangles between two masts. A single runner can reach his rope along a yardarm.",
+   "skills": [
+    "Acrobatics",
+    "Athletics"
+   ],
+   "answer": "The roofer swings onto a sail spread below."
+  },
+  "bargain": {
+   "text": "A family will share a hammock deck for a piece of salvage to sell.",
+   "skills": [
+    "Persuasion",
+    "Insight"
+   ],
+   "answer": "The family rigs hammocks under a patched awning."
+  }
+ }
+}

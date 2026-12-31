@@ -1,0 +1,177 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial"
+ ],
+ "name": "The City Under Glass",
+ "color": "#80cfce",
+ "land": "desert",
+ "ground": "glass_sand",
+ "habitat": "stone",
+ "place": "caravanserai",
+ "hazards": [
+  "obsidian",
+  "fire"
+ ],
+ "shape": "hall",
+ "aspects": [
+  "Glass",
+  "Radiance",
+  "the Hidden Eye"
+ ],
+ "about": "A glass roof shelters a whole caravan city. At noon the lens panels burn a path through the market and traders move their stalls on rails.",
+ "places": [
+  "caravanserai",
+  "market_street",
+  "auction_house",
+  "town_quarter",
+  "crystal_desert"
+ ],
+ "layouts": [
+  "spokes",
+  "ring",
+  "great_hall",
+  "maze",
+  "tower"
+ ],
+ "denizens": [
+  "smugglers",
+  "treasure_eaters",
+  "forge_brothers",
+  "sand_nomads",
+  "rival_party"
+ ],
+ "plots": [
+  "burning",
+  "the_heist_auction",
+  "theft",
+  "siege",
+  "betrayal",
+  "race_with_rivals"
+ ],
+ "look": "turquoise glass and hard white bars of light",
+ "rooms": [
+  "Lens Bazaar",
+  "Shade Exchange",
+  "Camel Court",
+  "Roof Walk",
+  "Silk Arcade",
+  "Rail Crossing",
+  "Mirror Stall",
+  "Noon Pavilion",
+  "Glaziers' Yard",
+  "Shutter Lane"
+ ],
+ "details": [
+  "A bright dot eats through an awning.",
+  "Wheel tracks run through a melon stall.",
+  "A man sells shade by the hour.",
+  "A glass tile carries a patch of blue paper.",
+  "Brass rails gleam under the dust.",
+  "A camel wears a pair of smoked lenses.",
+  "A carpet curls away from the light.",
+  "A line of scorched dates smells of sugar.",
+  "A tiny broom sweeps glass out of a groove.",
+  "The roof shows the market upside down.",
+  "A bell rings as the stalls begin to roll.",
+  "A white glove waves traffic through.",
+  "A shutter throws a square of shade across the floor.",
+  "Wax drips from a sealed purse."
+ ],
+ "finds": [
+  "a smoked eye shield",
+  "a deed to a patch of shade",
+  "a tiny wheel chock",
+  "a glass cutter in a cork sleeve",
+  "a crystal price tag",
+  "a roll of silver cloth",
+  "a roof plan on thin linen",
+  "a bag of toasted dates",
+  "a brass rail key",
+  "a square of blue roof glass",
+  "a merchant's sun clock",
+  "a model stall on wheels"
+ ],
+ "lords": [
+  {
+   "name": "Broker of Noon",
+   "sign": "Shade prices double on fresh chalkboards.",
+   "aim": "buy up every shaded crossing"
+  },
+  {
+   "name": "Chief Glazier",
+   "sign": "White crosses mark the cracked panes.",
+   "aim": "turn the burning panels towards the dunes"
+  },
+  {
+   "name": "The Rolling Merchant",
+   "sign": "A train of empty stalls rattles past.",
+   "aim": "drive a stolen caravan through the market"
+  },
+  {
+   "name": "Mistress of Mirrors",
+   "sign": "Polished trays point at the auction block.",
+   "aim": "melt the seals off the auction vault"
+  }
+ ],
+ "lord": "Broker of Noon",
+ "aim": "buy up every shaded crossing",
+ "challenges": {
+  "trap": {
+   "text": "A clear lens rolls along a rail above the crossing. Its bright spot trails smoke.",
+   "skills": [
+    "Perception",
+    "Investigation"
+   ],
+   "answer": "A cloth over the lens scatters the light."
+  },
+  "barrier": {
+   "text": "Two stalls have locked wheels across the track. A rail switch sits between them.",
+   "skills": [
+    "Athletics",
+    "Investigation"
+   ],
+   "answer": "One stall rolls onto the siding and frees the other."
+  },
+  "lock": {
+   "text": "A shade booth has a stack of sliding coloured panes for a door.",
+   "skills": [
+    "Sleight of Hand",
+    "Perception"
+   ],
+   "answer": "The panes stack neatly inside the wall.",
+   "clue": "A glazier's sample gives the sliding order. Green, Clear, Blue."
+  },
+  "puzzle": {
+   "text": "A burning spot moves one stall east at each bell and now sits on spices, between rugs to the west and tea to the east. Which stall is next?",
+   "skills": [
+    "Perception",
+    "Investigation"
+   ],
+   "answer": "The tea stall is one step east of the burn.",
+   "options": [
+    "Tea",
+    "Rugs",
+    "Spice"
+   ]
+  },
+  "trial": {
+   "text": "A glazier needs one person to carry a wide pane edge first through a moving crowd.",
+   "skills": [
+    "Acrobatics",
+    "Athletics"
+   ],
+   "answer": "The pane slips into its frame without a chip."
+  },
+  "bargain": {
+   "text": "A shade dealer rents out a covered cart for a market find.",
+   "skills": [
+    "Persuasion",
+    "Insight"
+   ],
+   "answer": "The dealer draws the canvas over a cool mattress."
+  }
+ }
+}

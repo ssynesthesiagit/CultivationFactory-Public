@@ -8,13 +8,15 @@ import threading
 from combat import fight_stream, portraits
 from creatures import beast
 
+from story import mortal
 from . import draft
 
 
 def key(foe):
     # The same roll can buy a different body on another difficulty.
     form = foe.get("build", {}).get("template", "")
-    return f"guest-{foe['seed']}-{foe['role']}-{foe['level']}" + ("-" + form if form else "")
+    kind = foe.get("animal") or mortal.slug(foe["path"] + " " + foe["aspect"])
+    return f"guest-{kind}-{foe['seed']}-{foe['role']}-{foe['level']}" + ("-" + form if form else "")
 
 
 def nearby(plan):
@@ -36,8 +38,7 @@ FACES = ("a bearded man with iron grey hair", "a stern woman with black braids",
          "a young man with an auburn topknot", "a woman with short silver hair")
 
 
-def prompt(state, style, foe, variant):
-    place = portraits.LOOKS["dungeons"][style]
+def prompt(state, place, foe, variant):
     if "build" in foe:
         made = beast.build(**foe["build"])
         body = made["body"]
@@ -52,7 +53,7 @@ def prompt(state, style, foe, variant):
                    f"its entire silhouette clearly visible.")
     else:
         choices = draft(state.creation.rules(), foe)["choices"]
-        path = portraits.LOOKS["paths"][choices["path"][0].split(".")[-1]].split(",")[0]
+        path = portraits.LOOKS["paths"][mortal.slug(foe["path"])].split(",")[0]
         clothes = portraits.LOOKS["backgrounds"][choices["background"][0].split(".")[-1]].split(",")[0]
         aspect = foe["aspect"].removeprefix("Way of ").lower()
         role = "regal master with an ornate crown" if foe["role"] == "lord" else "martial disciple"
@@ -110,7 +111,7 @@ def prepare(state, plan, room=None):
     store = table._token_store()
     variants = {}
     with _lock:
-        for foe in nearby(plan):
+        for foe in (room["foes"] if room and room.get("watch") else nearby(plan)):
             group = (foe.get("animal"), foe.get("build", {}).get("template"))
             variant = variants.setdefault(group, foe["seed"])
             variants[group] += 1
@@ -119,7 +120,7 @@ def prepare(state, plan, room=None):
             name = key(foe)
             path = store.path(name)
             if not path.is_file():
-                look = partial(prompt, state, plan["style"], foe, variant)
+                look = partial(prompt, state, plan["look"], foe, variant)
                 _pending.setdefault(path, (store, name, foe["seed"], look, partial(_ready, table)))
         if _pending and _worker is None:
             _worker = threading.Thread(target=_paint, daemon=True, name="dungeon-portraits")

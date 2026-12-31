@@ -1,0 +1,176 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "primordial"
+ ],
+ "name": "The One-Night Fair",
+ "color": "#87d4bc",
+ "land": "ocean",
+ "ground": "graveyard_soil",
+ "habitat": "water",
+ "place": "ghost_city",
+ "places": [
+  "ghost_city",
+  "canal_market",
+  "river_ferry",
+  "auction_house",
+  "market_street"
+ ],
+ "hazards": [
+  "ash",
+  "rubble"
+ ],
+ "shape": "gallery",
+ "aspects": [
+  "Death",
+  "Shadow",
+  "the Scoundrel"
+ ],
+ "layouts": [
+  "ring",
+  "spokes",
+  "islands",
+  "loop_of_loops"
+ ],
+ "denizens": [
+  "smugglers",
+  "sunken_crew",
+  "shadow_troupe",
+  "death_cult",
+  "pirates"
+ ],
+ "plots": [
+  "the_heist_auction",
+  "wedding_or_funeral",
+  "theft",
+  "betrayal",
+  "trial_of_the_dead",
+  "rescue"
+ ],
+ "look": "sea green lanterns on wet black lacquer",
+ "about": "Once a year the dead come ashore to trade. They can take home only what the living burn for them.",
+ "rooms": [
+  "Paper Wharf",
+  "Widows' Row",
+  "Ash Exchange",
+  "Incense Arcade",
+  "Last Ferry",
+  "Sleeve Market",
+  "Pawn Steps",
+  "Salt Auction",
+  "Lantern Pier",
+  "Cinder Booth"
+ ],
+ "details": [
+  "A paper horse burns and a ghost rides off on it.",
+  "A sailor blows ash off a newly bought hat.",
+  "A transparent fist passes through a silver piece.",
+  "A child folds a boat for a man dripping seawater.",
+  "A vendor keeps fire in a covered tea bowl.",
+  "Wet footprints stop at a line of embers.",
+  "A pair of shoes walks off as the last lace burns.",
+  "A dead cook sniffs at the smoke from a fish stall.",
+  "A broker weighs ashes against hair.",
+  "A lantern has one wick left before dawn.",
+  "Names run down the sides of candles.",
+  "A woman fans smoke into an empty sleeve.",
+  "The ferryman counts his passengers by their shadows on the water.",
+  "A paper mansion waits in a bucket of sand."
+ ],
+ "finds": [
+  "a paper buffalo with real horns",
+  "a string of clay cash",
+  "a ferry pass good for one dawn",
+  "a tiny folding stove",
+  "a dead sailor's pawn ticket",
+  "a bundle of scented rushes",
+  "a roll of silver paper",
+  "a shell full of hot ash",
+  "a catalogue of lost wedding rings",
+  "a pair of funeral scissors",
+  "a fire pot with a fish handle",
+  "a receipt for a year of dreams"
+ ],
+ "lord": "Broker of Burnt Goods",
+ "aim": "buy back a family home before dawn",
+ "lords": [
+  {
+   "name": "Broker of Burnt Goods",
+   "sign": "A stamp shaped like a flame marks the bids.",
+   "aim": "buy back a family home before dawn"
+  },
+  {
+   "name": "The Ash Collector",
+   "sign": "A grey handprint stains every till.",
+   "aim": "take a cut of every gift to the dead"
+  },
+  {
+   "name": "Mistress of the Last Ferry",
+   "sign": "A wet rope winds around the stalls.",
+   "aim": "round up the dead before the sun hits the pier"
+  },
+  {
+   "name": "The Paper Prince",
+   "sign": "Rows of folded guards salute an empty chair.",
+   "aim": "send an army across in a single fire"
+  }
+ ],
+ "challenges": {
+  "trap": {
+   "text": "A spark creeps toward a paper cage of snarling dogs. One burning paw already has claws on the other side.",
+   "skills": [
+    "Perception",
+    "Survival"
+   ],
+   "answer": "Smother the spark with damp sand."
+  },
+  "barrier": {
+   "text": "A dead porter holds the gate shut while his paper cart sits useless on this side of the fire.",
+   "skills": [
+    "Religion",
+    "Insight"
+   ],
+   "answer": "Feed the cart to the brazier and the porter rolls it away."
+  },
+  "lock": {
+   "text": "A pawn box has a row of brass burners under stamped lids.",
+   "skills": [
+    "Religion",
+    "Sleight of Hand"
+   ],
+   "answer": "A ghost turns the key from inside.",
+   "clue": "A broker's ticket says to light Fish, Bowl, Spoon."
+  },
+  "puzzle": {
+   "text": "A ghost needs a coat for the crossing. Only things burned here reach the dead. Which coat can he wear tonight?",
+   "skills": [
+    "Insight",
+    "Religion"
+   ],
+   "answer": "The smoke carries the paper coat to him.",
+   "options": [
+    "A paper coat put in the fire",
+    "A wool coat hung on the pier",
+    "A silk coat dropped in the sea"
+   ]
+  },
+  "trial": {
+   "text": "A widow needs one steady hand to burn a letter without setting the paper house beside it alight.",
+   "skills": [
+    "Sleight of Hand",
+    "Survival"
+   ],
+   "answer": "A grey hand catches the letter in the smoke."
+  },
+  "bargain": {
+   "text": "A boatman offers a berth under his awning for a find to send to his mother.",
+   "skills": [
+    "Persuasion",
+    "Religion"
+   ],
+   "answer": "The boatman banks the fire and draws the awning close."
+  }
+ }
+}

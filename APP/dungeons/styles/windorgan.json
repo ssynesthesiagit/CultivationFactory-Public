@@ -1,0 +1,175 @@
+{
+ "name": "The Pass of Pipes",
+ "color": "#9cb875",
+ "land": "steppe",
+ "habitat": "open",
+ "shape": "gallery",
+ "hazards": [
+  "rubble",
+  "deep_sand"
+ ],
+ "aspects": [
+  "Air",
+  "Music",
+  "Weather"
+ ],
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "sacred"
+ ],
+ "about": "The herds follow the calls of a great wind organ. Someone has turned the summer pipes toward a dry valley.",
+ "rooms": [
+  "Ram Horn",
+  "Reed Rack",
+  "Wind Scoop",
+  "Bass Trench",
+  "Shepherd's Seat",
+  "Vane Walk",
+  "Lamb Call",
+  "Drone Chamber",
+  "Breath Gate",
+  "Tuning Ridge"
+ ],
+ "details": [
+  "Grass bends toward a brass funnel.",
+  "A reed buzzes between two pegs.",
+  "Hoofbeats follow a low note.",
+  "A little flag hangs limp in a strong wind.",
+  "A bird has nested in a silent pipe.",
+  "A leather flap beats against a grille.",
+  "Dust spurts from a whistle.",
+  "A note breaks off as a cloud of seeds blows in.",
+  "Sheep crowd a gap in the ridge.",
+  "The biggest pipe has a door in its side.",
+  "A wool plug inches out of a hole.",
+  "A line of ants carries off reed shavings.",
+  "Two wind socks point opposite ways.",
+  "A wooden key sinks under a gust."
+ ],
+ "finds": [
+  "a copper reed case",
+  "a lamb call cut from willow",
+  "a strip of painted wind silk",
+  "a map of summer pasture",
+  "a leather valve flap",
+  "a shepherd's crook",
+  "a little horn of beeswax",
+  "a braided wool sling",
+  "a vane shaped like a swallow",
+  "a bundle of tuning pegs",
+  "a dried grass whistle",
+  "a flock tally on a stick"
+ ],
+ "places": [
+  "gorge",
+  "heights",
+  "cliff_walks",
+  "meadow",
+  "terraces"
+ ],
+ "layouts": [
+  "spokes",
+  "spine",
+  "loop_of_loops",
+  "tower"
+ ],
+ "denizens": [
+  "herd_and_hunter",
+  "storm_chasers",
+  "beast_tamers",
+  "hermit_and_beasts",
+  "bandits"
+ ],
+ "plots": [
+  "the_hunt",
+  "rescue",
+  "race_with_rivals",
+  "siege",
+  "last_disciple",
+  "betrayal"
+ ],
+ "place": "gorge",
+ "look": "grass green light between tall copper pipes and linen vanes",
+ "lords": [
+  {
+   "name": "Piper of the High Grass",
+   "sign": "Fresh green paint marks the pipes facing the river.",
+   "aim": "turn the herd toward water"
+  },
+  {
+   "name": "The Reed Knife",
+   "sign": "Short curls of cane blow out of the pipes.",
+   "aim": "cut a new call to lure the wolves"
+  },
+  {
+   "name": "The Wool Merchant",
+   "sign": "Price marks hang from the bells of lead sheep.",
+   "aim": "drive the flock into a private pen"
+  },
+  {
+   "name": "The Still Shepherd",
+   "sign": "Felt caps cover the loudest horns.",
+   "aim": "give the valley one quiet night"
+  }
+ ],
+ "lord": "Piper of the High Grass",
+ "aim": "turn the herd toward water",
+ "challenges": {
+  "trap": {
+   "text": "A loose valve will blast grit into the face of anyone who steps on its key.",
+   "skills": [
+    "Perception",
+    "Investigation"
+   ],
+   "answer": "Prop the valve open until the grit blows out."
+  },
+  "barrier": {
+   "text": "A steady blast through a narrow pipe holds the door shut.",
+   "skills": [
+    "Athletics",
+    "Survival"
+   ],
+   "answer": "Swing the wind scoop sideways to take the pressure off."
+  },
+  "lock": {
+   "text": "The reed maker's case has three little whistles for keys.",
+   "skills": [
+    "Performance",
+    "Sleight of Hand"
+   ],
+   "answer": "The last note lifts the latch.",
+   "clue": "A line inside a reed cap gives the case notes, low, high, middle."
+  },
+  "puzzle": {
+   "text": "Wind enters a fork. The left branch calls sheep and the right calls wolves. Which opening should be plugged to call only sheep?",
+   "skills": [
+    "Nature",
+    "Investigation"
+   ],
+   "answer": "Air can still reach the left pipe with the right one stopped.",
+   "options": [
+    "Right branch",
+    "Left branch",
+    "Main inlet"
+   ]
+  },
+  "trial": {
+   "text": "A lamb answers the pipes from inside a narrow horn. Only one voice can reach it over the drone.",
+   "skills": [
+    "Animal Handling",
+    "Performance"
+   ],
+   "answer": "The lamb follows the answering call into daylight."
+  },
+  "bargain": {
+   "text": "A shepherd offers a wool tent out of the wind for a find to take to market.",
+   "skills": [
+    "Persuasion",
+    "Animal Handling"
+   ],
+   "answer": "The shepherd pegs the tent door shut against the gusts."
+  }
+ }
+}

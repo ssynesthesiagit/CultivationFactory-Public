@@ -1,0 +1,310 @@
+{
+  "trap": {
+    "choices": [
+      {"id": "try", "skill": "skills", "detail": "The whole party is in reach", "pass": ["{answer}","rest"], "fail": ["The trap goes off before anyone gets clear.","harm_all"]}
+    ]
+  },
+  "barrier": {
+    "choices": [
+      {"id": "pay", "label": "Force the way", "price": "pool", "pass": ["{answer}","rest"]},
+      {"id": "try", "skill": "skills", "pass": ["{answer}","rest"], "fail": ["The barrier gives way in a rush of broken pieces.","harm"]}
+    ]
+  },
+  "lock": {
+    "choices": [
+      {"id": "open", "label": "Use the combination", "price": "key", "pass": ["{answer}","rest"]},
+      {"id": "try", "skill": "skills", "pass": ["{answer}","rest"], "fail": ["A sharp edge cuts deep before the lock gives way.","harm"]}
+    ]
+  },
+  "puzzle": {
+    "choices": [
+      {"id": "answer", "who": "answer", "detail": "Choose an answer", "pass": ["{answer}","rest"], "fail": ["A blow from the dark answers the mistake.","harm"]}
+    ]
+  },
+  "trial": {
+    "choices": [
+      {"id": "trial", "who": "volunteer", "skill": "best", "detail": "Face the trial alone", "pass": ["{answer}","rest"], "fail": ["The volunteer comes away with a wound.","harm"]},
+      {"id": "withdraw", "label": "Decline the trial", "detail": "Pass by together", "pass": ["The trial stands unanswered. There is nowhere to camp.","mark:declined","forgo"]}
+    ]
+  },
+  "bargain": {
+    "choices": [
+      {"id": "offer", "label": "Accept the bargain", "price": "item", "pass": ["{answer}","rest"]},
+      {"id": "try", "skill": "skills", "pass": ["{answer}","rest"], "fail": ["The host drives the party off with a sharp blow.","harm"]}
+    ]
+  },
+  "sleepers": {
+    "variants": [
+      "A row of sleepers lies across the path. A string of little bells runs from ankle to ankle.",
+      "Someone snores under a cloak marked “{site}”. A second cloak stirs beside it.",
+      "A warm trail of crumbs leads to a sleeping band. One head lifts at every sound.",
+      "A watch drum lies on its side. The sentries sleep with their heads against the skin.",
+      "A small heap of spoils includes {find}. Its owners sleep a pace away.",
+      "The floor creaks around a nest of sleepers. Only the strip along the wall looks solid."
+    ],
+    "answer": "A quiet crossing leaves the watch asleep. There is loot within reach.",
+    "choices": [
+      {"id": "creep", "label": "Keep close to the wall", "skill": "Stealth", "pass": ["The snoring goes on."], "fail": ["Heads turn. The sleepers spring up.","fight:sleepers"]},
+      {"id": "pilfer", "label": "Reach for the spoils", "skill": "Sleight of Hand", "pass": ["One piece comes loose without a sound.","give"], "fail": ["A sleeper catches the thief by the wrist.","fight:sleepers","edge:-1"]},
+      {"id": "rouse", "label": "Call them out from cover", "detail": "Keep a clear line of retreat", "pass": ["The watch scatters in search of weapons.","fight:sleepers","edge:1"]}
+    ]
+  },
+  "stranger": {
+    "variants": [
+      "A porter with a split lip holds out a needle. “Will you stitch this for me?”",
+      "A courier sits below a painted sign for {room}. “I can still run if someone binds my knee.”",
+      "A pilgrim with a swollen hand offers directions in exchange for help getting a ring off.",
+      "“Hold this while I tie it.” A stranger presses a folded coat to a deep cut.",
+      "A scout lies under a pack twice her size. “Has anyone got a splint?”",
+      "A traveller clings to a pole marked “{site}”. “Please, help me put my shoulder back.”"
+    ],
+    "answer": "The stranger knows the local paths and will trade directions for help.",
+    "choices": [
+      {"id": "tend", "label": "Give first aid", "skill": "Medicine", "pass": ["The stranger draws a plan in the dirt.","reveal","mark:helped"], "fail": ["The stranger can barely stand and will need support in a fight.","mark:escort","edge:-1"]},
+      {"id": "hire", "label": "Pay for a stretcher", "price": "item", "pass": ["Two bearers arrive. One lends a route book.","reveal","mark:helped"]},
+      {"id": "escort", "label": "Offer an arm for the walk", "detail": "Keep the stranger close", "pass": ["The stranger points out the paths but needs an escort in a fight.","reveal","edge:-1","mark:escort"]}
+    ]
+  },
+  "prisoner": {
+    "variants": [
+      "A prisoner rattles a chain behind a screen. “The guard still has my purse.”",
+      "An iron collar holds a cook to a post. The cook whistles a watch call between clenched teeth.",
+      "“I drew the plan of {site}.” A chained captive slides a scrap of paper under a door.",
+      "A chained mason taps a message through the bars with the one nail left in the cell.",
+      "A bound runner shows a writ signed by {lord}. The line for the crime is blank.",
+      "A prisoner has filed through half a link with a broken tooth. Heavy steps come and go."
+    ],
+    "answer": "The prisoner knows the guard route and has hidden a small payment.",
+    "choices": [
+      {"id": "pick", "label": "Undo the restraints", "skill": "Sleight of Hand", "pass": ["The captive slips free and hands over a hidden keepsake.","give","mark:freed"], "fail": ["A guard comes to check the noise.","fight:guard"]},
+      {"id": "question", "label": "Ask about the watch", "skill": "Persuasion", "pass": ["The prisoner names each post in turn.","reveal"], "fail": ["A shout brings the guard running.","fight:guard","edge:-1"]},
+      {"id": "challenge", "label": "Demand the key from the guard", "detail": "Stand in plain sight", "pass": ["The guard draws steel.","fight:guard"]}
+    ]
+  },
+  "shrine": {
+    "variants": [
+      "A little clay soldier holds out a cup. Red drops on the rim are still wet.",
+      "A shrine to the first watch of {site} bears a rusty handprint and a row of knotted cords.",
+      "A stone fist grips the handle of a knife. Scratches on the blade count past offerings.",
+      "An altar has two bowls, one stained red and one full of old coins. A war drum beats beneath it.",
+      "A painted shield hangs above a thorn. The names of fighters crowd the wood.",
+      "A kneeling figure at the edge of {room} offers a sharp pin in one hand and an empty purse in the other."
+    ],
+    "answer": "A gift of blood or treasure buys aid in the next fight.",
+    "choices": [
+      {"id": "blood", "who": "volunteer", "detail": "Offer blood at the shrine", "pass": ["The shrine takes its due. A drum will sound a warning before the next clash.","harm","edge:1"]},
+      {"id": "votive", "label": "Lay down a votive gift", "price": "item", "pass": ["A clear beat sounds ahead of every approaching footstep until the next fight.","edge:1"]},
+      {"id": "bow", "label": "Bow and pass on", "detail": "Keep both hands open", "pass": ["The shrine falls silent.","forgo"]}
+    ]
+  },
+  "trader": {
+    "variants": [
+      "A travelling seller spreads a cloth on the floor. In the middle lies {find}.",
+      "A dealer has balanced a tray of goods on a walking stick. “One piece for another.”",
+      "A merchant checks a bill of sale from {site}. “Make me an offer before I move on.”",
+      "Two pack baskets rattle down the passage. Their owner calls out prices in a dozen tongues.",
+      "A trader lifts a lid just enough to show {find}. A folded plan sticks out of a sleeve.",
+      "An old peddler mends a shoe in the dust. “My stock is cheap. Directions cost extra.”"
+    ],
+    "answer": "The trader accepts goods for {find} or energy for a plan.",
+    "choices": [
+      {"id": "swap", "label": "Trade for the best piece", "price": "item", "pass": ["The seller wraps the purchase in cloth.","give"]},
+      {"id": "carry", "label": "Help haul the stock", "price": "pool", "pass": ["The dealer hands over a travel plan.","reveal"]},
+      {"id": "haggle", "label": "Offer a song for the goods", "skill": "Performance", "pass": ["The seller applauds and tosses over a prize.","give"], "fail": ["The trader winces. The tune carries down the passage.","edge:-1"]},
+      {"id": "leave", "label": "Let the trader pass", "detail": "Stand aside", "pass": ["The trader packs up and leaves.","forgo"]}
+    ]
+  },
+  "fork": {
+    "fork": true,
+    "variants": [
+      "The {a} and {b} gates share a chain. A sign says, “One return gate must fall.”",
+      "A brass dial in {room} points both {a} and {b}. Each pointer hangs from a gate weight.",
+      "Two porters argue over which return gate to drop, {a} or {b}.",
+      "A warning scratched in the floor reads “{a} or {b}”. Both passages have teeth on the return side.",
+      "Two handles stick out of a gate drum, one marked {a}, the other {b}. The ratchet only runs one way.",
+      "A keeper's slate shows two roads through {site}, {a} and {b}. A bar waits to fall across one way back."
+    ],
+    "answer": "The selected gate allows travel out but bars the return. Both paths meet again.",
+    "choices": [
+      {"id": "gate", "who": "route", "label": "Set the {direction} gate", "detail": "Turn the selector", "pass": ["The gate catches on the far side. The other road stays clear.","close","reveal"]}
+    ]
+  },
+  "chase": {
+    "variants": [
+      "A runner scoops up {find} and bolts. A cord trails from the bundle.",
+      "A thief ducks under a low beam with a watchman's route book under one arm.",
+      "A courier tears a page from a ledger and runs. A corner of the page shows {room}.",
+      "A barefoot scout races away, fumbling for a whistle. The scout's pack hangs open.",
+      "Someone snatches a bundle from a hiding place above the door. Quick steps fade into the dark.",
+      "A lookout drops a lantern and breaks into a sprint. A stolen pouch bangs against one knee."
+    ],
+    "answer": "The runner carries both a small prize and a plan of the passages.",
+    "choices": [
+      {"id": "pursue", "label": "Sprint after the runner", "skill": "Athletics", "pass": ["A small prize hits the floor as the runner gets away.","give"], "fail": ["A sharp bend ends the chase in a hard fall.","harm"]},
+      {"id": "shadow", "label": "Follow at a distance", "skill": "Survival", "pass": ["The trail gives away the watch posts.","reveal","edge:1"], "fail": ["A whistle sounds twice. Someone ahead is ready.","edge:-1"]},
+      {"id": "cut", "label": "Cut across the next turn", "skill": "Acrobatics", "pass": ["The runner skids to a stop and gives up both the goods and a plan.","reveal","give"], "fail": ["The shortcut runs straight into a patrol.","fight:guard"]}
+    ]
+  },
+  "collapse": {
+    "variants": [
+      "A line of cracks races across {room}. Through the gaps a lower ledge comes into view.",
+      "The floor drops a finger's width with every knock from below. A rope hangs just out of reach.",
+      "A cart has sunk up to its axles in the floor. Its cargo slides towards a widening hole.",
+      "The middle of the floor falls away. A single plank with a bundle tied to it spans the gap.",
+      "A loose slab tips towards a shaft. On its far edge lies {find}.",
+      "A strip of matting hides a hole. The edges curl in as the floor crumbles away."
+    ],
+    "answer": "A quick jump saves one crossing. Bracing the edge could save the cargo too.",
+    "choices": [
+      {"id": "jump", "label": "Jump for the far side", "skill": "Acrobatics", "pass": ["Solid ground holds beyond the gap."], "fail": ["The last strip breaks underfoot. The ledge below stops the fall.","harm"]},
+      {"id": "brace", "label": "Brace the edge and haul up the load", "skill": "Athletics", "pass": ["The floor holds long enough to salvage a bundle.","give"], "fail": ["The brace buckles. Fragments fly everywhere.","harm_all"]},
+      {"id": "anchor", "label": "Drive in an anchor", "price": "pool", "pass": ["The anchor holds. There is space to rest on solid ground.","rest"]}
+    ]
+  },
+  "guardian": {
+    "variants": [
+      "A guard blocks the way with a staff. “Whose business brings you to {site}?”",
+      "A sentry strikes a gong once and waits. “Give me a reason to stop at one.”",
+      "An old soldier stands across the path. A faded order bears the seal of {lord}.",
+      "A watch captain holds up a list of names. “Which one is yours?”",
+      "A figure in a wooden mask counts each arrival on a string of beads. “State your business.”",
+      "A tired guard has drawn a white line across {room}. “Orders say nobody crosses.”"
+    ],
+    "answer": "The guard can be reasoned with, bought off or misled.",
+    "choices": [
+      {"id": "reason", "label": "Explain the party's business", "skill": "Persuasion", "pass": ["The guard offers a seat and sends word ahead.","rest","mark:invited"], "fail": ["The guard calls for help.","fight:guard"]},
+      {"id": "bribe", "label": "Slip a gift into the guard's hand", "price": "item", "pass": ["The guard points out where the others stand.","reveal"]},
+      {"id": "bluff", "label": "Claim to be the relief watch", "skill": "Deception", "pass": ["The guard hands over the watch list and goes off duty.","reveal","edge:1"], "fail": ["The guard knows every face on that list.","fight:guard","edge:-1"]}
+    ]
+  },
+  "duel": {
+    "variants": [
+      "A fighter chalks a circle in {room}. “One of you. One of us.”",
+      "A challenger hangs a purse from a hook in {room}. “Who will fight me for it?”",
+      "Two blades lie crossed in the dust. A lone fighter invites a single opponent to step forward.",
+      "A duellist closes a tally book full of names. “Who else wants a line in the book?”",
+      "A young guard salutes with a practice staff. Behind the guard a row of spectators takes bets.",
+      "A fighter waits beside an open case holding {find}. “Single combat, or show me a better trick.”"
+    ],
+    "answer": "A single champion can fight for the purse or the party can try to settle the challenge by words.",
+    "choices": [
+      {"id": "champion", "who": "volunteer", "detail": "Fight one against one", "pass": ["The purse hangs over the ring as the two fighters square off.","fight:rivals","solo","mark:champion","give"]},
+      {"id": "wit", "label": "Challenge the fighter to a contest of wit", "skill": "Performance", "pass": ["The crowd laughs. The fighter bows and yields the purse.","give"], "fail": ["The crowd boos and throws stones.","harm"]},
+      {"id": "concede", "label": "Yield the field", "detail": "Salute the fighter", "pass": ["A cheer goes up. The next watch hears it too.","edge:-1","forgo"]}
+    ]
+  },
+  "device": {
+    "station": "A treadle linked to {room} clicks into place underfoot.",
+    "variants": [
+      "A brass wheel turns halfway and sticks. A plate labels the other catch “{source}”.",
+      "Two rods drive a bolt through a supply chest. One runs under the floor to {source}.",
+      "A cable from {source} winds around a small winch. A second cable hangs loose over a crate.",
+      "A model of {site} has two moving tiles, one here and one at {source}. A drawer sits beneath them.",
+      "A hatch has two locks. One is worked by a treadle in {source}, the other by a ring here.",
+      "A dead weight holds a wooden arm down. A chalk diagram shows a second weight in {source}."
+    ],
+    "answer": "The treadle in {source} sets the first catch. The mechanism holds a prize.",
+    "choices": [
+      {"id": "engage", "label": "Set the second catch", "price": "key", "pass": ["Both catches turn together. The little store opens.","give","rest","mark:activated","open"]},
+      {"id": "splice", "label": "Join the two lines here", "skill": "Investigation", "pass": ["Both catches lift at once and the prize slides out.","give","mark:activated","open"], "fail": ["The line breaks and whips back.","harm"]},
+      {"id": "unpin", "label": "Check the casing", "skill": "Sleight of Hand", "pass": ["A maintenance plan falls out of the casing.","reveal"], "fail": ["A loose pin rings against the floor. The watch takes notice.","edge:-1"]}
+    ]
+  },
+  "curse": {
+    "variants": [
+      "A feverish scout warns of pale dust on the spoils. “It came off only after an hour of washing.”",
+      "A black handprint stains a parcel containing {find}. A note reads “Keep away from bare skin.”",
+      "Frost on a little chest forms the words “Cold to the bone until you rest.”",
+      "A cough echoes from an abandoned bedroll. Fine yellow powder coats the pouch tucked inside.",
+      "A charm tied with black hair guards a bundle. A healer's mark on the knot means fever.",
+      "Dark spots spread from a sack marked “{site}”. Beside it lies a half-used roll of clean bandage."
+    ],
+    "answer": "The taint weakens the party in fights until a short rest.",
+    "choices": [
+      {"id": "carry", "label": "Carry the bundle as it is", "detail": "Keep it tied", "pass": ["A chill settles in. It will linger through every fight until a short rest.","curse","give"]},
+      {"id": "cleanse", "label": "Wash and wrap the contents", "skill": "Medicine", "pass": ["The wrapping comes away clean.","give"], "fail": ["The taint gets under the skin. It will weaken the party until a short rest.","curse"]},
+      {"id": "bury", "label": "Bury the bundle", "detail": "Leave it sealed", "pass": ["The last stain disappears under the dirt.","mark:contained","forgo"]}
+    ]
+  },
+  "hideout": {
+    "variants": [
+      "A loose panel hides a bench big enough for a few sleepers. Footprints lead right up to it.",
+      "A gap behind a stack of crates holds a folded quilt and a cold stove. The latch is broken.",
+      "A hollow under the floor of {room} has a sleeping mat inside. Light leaks through the boards.",
+      "A watcher's blind still has a dry bed in it. A small bell hangs across the opening.",
+      "A curtain painted to look like the wall hides a narrow bunk. One corner has come loose.",
+      "A note on a rolled blanket reads “Best bed in {site}”. A trail of loose straw leads to it."
+    ],
+    "answer": "Hide the entrance for a safe rest or use the gap to watch the road.",
+    "choices": [
+      {"id": "hide", "label": "Cover the tracks and settle in", "skill": "Survival", "pass": ["All signs of the entrance are gone. There is time to rest.","rest"], "fail": ["A passing guard spots the opening.","fight:guard"]},
+      {"id": "watch", "label": "Take a turn at the lookout", "skill": "Perception", "pass": ["A patrol goes by in full view. Its next turn is easy to predict.","reveal","edge:1"], "fail": ["A lantern shines straight into the gap.","edge:-1"]},
+      {"id": "bolt", "label": "Secure the entrance from inside", "price": "pool", "pass": ["The entrance holds. There is time for a quiet rest.","rest"]}
+    ]
+  },
+  "map": {
+    "variants": [
+      "A surveyor has drawn {room} on a sheet of thin paper. A second sheet sticks to the back.",
+      "A lamp behind a curtain casts a plan of {site} on the cloth. Several lines overlap.",
+      "A child's drawing of the passages covers the wall. Boot marks have rubbed out the middle.",
+      "A traveller has scratched a route into a wooden cup. The rim bears the seal of {lord}.",
+      "A route book lies open at a page dotted with candle wax. Fresh ink shows through from below.",
+      "A wooden board carries a pattern of nails and coloured string. A tag names this spot as {room}."
+    ],
+    "answer": "The diagram shows the nearby passages and the watch rounds.",
+    "choices": [
+      {"id": "trace", "label": "Trace the paths from here", "detail": "Read the main lines", "pass": ["The nearest turns are clear.","reveal"]},
+      {"id": "decode", "label": "Study the watch marks", "skill": "Investigation", "pass": ["Small strokes show when the watch changes.","reveal","edge:1"], "fail": ["The marks run together. Footsteps are already close.","edge:-1"]}
+    ]
+  },
+  "burden": {
+    "item": "a bronze strongbox from {room}",
+    "variants": [
+      "A bronze box sits in a broken carrying frame. The straps have room for just one load.",
+      "A porter has left a bronze chest and a note at {room}. “Both hands, or it will break your back.”",
+      "Two bent poles stick out from under a strongbox. The seal belongs to {lord}.",
+      "A bronze strongbox has torn through the bottom of a pack. Loose coins lie wedged in its seam.",
+      "Only a wide harness can lift this chest. The hooks on the harness are already bent.",
+      "A chest from {site} has sunk deep into the floor. Even its empty lid takes two hands to lift."
+    ],
+    "answer": "The whole chest must replace a carried find. A few smaller pieces might come free.",
+    "choices": [
+      {"id": "exchange", "label": "Make room for the strongbox", "price": "item", "pass": ["The strongbox fills the empty sling.","give","mark:burden"]},
+      {"id": "lift", "label": "Take up the strongbox", "price": "empty", "detail": "Use the empty sling", "pass": ["The strongbox takes up the whole sling.","give","mark:burden"]},
+      {"id": "break", "label": "Look for loose valuables", "skill": "Sleight of Hand", "pass": ["A small find slips through the gap under the lid.","salvage"], "fail": ["The lid slams shut on a hand.","harm"]},
+      {"id": "leave", "label": "Leave the chest in place", "detail": "Keep the load light", "pass": ["The chest stays where it is.","forgo"]}
+    ]
+  },
+  "quarrel": {
+    "variants": [
+      "Two bands hold opposite ends of a pack rope. Both claim the pack holds {find}.",
+      "Rival scouts have drawn blades over a route book. Each accuses the other of changing the marks.",
+      "One group bars the way into {room}. The other demands the return of a stolen parcel.",
+      "Two crews have matching orders signed by {lord}. Only one can collect the pay.",
+      "Porters and guards shout across a pile of split bags. Each side blames the other for the loss.",
+      "Two rival guides fight over a trail marker. Their followers have started picking up stones."
+    ],
+    "answer": "A truce buys shelter. One side alone will pay for help.",
+    "choices": [
+      {"id": "mediate", "label": "Hear both sides", "skill": "Insight", "pass": ["The two sides agree to share the camp.","rest","mark:peace"], "fail": ["Both sides turn on the speaker.","fight:rivals"]},
+      {"id": "side", "label": "Take one side", "detail": "Step between the two lines", "pass": ["One side sends a gift. The other vows revenge.","give","edge:-1","mark:allied"]},
+      {"id": "scatter", "label": "Order both groups to stand down", "skill": "Intimidation", "pass": ["The groups split up, leaving a clear view of their routes.","reveal"], "fail": ["One band charges.","fight:rivals","edge:-1"]}
+    ]
+  },
+  "character": {
+    "variants": [
+      "A lost pouch bears a child's careful stitching. A lone piece lies beside the open flap.",
+      "A blind porter asks for help counting some goods. One piece sits apart from the rest.",
+      "A parcel marked “For the wounded” lies open. Beside it lies {find}.",
+      "A letter asks the finder to send a keepsake home. A return basket hangs on the wall.",
+      "An open collection box bears the names of people lost in {site}. One gift has fallen out.",
+      "A bundle tied for the families of the dead has come loose. One valuable piece has rolled away."
+    ],
+    "answer": "The unclaimed piece can be kept, returned or used to find the people it belongs to.",
+    "choices": [
+      {"id": "return", "label": "Put the piece back", "detail": "Leave it for its owner", "pass": ["The gift is back where it belongs.","mark:honest"]},
+      {"id": "pocket", "label": "Keep the loose piece", "detail": "Slip it into a pack", "pass": ["The empty space is plain to see.","give","mark:theft"]},
+      {"id": "seek", "label": "Call for the owner", "skill": "Persuasion", "pass": ["A grateful voice offers directions and shelter.","rest","reveal","mark:honest"], "fail": ["The call carries to the watch.","edge:-1"]}
+    ]
+  }
+}

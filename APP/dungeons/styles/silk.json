@@ -1,0 +1,173 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial"
+ ],
+ "name": "The Night Looms",
+ "color": "#b293d8",
+ "land": "yamato",
+ "habitat": "wood",
+ "place": "mushroom_cave",
+ "hazards": [
+  "ash",
+  "rubble"
+ ],
+ "shape": "gallery",
+ "aspects": [
+  "Thread",
+  "Shadow"
+ ],
+ "about": "In a grove of giant fungi the weavers spin shrouds from stolen shadows.",
+ "rooms": [
+  "Loom",
+  "Dye Vat",
+  "Spindle",
+  "Silk Loft",
+  "Cocoon",
+  "Pattern Bench",
+  "Shadow Screen",
+  "Reeling Pool",
+  "Moth Nursery",
+  "Shroud Rail"
+ ],
+ "details": [
+  "A shuttle clacks in the dark.",
+  "Black thread trails from the cap of a mushroom.",
+  "A gauze curtain stirs against the draught.",
+  "A shadow walks across a hanging sheet alone.",
+  "A moth nibbles the edge of a sleeve.",
+  "Two sets of shears snap in time.",
+  "A spool unwinds toward a lamp.",
+  "A woven hand presses through a shroud.",
+  "Mushroom dust settles on a black hem.",
+  "A shadow catches on a thorn.",
+  "Empty shoes leave dark footprints on the silk.",
+  "A cocoon swings above a candle.",
+  "A dyer holds a strip of night up to the light.",
+  "A row of tiny knots spells a name."
+ ],
+ "finds": [
+  "a bone shuttle",
+  "a spool of shadow silk",
+  "a thimble set with an opal",
+  "a length of mirror lace",
+  "a needle threaded with moonlight",
+  "a bobbin that casts two shadows",
+  "a moth wing in gauze",
+  "a pattern for a child's coat",
+  "a lamp with a silk shade",
+  "a black pearl button",
+  "a pair of silver snips",
+  "a hem stitched with names"
+ ],
+ "lord": "Weaver of the Long Night",
+ "aim": "finish the last shroud before dawn",
+ "challenges": {
+  "trap": {
+   "text": "A silk cord runs from the floorboards to a vat of hot dye.",
+   "skills": [
+    "Sleight of Hand",
+    "Perception"
+   ],
+   "answer": "Lift the cord off its hook and secure it."
+  },
+  "barrier": {
+   "text": "A curtain of wet silk has wound tight around the exit spindle.",
+   "skills": [
+    "Athletics",
+    "Acrobatics"
+   ],
+   "answer": "Roll the silk back onto its spindle."
+  },
+  "lock": {
+   "text": "Three colored threads hold a cabinet latch shut.",
+   "skills": [
+    "Sleight of Hand",
+    "Investigation"
+   ],
+   "answer": "The selected threads draw the latch open.",
+   "clue": "A loom card lists the combination Indigo, Black, Gold."
+  },
+  "puzzle": {
+   "text": "A shuttle draws black, gold, gold, indigo, then starts over. Which thread crosses the ninth peg?",
+   "skills": [
+    "Investigation",
+    "Performance"
+   ],
+   "answer": "The ninth peg begins the third repeat in black.",
+   "options": [
+    "Black",
+    "Gold",
+    "Indigo"
+   ]
+  },
+  "trial": {
+   "text": "A weaver asks one volunteer to pick out a knot before the spool winds shut.",
+   "skills": [
+    "Sleight of Hand",
+    "Perception"
+   ],
+   "answer": "The loose thread runs cleanly through the shuttle."
+  },
+  "bargain": {
+   "text": "A dyer offers a padded loft for something recovered from the looms.",
+   "skills": [
+    "Persuasion",
+    "Performance"
+   ],
+   "answer": "The dyer lowers the loft ladder."
+  }
+ },
+ "places": [
+  "mushroom_cave",
+  "bamboo_grove",
+  "hollow_tree",
+  "great_room"
+ ],
+ "layouts": [
+  "nest",
+  "maze",
+  "sunken",
+  "twin"
+ ],
+ "denizens": [
+  "shadow_troupe",
+  "hive",
+  "puppet_masters",
+  "poison_garden",
+  "spirit_beasts"
+ ],
+ "plots": [
+  "rescue",
+  "broken_ritual",
+  "the_hunt",
+  "theft",
+  "wedding_or_funeral",
+  "waking_beast"
+ ],
+ "look": "violet light through black gauze and mushroom caps",
+ "lords": [
+  {
+   "name": "Weaver of the Long Night",
+   "sign": "A black hem creeps across each patch of dawn.",
+   "aim": "finish the last shroud before dawn"
+  },
+  {
+   "name": "Moth Bride",
+   "sign": "White wings gather on a wedding veil.",
+   "aim": "eat through the shrouds and loose the shadows"
+  },
+  {
+   "name": "Keeper of Patterns",
+   "sign": "Names hang from the looms on knotted cords.",
+   "aim": "match every shadow to its owner"
+  },
+  {
+   "name": "Dyer Without a Shadow",
+   "sign": "A single pair of feet leaves no dark trace.",
+   "aim": "steal a shape that fits"
+  }
+ ]
+}

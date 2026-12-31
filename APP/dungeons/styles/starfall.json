@@ -1,0 +1,179 @@
+{
+ "name": "The Iron Rain Bowl",
+ "color": "#bb795c",
+ "land": "steppe",
+ "habitat": "stone",
+ "shape": "warren",
+ "hazards": [
+  "obsidian",
+  "ash",
+  "rubble"
+ ],
+ "aspects": [
+  "Gravity",
+  "Metal",
+  "Glass"
+ ],
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "desolate",
+  "primordial"
+ ],
+ "about": "A fallen star draws iron toward the middle of a crater. Prospectors work with bone tools while their wagons creep downhill.",
+ "rooms": [
+  "Impact Lip",
+  "Glass Fan",
+  "Needle Bed",
+  "Fused Cart",
+  "Star Pit",
+  "Bone Workshop",
+  "Black Furrow",
+  "Iron Drift",
+  "Weigh Tent",
+  "Hammer Ridge"
+ ],
+ "details": [
+  "An iron nail rolls uphill over a stone.",
+  "A line of knives points toward the pit.",
+  "A horse has shed all four shoes.",
+  "Black glass holds the print of a leaf.",
+  "A cart drags its brake through the ash.",
+  "Iron dust stands up in bristles.",
+  "A bone shovel lies beside a bent spade.",
+  "Buckles strain against leather belts.",
+  "A bronze coin lies still among racing nails.",
+  "A broken sword hangs by its tip from a boulder.",
+  "Someone has sewn a coat shut with twine.",
+  "A compass needle dips toward the ground.",
+  "A trail of round dents ends at an iron pot.",
+  "A rope holds a wagon to a lonely stump."
+ ],
+ "finds": [
+  "a star chip in a clay jar",
+  "a carved bone pick",
+  "a lump of fused arrowheads",
+  "a wooden belt buckle",
+  "a glass cast of a grass stem",
+  "a set of bronze weights",
+  "a twisted horseshoe",
+  "a prospector's claim stake",
+  "a roll of linen tool ties",
+  "a clay compass bowl",
+  "an iron bead with a bright core",
+  "a bag of black grit"
+ ],
+ "places": [
+  "ash_slope",
+  "badlands",
+  "quarry",
+  "crystal_desert",
+  "lava_field",
+  "sword_graveyard"
+ ],
+ "layouts": [
+  "spiral",
+  "ring",
+  "nest",
+  "great_hall"
+ ],
+ "denizens": [
+  "forge_brothers",
+  "treasure_eaters",
+  "rival_party",
+  "storm_chasers",
+  "mad_pilgrims",
+  "smugglers"
+ ],
+ "plots": [
+  "the_heist_auction",
+  "theft",
+  "race_with_rivals",
+  "waking_beast",
+  "lost_expedition",
+  "two_masters"
+ ],
+ "place": "ash_slope",
+ "look": "copper twilight on black glass and bright iron filings",
+ "lords": [
+  {
+   "name": "The Bone Smith",
+   "sign": "Antler tools lie where iron ones have torn free.",
+   "aim": "pry the star loose without a scrap of iron"
+  },
+  {
+   "name": "The Claim Jumper",
+   "sign": "Fresh stakes stand in other people's holes.",
+   "aim": "claim the whole bowl before the survey"
+  },
+  {
+   "name": "The Falling Priest",
+   "sign": "Small clay hands point to a gap in the sky.",
+   "aim": "put the scattered pieces of the star back together"
+  },
+  {
+   "name": "The Scrap Queen",
+   "sign": "Every ditch leads to a great collecting net.",
+   "aim": "catch the iron of an entire caravan"
+  }
+ ],
+ "lord": "The Bone Smith",
+ "aim": "pry the star loose without a scrap of iron",
+ "challenges": {
+  "trap": {
+   "text": "A rope holds a bundle of iron spikes back from the path. Its last strands are splitting.",
+   "skills": [
+    "Perception",
+    "Survival"
+   ],
+   "answer": "Anchor a second rope before the spikes tear loose."
+  },
+  "barrier": {
+   "text": "A sheet of iron lies pinned across a pit entrance by the pull below.",
+   "skills": [
+    "Athletics",
+    "Investigation"
+   ],
+   "answer": "A long wooden lever peels the sheet up from one edge."
+  },
+  "lock": {
+   "text": "A sample box has three sliding bars of different metals.",
+   "skills": [
+    "Sleight of Hand",
+    "Investigation"
+   ],
+   "answer": "The bars slide apart and free the sample tray.",
+   "clue": "The assay slip lists the bars from first to last, tin, bronze, iron."
+  },
+  "puzzle": {
+   "text": "Only iron flies toward the star. Which tool can lift a hot chip without being dragged along or burning up?",
+   "skills": [
+    "Nature",
+    "Investigation"
+   ],
+   "answer": "Bronze resists the heat and the star leaves it alone.",
+   "options": [
+    "Bronze tongs",
+    "Iron tongs",
+    "Dry straw"
+   ]
+  },
+  "trial": {
+   "text": "A prospector hangs by an iron belt over the pit. One person can reach the buckle from a ledge.",
+   "skills": [
+    "Sleight of Hand",
+    "Athletics"
+   ],
+   "answer": "A rope takes the weight as the belt flies into the pit."
+  },
+  "bargain": {
+   "text": "A surveyor trades the use of a staked tent for a specimen from the bowl.",
+   "skills": [
+    "Persuasion",
+    "History"
+   ],
+   "answer": "The surveyor draws the canvas tight against the ash."
+  }
+ }
+}

@@ -1,0 +1,176 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "imperial"
+ ],
+ "name": "Palace of the Pull String",
+ "color": "#dc9277",
+ "land": "jambudvipa",
+ "ground": "patterned_brick",
+ "habitat": "wood",
+ "place": "palace_hall",
+ "hazards": [
+  "rubble",
+  "fire"
+ ],
+ "shape": "warren",
+ "aspects": [
+  "Puppetry",
+  "the Jester",
+  "Traps"
+ ],
+ "about": "The toy maker built the palace twice. Move a piece in the model and its full-sized twin moves with it.",
+ "places": [
+  "palace_hall",
+  "playhouse",
+  "great_room",
+  "warehouse",
+  "village_stage"
+ ],
+ "layouts": [
+  "nest",
+  "maze",
+  "twin",
+  "tower",
+  "spokes"
+ ],
+ "denizens": [
+  "puppet_masters",
+  "shadow_troupe",
+  "treasure_eaters",
+  "rival_party",
+  "duelists"
+ ],
+ "plots": [
+  "theft",
+  "rescue",
+  "the_heist_auction",
+  "two_masters",
+  "last_disciple",
+  "escape_only"
+ ],
+ "look": "red lacquer and warm light through yellow paper",
+ "rooms": [
+  "Tin Parade",
+  "Kite Balcony",
+  "Marble Run",
+  "Doll Kitchen",
+  "Rolling Throne",
+  "Paint Pot",
+  "String Loft",
+  "Jack Box",
+  "Model Court",
+  "Top Arena"
+ ],
+ "details": [
+  "A tiny chair rolls and a heavy scrape follows.",
+  "A wooden duck bumps the skirting board.",
+  "A staircase ends in a winding key.",
+  "A paper soldier salutes from a high shelf.",
+  "A wooden hand opens to show a spare screw.",
+  "A tiny carpet has a full boot print on it.",
+  "Two sizes of sawdust lie in separate heaps.",
+  "A glass marble runs uphill in a groove.",
+  "A doll's skirt hides a ratchet.",
+  "A painted tiger snaps at passing tassels.",
+  "A spool pays out string through the wall.",
+  "Small brass wheels leave tracks in red paint.",
+  "A palace window fits in a matchbox.",
+  "The same chip is missing from two different crowns."
+ ],
+ "finds": [
+  "a folding toy throne",
+  "a spotted tin horse",
+  "a key with a butterfly grip",
+  "a paper king in a box",
+  "a little wheel with rubber teeth",
+  "a jar of red lacquer",
+  "a doll's silver mirror",
+  "a string of numbered beads",
+  "a map inside a spinning top",
+  "a thumb-sized ladder",
+  "a pair of jointed wooden hands",
+  "a glass marble full of gold dust"
+ ],
+ "lords": [
+  {
+   "name": "The Royal Toy Maker",
+   "sign": "Small repairs bear a thumbprint in red paint.",
+   "aim": "pack the whole court into a travelling case"
+  },
+  {
+   "name": "General of Tin",
+   "sign": "Little boots stand in perfect rows.",
+   "aim": "march the toy army out of the palace"
+  },
+  {
+   "name": "The Spare Prince",
+   "sign": "Two crowns hang on a single peg.",
+   "aim": "put a wooden double on the throne"
+  },
+  {
+   "name": "Collector of Strings",
+   "sign": "Every puppet has one cord missing.",
+   "aim": "bring all the controls to one chair"
+  }
+ ],
+ "lord": "The Royal Toy Maker",
+ "aim": "pack the whole court into a travelling case",
+ "challenges": {
+  "trap": {
+   "text": "A toy archer faces a model corridor. Its string tightens as the real floor sinks.",
+   "skills": [
+    "Investigation",
+    "Sleight of Hand"
+   ],
+   "answer": "The little bow comes off its peg and the great string goes slack."
+  },
+  "barrier": {
+   "text": "A wooden giant blocks the way. Its little twin sits on a shelf above the door.",
+   "skills": [
+    "Acrobatics",
+    "Athletics"
+   ],
+   "answer": "Lifting the doll's arm makes room under the giant's elbow."
+  },
+  "lock": {
+   "text": "A music box has a drum with a row of coloured pegs.",
+   "skills": [
+    "Performance",
+    "Sleight of Hand"
+   ],
+   "answer": "The drum turns and a drawer slides out.",
+   "clue": "Three paint spots on the crank give the peg order. Blue, Red, Yellow."
+  },
+  "puzzle": {
+   "text": "The model copies every move at ten times the distance in the palace. How far must a toy bridge slide to close a gap of twenty feet?",
+   "skills": [
+    "Investigation",
+    "Perception"
+   ],
+   "answer": "Two feet on the model move the big bridge twenty feet.",
+   "options": [
+    "Two feet",
+    "Ten feet",
+    "Twenty feet"
+   ]
+  },
+  "trial": {
+   "text": "A toy tightrope walker carries a real needle. One player must guide it past a row of balloons.",
+   "skills": [
+    "Performance",
+    "Sleight of Hand"
+   ],
+   "answer": "The last balloon stays round as the walker bows."
+  },
+  "bargain": {
+   "text": "A doll painter trades a night in a feather bed for a new piece for her collection.",
+   "skills": [
+    "Persuasion",
+    "Performance"
+   ],
+   "answer": "She wheels out a bed big enough for people."
+  }
+ }
+}

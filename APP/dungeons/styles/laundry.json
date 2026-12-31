@@ -1,0 +1,175 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "sacred"
+ ],
+ "name": "The Monsoon Wash House",
+ "color": "#628dc1",
+ "land": "jambudvipa",
+ "habitat": "water",
+ "place": "canal_market",
+ "hazards": [
+  "rubble",
+  "deep_sand"
+ ],
+ "shape": "gallery",
+ "aspects": [
+  "Thread",
+  "Water",
+  "Illusion"
+ ],
+ "about": "A royal laundry washes the colours out of uniforms before the rains. In the steam anyone with the right sash can give an order.",
+ "places": [
+  "canal_market",
+  "bath_house",
+  "stilt_houses",
+  "water_town",
+  "mill_village"
+ ],
+ "layouts": [
+  "loop_of_loops",
+  "islands",
+  "maze",
+  "spokes"
+ ],
+ "denizens": [
+  "soldiers",
+  "smugglers",
+  "escaped_prisoners",
+  "shadow_troupe",
+  "two_enemies"
+ ],
+ "plots": [
+  "prison_break",
+  "betrayal",
+  "siege",
+  "theft",
+  "rescue",
+  "flooding",
+  "two_masters"
+ ],
+ "look": "indigo steam and strips of sunlit cotton",
+ "rooms": [
+  "Beating Stones",
+  "Starch Room",
+  "Sash Line",
+  "Bleach Pool",
+  "Steam Loft",
+  "Dye Steps",
+  "Mending Bench",
+  "Wringing Mill",
+  "Rain Porch",
+  "Uniform Store"
+ ],
+ "details": [
+  "A coat drips blue into a white bowl.",
+  "A row of sleeves salutes in the wind.",
+  "A runner checks the colour of each passing belt.",
+  "A laundry list gives ranks in place of names.",
+  "A wet turban unrolls down the steps.",
+  "A frog rides a floating clog.",
+  "A hot iron rests on a brick.",
+  "Soap bubbles rise through a floor grate.",
+  "A sleeve has two sets of stripes sewn inside.",
+  "A line of sheets hides a narrow walk.",
+  "A pair of trousers walks past on a pulley.",
+  "A wax spot saves a patch of red dye.",
+  "A stone tub rings with each blow of a bat.",
+  "Someone has hung a flag out by its corners."
+ ],
+ "finds": [
+  "a captain's unworn sash",
+  "a cake of yellow soap",
+  "a bone pin with a double point",
+  "a roll of false stripes",
+  "a laundry chit for six coats",
+  "a pot of indigo paste",
+  "a brass button bearing a lion",
+  "a spool of waxed cord",
+  "a folded rain cape",
+  "a hollow wooden clog",
+  "a silver collar hook",
+  "a strip of colour samples"
+ ],
+ "lords": [
+  {
+   "name": "Mistress of the Sashes",
+   "sign": "Orders hang from the line on little red slips.",
+   "aim": "dress the wash crew as officers"
+  },
+  {
+   "name": "The Bleached Captain",
+   "sign": "A white coat has a dark square over the heart.",
+   "aim": "find the sash that proves his rank"
+  },
+  {
+   "name": "Sergeant of the Rinse",
+   "sign": "Wet boot prints stop at every tub.",
+   "aim": "catch the deserters before the uniforms dry"
+  },
+  {
+   "name": "The Rag Merchant",
+   "sign": "Gold braid sticks out of a sack of rags.",
+   "aim": "sell the royal colours by the yard"
+  }
+ ],
+ "lord": "Mistress of the Sashes",
+ "aim": "dress the wash crew as officers",
+ "challenges": {
+  "trap": {
+   "text": "A clothesline loops across the path and runs into a turning wringer.",
+   "skills": [
+    "Perception",
+    "Acrobatics"
+   ],
+   "answer": "A forked pole lifts the loop clear of passing feet."
+  },
+  "barrier": {
+   "text": "A wall of soaked blankets hangs across the pier with the pulley jammed.",
+   "skills": [
+    "Athletics",
+    "Sleight of Hand"
+   ],
+   "answer": "A twist frees the knot and the blankets slide aside."
+  },
+  "lock": {
+   "text": "The uniform press has three pedals marked with ranks.",
+   "skills": [
+    "History",
+    "Investigation"
+   ],
+   "answer": "The press rises off the folded coats.",
+   "clue": "A washer's rhyme gives the pedal order. Soldier, Captain, King."
+  },
+  "puzzle": {
+   "text": "Red sashes give orders and blue ones take them. Which sash gives orders after the rinse strips off the top dye?",
+   "skills": [
+    "Investigation",
+    "Deception"
+   ],
+   "answer": "The rinse takes off blue and leaves red underneath.",
+   "options": [
+    "Blue over red",
+    "Red over blue",
+    "Blue over white"
+   ]
+  },
+  "trial": {
+   "text": "A sentry wants one person to fold a wet coat the way officers do. A finished coat lies beside it.",
+   "skills": [
+    "Deception",
+    "Performance"
+   ],
+   "answer": "The collar stands up just like the sample."
+  },
+  "bargain": {
+   "text": "A mender will trade a dry hammock for an oddment from the wash.",
+   "skills": [
+    "Persuasion",
+    "Deception"
+   ],
+   "answer": "The mender strings the hammock above the steam."
+  }
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial"
+ ],
+ "name": "Roofs of Carp Street",
+ "color": "#4baca8",
+ "land": "empire",
+ "habitat": "water",
+ "shape": "gallery",
+ "hazards": [
+  "rubble",
+  "ash"
+ ],
+ "aspects": [
+  "Water",
+  "the Flowing River",
+  "Air"
+ ],
+ "about": "The street sank a storey overnight. Neighbours are stitching their awnings into a road above the water.",
+ "challenges": {
+  "trap": {
+   "text": "Fish hooks sewn under a sagging awning catch the first heavy step.",
+   "skills": [
+    "Perception",
+    "Sleight of Hand"
+   ],
+   "answer": "Roll the hooked strip back onto the pole."
+  },
+  "barrier": {
+   "text": "A gap between the roofs is wider than the ladder is long.",
+   "skills": [
+    "Acrobatics",
+    "Athletics"
+   ],
+   "answer": "Swing the hanging shop sign into the gap as a landing."
+  },
+  "lock": {
+   "text": "A shutter has coloured laundry cords for handles.",
+   "skills": [
+    "Sleight of Hand",
+    "Perception"
+   ],
+   "answer": "The shutter folds out into a little dock.",
+   "clue": "A laundry bill says to pull the red cord twice and the white once."
+  },
+  "puzzle": {
+   "text": "The ferry only drifts downstream. Leaves float from the school past the bakery to the inn. Where can it start to visit both other stops?",
+   "skills": [
+    "Survival",
+    "Investigation"
+   ],
+   "answer": "The school comes first on the drift.",
+   "options": [
+    "School",
+    "Inn",
+    "Bakery"
+   ]
+  },
+  "trial": {
+   "text": "A washerwoman holds one end of a torn crossing while a family crawls back.",
+   "skills": [
+    "Athletics",
+    "Sleight of Hand"
+   ],
+   "answer": "A new seam takes the strain."
+  },
+  "bargain": {
+   "text": "A boatman offers his covered skiff in trade for a find from the roofs.",
+   "skills": [
+    "Persuasion",
+    "Survival"
+   ],
+   "answer": "The skiff slips under a quiet balcony."
+  }
+ },
+ "places": [
+  "water_town",
+  "canal_market",
+  "stilt_houses",
+  "river_ferry",
+  "town_quarter"
+ ],
+ "layouts": [
+  "islands",
+  "loop_of_loops",
+  "sunken",
+  "twin"
+ ],
+ "denizens": [
+  "sunken_crew",
+  "pirates",
+  "smugglers",
+  "exiles",
+  "rival_party"
+ ],
+ "plots": [
+  "rescue",
+  "flooding",
+  "siege",
+  "the_hunt",
+  "lost_expedition"
+ ],
+ "place": "water_town",
+ "look": "green canal light under striped canvas",
+ "rooms": [
+  "Tile Ridge",
+  "Laundry Crossing",
+  "Eel Shop",
+  "Balcony Ferry",
+  "Awning Walk",
+  "Chimney Market",
+  "Roof Garden",
+  "Bell Buoy",
+  "Loft School",
+  "Gutter Pier"
+ ],
+ "details": [
+  "Carp nose at a second floor window.",
+  "A cat walks a line of shirts.",
+  "Someone calls prices down a chimney.",
+  "A boat knocks against a bedpost.",
+  "A wet flag marks a weak seam.",
+  "Children pass tiles along a ridge.",
+  "A shop sign serves as a paddle.",
+  "Steam rises through a quilt.",
+  "A ladder floats up through a skylight.",
+  "A sparrow pecks rice from a gutter.",
+  "Two ropes haul a cradle over the lane.",
+  "A barber shaves a customer on a raft.",
+  "Red thread joins two roofs.",
+  "A bell dips below the water mid peal."
+ ],
+ "finds": [
+  "a folding roof hook",
+  "a spool of waxed sail thread",
+  "a floating school slate",
+  "a jar of pickled eel",
+  "a tile painted with house numbers",
+  "a knotted ferry line",
+  "a dry packet of letters",
+  "a reed float",
+  "a copper gutter scoop",
+  "a silk shop banner",
+  "a boat key on cork",
+  "a tin chimney cap"
+ ],
+ "lords": [
+  {
+   "name": "Mayor of the Roofs",
+   "sign": "Every ladder bears a painted toll mark.",
+   "aim": "charge for every dry crossing"
+  },
+  {
+   "name": "Needle Aunt",
+   "sign": "Red seams run past the poorest houses first.",
+   "aim": "lead the street to the hill by canvas"
+  },
+  {
+   "name": "Eel King",
+   "sign": "Fish hooks trail from cut bridges.",
+   "aim": "keep the boats in sole charge of travel"
+  },
+  {
+   "name": "School Boat Captain",
+   "sign": "Little shoes dry in pairs on every mast.",
+   "aim": "collect the pupils still calling from attics"
+  }
+ ],
+ "lord": "Mayor of the Roofs",
+ "aim": "charge for every dry crossing"
+}

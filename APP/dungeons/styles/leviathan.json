@@ -1,0 +1,178 @@
+{
+ "name": "Inside the Last Whale",
+ "color": "#ad6262",
+ "land": "ocean",
+ "habitat": "sea",
+ "shape": "warren",
+ "hazards": [
+  "rubble",
+  "ash"
+ ],
+ "aspects": [
+  "Blood",
+  "Death",
+  "the Axe"
+ ],
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "desolate",
+  "primordial"
+ ],
+ "about": "A dead leviathan lies across the bay. Cutters race to drain its oil before trapped gas rolls the carcass over.",
+ "rooms": [
+  "Tongue Beach",
+  "Rib Arches",
+  "Oil Pit",
+  "Gut Bend",
+  "Throat Nets",
+  "Heart Dock",
+  "Fluke Cut",
+  "Lung Loft",
+  "Spine Road",
+  "Gullet Slide"
+ ],
+ "details": [
+  "A rib creaks under a hanging vat.",
+  "A bubble swells under the skin.",
+  "A crab scuttles out of a tooth socket.",
+  "A swallowed mast sticks through the wall.",
+  "Old harpoon heads gleam in a scar.",
+  "Oil runs down a string into a bottle.",
+  "A knife sinks slowly into the floor.",
+  "A patch of hide rises with the surf.",
+  "Salt cakes the lips of a cut.",
+  "Ropes hold a flap of flesh open.",
+  "The planks tilt toward the sea.",
+  "A row of lamps has been pinched out.",
+  "A gull calls through the blowhole.",
+  "A hook drags along the bone overhead."
+ ],
+ "finds": [
+  "a lump of ambergris",
+  "a hooked skinning blade",
+  "a stoppered horn of oil",
+  "a pearl lodged in a scar",
+  "a coil of dried sinew",
+  "a bent harpoon tip",
+  "a sailor's nameplate",
+  "a fistful of baleen",
+  "a bone scoop",
+  "a pickled strip of tongue",
+  "a tooth carved into a boat",
+  "a copper nose clip"
+ ],
+ "places": [
+  "beast_belly",
+  "dragon_bones",
+  "beast_den",
+  "smoke_house",
+  "lake_cave"
+ ],
+ "layouts": [
+  "spine",
+  "sunken",
+  "descent",
+  "nest"
+ ],
+ "denizens": [
+  "predators",
+  "blood_cult",
+  "treasure_eaters",
+  "pirates",
+  "hive",
+  "hermit_and_beasts"
+ ],
+ "plots": [
+  "escape_only",
+  "the_hunt",
+  "lost_expedition",
+  "rescue",
+  "burning",
+  "theft",
+  "plague_ward"
+ ],
+ "place": "beast_belly",
+ "look": "red light through thin skin on greasy ivory",
+ "lords": [
+  {
+   "name": "Chief Cutter",
+   "sign": "Deep cuts divide the hide into numbered lots.",
+   "aim": "fill the last vat before the body rolls"
+  },
+  {
+   "name": "The Bone Pilot",
+   "sign": "Ropes lead from the ribs to a stranded boat.",
+   "aim": "float a swallowed boat out through the jaw"
+  },
+  {
+   "name": "The Oil Saint",
+   "sign": "Small lamps burn in scooped knuckles of bone.",
+   "aim": "burn the carcass as a funeral offering"
+  },
+  {
+   "name": "The Scar Reader",
+   "sign": "Old wounds are held open with little forks.",
+   "aim": "find the iron that killed the beast"
+  }
+ ],
+ "lord": "Chief Cutter",
+ "aim": "fill the last vat before the body rolls",
+ "challenges": {
+  "trap": {
+   "text": "A swollen gas pocket bulges under a rack of sharp hooks.",
+   "skills": [
+    "Nature",
+    "Perception"
+   ],
+   "answer": "Swing the hooks aside and vent the pocket through a reed."
+  },
+  "barrier": {
+   "text": "A curtain of stiff bristles traps the skiffs inside the jaw.",
+   "skills": [
+    "Athletics",
+    "Survival"
+   ],
+   "answer": "A twist of the tow rope parts the stiff fringe."
+  },
+  "lock": {
+   "text": "A cutter's chest has a latch made from jointed bones.",
+   "skills": [
+    "Sleight of Hand",
+    "Medicine"
+   ],
+   "answer": "The joints fold flat and the lid opens.",
+   "clue": "A sketch on a hide glove shows the bends, inward, outward, inward."
+  },
+  "puzzle": {
+   "text": "Oil floats above water in the gut pool. A drain at the bottom runs clear at first. When should it close to keep all the oil?",
+   "skills": [
+    "Nature",
+    "Investigation"
+   ],
+   "answer": "The last of the water leaves just as the oil reaches the drain.",
+   "options": [
+    "As the oil reaches it",
+    "After the pool empties",
+    "After half the oil runs out"
+   ]
+  },
+  "trial": {
+   "text": "One cutter is pinned under a flap of hide. Only one person fits in the cut beside him.",
+   "skills": [
+    "Athletics",
+    "Medicine"
+   ],
+   "answer": "The cutter crawls out through the widened gap."
+  },
+  "bargain": {
+   "text": "A vat tender will clear a dry raft for the price of a share of the salvage.",
+   "skills": [
+    "Persuasion",
+    "Intimidation"
+   ],
+   "answer": "The raft rides high above the slick."
+  }
+ }
+}

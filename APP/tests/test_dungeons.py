@@ -3,7 +3,7 @@ import json
 from types import SimpleNamespace
 
 from combat.land import build
-from dungeons import STYLES, generate, run
+from dungeons import STYLES, events, generate, plots, run
 
 
 def test_replay_and_reach_the_keeper_without_any_secret():
@@ -20,20 +20,39 @@ def test_replay_and_reach_the_keeper_without_any_secret():
                     reached.add(key)
                     room = rooms[key]
                     todo.extend(to for d, to in room["exits"].items() if d not in room["hidden"])
-            assert len(reached) == size - 1 and plan["end"] in reached
-            assert all(rooms[key]["kind"] != "secret" for key in reached)
+            assert plan["end"] in reached
+            assert reached == {k for k, r in rooms.items() if r["kind"] != "secret"}
+            found, opened = [], []
+            for key in reached:
+                events.discover(rooms[key], rooms, found, opened)
+                assert all(set(rooms[k]["requires"]) <= set(found) for k in opened)
+            assert set(opened) == set(rooms) - reached
+            plot = plan["plot"]
+            saved = dict(here=plan["entrance"])
+            for here in plot["route"]:
+                assert here in plot["ways"][saved["here"]].values()
+                saved["here"] = here
+                plots.advance(plot, saved)
+                if here in plot["fights"]:
+                    plots.advance(plot, saved, "fight")
+                if here in plot["challenges"]:
+                    plots.advance(plot, saved, "solve")
+            if choices := plots.actions(plot, saved):
+                plots.advance(plot, saved, choices[0]["id"])
+            assert plots.goal(plot, saved) == "won"
 
 
 def test_fight_uses_the_room_the_party_walked_into():
     floor = generate("tomb", "ink", 4)
-    room = next(r for r in floor["rooms"].values() if r["kind"] == "battle")
-    plan = room["plan"]
-    board, report, wrong = build(plan, int(room["id"]))
-    assert report["way"] and not wrong
-    assert [board["width_squares"], board["height_squares"]] == plan["size"]
-    assert len(board["walls"]) >= 8 + len(plan["chamber"]["doors"])
-    assert sorted(board["materials"][0]["cells"]) == sorted(plan["chamber"]["hazards"])
-    assert all(d not in plan["chamber"]["doors"] for d in room["hidden"])
+    for room in floor["rooms"].values():
+        plan = room["plan"]
+        saved = dict(opened=[], seen=[], cover={})
+        board = run._board(saved, room)
+        assert [board["width_squares"], board["height_squares"]] == plan["size"]
+        assert saved["cover"][room["id"]] == [[int(p["x"]), int(p["y"])] for p in board["props"]]
+        if "chamber" in plan:
+            assert set(plan["chamber"]["doors"]) == set(run._doors(saved, room))
+            assert build(plan, int(room["id"]))[1]["way"]
 
 
 def test_only_found_doors_reach_the_page_and_the_search_survives_reload(tmp_path, monkeypatch):
@@ -41,20 +60,19 @@ def test_only_found_doors_reach_the_page_and_the_search_survives_reload(tmp_path
     state = SimpleNamespace(combat=SimpleNamespace(userdata_root=tmp_path), agent_seats=SimpleNamespace(table=table))
     hero = dict(id="one", name="Scout", body=dict(hp=12, level=3, skills={"Perception": 7}, scores=dict.fromkeys(run.mortal.ABILITIES, 16), pools={}), data={})
     monkeypatch.setattr(run, "_hero", lambda combat, pid: hero)
-    opts = dict(style="kiln", seed="glow", level=3, size=7)
+    opts = dict(style="kiln", seed="0", level=3, size=7)
     floor = generate(**opts)
-    room = next(r for r in floor["rooms"].values() if r["hidden"] and r["kind"] != "secret")
+    room = floor["rooms"][floor["entrance"]]
     monkeypatch.setattr(run.tokens, "prepare", lambda *_: None)
-    first = run.start(state, opts | dict(party=["one"]))
-    direction = next(d for d, k in floor["rooms"][first["here"]]["exits"].items() if k == room["id"])
-    here = run.act(state, first["id"], "go:" + direction)
+    here = run.start(state, opts | dict(party=["one"]))
+    monkeypatch.setattr(run, "generate", lambda *args: (_ for _ in ()).throw(AssertionError("redrew saved rooms")))
     door = room["hidden"][0]
     secret = floor["rooms"][room["exits"][door]]
     assert door not in here["rooms"][-1]["exits"]
     assert secret["name"] not in json.dumps(here) and secret["find"] not in json.dumps(here)
     monkeypatch.setattr(run.mortal.chance, "randint", lambda *_: 20)
-    run.act(state, first["id"], "search")
-    found = run.view(state, first["id"])
+    run.act(state, here["id"], "search")
+    found = run.view(state, here["id"])
     assert found["party"][0]["portrait"] == "scout.png"
     assert found["rooms"][-1]["exits"][door] is None
     assert "search" not in {row["id"] for row in found["actions"]}
@@ -77,47 +95,85 @@ def test_pack_leaders_use_their_theme_and_pay_for_their_template():
     from creatures import beast
     from dungeons import DIFFICULTIES
 
+    from random import Random
+    from dungeons import foes
+
+    # Select groups directly so a change of layout cannot remove a rare beast from this check.
     found = set()
-    for style, theme in STYLES.items():
+    for style, band in (("ant_front", "hive"), ("boneport", "treasure_eaters"), ("dunesong", "predators"),
+                        ("prism", "hive"), ("pumpgarden", "herd_and_hunter")):
+        theme = STYLES[style]
         for difficulty, (_, _, count, weights) in DIFFICULTIES.items():
-            for seed, level in (("0", 2), ("0", 12), ("1", 12), ("3", 10)):
-                floor = generate(style, seed, level, difficulty=difficulty)
-                for room in floor["rooms"].values():
-                    if not room["foes"]:
-                        continue
-                    leader, *pack = room["foes"]
-                    assert len(pack) == count - 1
-                    assert all("template" not in other.get("build", {}) for other in pack)
-                    build = leader.get("build", {})
-                    if form := build.get("template"):
-                        assert form in theme["templates"] and form in weights
-                        assert form != "primordial" or room["kind"] == "lord"
-                        assert build["cl"] + 1 + beast.TEMPLATES[form]["hd"] // 4 <= level
-                        made = beast.build(**build)
-                        assert creatures._strength(made["body"], made["template"])[0] <= level
-                        if form not in found:
-                            page = creatures.sheet(build)
-                            assert made["template"]["trait"] in {row["name"] for row in page["own_abilities"].values()}
-                            found.add(form)
+            for seed in range(16):
+                level = 18 if difficulty == "dire" else 12
+                group, _ = foes.group(Random(seed), theme, band, level, difficulty, "lord")
+                assert sum(f["level"] for f in group) == level * count
+                assert max(f["level"] for f in group) <= min(20, level+2)
+                assert all("template" not in other.get("build", {}) for other in group[1:])
+                leader = group[0]
+                build = leader.get("build", {})
+                if form := build.get("template"):
+                    assert form in theme["templates"] and form in weights
+                    assert build["cl"] + 1 + beast.TEMPLATES[form]["hd"] // 4 <= leader["level"]
+                    made = beast.build(**build)
+                    assert creatures._strength(made["body"], made["template"])[0] <= leader["level"]
+                    if form not in found:
+                        page = creatures.sheet(build)
+                        assert made["template"]["trait"] in {row["name"] for row in page["own_abilities"].values()}
+                        found.add(form)
     assert found == set(beast.TEMPLATES)
 
 
 def test_a_drawn_fight_sends_the_party_back_a_room(tmp_path, monkeypatch):
-    floor = generate("kiln", "glow", 3, 7)
-    held = next(r for r in floor["rooms"].values() if r["foes"])
-    before = next(k for d, k in held["exits"].items() if d not in held["hidden"])
-    hero = dict(id="one", name="Scout", portrait="", body=dict(hp=12, level=3, skills={}, scores=dict.fromkeys(run.mortal.ABILITIES, 10), pools={}), data={"project": "one"})
-    saved = dict(id="r", style="kiln", seed="glow", level=3, size=7, difficulty="standard", party=[hero], status="fighting", match="m",
-                 seen=[before, held["id"]], here=held["id"], cover={}, searched=[], opened=[], rested=[], solved=[], loot=[], roll=None, message="")
+    floor = generate("kiln", "fire", 3, 7)
+    held = next(r for r in floor["rooms"].values() if r["kind"] == "battle")
+    before, other = [key for key in held["exits"].values() if key != floor["end"]]
+    hero = dict(id="scout-01", name="Scout", portrait="", body=dict(hp=12, level=3, skills={}, scores=dict.fromkeys(run.mortal.ABILITIES, 10), pools={}), data={"project": "scout-01"})
+    saved = dict(id="r", floor=floor, style="kiln", seed="fire", level=3, size=7, difficulty="standard", party=[hero], status="exploring", match=None,
+                 seen=[floor["entrance"], before, other], here=before, cover={}, searched=[], opened=[], rested=[], solved=[other], loot=[], roll=None, message="")
     result = SimpleNamespace(winning_team_id=None, reason="Maximum round limit reached.")
     engine = SimpleNamespace(state=SimpleNamespace(actors={}, terminal_result=result))
     state = SimpleNamespace(combat=SimpleNamespace(userdata_root=tmp_path, _load_session=lambda match: SimpleNamespace(engine=engine)))
-    state.agent_seats = SimpleNamespace(table=SimpleNamespace(buttons=SimpleNamespace(get=lambda pid: {})))
+    from combat.tabletop_service import TabletopService
+    state.agent_seats = SimpleNamespace(table=TabletopService(None, tmp_path))
+    monkeypatch.setattr(run.tokens, "prepare", lambda *_: None)
     monkeypatch.setattr(run.arena, "over", lambda combat, match: True)
+    monkeypatch.setattr(run, "_fight", lambda state, expedition, room: expedition.update(status="fighting", match="m"))
     run._save(state, saved)
+    move = next("go:" + d for d, k in floor["rooms"][before]["exits"].items() if k == held["id"])
+    assert run.act(state, "r", move)["match"] == "m"
     page = run.view(state, "r")
     assert (page["here"], page["status"], page["match"]) == (before, "exploring", None)
-    assert any(a["id"].startswith("go:") and run._doors(saved, floor["rooms"][before])[a["id"][3:]] == held["id"] for a in page["actions"])
+    assert move in {a["id"] for a in page["actions"]}
+
+
+def test_party_costs_volunteers_and_answers(monkeypatch):
+    party = [dict(name=name, body=dict(hp=20, level=3, skills={}, scores=dict.fromkeys(run.mortal.ABILITIES, 10),
+                                       pools={"Stamina": 3}), data={}) for name in ("Rain", "Snow")]
+    monkeypatch.setattr(run.mortal.chance, "randint", lambda *_: 1)
+    cases = [("21", "try:Sleight of Hand", [1, 1]), ("14", "trial:1", [0, 1]),
+             ("49", "pay", [0, 0]), ("29", "offer", [0, 0]), ("0", "open", [0, 0]), ("6", "answer", [0, 0])]
+    for seed, move, damage in cases:
+        floor = generate("kiln", seed, 3, 7)
+        room = next(r for r in floor["rooms"].values() if r["challenge"])
+        event = room["challenge"]
+        for hero in party:
+            hero["data"] = {}
+        saved = dict(here=room["id"], party=party, status="exploring", level=3, seen=[room["id"]], opened=[], searched=[],
+                     solved=[], rested=[], loot=["a copper tally"], message="")
+        if move == "open":
+            assert "open" not in {a["id"] for a in run._actions(saved, room, floor["plot"])}
+            saved["seen"].append(event["key_room"])
+        if move == "answer":
+            move += ":" + str(event["options"].index(event["correct"]))
+        assert move in {a["id"] for a in run._actions(saved, room, floor["plot"])}
+        run._challenge(None, saved, floor, room, move)
+        assert [one["data"].get("hurt", 0) for one in party] == damage
+        assert ("rest" in {a["id"] for a in run._actions(saved, room, floor["plot"])}) == (not any(damage))
+        assert ("a copper tally" in saved["loot"]) == (move != "offer")
+        assert run.arts.left(party[0])["Stamina"] == 3 - (move == "pay")
+        if room["stash"]:
+            assert (room["stash"] in saved["loot"]) == (not any(damage))
 
 
 def test_each_room_uses_the_partys_current_players_and_leaves_foes_to_the_ai(tmp_path, monkeypatch):
@@ -129,7 +185,7 @@ def test_each_room_uses_the_partys_current_players_and_leaves_foes_to_the_ai(tmp
     table.buttons.save_player("scout-02", "LOCAL_TACTICS")
     party = [dict(id=pid, body=dict(level=3, hp=20, pools={}), data={"project": pid}) for pid in ("h5-player", "scout-02")]
     expedition = dict(id="test", seed="glow", party=party, opened=[], cover={})
-    rooms = [r for r in generate("kiln", "glow", 3, 14)["rooms"].values() if r["foes"] and all("build" in f for f in r["foes"])]
+    rooms = [r for r in generate("glacier", "glow", 3, 14, plot="siege", denizens="predators")["rooms"].values() if r["foes"] and all("build" in f for f in r["foes"])]
     matches = []
     monkeypatch.setattr(combat, "create_factory_match", lambda **kwargs: matches.append(kwargs) or {"match_id": mid})
     run._fight(state, expedition, rooms[0])
@@ -189,7 +245,7 @@ def test_one_studio_paints_the_whole_floor_once_while_a_fight_opens(tmp_path, mo
 
     monkeypatch.setattr(portraits, "_brief_studio", studio)
     monkeypatch.setattr(portraits, "_painted", paint)
-    plan = generate("glacier", "2", 12, 10, "hard")
+    plan = generate("glacier", "3", 12, 10, "hard", denizens="predators")
     room = next(r for r in plan["rooms"].values() if r["kind"] == "battle")
     foes = list(tokens.nearby(plan))
     tokens.prepare(state, plan)
@@ -238,7 +294,7 @@ def test_a_busy_card_leaves_the_floor_to_the_processor_one_picture_a_time(tmp_pa
 
     monkeypatch.setattr(portraits, "_brief_studio", studio)
     monkeypatch.setattr(portraits, "_painted", paint)
-    plan = generate("glacier", "2", 12, 10, "hard")
+    plan = generate("glacier", "2", 12, 10, "hard", denizens="predators")
     count = len(list(tokens.nearby(plan)))
     tokens.prepare(SimpleNamespace(agent_seats=SimpleNamespace(table=TabletopService(None, tmp_path))), plan)
     worker = tokens._worker

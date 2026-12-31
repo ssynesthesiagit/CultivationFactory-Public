@@ -1,0 +1,175 @@
+{
+ "name": "The Boiling Snow",
+ "color": "#74c8bc",
+ "land": "steppe",
+ "habitat": "snow",
+ "shape": "warren",
+ "hazards": [
+  "ice",
+  "fire"
+ ],
+ "aspects": [
+  "Water",
+  "Fire",
+  "Ice"
+ ],
+ "templates": [
+  "dire",
+  "elder",
+  "desolate",
+  "ancient-desolate"
+ ],
+ "about": "Geysers punch through the winter road. Bath keepers divert the springs to thaw one crossing at a time.",
+ "rooms": [
+  "Scald Pool",
+  "Steam Ladder",
+  "Bath Sluice",
+  "Frost Bridge",
+  "Bubbling Shelf",
+  "Sled Ford",
+  "Yellow Vent",
+  "Towel Hut",
+  "Spring Box",
+  "Thaw Ditch"
+ ],
+ "details": [
+  "Water ticks under a thin white crust.",
+  "A wet towel freezes stiff at one end.",
+  "An egg cooks in a wire spoon.",
+  "A column of steam briefly hides the path.",
+  "Brown rings mark the last high spray.",
+  "A red mitten bobs in a hot pool.",
+  "Snow slides off a warm boulder.",
+  "A warning post rattles in its hole.",
+  "The smell of bad eggs rides the wind.",
+  "A line of stakes ends in boiling mud.",
+  "A shallow channel fills with clear water.",
+  "Steam curls from a boot print.",
+  "A wooden float drops just before a jet rises.",
+  "Sleet hisses on the stone."
+ ],
+ "finds": [
+  "a long wooden dipper",
+  "a jar of red bath salts",
+  "a pair of thick felt soles",
+  "a bundle of bath switches",
+  "a brass float gauge",
+  "a lime-crusted valve key",
+  "a fur cap lined with silk",
+  "a little sand timer",
+  "a wire egg basket",
+  "a map on waterproof hide",
+  "a cake of pine soap",
+  "a roll of dry wool"
+ ],
+ "places": [
+  "frozen_falls",
+  "bath_house",
+  "snowfield",
+  "ice_waste",
+  "frozen_lake"
+ ],
+ "layouts": [
+  "islands",
+  "sunken",
+  "maze",
+  "twin"
+ ],
+ "denizens": [
+  "ice_born",
+  "body_refiners",
+  "exiles",
+  "storm_chasers",
+  "rival_party"
+ ],
+ "plots": [
+  "flooding",
+  "rescue",
+  "escape_only",
+  "plague_ward",
+  "race_with_rivals",
+  "lost_expedition"
+ ],
+ "place": "frozen_falls",
+ "look": "milky steam over rust red mineral steps and snow",
+ "lords": [
+  {
+   "name": "Keeper of the Winter Ford",
+   "sign": "Bare stones break the snow along the sled road.",
+   "aim": "keep the crossing open for the last sled"
+  },
+  {
+   "name": "The Bath Baron",
+   "sign": "Private seals cap the public springs.",
+   "aim": "turn every hot stream into the toll baths"
+  },
+  {
+   "name": "The Red Float",
+   "sign": "Red sticks mark the reach of each jet.",
+   "aim": "empty the valley before the great vent blows"
+  },
+  {
+   "name": "The Ice Mason",
+   "sign": "Blocks of blue ice dam the side channels.",
+   "aim": "freeze a new bridge over the mud"
+  }
+ ],
+ "lord": "Keeper of the Winter Ford",
+ "aim": "keep the crossing open for the last sled",
+ "challenges": {
+  "trap": {
+   "text": "A white crust hides a vent. Little bursts of steam trace its rim.",
+   "skills": [
+    "Survival",
+    "Perception"
+   ],
+   "answer": "Mark the rim with stones and skirt the hollow."
+  },
+  "barrier": {
+   "text": "A hot stream has cut a trench through the snow road.",
+   "skills": [
+    "Athletics",
+    "Nature"
+   ],
+   "answer": "Divert the flow into a cold pool and lay planks across the trench."
+  },
+  "lock": {
+   "text": "A bath locker has three taps with painted handles.",
+   "skills": [
+    "Sleight of Hand",
+    "Investigation"
+   ],
+   "answer": "Water fills a hidden cup and its weight lifts the bolt.",
+   "clue": "A tile shows the locker taps in order, red, white, red."
+  },
+  "puzzle": {
+   "text": "The vent sprays for two counts and rests for four, repeating. Crossing takes three counts. When is it safe to start?",
+   "skills": [
+    "Survival",
+    "Perception"
+   ],
+   "answer": "All three steps fit in the first three quiet counts.",
+   "options": [
+    "Just as the spray ends",
+    "As the spray starts",
+    "On the last quiet count"
+   ]
+  },
+  "trial": {
+   "text": "A sled driver has stumbled into the steam. One guide can reach him along the narrow curb.",
+   "skills": [
+    "Medicine",
+    "Survival"
+   ],
+   "answer": "The driver follows the guide back into clear air."
+  },
+  "bargain": {
+   "text": "A bath keeper offers a soak and dry clothes in exchange for a find from the road.",
+   "skills": [
+    "Persuasion",
+    "Insight"
+   ],
+   "answer": "The keeper draws a warm bath behind a screen."
+  }
+ }
+}

@@ -1,0 +1,1464 @@
+{
+  "goals": {
+    "slay_the_keeper": {
+      "role": "lord",
+      "deal": "challenge rest battle quiet challenge",
+      "bonus": "clear",
+      "opening": "{client}, a boatman, owes a hand for the crossing. The toll board says either will do.",
+      "goal": "Defeat {keeper} at {end}. Clear every patrol to end the toll for good.",
+      "mark": "The toll box is bolted to the floor. A chopping block stands beside it.",
+      "lines": [
+        "Each receipt bears a thumbprint and the name of {keeper}.",
+        "Someone has nailed a wooden hand over a door for luck.",
+        "A bundle of blunt knives lies ready for the grinder.",
+        "A boatman whistles outside. A second whistle answers from further in.",
+        "A fresh notice doubles the price of passage after dark.",
+        "A file scratches along the teeth of a saw."
+      ],
+      "endings": [
+        "The toll board comes down at last. The toll box lies open. Out of sight, a patrol starts bidding for the keys.",
+        "The toll board comes down at last. {client} counts out refunds on the step. Nobody comes to stop him."
+      ],
+      "stake": "the toll box",
+      "pressures": [
+        "rain",
+        "water",
+        "fire",
+        "race",
+        "none"
+      ],
+      "foils": [
+        "fence",
+        "warden"
+      ],
+      "truths": [
+        "blank",
+        "pawn",
+        "nest"
+      ]
+    },
+    "rescue": {
+      "role": null,
+      "deal": "rest challenge quiet battle rest",
+      "carry": "{client} can walk. Bring her back to {start}.",
+      "bonus": "secret",
+      "discovery": "The lost bell mould lies in straw. {client} scratched a small spoon into the clay.",
+      "opening": "Three taps of a spoon against a bell. It’s the signal {client}, the missing bell maker, taught her daughter.",
+      "goal": "Free the bell maker at {end} and bring her out. Her lost mould is in a secret room.",
+      "mark": "Spoon scratches run along the bars. The lock is on this side.",
+      "lines": [
+        "Little clay bells hang from a string at ankle height.",
+        "A sketch of {place} has a bell drawn in one margin.",
+        "A child's thumbprint marks each lump of casting wax.",
+        "A thread of copper wire runs along the wall.",
+        "Outside, a little girl rings a bell with a cracked lip."
+      ],
+      "endings": [
+        "{client} gives her daughter the bent spoon. They will have to cut a new mould.",
+        "{client} gives her daughter the spoon. The mould fits together, ready for the first pour."
+      ],
+      "stake": "the bell maker",
+      "pressures": [
+        "none",
+        "none",
+        "fire",
+        "water",
+        "race"
+      ],
+      "foils": [
+        "ringer",
+        "recruiter"
+      ],
+      "truths": [
+        "draft",
+        "ransom",
+        "decoy"
+      ]
+    },
+    "theft": {
+      "role": "",
+      "deal": "challenge quiet rest challenge quiet",
+      "carry": "The seal is free. Take it to {start}.",
+      "bonus": "swift",
+      "opening": "{client}, a soap carver, has copied the seal that can free a hundred debtors. The copy is starting to dry.",
+      "goal": "Swap the copy for the seal at {end} and get out. A rest will crack the soap.",
+      "mark": "A twist of wire holds the seal case shut. A square of soap would fit inside.",
+      "lines": [
+        "A clerk calls the hour from {end} and waits for an answer.",
+        "A practice sheet bears a hundred perfect red squares.",
+        "The ink pad smells of cloves."
+      ],
+      "endings": [
+        "The debt slips bear the seal of release. A clerk holds up a fistful of dry soap.",
+        "The debt slips bear the seal of release. The watch signs for the case without lifting the lid."
+      ],
+      "stake": "the seal of release",
+      "pressures": [
+        "inspection",
+        "inspection",
+        "race",
+        "none"
+      ],
+      "foils": [
+        "fence",
+        "warden"
+      ],
+      "truths": [
+        "blank",
+        "pawn",
+        "nest",
+        "living"
+      ]
+    },
+    "flooding": {
+      "role": "",
+      "deal": "rest challenge rest quiet challenge",
+      "bonus": "early",
+      "opening": "{client}, the miller, points to a split pipe thrashing above the grain bins.",
+      "goal": "Turn the red shutoff wheel at {end} to save the grain.",
+      "mark": "The wheel has a long iron handle for leverage.",
+      "lines": [
+        "A stool floats past upside down.",
+        "The water slaps the underside of a table."
+      ],
+      "endings": [
+        "The pipe falls still. A week's grain lies soaking in the store bins.",
+        "The pipe falls still. The water drains away just below the lip of the grain bins. A rat climbs out, dry as dust."
+      ],
+      "stake": "the shutoff wheel",
+      "pressures": [
+        "water"
+      ],
+      "foils": [
+        "smith",
+        "wreckers"
+      ],
+      "truths": [
+        "wedge",
+        "nest",
+        "bait"
+      ]
+    },
+    "burning": {
+      "role": "",
+      "deal": "challenge rest rest challenge quiet",
+      "posts": 1,
+      "sign": "A pull chain hangs beside the rolled curtain.",
+      "post": [
+        "The fire curtain drops into its groove. The sparks stop here."
+      ],
+      "bonus": "early",
+      "opening": "{client}, the night foreman, is six hands short. Burning oil runs down the walls in threads.",
+      "goal": "Drop the fire curtain at {posts}, then open the yard at {end}.",
+      "mark": "A black iron bar holds both yard doors shut.",
+      "lines": [
+        "A bucket swings on the end of a charred rope.",
+        "The paint on the doors comes off in bubbles.",
+        "A voice outside shouts for another ladder."
+      ],
+      "endings": [
+        "Six workers stumble out into the yard. The last two workers share a wet blanket, coughing hard.",
+        "Six workers stumble out into the yard. {client} counts the yard dog too. Its tail is singed but still wagging."
+      ],
+      "stake": "the yard doors",
+      "pressures": [
+        "fire"
+      ],
+      "foils": [
+        "smith",
+        "wreckers"
+      ],
+      "truths": [
+        "wedge",
+        "nest",
+        "bait"
+      ]
+    },
+    "race_with_rivals": {
+      "role": "rivals",
+      "deal": "battle rest challenge battle rest",
+      "bonus": "early",
+      "opening": "{client}, the village plumber, has a pipe ready for the school. Whoever signs the boundary stone owns the spring.",
+      "goal": "Defeat {keeper} at {end} and claim the spring.",
+      "mark": "A brush loaded with blue paint hangs over the boundary stone.",
+      "lines": [
+        "Blue thumbprints mark the turns.",
+        "A torn sleeve plugs a leaking tin marked “{place}”.",
+        "An argument breaks out over the spelling of a name."
+      ],
+      "endings": [
+        "The village gets the spring. A few blue letters buy the rivals a drinking trough.",
+        "The stone is clean. {client} can run a pipe all the way to the school."
+      ],
+      "stake": "the spring",
+      "pressures": [
+        "claim",
+        "claim",
+        "water",
+        "fire"
+      ],
+      "foils": [
+        "broker",
+        "judge"
+      ],
+      "truths": [
+        "twins",
+        "spill",
+        "pawn"
+      ]
+    },
+    "broken_ritual": {
+      "role": "lord",
+      "deal": "challenge rest challenge quiet rest",
+      "posts": 2,
+      "sign": "A bronze pin holds the mouth of a speaking tube open.",
+      "post": [
+        "The bronze pin comes free. One voice drops out of the chant.",
+        "The other pin rattles down the tube. Both side tubes snap shut."
+      ],
+      "bonus": "swift",
+      "opening": "{client}, a grave digger, hears singing from a closed coffin. Two bronze pins hold the side tubes open.",
+      "goal": "Pull the pins at {posts}, then stop {keeper} at {end}.",
+      "mark": "One last tube runs straight into the coffin.",
+      "lines": [
+        "A deep voice sings the names of the dead.",
+        "The singers pause to wet their throats.",
+        "A cough cuts through the singing."
+      ],
+      "endings": [
+        "The coffin shuts on the last note. A muffled voice inside keeps repeating one living name.",
+        "The coffin shuts on the last note. The song breaks off before the dead man can answer. His jaw settles shut."
+      ],
+      "stake": "the coffin",
+      "pressures": [
+        "verse",
+        "verse",
+        "fire",
+        "water",
+        "none"
+      ],
+      "foils": [
+        "digger",
+        "warden"
+      ],
+      "truths": [
+        "nest",
+        "bait",
+        "wedge"
+      ]
+    },
+    "prison_break": {
+      "role": null,
+      "deal": "challenge battle rest quiet challenge",
+      "reverse": true,
+      "posts": 2,
+      "sign": "A cell door has a fork jammed into the lock.",
+      "post": [
+        "The cell door swings wide. A prisoner slips out in stocking feet.",
+        "The other prisoner takes off her shoes and ties the laces together over one shoulder."
+      ],
+      "carry": "The jail keys are free. Bring them back to {start} for the prisoners in irons.",
+      "bonus": "clear",
+      "opening": "{client}, the prison cook, has worked a dinner fork into the lock from inside. Knocks come from two more cells.",
+      "goal": "Open the cells at {posts}. Take the jail keys from {end} and return.",
+      "mark": "A drawing on the wall pairs each key with a set of irons.",
+      "lines": [
+        "A prisoner has drawn the guard shifts in porridge on the wall.",
+        "Bare toes show under a pile of empty sacks.",
+        "A cook whistles the tune for a change of watch.",
+        "Someone has stuffed a sock in the alarm bell.",
+        "A dog sniffs at the gap under a door.",
+        "A file works steadily at the last link of a chain."
+      ],
+      "endings": [
+        "The last pair of irons springs open. The last prisoners crawl out under a cart to slip past a patrol.",
+        "The last pair of irons springs open. The prisoners walk out in daylight. One stops to give the cook back a bent fork."
+      ],
+      "stake": "the jail keys",
+      "pressures": [
+        "none",
+        "fire",
+        "water",
+        "race"
+      ],
+      "foils": [
+        "warden",
+        "fence"
+      ],
+      "truths": [
+        "blank",
+        "bait"
+      ]
+    },
+    "the_hunt": {
+      "role": "",
+      "deal": "rest challenge rest quiet battle",
+      "bonus": "swift",
+      "opening": "{client}, a trapper, has set a snare at {end}. A brass horn sounds twice behind the party.",
+      "goal": "Cross the snare at {end} before the long horn.",
+      "mark": "A loop of wire lies under the dust. A light step clears it.",
+      "lines": [
+        "A boot grinds a loose stone to gravel.",
+        "A dart sticks in the wood at shoulder height."
+      ],
+      "endings": [
+        "The wire tightens round the hunter's boot. A knife is already sawing at the wire, but the way out is clear.",
+        "The wire snaps tight. The hound stops just short and the hunter goes up by both heels."
+      ],
+      "stake": "the snare",
+      "pressures": [
+        "horn"
+      ],
+      "foils": [
+        "trapper",
+        "seller"
+      ],
+      "truths": [
+        "wedge",
+        "bait"
+      ]
+    },
+    "escape_only": {
+      "role": "",
+      "deal": "quiet rest challenge quiet rest",
+      "reverse": true,
+      "bonus": "secret",
+      "discovery": "The purses are tied with thread from a coat pocket. {client}’s soup money is still inside.",
+      "opening": "Sleeping smoke hangs over {start}. {client}, a soup seller, wakes with every pocket sewn shut.",
+      "goal": "Find daylight at {end}. A hidden room holds the missing purses.",
+      "mark": "Daylight shows under the outer door.",
+      "lines": [
+        "A needle hangs by its thread from a nail.",
+        "An empty purse has been turned inside out.",
+        "A trail of burnt poppy heads leads back into the dark.",
+        "The draught smells of food cooking outdoors.",
+        "A child's kite tugs at a string caught in a crack.",
+        "Somebody outside is trying to sell a load of secondhand boots."
+      ],
+      "endings": [
+        "{client} gives credit to anyone with a sewn pocket. Her slate is almost full.",
+        "The purses hold enough for soup and a ride home. {client} crosses six names off her slate."
+      ],
+      "stake": "the outer door",
+      "pressures": [
+        "none",
+        "horn",
+        "fire",
+        "water"
+      ],
+      "foils": [
+        "trapper",
+        "wreckers"
+      ],
+      "truths": [
+        "wedge",
+        "bait"
+      ]
+    },
+    "trial_of_the_dead": {
+      "role": "",
+      "deal": "challenge rest challenge quiet challenge",
+      "posts": 2,
+      "sign": "A pale witness waits with an ink pad.",
+      "post": [
+        "One cold thumbprint seals a list of twelve passengers. The licence says eight.",
+        "A second hand leaves river sand on the page. Wet straw sticks out of a split in the keel."
+      ],
+      "opening": "{client}, a net maker, has brought two blank sheets for witnesses. Her dead husband stands accused of sinking his ferry.",
+      "goal": "Collect testimony at {posts}. Give a verdict at {end}.",
+      "mark": "The judge has left two stamps, one for the ferryman and one for the boatyard.",
+      "choices": [
+        [
+          "Blame the ferryman",
+          "He sailed with twelve aboard a boat licensed for eight."
+        ],
+        [
+          "Blame the boatyard",
+          "The yard plugged a split keel with wet straw."
+        ]
+      ],
+      "lines": [
+        "Wet footprints stop at the witness stand.",
+        "A sliver of keel lies wrapped in oilcloth.",
+        "A model ferry sits in a bowl of water. It lists to port."
+      ],
+      "endings": [
+        "{client} sells the ferry licence to pay the families. The yard launches another boat at noon.",
+        "The yard pays for twelve graves. A fresh board at the crossing gives the limit in letters a hand high."
+      ],
+      "stake": "the ferry licence",
+      "pressures": [
+        "none",
+        "none",
+        "race"
+      ],
+      "foils": [
+        "judge",
+        "broker"
+      ],
+      "truths": [
+        "twins",
+        "debt"
+      ]
+    },
+    "siege": {
+      "role": "lord",
+      "deal": "rest battle challenge battle quiet rest",
+      "hold": true,
+      "sign": "A gap in the wall is just wide enough for two abreast.",
+      "post": [
+        "The watch lights a green lamp over the breach.",
+        "The masons close the gap with a cart full of rubble.",
+        "Two guards roll a spare ram head into the breach.",
+        "A carpenter nails a door across the gap.",
+        "A line of shields locks into place."
+      ],
+      "bonus": "swift",
+      "opening": "{client}, a carpenter, braces the gate with a length of green wood. The ram beats like a drum inside {place}.",
+      "goal": "Hold the breaches at {posts}, then defeat {keeper} at {end}.",
+      "mark": "The ram crew has stacked spare heads beside the gate.",
+      "lines": [
+        "The first blow shakes a bolt out of its socket.",
+        "A carpenter runs past with a mouth full of nails.",
+        "The hinges begin to pull out of the stone."
+      ],
+      "endings": [
+        "The brace holds. The last blow splits a plank just as the relief watch arrives.",
+        "The ram lies on its side. {client} puts the bolt back before supper."
+      ],
+      "stake": "the gate",
+      "pressures": [
+        "gate",
+        "gate",
+        "fire",
+        "water",
+        "none"
+      ],
+      "foils": [
+        "smith",
+        "wreckers"
+      ],
+      "truths": [
+        "wedge",
+        "nest",
+        "bait"
+      ]
+    },
+    "plague_ward": {
+      "role": null,
+      "deal": "rest challenge quiet rest challenge",
+      "posts": 1,
+      "sign": "A black ledger lies under a bundle of sheets.",
+      "post": [
+        "The ward ledger marks the sick beds with a black dot."
+      ],
+      "carry": "The dispensary chest has two handles. Take it to {client} at {start}.",
+      "bonus": "early",
+      "opening": "{client}, the ward nurse, is matching loose labels to beds. The dispensary has locked its doors.",
+      "goal": "Find the bed list at {posts}, fetch the chest from {end} and return to the nurse.",
+      "mark": "The little bottles in the chest are numbered by bed.",
+      "lines": [
+        "A bell rings for a change of sheets.",
+        "Someone has scrawled bed numbers on the laundry in ink.",
+        "The nurse calls for another pair of hands."
+      ],
+      "endings": [
+        "{client} checks the doses by lamplight. The last patient has to be woken for a dose.",
+        "{client} gets the bottles to the beds before dark. A patient asks for a pear."
+      ],
+      "stake": "the medicine chest",
+      "pressures": [
+        "ward",
+        "ward",
+        "water",
+        "fire",
+        "race"
+      ],
+      "foils": [
+        "fence",
+        "warden"
+      ],
+      "truths": [
+        "blank",
+        "pawn"
+      ]
+    },
+    "two_masters": {
+      "role": "",
+      "deal": "battle rest challenge quiet quiet",
+      "opening": "{client}, the caretaker, has one key for two schools. Red brought roof tiles, White a cart of rice.",
+      "goal": "Reach {end} and choose which school gets the courtyard key.",
+      "mark": "A red sash and a white one hang from the same key.",
+      "choices": [
+        [
+          "Give the key to Red",
+          "They will roof the yard and teach through winter."
+        ],
+        [
+          "Give the key to White",
+          "They will keep the yard open for the rice market."
+        ]
+      ],
+      "lines": [
+        "A red pupil measures a roof beam with the span of her hands.",
+        "A white pupil marks out rows of stalls with a cord.",
+        "New tiles lie stacked on a bed of straw.",
+        "Sparrows are picking rice out of the cracks.",
+        "A sketch shows what {end} would look like under a tile roof.",
+        "A porter offers even odds on which colour comes down first."
+      ],
+      "endings": [
+        "The first roof beam goes up. The rice sellers carry their scales down to the river.",
+        "The first stall opens before the ink dries. The red pupils pack away their winter mats."
+      ],
+      "stake": "the courtyard key",
+      "pressures": [
+        "none",
+        "none",
+        "race"
+      ],
+      "foils": [
+        "broker",
+        "fence"
+      ],
+      "truths": [
+        "twins",
+        "pawn",
+        "kin",
+        "living"
+      ]
+    },
+    "waking_beast": {
+      "role": "",
+      "deal": "quiet challenge rest quiet rest",
+      "posts": 1,
+      "sign": "A bell with a loose clapper swings above the boards.",
+      "post": [
+        "The clapper slides out of the alarm bell."
+      ],
+      "bonus": "swift",
+      "opening": "{client}, a stock keeper, balances a cup on the boards. Each breath from below lifts it a finger's width.",
+      "goal": "Silence the alarm in {posts}, then close the beast’s pen at {end}.",
+      "mark": "The pen chain runs through a ring no thicker than a thumb.",
+      "lines": [
+        "A snore rattles the cups on a tray.",
+        "A claw scratches three times at a post.",
+        "One yellow eye opens in the dark and shuts again."
+      ],
+      "endings": [
+        "The chain holds. After one furious tug, {client} sends for a thicker ring.",
+        "The chain holds. The latch slips home without a click. The snoring starts up again."
+      ],
+      "stake": "the pen chain",
+      "pressures": [
+        "beast",
+        "beast",
+        "water",
+        "fire",
+        "none"
+      ],
+      "foils": [
+        "smith",
+        "wreckers"
+      ],
+      "truths": [
+        "wedge",
+        "bait"
+      ]
+    },
+    "betrayal": {
+      "role": null,
+      "deal": "rest battle challenge quiet battle",
+      "posts": 1,
+      "sign": "A folded slip bears the seal of a money changer.",
+      "post": [
+        "The guide sold the party by the head. A second price covers luggage."
+      ],
+      "opening": "{client}, a mule driver, paid the guide to light the road through {place}. Every lamp is dark.",
+      "goal": "Read the pay slip at {posts}. Get past the buyers at {end} and settle with the guide.",
+      "mark": "The guide is under a bench with a purse and a book of names.",
+      "choices": [
+        [
+          "Take the book to the watch",
+          "The guide will stand trial. The buyers may scatter."
+        ],
+        [
+          "Make the guide send the all-clear",
+          "Let the guide go to draw the other buyers out."
+        ]
+      ],
+      "lines": [
+        "The first lamp is cold. Its wick has been pulled out.",
+        "Two boot prints cross the guide's tracks and stop.",
+        "A loop of rope lies ready beside a sack.",
+        "A familiar whistle sounds from behind a screen.",
+        "A small voice asks whether the price includes the luggage.",
+        "Coins spill onto the floor and roll under a bench."
+      ],
+      "endings": [
+        "The watch reads the names aloud in the square. Three families come forward to give evidence.",
+        "The guide whistles twice and slips away. Four buyers step out into the lamplight."
+      ],
+      "stake": "the guide's book",
+      "pressures": [
+        "none",
+        "none",
+        "race",
+        "fire"
+      ],
+      "foils": [
+        "fence",
+        "warden"
+      ],
+      "truths": [
+        "twins",
+        "blank",
+        "debt"
+      ]
+    },
+    "wedding_or_funeral": {
+      "role": "",
+      "deal": "quiet rest challenge quiet challenge",
+      "posts": 1,
+      "sign": "A long red ribbon marks the day in the household book.",
+      "post": [
+        "The household book gives both families the right to use the bell today."
+      ],
+      "opening": "{client}, a fiddler, has two bookings at {place}. A red canopy and a coffin wait for the same bell.",
+      "goal": "Check the booking at {posts}, then give the bell at {end} to one procession.",
+      "mark": "The bell rope divides into a red end and a white one.",
+      "choices": [
+        [
+          "Ring for the wedding",
+          "The couple must catch the last ferry."
+        ],
+        [
+          "Ring for the funeral",
+          "The bearers have carried the coffin since dawn."
+        ]
+      ],
+      "lines": [
+        "A wreath has caught on the edge of the canopy.",
+        "{client} tests a string and muffles it with one sleeve.",
+        "The bearers change shoulders to a count of three.",
+        "A paper flower floats in a cup of wine.",
+        "The ferry horn sounds once in the distance.",
+        "An old woman offers the bearers a bench."
+      ],
+      "endings": [
+        "The red canopy just makes the ferry. The bearers put down their load and accept a round of wedding wine.",
+        "The coffin goes first. The ferry leaves without the couple, so {client} plays for a dance on the bank."
+      ],
+      "stake": "the bell",
+      "pressures": [
+        "none",
+        "none",
+        "race"
+      ],
+      "foils": [
+        "broker",
+        "fence"
+      ],
+      "truths": [
+        "twins",
+        "pawn",
+        "living"
+      ]
+    },
+    "the_heist_auction": {
+      "role": null,
+      "deal": "rest challenge quiet battle challenge",
+      "posts": 1,
+      "sign": "A strip of paper sticks out of the display case for lot nine.",
+      "post": [
+        "Under the false bottom lies a bill for lot nine, stamped paid twice."
+      ],
+      "opening": "{client}, the water carrier, sees the village well listed as lot nine, bucket included. It sold last week.",
+      "goal": "Find proof at {posts}. Beat the bidders at {end} and settle the sale.",
+      "mark": "The auctioneer's hammer hovers over a block split down the middle.",
+      "choices": [
+        [
+          "Read the bill aloud",
+          "Void the auction and put the well back in village hands."
+        ],
+        [
+          "Trade the bill for the cashbox",
+          "Keep the bids and let the last buyer take the well."
+        ]
+      ],
+      "lines": [
+        "A boy hands out little wooden numbers.",
+        "A woman raises two fingers from behind a fan.",
+        "A late bid comes through a speaking tube."
+      ],
+      "endings": [
+        "The clerk tears out the page for lot nine. The village gets its bucket back as well.",
+        "The cashbox is heavy. A new notice at the well gives the price of a drink."
+      ],
+      "stake": "the well deed",
+      "pressures": [
+        "hammer",
+        "hammer",
+        "race",
+        "none"
+      ],
+      "foils": [
+        "broker",
+        "judge"
+      ],
+      "truths": [
+        "twins",
+        "spill",
+        "pawn"
+      ]
+    },
+    "lost_expedition": {
+      "role": "",
+      "deal": "rest quiet challenge battle quiet",
+      "posts": 2,
+      "sign": "A brass survey peg stands in a little mound of stones.",
+      "post": [
+        "A survey peg carries a pencilled head count. One more name is crossed off.",
+        "The second tally ends in a hurried note. “Two fit to walk, one to carry.”"
+      ],
+      "carry": "{client} and a surveyor lift the stretcher. Lead them back to {start}.",
+      "bonus": "secret",
+      "discovery": "{client}’s map case lies wedged between two stones. The maps are dry.",
+      "opening": "{client}, the chief surveyor, left a coil of measuring line at {start}. The crew is six days late.",
+      "goal": "Check the pegs at {posts}, then lead the crew out from {end}. Their map case lies in a hidden room.",
+      "mark": "A stretcher made of measuring poles rests on two stones.",
+      "lines": [
+        "A little triangle of chalk points to a broken pencil.",
+        "A scrap of map shows the same corner drawn three times.",
+        "Someone has boiled the leather off a boot.",
+        "A tin cup taps a pole in a steady rhythm."
+      ],
+      "endings": [
+        "The stretcher fits through the door by an inch. {client} counts heads twice before asking about the missing maps.",
+        "The stretcher fits through the door by an inch. {client} spreads the maps beside the stretcher. A surveyor reaches up to correct one last angle."
+      ],
+      "stake": "the survey crew",
+      "pressures": [
+        "none",
+        "water",
+        "fire",
+        "race"
+      ],
+      "foils": [
+        "ringer",
+        "recruiter"
+      ],
+      "truths": [
+        "draft",
+        "ransom",
+        "decoy"
+      ]
+    },
+    "last_disciple": {
+      "role": "lord",
+      "deal": "challenge rest battle challenge quiet",
+      "opening": "{client}, the last pupil of {lord}, waits outside with a packed bag. One line in a school register still binds the pupil to service.",
+      "goal": "At {end}, defeat {keeper} and decide what becomes of the register.",
+      "mark": "Every name in the book but one has a line through it.",
+      "choices": [
+        [
+          "Strike out the last name",
+          "Free the pupil and close the school."
+        ],
+        [
+          "Hand over the register",
+          "Let the pupil inherit the school and its debts."
+        ]
+      ],
+      "lines": [
+        "An empty rack holds labels for twenty practice swords.",
+        "A patched coat hangs from the lowest peg.",
+        "The same exercise fills a whole wall in a child's hand.",
+        "A row of bowls has been put away upside down.",
+        "A creditor has left a blue slip under a cup.",
+        "A single pair of shoes sits neatly beside the mat."
+      ],
+      "endings": [
+        "{client} shoulders the bag and walks down the road. The school sign comes down at sunset.",
+        "{client} unpacks a brush and puts the tea on for the creditors."
+      ],
+      "stake": "the school register",
+      "pressures": [
+        "none",
+        "none",
+        "race",
+        "fire"
+      ],
+      "foils": [
+        "fence",
+        "warden"
+      ],
+      "truths": [
+        "twins",
+        "blank",
+        "debt"
+      ]
+    }
+  },
+  "opponents": {
+    "fence": {
+      "pack": "sleepers",
+      "move": "{rival}, a fence, has offered silver for {stake}. A buyer waits at {end}.",
+      "trace": "A silver shaving curls off a coin under {rival}’s scales.",
+      "mark": "The price of {stake} is scratched into {rival}’s scales.",
+      "role": "rivals",
+      "guarded": "{rival} has put a second price on getting past {keeper}."
+    },
+    "smith": {
+      "pack": "guard",
+      "move": "{rival}, a smith, wants {stake} for scrap. Two apprentices are already at work with saws.",
+      "trace": "One of {rival}’s saws has lost three teeth in a single cut.",
+      "mark": "{rival}’s chalk marks show where to cut up {stake}.",
+      "role": "guard",
+      "guarded": "One of {rival}’s apprentices has drawn {keeper} in chalk beside the cut."
+    },
+    "warden": {
+      "pack": "patrol",
+      "move": "{rival}, a bailiff, wants {stake} held until the back taxes come in. Red cord bars the way.",
+      "trace": "A tax notice bears {rival}’s thumbprint in red.",
+      "mark": "{rival}’s red tax cord stretches across the approach to {stake}.",
+      "role": "guard",
+      "guarded": "{rival}’s tax notice names {keeper} as the guard."
+    },
+    "recruiter": {
+      "pack": "hunters",
+      "move": "{rival}, a recruiting sergeant, wants {stake} for the border forts. The wagon has bars.",
+      "trace": "A strip of a border uniform hangs from the wagon step.",
+      "mark": "A border coat hangs from a peg stamped with {rival}’s rank.",
+      "exclude": [
+        "ransom"
+      ],
+      "role": "rivals",
+      "guarded": "The wagon driver has orders to stop for {keeper}."
+    },
+    "broker": {
+      "pack": "rivals",
+      "move": "{rival}, a vote buyer, has a purse of square coins ready for anyone who will hand over {stake}.",
+      "trace": "A folded ballot holds one of {rival}’s square coins.",
+      "mark": "Ballots for {rival} spill from a split money bag.",
+      "role": "rivals",
+      "guarded": "A ballot for {rival} carries a warning about {keeper} on the back."
+    },
+    "judge": {
+      "pack": "guard",
+      "move": "{rival}, the court clerk, has struck half the witnesses from the hearing over {stake}.",
+      "trace": "A wet line of ink runs through a row of names in {rival}’s hand.",
+      "mark": "A row of empty stools faces {rival}’s desk.",
+      "role": "guard",
+      "guarded": "The last stool bears a warning in {rival}’s hand. Keep clear of {keeper}."
+    },
+    "wreckers": {
+      "pack": "hunters",
+      "move": "{rival}, a wrecking boss, has a crew ready to tear out {stake} and charge for a replacement.",
+      "trace": "A pry bar bears {rival}’s mark, three short cuts.",
+      "mark": "{rival}’s crowbar lies within reach of {stake}.",
+      "role": "rivals",
+      "guarded": "A warning about {keeper} hangs from the handle of {rival}’s crowbar."
+    },
+    "ringer": {
+      "pack": "rivals",
+      "move": "{rival}, a ransom runner, demands a cart of copper for the safe return of {stake}.",
+      "trace": "{rival} has left a clay weight stamped with the price of a life.",
+      "mark": "Two cart tracks cut across {rival}’s weighing platform.",
+      "exclude": [
+        "draft"
+      ],
+      "role": "rivals",
+      "guarded": "A chalk drawing of {keeper} covers one side of {rival}’s cart."
+    },
+    "trapper": {
+      "pack": "hunters",
+      "move": "{rival}, a poacher, is using {stake} to catch anyone trying to leave.",
+      "trace": "A length of gut runs through a notch in one of {rival}’s arrows.",
+      "mark": "{rival}’s trail of copper coins leads to {stake}."
+    },
+    "digger": {
+      "pack": "sleepers",
+      "move": "{rival}, a tomb robber, has laid claim to the coffin for the gold in the dead man's teeth.",
+      "trace": "A pair of pliers lies in {rival}’s open tool roll.",
+      "mark": "{rival}’s wedges leave a gap just wide enough for a hand.",
+      "role": "rivals",
+      "guarded": "A sketch in {rival}’s tool roll shows {keeper} beside the coffin."
+    },
+    "seller": {
+      "pack": "hunters",
+      "move": "{rival}, a fur trader, has paid for the hunter’s first catch. A second net hangs over {stake}.",
+      "trace": "A cured skin bears the price in {rival}’s hand.",
+      "mark": "{rival}’s net has a hole just wide enough for a hound."
+    }
+  },
+  "pressures": {
+    "none": {},
+    "race": {
+      "clock": "Scouts reach the watch",
+      "rivals": true,
+      "warning": "A rival band is cutting through the patrols to raise the alarm.",
+      "lines": [
+        "A scout chalks a white arrow over a fallen shield.",
+        "Two quick whistles answer from the road to {end}."
+      ],
+      "loss": "A scout pulls the alarm rope. The watch seals the road to {end}."
+    },
+    "rain": {
+      "clock": "Last crossing",
+      "warning": "The boat ropes are down to a single strand.",
+      "lines": [
+        "Rain beats a hole in a paper fare ticket."
+      ],
+      "loss": "The last rope parts. The ferry swings out into the current."
+    },
+    "inspection": {
+      "clock": "Inspection",
+      "loss": "The inspection bell rings. A clerk shuts the iron grating and slips the bolt home.",
+      "lines": [
+        "Wet footprints stop at a peg full of keys.",
+        "A second clerk starts checking signatures aloud.",
+        "A runner goes past with a list of goods missing from {place}."
+      ],
+      "warning": "A clerk is checking the cases one by one."
+    },
+    "water": {
+      "clock": "High water",
+      "unsafe": "The water is too deep to rest here.",
+      "loss": "Water reaches the lintels. The last pocket of air goes under.",
+      "lines": [
+        "The drain spits up white shells.",
+        "A sandal bobs past, still tied.",
+        "Air whistles through the keyholes."
+      ],
+      "warning": "Water fills the rooms behind you. No rest there."
+    },
+    "fire": {
+      "clock": "Roof collapse",
+      "unsafe": "Hot coals rule out a rest.",
+      "loss": "The roof comes down in a shower of sparks. The way through is gone.",
+      "lines": [
+        "Smoke pours out of a crack at head height.",
+        "Glowing nails drop from a beam.",
+        "A ladder crashes through the roof."
+      ],
+      "warning": "Rooms burn behind you. No rest there."
+    },
+    "claim": {
+      "clock": "Rival claim",
+      "rivals": true,
+      "loss": "The blue signature is dry. Two witnesses stand beside it with their hands raised.",
+      "lines": [
+        "A whistle gives two quick notes. A second whistle answers.",
+        "Someone ahead shouts for a witness.",
+        "A brush handle rattles against the rim of a tin."
+      ],
+      "warning": "Rival scouts clear the way for a runner with a tin of blue paint."
+    },
+    "verse": {
+      "clock": "Last verse",
+      "loss": "A third voice takes up the last verse from inside the coffin. The pins no longer matter.",
+      "lines": [
+        "A high voice sings a dozen dates of birth.",
+        "The next verse gives the names of the living.",
+        "Somewhere a lid lifts half an inch and drops."
+      ],
+      "warning": "The singers are on the last page."
+    },
+    "horn": {
+      "clock": "Hunting horn",
+      "hunt": true,
+      "loss": "The long note sounds. A net drops from above and the hunter draws the corners tight.",
+      "lines": [
+        "A little brass horn taps against a buckle.",
+        "A short length of chain drags over the floor.",
+        "The hunter gives a soft rising whistle."
+      ],
+      "warning": "A hunter follows the trail. Double back into the hunter and the net drops."
+    },
+    "gate": {
+      "clock": "Gate gives way",
+      "loss": "Both doors kick loose at once. The ram skids over the broken brace and the gate crew scatters.",
+      "lines": [
+        "The gate crew calls for a longer brace.",
+        "Dust jumps off the floor with every blow.",
+        "A wedge goes in to the ring of a hammer."
+      ],
+      "warning": "The hinges jump with every blow."
+    },
+    "ward": {
+      "clock": "Ward closes",
+      "loss": "The screens come together and the porter locks the ward for the night. The nurse is on the other side.",
+      "lines": [
+        "A visitor has left a bowl of pears under a stool.",
+        "A line of empty cups runs along the sill.",
+        "A porter threads a chain through the screen handles."
+      ],
+      "warning": "A porter is rolling the ward screens shut."
+    },
+    "beast": {
+      "clock": "Beast wakes",
+      "loss": "The boards fly up. The pen hangs open and a track of muddy prints runs out into the street.",
+      "lines": [
+        "Tufts of coarse hair push up between the boards.",
+        "Something rolls over. A bench tips on its side.",
+        "Warm breath blows the dust off the floor."
+      ],
+      "warning": "The snoring is getting lighter."
+    },
+    "hammer": {
+      "clock": "Hammer falls",
+      "loss": "The hammer falls. A man in a straw hat pockets the deed and sends for a padlock.",
+      "lines": [
+        "The auctioneer calls for a starting bid of ten.",
+        "The clerk crosses out a name and writes it in again.",
+        "The auctioneer rolls up both sleeves."
+      ],
+      "warning": "The auctioneer is taking bids."
+    }
+  },
+  "truths": {
+    "pawn": {
+      "clue": "A pawn ticket in {rival}’s name shows a sketch of {token}.",
+      "truth": "{client} signed the ticket too. The loan bought {rival} a claim on {stake}.",
+      "turns": [
+        "loan",
+        "pledge",
+        "ledger"
+      ]
+    },
+    "twins": {
+      "clue": "Two orders for {stake} bear {rival}’s mark. One print has an extra finger.",
+      "truth": "A six-fingered stamp lies beside a practice sheet. Someone is issuing orders in {rival}’s name.",
+      "turns": [
+        "printer",
+        "stamp",
+        "press"
+      ]
+    },
+    "kin": {
+      "clue": "A child has drawn {rival} and {client} under the same roof.",
+      "truth": "{client} and {rival} are heirs to the same house. Both have promised {stake} to the child who drew it.",
+      "turns": [
+        "heirs",
+        "orphan"
+      ]
+    },
+    "draft": {
+      "clue": "A page from the border roll wraps {token}. {client} appears twice, as a witness and as a recruit.",
+      "truth": "{client} signed the order selling the recruits. The last recruit added {client} to the roll.",
+      "turns": [
+        "pressgang",
+        "roll"
+      ]
+    },
+    "wedge": {
+      "clue": "A sketch pinned under {token} shows a wire tied to {stake}.",
+      "truth": "The sketch is a trap plan in {client}’s own hand. Moving {stake} will swing a blade at knee height.",
+      "turns": [
+        "spring",
+        "bargain",
+        "cutter"
+      ]
+    },
+    "bait": {
+      "clue": "A strip of raw meat hangs from a cord marked with {rival}’s initials.",
+      "truth": "The meat trail leads a hungry animal straight to {stake}. The bait knife belongs to {client}.",
+      "turns": [
+        "bait",
+        "hound"
+      ]
+    },
+    "nest": {
+      "clue": "A torn glove from {client}’s kit holds three warm shells and a receipt for {token}.",
+      "truth": "A clutch of eggs lies under {stake}. {rival} has taken a deposit on every hatchling.",
+      "turns": [
+        "eggs",
+        "basket",
+        "leash"
+      ]
+    },
+    "ransom": {
+      "clue": "A copper coin splits along a seam. Pressed into the clay inside is a picture of {token}.",
+      "truth": "The money for {stake} already changed hands. {rival} took good copper and paid the guards in clay.",
+      "turns": [
+        "refund",
+        "scales"
+      ]
+    },
+    "decoy": {
+      "clue": "Two sets of prints share one missing heel. Beside them lies {token}, marked with {client}’s initials.",
+      "truth": "The guards have been following wooden feet on sticks. {client} made them to draw the watch away from {start}.",
+      "turns": [
+        "trail",
+        "guides"
+      ]
+    },
+    "blank": {
+      "clue": "A wax key bears {client}’s thumbnail. The same print marks a sketch of {token}.",
+      "truth": "{client} has been cutting keys for {rival}. A whole row of buyers can now get at {stake}.",
+      "turns": [
+        "copies",
+        "mould",
+        "key"
+      ]
+    },
+    "debt": {
+      "clue": "A list of debts puts {token} against {client}’s name. The price has been scraped off.",
+      "truth": "A coal rubbing brings up the price. {client} promised silence about {stake} to clear ten years of debt.",
+      "turns": [
+        "ledger",
+        "witness"
+      ]
+    },
+    "spill": {
+      "clue": "A thirsty mule spits out a mouthful of white grit.",
+      "truth": "A lime pit drains into the village water. {rival} had the ditch covered up before anyone could see.",
+      "turns": [
+        "lime",
+        "sample"
+      ]
+    },
+    "living": {
+      "clue": "A receipt for {stake} includes three weeks of feed.",
+      "truth": "There are two tiny lungs inside {stake}. {rival} has been buying live metal by the ounce.",
+      "turns": [
+        "breath",
+        "food"
+      ]
+    }
+  },
+  "turns": {
+    "loan": {
+      "twist": "{rival} offers to name the lender in exchange for the ticket.",
+      "ask": "Decide who gets the pawn ticket.",
+      "choices": [
+        [
+          "Give it to {rival}",
+          "Let the borrower recover the pledge."
+        ],
+        [
+          "Keep it for {client}",
+          "The lender will have to show both sets of accounts."
+        ]
+      ],
+      "outcomes": [
+        "{rival} whispers the lender’s name and claims the pledge.",
+        "{client} lays the two accounts side by side. The interest is different on each."
+      ]
+    },
+    "pledge": {
+      "twist": "The pledge book is the only proof of who owns {stake}. A boy has a torch to it.",
+      "ask": "Rescue the pledge book at {stop}.",
+      "sign": "A boy holds a smoking taper over a book bound in hide.",
+      "post": "The boy drops the taper. {client}’s pledge fills the first page.",
+      "outcome": "The lender hands back {token}. {client} tears up the ticket."
+    },
+    "ledger": {
+      "twist": "The accounts name the true owner of {stake}. A copy will buy a truce from {rival}.",
+      "ask": "Copy the accounts at {stop}.",
+      "sign": "Two thin sheets of paper lie over a page of figures.",
+      "post": "A rubbing brings out a second column of payments to {rival}.",
+      "outcome": "{rival} snatches at the rubbing. The copy survives."
+    },
+    "printer": {
+      "twist": "Only the printer can prove the order about {stake} was forged. The printer wants safe passage.",
+      "ask": "Choose whether to shelter the printer.",
+      "choices": [
+        [
+          "Hide the printer",
+          "Take the name and let the printer slip away."
+        ],
+        [
+          "Call the watch",
+          "Keep the printer as a witness for {rival}."
+        ]
+      ],
+      "outcomes": [
+        "The printer names {rival}’s own apprentice and disappears.",
+        "The watch takes a print of each hand. {rival} asks for a copy."
+      ]
+    },
+    "stamp": {
+      "twist": "{rival} wants a public test of the two prints.",
+      "ask": "Take a clean print at {stop}.",
+      "sign": "A sheet of rice paper covers a pad of blue ink.",
+      "post": "A five-fingered print dries on the paper. {rival} has a crescent scar on one thumb.",
+      "outcome": "Only the five-fingered orders carry the scar. The rest go on the fire."
+    },
+    "press": {
+      "twist": "The press is already turning out fresh orders about {stake}.",
+      "ask": "Strip the press at {stop}.",
+      "sign": "Fresh orders hang in rows above a wooden press.",
+      "post": "The type comes loose in one piece. Even the date was set for tomorrow.",
+      "outcome": "{rival} hands out the type one letter at a time. Nobody can print another order."
+    },
+    "heirs": {
+      "twist": "A third heir is locked in a boarded closet.",
+      "ask": "Free the missing heir at {stop}.",
+      "sign": "Small fingers reach through a knot hole in a board.",
+      "post": "A child climbs out with a will sewn into one sleeve.",
+      "outcome": "The will gives the child a room for life, whichever school holds the key."
+    },
+    "orphan": {
+      "twist": "The child who saw both promises has been locked away.",
+      "ask": "Find the young witness at {stop}.",
+      "sign": "A child's drawing slides out under a locked door.",
+      "post": "The child crawls out with a drawing of {rival} promising the key to a third school.",
+      "outcome": "The child pins the drawing over the new lock. {rival} has to return a third deposit."
+    },
+    "pressgang": {
+      "twist": "A deserter offers to take {client}’s place for a pardon.",
+      "ask": "Decide who answers the border roll.",
+      "choices": [
+        [
+          "Accept the exchange",
+          "One more winter buys the deserter a pardon."
+        ],
+        [
+          "Tear up the roll",
+          "Leave {rival} to explain the missing recruits."
+        ]
+      ],
+      "outcomes": [
+        "The deserter sews a pardon into a boot for the journey north.",
+        "The forts get a sack of torn paper instead of recruits."
+      ]
+    },
+    "spring": {
+      "twist": "{rival} offers to hold the spring down with a long hook in return for the steel.",
+      "ask": "Decide who takes the loose blade.",
+      "choices": [
+        [
+          "Trust {rival}",
+          "Leave the blade as payment for holding the spring."
+        ],
+        [
+          "Break the blade",
+          "Smash the edge while the spring is down."
+        ]
+      ],
+      "outcomes": [
+        "{rival} wraps the blade in a coat and slips away.",
+        "The edge shatters. {rival} shakes a sliver out of one sleeve."
+      ]
+    },
+    "bargain": {
+      "twist": "The trap setter offers to cut the wire and name the buyer for a share of the steel.",
+      "ask": "Set a price for disarming the trap.",
+      "choices": [
+        [
+          "Offer the blade",
+          "Hand over the blade as soon as the catch is safe."
+        ],
+        [
+          "Demand a witness",
+          "Make the setter cut the wire in public."
+        ]
+      ],
+      "outcomes": [
+        "The setter takes the steel and names {rival} as the buyer.",
+        "The setter cuts the wire under a dozen pairs of eyes. {rival} slips out."
+      ]
+    },
+    "cutter": {
+      "twist": "A second wire leads back to the winding drum.",
+      "ask": "Jam the drum at {stop}.",
+      "sign": "A peg hangs by a string from a spinning drum.",
+      "post": "The peg catches. The wire falls slack.",
+      "outcome": "{rival} pulls the wire. The blade never moves."
+    },
+    "bait": {
+      "twist": "A whistle from {rival} could turn the animal round.",
+      "ask": "Choose where to send the animal.",
+      "choices": [
+        [
+          "Send it outside",
+          "Send {rival} out first with the meat."
+        ],
+        [
+          "Feed it here",
+          "Leave the meat under cover."
+        ]
+      ],
+      "outcomes": [
+        "{rival} runs out trailing meat. A heavy tread follows.",
+        "The animal settles to chew. {rival} takes the long way round."
+      ]
+    },
+    "hound": {
+      "twist": "A pup answers the growl. The mother is looking for it.",
+      "ask": "Release the pup at {stop}.",
+      "sign": "Two bright eyes watch from a wicker cage.",
+      "post": "The pup bolts between two great paws. The growling stops.",
+      "outcome": "Mother and pup leave one strip of meat for {rival}."
+    },
+    "leash": {
+      "twist": "A mother strains at a chain, trying to reach the nest.",
+      "ask": "Cut the chain at {stop}.",
+      "sign": "An iron cuff rubs a patch of hide raw.",
+      "post": "The last link parts. The mother drags the cuff away.",
+      "outcome": "{rival} finds the empty chain coiled round a post."
+    },
+    "eggs": {
+      "twist": "The buyer offers double for the whole clutch.",
+      "ask": "Decide where the eggs go.",
+      "choices": [
+        [
+          "Leave the clutch",
+          "Wait for the mother to come back."
+        ],
+        [
+          "Take the silver",
+          "Let {rival} carry the eggs away."
+        ]
+      ],
+      "outcomes": [
+        "A great wing covers the eggs. {rival} backs away.",
+        "A beak pokes through the lining of {rival}’s bag."
+      ]
+    },
+    "basket": {
+      "twist": "The mother will not move from {stake} while one egg is missing.",
+      "ask": "Catch the loose egg at {stop}.",
+      "sign": "A white egg rocks on the lip of a drain.",
+      "post": "The egg rolls into a basket. A beak taps twice against the wicker.",
+      "outcome": "{rival} comes back for the stray egg and finds a nest full of beaks."
+    },
+    "roll": {
+      "twist": "The other recruits want proof before they let {client} leave.",
+      "ask": "Recover the roll at {stop}.",
+      "sign": "A wagon wheel has nail holes the width of the border roll.",
+      "post": "The original roll comes off the wheel. {client} signed for the bounty on the back.",
+      "outcome": "The recruits keep the roll. {client} must answer to them in the morning."
+    },
+    "refund": {
+      "twist": "The guards offer to sell their clay coins as evidence.",
+      "ask": "Choose who keeps the false coins.",
+      "choices": [
+        [
+          "Buy a handful",
+          "Let the guards leave with real money."
+        ],
+        [
+          "Call the mint",
+          "Have the coins marked as forgeries."
+        ]
+      ],
+      "outcomes": [
+        "One false coin still holds a print of {rival}’s thumb.",
+        "The mint strings the clay on a cord with {rival}’s name."
+      ]
+    },
+    "scales": {
+      "twist": "The guards want the real money weighed in front of them.",
+      "ask": "Open the strongbox at {stop}.",
+      "sign": "Copper dust marks a square lid under the scales.",
+      "post": "The scales tip hard. Good copper rolls across the floor.",
+      "outcome": "The guards count their pay. {rival} gets a bag of clay."
+    },
+    "trail": {
+      "twist": "A guard is about to find the wooden feet.",
+      "ask": "Burn the wooden feet at {stop}.",
+      "sign": "Two wooden heels dry over a brazier.",
+      "post": "The heels catch. A trail of real prints leads away from the smoke.",
+      "outcome": "{rival} follows the last false track into a wall."
+    },
+    "guides": {
+      "twist": "A guard offers to lead the others down the false trail.",
+      "ask": "Choose a trail for the guard.",
+      "choices": [
+        [
+          "Send the guard in circles",
+          "Keep the trick for the next escape."
+        ],
+        [
+          "Show the real prints",
+          "Let the guard bring the stragglers out."
+        ]
+      ],
+      "outcomes": [
+        "The guard passes the same nail print for a third time.",
+        "Two stragglers come out behind the guard, walking heel to toe."
+      ]
+    },
+    "copies": {
+      "twist": "A locksmith has the whole batch ready for delivery.",
+      "ask": "Decide who takes the copies.",
+      "choices": [
+        [
+          "Give them to {client}",
+          "Put every copy in one pair of hands."
+        ],
+        [
+          "Melt the copies",
+          "Leave only the original in use."
+        ]
+      ],
+      "outcomes": [
+        "{client} threads the keys on a bootlace.",
+        "{rival} gets a lump of brass in a paper bag."
+      ]
+    },
+    "mould": {
+      "twist": "A fresh batch is already cooling.",
+      "ask": "Break the key mould at {stop}.",
+      "sign": "Key teeth have left deep cuts across a clay block.",
+      "post": "The clay cracks across the teeth of the key.",
+      "outcome": "{rival} tries the last copy. Half the teeth are missing."
+    },
+    "key": {
+      "twist": "The locksmith has hidden the one key that can keep all the buyers away from {stake}.",
+      "ask": "Find the master key at {stop}.",
+      "sign": "A loaf on the sill has a keyhole cut out of the heel.",
+      "post": "The master key slides out, leaving a row of square holes in the bread.",
+      "outcome": "{rival} gets a refund in small change. The master key stays with {client}."
+    },
+    "witness": {
+      "twist": "The last person who heard {client} sign away {stake} is packing to leave.",
+      "ask": "Catch the witness at {stop}.",
+      "sign": "A bundle of clothes lies on a signed confession.",
+      "post": "The witness signs below the price of silence. {rival} paid in full.",
+      "outcome": "The witness reads the price aloud. {client} tears up the promise."
+    },
+    "lime": {
+      "twist": "What good is a claim to {stake} if the ditch keeps running?",
+      "ask": "Block the lime ditch at {stop}.",
+      "sign": "A white stream runs between two sacks of earth.",
+      "post": "The sacks slide together. The white stream thins to a trickle.",
+      "outcome": "The mule drinks at last. {rival} will not meet {client}’s eye."
+    },
+    "sample": {
+      "twist": "A water seller will challenge the claim to {stake} with a sealed sample.",
+      "ask": "Fill the sample jar at {stop}.",
+      "sign": "White grit ticks against the glass of a half-full jar.",
+      "post": "A wax lid seals the grit in plain sight.",
+      "outcome": "The seller sets the jar beside {rival}’s cup. Nobody drinks."
+    },
+    "breath": {
+      "twist": "The little creature flinches at the sound of a file.",
+      "ask": "Decide where the creature will live.",
+      "choices": [
+        [
+          "Let it crawl free",
+          "Loosen the metal shell after the last use."
+        ],
+        [
+          "Leave it with {client}",
+          "Keep the shell intact and teach {client} to feed it."
+        ]
+      ],
+      "outcomes": [
+        "A silver beetle crawls out. {rival} gets an empty shell.",
+        "{client} offers a drop of honey. Two feelers curl round the spoon."
+      ]
+    },
+    "food": {
+      "twist": "The creature will bite the next hand that touches it unless it gets fed.",
+      "ask": "Collect its feed at {stop}.",
+      "sign": "A little feeding spoon hangs over a jar of honey.",
+      "post": "A spoonful of honey fills a little feeding tube.",
+      "outcome": "Two silver feelers curl round the feeding tube. {rival} backs away."
+    }
+  }
+}

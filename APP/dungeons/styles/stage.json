@@ -1,0 +1,175 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial"
+ ],
+ "name": "The Lantern Opera",
+ "color": "#e47896",
+ "land": "empire",
+ "ground": "red_wood",
+ "habitat": "open",
+ "place": "theatre",
+ "hazards": [
+  "fire",
+  "ash"
+ ],
+ "shape": "gallery",
+ "aspects": [
+  "Music",
+  "Illusion",
+  "Sound"
+ ],
+ "about": "The audience fled years ago. Behind the curtains the company rehearses a different ending.",
+ "rooms": [
+  "Orchestra Pit",
+  "Mask Loft",
+  "Fly Tower",
+  "Green Room",
+  "Balcony",
+  "Thunder Sheet",
+  "Prompt Box",
+  "Wardrobe",
+  "Moon Bridge",
+  "Ticket Arch"
+ ],
+ "details": [
+  "A paper audience rustles in its seats.",
+  "A painted moon sways overhead.",
+  "A red lamp signals the next entrance.",
+  "A painted horse waits for its back legs.",
+  "A cough comes from a paper seat.",
+  "Two crowns share a costume hook.",
+  "A trapdoor opens on the wrong cue.",
+  "A flute plays a line meant for the villain.",
+  "A stagehand sweeps up paper snow.",
+  "A ticket rolls out of a wooden mouth.",
+  "Three daggers bend in a prop basket.",
+  "A real blade cuts through a painted tree.",
+  "A silk river winds onto a drum.",
+  "The understudy's name covers the star's."
+ ],
+ "finds": [
+  "a gilded fox mask",
+  "a score with the last bar missing",
+  "a pearl-tipped baton",
+  "a sleeve full of paper birds",
+  "a miniature stage lantern",
+  "a ticket for the final row",
+  "a spring dagger",
+  "a prompt book sewn shut",
+  "a paper crown",
+  "a reel of silk river",
+  "a thunder drum key",
+  "a letter from the understudy"
+ ],
+ "lord": "Director of the Final Act",
+ "aim": "hold the stage until the curtain falls",
+ "challenges": {
+  "trap": {
+   "text": "A fly line drops a painted moon when the curtain cord moves.",
+   "skills": [
+    "Sleight of Hand",
+    "Investigation"
+   ],
+   "answer": "Lock the moon's line at the rail."
+  },
+  "barrier": {
+   "text": "A jammed platform seals the trapdoor to the green room.",
+   "skills": [
+    "Athletics",
+    "Performance"
+   ],
+   "answer": "Lift the platform until the trapdoor clears."
+  },
+  "lock": {
+   "text": "A costume chest has three mask-shaped buttons.",
+   "skills": [
+    "Sleight of Hand",
+    "Performance"
+   ],
+   "answer": "The chest lifts on its hidden hinges.",
+   "clue": "A dresser's note reads Grin, Tear, Grin in that order."
+  },
+  "puzzle": {
+   "text": "The footlights follow a repeating pattern of clap, clap, stomp, silence. What falls on the eleventh beat?",
+   "skills": [
+    "Performance",
+    "Perception"
+   ],
+   "answer": "The eleventh beat is the third beat of the pattern, a stomp.",
+   "options": [
+    "Stomp",
+    "Clap",
+    "Silence"
+   ]
+  },
+  "trial": {
+   "text": "A masked singer asks one volunteer to fill a line while she takes a breath.",
+   "skills": [
+    "Performance",
+    "Insight"
+   ],
+   "answer": "The singer catches the next line on cue."
+  },
+  "bargain": {
+   "text": "A dresser offers a quiet corner backstage for something recovered from the opera.",
+   "skills": [
+    "Persuasion",
+    "Deception"
+   ],
+   "answer": "The dresser turns a screen away from the footlights."
+  }
+ },
+ "places": [
+  "theatre",
+  "playhouse",
+  "village_stage",
+  "great_room"
+ ],
+ "layouts": [
+  "great_hall",
+  "loop_of_loops",
+  "tower",
+  "spokes"
+ ],
+ "denizens": [
+  "shadow_troupe",
+  "puppet_masters",
+  "duelists",
+  "mad_pilgrims",
+  "rival_party"
+ ],
+ "plots": [
+  "wedding_or_funeral",
+  "betrayal",
+  "burning",
+  "the_hunt",
+  "broken_ritual",
+  "theft"
+ ],
+ "look": "rose footlights on gilt masks and black velvet",
+ "lords": [
+  {
+   "name": "Director of the Final Act",
+   "sign": "Red pencil crosses out every exit in the script.",
+   "aim": "hold the stage until the curtain falls"
+  },
+  {
+   "name": "Paper Empress",
+   "sign": "A paper hand waves from the royal box.",
+   "aim": "give the audience the leading parts"
+  },
+  {
+   "name": "Unmasked Understudy",
+   "sign": "A second voice sings beneath the floor.",
+   "aim": "take the final bow in daylight"
+  },
+  {
+   "name": "Master of Thunder",
+   "sign": "Iron balls roll overhead at every quiet line.",
+   "aim": "drown out the last confession"
+  }
+ ]
+}

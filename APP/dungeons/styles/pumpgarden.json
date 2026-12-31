@@ -1,0 +1,176 @@
+{
+ "templates": [
+  "elder",
+  "ancient",
+  "sacred",
+  "desolate"
+ ],
+ "name": "The Last Water Wheel",
+ "color": "#82b65d",
+ "land": "desert",
+ "habitat": "wood",
+ "place": "oasis",
+ "hazards": [
+  "rubble",
+  "deep_sand"
+ ],
+ "shape": "warren",
+ "aspects": [
+  "the Harvest",
+  "Metal",
+  "Verdant Growth"
+ ],
+ "about": "One wind wheel lifts water for a garden planted in sand. There is only enough pressure for one terrace at a time.",
+ "places": [
+  "oasis",
+  "terraces",
+  "spirit_garden",
+  "mill_village",
+  "rice_terraces"
+ ],
+ "layouts": [
+  "spokes",
+  "descent",
+  "nest",
+  "spiral"
+ ],
+ "denizens": [
+  "poison_garden",
+  "forge_brothers",
+  "herd_and_hunter",
+  "hermit_and_beasts",
+  "exiles"
+ ],
+ "plots": [
+  "plague_ward",
+  "last_disciple",
+  "broken_ritual",
+  "burning",
+  "siege",
+  "two_masters",
+  "rescue"
+ ],
+ "look": "green leaf shade on copper pipes and red clay",
+ "rooms": [
+  "Piston House",
+  "Fig Terrace",
+  "Wind Tower",
+  "Seed Beds",
+  "Header Tank",
+  "Gourd Tunnel",
+  "Drip Wall",
+  "Root Pipes",
+  "Filter Shed",
+  "Melon Steps"
+ ],
+ "details": [
+  "A copper pipe kicks against a tree.",
+  "A dry bed fills one drop at a time.",
+  "A single green stripe crosses the sand.",
+  "A bucket climbs the wall on an endless chain.",
+  "An old fig has grown around a tap.",
+  "A wet rag flaps on a pressure valve.",
+  "A melon rests in a little string cradle.",
+  "A cracked pipe whistles with each stroke.",
+  "A line of bees follows a moving trickle.",
+  "A numbered tile hangs over each bed.",
+  "A wheel shadow sweeps across the leaves.",
+  "A cup tips over and rights itself.",
+  "Roots press through a copper mesh.",
+  "A leather seal squeaks at the top of each stroke."
+ ],
+ "finds": [
+  "a valve key on a ribbon",
+  "a packet of drought peas",
+  "a copper leaf gauge",
+  "a soft leather pump seal",
+  "a cutting from a white fig",
+  "a flask of clean water",
+  "a twist of grafting wax",
+  "a brass drip nozzle",
+  "a schedule stitched on canvas",
+  "a wind wheel blade in miniature",
+  "a melon seed necklace",
+  "a coil of fine filter mesh"
+ ],
+ "lords": [
+  {
+   "name": "Engineer of the Last Wheel",
+   "sign": "A greasy handprint marks each working valve.",
+   "aim": "keep the wheel turning through the dry season"
+  },
+  {
+   "name": "The Fig Widow",
+   "sign": "Thirsty beds surround one dripping tree.",
+   "aim": "save the fig that grew from her wedding feast"
+  },
+  {
+   "name": "Keeper of the Medicine Rows",
+   "sign": "Blue twine leads from the tank to the fever herbs.",
+   "aim": "send every drop to the sick ward"
+  },
+  {
+   "name": "The Seed Thresher",
+   "sign": "Dry stalks stand tied in neat bundles.",
+   "aim": "let the garden ripen into seed for the journey"
+  }
+ ],
+ "lord": "Engineer of the Last Wheel",
+ "aim": "keep the wheel turning through the dry season",
+ "challenges": {
+  "trap": {
+   "text": "A bulging hose whips across the walk whenever the piston falls.",
+   "skills": [
+    "Investigation",
+    "Acrobatics"
+   ],
+   "answer": "A turn of the bleed tap takes the kick out of the hose."
+  },
+  "barrier": {
+   "text": "A mat of roots has lifted the grating across the pump walk.",
+   "skills": [
+    "Nature",
+    "Athletics"
+   ],
+   "answer": "The roots come away in strips and the grate settles."
+  },
+  "lock": {
+   "text": "The valve cabinet opens with a row of taps marked by crops.",
+   "skills": [
+    "Nature",
+    "Sleight of Hand"
+   ],
+   "answer": "The bolt rises on a little column of water.",
+   "clue": "An oily label gives the tap order. Fig, Pea, Melon."
+  },
+  "puzzle": {
+   "text": "The pump feeds only the lowest open bed, with peas below herbs and figs above them. With all three taps open, which must close to water the herbs?",
+   "skills": [
+    "Investigation",
+    "Nature"
+   ],
+   "answer": "Closing the pea tap makes the herbs the lowest open bed.",
+   "options": [
+    "Peas",
+    "Figs",
+    "Herbs"
+   ]
+  },
+  "trial": {
+   "text": "One gardener must fit a fresh leather cup to a moving piston between strokes.",
+   "skills": [
+    "Sleight of Hand",
+    "Perception"
+   ],
+   "answer": "The next stroke brings up a full load of water."
+  },
+  "bargain": {
+   "text": "A seed sorter offers a cot under the vines for a useful find from the garden.",
+   "skills": [
+    "Nature",
+    "Persuasion"
+   ],
+   "answer": "The sorter swings a cot out over the cool earth."
+  }
+ }
+}

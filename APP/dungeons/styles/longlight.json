@@ -1,0 +1,176 @@
+{
+ "name": "The Thirteenth Landing",
+ "color": "#edb85d",
+ "land": "ocean",
+ "habitat": "sea",
+ "shape": "gallery",
+ "hazards": [
+  "fire",
+  "rubble"
+ ],
+ "aspects": [
+  "Radiance",
+  "Illusion",
+  "Glass"
+ ],
+ "templates": [
+  "dire",
+  "elder",
+  "sacred",
+  "ancient"
+ ],
+ "about": "The lighthouse has six windows from the sea and thirteen landings inside. False lamps lure ships onto the reef.",
+ "rooms": [
+  "Wick Store",
+  "Lens Gallery",
+  "Oil Lift",
+  "Keeper's Cot",
+  "Signal Balcony",
+  "Fog Horn",
+  "Mirror Stair",
+  "Weight Well",
+  "Watch Platform",
+  "Shutter Ring"
+ ],
+ "details": [
+  "A gull passes the same window twice in one breath.",
+  "Two stair numbers show through wet paint.",
+  "The horizon stands on end in a mirror.",
+  "A chain ticks down through a hole in the floor.",
+  "The smell of hot oil fills the stairwell.",
+  "A ship answers a flash with two of its own.",
+  "A wick burns under a glass bowl.",
+  "A rail casts shadows in opposite directions.",
+  "Soot outlines a bricked doorway.",
+  "A ladder meets its own foot in the glass.",
+  "A shutter slams with each turn of the lens.",
+  "Six windows are cut into a model tower.",
+  "A fresh log entry records a second sunset.",
+  "A narrow beam picks out a wreck below."
+ ],
+ "finds": [
+  "a brass wick trimmer",
+  "a strip of red signal glass",
+  "a log of impossible heights",
+  "a hooded hand lamp",
+  "a chart of the reef",
+  "a pulley with a silver pin",
+  "a flask of clear lamp oil",
+  "a captain's distress flag",
+  "a numbered stair tile",
+  "a lens in a leather sling",
+  "a pocket mirror black on one side",
+  "a feather singed at both ends"
+ ],
+ "places": [
+  "pagoda",
+  "cliff_walks",
+  "heights",
+  "cliff_temple",
+  "fortress_wall"
+ ],
+ "layouts": [
+  "tower",
+  "spiral",
+  "twin",
+  "gauntlet"
+ ],
+ "denizens": [
+  "oathkeepers",
+  "shadow_troupe",
+  "storm_chasers",
+  "pirates",
+  "mad_pilgrims"
+ ],
+ "plots": [
+  "race_with_rivals",
+  "broken_ritual",
+  "siege",
+  "last_disciple",
+  "the_hunt",
+  "betrayal",
+  "rescue"
+ ],
+ "place": "pagoda",
+ "look": "amber beams through smoky glass and whitewashed stone",
+ "lords": [
+  {
+   "name": "Keeper of the True Light",
+   "sign": "A steady white stripe cuts across the moving beams.",
+   "aim": "put out every light but the harbour signal"
+  },
+  {
+   "name": "The Wreck Lantern",
+   "sign": "Red flashes fall on the sharpest rocks.",
+   "aim": "draw the pay ship onto the reef"
+  },
+  {
+   "name": "The Extra Keeper",
+   "sign": "A seventh signature crowds the duty board.",
+   "aim": "keep the upper floors off the survey"
+  },
+  {
+   "name": "The Blind Polisher",
+   "sign": "Fingertip trails curl across the lenses.",
+   "aim": "turn the great lens inland"
+  }
+ ],
+ "lord": "Keeper of the True Light",
+ "aim": "put out every light but the harbour signal",
+ "challenges": {
+  "trap": {
+   "text": "A mirror on a spring aims a hot beam at the stair when the door swings wide.",
+   "skills": [
+    "Investigation",
+    "Perception"
+   ],
+   "answer": "A cloth cap over the mirror cuts off the beam."
+  },
+  "barrier": {
+   "text": "The lamp weights have dropped across the stair.",
+   "skills": [
+    "Athletics",
+    "Investigation"
+   ],
+   "answer": "Turning the winding drum lifts both weights clear."
+  },
+  "lock": {
+   "text": "A shutter box has sliding panes of coloured glass.",
+   "skills": [
+    "Sleight of Hand",
+    "Arcana"
+   ],
+   "answer": "The last pane lights the catch and it clicks free.",
+   "clue": "A strip of test glass gives the shutter order as blue, red, clear."
+  },
+  "puzzle": {
+   "text": "The harbour code is two short flashes followed by darkness. A long beam shines from below. How can the top lamp send the code?",
+   "skills": [
+    "Perception",
+    "Investigation"
+   ],
+   "answer": "Blocking the lower beam leaves two clean flashes and a dark gap.",
+   "options": [
+    "Cover the lower beam and flash twice",
+    "Leave both lamps burning",
+    "Cover both lamps throughout"
+   ]
+  },
+  "trial": {
+   "text": "A sailor below waves a distress flag. One person can stand in the beam to signal a turn away from the rocks.",
+   "skills": [
+    "Performance",
+    "Acrobatics"
+   ],
+   "answer": "The sailor waves back as the bow swings out to sea."
+  },
+  "bargain": {
+   "text": "A night keeper trades use of the dark bunk for a find worth a jar of oil.",
+   "skills": [
+    "Persuasion",
+    "Deception"
+   ],
+   "answer": "Thick curtains close around a cool bunk."
+  }
+ }
+}

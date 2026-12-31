@@ -40,7 +40,6 @@ fieldset { padding: 0; border: none; min-width: 0; }
 .choices input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .choices label:hover { border-color: var(--line-strong); }
 .choices label:has(:checked) { background: var(--cf-chip); border-color: var(--cf-accent); color: var(--cf-chip-text); box-shadow: inset 0 0 0 1px var(--cf-accent); }
-.sample { flex: none; width: 2.3rem; aspect-ratio: 1; background-size: 100% 200%; border: 2px solid var(--stone); border-radius: 50%; }
 #difficulties label { justify-content: center; text-align: center; }
 .settings { grid-template-columns: 5rem 1fr 1.7fr; }
 .settings label { min-width: 0; color: var(--muted); }
@@ -105,7 +104,6 @@ fieldset { padding: 0; border: none; min-width: 0; }
   #actions { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
 }
 @media (min-width: 680px) {
-  #styles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   #difficulties { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 679px) {
@@ -115,9 +113,13 @@ fieldset { padding: 0; border: none; min-width: 0; }
   #run .banner .tt-tool { max-width: 6.5rem; text-align: center; }
   #enter { width: 100%; }
   .columns { gap: var(--space-3); }
-  .sample { width: 1.75rem; }
   .choices label { font-size: var(--text-xs); }
   .settings { grid-template-columns: 4.5rem minmax(6.5rem, 1fr) 1.2fr; }
   .settings input, .settings select { font-size: 1rem; }
   .tt-picker-field { min-width: 0; }
 }
+#styles, #wish, #pins select { margin-top: var(--space-2); width: 100%; min-width: 0; }
+#custom summary { cursor: pointer; padding: var(--space-3) 0; }
+#pins { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: var(--space-3); }
+#pins label { min-width: 0; }
+#goal, #working { font-weight: 600; }
