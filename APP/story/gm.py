@@ -36,7 +36,7 @@ First, in a few sentences, who they are, what they left and why they came to the
 Then, in a few sentences, how {name} comes into {place} just now: what kind of place it is, and who is there. {text}"""
 MOMENT = """Show this in 40 to 70 words from where {name} stands: {text}. Explain who is there and why. Stop before {name} acts."""
 
-PLAYER = """Write distinct first-person goals, 6 to 18 words each. Each move should be worth spending a turn on. Only unfinished work from the current list can continue. Use people still here and names I have read. Keep what I already know and have finished in mind. Use the requested capital word, then | then I and the move."""
+PLAYER = """Write distinct first-person goals from what is open now. Each should be worth a turn. Use the requested capital word, then | then I and the move, 6 to 18 words."""
 
 AWAKES = """This is {name}'s waking. Show the moment the power opens, what they now sense and what they can do with it. {teller}
 The player can read the details beside the story. Use only what matters here:
@@ -51,9 +51,6 @@ OWN_TIME = ("NEXT", "SOMEBODY", "WONDER", "SELF", "PLACE")
 OFFER = """Offer a different goal on each line. A whole undertaking, never a step or gesture. Take completed actions as done. If work is in progress, offer one way to get it done.
 {four}
 Use 6 to 18 words. Say what I want to achieve. Stay within {purse}."""
-
-SINCE = """What stands before the line with ◇ is over and out of reach. All four are about what is before the character now:
-{text}"""
 
 LOOK = """{name} looks around. In 40 to 70 words say where you stand, what you can see or use and what you can tell from experience. Time stands still. No new event, advice or hidden knowledge."""
 
@@ -300,6 +297,7 @@ class Scene:
         self.back = world.now // purse.SEASON if self.away and "unrecorded" not in self.party["data"] else 0  # the season they are played again in
         self.began = self.place  # where the passage began that is being written down; it may have gone on to another place
         self.changed_hands = set()
+        self.duty = self.duty_skill = self.settlement = ""  # stage of the job, printed check and actual result
         self.fell = self.cause = ""  # whether the character has gone down in this turn, "dying" or "dead", and what has killed them
         self.formed: int | None = None  # in whom a Core has formed in this turn: the passage that tells it knows no more of it than they do
         self.texts: dict[str, dict] = {}  # what the player has asked for that stands in a library, and in which
@@ -641,7 +639,7 @@ class Scene:
         out.append(picture.page(teller=True, action=words, settled=compact))
         return "\n\n".join(filter(None, out)) + "\n\n"
 
-    def seen(self, picture=None) -> str:
+    def seen(self, picture=None, *, settled=False) -> str:
         """The player's own pages and belongings, without a stranger's records or whereabouts."""
         one, place = self.actor, self.place
         if self.rank == "climbing" and "down" not in one["data"]["climb"]:
@@ -650,10 +648,9 @@ class Scene:
             sights = [row["text"] for row in self.lines if (row["data"] or {}).get("type") == "sight" and row["id"] > last]
             return f"{one['name']} carries: {carries}. {mortal.coins(one['data']['coin'])}.\n" + "\n".join(sights[-1:]) + "\n"
         picture = picture or nearby.Picture(self)
-        stronger = [p["name"] for p in self.in_view() if mind.level(p) > one["body"]["level"]]
-        warning = f"\nDanger. {', '.join(stronger)} outrank me in cultivation. Offer a way out. No casual challenges." if stronger else ""
-        return (f"{one['name']}, {one['data']['background']}. {clock_label(self.world.now)}. {place['name']}: {place['about']}\n"
-                f"{picture.personal(brief=True)}\n{picture.choices()}\n\nHere now: {self.last}\n\n")
+        moment = "" if settled else self.last.rpartition("◇ ")[2] + "\n\n"
+        return (f"{moment}{one['name']}, {one['data']['background']}. {clock_label(self.world.now)}. {place['name']}: {place['about']}\n"
+                f"{picture.personal(brief=True)}\n{picture.choices()}\n\n")
 
     @cached_property
     def secrets(self):
@@ -1086,9 +1083,7 @@ class Scene:
                 return
         found = self._item(name)
         if not found:
-            if (real := standing.shelved(self, name)) and holder["id"] == self.actor["id"]:
-                sect.caught(self, marks, name)
-            real = real or great.snatched(self, name)
+            real = great.snatched(self, name)
             found = world.thing(treasures.lay(world, real, holder["id"], self.party["region"]) if real else world.add("item", name, about, holder=holder["id"], region=self.party["region"]))
             self.learns(found["id"])
             if holder["id"] in self.ids:

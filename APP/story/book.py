@@ -54,8 +54,16 @@ def errands(region: str, kind: str) -> dict[str, dict]:
 
 def work(text: str) -> dict[str, dict]:
     """Every errand in a text, by its title."""
-    return {title: {"title": title, "place": place, "hours": int(hours), "danger": int(danger), "who": who, "about": about, "wrongs": re.findall(r"^- (.+)$", wrongs, re.M)}
-            for title, place, hours, danger, who, about, wrongs in re.findall(r"^## (.+)\n(.+?) \| (\d+) \| (\d)(?: \| (.+))?\n(.+)\n((?:- .+\n?)+)", text, re.M)}
+    jobs = {}
+    for title, place, hours, danger, who, about, rows in re.findall(r"^## (.+)\n(.+?) \| (\d+) \| (\d)(?: \| (.+))?\n(.+)\n((?:(?:  )?- .+\n?)+)", text, re.M):
+        wrongs, answers = [], {}
+        for wrong, lines in re.findall(r"^- (.+)((?:\n  - .+)*)", rows, re.M):
+            wrongs.append(wrong)
+            if lines:
+                first, second, third = lines.split("\n  - ")[1:]
+                answers[wrong] = dict(line.rsplit(" | ", 1) for line in (first, second, third))
+        jobs[title] = {"title": title, "place": place, "hours": int(hours), "danger": int(danger), "who": who, "about": about, "wrongs": wrongs, "answers": answers}
+    return jobs
 
 
 def ref(book: str, title: str) -> str:

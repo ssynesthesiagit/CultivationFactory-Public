@@ -28,22 +28,8 @@ STEPS = ("", "fine", "work", "pain", "shame", "out")
 PLEAS = {"own": ("Own up", "owns up to all of it, and says nothing for themselves"), "argue": ("Argue", "says how it came about, and what speaks for them"), "lie": ("Lie", "says that it was not so")}
 ASKED = {"medicine": "to be seen by the physician", "leave": "for leave", "backup": "for help with the next duty", "archive": "to be let in to the books"}
 
-CALL = "Word has come from the {sect}, by whoever carries such things there, and it is said so that others hear it: {name} is to stand before {judge} within {days} days and answer for this: {what}. How such a thing ends is told in low voices."
-GONE = "Word has come from the {sect}. {judge} has waited for {name}, and has settled it without them. {out} {name} is one of theirs no longer, and people here already know it."
-LOST = "{master} is no longer {name}'s master. {leaves}"
-CHORE = """({name} has finished {title} at {place} in {hours} hours. {about} {came}{seen} It is {when}. Give the result in two sentences.)"""
-HEARING = """({name} stands before {judge}, at {at}, to answer for this: {what}. How it is done there: {how} {name} {plea}{held}.{speaks} So it ends: {ends} It is {when}. Write all of it, with who has come to look on, what {judge} says, and how it ends. 160 to 240 words.)"""
-FREE = "{judge} lets {name} go, and what was written down is struck out."
-PUPIL = """({name} has gone to {master}, at {place}, and has asked to be taken as a pupil. Whom {master} takes: {takes} {came} It is {when}. Write how it was asked, what {master} looked at before they answered, and the answer.)"""
-TAKEN = "{master} takes them. In {master}'s own words: \"{says}\" A pupil of {master} may never do this, and {name} is told so to their face: {forbids}"
-NOT_TAKEN = "{master} does not take them, and says why in one sentence that {name} will still hear tonight."
-PETITION = """({name} has handed in a petition at {at}, {asked}, and has waited an hour for the answer. {came} It is {when}. Write who read it and how long they took over it, and what the answer was. 100 to 140 words.)"""
-QUIT = """({name} has given back what belongs to the {sect} and has walked out by its gate for good. From now on they stand alone, and whoever cultivates alone is hunted. It is {when}. Write what they had to lay on the table, who saw them go, what one of them said, and the road outside.)"""
-PAGE = """{name} IN THE {sect}: {rank}. What goes with it: {rights} Ranks, stipends, masters, hearings and who is put out are settled by the game when the player asks for it by a button. Until then people talk of them, and nobody grants, takes or promises any."""
-BREACH = """BREACH | {who} | what they did, as in: struck a cook (only if {name} did something in this passage, before somebody who will say so, for which a disciple has to answer: struck or robbed one of their own, or broke its one law, "{law}"{or_})"""
-
-TEXT = houses.parts(mortal.REGIONS.parent / "sect.md")
-FITS = TEXT["FITS"].rstrip("\n")
+TEXT = {key: value.rstrip("\n") for key, value in houses.parts(mortal.REGIONS.parent / "sect.md").items()}
+FITS = TEXT["FITS"]
 VERDICT = 'root ::= "FITS" | "AGAINST" | "NEITHER"'
 EASIER = {"FITS": 4, "AGAINST": -4, "NEITHER": 0}
 
@@ -132,12 +118,6 @@ def breach(scene, marks: list[dict], whose: str, what: str) -> None:
         fault(one, marks, what[:1].lower() + what[1:])
 
 
-def caught(scene, marks: list[dict], name: str) -> None:
-    """Something has gone from the shelf of the house without being paid for, and every second time somebody has seen who had it."""
-    if home(scene) and mortal.chance.random() < 1 / 2:
-        fault(scene.actor, marks, f"took this from the shelf without paying: {name}", 3)
-
-
 def _step(has: dict, more: int = 0) -> int:
     """How far it goes with them, if nothing they say changes it."""
     return min(5, sum(weight for _, weight in has["faults"]) - 1 + has["judged"] + more)
@@ -188,11 +168,11 @@ def goes_on(scene) -> list[dict]:
             fault(one, marks, "did not come when called", 2)
             has["called"] = 0
         if late and _step(has) >= 5:
-            _news(one, GONE.format(sect=mortal.region(one["data"]["sect"])["sect"], judge=_judge(scene, one), name=one["name"], out=_texts(one)["court"]["out"]))
+            _news(one, TEXT["GONE"].format(sect=mortal.region(one["data"]["sect"])["sect"], judge=_judge(scene, one), name=one["name"], out=_texts(one)["court"]["out"]))
             _out(scene, marks, one)
         elif not has["called"] and sum(weight for _, weight in has["faults"]) >= CALLED and home(scene, one):
             has["called"] = today + CALLS
-            _news(one, CALL.format(sect=mortal.region(one["data"]["sect"])["sect"], name=one["name"], judge=_judge(scene, one), days=CALLS, what=_what(has)))
+            _news(one, TEXT["CALL"].format(sect=mortal.region(one["data"]["sect"])["sect"], name=one["name"], judge=_judge(scene, one), days=CALLS, what=_what(has)))
             marks.append({"type": "odds", "text": f"{one['name']} is called before {_judge(scene, one)}, and has {CALLS} days to come"})
         out += [{**mark, "who": one["id"]} for mark in marks]
     return out
@@ -245,8 +225,8 @@ def hearing(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
         for other in _others(scene)[:2]:
             world.feels(other["id"], one["id"], -1, f"had to stand up and be shamed for this: {what}")
         marks.append({"type": "gone", "text": f"{name} is {rank(one)['name']} again" if fell else f"{name} is shamed before everybody"})
-    ends = court[STEPS[step]] if step else FREE.format(judge=judge, name=name)
-    told = HEARING.format(name=name, judge=judge, at=_here(scene), what=what, how=court["how"], plea=PLEAS[how][1], held=held, speaks=speaks, ends=ends, when=clock_label(world.now))
+    ends = court[STEPS[step]] if step else TEXT["FREE"].format(judge=judge, name=name)
+    told = TEXT["HEARING"].format(name=name, judge=judge, at=_here(scene), what=what, how=court["how"], plea=PLEAS[how][1], held=held, speaks=speaks, ends=ends, when=clock_label(world.now))
     if step == 5:
         _out(scene, marks, one)
     return roll, told
@@ -284,7 +264,7 @@ def chore(scene, marks: list[dict], title: str) -> str:
     if who:
         world.feels(who["id"], one["id"], 1, f"did the work: {title}")
         scene.learns(who["id"])
-    return CHORE.format(name=one["name"], title=title, place=turn["place"], hours=turn["hours"], about=turn["about"], came=turn["came"][1].format(name=one["name"]),
+    return TEXT["CHORE"].format(name=one["name"], title=title, place=turn["place"], hours=turn["hours"], about=turn["about"], came=turn["came"][1].format(name=one["name"]),
                         seen=f" {who['name']} saw them through it." if who else "", when=clock_label(world.now))
 
 
@@ -379,11 +359,11 @@ def pupil(scene, marks: list[dict], chosen: str) -> tuple[dict, str]:
         of(one)["master"] = {"id": master["id"], "ask": 0, "past": 0, "until": world.now // DAY + WAITS}
         world.feels(master["id"], one["id"], 1, "took them as a pupil")
         marks.append({"type": "got", "text": f"{name} is a pupil of {master['name']} now, and may never do this: {master['forbids']}"})
-        came = TAKEN.format(master=master["name"], says=master["says"].strip('"'), name=name, forbids=master["forbids"])
+        came = TEXT["TAKEN"].format(master=master["name"], says=master["says"].strip('"'), name=name, forbids=master["forbids"])
     else:
         of(one)["refused"][str(master["id"])] = world.now // DAY + AGAIN
-        came = NOT_TAKEN.format(master=master["name"], name=name)
-    return roll, PUPIL.format(name=name, master=master["name"], place=master["place"], takes=master["takes"], came=came, when=clock_label(world.now))
+        came = TEXT["NOT_TAKEN"].format(master=master["name"], name=name)
+    return roll, TEXT["PUPIL"].format(name=name, master=master["name"], place=master["place"], takes=master["takes"], came=came, when=clock_label(world.now))
 
 
 def _waits(scene, marks: list[dict], one: dict, today: int) -> None:
@@ -397,7 +377,7 @@ def _waits(scene, marks: list[dict], one: dict, today: int) -> None:
     if master["state"] or world.bond(master["id"], one["id"]) < 0:
         of(one)["master"] = None
         marks.append({"type": "gone", "text": f"{master['name']} is no longer the master of {one['name']}"})
-        _news(one, LOST.format(master=master["name"], name=one["name"], leaves=f"{master['name']} is {master['state']}." if master["state"] else _own(one, master["name"])["leaves"]))
+        _news(one, TEXT["LOST"].format(master=master["name"], name=one["name"], leaves=f"{master['name']} is {master['state']}." if master["state"] else _own(one, master["name"])["leaves"]))
 
 
 def asks(scene) -> dict[str, dict]:
@@ -451,7 +431,7 @@ def petition(scene, marks: list[dict], chosen: str) -> str:
     elif what == "backup":
         has["eased"] = much
         if much:
-            marks.append({"type": "done", "text": f"On the next duty {('one failed roll is', 'two failed rolls are')[much - 1]} made good"})
+            marks.append({"type": "done", "text": f"On the next duty you can reroll a failed check {('once', 'twice')[much - 1]}"})
         else:
             scene.on_merit(marks, name, "+5 merit", "in place of help")
         came = ("Nobody can be spared. They get five merit and a kind word.", "On the next duty somebody will walk behind them who can put one thing right.", "On the next duty somebody will walk behind them who has done this for thirty years.")[much]
@@ -459,7 +439,7 @@ def petition(scene, marks: list[dict], chosen: str) -> str:
         has["reads"] += much + 1
         marks.append({"type": "done", "text": f"{('One free visit', 'Two free visits', 'Three free visits')[much]} to {scene.land['standing']['disciple']['books']}"})
         came = f"They are let in to {scene.land['standing']['disciple']['books']} without paying, {('once', 'twice', 'three times')[much]}."
-    return PETITION.format(name=name, at=_here(scene), asked=ASKED[what], came=came, when=clock_label(world.now))
+    return TEXT["PETITION"].format(name=name, at=_here(scene), asked=ASKED[what], came=came, when=clock_label(world.now))
 
 
 def quits(scene, marks: list[dict], what: str) -> str:
@@ -472,7 +452,7 @@ def quits(scene, marks: list[dict], what: str) -> str:
         marks.append({"type": "gone", "text": f"{master['name']} is no longer the master of {one['name']}"})
         return f"({one['name']} has told {master['name']} that they will not be their pupil any longer. Write how it was said, and what {master['name']} did then. 80 to 120 words.)"
     scene.on_time(marks, "2 hours")
-    told = QUIT.format(name=one["name"], sect=scene.land["sect"], when=clock_label(world.now))
+    told = TEXT["QUIT"].format(name=one["name"], sect=scene.land["sect"], when=clock_label(world.now))
     _out(scene, marks, one)
     return told
 
@@ -494,7 +474,7 @@ def page(scene) -> str:
     if scene.rank != "disciple":
         return ""
     one, has, name = scene.actor, of(scene.actor), scene.actor["name"]
-    out = [PAGE.format(name=name, sect=scene.land["sect"], rank=rank(one)["name"], rights=rank(one)["rights"])]
+    out = [TEXT["PAGE"].format(name=name, sect=scene.land["sect"], rank=rank(one)["name"], rights=rank(one)["rights"])]
     if home(scene):
         out.append("In the inner court a master's favourites trade places and introductions. A polite slight can cost a friend. A few will risk the loss to stand by a junior." if has["court"] else
                    "Most outer pupils work for their place. A few clan heirs bring servants and fine pills, call elders uncle and expect the first turn. Inner pupils can walk right through the queue.")
@@ -508,7 +488,7 @@ def record(scene) -> str:
     if not home(scene):
         return ""
     one, master = scene.actor, _master(scene.world, scene.actor)
-    return BREACH.format(law=scene.land["law"].rstrip("."), who=f"the {scene.land['tribe']}, or {master['name']}" if master else f"the {scene.land['tribe']}", name=one["name"], or_=f"; or did what {master['name']} forbids a pupil: {_own(one, master['name'])['forbids'].rstrip('.')}" if master else "")
+    return TEXT["BREACH"].format(law=scene.land["law"].rstrip("."), who=f"the {scene.land['tribe']}, or {master['name']}" if master else f"the {scene.land['tribe']}", name=one["name"], or_=f"; or did what {master['name']} forbids a pupil: {_own(one, master['name'])['forbids'].rstrip('.')}" if master else "")
 
 
 def meant(scene) -> dict[str, tuple[str, str, str]]:

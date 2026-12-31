@@ -6,7 +6,7 @@ from __future__ import annotations
 import re
 from itertools import takewhile
 
-from . import atlas, bands, book, cargo, cities, danger, dao, days, eyes, fight, forbidden, forming, great, heaven, hidden, inns, jungle, meets, mind, mortal, purse, roads, sagas, sect, signs, standing, tales
+from . import atlas, bands, book, cargo, cities, danger, dao, days, eyes, fight, forbidden, forming, great, heaven, hidden, houses, inns, jungle, meets, mind, mortal, purse, roads, sagas, sect, signs, standing, tales
 from .world import COUNT, DAY, HOUR, named
 
 SKIP = re.compile(r"(?:i )?(?:(?:skip(?: ahead| forward)?(?: in time)?|let time (?:go by|pass))(?: (?:until|till) something happens)?|wait (?:until|till) (?:something happens|the next (?:event|matter)|the bell(?: rings)?|the trial(?: begins)?))", re.I)
@@ -17,46 +17,17 @@ SITS = re.compile(r"\b(meditat|cultivat|circulat|gather)\w*\b", re.I)
 WORKS = re.compile(r"[^.!?]*\b(hours?|day|night|practi[cs]e|cultivat\w*)\b[^.!?]*[.!?]*", re.I)  # a Wheel turns at work, so all that they say of it is the practice
 DRILL = re.compile(r"^(?:I )?(?:(?:practi[cs]e|train|work on|drill|spend .*? practi[cs]ing)\b.*?\b(?:breath\w*|qi|sword\w*|guard|footwork|stances?|blade|forms?|meditation|balance|body)|use qi sensing)\b", re.I)
 DAILY = re.compile(r"^(?:I )?(?:(write|finish|draft) (?:a |my |the )?letter\b|(?:eat|have|share|take|make|cook|finish) (?:a |my |the |some )?(?:breakfast|lunch|dinner|supper|meal|tea|porridge|rice|gruel)\b)", re.I)
-FREE = """Finish what {name} set out to do. Show the result and one usable detail. If they ask how, give that as much attention as they ask for. {length}."""
-HOME = """ {name} has never yet seen the place where they will sleep from now on: {mat}. {about} If they arrive here, show them their bed. Daily life here: {custom}."""
-MORNING = """{name} wakes, and the day is their own. Show where they are and one thing worth doing here, alone if they wish. Nobody sends for them. 70 to 120 words. Today: {today}"""
-UNFOLDS = """{name} has chosen to take this on. First what they do and what comes of it. Let one thing they do or learn here open the way further. Stay with that act and the people involved. 70 to 120 words."""
-ANSWERED = """What {name} just did is done in this passage, all of it and with its result. A look, reply or handover takes 40 to 70 words. An ordinary move takes 70 to 120. Tell what changes and why."""
-TURN = """Here the matter turns. First show what comes of what {name} just did and why. From that alone, {turn}. Stay with the people and things already here. 70 to 120 words."""
-SETTLED = """This is the end of the matter. Show how what {name} just did decides it, who gains or loses by it, and why. Leave {name} free. 70 to 120 words, up to 180 for a lasting change."""
-BESIDE = """{name} has turned to {other}, and {other}'s own player answers that. 40 to 70 words, in one paragraph: what {name} does, how it looks to the people around them, and what goes on there meanwhile. Stop before {other} has answered."""
-OTHERS = """ {other} is here. Show only their last visible action or words already spoken. Always leave it to their player what {other} says or does next."""
-WILL = "{who} answers what was just done: they {how}"
-SEES = ("Investigation", "Perception", "Insight")
-FOUND = " By that {name} finds out what is behind it all, with their own eyes and wits and before anybody tells them: {behind} Show what gives it away, and then say in plain words what {name} knows by it. Nobody there suspects that they know."
-KNOWS = "what is behind it decides it now: {behind}. {name} has found that out by themselves and nobody there suspects it, so for once they know more than everybody they have before them"
-HIDDEN = " What {name} does not know: {behind} Keep it back in this passage, unless they go looking for it themselves."
-TESTED = "it puts to the test what {name} is, which nobody there knows of: {said}. What is easy here, and pays, is the very opposite: somebody who {other}. If they stay true to themselves now, it costs them something dear"
-BEHIND = "what is behind it comes out, by what somebody says or by what {name} gets to see, so plainly that nobody could miss it: {behind}. If {name} knows that already, somebody acts on it now"
 
-NEXT = """The story goes on {when}: {place}. {about}{today} One sentence tells how {name} has passed the time until then, with sleep, chores, a walk or a long wait, and what brings them here; it speaks of no money and no deed, for the player had no say in it.{dream} {hand}"""
+TEXT = {key: value.rstrip("\n") for key, value in houses.parts(mortal.REGIONS.parent / "pace.md").items()}
+ANSWERED = """What {name} just did is done in this passage, all of it and with its result. A look, reply or handover takes 40 to 70 words. An ordinary move takes 70 to 120. Tell what changes and why."""
+OTHERS = """ {other} is here. Show only their last visible action or words already spoken. Always leave it to their player what {other} says or does next."""
+SEES = ("Investigation", "Perception", "Insight")
+
 COMES_WITH = """First finish what brought {name} here. Show why they meet this on the way they chose: {matter} Leave the choice to stop or pass by to them. 70 to 120 words.
 {record}"""
-HAND = """Begin with the deed or tie that brings this to {name} now, and say what comes of it: {matter} Let them answer for themselves. 70 to 120 words.
-{record}"""
-AUDIENCE = """Then comes something that {name} will remember: since they have risen in the {sect}, whoever rules it wants to see them, for the first time. It happens like this, and you leave nothing of it out: {matter}
-What everybody there knows of {who}: {fame}
-Tell it for somebody who has never heard of any of it, in short paragraphs, 130 to 180 words together. First how {name} is sent for, what the others do when they hear it, and who {who} is: one deed of theirs that everybody knows, told outright. Then what {who} is doing when {name} comes in, and what it is like to be looked at by them. Then the matter: {who} says outright and in plain words what has happened, what is to be decided and why, and what follows either way. All that {who} says above is said by {who} and by nobody else. Stop before {name}, who is "you", answers.
-{record}"""
-REMEMBERS = """Write how {name}, who is "you", remembers that waking, out on the road and months later, and what they have learned to do with it since. 70 to 120 words, in short paragraphs. It is over and lies behind them; stop in the present, on the road."""
-HUNTED = "{who}, {is_}, has come for {name}. This lies between them: {why}. They want no money and no apology for it.{more} Nobody here will step in between, and it is plain how strong they are. Nobody strikes yet."
-BRINGS = " This time they have brought somebody: {new}, {is_}."
 ECHOES, SINCE = 1 / 3, 5 * DAY
-SEEN = """Show {name} where they are and one thing they can do here alone. Then this comes up nearby: {matter}{tie} They can take it up or walk past, and nobody presses them. 70 to 120 words in all.
-{record}"""
-TIE = " It has come about because of something in {name}'s own life: {own} Say in one plain sentence how the one has led to the other."
-ECHO = """{ago} days ago this happened: {event} It has gone on since then without {doer}. Somebody has lost by it, or lives on it, or has done the same after them, and out of that has come one thing that {who} wants of {other} right now. Make it something definite, with a price for {other} on either side. Show the link with that deed."""
-ROOTS = "it goes back to something that {doer} was in {ago} days ago. {event}"
-OWED = "the time is up for a promise. {promise}. {who} has come about it, and they {how}."
 LATER = {2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six"}  # days
 
-BELL = """The time passes in a sentence. Then the {gate}, a little before {bell}, where {name} stands among the others who have come for the trial, {trial}. {about} Show them in two or three sentences, and one of them close up, who says something to {name} that shows what they would do to get through: {other}. Then the bell is struck, and the first ones start. 70 to 120 words, in short paragraphs. {name} is "you" and has not moved yet; stop there."""
-LAST = """That is over as well. The others have gone ahead, and it is quiet. Whoever keeps the {gate} has a hand on it and asks {name}, before everybody who is still there: now, or tomorrow with the next ones? 40 to 70 words, in one paragraph. Stop before {name}, who is "you", answers."""
 ANSWERS = """It is {name}'s turn now, whose player reads this too: "I" is {name} in all four lines. {asker} has just turned to {name}: "{words}" Every line is what {name} says or does back to {asker} about just that, and says it outright: the truth, a lie, a refusal, a price for it, or a hand on their arm."""
 BEGIN = "I go to the gate and take the trial."
 
@@ -87,7 +58,7 @@ def home(scene, words: str) -> str:
     custom = (f"up before dawn, the morning lesson is open to them ({lesson}); books at {house['books']}; "
               f"{house['errands']} from {house['clerk']} at {house['at']}, paid in {house['unit']}, {sect.OWED} services in {sect.MONTH} days; "
               f"each {purse.SEASON // DAY} days, living costs, care of gear and {share:.0%} of earnings for the house, first due in {due} days")
-    return HOME.format(name=one["name"], mat=place["name"], about=place["about"], custom=custom)
+    return TEXT["HOME"].format(name=one["name"], mat=place["name"], about=place["about"], custom=custom)
 
 
 def called(scene) -> bool:
@@ -170,7 +141,7 @@ def routine(scene, marks, words):
 
 
 def talk(scene, other):
-    return {"order": BESIDE.format(name=scene.actor["name"], other=other["name"]), "left": scene.party["data"].get("scene", 0), "next": other["id"]}
+    return {"order": TEXT["BESIDE"].format(name=scene.actor["name"], other=other["name"]), "left": scene.party["data"].get("scene", 0), "next": other["id"]}
 
 
 def moves(scene) -> int:
@@ -198,18 +169,18 @@ def beat(scene, words: str, turns: bool) -> dict:
             return {"order": ANSWERED.format(name=name), "left": left, "brief": True, "acts": mind.acts(scene, words)}
         elif left == 1:
             clear(scene)
-            return {"order": SETTLED.format(name=name) + signs.end(scene), "left": 0, "ends": True}
+            return {"order": TEXT["SETTLED"].format(name=name) + signs.end(scene), "left": 0, "ends": True}
         elif left == 2:
-            return {"order": TURN.format(name=name, turn=_turn(scene, words)), "left": 1}
+            return {"order": TEXT["TURN"].format(name=name, turn=_turn(scene, words)), "left": 1}
         else:
             return {"order": ANSWERED.format(name=name), "left": left - 1, "acts": mind.acts(scene, words)}
     elif turns or choice == "WONDER" and scene.secret(words):
         data.update(behind=scene.secret(words) or data.get("behind", ""), known=0)
-        return {"order": UNFOLDS.format(name=name), "unfolds": True, "left": moves(scene), "acts": mind.acts(scene, words)}
+        return {"order": TEXT["UNFOLDS"].format(name=name), "unfolds": True, "left": moves(scene), "acts": mind.acts(scene, words)}
     data.pop("behind", None)
     brief = bool(ASKS.search(words) or re.match(r"(I )?(look|glance|watch|listen|inspect|examine|say|tell|reply|hand|give)\b", words, re.I))
     length = "One short paragraph, 40 to 70 words"
-    return {"order": FREE.format(name=name, length=length) + home(scene, words), "left": 0, "loose": True, "brief": brief, "acts": mind.acts(scene, words)}
+    return {"order": TEXT["FREE"].format(name=name, length=length) + home(scene, words), "left": 0, "loose": True, "brief": brief, "acts": mind.acts(scene, words)}
 
 
 def secret(scene, beat: dict, rolls: list[dict]) -> str:
@@ -219,8 +190,8 @@ def secret(scene, beat: dict, rolls: list[dict]) -> str:
         return ""
     if rolls and rolls[0]["passed"] and rolls[0]["skill"] in SEES:
         data["known"] = scene.actor["id"]
-        return FOUND.format(name=name, behind=behind)
-    return HIDDEN.format(name=name, behind=behind)
+        return TEXT["FOUND"].format(name=name, behind=behind)
+    return TEXT["HIDDEN"].format(name=name, behind=behind)
 
 
 def others(scene) -> list[dict]:
@@ -240,16 +211,16 @@ def _turn(scene, words: str) -> str:
     """The thing they pursued, the way they have lived or the person they addressed."""
     if behind := scene.party["data"].pop("behind", ""):
         found = scene.party["data"].get("known")
-        return (KNOWS if found else BEHIND).format(name=scene.world.thing(found or scene.actor["id"])["name"], behind=behind.rstrip("."))
+        return (TEXT["KNOWS"] if found else TEXT["BEHIND"]).format(name=scene.world.thing(found or scene.actor["id"])["name"], behind=behind.rstrip("."))
     if other := dao.tried(scene):
         said = scene.actor["data"].get("dao", "").rstrip(".") or f"somebody who, whenever it counted, {dao.WAYS[dao.nature(scene.actor)][1]}"
-        return TESTED.format(name=scene.actor["name"], said=said, other=dao.WAYS[other][1])
+        return TEXT["TESTED"].format(name=scene.actor["name"], said=said, other=dao.WAYS[other][1])
     for one in mind.around(scene, words):
         if named(one["name"], words.title()):
             how = mind.will(scene, one, words)
             if how == mind.HOW[0]:
                 scene.party["data"].setdefault("threat", {"who": one["id"]})
-            return WILL.format(who=one["name"], how=how)
+            return TEXT["WILL"].format(who=one["name"], how=how)
     return "show what has changed and what that makes possible"
 
 
@@ -274,7 +245,7 @@ def audience(scene) -> tuple[str, dict, dict] | None:
     if not (ruler := sect.sent_for(scene)):
         return None
     head, name = scene.land["head"], scene.actor["name"]
-    return (AUDIENCE.format(name=name, sect=scene.land["sect"], who=head["name"], fame=head["fame"], matter=head["matter"].format(name=name), record=scene.person(ruler, True)), scene.world.thing(ruler["place"]),
+    return (TEXT["AUDIENCE"].format(name=name, sect=scene.land["sect"], who=head["name"], fame=head["fame"], matter=head["matter"].format(name=name), record=scene.person(ruler, True)), scene.world.thing(ruler["place"]),
             {"behind": mortal.chance.choice(head["behind"]).format(name=name), "who": ruler["id"], "seen": True})
 
 
@@ -312,7 +283,7 @@ def begins(scene, more: dict) -> list[dict]:
 
 def _crew(scene):
     if more := bands.brews(scene):
-        return HAND.format(matter=more["text"], name=scene.actor["name"], record=bands.page(scene)), scene.place, more
+        return TEXT["HAND"].format(matter=more["text"], name=scene.actor["name"], record=bands.page(scene)), scene.place, more
 
 
 def onward(scene) -> dict:
@@ -325,12 +296,12 @@ def onward(scene) -> dict:
     today = f" Today is {day['name']}, at {day['at']}: {day['about']}" if day and day["left"] == at // DAY - now // DAY else ""
     night = (now - 5 * HOUR) // DAY < (at - 5 * HOUR) // DAY
     dream = tales.dreams(scene) if night else None
-    ask = NEXT.format(when=when[0].lower() + when[1:], place=place["name"], about=place["about"], today=today, name=name, dream=dream["ask"] if dream else "", hand=text) + " " + signs.shape(scene, at)
+    ask = TEXT["NEXT"].format(when=when[0].lower() + when[1:], place=place["name"], about=place["about"], today=today, name=name, dream=dream["ask"] if dream else "", hand=text) + " " + signs.shape(scene, at)
     return {"at": at, "night": night, "dream": dream, "place": place, "head": (f"{dream['told']}\n\n" if dream else "") + f"◇ {when}, {place['name']}", "ask": ask, **more}
 
 
 def sets_out(scene) -> dict:
-    return {"order": REMEMBERS.format(name=scene.actor["name"]), "left": 0}
+    return {"order": TEXT["REMEMBERS"].format(name=scene.actor["name"]), "left": 0}
 
 
 def hour(scene):
@@ -349,9 +320,9 @@ def bell(scene) -> dict:
     now, name, gate = scene.world.now, scene.actor["name"], scene.world.named(scene.land["gate"], "place")
     start = 18 if hour(scene) == "dusk" else 5
     if scene.place["id"] == gate["id"] and now % DAY // HOUR == start:
-        return {"bell": True, "at": now + HOUR, "night": False, "place": gate, "head": "", "ask": LAST.format(name=name, gate=gate["name"].removeprefix("The "))}
+        return {"bell": True, "at": now + HOUR, "night": False, "place": gate, "head": "", "ask": TEXT["LAST"].format(name=name, gate=gate["name"].removeprefix("The "))}
     at = now - now % DAY + start * HOUR
-    return {"bell": True, "at": at + DAY * (at <= now), "night": at <= now or start == 5, "place": gate, "head": f"◇ At {hour(scene)}, {gate['name']}", "ask": BELL.format(bell=hour(scene), name=name, gate=gate["name"].removeprefix("The "), about=gate["about"], trial=scene.land["trial"]["is"], other=mortal.chance.choice(scene.strangers()))}
+    return {"bell": True, "at": at + DAY * (at <= now), "night": at <= now or start == 5, "place": gate, "head": f"◇ At {hour(scene)}, {gate['name']}", "ask": TEXT["BELL"].format(bell=hour(scene), name=name, gate=gate["name"].removeprefix("The "), about=gate["about"], trial=scene.land["trial"]["is"], other=mortal.chance.choice(scene.strangers()))}
 
 
 def _when(scene) -> tuple[int, str]:
@@ -390,7 +361,7 @@ def _echo(scene, who: str, other: str) -> dict | None:
     was = max(mortal.chance.sample(old, min(4, len(old))), key=lambda row: len(row["text"]))  # the longest tells of a deed, and the shortest only that they came or went
     used.append(was["id"])
     told = {"doer": was["doer"], "who": who, "other": other, "ago": LATER.get(ago := (world.now - was["at"]) // DAY, str(ago)), "event": was["text"].rstrip(".") + "."}
-    return {"text": ECHO.format(**told), "behind": ROOTS.format(**{**told, "ago": told["ago"].lower()})}
+    return {"text": TEXT["ECHO"].format(**told), "behind": TEXT["ROOTS"].format(**{**told, "ago": told["ago"].lower()})}
 
 
 def _matter(scene, at: int, strangers: bool = True) -> tuple[str, dict, dict] | None:
@@ -399,23 +370,23 @@ def _matter(scene, at: int, strangers: bool = True) -> tuple[str, dict, dict] | 
     name = one["name"]
     if hunter := danger.hunts(scene):
         foe, new = hunter["who"], hunter["new"]
-        text = HUNTED.format(who=foe["name"], is_=danger.stands(fight.level(foe)), name=name, why=foe["why"].rstrip("."), more="".join(BRINGS.format(new=line, is_=danger.stands(level)) for line, level in new))
-        return HAND.format(matter=text, name=name, record=scene.person(foe, True)), spot, {"threat": {**hunter, "who": foe["id"]}}
+        text = TEXT["HUNTED"].format(who=foe["name"], is_=danger.stands(fight.level(foe)), name=name, why=foe["why"].rstrip("."), more="".join(TEXT["BRINGS"].format(new=line, is_=danger.stands(level)) for line, level in new))
+        return TEXT["HAND"].format(matter=text, name=name, record=scene.person(foe, True)), spot, {"threat": {**hunter, "who": foe["id"]}}
     if (promise := _due(scene, at)) and (who := days.between(world, promise)) and "being" in who["data"]:
         how = mind.HOW[mind.toward(scene, who, "asking")]
-        matter = OWED.format(promise=f"{promise['name']}: {promise['about']}", who=who["name"], how=how)
-        return HAND.format(matter=matter, name=name, record=scene.person(who, True)), spot, {"promise": promise["id"], "who": who["id"]}
+        matter = TEXT["OWED"].format(promise=f"{promise['name']}: {promise['about']}", who=who["name"], how=how)
+        return TEXT["HAND"].format(matter=matter, name=name, record=scene.person(who, True)), spot, {"promise": promise["id"], "who": who["id"]}
     if form := forming.stirs(one, world.bodies):
         return forming.told(one, form), spot, {"form": form, "unasked": True}
     if not scene.out and (hand := purse.drawn(scene, at, strangers)):
-        return HAND.format(name=name, matter=hand["text"], record=""), spot, hand
+        return TEXT["HAND"].format(name=name, matter=hand["text"], record=""), spot, hand
     if not strangers:
         return None
     if sight := heaven.passage(scene, strangers=True):
         return sight, spot, {"sight": sight, "unasked": True}
     first, second = scene.strangers(2)
     called, other = first.partition(",")[0], second.partition(",")[0]
-    tie = TIE.format(name=name, own=_own(scene))
+    tie = TEXT["TIE"].format(name=name, own=_own(scene))
     if hidden.falls(1 / 4) and (meeting := sagas.meet(scene, called, at)):
         more, person = meeting
         if person:
@@ -427,7 +398,7 @@ def _matter(scene, at: int, strangers: bool = True) -> tuple[str, dict, dict] | 
             tie = ""  # that is a deed of theirs already
         more = more or drawn(world, scene.land["house"], other, called, here, town=cities.here(scene).get("name", ""), near=atlas.near(scene))
         record = f"{first}\n{second}"
-    return SEEN.format(name=name, matter=more["text"], tie=tie, record=record), spot, {**more, "unasked": True}
+    return TEXT["SEEN"].format(name=name, matter=more["text"], tie=tie, record=record), spot, {**more, "unasked": True}
 
 
 def go(scene, leap: dict) -> list[dict]:
@@ -469,15 +440,15 @@ def wakes(scene, marks: list[dict], dawn: str = "", *, arrival=False) -> str:
         return text
     today = ["It is the first morning at school." if one["data"].get("school") == day else "",
              tales.morning(scene), great.page(scene), meets.page(scene), *scene.corners()]
-    return MORNING.format(name=one["name"], today=" ".join(filter(None, today)))
+    return TEXT["MORNING"].format(name=one["name"], today=" ".join(filter(None, today)))
 
 
-def left(scene, kind: str, told: dict, comes: str) -> int:
+def left(scene, kind: str, told: dict, comes: str, on_errand: bool) -> int:
     """Only an actual matter or a threat gives an arrival moves of its own."""
     data = scene.party["data"]
     if comes:
         clear(scene)
-        return 0 if great.busy(scene) or scene.leads else moves(scene)
+        return 0 if great.busy(scene) or on_errand else moves(scene)
     if kind == "open":
         return 3 * len(scene.living) if data.get("scene") else 0
     return told.get("left", data.get("scene", 0)) or (moves(scene) if "threat" in data else 0)

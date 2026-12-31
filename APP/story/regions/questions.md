@@ -25,7 +25,7 @@ The stream runs round every obstacle. What would make you stand still? | I learn
 A muddy cup clears if you leave it alone. Which of your troubles needs that much help? | I learn to pour without stirring up the silt. | I leave an old quarrel alone. | I sit through the urge to set things right.
 
 ## Other Ways
-If a stranger could learn only one thing by watching you practise the {way}, what would you show them? | I show the part a beginner could actually use. | I show them where I still go wrong. | I practise the plainest movement until the purpose is clear.
+If a stranger could learn only one thing by watching you practise the {way}, what would you show them? | I show them how to keep their balance against a shove. | I let them catch me with my weight on the wrong foot. | I practise turning on a narrow plank without looking down.
 When the {way} gives you the easier road, whom does it leave behind? | I learn to carry another person with me. | I go back for the slowest traveller. | I test what I can do without taking the easy road.
 Suppose your teacher has mistaken skill for understanding. How would you know? | I try the lesson where the teacher never used it. | I invite a junior to find the fault. | I work until I can say where the lesson stops being true.
 You have been asked to do again what cost you most. What will you keep for yourself? | I find another way to do the work. | I say what I cannot give a second time. | I practise stopping before I am spent.

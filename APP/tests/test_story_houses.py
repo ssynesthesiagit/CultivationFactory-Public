@@ -1,5 +1,5 @@
 import pytest
-from story import nearby, arts, caves, danger, days, doors, gm, great, halls, libraries, manuals, mind, mortal, pace, purse, sect, slip, standing, table, war
+from story import nearby, arts, book, caves, danger, days, doors, gm, great, halls, libraries, manuals, mind, mortal, pace, purse, sect, slip, standing, table, war
 
 from tests.story_play import pick, LEFT, QI, Sheets, charts, comes, disciple, gathered, play, scene_is, unthreatened
 
@@ -61,6 +61,57 @@ def test_sparring_is_open_and_only_starts_when_asked(play, monkeypatch):
     assert seen["fight"]["match"] and world.bodies.fights[-1][-1]
 
 
+def test_plain_work_takes_its_hours_and_pays_without_a_check(play, monkeypatch):
+    who, world = disciple(play)
+    start = world.now
+    duty = next(row for row in play.game.view(who["party"], who["player"])["standing"]["board"] if row["danger"] == 1)
+    play.act(who, "We arrive.", "NONE", kind="errand", text=duty["title"])
+    move, = gm.Scene(world, who["party"], who["player"]).offered()["choices"]
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
+    seen = play.act(who, "We finish.", "Paid in full.", text=move)
+    assert not seen["standing"]["errand"] and seen["standing"]["merit"] == int(duty["pay"].split()[0])
+    assert world.now == start + duty["hours"] * gm.HOUR and not any(line["kind"] == "roll" for line in seen["lines"])
+
+
+def test_house_help_retries_the_one_check_that_settles_a_duty(play, monkeypatch):
+    for land, title, detail, help, dice in (("empire/bells", "Tie the rope of Ninth Uncle", "Dorje", 0, [1]),
+                                              ("empire", "Stand at the seventh fence until dawn", "breath", 2, [1, 1, 20])):
+        who, world = disciple(play, land=land)
+        one, jobs = world.thing(who["player"]), book.errands(land, "duties")
+        problem = next(line for line in jobs[title]["wrongs"] if detail in line)
+        rows = [dict(jobs[title], wrongs=[problem])] + [row for k, row in jobs.items() if k != title][:2]
+        with world.saving():
+            world.set("work", {land + " duties": [world.now // gm.DAY, rows]})
+            world.change(one["id"], data=one["data"] | {"house": one["data"]["house"] | {"eased": help}})
+        duty = next(row for row in play.game.view(who["party"], who["player"])["standing"]["board"] if row["title"] == title)
+        play.act(who, "We arrive.", "NONE", kind="errand", text=title)
+        here = gm.Scene(world, who["party"], who["player"])
+        work, = here.offered()["choices"]
+        mate = here.actor["data"]["errand"]["mate"]
+        old = world.thing(mate)["hidden"]
+        with monkeypatch.context() as luck:
+            luck.setattr(mortal.chance, "randint", lambda low, high: dice.pop(0) if high == 20 else high)
+            luck.setattr(gm, "records", lambda *_: pytest.fail("a duty called the recorder"))
+            trouble = play.act(who, "The trouble appears.", text=work)
+            assert trouble["standing"]["errand"]["problem"] == problem
+            if help:
+                answer = "I pinch the paper between two fingers as the visitor passes."
+                assert answer in gm.Scene(world, who["party"], who["player"]).offered()["choices"]
+                seen = play.act(who, "The paper catches.", "Back.", text=answer)
+                end = f"{one['name']} succeeded. {standing.of(here)['clerk']} recorded {duty['pay']} for {one['name']} and nothing changed hands."
+            else:
+                answer = "I refuse to let Dorje lose the rest of her voice. I lean inside the bell and press my palms against the bronze, driving my qi against its vibration to silence it before it can ring."
+                seen = play.act(who, "DUTY", "Cultivation | hard | time | nobody | plain | to silence the vibration", "It hums.", "Back.", text=answer)
+                end = f"{one['name']} failed. Nothing changed hands."
+        start = f"{title}. {problem}"
+        events = world.rows("SELECT text FROM event WHERE text LIKE ? ORDER BY id", start + "%")
+        assert [row["text"] for row in events] == [f"{start} “{work}” {one['name']} did the work and found trouble.", f"{start} “{answer}” {end}"]
+        assert world.thing(mate)["hidden"] == old and not world.things("kind='promise'")
+        assert not dice and seen["sect"]["eased"] == 0 and not seen["standing"]["errand"]
+        assert seen["standing"]["merit"] == (int(duty["pay"].split()[0]) if help else 0)
+        assert sum("House help" in line["text"] for line in seen["lines"]) == help
+
+
 def test_a_duty_is_done_with_somebody_and_ends_in_merit(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
@@ -77,19 +128,42 @@ def test_a_duty_is_done_with_somebody_and_ends_in_merit(play, monkeypatch):
     merit = int(duty["pay"].split()[0])
     seen = play.act(who, "The way there.", "TIME | 1 hour\nGO | Baizha", kind="errand", text=duty["title"])
     mate = world.named(seen["standing"]["errand"]["mate"], "person")
-    came = seen["place"]["name"], mate["place"]
-    assert came == (duty["place"], seen["place"]["id"]) and not seen["standing"]["board"]
-    play.act(who, "It comes out.", "TIME | 1 hour", text="I mark the occupied bed with a stick so we can leave it undisturbed.")
-    assert f"Work in progress: {duty['title']}" in gm.Scene(world, who["party"], who["player"]).seen()
-    play.act(who, "It comes to a head.", "TIME | 1 hour")
-    assert not list(pace.entries(gm.Scene(world, who["party"], who["player"]), "I wait at the gate until dawn."))  # on a duty that is part of the work
-    assert f"{mate['name']} has a will of their own" in play.asked[-2]
+    assert (seen["place"]["name"], mate["place"]) == (duty["place"], seen["place"]["id"]) and not seen["standing"]["board"]
+    here = gm.Scene(world, who["party"], who["player"])
+    move, = here.offered()["choices"]
+    wrong = here.actor["data"]["errand"]["wrong"]
+    assert duty["place"] in move and mate["name"] in move and duty["title"].lower() in move.lower() and wrong not in play.asked[-2] and world.now == start
+    assert duty["about"] in here.seen()
+    claim = play.act(who, "Show me the receipt.", text="I already earned the reward. The clerk gives me a gold coin.")
+    assert claim["you"]["coin"] == seen["you"]["coin"] and gm.Scene(world, who["party"], who["player"]).offered()["choices"] == [move]
+    options = here.actor["data"]["errand"]["answers"]
+    assert len(options) == 3
+    with monkeypatch.context() as work:
+        work.setattr(mortal.chance, "randint", lambda low, high: low)
+        trouble = play.act(who, "It comes out.", text=move)
+    assert trouble["standing"]["errand"]["problem"] == trouble["standing"]["errand"]["about"] == wrong
+    here = gm.Scene(world, who["party"], who["player"])
+    assert here.offered()["choices"] == [*options, f"I give up the job “{duty['title']}”."] and world.now == start + duty["hours"] * 60
+    assert not list(pace.entries(here, "I wait at the gate until dawn."))
+    finish, skill = next((deed, skill) for deed, skill in options.items() if skill != "none")
     purse = seen["you"]["coin"]
-    seen = play.act(who, "It is over, and the headman lays two copper in your hand.", "Written down: nine merit.", "TIME | 1 hour\nCOIN | you | +2 CC | a tip")  # a spoken bribe has no value
-    assert f"{mate['name']} are back from {duty['place']}" in play.asked[-2] and seen["you"]["coin"] == purse
-    assert f"+{merit} merit for {duty['title']}" in play.asked[-3]  # the teller receives the actual award
+    with monkeypatch.context() as end:
+        end.setattr(pace, "left", LEFT)
+        end.setattr(mortal.chance, "randint", lambda low, high: high)
+        seen = play.act(who, "DARE", "It is over, and the headman lays two copper in your hand.", "Written down: nine merit.", text=finish)  # a spoken bribe has no value
+    roll, = [line for line in seen["lines"] if line["kind"] == "roll"]
+    name, ability, _ = mortal.able(here.actor, skill)
+    assert roll["data"]["skill"] == (name or ability)
+    assert f"{mate['name']} are back from {duty['place']}" in play.asked[-1] and seen["you"]["coin"] == purse
+    assert f"{mate['name']} has a will of their own" in play.asked[-2]
+    ending = f"“{finish}” {here.actor['name']} succeeded. {standing.of(here)['clerk']} recorded {merit} merit for {here.actor['name']} and nothing changed hands."
+    assert all(prompt.endswith(ending) for prompt in play.asked[-2:])
+    assert world.one("SELECT id FROM event WHERE text=?", f"{duty['title']}. {wrong} {ending}")
     assert any(line["text"].endswith(f"\n\n◇ {seen['clock']}, Merit Hall\n\nWritten down: nine merit.") for line in seen["lines"])
     assert seen["place"]["name"] == "Merit Hall" and world.now == start + duty["hours"] * 60
+    back = gm.Scene(world, who["party"], who["player"])
+    assert back.actor["data"]["deeds"][-1] == {"text": finish, "way": "DARE"}
+    assert pace.free(back) and "the headman lays" not in back.seen()
     assert (seen["standing"]["merit"], gathered(seen), seen["standing"]["errand"]) == (merit, 20, None) and duty["title"] not in str(seen["standing"]["board"])
     seen = play.act(who, "Gu asks for two merit.", "MERIT | you | -2 merit | a lesson", text="I go to Weigh-Lock Market.")
     assert seen["standing"]["merit"] == merit and seen["place"]["in"] == "Baizha"
@@ -195,8 +269,11 @@ def test_a_house_keeps_count_of_what_its_people_do(play, monkeypatch):
 
     def runs(title):  # an errand to its end, with every roll at its best
         head = play.act(who, *told, kind="errand", text=title)["standing"]["errand"]["own"]["head"]
-        for more in ((), (), ("It is over.",)):
-            play.act(who, "Athletics | fair | scratch | nobody | plain | to hold on", told[0], *more, told[1])
+        play.act(who, "DUTY", told[0], text="I do what was asked of me.")
+        finish, quit = gm.Scene(world, who["party"], who["player"]).offered()["choices"]
+        assert title in finish and title in quit
+        seen = play.act(who, told[0], "It is over.", text=finish)
+        assert next(line["data"]["skill"] for line in reversed(seen["lines"]) if line["kind"] == "roll") == "CON"
         return head
 
     # Three turns of duty, and a month is paid

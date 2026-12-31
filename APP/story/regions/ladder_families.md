@@ -28,6 +28,7 @@ House: The Qins hang their bedding above rows of shallow pans. Before dawn they 
 Holds: The mine cook gave their mother the wet sweepings in place of wages. The family learnt to dry them into fine salt prized by cooks on the Ladder.
 Presses: The overseer wants another foot cut from the face before payday. Once the spring breaks through it will wash out the salt beds and leave the family buying their own salt all next year.
 Wants: Yumei offers a year's table salt for someone to knock along the face with her son and mark the thin places before the next shift.
+Gift: Table salt | a year's supply
 
 ## The Black Cuff Lins
 Heitan | 1 6 | body | They crawl under fallen coal to bring miners out.
@@ -46,6 +47,7 @@ House: Split turnips line the walls of their cellar with the cut sides up. The S
 Holds: Their mother found a root sprouting beside a hole that breathes before dawn. Turnips started there keep putting out fresh leaves through an entire underground shift of thirty days.
 Presses: The kin of a buried miner want his shelf sealed with stone tomorrow. The stone will cover the breathing hole and next year's supply of greens will end with the roots now in stock.
 Wants: Xiuhe offers a basket of sprouting roots for help cutting a channel round the shelf so the family can bury their dead in peace.
+Gift: Sprouting roots | a basket from Xiuhe
 
 ## The Bark Coat Wus
 Linbian | 0 4 | body | They dress timber for galleries on the cliff.
@@ -64,6 +66,7 @@ House: The family sit in canvas slings hung from an iron bar over the drop. At m
 Holds: Their aunt carried a wounded guild porter under a broken walkway in a sling made from her skirt. The guild now rents their stretchers with a trained bearer attached.
 Presses: A guild examiner expects Songfu to carry him across the gap tomorrow using both hands. A fall will cost the examiner his life and the family next year's guild work.
 Wants: Qiaoshuang offers a lined climbing sling for someone to cross tonight as her passenger and prove a bearer can safely work with one hand tied.
+Gift: Climbing sling | lined by Qiaoshuang
 
 ## The River Jar Hus
 Hedu | 1 4 | qi | They bring cold river water to mouth dwellers who dislike rain.
@@ -73,6 +76,7 @@ House: A landing runs through the middle of their kitchen. They fill jars from b
 Holds: A thirsty cave tenant showed the family how to keep river water cold for an uphill journey. It pays them in breath crystal for every twelve jars delivered still frozen.
 Presses: The tenant heard a voice in its last drink and refuses another delivery until the Hus remove their guest. They will lose their landing rent by winter and their trade within the year.
 Wants: Jianbo offers two pieces of crystal for finding the family of the drowned speaker by carrying the thawing jar along the river and listening for a greeting.
+Gift: Crystal | two pieces from Jianbo
 
 ## The Tang Mist Combs
 Haiwei | 0 4 | qi | They collect drinking water on ledges above the clouds.
@@ -82,6 +86,7 @@ House: Their beds hang behind a screen of fine brass teeth facing the drop. At d
 Holds: A travelling comb maker paid for lodging with a comb that catches mist on every tooth. The family copied it in brass and sell water by the cup.
 Presses: A water carrier has lit smoky lamps to foul their catch and win back his customers. Another season of oily water will have the family carrying buckets up the cliff for him next year.
 Wants: Meizhu offers a small travelling comb for someone to shelter below the ledge tonight and catch the carrier coming back to trim his lamps.
+Gift: Travelling comb | a small comb from Meizhu
 
 ## The Luo Wind Sleeves
 Fengkou | 0 6 | qi | They keep the wind off porters at exposed bends.
@@ -91,6 +96,7 @@ House: The family sleep behind a double curtain of empty coat sleeves. When the 
 Holds: A porter who lost both arms taught the Luos to fill loose cloth with qi and steer the wind around a load. Caravans hire them at the narrowest bend.
 Presses: A caravan owner says Chengbei blew his missing porter off the path and demands his weight in silver. If the porter stays missing the Luos will spend next year working off the claim.
 Wants: Yinxia offers a cloak that turns a crosswind for help lowering a sling to the shelf where the glove still moves against the wind.
+Gift: Crosswind cloak | a cloak from Yinxia that turns a crosswind
 
 ## The Fang Pelt Knockers
 Muzhai | 0 5 | spirit | They ask winter furs what followed the trappers home.
@@ -100,6 +106,7 @@ House: Furs hang inside the palisade against their bedroom wall. The family knoc
 Holds: Their grandmother learnt from a bear spirit to lend a cured skin her ears for a night. Trappers pay to hear the last sounds that followed them out of the forest.
 Presses: A fur dealer brought in a missing man's catch and wants the skins boiled for glue tonight. If he gets away with killing his partner he will take the rest of the winter crews out alone next year.
 Wants: Shuhui offers a lined bear cloak to someone who brings the dealer past the listening skin in the stolen boots so the watch can hear its answer.
+Gift: Bear cloak | lined for warmth
 
 ## The Bai Silver Washers
 Lingjiao | 0 4 | qi | They find the last silver in spent ore.
@@ -127,6 +134,7 @@ House: The Caos sleep in a row beside the miners' lamp bench. At dusk they shelt
 Holds: Their first keeper walked out of a dark pit with a live coal in his fist. The crews pay his descendants for a light at every change of shift.
 Presses: A thief puts out the lamps to carry the best coal away unseen. The owner has begun docking the family's wages for missing loads and will take their bench within a year.
 Wants: Lihong offers a year's lamp fat for waiting in the dark with a sack of chalk to mark the thief's back as he passes.
+Gift: Lamp fat | a year's supply
 
 ## Deng Apple Hook
 Guaya | 4 4 | body | She picks sour apples from cracks below the galleries.
@@ -136,6 +144,7 @@ House: Deng keeps her bed rolled against the wall so she can practise swinging f
 Holds: She found a tree growing upside down under a lip of rock by following falling blossom. The inn cooks buy every apple she can reach for pickling.
 Presses: Her teacher still charges the cooks for her lodging and now they want cheaper fruit. At the lower price she will be sleeping on a hired hook again next winter.
 Wants: Deng offers a jar of pickled apples for someone to bring the cooks to her door and read her paid rent slip aloud.
+Gift: Pickled apples | a jar from Deng
 
 ## Wei Two Echoes
 Tiesuo | 6 6 | spirit | He locates lost climbing parties by calling their names.
@@ -199,6 +208,7 @@ House: Families bury their dead standing up in salt niches to watch the road. Th
 Holds: Qin Yumei supplies dry salt for practice. Once the dead give permission Xingpei borrows a breath from the niche to lift the whole crust off a face without nicking the skin.
 Presses: A wealthy family paid Xingpei to put a handsome salt mask on their watchman. The lantern bearer keeps mistaking him for Qiu's grandfather. Tomorrow cutters will empty the grandfather's unlit niche for a new customer and Qiu will know who is responsible.
 Wants: Dailan offers a mask cut to fit the wearer to anyone who swaps the masks tonight and makes the bearer ask both watchmen who paid for light.
+Gift: Fitted mask | cut to fit the wearer
 
 ## The Kiln Lip Zhaos
 Heitan | 1 4 | body | They tell smiths when charcoal will heat a chain through.
@@ -217,6 +227,7 @@ House: The Ji press bitter turnips into cakes for mountain inns. Sun Xiuhe suppl
 Holds: Houde can spread his weight across the pressing stone so evenly that even the thinnest slice comes out whole. Innkeepers pay by weight and a tray without broken edges earns another copper.
 Presses: An inn has ordered a hundred cakes. Houde has saved time at meals by eating the crumbs owed to the creature. It drops the stone earlier with every batch. Before the order is filled it will catch his hands underneath.
 Wants: Ruxian offers winter road food to anyone who crawls under the bench with a whole cake and bargains for a warning knock before the stone falls.
+Gift: Winter road food | provisions from Ruxian
 
 ## The Sweet Well Sisters
 Shuangjing | 1 2 | qi | They sell a sweet rinse after the turnip tasting.
@@ -235,6 +246,7 @@ House: Wu Zhengli sends the Fengs any tree trunk that answers a knock before the
 Holds: Rushi can knock on a knot so the being inside answers in plain words at the cut end. Raft masters pay him to settle where each passenger will live before launch.
 Presses: One mast wants to go back uphill because the crew cut away the branches where its tenant slept. Roots are growing through the other logs to hold the raft ashore. By launch day the crew's sleeping huts will be trapped in a new wood.
 Wants: Rushi offers a knot that speaks aloud to anyone who takes the master's axe up the bank and lets the tenant choose replacement branches for the voyage.
+Gift: Talking knot | a knot of timber that speaks aloud
 
 ## The Dust Quilt Lis
 Linbian | 0 1 | qi | They stuff winter bedding with warm sawdust.
@@ -262,6 +274,7 @@ House: Hu Jianbo brings traders' wet boots from the river stalls to dry in the i
 Holds: When Lihuan taps two heels together the boots try to walk the last stretch they shared. A trader who has lost his way in the dark can hire his own boots to guide him.
 Presses: A drowned trader's boots want to reopen his stall and have led every pair in the loft downstairs. The innkeeper barred the door to save his stock. At high tide the boots will push the wall out to reach the river.
 Wants: Jinlu offers boots that know the safe ford to anyone who rents the dead man's patch of shallows for a morning and takes his pair back to work.
+Gift: Ford boots | boots that know the safe ford
 
 ## The Herring Windows
 Haiwei | 1 3 | qi | They hang split fish where the mountain breathes out.
@@ -271,6 +284,7 @@ House: The Mos hang split herring across a hole where the mountain breathes out 
 Holds: Xiuzhu knows the angle at which a single breath dries a herring before a gull can land. Fish merchants pay her to save a late catch before it spoils in the sun.
 Presses: The hole usually asks for fish eyes. Yansheng has been granting permission through a tube to save the eyes for sale. Yesterday the offended mountain sucked in the rack. At dawn Xiuzhu means to ride the next rack inside to ask what went wrong.
 Wants: Xiuzhu offers a season of dried fish to anyone who crawls behind the rack and pulls out the tube while her son is answering for the mountain.
+Gift: Dried fish | a season's supply
 
 ## The Keel Chalk Brothers
 Haiwei | 1 5 | body | They mark seams a caulker can finish before the tide.
@@ -307,6 +321,7 @@ House: The fort pays a sable skin for every wooden face still recognisable after
 Holds: A carved face blinks when the living person who sat for it looks towards home. Families pay Jinshuang to carve absent trappers so they know when to light a lamp for them.
 Presses: Jinshuang carved her brother after the search parties gave him up for dead. His face now blinks hard enough to shake the wall. At noon the guards will turn it into the timber to stop the shaking and cut off his only signal.
 Wants: Jinshuang offers the first sable skin to anyone who climbs onto the outer ledge and blinks back the signals used on climbing ropes until her brother gives his distance.
+Gift: Sable skin | the first skin from Jinshuang
 
 ## The Songs of the Bargain Sleeve
 Lingjiao | 0 3 | body | They rent wide sleeves for private deals in the mule yard.
@@ -316,6 +331,7 @@ House: Mule dealers bargain by touching fingers inside a wide sleeve to hide the
 Holds: Yanchun can steady a shaking hand through the cloth without feeling what the fingers say. Older dealers pay her to keep a tremor from turning a bid for one mule into a bid for ten.
 Presses: Dealers now hire Kuanji to finish sales for frail customers. Yesterday they made him sign away a widow's whole string for the price of one mule. Her sons are coming for his good hand before the market closes.
 Wants: Yanchun offers a sleeve that hides every movement to anyone who makes the dealers repeat the bargain in daylight and return all but one mule.
+Gift: Concealing sleeve | a sleeve that hides movement
 
 ## The Last Bell Dings
 Lingjiao | 3 9 | spirit | They bring stray pack mules back to the silver yards.

@@ -199,7 +199,7 @@ def _money(scene, words):
                 yield Entry("pill", name, cue, f"{cost} {kind['unit']}", closed=closed, value="")
             else:
                 yield Entry("study", name, cue, f"{cost} {kind['unit']}", closed=closed, value=words)
-    if "unit" in (standing.shop(scene) or {}) and purse.place(scene) and (kind or {}).get("unit") != "hours":
+    if standing.counter(scene) and (kind or {}).get("unit") != "hours":
         yield Entry("wish", "Order from the dealer", "order commission dealer find", "a quarter above price, a fifth down", value=words)
 
 
@@ -336,7 +336,7 @@ def _shelves(scene):
 
 
 def _trade(scene):
-    if "unit" not in (shop := standing.shop(scene) or {}) or not purse.place(scene):
+    if not (shop := standing.counter(scene)):
         return
     unit = "merit" if shop["unit"] == "merit" else "CC"
     money = purse.funds(scene, unit)
@@ -380,13 +380,29 @@ def _board(scene):
             yield Entry("challenge", "Challenge the boss", f"{giver['clerk']} challenge boss lead", "one bout for the crew")
 
 
+def _current(scene):
+    """A question for this player, then the work already under way."""
+    if answers := scene.actor["data"].get("reflection"):
+        for answer in answers[1:]:
+            yield Entry("reflect", answer, terms=answers[0], move=answer)
+        yield Entry("rest", "Leave the question open", value="", move="I leave the question open and rest for an hour.")
+    if scene.leads and not standing.deep(scene) and "threat" not in scene.party["data"]:
+        on = scene.leads["data"]["errand"]
+        job, title, mate = on["is"], on["title"], scene.world.thing(on["mate"])["name"]
+        if on["part"] >= standing.ANSWER:
+            moves = on.get("answers") or {f"I finish the job “{title}” as ordered despite the trouble.": "Constitution"}
+            yield Entry("duty", on["wrong"], terms="answer this problem", value=moves | {f"I give up the job “{title}”.": "leave"}, code="DUTY", work=True)
+        else:
+            act = f"hunt {job['name']}" if "beast" in job else f"explore {title}" if "at" in job else title[:1].lower() + title[1:]
+            if job.get("own") == "family":
+                act = f"do what {title} asked"
+            site = "" if "at" in job else f" at {job['place']}"
+            yield Entry("duty", title, terms=job["about"], who=mate, place=job["place"], value={}, code="DUTY", work=True, move=f"I {act} with {mate}{site}.")
+
+
 def _places(scene):
     """Doors and work available here, before the player has said a word."""
     one = scene.actor
-    if answers := one["data"].get("reflection"):
-        for answer in answers[1:]:
-            yield Entry("reflect", answer, move=answer)
-        yield Entry("rest", "I leave the question open and rest for an hour.", move="I leave the question open and rest for an hour.")
     if dao.ripe(one):
         insight = dao.WORDS[dao.nature(one)]
         yield Entry("know", insight, terms="if true, a permanent 1d4 on breakthroughs and a quarter level of attainment", move=f"I put my insight into words. {insight}", work=True)
@@ -474,6 +490,10 @@ def _hands(scene, words):
 
 def _other(scene, words):
     """Local actions with their own conditions, including ones known only by name."""
+    claim = words and re.search(r"\b(already|promoted|passed|earned|inherited|owed|cleared|admitted|permission|granted|gave me|gives me|hands me|paid me|offers me|allows me|tells me|taught me)\b", words, re.I)
+    if claim:
+        yield Entry("assertion", "Claim about a result, rank, gift, payment or permission", terms="state a claim or say what another person does", code="CLAIM",
+                    direct=bool(re.match(r"^(?:I (?:have )?already\b|(?:The |An? )?[\w' -]+ (?:gave|gives|hands|paid|awards|grants|taught) me\b)", words, re.I)))
     if words and "market" not in scene.party["data"] and "threat" not in scene.party["data"]:
         yield from pace.entries(scene, words)
     if not (scene.leads and not standing.deep(scene) or {"market", "threat"} & scene.party["data"].keys()):
@@ -525,16 +545,13 @@ def _other(scene, words):
     for i, cache in enumerate(souls.hidden(scene)):
         if cache["here"]:
             yield Entry("unearth", "Retrieve my cache " + cache["about"], value=cache["id"], code=f"CACHE {i}")
-    if words and re.search(r"\b(already|promoted|passed|earned|inherited|owed|cleared|admitted|permission|granted|gave me|gives me|hands me|paid me|offers me|allows me|tells me|taught me)\b", words, re.I):
-        yield Entry("assertion", "Claim about a result, rank, gift, payment or permission", terms="state a claim or say what another person does", code="CLAIM",
-                    direct=bool(re.match(r"^(?:I (?:have )?already\b|(?:The |An? )?[\w' -]+ (?:gave|gives|hands|paid|awards|grants|taught) me\b)", words, re.I)))
-    elif words and not great.busy(scene):
+    if words and not claim and not great.busy(scene):
         changing = "Leave this matter for something else" if scene.party["data"].get("scene") else "Pursue a new mystery or danger"
         yield Entry("turn", changing, code="TURN")
 
 
 PERSONAL = {"fact", "person", "known", "promise", "plan", "summons", "item", "rite", "board"}
-INTENT = """Which listed move is the player doing now? Answer with its code and only the requested arguments. Use CLAIM for claims of a result. Use NOTHING for conversation, ordinary deeds and inquiries. Use Prices for browsing, including on arrival. A shop visit is separate from buying. Choose a closed move when requested. Use TALK for addressing another player, APPROACH to join them. TURN starts or leaves an adventure."""
+INTENT = """Which listed move is the player doing? Return its code and requested arguments. DUTY performs the work or answers its problem. CLAIM asserts a result. NOTHING is for other deeds, talk or inquiries. Prices means browsing. Choose closed moves when requested. TALK addresses another player, APPROACH joins them. TURN starts or leaves an adventure."""
 
 
 class Picture:
@@ -557,7 +574,9 @@ class Picture:
             self.here.extend(Entry("visit", name, place=name) for name in sorted(spots - taken, key=lambda name: (-len(name), name)))
             if words:
                 self.here[:0] = self._requests(words, town)
-        self.todo = [row for row in (*self.own, *self.here) if row.work and not row.closed]
+        self.current = list(_current(scene))
+        self.todo = [row for row in (*self.current, *self.own, *self.here) if row.work and not row.closed]
+        self.here[:0] = self.current
         for row in (*self.todo, *self.here):
             if not row.closed:
                 row.move = row.suggestion()
@@ -609,16 +628,12 @@ class Picture:
             return state
         awaiting = "; ".join(row.line() for row in self.own if row.kind == "promise" and not row.work)
         work = "\n".join("- " + row.line() for row in self.todo if row.name != deferred)
-        if on := self.scene.actor["data"].get("errand"):
-            work += f"\n- Work in progress: {on['title']}."
         return state + (f"\nOthers owe me: {awaiting}" if awaiting else "") + f"\nSTILL TO DO:\n{work or 'Nothing owed.'}"
 
     def choices(self):
         """Open moves at this place first. A person's name is usable only while in sight."""
         rows = self.available()
-        return ("Here with me: " + (", ".join(self.company) or "nobody in sight") +
-                ("\nAvailable now: " + "; ".join(row.line() for row in rows) if rows else "")
-                + ("\nPassed up last time. Don't repeat these: " + "; ".join(move.removeprefix("I ").rstrip(".") for move in self.unused) if self.unused else ""))
+        return "Here with me: " + (", ".join(self.company) or "nobody in sight") + ("\nAvailable now: " + "; ".join(row.line() for row in rows) if rows else "")
 
     @property
     def company(self):
@@ -627,7 +642,7 @@ class Picture:
     def available(self):
         at = self.place(self.scene.place["name"])
         used = roads._said(self.last_move)
-        open_ = [r for r in self.here if r.name and not r.closed and not r.work and r.kind not in ("person", "turn", "again", "quit")
+        open_ = [r for r in self.here if r.name and not r.closed and not r.work and r.kind not in ("person", "plan", "turn", "again", "quit")
                  and not (used and roads._said(r.name) and roads._said(r.name) <= used)
                  and (r.kind != "visit" or r.place != self.scene.place["name"])
                  and (r.kind != "sleep" or self.scene.world.now % DAY >= 17 * HOUR or used & {"room", "bed", "night", "inn"})
@@ -702,11 +717,13 @@ class Picture:
 
     def directions(self, count, done=""):
         """A settled move leads to actual work. After free play, leave room for a conversation."""
-        if self.here and self.here[0].kind == "reflect":
-            return [("NEXT", r.move, "") for r in self.here[:count]]
         at = self.place(self.scene.place["name"])
-        jobs = sorted(self.todo, key=lambda r: (r.kind != "plan", r.move in self.unused, not r.move, r.place != at))
-        moves = [("NEXT", r.move, r.line()) for r in jobs[:2]]
+        if self.current:
+            return [("NEXT", move, r.name) for r in self.current for move in ((r.move,) if r.move else r.value)][:count]
+        jobs = sorted(self.todo, key=lambda r: (r.kind != "plan", r.move in self.unused, not r.move, r.place != at))[:2]
+        loan = self.scene.actor["data"].get("loan")
+        give = next((r.move for r in self.here if r.kind == "library" and r.move and r.value.startswith("return |")), "") if loan else ""
+        moves = [("NEXT", give if give and r.kind == "promise" and r.value == str(loan["promise"]) else r.move, r.line()) for r in jobs]
         here = [r for r in self.available() if r.move and r.move != self.last_move and not (r.kind == "climb" and pace.called(self.scene))
                 and not (done == r.kind == "quote" and r.place == at)]
         for r in sorted(here, key=lambda r: (r.move in self.unused, r.kind == done)):
@@ -799,6 +816,8 @@ def choose(scene, words, ask, entries, personal=""):
     said -= {term for row in entries if row.kind == "known" and row.name.lower() in words.lower() for term in roads._said(row.name)}
     stealing = {r.value for r in entries if r.kind == "steal"}
     for row in entries:
+        if row.kind == "duty" and words in row.value:
+            return row.command()
         if row.kind == "promise" and row.move and words == row.move:
             return "work", (row.name, row.value)
         if row.kind == "errand" and row.name != scene.place["name"] and not standing.AGREES.search(words) and plain(row.name) not in plain(words):
@@ -828,7 +847,7 @@ def choose(scene, words, ask, entries, personal=""):
     items = "\n".join(f"{key}: {row.line()} · {row.kind if row.name != row.place else 'go there'}" for key, row in choices.items())
     if delves.here(scene):
         items += "\nIn a cave, on means the first untried way. Back goes one room, out goes all the way if possible. Wait or work here means NOTHING."
-    question = f"{personal}\nHere: {scene.place['name']}, {clock_label(scene.world.now)}. {' '.join(scene.last.split()[-75:])}\nNOTHING: Simple speech, a question or an ordinary task. Continue the current business.\n{items}\nWhat they do: {words}\nAnswer:"
+    question = f"{personal}\nHere: {scene.place['name']}, {clock_label(scene.world.now)}. {' '.join(scene.last.split()[-75:])}\nNOTHING: Speech, questions or another action.\n{items}\nWhat they do: {words}\nAnswer:"
     shape = 'root ::= "NOTHING"' + "".join(" | " + json.dumps(k, ensure_ascii=False) + row.args for k, row in choices.items())
     answer = ask(INTENT, question, shape).strip()
     for code, row in choices.items():  # not every storyteller keeps to the shape

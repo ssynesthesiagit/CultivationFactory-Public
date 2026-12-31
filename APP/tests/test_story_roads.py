@@ -21,9 +21,10 @@ def test_a_forbidden_land_keeps_its_price_and_the_way_back(play, monkeypatch):
     assert seen["standing"]["camp"] == one["clan"] and one["law"] not in str(seen)
     join, = seen["standing"]["board"]
     play.act(who, *told, kind="errand", text=join["title"])
-    play.act(who, *told)
-    play.act(who, *told)
-    seen = play.act(who, "It is done.", *told)
+    with monkeypatch.context() as work:
+        work.setattr(mortal.chance, "randint", lambda low, high: low)
+        play.act(who, "DUTY", told[0], text="I do the work to join the camp.")
+    seen = play.act(who, "DUTY", "It is done.", told[0], text="I bring them what they need.")
     assert seen["crew"]["title"] == one["clan"] and seen["standing"]["board"]
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: 20 if (low, high) == (1, 20) else low)
     seen = play.act(who, *told, kind="errand", text=title)
@@ -377,9 +378,8 @@ def test_the_third_sign_and_the_way_down(play, monkeypatch):
     seen = play.act(who, "Down the steps.", "TIME | 1 hour", kind="errand", text=road["title"])
     assert seen["place"]["name"] == road["title"] and world.thing(who["player"])["data"]["errand"]["level"] == layer["level"]
     prize = world.thing(who["player"])["data"]["errand"]["find"]
-    play.act(who, "The first passage.", "TIME | 1 hour")
-    play.act(who, "The last turn.", "TIME | 1 hour")
-    seen = play.act(who, "Out of the dark.", "The way closes.", "TIME | 1 hour")
+    play.act(who, "DUTY", "The first passage.", text="I explore the passage.")
+    seen = play.act(who, "DUTY", "Out of the dark.", "The way closes.", text="I slip past the keeper.")
     assert world.thing(prize)["holder"] == who["player"] and "shut" in world.setting("found")[road["title"]]
     assert "search 0" not in seen["country"]["actions"] and all(one["title"] != road["title"] for one in seen["roads"])
     scene, start = gm.Scene(world, who["party"], who["player"]), world.now

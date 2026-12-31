@@ -412,8 +412,9 @@ def test_whoever_wants_no_sect_wakes_in_a_far_town_and_lives_off_work(play, monk
             assert any("shut to them for good" in asked for asked in play.asked[-3:])  # whoever does it again is told of that, and is not taken to another one
             assert (seen["you"]["trial"], seen["standing"]["errand"]) == ("refused", None) and way["title"] not in str(seen["standing"]["board"])
             continue
-        play.act(who, "It goes on.", "TIME | 1 hour")
-        play.act(who, "It goes on.", "TIME | 1 hour")
+        with monkeypatch.context() as work:
+            work.setattr(mortal.chance, "randint", lambda low, high: low)
+            play.act(who, "DUTY", "It goes on.", text=f"I {way['title']}.")
         one = world.thing(who["player"])
         with world.saving():
             world.change(one["id"], data={**one["data"], "hurt": world.bodies.of(one)["hp"] - 1})
@@ -424,7 +425,7 @@ def test_whoever_wants_no_sect_wakes_in_a_far_town_and_lives_off_work(play, monk
         assert "dying" in world.thing(one["id"])["data"] and seen["standing"]["errand"]  # a story line cannot heal the fall
         play.stage(who, ("HEAL", "you", "the companion binds the wound"))
         assert "dying" not in world.thing(one["id"])["data"]
-        assert play.act(who, "It is over.", "Heat.", "TIME | 1 hour")["you"]["trial"] == "weighing"
+        assert play.act(who, "DUTY", "It is over.", "Heat.", text="I take my teacher's hand.")["you"]["trial"] == "weighing"
     seen = play.ways(who)
     aspect = seen["offer"]["ways"][0]["name"]
     purse, kit = seen["you"]["coin"], seen["offer"]["kits"]["Qi Cultivation"]["option_b"].split("; ")[-1]
@@ -435,9 +436,10 @@ def test_whoever_wants_no_sect_wakes_in_a_far_town_and_lives_off_work(play, monk
     assert coin == purse + mortal.COINS[kit.split()[1]] * int(kit.split()[0])
     job = play.act(who, "Rain.", "TIME | 1 hour")["standing"]["board"][0]
     play.act(who, "The way there.", "TIME | 1 hour", kind="errand", text=job["title"])
-    play.act(who, "It comes out.", "TIME | 1 hour")
-    play.act(who, "It comes to a head.", "TIME | 1 hour")
-    seen = play.act(who, "It is over.", "Paid, and nine merit.", "TIME | 1 hour")
+    with monkeypatch.context() as work:
+        work.setattr(mortal.chance, "randint", lambda low, high: low)
+        play.act(who, "DUTY", "It comes out.", text=f"I {job['title']}.")
+    seen = play.act(who, "DUTY", "It is over.", "Paid, and nine merit.", text="I settle it with the keeper.")
     assert seen["place"]["name"] == town and seen["you"]["coin"] == coin + int(job["pay"].split()[0]) * 100
     assert seen["standing"]["heat"] == job["danger"]
     monkeypatch.setattr(standing, "HUNTED", 0.001)
@@ -560,9 +562,8 @@ def test_a_foundation_shows_itself_and_is_proved_before_it_takes_its_form(play, 
         seen = does("errand", title)
         assert seen["standing"]["errand"]["own"]["head"] and "{" not in play.asked[-2] and seen["standing"]["errand"]["mate"] in seen["standing"]["errand"]["about"]
         falls(die)
-        for more in ((), (), ("It is over.",)):
-            seen = play.act(who, "Athletics | fair | scratch | nobody | plain | to hold on", told[0], *more, told[1])
-        return seen
+        play.act(who, "DUTY", told[0], text="I attempt the proof.")
+        return play.act(who, "DUTY", "Athletics | fair | scratch | nobody | plain | to hold on", told[0], "It is over.", text="I hold on.")
 
     seen = tries(proof["title"], 1)
     assert [left["title"] for left in seen["forming"]["all"][0]["proofs"]] == [other["title"]] and seen["standing"]["errand"] is None
@@ -571,7 +572,7 @@ def test_a_foundation_shows_itself_and_is_proved_before_it_takes_its_form(play, 
         assert forming.proofs(gm.Scene(world, who["party"], who["player"]))[other["title"]]["place"] == f"{other['place']} of Heiquan"  # another town has another one
     seen = tries(other["title"], 20)
     assert seen["place"]["name"] == f"{other['place']} of Baizha"
-    assert seen["forming"]["all"][0]["proved"] and gathered(seen) == 150 and "Iron Oath Skin" in play.asked[-3]
+    assert seen["forming"]["all"][0]["proved"] and gathered(seen) == 150 and "Iron Oath Skin" in play.asked[-2]
     assert [form["named"] for form in does("sleep")["forming"]["all"]] == [True, False]  # with one thing settled the next may come
     mine["level"] = 4
     with world.saving():

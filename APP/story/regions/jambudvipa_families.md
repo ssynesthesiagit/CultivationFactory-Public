@@ -19,6 +19,7 @@ House: Three generations eat at a low stone table half under water. They leave a
 Holds: An aunt discovered that breathing out through a hollow reed under water draws worked gold towards it. Brides pay the family a tenth of whatever they recover.
 Presses: A prince has claimed a gold anklet from their tray as proof that his drowned wife bathed here. His men will spend the year dragging the family channel for her bones.
 Wants: Pulin offers the finder three gold rings to bring his mother before the prince in human shape wearing the other anklet.
+Gift: Gold rings | three from Pulin
 
 ## The Saffron Wheel Sens
 Sudarshana | 0 3 | qi | They paint the laws round city walls on travellers' maps.
@@ -28,6 +29,7 @@ House: The Sens steam maps over supper. When yellow paint falls into the rice th
 Holds: Their first customer paid with a lump of yellow earth from his city gate. Paint made from it flakes off whenever the law there changes.
 Presses: Yesterday the entry fee flaked off every map. The judges say a law heard only in chambers still binds a caravan. They'll seize the yellow earth tomorrow and leave the Sens selling plain cotton next year.
 Wants: Bina offers a map of thirty cities to anyone who gets the crows on the courthouse roof to repeat the new fee before the caravan pays.
+Gift: Map of thirty cities | Bina's map
 
 ## The Bitter Milk Boses
 Kundavana | 0 5 | qi | They feed people coming off long temple fasts.
@@ -46,6 +48,7 @@ House: The family eat in a yard full of upright poles. Each morning they practis
 Holds: Their grandfather cut twelve posts from a tree that followed the sun across the salt flats. Breath against the grain stretches each shadow a hundred paces.
 Presses: Under the little shadow the collector has put up a board saying City Shade. By summer every driver in line will owe a year's gate dues. The Roys must collect.
 Wants: Kanta offers two posts for the desert crossing. Bring the oxen to court at noon. She can draw the shade from under the board with her bad hand.
+Gift: Shade posts | two for the desert crossing
 
 ## The Lotus Seed Naths
 Jalasreni | 1 5 | qi | They plant water gardens for the rich.
@@ -55,6 +58,7 @@ House: The Naths sleep on planks across a tank. Before breakfast each takes a se
 Holds: A river gardener gave their father a lotus that grows to fit the weight laid on its first leaf. Palace cooks pay well for floating supper tables.
 Presses: A noblewoman calls the leaf that took her jewels last night a ferry. If she wins, a year of unpaid crossing dues will cost the Naths their tank.
 Wants: Haru offers six sprouted seeds for a print of the leaf's passengers. Take it to the ditch and see whose feet went home dry.
+Gift: Sprouted seeds | six from Haru
 
 ## The Brass Throat Mitras
 Tasila | 0 6 | qi | They carry lecturers' voices across crowded squares.
@@ -73,6 +77,7 @@ House: At dusk each smith names the blade he worked on. The Devs rub his back wi
 Holds: A fire elemental taught the family to store a day's heat in sesame oil as payment for winter lodging. Street cooks buy the jars before dawn.
 Presses: Two jars burst when the guild sent smiths straight from the fire. A named sword has claimed the hot oil as part of its estate. Tomorrow it takes the cooks to court. A year without sales will close the yard.
 Wants: Biro offers winter oil to anyone who gets the elephants to lift the jar and tell the sword's naming smith whose hands they smell on it.
+Gift: Winter oil | a supply from Biro
 
 ## The Ash Bowl Lahas
 Varanasi | 0 7 | spirit | They divide funeral ashes between quarrelling relatives.
@@ -118,6 +123,7 @@ House: The Bansals kneel in damp sand to beat copper with their palms. When all 
 Holds: Their mother beat a bowl thin enough to float on milk and won the temple order for a hundred each year. Other coppersmiths still buy her rejects.
 Presses: Half the kitchen bowls went missing. Last night the salt carts rang for supper and the hungry followed them outside the dome. The steward wants replacements tomorrow. Another order next year will cost the family its last sheet.
 Wants: Daya offers a nesting set to anyone who rides the salt cart and taps out the supper call where the temple cooks can hear the answer.
+Gift: Nesting bowls | Daya's set of thin bowls
 
 ## The Husk Mat Sils
 Nandigrama | 0 3 | body | They rescue cattle from flooded rice fields.
@@ -136,6 +142,7 @@ House: Lila lives in a shed against the warm side of the kiln. She practises fee
 Holds: Her teacher left her a clay mould that gives each image the warmth of its living model. Travellers buy them to leave with their families when they go abroad.
 Presses: A pilgrim bought Lila's image this morning and keeps dipping it in water to cure his fever. She shivers with each dip and will lose a year's orders if he takes it home.
 Wants: Lila offers to make a pair of warm images for whoever catches the pilgrim at the inn and swaps hers for a brazier.
+Gift: Warm images | two clay figures made by Lila
 
 ## Keshu of the Ford
 Saptasetu | 5 5 | qi | He dries the feet of bridge pilgrims.
@@ -154,6 +161,7 @@ House: Behind the baskets Mira cracks green stones by ear. When she hears a seco
 Holds: She won first pick of the fallen fruit by cracking a hundred stones without bruising a kernel. The oil sellers pay her double for whole ones.
 Presses: Smugglers packed the stones with gold beads from funeral strings. The dead can follow their beads home. At dusk the smugglers will carry the basket through the gate and leave Mira owing a year on the road gang for every ghost admitted.
 Wants: Mira offers a jar of fine oil to a witness who'll ask the dead to name their carrier as she opens the basket at the gate.
+Gift: Fine oil | a jar from Mira
 
 ## Balu Cotton Back
 Godhuli | 6 6 | body | He stands in for absent wrestlers at temple trials.
@@ -190,6 +198,7 @@ House: Dealers register new swords in dead people's names to give them a history
 Holds: Rupa and Giri argue over who looked after the dead master best. Once the sword takes a side it lies quietly in a stranger's hand. Dealers pay for each peaceful night.
 Presses: The Keepers of the Road Seals collect back taxes on registered blades. They have traced a hundred years of purchases to Rupa's previous life. At tomorrow's hearing she will lose everything she owns if she answers to her old name.
 Wants: Giri offers a laughing sword to anyone who gets the blades to testify that they inherited one another and owe the tax themselves.
+Gift: Laughing sword | the sword promised by Giri
 
 ## The Wrong Window
 Chhayapura | 0 2 | qi | They stage plays for people waiting for letters.
@@ -208,6 +217,7 @@ House: The Brood of the Pan keeps scorpions for the fort patrols. The Kotals tea
 Holds: Pori can stop a rising knee with one toe before a startled guard flings a scorpion at his neighbour. The fort pays for each recruit who passes her supper test.
 Presses: Six graduates stood perfectly still while a thief emptied the remedy shop. Their captain has put both teachers outside the shop tonight to catch him. The thief has bought a bow to shoot from across the street.
 Wants: Pori offers a pouch of antidote to anyone who steals the captain's chair during drill and teaches the six when to break ranks and give chase.
+Gift: Antidote | a pouch from Pori
 
 ## Bin Eight's Beauties
 Renuvasin | 0 3 | qi | They take the shine off new eye cups.
@@ -217,6 +227,7 @@ House: At public debates the scholar with the oldest spectacles speaks first. Th
 Holds: Chuni keeps a pinch of grit circling inside a glass cup with his breath. Customers pay for ten years of fine scratches round the rim and a clear view through the middle.
 Presses: An astronomer has won three debates by showing a second sun through a lens Chuni scratched across the middle. His pupils have aimed a burning mirror at the false sun. At noon tomorrow it will set the grit shed alight.
 Wants: Nilu offers the famous spectacles to anyone who swaps lenses with the astronomer during questions and asks him to point out the second sun again.
+Gift: Spectacles | the famous pair from Nilu
 
 ## The Hungry Lid
 Patalakupa | 0 1 | qi | They sell the smell of sweet rice.
@@ -253,6 +264,7 @@ House: Cart cooks sell a boiled hen between the two calls that open and close th
 Holds: An egg cracked into Koli's ladle cooks faster the faster she runs. She charges a shell to deliver it hot to the furthest tent before the second call.
 Presses: A new road has halved the run and left the eggs raw. Camp hands have begun betting on who can swallow the most. Six are sick and the cooks mean to drive Jadu out at tomorrow's market.
 Wants: Koli offers her fastest ladle to anyone who races the short road twice with broth for the sick and shows the cooks how to finish an egg.
+Gift: Fast ladle | Koli's fastest ladle
 
 ## The Quilt Turners
 Kukkutagrama | 0 1 | spirit | They buy the dreams out of old bedding.
@@ -307,6 +319,7 @@ House: Brokers hire three widowers to remember each wedding so a wife can prove 
 Holds: A burnt taste lets Palu see the person who sat opposite him when he first tasted it. Families pay Saru to spoil a dish exactly as the wedding cook did.
 Presses: Palu remembers every wedding except his own. His brothers are dividing the house on the grounds that he never married. The hired witnesses ate outside while Saru cooked. At tomorrow's hearing she will lose the kitchen.
 Wants: Saru offers her copper pan to anyone who burns milk in it as she did on her wedding night and seats Palu opposite her at the hearing.
+Gift: Copper pan | Saru's pan
 
 ## The Late Reds
 Palashapura | 0 1 | body | They knead dye into mourning clothes.
@@ -316,6 +329,7 @@ House: The hillside flowers that give the best red dye open for one morning each
 Holds: Kanu can squeeze enough colour for a yard of cloth from flowers the morning dyers have trodden flat. Late customers pay him in lengths of the cloth they bring.
 Presses: The morning crews now burn the pulp to melt wax for the seals on the city wall. They plan to burn the whole crop at noon this year. The Lodhis will have nothing to sell until next spring.
 Wants: Bela offers her first length of red to anyone who buys the pulp with a promise of cloth and delivers it back dry for the evening fires.
+Gift: Red cloth | the first length dyed by Bela
 
 ## The Puddle Princes
 Somatirtha | 2 3 | qi | They let dry places to stand on wet days.
