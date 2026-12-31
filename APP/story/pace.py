@@ -75,7 +75,9 @@ def entries(scene, words):
     """Rest, a night's lodging, or an actual period of cultivation."""
     from .nearby import Entry
     if not scene.leads and (NIGHT.search(words) or DAWN.search(words) and not 4 * HOUR <= scene.world.now % DAY < 10 * HOUR):
-        bed = "Quiet chamber" if re.search(r"quiet|chamber|undisturbed", words, re.I) else "Private room" if re.search(r"room|inn", words, re.I) else "Common floor" if "floor" in words.lower() else ""
+        choice = re.search(r"\b(quiet chamber|private room|common floor)\b", words, re.I)
+        room = re.search(r"\b(?:at|in|to) (?:an?|the) inn\b|\b(?:rent|book|pay for) a room\b", words, re.I)
+        bed = choice[0].capitalize() if choice else "Private room" if room else ""
         inn = next((name for name, row in inns.near(scene).items() if row["kind"] == "inns" and roads.called(name, words)), "")
         dawn = list(DAWN.finditer(words))
         when = "then" if any(not one["stays"] for one in dawn) else "until" if dawn else ""

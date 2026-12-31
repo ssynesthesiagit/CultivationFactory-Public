@@ -487,8 +487,6 @@ class Table:
                 original, later = said, ""
                 if kind == "you" and not ordeal(scene.actor):
                     text, later = nearby.steps(text)
-                    if plain(text) == plain(scene.actor["data"].get("next", "")):
-                        scene.actor["data"].pop("next", None)
                     if later:
                         said = text
                 if kind == "you" and delves.here(scene) and not ordeal(scene.actor) and not scene.actor["data"].get("dying"):
@@ -516,14 +514,18 @@ class Table:
                 lesson, turns = meant and meant[0] == "morning", meant and meant[0] == "turn"
                 talk = pace.talk(scene, meant[1]) if meant and meant[0] == "talk" else {}
                 duty = meant[1].get(text, "typed") if meant and meant[0] == "duty" else ""
-                if lesson or turns or talk or duty:
+                exchange = meant and meant[0] == "face" and meant[1]
+                if lesson or turns or talk or duty or meant and meant[0] == "face":
                     meant = None
+                if later and not meant:
+                    text = said = original
+                    later = ""
                 if meant and kind == "you":
                     kind, text = meant
                     if kind == "climb" and len(scene.living) > 1:
                         return threading.Thread(target=self._goes, args=(party_id, player_id, text, kind), daemon=True).start()
                 missed = None
-                if threat and kind not in danger.STAYS:  # they get away first, and then do what they wanted
+                if threat and (kind not in danger.STAYS or scene.offered().get("ways", {}).get(said) == "AWAY"):  # they get away first, and then do what they wanted
                     if kind == "travel" and lanes.every(scene.land["key"]) and lanes.follows(scene.land["key"], atlas.how(text)[1]):
                         threat = threat | {"road": atlas.how(text)[0]}
                     leaving = danger.AWAY.format(foe=world.thing(threat["who"])["name"])
@@ -571,56 +573,31 @@ class Table:
                     with world.saving():
                         if meant:
                             self._line(party_id, "you", player_id, original)
-                        if kind in pace.FINISHED:
-                            pace.clear(scene)
-                        if kind in ("travel", "walk", "roam"):
-                            scene.departed = lessons.town(scene)
-                        if kind in ("walk", "vast", "roam", "gather", "track", "fathom") and jungle.barred(scene, ""):
-                            text = jungle.BACK
-                        elif kind in ("visit", "quote"):
-                            welcome = pace.home(scene, text) if kind == "visit" else ""
-                            text = self._act(party_id, scene, "doorway", "visit | " + text) + welcome
-                            if kind == "visit" and re.search(r"\b(board|postings)\b", said, re.I):
-                                scene.marks.extend({"type": "board", "text": r.terms} for r in nearby._board(scene) if r.words == "board" and r.place == scene.place["name"])
-                            if kind == "visit" and scene.place != scene.began:
-                                if when := re.search(rf"\b(?:at|until) ({'|'.join(gm.HOURS)})\b", said, re.I):
-                                    scene.on_time([], "until " + when[1])
-                                elif re.search(r"\b(?:minutes?|hours?)\b", said, re.I):
-                                    scene.on_time([], said)
-                        elif kind == "answer":
-                            scene.on_time([], "10 minutes")
-                        elif kind == "hand":
-                            item, holder = text
-                            scene.hand(scene.marks, item, holder)
-                            if item["holder"] == scene.place["id"]:
-                                kind, text = "answer", f"You pick up {treasures.the(item['name'])}."
-                            else:
-                                text = f"({item['name']} is now with {holder['name']}.)"
-                        elif kind == "work":
-                            text, key = text
-                            scene.on_time([], text.partition(" (by ")[0])
-                            if key:
-                                scene.on_done(scene.marks, key)
-                            text = f"(They finish what they owed: {text}. It is now {clock_label(world.now)}. Show it finished. No extra pay, merit or gifts.)"
-                        elif kind in ("peace", "grove") and meant:
-                            text = self._told_and_marked(party_id, scene, springs.peace if kind == "peace" else groves.use, text)
-                        else:
-                            text = self._act(party_id, scene, kind, text)
-                        if meant and text and kind in ("visit", "travel"):
-                            # Only an explicit command at the destination can be part of the same move.
-                            actions = nearby._trade(scene) if re.search(r"\b(buy|sell)\b", said, re.I) else nearby._entries(veins.meant(scene, said))
-                            for row in actions:
-                                if plain(row.name) == plain(said.rpartition(". ")[2]) or row.kind in said.lower() and row.name.lower() in said.lower():
-                                    price = row.kind == "buy" and standing.unheard(scene, row.name)
-                                    action, item = row.command()
-                                    text += "\n" + (price or self._act(party_id, scene, action, item))
-                                    break
-                            else:
-                                text += "\nNothing more that they want to do there is paid, agreed or done yet."
+                        done = []
+                        while True:
+                            kind, result, onward = self._move(party_id, scene, kind, text, said, meant)
+                            if result:
+                                done.append(result)
+                            if not (onward and meant and later and pace.free(scene)) or "reflection" in scene.actor["data"]:
+                                break
+                            part, rest = nearby.steps(later)
+                            following = nearby.Picture(scene, part).follow(part)
+                            if not following:
+                                break
+                            action, item = following
+                            if action == "buy" and kind in ("visit", "travel") and (price := standing.unheard(scene, item)):
+                                done.append(price)
+                                break
+                            said, later, kind, text = part, rest, action, item
+                            if kind == "cultivate":
+                                text = self._sitting(scene, text, said)
+                        if meant and kind in ("visit", "travel") and done:
+                            done.append("Nothing more that they want to do there is paid, agreed or done yet.")
+                        text = "\n".join(done)
                         if text and (remembered := lessons.remembered(scene)):
                             text += "\n" + remembered
                         if meant and kind not in ("answer", "closed"):
-                            text = f"> {scene.actor['name']}: {said}\n{text}"
+                            text = f"> {scene.actor['name']}: {original if not later else said}\n{text}"
                         if text:  # it has happened, and if nobody answers now, the next passage tells it
                             untold = scene.party["data"]["untold"] = [*untold, [kind, text]]
                             text = "\n".join(told for _, told in untold)
@@ -668,8 +645,6 @@ class Table:
                 with world.saving():
                     if scene.fell == "dead" and scene.actor["state"] != "dead":
                         scene.dies(scene.actor, scene.cause or rolls[0]["stake"])
-                    if later:
-                        scene.actor["data"]["next"] = later
                     if kind == "you":
                         heaven.remember(scene, sight, said)
                     if kind in ("you", "ask", "linger"):
@@ -683,6 +658,8 @@ class Table:
                     data = {"eyes": {}, **({"to": beat["next"]} if "next" in beat else {})}
                     if settled or complete:
                         data["settled"] = True
+                    elif exchange and not (trial.failed(rolls) or beat.get("ends")):
+                        data["exchange"] = True
                     line = self._line(party_id, {"ask": "aside", "look": "look"}.get(kind, "gm"), player_id, passage, data)  # they are the "you" in it, and the others have not read it yet
                     webs.kept(scene.actor).pop("next", None)
                     papers.found(scene)
@@ -695,7 +672,7 @@ class Table:
                         scene.party["data"]["scene"] = pace.left(scene, kind, beat, comes, on_errand)
                         next_ = beat.get("next") or fight.helpless(scene) and next((p["id"] for p in scene.living if p["id"] not in scene.party["data"]["mercy"]), None)
                         owed = scene.party["data"]["unrecorded"] = {"line": line, "who": player_id, "settled": settled,
-                              "next": next_ or player_id, "kind": kind, "complete": complete}
+                              "next": next_ or player_id, "kind": kind, "complete": complete, "later": later}
                     self._keep(scene)
                     self._playing(player_id)
             except Exception as problem:
@@ -801,18 +778,21 @@ class Table:
             question, shape = f"In my way now: {scene.last}\n{trial.OFFER}", dao.shape(("BEAR", "BEND", "GIVE", "DARE"))
         elif owed["next"] == owed["who"] and not (asker or beaten or tried) and (picture.current or waiting or pace.free(scene)):
             directions = picture.directions(4 - waiting, owed["kind"] if owed["settled"] else "")
+            if acted and owed.get("later") and not picture.current:
+                directions = [("NEXT", owed["later"], ""), *directions[:3]]
             fixed = {i: [kind, move] for i, (kind, move, _) in enumerate(directions) if move}
             need = [(kind, detail) for kind, move, detail in directions if not move]
             if not need:
                 return show("\n")
             four = "\n".join(f"{kind} | {detail}" for kind, detail in need)
-            question = f"Write just these moves in the player's own words.\n{four}"
+            question = f"Write just these moves in the player's own words. Do not repeat their last move or the same goal.\n{four}"
             shape = dao.shape([kind for kind, _ in need])
         else:
             counts = scene.party["data"]["scene"] == 1 or bool(tried)
             free = not (asker or beaten or tried or scene.leads or great.busy(scene))
-            if free and not counts and (task := picture.next_move()):
-                first = [["NEXT", task.move]]
+            task = picture.next_move() if free and not counts else None
+            if move := (acted and owed.get("later")) or task and task.move:
+                first = [["NEXT", move]]
             away = next((row.line() for row in picture.todo if row.place and row.place != scene.place["name"] and (not first or row is not task)), "")
             four, shape = dao.four(scene, owed["line"], counts, free, bool(first), away)
             question = gm.OFFER.format(four=four, purse=mortal.coins(one["data"]["coin"])) + (
@@ -822,7 +802,7 @@ class Table:
             show("\n")
         prompt = scene.seen(picture, settled=acted and owed["settled"] and (owed["complete"] or pace.free(scene)))
         if first:
-            question = f"First move already offered: {task.move} Give different moves.\n" + question
+            question = f"First move already offered: {move} Give different moves.\n" + question
         show(self._says(model, gm.PLAYER, [prompt + question], show, heat=0.5, shape=shape) + "\n")  # without the game master's page, or its secrets end up in the choices
 
     def _record(self, party_id: int, model: dict) -> None:
@@ -877,7 +857,7 @@ class Table:
             if used:
                 marks += treasures.spend(scene, used)
             if deed:
-                if not (on or leap or any("hours" in roll for roll in rolls) or world.now != scene.listening):
+                if not (on or leap or world.now != scene.listening):
                     scene.on_time(marks, words if re.search(r"\b(?:wait|stay|spend|work|until|for)\b", words, re.I) else "10 minutes")
                 marks += losses
                 creeds.settle(scene, belief, deed)
@@ -1394,6 +1374,48 @@ class Table:
         then += " Say in a word what each strange thing is for. The rest of the evening is theirs."
         return f"({came}. The scripture: {method['text']} {gm.AWAKES.format(name=name, powers=chr(10).join(powers), then=then, teller=teller)})"
 
+    def _move(self, party_id, scene, kind, text, said, meant):
+        """Settle one game command. A stop leaves the next decision to the player."""
+        scene.missed = False
+        if kind in pace.FINISHED:
+            pace.clear(scene)
+        if kind in ("travel", "walk", "roam"):
+            scene.departed = lessons.town(scene)
+        if kind in ("walk", "vast", "roam", "gather", "track", "fathom") and jungle.barred(scene, ""):
+            return kind, jungle.BACK, False
+        if kind in ("visit", "quote"):
+            dest, welcome = text, pace.home(scene, text) if kind == "visit" else ""
+            text = self._act(party_id, scene, "doorway", "visit | " + text) + welcome
+            if scene.place["name"] != dest:
+                return kind, text, False
+            if kind == "visit" and re.search(r"\b(board|postings)\b", said, re.I):
+                scene.marks.extend({"type": "board", "text": r.terms} for r in nearby._board(scene) if r.words == "board" and r.place == scene.place["name"])
+            if kind == "visit" and scene.place != scene.began:
+                if when := re.search(rf"\b(?:at|until) ({'|'.join(gm.HOURS)})\b", said, re.I):
+                    scene.on_time([], "until " + when[1])
+                elif re.search(r"\b(?:minutes?|hours?)\b", said, re.I):
+                    scene.on_time([], said)
+        elif kind == "answer":
+            scene.on_time([], "10 minutes")
+        elif kind == "hand":
+            item, holder = text
+            scene.hand(scene.marks, item, holder)
+            if item["holder"] == scene.place["id"]:
+                kind, text = "answer", f"You pick up {treasures.the(item['name'])}."
+            else:
+                text = f"({item['name']} is now with {holder['name']}.)"
+        elif kind == "work":
+            text, key = text
+            scene.on_time([], text.partition(" (by ")[0])
+            if key:
+                scene.on_done(scene.marks, key)
+            text = f"(They finish what they owed: {text}. It is now {clock_label(self.world.now)}. Show it finished. No extra pay, merit or gifts.)"
+        elif kind in ("peace", "grove") and meant:
+            text = self._told_and_marked(party_id, scene, springs.peace if kind == "peace" else groves.use, text)
+        else:
+            text = self._act(party_id, scene, kind, text)
+        return kind, text, text and kind not in ("quote", "closed", "gate", "assertion") and not (scene.fell or scene.stopped or scene.missed)
+
     def _act(self, party_id, scene, kind, text):
         if does := NO_CHOICE.get(kind):
             return self._told_and_marked(party_id, scene, does)
@@ -1496,6 +1518,7 @@ class Table:
     def _rolled(self, party_id: int, scene: gm.Scene, does, *asked) -> str:
         roll, text = self._told_and_marked(party_id, scene, does, *asked)
         if roll:
+            scene.missed = not roll["passed"]
             self._line(party_id, "roll", scene.actor["id"], roll["text"], roll)
         return text
 

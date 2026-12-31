@@ -1,6 +1,6 @@
 """Things worth stopping for."""
 import json
-from story import atlas, gm, lessons, manuals, mortal, papers, tongues, webs, writing
+from story import atlas, book, gm, inns, lessons, manuals, mortal, pace, papers, purse, tongues, webs, writing
 from story.world import DAY, HOUR
 from tests.story_play import selected, disciple, play
 
@@ -126,3 +126,27 @@ def test_encounters_have_a_place_time_and_gift(play, monkeypatch):
             assert town in atlas.towns(land) and row["when"] in hours
             one["data"]["practised"] = {}
             assert lessons.receive(scene, name, []), name
+
+
+def test_sleep_in_place_or_choose_lodging(play):
+    who, world = disciple(play, land="jambudvipa", coin=100)
+    scene = _scene(world, who)
+    words = "I curl up in the free corner on the first floor and sleep until morning to recover"
+    assert next(pace.entries(scene, words)).value == " |  | until"
+    assert not next(pace.entries(scene, "I sleep quietly in my room.")).terms
+    for bed in ("Common floor", "Private room", "Quiet chamber"):
+        assert next(pace.entries(scene, f"I sleep on the {bed.lower()} until dawn.")).terms == bed
+    with world.saving():
+        scene.on_go([], inns.lodging(scene)["name"])
+        cash = scene.actor["data"]["coin"]
+        purse.sleep(scene, [], "")
+        assert scene.actor["data"]["coin"] == cash
+        price = purse.beds(scene)["Common floor"]
+        purse.sleep(scene, [], "Common floor")
+        assert scene.actor["data"]["coin"] == cash - price
+
+
+def test_two_heels_is_a_short_demonstration():
+    _, truth, lesson = next(row for row in book.lessons() if row[0] == "Two Heels")
+    assert "Two days" in truth
+    assert "ten minutes" in lesson and "days" not in lesson

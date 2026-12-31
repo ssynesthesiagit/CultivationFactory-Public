@@ -682,28 +682,25 @@ def test_a_night_at_an_inn_a_shop_and_a_roof_of_ones_own(play, monkeypatch):
     assert play.act(who, "Morning.", kind="sleep", text="")["you"]["coin"] == seen["you"]["coin"]
     cash = view()["you"]["coin"]
     seen = play.act(who, "YES", "Morning.", text=f"I go to {inn['name']} and take a private room for the night. In the morning I go to {shop['name']}.")
-    # A second destination stays in the player's hands until they choose it.
-    next_move = world.thing(who["player"])["data"]["next"]
-    assert next_move == f"I go to {shop['name']}." and seen["place"]["name"] == inn["name"]
-    assert seen["you"]["coin"] < cash and world.now % 1440 < 10 * 60 and "a private room for" in play.tellings[-1]
-    seen = play.act(who, "The shop opens.", text=next_move)
+    # A named next destination is reached in the same move, after the night is paid.
     assert seen["place"]["name"] == shop["name"] and "steps into " + shop["name"] in play.tellings[-1]
+    assert seen["you"]["coin"] < cash and world.now % 1440 < 10 * 60 and "a private room for" in play.tellings[-1]
     assert "next" not in world.thing(who["player"])["data"]
     pill, sat = next(row["name"] for row in seen["standing"]["shelf"] if row["cost"]["can"]), seen["you"]["sat"]
     cash = act("visit | " + home["name"])["you"]["coin"]
     seen = play.act(who, "The sale is done.", text=f"I go to {shop['name']}, buy {pill} and then I cultivate for two hours.")
     told = play.tellings[-1][play.tellings[-1].rindex("> "):]
-    assert told.index("steps into " + shop["name"]) < told.index("bought") and seen["you"]["sat"] == sat
-    next_move = world.thing(who["player"])["data"]["next"]
-    assert next_move == "I cultivate for two hours."
-    seen = play.act(who, "YES", "Evening.", text=next_move)
-    assert "cultivated for 2 hours" in play.tellings[-1] and seen["you"]["sat"] != sat
+    assert told.index("steps into " + shop["name"]) < told.index("bought") < told.index("cultivated for 2 hours")
+    assert seen["you"]["sat"] != sat and "next" not in world.thing(who["player"])["data"]
     act("visit | " + home["name"])
     with world.saving():
         world.change(who["player"], data=world.thing(who["player"])["data"] | {"coin": 5 * (cash - seen["you"]["coin"])})
     held = view()["you"]
-    seen = play.act(who, "They name the price.", text=f"I go to {shop['name']} and buy {pill}.")  # dear for them now, and they have not heard what it costs
+    seen = play.act(who, f"They name the price of {pill}.", text=f"I go to {shop['name']} and buy {pill}, then go home.")  # dear for them now, and they have not heard what it costs
     assert seen["you"]["coin"] == held["coin"] and "has not bought it yet" in play.tellings[-1]
+    seen = play.act(who, "The key turns.", text="I buy it, then go home.")
+    assert seen["you"]["coin"] < held["coin"] and seen["place"]["name"] == home["name"]
+    assert "next" not in world.thing(who["player"])["data"]
     new = play.born(land="jambudvipa")  # and somebody who still waits for the trial sells at the counter's price as well
     with world.saving():
         world.learns([new["player"]], coat := treasures.lay(world, treasures.draw(mortal.chance, 1, "wondrous"), new["player"], "jambudvipa"))

@@ -9,11 +9,11 @@ from __future__ import annotations
 import re
 
 from . import houses, beasts, cargo, days, fight, forbidden, lanes, mind, mortal, roads, standing, treasures, walls
-from .world import DAY, HOUR, listed, named
+from .world import DAY, listed, named
 
 EASE = {"fair": 13, "hard": 16, "desperate": 19}
 HARM = {"scratch": (1, 4), "wound": (1, 8), "death": (3, 6)}  # how many dice, and which; whoever does it adds one for each of their levels
-COSTS = (*HARM, "bout", "money", "time", "name")
+COSTS = (*HARM, "money", "miss", "name")
 BODILY = {"Cultivation", "Strength", "Dexterity", "Constitution", "Animal Handling", "Survival", *(name for name, key in mortal.SKILLS.items() if key in ("STR", "DEX"))}  # in these a stronger body counts for more than a quick tongue
 AVENGES = 1 / 2  # how often somebody comes for whoever has killed a beaten one
 HUNTS = 1 / 3  # how often a matter is that somebody who hates the character has come for them
@@ -109,12 +109,9 @@ def rolled(scene, kind: list, threat: dict | None = None, does: str = "") -> tup
     if threat or cost in HARM and foe and not foe["data"].get("lies", 0) > scene.world.now and fight.wills(scene, foe) == 0:
         roll["text"] += f". {foe['name']} goes for {name}"
         return roll, strikes(scene, roll, foe)
-    if cost == "bout" and foe:
-        roll["text"] += f". {foe['name']} puts {name} on the ground"
-        return roll, f"\n({fight.lost(scene, scene.marks, foe, True)})"
     risk = scene.leads and scene.leads["data"]["errand"]["is"].get("danger", 0) >= 3
     if cost in HARM and not (far or foe or risk or cost == "death" and ease == "desperate"):
-        roll.update(hours=1, text=roll["text"] + ". The setback costs an hour")
+        return roll, ""
     elif cost in HARM or far:
         dice, sides = HARM.get(cost, HARM["scratch"])
         _hurt(scene, roll, far and roads.harm(far, one) or f"{dice + (fight.level(foe) if foe else 0)}d{sides}")
@@ -123,10 +120,7 @@ def rolled(scene, kind: list, threat: dict | None = None, does: str = "") -> tup
         lost = -(-coin * mortal.chance.randint(20, 60) // 100)
         scene.on_coin(scene.marks, name, f"-{lost} CC", "for nothing")
         roll["text"] += f". It costs {name} {mortal.coins(lost)}"
-    elif cost == "time":
-        roll["hours"] = mortal.chance.randint(2, 6)
-        roll["text"] += f". It costs {name} {roll['hours']} hours"
-    elif minds := [foe] if foe else [each for each in scene.people() if named(each["name"], scene.last)]:
+    elif cost == "name" and (minds := [foe] if foe else [each for each in scene.people() if named(each["name"], scene.last)]):
         roll.update(minds=[each["id"] for each in minds], why=f"saw them fail at this: {stake}")
         roll["text"] += f". {listed(minds)} {'thinks' if len(minds) == 1 else 'think'} less of {name} for it"
     return roll, ""
@@ -148,8 +142,6 @@ def booked(scene, roll: dict) -> None:
         scene.marks.append(treasures.gone(scene.world, scene.world.thing(roll["gives"])))
     if "stills" in roll:
         beasts.stills(scene.world, roll["stills"])
-    if "hours" in roll:
-        scene.world.set("clock", scene.world.now + roll["hours"] * HOUR)
     for one in roll.get("minds", ()):
         scene.world.feels(one, scene.actor["id"], -1, roll["why"])
 

@@ -101,7 +101,7 @@ def test_house_help_retries_the_one_check_that_settles_a_duty(play, monkeypatch)
                 end = f"{one['name']} succeeded. {standing.of(here)['clerk']} recorded {duty['pay']} for {one['name']} and nothing changed hands."
             else:
                 answer = "I refuse to let Dorje lose the rest of her voice. I lean inside the bell and press my palms against the bronze, driving my qi against its vibration to silence it before it can ring."
-                seen = play.act(who, "DUTY", "Cultivation | hard | time | nobody | plain | to silence the vibration", "It hums.", "Back.", text=answer)
+                seen = play.act(who, "DUTY", "Cultivation | hard | miss | nobody | plain | to silence the vibration", "It hums.", "Back.", text=answer)
                 end = f"{one['name']} failed. Nothing changed hands."
         start = f"{title}. {problem}"
         events = world.rows("SELECT text FROM event WHERE text LIKE ? ORDER BY id", start + "%")
