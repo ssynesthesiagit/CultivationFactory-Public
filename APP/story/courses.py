@@ -16,8 +16,10 @@ TALK = ("{name} has begun looking for help among the pupils.",
         "The pupils who took on work for {name} have come to the last and hardest part.")
 PLAN = " Secret: {name} has reached the {step} of these three steps. {year} If it comes up, tell just what the pupils can see of this step, never the plan."
 ASKS = re.compile(r"\?|\b(ask|tell|talk|speak|before|about|past|teachers)\b", re.I)
-CLASS = """(At {place}, {teacher} teaches {title} through one exercise. {truth}
-{lesson} {name} finished the class and the exercise in two hours. Show the result in one short paragraph. They learned {gives}. It is {when}.)"""
+CLASS = """At {place}, {teacher} teaches {title}. {name} is "you". You finished the exercise in two hours and earned one merit. It is {when}.
+{lesson}
+You learned {gives}. In one short paragraph show the result and let {teacher} bring home the point in their own words.
+The point of the lesson: {truth}"""
 
 
 @lru_cache(maxsize=None)

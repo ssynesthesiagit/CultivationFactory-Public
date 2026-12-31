@@ -28,6 +28,7 @@ House: The family sleep round a fire small enough to cover with a bowl. Each mor
 Holds: A kiln collapsed on their wedding night. They took in the one flame that crawled out and it eats the heat left in clay for a year after firing.
 Presses: The Jar Makers have doubled the firing. The flame has grown big enough to lick the rafters and by next year will need a house of its own.
 Wants: Find an island with a cold hearth and a family willing to adopt half a fire. Take six cold jars for the voyage home.
+Gift: Cold jars | six for the voyage home
 
 ## The Kels of the Last Oven
 Long Oven | 0 6 | body | They carry dough across the widening split.
@@ -109,6 +110,7 @@ House: Three baskets hang from one beam over a fourth sunk in the deck. The fami
 Holds: Born on a rolling fish boat, the twins learnt to feel equal weights through their toes. They divide a moving catch three ways faster than a collector can count it.
 Presses: The three fleets each want first pick while the fish still jump. Unless somebody settles the order the Six Boats will hire three separate sorters next season.
 Wants: Get the collectors to bid for last pick with the right to take the overflow. The twins offer everything in the fourth basket tonight.
+Gift: Fourth basket | the twins' share of tonight's catch
 
 ## The Chos of the Inside Hem
 High Rain | 1 8 | qi | They take the last gust out of used storm cloth.
@@ -118,6 +120,7 @@ House: The beds stand on the ceiling above a floor of stretched cloth. At dusk t
 Holds: Their mother unpicked a storm sail in a shut room and survived by breathing through the seam. Her stitch lets wind out one warm breath at a time.
 Presses: The Sisters of Rain have stopped sending cloth until the abbess returns. A year on the wind left in the floor will leave the family sleeping on boards.
 Wants: Trace the inland flight by the patches of warm grass and bring back the pocket lining. The Chos offer a sail that will breathe through a calm.
+Gift: Breathing sail | the sail the Chos promised for a calm
 
 ## The Dens of the Far Fire
 Easting | 0 7 | spirit | They count ships that sail beyond the last light.
@@ -127,6 +130,7 @@ House: A row of little lamps burns along the breakfast table. When a ship comes 
 Holds: A lookout died tending their kitchen fire. Ever since, a coal from that hearth leans towards any ship whose crew have shared a hot meal there.
 Presses: The Lookouts blame the Dens for the dark watch fire. Without permission to feed departing crews they will lose sight of the whole eastern road within a year.
 Wants: Take a hot meal to the watch boat still lying offshore and see which lamp bends. The Dens offer a coal for the voyage east.
+Gift: Hearth coal | a coal from the Dens for the voyage east
 
 ## Yara Min
 Spare Rock | 5 5 | body | She swims the boat round the rock before breakfast.
@@ -181,6 +185,7 @@ House: He works in a pit below the line of lightning strikes. Customers lie on t
 Holds: A lightning strike fused his first two lenses together. By feeding qi into the join he can show distance and depth to a watcher with a single eye.
 Presses: The Lens House wants him to grind the crack out of its best glass. If he refuses he loses his pit and a year's work already buried there.
 Wants: Bring a sailor who has seen the ship today to look through both halves separately. He offers the lens that shows the safer course.
+Gift: Pilot's lens | the lens that shows the safer course
 
 ## The Masts of the Low Table
 Toll Island | 1 3 | body | They take a second mast down at sea.
@@ -190,6 +195,7 @@ House: The escorts called Safe Conduct charge ships by the mast because a ship w
 Holds: Selri can catch a falling spar on her head and walk it aft while the ship pitches. Captains pay her a share of the toll they save by sailing through with one mast.
 Presses: Pato promised to race the escort and drilled a new socket through the dinner table so he could raise sail quickly. He drilled right through the hull. Every roll widens the leak and by supper the ship will sink.
 Wants: Selri offers the gold from Pato's false tooth to anyone who goes under the ship and bolts a dinner plate over the hole before the race.
+Gift: Tooth gold | gold from Pato's false tooth
 
 ## The Ransom Bakers
 Kindly Bay | 0 2 | qi | They bid for captured flour by smell.
@@ -199,6 +205,7 @@ House: The Open Hands fleet auctions captured goods and lets crews buy back supp
 Holds: Ena can raise a little loaf in her closed fist before the auctioneer finishes calling the price. Buyers pay her to find out which sacks took salt water in the fight.
 Presses: Doro sold the pirates the course of his own ship. Now his old crew have come to buy breakfast and he feeds them on credit out of shame. By the next sailing he will owe the fleet a lifetime of work.
 Wants: Ena offers enough dough to start a bakery to anyone who auctions her baking lesson aboard the captured ship and buys back the crew's flour with the proceeds.
+Gift: Bread dough | enough to start a bakery
 
 ## The Borrowed Aunties
 Split Cape | 2 4 | spirit | They remember the crews behind a captain's good name.
@@ -208,6 +215,7 @@ House: The sisters who rule Three Flags lend whole crews to captains with a good
 Holds: A shell laid against a scar repeats the cry that went up when the wound was fresh. Nesi can tell a captain who actually stood on a burning deck from one who bought the story.
 Presses: Kala lent their late mother's name to two captains so both could borrow crews. Both crews now call that name for help through Nesi's shells. At the next high tide she will drown in bed hearing two ships go down.
 Wants: Kala offers the shell that answers to anyone who teaches the homebound sailors to call their own captains by the names they used in a gale.
+Gift: Answering shell | Kala's shell that repeats a cry
 
 ## The Pocket of Morning
 Hook Roads | 1 5 | qi | They bring up the air over a wreck's breakfast table.
@@ -235,6 +243,7 @@ House: Huge waves leave valuable lumps of whale amber high on the cliffs. The Wa
 Holds: Keri can cling to greasy stone by her bare knees even upside down. Perfume merchants pay her to reach the amber lodged under ledges where a climber cannot get a handhold.
 Presses: Buyers have started climbing to get the best lumps first. Banu cut the safety rope in half so he and Keri could race them on separate ledges. The next wake will cover both ledges before either can climb clear.
 Wants: Keri offers all the amber above the old high water mark to anyone who climbs past the buyers and drops a full length rope to the couple.
+Gift: Beach amber | gathered above the old high water mark
 
 ## The Patch of Inland Rain
 Narrow Gate | 0 2 | qi | They wash salt out of farmers' deeds.
@@ -244,6 +253,7 @@ House: The Red Sashes seize land deeds from tax ships and trade them back to far
 Holds: Mela draws fresh rain from a wet sleeve one drop at a time. Farmers pay her to soften a deed without washing away the ink that marks where one family's field ends.
 Presses: Rui taught the tax men to wrap deeds in red silk. The latest batch has bled dye across every boundary. When the survey boat arrives tomorrow the quay builders will claim the whole village as waterfront unless someone can mark the fields.
 Wants: Rui offers a silk coat to anyone who brings the old crew ashore to walk the furrows they dug before they went to sea and show the surveyor each boundary.
+Gift: Silk coat | a coat from Rui
 
 ## The Street With a Rudder
 Old Hulls | 3 9 | qi | They steer prizes into the breakers' yard.

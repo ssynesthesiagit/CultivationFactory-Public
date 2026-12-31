@@ -5,7 +5,7 @@ from functools import lru_cache
 import random
 import re
 
-from . import atlas, days, families, fight, houses, jungle, manuals, masterworks, mortal, roads, sect, slips, treasures
+from . import atlas, days, families, houses, jungle, manuals, masterworks, mortal, roads, sect, slips, treasures
 from .world import DAY, DEEP, clock_label
 
 ROOM = """{title}, {owner}, in {town}. Keeper: {keeper}. For a stranger: {terms}
@@ -485,17 +485,12 @@ def act(scene, marks, chosen):
         roll, result = manuals.read(scene, marks, item)
         return roll, f"On floor {floor} of {title}: {lib['floors'][floor - 1]} {result}"
     if action == "take":
-        roll = mortal.staked(mortal.check(one, manuals.best(one, ("Sleight of Hand", "Stealth")), roads.hard(lib["level"], one)), f"to steal {name}")
+        from . import standing
+        roll = standing.theft(scene, marks, name, title, keeper, lib["level"], _own(one, lib))
         if not roll["passed"]:
-            if _own(one, lib):
-                sect.fault(one, marks, f"tried to steal {name}", 3)
             data.get("admitted", {}).pop(title, None)
-            if who := roads._same(world, "person", lib["land"], keeper):
-                world.feels(who["id"], one["id"], -3, f"tried to steal {name}")
             scene.on_go(marks, lib["town"])
             return roll, f"({keeper} caught {one['name']} trying to steal {name} and put them out empty-handed.)"
-        hunter = scene.stranger(f"sent by {title} to recover {name}", lib["level"], 36, seeks=world.now + DAY)
-        world.feels(hunter["id"], one["id"], fight.SWORN, f"seeks the stolen {name} for {title}")
     if action == "reserve":
         from . import purse
         own = _own(one, lib)

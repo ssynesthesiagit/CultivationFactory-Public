@@ -64,6 +64,7 @@ House: Couples pitch their tents inside a circle of stools. The family sit down 
 Holds: A drover taught them to feel the first calf's hide in a tent seam. They can prove which tent either spouse may take away.
 Presses: A witness wants a camel for every day he stays away. By the next winter camp Seli will have spent every beast she brought into marriage.
 Wants: Bring the witness back and hear both spouses before he speaks. Yal offers his own tent if they can settle who keeps the herd.
+Gift: Yal's tent | the tent Yal offered
 
 ## The Bowl Menders
 Hara | 1 8 | qi | They buy the pieces after a failed tribulation.
@@ -100,6 +101,7 @@ House: Water beads on the lower face of every mat at night. The weavers roll the
 Holds: Their mother followed a line of wet rushes across bare sand. Her weave still draws a mouthful a night wherever the buried lake runs close.
 Presses: A horde holds the cutting ground. By the next move the old mats will have split and the camp will buy its water from a court.
 Wants: Walk beside Ket with a rolled mat to shield the cutters from sight. He offers a mat that will find the lake again.
+Gift: Lake mat | a mat that finds the lake again
 
 ## The Sen Heelers
 Needle Rock | 2 9 | spirit | They nurse readers who dig in their sleep.
@@ -109,6 +111,7 @@ House: Each bed stands in a tray of fine red gravel. At sunrise the family copy 
 Holds: Their first patient traced a buried street with his heels. The family learnt to read those marks and sell the position of empty houses to diggers.
 Presses: The marshal wants the tracks of every reader who has crossed the paving. If she takes the beds the old people will sleep on open ground.
 Wants: Carry a tray level to a reader outside the clan for a second opinion. Veya offers the plan of a buried courtyard.
+Gift: Courtyard plan | Veya's plan of a buried courtyard
 
 ## The Linen Burners
 The Lime Pits | 0 6 | qi | They clean the cloth that comes off hired bodies.
@@ -172,6 +175,7 @@ House: Mevi eats beside the door at delivery time. Every morning a dead porter d
 Holds: Her husband taught her to draw the ache out of a carrying pole into warm oil. Keepers pay her to make worn shoulders last.
 Presses: The court wants the old poles burnt before the next count. Once the short pole goes Mevi will have no proof of a second hire.
 Wants: Exchange the short pole for a straight one and watch which shoulder drops. Mevi offers the oil and her husband's first lease.
+Gift: Oil and lease | Mevi's oil and her husband's first lease
 
 ## Jaro Udin
 Golden Forge | 8 8 | body | He fits felt collars to the fallen.
@@ -217,6 +221,7 @@ House: The Court of Weights pays funeral bills and puts the dead to hauling salt
 Holds: The heel of a pole remembers its owner's first stride and marks off a mile after enough steps of that length. Families pay to prove when the court must release a relative.
 Presses: Rumi cut his father's pole short so the old man could take little steps and spend longer passing home. His knees have worn through before the miles ran out. Tomorrow the keepers will put him on his hands to finish.
 Wants: Ala offers boots fitted for a long march to anyone who loads the front door on a cart and walks beside her brother so he can finish his visit in full strides.
+Gift: Marching boots | fitted for a long march
 
 ## The Lamps at Knee Height
 Lamp Pass | 0 1 | qi | They light the way for pilgrims who crawl.
@@ -244,6 +249,7 @@ House: The Sen Clan pays spring finders one cup in ten from each new source. Whe
 Holds: Vela can suck air through her brass lip ring and draw water up the narrowest crack. Spring finders hire her to fill their cups without paying a crew to uncover an entire street.
 Presses: Every draw pulls mortar from a house Koro recognises as his family's old home. A wagon wheel has sunk to its hub above it. The morning caravan will drive the roof down on the spring and bury the water for good.
 Wants: Vela offers the first cup of clear water to anyone who climbs down the chimney and knocks out the old drain plug so the spring can escape sideways.
+Gift: Clear water | the first cup from Vela
 
 ## The Fine Riders
 Saddle Gap | 1 2 | body | They put a day's good manners on a seized horse.
@@ -271,6 +277,7 @@ House: The Block Crews float slabs of salt across pink brine on hide rafts. The 
 Holds: Uli can hold the edges of a leak dry and open like an eye while Rena sews round it. Cutters pay extra to have repairs done afloat without unloading a heavy slab.
 Presses: Uli patched a raft with a burial hide Rena promised a poor cutter. The man died yesterday. His name is rising through the patch a letter at a time. By dusk the hide will fold round his body and drag the crew under.
 Wants: Rena offers a block of clean salt to anyone who floats a fresh hide under the load and lifts the named one off whole for the burial.
+Gift: Clean salt | a block from Rena
 
 ## The Downhill Fare
 The Low Steps | 1 6 | body | They carry worn out porters down to drink.
@@ -298,6 +305,7 @@ House: Hunters hire a folding pen and a dinner bell from the Pen Owners. The Ave
 Holds: Jori can close her hand on a ringing bell and keep the sound inside her fist until she opens it. Hunters hire her to stop the dinner call when prey comes near the cooks.
 Presses: Jori let the last catch escape and it hunts by ear. She has held the dinner bell shut since it turned towards camp. Her hand is swelling. When the hungry cooks shake it open at dusk the beast will charge straight at them.
 Wants: Telu offers his share of the meat to anyone who sets the pen round the bell and leads the cooks away before Jori releases the sound.
+Gift: Hunt meat | Telu's share
 
 ## The Graft at the Burn
 Ash Orchard | 3 9 | qi | They save a branch from each struck pear tree.
@@ -316,6 +324,7 @@ House: The Bar Guild buys back iron stamped with a camel even after it crosses t
 Holds: Arun leaves one foot off every camel for his mother to finish. Her tap makes a hoof that turns towards the forge where the bar was made. Distant buyers pay extra for proof of origin.
 Presses: Mother has begun stamping the sign for rest instead of the hoof. A caravan brought back a load nobody would buy. The guild is heating the family anvil to melt her mark out of it before tomorrow's sale.
 Wants: Seli offers a bar that points home to anyone who moves the anvil into shade and asks Mother what she wants for teaching a living hand before the guild pours.
+Gift: Homing bar | an iron bar that points home
 
 ## The Stopper House
 Cloud Comb Peak | 0 2 | qi | They cut wool plugs for flasks of mountain mist.
@@ -325,3 +334,4 @@ House: Isen Tol wrings drinking water from wool hung in the mountain mist. The B
 Holds: Yara can draw the trapped breath under a stopper into her mouth and release it far away. Healers pay double for a flask that opens without a sound near patients the dead might call by name.
 Presses: A dead climber left his name in the flask Yara filled for him. Each night another syllable escapes in her breath. By the next climb she will have spoken his whole name and his dead companions will take her up the peak in his place.
 Wants: Nemi offers a skin of mist water to anyone who carries the flask to the ledge where the climber fell and offers him shade there in exchange for taking back his name.
+Gift: Mist water | a skin from Nemi

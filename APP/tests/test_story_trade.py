@@ -288,9 +288,10 @@ def test_a_crew_takes_you_in_pays_your_share_and_stands_by_the_winner_of_a_bout(
 
     def run(job):
         begun = play.act(who, *told, kind="errand", text=job["title"])
-        play.act(who, *told)
-        play.act(who, *told)
-        return begun["standing"]["errand"]["mate"], play.act(who, "It is over.", *told)
+        with monkeypatch.context() as work:
+            work.setattr(mortal.chance, "randint", lambda low, high: low)
+            play.act(who, "DUTY", told[0], text="I do the job with my crewmate.")
+        return begun["standing"]["errand"]["mate"], play.act(who, "DUTY", "It is over.", told[0], text="I take the matter to the crew.")
 
     _, seen = run(join)
     assert data()["crew"] == {"title": title, "rank": "new hand", "jobs": 0}

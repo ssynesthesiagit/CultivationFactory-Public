@@ -10,6 +10,7 @@ House: Three generations eat over a wide skin stretched across their knees. They
 Holds: Grandfather bought the sweepings of a sect shrine for life. Gold laid on by a senior still holds enough Metal qi to sharpen a knife through a scabbard. Escort captains buy it.
 Presses: The shrine steward has started sending household tablets through with the sweepings to hide his thefts. When the families come to worship at New Year the Zous will hang for melting them down.
 Wants: Fen offers a finger of charged gold to find the steward's buyer and get the missing tablets back onto their shelves before the families arrive.
+Gift: Charged gold | a finger
 
 ## The Pengs of Flat Court
 Bare Board | 1 4 | qi | tutors to candidates who failed once
@@ -46,6 +47,7 @@ House: A jar stands open by each bed. The wine inspector sleeps among them at vi
 Holds: Yu inherited a strain of yeast that draws the bitter poison out of cheap cultivation herbs. Households too poor for a physician bring their own jars to ferment.
 Presses: A sect brewer has bought the hillside spring and diverted the cold water that kept the jars cool. This batch has already spoiled. By next summer the last living yeast will be vinegar.
 Wants: Yu gives a share of the yeast to whoever finds cold cellar space tonight and helps her recall the jars Bo passed yesterday.
+Gift: Yeast | Yu's share of the yeast
 
 ## The Kes at the Fallen Beam
 Three Houses, One Standing | 0 3 | qi | carpenters who take payment in meals
@@ -64,6 +66,7 @@ House: They crawl under the shelves to weed. Grey pollen on a back gets a bow in
 Holds: Their first seed came in a soldier's effects. Smoke from a single leaf steadies the breath of a beginner who has drawn too much Fire qi and cannot stop coughing.
 Presses: A physician pays by weight and wants bigger leaves. Liang knows large leaves put patients to sleep for days. Unless he can prove it the physician will switch growers and the terrace will go for rent.
 Wants: E will supply a year's incense to anyone who brings the physician to see the ward where his new grower's first customers still sleep.
+Gift: Incense | a year's supply
 
 ## The Qins of Pot Row
 Clean Plate | 0 2 | qi | washers of banquet dishes
@@ -82,6 +85,7 @@ House: The lamp stairs divide the house. A porter can pass a sealed gourd up to 
 Holds: Kuo saved the keeper in a gale and won the right to drain the lamp at dawn. The spent oil still carries Fire qi and warms stiff joints through winter.
 Presses: The new keeper says the missing oil feeds false lights along the coast. He has asked for a naval search. By next year the Rens and the widows will be rowing prison barges.
 Wants: Xi offers a winter jar to a sailor who can trace the false lights at low tide before the search exposes her gifts.
+Gift: Winter lamp oil | a jar of spent oil from the Rens
 
 ## The Bais Under the Shears
 Derrick Hollow | 0 5 | qi | makers of lifting slings
@@ -91,6 +95,7 @@ House: Li calls the pull. A visiting master once called it for her. Now the Bais
 Holds: An injured quarryman taught them to drive Earth qi along wet hemp. Their slings can lift a block the size of their cottage and the fellowship rents them by the lift.
 Presses: The foreman wants a stone lifted off a spring before the hands below have dug a drain. The last flood drowned seven. Refusal costs the Bais their workshop when the lease expires this winter.
 Wants: Wen pays a coil of lifting rope for someone to keep the foreman talking above ground while the hands cut a drain tonight.
+Gift: Lifting rope | a coil
 
 ## The Mins in Painted Silk
 Backstage | 0 3 | qi | dressers of travelling actors
@@ -208,6 +213,7 @@ House: Grief can make a cultivator shed sparks. The Lins keep a wet blanket behi
 Holds: Shouan's wife brought a pattern for a folded collar that catches stray Fire qi before it sets mourning clothes alight. Undertakers buy them by the hundred.
 Presses: His wife's brothers have moved their mother away and claim the pattern reverted to them at their sister's death. Without the old woman's testimony the Lins will lose their best trade this year.
 Wants: Shouan offers a fireproof travelling coat to whoever traces his last remittance and brings the mother to give her account of the marriage settlement.
+Gift: Fireproof travelling coat | the coat Shouan offered
 
 ## The Mas of Twin Kettles
 Black and White Inns | 1 4 | qi | night cooks who serve both inns
@@ -235,6 +241,7 @@ House: The Zhais warm a courier's shoes before he arrives. To ask how far he has
 Holds: Their father learnt to pack the heels with reed pith that takes up qi from the rider at rest. A stamp releases it for a running start at a change of horses.
 Presses: A letter has gone missing on Qingfu's stretch. The post inspector is weighing riders against their heel marks tomorrow. Both men face a year in the stocks and the Zhais will lose their warrant.
 Wants: Ruxia offers a fitted pair of courier shoes to anyone who searches the reed beds where Qingfu's horse threw him before the inspector arrives.
+Gift: Courier shoes | a pair fitted by Ruxia
 
 ## The Yins in Copper Aprons
 Sparks Lane | 1 3 | qi | menders of cracked pill pans
@@ -307,6 +314,7 @@ House: The Gus stretch skins on willow hoops across the shop. Speak through the 
 Holds: Their first master taught them to keep a trace of the beast's sight alive with qi. Night watchmen buy owl skins to see the road clearly after dark.
 Presses: A hunter wants them to certify a calfskin sewn to a tiger's head as a whole tiger fit for a senior's cloak. Discovery at the winter hunt will cost the Gus their working hands.
 Wants: Mingzhu will fit a night hood for anyone who can bring the senior's tailor alone to inspect the seam before the hunter returns.
+Gift: Night hood | fitted by Mingzhu
 
 ## Zhu Baosheng
 Bell and Straw | 2 2 | qi | a seller of straw padding for bells
@@ -316,6 +324,7 @@ House: He rents a corner of the bell store and sleeps inside a coil of straw. Hi
 Holds: He learnt by accident that straw steeped in his own qi catches the first strike of a bell. Schools buy it to practise alarm drills without rousing the town.
 Presses: The guild mistress needs a listener inside a cracked bell during tomorrow's full stroke. She has threatened to expose his pretence. The last listener has spent a year learning to walk straight again.
 Wants: Baosheng offers enough straw to silence a courtyard gong for somebody to demonstrate how a shallow dish of water shows where the crack runs.
+Gift: Gong straw | enough to silence a courtyard gong
 
 ## Qiu Manrong
 Tuning | 4 4 | qi | a woman who sets the pitch of school flutes
@@ -325,6 +334,7 @@ House: Manrong trims reeds over the practice room. Through a gap she can hear wh
 Holds: Her teacher left her a bone flute that sounds only when fed a steady stream of qi. Schools pay her to match their practice instruments to its pitch.
 Presses: The examiner brings his own flute tomorrow. Zhaoqiao's daughter cannot sustain the higher note and her father will blame Manrong when the school dismisses her. Next year another tuner will hold the contract.
 Wants: Manrong offers a matched pair of practice flutes to whoever convinces the father to seek a physician's deferment before the trial begins.
+Gift: Practice flutes | a matched pair
 
 ## Wen Jiashu
 Ferry Penny | 3 3 | qi | a passenger who makes every crossing
@@ -343,6 +353,7 @@ House: Shuying sleeps by the freshest wicks. If a flame comes back before the ma
 Holds: An orderly taught her to recover the last Fire qi a dying cultivator spent on a bedside lamp. She sells it in sealed reeds to travellers needing a dry flame.
 Presses: Three families have seen lights after paying for burial and demand that the graves be opened. The order blames her storage shed. By winter she will have lost both shed and licence.
 Wants: Shuying offers six dry flames to someone who will sit with the newest bereaved family tonight and catch the orderly trimming a second wick.
+Gift: Dry flames | six sealed reeds
 
 ## Pan Xilin
 Fever Fence | 1 1 | qi | a convalescent who carries messages through the fence
@@ -370,6 +381,7 @@ House: The Kangs sift sand through a silk ceiling. A magistrate's hour and a pri
 Holds: Their grandfather found a seam of sand that falls at the same rate even under a senior's qi. Schools use it to time trials where candidates can slow ordinary sand.
 Presses: A school has ordered enough for eighty clocks before the examinations. The younger sons have started adding river sand to finish on time. One disputed result will cost the Kangs next year's orders.
 Wants: Yunxia offers a true clock to anyone who will take the middle watch for three nights and help sift the river sand out again.
+Gift: True clock | Yunxia's clock
 
 ## The Fus of Spring Onion Court
 Smell of Onions | 0 4 | qi | cooks for pupils living away from home
@@ -379,6 +391,7 @@ House: The Fus paint each pupil's bowl with the vegetable he hates. A mother can
 Holds: Their mother learnt to draw the heat of a Fire lesson into a pot of onions. The school feeds these onions to pupils whose hands go cold during winter practice.
 Presses: The expelled pupil has joined a gang that means to rob the kitchen on pay night. If he recognises his bowl he may spare the Fus. The school will dismiss them for feeding him.
 Wants: Yaqin offers a winter meal ticket to a stranger who will redeem the spoon from the pawnbroker and carry her confession to the pupil before pay night.
+Gift: Winter meal ticket | the ticket Yaqin offered
 
 ## The Raos of Blue Ribbon Row
 Nosegay | 1 3 | qi | suppliers of flowers for marriage interviews
@@ -388,6 +401,7 @@ House: Cut stems stand in jars labelled with the five phases. The Raos tie flowe
 Holds: A matchmaker left them bulbs that open when fed qi of the right phase. Poor families buy the flowers to test a suitor's claim before spending money on an examiner.
 Presses: Three rejected suitors have compared blue ribbons from jars meant for Fire. They are coming together for a public test. If Bingwen's changes come out the Raos will lose the business by spring.
 Wants: Lianxin offers a tray of bulbs for someone to ask the three brides privately which of them would testify that she asked for the substitution.
+Gift: Bulbs | a tray from Lianxin
 
 ## The Pus of Muddy Stilts
 Stilt End | 0 5 | qi | divers who set house posts
@@ -424,6 +438,7 @@ House: The Mengs march with sacks of flour till hunger bites. They chalk the dis
 Holds: A grain porter taught them to knead qi into millet dough so that a single bun sustains a walker till dusk. Escort companies order them by the mule load.
 Presses: Shuncai walked farther on bean paste because the herb merchant has been selling spent roots. Fifty escorts leave tomorrow carrying the old filling. A hungry company will ruin the Mengs before the next hiring season.
 Wants: Zhaodi offers a week's provisions to a fast runner who can overtake the baggage train and exchange the buns before the escorts join it.
+Gift: Provisions | a week's food
 
 ## The Nie Family Lamp Room
 Lamp Tax | 0 5 | qi | lenders of lamps to examination candidates
@@ -469,6 +484,7 @@ House: Pick up bean curd with chopsticks and the splint comes off. A levy office
 Holds: A fencing captain taught them to set bamboo splints under tension with Wood qi. The splints ease a little each day so a swordsman can practise while the fingers knit.
 Presses: The injured man has challenged Jingsong to a bout as soon as his fingers close round a sword. The captain wants him crippled for good. Within a year one of the two men will be dead.
 Wants: Wenlan offers a case of fitted splints for someone to stand surety for her brother's conduct while she treats the swordsman away from the captain.
+Gift: Splints | a case of fitted splints
 
 ## The Xies by the Bark Heap
 Bark | 0 3 | qi | strippers of medicinal trees
@@ -568,6 +584,7 @@ House: The Wens sit back to back inside one blanket in the ditch market. A custo
 Holds: The extra strips from the empty forts still carry the old commander's seal. Laid edge to edge they give the Wens his full list of winter passes.
 Presses: A contractor buys the strips before they reach the market. Each month he sends the Wens a narrower piece and demands a longer pass. When the last fort's issue runs out he means to put the whole trade in their hands in front of an inspector.
 Wants: Yucan will sew a pass into a coat for someone who can bring the old commander a blanket and get him to name the men still sleeping at the empty forts.
+Gift: Sewn pass | a pass stitched into a coat by Yucan
 
 ## The Lais of the Last Scrubbing
 The Iron Gate | 1 5 | spirit | washers of men discharged by night

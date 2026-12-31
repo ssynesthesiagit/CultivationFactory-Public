@@ -55,6 +55,7 @@ House: They live above the salt store and sleep with sacks under their knees. On
 Holds: The family won the winter carrying contract after bringing salt over snow too soft for horses. Their woven shoes spread wider with every load they lift.
 Presses: A horse dealer has found his missing animal's tracks beside theirs. He means to have Taroji imprisoned for theft and take over the winter contract with his own teams next year.
 Wants: Nao offers two pairs of snow shoes to anyone who gets a horse doctor across the pass to certify that the animal could go no farther.
+Gift: Snow shoes | two pairs from Nao
 
 ## The Kaji Stern Hands
 Susaki | 1 5 | body | They turn long boats in the crowded harbour.
@@ -91,6 +92,7 @@ House: The family kneel in a row beneath the paper windows. They practise pushin
 Holds: Tae designed a cuff that opens at a touch from inside. Duel masters buy them because a man can show his arm without letting anybody take his sleeve.
 Presses: A forger has sewn false service marks into a batch of cuffs. The readers will have every cuff burnt and close the shop for a year if another turns up in court.
 Wants: Tae offers a fitted coat for tracing the wedding party that bought the altered sleeves and collecting them before tomorrow's hearing.
+Gift: Fitted coat | a coat from Tae
 
 ## The Aki Bow Benders
 Glue and Hair | 1 5 | body | They test new bows for mounted archers.
@@ -100,6 +102,7 @@ House: The Akis sleep beneath rows of strung bows. At first light they draw each
 Holds: Their father caught a split bow before it took an archer's eye. The clan pays his family for each bow that survives a full draw against their legs.
 Presses: A mounted company leaves at dawn carrying four bows held together by bad glue. Once one splits on parade the captain will put the Akis on stable duty for a year.
 Wants: Harue offers a sound hunting bow to anyone who can get the four archers to the yard tonight without alerting their captain.
+Gift: Hunting bow | a sound bow from Harue
 
 ## The Asa Mourning Mats
 Sakaitsu | 0 4 | body | They seat creditors at funerals.
@@ -127,6 +130,7 @@ House: A path of sharp pebbles circles the family workshop. They walk it barefoo
 Holds: Their father learnt to copy a walk from a worn sole. Servants bound for Ise pay the family to fit shoes that spare an old injury on the road.
 Presses: A steward calls a servant's pilgrimage desertion and has seized her old sandals as evidence. He will forbid his household to buy here for a year unless Kenji tracks her down.
 Wants: Sayo offers shoes for the whole journey if another pilgrim brings back word from Ise proving the servant reached the shrine.
+Gift: Travelling shoes | a pair for the whole journey
 
 ## Chika of the Ring
 Rice Belly | 6 6 | body | She brings stunned wrestlers round between bouts.
@@ -145,6 +149,7 @@ House: He rents a lean shelter against the furnace wall. Every morning he steps 
 Holds: The House of Ash gave him a service ring and a rice ration for finding safe crossings over fresh ash. He tests the crust with his heels.
 Presses: The furnace master insists he lead a rescue over the short crossing today. One false step on his numb side will leave the smiths buried and his ration going to another walker next year.
 Wants: He offers a season's supply of iron sand to anyone who takes Rino up to the watch platform to point out her longer route.
+Gift: Iron sand | a season's supply
 
 ## Yori of the Flights
 Fletching | 4 4 | body | She retrieves arrows from the cliff below the practice ground.
@@ -154,6 +159,7 @@ House: Yori hangs her sleeping net under the lip of the range. She climbs to bre
 Holds: The range master gave her every broken shaft she could retrieve after she climbed down to fetch his bow. She sells the feathers back to the archers.
 Presses: A courier captain has accused Bunjiro of murder and wants the cliff cleared of witnesses. Yori will lose her net and a year's feathers when his men burn the scrub tomorrow.
 Wants: Yori offers a quiver of straight arrows for help lifting the body to show the reader the sword wound beneath the pack.
+Gift: Straight arrows | a quiver from Yori
 
 ## Sota of the Surf
 Breath Beach | 7 7 | body | He teaches frightened recruits to swim in armour.
@@ -199,6 +205,7 @@ House: The League of Straw Coats hires reapers to cut rice before the tax boat a
 Holds: Maki can stop a moving sickle between finger and thumb. Reapers pay her to catch their blades during practice and trim each guard where the edge actually strikes.
 Presses: Tada wears his guard backwards for luck. A whole crew has copied him and several men have cut themselves. When the collector rounds the next bend he can take every stalk still standing.
 Wants: Maki offers a sack of rice to anyone who beats Tada in a reaping match wearing the guard correctly and gets his crew to turn theirs round.
+Gift: Rice | a sack from Maki
 
 ## The Awning at Ankle Height
 Fried Bean Curd | 0 1 | body | They mind wet sandals under the dry seats.
@@ -226,6 +233,7 @@ House: Farmers bring geese to the Obata yard before they sell wing feathers to a
 Holds: Fumi can hold her arms out until a goose tires of copying her and folds its wings. The tamest birds learn to wait for her bow before they move.
 Presses: The oldest gander now matches Fumi even when she shakes. The archers have bet on which will give way first and barred the gate. By noon tomorrow both will have gone two days without water.
 Wants: Fumi offers a bundle of arrow feathers to anyone who slides a basin between them so the gander bows to his own reflection first.
+Gift: Arrow feathers | a bundle from Fumi
 
 ## The Minase Flower Divers
 Shirasu | 2 5 | body | They scrub funeral paint off returning boats.
@@ -271,6 +279,7 @@ House: Pilgrims stop in the cedars to gamble on the way downhill. Their friends 
 Holds: Iku can land a tossed shell on its edge even in mud. She lets the pilgrim pick a side and keeps throwing ties until his friends signal that he needs a win.
 Presses: Gamblers use trained geese to repeat wagers. Dai taught one to call for double. Each time it speaks the crowd doubles the time he must hang by his toes. He will fall on his head before dusk.
 Wants: Iku offers the stake in lamp oil to anyone who challenges the bird to hang beside Dai and gets the crowd to call the wager even.
+Gift: Lamp oil | the stake Iku offered
 
 ## The Unpaired Shell
 Amahara | 2 8 | body | They recover the half a widow throws back.
@@ -298,6 +307,7 @@ House: Veterans teach recruits to back away from a superior in armour along the 
 Holds: Jin can push out a dent with his shoulder blades while wearing the coat. Officers pay him to finish before morning so their pupils can report for parade without admitting a fall.
 Presses: One pupil has backed through the fence twice. His teacher thinks another rescue would disgrace the boy and has sent away Road Aunt Kiyone, who fishes pupils out with a pole. Tomorrow's lesson crosses the deepest pond.
 Wants: Jin will fit a coat of armour to anyone who plays a wounded lord during drill and orders the pupil to turn round and carry them to safety.
+Gift: Fitted armour | a coat of armour fitted by Jin
 
 ## The Spare Procession
 Hoshigura | 0 3 | body | They supply the sound of a large following.
@@ -316,6 +326,7 @@ House: Families snowed in for winter carve combs and sell them in boxes bearing 
 Holds: Nao can part hair glued solid with lacquer in one stroke of his thumbnail. Workers pay him to save their topknots because a shaved head would cost them a place in the shop.
 Presses: A Kyoto buyer wants to meet the hands behind the fine boxes tomorrow. Nao fled his service years ago and has begun filing away the nail that will give him away. He plans to cut off his tattoos next.
 Wants: Yori offers her father's travelling comb to anyone who dresses the workers alike and persuades the buyer to judge their work through a screen.
+Gift: Travelling comb | the comb that belonged to Yori's father
 
 ## The Marriage Files
 Bellows Slope | 2 5 | body | They listen for cracks in married swords.

@@ -35,6 +35,8 @@ GETS = WORDS["When a threat stands"].rstrip("\n") + "\n"
 
 def asked(scene, does: str, ask, sure: bool = False) -> list[str] | None:
     """What kind of roll this takes, if any: skill, how hard, what a failure costs, against whom, with what edge, what is at stake, the level of the place that it is rolled against, and whether they do what breaks the beast there. ``sure`` if the dice decide in any case."""
+    if skill := scene.duty_skill:
+        return None if skill == "none" else [skill, "fair", "scratch", "nobody", "plain", "to finish " + scene.leads["data"]["errand"]["title"], scene.far, False]
     if not sure and not scene.leads and re.search(r"\b(breath(?:e|ing|s)?|footwork|practi[cs](?:e|ing)|stretching|meditat\w*|graft\w*|sketch\w*)\b", does, re.I):
         return
     one = scene.actor
@@ -61,6 +63,12 @@ def hard(scene, skill: str, ease: str, foe: dict | None, far: int) -> int:
     return max(5, base - roads.EVEN + roads.hard(fight.level(foe), one) if skill in BODILY else base + fight.level(foe) - one["body"]["level"])
 
 
+def target(dc, bonus):
+    """One d20 close to the old chance of missing at least twice in three checks."""
+    miss = min(1, max(0, (dc - bonus - 1) / 20))
+    return dc + round(20 * miss * (1 - miss) * (2 * miss - 1))
+
+
 def rolled(scene, kind: list, threat: dict | None = None, does: str = "") -> tuple[dict, str]:
     """The roll, with everything that comes of it, and if somebody strikes now, what the game master is told of that. With a ``threat`` it is about getting away from it.
     Nothing is written into the world before the passage is there; ``booked`` does that."""
@@ -79,7 +87,16 @@ def rolled(scene, kind: list, threat: dict | None = None, does: str = "") -> tup
             ours, theirs = bool(lanes.guide(scene, road)), bool(lanes.knows(foe, scene.land["key"], road))
             if ours != theirs:
                 edge = "advantage" if ours else "disadvantage"
-    roll = mortal.staked(scene.check(skill, hard(scene, skill, ease, foe, far), edge, foe, f"{does} {stake}"), stake)
+    dc, retries = hard(scene, skill, ease, foe, far), 0
+    if scene.duty == "answer":
+        dc = target(dc, mortal.able(one, skill)[2])
+        retries = scene.leads["data"]["errand"].get("eased", 0)
+    roll = scene.check(skill, dc, edge, foe, f"{does} {stake}")
+    while retries and not roll["passed"]:
+        retries -= 1
+        scene.marks.append({"type": "note", "text": f"House help · {roll['skill']} {roll['total']} against {dc}. Roll again."})
+        roll = scene.check(skill, dc, edge, foe, f"{does} {stake}")
+    mortal.staked(roll, stake)
     if roll["passed"]:
         if breaks:
             roll |= (came := beasts.broken(scene)) | {"text": roll["text"] + came["text"]}

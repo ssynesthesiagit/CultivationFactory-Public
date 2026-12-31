@@ -370,14 +370,18 @@ def test_borrowing_a_book_leaves_its_return_for_the_player(play, monkeypatch):
     title = next(lib["title"] for lib in libraries.nearby(scene) if libraries._own(scene.actor, lib))
     here = play.stage(who, ("GO", title))
     book = next(b["name"] for b in libraries.view(here)["floors"][0]["books"] if "borrow" in b["actions"])
-    seen = play.act(who, "The keeper hands you the book.", "SOMEBODY | I look at the cover.", "NONE",
-                    kind="library", text="borrow | " + book)
-    told, records, choices = play.asked[-3:]
+    seen = play.act(who, "The keeper hands you the book.", "NONE", kind="library", text="borrow | " + book)
+    told, records = play.asked[-2:]
+    scene = gm.Scene(world, who["party"], who["player"])
+    choices = scene.offered()["choices"]
     loan = seen["you"]["loan"]
     due = world.thing(loan["promise"])["about"]
     assert world.thing(loan["item"])["holder"] == who["player"] and seen["library"]["give"] == book
     assert book in told and title in told and "for a season" in told and "STILL TO DO" not in told and due not in told
-    assert due in records and due in choices and any(row["text"] == due for row in seen["lines"])
+    assert due in records and due in scene.seen() and any(row["text"] == due for row in seen["lines"])
+    assert len(set(choices)) == 4 and nearby.Picture(scene).choose(choices[0], None) == ("library", "return | " + book)
+    play.act(who, "The book is back.", "NONE", text=choices[0])
+    assert not world.thing(who["player"])["data"].get("loan") and not gm.Scene(world, who["party"], who["player"]).promises()
 
 
 def test_school_hours_and_finished_work_change_the_same_choices(play):

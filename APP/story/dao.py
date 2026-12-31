@@ -290,7 +290,7 @@ def four(scene, line: int, counts: bool, free: bool, started=False, work="") -> 
         moves = ["NEXT | The next part of the business at hand. The last step is done.",
                  "SOMEBODY | A question for the person here, or something to listen for.",
                  "WONDER | Another way to investigate this. Say what and how.",
-                 "AWAY | I ..." if free else "SELF | A decision about the matter at hand."]
+                 "AWAY | I ..." if free else "SELF | Take a side and act on it."]
         return "\n".join(moves[started:]) + away * free, shape(kinds[started:])
     mine, draw = nature(scene.actor), random.Random(line)
     asked = [way for way in (mine, ACROSS.get(mine), OF[signs.hour(scene)[0]]) if way]
@@ -308,7 +308,9 @@ def shape(every) -> str:
 def answers(scene, text: str, ask) -> dict:
     """Keep what somebody has done when it counted, and in which way. Returns what comes of it: whether the hour is with them, what the game master is told, and what the player sees."""
     one, data = scene.actor, scene.actor["data"]
-    way = scene.offered().get("ways", {}).get(text) or ask(JUDGE, ANSWERED.format(before=scene.last.rpartition("\n")[2], does=text), SHAPE).partition(" ")[0]
+    way = scene.offered().get("ways", {}).get(text)
+    if not way or way == "NEXT":
+        way = ask(JUDGE, ANSWERED.format(before=scene.last.rpartition("\n")[2], does=text), SHAPE).partition(" ")[0]
     if way not in WAYS:
         return {}
     mine, (hour, moves), marks, order = nature(one), signs.hour(scene), [], ""

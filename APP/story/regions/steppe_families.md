@@ -28,6 +28,7 @@ House: Their camels kneel in two lines to shelter the tea fire. Inside the tent 
 Holds: Their first camel learnt to pick out the strongest tea on the wall road. The family buy split bricks cheaply and trade sound portions for butter and wool.
 Presses: A Bureau clerk has substituted willow for tea and offers fresh bricks to families who settle beside his fields. By next winter the traders will have surrendered their camels to angry buyers.
 Wants: Bitter Tongue offers a bale of good tea for bringing a sealed brick from the clerk's own cart to brew beside the bad ones.
+Gift: Tea bale | a bale of good tea
 
 ## The Skim Spoon Tents
 Black Kettles' Fires | 0 4 | body | They feed riders at long hearings of the law.
@@ -37,6 +38,7 @@ House: They pitch four tents round a common fire with the milch goats close behi
 Holds: A singer gave them a copper kettle broad enough to cook for a hundred after they fed her through four evenings of law. Litigants supply the meat and pay in hides.
 Presses: One side in a pasture dispute has supplied only mutton to drive the oldest singer away. If she leaves before her verse the losing side will boycott the cooks all year.
 Wants: Pot Belly offers a winter coat for someone to borrow a clean pot and bring goat meat before the old woman takes her saddle down.
+Gift: Winter coat | a coat from Pot Belly
 
 ## The Split Hood Tents
 Sky Eagle | 1 6 | qi | They recover hunting eagles blown away in storms.
@@ -55,6 +57,7 @@ House: They camp on the outer edge of the horse ropes. Each smith sleeps beside 
 Holds: An Empire deserter taught their father to squeeze hot iron straight between padded hands. They can shoe a whole string during a halt without unloading an anvil.
 Presses: A raider has returned six shoes split by riding over spiked ground and wants his iron back. If his companions follow suit the family will have to sell their ponies for iron next year.
 Wants: Loose Nail offers shoes for three horses to whoever brings back one of the buried spikes with a piece of broken shoe still on it.
+Gift: Horseshoes | enough for three horses
 
 ## The White Load Tents
 Yak Stair | 1 6 | qi | They lead the salt yaks through thin air.
@@ -64,6 +67,7 @@ House: They pitch below each night's last climb and tie the yaks above them. In 
 Holds: The Salt Riders gave them a lead yak that can lend its breath to a person on the high trail. Carriers pay in salt for help at the steepest bend.
 Presses: Among the Salt Riders a man lives while his yak walks. His brother wants the lead yak slaughtered so the widow can remarry, leaving the family without a guide for next year's crossings.
 Wants: Short Wind offers a winter's salt to a rider who brings the widow up to say for herself whether she wants the marriage.
+Gift: Winter salt | a winter's ration
 
 ## The Red Ladle Tents
 Red Threshold | 0 4 | body | They keep guests safe until their three days run out.
@@ -145,6 +149,7 @@ House: He sleeps under his mare's belly with a hide stretched over two saddles a
 Holds: His mare learnt to smell iron after biting through a buried bridle. Sharing her breath lets him find arrowheads that bowyers buy back by the handful.
 Presses: A war leader wants the black arrow found before its supposed victim rides into camp alive. He has ordered the grass fired and will keep Blunt as Butter off the range for a year.
 Wants: Blunt as Butter offers a bag of iron heads for a fast rider to bring the living man in before the first torch reaches the grass.
+Gift: Iron arrowheads | a bag of recovered heads
 
 ## Heel of Willow
 Crane Ground | 6 6 | body | She teaches archers to balance on one leg.
@@ -172,6 +177,7 @@ House: She lays a felt roof across the packs of two resting camels. At night she
 Holds: Her first camel shared its breath with her through a lung fever. She learnt to lend it back and earns a sack of tea for each caravan saved.
 Presses: The caravan master wants his lead beast standing by morning and has sent for a butcher. Without its nose for snow the caravan will lose the winter route and her next year's work.
 Wants: Empty Hump offers two tea sacks for riding back to borrow the sold companion long enough to get the lead camel moving again.
+Gift: Tea sacks | two sacks from Empty Hump
 
 ## Crooked Velvet
 Antler Camp | 4 4 | body | He cuts tangled antlers apart without killing either stag.
@@ -235,6 +241,7 @@ House: Couriers need a sleeve that hunting eagles know to leave alone. Rag Wing 
 Holds: Fox Armpit can fix a green in wool that an eagle still sees after rain has washed it pale to human eyes. Couriers pay extra for a coat that lasts through storms.
 Presses: A servant escaped past the hunting birds in the dyer's coat. His master is tying fox skins to green sleeves to train his eagles to chase them. After tomorrow's hunt no courier in the district will be safe.
 Wants: Long Molt offers a dyed sleeve to anyone who gets the master's best eagle to chase a fox skin tied to his own arm during training.
+Gift: Dyed sleeve | the sleeve Long Molt offered
 
 ## The Last Climb Smiths
 Iron Hoof | 1 2 | body | They carry a forge to horses too old to travel.
@@ -253,6 +260,7 @@ House: Short Wind guides yaks laden with salt over the high pass. Button and her
 Holds: Button traps wind in the sleeves on the climb. It blows warm as long as the wearer goes downhill. Drivers hire the pair to keep tired animals moving on the cold descent.
 Presses: Button lent her coat to a stranger who kept climbing past the summit. The wind running backwards has frozen the coat round him. When the herd leaves at dawn he will freeze to death and his family will demand compensation.
 Wants: Button offers a sleeve full of warm wind to anyone who overtakes the stranger and carries him downhill six steps until his coat thaws.
+Gift: Wind sleeve | a sleeve full of warm wind
 
 ## The Cuff Buyers
 Red Threshold | 0 3 | spirit | They buy the blood debts men leave on hired coats.
@@ -271,6 +279,7 @@ House: Camels drag a whole season's tent felt behind them in one sheet. The coup
 Holds: A note sung at full gallop raises the matching thread for the cutter's knife. Families pay a ewe to get a roof that sings their own tune when the wind blows.
 Presses: Wool Tongue has added verses about his kin to make up for being left out of his wedding song. Two sisters' songs now run together. Tomorrow's cut will give the first bride both roofs and leave her sister in the rain.
 Wants: Half Chorus offers the spare felt to anyone who sings the sisters' childhood quarrel between verses until each shouts back her own part and the seam rises.
+Gift: Spare felt | the felt Half Chorus offered
 
 ## The Shirt on the Far Pole
 Drum Ring | 1 5 | spirit | They keep a trail home for souls lost in storms.
@@ -280,6 +289,7 @@ House: Hollow Shin finds rides for the dead. Collar works on the edge of camp wi
 Holds: Collar can keep the smell of home in a fisher's shirt across a hundred miles of grass. Families pay her to fly it from a pole as they move camp so a lost soul can follow.
 Presses: The lake has dried up and the last shirt that smells of it belongs to Pike. Every night more lost fishers squeeze into it with him. By the next move the seams will burst and carry his own soul away.
 Wants: Collar offers a shirt that will guide its owner home to anyone who drags a wet net across the dry lake until the fishers climb out to take hold.
+Gift: Guiding shirt | a shirt that guides its owner home
 
 ## The Plea at a Gallop
 Nine Cairns | 0 2 | body | They run beside poor men pleading a case.
@@ -298,6 +308,7 @@ House: A groom travelling far to marry must find the wedding camp's well alone a
 Holds: Dust Sip blows the taste of a spring downwind through a hollow reed. Grooms pay to learn the last verse of the riding song where each change of note marks a turn towards water.
 Presses: Dust diverted the spring to save a sick herd. A groom who refused a lesson rode the old tune into a dry hollow this morning. His wedding train is following with empty skins and will run out of water before dark.
 Wants: Dust offers her reed and the right to teach the verse to anyone who catches the lead horse and plays the new turn into its good ear.
+Gift: Hollow reed | Dust's reed
 
 ## The Joint on Wheels
 Wolf's Side | 1 3 | body | They haul the wolves' share of each kill behind the herd.
@@ -325,3 +336,4 @@ House: Poor Saddle carries tired petitioners after the khan's travelling court. 
 Holds: Beat a strip over a rider's knee and the first request spoken on it sounds again in the dust. Families pay to have an old plea heard without having to ask twice.
 Presses: Riders despise anyone who asks twice even though custom grants the second request. Two identical pleas for a ewe sound whenever Louse beats his carpet. The camp has stopped feeding his family and tonight they eat their last sheep.
 Wants: Fringe Bite offers a strip that remembers spoken words to anyone who brings both strangers who received the ewes to explain that her father asked once for each.
+Gift: Petition strip | a strip that remembers spoken words

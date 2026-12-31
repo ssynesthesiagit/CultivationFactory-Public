@@ -338,7 +338,6 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
     board = play.game.view(who["party"], who["player"])["standing"]["board"]
     assert len(board) == 4 and board[0]["place"] in book.errands("empire", "openings")[board[0]["title"]]["place"]
     seen = play.act(who, "The way there.", "TIME | 1 hour", kind="errand", text=board[0]["title"])
-    play.act(who, "It comes out.", "TIME | 1 hour")
     scene = gm.Scene(world, who["party"], who["player"])
     on = scene.actor["data"]["errand"]
     find = world.thing(on["find"])
@@ -349,12 +348,15 @@ def test_great_days_are_fought_and_bid_for_and_go_on_without_the_player(play, mo
         world.feels(other["id"], who["player"], -4, "took the last prize from under their nose")
     with monkeypatch.context() as m:
         m.setattr(mind, "toward", lambda *_: 2)  # this rival looks for a way round them
-        play.act(who, "It comes to a head.", "TIME | 1 hour")
-    assert find["name"] in play.asked[-2] and "has come for it as well" in play.asked[-2] and "took the last prize from under their nose" in play.asked[-2]
+        m.setattr(mortal.chance, "randint", lambda low, high: low)
+        play.act(who, "DUTY", "The rival comes.", text="I do the work at the opening.")
+    assert find["name"] in play.asked[-1] and "has come for it as well" in play.asked[-1] and "took the last prize from under their nose" in play.asked[-1]
     rival, home = world.thing(who["player"])["data"]["errand"]["rival"]
     assert (rival, home) == (other["id"], other["place"]) and world.thing(rival)["place"] == seen["place"]["id"] != home
-    play.act(who, "You turn back.", "The way home.", "NONE", text="I give up the errand.")
-    assert world.thing(rival)["place"] == home
+    finish, quit = gm.Scene(world, who["party"], who["player"]).offered()["choices"]
+    assert board[0]["title"] in finish and board[0]["title"] in quit
+    left = play.act(who, "You turn back.", text=quit)
+    assert not left["standing"]["errand"] and world.thing(rival)["place"] == home
 
     friend, _ = disciple(play, party=who["party"], merit=900)
     who["party"] = world.thing(who["player"])["data"]["party"]  # the friend went to the dormitory

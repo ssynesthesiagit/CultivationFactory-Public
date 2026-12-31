@@ -281,7 +281,10 @@ def test_sword_practice_leaves_a_question_the_disciple_can_answer_or_let_go(play
     now = world.now
     seen = play.act(who, "The training post stands.", "TIME | 1 minute", text=replies[0])
     assert seen["arts"]["lesson"] and "reflection" not in scene().actor["data"] and world.now == now
-    second, _ = sit()
+    duty = standing.board(scene())[0]
+    play.act(who, "You set out together.", "NONE", kind="errand", text=duty["title"])
+    second, answers = sit()
+    assert scene().leads and nearby.Picture(scene()).choose(answers[0], None) == ("reflect", answers[0])
     play.act(who, "The sword goes back into its sheath.", "TIME | 1 minute", text="I answer: I would ask her first.")
     assert scene().actor["data"]["calm"] and "reflection" not in scene().actor["data"]
     third, _ = sit()
@@ -298,6 +301,7 @@ def test_a_class_includes_the_exercise_and_earns_credit_at_once(play):
     first, second, *_ = courses.read(key)[name]["lessons"]
     before = world.now
     seen = play.act(who, "The benches fill. You feel the inner heat.", "TIME | 1 hour\nITEM | inner heat | a sensation | you", text="I go to the afternoon class.")
+    assert any(prompt.endswith(first["truth"]) for prompt in play.asked)
     assert not world.named("inner heat", "item")
     assert not seen["sect"]["afternoon"] and seen["arts"]["lesson"] == first["gives"]
     assert seen["journal"]["work"] == [] and seen["standing"]["merit"] == 1
@@ -493,7 +497,16 @@ def test_a_treasure_is_found_used_up_bought_and_left_by_the_dead(play, monkeypat
     assert not play.game.live[who["party"]]["eyes"]  # losing the record cannot block the friend
     seen = play.act(who, "NONE", "He bows.", "NONE")
     assert world.bodies.borne[seen["you"]["name"]][1:] == has(seen) == []
-    assert has(play.act(who, "Nobody saw.", "NONE", text=f"I steal {wonder['name']}.")) == [wonder["name"]]
+    with monkeypatch.context() as theft:
+        theft.setattr(mortal.chance, "randint", lambda low, high: high)
+        seen = play.act(who, "Nobody saw.", "NONE", text=f"I steal {wonder['name']}.")
+        assert has(seen) == [wonder["name"]] and seen["standing"]["merit"] == 10
+        assert world.one("SELECT person FROM bond WHERE toward=? AND why LIKE ?", who["player"], f"seeks the stolen {wonder['name']}%")
+        theft.setattr(mortal.chance, "randint", lambda low, high: low)
+        seen = play.act(who, "The keeper catches you.", "NONE", text=f"I steal {far['name']}.")
+        assert has(seen) == [wonder["name"]] and not seen["standing"]["shelf"] and not seen["standing"]["buys"]
+        assert not world.named(far["name"], "item") and standing.sect.of(world.thing(who["player"]))["faults"][-1][1] == 3
+        assert [line["data"]["passed"] for line in seen["lines"] if line["kind"] == "roll"][-2:] == [True, False]
     play.stage(who, ("GONE", "Old Hu", "killed by a falling beam"))
     seen = play.game.view(who["party"], who["player"])
     assert next(one["at"] for one in seen["known"] if one["name"] == blade["name"]) == seen["place"]["name"]

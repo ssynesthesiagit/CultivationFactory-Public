@@ -19,6 +19,7 @@ House: A pair of overturned boats keeps the rain off the seed. When the water st
 Holds: They learnt to walk a boat up the slope by planting their heels and letting the water climb their legs. They can fetch seed from last year's drowned fields before it sprouts.
 Presses: The sowers have come for fish. A second run of empty nets will cost the valley two sowings. People have begun eating the seed they kept for the second.
 Wants: Take a boat up with Tara and try the old cattle ramp beyond the landing. She offers seed for a village and a pair of scoops.
+Gift: Village seed | enough to sow a village, with two scoops
 
 ## The House of Tilak
 The Listening Kiln | 0 6 | spirit | They take the voices of the dying.
@@ -46,6 +47,7 @@ House: Sparks go out in a trough between the sheds. One side of the family draws
 Holds: A serpent let their grandmother copy a fang after she closed a split in its lip. The hollow points take a measured drop through the dressing without lifting it.
 Presses: The buyer claims payment for every dose given through a marked point. Before another fair the midwives will have to choose between his water and bare hands in fever season.
 Wants: Bring the original fang to a public weighing beside a marked point. Latika offers a case of needles and the midwife's good word.
+Gift: Needle case | Latika's case of needles
 
 ## The Pal Grove
 Bitter Hill | 0 7 | spirit | They keep account of what the valley trees can spare.

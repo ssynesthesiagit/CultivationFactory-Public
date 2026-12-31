@@ -204,11 +204,13 @@ def make_play(tmp_path, monkeypatch):
         if system == calling.PICK and coming != "Way":
             return "\n".join(f"{name} | It is yours." for name in re.findall(r"^(Way of .+?) \(", talk[-1], re.M)[:calling.MANY])
         for judge, said, otherwise in ((delves.END, "A B C D E", "NONE"), (delves.HOW, "Athletics", "Survival PLAIN"), (trial.BESIDE, "Zou", "NOBODY"), (lives.FALL, "YES", "NO"), (creeds.ARGUE, "ARGUE", "NO"), (creeds.DEED, "YES", "NO"),
-                                       (webs.DEED, "YES", "NO"), (webs.NOTE, "I", "I remember the sight."), (heights.MANNER, "MORTAL WEAKER SHOW", "NO"), (pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (fight.ABLE, "YES", "NO"), (realm.JUDGE, "OWNED PAID MET", "TURNED"), (beasts.EASED, "BREAKS SUITS", "NO"), (calling.ANSWERED, "ASK", "ANSWER"), (trial.JUDGE, "THROUGH GAMBLE REST STILL OUT", "THROUGH | strength | I gain another stretch."), (danger.JUDGE, "Athletics Stealth Constitution Persuasion Insight", "NO"), (danger.GETS, "NO YES", "YES"), (fight.KILLED, "YES", "NO"), (dao.JUDGE, " ".join(dao.WAYS), "NONE"), (dao.HOLDS, "CARRIED", "HOLLOW"), (sect.FITS, "FITS AGAINST", "NEITHER"),
-                                       (treasures.SEARCHES, "THE Old", "NO"), (gm.DISCOVERY, "FIND OPEN", "NONE"), (treasures.USED, "Nine-Breath Minor", "NOTHING"),
+                                       (webs.DEED, "YES", "NO"), (webs.NOTE, "I", "I remember the sight."), (heights.MANNER, "MORTAL WEAKER SHOW", "NO"), (pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (fight.ABLE, "YES", "NO"), (realm.JUDGE, "OWNED PAID MET", "TURNED"), (beasts.EASED, "BREAKS SUITS", "NO"), (calling.ANSWERED, "ASK", "ANSWER"), (trial.JUDGE, "THROUGH GAMBLE REST STILL OUT", "THROUGH | strength | I gain another stretch."), (danger.JUDGE, "Athletics Stealth Constitution Persuasion Insight Cultivation", "NO"), (danger.GETS, "NO YES", "YES"), (fight.KILLED, "YES", "NO"), (dao.JUDGE, " ".join(dao.WAYS), "NONE"), (dao.HOLDS, "CARRIED", "HOLLOW"), (sect.FITS, "FITS AGAINST", "NEITHER"),
+                                       (gm.DISCOVERY, "FIND OPEN", "NONE"), (treasures.USED, "Nine-Breath Minor", "NOTHING"),
                                        (insight.NAMES, "Cold", "Two Stones in the Sleeve"), (cores.GAVE, "YES", "NO"), (gm.DEED, "DONE KNOT KIN FED LANE MARKET HELPED PEER BREACH LEFT TANGLE SAGA", "NONE")):
             if system == judge and coming not in said.split():
                 return otherwise
+        if system == treasures.SEARCHES and not (script and f'"{script[0]}"' in _["shape"]):
+            return "NO"
         if system == nearby.INTENT:
             if "\nTALK 0:" in talk[-1] and ("I ask her" in talk[-1] or "I wake her." in talk[-1]):
                 return "TALK 0"

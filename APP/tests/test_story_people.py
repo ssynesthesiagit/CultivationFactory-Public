@@ -461,7 +461,7 @@ def test_a_promise_falls_due_and_is_broken_if_nobody_keeps_it(play, monkeypatch)
     assert any("Old Shen did not keep a promise to" in row["text"] for row in world.rows("SELECT text FROM event"))
 
 
-def test_a_small_house_asks_in_private_and_their_fortunes_change(play):
+def test_a_small_house_asks_in_private_and_their_fortunes_change(play, monkeypatch):
     who, world = disciple(play)
     one = next(iter(families.every("empire").values()))
     town, title = one["town"], one["title"]
@@ -482,11 +482,15 @@ def test_a_small_house_asks_in_private_and_their_fortunes_change(play):
     assert title in families.asks(scene()) and title not in str(seen["standing"]["board"])
     seen = play.act(who, "You go together.", "TIME | 5 minutes", text=f"I accept the errand for {title}.")
     assert seen["standing"]["errand"]["mate"] == head and one["presses"] not in str(seen)
-    play.act(who, "You follow the buyer.", "TIME | 1 hour")
-    play.act(who, "The cupboard opens.", "TIME | 1 hour")
-    seen = play.act(who, "You bring them back.", "You receive a finger of charged gold.", "TIME | 1 hour\nITEM | Charged gold | a finger | you")
+    with monkeypatch.context() as work:
+        work.setattr(mortal.chance, "randint", lambda low, high: low)
+        play.act(who, "DUTY", "You follow the buyer.", text="I follow the buyer to the shop.")
+    seen = play.act(who, "DUTY", "You bring them back.", "You receive a finger of charged gold.", text="I open the cupboard and bring them back.")
     assert not seen["standing"]["errand"] and title in world.setting("helped") and not families.asks(scene())
-    assert world.named("Charged gold", "item")["holder"] == who["player"]
+    gift, = world.things("kind='item' AND name='Charged gold'")
+    assert (gift["holder"], gift["about"]) == (who["player"], "a finger")
+    name = world.thing(who["player"])["name"]
+    assert world.one("SELECT id FROM event WHERE text=?", f"{title}. {one['presses']} “I open the cupboard and bring them back.” {name} succeeded. {title} gave {name} Charged gold (a finger).")
     with world.saving():
         families.goes_on(world, scene().land, 0, atlas.YEAR * days.SEASON)
     assert not world.one("SELECT 1 FROM event WHERE at>=? AND text LIKE ?", atlas.YEAR * days.SEASON * 1440, f"%{title}%")
