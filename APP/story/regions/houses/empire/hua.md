@@ -120,9 +120,21 @@ A wife is leaving her husband, and their agreement lets him keep anything still 
 The Circle of Veils | 4 | 3
 A widow's right to draw water depends on a duel with her husband's heir. To earn a seat at the Lady's table, fight for her until one of you yields. Keep him alive or his sons will bar every widow from the well.
 - The heir is the widow's son. She offers to surrender her right if he will take her into his home.
+  - I pin her son and demand a place for his mother at home. | Athletics
+  - I urge him to accept his mother's bargain before either of us draws blood. | Persuasion
+  - I bluff a killing blow to scare him into yielding the water outright. | Deception
 - The heir sends his champion, a former Guest who taught the widow to fight. She asks to face him herself to settle an old debt.
+  - I argue the widow's right to answer her old teacher in person. | Persuasion
+  - I take the champion down myself and hold him for the widow's reckoning. | Athletics
+  - I shame the heir for hiding behind a Guest and challenge him directly. | Intimidation
 - The heir has sold the water to a caravan. Its thirsty drivers have orders to shoot him if he yields.
+  - I pull the heir down behind me and wrestle for his surrender. | Athletics
+  - I offer the drivers first draw from the widow's share for safe surrender. | Persuasion
+  - I disguise his surrender as a collapse under my weight. | Deception
 - The widow owns another well and means to sell this share. The heir will kneel if she grants his tenants water for life first.
+  - I urge the widow to sell only what remains after the tenants drink. | Persuasion
+  - I fight him to his knees without conceding a drop from either well. | Athletics
+  - I threaten to expose her plans unless she grants the tenants their water. | Intimidation
 
 # Turns
 ## Cut the new coats

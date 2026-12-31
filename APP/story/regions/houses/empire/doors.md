@@ -111,17 +111,41 @@ Leaves: He comes back, takes the tray quite gently out of their hands and gives 
 The Bed Passage | 5 | 2
 Six friends need rooms next to one another before bedtime. To earn a House Guest's knob, settle them in and carry a lit candle from the first bed to the last. Close each door before opening the next or a draught will put the candle out.
 - One guest is a spirit in the census. The innkeeper insists the stable counts as next door.
+  - I persuade the innkeeper to count the spirit among the six living guests tonight. | Persuasion
+  - I pass the spirit off as a living friend with the same name. | Deception
+  - I haul the last bed into the stable doorway within reach of the fifth room. | Strength
 - A guest demands a bed beside his horse. Every time he pictures the stable he brings in a gale off the fields.
+  - I lead the horse quietly indoors to stand beside its owner's bed. | Animal Handling
+  - I keep the guest picturing his horse asleep beside him with a lullaby. | Performance
+  - I lean into the gale and shelter the flame inside my cupped hands. | Constitution
 - The last bed opens into a cell in Zhangmu. A guard asleep on it will recognise Jin as an escaped prisoner if he wakes.
+  - I tiptoe past the sleeping guard with Jin close behind me. | Stealth
+  - I persuade Jin to take the first bed and stay clear of Zhangmu. | Persuasion
+  - I guide the last guest onto the bed without shifting the guard's weight. | Sleight of Hand
 - A bed blocks the passage. The joiner can cut it down if the bride who brought it here agrees to part with the carved wedding scenes.
+  - I coax the bride to let the joiner cut away the wedding scenes. | Persuasion
+  - I stand the bed on end against the passage wall. | Strength
+  - I work out where the joiner can shorten the frame between the carvings. | Investigation
 
 ## Have the family in
 The Dining Room | 7 | 3
 A cook has lost his way to dinner with his own family. To become a Member of the Family, get him to the head of their table before his soup goes cold. After dinner, see that every guest goes home through the same door they came in by.
 - His chair faces the door. By the custom of his county he must enter as a guest and wait to be asked up.
+  - I greet the cook at the door and formally sing him up to dinner. | Performance
+  - I urge his family to invite their guest straight to the head chair. | Persuasion
+  - I hoist the chair round to face the table before the cook enters. | Strength
 - A cousin brought his own door from the quarry. The men holding it up at the edge of the cliff have gone home.
+  - I brace the quarry door against my back while the cousin goes through. | Strength
+  - I balance on the cliff edge to swing the door inland around its foot. | Acrobatics
+  - I persuade the family to hold the quarry door together for their cousin. | Persuasion
 - Six guests turn up twice, young and old, from visits twenty years apart. The cook's young wife sees herself dressed in mourning and refuses to leave.
+  - I urge the young wife to go home while her husband still lives there. | Persuasion
+  - I pretend the mourning clothes belong to a part in a family play. | Deception
+  - I pair each guest with their older self in a farewell dance through their doors. | Performance
 - The cook's mother bars the way. He left her alone for twenty years and she wants him to hear what it cost her before they sit down.
+  - I bring the cook within earshot and plead for her story over soup. | Persuasion
+  - I give her twenty years of silence a voice in a short reproachful song. | Performance
+  - I draw out the hurt she most needs him to hear at the threshold. | Insight
 
 # Turns
 ## Oil the medals

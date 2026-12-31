@@ -111,17 +111,41 @@ Leaves: She walks them to the end of the shelf and waits there with a shawl unti
 The Lending Shelf | 5 | 2
 A woman woke yesterday after thirty winters in the ice. To become a Keeper of a Breath, help her swallow one warm spoonful of the founding soup before dark. Until she can swallow, the physician cannot give her medicine.
 - Her husband drugged her with that soup. She pushes the spoon away until he leaves. He holds the only key to her medicine chest.
+  - I persuade her husband to leave his key with the physician and go. | Persuasion
+  - I lift the key from her husband as I usher him outside. | Sleight of Hand
+  - I threaten to expose the drugging unless he opens the chest and leaves. | Intimidation
 - A splinter of ice in her throat will cut her if she swallows. The surgeon must warm it with the breath saved for another patient.
+  - I warm the splinter with my own breath under the surgeon's direction. | Medicine
+  - I argue that the woman needs the saved breath more urgently. | Persuasion
+  - I ease the splinter out between my fingertips before offering the spoon. | Sleight of Hand
 - A leak emptied the first pot. The cook saved one spoonful for his sick daughter and begs the candidate to wait for fresh broth.
+  - I help the cook coax a hot spoonful from the fresh pot early. | Survival
+  - I plead for the last spoonful on the strength of thirty lost winters. | Persuasion
+  - I palm the daughter's portion and feed it to the waking woman. | Sleight of Hand
 - Her sickness returns with warmth. She asks to go back into the ice while her sons beg for one meal together.
+  - I bargain for one shared spoonful with her sons at the ice's edge. | Persuasion
+  - I ease her back into the cold while feeding her just enough warm soup. | Medicine
+  - I pass the warm spoonful off as part of putting her back under. | Deception
 
 ## A house for the summer
 The Prince's Cut | 8 | 3
 A sick man needs to stay frozen until someone finds a cure. To become a Friend in Spring, seal his bed against the summer flood before nightfall. Let his family hear him breathing through the ice so they'll agree to leave him there.
 - A porter breathes in time with him for a wage. His daughter knows the little catch the family have all had since birth.
+  - I hold the porter breathless against my chest while the family listens. | Strength
+  - I pick out the little catch for his daughter between the porter's breaths. | Perception
+  - I coax the porter into confessing and letting the family hear for themselves. | Persuasion
 - He taps a message with his heel. He will pay twice the fee for ice thin enough to melt before his wife's funeral.
+  - I shape a thin ice cover pitched to shed the summer flood. | Survival
+  - I tap back a false report that his wife's funeral is over. | Deception
+  - I bring the family close to hear his terms and argue for the thinner seal. | Persuasion
 - A spring under his head feeds the herb boxes. Sealing it will kill the year's crop of the root that wakes sleepers.
+  - I cut a run for the spring around the bed to the boxes. | Survival
+  - I transplant the waking roots beside the spring beyond the seal. | Nature
+  - I persuade the family to sacrifice the crop and hear him through solid ice. | Persuasion
 - His daughters took turns listening through the winter. One heard him change his will and wants witnesses brought before the last inch goes on.
+  - I gather the listening daughters as witnesses and coax their father to repeat himself. | Persuasion
+  - I listen through the last inch and repeat his words to the family. | Perception
+  - I bluff the daughters that a will spoken under ice carries no weight. | Deception
 
 # Turns
 ## Wake the foot of the bed

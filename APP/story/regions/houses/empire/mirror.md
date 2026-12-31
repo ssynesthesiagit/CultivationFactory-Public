@@ -111,17 +111,41 @@ Leaves: She hangs a cloud up to dry in the place where their robe used to go.
 The Big Squeeze | 4 | 2
 To earn the iron thumb, set a general's crooked shoulder. He swore that if cured he would carry his bearers down Towel Street in his own chair. They have come for the ride and he wants his fee back.
 - He can carry them now. He offers the pupil a year's pay to swear the shoulder will take another winter to mend.
+  - I demonstrate the general's recovery by loading his shoulder with the chair pole. | Medicine
+  - I pretend the cure requires a winter's exercise carrying bearers down Towel Street. | Deception
+  - I threaten to repeat his offer unless he honours the ride. | Intimidation
 - He can only be set straight by getting him to laugh. His bearers know a very good story which he left in a mouthpiece today.
+  - I mime the general trying to squeeze a whole story into a mouthpiece. | Performance
+  - I coax the bearers into telling their story with the ride as their reward. | Persuasion
+  - I tickle the general under his sound arm while easing the other shoulder straight. | Medicine
 - A broken arrowhead lies under the shoulder blade. The general's wife recognises her own regiment's mark and begs the pupil to leave it buried.
+  - I ease the arrowhead out under my palm to hide the regiment's mark. | Sleight of Hand
+  - I expose the mark and lift the broken head clear of the blade. | Medicine
+  - I work the joint back into place around the buried iron. | Medicine
 - He stands square already. A bearer has put a stone in the chair for every time he was made to take the long way round.
+  - I hoist the loaded chair onto his shoulders without spilling a stone. | Strength
+  - I bargain away the stones for a ride the long way round. | Persuasion
+  - I tip out a stone with each flourish of my examination. | Sleight of Hand
 
 ## A cloud for a wedding
 The Weather Lines | 7 | 3
 To earn the cloud robe, shape a cloud like the bride's dead father for a wedding below. Keep the guests dry through the speeches and fill their water butts afterwards. They spent their last water cooking for the feast.
 - The bride's father kept two households. His other wife is a guest who thinks he died childless. She will claim the dowry if she recognises him.
+  - I shape the father in profile with his face turned towards the bride alone. | Cultivation
+  - I privately urge his other wife to let the daughter keep her dowry. | Persuasion
+  - I pass the likeness off to his other wife as a common wedding blessing. | Deception
 - The bride wants him to cry at a particular place in her speech. Her mother has hung the whole dowry out to air below.
+  - I draw a glistening tear down his cheek and hold it at his chin. | Cultivation
+  - I judge the wind to send his tears beyond the airing dowry. | Nature
+  - I persuade the bride to save the tender passage for her closing words. | Persuasion
 - The wind takes the cloud towards Luzhen. Farmers there have already paid for rain and are pulling it down with wet sheets.
+  - I pull the father's face back against the drag of the wet sheets. | Cultivation
+  - I split off a rainy skirt for Luzhen and keep the head for the wedding. | Cultivation
+  - I call down a bargain giving Luzhen every drop beyond the butts. | Persuasion
 - The only portrait is in the coffin about to leave for burial. The widow will lend it only if someone delays the bearers.
+  - I lead a long funeral lament to hold the bearers for the widow. | Performance
+  - I claim the burial hour was reckoned wrong to delay the coffin. | Deception
+  - I shape the father's features from the widow's description alone. | Cultivation
 
 # Turns
 ## Turn out the pockets

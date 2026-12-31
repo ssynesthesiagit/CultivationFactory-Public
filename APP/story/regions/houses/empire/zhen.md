@@ -116,9 +116,21 @@ A couple about to sail still have one wedding promise to make. Earn a Witness's 
 The First Stair | 6 | 3
 Two cousins want to ask the founder of the Zhen family which of them should inherit the fleet. Earn a place at the table by carrying their lamp down and bringing both cousins back up before the woman in the bowl can change places with either of them.
 - The first Zhen asks for the elder by his childhood name. His cousin blows out the lamp. Only the servants ever called him that.
+  - I take both cousins by the wrists and balance us up the dark stair. | Acrobatics
+  - I challenge the voice to name which servant taught it that call while we retreat. | Intimidation
+  - I imitate a servant summoning the elder upstairs and lead both cousins after the call. | Performance
 - The younger cousin can remember faces already. He offers the lamp bearer a ship to keep the elders from asking when he acquired the gift.
+  - I bargain away the ship for a full confession on the climb back. | Persuasion
+  - I pretend to accept his price and hurry both cousins upstairs under the lamp. | Deception
+  - I watch the younger's face in the lamplight for changes as I guide both up. | Perception
 - The first Zhen answers the customary question about tides with a warning of wreck. One cousin wants to run for the harbour before she decides between them.
+  - I rally both cousins to carry the warning together and leave the inheritance undecided. | Persuasion
+  - I catch the runner round the waist and haul both cousins upstairs together. | Athletics
+  - I interpret the tide omen as a command for both heirs to return at once. | Religion
 - One cousin has promised the fleet to the Jade Curtain. Its men are waiting at the stair to seize the fleet if the wrong cousin wins.
+  - I lead both cousins quietly past the waiting men with the lamp screened against my chest. | Stealth
+  - I announce the promised heir as victor to bluff our way up the stair. | Deception
+  - I threaten to expose the bargain to the whole fleet unless the men stand aside. | Intimidation
 
 # Turns
 ## Dry the marriage cloths

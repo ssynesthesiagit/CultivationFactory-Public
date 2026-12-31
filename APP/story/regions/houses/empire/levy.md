@@ -111,17 +111,41 @@ Leaves: He breaks one arrow over his knee and sends the rest of the sheaf home t
 Ninth Hundred | 4 | 2
 Nine soldiers still recovering from illness must reach the road before the hot pots pass. Lead them there to earn a File Mother's knot. Any of them can make you show how to follow your orders, so if you tell them to hop, you hop first.
 - A man with a fever offers to walk if he can lean on his sister. She has orders to stay behind with the dying.
+  - I take his sister's place under his arm and lead the nine out. | Athletics
+  - I persuade his sister to walk him only as far as the road. | Persuasion
+  - I lead a slow march with the feverish man braced between two companions. | Constitution
 - Eight have agreed to carry the ninth. Two need the litter and neither will say how badly he hurts while the other can hear.
+  - I take each man aside to judge whose pain most warrants the litter. | Medicine
+  - I carry one on my back and lead the litter bearers out with the other. | Athletics
+  - I bargain half the journey apiece on the litter without asking either to confess. | Persuasion
 - A frightened mule bolts past with the first pot. The cook will turn it round only if {name} takes the reins of its mate.
+  - I take the mate's reins and lead the sick out behind its steady walk. | Animal Handling
+  - I sprint ahead of the nine to catch the bolting mule myself. | Athletics
+  - I shame the cook into turning back for nine men too sick to chase supper. | Intimidation
 - An imperial officer among the sick offers pardons to all eight others if they stay in bed until his escort arrives.
+  - I argue for pardons delivered at the roadside where his escort can see him. | Persuasion
+  - I imitate the arrival of the escort outside and call the nine to muster. | Deception
+  - I lift the officer out of bed and lead off with him on my back. | Athletics
 
 ## Take the army away
 The Field of Relations | 7 | 3
 The troops need a Captain of the Turn who can get them away quietly. Prove yourself by leading a retreat through the millet while the families playing the enemy eat supper. Get every tent peg and the last cauldron away before anyone gets up for seconds.
 - The enemy today are the mothers of the rear file. They want a visit and have all asked for very small helpings.
+  - I send the rear file to visit over supper while I sneak the stores away. | Stealth
+  - I entertain the mothers with a recital of their children's exploits during the retreat. | Performance
+  - I urge the mothers to take full portions in honour of their hungry children. | Persuasion
 - A real patrol of imperial horse has taken the field. Their orders are to pursue whoever turns first, all the way to Jiubao.
+  - I turn first and draw the horse towards Jiubao at a dead run. | Athletics
+  - I lead the troops backwards through the millet without showing a single turned back. | Stealth
+  - I stage a forward advance that wheels out of the field behind the patrol. | Deception
 - The last peg holds up the awning over a wounded man. His family refuse to let him travel until someone finds a covered cart.
+  - I rig the awning into a covered litter and take the first carrying turn. | Survival
+  - I persuade his family to accept a roof of joined hands for the retreat. | Persuasion
+  - I carry the wounded man under the awning with his family holding the corners. | Athletics
 - The cook has dropped his written leave to marry in the broth. He begs for time to find the seal before the cauldron moves.
+  - I fish the seal out by touch despite the heat of the broth. | Constitution
+  - I coax the cook into searching on the march while I carry the cauldron. | Persuasion
+  - I tilt the cauldron slowly to catch the sodden leave against its rim. | Sleight of Hand
 
 # Turns
 ## Find the next verse

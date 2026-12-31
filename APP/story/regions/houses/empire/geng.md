@@ -112,17 +112,41 @@ Leaves: He strikes the pupil's name out of the line of smiths entitled to use hi
 The Remount Fair | 5 | 2
 To win command of six wagons, get six loads of fodder through the fair to the army pens before noon and bring every mule back sound. At noon frontier raiders seize whatever is still on the road.
 - The fair judge wants a handful from each load for his horse. The animal wears a governor's seal on its halter.
+  - I feed the sealed horse six small handfuls without letting it nose into the wagons. | Animal Handling
+  - I persuade the judge to let his horse take its share at the army pens. | Persuasion
+  - I warn the judge what claiming army fodder under the governor's seal could cost him. | Intimidation
 - Horse traders recognise the brands of their stolen mules. Their chief has put a man with a drawn bow at each exit.
+  - I invite the traders to escort their mules to the pens and take them back. | Persuasion
+  - I bluff that the army has already arranged compensation for every branded mule delivered. | Deception
+  - I steady the teams and drive straight between the drawn bows at a walk. | Animal Handling
 - The fodder is wet enough to founder a tired team under its weight. The seller has hidden dry straw under his sleeping platform.
+  - I drag the dry straw from under the platform and exchange it for wet fodder. | Strength
+  - I talk the seller into trading dry straw against the weight of water he sold. | Persuasion
+  - I set a slow even pace with breathing stops before the teams tire. | Animal Handling
 - A wheel comes off beside the horse pens. The only spare belongs to a prison cart. Its driver wants help freeing his brother in exchange.
+  - I bargain for the prison wheel in return for pleading his brother's case. | Persuasion
+  - I wrestle the fallen wheel back onto its axle beside the horse pens. | Strength
+  - I slip the spare off the prison cart while its driver explains the escape. | Sleight of Hand
 
 ## The last issue before snow
 The Winter Lists | 6 | 2
 Two companies each claim six hundred winter coats and you have nine hundred between them. To earn a seat with the family, divide the coats and show the Quartermistress how every soldier will survive the first snow. The wagons leave tonight, so finish before then.
 - One company is listed in the hot south. Its captain has brought a frozen ear to prove how far north it marched.
+  - I use the frozen ear to argue for equal issues and shared coats between watches. | Persuasion
+  - I examine both companies for frostbite and pair the hardiest six hundred under shared coats. | Medicine
+  - I give the northern regulars six hundred and teach the rest to sleep in close pairs. | Survival
 - A company holds a heated fort. Its commander plans to sell the coats to the people he put out of it.
+  - I assign six hundred outside and argue for the displaced to take the heated rooms. | Persuasion
+  - I threaten to expose the sale unless the fort's three hundred coats go on sentry duty. | Intimidation
+  - I allot the fort half rations of coats and arrange warming shifts for its men. | Survival
 - Three hundred men serve in both companies on alternate days. Each captain wants a coat in his own colours on every back.
+  - I bargain for one coat per man with the shared soldiers wearing yesterday's colours. | Persuasion
+  - I parade the shared three hundred in mixed colours as an honour guard for both captains. | Performance
+  - I sort the double entries by duty and assign each shared man his first captain's coat. | Investigation
 - The missing coats are in the family tombs, wrapped round soldiers awaiting burial at home. Their kin are keeping watch with spears.
+  - I plead with the kin to lend the dead men's coats until burial. | Persuasion
+  - I preside over a funeral gift of the missing coats to living comrades. | Religion
+  - I leave the tombs alone and arrange paired sleeping shifts for both companies' uncoated men. | Survival
 
 # Turns
 ## Pair the boots

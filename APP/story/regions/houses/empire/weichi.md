@@ -114,17 +114,41 @@ Leaves: She opens the last link with her fingers and gives the pupil the length 
 The Street of Gates | 5 | 2
 To win the keys, relieve a guard who has stood two days at a condemned man's door. The prisoner must still be inside when the judges come at dusk and the sentry must go home alive.
 - The wife sent for a second cup of poison. Her oath binds her to follow him wherever he is posted. The gaol still counts as a posting.
+  - I declare his posting ended and argue that her oath now takes them home. | Persuasion
+  - I knock the poison from reach and haul the sentry away from the door. | Athletics
+  - I pronounce her oath fulfilled by following him to the threshold of his last posting. | Religion
 - The sentry has chained himself to the prisoner. He threw the key down a drain when the prisoner's brothers came to buy it.
+  - I fish the key out with two fingers through the drain. | Sleight of Hand
+  - I twist the chain against the door until the weakest link gives. | Strength
+  - I ease the guard's hand through his irons by folding his thumb against his palm. | Medicine
 - The prisoner is keeping the guard alive by pressing a wound shut through the bars. The surgeon refuses to go near a murderer.
+  - I take over the pressure and bind the wound with the guard's own clothing. | Medicine
+  - I persuade the surgeon to treat the guard from my side of the bars. | Persuasion
+  - I threaten to hold the surgeon answerable for a second death at this door. | Intimidation
 - The guard has received a pardon for the prisoner. He fears his captain will kill him if the judges find an empty room.
+  - I ask the pardoned man to stay as a witness for the guard. | Persuasion
+  - I pose as the judges' messenger with orders to hear the pardon here at dusk. | Deception
+  - I bar the pardoned man's way and threaten to drag him back if he leaves. | Intimidation
 
 ## The two escorts
 The Court of Returning Guards | 7 | 3
 The two families at a wedding went to war during the feast and each took the other's guards prisoner. They're due to exchange prisoners in the court at sunset. Bring both halves of the wedding escort home to earn a seat with the Captains.
 - The bride put her escort in her dowry. Her brothers will release the men against a receipt from the groom's creditors.
+  - I argue that the bride's own receipt should stand until the groom's creditors sign. | Persuasion
+  - I impersonate a creditor empowered to receive the escort in full settlement. | Deception
+  - I threaten to announce that her brothers seized the dowry they were bound to deliver. | Intimidation
 - The groom's father has dressed his own men in the coats of the missing escort. They have orders to take the court.
+  - I pick out the impostors by the fit of their coats and challenge them publicly. | Perception
+  - I imitate the groom's father calling his men back from the court. | Performance
+  - I press the groom's father to trade the real escort for silence about his ambush. | Persuasion
 - Both escorts are safe. Their captains fought a duel over who let the first armed guest in and only one can still walk.
+  - I carry the fallen captain through the exchange on my back. | Athletics
+  - I brace his injured side and guide him through the court on his feet. | Medicine
+  - I persuade both escorts to bear the wounded man home together as equals. | Persuasion
 - A servant struck the bride's father to stop him drawing his sword. The groom's escort will come home only if she can come too.
+  - I argue that stopping the sword earned her a place in the groom's escort. | Persuasion
+  - I slip her through the exchange in the middle of the returning guards. | Stealth
+  - I claim the bride sent her to attend the groom's men on their way home. | Deception
 
 # Turns
 ## Hear the returning feet

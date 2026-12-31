@@ -115,9 +115,21 @@ A dying woman left a month of her life here under the name she used before marri
 The Long Consulting Room | 6 | 2
 The starving bamboo cutters need enough extra days of life to see them through winter. To become an Elder, persuade both branches of the family to give those days before the relief cart leaves. Neither side will give a day more than the other.
 - The house will spare the years set aside for failed examiners. The tutors want the cutters at their desks by spring.
+  - I press both branches to match days from the reserve against spring lessons for the cutters. | Persuasion
+  - I pass the cutters off as failed examiners entitled to equal grants from both branches. | Deception
+  - I act out a spring lesson with starving pupils to shame both branches into matching gifts. | Performance
 - The younger branch gave its share last night to keep its last heir alive. He offers to come to the table and return it at the cost of his life.
+  - I ask both branches to count last night's gift and match it for the cutters. | Persuasion
+  - I conduct the heir's last offering before both branches and call for its equal. | Religion
+  - I threaten to name both branches as his killers unless they find equal fresh gifts. | Intimidation
 - A cousin offers to close the gap with days taken from condemned men. Their appeal is being heard across the yard.
+  - I argue for matching family gifts now and repayment only if the appeal fails. | Persuasion
+  - I claim the appeal has failed and count the condemned men's days towards parity. | Deception
+  - I threaten to call the appeal court over unless both branches give their own days equally. | Intimidation
 - The cutters have sold the promise of relief to buy grain. A broker sits on the cart with the deed and two armed sons.
+  - I urge equal gifts straight to the cutters with the grain counted against the deed. | Persuasion
+  - I pick apart the deed's wording to separate promised relief from matching family gifts. | Investigation
+  - I bluff that collecting from either branch binds the broker to match the other. | Deception
 
 # Turns
 ## Warm the porcelain

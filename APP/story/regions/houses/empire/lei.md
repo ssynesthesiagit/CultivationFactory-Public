@@ -114,17 +114,41 @@ Leaves: She divides the last crop between them and gives the pupil the half she 
 The House of Rain Maps | 4 | 2
 A clerk promised two farming families a storm tonight and there's only one jar of lightning left. To become a Keeper, decide which farm gets the storm and help the other family get through the season without losing the right to farm their land.
 - The upper farm grows seed for both. Its owner has kept this quiet because his neighbour owes him for three years already.
+  - I send rain uphill and bargain another year's seed on credit for the lower farm. | Persuasion
+  - I water the lower farm and bargain three years' arrears against the upper farm's upkeep. | Persuasion
+  - I threaten to expose the upper farmer unless he shares the seed my storm saves. | Intimidation
 - The lower farmer will take a place on the hill instead of land. His wife shows the burns that forced him to leave it.
+  - I give the lower farm rain and negotiate grazing rights there for the upper family. | Persuasion
+  - I water the hill and use the burns to argue for safer work below. | Persuasion
+  - I demand the clerk secure both tenancies before I loose the storm uphill. | Intimidation
 - The farms were one until two sisters quarrelled. A single pole will serve both if they can bring themselves to pull down the dividing bank.
+  - I take the first bite out of the bank myself and pull it down. | Strength
+  - I bargain a common strip for the pole without asking either sister to move her boundary. | Persuasion
+  - I cut a spillway through the bank to carry the upper farm's rain downhill. | Survival
 - The clerk promised the storm to her brothers under their wives' names. The real tenants are on the terrace with axes to break the jar.
+  - I bargain rain for one tenant and a season free of rent for the other. | Persuasion
+  - I urge the tenants to pool both holdings for one season under a single storm. | Persuasion
+  - I threaten to name the clerk unless her brothers support whichever tenants go dry. | Intimidation
 
 ## A welcome for the hail
 The Red Threshing Floor | 6 | 3
 A wedding party is dancing on the threshing floor and hail is already sweeping across the orchards. Get the dancers off the red clay first. To earn a place at table, draw the hail onto the empty floor before it ruins the standing corn.
 - The bride has sworn to finish the dance in sight of her dead mother's house. She can see it from the family platform above the floor.
+  - I lead the wedding dance up onto the platform facing her mother's house. | Performance
+  - I sweep the bride onto my shoulders and carry her dancing up the steps. | Athletics
+  - I urge the party to finish around the platform with the bride above us. | Persuasion
 - The groom's relations believe the hail is meant to drive them off in disgrace. They draw swords and demand the Collector come down to receive them.
+  - I give the groom's kin a formal welcome off the clay on the Collector's behalf. | Performance
+  - I challenge the swordsmen to escort the wedding party out with honour. | Persuasion
+  - I announce the Collector's arrival just beyond the floor to draw them away. | Deception
 - The first stones are falling on the dancers already. The men at the poles have mistaken the flash of the bridal mirror for the signal.
+  - I turn the mirror facedown and bellow a halt to the men at the poles. | Intimidation
+  - I turn the dance into a running step straight off the red clay. | Performance
+  - I shield the bride with my back and drive a path through the hail. | Athletics
 - The dancers are keeping a band of gleaners hidden from the tax guard. The bride asks for time to get them away between the wagons.
+  - I lead a winding dance between the wagons with the gleaners in our midst. | Performance
+  - I sneak the gleaners between the wagons under cover of the last dancing couples. | Stealth
+  - I claim the gleaners as wedding guests and march everyone past the guard. | Deception
 
 # Turns
 ## Mend the scorched hats

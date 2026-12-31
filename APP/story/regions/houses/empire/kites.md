@@ -111,17 +111,41 @@ Leaves: She cuts their stitches out of her coat and sends back the thread wound 
 The Mile of Knives | 5 | 2
 A village writer has to copy a laundry bill in letters the size of beans while flying in the second seat of your kite. To earn a Rib's coat, hold the kite steady as he writes. If the washerwoman can't read the copy, he won't get paid.
 - The writer has tied his brush to his wrist with a knot that needs two hands. He says it keeps the shaking down.
+  - I brace the kite with my knees and loosen his knot with both hands. | Acrobatics
+  - I hold a steady course against the pull of his bound wrist. | Athletics
+  - I call a writing rhythm to match the sway of his tethered brush. | Performance
 - The washerwoman has painted a much longer bill on her roof below and is taking down the landing cloth until the figures agree.
+  - I bank along the roof so he can copy every extra charge. | Acrobatics
+  - I shout the original figures down and demand our landing cloth back. | Intimidation
+  - I bargain for room to land by offering a second copy of the roof bill. | Persuasion
 - The writer has been sick over the bill. He offers his whole fee for another circuit so he can copy the prices off the laundry roof.
+  - I accept his fee and hold the kite level for another circuit. | Athletics
+  - I read the stained prices aloud from the surviving strokes as I steer. | Investigation
+  - I skim the laundry roof on our descent to save him his pay. | Acrobatics
 - The writer is sketching the barracks behind the bill. The watch will shoot at both seats if he keeps his brush out above the wall.
+  - I dive below the wall with the brush still in his hand. | Acrobatics
+  - I threaten to deliver his sketch to the watch unless he puts the brush away. | Intimidation
+  - I swing out of sight behind the wall for the last of the copying. | Stealth
 
 ## The last yard
 The Founder's Peg | 6 | 3
 Six crew members called Tails must cross the ravine aboard the red centipede kite. Its line is a yard too short to reach the other side. To become a Free End, fly them across, cut loose and deliver the end of the line to the crew at the new peg.
 - The last Tail has hooked a boot into the old line for courage. He will go down with it when the line is cut.
+  - I slip the loop off his boot before cutting loose. | Sleight of Hand
+  - I cut below his boot and haul the loose length aboard with him. | Athletics
+  - I talk him into hooking his boot under my seat instead. | Persuasion
 - A rival kite maker offers to catch the short line from his bridge. He wants the secret of how the Pavilion fastens six seats to one wing.
+  - I shout the fastening secret across to secure his catch from the bridge. | Persuasion
+  - I invent a convincing account of the six fastenings as I throw him the line. | Deception
+  - I cut loose and leap the last yard with the end myself. | Acrobatics
 - Mistress Bu recognises the founder's signal high above the ravine. She begs the crew to climb after him while the landing party below packs up to leave.
+  - I drive the kite into a climb after the founder at Mistress Bu's urging. | Athletics
+  - I call the landing party back with an imitation of the founder's signal. | Performance
+  - I urge Mistress Bu to secure our landing before the last hands leave the peg. | Persuasion
 - A rival moved the new peg to the mouth of a wolf pit. The ground crew have to lean over the edge to catch the line.
+  - I swing the cut end in a wide arc beyond the pit. | Athletics
+  - I land astride the peg and carry the end out to the crew. | Acrobatics
+  - I call the crew into a human chain to steady the catcher. | Persuasion
 
 # Turns
 ## Beat out the paste

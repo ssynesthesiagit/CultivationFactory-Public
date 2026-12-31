@@ -115,9 +115,21 @@ A bride says her husband deserted her on their wedding night. To become a Reader
 The Landing of the Well | 6 | 2
 A boat whose passengers may be sick is waiting for permission to land. Earn a place at the hearth by deciding who can come ashore before the river closes tonight. Find lodgings for the others or spend the flood season aboard with them.
 - The only pilot is sick. His daughter has his coat. The ferry office tests pilots by the smell of the channel in the wool.
+  - I present the daughter in her father's coat as the pilot and keep him aboard. | Deception
+  - I judge the pilot's illness before clearing him alone to guide us in. | Medicine
+  - I bargain for the daughter to land under her father's direction from the boat. | Persuasion
 - The passengers have exchanged clothes to spare a condemned friend. The guards ashore will hang him if he is identified.
+  - I sort the sick by their breathing and admit the well without naming anyone. | Medicine
+  - I slip the condemned man ashore among the first passengers cleared to land. | Stealth
+  - I frighten the guards off the landing with talk of sickness and keep everyone aboard. | Intimidation
 - The boat carries the dowries of seven sisters. Their husbands refuse to take the women in until the chests are cleared too.
+  - I bargain for the husbands to lodge all seven while the chests stay aboard. | Persuasion
+  - I examine the sisters for sickness and clear their households together with their goods. | Medicine
+  - I claim the chests passed inspection upriver and send them ashore with their owners. | Deception
 - The island ward is full. The keeper offers to make room by putting the weakest patients out on the landing.
+  - I sort the ward by strength and send the healthiest aboard in exchange. | Medicine
+  - I persuade the keeper to shelter the newcomers on the landing beside the ward. | Persuasion
+  - I carry the weakest out myself and take the landing watch beside them. | Athletics
 
 # Turns
 ## Strip the garlands

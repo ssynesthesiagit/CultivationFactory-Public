@@ -108,16 +108,40 @@ Leaves: She unpicks the pupil's initials from the spare gloves and gives them th
 The Breakfast Terrace | 4 | 2
 A noble passenger called his pilot a thief and now the pilot has a duel to settle but can't leave his boat. To become a First Friend, clear the pilot's name before noon or fight the passenger's champion yourself.
 - The pilot took a purse to buy a coffin for a deckhand. The passenger had refused to pay the dead man's wages.
+  - I argue that the purse paid a debt owed to the dead deckhand. | Persuasion
+  - I threaten to recite the unpaid wages at breakfast unless the passenger retracts. | Intimidation
+  - I take the pilot's quarrel and wrestle the champion to the terrace floor. | Athletics
 - The passenger will withdraw the charge if the pilot gives up his place on the river to the passenger's son.
+  - I bargain for the son to learn beside the pilot in exchange for a retraction. | Persuasion
+  - I expose the price of the passenger's silence aloud to shame him into withdrawing. | Intimidation
+  - I duck the champion's opening rush and turn it into a tumbling throw. | Acrobatics
 - The champion is the pilot's wife. She took the fee to keep their boat and begs for a way to lose with honour.
+  - I offer a public contest of holds with honour for the first clean fall. | Persuasion
+  - I sell the crowd a desperate struggle while giving her room to yield. | Performance
+  - I pin her shoulders with my full weight to give her an honest defeat. | Athletics
 - The pilot has sailed away with the passenger's goods. His mate offers to bring him back at the price of a half share.
+  - I urge the passenger to trade half his cargo for the pilot's return and a truce. | Persuasion
+  - I claim the pilot sailed under private orders and dare the passenger to contradict me. | Deception
+  - I close with the champion and fight for a fall before noon. | Athletics
 ## Two seats at the same table
 The Kitchen of the Pardon | 5 | 2
 The boatmen need the kitchen maid and Yuwen Que's brother to agree how much they're still owed. Earn a sword at the family table by getting the two of them to breakfast together and settling the sum before the Sun boats take him back at noon.
 - The maid wants interest for the widows. He offers his chair at breakfast. His wife has been sitting in it for years.
+  - I bargain for the widows' interest while leaving his wife in her chair. | Persuasion
+  - I count the chair against the interest by reckoning its worth in boatmen's wages. | Investigation
+  - I shame him before his wife into naming the full sum with interest. | Intimidation
 - He admits to a second theft at the fort. She will sit down only when the captain of the Sun boats comes in to hear it.
+  - I persuade the captain to hear both accounts over breakfast before taking him away. | Persuasion
+  - I threaten to shout the fort confession across the water unless the captain joins us. | Intimidation
+  - I lure the captain to breakfast with a false report of stolen Sun pay. | Deception
 - The boatmen gave the maid their claim to the interest. She sold it to pay for her champion's burial. The buyer is waiting with an armed escort for the brother to come out.
+  - I invite the buyer to breakfast to settle the interest separately from the boatmen's share. | Persuasion
+  - I trace the sold claim through the burial payment and strike it from their reckoning. | Investigation
+  - I bluff the escort that interrupting breakfast forfeits the buyer's entire claim. | Deception
 - The brother will meet her on the balcony of the main line. His sons have sworn to throw the first kitchen servant over the rail.
+  - I go first as a kitchen servant and brace myself against the sons at the rail. | Strength
+  - I present the maid as the boatmen's appointed envoy for the breakfast reckoning. | Deception
+  - I talk the brother down to the kitchen by holding him answerable for his sons. | Persuasion
 
 # Turns
 ## Rake out the yard

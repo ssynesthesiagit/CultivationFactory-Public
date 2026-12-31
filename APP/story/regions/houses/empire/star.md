@@ -112,17 +112,41 @@ Leaves: She draws a fine white wire out of the last needle and stitches the mout
 Spring Cut | 5 | 2
 The riders need to know how deep the crater has sunk at the first thaw so they can camp safely. Earn your plumb weight by taking the depth at dusk and bringing up an unbroken strip of earth a hand wide. Keep your face to the sky throughout.
 - The chief pays grass tax on level ground. One hand too deep and Works can let the bottom for a mine. He offers a share.
+  - I take the true depth by touch and call it within the riders' hearing. | Perception
+  - I palm a hand of line for the chief before declaring the depth. | Sleight of Hand
+  - I urge the chief to concede the mine in exchange for safe ground above. | Persuasion
 - Namu moved last year's knot to conceal her brother's illegal dwelling. He begs for time to get his family out before the reading.
+  - I reconstruct last year's level from the wear on the line before calling the change. | Investigation
+  - I stretch out the cutting to give the family time before my dusk reading. | Sleight of Hand
+  - I pass the shifted knot off as frost damage and report only today's depth. | Deception
 - A crack runs under the best strip. The cut will send earth down on a trapped pony unless somebody holds it up.
+  - I shoulder the loose earth above the pony while cutting with my free hand. | Strength
+  - I coax the pony sideways out of the fall before making the cut. | Animal Handling
+  - I follow the crack by touch to take a sound strip beside it. | Perception
 - The new strip lies under a ledge. A rider offers a boot mirror to guide the knife in return for half the iron found there.
+  - I accept the rider's terms and angle the mirror above my upturned face. | Perception
+  - I feel my way under the ledge with the flat of the knife. | Sleight of Hand
+  - I hook my knees over the lip and arch back to cut beneath it. | Acrobatics
 
 ## A modest return
 The High Side | 7 | 3
 The Assembly will admit you if you can drive one nail with another from beyond a star of their choosing. Send the first nail up and land it on the head of the one in the turf before the riders leave. A miss could go straight through a spectator.
 - A rider claims the nail as a fallen star. His wife has brought the inspector and a very small sack for the reward.
+  - I show the inspector the matching nail in the turf to establish my claim. | Investigation
+  - I bargain for the wife to bag the star only after it strikes. | Persuasion
+  - I drive the falling nail home before the rider can lay claim to it. | Cultivation
 - The nail stops high over the crowd. Lady Kou sees another piece of iron bearing down on it and orders the ring cleared.
+  - I call the crowd clear in Lady Kou's voice while watching the iron. | Performance
+  - I pull my nail down hard ahead of the collision. | Cultivation
+  - I judge the angle of impact to call the safest way out of the ring. | Perception
 - The second nail holds down the roof of a pit. The woman asleep below wakes to a point an inch from her nose.
+  - I shout the woman clear with a pit worker's evacuation cry. | Performance
+  - I ease the falling nail down to drive the point a finger's breadth. | Cultivation
+  - I haul the roof up by its edge to give the sleeper headroom. | Strength
 - The nail comes back with a long mane of white fire. Dropping it outside the ring will put the riders' winter grazing alight.
+  - I steer the burning nail straight down onto its fellow inside the ring. | Cultivation
+  - I tear up the turf around the target to leave a bare firebreak. | Athletics
+  - I read the wind to bring the fiery tail down across the ring's centre. | Nature
 
 # Turns
 ## Level the sleeping chairs

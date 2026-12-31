@@ -111,17 +111,41 @@ Leaves: He cooks breakfast in their iron cap and takes it to the new pupil in be
 The Pipe Walk | 5 | 2
 To become a Gatherer, blow a pair of wedding cups with a glassworker called a Washer. Use a pipe each and join the cups at the rim. Part them while hot so each of you gets a whole cup. Ask before touching your partner's glass.
 - A bride of Fire may drink only from the higher lip. Both mothers have brought a level.
+  - I ask the Washer to hold steady while I draw my lip above both levels. | Sleight of Hand
+  - I blow my cup taller in one sustained breath while the Washer holds the join. | Constitution
+  - I persuade both mothers to accept a tilted parting with one high edge for Fire. | Persuasion
 - The bride asks for the cups to stay joined until the vows. The groom has already promised his cup to his dying father.
+  - I urge the couple to speak their vows here while the rims still glow. | Persuasion
+  - I ask leave and keep the join turning evenly through the vows before parting it. | Sleight of Hand
+  - I lead a shortened wedding rite over the hot join for the dying father's sake. | Religion
 - The partner's bead has fallen into the hot glass. The only way to save it is to cut both cups open.
+  - I ask leave to slit both cups and roll the edges closed around the pipes. | Sleight of Hand
+  - I plead with the Washer to sacrifice the bead and part the cups whole. | Persuasion
+  - I ask leave to cut both cups open and blow fresh bowls from the hot glass. | Constitution
 - The partner wants to sell the joined cups intact. A dealer offers enough to buy back the house his mother lost last winter.
+  - I bargain with the dealer for the same price on a perfectly matched parted pair. | Persuasion
+  - I twist my pipe away sharply at the join before the Washer can sell. | Sleight of Hand
+  - I pretend the dealer whispered a better offer for whole cups sold separately. | Deception
 
 ## The day's cooling
 The Belly Scaffold | 8 | 3
 The glass dragon is still cooling inside its brick casing. To become a Keeper, remove one brick this winter where you can lay white silk against the casing without scorching it. Let cold air reach hot glass and the dragon's whole belly could crack.
 - A signal officer has bought the first ray out. His tower stands in line with the winter grain fleet.
+  - I sight along the fleet's course and choose a cool brick angled away from grain. | Perception
+  - I urge the officer to wait for a gap between grain ships before taking his ray. | Persuasion
+  - I ease the tested brick out edgeways to shade the fleet with its broad face. | Sleight of Hand
 - The coolest brick bears the dragon maker's thumbprint. A collector offers a purse of silver to pass off a copy at the inspection.
+  - I work the tested brick loose with my fingertips clear of the maker's print. | Sleight of Hand
+  - I persuade the collector to bid openly for the original after inspection. | Persuasion
+  - I judge the next coolest brick by the silk and leave the thumbprint in place. | Perception
 - Uncle Red Pan begs for a season to put the foot right. The brick that supports his repairs is the only cool one left.
+  - I wedge the tested brick under the foot as I slide it clear of the casing. | Strength
+  - I work out how to seat the repair on the adjoining course before removal. | Investigation
+  - I persuade Uncle Red Pan to take down his unfinished repairs for winter. | Persuasion
 - A rival has soaked the test silk in oil. It will burn even on warm glass. The keeper has sealed the silk box for the climb.
+  - I expose the oil trick and urge the keeper to wash the silk before the climb. | Persuasion
+  - I feel for a brick as cold as winter air before risking the oily silk. | Perception
+  - I squeeze the oil out and rub the silk dry between my palms on the scaffold. | Survival
 
 # Turns
 ## Take the scum off

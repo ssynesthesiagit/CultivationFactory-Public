@@ -113,17 +113,41 @@ Leaves: He teaches the pupil's closest friend the song and begs them to stay nea
 The High Landing | 5 | 2
 To win a captain's boat lead a crew of six, counting yourself, across to a stranded patrol and bring everybody back before the clans take the river at nightfall. The boat takes twelve. The patrol has seven.
 - The seventh is a captive who knows the ford. He offers to lead two bearers across on foot if they release him.
+  - I bargain for the captive's freedom and follow him across with one bearer. | Persuasion
+  - I swim alongside the boat and leave the ford keeper in custody. | Athletics
+  - I read the shallows and take a bearer across without releasing our guide. | Survival
 - One soldier is dead. His brothers refuse to take off his heavy armour because their mother paid for it with her land.
+  - I urge the brothers to wear their mother's armour home between them. | Persuasion
+  - I lash my arms round the armoured corpse and float him home alongside. | Athletics
+  - I slip the heaviest plates off under cover of lifting him aboard. | Sleight of Hand
 - The patrol have built a raft from clan grave posts. A party on the far bank are stringing bows to stop its launch.
+  - I call across for safe passage in exchange for returning every post. | Persuasion
+  - I slip the raft into the water behind the hull and paddle low. | Stealth
+  - I leave the posts on shore and swim the river behind the twelve. | Athletics
 - A bearer has arranged to stay behind and marry a hunter. Her father is in the patrol and will take her home by force.
+  - I draw her father aboard with a tale of his daughter already hiding there. | Deception
+  - I urge her father to count the hunter as kin and leave her here. | Persuasion
+  - I wrestle her father into the boat while she stays for her wedding. | Athletics
 
 ## The ground for the tenth mound
 The Nine Mounds | 7 | 3
 The Red Lady's grandson is dead and tonight's flood will reach the platform where his body lies. Earn a seat at the family table by finding him a grave on high ground. His mother insists he lie beside her brothers and sisters.
 - His wife has brought a clan cloth painted with the marriage hands. His mother knows the print. She mixed the red.
+  - I ask his mother to honour her own red by accepting a marriage grave. | Persuasion
+  - I fit a narrow grave between her kin by measuring their mounds against the cloth. | Investigation
+  - I plead the wife's claim before the family through the marriage rite. | Religion
 - The only dry ground covers the spring that supplies the fort. The diggers refuse to foul the water with a fever burial.
+  - I trace the spring's underground course and site the grave clear of its flow. | Nature
+  - I rally the diggers to heap earth over him without breaking the spring's cover. | Persuasion
+  - I carry earth uphill to build a grave above the spring without digging down. | Athletics
 - His bearers saw him breathe under the shroud. His younger brother has already inherited his command and posted armed men round the bier.
+  - I reach under the shroud and coax another breath from him before the guards. | Medicine
+  - I shame his brother into calling off the men for a public viewing. | Intimidation
+  - I pass myself off as a bearer and carry him clear of the cordon. | Deception
 - The clans will give up a hill if their dead may cross Sun land in daylight. The captain who took that hill has sworn to hold it.
+  - I bargain for clan funerals by daylight under the captain's own watch. | Persuasion
+  - I argue from the words of his oath that holding ground permits burials. | Religion
+  - I bluff the captain that the family has already granted the clans passage. | Deception
 
 # Turns
 ## Air the carrying cloths

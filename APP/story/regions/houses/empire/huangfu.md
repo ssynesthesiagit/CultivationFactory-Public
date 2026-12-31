@@ -112,17 +112,41 @@ Leaves: She has the pupil's keys melted down and sends them the iron in a little
 The Hall of Forty Flags | 4 | 2
 The Duke is holding up a fishing boat that the falling tide will soon strand on the sandbank across the harbour. To become a Captain, take the weight from him and lift the boat over the bank. Get the crew ashore dry enough to dine with him.
 - The owner has nailed iron under the keel to sink a rival candidate. He offers to cut it loose if given a pension.
+  - I take the whole weight and lift the iron clear with the keel. | Strength
+  - I threaten to name the owner before the Duke unless he cuts the iron loose. | Intimidation
+  - I offer to plead his pension case over dinner for a lighter keel now. | Persuasion
 - A woman aboard is in labour. Her midwife begs for a steady hand until the birth, even if the tide goes out.
+  - I hold the boat steady through the birth against the pull of the tide. | Constitution
+  - I raise the boat in one slow level lift over the bank. | Strength
+  - I time each short lift to the midwife's pauses between pains. | Perception
 - The boat has hooked a chain laid across the channel against pirates. Lifting it will leave the harbour open tonight.
+  - I tilt the boat stern down to work the hook free of the chain. | Athletics
+  - I hoist boat and chain together at the cost of tonight's defence. | Strength
+  - I hold the weight offshore and direct the crew to unhook the chain. | Persuasion
 - An old captain has secretly taken half the weight to help. His wife sees his hands beginning to bleed and calls for a halt.
+  - I heave the boat clear of the old captain's bleeding hands. | Strength
+  - I call a halt and hold the boat alone while he withdraws. | Constitution
+  - I talk him through easing his share onto me without stopping the lift. | Persuasion
 
 ## A share of the fleet
 The Admirals' Mess | 5 | 2
 To join the Duke's table, divide a dead Partner's ships among his children before the crews sign on elsewhere at dusk. Each child must accept a share and each crew must agree to sail under its new owner.
 - The favourite son's ship is the one on which he once flogged a sailor to death. The crew demand his trial.
+  - I broker a swap of ships with his siblings and back the crew's demand. | Persuasion
+  - I threaten the favourite with a deserted ship unless he stands trial before sailing. | Intimidation
+  - I propose joint ownership with a sibling in command until the verdict. | Persuasion
 - The eldest daughter has taken a vow to own nothing. She wants her ships given outright to the women who mend their sails.
+  - I ask the children to count their sister's gift to the menders as her share. | Persuasion
+  - I frame her gift as an offering made directly from her father's estate. | Religion
+  - I urge the crews to take the menders as owners and the daughter as captain. | Persuasion
 - A son born overseas comes with his mother's marriage papers. Recognising him will make the other marriage unlawful and cost his siblings everything.
+  - I press the overseas son to divide his lawful inheritance among all his siblings. | Persuasion
+  - I pass the stranger off as a favoured cousin entitled to one ship. | Deception
+  - I seek the crews' backing for equal shares without ruling on either marriage. | Persuasion
 - The crews have gone ashore to bury their captain. His widow will call them back when she knows which child will take her in.
+  - I propose the widow choose her own home before the children choose ships. | Persuasion
+  - I threaten to leave the finest ship crewless unless its heir takes her in. | Intimidation
+  - I appeal to the child most shaken by the widow's grief to take her home. | Insight
 
 # Turns
 ## Wash the lifting gloves

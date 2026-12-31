@@ -122,9 +122,21 @@ A mason put his claim for unpaid wages under his tongue before he died. To earn 
 The Court of Surviving Kin | 6 | 2
 Two branches of the Linghu family each want to bury a father in the one empty grave beside the founder. Earn your place at the family table by deciding who gets the grave before the armed escorts meet on the burial road.
 - The elder brother gave up his place when he took another name in exile. His sons have brought the pardon that restored it.
+  - I cite the restored name in awarding the elder brother his place. | History
+  - I argue the pardon restores his name alone and give the younger branch the grave. | Persuasion
+  - I press the sons to accept a joint burial under the restored family name. | Persuasion
 - The founder left the grave to whoever tended him in sickness. The brothers were away. Their old servant washed him every day and now lies dying upstairs.
+  - I invoke the founder's dying wish and reserve the grave for the servant. | Religion
+  - I urge both branches to let the dying servant name a father in his stead. | Persuasion
+  - I threaten both escorts with public disgrace for taking the servant's rightful grave. | Intimidation
 - One coffin holds the bones of both brothers. Their captain will admit that he brought home what he could if the escorts lay down their arms.
+  - I call for grounded arms and a joint burial on the captain's testimony. | Persuasion
+  - I give the mixed bones the rites of brothers sharing one grave. | Religion
+  - I threaten to open the coffin on the road unless both escorts stand down. | Intimidation
 - The younger branch paid for the grave. Their mother will yield it if the main line brings her banished daughter back for the funeral.
+  - I negotiate the daughter's return in exchange for the main line's burial. | Persuasion
+  - I uphold the younger family's purchase and dare the main escort to trespass. | Intimidation
+  - I urge the mother to keep the grave and summon her daughter as chief mourner. | Persuasion
 
 # Turns
 ## Grind the downward ink

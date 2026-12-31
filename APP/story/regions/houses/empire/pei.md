@@ -120,9 +120,21 @@ To earn a Keeper's cuff, seat a governor's lawful wife and the woman who raised 
 The Terrace of Farewells | 6 | 2
 A prince has lost his lands. To win a place at the Inner Table, persuade his household to see him safely aboard the night barge. If he leaves alone his enemies will take him at the first lock.
 - He has sold the servants' passage to pay for his library. His old tutor has a brazier ready to burn the books.
+  - I bargain away the library to buy back passage for the household. | Persuasion
+  - I threaten to feed the brazier unless the prince reverses the sale. | Intimidation
+  - I pass the servants off as freight handlers travelling with the library. | Deception
 - His guard will go if his wife goes. She has been offered the province in her own name if she stays.
+  - I urge her to take the province and send her husband as its envoy. | Persuasion
+  - I claim the offer is a trap to get them both aboard. | Deception
+  - I rally the household to serve as guard in the couple's absence. | Performance
 - A cook has found her daughter's name among the people the prince betrayed. She will board only if somebody gives her his supper tray.
+  - I offer her the tray on condition we taste his supper together. | Persuasion
+  - I slip the supper off the tray before handing it over. | Sleight of Hand
+  - I appeal to the other servants to escort him without the cook. | Persuasion
 - The household will follow him anywhere except downriver. He drowned the last rebel governor there and the boatmen have sworn revenge.
+  - I bargain for an upstream departure with the whole household aboard. | Persuasion
+  - I disguise the prince as a servant for passage past the boatmen. | Deception
+  - I threaten the boatmen with a second drowning if they touch the prince. | Intimidation
 
 # Turns
 ## Cut for the guest

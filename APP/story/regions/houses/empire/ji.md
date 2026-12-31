@@ -120,9 +120,21 @@ A widow remembers her husband coming home on his last journey. His brother remem
 The Hall of the Rest | 6 | 3
 A general wants a musician to play the memory of the lost city's last night. To earn a seat at the family table, hear his request and decide who may listen before his troops sail. If the musician plays, stand beside them.
 - He wants his officers to feel what their own families will suffer in a siege. One captain has orders to kill the player at the first note.
+  - I tackle the captain at the first note beside the player. | Athletics
+  - I insist the general hear the piece alone before risking his officers. | Persuasion
+  - I announce a countermand in the general's voice from beside the musician. | Deception
 - His men are survivors of the city. They want the names of the neighbours who opened the gates so they can take revenge on their children.
+  - I urge the player to give the survivors their last night without the names. | Persuasion
+  - I stand beside the musician and sing over the naming of the neighbours. | Performance
+  - I bar the survivors from the hearing with a threat to name every avenger. | Intimidation
 - His daughter is the player. She has refused him twice and his guards have brought a warrant for her arrest if she refuses again.
+  - I argue that her two refusals stand and dismiss the hearing on those grounds. | Persuasion
+  - I pretend she has already played for me in private under her father's orders. | Deception
+  - I plant myself between daughter and guards and dare them to serve the warrant. | Intimidation
 - His ships carry refugees. He wants to find a mother by playing the memory of her son calling from the dock. Three women already claim him.
+  - I study the three women's faces at the first cry to pick out his mother. | Insight
+  - I urge a private hearing for each woman before any can copy another. | Persuasion
+  - I invite every refugee to listen and help identify the boy's mother. | Persuasion
 
 # Turns
 ## Sort the silk by ear

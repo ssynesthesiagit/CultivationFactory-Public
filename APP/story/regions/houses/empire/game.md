@@ -107,16 +107,40 @@ Leaves: He tells each soldier they are free to go and leaves the pupil to count 
 The Great Board | 5 | 2
 Six tired players called Feet must cross the river on the board before the enemy takes the bridge. Anyone caught on landing goes away for a year. To earn the horsehair tufts, promise each a safe square for tonight before touching anyone's shoulder to move them.
 - A foot soldier gets across free. The bridge keeper counts a player as an officer and wants his horse money first.
+  - I pledge safe squares and argue that Feet march on foot like common soldiers. | Persuasion
+  - I promise each a refuge and march them past in a convincing infantry drill. | Performance
+  - I promise six safe squares and pose as the officer who paid for their passage. | Deception
 - The bridge now leads straight to the gate of exile. The carpenter can swing it round, but only with all six balancing on the planks.
+  - I promise six safe landings and call the balancing steps as the carpenter swings us round. | Performance
+  - I pledge each a square and hang from the high side to steady the swing. | Athletics
+  - I match the six by weight before promising squares and setting them on the planks. | Investigation
 - A company of spearmen is crossing a real bridge the other way. Each step the six take drives the soldiers back towards their pursuers.
+  - I pledge safe squares and ease the six sideways past the oncoming file. | Acrobatics
+  - I promise each a landing and call alternating steps to give the soldiers ground between moves. | Performance
+  - I urge the spearmen to brace against pursuit while I move the six to promised safety. | Persuasion
 - All six are asleep on their feet. One has promised in her sleep to hold the bridge against any who try to cross.
+  - I whisper six promises and steer the sleeping sentry across first without waking her. | Stealth
+  - I promise safe squares aloud and mimic a relief party dismissing the sleeping guard. | Deception
+  - I sing each a landing place and weave her vow into a marching song. | Performance
 ## The founders' supper
 The Gallery of Fingers | 6 | 3
 Two real armies march wherever the pieces on this board go. To become a Hand at the Rail, take turns playing both sides until supper. Get both armies home without moving the founders' wooden horse or the soldiers will spend winter in the hills.
 - A prefect has built a court on a square marked empty. Every order given there comes out as a summons.
+  - I plot both homeward marches round the prefect's court and the wooden horse. | Investigation
+  - I persuade the prefect to summon each army home on its turn. | Persuasion
+  - I slide each column across the court between orders without brushing the horse. | Sleight of Hand
 - Black's captain promised his wife in White that he would withdraw only at her command. She has just been taken off the board for a year.
+  - I imitate his wife's voice ordering Black home on my next turn. | Deception
+  - I persuade the captain to call his homeward move an advance into winter quarters. | Persuasion
+  - I plot a forward circuit home for Black while White takes the shorter road. | Investigation
 - White's road crosses a clan burial wood. Armed mourners will let the soldiers through if they leave their weapons behind.
+  - I urge White to stack arms at the wood and go home unarmed. | Persuasion
+  - I lead White through the proper funeral observances to seek passage under arms. | Religion
+  - I work out a detour for White through squares Black vacates each turn. | Investigation
 - Captain Lou stands on the last square Black needs. Clearing the road will send him away for a year and leave his pupils without a teacher.
+  - I coax Lou to step aside on his turn for his pupils' sake. | Persuasion
+  - I calculate a longer route home for Black that leaves Lou teaching through winter. | Investigation
+  - I flick Lou clear for the year without disturbing the founders' wooden horse. | Sleight of Hand
 
 # Turns
 ## Mend the middle of the street

@@ -111,17 +111,41 @@ Leaves: He fills in their practice hole from the sides and sows the whole patch 
 The Changing Shed | 5 | 2
 Ten clay doubles have come back from the border. To earn a File Leader's coat, ask their owners how they've changed in the past year and shape the clay to match. Tonight the men who served beside them must recognise each one by touch.
 - A soldier bought a higher nose on promotion. His double refuses to wear it until the pay comes through.
+  - I talk the double into wearing the nose on credit. | Persuasion
+  - I pinch the bridge higher while the double argues about wages. | Sleight of Hand
+  - I tell the double the soldier has already collected his higher pay. | Deception
 - Two brothers have been exchanging places on guard. Each claims the same wound and there is a pension for whoever can show it on his man.
+  - I compare the brothers' accounts of the wound and mark the double whose story holds together. | Investigation
+  - I threaten to expose the guard trick unless the unwounded brother stands aside. | Intimidation
+  - I press both brothers to share the pension and name the wounded man. | Persuasion
 - A robber has sold the ten original heads in the market. Now he offers them back with the names on the bases in exchange for a post.
+  - I offer to recommend the robber for guard duty in return for the heads. | Persuasion
+  - I pretend the robber's appointment takes effect upon delivery of the last head. | Deception
+  - I threaten to expose the robber to all ten owners unless he returns the heads. | Intimidation
 - The last owner has lost a hand. His double begs to keep both so it can earn their living at the potter's wheel.
+  - I fold one clay hand flat against the forearm beneath a stump of clay. | Sleight of Hand
+  - I urge the double to give up one hand and work the wheel alongside its owner. | Persuasion
+  - I shape a snug clay socket so the double can reattach its hand for potting. | Sleight of Hand
 
 ## The relief of the west vault
 The Eight Thousand | 8 | 3
 A hundred clay guards are holding up a sinking roof. To become Companion of the Prince, direct the change of guard. As each guard steps out, his replacement must step straight into his footprints. The new guards are all a thumb taller.
 - The relief has lower rank. Even on their knees under the roof the old guard insist on a full salute.
+  - I drill the relief in a full salute from a low crouch. | Performance
+  - I persuade the veterans to accept one full salute before the exchange. | Persuasion
+  - I shoulder the roof at each print while the replacement salutes. | Strength
 - The new company have the prince's own face. The first veteran to see them kneels in his print and tells the others to get down.
+  - I imitate the prince ordering his veterans to rise one at a time. | Deception
+  - I lead a bow in passing, calling each veteran forward as his replacement kneels. | Performance
+  - I haul the kneeling veteran clear as his replacement ducks into place. | Athletics
 - A robber's gang has found a way to lift the roof one thumb by flooding a practice grave. The grave has been let for a real burial tonight.
+  - I urge the gang to flood the grave for the relief and drain it before burial. | Persuasion
+  - I set each replacement's stance by comparing his bent knee with the veteran's. | Investigation
+  - I heave the roof up a thumb above each changing pair. | Strength
 - A living conscript stands in the last print. He was promised a farm for a full year and will lose it if relieved before dawn.
+  - I plead for the conscript to finish his year supporting the new guard until dawn. | Persuasion
+  - I bluff that the prince counts a full year from the start of tonight's watch. | Deception
+  - I carry the conscript out bodily as the taller guard bends under the roof. | Athletics
 
 # Turns
 ## Get the toes alike

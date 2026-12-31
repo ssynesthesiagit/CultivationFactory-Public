@@ -119,9 +119,21 @@ The next beggar round the corner needs a bed tonight. Persuade a shopkeeper to t
 The Tail End | 7 | 2
 The governor's guards beat anyone who begs, and we need to hear every word he says to the judges walking behind him. To earn a Whole Back, get all the beggars off the street before he passes and hide enough of them nearby to listen and report back.
 - A man who lost his legs needs a cart to move. He offers to listen from a fish barrow if the seller will take him.
+  - I persuade the fish seller to take a lookout in place of a customer. | Persuasion
+  - I pass the man off as an inspector who must ride with the fish. | Deception
+  - I bargain for the barrow itself and offer to push the seller's load. | Persuasion
 - The governor wears a patched coat to catch beggars who recognise him. A guard offers to point him out in return for his missing son's address.
+  - I trace the governor by watching which patched back the judges follow. | Perception
+  - I tell the guard his son's address depends on a clear view first. | Deception
+  - I appeal to the guard as a father to let the hidden listeners stay. | Persuasion
 - The stallholders offer soup for a year if told which shop the judges mean to seize. The owner is listening too.
+  - I ask for hiding places instead of soup in return for listening. | Persuasion
+  - I warn the listening owner aloud and try to turn the stalls against seizure. | Performance
+  - I pretend the judges are choosing whichever shop still has beggars outside. | Deception
 - A rival has hired every room overlooking the street. She offers a place at the pawnshop window if her son gets the next promotion.
+  - I invite her son to earn his promotion by sharing the watch. | Persuasion
+  - I threaten to tell the guards who paid for every overlooking room. | Intimidation
+  - I creep up under the pawnshop window to listen from outside. | Stealth
 
 # Turns
 ## Put the sleeves to rights

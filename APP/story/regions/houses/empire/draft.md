@@ -111,17 +111,41 @@ Leaves: She sends them the stone by boat, with the long order on it in her best 
 The Water Desks | 5 | 2
 The laundresses have just one set of wedding linen for a daughter and furnace ash is coming down the river. To earn a Reader's place, write an order in the moving water to send the ash elsewhere. Give them an hour of clean water at noon.
 - The cloth is down as mourning white. The river refuses to wash it until the dead man's term is up.
+  - I write the river a formal release from mourning for the wedding hour. | Religion
+  - I disguise the washing order as a final rinse for the dead man. | Deception
+  - I appeal in writing for the river to carry only ash away at noon. | Persuasion
 - A fisherman pays to salvage orders from the soot. He produces a signed order forbidding any change to the current until his lease ends.
+  - I draft a narrow order moving the ash alone within the unchanged current. | Investigation
+  - I bargain for an hour's exception with all the diverted soot reserved for him. | Persuasion
+  - I copy his signature beneath a noon amendment to the salvage lease. | Sleight of Hand
 - The bride has sewn a stolen essay into the hem in soluble thread. She needs time to copy it before the washing begins.
+  - I urge the bride to unpick the hem and keep her essay dry. | Persuasion
+  - I tease the soluble stitches loose before the linen touches water. | Sleight of Hand
+  - I distract the bride with praise for her stitching while ordering the noon wash. | Deception
 - An old diversion order wakes when the brush touches water. The current turns towards the examination cells where half the readers sleep.
+  - I cross out the waking diversion with one sweeping stroke against the current. | Sleight of Hand
+  - I trace the old order's turns and strike out the clause pointing towards the cells. | Investigation
+  - I write a counterorder along the eddy that curls away from the cells. | Nature
 
 ## A correction to the map
 The Long Index | 8 | 3
 The county can't agree where the ferries should cross tonight. To become a Hand of the Throne, settle the dispute before the boats leave. Whatever line you draw on the map with the official brush can move the river itself, so leave every village a crossing.
 - The old ferry charter says east of the magistrate. He is in a chair halfway across on a raft.
+  - I draw a bend that puts every ferry east of the magistrate's raft. | Investigation
+  - I persuade the magistrate to land west of the crossings before I draw. | Persuasion
+  - I place a hairline crossing just east of the raft without touching its outline. | Sleight of Hand
 - A merchant fleet bought the right to cut through a bean field. The farmer has a written promise that it will stay dry until harvest.
+  - I draw a channel round the beans that rejoins the fleet's course beyond them. | Nature
+  - I persuade the merchants to defer their shortcut until the beans come in. | Persuasion
+  - I thread a narrow cut between the field boundary and the first bean row. | Sleight of Hand
 - The ferryman runs both crossings at low water. At high water he can reach only one and each village has a market tomorrow.
+  - I draw the two approaches together at one landing above high water. | Investigation
+  - I trace a shallow branch that drains enough tide to keep both crossings reachable. | Nature
+  - I persuade both villages to send their market loads across tonight at low water. | Persuasion
 - The map is reversed. A captain has sent soldiers across to arrest smugglers and is about to raid his own supply camp.
+  - I reverse the captain's bearings aloud and talk him through recalling his soldiers. | Persuasion
+  - I reconstruct the true banks from the reversed map and mark the return crossing. | Investigation
+  - I draw a tight loop of river between the soldiers and their own supplies. | Sleight of Hand
 
 # Turns
 ## Clip the brushes

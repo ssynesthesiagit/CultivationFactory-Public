@@ -114,9 +114,21 @@ A couple at the bank window have just one silver left to pay for today's wedding
 The Vault of One | 6 | 3
 A hundred frightened people want to withdraw the luck they left at the bank. The bank has lent it to the harbour until dawn. To become a Partner of the Saucer, show each person where their share is marked on the copper in the vault and persuade them to wait.
 - The richest depositor sends a stool to the end of the queue. Every debtor ahead of it makes way for an empty seat.
+  - I hoist the stool above the queue and carry it back to the end. | Athletics
+  - I invite the debtors to see their marks before the stool claims its turn. | Persuasion
+  - I give the stool a grand reception as the last arrival of the day. | Performance
 - A woman recognises the copper she paid an assassin to kill her husband. He failed. Her husband is next in line and knows her private mark. She offers her share to have it filed off.
+  - I cover her private mark with my thumb while showing her husband his share. | Sleight of Hand
+  - I urge the woman to tell her husband herself before he sees the mark. | Persuasion
+  - I pass the assassin's copper off as a copy made for the harbour loan. | Deception
 - The saucer is empty. The richest depositor has the copper up his sleeve and will return it if {name} lets him withdraw his luck before the rest.
+  - I lift the copper from his sleeve as I welcome him to the vault. | Sleight of Hand
+  - I threaten to name the thief to the queue unless he fills the saucer. | Intimidation
+  - I offer him first sight of his mark if he waits until dawn like everyone. | Persuasion
 - A porter offers to tell the crowd he has seen his share safe if {name} promises him first place at dawn. A dying woman already holds that promise.
+  - I bargain the porter down to second place behind the dying woman. | Persuasion
+  - I whisper that the woman has already yielded her place to him. | Deception
+  - I call the marks like a market crier, starting with the dying woman's share. | Performance
 
 # Turns
 ## Skim the wash water

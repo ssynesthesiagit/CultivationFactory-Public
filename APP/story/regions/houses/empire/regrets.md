@@ -112,17 +112,41 @@ Leaves: She takes back her needles and tells the garden staff whose hands they c
 The Garden of Bad Sleep | 5 | 2
 A sleeping man is due to die as soon as his wife reads his apology. A senior waits by the bed to kill him. Earn your place as an Attending Hand by delivering the apology before he wakes. Keep her safe and save the flowers for afterwards.
 - The wife has taken the widow's pin out of her hair. By Office custom she can refuse delivery bareheaded.
+  - I coax her to take the apology bareheaded while she still has the choice. | Persuasion
+  - I slide the widow's pin back into her hair as I deliver the apology. | Sleight of Hand
+  - I recite the apology aloud as part of the Office greeting. | Performance
 - The husband paid for his own death. His wife has just sold her shop to buy the medicine that could save him.
+  - I plead for the senior to spare him as I deliver his apology. | Persuasion
+  - I explain the medicine's chances against his condition as I hand her the apology. | Medicine
+  - I slip the apology into her hands unread and quietly urge her to dose him first. | Stealth
 - The wife has hired a second assassin to kill the senior. She insists on reading the letter in front of both.
+  - I arrange a truce between the killers for the reading at his bedside. | Persuasion
+  - I plant myself between the assassins and brace for the first blow as she reads. | Constitution
+  - I threaten to name both employers if either killer moves during the reading. | Intimidation
 - The letter names his first wife, dead these ten years. His second wife wants to know who gave the Office that name.
+  - I lay the blame on her sleeping husband and press the letter into her hands. | Deception
+  - I invoke the rites of second marriage to deliver the apology through the living wife. | Religion
+  - I admit my ignorance and urge her to read for clues in his own words. | Persuasion
 
 ## The satisfied customer
 The Complaints Window | 6 | 3
 A client hired the Office to kill her neighbour's husband, but the funeral flowers came to her own door. Both husbands are away and both wives fear the wrong man died. Settle their complaint before breakfast ends to become a Partner at Liberty.
 - Of the two husbands one bought a pardon at the Weights. It covers the killing. The other wife paid for the attempt.
+  - I match the pardon to the paid attempt and rule whose claim stands. | Investigation
+  - I broker a settlement counting the pardon price against the other wife's fee. | Persuasion
+  - I bluff both wives that the Weights voided the whole affair. | Deception
 - The client gave her own address to keep her lover safe. Her husband lies dead and she wants the Office to swear it made a mistake.
+  - I swear the Office mistook the client's address for the victim's. | Deception
+  - I reconstruct the order from her address and hold her responsible for the death. | Investigation
+  - I offer silence about her lover in exchange for withdrawing the complaint. | Persuasion
 - Both men live. The killer has locked them in a hired room and wants a second fee to let either go.
+  - I break down the hired room's door to free both husbands. | Strength
+  - I threaten to turn the killer over to both wives unless he releases the men. | Intimidation
+  - I pose as the second paying client and demand both men for inspection. | Deception
 - The florist loves the intended victim. She sent the flowers to frighten the buyer and is rowing him out of the city.
+  - I pick out the intended victim in the departing boat for both wives. | Perception
+  - I press the buyer to accept permanent separation in place of a funeral. | Persuasion
+  - I blame the flowers on a rehearsal and declare the order cancelled. | Deception
 
 # Turns
 ## Fold the apologies

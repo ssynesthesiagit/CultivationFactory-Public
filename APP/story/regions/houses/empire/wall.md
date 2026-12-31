@@ -111,17 +111,41 @@ Leaves: He cuts the willow into little hoops and sends them down the ramp one af
 The Tip | 5 | 2
 Two junior guards need you between them at the corner of the red line. Hook your shield to theirs and stop a cartload of rubble rolling down the ramp to earn the rank of Through Stone. If anyone steps back all three lose their posts.
 - The cart holds the stones that bear the names of today's watch. Each blow to a stone knocks its owner one step towards the line.
+  - I catch the cart against my shield and take its weight without a jolt. | Strength
+  - I watch the wheels for a gap to wedge my shield clear of the stones. | Perception
+  - I swing my end of the linked shields uphill to turn the cart across the ramp. | Athletics
 - One junior has a stiff knee. She offers to unhook early and take the fall alone rather than pull the corner over.
+  - I brace her stiff knee with mine and bear the corner's weight. | Strength
+  - I twist under her shield to catch the low side without moving my heels. | Acrobatics
+  - I talk her through locking her good leg against mine for the blow. | Persuasion
 - A carter caught in the traces is coming down with the rubble. The only clear patch to turn it onto is the judges' bench.
+  - I cant the linked shields to send the cart straight into the bench. | Athletics
+  - I catch the traces and wrench the carter clear over the shields. | Strength
+  - I hook a foot through the traces to swing him aside as we stop the cart. | Acrobatics
 - The driver has mistaken the signal and is bringing a second load. The juniors beg to be released before it reaches them.
+  - I copy the halt signal for the driver over our locked shields. | Performance
+  - I plant both feet and hold the corner through the second impact. | Constitution
+  - I heave the stopped cart sideways to block the next load uphill. | Strength
 
 ## Give the relief
 The Eleventh End | 8 | 3
 The tired guards at the Eleventh End can't leave until they feel a replacement's hand on their shoulder. Relieve two watches this way to become Keeper of a Length. Riders are driving a flock straight through the gap between them.
 - A beast can grow hands. The two guards know the thumb rub of a mason who has spent a lifetime working lime.
+  - I copy the mason's thumb rub on each shoulder before taking the gap. | Sleight of Hand
+  - I urge both guards to follow my hands from elbow to shoulder as proof. | Persuasion
+  - I shoulder through the flock and pull both guards clear by their shoulders. | Athletics
 - The flock is ordinary woolly sheep. Their owner begs for a gap to get them back on the grass before the fort brands them for tax.
+  - I touch both shoulders and turn the sheep through the gap towards grass. | Animal Handling
+  - I spread myself across the gap after relief and drive the flock back towards the riders. | Athletics
+  - I bargain for a narrow passage under the riders' control while I relieve both guards. | Persuasion
 - A sentry has sunk to the waist in wet mortar. Two shield bearers must leave the line to dig him out before it sets.
+  - I drag the sentry out by his shoulders before taking the other watch. | Strength
+  - I talk the bearers into digging together while I cover their ground between touches. | Persuasion
+  - I work the wet mortar loose round his hips without wrenching his spine. | Medicine
 - The riders offer their own relief. By the border treaty every stretch they hold at sunrise becomes their grazing land for a year.
+  - I bargain for mounted relief ending a full watch before sunrise. | Persuasion
+  - I invoke the border treaty at both shoulders to warn the guards against accepting riders. | Persuasion
+  - I beat the riders to both shoulders and stand alone against the flock. | Athletics
 
 # Turns
 ## Pick the quick bits out

@@ -261,6 +261,22 @@ def test_merit_buys_what_leads_to_the_next_level(play, monkeypatch):
     assert world.bodies.rose == [("a school", "", "WIS")] and art["name"] in [one["name"] for one in seen["arts"]["known"]] and f"{art['name']}: {art['about']}" in play.tellings[-1]
 
 
+def test_a_house_duty_without_written_answers_can_still_be_finished(play, monkeypatch):
+    who, world = disciple(play, land="empire/anvil")
+    scene = lambda: gm.Scene(world, who["party"], who["player"])
+    title = next(job["title"] for job in standing.board(scene()) if job["danger"] == 3)
+    play.act(who, "We arrive.", kind="errand", text=title)
+    work, = scene().offered()["choices"]
+    play.act(who, "The trouble appears.", text=work)
+    finish, quit = scene().offered()["choices"]
+    assert finish == f"I finish the job “{title}” as ordered despite the trouble."
+    assert quit == f"I give up the job “{title}”."
+    monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
+    seen = play.act(who, "We finish.", "Back.", text=finish)
+    assert next(line["data"]["skill"] for line in reversed(seen["lines"]) if line["kind"] == "roll") == "CON"
+    assert not seen["standing"]["errand"]
+
+
 def test_a_house_keeps_count_of_what_its_people_do(play, monkeypatch):
     monkeypatch.setattr(gm, "ENOUGH", 999)  # no summary in between
     monkeypatch.setattr(danger, "hunts", lambda *_: None)
@@ -279,10 +295,13 @@ def test_a_house_keeps_count_of_what_its_people_do(play, monkeypatch):
     def runs(title):  # an errand to its end, with every roll at its best
         head = play.act(who, told, kind="errand", text=title)["standing"]["errand"]["own"]["head"]
         play.act(who, "DUTY", told, text="I do what was asked of me.")
-        finish, quit = gm.Scene(world, who["party"], who["player"]).offered()["choices"]
-        assert title in finish and title in quit
+        here = gm.Scene(world, who["party"], who["player"])
+        answers = here.actor["data"]["errand"]["answers"]
+        assert len(answers) == 3 and here.offered()["choices"] == [*answers, f"I give up the job “{title}”."]
+        finish, skill = next((deed, skill) for deed, skill in answers.items() if skill != "none")
         seen = play.act(who, told, "It is over.", text=finish)
-        assert next(line["data"]["skill"] for line in reversed(seen["lines"]) if line["kind"] == "roll") == "CON"
+        name, ability, _ = mortal.able(here.actor, skill)
+        assert next(line["data"]["skill"] for line in reversed(seen["lines"]) if line["kind"] == "roll") == (name or ability)
         return head
 
     # Three turns of duty, and a month is paid

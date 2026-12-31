@@ -111,17 +111,41 @@ Leaves: She shuts her right eye while they pack and tells them where they left t
 The Guest's Strong Room | 6 | 2
 A dealer had notice yesterday that his finest riding camel would be stolen. To earn the title of Welcome Guest, steal it and sell it back before he leaves. He must be pleased enough to put in writing that he'd recommend another visit.
 - The dealer has bought a finer beast since the notice came. It belongs to his wife until he makes the last payment and she is looking forward to a ride.
+  - I lead his own finest camel quietly away while his wife admires hers. | Stealth
+  - I pose as a riding master and take the finer camel for a trial. | Deception
+  - I coax the finer beast away and offer the dealer a sale in his wife's name. | Animal Handling
 - He wants the beast taken very badly. A collector is waiting at the gate for the tax on the gold in the saddle.
+  - I strip off the stuffed saddle before riding my prize past the collector. | Sleight of Hand
+  - I pass the laden camel off as the collector's payment in kind. | Deception
+  - I bargain for a written welcome in exchange for taking the gold out too. | Persuasion
 - The camel will go anywhere with a certain mare. Her owner offers to lead the way in exchange for a little private time among the bales.
+  - I mimic the mare's whinny to lead the camel clear of the bales. | Performance
+  - I talk the owner into taking a share of the sale instead. | Persuasion
+  - I slip the mare away myself and bring both beasts back for the sale. | Stealth
 - The dealer has trained his beast to repeat everything said on its back. It knows exactly what the last candidate paid him for the recommendation.
+  - I ride out in silence and coax the camel back without a word. | Animal Handling
+  - I threaten a public recital of the last bargain unless he recommends my theft. | Intimidation
+  - I rehearse a glowing recommendation in the saddle and pitch it back as the camel's verdict. | Performance
 
 ## A civil road
 Well of Three Prices | 8 | 3
 The house must pay for tomorrow's losses if rival thieves rob a caravan of eighty beasts. To become a Friend of the Family, choose just one thing to steal, give the caravan notice today and get every other thief to promise in writing by evening to stay away.
 - The guards ate tomorrow's grain. Their cook offers to have the weight of it stolen from the captain's tax return instead.
+  - I offer the rivals a bloodless theft of the grain entry for their signatures. | Persuasion
+  - I threaten to expose the cook unless he gets the thieves behind my tax theft. | Intimidation
+  - I announce a raid on the empty grain stores and solicit pledges under false colours. | Deception
 - The rival thieves joined as passengers. They will withdraw if the lead driver gives them his shadow. Without it he cannot prove his identity at the border.
+  - I propose stealing one fare and returning the borrowed shadow before the border. | Persuasion
+  - I threaten to name every thief aboard unless they leave the fares to me alone. | Intimidation
+  - I claim the border men buy stolen shadows and seek sole rights to this one. | Deception
 - A gang has served notice on the driver for his wedding ring. He refuses to part with it and has sent for his brothers with bows.
+  - I ask the gang to sign away the ring hunt for a share of my take. | Persuasion
+  - I invoke the brothers' bows to demand signed withdrawal in favour of my ring theft. | Intimidation
+  - I claim the driver has promised me the ring and ask the gang to countersign. | Deception
 - The camels were stolen. Their owners will withdraw if the house hands over the thieves. The lead driver is the son of a Friend.
+  - I propose stealing the lead driver's freedom and trading him for the owners' signatures. | Persuasion
+  - I threaten the rivals with the owners' wrath unless they leave me one camel uncontested. | Intimidation
+  - I pass myself off as the owners' agent claiming sole right to steal the lead beast. | Deception
 
 # Turns
 ## Read to the camels

@@ -122,9 +122,21 @@ A boatman's wife has come to take him home after a year's service. He made his p
 The Landing of Farewells | 6 | 2
 The Bu must return the prince they raised to his father's envoys and get a daughter of their own back from the envoys' barge. To sit as an Elder, persuade both to go and make the exchange before the armies break camp at dusk.
 - The prince greets the boatmen in a stable accent. The envoys want the tutor's name before they'll lower a plank.
+  - I claim the stable accent as my own teaching and offer another greeting. | Deception
+  - I call for the prince to name his teacher in his own voice. | Persuasion
+  - I repeat the greeting in courtly tones and bow for the plank. | Performance
 - The Bu daughter is the only person her foster mother still recognises. The old queen has come aboard in her bed.
+  - I teach the prince the daughter's greeting to ease the queen through the exchange. | Performance
+  - I propose taking the queen ashore in her bed beside the daughter. | Persuasion
+  - I lead the daughter in a farewell the queen can hear from bed. | Performance
 - The envoys bring two daughters. One is the servant sent to keep the other company. The palace claims the servant for life.
+  - I claim both girls as daughters of the Bu before the waiting armies. | Deception
+  - I press the envoys to release the servant as a gift to the prince. | Persuasion
+  - I threaten to withhold the prince until both girls have crossed. | Intimidation
 - The two young people exchanged letters for years and promised to marry. They demand a wedding on the landing before either will leave.
+  - I lead them through the marriage vows on the landing before sundown. | Religion
+  - I argue that the promises in their letters already bind the two houses. | Persuasion
+  - I call the two armies to witness a wedding spoken across the water. | Performance
 
 # Turns
 ## Draw the family

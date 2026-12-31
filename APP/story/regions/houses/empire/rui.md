@@ -120,9 +120,21 @@ The youngest Rui son tore the only court coat he and his brothers share, so some
 The Chamber of Precedence | 5 | 2
 An officer is coming to count the village boys the Rui are sheltering from military service. Earn a seat among the cousins by receiving him and sending him away by sunset with a reason his commander will accept for leaving every boy behind.
 - He brought a Tuoba hound to count the beds by scent. It keeps sitting down by his own son's boots.
+  - I put the boots under different beds to demonstrate how easily scent travels. | Animal Handling
+  - I urge the officer to report a family visit and spare his own son scrutiny. | Persuasion
+  - I claim the hound has tracked one pair of boots through every bed. | Deception
 - The officer has orders to bring back one servant from each household instead. The borrowed footmen at the gate all live in different streets.
+  - I trace the footmen to their separate households and count each against his own street. | Investigation
+  - I bargain for one borrowed footman to represent the whole Rui house. | Persuasion
+  - I present every borrowed footman as a visiting cousin exempt from the levy. | Deception
 - He needs six men to bring his wounded home. The retainers will volunteer if the family pays their dependants until they return.
+  - I press the Rui to underwrite six families for the journey home. | Persuasion
+  - I shame the officer into offering his own pay as surety for six retainers. | Intimidation
+  - I claim the commander already guarantees maintenance for the households of litter bearers. | Deception
 - The officer has deserted and wants a place among the protected himself. His pursuers are close enough to see him at the window.
+  - I pass him off to his pursuers as a cousin conducting a mock inspection. | Deception
+  - I broker his return to duty in exchange for an empty levy report. | Persuasion
+  - I slip him out below the window to report the house already searched. | Stealth
 
 # Turns
 ## Lay gold on the gate

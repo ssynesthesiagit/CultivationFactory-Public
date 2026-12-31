@@ -113,17 +113,41 @@ Leaves: He returns the pupil's first handful of rice, grown under his care into 
 The Beating Ground | 5 | 2
 To earn a Foreman's whistle, lead six hands in closing the gap in the practice bank before the sluice opens at noon. The water that escapes will carry off the village's winter fodder.
 - The six hands are bound for a funeral. Their father taught them to build this bank and they ask to carry him first.
+  - I take their father's weight myself to free the six for bank work. | Strength
+  - I lead a quick funeral march across the bank to put them straight to work. | Performance
+  - I persuade the six to honour their father by closing his bank first. | Persuasion
 - The gap runs down into a potter's pit. She begs for time to save the clay she has spent a year washing.
+  - I drive the six to pack the gap with the washed clay at once. | Intimidation
+  - I brace myself across the pit mouth while the potter scoops her clay clear. | Strength
+  - I lay out a curved bank round the pit on firm ground. | Survival
 - The only clay to hand is full of straw. The steward who sold the good clay offers his own garden wall in exchange for silence.
+  - I show the six how to tread straw clay tight against the water. | Survival
+  - I strike a quiet bargain for the wall delivered in pieces by noon. | Persuasion
+  - I threaten to name the steward unless he tears down his wall himself. | Intimidation
 - A rival has shut the sluice keeper in the shed and is hauling up the gate an hour early.
+  - I throw my weight against the rising gate while the six close the gap. | Strength
+  - I wrench the shed open to put the keeper back on duty. | Athletics
+  - I shout that the keeper has named my rival for the fodder loss. | Deception
 
 ## The division of the new island
 The Hall of Ten Thousand Acres | 6 | 2
 To take a Holder's seat, divide the island the river left last winter among the three branches of the Ni. Get all three elders to mark the deed before their sons row out to claim it by force.
 - The eldest planted the island in secret. She will share the land if her tenants may reap the first crop.
+  - I draft three equal shares with the first harvest reserved to her tenants. | Investigation
+  - I bargain for the tenants to reap for all three branches on shares. | Persuasion
+  - I threaten to tell the sons about the secret planting unless she signs without conditions. | Intimidation
 - Two elders have arranged a marriage that joins their shares. The third demands the whole river frontage to keep his ferry alive.
+  - I plot three narrow river lots with a common landing for the ferry. | Investigation
+  - I trade the married branches more inland acres for the whole ferry shore. | Persuasion
+  - I urge the third elder to take ferry rights on every share instead of land. | Persuasion
 - A farmer brings up a boundary stone from the island. His family owned this ground before the river took it and he has the deed.
+  - I fit three Ni holdings round the old parcel described in the farmer's deed. | Investigation
+  - I propose three leases under the farmer's title instead of outright possession. | Persuasion
+  - I challenge the old boundary by tracing the river's changes since his family held it. | History
 - One elder has died at table. His widow can sign for him only if she gives up her right to marry again.
+  - I plead with the widow to sign for peace among the sons. | Persuasion
+  - I invoke succession custom to seat a son as elder before the signing. | History
+  - I forge the dead elder's mark while bending over him at the table. | Sleight of Hand
 
 # Turns
 ## Ease a cow into the harness
