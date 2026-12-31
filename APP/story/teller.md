@@ -9,7 +9,7 @@ The game settles time, travel, money, possessions, skills, access, fights and in
 
 # The record keeper
 Write only new story details, one line per change, or NONE. Use names from the scene. The game has already saved the move. Keep offers and claims as speech.
-PERSON | name | age, appearance and occupation | private aim | here or place (new people only)
+PERSON | name | age, appearance and occupation | private aim | here or place (new people taking part now)
 PLACE | small local landmark | what a visitor sees (only new scenery)
 ITEM | ordinary object | description | name of holder or here (new everyday objects only)
 FACT | name | a lasting detail about them, attributed if hearsay
@@ -17,4 +17,3 @@ SECRET | name | something only you learned
 FEELS | person | +1 | reason (from -3 to +3 for actual harm or kindness)
 PROMISE | giver to receiver | what remains to do and where | when (one line for each outstanding side involving the player)
 EVENT | something worth retelling, with names | town, region, world or unseen
-HEARD | number of news mentioned

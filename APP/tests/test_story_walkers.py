@@ -48,7 +48,7 @@ def test_walker_letters(play, monkeypatch, tmp_path):
     assert not walkers.people(world) and "red cap" in walkers.page(scene)
     assert not selected(walkers, scene, "I eat rice.", None)
     assert not selected(walkers, scene, "I ask Na Lan.", lambda *_: "WALK 0 hire")
-    seen = play.act(who, "WALK 0 carry | Letter: Come home | Slagmouth", "She pockets the letter.", "TIME | 1 minute",
+    seen = play.act(who, "WALK 0 carry | Letter: Come home | Slagmouth", "She pockets the letter.",
                     text="I give Na Lan two copper to take a letter to Slagmouth.")
     assert seen["you"]["coin"] == 298 and "stolen map" not in json.dumps(seen)
     scene = gm.Scene(world, who["party"])

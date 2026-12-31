@@ -146,18 +146,13 @@ def split(text: str, *, partly: bool = False) -> tuple[str, list[list[str]]]:
 CELL = """cell ::= ([^|\\n.!?(—] | [.!?]+ [0-9"',;])+ [.!?]*"""  # one sentence and nothing aside, or the model argues with itself in the records
 
 
-def records(scene: Scene, told: str, settled=False):
-    """Only the storyteller's part. A promise or piece of news is identified by the game."""
-    news = [str(row["id"]) for row in scene.mentioned(told)]
-    kinds = {key: f'"{key}"' + ' " | " cell' * count for key, count in COLUMNS.items() if key != "HEARD"}
+def records(told: str):
+    """New details of an opening or a free move."""
+    kinds = {key: f'"{key}"' + ' " | " cell' * count for key, count in COLUMNS.items()}
     kinds["FEELS"] = '"FEELS | " cell " | " [+-] [1-3] " | " cell'
     kinds["PROMISE"] = '"PROMISE | " cell " to " cell " | " cell " | " ("no day named" | "in " [1-9] [0-9]? " " ("hours" | "days" | "weeks") | ("today " | "tomorrow ") hour)'
     if not re.search(r"\b(?:promise\w*|swear\w*|vow\w*|oath|pledge\w*|agree\w*|owe[sd]?|in return|my word|your word|i'll|i will)\b", told, re.I):
         del kinds["PROMISE"]
-    if settled:
-        kinds = {k: v for k, v in kinds.items() if k == "PERSON"}
-    if news:
-        kinds["HEARD"] = '"HEARD | " (' + " | ".join(map(json.dumps, news)) + ")"
     question = "\n".join(line for line in RECORDS.splitlines() if line.split()[0] not in COLUMNS or line.split()[0] in kinds)
     return question, f"""root ::= "NONE" | record ("\\n" record)*
 hour ::= {" | ".join(f'"{word}"' for word in HOURS)}
@@ -332,11 +327,12 @@ class Scene:
         """The last passage."""
         return next((line["text"] for line in reversed(self.lines) if line["kind"] == "gm"), "")
 
-    def before(self) -> tuple[str, str]:
+    def before(self, *, unrecorded=False) -> tuple[str, str]:
         """What led to the last passage: the one before it, and what was said or done then."""
         told = [line for line in self.lines if line["kind"] in ("gm", "you")][:-1]
         did = told.pop()["text"] if told and told[-1]["kind"] == "you" else "nothing"
-        return next((line["text"] for line in reversed(told) if line["kind"] == "gm"), ""), did
+        last = next((line for line in reversed(told) if line["kind"] == "gm"), None)
+        return (last["text"] if last and (not unrecorded or (last["data"] or {}).get("settled")) else ""), did
 
     def people(self, place: dict | None = None) -> list[dict]:
         return self.world.things("kind='person' AND place=? AND state NOT IN ('dead','gone') ORDER BY id DESC", (place or self.place)["id"])
@@ -768,10 +764,6 @@ class Scene:
             self.homes[ends] = {self.world.town(self.world.named(name, "place")["id"]) for name in ends}
         return not self.city and self.world.town(self.place["id"]) not in self.homes[ends]
 
-    def mentioned(self, told):
-        words = {w for w in roads._said(told) if len(w) > 4}
-        return [r for r in self.news() if len(words & roads._said(r["text"])) >= 2]
-
     def news(self, limit: int = 2) -> list[dict]:
         if not tongues.follows(self):
             return []
@@ -874,9 +866,8 @@ class Scene:
         notes = []
         for key, *parts in records:
             if key in ("ITEM", "PLACE", "PERSON") and parts and not named(parts[0], self.last):
-                continue
-            if key == "HEARD" and parts[0] not in {str(r["id"]) for r in self.mentioned(self.last)}:
-                continue
+                if key != "PERSON" or not named(parts[0], picture.introduction):
+                    continue
             if key == "PERSON" and parts and self.world.named(parts[0], "person", near=self.place["id"]):
                 continue  # meeting somebody again does not change their identity or post
             if key == "ITEM" and parts:
@@ -1298,13 +1289,9 @@ class Scene:
         for row in news:
             speaker = next((p for key, p in present.items() if (row["id"], key) in involved or row["place"] == self.place["id"]), None)
             if speaker:
-                self.on_heard([], str(row["id"]))
+                self.world.db.execute("INSERT OR IGNORE INTO heard VALUES(?,?)", (self.actor["id"], row["id"]))
                 where = self.world.thing(row["place"])["name"]
                 name, words = speaker["name"], row["text"]
                 told = f'{name} describes what happened at {where}. “{words}”' if (row["id"], speaker["id"]) in involved else f'“{words}” {name} points out the spot.'
                 return [{"type": "talk", "text": told, "event": row["id"], "where": where}]
         return []
-
-    def on_heard(self, marks, number, *_) -> None:
-        if (found := re.search(r"\d+", number)) and tongues.follows(self):
-            self.world.db.execute("INSERT OR IGNORE INTO heard SELECT ?, id FROM event WHERE id=?", (self.actor["id"], int(found[0])))

@@ -21,11 +21,11 @@ def test_the_year_of_the_coats(play, monkeypatch):
         assert f["True"] in feasts.page(scene)
         assert "A day before" in feasts.road(scene, "Baizha")
         assert f["name"] in scene.actor["data"]["year"]
-    seen = play.act(who, "The tailor gives the date.", "TIME | 1 minute", text="When is the Hundred Elbows?")
+    seen = play.act(who, "The tailor gives the date.", text="When is the Hundred Elbows?")
     assert seen["you"]["year"][f["name"]] == f["date"] and f["True"] not in json.dumps(seen)
-    play.act(who, "JOIN 0", "She hands you a coat.", "TIME | 1 minute", text="I try to match the faded blue.")
+    play.act(who, "JOIN 0", "She hands you a coat.", text="I try to match the faded blue.")
     monkeypatch.setattr(mortal.chance, "randint", lambda a, b: b)
-    seen = play.act(who, "HOW 0", "The widow smiles.", "TIME | 1 minute", text="I hold it up to the sun.")
+    seen = play.act(who, "HOW 0", "The widow smiles.", text="I hold it up to the sun.")
     assert any(f["Do"][0][2] in p for p in play.asked)
     assert "kept_feast" not in seen["you"]
     scene = gm.Scene(world, who["party"])
@@ -51,12 +51,12 @@ def test_a_master_shows_a_hand(play, monkeypatch):
     for i in range(2):
         with world.saving():
             unthreatened(world, who)
-        seen = play.act(who, f"PLAY 0 {stake}", "She sits down.", "COIN | you | -5 CC | stake", text="I sit down to play.")
+        seen = play.act(who, f"PLAY 0 {stake}", "She sits down.", text="I sit down to play.")
         assert seen["game"]["moves"] == list(g["moves"]) and seen["you"]["coin"] == 300 + (i - 1) * stake
         assert any(g["Tell"][0][2] in p for p in play.asked)
-        seen = play.act(who, "MOVE 0", "She nods.", "TIME | 1 minute", text="I trace it with a finger.")
+        seen = play.act(who, "MOVE 0", "She nods.", text="I trace it with a finger.")
         while seen["game"]:
-            seen = play.act(who, "She folds.", "TIME | 1 minute", text=seen["game"]["moves"][0])
+            seen = play.act(who, "She folds.", text=seen["game"]["moves"][0])
         assert seen["you"]["coin"] == 300 + (i + 1) * stake and seen["you"]["prizes"] == [g["Prize"]]
     assert world.notes(world.named(master, "person")["id"], "fact", 1)
     assert [item["name"] for item in seen["you"]["items"]].count("A hinge") == 1
@@ -71,17 +71,17 @@ def test_play_across_the_table(play, monkeypatch):
     monkeypatch.setattr(games, "here", lambda scene: iter([(g, "", False)]))
     with world.saving():
         unthreatened(world, who)
-    play.act(who, f"PLAY 0 {stake}", "He waits.", "TIME | 1 minute", text="I challenge " + world.thing(friend["player"])["name"])
+    play.act(who, f"PLAY 0 {stake}", "He waits.", text="I challenge " + world.thing(friend["player"])["name"])
     assert world.thing(friend["player"])["data"]["coin"] == 200
-    seen = play.act(friend, "Two stakes.", "TIME | 1 minute", text="I accept.")
+    seen = play.act(friend, "Two stakes.", text="I accept.")
     assert seen["you"]["coin"] == 200 - stake
     move = next(iter(g["moves"]))
-    seen = play.act(who, "A closed hand.", "TIME | 1 minute", text=move)
+    seen = play.act(who, "A closed hand.", text=move)
     assert not seen["game"]["moves"] and move not in [line["text"] for line in seen["lines"]]
     monkeypatch.setattr(mortal.chance, "randint", lambda a, b: a)
-    seen = play.act(friend, "CHEAT", "They see it.", "TIME | 1 minute", text="I cheat.")
+    seen = play.act(friend, "CHEAT", "They see it.", text="I cheat.")
     assert any(g["Cheat"].split(" | ")[2] in p for p in play.asked)
-    play.act(friend, "He gives in.", "TIME | 1 minute", text="I concede.")
+    play.act(friend, "He gives in.", text="I concede.")
     assert world.thing(who["player"])["data"]["coin"] == 200 + stake
 
 

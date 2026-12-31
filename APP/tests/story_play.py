@@ -180,19 +180,22 @@ def play(tmp_path, monkeypatch):
 
 
 def make_play(tmp_path, monkeypatch):
-    """A table whose game master answers from a script: one passage, then its records, for each turn."""
-    script, prompts, chosen = [], [], []
+    """A table whose game master answers from a script: passages, with optional new details in free play."""
+    script, prompts, chosen, passages = [], [], [], []
 
     def ask(model, system, talk, on_text=None, **_):
         if chosen and system not in (gm.PLAYER, eyes.TELLS):  # everybody there has the same choices
             chosen.clear()
             script.pop(0)
         coming = str((script or [""])[0]).split(" ")[0]  # choices are scripted only where a test looks at them
-        if system.startswith(gm.RECORDS.splitlines()[0]) and coming in gm.OFFERS and len(script) > 1:
+        offer = coming in gm.OFFERS and script[0].split("\n", 1)[0].count("|") == 1  # PLACE also names a new landmark
+        if _.get("tells"):
+            passages.append("\n".join(talk))
+        if system.startswith(gm.RECORDS.splitlines()[0]) and (not script or offer):
             prompts.append("\n".join(talk))
-            return script.pop(1)
+            return script.pop(1) if len(script) > 1 else "NONE"
         if system == gm.PLAYER:
-            if coming in gm.OFFERS:
+            if offer:
                 chosen.append(script[0])
                 prompts.append("\n".join(talk))
                 on_text(script[0])
@@ -267,17 +270,17 @@ def make_play(tmp_path, monkeypatch):
 
     class Play:
         game = table.Table(tmp_path, Sheets(tmp_path))
-        asked, left = prompts, script
+        asked, left, tellings = prompts, script, passages
 
         def born(self, *answers, party=None, past=None, land="empire"):
-            return self._run(answers or ("A gate.", *["A cart."] * bool(past), "TIME | 5 minutes"), lambda: self.game.begin(slip.drawn(self.game.world, land), party, past))
+            return self._run(answers or ("A gate.", *["A cart."] * bool(past)), lambda: self.game.begin(slip.drawn(self.game.world, land), party, past))
 
         def act(self, who, *answers, kind="you", text="I act."):
             self._run(answers, lambda: self.game.play(who["party"], who["player"], text, kind))
             return self.game.view(who["party"], who["player"])
 
         def engage(self, who, sides, passage, text="I join the fight."):
-            return self.act(who, "BLOWS", sides, passage, "NONE", text=text)
+            return self.act(who, "BLOWS", sides, passage, text=text)
 
         def stage(self, who, *records):
             """Set up a known game state, independently of the storyteller."""
@@ -294,7 +297,7 @@ def make_play(tmp_path, monkeypatch):
             """Follow a traveller from the party where the last move left us."""
             here = self.game.world.thing(who["player"])["data"]["party"]
             assert here != other["party"]
-            self._run(("I follow.", "TIME | 1 minute"), lambda: self.game.play(here, who["player"], str(other["player"]), "join"))
+            self._run(("I follow.",), lambda: self.game.play(here, who["player"], str(other["player"]), "join"))
             who["party"] = self.game.world.thing(who["player"])["data"]["party"]
             assert who["party"] == other["party"]
 
@@ -302,7 +305,7 @@ def make_play(tmp_path, monkeypatch):
             """The last answer in the lesson, after which the Ways come."""
             with self.game.world.saving():
                 self.game.world.change(who["player"], data={**self.game.world.thing(who["player"])["data"], "answered": len(calling.QUESTIONS) - 1})
-            return self.act(who, *picks, "They come to you.", "TIME | 1 minute", text="I want to mend things.")
+            return self.act(who, *picks, "They come to you.", text="I want to mend things.")
 
         def _run(self, answers, start):
             script.extend(answers)
@@ -348,14 +351,14 @@ def gathered(seen):
 
 def disciple(play, aspect="Way of Air", learned=(), land="empire", party=None, **data):
     """Somebody who has passed the trial, on the first morning, alone or beside others."""
-    who, world = play.born(*("She looks up.", "TIME | 1 minute") * bool(party), land=land, party=party), play.game.world
+    who, world = play.born(*("She looks up.",) * bool(party), land=land, party=party), play.game.world
     one = world.thing(who["player"])
     one["data"] |= {"trial": "disciple", "path": "Qi Cultivation", "aspect": aspect, "hurt": 0, "house": sect.enters(world), **data}
     one["data"]["saved"] = one["data"]["coin"]  # the purse they started with, before earning anything
     with world.saving():
         world.change(who["player"], data=one["data"] | {"project": world.bodies.build(one, learned)})
     play.stage(who, ("GO", mortal.region(land)["standing"]["disciple"]["mat"]))
-    play.act(who, "The dormitory.", "NONE", text="I sit for five minutes.")
+    play.act(who, "The dormitory.", text="I sit for five minutes.")
     return who, world
 
 
@@ -370,7 +373,7 @@ def comes(play, who, what):
     day = next(day for day in range(world.now // 1440 + 1, 999) if days.great(day * 1440) == what)
     with world.saving():
         world.set("clock", day * 1440 + 9 * 60)
-    return play.act(who, "Rain.", "TIME | 1 minute")["great"]
+    return play.act(who, "Rain.")["great"]
 
 
 def seed_country(world, seed):

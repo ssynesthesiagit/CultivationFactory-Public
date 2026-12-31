@@ -38,10 +38,10 @@ def test_one_fighter_writes_a_page_and_another_uses_it_in_a_fight(play, monkeypa
     start = world.now
     draft = {"base": ASH, "with": [SOOT], "damage": "fire", "name": "Red Sky",
              "says": "Ash falls from one sleeve.", "title": "Two Fans", "about": "A pair of paper fans."}
-    seen = play.act(author, "They dry the ink.", "TIME | 1 hour", kind="scribe", text=json.dumps(draft))
-    assert seen["you"]["coin"] == 8000 and world.now - start == 4 * DAY and draft["says"] in play.asked[-2]
+    seen = play.act(author, "They dry the ink.", kind="scribe", text=json.dumps(draft))
+    assert seen["you"]["coin"] == 8000 and world.now - start == 4 * DAY and draft["says"] in play.tellings[-1]
     [original] = seen["writing"]
-    seen = play.act(author, "Dry ink.", "TIME | 1 minute", kind="copy", text=str(original["id"]))
+    seen = play.act(author, "Dry ink.", kind="copy", text=str(original["id"]))
     assert seen["you"]["coin"] == 7800 and world.now - start == 5 * DAY
     child, _ = disciple(play)
     scene = _scene(world, author)
@@ -65,10 +65,10 @@ def test_one_fighter_writes_a_page_and_another_uses_it_in_a_fight(play, monkeypa
         scene.hand([], copy, pupil)
         world.change(pupil["id"], data=pupil["data"] | {"project": project})
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
-    read = play.act(child, "Leaves.", "TIME | 1 minute", kind="train", text=copy["name"])
+    read = play.act(child, "Leaves.", kind="train", text=copy["name"])
     assert read["journal"]["books"][0]["name"] == book["name"]
     assert move["id"] in {row["id"] for row in bodies.ahead(_scene(world, child).actor, QI)["study"]}
-    play.act(child, "Ash.", "TIME | 1 minute", kind="train", text=copy["name"] + "=" + move["id"])
+    play.act(child, "Ash.", kind="train", text=copy["name"] + "=" + move["id"])
     assert bodies._sheet(project)["manuals"] == [dict(id=book["id"], book=book, learned=[move["id"]])]
     engine = _fight(bodies._sheet(project), seed="ASH")
     _do(engine, "Red Sky")

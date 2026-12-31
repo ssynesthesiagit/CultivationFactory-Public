@@ -678,7 +678,12 @@ class Table:
                         self._line(party_id, "roll", player_id, roll["text"], roll)
                     if joined := pace.others(scene) if kind == "join" or kind == "open" and not tales.opens(scene) else []:  # friends in a tale begin it together
                         self._line(party_id, "note", None, f"{scene.actor['name']} comes to {listed(joined)}", {"type": "go"})
-                    line = self._line(party_id, {"ask": "aside", "look": "look"}.get(kind, "gm"), player_id, passage, {"eyes": {}, **({"to": beat["next"]} if "next" in beat else {})})  # they are the "you" in it, and the others have not read it yet
+                    settled = kind not in ("open", "you")
+                    complete = bool(scene.duty or joined) or kind in ("relic", "assertion", "quote", "answer", "closed") or climbing
+                    data = {"eyes": {}, **({"to": beat["next"]} if "next" in beat else {})}
+                    if settled or complete:
+                        data["settled"] = True
+                    line = self._line(party_id, {"ask": "aside", "look": "look"}.get(kind, "gm"), player_id, passage, data)  # they are the "you" in it, and the others have not read it yet
                     webs.kept(scene.actor).pop("next", None)
                     papers.found(scene)
                     feasts.hear(scene, passage)
@@ -689,8 +694,8 @@ class Table:
                         scene.party["data"].pop("untold", None)
                         scene.party["data"]["scene"] = pace.left(scene, kind, beat, comes, on_errand)
                         next_ = beat.get("next") or fight.helpless(scene) and next((p["id"] for p in scene.living if p["id"] not in scene.party["data"]["mercy"]), None)
-                        owed = scene.party["data"]["unrecorded"] = {"line": line, "who": player_id, "settled": kind not in ("open", "you", "join"),
-                              "next": next_ or player_id, "kind": kind, "complete": bool(scene.duty) or kind in ("relic", "assertion", "quote", "answer", "closed") or climbing}
+                        owed = scene.party["data"]["unrecorded"] = {"line": line, "who": player_id, "settled": settled,
+                              "next": next_ or player_id, "kind": kind, "complete": complete}
                     self._keep(scene)
                     self._playing(player_id)
             except Exception as problem:
@@ -703,7 +708,7 @@ class Table:
                     readers = self._each(party_id, model, line, said if typed else "" if kind in ("open", "join") else None, actor, owed)
                     self._record(party_id, model)
                     if on_errand and not scene.leads:
-                        owed["settled"] = True  # the return closes the work, after keeping any parting gifts
+                        owed["settled"] = True  # offer moves at home again
                     for player in readers:
                         if not self.next[there := self._party(player)]:
                             self._offer(there, model, player, owed)
@@ -827,10 +832,10 @@ class Table:
             return
         scene = gm.Scene(world, party_id, owed["who"])
         called = []
-        if not owed.get("complete"):
+        if not (owed["settled"] or owed["complete"]):
             told = world.one("SELECT text FROM line WHERE id=?", owed["line"])["text"]
             picture = nearby.Picture(scene)
-            question, shape, kinds = gm.records(scene, told, owed.get("settled"))
+            question, shape, kinds = gm.records(told)
             called = gm.split(self._says(model, question, [picture.records(), told], heat=0.2, shape=shape))[1]
         others = trial.beside(scene, self._judge)
         with world.saving():

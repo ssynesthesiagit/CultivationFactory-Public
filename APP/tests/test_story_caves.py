@@ -59,19 +59,19 @@ def test_cave_round_leaves_signs_before_the_beast_arrives(play):
 def test_cave_search_and_spoils_stay_taken_for_the_next_hero(play, monkeypatch):
     who, scene = visiting(play)
     def step(choice):
-        return play.act(who, "A cold wind.", "TIME | 1 minute", kind="delve", text=choice)["delves"]
+        return play.act(who, "A cold wind.", kind="delve", text=choice)["delves"]
     assert step(delves.OIL)["oil"] == 360
     first = step("Enter " + TITLE)
     assert len(first["rooms"]) == 1 and first["rooms"][0]["unknown"]
     assert step(delves.LOOK)["oil"] == 300
     monkeypatch.setattr(mortal.chance, "randint", lambda a, b: 20 if (a, b) == (1, 20) else a)
     open_room = step(delves.ON)
-    moved = play.act(who, "A passage.", "TIME | 1 minute", text="I follow this opening. " + next(iter(open_room["ways"])))["delves"]
+    moved = play.act(who, "A passage.", text="I follow this opening. " + next(iter(open_room["ways"])))["delves"]
     assert moved["here"] != first["here"] and moved["oil"] < open_room["oil"]
     assert moved["ways"][delves.BACK] == first["here"]
     with monkeypatch.context() as beside:
         beside.setattr(pace, "others", lambda _: [scene.actor])
-        seen = play.act(who, "She points at the wall.", "TIME | 1 minute", text="I ask her what she sees.")
+        seen = play.act(who, "She points at the wall.", text="I ask her what she sees.")
     assert seen["delves"]["here"] == moved["here"] and seen["lines"][-1]["text"] == "She points at the wall."
     assert step(next(k for k, to in moved["ways"].items() if to == first["here"]))["here"] == first["here"]
     assert "sites" in step(delves.BACK)  # by the chamber's own way back, and then out
@@ -144,7 +144,7 @@ def test_going_to_bed_beside_a_cave_is_a_night_in_the_dormitory(play, monkeypatc
         return judge(system, question, shape)
 
     monkeypatch.setattr(play.game, "_judge", listen)
-    seen = play.act(who, "YES", "Light.", "TIME | 1 minute", text="I go back to my bed and lie down. In the morning I go down to the well.")
+    seen = play.act(who, "YES", "Light.", text="I go back to my bed and lie down. In the morning I go down to the well.")
     assert seen["place"]["name"] == mat and 4 * 60 <= world.now % 1440 < 10 * 60
     assert len(heard) == 1 and "I go back to my bed and lie down" in heard[0] and "down to the well" not in heard[0]
     assert world.thing(who["player"])["data"]["next"] == "I go down to the well."

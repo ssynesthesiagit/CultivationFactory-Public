@@ -76,7 +76,7 @@ def test_paper_on_the_wall(play, monkeypatch, tmp_path):
     dice.randrange.return_value = 0
     dice.choice.side_effect = lambda rows: rows[0]
     monkeypatch.setattr(papers, "Random", lambda seed: dice)
-    seen = play.act(who, "You read the notice.", "TIME | 1 minute", text="I read the notice on the wall.")
+    seen = play.act(who, "You read the notice.", text="I read the notice on the wall.")
     assert seen["papers"][0]["about"] == "One copper.\nPay once."
     assert any((line["data"] or {}).get("paper") == seen["papers"][0] for line in seen["lines"])
     assert not any(word in json.dumps(seen) for word in ("pocketed", "second thumbprint", "second fare", "read_papers"))
@@ -89,10 +89,10 @@ def test_paper_on_the_wall(play, monkeypatch, tmp_path):
     assert not papers.matters(scene, "I go fishing.")
     assert "pocketed" in papers.matters(scene, "I think about Ferry rates.")
     monkeypatch.setattr(mortal.chance, "randint", lambda a, b: b)
-    play.act(who, "CLOSE 0", "The print is doubled.", "TIME | 1 minute", text="I inspect the notice closely.")
+    play.act(who, "CLOSE 0", "The print is doubled.", text="I inspect the notice closely.")
     assert any("second thumbprint" in q for q in play.asked)
     other, _ = disciple(play)
-    seen = play.act(other, "COPY 0", "You take down the words.", "TIME | 1 hour", text="I copy the notice.")
+    seen = play.act(other, "COPY 0", "You take down the words.", text="I copy the notice.")
     assert seen["papers"][0]["name"] == "Ferry rates"
     assert any(item["name"] == "Copy of Ferry rates" for item in seen["you"]["items"])
 
@@ -134,11 +134,11 @@ def test_creed_neighbours_and_price(play, monkeypatch, tmp_path):
     monkeypatch.setattr(creeds, "belief", lambda s, p: "The Ferrymen" if p["name"] in ("Ren Lu", "Pei Min") else None)
     with world.saving():
         ids = [world.add("person", name, "boatman", place=scene.place["id"], region="empire") for name in ("Ren Lu", "Pei Min")]
-    play.act(who, "ARGUE 0", "YES 0", "Ren Lu admits defeat before the crowd.", "NONE", text="I argue with Ren Lu about the fare.")
+    play.act(who, "ARGUE 0", "YES 0", "Ren Lu admits defeat before the crowd.", text="I argue with Ren Lu about the fare.")
     assert [world.bond(i, who["player"]) for i in ids] == [-2, -1]
     assert any("What of the drowned?" in q and "Which bank" in q for q in play.asked)
     words = "I return a passenger's fare."
-    seen = play.act(who, "YES 0", "The passenger takes it.", "NONE", text=words)
+    seen = play.act(who, "YES 0", "The passenger takes it.", text=words)
     assert seen["you"]["creeds"] == {"The Ferrymen": words}
     assert all(secret not in json.dumps(seen) for secret in ("What of the drowned?", "There is one ferry."))
     scene = gm.Scene(world, who["party"])
@@ -146,7 +146,7 @@ def test_creed_neighbours_and_price(play, monkeypatch, tmp_path):
         scene.place = world.thing(powers._place(world, "empire", "Slagmouth"))
         help_ = creeds.page(scene, "I ask for a boat.", None)
         assert all(term in help_ for term in creeds.every()["The Ferrymen"]["Join"][1:])
-    seen = play.act(who, "YES 0", "They pay again.", "NONE", text="I charge twice.")
+    seen = play.act(who, "YES 0", "They pay again.", text="I charge twice.")
     assert not seen["you"]["creeds"]
     assert "Pay for both banks" in creeds.page(gm.Scene(world, who["party"]), "I walk.", None)
 

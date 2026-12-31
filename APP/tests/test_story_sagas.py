@@ -132,7 +132,7 @@ def test_a_saga_question_turns_the_world_and_the_town_remembers(play, monkeypatc
 def test_saga_meetings_are_each_players_own_and_the_player_sees_only_the_first_sentence(play, monkeypatch):
     monkeypatch.setattr(sagas, "go_on", GO_ON)
     left, world = play.born(), play.game.world
-    right = play.born("A visitor.", "TIME | 1 minute", party=left["party"])
+    right = play.born("A visitor.", party=left["party"])
     with world.saving():
         start(world, monkeypatch)
         a, b = (gm.Scene(world, who["party"], who["player"]) for who in (left, right))
