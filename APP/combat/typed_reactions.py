@@ -5408,8 +5408,22 @@ def _on_event_name(value: Any) -> str:
     return re.sub(r"[^a-z0-9]+", "_", str(value or "").lower()).strip("_")
 
 
+@lru_cache
+def _event_kinds(names):
+    return tuple(map(_on_event_name, names))
+
+
+def _listens(row, kind):
+    names = row.get("event")
+    return not names or kind in _event_kinds(tuple(names) if isinstance(names, list) else (names,))
+
+
 def _on_event_matches(engine: Any, owner: Any, row: dict[str, Any], event: dict[str, Any]) -> bool:
-    """One on_event row against one event: kind, cause, watcher, mark, condition, damage type, surface and range."""
+    return _listens(row, _on_event_name(event.get("kind"))) and _event_applies(engine, owner, row, event)
+
+
+def _event_applies(engine, owner, row, event):
+    """Check cause, watcher, mark, condition, damage type, surface and range for a matching event kind."""
     def bears(subject: Any, name: str) -> bool:
         from .borrowed_abilities import shared_mark
         # The same pre-strike Opened read ``if_marked`` uses (_bore_mark): a strike that Opens its
@@ -5419,8 +5433,6 @@ def _on_event_matches(engine: Any, owner: Any, row: dict[str, Any], event: dict[
         was = opened_before(engine, owner.entity_id, subject.entity_id) if _mark_slug(name) == "opened" else None
         return was if was is not None else shared_mark(engine, owner, subject, name)
 
-    if row.get("event") and _on_event_name(event.get("kind")) not in map(_on_event_name, row["event"] if isinstance(row["event"], list) else [row["event"]]):
-        return False
     # A row does not answer the event its own effects just caused (a save that applies Prone must not
     # re-trigger the row that made it). Opt in with "answers_own" for a rule that really reads itself.
     if event.get("source_id") and str(event["source_id"]) == str(row.get("feature_id")) and not row.get("answers_own"):
@@ -5572,6 +5584,7 @@ def on_event(engine: Any, event: dict[str, Any]) -> None:
     _ON_EVENT_DEPTH += 1
     try:
         told = event
+        kind = _on_event_name(told["kind"])
         for owner in list(engine.state.actors.values()):
             if not owner.active or owner.entity_id not in getattr(engine, "typed_actor_ids", set()):
                 continue
@@ -5580,6 +5593,9 @@ def on_event(engine: Any, event: dict[str, Any]) -> None:
                 if row["block"] == "generate":
                     generate(engine, owner, row, told)
             for owner, row in _with_lent(engine, owner, _rows(engine, owner.entity_id, "on_event")):
+                # A deferred row also listens for the movement that completes it.
+                if not (told["kind"] == "moved" and row.get("after_move")) and not _listens(row, kind):
+                    continue
                 event = {**told, "subject": told.get(row["about"])} if row.get("about") else told
                 if row.get("about") and event["subject"] is None:
                     continue
@@ -5603,13 +5619,13 @@ def on_event(engine: Any, event: dict[str, Any]) -> None:
                             if not previous or previous[0] != zones._turn_key(engine):
                                 continue
                             event = {**event, "subject": engine.state.actors[previous[1]]}
-                        elif _on_event_matches(engine, owner, row, event):
+                        elif _event_applies(engine, owner, row, event):
                             owner.turn_flags[key] = [zones._turn_key(engine), event["subject"].entity_id]
                         else:
                             continue
                         if not _in_state(engine, owner, owner, f"moved {distance}"):
                             continue
-                    elif row.get("held_back") or not _on_event_matches(engine, owner, row, event):
+                    elif row.get("held_back") or not _event_applies(engine, owner, row, event):
                         continue
                     if (row.get("each_creature") or row.get("each_target")) and event.get("subject"):
                         counted = event["actor" if row.get("each_creature") == "actor" else "subject"]

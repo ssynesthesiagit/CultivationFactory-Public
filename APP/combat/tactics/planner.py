@@ -165,8 +165,6 @@ class Turn:
                 ways.append((gained - .9 * lanes + 2 * cover, -c.movement_cost_ft, c.candidate_id))
             if ways:
                 return max(ways)[-1]
-        if not path:
-            return None
         enemies = {a.entity_id for a in self.ctx.actors if relation(self.ctx, self.me, a) == ENEMY}
         report = max((c for c in frame.creatures if c.mode == "LAST_OBSERVED" and c.entity_id in enemies),
                      key=lambda c: c.observed_sequence, default=None)
@@ -178,6 +176,8 @@ class Turn:
             return None
         if self.log.moved:
             return "watch"
+        if not path:
+            return None
         # Use an actual legal endpoint whose path follows the start of the
         # regular search. Partial flight, hazards and reactions still veto it.
         stops = {p: c for c in candidates.values() if c.kind == "MOVE" and (p := c.destination)
