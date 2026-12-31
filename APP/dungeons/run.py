@@ -3,15 +3,12 @@ import json
 from random import Random
 from secrets import token_hex
 
-import path_keys
-from combat import creatures, table_advance
-from combat.gate5_service import FACTORY_ACTOR_PREFIX
-from combat.land import make_map
-from combat.tabletop import SingleTeamPresetStore, _atomic_write, to_battlefield
-from creation import sheet
-from story import arena, arts, dao, danger, mortal, roads
+from combat import table_advance
+from combat.tabletop import SingleTeamPresetStore, _atomic_write
+from story import arena, arts, dao, mortal
 
-from . import DIFFICULTIES, PINS, STYLES, WRITTEN, discover, draft, events, foes, generate, plots, tokens
+from . import DIFFICULTIES, PINS, STYLES, WRITTEN, discover, events, foes, generate, parties, plots, tokens
+from .parties import after as _after, starting as _starting, current as _current, living as _living
 from .invent import kept
 
 
@@ -95,79 +92,35 @@ def start(state, options):
     for pid, choice in options.get("who_plays", {}).items():
         table.buttons.save_player(pid, choice)
     portraits = table.token_urls(options["party"])
-    run = dict(id=token_hex(8), style=style, seed=options["seed"], level=options["level"],
-               size=options.get("size", 10), difficulty=options.get("difficulty", "standard"),
-               party=[dict(_hero(state.combat, pid), portrait=portraits.get(pid)) for pid in options["party"]], status="exploring", match=None,
-               seen=[], cover={}, searched=[], found=[], opened=[], rested=[], solved=[], loot=[], roll=None, message="")
-    floor = run["floor"] = generate(style, run["seed"], run["level"], run["size"], run["difficulty"],
-                                    **{k: options[k] for k in PINS if options.get(k)})
+    floor = generate(style, options["seed"], options["level"], options.get("size", 10), options.get("difficulty", "standard"),
+                     **{k: options[k] for k in PINS if options.get(k)})
+    heroes = [dict(_hero(state.combat, pid), portrait=portraits.get(pid)) for pid in options["party"]]
+    run = parties.band(floor, heroes)
+    run.update(id=token_hex(8), style=style, seed=options["seed"], size=floor["size"], difficulty=floor["difficulty"],
+               floor=floor, match=None, found=[], opened=[], solved=[], loot=[])
     tokens.prepare(state, floor)
-    run["here"] = floor["entrance"]
-    run["seen"].append(run["here"])
     _board(run, floor["rooms"][run["here"]])
     _save(state, run)
     return _show(state, run, floor)
 
 
 def _doors(run, room):
-    return events.doors(room, run["opened"], run)
+    return parties.exits(run, run, room)
 
 
-def _starting(hero):
-    data = hero["data"]
-    cp = {path_keys.CORE_IDS[path_keys.pool_key(name)]: n for name, n in arts.left(hero).items()}
-    cp[arena.HIT_DICE] = hero["body"]["level"] - data.get("dice", 0)
-    cp.update({k: use[0] for k, use in data.get("used_up", {}).items()})
-    return dict(current_hp=mortal.hp(hero), cp=cp)
-
-
-def _after(hero, actor, uses):
-    body, left = hero["body"], actor.resources
-    spent = {name: n - left[path_keys.CORE_IDS[path_keys.pool_key(name)]] for name, n in body["pools"].items()}
-    hero["data"].update(hurt=body["hp"] - max(0, actor.current_hp), spent=spent, used_up=uses,
-                        dice=body["level"] - left.get(arena.HIT_DICE, body["level"]))
-
-
-def _current(run, floor):
-    room = floor["rooms"][run["here"]]
-    if run.get("watch"):
-        return dict(room, foes=room["watch"][:run["watch"]])
-    return room
+def _floor(run, floor):
+    """Use the original flat practice save. Its plot already records cleared fights."""
+    return dict(floor, parties=[run], opened=run["opened"], solved=run["solved"], found=run.get("found"), shut=run.get("shut", {}),
+                cleared=list(run.get("plot", {}).get("cleared", [])), taken={})
 
 
 def _board(run, room):
-    plan = room["plan"]
-    if "chamber" in plan:
-        plan["chamber"]["doors"] = list(_doors(run, room))
-    board = make_map(plan, int(room["id"]))
-    run["cover"][room["id"]] = [[int(p["x"]), int(p["y"])] for p in board["props"]]
-    return board
+    return parties.board(run, run, room)
 
 
-def _fight(state, run, room, solo=None):
-    guests = {}
-    for foe in room["foes"]:
-        aid = FACTORY_ACTOR_PREFIX + f"guest-{foe['seed']}"
-        if "build" in foe:
-            guests[aid] = creatures.sheet(foe["build"])
-        else:
-            rules = state.creation.rules()
-            guests[aid] = sheet.grown(rules, draft(rules, foe), aid)[0]
-    party = [solo] if solo else _living(run)
-    starts = {arena.actor(h): _starting(h) for h in party}
-    rivals = [aid for aid, foe in zip(guests, room["foes"]) if foe.get("rival")]
-    edge = run.pop("edge", -1 if run.get("curse") else 0)
-    field = to_battlefield(_board(run, room))
-    field["tabletop"]["dungeon_tokens"] = {aid: tokens.key(foe) for aid, foe in zip(guests, room["foes"])}
-    field["tabletop"]["dungeon"] = dict(id=run["id"], room=room["name"])
-    match = state.agent_seats.start_fight(
-        who_plays={h["id"]: _player(state, h) for h in run["party"] if arena.actor(h) in starts},
-        project_ids=[h["id"] for h in run["party"] if arena.actor(h) in starts], opponent_actor_ids=[k for k in guests if k not in rivals],
-        neutral_actor_ids=rivals, relations=foes.feud(rivals),
-        surprised=list(guests if edge > 0 else starts) if edge else [],
-        starts=starts, guests=guests, battlefield=field, more_fights=True, display_name=room["name"],
-        match_seed=f'{run["seed"]}-{room["id"]}')
-    run.update(status="fighting", match=match["match_id"])
+def _fight(state, run, room):
+    match = parties.begin(state, run, run, room, lambda h: _player(state, h))
+    run.update(status="fighting", match=match)
 
 
 def _advance(run, floor, action):
@@ -185,70 +138,40 @@ def view(state, key):
     floor = run["floor"]
     if run["match"] and arena.over(state.combat, run["match"]):
         engine = state.combat._load_session(run["match"]).engine
-        for hero in run["party"]:
-            aid = arena.actor(hero)
-            if aid in engine.state.actors:
-                _after(hero, engine.state.actors[aid], arena.uses(engine, aid))
-        result = engine.state.terminal_result
-        won = result.winning_team_id == arena.TEAMS[0]
-        standing = any(map(mortal.hp, run["party"]))
-        run.update(match=None, status="exploring" if standing and (won or not result.winning_team_id) else "lost",
-                   message="The room is clear." if won else f"Defeat. {result.reason}")
-        fought = run["here"]
-        watch = run.pop("watch", None)
-        if won:
+        watch = run.get("watch")
+        run.update(match=None, status="exploring")
+        out = parties.finish(_floor(run, floor), run, engine)
+        if out["winner"] == arena.TEAMS[0]:
+            run["message"] = "The room is clear."
             _advance(run, floor, "solve" if watch else "fight")
-        elif run["status"] == "exploring":
-            run.update(here=run["from_room"],
-                       message=f"Neither side could finish it. {result.reason} You fall back, and they hold the room.")
-            if watch:
-                run["solved"].remove(fought)
+        elif run["status"] == "lost":
+            run["message"] = "Defeat. " + out["reason"]
+        else:
+            run["message"] = f"Neither side could finish it. {out['reason']} You fall back, and they hold the room."
         _save(state, run)
     return _show(state, run, floor)
 
 
-def _living(run):
-    return [h for h in run["party"] if mortal.hp(h)]
-
-
-def _check(run, hero, skill):
-    run["roll"] = mortal.check(hero, skill, roads.hard(run["level"], hero))
-    return run["roll"]["passed"]
-
-
-def _search(run, room, rooms):
-    run["searched"].append(room["id"])
-    message = ""
-    if _check(run, events.best(_living(run), "Perception", run["level"]), "Perception"):
-        message = events.discover(room, rooms, run["found"], run["opened"])
-        if room["stash"] and not room["challenge"]:
-            run["loot"].append(room["stash"])
-            message += " You found " + room["stash"] + "."
-    run["message"] = message.strip() or "You find nothing more."
+def _collect(run, out):
+    for claim in out["claims"]:
+        run["loot"].append(claim["find"])
+        run["message"] = (run["message"] + " You found " + claim["find"] + ".").strip()
 
 
 def _challenge(state, run, floor, room, action):
-    out = events.attempt(room["challenge"], action, _living(run), lambda hero, skill: _check(run, hero, skill), run)
-    run["solved"].append(room["id"])
-    run["message"] = out["text"]
-    if not out["rest"]:
-        run["rested"].append(room["id"])
+    shared = _floor(run, floor)
+    out = parties.challenge(shared, run, parties.ATTEMPT, action)
+    if shared["shut"]:
+        run["shut"] = shared["shut"]
+    else:
+        run.pop("shut", None)
     if out["take"]:
         run["loot"].pop()
-    for item in (out["give"], room["stash"] if out["success"] else ""):
-        if item:
-            run["loot"].append(item)
-            run["message"] += " You found " + item + "."
-    count, sides = danger.HARM["scratch"]
-    for hero in out["hurt"]:
-        loss, _ = mortal.roll(roads.harm(run["level"], hero) or f"{count}d{sides}")
-        mortal.hurt(hero, loss)
-        run["message"] += f" {hero['name']} takes {loss} damage."
-    if not _living(run):
-        run["status"] = "lost"
-    elif out["fight"]:
-        run["watch"] = 1 if out["solo"] else len(room["watch"])
-        _fight(state, run, _current(run, floor), out["solo"])
+    _collect(run, out)
+    if run["status"] == "lost":
+        return
+    if run.get("watch"):
+        _fight(state, run, _current(run, floor))
     else:
         _advance(run, floor, "solve")
 
@@ -262,22 +185,19 @@ def act(state, key, action):
     run.update(message="", roll=None)
     move, _, what = action.partition(":")
     if move == "go":
-        run["from_room"] = room["id"]
-        run["here"] = _doors(run, room)[what]
+        arrival = parties.move(_floor(run, floor), run, parties.WALK, _doors(run, room)[what])
         there = floor["rooms"][run["here"]]
-        first = run["here"] not in run["seen"]
-        if first:
-            run["seen"].append(run["here"])
         _advance(run, floor, "move")
-        if run["status"] == "exploring" and there["foes"] and run["here"] not in run["plot"]["cleared"]:
+        if run["status"] == "exploring" and parties.guarded(_floor(run, floor), there):
             _fight(state, run, there)
-        elif first:
+        elif arrival["first"]:
             _board(run, there)
             if there["kind"] == "secret":
                 run["loot"].append(there["find"])
                 run["message"] += " You find " + there["find"] + "."
     elif move == "search":
-        _search(run, room, floor["rooms"])
+        _collect(run, parties.search(_floor(run, floor), run, 60))
+        run["message"] = run["message"] or "You find nothing more."
     elif move == "rest":
         for hero in run["party"]:
             mortal.rest(hero, False)

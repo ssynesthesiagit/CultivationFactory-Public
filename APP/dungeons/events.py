@@ -181,7 +181,7 @@ def choices(event, party, keyed, tribute):
     return actions
 
 
-def attempt(event, action, party, check, state):
+def attempt(event, action, party, check, state, shut):
     """Return immediate effects for the caller. Carry lasting effects in the expedition."""
     _, move, hero, skill, label = next(row for row in _moves(event, party) if row[0] == action)
     price = move.get("price")
@@ -193,11 +193,12 @@ def attempt(event, action, party, check, state):
     text, *effects = move["pass" if success else "fail"]
     if "reveal" in effects:
         text += " " + event["map"]
-    if "open" in effects and state.pop("shut", None):
+    if "open" in effects and shut:
+        shut.clear()
         text += " The return gate lifts in the distance."
     if "close" in effects:
         to = event["ways"][action.partition(":")[2]]
-        state.setdefault("shut", {})[to] = event["origin"]
+        shut[to] = event["origin"]
     fight = ""
     for effect in effects:
         name, _, value = effect.partition(":")

@@ -3,7 +3,7 @@ import json
 from types import SimpleNamespace
 
 from combat.land import build
-from dungeons import STYLES, events, generate, plots, run
+from dungeons import STYLES, events, generate, parties, plots, run
 
 
 def test_replay_and_reach_the_keeper_without_any_secret():
@@ -313,6 +313,70 @@ def test_summons_use_their_kind_even_when_a_power_renames_the_group(tmp_path):
     urls = TabletopService(None, tmp_path)._summon_tokens("fight", SimpleNamespace(state=SimpleNamespace(actors=actors)))
     assert "/" + row["creature"] + "/" in urls["spirit"]
     assert urls["pet"].endswith("/cat.webp")
+
+
+def _scout(who):
+    return dict(id=who, name=f"Scout {who}", data=dict(project=f"scout-{who}"),
+                body=dict(level=3, hp=10, skills={}, scores=dict.fromkeys(run.mortal.ABILITIES, 10), pools={}))
+
+
+def test_two_bands_contest_one_find(monkeypatch):
+    floor = parties.floor(generate("glacier", "6", 1, 7, "easy", plot="slay_the_keeper", denizens="predators"))
+    a, b = [parties.enter(floor, [who], _scout) for who in (1, 2)]
+    shelf = floor["plot"]["route"][0]
+    assert not parties.move(floor, a, 4, shelf)["elapsed"] and a["here"] == floor["entrance"]
+    assert parties.move(floor, a, 5, shelf)["elapsed"] == 5
+    assert parties.move(floor, b, 5, shelf)["witnesses"] == [1, 2]
+    assert not parties.claim(floor, a, "stash")["claims"]
+    one, two = [run.arena.actor(p["party"][0]) for p in (a, b)]
+    hit = SimpleNamespace(event_type="DAMAGE_COMMITTED", actor_id=one, target_ids=[two], payload=dict(hp_damage=10, remaining_hp=0))
+    actors = {one: SimpleNamespace(current_hp=6, resources={}), two: SimpleNamespace(current_hp=0, resources={})}
+    terminal = SimpleNamespace(winning_team_id=run.arena.TEAMS[0], reason="Victory")
+    engine = SimpleNamespace(state=SimpleNamespace(actors=actors, terminal_result=terminal), events=[hit])
+    monkeypatch.setattr(run.arena, "uses", lambda *_: {})
+
+    def start(**setup):
+        assert setup["project_ids"] == ["scout-1"] and setup["opponent_actor_ids"] == [two]
+        assert set(setup["starts"]) == {one, two}
+        return dict(match_id="duel")
+
+    state = SimpleNamespace(agent_seats=SimpleNamespace(start_fight=start),
+                            combat=SimpleNamespace(_load_session=lambda mid: SimpleNamespace(engine=engine)))
+    assert not parties.fight(floor, a, 9, state, b)["elapsed"]
+    out = parties.fight(floor, a, 10, state, b)
+    assert out["casualties"] == [dict(who=2, by=1)] and out["witnesses"] == [1, 2]
+    assert out["elapsed"] == 10 and run.mortal.hp(a["party"][0]) == 6
+    assert not parties.claim(floor, b, "stash")["claims"]
+    assert parties.claim(floor, a, "stash")["claims"] == [dict(who=1, room=shelf, find=floor["rooms"][shelf]["stash"])]
+    assert not parties.claim(floor, a, "stash")["claims"]
+
+
+def test_challenge_spends_time_once_and_reports_the_fallen(monkeypatch):
+    floor = parties.floor(generate("kiln", "21", 3, 7))
+    room = next(r for r in floor["rooms"].values() if r["challenge"])
+    a, b = [parties.enter(floor, [who], _scout) for who in (1, 2)]
+    a["here"] = b["here"] = room["id"]
+    a["party"][0]["data"]["hurt"] = 9
+    monkeypatch.setattr(run.mortal.chance, "randint", lambda *_: 1)
+    assert not parties.challenge(floor, a, 9, "try:Sleight of Hand")["elapsed"]
+    out = parties.challenge(floor, a, 10, "try:Sleight of Hand")
+    assert out["elapsed"] == 10 and out["witnesses"] == [1, 2]
+    assert out["casualties"] == [dict(who=1, by=room["name"])] and a["status"] == "lost"
+    assert not parties.challenge(floor, b, 10, "try:Sleight of Hand")["elapsed"]
+
+
+def test_authored_ground_replaces_only_the_chosen_room():
+    plan = generate("kiln", "fire", 3, 7)
+    key = plan["entrance"]
+    original = plan["rooms"][key]["plan"]
+    for place in ("sutra_hall", "meadow"):
+        site = dict(name="The Red Archive", place=place, size=[32, 24])
+        floor = parties.floor(plan, {key: site})
+        party = parties.enter(floor, [1], _scout)
+        board = parties.board(floor, party, floor["rooms"][key])
+        assert board["display_name"] == site["name"]
+        assert board == build(site, int(key))[0]
+        assert plan["rooms"][key]["plan"] == original
 
 
 def test_open_ground_keeps_duel_distance_and_room_behind_both_sides():
