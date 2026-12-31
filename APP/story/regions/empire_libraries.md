@@ -45,9 +45,9 @@ Secret: Min lowered a chain down the family well to hear her mother sing again. 
 house | bells
 Known for: Force, Sound
 Keeper: Brother Ren | he, 70 | black fingertips | wants to kneel again | leaves long gaps for replies
-Stranger: Rub a bell inscription onto paper without ringing it. You may read downstairs. | 1 | Persuasion
+Stranger: The sutra hall downstairs is open to all. Give your seat to a patient. | - | Persuasion
 Rule: Take off all rings.
-- Paper crackles as patients trace the ridges that show where a bone healed crooked.
+- In the sutra hall Brother Ren reads from a rubbing. “A bell is loudest where there is nothing in it.” A patient taps his own head. Ren laughs until he coughs.
 - Two confessions name the men who broke a magistrate's jaw.
 - Monks test recipes for ear plugs beside a row of split gongs.
 - A deaf boxer watches the ladder in a mirror. Above him hangs the rubbing for setting a spine in one tap.

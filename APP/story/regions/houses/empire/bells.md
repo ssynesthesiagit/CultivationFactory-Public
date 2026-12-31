@@ -2,9 +2,9 @@
 name: Nine Hundred Bells Monastery
 order: sect
 size: great
-line: These monks can hear where your leg broke twenty years ago. One gentle tap can set it straight.
+line: The Buddhist monks here can hear where your leg broke twenty years ago. One gentle tap can set it straight.
 creed: You're here to set bones? Show the examiner your Iron Fist. He'll mark you high in Metal. As for the Sound that tells you where to tap, his little boy knows that. Here. Put your ear to this cracked bell. Hear the two notes? Hit hard enough to make them one. Any harder and all the old breaks open up.
-law: Keep silent from the evening bell until the morning bell.
+law: Keep silent between the evening and morning bells. At dawn train breath and body together, then take your bowl on the alms round.
 trial: Carry a clapper on your back up nine ropes. Stand inside a bell while it rings nine times. Get through the night without a word and at dawn you'll have a felt coat, a mat above the ox and your own bell to ring.
 host: a long grey monk with split lips, who looks at mouths and never at eyes
 wears: a brown felt coat with a rope belt and two beeswax earplugs on a string
@@ -23,7 +23,7 @@ Porter Dorje Half-Voice | A broad woman of 58 with a yak's patience and a scarf 
 Five days up the valley from Iron Gate, the rope lift rises from the only street in Low Rope. The people in its forty stone houses have spent their lives trying to make themselves heard above the bells.
 - Whoever sneezes after the evening bell pays a round of tea to the house next door, and the children lie in wait with pepper.
 - Dealers weigh broken bells under the thaw horn. It still blows for a glacier round the other side of the ridge.
-- Each spring farmers pay the monks to ring loose the snow above their fields so it melts in time for sowing.
+- Each spring the monks ring snow loose above the fields. The farmers pay the monastery's Fire licence for the sickroom stove.
 
 # Places
 - house | Nine Hundred Bells Monastery | Four storeys of black timber along a ledge, with bells hanging in every window, under every eave and in rows on the open slope above, each with snow on its shoulders and a rope that goes in through the wall.

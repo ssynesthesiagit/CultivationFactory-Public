@@ -19,10 +19,10 @@ def test_the_first_wheel_turns_at_work_after_the_flood(play, monkeypatch):
         seen = play.act(who, "Across. Supper.", text="I carry the pot above the current.")
     assert seen["you"]["trial"] == "weighing"
     seen, sheet = play.ways(who, "Way of Air | You did it.\nWay of Water | You did it."), world.bodies.of
-    monkeypatch.setattr(world.bodies, "of", lambda one: (seen := sheet(one)) | ({"paths": {"Chakra": seen["paths"][QI] | {"pool": "Chakra"}}} if one["data"].get("path") == "Chakra" else {}))  # the stand-in writes everybody down as a cultivator of qi
+    monkeypatch.setattr(world.bodies, "of", lambda one: (seen := sheet(one)) | ({"method": "River Stair Method", "paths": {"Chakra": seen["paths"][QI] | {"pool": "Chakra"}}} if one["data"].get("path") == "Chakra" else {}))  # the stand-in writes everybody down as a cultivator of qi
     play.act(who, "You wake.", "TIME | 1 hour", kind="vow", text=vow(seen, "Way of Air", "Chakra", "option_a"))
     assert data()["path"] == "Chakra" and data()["coin"] == 0
-    world.bodies.kept[data()["project"]]["method"] = "River Stair Method"
+    assert play.game.view(who["party"], who["player"])["sits"]["progress"].startswith("Chakra")
     seen = play.act(who, "The current divides.", "TIME | 1 minute", kind="cultivate", text="2 | | | Root")
     assert data()["wheels"] == ["Root"] and data()["attained"]["Chakra"] == 2 and set(seen["sits"]["practices"]) == {"Root"}
     world.bodies.kept[seen["you"]["name"]]["level"] = 5

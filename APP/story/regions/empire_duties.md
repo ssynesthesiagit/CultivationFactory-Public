@@ -17,7 +17,7 @@ The disciples are counting on you to get their letters to the town post. Carry t
 
 ## Sit with a dying gatekeeper
 Medicine Fields | 6 | 1
-The man who kept the lower gate for forty years is dying. He wants somebody young to sit with him in the Medicine Fields, preferably somebody who can keep quiet.
+A Buddhist nun needs relief at a sickbed. The man who kept the lower gate for forty years is dying. Sit with him in the Medicine Fields. He asks for someone young who can keep quiet.
 - He takes whoever sits with him for the brother he pushed off a terrace, and wants to be pushed in return.
 - He tells each of the two who sit with him, when the other is out of the room, where forty years of merit are hidden, and that the other one means to steal it.
 - He died an hour ago. Till a relief signs for the gate he goes on asking each visitor their business.
@@ -73,7 +73,7 @@ Rats are after the rice on the lower terraces. Drive them off with drums, torche
 
 ## Strike the hours
 The Count Tower | 9 | 1
-A thousand people keep in step by the sound of the Count Tower drum. Beat the drum to mark each hour exactly on time, neither early nor late.
+The sect borrows its calendar from the lock priest and pretends it doesn't. Take her hours to the Count Tower. A thousand people set their practice by the drum. Strike on time.
 - Somebody pays well for one stroke to come ten breaths late, and will not say who will be on the stair just then.
 - At the ninth stroke an old levy drum answers below. The terraces are keeping step with the army now.
 - The striker before them cut a notch for every stroke at which somebody fell. The next row is cut already.

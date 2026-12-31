@@ -676,7 +676,7 @@ function self(idle) {
   const say = () => {
     const said = el("textarea", { id: "known", rows: 3, maxLength: 240, required: true });
     return el("form", { className: "entry", onsubmit: event => { event.preventDefault(); if (plainly(said.value)) send("know", plainly(said.value)); } },
-      el("label", { htmlFor: "known" }, "Something in you has come to rest. What have you understood about yourself?"), said, el("button", { className: "primary" }, "Say it to yourself"));
+      el("label", { htmlFor: "known" }, "What have you understood about yourself? If your deeds bear it out, gain 1d4 on every breakthrough and a quarter of a level of attainment."), said, el("button", { className: "primary" }, "Say it to yourself"));
   };
   return el("section", { className: "group self" }, el("h3", {}, "Yourself"), words && el("p", { className: "dao" }, words),
     idle && ripe ? same(`self ${view.you.id} ${words}`, say) : null,
@@ -1343,7 +1343,7 @@ function grows(idle) {
 /** Hours of cultivation: how many, where, and what to turn over meanwhile. */
 function sitting() {
   const { left, hour, cave, chamber, watch, back, mulls, grove, practices } = view.sits, { costs } = view.standing, qi = view.arts.pools.map(pool => pool.name).join(" and ");
-  if (!left) return el("section", { className: "group" }, el("h3", {}, "Cultivate"), el("p", { className: "muted" }, "You have cultivated for ten hours since you last slept. A body bears no more between two nights."));
+  if (!left) return el("section", { className: "group" }, el("h3", {}, "Cultivate"), el("p", { className: "muted" }, `${view.sits.progress} You have cultivated for ten hours since you last slept.`));
   const form = same(`sit ${view.you.id} ${JSON.stringify(view.sits)}`, () => el("form", { className: "entry" },
     el("label", { htmlFor: "sitting" }, `For how many hours? You have ${left} left before you sleep.`), el("input", { id: "sitting", type: "number", min: 1, max: left, value: Math.min(left, 2), required: true, inputMode: "numeric" }),
     Object.keys(practices).length ? el("label", {}, "What do you practise?", el("select", { name: "wheel", required: true },
@@ -1354,6 +1354,7 @@ function sitting() {
   const sits = where => form.reportValidity() && send("cultivate", `${form.querySelector("#sitting").value} | ${form.querySelector("input:checked")?.value || ""} | ${where}${form.elements.wheel ? ` | ${form.elements.wheel.value}` : ""}${grove ? ` | ${form.elements.deed.value}` : ""}`);
   form.onsubmit = event => { event.preventDefault(); sits(""); };
   return el("section", { className: "group" }, el("h3", {}, "Cultivate"),
+    el("p", {}, view.sits.progress),
     el("p", {}, `Every hour gathers ${hour} attainment${Object.keys(practices).length ? " through work" : ""}${cave ? ` in ${the(cave)}, twice what it would elsewhere` : grove ? `, or ${2 * hour} if you do as the place asks` : hour > view.you.level ? ", " + (hour / view.you.level) + " times the usual amount" : ""}.${back ? ` Two hours bring back all your ${qi}, once between two nights.` : ""}`),
     el("p", {}, (view.sits.site ? "+" + view.sits.site + " to a breakthrough here." : "No extra points on a breakthrough here.") + (view.sits.calm ? " Ten undisturbed hours give advantage." : chamber ? " A paid chamber doubles attainment and gives you quiet." : "")),
     watch ? el("p", { className: "at-odds" }, `Nobody keeps watch here. Perception or Survival against ${watch}, or something comes too near and the hours are lost. A friend at your side makes it easier.`) : null,

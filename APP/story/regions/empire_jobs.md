@@ -46,7 +46,7 @@ Nine people sharing a room at Three Lanterns House have had the same dream for a
 
 ## Guard a burial
 Temple of the Drowned Magistrate | 6 | 1
-Somebody wants a small coffin buried at the Temple of the Drowned Magistrate before first light. No mourners are coming, so see it into the ground yourself and make sure it stays shut.
+Sister Ruo needs a hand with a small coffin at the Temple of the Drowned Magistrate before first light. There is no family. Stand for them at the naming rite and make sure the coffin stays shut.
 - The bearers put in the weight of a grown man in clay. A full burial grant will settle what the temple owes them.
 - Someone in the coffin is knocking, politely, as one knocks at an office.
 - It is full of tax receipts, and two red sleeves are standing behind the temple to see who has come.

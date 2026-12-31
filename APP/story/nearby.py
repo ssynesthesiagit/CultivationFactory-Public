@@ -5,7 +5,7 @@ from dataclasses import dataclass
 import json
 import re
 
-from . import arts, atlas, beasts, cargo, caves, courses, creeds, crossing, delves, doors, families, folds, forbidden, forming, great, halls, heaven, herbs, hidden, inns, journal, jungle, libraries, manuals, meets, mortal, mysteries, pace, powers, purse, roads, sect, souls, standing, stones, tales, tongues, treasures, vast, veins, wilds, writing
+from . import arts, atlas, beasts, cargo, caves, courses, creeds, crossing, dao, delves, doors, families, folds, forbidden, forming, great, halls, heaven, herbs, hidden, inns, journal, jungle, libraries, manuals, meets, mortal, mysteries, pace, powers, purse, roads, sect, souls, standing, stones, tales, tongues, treasures, vast, veins, wilds, writing
 from . import feasts, games, lessons, lives, papers, walkers, walking, webs
 from .world import DAY, HOUR, clock_label, named, plain
 
@@ -198,6 +198,14 @@ def _board(scene):
 
 def _places(scene):
     """Doors and work available here, before the player has said a word."""
+    one = scene.actor
+    if answers := one["data"].get("reflection"):
+        for answer in answers[1:]:
+            yield Entry("reflect", answer, move=answer)
+        yield Entry("rest", "I leave the question open and rest for an hour.", move="I leave the question open and rest for an hour.")
+    if dao.ripe(one):
+        insight = dao.WORDS[dao.nature(one)]
+        yield Entry("know", insight, terms="if true, a permanent 1d4 on breakthroughs and a quarter level of attainment", move=f"I put my insight into words. {insight}", work=True)
     yield from _streets(scene)
     yield from _shelves(scene)
     yield from _school(scene)
@@ -302,6 +310,8 @@ class Picture:
     def plans(self):
         """Use the same playable actions for today's choices and for typed moves."""
         options = [row for row in self.here if row.move and not row.closed]
+        if options and options[0].kind == "reflect":
+            return options[:4]
         # Rotate the invitations, keeping any promise and taking only one job or book at a time.
         work = [row for row in self.todo if row.move and row.move not in self.unused]
         options.sort(key=lambda row: (row.move in self.unused, row.kind == "spar" and self.scene.before()[1] == row.move,
@@ -314,7 +324,7 @@ class Picture:
     def next_move(self):
         """Start with a real action in hand when the story is at its door."""
         here = self.place(self.scene.place["name"])
-        return next((row for row in self.todo if row.move and row.move not in self.unused and (row.kind in ("plan", "promise") or row.place == here)), None)
+        return next((row for row in self.todo if row.move and row.move not in self.unused and (row.kind in ("plan", "promise", "know") or row.place == here)), None)
 
     def personal(self, deferred=""):
         carries = ", ".join(row.line() for row in self.own if row.kind == "item")
@@ -374,6 +384,8 @@ class Picture:
                 f"HERE AND NEARBY: {names}\n{self.personal(later)}\n{news}\nThe player: {first}")
 
     def choose(self, words, ask, away=()):
+        if "reflection" in self.scene.actor["data"] and (answer := re.fullmatch(r"(?:my answer is|I answer|answer)[:, ]+(.+)", words, re.I)):
+            return "reflect", answer[1]
         if (match := re.fullmatch(r"(?:I )?(follow|stop following) (.+?)['’]s (?:lessons|classes)\.?", words, re.I)) and sect.home(self.scene):
             for name in courses.read(self.scene.land["house"]):
                 if name.lower() == match[2].lower():
@@ -405,7 +417,7 @@ def choose(scene, words, ask, entries, personal=""):
             return "work", row.name
         if row.direct or row.kind == "climb" and words == row.name or row.move and row.kind != "plan" and words == row.move:
             return row.command()
-        if row.move and row.kind in ("cultivate", "practise", "sleep", "spar", "gossip"):
+        if row.move and row.kind in ("cultivate", "practise", "sleep", "spar", "gossip", "know", "rest", "reflect"):
             continue  # these buttons have their own commands; typed practice can specify a duration
         if row.kind == "promise" and row.work and re.search(r"\b(?:spend\w*|for) (?:\w+ ){1,3}(?:hours?|minutes?)\b", row.name, re.I):
             row = Entry("work", row.name, row.name, who=row.who)

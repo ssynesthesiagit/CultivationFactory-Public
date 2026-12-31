@@ -837,3 +837,50 @@ Quarrel: Permission in Leaf | Whether years of tending count as consent. She ret
 Law: Dami's kin buy her work by the piece and respect her refusal.
 Join: Spend an idle season beside her without asking a favour | Keep company on days without work | Pay full price even for a friend's basket.
 Leave: She finishes your stool and sends it home.
+
+## The River Register | Daoist priests
+Where: empire, Baizha; empire, Heshan; empire, Tinglu; empire, Wanghai
+Keeper: Sister Ruo
+Who: Sister Ruo and the registered priests of locks, fields and ferries, with boatmen, gravediggers and new parents
+Holds: A seal gives me leave to speak to the god. Whether he takes notice is his affair. If I let a man go into the water without his name, whose affair is that?
+Daily: A priest brushes a name on a red slip. A ship, a baby and a dead man each need one.
+Argues: "Try telling a mother to bring the child back on an auspicious day."
+Argues: "If a seal binds me to the river, which of us do you think I can fine?"
+Argues: "Your sect calls my little ghost charm a country trick. There are six of them under your dormitory."
+Breaks: Ask who buries the unregistered. The priest takes out a second book without a seal.
+True: Ordination gives a place in a register. A handful can still a reach of water by rite. The others know the local dead, the calendar and how to call a flood watch.
+Quarrel: The Returning Bowl | Must a stranger who died on a boat be carried home or buried where a neighbour can look after the grave?
+Law: The office charges by the shrine and assigns river rites to Water. It will pay for flood warnings but refuses to register a drowned god.
+Join: Enter an unclaimed dead person's name in the river register | Have a passage blessed or a name read at a funeral without a fee | Carry the names of the missing to the next lock
+Leave: The next name comes to your door on wet paper.
+
+## The Returning Bowl | Buddhist community
+Where: empire, Baizha; empire, Heshan; empire, Low Rope; empire, Donglin; empire, Luzhen
+Keeper: Brother Ren
+Who: Buddhist monks and nuns, sickroom attendants, alms givers and the travellers who sleep at their gates
+Holds: I stood with my bowl at a poor woman's door, hoping she would pass me by. She asked if I meant to keep the whole pleasure of giving to myself. I still don't know what I should have done.
+Daily: A nun on her alms round carries the full bowl back to the sickroom. A boy follows with a second spoon.
+Argues: "If you let go of a grudge so that you can sleep, has the other person been forgiven?"
+Argues: "Our fighting brother can stop a cart with a palm. Yesterday he sat half a day with a man who was afraid to die."
+Argues: "You say your blade protects people. Ask one of them what it feels like to be protected."
+Breaks: Ask whose bowl is filled last in a lean month. The kitchen sister names the novices and takes you to see them.
+True: Teachers carried these vows over the western roads from Jambudvipa. Some houses guard the passes. Others keep beds beside a single stove and live on what the town gives.
+Quarrel: The Five Seats | When an official calls compassion a virtue of Wood, the nuns ask whether to close the sickroom in autumn.
+Law: A licence buys one bell, one kitchen and one teaching hall. The smallest houses share a bell. An unlicensed hospice can lose its doors in winter.
+Join: Give up your bed to nurse a sick traveller through the night | Ask for a mat and a hot meal at an alms house | Take a watch by a sickbed when asked
+Leave: The mat is rolled up. There is still a bowl for you at the door.
+
+## The Five Seats | school
+Where: empire, Baizha; empire, Heshan; empire, Low Rope; empire, Jade Seal City
+Who: Temple registrars, village headmen, schoolmasters and a few priests who need their kitchens to stay open
+Holds: Wood feeds Fire. Fire leaves Earth. A sick house that eats three villages bare to feed a fourth has missed a step. Put your accounts in my hand and tell me where the next meal will come from.
+Daily: A clerk measures a temple stove for the Fire levy. The cook asks him to stay for supper and count the bowls.
+Argues: "A family pays for both a priest and a monk. Must I charge them twice for having one dead father?"
+Argues: "Two houses claimed the same field for alms. My seal stopped a fight."
+Argues: "If the teaching has no place among the Five Phases, why should the Empire find it a building?"
+Breaks: Ask what his office calls a fighting monk who sets bones with a bell. The clerk shows you three licences and blushes.
+True: A recognised house gets grain after a flood. The costly second licence closes small kitchens, and neighbours often move the stove into a private house.
+Quarrel: The River Register | A priest wants a shrine registered as a warning bell so the lock families can afford it.
+Law: An inspector must assign every teaching a place among the Five Phases before a licence can be sold.
+Join: Help a registrar reconcile the kitchen and shrine accounts | Ask to see a temple licence and its land grant | Report a closed kitchen before anyone goes hungry
+Leave: Someone else gets the seal. The petitions still come to you.

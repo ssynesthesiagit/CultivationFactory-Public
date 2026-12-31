@@ -29,6 +29,11 @@ def every():
 
 
 @cache
+def keepers():
+    return {row["Keeper"]: name for name, row in every().items() if "Keeper" in row}
+
+
+@cache
 def local(land, town):
     return [name for name, row in every().items() if town and (land in row["Where"] or f"{land}, {town}" in row["Where"])]
 
@@ -46,6 +51,8 @@ def daily(scene):
 
 def belief(scene, person):
     """What they believe: settled where they are first met, and it goes with them."""
+    if name := keepers().get(person["name"]):
+        return name
     data = person["data"]
     if "creed" not in data and "beast" not in data:
         names, dice = here(scene), Random(f"{scene.world.seed} {person['name']}")

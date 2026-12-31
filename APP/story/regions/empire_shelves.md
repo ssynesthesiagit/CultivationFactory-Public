@@ -61,9 +61,9 @@ Here: Your bench rocks as wet children lean over to see the pictures in a book o
 Odd: The bench clicks a fare onto the ferryman's tally each time a reader stands.
 
 ## Spare Altar of {town}
-Keeper: shrine cook | talks to the offerings
+Keeper: priest of the village register | takes offerings of rice and talks to them
 Rule: Leave the first cushion for the god.
-Here: A sweet smell of scorched rice hangs over stacks of prayers rejected for bad spelling.
+Here: Under a calendar of days for sowing and naming, a priest shows farmers which ghost talismans will survive a wet spring.
 Odd: The square worn in the god's cushion fits the grain inspector's box.
 
 ## {town} Gaol Visiting Yard
