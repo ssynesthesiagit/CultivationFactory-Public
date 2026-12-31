@@ -64,7 +64,7 @@ def _looked_at(engine, viewer, since):
     """Floor squares this creature had in sight since that event (square -> the event of the last look), from each
     place its moves ended at, and those it was beside, where even a hidden creature would have been found."""
     from .gate2_runtime_models import Position
-    from .senses import floor_seen
+    from .senses import floor_test
     stops, beside = {(viewer.position.x, viewer.position.y, viewer.position.z): engine.events[-1].sequence}, {}
     for event in engine.events:
         if event.sequence > since and event.actor_id == viewer.entity_id and event.event_type == 'MOVEMENT_COMMITTED':
@@ -75,11 +75,16 @@ def _looked_at(engine, viewer, since):
                 if cell:
                     place = (cell['x'], cell['y'], cell.get('z', 0))
                     stops[place] = max(stops.get(place, 0), event.sequence)
-    seen = {}
+    views, seen = [], {}
     for (x, y, z), sequence in sorted(stops.items(), key=lambda row: -row[1]):
         there = viewer.model_copy(update={'position': Position(x=x, y=y, z=z)})
-        seen.update(dict.fromkeys(floor_seen(engine, there, skip=seen), sequence))
-    return {**beside, **seen}, beside
+        views.append((sequence, floor_test(engine, there)))
+
+    def last_seen(cell):
+        if cell not in seen:
+            seen[cell] = next((seq for seq, visible in views if visible(cell)), beside.get(cell, -1))
+        return seen[cell]
+    return last_seen, beside
 
 
 def _distances(start, step_legal, within=None):
@@ -141,22 +146,25 @@ def _search_step(engine, viewer, candidates, policy, hostiles, recent, *, sighti
                and e.get('actor_id') in {a.entity_id for a in hostiles}
                and isinstance(e.get('payload', {}).get('destination'), dict)]
     since, focus = max(places, default=(-1, (grid.width // 2, grid.height // 2)))
-    seen, beside = _looked_at(engine, viewer, since)
-    unseen = [cell for cell in distance if cell != start and cell not in seen]
+    last_seen, beside = _looked_at(engine, viewer, since)
     if places and focus in distance and focus != start and focus not in beside:
         goal = focus
-    elif unseen:
-        # A room or a passage first; a lone corner behind a pillar only when nothing larger is left.
-        dark = set(unseen)
-        def larger(cell):
-            around = [c for dx in range(-2, 3) for dy in range(-2, 3) if (c := (cell[0]+dx, cell[1]+dy)) in distance]
-            return 2 * sum(c in dark for c in around) >= len(around)
+    else:
+        # Visit in preference order. Once a passage wins, no later square can change the choice.
         def way(cell):
             off = max(abs(cell[0]-focus[0]), abs(cell[1]-focus[1]))
             return distance[cell] + off, off, cell[1], cell[0]
-        goal = min([c for c in unseen if larger(c)] or unseen, key=way)
-    else:
-        goal = min(distance, key=lambda c: (c == start, seen.get(c, -1), distance[c], c[1], c[0]))
+        def unseen(cell):
+            return cell != start and last_seen(cell) < 0
+        def larger(cell):
+            around = [c for dx in range(-2, 3) for dy in range(-2, 3) if (c := (cell[0]+dx, cell[1]+dy)) in distance]
+            return 2 * sum(map(unseen, around)) >= len(around)
+        dark = (cell for cell in sorted(distance, key=way) if unseen(cell))
+        first = next(dark, None)
+        if first is None:
+            goal = min(distance, key=lambda c: (c == start, last_seen(c), distance[c], c[1], c[0]))
+        else:
+            goal = first if larger(first) else next(filter(larger, dark), first)
     careful = any(word in ' '.join(policy.role).lower() for word in ('defen', 'stealth', 'guard', 'skirmish'))
     # Terrain distances back from the goal give a route around walls rather than a straight line pull.
     remaining = _distances(goal, lambda a, b: step_legal(b, a), distance)

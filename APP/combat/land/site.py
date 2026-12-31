@@ -5,7 +5,7 @@ import json
 import math
 from pathlib import Path
 
-from ..tabletop import PROPS
+from ..tabletop import GRID_LIMITS, PROPS
 from .shapes import Noise, away
 
 DATA = json.loads(Path(__file__).with_name("places.json").read_text(encoding="utf-8"))
@@ -23,10 +23,24 @@ LANE, SOLID, WATER, PAVED, ROOM, CLIFF, DRESS, START = (1 << i for i in range(8)
 STANDING = SOLID | CLIFF | ROOM
 
 
+def battlefield(place, size):
+    """Keep the fighting ground its usual width. Open places continue beyond both lines."""
+    w, h = size
+    margin = 0
+    if place["layout"] in ("wild", "rock", "isles", "ledges", "tiers", "camp", "ranks", "basin", "town", "market", "canals", "fortress") and not place.get("indoors"):
+        margin = min(12, (GRID_LIMITS["width"][1] - w) // 2)
+    return {"size": [w + 2 * margin, h], "margin": margin}
+
+
 class Site:
     def __init__(self, plan, rng, place):
         self.plan, self.rng, self.place = plan, rng, place
-        self.w, self.h = plan["size"] if isinstance(plan["size"], list) else DATA["sizes"][plan["size"]]
+        field = plan if isinstance(plan["size"], list) else battlefield(place, DATA["sizes"][plan["size"]])
+        self.w, self.h = field["size"]
+        self.margin = field.get("margin", 0)
+        self.span = self.w - 2 * self.margin
+        self.left = self.margin + 4.5
+        self.right = self.w - self.left
         self.noise, self.kinds = Noise(rng), {}
         self.floor = self.pick(self.place.get("below") or self.place["ground"])   # below: the sea or the drop the land stands in
         self.under = "DROP" if self.place.get("drop") else "WATER"
@@ -34,7 +48,7 @@ class Site:
         self.unroofed, self.roofs, self.crossings, self.ponds, self.river = [], [], [], [], None
         self.fw, self.fh = self.w * FINE, self.h * FINE
         self.grid = [bytearray(self.fw) for _ in range(self.fh)]
-        self.starts = [(4.5, self.h / 2), (self.w - 4.5, self.h / 2)]
+        self.starts = [(self.left, self.h / 2), (self.right, self.h / 2)]
         self.middle = (self.w / 2, self.h / 2)
 
     def pick(self, choice):

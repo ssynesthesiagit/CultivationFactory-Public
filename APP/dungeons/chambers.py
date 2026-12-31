@@ -3,7 +3,7 @@ import re
 from math import cos, pi, sin
 
 from combat.land.plan import dice
-from combat.land.site import DATA, KINDS
+from combat.land.site import DATA, KINDS, battlefield
 from combat.tabletop import PROPS, wall_cells
 
 
@@ -61,7 +61,8 @@ def deal(rng, style, rooms):
         hall = room.get("great_hall")
         if sites and (hall or (room["kind"] != "lord" and not room.get("mark") and rng.randrange(3) == 0)):
             size = DATA["sizes"]["medium"] if hall else rng.choice([[32, 24], [36, 24], [32, 28]])
-            room["plan"] = dice(rng, sites.pop(), size=size, **plan)
+            site = sites.pop()
+            room["plan"] = dice(rng, site, **battlefield(DATA["places"][site], size), **plan)
         else:
             room["plan"] = dict(plan, **_grow(rng, style, room))
 

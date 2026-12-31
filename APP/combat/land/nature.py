@@ -12,10 +12,10 @@ from .site import CLIFF, DATA, DRESS, LANE, PAVED, ROOM, SOLID, STANDING, START,
 
 def wild(s):
     rng, plan = s.rng, s.plan
-    s.starts = [(4.5, s.h * rng.uniform(.35, .65)), (s.w - 4.5, s.h * rng.uniform(.35, .65))]
+    s.starts = [(s.left, s.h * rng.uniform(.35, .65)), (s.right, s.h * rng.uniform(.35, .65))]
     river = plan["water"] in ("river", "stream")
     reach = DATA["centres"][plan["centre"]]["reach"]
-    s.middle = (s.w / 2 + (rng.choice((-1, 1)) * s.w * .13 if river else rng.uniform(-2, 2)), s.h / 2 + rng.uniform(-.1, .1) * s.h)
+    s.middle = (s.w / 2 + (rng.choice((-1, 1)) * s.span * .13 if river else rng.uniform(-2, 2)), s.h / 2 + rng.uniform(-.1, .1) * s.h)
     if plan["water"] == "none" and rng.random() < s.place.get("trails", 0):
         trails(s, reach)
     else:
@@ -85,9 +85,9 @@ def rock(s):
     top, low = jag([(x, y - u) for (x, y), u in zip(line, up)]), jag([(x, y + d) for (x, y), d in zip(line, down)])
     tops, lows = [(-1, -1), *top, (s.w + 1, -1)], [(-1, s.h + 1), *low, (s.w + 1, s.h + 1)]
     pos = lambda t, off: (lambda i: (line[i][0], line[i][1] + (down[i] if off > 0 else up[i]) * off))(max(0, min(len(line) - 1, round(t * (len(line) - 1)))))
-    west, east = 5.2 / s.w + .02, 1 - 5.2 / s.w - .02
-    s.starts = [pos(west, -.25 if along else 0), pos(east, .25 if along else 0)]
-    s.starts = [(max(4.3, min(s.w - 4.3, x)), y) for x, y in s.starts]
+    west = (s.margin + 5.2 + s.span * .02) / s.w
+    s.starts = [pos(west, -.25 if along else 0), pos(1 - west, .25 if along else 0)]
+    s.starts = [(max(s.margin + 4.3, min(s.w - s.margin - 4.3, x)), y) for x, y in s.starts]
     s.middle = pos(.5, 0)
     way = lambda off: smooth([s.starts[0], *(pos(t, off * rng.uniform(.8, 1.1)) for t in (.27, .42, .58, .73)), s.starts[1]])
     width = {"open": 3.4, "mixed": 3., "tight": 2.7}[plan["space"]]
@@ -148,13 +148,14 @@ def chambers(s, gap=0.):
     (places as [x, y, rx, ry], ways as [from, to], the numbers of the two rows and of those between)"""
     rng, space = s.rng, s.plan["space"]
     swell = {"open": 1.12, "mixed": 1, "tight": .84}[space] * s.place.get("swell", 1)
-    columns = 1 if s.w < 40 else 2 if s.w < 56 else 3
-    rx, ry = min(s.w * .15, 7.5) * swell, min(s.h * (.2 if s.h > 28 else .19), 7.2) * swell
+    columns = 1 if s.span < 40 else 2 if s.span < 56 else 3
+    rx, ry = min(s.span * .15, 7.5) * swell, min(s.h * (.2 if s.h > 28 else .19), 7.2) * swell
     size = lambda: (rx * rng.uniform(.85, 1.15), ry * rng.uniform(.88, 1.1))
     spots = []
     for x in (0, 1):
         u, v = max(5.4, rx), max(5.2, ry * 1.1)
-        spots.append([1.2 + u + gap if not x else s.w - 1.2 - u - gap, s.h * rng.uniform(.42, .58), u, v])
+        at = s.margin + 1.2 + u + gap
+        spots.append([s.w - at if x else at, s.h * rng.uniform(.42, .58), u, v])
     rows = ([], [], [])
     for k in range(columns):
         x = spots[0][0] + (spots[1][0] - spots[0][0]) * (k + 1) / (columns + 1)
@@ -195,7 +196,7 @@ def trails(s, reach):
     """Ways that do not simply go round the middle: two that cross in a clearing, or one that winds and one that cuts
     through. The heart of the place lies in a clearing of its own beside them."""
     rng, side = s.rng, s.rng.choice((-1, 1))
-    at = lambda t, off: (s.w * t + rng.uniform(-1, 1), s.h * (.5 + side * off) + rng.uniform(-.8, .8))
+    at = lambda t, off: (s.margin + s.span * t + rng.uniform(-1, 1), s.h * (.5 + side * off) + rng.uniform(-.8, .8))
     if s.w < 40 or rng.random() < .5:
         lines = [[(.3, -.3), (.5, 0), (.7, .3)], [(.3, .3), (.5, 0), (.7, -.3)]]
         glade, heart = (.5, 0), (.5, -.34)
@@ -312,6 +313,13 @@ def track(s, line):
             s.put("mine_support", x, y, rot=turn + 90, scale=1.3, avoid=SOLID | CLIFF, mark=DRESS)
 
 
+def extend_banks(s, spots):
+    """Grow the two home islands outwards, keeping their inner shores and bridgeheads."""
+    for i, direction in enumerate((-1, 1)):
+        spots[i][0] += direction * s.margin / 2
+        spots[i][2] += s.margin / 2
+
+
 def isles(s):
     """Islands in a wide water or a sea of cloud, joined by bridges."""
     rng, plan, noise = s.rng, s.plan, s.noise
@@ -326,6 +334,7 @@ def isles(s):
     for a, b in links:
         s.lane(ends(a, b), 2.8)
     s.begin(3.1)
+    extend_banks(s, spots)
     land = lambda x, y: max((1 - math.hypot((x - u) / a, (y - v) / b)) * min(a, b) for u, v, a, b in spots) + (noise.at(x, y, 4) - .5) * 3.4
     for _ in range(s.w // 12):   # small ones where there is much water
         deep, x, y = min((land(x, y), x, y) for x, y in ((rng.uniform(3, s.w - 3), rng.uniform(3, s.h - 3)) for _ in range(40)))
