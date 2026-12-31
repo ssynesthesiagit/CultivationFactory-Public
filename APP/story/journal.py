@@ -154,6 +154,9 @@ def _by_word():
 
 def hears(scene, prose: str) -> list[dict]:
     """Ways named in the passage, versions named with them, and the art people speak of here today."""
+    one = scene.actor
+    if one["state"] or not one["body"]["level"] or not tongues.follows(scene):
+        return []
     named = {way["record"] for name, way in dao.every().items() if name in prose}
     named |= {key for key, row in dao.versions().items() if row["aspect"] in named and row["name"] in prose}
     marks, talk = [], _talk(scene)
@@ -162,18 +165,15 @@ def hears(scene, prose: str) -> list[dict]:
     texts = [key for key in scene.texts if _subject(key)["name"] in prose]
     named.update(texts)
     named.update(key for word in set(re.findall(r"\w+", prose)) for key, title in _by_word().get(word, ()) if title in prose)
-    for one in _awake(scene):
-        if not tongues.follows(scene.beside(one["id"])):
-            continue
-        new = named - arts.held(one) - _rows(one).keys()
-        for key in new:
-            _lead(scene, one, key, "heard", scene.place["name"])
-        if heard := [key for key in dict.fromkeys((talk, *texts)) if key in new]:
-            marks.append(_noted(one, heard))
-        for key in texts:
-            if scene.texts[key]["title"] in prose:  # and where it stands
-                one["data"].setdefault("texts", {}).setdefault(key, libraries.stands(scene, key, scene.texts[key]))
-                scene.world.change(one["id"], data=one["data"])
+    new = named - arts.held(one) - _rows(one).keys()
+    for key in new:
+        _lead(scene, one, key, "heard", scene.place["name"])
+    if heard := [key for key in dict.fromkeys((talk, *texts)) if key in new]:
+        marks.append(_noted(one, heard))
+    for key in texts:
+        if scene.texts[key]["title"] in prose:  # and where it stands
+            one["data"].setdefault("texts", {}).setdefault(key, libraries.stands(scene, key, scene.texts[key]))
+            scene.world.change(one["id"], data=one["data"])
     return marks
 
 

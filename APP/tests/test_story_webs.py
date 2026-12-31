@@ -64,9 +64,9 @@ def test_web_across_towns(play, monkeypatch, tmp_path):
     coin = world.thing(who["player"])["data"]["coin"]
     assert not any(row.code.startswith("HELP") for row in webs.entries(gm.Scene(world, who["party"]), "I ask Len0 for a loan."))
     assert play.act(who, "MEET 0", "Len0 laughs.", "TIME | 1 minute", text="I ask Len0 for a loan.")["you"]["coin"] == coin  # a storyteller may say so, and a stranger gets nothing
-    play.act(who, "MEET 0", "Len0 takes the net.", "TIME | 1 minute", "YES 0", text="I bring the drift net back from the island in the reeds and ask Len0 about the coat.")
+    play.act(who, "MEET 0", "YES 0", "Len0 takes the net.", "NONE", text="I bring the drift net back from the island in the reeds and ask Len0 about the coat.")
     scene = gm.Scene(world, who["party"])
-    assert "An ivory ring." in webs.page(scene) and any("He knows Len1." in q for q in play.asked)
+    assert "ford" in webs.kept(scene.actor)["trust"] and all(any(fact in q for q in play.asked) for fact in ("An ivory ring.", "He knows Len1."))
     with world.saving():
         scene.place = world.thing(powers._place(world, "empire", "Slagmouth"))
         scene.keep()
@@ -76,7 +76,7 @@ def test_web_across_towns(play, monkeypatch, tmp_path):
     seen = play.act(who, "HELP 0 lend", "He lends you the money.", "TIME | 1 minute", text="I ask Len1 for a loan.")
     assert seen["you"]["coin"] == coin + 100
     seen = play.act(who, "HELP 0 hide", "You lie low.", "TIME | 1 minute", text="I ask Len1 to hide me.")
-    assert webs.kept(world.thing(who["player"]))["hidden"] == world.now + 3 * DAY - 1
+    assert webs.kept(world.thing(who["player"]))["hidden"] == world.now + 3 * DAY
     assert sum("A cloak." in row["about"] for row in seen["promises"]) == 1
 
 
@@ -86,9 +86,9 @@ def test_web_sold_and_torn(play, monkeypatch, tmp_path):
     scene.actor["data"]["webs"] = dict(trust=["ford"])
     with scene.world.saving():
         scene.keep()
-    play.act(who, "You betray the ford.", "TIME | 1 minute", "YES 0", text="I sell the names to the watch.")
+    play.act(who, "YES 0", "You betray the ford.", "NONE", text="I sell the names to the watch.")
     scene = gm.Scene(scene.world, who["party"])
-    assert "oars are broken" in webs.page(scene) and not selected(webs, scene, "A loan?", None)
+    assert "ford" in webs.kept(scene.actor)["sold"] and "oars are broken" in play.asked[-2] and not selected(webs, scene, "A loan?", None)
     with scene.world.saving():
         person = webs.meet(scene, "ford", webs.every()["ford"]["people"]["Len0"])
         scene.world.change(person, state="dead")

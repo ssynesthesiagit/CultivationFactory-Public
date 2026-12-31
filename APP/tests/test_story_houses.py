@@ -79,23 +79,24 @@ def test_a_duty_is_done_with_somebody_and_ends_in_merit(play, monkeypatch):
     mate = world.named(seen["standing"]["errand"]["mate"], "person")
     came = seen["place"]["name"], mate["place"]
     assert came == (duty["place"], seen["place"]["id"]) and not seen["standing"]["board"]
-    play.act(who, "It comes out.", "TIME | 1 hour")
+    play.act(who, "It comes out.", "TIME | 1 hour", text="I mark the occupied bed with a stick so we can leave it undisturbed.")
+    assert f"Work in progress: {duty['title']}" in gm.Scene(world, who["party"], who["player"]).seen()
     play.act(who, "It comes to a head.", "TIME | 1 hour")
     assert not list(pace.entries(gm.Scene(world, who["party"], who["player"]), "I wait at the gate until dawn."))  # on a duty that is part of the work
     assert f"{mate['name']} has a will of their own" in play.asked[-2]
     purse = seen["you"]["coin"]
-    seen = play.act(who, "It is over, and the headman lays two copper in your hand.", "Written down: nine merit.", "TIME | 1 hour", "got for a word | +2 CC")  # the merit of a duty is the game's to count, and a bribe is not
-    assert f"{mate['name']} are back from {duty['place']}" in play.asked[-3] and seen["you"]["coin"] == purse + 2
-    assert f"Already written down: +{merit} merit for {duty['title']}\n" in play.asked[-1]  # if somebody says so in the passage, that is no second pay
+    seen = play.act(who, "It is over, and the headman lays two copper in your hand.", "Written down: nine merit.", "TIME | 1 hour\nCOIN | you | +2 CC | a tip")  # a spoken bribe has no value
+    assert f"{mate['name']} are back from {duty['place']}" in play.asked[-2] and seen["you"]["coin"] == purse
+    assert f"+{merit} merit for {duty['title']}" in play.asked[-3]  # the teller receives the actual award
     assert any(line["text"].endswith(f"\n\n◇ {seen['clock']}, Merit Hall\n\nWritten down: nine merit.") for line in seen["lines"])
     assert seen["place"]["name"] == "Merit Hall" and world.now == start + duty["hours"] * 60
     assert (seen["standing"]["merit"], gathered(seen), seen["standing"]["errand"]) == (merit, 20, None) and duty["title"] not in str(seen["standing"]["board"])
-    seen = play.act(who, "Gu smiles and has your merit.", "TIME | 1 minute\nGO | Weigh-Lock Market", "paid for what Gu calls a lesson | -2 merit")
-    assert seen["standing"]["merit"] == merit - 2 and seen["place"]["in"] == "Baizha"  # from the town below, the board is as near as from the terraces
-    assert (duty := seen["standing"]["board"][0]["title"]) in play.asked[-3]  # the game master knows what is on the board
+    seen = play.act(who, "Gu asks for two merit.", "MERIT | you | -2 merit | a lesson", text="I go to Weigh-Lock Market.")
+    assert seen["standing"]["merit"] == merit and seen["place"]["in"] == "Baizha"
+    assert (duty := seen["standing"]["board"][0]["title"]) in nearby.Picture(gm.Scene(world, who["party"], who["player"])).page(action="I check the board.")
     assert play.act(who, "The way there.", "TIME | 1 hour", text=f"I sign for this one: {duty}.")["standing"]["errand"]["title"] == duty
-    seen = play.act(who, "You turn back.", "TIME | 1 hour\nGO | Merit Hall\nLEFT | went home")
-    assert seen["standing"]["merit"] == merit - 2 and not seen["standing"]["errand"]
+    seen = play.act(who, "You turn back.", "NONE", text="I give up the errand and go home.")
+    assert seen["standing"]["merit"] == merit and not seen["standing"]["errand"]
     scene = gm.Scene(world, who["party"], who["player"])
     with world.saving():
         for _ in range(20):  # there is always more to do
@@ -164,8 +165,9 @@ def test_merit_buys_what_leads_to_the_next_level(play, monkeypatch):
     with world.saving():  # far from the dormitory, whoever is ready sits where they are
         world.change(who["party"], place=(inn := world.add("place", "The Halfway Inn", "", region="empire")))
         world.change(who["player"], place=inn)
-    seen = play.act(who, "Close.", "TIME | 1 minute", kind="rise", text=f"mat | {art['key']}= |  |  |  |  | {rain['id']} |  | ")
+    seen = play.act(who, "the hearth at home | flame.mend", "Close.", "TIME | 1 minute", kind="rise", text=f"mat | {art['key']}= |  |  |  |  | {rain['id']} |  | ")
     assert (seen["you"]["level"], gathered(seen), seen["standing"]["merit"], seen["place"]["name"]) == (1, 150, 70, "The Halfway Inn")
+    assert seen["core"]["name"] == "Kiln Lung" and seen["you"]["hp"] == 1
     with world.saving():
         world.change(who["player"], data={**world.thing(who["player"])["data"], "attained": {QI: 300}, "marks": []})  # the grave mark of the first try would hold them back until it has healed
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
@@ -213,7 +215,7 @@ def test_a_house_keeps_count_of_what_its_people_do(play, monkeypatch):
     # A month without them, and a blow in the dormitory: they are called, and own up
     puts(month=[today(), 1])
     assert not does("rest", records="TIME | 1 minute\nBREACH | the house | none")["called"]
-    seen = does("rest", records="TIME | 1 minute\nBREACH | the house | Struck a sleeper in the dormitory.")
+    seen = does("you", "I strike a sleeper in the dormitory.", "BREACH | the house | Struck a sleeper in the dormitory.")
     assert seen["called"]["judge"] == "Elder Fan" and seen["faults"] == ["did one of the three services owed in a month", "struck a sleeper in the dormitory"]
     play.act(who, *told)
     assert "Word has come from the" in play.asked[-2] and "Bo dips into their merit" not in play.asked[-2]
@@ -264,7 +266,7 @@ def test_a_house_keeps_count_of_what_its_people_do(play, monkeypatch):
     puts(asked=0)
     with world.saving():
         world.feels(kuang, who["player"], -3, "")
-    assert not does("rest", records=f"TIME | 1 minute\nBREACH | Kuang | {seen['master']['forbids']}")["master"]
+    assert not does("you", f"I disobey Kuang: {seen['master']['forbids']}", f"BREACH | Kuang | {seen['master']['forbids']}")["master"]
     play.act(who, *told)
     assert "no longer" in play.asked[-2] and sect.texts("empire")["masters"][0]["leaves"] in play.asked[-2]
 
@@ -370,7 +372,7 @@ def test_a_signboard_is_fought_for_in_two_bouts_and_taken_or_handed_back(play, m
     assert day() == start + 1 and lesson in play.asked[-2] and not seen["arts"]["lesson"]
 
     seen = play.act(who, "Embers.", "TIME | 1 hour", kind="hall", text="The Charcoal Yard")
-    seen = play.act(who, "The day goes by.", "TIME | 1 day", text="I sit down by the kilns and do nothing.")
+    seen = play.act(who, "The day goes by.", "NONE", text="I spend one day sitting by the kilns.")
     assert not seen["fight"] and seen["place"]["name"] == home and "gone on without" in str(seen["lines"][-3:]) and not hall(seen, "The Charcoal Yard")["shut"]
 
 
@@ -409,7 +411,7 @@ def test_a_cave_is_taken_in_one_bout_and_others_come_for_it(play, monkeypatch):
         world.set("clock", world.now + days.SEASON * 1440)
     comer = sleeps()[0]["fight"]["names"][1]
     assert sleeps()[0]["fight"]["names"][1] == comer  # one at a time, and this one waits
-    seen = play.act(who, "The day goes by.", "TIME | 1 day", text="I go down to the kitchen and stay there.")
+    seen = play.act(who, "The day goes by.", "NONE", text="I go down to the kitchen and stay there for one day.")
     assert not seen["fight"] and cave(seen, "Kettle Hole")["holder"] == comer and f"Kettle Hole belongs to {comer} now" in str(seen["lines"][-3:]) and "good room of their own" not in str(play.game.view(who["party"], who["player"])["you"])
 
     friend, _ = disciple(play, land="ladder", party=who["party"])  # of those who are together only one at a time has a bout before them
@@ -467,7 +469,7 @@ def test_a_house_of_its_own_has_duties_bouts_rooms_and_enemies_of_its_own(play, 
     this = war.breaks(world, land, world.now)
     assert held["name"] == this["event"] and this["event"] in feuds and this["place"] in spots and "{" not in str([*this.values()])
     assert play.act(who, "They come.", "TIME | 1 minute", kind="war", text="")["place"]["name"] == this["place"]
-    play.act(who, "Rain.", "TIME | 13 hours")
+    play.act(who, "Rain.", "NONE", text="I wait for 13 hours.")
     with world.saving():  # and once more, with nobody there
         world.set("clock", world.now + 31 * 1440)
     play.act(who, "Rain.", "TIME | 1 minute")

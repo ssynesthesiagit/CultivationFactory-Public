@@ -196,7 +196,7 @@ def register_story_routes(app: FastAPI, *, settings, tabletop) -> None:
         try:
             if game.world.thing(player)["data"].get("played_by"):
                 raise ValueError("Take this character over to play them yourself.")
-            once(body, lambda: game.play(game.world.thing(player)["data"]["party"], player, body.get("text", "").strip(), body.get("kind", "you")))
+            once(body, lambda: game.play(game.world.thing(player)["data"]["party"], player, body.get("text", "").strip(), body.get("kind", "you"), body.get("marked")))
         except ValueError as problem:
             raise HTTPException(409, str(problem)) from problem
         return {"ok": True}

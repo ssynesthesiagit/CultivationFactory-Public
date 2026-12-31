@@ -271,15 +271,14 @@ def act(scene, marks, choice):
     return roll, result
 
 
-def falls(scene, passage, ask):
+def falls(scene, deed, ask):
     one, losses = scene.actor, []
     for title, state in list(one["data"].get("lives", {}).items()):
         if every()[title]["Land"] != scene.land["key"]:
             continue
         step = every()[title]["steps"][state["rank"]]
-        deed = scene.before()[1]
-        if lessons._nouns(step["Falls"]) & lessons._nouns(deed + " " + passage):
-            reply = ask(FALL, f"Worker: {one['name']}, {step['name']} for {title}\nDismissal rule: {step['Falls']}\nDeed: {deed}\nPassage: {passage}\nAnswer:", 'root ::= "YES" | "NO"')
+        if lessons._nouns(step["Falls"]) & lessons._nouns(deed):
+            reply = ask(FALL, f"Worker: {one['name']}, {step['name']} for {title}\nDismissal rule: {step['Falls']}\nDeed: {deed}\nAnswer:", 'root ::= "YES" | "NO"')
             if re.fullmatch("YES", reply):
                 _lose(one, title, scene.world.now)
                 losses.append(dict(type="done", text=f"{one['name']} has lost the place of {step['name']}."))

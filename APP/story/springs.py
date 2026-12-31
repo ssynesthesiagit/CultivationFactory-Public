@@ -131,11 +131,11 @@ def peace(scene, marks, one):
     return SHUT.format(title=one["title"], peace=one["peace"], host=scene.world.thing(one["host"])["name"], name=name, act=act)
 
 
-def outcome(scene, story: str, ask) -> str:
+def outcome(scene, deed: str, ask) -> str:
     if matter := scene.party["data"].get("visitors"):
         if scene.place["name"] != matter["title"]:
             return "LOST"
-        return ask(OUTCOME, f"What began: {here(scene)['found']}\nWhat happened: {story}\nAnswer:", 'root ::= "SAFE" | "LOST" | "OPEN"')
+        return ask(OUTCOME, f"What began: {here(scene)['found']}\nDeed and roll: {deed}\nAnswer:", 'root ::= "SAFE" | "LOST" | "OPEN"')
     return ""
 
 

@@ -15,7 +15,7 @@ COMES = (9, 11, 14, 17, 18, 20)  # the hours at which people come to a city with
 GROUND = "The trodden ground under the wall, outside the barred gate: dead fires, tethered beasts, and whoever else has come too late."
 WALL = "THE WALL OF {title}. The city belongs to a god: {god}. The law at the gate binds everybody inside as well: {law} {hours} After dark, outside the wall: {night} Whoever breaks the law answers for it to the city, and everybody there knows of somebody who has."
 SHUT = "THE GATE OF {title} IS BARRED, and {name} is outside the wall. It opens at {opens} and for nobody sooner. The city belongs to a god: {god}. The law at the gate: {law} What walks out here after dark: {night} Everybody who waits here is afraid of it. {name} can wait for {opens}, or try another way in, over the wall, through a drain or past a guard who can be bought: that breaks the law, and only a roll gets them through. Record GO | {title} if it does."
-OPEN = "THE GATE OF {title} is open, and {name} is still outside the wall. The city belongs to a god: {god}. The law at the gate: {law} The toll is {toll}. Record GO | {title} when they go in."
+OPEN = "THE GATE OF {title} is open, and {name} is still outside the wall. The city belongs to a god: {god}. The law at the gate: {law} The toll is {toll}."
 LATE = "They come too late. The gate of {title} is barred until {opens}, and nobody opens it for them. Show the wall, the gate and the god whose city it is, {god}; who else is stuck out here; and the first sign of what everybody out here is afraid of: {night} Stop there, with {name} outside. Of the town itself nothing can be seen yet."
 ENTERS = "The gate of {title} stands open, and the toll is {toll}.{broke} The city belongs to a god, {god}, and has a law at the gate: {law} Somebody says it aloud there, and {name} sees what becomes of a person who has not kept it."
 BROKE = " {who} cannot pay it and must carry stones to the wall for an hour first."
@@ -90,7 +90,13 @@ def enters(scene, town: dict) -> str:
 
 
 def pays(scene, marks: list[dict], this: dict) -> None:
-    for one in scene.living if this.get("cost") else ():
+    if not this.get("cost"):
+        return
+    broke = [one for one in scene.living if one["data"]["coin"] < this["cost"]]
+    if broke:
+        scene.on_time(marks, "1 hour")
+        marks.append({"type": "time", "text": f"{listed(broke)} spent an hour carrying stones for the toll."})
+    for one in scene.living:
         if one["data"]["coin"] >= this["cost"]:
             scene.on_coin(marks, one["name"], f"-{this['cost']} CC", f"for the toll at the gate of {this['title']}")
 

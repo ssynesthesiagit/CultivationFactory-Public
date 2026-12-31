@@ -302,8 +302,11 @@ def page(scene):
         return ""
     lines = []
     for i, words in enumerate(lib["floors"], 1):
-        names = "; ".join(manuals.name(spec) + (f", techniques of the {manuals.teaching(spec)['of']}. {manuals.teaching(spec).get('fights', '')}" if spec["teaches"] == "techniques" else "") for spec in shelf(scene.world, lib, i)) or "empty"
-        lines.append(f"Floor {i}, {'open' if _up(scene.actor, lib, scene.world.now) >= i else 'closed'}: {words} Titles: {names}.")
+        if i <= _up(scene.actor, lib, scene.world.now):
+            names = "; ".join(manuals.name(spec) for spec in shelf(scene.world, lib, i)) or "empty"
+            lines.append(f"Floor {i}, open: {words} Titles: {names}.")
+        else:
+            lines.append(f"Floor {i}, closed.")
     if find := odd(scene, lib):
         lines.append(find[0] + " Something is odd. Show only this detail. Do not guess what it hides.")
     return ROOM.format(**(lib | {"keeper": lib["keeper"].replace(" | ", ", "), "terms": _terms(lib), "floors": "\n".join(lines)}))
@@ -361,7 +364,7 @@ def view(scene):
 
 def _offers(scene) -> dict[str, tuple[str, str, str]]:
     """What can be done here, as the player may say it: the act, the words that name it, and what it asks for."""
-    now, said = view(scene), {"read": "Read {} for two hours", "borrow": "Borrow {}", "copy": "Pay for a copy of {}", "reserve": "Lay aside a copy of {}"}
+    now, said = view(scene), {"read": "Read {} for two hours", "borrow": "Borrow {}", "copy": "Pay for a copy of {}", "reserve": "Lay aside a copy of {}", "take": "Steal {}", "unseal": "Unseal {}"}
     out = {}
     if "title" not in now:
         return out
@@ -376,7 +379,7 @@ def _offers(scene) -> dict[str, tuple[str, str, str]]:
     out |= {entry[key][0]: (f"{key} | ", entry[key][1], now["terms"] if key == "ask" else text) for key, text in now["entry"].items()}
     out |= {f"Give back {now['give']}": (f"return | {now['give']}", f"{now['give']} return give back", "")} if now["give"] else {}
     for floor in now["floors"]:
-        out |= {said[key].format(book["name"]): (f"{key} | {book['name']}", book["name"], "") for book in floor.get("books", []) for key in book["actions"] if key in said and not (key == "copy" and book["poor"])}
+        out |= {said[key].format(book["name"]): (f"{key} | {book['name']}", book["name"] + " " + ("steal theft" if key == "take" else key), f"floor {floor['number']}") for book in floor.get("books", []) for key in book["actions"] if key in said and not (key == "copy" and book["poor"])}
         for book in floor.get("books", []):
             if "train" in book["actions"]:
                 out |= {f"Study {move['name']} out of {book['name']}": (f"train | {book['name']}={move['key']}", f"{move['name']} {book['name']}", "days, and a roll") for move in book["moves"] if not move["learned"] and not move["wait"]}
@@ -388,7 +391,7 @@ def _offers(scene) -> dict[str, tuple[str, str, str]]:
 def note(scene, lib):
     """A letter of introduction names its library, or the reader's house if unnamed."""
     for item in scene.items(scene.actor["id"]):
-        if "presented" in item["data"] or not re.search(r"\b(note|slip|pass|permit|letter)\b", item["name"], re.I):
+        if "prop" in item["data"] or "presented" in item["data"] or not re.search(r"\b(note|slip|pass|permit|letter)\b", item["name"], re.I):
             continue
         words = item["name"] + " " + item["about"]
         if lib["title"].lower() in words.lower() or _own(scene.actor, lib) and re.search(r"\blibrary\b", words, re.I):
@@ -410,6 +413,8 @@ def admit(scene, marks, lib):
 def _visit(scene, marks, lib):
     title = lib["title"]
     scene.on_go(marks, title, lib["floors"][0], lib["town"])
+    if here(scene) != lib:
+        return None, f"(They cannot reach {title} from {scene.place['name']}. They are still outside.)"
     return None, f"({scene.actor['name']} has come to {title}. Show the keeper, the stairs and an actual title on an open shelf.)"
 
 
@@ -468,7 +473,7 @@ def act(scene, marks, chosen):
             days.settled(world, world.thing(loan["promise"]), "kept")
         return None, f"({one['name']} has returned {name} to {keeper}.)"
     name, _, first = name.partition("=")
-    spec = next(book for i in range(1, min(len(lib["floors"]), _up(one, lib, scene.world.now)) + 1) for book in shelf(world, lib, i) if manuals.name(book) == name)
+    floor, spec = next((i, book) for i in range(1, min(len(lib["floors"]), _up(one, lib, scene.world.now)) + 1) for book in shelf(world, lib, i) if manuals.name(book) == name)
     item = _copy(lib, spec)
     if action == "unseal":
         return manuals.unseal(scene, marks, item)
@@ -477,7 +482,8 @@ def act(scene, marks, chosen):
     if action == "train":
         return manuals.train(scene, marks, f"{name}={first}", item)
     if action == "read":
-        return manuals.read(scene, marks, item)
+        roll, result = manuals.read(scene, marks, item)
+        return roll, f"On floor {floor} of {title}: {lib['floors'][floor - 1]} {result}"
     if action == "take":
         roll = mortal.staked(mortal.check(one, manuals.best(one, ("Sleight of Hand", "Stealth")), roads.hard(lib["level"], one)), f"to steal {name}")
         if not roll["passed"]:

@@ -268,8 +268,11 @@ def _walks(world: World, land: dict, at: int) -> None:
 
 
 def able(world: World, land: dict, near: int, low: int = 1, top: int = 4) -> list[dict]:
-    """The cultivators of a town, between these levels, who may turn up where something is held. No spirit does."""
-    return [one for one in people(world, land) if "being" in one["data"] and "spirit" not in one["data"] and low <= mind.level(one) <= top and world.town(one["place"]) == world.town(near)]
+    """Local cultivators between these levels. Both town and sect send people to an opening, even out on the road."""
+    towns = {world.town(near)}
+    if world.one("SELECT 1 FROM thing WHERE place=? AND kind='player' AND state='' AND json_extract(data,'$.errand.is.opening')", near):
+        towns.update(row["id"] for row in world.rows("SELECT id FROM thing WHERE kind='place' AND region=? AND name IN (?,?)", land["key"], land["map"]["town"], land["sect"]))
+    return [one for one in people(world, land) if "being" in one["data"] and "spirit" not in one["data"] and low <= mind.level(one) <= top and world.town(one["place"]) in towns]
 
 
 def offered(world: World, what: str, where: str, at: int, land="", level=1, known=()) -> list[dict]:

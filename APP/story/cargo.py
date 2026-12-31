@@ -338,11 +338,11 @@ def gone_by(scene):
         scene.world.change(who, place=None)
 
 
-def took(scene, passage, ask):
+def took(scene, deed, ask):
     if not (met := scene.party["data"].get("prey")) or "fight" in scene.party["data"]:
         return "NO"
     prey = every(scene.land["key"], "prey")[met["title"]]
-    return ask(TAKEN, f"What goes by: {prey['what']}. {prey['load']}\nPassage: {passage}\nAnswer:", 'root ::= "ALL" | "PART" | "PASS" | "NO"')
+    return ask(TAKEN, f"What goes by: {prey['what']}. {prey['load']}\nDeed and roll: {deed}\nAnswer:", 'root ::= "ALL" | "PART" | "PASS" | "NO"')
 
 
 def _delay(owner, now):

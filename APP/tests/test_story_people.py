@@ -9,7 +9,7 @@ pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExce
 
 def test_whoever_turns_up_has_a_life_and_acts_on_it(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
-    who = play.born("A gate.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | wants his boat back | here")
+    who = play.born("Old Shen stands by the gate.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | wants his boat back | here")
     before = play.game.world.named("Old Shen", "person")["data"]
     assert len(before["older"]) == 6  # sixty: two years as a child, one young, two grown, and something lately
     lately = [one["data"]["older"][-1].partition(",")[0] for one in play.game.world.things("kind='person' AND json_extract(data,'$.older') IS NOT NULL")]
@@ -63,13 +63,13 @@ def test_whoever_turns_up_has_a_life_and_acts_on_it(play, monkeypatch):
     assert treasures.spoken(odd, f"I take the {short}.") and not treasures.spoken(odd, f"I have a {short} and a daughter.")
     with world.saving():
         world.change(odd["id"], holder=who["player"])
-    play.act(who, "White gloves.", "TIME | 1 day")
+    play.act(who, "White gloves.", "NONE", text="I spend one day here.")
     assert len(counter()) == len(first) and len({one["name"] for one in [*first, *counter()]}) == len(first) + 1
 
 
 def test_the_world_goes_on_by_itself_and_the_player_sees_only_what_is_talked_about(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
-    who = play.born("A gate.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | | here\nPERSON | Mei | a cook, thirty | | here")
+    who = play.born("Old Shen and Mei wait at the gate.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | | here\nPERSON | Mei | a cook, thirty | | here")
     world = play.game.world
     monkeypatch.setattr(mind, "like", lambda being, score=0: [[0.0] * 4] * 3)
     for way, told in ((3, True), (1, False)):  # what is refused is talked about, what is given way to is not
@@ -113,7 +113,7 @@ def test_the_world_goes_on_by_itself_and_the_player_sees_only_what_is_talked_abo
 
 def test_a_spirit_keeps_to_its_rules_and_the_player_sees_what_it_does(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
-    who = play.born("A gate.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | | here")
+    who = play.born("Old Shen stands by the gate.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | | here")
     world = play.game.world
     world.change(who["player"], data=world.thing(who["player"])["data"] | {"trial": "refused"})
     there, spirit = world.thing(who["player"])["place"], next(one for one in world.things("kind='person'") if "spirit" in one["data"])
@@ -177,13 +177,13 @@ def test_a_matter_ends_and_only_the_player_skips_ahead(play, monkeypatch):
     assert "Here the matter turns" in play.asked[-2] and f"so plainly that nobody could miss it: {behind.rstrip('.')}" in play.asked[-2]
     assert day["cast"]["turns"][day["line"]].format(name=one["name"]) not in play.asked[-2]  # no unrelated turn of the hour
     before = play.game.world.now
-    seen = play.act(who, "The bunk is hers.", "SELF | I sit down.", "TIME | 5 minutes")
+    seen = play.act(who, "The bunk is hers.", "SELF | I sit down.", "NONE", text="I spend five minutes finding a bunk.")
     assert "This is the end of the matter" in play.asked[-3] and seen["skip"] and play.game.world.now == before + 5
     change = signs.BECOMES.format(shape=day["becomes"]["shape"], name=one["name"])
     assert (change in play.asked[-3]) == any(day["moves"])
     seen = play.act(who, "The bell.", last, text="I let time go by until something happens.")
     assert seen["gate"] and seen["clock"] == "Day 2, early morning" and "Then the bell is struck" in play.asked[-2]
-    seen = play.act(who, "The road.", "TIME | 3 hours", text="I go home.")
+    seen = play.act(who, "The road.", "NONE", text="I spend three hours walking home.")
     assert "Finish what" in play.asked[-2] and seen["skip"]
     seen = play.act(who, "The bell again.", last, kind="skip", text="")
     assert seen["gate"] and seen["clock"] == "Day 3, early morning"
@@ -229,15 +229,15 @@ def test_the_player_can_take_their_time_and_follow_a_loose_end(play, monkeypatch
         scene_is(play, who, left)
         play.act(who, "The clerk answers.", "TIME | 1 minute", text="Whose is it?")
         assert party()["scene"] == left
-    seen = play.act(who, "YES", "The kettle boils.", "TIME | 1 minute", text="I lie down.")
-    assert not party().get("behind") and seen["skip"] and world.now == before + 4 and "deeds" not in seen["you"]
+    seen = play.act(who, "TURN", "The kettle boils.", "TIME | 1 minute", text="I lie down.")
+    assert not party().get("behind") and seen["skip"] and world.now == before + 40 and "deeds" not in seen["you"]
     for i in range(20):
-        seen = play.act(who, "The steam rises.", "TIME | 3 minutes", text="I stir the tea.")
-        assert seen["skip"] and not party()["scene"] and world.now == before + 4 + (i + 1) * 3
+        seen = play.act(who, "The steam rises.", "NONE", text="I stir the tea for three minutes.")
+        assert seen["skip"] and not party()["scene"] and world.now == before + 40 + (i + 1) * 3
     wonder = "I open the locked tin."
     secret = "It was made for the ferryman."
     play.act(who, "A locked tin.", f"WONDER | {wonder}", f"TIME | 2 minutes\nITEM | Locked tin | Brass | you\nSECRET | Locked tin | {secret}")
-    assert gm.LOOSE in play.asked[-2]
+    assert "SECRET |" in gm.RECORDS
     scene = gm.Scene(world, who["party"], who["player"])
     scene.page(None)
     assert secret in scene.brought(wonder, None) and secret not in scene.seen()
@@ -245,7 +245,7 @@ def test_the_player_can_take_their_time_and_follow_a_loose_end(play, monkeypatch
     assert not seen["skip"] and party()["behind"] == secret and secret not in play.asked[-1] and "has chosen to take this on" in play.asked[-3]
     seen = play.act(who, "Tea again.", "TIME | 1 minute", text="I put it down.")
     assert seen["skip"] and not party().get("behind")
-    play.act(who, "YES", "You follow him.", "TIME | 3 minutes", text="I follow the ferryman.")
+    play.act(who, "TURN", "You follow him.", "TIME | 3 minutes", text="I follow the ferryman.")
     assert party()["scene"] in (2, 3)
     for left in reversed(range(party()["scene"])):
         seen = play.act(who, "A footstep.", "TIME | 2 minutes", text="I press on.")
@@ -287,7 +287,7 @@ def test_a_war_is_fought_all_around_the_player_and_goes_on_without_them(play, mo
     assert any(why in play.asked[-2] for why in this["whys"]) and all(world.bond(world.named(ally, "person")["id"], who["player"]) > 0 for ally in allies)
     there = lambda: {one["name"] for one in world.rows("SELECT name FROM thing WHERE kind='person' AND place=?", seen["place"]["id"])}
     stood = there()
-    play.act(who, "The street.", "TIME | 1 minute\nGO | Merit Hall")
+    play.act(who, "The street.", "NONE", text="I walk to Merit Hall.")
     assert stood >= set(allies) and len(stood - there()) == 8  # whoever stood or lay there is gone, once nobody looks
 
     comes(play, who, "war")
@@ -307,16 +307,17 @@ def test_a_war_is_fought_all_around_the_player_and_goes_on_without_them(play, mo
         world.change(who["player"], data={key: value for key, value in world.thing(who["player"])["data"].items() if key not in ("dying", "hurt")}, place=world.named("Merit Hall", "place")["id"])
     comes(play, who, "war")
     where = play.act(who, "A wall.", "TIME | 1 minute", kind="war", text="")["place"]["name"]
-    seen = play.act(who, "Up the bank.", f"TIME | 1 minute\nGO | Bank above {where} | mud | Baizha")
+    play.stage(who, ("PLACE", f"Bank above {where}", "mud"))
+    seen = play.act(who, "Up the bank.", "NONE", text=f"I walk to Bank above {where}.")
     assert seen["place"]["name"].startswith("Bank above") and not seen["fight"] and not seen["great"].get("strong") and any(end in said() for one in war.wars("empire") for end in one["ends"])
 
     sheets.goes = {"won": 0}
-    seen = play.act(who, "They come over the bank.", f"TIME | 1 minute\nFIGHT | forty rogue cultivators | {my} and twenty outer disciples | blood")  # a crowd that comes up in the story is a war as well
+    seen = play.engage(who, f"forty rogue cultivators | {my} and twenty outer disciples | blood", "They come over the bank.", "I take my twenty disciples into the fight.")
     assert seen["great"]["strong"] == [21, 40] and [len(side.replace(" and ", ", ").split(", ")) for side in seen["fight"]["names"]] == [4, 3]
     for _ in range(3):
         seen = push()
     assert not seen["fight"] and seen["standing"]["merit"] == 105 and f"At {seen['place']['name']}, forty rogue cultivators had to give way to {my} and twenty outer disciples." in said()
-    play.act(who, "An old man steps out.", "TIME | 1 minute\nPERSON | Elder Gu | an elder of the sect, sixty | | here")
+    play.act(who, "Elder Gu steps out.", "TIME | 1 minute\nPERSON | Elder Gu | an elder of the sect, sixty | | here")
     seen = play.act(who, "BLOWS", "Answer: me | Elder Gu, seven rogue cultivators | blood", "Seven of them turn.", "TIME | 1 minute", text="I charge at the seven on the road.")  # alone, and there are only so many of them
     assert "They are the first of Elder Gu and seven rogue cultivators" in play.asked[-2] and "is still on the way when it ends" in play.asked[-2] and seen["great"]["strong"] == [1, 8]
     assert push()["great"]["left"] == [1, 5] and "Elder Gu" not in str((last := push())["fight"]["names"]) and last["great"]["left"] == [1, 2] and not push()["fight"]  # an elder has his like to look for
@@ -329,7 +330,7 @@ def test_what_nobody_can_explain_adds_up_is_answered_once_and_ends_by_itself(pla
     name, seen = world.thing(who["player"])["name"], lambda: play.game.view(who["party"], who["player"])
     monkeypatch.setattr(mysteries, "BEGINS", 1)
     monkeypatch.setattr(mysteries, "AWAY", 0)
-    play.act(who, "A day.", "TIME | 1 day")
+    play.act(who, "A day.", "NONE", text="I spend one day here.")
     monkeypatch.setattr(mysteries, "BEGINS", 0)
     [one], [this] = seen()["riddles"], mysteries.open_(world, "empire")
     culprit, others = world.thing(this["data"]["did"]), [world.thing(each) for each in this["data"]["who"] if each != this["data"]["did"]]
@@ -356,7 +357,7 @@ def test_what_nobody_can_explain_adds_up_is_answered_once_and_ends_by_itself(pla
         new = world.thing(mysteries.begins(world, mortal.region("empire"), this["place"], world.now))
     assert new["name"] != this["name"]
     monkeypatch.setattr(danger, "hunts", lambda scene: None)  # whoever was accused may come back for that
-    play.act(who, "Rain.", "TIME | 1 day")  # by now the three have a will of their own
+    play.act(who, "Rain.", "NONE", text="I spend one day here.")  # by now the three have a will of their own
     luck(20)
     for _ in range(2):
         with world.saving():
@@ -436,7 +437,9 @@ def test_what_the_powerful_do_is_seen_by_nobody_who_does_not_look_and_changes_wh
     while not ended():  # a battle every four to eight days
         with world.saving():
             unthreatened(world, who)
-        play.act(who, "A week.", "TIME | 7 days")
+        before = world.now
+        play.act(who, "A week.", "NONE", text="I spend seven days watching the war.")
+        assert world.now == before + 7 * gm.DAY
     strife, *_ = ended()
     winner, loser = strife["data"]["towns"]
     assert strife["state"] == "over" and strife["data"]["won"] == [3, 0] and powers._ties("empire")[powers._pair(winner, loser)] == "foe" and powers._turned(world, "empire")["lords"][loser] == winner
@@ -445,13 +448,14 @@ def test_what_the_powerful_do_is_seen_by_nobody_who_does_not_look_and_changes_wh
 
 def test_a_promise_falls_due_and_is_broken_if_nobody_keeps_it(play, monkeypatch):
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
-    who = play.born("A gate.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | | here\nPERSON | a man and a woman of the ferry | wait | | here\nPROMISE | you | bring Old Shen his oar | in a few days\nPROMISE | Old Shen to you | feed you and a friend of yours for a day | in 4 days")
+    who = play.born("Old Shen and a man and a woman of the ferry exchange promises at the gate.", "TIME | 5 minutes\nPERSON | Old Shen | a ferryman, sixty | | here\nPERSON | a man and a woman of the ferry | wait | | here\nPROMISE | you | bring Old Shen his oar | in 3 days\nPROMISE | Old Shen to you | feed you and a friend of yours for a day | in 4 days")
     world, shen = play.game.world, play.game.world.named("Old Shen", "person")
-    play.act(who, "Rain.", "TIME | 3 days")
-    assert "Time left: 3 days" in play.asked[-2] and "The time is up" not in play.asked[-2]
+    assert "Time left: 3 days" in gm.Scene(world, who["party"]).page(None)
+    play.act(who, "Rain.", "NONE", text="I spend 3 days here.")
+    assert "The time is up" not in play.asked[-2]
     play.act(who, "Shen is here.", "TIME | 5 minutes")
     assert "The time is up for a promise. you: bring Old Shen his oar" in play.asked[-2]
-    play.act(who, "Rain.", "TIME | 4 days")
+    play.act(who, "Rain.", "NONE", text="I spend 4 days here.")
     assert "The time is up" not in play.asked[-2]  # he came today
     assert [one["state"] for one in play.game.view(who["party"], who["player"])["promises"]] == ["broken"] * 2 and world.bond(shen["id"], who["player"]) == -3
     assert [one["about"].partition(" (")[0] for one in world.broke(world.thing(who["player"]))] == ["bring Old Shen his oar"]  # the meal that he did not give them is nothing that Heaven holds against them
@@ -466,7 +470,7 @@ def test_a_small_house_asks_in_private_and_their_fortunes_change(play):
     scene = lambda: gm.Scene(world, who["party"])
     with world.saving():
         roads.there(world, "empire", atlas.cities("empire")[town])
-    play.act(who, "You arrive.", f"TIME | 5 minutes\nGO | {town}")
+    play.stage(who, ("GO", town))
     seen = play.act(who, "MORTAL", f"{head} shows you the workshop.", f"TIME | 5 minutes\nPERSON | {head} | a gilder | a secret | here", text="I pass for a mortal and visit the gilders.")
     assert seen["you"]["seems"] == 0 and not families.asks(scene())
     for name, level in zip((head, other), reversed(one["levels"])):
@@ -474,14 +478,14 @@ def test_a_small_house_asks_in_private_and_their_fortunes_change(play):
         assert person["hidden"] and person["data"]["path"] == one["path"] and mind.level(person) == level
     with world.saving():
         senior = scene().stranger("a passing teacher", 6, 39, scene().place["id"])
-    seen = play.act(who, f"{head} accepts your help.", f"TIME | 1 hour\nPEER | {head}\nPEER | {senior['name']}\nFEELS | {head} | +2 | mended the roof", text="I mend the roof.")
+    seen = play.act(who, f"PEER | {senior['name']}", f"{head} accepts your help.", f"FEELS | {head} | +2 | mended the roof", text="I mend the roof.")
     assert set(seen["you"]["peered"]) == {senior["name"]}
     assert title in families.asks(scene()) and title not in str(seen["standing"]["board"])
     seen = play.act(who, "You go together.", "TIME | 5 minutes", text=f"I accept the errand for {title}.")
     assert seen["standing"]["errand"]["mate"] == head and one["presses"] not in str(seen)
     play.act(who, "You follow the buyer.", "TIME | 1 hour")
     play.act(who, "The cupboard opens.", "TIME | 1 hour")
-    seen = play.act(who, "You bring them back.", "You receive your gold.", "TIME | 1 hour\nITEM | Charged gold | a finger | you")
+    seen = play.act(who, "You bring them back.", "You receive a finger of charged gold.", "TIME | 1 hour\nITEM | Charged gold | a finger | you")
     assert not seen["standing"]["errand"] and title in world.setting("helped") and not families.asks(scene())
     assert world.named("Charged gold", "item")["holder"] == who["player"]
     with world.saving():
@@ -667,7 +671,7 @@ def test_two_parties_hear_different_accounts_but_share_one_fate_for_the_district
         a, b = (gm.Scene(world, who["party"], who["player"]) for who in (left, right))
         for seat in ("lock", "farm"):
             walking.visit(a, [], country._one(world, "empire", tuple(d["seats"][seat])))
-        a.save([["TANGLE", "1", "0"]], [])
+        a.save([["TANGLE", "1", "0"]])
         a.keep()
         assert tangles.journal(a.actor) and not tangles.journal(b.actor)
         gao = world.named("Gao Rong", "person", near=a.place["id"])
@@ -684,10 +688,10 @@ def test_two_parties_hear_different_accounts_but_share_one_fate_for_the_district
         world.set("clock", 40 * DAY)
         tangles.go_on(world, b.land, 40)
         assert world.thing(gao["id"])["state"] == "dead"
-        b.save([["TANGLE", "0", "2"]], [])
+        b.save([["TANGLE", "0", "2"]])
         assert "end" not in tangles.districts(world, "empire")[title]
-        b.save([["TANGLE", "0", "3"]], [])
-        a.save([["TANGLE", "0", "1"]], [])
+        b.save([["TANGLE", "0", "3"]])
+        a.save([["TANGLE", "0", "1"]])
         ended = tangles.districts(world, "empire")[title]
         assert ended["end"] == 2 and ended["by"] == right["player"]
 
@@ -700,7 +704,7 @@ def test_four_who_play_at_the_same_time_in_one_place_wait_for_nobody(play, monke
         if tells:
             at_once.wait()  # the game master is asked for all four passages before the first one is there
             return f"The bell rings for {talk[-1].rpartition('> ')[2].partition(':')[0]}."
-        return "TIME | 1 minute" if '"TIME | "' in how.get("shape", "") else "They came." if system == gm.RECAP else stub(model, system, talk, on_text, **how)
+        return "NONE" if system.startswith(gm.RECORDS.splitlines()[0]) else "They came." if system == gm.RECAP else stub(model, system, talk, on_text, **how)
 
     monkeypatch.setattr(models, "ask", ask)
     hall = world.thing(four[0]["party"])["place"]

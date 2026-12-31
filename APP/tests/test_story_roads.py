@@ -154,10 +154,11 @@ def test_the_night_road_and_a_hidden_haven(play, monkeypatch):
     sail = lambda title: play.act(who, "A sail.", "TIME | 1 minute", kind="travel", text=title)
     seen = sail("Kindly Bay")
     coin = seen["you"]["coin"]
-    seen = play.act(who, "Lei Su shows you Fan Bay and hands over the boat.", "TIME | 5 minutes\nITEM | skiff | a prize | you", text="I collect the boat I won.")
+    play.stage(who, ("ITEM", "skiff", "a prize", "you"))
+    play.act(who, "Lei Su shows you Fan Bay.", "NONE", text="I ask Lei Su about the islands.")
     bay = lambda: next(town for town in view()["cities"] if town["title"] == "Fan Bay")
     assert all(way["blocked"] for way in bay()["ways"])
-    seen = play.act(who, "She sings it twice.", "TIME | 5 minutes\nLANE | Fan Bay | you | pilot", text="I give Lei Su ninety gold taels and a place on the return boat.")
+    seen = play.act(who, "LANE | Fan Bay | you | pilot", "She sings it twice.", "NONE", text="I hire Lei Su as my pilot for ninety gold taels and a place on the return boat.")
     assert seen["you"]["coin"] == coin - 9000 and [way["how"] for way in bay()["ways"] if not way["blocked"]] == [atlas.BOAT]
     assert {row["name"]: row["about"] for row in seen["lanes"]}["Fan Bay"] == lanes.every("ocean")["Fan Bay"]["Road"]
     for title, deed in (("Fan Bay", "I enter the fifth gap."), ("Net Haven", "I turn at the green sand.")):
@@ -212,7 +213,7 @@ def test_a_bearer_buys_a_well_song_and_comes_home_by_another(play, monkeypatch):
     seen = go("Copper Shade" + atlas.CARAVAN)
     assert seen["place"]["name"] == "Copper Shade"
     coin = seen["you"]["coin"]
-    seen = play.act(who, "Ramu sings the road to Ash Orchard.", "TIME | 5 minutes\nLANE | Ash Orchard | you | pilot", text="I pay Ramu nine gold and promise him a cutting.")
+    seen = play.act(who, "LANE | Ash Orchard | you | pilot", "Ramu sings the road to Ash Orchard.", "NONE", text="I hire Ramu as pilot for nine gold and a cutting.")
     assert seen["you"]["coin"] == coin - 900
     assert {row["name"]: row["about"] for row in seen["lanes"]}["Ash Orchard"] == lanes.every("desert")["Ash Orchard"]["Road"]
     orchard = next(town for town in seen["cities"] if town["title"] == "Ash Orchard")
@@ -258,13 +259,14 @@ def test_the_guard_at_seven_jars_is_one_of_the_dead(play, monkeypatch):
     charts(world, who, "desert")
     seen = play.act(who, "The jars.", "TIME | 1 minute", kind="travel", text="Seven Jars" + atlas.CARAVAN)
     assert seen["place"]["name"] == "Seven Jars"
-    seen = play.act(who, "A guard bars the stair.", "TIME | 1 minute\nFIGHT | you | the gate guard | bout", text="I ask the keeper to try me against his guard.")
+    seen = play.engage(who, "you | the gate guard | bout", "A guard bars the stair.", "I spar with the gate guard.")
     guard = world.thing(world.thing(who["party"])["data"]["fight"]["sides"][1][0])
     frame = body.frame(guard)
     assert frame["animal"] == "salted_dead" and frame["cl"] == fight.level(guard) > 0
     seen = play.act(who, "The guard drops the pole.", "TIME | 1 minute", kind="fight", text="")
     assert not seen["fight"] and guard["name"] in world.bodies.fights[-1][1]
-    seen = play.act(who, "The skins are gone.", "TIME | 1 minute\nGONE | Water skins | stolen")
+    skin = lanes.skins((scene := gm.Scene(world, who["party"])), scene.actor)
+    seen = play.act(who, "The skins are on the step.", "NONE", text=f"I put down {skin['name']}.")
     scene = gm.Scene(world, who["party"])
     assert not lanes.skins(scene, scene.actor)
     far = atlas.days(atlas.away(scene, town["Eren"]), atlas.CAMEL)
@@ -465,7 +467,7 @@ def test_the_lock_keepers_second_list_leads_to_the_store(play):
     ji = world.named("Ji Lan", "person", near=scene.place["id"])
     assert ji["place"] == scene.place["id"] and ji["data"]["age"] == 48
     assert not play.game.view(who["party"], who["player"])["country"]["findings"]
-    view = play.act(who, "Ji dives for her slate and shows you the weight Wen sold.", "TIME | 20 minutes\nTANGLE | 1 | 1", text="I ask Ji about the second weight.")
+    view = play.act(who, "TANGLE | 1 | 1", "Ji dives for her slate and shows you the weight Wen sold.", "NONE", text="I ask Ji about the second weight.")
     assert "end" not in tangles.districts(world, "empire")[title]
     line, = view["country"]["findings"]
     assert line["ways"] == [d["seats"]["granary"], d["seats"]["shrine"]]
@@ -474,9 +476,9 @@ def test_the_lock_keepers_second_list_leads_to_the_store(play):
     way = next(s for s in view["country"]["around"] if s["name"] == slots["granary"])
     view = play.act(who, "Daylight comes through the floor.", "TIME | 1 minute", kind="walk", text=way["key"])
     assert view["place"]["name"] == slots["granary"]
-    view = play.act(who, "The sale tallies prop up a false bottom.", "TIME | 1 hour\nTANGLE | 1 | 0", text="I search beneath the boards.")
+    view = play.act(who, "TANGLE | 1 | 0", "The sale tallies prop up a false bottom.", "NONE", text="I search beneath the boards.")
     assert len(view["country"]["findings"]) == 2 and ji["hidden"] not in json.dumps(view)
-    play.act(who, "Both officers sign. You take the son's place. The last of the dust is out and the boats go through.", "TIME | 2 hours\nTANGLE | 0 | 1", text="I take the pledge.")
+    play.act(who, "TANGLE | 0 | 1", "Both officers sign. You take the son's place. The last of the dust is out and the boats go through.", "NONE", text="I take the pledge.")
     all_ = tangles.districts(world, "empire")
     assert all_[title]["end"] == 0 and all_[d["next"]]["since"] == world.now // DAY
     assert powers.ties(world, "empire")[powers._pair(d["home"], d["foe"])] == "friend"

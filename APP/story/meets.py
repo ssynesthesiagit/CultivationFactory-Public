@@ -120,7 +120,7 @@ def page(scene) -> str:
 def meant(scene) -> dict:
     if "market" in scene.party["data"]:
         return {"Go home": ("homeward", "leave home return back away out depart", "leave the night market")} | {
-            item["name"]: ("buy", f"buy {item['name']}", item["cost"]) for item in stock(scene) if item["price"]} | {
+            item["name"]: ("buy", f"buy {item['name']}", item["cost"]) for item in stock(scene)} | {
             f"Sell {name}": ("sell", f"sell {name}", worth) for name, worth in buys(scene).items()}
     if scene.stays or great.busy(scene):
         return {}

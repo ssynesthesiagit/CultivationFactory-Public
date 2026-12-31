@@ -100,7 +100,7 @@ def hear(scene, passage):
         data = one["data"]
         if data.get("stay", [None])[0] != town:
             data["stay"] = [town, day]
-        if heard:
+        if heard and one is scene.actor:
             data.setdefault("year", {}).update(heard)
         if town and day - data["stay"][1] >= 3:
             data.setdefault("year", {}).update({f["name"]: f["date"] for f in local(land, town)})

@@ -101,8 +101,8 @@ def page(scene, words, ask):
     return "".join(line + "\n" for line in lines if line)
 
 
-def judge(scene, ask):
-    data, said = scene.actor["data"], scene.before()[1]
+def judge(scene, ask, said):
+    data = scene.actor["data"]
     spoken, cases = lessons._nouns(said), []
     if debate := scene.party["data"].get("debating"):
         who, name = debate
@@ -114,17 +114,17 @@ def judge(scene, ask):
         kind, test = ("leave", f"Broke with {name} or violated this rule: {cost}") if name in mine else ("join", deed)
         if spoken & lessons._nouns(test + " " + name) or (kind == "leave" and re.search("renounce|forsake|quit", said, re.I)):
             cases.append(((kind, name), test))
-    return choose(ask, DEED, "YES", cases, f"Player: {said}\nPassage: {scene.last}")
+    return choose(ask, DEED, "YES", cases, f"Before: {scene.last[-400:]}\nDeed: {said}")
 
 
-def settle(scene, verdict):
+def settle(scene, verdict, said=""):
     data, world = scene.actor["data"], scene.world
     debate = scene.party["data"].pop("debating", None)
     if not verdict:
         return
     kind, name = verdict
     if kind == "join":
-        data.setdefault("creeds", {})[name] = " ".join(scene.before()[1].split())
+        data.setdefault("creeds", {})[name] = " ".join(said.split())
     if kind == "leave":
         del data["creeds"][name]
         data["parting"] = f"Show what follows leaving {name}: " + every()[name]["Leave"]

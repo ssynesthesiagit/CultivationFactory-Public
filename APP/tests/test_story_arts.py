@@ -2,7 +2,7 @@ import json
 from types import SimpleNamespace
 import pytest
 from combat import aspect_versions, immortal
-from story import arts, atlas, body, book, courses, dao, days, gm, journal, manuals, masterworks, mind, mortal, nearby, own, pace, standing, stones, table, tales, treasures, wilds
+from story import arts, atlas, body, book, courses, dao, days, gm, inns, journal, manuals, masterworks, mind, mortal, nearby, own, pace, standing, stones, table, tales, treasures, wilds
 
 from tests.story_play import LEFT, QI, Sheets, disciple, gathered, pick, play, scene_is, unthreatened, vow
 
@@ -34,6 +34,18 @@ def test_immortal_arts_in_a_scene(play):
     assert [mark["weight"] for mark in scene.actor["data"]["marks"] if mark["from"] == "fate_scar"] == [1]  # a grave one would silence the Foundation
 
 
+def test_cultivating_in_a_private_room_is_not_booking_a_night(play):
+    who, world = disciple(play, coin=1000)
+    scene = gm.Scene(world, who["party"], who["player"])
+    guest = play.stage(who, ("GO", inns.lodging(scene)["name"]))
+    words = "I cultivate in my private room for two hours."
+    picture, prompts = nearby.Picture(guest, words), []
+    assert picture.choose(words, lambda _, prompt, shape: prompts.append(prompt) or "SIT") == ("cultivate", "2 | ")
+    assert "SIT:" in prompts[0] and " · sleep" not in prompts[0]
+    room = next(row for row in picture.here if row.kind == "sleep" and row.name == "Private room")
+    assert picture.choose(room.move, None) == ("sleep", "Private room |  | until")
+
+
 def test_arts_cost_qi_and_are_learned_by_days_of_practice(play, monkeypatch):
     monkeypatch.setattr(gm, "ENOUGH", 99)  # nothing is folded in this story
     card = "Clear the Air\nRequires: CL 5+ (Cultivation Level)\n1/Long Rest\nWhen you breathe in\nYou push the air aside, and nothing that was thrown arrives. It lasts a breath."
@@ -61,9 +73,13 @@ def test_arts_cost_qi_and_are_learned_by_days_of_practice(play, monkeypatch):
         start, seen = world.now, play.act(who, *answers, "It gathers.", "TIME | 1 minute", **turn)
         return seen["arts"]["pools"][0]["left"], seen["you"]["sat"], (world.now - start) // 60
 
-    assert sits("YES", before=2, text="I meditate for two hours") == (2, 2, 2) and "All of their Qi is back." in play.asked[-2]
-    assert sits("YES", before=2, text="I cultivate for three hours") == (0, 5, 3)  # it comes back once between two nights
-    assert sits("YES", text="I spend the whole day cultivating")[1:] == (10, 5) and sits(text="I cultivate for an hour")[1:] == (10, 0)  # and a body bears ten hours
+    assert sits("SIT", before=2, text="I meditate for two hours") == (2, 2, 2) and "All of their Qi is back." in play.asked[-2]
+    assert sits("SIT", before=2, text="I cultivate for three hours") == (0, 5, 3)  # it comes back once between two nights
+    assert sits("SIT", text="I spend the whole day cultivating")[1:] == (10, 5)
+    before = world.now
+    refused = play.act(who, "SIT", text="I cultivate for an hour")
+    assert world.now == before and refused["you"]["sat"] == 10
+    assert "no hours left today" in next(row["text"] for row in reversed(refused["lines"]) if row["kind"] == "gm")
     assert sits(before=2, kind="sleep")[:2] == (2, 0)  # sleep brings half, and the meditation of the new day the rest
     assert sits(before=2, kind="cultivate", text="2") == (0, 2, 2)
     assert sits(before=1, kind="sleep")[:2] == (2, 0) and sits(before=2, kind="cultivate", text="2") == (2, 2, 2)
@@ -298,7 +314,8 @@ def test_a_class_includes_the_exercise_and_earns_credit_at_once(play):
     teacher = world.named(name, "person")["id"]
     first, second, *_ = courses.read(key)[name]["lessons"]
     before = world.now
-    seen = play.act(who, "The benches fill.", "TIME | 1 hour", text="I go to the afternoon class.")
+    seen = play.act(who, "The benches fill. You feel the inner heat.", "TIME | 1 hour\nITEM | inner heat | a sensation | you", text="I go to the afternoon class.")
+    assert not world.named("inner heat", "item")
     assert not seen["sect"]["afternoon"] and seen["arts"]["lesson"] == first["gives"]
     assert seen["journal"]["work"] == [] and seen["standing"]["merit"] == 1
     assert world.now == before + 2 * gm.HOUR and not any(line["kind"] == "roll" for line in seen["lines"])
@@ -360,7 +377,8 @@ def test_what_the_others_do_in_a_fight_goes_into_the_journal_and_seldom_opens(pl
     def fights(name, *keys):
         world.bodies.brings = {"arts": list(keys), "versions": Sheets.VERSIONS[2:]}
         world.bodies.goes = {"won": 1, "story": f"ROUND 1\n{name}:\n  " + "\n  ".join(arts.art(key)["name"] for key in keys)}
-        play.act(who, "He swings.", f"TIME | 1 minute\nPERSON | {name} | a tall disciple, twenty-two | | here\nFIGHT | {name} | you | bout")
+        play.stage(who, ("PERSON", name, "a tall disciple, twenty-two", "", "here"))
+        play.engage(who, f"{name} | you | bout", "He swings.", "I agree to a bout.")
         return play.act(who, "He is down.", "TIME | 1 minute", kind="fight", text="")["journal"]
 
     def does(kind, what, good):
@@ -431,15 +449,18 @@ def test_a_treasure_is_found_used_up_bought_and_left_by_the_dead(play, monkeypat
         treasures.lay(world, pill, world.thing(who["player"])["place"], "empire")
     seen = play.act(who, "A mat.", "TIME | 1 minute")
     assert "Hidden here" in play.asked[-2] and pill["name"] not in str(seen | {"standing": seen["standing"] | {"shelf": []}})  # another of the same kind is for sale
-    seen = play.act(who, "THE PLACE", "Under the third mat lies a Nine-Breath Recovery Pill.", "TIME | 1 minute", "now in your hand | YOU", text="I look under the mats.")
-    assert "searches and finds it" in play.asked[-3] and has(seen) == ["Nine-Breath Recovery Pill (2 left)"]
+    seen = play.act(who, "THE PLACE", "Under the third mat lies a Nine-Breath Recovery Pill.", "NONE", text="I look under the mats.")
+    assert "searches and finds it" in play.asked[-2] and not has(seen)
+    seen = play.act(who, "It fits into your palm.", "NONE", text="I pick up Nine-Breath Recovery Pill.")
+    assert has(seen) == ["Nine-Breath Recovery Pill (2 left)"]
     swallow = lambda: play.act(who, "Nine-Breath Recovery Pill", "It is bitter.", "TIME | 1 minute\nHEAL | you | the pill\nGONE | recovery pill | swallowed", text="I swallow one of the pills.")
     with world.saving():
         for name, left in (("Firebolt Talisman", 2), (pill["name"], 1)):  # the pill is one of another lot
             world.learns([who["player"]], treasures.lay(world, treasures.made({"kind": "consumable", "item_name": name}, left), who["player"], "empire"))
-    seen = play.act(who, "Nine-Breath Recovery Pill", "The pill burns away. Old Hu tucks the talisman into his belt.", "TIME | 1 minute\nHEAL | you | the pill\nGONE | recovery pill | swallowed\nPERSON | Old Hu | a porter, sixty | | here\nITEM | Firebolt Talisman | | Old Hu",
-                    "now in his belt | Hu", text="I swallow one of the pills and give Old Hu the talisman.")
-    assert has(seen) == ["Nine-Breath Recovery Pill (2 left)"] and f"It gives {seen['you']['name']} back" in play.asked[-3] and seen["you"]["hurt"] <= 1  # the game counts both, and once
+    seen = play.act(who, "Nine-Breath Recovery Pill", "The pill burns away. Old Hu looks up.", "PERSON | Old Hu | a porter, sixty | | here", text="I swallow one of the pills.")
+    assert f"It gives {seen['you']['name']} back" in play.asked[-2] and seen["you"]["hurt"] <= 1
+    seen = play.act(who, "He puts it away.", "NONE", text="I give Firebolt Talisman to Old Hu.")
+    assert has(seen) == ["Nine-Breath Recovery Pill (2 left)"]
     assert len(has(swallow())) == 1
     friend = world.thing(play.born("She looks up.", "TIME | 1 minute", party=who["party"])["player"])
     with world.saving():
@@ -453,23 +474,30 @@ def test_a_treasure_is_found_used_up_bought_and_left_by_the_dead(play, monkeypat
     assert blade["cost"] == {"text": "200 merit", "can": True} and curio["cost"]["text"].endswith(" merit") and far["cost"] == {"text": "2000 merit", "can": False} and seen["standing"]["merit"] == 10
     assert world.bodies.borne[seen["you"]["name"]][1:] == has(seen) == [blade["name"]] and blade["name"] not in str(seen["standing"]["shelf"])
     looks = "TIME | 1 minute\nPERSON | Old Hu | a porter, sixty | | here\nITEM | " + blade["name"] + " | | Old Hu"
-    assert has(play.act(who, "He turns it over and gives it back.", looks, "now back in your hand | YOU", text="I show Old Hu the blade.")) == [blade["name"]]  # a record alone moves no treasure
-    play.act(who, "He has it.", looks, OSError("now"), text="I give Old Hu the blade.")
-    seen = play.act(who, "now in his belt | Hu", "He bows.", "TIME | 1 minute")  # who has it is asked again, and what is given away is off the sheet
+    assert has(play.act(who, "He looks at it.", looks, text="I show Old Hu the blade.")) == [blade["name"]]
+    play.act(who, "He has it.", OSError("now"), text=f"I give {blade['name']} to Old Hu.")
+    assert not play.game.live[who["party"]]["eyes"]  # losing the record cannot block the friend
+    seen = play.act(who, "NONE", "He bows.", "NONE")
     assert world.bodies.borne[seen["you"]["name"]][1:] == has(seen) == []
-    assert has(play.act(who, "Nobody saw.", f"TIME | 1 minute\nITEM | {wonder['name']} | from the shelf | you", text="I slip it up my sleeve.")) == [wonder["name"]]
-    seen = play.act(who, "He drops.", "TIME | 1 minute\nGONE | Old Hu | killed by a falling beam")
+    assert has(play.act(who, "Nobody saw.", "NONE", text=f"I steal {wonder['name']}.")) == [wonder["name"]]
+    play.stage(who, ("GONE", "Old Hu", "killed by a falling beam"))
+    seen = play.game.view(who["party"], who["player"])
     assert next(one["at"] for one in seen["known"] if one["name"] == blade["name"]) == seen["place"]["name"]
     monkeypatch.setattr(treasures, "OWNED", {False: 1})
     lying = lambda: [item["name"] for item in world.things("kind='item' AND holder=? ORDER BY id", seen["place"]["id"])]
-    for _ in range(2):  # it is asked only once what somebody had in their boots
-        play.act(who, "Old Hu", "In the left one.", "TIME | 1 minute", text="I pull off his boots.")
-        assert "searches Old Hu and finds it" in play.asked[-2] and len(lying()) == 3 and lying()[-1] in play.asked[-2]
+    play.act(who, "Old Hu", "In the left one.", "NONE", text="I pull off his boots.")
+    assert world.named("Old Hu", "person")["data"]["searched"] and lying()[-1] in play.asked[-2]
+    count = len(lying())
+    play.act(who, "Old Hu", "Just the boots.", "NONE", text="I check his boots again.")
+    assert len(lying()) == count  # nobody gets a second purse
     with world.saving():
-        treasures.lay(world, pill, seen["place"]["id"], "empire")  # nobody has told them what it is called
+        treasures.lay(world, pill, seen["place"]["id"], "empire")
     monkeypatch.setattr(pace, "left", LEFT)
     scene_is(play, who, 1)
-    seen = play.act(who, f"The {blade['name']} comes free, and so does the pill.", f"TIME | 1 minute\nITEM | {blade['name']} | from under him | you\nITEM | {pill['name']} | from under him | you", "now in your hand | YOU", "now in your hand | YOU", text="I pull it from under him.")
+    seen = play.act(who, "THE PLACE", f"The {pill['name']} lies underneath.", "NONE", text="I look under him.")
+    assert has(seen) == [wonder["name"]]
+    play.act(who, "You lift the blade.", "NONE", text=f"I pick up {blade['name']}.")
+    seen = play.act(who, "You have it.", "NONE", text=f"I pick up {pill['name']}.")
     assert set(has(seen)) == {wonder["name"], blade["name"], f"{pill['name']} (2 left)"} and seen["skip"]
 
 
@@ -568,7 +596,7 @@ def test_a_hidden_vein_is_found_veiled_and_shared(play, monkeypatch):
     scene = gm.Scene(world, who["party"], who["player"])
     with world.saving():
         world.learns([who["player"]], wilds._place(scene, bought["title"], bought["about"], bought["at"], bought["by"], vein=True))
-    seen = play.act(who, "Here it is.", f"GO | {bought['title']}\nTIME | 1 minute", text="I follow the route.")  # only its way was sold to them: nobody has laid hands on it yet
+    seen = play.act(who, "Here it is.", "NONE", text=f"I travel to {bought['title']}.")
     assert seen["place"]["name"] == bought["title"] and card(seen, bought["title"])
 
 

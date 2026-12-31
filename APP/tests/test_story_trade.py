@@ -26,7 +26,7 @@ def test_a_walled_city_bars_its_gate_and_somebody_who_comes_too_late_is_outside(
     assert seen["place"]["name"] == "Before the Gate of Kosal" and "THE GATE OF Kosal IS BARRED" in play.asked[-2]
     falls(20)
     seen = play.act(who, "Athletics | fair | scratch | nobody | plain | to get over the wall", "On top of the wall.", "TIME | 1 minute")
-    seen = play.act(who, "Down on the other side.", "TIME | 1 minute\nGO | Kosal")  # the way down is told in a passage of its own
+    seen = play.act(who, "Down on the other side.", "NONE", text="I climb down into Kosal.")
     assert (seen["place"]["name"], seen["you"]["coin"], seen["wall"]) == ("Kosal", left, {})  # nobody asks for a toll up there
     assert "THE WALL OF Kosal" in walls.page(gm.Scene(world, who["party"], who["player"]))
     assert next(one for one in late("Saptasetu")["cities"] if one["title"] == "Kosal")["been"]
@@ -96,7 +96,8 @@ def test_the_great_cities_fit_together(play, monkeypatch):
     pupils = {one["name"]: world.named(one["name"], "person") for circle in circles for one in circle["people"]}
     assert len(circles) == 6 and len(pupils) == 28 and all(one["data"]["wants"] and one["data"]["path"] in dao.PATHS and one["data"]["dao"] in dao.every() for one in pupils.values())
     assert all(world.thing(world.named(circle["name"], "faction")["place"])["name"] == circle["at"] and f"{circle['name']}, at {circle['at']}" in sect.page(scene) for circle in circles)
-    play.act(who, "Kunjan Pathare picks a straw out of his ear.", "TIME | 1 minute\nGO | The Stubble Square")
+    play.stage(who, ("GO", "The Stubble Square"))
+    play.act(who, "Kunjan Pathare picks a straw out of his ear.", "NONE")
     scene = gm.Scene(world, who["party"], who["player"])
     told = scene.page([])
     assert f"Both Feet: {circles[2]['about']} Among them: Kazama Suzu, Kunjan" in told and circles[0]["about"] not in told and "on the path of Body Refining. One of Both Feet." in told
@@ -125,7 +126,8 @@ def test_the_great_cities_fit_together(play, monkeypatch):
         assert plot["hidden"] in powers.page(scene)
         world.set("clock", world.now + 60)
         assert plot["about"] in [row["text"] for row in scene.news(60)]
-    play.act(who, "The crows line up.", "TIME | 1 minute\nGO | The Mixed Perch")
+    play.stage(who, ("GO", "The Mixed Perch"))
+    play.act(who, "The crows line up.", "NONE")
     scene = gm.Scene(world, who["party"], who["player"])
     assert not scene.city and "The Blind Harrow" in bets.page(scene) and "Three Hops Late" in [one["name"] for one in scene.people()]
     assert plot["hidden"] in powers.page(scene) and len(scene.nearby()) == 14
@@ -316,7 +318,7 @@ def test_a_crew_takes_you_in_pays_your_share_and_stands_by_the_winner_of_a_bout(
     second = world.thing(bands.heads(world, title)["second"])
     seen = play.act(who, *told, text=join["title"])
     assert seen["standing"]["errand"]["mate"] == second["name"]
-    play.act(who, "You walk away.", "LEFT | ran off")
+    play.act(who, "LEFT | ran off", "You walk away.", "NONE", text="I give up and run away.")
     assert not view()["standing"]["board"] and not view()["crew"]
     with world.saving():
         world.set("clock", world.now + 10 * gm.DAY)
@@ -358,7 +360,7 @@ def test_a_crew_takes_you_in_pays_your_share_and_stands_by_the_winner_of_a_bout(
     assert data()["coin"] == coin + sum(standing.PAY[job["danger"]] for job in crew["jobs"].values()) * mortal.COINS["GT"] / 10
     job = view()["standing"]["board"][0]
     play.act(who, *told, kind="errand", text=job["title"])
-    play.act(who, "You walk away.", "LEFT | ran off")
+    play.act(who, "LEFT | ran off", "You walk away.", "NONE", text="I give up and run away.")
     assert title in data()["house"]["faults"][-1][0]
     assert not play.act(who, *told, text=f"Leave {title} for good.")["crew"] and world.bond(second["id"], who["player"]) <= fight.HATE
     with world.saving():
@@ -411,7 +413,8 @@ def test_hearing_of_a_night_market_buying_selling_and_going_home(play, monkeypat
     card = lambda seen: next(city["meets"] for city in seen["cities"] if city["title"] == town)
     with world.saving():
         roads.there(world, "empire", atlas.cities("empire")[town])
-    seen = play.act(who, "You arrive.", f"TIME | 5 minutes\nGO | {town}")
+    play.stage(who, ("GO", town))
+    seen = play.game.view(who["party"], who["player"])
     assert not card(seen)
     seen = play.act(who, f"An old man tells you of {title}.", "TIME | 5 minutes", text="Where can I sell without questions?")
     assert card(seen)[0]["left"] == 4 and "goods" not in card(seen)[0]
@@ -426,11 +429,12 @@ def test_hearing_of_a_night_market_buying_selling_and_going_home(play, monkeypat
     thing = world.named(name, "item")
     assert thing["holder"] == who["player"] and thing["hidden"] and thing["hidden"] not in str(seen)
     assert seen["you"]["coin"] == 500 - worth and len(card(seen)[0]["goods"]) == 3
-    seen = play.act(who, "A man takes it.", "TIME | 5 minutes\nMARKET | shown", kind="sell", text=name)
+    seen = play.act(who, "A man takes it.", "NONE", kind="sell", text=name)
     assert world.thing(thing["id"])["holder"] != who["player"] and seen["you"]["coin"] == 500
     barter = next(item["name"] for item in goods if not item["money"])
-    seen = play.act(who, "You strike a bargain.", f"TIME | 1 minute\nITEM | {barter} | in trade | you", text=f"I agree to their terms for {barter}.")
+    seen = play.act(who, "You strike a bargain.", "NONE", text=f"I agree to their terms for {barter}.")
     assert world.named(barter, "item")["hidden"] and seen["you"]["coin"] == 500 and len(card(seen)[0]["goods"]) == 2
+    play.act(who, "MARKET | shown", "The purses catch the light.", "NONE", text="I openly show everyone my gold.")
     monkeypatch.setattr(hidden, "falls", lambda chance: chance == .5)
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
     seen = play.act(who, "YES", "Somebody waits.", "TIME | 1 hour", kind="homeward", text="I take the roofs instead of the lane.")
@@ -500,7 +504,7 @@ def test_a_robber_wins_the_load_sells_it_and_is_hunted(play, monkeypatch):
         play.act(who, "A punt.", "TIME | 1 minute", kind="roam", text=chosen)
     guard = scene().party["data"]["prey"]["guard"]
     assert len(guard) == prey["many"] and "threat" not in scene().party["data"]
-    play.act(who, "The blades come out.", f"FIGHT | {scene().actor['name']} | {prey['lead'][0]} | ambush")
+    play.engage(who, f"{scene().actor['name']} | {prey['lead'][0]} | ambush", "The blades come out.", "I attack from cover.")
     assert guard[0] in scene().party["data"]["fight"]["sides"][1]
     play.act(who, "They yield.", "TIME | 1 minute", kind="fight", text="")
     item, = cargo.loads(scene())
@@ -537,11 +541,11 @@ def test_a_mortal_lets_one_cart_pass_and_takes_a_toll_on_the_next(play, monkeypa
     monkeypatch.setattr(mortal.chance, "randint", lambda a, b: 20 if (a, b) == (1, 20) else die(a, b))
     play.act(who, "One cart.", "TIME | 1 minute", kind="roam", text=chosen)
     assert scene().actor["body"]["level"] == 0 and scene().party["data"]["prey"]
-    play.act(who, "The cart goes by.", "TIME | 1 minute", "PASS", text="I let them pass.")
+    play.act(who, "PASS", "The cart goes by.", "NONE", text="I let them pass.")
     assert "prey" not in scene().party["data"] and not cargo.loads(scene())
     play.act(who, "Another cart.", "TIME | 1 minute", kind="roam", text=chosen)
     prey = cargo.every("empire", "prey")[scene().party["data"]["prey"]["title"]]
-    play.act(who, "Persuasion | fair | name | nobody | plain | to get a toll", "They leave half.", "TIME | 1 minute", "PART", text="I ask for a toll.")
+    play.act(who, "Persuasion | fair | name | nobody | plain | to get a toll", "PART", "They leave half.", "NONE", text="I ask for a toll.")
     item, = cargo.loads(scene())
     assert item["data"]["worth"] == 50 * prey["worth"]
 
@@ -577,7 +581,7 @@ def test_a_town_buys_less_and_keeps_a_piece_for_a_year(play, monkeypatch):
     with world.saving():
         world.set("clock", 2 * purse.SEASON - 10)
     scene_is(play, who, 1)
-    had, seen = seen["you"]["coin"], play.act(who, "The bunk is hers.", "TIME | 1 minute")
+    had, seen = seen["you"]["coin"], play.act(who, "The bunk is hers.", "NONE", text="I wait for one minute.")
     assert seen["you"]["coin"] == had
     scene_is(play, who, 0)
     seen = play.act(who, "Somebody sits down.", "AWAY | I stand up.", "TIME | 1 minute", kind="skip", text="")
@@ -615,6 +619,28 @@ def test_idle_coin_brings_somebody_who_remembers(play, monkeypatch):
     assert purse.drawn(scene, world.now + purse.SEASON)["returned"]
 
 
+def test_an_inquiry_does_not_accept_work_or_pay_for_a_bed(play):
+    from story import inns
+    who, world = disciple(play, coin=1000)
+    scene = gm.Scene(world, who["party"], who["player"])
+    shift = sect.roster(scene)[0]["title"]
+    seen = play.act(who, text="I ask what work is available.")
+    assert shift in next(line["text"] for line in reversed(seen["lines"]) if line["kind"] == "gm")
+    assert not seen["standing"]["errand"]
+    board = next(r for r in nearby.Picture(scene).here if r.words == "board")
+    seen = play.act(who, "Bo points to the list.", "NONE", text="I go to the duty board to see what work is posted.")
+    duty = seen["standing"]["board"][0]["title"]
+    assert any(duty in line["text"] for line in seen["lines"] if line["kind"] == "note")
+    assert not seen["standing"]["errand"] and seen["place"]["name"] == board.place
+    door = inns.lodging(scene)["name"]
+    seen = play.act(who, "A light over the inn door.", "NONE", text="I walk to an inn at dusk.")
+    assert seen["place"]["name"] == door and world.now % gm.DAY == 18 * gm.HOUR
+    assert seen["you"]["coin"] == scene.actor["data"]["coin"]
+    guest = gm.Scene(world, who["party"], who["player"])
+    room = next(r for r in nearby.Picture(guest).here if r.kind == "sleep" and r.name == "Private room")
+    assert nearby.Picture(guest, room.move).choose(room.move, None) == ("sleep", "Private room |  | until")
+
+
 def test_a_night_at_an_inn_a_shop_and_a_roof_of_ones_own(play, monkeypatch):
     monkeypatch.setattr(gm, "ENOUGH", 99)
     monkeypatch.setattr(mind, "toward", lambda *_: 1)
@@ -649,7 +675,7 @@ def test_a_night_at_an_inn_a_shop_and_a_roof_of_ones_own(play, monkeypatch):
         for words in ("What do you have for sale?", "What is the cheapest thing I can afford?"):
             assert picture.choose(words, pick("Prices at " + shop["name"])) == ("quote", shop["name"])
     # A quotation reads the shelf directly and leaves the purse alone.
-    quote = play.act(who, "TIME | 1 minute", text=f"Prices at {shop['name']}: what is the price of {posted['name']}?")
+    quote = play.act(who, text=f"Prices at {shop['name']}: what is the price of {posted['name']}?")
     assert spoken_price(posted) in next(line["text"] for line in reversed(quote["lines"]) if line["kind"] == "gm")
     assert quote["you"]["coin"] == seen["you"]["coin"]
     cost = standing.shelved(scene, posted["name"])["worth"]
@@ -657,11 +683,8 @@ def test_a_night_at_an_inn_a_shop_and_a_roof_of_ones_own(play, monkeypatch):
     seen = play.act(who, "They wrap it.", "TIME | 1 minute", kind="buy", text=posted["name"])
     assert seen["you"]["coin"] == before - cost and posted["name"] in [item["name"] for item in seen["you"]["items"]]
     # The keeper can examine a treasure without taking ownership during a visit.
-    with monkeypatch.context() as visit:
-        judge = play.game._judge
-        visit.setattr(play.game, "_judge", lambda system, q, shape: "now on the desk | NOBODY" if system == treasures.WHOSE else judge(system, q, shape))
-        shown = play.act(who, f"The keeper weighs the {posted['name']}.", "TIME | 1 minute", kind="doorway", text="visit | " + shop["name"])
-        assert posted["name"] in {item["name"] for item in shown["you"]["items"]}
+    shown = play.act(who, f"The keeper weighs the {posted['name']}.", f"ITEM | {posted['name']} | on the desk | here", kind="doorway", text="visit | " + shop["name"])
+    assert posted["name"] in {item["name"] for item in shown["you"]["items"]}
     scene = gm.Scene(world, who["party"], who["player"])
     with world.saving():
         item = next(item for item in standing.shelf(scene) if item["worth"] >= 500)
@@ -755,7 +778,7 @@ def test_four_days_north_then_a_job_and_a_bed(play, monkeypatch):
         seed_country(world, 5)
     start = world.now
     near = play.act(who, "The gate is shut.", "TIME | 5 minutes", text="I go to the north gate and wait until it opens.")
-    assert world.now == start + 5 and near["place"] == play.game.view(who["party"], who["player"])["place"]  # a gate is no march of a day
+    assert world.now == start + 10 and near["place"] == play.game.view(who["party"], who["player"])["place"]  # a gate is no march of a day
     with world.saving():
         world.set("clock", start)
     seen = play.act(who, "YES", "Smoke over the fields.", "TIME | 1 hour", text="I walk north for four days.")
