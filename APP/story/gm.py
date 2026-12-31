@@ -14,7 +14,7 @@ import json
 import random
 import re
 
-from . import dead, ages, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, country, courses, creeds, crossing, danger, dao, days, delves, doors, eyes, families, feasts, fight, forbidden, forming, games, great, groves, halls, heaven, heights, herbs, inns, insight, journal, jungle, lanes, libraries, lives, manuals, meets, mind, mortal, mysteries, pace, papers, peoples, powers, purse, roads, roots, sagas, scars, sect, signs, souls, spirits, springs, standing, stones, tales, tangles, tongues, treasures, vast, veins, views, walkers, walking, walls, webs, writing
+from . import dead, ages, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cities, cores, country, courses, creeds, crossing, danger, dao, days, delves, doors, eyes, families, feasts, fight, folds, forbidden, forming, games, great, groves, halls, heaven, heights, herbs, inns, insight, journal, jungle, lanes, libraries, lives, manuals, meets, mind, mortal, mysteries, nearby, pace, papers, peoples, powers, purse, roads, roots, sagas, scars, sect, signs, souls, spirits, springs, standing, stones, tales, tangles, tongues, treasures, vast, veins, views, walkers, walking, walls, webs, writing
 from .world import COUNT, DAY, DEEP, GONE, HOUR, World, clock_label, named, plain, recaps, tale, without
 
 SPEECH = """- In the world of cultivation one hears at once who stands above whom. Juniors bow, give way and call themselves "this junior"; seniors are Senior, Elder or Fellow Daoist, or go by the name of their house. They talk of face, of debts of kindness and of blood, of roots, bottlenecks, fortune and years of life, the way farmers talk of weather. The politest sentence can be a threat, and whoever is strong does not have to shout.
@@ -52,7 +52,7 @@ First, in a few sentences, who they are, what they left and why they came to the
 Then, in a few sentences, how {name} comes into {place} just now: what kind of place it is, and who is there. {text}"""
 MOMENT = """Show this in 40 to 70 words from where {name} stands: {text}. Explain who is there and why. Stop before {name} acts."""
 
-PLAYER = """Offer distinct, specific first-person moves using only what the player has read or carries. Use their names for things. At least one move needs nobody else. No new facts, motives, memories or outcomes. Make each 5 to 16 words. Answer with the lines asked for and nothing else, each written as they are: the word in capitals, a bar |, then the move beginning with I."""
+PLAYER = """Offer distinct, specific first-person moves using only what the player has read or carries. Use their names for things. Speak to and watch only those still here at the END of the last passage. Anyone left behind is out of reach. Continue the business at hand. The previous move is over. Take a new step. Use what I know, never send me to find or learn it again. No new facts, motives, memories or outcomes. Make each 5 to 16 words. Answer with the lines asked for and nothing else, each written as they are: the word in capitals, a bar |, then the move beginning with I."""
 
 AWAKES = """This is {name}'s waking. Show the moment the power opens, what they now sense and what they can do with it. {teller}
 The player can read the details beside the story. Use only what matters here:
@@ -62,13 +62,15 @@ TOLD_BY = """{host} shows {name} two everyday uses of the power and what each co
 TOLD_ALONE = """Alone, {name} discovers two everyday uses of the power and what each costs."""
 
 LOOSE = """Record the things the passage actually shows that the player could follow up (PERSON, ITEM or FACT about the place). If something lies behind one, add SECRET | its name | what is really going on, who wants what and why. What you write there is true from now on."""
-OFFER_FREE = """The time is my own. One move for each of these:
-SELF | I practise or try something alone with what I have.
-PLACE | I explore somewhere I can see{home}.
-SOMEBODY | I respond to someone here or listen.
-{wonder}No move costs more than the {purse} in the purse. Use specific actions in place of these examples."""
+OWN_TIME = {
+    "NEXT": "Unfinished work. Go to the person or place involved and do your part unless just done: {task}",
+    "SOMEBODY": "{company}",
+    "WONDER": "A detail within reach. Name it and how to examine it.",
+    "SELF": "One thing from the bag and what to do with it here. Name the thing.",
+    "PLACE": "One part of this place to explore. Say what to look for there{home}.",
+}
 
-OFFER = """What could the character do next? Give four lines, one move each:
+OFFER = """What could the character do next? Turn each direction into a specific move in their own words:
 {four}
 Take up what just happened. Each move is different, short and specific, 5 to 18 words. They can ask, try, refuse or act. No move costs more than the {purse} in the purse."""
 
@@ -76,20 +78,21 @@ SINCE = """What stands before the line with ◇ is over and out of reach. All fo
 {text}"""
 
 RECORDS = """The passage is told and the player is reading it. Add nothing to it. Now write down what in that passage is new or has changed: one line for each thing, each beginning with one of the capital words below. Whatever is not recorded never happened; what the RECORDS already say needs no new line. Record only what the passage itself shows, and never guess at losses. Use the names in the RECORDS.
-TIME | how long the deed itself took, including the way there and the waiting: an hour of practice is an hour, a walk through town an afternoon (always the first record)
-GO | place name | what a visitor sees there | the town or place it lies in (only if the characters moved)
+TIME | elapsed time including travel and waiting. If the passage ends at a stated time, use until and that time, e.g. until dusk. Otherwise give minutes or hours (always first)
+GO | where the player actually arrived, using the name in HERE AND NEARBY even for part of it, or a new name for ordinary scenery | what a visitor sees there | town or place it lies in (never a place merely mentioned or pointed out)
+ADMIT | library name from HERE AND NEARBY (only when the acting character is actually given permission to read there, never for an offer, a request, or leave already held)
 PERSON | name, or what the passage calls them, such as the lame ferryman | who they are (their trade, or their rank if the passage shows that they cultivate), age, look, manner | what they want or hide | here, or where they are (everyone new who has a name or matters, also those only spoken of)
 NAME | what they were called in the RECORDS | their real name (when someone's name comes out)
 LEAVES | name | where they went
-ITEM | name | what it is | who has it now: a name, or here (a thing they can take with them, including a boat, never a wound; what is only offered still belongs to whoever offers it)
+ITEM | name as already given if it exists | what it is and what it is for | who has it now: a name, or here (a thing they can take with them, including a boat, never a wound; what is only offered still belongs to whoever offers it)
 GONE | person, beast or item | what became of it: dead, destroyed, used up (what only changed hands is an ITEM line)
 FACT | name of a person, place or item | something learned that will still be true next month; what somebody only claims stays theirs: Li says that the well is dry (no gestures, no moods, nothing that is known to you alone)
 SECRET | name | something only you know
 FEELS | person | +1 | why (for everyone to whom the character acting has done good or harm in this passage; + or - 1: a kindness or a slight, 2: real help or real harm, 3: what they will not forget as long as they live, such as a life saved, a friend sold)
-PROMISE | who gives it to whom, such as Mei to Old Shen | what they will do | when: today dusk, tomorrow noon, in 3 days, no day named
+PROMISE | who gives it to whom, such as Mei to Old Shen | what that giver will do and where, using the real names | when: today dusk, tomorrow noon, in 3 days, no day named (only if a player is party to it. For a trade record each outstanding half against its giver. TWO PROMISE lines if both still owe something)
 DONE | words of the promise | kept or broken
 HEAL | who | what was done for the wound: a salve, a bandage, a doctor's needle (only for a wound that gets better, once between two nights; a fresh one needs no line, the game has counted it)
-REST | short or long
+REST | short or long (only if the player actually took a rest or slept, never for arriving at a bed or seeing others sleep)
 EVENT | one sentence with names: a deed people would talk about | how far word of it will travel: town, region, world, or unseen if nobody saw
 HEARD | the number of the news someone mentioned"""
 
@@ -113,7 +116,6 @@ TODAY_SHAPE = 'root ::= "NOW | " line ("DID | " line)+ ("OPEN | " line)*\nline :
 RECAP = """Write down what a game master must remember from these lines, in at most 90 words of plain past-tense sentences: who did what, what was said or agreed, what is still open. What somebody only claimed stays their claim. Use the names. No commentary."""
 
 COLUMNS = {line.split()[0]: line.count("|") for line in RECORDS.splitlines() if re.match(r"[A-Z]+ \|", line)} | {"KNOT": 3, "KIN": 3, "FED": 1, "LANE": 3, "COIN": 3, "LEFT": 1, "FIGHT": 2, "LIGHT": 1, "BREACH": 2, "MARKET": 1, "HELPED": 2, "PEER": 1, "TANGLE": 2, "SAGA": 1}
-OWN_TIME = ("SELF", "PLACE", "SOMEBODY", "WONDER")
 OFFERS = (*OWN_TIME, *dao.WAYS, "AWAY", *calling.KINDS)
 RECORD = re.compile(rf"^[\s*`>-]*({'|'.join([*COLUMNS, *OFFERS])})\s*\|(.*)$")
 HOURS = {"first light": 4, "dawn": 5, "sunrise": 5, "morning": 7, "noon": 12, "midday": 12, "afternoon": 14, "dusk": 18, "evening": 18, "nightfall": 20, "dark": 20, "bedtime": 21, "midnight": 24}
@@ -149,6 +151,28 @@ def sentences(low: int, high: int) -> str:
 
 BRIEF, HAPPENS, OPENING = sentences(2, 4), sentences(4, 6), sentences(8, 8)
 CALLED = re.compile(r"\b(young( master| miss)?|(junior |senior )?(brother|sister)|disciple)\b")  # what others put before a player's name
+DISCOVERY = """As storyteller, settle a hidden consequence of the deed. Which condition has actually been met, if any? A search must reach the right spot. A glance, a plan or a question is not enough. Answer the code alone or NONE."""
+
+
+def discovery(scene, words, ask):
+    """Only the teller knows what a deed in the ordinary world might uncover."""
+    cases = {}
+    if find := tales.spot(scene):
+        cases["FIND"] = "They search this spot: " + find["spot"]
+    if road := folds._before(scene):
+        cases["OPEN"] = "They have done this: " + road["entry"]
+    if cases:
+        question = "\n".join(f"{code}: {rule}" for code, rule in cases.items())
+        outcome = ask(DISCOVERY, f"{question}\nDeed: {words}\nAnswer:", 'root ::= "NONE"' + "".join(f' | "{code}"' for code in cases))
+        if outcome == "FIND":
+            return tales.found(scene, find), None
+        if outcome == "OPEN":
+            with scene.world.saving():
+                folds._opens(scene, road)
+            return "", ("errand", road["title"])
+    return "", None
+
+
 PLEDGE = re.compile(r"\b(promis\w*|swear|sworn|vow\w*|oath|(?:my|your) word|owes?|i'll (?:pay|bring|be back|have|return)|by (?:dawn|noon|dusk|tonight|tomorrow))\b", re.I)
 MONEY = re.compile(r"\b(coins?|coppers?|silver|taels?|cash|purse|money|CC|ST|GT|pay|pays|paid|payments?|prices?|wages?|fees?|tolls?|buys?|bought|sells?|sold|brib\w*|bets?|merit)\b", re.I)
 KINDS = {"CC": r"\b(CC|coins?|coppers?|cash)\b", "ST": r"\b(ST|silver|taels?)\b", "GT": r"\b(GT|gold)\b", "merit": r"\bmerit\b"}  # by which words one knows a coin
@@ -221,12 +245,15 @@ def split(text: str, *, partly: bool = False) -> tuple[str, list[list[str]]]:
 CELL = """cell ::= ([^|\\n.!?(—] | [.!?]+ [0-9"',;])+ [.!?]*"""  # one sentence and nothing aside, or the model argues with itself in the records
 
 
-def records(scene: Scene, told: str) -> tuple[str, str]:
+def records(scene: Scene, told: str, settled=()) -> tuple[str, str]:
     """The question for the records of what was just said and told, and the shape of its answer: only what can happen here is
     asked for, news and promises are picked from those there are, and where words like a promise or blows fell, the answer says whether it was one."""
     known = {"HEARD": [str(row["id"]) for row in scene.news()], "DONE": [one["about"].partition(" (by ")[0] for one in scene.promises()]}
+    if (planned := scene.actor["data"].get("next")) and planned != nearby.steps(scene.before()[1])[1]:
+        known["DONE"].append(planned)
+    known["ADMIT"] = [lib["title"] for lib in libraries.nearby(scene) if "library" in told.lower() or lib["title"].lower() in told.lower()]
     law = sect.record(scene)
-    left_out = ["FIGHT", "LIGHT", "COIN", "TANGLE", "SAGA", *(key for key, names in known.items() if not names), *["BREACH"] * (not law)]
+    left_out = ["FIGHT", "LIGHT", "COIN", "TANGLE", "SAGA", *(key for key in settled if key != "TIME"), *(key for key, names in known.items() if not names), *["BREACH"] * (not law)]
     question = "\n".join([line for line in RECORDS.splitlines() if line.split()[0] not in left_out] + [law] * bool(law))
     for key, rule, applies in (("KNOT", jungle.KNOT, "jungle" in mortal.LANDS and scene.land["key"] in (*jungle.BANKS, "jungle")),
                                ("KIN", jungle.KIN, scene.land["key"] == "jungle"), ("FED", jungle.FED, scene.land["key"] == "jungle" and lanes.here(scene) == jungle.SCAR),
@@ -236,7 +263,7 @@ def records(scene: Scene, told: str) -> tuple[str, str]:
         else:
             left_out.append(key)
     must = {}  # what the answer has to speak of, if only to say that there was none
-    if PLEDGE.search(told):
+    if "PROMISE" not in settled and PLEDGE.search(told):
         must["PROMISE"] = "PROMISE. If nobody bound themselves to anything new, write PROMISE | none"
     if fight.BLOWS.search(told) and fight.near(scene):
         must["FIGHT"] = fight.RECORD.format(name=scene.actor["name"])
@@ -516,7 +543,7 @@ class Scene:
                  f"{'Dying. ' if data.get('dying') else ''}HP {mortal.hp(one)}/{has['hp']}. {scores}. Trained in {', '.join(mortal.trained(one))}.",
                  *peoples.sheet(one), *roots.settled(one), *data.get("knacks", ()),
                  f"Insight, {data['insight']['name']}: {data['insight']['text']}",
-                 f"Carries {mortal.coins(data['coin'])}; " + ", ".join(item["name"] for item in things if "treasure" not in item["data"])]
+                 f"Balance left after any payment: {mortal.coins(data['coin'])}. Carries: " + ", ".join(item["name"] for item in things if "treasure" not in item["data"])]
         if secrets:
             lines += [f"{item['name']}. Secret: {item['hidden']}" for item in things if item["hidden"]]
         if rare := treasures.among(things):
@@ -641,9 +668,8 @@ class Scene:
             out.append(f"HERE\n{here[0]['name']}: {here[0]['about']}")
         return "\n\n".join(out) + "\n\n"
 
-    def page(self, meaning) -> str:
-        """All there is to know before the player says a word, so that it can be read ahead. It comes out the same until
-        something happens. ``meaning`` is that of the last passage. What counts most stands last, closest to what is asked."""
+    def page(self, meaning, action=None, about=None) -> str:
+        """The storyteller's page, with the present moment closest to the player's move."""
         world, place = self.world, self.place
         spoken = " ".join(line["text"] if line["kind"] == "gm" else line["text"].title() for line in self.lines[-6:])
         present = self.people()
@@ -656,7 +682,6 @@ class Scene:
         out = ["FROM THE WORLD BOOK: what is true in this land. The RECORDS outrank it. Use what the moment calls for, in your own words. "
                "Rumours are no facts: someone may say one aloud, and you never state one yourself. Whatever follows Secret: is yours alone; nobody says it, and at most a sign of it shows. "
                "What follows On their mind: is this person's own business of these days. They mention it only if asked, and hold back only what would get them into trouble. Somebody who looks for work, news or a quarrel finds the people in the RECORDS and their business first. Once it is dealt with, it is over.\n" + "\n".join(pages.values())]
-        out.append("NEARBY\n" + "\n".join(f"- {spot['name']}" + (f" ({', '.join(one['name'] for one in there)})" if (there := world.things("kind='person' AND place=? AND state='' LIMIT 4", spot["id"])) else "") for spot in self.nearby()))
         ruined = self.city.get("title") in world.setting("ruins", [])
         if not self.far and not ruined and not vast.here(self) and not delves.here(self) and "site" not in place["data"]:
             out.append("ONLY IF THE PLAYER GOES SOMEWHERE NEW\n" + "\n".join(f"- {seed}" for seed in self.corners()))
@@ -673,12 +698,10 @@ class Scene:
         if reborn:
             out.append(souls.page(self))
         if not vast.here(self) and not delves.here(self):
-            out += filter(None, (tales.page(self), bands.page(self), standing.offers(self), sect.page(self), great.page(self), mysteries.page(self), powers.page(self), bets.page(self), caves.page(self), manuals.page(self), writing.page(self), libraries.page(self), inns.page(self), journal.page(self), stones.page(self), roads.page(self), springs.page(self), groves.page(self), veins.page(self), beasts.page(self), herbs.page(self), halls.page(self), doors.page(self), walls.page(self), jungle.page(self), crossing.page(self)))
+            out += filter(None, (tales.page(self), bands.page(self), sect.page(self), great.page(self), mysteries.page(self), powers.page(self), bets.page(self), caves.page(self), manuals.page(self), writing.page(self), journal.page(self), stones.page(self), roads.page(self), springs.page(self), groves.page(self), veins.page(self), beasts.page(self), herbs.page(self), halls.page(self), doors.page(self), walls.page(self), jungle.page(self), crossing.page(self)))
         out += filter(None, (families.page(self), meets.page(self), cargo.page(self), heaven.page(self)))
         if note := self.actor["data"].get("last_bill"):
             out.append(f"{note}. Mention it only in passing, already settled.")
-        if owed := self.promises():
-            out.append("OPEN PROMISES\n" + "\n".join(f"- {one['name']}: {one['about']}{self.left(one)}" for one in owed))
         if kept := world.things("pinned=1 AND id IN (SELECT thing FROM knows WHERE who=?)", self.actor["id"]):
             out.append("THE PLAYER KEEPS IN MIND\n" + "\n".join(f"- {one['name']}: {one['about']} {' '.join(world.notes(one['id'], 'fact', 4))}" for one in kept))
         if dead := [one for one in world.things("kind='person' AND state='dead'") if named(one["name"], spoken)]:
@@ -708,9 +731,10 @@ class Scene:
         if custom := views.manners(self, present):
             out.append(custom)
         self.shown = {one["id"] for one in (*with_them, *self.apart, *dead, *kept, place, *self.players)}, pages
-        return "\n\n".join(out) + f"\n\n{self.story()}\n\n"
+        page = "\n\n".join([*out, self.story()]) + "\n\n"
+        return page + (self.brought(action, about) if action else "") + nearby.Picture(self).page(teller=True) + "\n\n"
 
-    def seen(self) -> str:
+    def seen(self, picture=None) -> str:
         """The player's own pages and belongings, without a stranger's records or whereabouts."""
         one, place = self.actor, self.place
         carries = ", ".join(item["name"] for item in self.items(one["id"]))
@@ -718,8 +742,9 @@ class Scene:
             last = next((row["id"] for row in reversed(self.lines) if row["kind"] == "gm"), 0)
             sights = [row["text"] for row in self.lines if (row["data"] or {}).get("type") == "sight" and row["id"] > last]
             return f"{one['name']} carries: {carries}. {mortal.coins(one['data']['coin'])}.\n" + "\n".join(sights[-1:]) + "\n"
-        return (f"{one['name']}, {one['data']['background']}. Carries: {carries}.\n\n{self.story()}\n\n"
-                f"{clock_label(self.world.now)}. {place['name']}: {place['about']}\n\n")
+        picture = picture or nearby.Picture(self)
+        return (f"{one['name']}, {one['data']['background']}. {clock_label(self.world.now)}. {place['name']}: {place['about']}\n"
+                f"{picture.personal()}\n{picture.choices()}\n\nHere now: {self.last}\n\n")
 
     @cached_property
     def secrets(self):
@@ -743,7 +768,7 @@ class Scene:
         out = [f"- {one['name']}:{more}" for one in self.apart if named(one["name"], action) and (more := self._details(one, meaning))]
         if truth := self.secret(action):
             out.append(f"What lies behind what they turn to, known to you alone: {truth}")
-        out += self._ways(action, meaning, shown) + [f"- {text}" for text in self._older(action, meaning, shown)] + list(self.pages([ref for ref in self.asked(action, meaning) if ref not in pages], MORE).values())
+        out += [f"- {text}" for text in self._older(action, meaning, shown)] + list(self.pages([ref for ref in self.asked(action, meaning) if ref not in pages], MORE).values())
         if roads_here := lanes.page(self, action):
             out.append(roads_here)
         out += filter(None, (creeds.voice(self, one) for one in self.apart if named(one["name"], action)))
@@ -757,41 +782,30 @@ class Scene:
             out.append(local)
         return "MORE RECORDS AND PAGES THAT MAY MATTER NOW\n" + "\n".join(out) + "\n\n" if out else ""
 
-    def _ways(self, action: str, meaning, shown: set[int]) -> list[str]:
-        """What the player's words are closest to in this town: its places, with whoever is found there, and what its people have on their mind."""
-        world, out = self.world, []
-        roots = cities.roots(self, cities.here(self))
-        spots = {f"t{spot['id']}": spot for spot in world.things("kind='place' AND state='' AND place IN (?,?)", *roots) if spot["id"] not in shown}
-        busy = {f"w{one['id']}": one for one in world.things("kind='person' AND state='' AND json_type(data,'$.wants')='text' AND place IN (SELECT id FROM thing WHERE ? IN (id,place) OR ? IN (id,place))", *roots) if one["id"] not in shown}
-        told = [ref for ref, one in busy.items() if named(one["name"], f"{self.last} {action}")]
-        for ref in list(dict.fromkeys([*told, *world.recall(action, meaning, limit=3, among=[*spots, *busy])]))[:3]:
-            if ref in spots:
-                spot = spots[ref]
-                about, there = f"- {spot['name']}, nearby: {spot['about']}", world.things("kind='person' AND place=? AND state='' LIMIT 4", spot["id"])
-                shown.add(spot["id"])
-            else:
-                about, there = f"- Nearby, at {world.thing(busy[ref]['place'])['name']}", [busy[ref]]
-            there = [one for one in there if one["id"] not in shown]
-            shown.update(one["id"] for one in there)
-            if ref in spots or there:
-                out.append("\n  ".join([about, *(self.person(one, False).replace("-", "There:", 1) for one in there)]))
-        return out
-
     def _older(self, action: str, meaning, shown: set[int]) -> list[str]:
         """Records brought back because they resemble what is going on now, each of them once and with what is known of it that does."""
         world, found, known, talk = self.world, {}, {}, {row["id"] for row in self.news(60)}
+        # Places are in the local list. A named or remembered neighbour can add their own business.
+        roots = cities.roots(self, cities.here(self))
+        busy = {f"w{one['id']}": one for one in world.things("kind='person' AND state='' AND json_type(data,'$.wants')='text' AND place IN (SELECT id FROM thing WHERE ? IN (id,place) OR ? IN (id,place))", *roots) if one["id"] not in shown}
+        told = [ref for ref, one in busy.items() if named(one["name"], f"{self.last} {action}")]
+        recalled = world.recall(action, meaning, limit=3, among=list(busy)) if busy else []
+        for ref in list(dict.fromkeys([*told, *recalled]))[:3]:
+            one = busy[ref]
+            shown.add(one["id"])
+            found[one["id"]] = f"Nearby, at {world.thing(one['place'])['name']}: {self.person(one, False)}"
         for ref in world.recall(action, meaning):
             kind, number = ref[0], int(ref[1:])
             if kind in "tn":
                 fact = world.one("SELECT thing,text FROM note WHERE id=?", number) if kind == "n" else {"thing": number}
                 row = world.thing(fact["thing"])
                 where = world.thing(row["place"] or row["holder"])
-                if row["id"] in shown or row["kind"] in ("party", "promise", "cache") or row["kind"] == "item" and not where and not row["state"] or row["kind"] == "player" and kind == "t" or row["holder"] and where["kind"] == "player":
+                if row["id"] in shown or row["kind"] in ("party", "promise", "cache", "player") or row["kind"] == "item" and not where and not row["state"] or row["holder"] and where["kind"] == "player":
                     continue  # what a player's character carries stands on their own sheet, and what lies nowhere yet is still to be found
                 if (where or row)["region"] not in (None, self.party["region"]) and not named(row["name"], action):
                     continue  # in another land, unless they speak of it
                 state = f", {row['state']}" if row["state"] else f", with {where['name']}" if row["holder"] else f", at {where['name']}" if where else ""
-                found[row["id"]] = f"{row['name']} (played by someone else):" if row["kind"] == "player" else f"{row['name']} ({'beast' if 'beast' in row['data'] else row['kind']}{state}): {row['about']}{self.goods(row) if row['kind'] == 'person' else ''}"
+                found[row["id"]] = f"{row['name']} ({'beast' if 'beast' in row['data'] else row['kind']}{state}): {row['about']}{self.goods(row) if row['kind'] == 'person' else ''}"
                 known.setdefault(row["id"], []).extend([fact["text"]] if kind == "n" else world.notes(number, "fact", 3))
             elif kind == "e":
                 row = world.one("SELECT * FROM event WHERE id=?", number)
@@ -925,7 +939,13 @@ class Scene:
         """Write the records into the world. Returns what the player should be told."""
         marks: list[dict] = []
         order = {"GO": 0, "TIME": 1, "NAME": 2, "PERSON": 3, "ITEM": 4, "SECRET": 6}
+        picture = None
         for key, *parts in sorted(records, key=lambda row: order.get(row[0], 5)):
+            if key == "GO" and parts:
+                parts[0] = nearby.Picture(self).place(parts[0])
+            if key == "ITEM" and parts:
+                picture = picture or nearby.Picture(self)
+                parts[0] = picture.item(parts[0])
             if any(parts) and hasattr(self, "on_" + key.lower()):  # the others are no records
                 getattr(self, "on_" + key.lower())(marks, *(parts + ["", "", ""])[:4])
         return marks
@@ -1052,7 +1072,7 @@ class Scene:
             tangles.visit(self, found)
         if not self.stopped and re.search(r"\bmagistrate\b", found["name"], re.I):
             self.stopped = cargo.search_jade(self, "before the magistrate")
-        libraries.arrived(self)
+        libraries.arrived(self, marks)
 
     def _lies(self, heard: dict | None, name: str, about: str, where: int | None) -> int:
         """A new place, or one only heard of until now. Without the place that it lies in, whoever goes there would be back at home on the map."""
@@ -1295,14 +1315,24 @@ class Scene:
         if found and number:
             self.world.feels(found["id"], self.actor["id"], int(number[-1]), why)
 
+    def on_admit(self, marks, title, *_) -> None:
+        if lib := next((lib for lib in libraries.nearby(self) if lib["title"] == title), None):
+            libraries.admit(self, marks, lib)
+
     def on_promise(self, marks, who, what="", when="", *_) -> None:
         if what:
-            mine = next((one for one in self.players if any(word in plain(who).split() for word in plain(one["name"]).split())), self.actor)
+            giver, _, receiver = who.partition(" to ")
+            mine = self._who(giver) or self._who(receiver)
+            if not mine:
+                return
             at = due(when, self.world.now)
             self.world.add("promise", who, what + (f" (by {clock_label(at)})" if at else ""), holder=mine["id"], region=self.party["region"], data={"due": at} if at else {})
             marks.append({"type": "promise", "text": f"{who}: {what}"})
 
     def on_done(self, marks, words, how="kept", *_) -> None:
+        if words == self.actor["data"].get("next"):
+            del self.actor["data"]["next"]
+            return
         wanted = set(plain(words).split())
         near = lambda one: len(wanted & set(plain(one["name"] + " " + one["about"]).split()))
         if (owed := [row for row in self.promises() if "library" not in row["data"]]) and near(best := max(owed, key=near)):

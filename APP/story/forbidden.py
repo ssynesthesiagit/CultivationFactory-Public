@@ -18,7 +18,6 @@ Law: {law}
 Price: {price} So far: {times}. Show only what has come over each of them by now.
 Breath for {path}: {air} What grows here and what guards it: {grows}"""
 OUT = "({who} turned back from depth {part} of {title}. They came through without further trouble and kept what they had. They are back at {where}. It is {when}.)"
-ESCAPE = """Could this deed get somebody out through a shut gate by the law of this place? A real use of the law that could work is enough. Answer YES or NO."""
 
 
 def _rows(lines):
@@ -316,16 +315,16 @@ def status(scene, on, room):
             "gate": calendar(one, world) if left else "", "try": max(0, (on.get("tried", 0) - world.now + DAY - 1) // DAY)}
 
 
-def meant(scene, words, ask):
+def entries(scene, words):
+    from .nearby import Entry
     on = inside(scene)
-    if re.search(r"\b(turn back|head back|go back outside|retrace my steps|leave this place)\b", words, re.I):
-        return "depth", "back"
-    if re.search(r"\b(gather|harvest|forage|search for (plants|herbs))\b", words, re.I):
-        return "depth", "gather"
+    yield Entry("depth", "Turn back", "back leave retrace outside", value="back",
+                direct=bool(re.search(r"\b(turn back|head back|go back outside|retrace my steps|leave this place)\b", words, re.I)))
+    yield Entry("depth", "Gather plants", "gather harvest forage herbs plants", value="gather",
+                direct=bool(re.search(r"\b(gather|harvest|forage|search for (plants|herbs))\b", words, re.I)))
     if "opens" in on["is"] and gate(on["is"], scene.world) < 0 and re.search(r"\b(escape|way out|slip out|break out|get out)\b", words, re.I):
-        if ask(ESCAPE, f"Law: {on['is']['law']}\nDeed: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES":
-            return "depth", "escape"
-        return "depth", "shut"
+        yield Entry("depth", "Escape by the law of the place", terms=on["is"]["law"], value="escape")
+        yield Entry("depth", "Try to escape without using the law of the place", value="shut")
 
 
 def act(scene, marks, choice):

@@ -10,9 +10,9 @@ from types import SimpleNamespace
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
 import pytest
-from story import atlas, book, days, eyes, fresh, friends, gm, models, mortal, pace, peoples, pictures, powers, purse, roots, routes, slip, table, voice
+from story import atlas, book, courses, dao, days, delves, eyes, fresh, friends, gm, libraries, models, mortal, nearby, pace, peoples, pictures, powers, purse, roots, routes, slip, table, voice
 
-from tests.story_play import LEFT, QI, Sheets, begun, disciple, every_house, play, vow
+from tests.story_play import LEFT, QI, Sheets, begun, disciple, every_house, pick, play, scene_is, vow
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -215,12 +215,175 @@ def test_a_world_settles_its_mysteries_once_and_only_the_game_master_is_told(pla
     assert "\n- Changping. " in asked  # a place comes by its name, however little else the words share with its page
 
 
+def test_an_entry_reaches_every_reader_without_its_private_notes(play, monkeypatch):
+    """A new service must work for speech, directions, records and choices without teaching each one about it."""
+    who, world = disciple(play)
+    scene = gm.Scene(world, who["party"], who["player"])
+    place, original = "The Reed Landing", nearby._places
+
+    def places(here):
+        yield from original(here)
+        yield nearby.Entry("visit", place, "ferry", "cross only at dawn", place, "Boatwoman Ji", work=True, private="Secret: her brother is across the river.")
+
+    monkeypatch.setattr(nearby, "_places", places)
+    picture, seen = nearby.Picture(scene), []
+    def judge(system, question, shape):
+        seen.append(question)
+        return pick(place)(system, question, shape)
+    assert picture.choose("I take the ferry.", judge) == ("visit", place) and len(seen) == 1
+    assert picture.place("Waiting room of the Reed Landing") == place
+    assert "her brother" in scene.page(None)
+    for page in (scene.seen(picture), picture.records(), seen[0]):
+        assert place in page and "cross only at dawn" in page and "her brother" not in page
+
+
+def test_a_trade_keeps_each_side_and_the_next_act_belongs_to_the_player(play, monkeypatch):
+    """A favour can be paid on one side, and entering to do the other must never put the player in a cave."""
+    who, world = disciple(play)
+    scene = gm.Scene(world, who["party"], who["player"])
+    name, work = scene.actor["name"], "Sort the dock clerk's bills by hand"
+    with world.saving():
+        scene.write([["PROMISE", f"Clerk Lian to {name}", "Sign an entry slip", "today dusk"],
+                     ["PROMISE", f"{name} to Clerk Lian", work, "today dusk"],
+                     ["PROMISE", "Clerk Lian to Shui", "Pay the carter", "today dusk"],
+                     ["DONE", "Sign an entry slip", "kept"]])
+    assert [p["about"].partition(" (by ")[0] for p in scene.promises()] == [work]
+    assert work in scene.seen() and "for Clerk Lian" in scene.seen()
+    old = f"{name} spends an hour sorting the bills"
+    with world.saving():
+        play.game._line(who["party"], "note", who["player"], f"The clerk to {name}: Sign the slip if {old}", {"type": "promise"})
+    assert old in nearby.Picture(scene).personal()
+    monkeypatch.setattr(delves, "nearby", lambda _: list(delves.every("empire").values()))
+    for whole in ('I tell her: "First we eat, then we go."', "If he draws his knife, then I run."):
+        assert nearby.steps(whole) == (whole, "")
+    stake = nearby.Entry("play", "Dice", code="PLAY 0", args=' " " [0-9]+', value=int)
+    assert nearby.choose(scene, "I roll.", lambda *_: "PLAY 0 10", [stake]) == ("play", 10)
+    assert nearby.choose(scene, "I roll.", lambda *_: "PLAY 0 10 copper", [stake]) is None
+    first, later = nearby.steps("I enter the office and sort the bills, then use the library slip.")
+    calls = []
+    assert nearby.Picture(scene, first).choose(first, lambda _, q, shape: calls.append(q) or "NOTHING") is None
+    assert len(calls) == 1 and "NOTHING:" in calls[0] and not any("Enter " + cave["title"] in calls[0] for cave in delves.nearby(scene))
+    scene_is(play, who, 0)
+    # The promise fixes the duration even if the recorder estimates a minute.
+    before, judge = world.now, play.game._judge
+    monkeypatch.setattr(play.game, "_judge", lambda system, q, shape: pick(old)(system, q, shape) if system == nearby.INTENT else judge(system, q, shape))
+    play.act(who, "The clerk files the last bill.", "SOMEBODY | I ask for a box.\nWONDER | I check the stamp.",
+                    f"TIME | 1 minute\nDONE | {work} | kept", text=f"{first}, then use the library slip.")
+    assert world.now == before + gm.HOUR
+    scene = gm.Scene(world, who["party"], who["player"])
+    assert not scene.promises() and scene.actor["data"]["next"] == later
+    assert later not in nearby.Picture(scene).records() and later not in gm.records(scene, scene.last)[1]
+    assert old not in nearby.Picture(scene).personal()
+    assert scene.offered()["choices"][0] == later == "I use the library slip."
+    assert scene.actor["body"]["method"] in scene.seen() and not delves.here(scene)
+
+
+def test_a_word_in_a_learned_way_is_not_a_request_for_a_shop(play):
+    """An hour following the Way of the Sword should not send a pupil to a smith."""
+    who, world = disciple(play, "Way of the Sword")
+    scene = gm.Scene(world, who["party"], who["player"])
+    request = "I spend two hours cultivating, following the Way of the Sword."
+    picture = nearby.Picture(scene, request)
+    asked = []
+    assert picture.choose(request, lambda _, q, shape: asked.append(q) or "SIT") == ("cultivate", "2 | ")
+    assert "SIT:" in asked[0] and "smith ·" not in asked[0]
+
+
+def test_a_door_a_pass_and_a_book_share_one_address(play):
+    """A gate recorded under an informal name must lead to usable shelves with the same access as the button."""
+    who, world = disciple(play)
+    scene = gm.Scene(world, who["party"], who["player"])
+    lib = next(lib for lib in libraries.nearby(scene) if libraries._own(scene.actor, lib))
+    title = lib["title"]
+    visit = "I walk to the library."
+    assert nearby.Picture(scene, visit).choose(visit, pick(title)) == ("library", "visit | " + title)
+    assert "ADMIT |" not in gm.records(scene, "An umbrella falls.")[0]
+    assert "ADMIT |" in gm.records(scene, "She allows you to use the library.")[0]
+    with world.saving():
+        scene.write([["ITEM", "Signed library pass", "Permission to read at the house library", "you"]])
+        scene.on_go([], "Porch of the house library")
+        assert nearby.Picture(scene).place(scene.place["name"]) == title
+        scene.write([["GO", "Reading room of the house library"]])
+        assert scene.place["name"] == title and libraries._up(scene.actor, lib, world.now) == 2
+        shelf = libraries.view(scene)["floors"]
+        assert "books" not in shelf[2]
+        book = next(b["name"] for b in shelf[1]["books"] if "read" in b["actions"])
+        read = f"Read {book} for two hours"
+        command = nearby.Picture(scene, read).choose(read, pick(read))
+        assert command == ("library", "read | " + book)
+        now = world.now
+        libraries.act(scene, [], command[1])
+        assert world.now == now + 2 * gm.HOUR
+        world.set("clock", (now // gm.DAY + 1) * gm.DAY)
+        scene.write([["GO", title]])
+        assert libraries._up(scene.actor, lib, world.now) == 1
+
+
+def test_looking_at_the_board_is_not_taking_a_turn_of_duty(play):
+    """Browsing the board must never commit a character to hours of work."""
+    who, world = disciple(play)
+    scene = gm.Scene(world, who["party"], who["player"])
+    hall = scene.land["standing"]["disciple"]["at"]
+    words = "I go to the duty board to see what work is posted."
+    calls = []
+    def browse(system, prompt, shape):
+        calls.append(prompt)
+        return pick(hall)(system, prompt, shape)
+    assert nearby.Picture(scene, words).choose(words, browse) == ("visit", hall)
+    assert len(calls) == 1 and " · chore" not in calls[0] and " · errand" not in calls[0]
+    work = next(row.name for row in nearby.Picture(scene).here if row.kind == "chore")
+    words = "I take my turn of duty to " + work
+    assert nearby.Picture(scene, words).choose(words, pick(work)) == ("chore", work)
+
+
+def test_school_hours_and_finished_work_change_the_same_choices(play):
+    """The same teacher's class should close after attendance while only unfinished work stays on the list."""
+    who, world = disciple(play)
+    scene = gm.Scene(world, who["party"], who["player"])
+    teacher = courses.afternoon(scene)
+    assert teacher and any(entry.who == teacher and entry.kind == "course" for entry in nearby.Picture(scene).todo)
+    with world.saving():
+        courses.attend(scene, [], teacher)
+        task = next(row for row in courses.due(scene.actor) if row["name"] == teacher)
+        after = nearby.Picture(scene)
+        assert task["about"] in after.personal() and "already attended" in after.page()
+        assert not any(entry.kind == "course" for entry in after.todo)
+        assert after.choose("I go to class.", pick("Afternoon class"))[0] == "closed"
+        courses.work(scene, [], task["about"], "Athletics")
+        assert task["about"] not in nearby.Picture(scene).personal()
+
+
+def test_an_empty_day_has_four_choices_without_random_ways(play, monkeypatch):
+    """A free morning still offers four different moves, and only a counted answer draws Ways."""
+    monkeypatch.setattr(pace, "left", LEFT)
+    who = play.born()
+    world = play.game.world
+    with world.saving():
+        one = world.thing(who["player"])
+        world.change(one["id"], data=one["data"] | {"trial": "refused"})
+    scene_is(play, who, 0)
+    choices = ["I speak to the gateman.", "I examine the frame.", "I try my brush.", "I walk around the gate."]
+    replies = "\n".join(f"{kind} | {move}" for kind, move in zip(("SOMEBODY", "WONDER", "SELF", "PLACE"), choices))
+    play.act(who, "The gateman yawns.", replies, "TIME | 1 minute")
+    scene = gm.Scene(world, who["party"], who["player"])
+    assert not nearby.Picture(scene).todo and scene.offered()["choices"] == choices
+    assert "NEXT |" not in play.asked[-2] and "PLACE |" in play.asked[-2]
+    assert "NEXT" in dao.four(scene, 10, False, True)[1] and "NEXT" not in dao.four(scene, 10, True, True)[1]
+    play.act(who, "He nods.", replies, "TIME | 1 minute", text=choices[0])
+    passed = play.asked[-2].partition("Passed up last time.")[2].partition("\n")[0]
+    assert "speak to the gateman" not in passed and all(move[2:-1] in passed for move in choices[1:])
+    assert not any(move in passed for move in choices)
+    # The previous passage cannot supply an old move to the recorder either.
+    assert "The gateman yawns." not in play.asked[-2] and "He nods." in play.asked[-2]
+    assert "The gateman yawns." not in play.asked[-1] and "He nods." in play.asked[-1]
+
+
 def test_the_opening_and_choices_leave_unseen_details_for_the_player_to_find(play):
     who = play.born("Wen Su is mending a boot.", "SELF | I stretch.\nPLACE | I look around.\nSOMEBODY | I ask Wen Su about the boot.",
                     "TIME | 1 minute\nPERSON | Wen Su | delivers the night mail | | here")
     opening, choices = play.asked[:2]
     scene = gm.Scene(play.game.world, who["party"], who["player"])
-    assert list(scene.offered()["ways"])[-1] == pace.BEGIN and pace.climbs(scene, pace.BEGIN, None) == ("climb", "")
+    assert list(scene.offered()["ways"])[-1] == pace.BEGIN and nearby.Picture(scene).choose(pace.BEGIN, None) == ("climb", "")
     assert scene.place["name"] in opening and "NEARBY\n" not in opening and "MORE RECORDS AND PAGES" not in opening
     assert "Wen Su is mending a boot." in choices and "night mail" in scene.page(None) and "night mail" not in scene.seen()
 
@@ -345,6 +508,18 @@ def test_a_model_moves_only_after_a_person_and_reads_only_its_own_page(play, mon
     assert not game.world.thing(who)["data"].get("played_by")
     play.act(friend, "You walk on.", "TIME | 1 minute")
     assert not queue
+
+
+def test_recalling_another_player_cannot_read_their_notes(play, monkeypatch):
+    """Recall of a similar subject must not bring back another player's personal facts."""
+    who, world = play.born(), play.game.world
+    other = play.born()["player"]
+    with world.saving():
+        world.note(other, "The hidden key is mine.")
+    note = world.one("SELECT id FROM note WHERE thing=? ORDER BY id DESC LIMIT 1", other)
+    scene = gm.Scene(world, who["party"], who["player"])
+    monkeypatch.setattr(world, "recall", lambda *args, **kwargs: [] if kwargs else ["n" + str(note["id"])])
+    assert not scene._older("I hunt for a hidden key.", None, set())
 
 
 def test_everybody_reads_the_story_through_their_own_eyes_and_has_choices_of_their_own(play):

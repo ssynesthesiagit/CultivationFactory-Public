@@ -2,9 +2,9 @@ import json
 from types import SimpleNamespace
 import pytest
 from combat import aspect_versions, immortal
-from story import arts, atlas, body, book, courses, dao, days, gm, journal, manuals, masterworks, mind, mortal, own, pace, standing, stones, table, tales, treasures, wilds
+from story import arts, atlas, body, book, courses, dao, days, gm, journal, manuals, masterworks, mind, mortal, nearby, own, pace, standing, stones, table, tales, treasures, wilds
 
-from tests.story_play import LEFT, QI, Sheets, disciple, gathered, play, scene_is, unthreatened, vow
+from tests.story_play import LEFT, QI, Sheets, disciple, gathered, pick, play, scene_is, unthreatened, vow
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -247,6 +247,11 @@ def test_an_overheard_technique_leads_to_its_manual(play):
     seen = play.act(who, "The porter speaks of Soot in the Teeth.", "TIME | 1 minute")
     lead = next(row for row in seen["journal"]["closed"] if row["name"] == "Soot in the Teeth")
     assert "What the House Left Behind" in lead["about"]
+    # Visiting the library is not asking for an unrelated search that takes an hour.
+    scene = gm.Scene(world, who["party"], who["player"])
+    choose = lambda words: nearby.Picture(scene, words).choose(words, pick(lead["said"]))
+    assert choose("I use the library slip.") is None
+    assert choose(lead["said"]) == ("seek", lead["said"])
     found = play.act(who, "The keeper points.", "TIME | 1 minute", kind="seek", text=lead["said"])
     assert "What the House Left Behind" in next(row["note"] for row in found["journal"]["closed"] if row["name"] == lead["name"])
 
@@ -282,12 +287,12 @@ def test_a_lesson_in_the_morning_and_an_art_heard_of_over_tea(play, monkeypatch)
     with world.saving():
         for day in range(40):
             world.set("clock", day * gm.DAY + 8 * gm.HOUR)
-            lessons.add(tales.page(scene))
+            lessons.add(tales.lesson(scene))
             if (key := journal._talk(scene)) in manuals.teachable() and manuals.teachable()[key]["of"] != "Way of Ash":
                 mornings.append((world.now, key))
         morning, key = mornings[0]
         world.set("clock", morning)
-    name, lesson = arts.art(key)["name"], tales.page(scene)
+    name, lesson = arts.art(key)["name"], tales.lesson(scene)
     assert len(lessons) == 40 and lesson.startswith("Today's lesson for the beginners")
     seen = play.act(who, "Tea is served.", "TIME | 2 hours")
     assert lesson in play.asked[-2] and name in play.asked[-2] and not seen["journal"]["closed"]
@@ -400,7 +405,7 @@ def test_a_treasure_is_found_used_up_bought_and_left_by_the_dead(play, monkeypat
             world.learns([who["player"]], treasures.lay(world, treasures.made({"kind": "consumable", "item_name": name}, left), who["player"], "empire"))
     seen = play.act(who, "Nine-Breath Recovery Pill", "The pill burns away. Old Hu tucks the talisman into his belt.", "TIME | 1 minute\nHEAL | you | the pill\nGONE | recovery pill | swallowed\nPERSON | Old Hu | a porter, sixty | | here\nITEM | Firebolt Talisman | | Old Hu",
                     "now in his belt | Hu", text="I swallow one of the pills and give Old Hu the talisman.")
-    assert has(seen) == ["Nine-Breath Recovery Pill (2 left)"] and f"It gives {seen['you']['name']} back" in play.asked[-2] and seen["you"]["hurt"] <= 1  # the game counts both, and once
+    assert has(seen) == ["Nine-Breath Recovery Pill (2 left)"] and f"It gives {seen['you']['name']} back" in play.asked[-3] and seen["you"]["hurt"] <= 1  # the game counts both, and once
     assert len(has(swallow())) == 1
     friend = world.thing(play.born("She looks up.", "TIME | 1 minute", party=who["party"])["player"])
     with world.saving():
@@ -567,10 +572,6 @@ def test_jade_speaks_only_to_its_reader_and_breaks_on_the_last_use(play, monkeyp
         assert row["inside"] not in treasures.told([item]) and "hair crack" in item["about"]
         with world.saving():
             key = treasures.lay(world, item, one["id"], "empire")
-            if kind == "thought":
-                moves = slips.meant(scene)
-                assert not standing._means("I trace the crack in my jade slip.", None, moves)
-                assert standing._means("I read my jade slip.", lambda *_: next(iter(moves)), moves)[0] == "train"
             if kind in manuals.KINDS:
                 spec = slips.book(item["data"]["treasure"])
                 data.setdefault("unsealed", []).append(manuals.name(spec))

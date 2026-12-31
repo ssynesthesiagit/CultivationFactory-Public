@@ -117,10 +117,10 @@ A cobbler and his wife | The post rider left a purse inside a boot. He'll be bac
 Two clerks at lunch | The petition desk moves to the west yard tomorrow. The first ten get a hearing.
 A deaf mason and his daughter | The loose brick below the kitchen window hides the old rent receipts.
 Two stallholders | The weights with the green string are light. Ask the seller to use the brass set.
-A gardener and a nun | The night flowers open for one hour after dusk. The medicine shop buys them fresh.
+A gardener and a nun | The night flowers close after an hour. She draws them by the light of her own white sleeves.
 Two apprentices | The master needs a reader for a deaf customer at sundown and will pay in good paper.
 A gate cook and a carter | The bridge still takes handcarts on the mill side until morning.
-Two inn guests | There's a dry room above the stable for half the price if you bring bedding.
+Two inn guests | The room above the stable shakes every time the big mare rolls over.
 A grandmother and a bride | The family will take back the pawned comb tonight if someone can identify the chipped tooth.
 Two fishermen | The missing ferry pole is caught under the second arch. The ferryman offers supper for it.
 A basket maker and a maid | The lady will pay to learn her grandson's name sign before his visit tomorrow.

@@ -380,4 +380,4 @@ def meant(scene) -> dict[str, tuple[str, str, str]]:
     now = view(scene) or {"fight": [], "open": [], "closed": []}
     return ({one["said"]: ("ponder", f"{one['name']} {one['who']} think back remember fight work out", "1 hour, and a roll") for one in now["fight"]}
             | {one["said"]: ("learn", f"{one['name']} learn practise", "days, and a roll") for one in now["open"] if not one["shut"]}
-            | {one["said"]: ("seek", f"{one['name']} library manual book", one["note"]) for one in now["closed"] if "said" in one})
+            | {one["said"]: ("seek", one["name"], one["note"]) for one in now["closed"] if "said" in one})

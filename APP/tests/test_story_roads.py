@@ -1,8 +1,8 @@
 import json
 import pytest
-from story import atlas, bands, beasts, body, book, cargo, dao, days, families, fight, forbidden, fresh, gm, groves, heaven, hidden, lanes, meets, mind, mortal, powers, roads, signs, standing, table, treasures, trial, walking, walls, wilds
+from story import nearby, atlas, bands, beasts, body, book, cargo, dao, days, families, fight, forbidden, fresh, gm, groves, heaven, hidden, lanes, meets, mind, mortal, powers, roads, signs, standing, table, treasures, trial, walking, walls, wilds
 
-from tests.story_play import Sheets, begun, charts, disciple, play, seed_country, vow
+from tests.story_play import pick, Sheets, begun, charts, disciple, play, seed_country, vow
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -308,7 +308,7 @@ def test_the_vast_river_remembers_what_was_taken_and_who_worked_there(play, monk
     assert came["vast"]["ways"][-1]["status"] == "held"
     judge = play.game._judge
     with monkeypatch.context() as work:
-        work.setattr(play.game, "_judge", lambda system, question, shape: vast.WORK if system == standing.TAKES and vast.WORK in question and works["Living here"] in question and "bucket job" in question else judge(system, question, shape))
+        work.setattr(play.game, "_judge", lambda system, question, shape: pick(vast.WORK)(system, question, shape) if system == nearby.INTENT and vast.WORK in question and works["Living here"] in question and "bucket job" in question else judge(system, question, shape))
         start = world.now
         paid = play.act(who, "They pay.", "TIME | 1 minute", text="I take the bucket job.")
         assert paid["you"]["coin"] == came["you"]["coin"] + works["wage"] and world.now == start + 8 * gm.HOUR
@@ -321,7 +321,7 @@ def test_the_vast_river_remembers_what_was_taken_and_who_worked_there(play, monk
     assert step("Ash Quay")["place"]["id"] == came["place"]["id"]
     assert "Ash Quay" in vast._state(world, works)["changes"]
     judge = play.game._judge
-    monkeypatch.setattr(play.game, "_judge", lambda system, question, shape: "Rope Yard" if system == standing.TAKES and "climb down the rope" in question else judge(system, question, shape))
+    monkeypatch.setattr(play.game, "_judge", lambda system, question, shape: pick("Rope Yard")(system, question, shape) if system == nearby.INTENT and "climb down the rope" in question else judge(system, question, shape))
     yard = play.act(who, "The net sways.", "TIME | 1 minute", text="I climb down the rope.")
     assert yard["place"]["name"] == "Rope Yard" and yard["sits"]["hour"] == 2
     assert step(vast.WAIT)["vast"]["ways"][-1]["status"] == "open"

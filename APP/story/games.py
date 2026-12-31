@@ -4,12 +4,10 @@ from pathlib import Path
 from random import Random
 import re
 
-from . import feasts, houses, jungle, lessons, mortal, purse, sagas
+from . import feasts, houses, jungle, mortal, purse, sagas
 from .world import DAY, named, plain
 
 THINGS = re.compile(r"^A (?:hinge|marrow spoon|little square|little iron ring|paper ship|painted strip of hide)\b")
-SIT = """Does the player sit down to play? Answer PLAY, the game number and the stake in copper (use the minimum unless specified). NO for watching, asking or anything else."""
-MOVE = """Which move does the player describe? Answer MOVE and its number, CHEAT for cheating, LEAVE for conceding or declining, NO for anything else."""
 
 
 @cache
@@ -101,39 +99,27 @@ def page(scene):
     return "\n".join(lines)
 
 
-def meant(scene, words, ask):
+def entries(scene, words):
+    from .nearby import Entry
     if m := scene.party["data"].get("game"):
         if scene.actor["id"] not in m["players"]:
             return
         if re.search(r"\b(concede|quit|decline|give up|walk away|leave the game)\b", words, re.I):
-            return "game", "LEAVE"
-        if scene.actor["id"] != m["turn"]:
-            return "game", "WAIT"
-        if m.get("invite"):
-            return "game", "ACCEPT" if re.search(r"\b(yes|I accept|I agree|deal|count me in|I.m in)\b", words, re.I) else "WAIT"
-        g = every()[m["name"]]
-        for move in g["moves"]:
-            if plain(words) == plain(move):
-                return "game", move
-        if (re.search(r"\b(cheat|trick|rig|hide|slip|secretly|palm|switch|play|use|try|take|move|make|throw|choose|trace|fold)\b", words, re.I)
-                or lessons._nouns(words) & lessons._nouns(g["Cheat"] + " " + " ".join(row[3] for row in g["Move"]))
-                or any(plain(move) in plain(words) for move in g["moves"])):
-            moves = [f"{i}. {n}: {seen}" for i, (n, _, _, seen) in enumerate(g["Move"])]
-            reply = ask(MOVE, "\n".join([*moves, g["Cheat"], "Player: " + words]), 'root ::= "NO" | "LEAVE" | "CHEAT" | "MOVE " [0-9]')
-            if (r := re.match(r"MOVE (\d+)\b", reply)) and int(r[1]) < len(moves):
-                return "game", list(g["moves"])[int(r[1])]
-            if reply in ("LEAVE", "CHEAT"):
-                return "game", reply
-        if m["friend"]:
-            return "game", "WAIT"
+            yield Entry("game", "Leave the game", value="LEAVE", direct=True)
+        elif scene.actor["id"] != m["turn"] or m.get("invite"):
+            accept = scene.actor["id"] == m["turn"] and re.search(r"\b(yes|I accept|I agree|deal|count me in|I.m in)\b", words, re.I)
+            yield Entry("game", "Answer invitation", value="ACCEPT" if accept else "WAIT", direct=True)
+        else:
+            g = every()[m["name"]]
+            for i, (move, _, _, seen) in enumerate(g["Move"]):
+                yield Entry("game", move, terms=seen, code=f"MOVE {i}", value=move, direct=plain(move) == plain(words))
+            yield Entry("game", "Cheat", terms=g["Cheat"], code="CHEAT", value="CHEAT")
     elif re.search(r"\b(play|sit|challenge|stake|game|round|deal me in|take .+ on)\b", words, re.I):
         friend = next((one for one in scene.living if one != scene.actor and named(one["name"], words)), None)
         options = [(g, master) for g, master, ready in here(scene) if ready or friend]
-        if options:
-            lines = [f"{i}. {g['name']}, {g['stakes']} copper, {who or 'a local'}" for i, (g, who) in enumerate(options)]
-            reply = ask(SIT, "\n".join([*lines, scene.last, "Player: " + words]), 'root ::= "NO" | "PLAY " [0-9]+ " " [0-9]+')
-            if (r := re.match(r"PLAY (\d+) (\d+)\b", reply)) and int(r[1]) < len(options):
-                return "game", (*options[int(r[1])], friend, int(r[2]))
+        for i, (g, master) in enumerate(options):
+            yield Entry("game", g["name"], who=master or "a local", terms=f"add stake in copper, minimum {g['stakes']}", code=f"PLAY {i}", args=' " " [0-9]+',
+                        value=lambda extra, g=g, master=master: (g, master, friend, int(extra)))
 
 
 def plan(m, g):

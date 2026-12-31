@@ -1,8 +1,8 @@
 import random
 import pytest
-from story import atlas, bands, bets, body, cargo, cities, crossing, danger, dao, days, doors, fight, fresh, gm, great, halls, hidden, meets, mind, mortal, mysteries, pace, peoples, powers, purse, roads, sales, scars, sect, slip, standing, table, treasures, walls, wilds
+from story import nearby, atlas, bands, bets, body, cargo, cities, crossing, danger, dao, days, doors, fight, fresh, gm, great, halls, hidden, meets, mind, mortal, mysteries, pace, peoples, powers, purse, roads, sales, scars, sect, slip, standing, table, treasures, walls, wilds
 
-from tests.story_play import LEFT, begun, comes, disciple, gathered, play, scene_is, seed_country, unthreatened
+from tests.story_play import LEFT, begun, comes, disciple, gathered, pick, play, scene_is, seed_country, spoken_price, unthreatened
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -189,7 +189,8 @@ def test_a_life_in_hakata(play, monkeypatch):
         now.setattr(hidden, "falls", lambda _: True)
         assert {pace.drawn(world, scene().land["house"], "A", "B", "A town", town="Hakata")["text"] for _ in city["matters"]} == {text.format(name="A", who="B") for text in city["matters"]}
     seen = play.act(who, "You climb into the wreck.", "TIME | 1 minute\nGO | The Keel Upstairs", text="I climb up to The Keel Upstairs.")
-    assert "- The Keel Upstairs, nearby: A wreck" in play.asked[-2] and "There: Uroko Shichi: A demon" in play.asked[-2]
+    assert seen["place"]["name"] == "The Keel Upstairs"
+    assert "The Keel Upstairs" in play.asked[-2] and "A wreck" in play.asked[-2] and "Uroko Shichi: A demon" in play.asked[-2]
     assert "Uroko Shichi" in powers.page(scene()) and "the red boat pays 2.2" in bets.page(scene())
     assert len(cities.page(scene(), "Hakata", []).split()) <= 300
     before = seen["you"]["coin"]
@@ -625,7 +626,9 @@ def test_a_night_at_an_inn_a_shop_and_a_roof_of_ones_own(play, monkeypatch):
     seen = act("visit | " + inn["name"])
     assert seen["place"]["name"] == inn["name"] and any(row["name"] == inn["person"] and row["here"] for row in seen["known"])
     cash = seen["you"]["coin"]
-    seen = play.act(who, "Morning.", "TIME | 1 minute", kind="sleep", text="Common floor")
+    # Lodgings include the loan of bedding. The quilt is not a purchase.
+    seen = play.act(who, "Morning.", "TIME | 1 minute\nITEM | Wool quilt | the inn bedding | you", kind="sleep", text="Common floor")
+    assert "Wool quilt" not in {item["name"] for item in seen["you"]["items"]}
     assert 2 <= cash - seen["you"]["coin"] <= 5
     had = gathered(seen)
     assert gathered(play.act(who, "Morning.", "TIME | 1 minute", kind="sleep", text="Quiet chamber")) > had
@@ -637,11 +640,28 @@ def test_a_night_at_an_inn_a_shop_and_a_roof_of_ones_own(play, monkeypatch):
     assert inns.here(scene)["secret"] not in str(seen)
     with monkeypatch.context() as empty:
         empty.setattr(standing, "board", lambda scene: [])
-        assert f"{posted['name']} ({posted['cost']['text']})" in standing.offers(scene)
+        # The teller read a gold and silver price as silver and copper when given initials.
+        picture = nearby.Picture(scene)
+        price = posted["cost"]["text"]
+        assert next(row for row in picture.here if row.kind == "buy" and row.name == posted["name"]).terms.startswith(f"({price})")
+        assert spoken_price(posted) in picture.page(teller=True)
+        # Browsing stock and asking what one can afford use the same list as an exact price.
+        for words in ("What do you have for sale?", "What is the cheapest thing I can afford?"):
+            assert picture.choose(words, pick("Prices at " + shop["name"])) == ("quote", shop["name"])
+    # A quotation reads the shelf directly and leaves the purse alone.
+    quote = play.act(who, "TIME | 1 minute", text=f"Prices at {shop['name']}: what is the price of {posted['name']}?")
+    assert spoken_price(posted) in next(line["text"] for line in reversed(quote["lines"]) if line["kind"] == "gm")
+    assert quote["you"]["coin"] == seen["you"]["coin"]
     cost = standing.shelved(scene, posted["name"])["worth"]
     before = seen["you"]["coin"]
     seen = play.act(who, "They wrap it.", "TIME | 1 minute", kind="buy", text=posted["name"])
     assert seen["you"]["coin"] == before - cost and posted["name"] in [item["name"] for item in seen["you"]["items"]]
+    # The keeper can examine a treasure without taking ownership during a visit.
+    with monkeypatch.context() as visit:
+        judge = play.game._judge
+        visit.setattr(play.game, "_judge", lambda system, q, shape: "now on the desk | NOBODY" if system == treasures.WHOSE else judge(system, q, shape))
+        shown = play.act(who, f"The keeper weighs the {posted['name']}.", "TIME | 1 minute", kind="doorway", text="visit | " + shop["name"])
+        assert posted["name"] in {item["name"] for item in shown["you"]["items"]}
     scene = gm.Scene(world, who["party"], who["player"])
     with world.saving():
         item = next(item for item in standing.shelf(scene) if item["worth"] >= 500)
@@ -668,14 +688,23 @@ def test_a_night_at_an_inn_a_shop_and_a_roof_of_ones_own(play, monkeypatch):
     assert current(seen)["works"][0]["done"]
     assert play.act(who, "Morning.", "TIME | 1 minute", kind="sleep", text="")["you"]["coin"] == seen["you"]["coin"]
     cash = view()["you"]["coin"]
-    seen = play.act(who, "YES", "Morning.", "TIME | 1 minute", text=f"I go to {inn['name']} and take a private room for the night. In the morning I go to {shop['name']}.")  # everything in it happens, one after the other
-    told = play.asked[-2]
-    assert seen["place"]["name"] == shop["name"] and seen["you"]["coin"] < cash and world.now % 1440 < 10 * 60 and told.index("a private room for") < told.index("steps into " + shop["name"])
+    seen = play.act(who, "YES", "Morning.", "TIME | 1 minute", text=f"I go to {inn['name']} and take a private room for the night. In the morning I go to {shop['name']}.")
+    # A second destination stays in the player's hands until they choose it.
+    next_move = world.thing(who["player"])["data"]["next"]
+    assert next_move == f"I go to {shop['name']}." and seen["place"]["name"] == inn["name"]
+    assert seen["you"]["coin"] < cash and world.now % 1440 < 10 * 60 and "a private room for" in play.asked[-2]
+    seen = play.act(who, "The shop opens.", "TIME | 1 minute", text=next_move)
+    assert seen["place"]["name"] == shop["name"] and "steps into " + shop["name"] in play.asked[-2]
+    assert "next" not in world.thing(who["player"])["data"]
     pill, sat = next(row["name"] for row in seen["standing"]["shelf"] if row["cost"]["can"]), seen["you"]["sat"]
     cash = act("visit | " + home["name"])["you"]["coin"]
-    seen = play.act(who, "YES", "Evening.", "TIME | 1 minute", text=f"I go to {shop['name']}, buy {pill} and then I cultivate for two hours.")
+    seen = play.act(who, "The sale is done.", "TIME | 1 minute", text=f"I go to {shop['name']}, buy {pill} and then I cultivate for two hours.")
     told = play.asked[-2][play.asked[-2].rindex("> "):]
-    assert told.index("steps into " + shop["name"]) < told.index("bought") < told.index("cultivated for 2 hours") and seen["you"]["sat"] != sat
+    assert told.index("steps into " + shop["name"]) < told.index("bought") and seen["you"]["sat"] == sat
+    next_move = world.thing(who["player"])["data"]["next"]
+    assert next_move == "I cultivate for two hours."
+    seen = play.act(who, "YES", "Evening.", "TIME | 1 minute", text=next_move)
+    assert "cultivated for 2 hours" in play.asked[-2] and seen["you"]["sat"] != sat
     act("visit | " + home["name"])
     with world.saving():
         world.change(who["player"], data=world.thing(who["player"])["data"] | {"coin": 5 * (cash - seen["you"]["coin"])})

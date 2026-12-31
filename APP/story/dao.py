@@ -47,7 +47,7 @@ ASTRAY = 3  # so much at odds with themselves, and their qi may go the wrong way
 CHOICES = """
 {ways}. These words are for you alone: write the deed itself, as plain and concrete as what stands before the character, and never name its way."""
 AWAY = """
-AWAY turns its back on all of this, for something else that {name} wants for themselves: where to, and what for, with none of the people and things of this passage in it."""
+AWAY leaves this scene. Say where {name} goes and what for. Destination and reason: {work}."""
 FLEES = """
 AWAY gets {name} clear of whoever is at them here: which way they run, and how."""
 
@@ -281,15 +281,23 @@ def words(one: dict) -> str:
     return f"\"{said}\"" if said else "nothing they ever told anybody"
 
 
-def four(scene, line: int, counts: bool, free: bool) -> tuple[str, str]:
+def four(scene, line: int, counts: bool, free: bool, started=False, work="") -> tuple[str, str]:
     """The choices to ask for under a line, each in a way of its own, and the shape of the answer. Where the answer counts, one of them is what they have been so far, one the very opposite, and one goes with the hour."""
-    mine, draw, asked = nature(scene.actor), random.Random(line), []
-    if counts:
-        asked = [way for way in (mine, ACROSS.get(mine), OF[signs.hour(scene)[0]]) if way]
+    away = FLEES if {"threat", "fight"} & scene.party["data"].keys() else AWAY
+    away = away.format(name=scene.actor["name"], work=work or "an outstanding promise, or somewhere of their own choosing if free")
+    if not counts:
+        kinds = ("NEXT", "SOMEBODY", "WONDER", "AWAY" if free else "SELF")
+        moves = ["NEXT | The next part of the business at hand. The last step is done.",
+                 "SOMEBODY | A question for the person here, or something to listen for.",
+                 "WONDER | Another way to investigate this. Say what and how.",
+                 "AWAY | I ..." if free else "SELF | A decision about the matter at hand."]
+        return "\n".join(moves[started:]) + away * free, shape(kinds[started:])
+    mine, draw = nature(scene.actor), random.Random(line)
+    asked = [way for way in (mine, ACROSS.get(mine), OF[signs.hour(scene)[0]]) if way]
     kinds = list(dict.fromkeys([*asked, *draw.sample(list(WAYS), len(WAYS))]))[:4 - free]
     draw.shuffle(kinds)
-    every, away = kinds + ["AWAY"] * free, FLEES if {"threat", "fight"} & scene.party["data"].keys() else AWAY
-    return ("\n".join(f"{kind} | I ..." for kind in every) + CHOICES.format(ways=". ".join(f"{way} {WAYS[way][1]}" for way in kinds)) + away.format(name=scene.actor["name"]) * free,
+    every = kinds + ["AWAY"] * free
+    return ("\n".join(f"{kind} | I ..." for kind in every) + CHOICES.format(ways=". ".join(f"{way} {WAYS[way][1]}" for way in kinds)) + away * free,
             shape(every))
 
 

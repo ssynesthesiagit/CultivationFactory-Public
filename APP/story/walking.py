@@ -12,20 +12,6 @@ ARRIVE = "They have come to {title}. Show what they see there, including the mar
 WORK = "({name} spends four hours helping the people of {title} get what they lack: {lacks}. {trouble}. {result} Tell how it went.)"
 
 OFF = " {} lies off the road, hours away on foot."
-SETS_OUT = """You read what goes on around somebody in a story and what they do next, and answer one question: do they leave now for a march of hours or days across open country, YES or NO? NO if it is only something close by, like a gate, a bridge or a house at the edge of the town, and NO if they only ask or talk about the way.
-
-""" + "\n\n".join(f"What goes on: {goes}\nWhat they do: {does}\nAnswer: {answer}" for goes, does, answer in (
-    ("The smith's shutters are down. His boy says he has gone to the quarry.", "I walk north for four days", "YES"),
-    ("The smith's shutters are down. His boy says he has gone to the quarry.", "I go to the east gate and ask the guards who left this morning", "NO"),
-    ("\"She waits under the first bridge on the south road,\" says the innkeeper, \"half a mile downhill.\"", "I walk down to the first bridge on the south road and call her name", "NO"),
-    ("\"She waits under the first bridge on the south road,\" says the innkeeper, \"half a mile downhill.\"", "I leave them to it and head south over the fields until I find people", "YES"),
-    ("The ferry does not cross before morning.", "I follow the river upstream", "YES"),
-    ("The ferry does not cross before morning.", "I follow the river as far as the washing place and look for the boy", "NO"),
-    ("An old woman points her stick at the hills. There is smoke over them.", "I ask her who lives north of the hills and whether one can go there on foot", "NO"),
-    ("An old woman points her stick at the hills. There is smoke over them.", "I thank her and set out for the hills in the north", "YES"),
-    ("The clerk rolls up the list and yawns. The Widow's Kiln lies off the road, hours away on foot.", "I walk back to the Widow's Kiln", "YES"),
-    ("The clerk rolls up the list and yawns. The Widow's Kiln lies off the road, hours away on foot.", "I tell him about the Widow's Kiln and go to bed", "NO"),
-    ("Two porters fight over a jar in the south hall.", "I wait until they have finished and go to the north hall", "NO")))
 
 
 def direction(land, start, at):
@@ -159,23 +145,25 @@ def view(scene, heard):
                 grid=[len(rows[0]) if rows else 0, len(rows)], trail=scene.actor["data"].get("trail", {}).get(land, {}))
 
 
-def meant(scene, words, ask):
+def entries(scene, words):
+    from .nearby import Entry
     if not free(scene):
         return
     low = re.sub(r"\b(north|south)[ -](east|west)\b", r"\1\2", words.lower())
     if re.search(r"\b(ask|teach|learn)\b.*\b(history|old stones|past of|old ages|ruins)\b", low):
         if any(one["name"] in courses.read(scene.land["house"]) for one in scene.people()):
-            return "local", "history " + words
+            yield Entry("local", "Ask about history", value="history " + words, direct=True)
+            return
     if site := country.here(scene):
         for action, label in offers(scene, site).items():
             if label.lower() in low or action == "help" and re.search(r"\b(help them|take the job|do the work)\b", low):
-                return "local", action
-            if action.startswith("search") and re.search(r"\b(search|look for|follow|examine)\b.*\b(mark|stones?|stairs?|way down|sign)\b", low):
-                return "local", action
-            if action.startswith("teach") and re.search(r"\b(ask|learn)\b.*\b(marks?|sign|stones?|history)\b", low):
-                return "local", action
-    if re.search(r"\b(walk|trek|hike|follow|go|head|set out|until|to the|row)\b", low) and (goal := _toward(scene, low)) and ask(SETS_OUT, f"What goes on: {' '.join(scene.last.split()[-60:])}{goal[1]}\nWhat they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES":
-        return "walk", goal[0]
+                yield Entry("local", label, value=action, direct=True)
+                return
+            if (action.startswith("search") and re.search(r"\b(search|look for|follow|examine)\b.*\b(mark|stones?|stairs?|way down|sign)\b", low)
+                    or action.startswith("teach") and re.search(r"\b(ask|learn)\b.*\b(marks?|sign|stones?|history)\b", low)):
+                yield Entry("local", label, value=action)
+    if re.search(r"\b(walk|trek|hike|follow|go|head|set out|until|to the|row)\b", low) and (goal := _toward(scene, low)):
+        yield Entry("walk", "Set out across open country", terms=str(goal[1]), value=goal[0], code="MARCH")
 
 
 def _toward(scene, low):

@@ -4,7 +4,7 @@ from time import thread_time
 
 from story import atlas, feasts, games, gm, mortal, sagas
 from story.world import DAY, plain
-from tests.story_play import charts, disciple, play, unthreatened
+from tests.story_play import selected, charts, disciple, play, unthreatened
 
 
 def test_the_year_of_the_coats(play, monkeypatch):
@@ -31,12 +31,12 @@ def test_the_year_of_the_coats(play, monkeypatch):
     assert "kept_feast" not in seen["you"]
     scene = gm.Scene(world, who["party"])
     ask = lambda *args: "JOIN 0"
-    assert feasts.meant(scene, "I join.", ask)[1][2] == f["Do"][1]
+    assert selected(feasts, scene, "I join.", ask)[1][2] == f["Do"][1]
     with world.saving():
         world.set("clock", (day + f["days"]) * DAY)
         assert f["After"] in feasts.page(scene) and sagas.prices(scene)("old clothes", 5) == 5
         world.set("clock", (day + feasts.YEAR) * DAY)
-        assert feasts.meant(scene, "I join.", ask)[1][2] == f["Do"][0]
+        assert selected(feasts, scene, "I join.", ask)[1][2] == f["Do"][0]
 
 
 def test_a_master_shows_a_hand(play, monkeypatch):

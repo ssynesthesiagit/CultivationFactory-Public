@@ -5,7 +5,7 @@ from types import SimpleNamespace
 
 from story import atlas, families, games, gm, lives, mortal, powers, purse, sagas, walkers, webs
 from story.world import DAY
-from tests.story_play import disciple, play
+from tests.story_play import selected, disciple, play
 
 
 SLEEVE = "The Dry Sleeve"
@@ -32,9 +32,9 @@ def test_living_on_three_days_pay(play, monkeypatch):
     step = life["steps"][0]
     number = _number(scene, SLEEVE)
     monkeypatch.setattr(lives, "Random", lambda seed: SimpleNamespace(randrange=lambda n: 0, choice=lambda rows: rows[0]))
-    assert not lives.meant(scene, "I nap.", lambda *_: 1 / 0)
+    assert not selected(lives, scene, "I nap.", lambda *_: 1 / 0)
     for words in ("I ask a senior pupil where a beginner should start.", "I ask if the job pays.", "I work on my balance.", "How do I join?"):
-        assert not lives.meant(scene, words, None)
+        assert not selected(lives, scene, words, None)
     seen = play.act(who, f"LIFE {number} JOIN", "She nods.", "TIME | 2 hours", text="I want to join and take the umbrella.")
     assert not seen["you"]["level"] and step["name"] in seen["livelihood"][0]["line"]
     assert "lives" not in seen["you"] and life["True"] not in json.dumps(seen, ensure_ascii=False)
@@ -80,36 +80,36 @@ def test_two_workers_one_land(play, monkeypatch):
             scene.actor = one
             lives.act(scene, [], (title, "JOIN", ""))
             lives.act(scene, [], (title, "WORK", ""))
-            assert not lives.meant(scene, "I decide.", lambda *_: "LIFE 1 END 1")
+            assert not selected(lives, scene, "I decide.", lambda *_: "LIFE 1 END 1")
         a, b = [one["data"]["lives"][title] for one in scene.living]
         assert world.named(ally, "person")["id"] == a["people"]["Ally"]
         assert a["people"] == b["people"] and a["task"] != b["task"]
-        assert not lives.meant(scene, "I join.", lambda *_: "LIFE 3 JOIN")
-        assert not lives.meant(scene, "I join.", lambda *_: "LIFE 1 JOIN")
-        lives.act(scene, [], lives.meant(scene, "I take the job at the dairy.", lambda *_: "LIFE 2 JOIN")[1])
+        assert not selected(lives, scene, "I join.", lambda *_: "LIFE 3 JOIN")
+        assert not selected(lives, scene, "I join.", lambda *_: "LIFE 1 JOIN")
+        lives.act(scene, [], selected(lives, scene, "I take the job at the dairy.", lambda *_: "LIFE 2 JOIN")[1])
         other = scene.actor["data"]["lives"][second]
         assert lives.resident(scene, dairy["people"]["Ally"][0])["id"] == other["people"]["Ally"] != b["people"]["Ally"]
         b.pop("task")
         rows = lives.view(scene)
         assert len(rows) == 2 and title in rows[0]["work"] and second in rows[1]["work"]
-        lives.act(scene, [], lives.meant(scene, rows[1]["work"], lambda *_: "LIFE 2 WORK")[1])
+        lives.act(scene, [], selected(lives, scene, rows[1]["work"], lambda *_: "LIFE 2 WORK")[1])
         assert "task" in other and "task" not in b and not lives.view(scene)[1]["work"]
-        assert not lives.meant(scene, "I try.", lambda *_: "LIFE 1 DO STR fair plain")
+        assert not selected(lives, scene, "I try.", lambda *_: "LIFE 1 DO STR fair plain")
         world.set("clock", world.now + 7 * DAY)
-        lives.act(scene, [], lives.meant(scene, "I decide.", lambda *_: "LIFE 2 OWN 1 | The cheese goes home.")[1])
+        lives.act(scene, [], selected(lives, scene, "I decide.", lambda *_: "LIFE 2 OWN 1 | The cheese goes home.")[1])
         assert other["count"] == 1 and not b["count"] and other["last"] > b["last"]
         assert lives._case(world, life, b) and not lives._case(world, dairy, other)
         for state, trade in ((a, life), (b, life), (other, dairy)):
             state.update(rank=len(trade["steps"]) - 1, count=trade["steps"][-1]["count"])
         deed, effect = life["ends"][0]
-        lives.act(scene, [], lives.meant(scene, deed, lambda *_: "LIFE 1 END 1")[1])
-        assert lives.meant(scene, dairy["ends"][1][0], lambda *_: "LIFE 2 END 2")
+        lives.act(scene, [], selected(lives, scene, deed, lambda *_: "LIFE 1 END 1")[1])
+        assert selected(lives, scene, dairy["ends"][1][0], lambda *_: "LIFE 2 END 2")
         assert lives.falls(scene, dairy["steps"][-1]["Falls"], lambda _, prompt, shape: "YES" if second in prompt else "NO")
         assert other["rank"] == len(dairy["steps"]) - 2 and b["rank"] == len(life["steps"]) - 1
         scene.place = world.thing(powers._place(world, "ladder", "Shiqiao"))
         assert [row["work"] for row in lives.view(scene) if dairy["title"] in row["line"]] == [""] and dairy["True"] not in lives.page(scene)
         scene.actor = scene.living[0]
-        assert deed in lives.page(scene) and not lives.meant(scene, deed, lambda *_: "LIFE 1 END 2")
+        assert deed in lives.page(scene) and not selected(lives, scene, deed, lambda *_: "LIFE 1 END 2")
         assert effect.split(" ; ")[0].split(" | ")[-1] in str(world.sagas["customs"])
 
 
@@ -125,9 +125,9 @@ def test_cases_lapse_and_posts_are_lost(play, monkeypatch):
         assert not lives._case(world, life, state)
         world.set("clock", world.now + 7 * DAY)
         case = lives._case(world, life, state)
-        assert case["text"] in lives.page(scene) and not lives.meant(scene, "I decide.", lambda *_: f"LIFE {number} CASE 42")
+        assert case["text"] in lives.page(scene) and not selected(lives, scene, "I decide.", lambda *_: f"LIFE {number} CASE 42")
         own = f"LIFE {number} OWN 1 | They go home together."
-        lives.act(scene, [], lives.meant(scene, "I decide to take both home.", lambda *_: own)[1])
+        lives.act(scene, [], selected(lives, scene, "I decide to take both home.", lambda *_: own)[1])
         assert not lives._case(world, life, state) and state["count"] == 1
         world.set("clock", world.now + 15 * DAY)
         assert lives._case(world, life, state) != case
@@ -173,7 +173,7 @@ def test_every_living_has_towns_work_and_decisions(play, monkeypatch):
                 scene.place = world.thing(powers._place(world, land, town))
                 assert families.town(scene) == town
                 number = _number(scene, title)
-                reply = lives.meant(scene, "I join.", lambda *_: f"LIFE {number} JOIN")
+                reply = selected(lives, scene, "I join.", lambda *_: f"LIFE {number} JOIN")
                 assert reply[1][0] == title
             lives.act(scene, [], reply[1])
             state = scene.actor["data"]["lives"][title]
@@ -184,10 +184,10 @@ def test_every_living_has_towns_work_and_decisions(play, monkeypatch):
                 assert state["rank"] == rank and step["May"] in lives.page(scene)
                 for i, (task, ability, good, bad, gain) in enumerate(step["tasks"]):
                     state.update(rank=rank, count=step["count"])
-                    job = lives.meant(scene, "I go to work.", lambda *_: f"LIFE {number} WORK")
+                    job = selected(lives, scene, "I go to work.", lambda *_: f"LIFE {number} WORK")
                     assert task in lives.act(scene, [], job[1])[1]
                     assert ability in mortal.ABILITIES and task.partition(". ")[0] in lives.view(scene)[0]["line"]
-                    answer = lives.meant(scene, task, lambda *_: f"LIFE {number} DO {ability} fair plain")
+                    answer = selected(lives, scene, task, lambda *_: f"LIFE {number} DO {ability} fair plain")
                     roll, result = lives.act(scene, [], answer[1])
                     assert roll["passed"] and good in result
                 for turn, case in enumerate(step["cases"]):
@@ -195,7 +195,7 @@ def test_every_living_has_towns_work_and_decisions(play, monkeypatch):
                         state.update(rank=rank, count=step["count"], since=world.now - 7 * DAY - turn * purse.SEASON, answered=-1)
                         assert lives._case(world, life, state) == case
                         _towns(effect)
-                        reply = lives.meant(scene, "I decide. " + way, lambda *_: f"LIFE {number} CASE {i}")
+                        reply = selected(lives, scene, "I decide. " + way, lambda *_: f"LIFE {number} CASE {i}")
                         assert effect in lives.act(scene, [], reply[1])[1]
                         assert state["count"] == max(0, step["count"] + gain)
                 if rank + 1 < len(life["steps"]):
@@ -205,7 +205,7 @@ def test_every_living_has_towns_work_and_decisions(play, monkeypatch):
             assert len(lives._ends(world, life, state)) == 2
             for i, (deed, effect) in enumerate(life["ends"], 1):
                 _towns(effect)
-                assert lives.meant(scene, deed, lambda *_: f"LIFE {number} END {i}")
+                assert selected(lives, scene, deed, lambda *_: f"LIFE {number} END {i}")
                 lives._effect(scene, title, effect)
             del scene.actor["data"]["lives"][title]
     assert {life["Land"] for life in lives.every().values()} == set(mortal.LANDS)

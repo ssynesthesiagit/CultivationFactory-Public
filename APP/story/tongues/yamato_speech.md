@@ -134,12 +134,12 @@ A reader and a tailor | The groom wants his first voyage mark visible at supper.
 Two cousins | Their aunt has entered the lifting match under her maiden name. Bet before she arrives.
 A drummer and his pupil | The dancers follow the cook's chopping through the wall. Ask him to slow down.
 Two children | The prize kite has caught on the low castle roof above the plum stall.
-A pawn clerk and a retainer | The steel comes out of pawn for one hour at dawn for inspection.
+A pawn clerk and a retainer | The blade has a nick shaped like a rabbit. You can tell it from the others by touch.
 Two readers | The old woman's paid cut shows clearly under a lamp held sideways.
 A ferryman and a potter | Empty kiln boats take passengers back for a handful of charcoal.
 Two hall pupils | The travelling master teaches anyone who sweeps the yard before sunrise.
-A mason and a guard | The work gate admits helpers with a stone basket until dusk.
-Two inn hands | The clerk downstairs buys unused ferry tokens at full price tonight.
+A mason and a guard | The fellow carrying the empty basket took three tries to get it through the gate.
+Two inn hands | The clerk downstairs keeps a ferry token from every island his daughter has visited.
 A shrine keeper and his niece | The missing bell rope was sold as ship's cord. The buyer sails tomorrow.
 Two charcoal burners | The upper path is clear again as far as the hot pools.
 A sword polisher and a maid | The house will pay to get a family blade back before the gifts are opened.

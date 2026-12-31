@@ -2,7 +2,7 @@
 import json
 from story import atlas, gm, lessons, manuals, mortal, papers, tongues, webs, writing
 from story.world import DAY, HOUR
-from tests.story_play import disciple, play
+from tests.story_play import selected, disciple, play
 
 
 def _scene(world, who):
@@ -33,7 +33,7 @@ def test_in_passing_only_at_dawn(play, monkeypatch):
     assert "no hint" in line and name not in line and row["Closer"] not in line
     scene = _scene(world, who)
     assert name in scene.actor["data"]["noticed"] and "noticed" not in scene.party["data"]
-    assert not lessons.meant(scene, "I practise my stance.", None)
+    assert not selected(lessons, scene, "I practise my stance.", None)
     with world.saving():
         world.set("clock", 7 * DAY + 5 * HOUR)
         assert not lessons.page(scene, False, True)
@@ -69,7 +69,7 @@ def test_a_strangers_bundle_goes_home_only_once(play, monkeypatch):
     assert row["what"] in [m["what"] for m in seen["you"]["mulls"]]
     visitor = _scene(world, other)
     assert row["After"] in lessons.page(visitor, False, False)[0]
-    assert not lessons.meant(visitor, "I help.", lambda *_: "LOOK 0")
+    assert not selected(lessons, visitor, "I help.", lambda *_: "LOOK 0")
 
 
 def test_a_movement_waits_for_the_body(play, monkeypatch):

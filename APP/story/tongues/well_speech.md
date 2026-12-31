@@ -147,7 +147,7 @@ Two witnesses | The woman who knows the dead man's walk is selling dates until d
 A tanner and a boy | The painted hide shows a second spring inside the fold.
 Two guards at lunch | The west gate stays shaded an hour longer. Take the fever cart that way.
 A water buyer and a smith | The seller's copper measure has a raised bottom. Borrow the smith's cup.
-Two travellers | The inn takes watch duty instead of coin tonight if you bring your own wax.
+Two travellers | The night watch at the inn left a thumbprint in every candle. He says it helps him count.
 A sentry and a keeper | A voice beyond the glass is calling each guard by the name used at home.
 Two bearers | The bridge is too narrow for a pair. Stop the file before the bend.
 A child and a healer | The spare wax has melted into the stove. Half the camp has bare ears tonight.

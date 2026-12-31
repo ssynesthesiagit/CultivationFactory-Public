@@ -142,7 +142,7 @@ A clerk and his aunt | The missing household entry is under the previous tenant'
 Two gamblers | The banker pays out at the back window before the lamps are lit.
 A healer and a boatman | The free clinic has moved onto a barge with a white awning.
 Two tow hands | The broken towpath ends at a plank behind the vinegar shop.
-A broker and a widow | The pawnshop will take interest alone until tomorrow's auction.
+A broker and a widow | The pawnbroker took his own coat out of the window when he saw her coming.
 Two night watchmen | The bridge clerk saw who dropped the red purse. His shift ends at midnight.
 A shop boy and a mason | The cellar stays dry at high water. There's room for six chests tonight.
 Two letter carriers | Undelivered paper cranes gather under the post house eaves at sundown.

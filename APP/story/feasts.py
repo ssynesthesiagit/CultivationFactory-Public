@@ -8,7 +8,6 @@ from . import atlas, houses, lessons, mortal, sagas
 from .world import DAY, plain
 
 YEAR = atlas.YEAR * atlas.SEASON
-JUDGE = """Is the player joining in one of these customs? JOIN and its number to take part, HOW and its number if they actually describe how they do it, NO otherwise. Asking about a custom is not joining in."""
 
 
 def fields(rows, *many):
@@ -128,13 +127,15 @@ def page(scene):
     return "\n".join(lines)
 
 
-def meant(scene, words, ask):
+def entries(scene, words):
+    from .nearby import Entry
     land, town, day = scene.land["key"], sagas._town(scene), scene.world.now // DAY
     if re.search(r"\b(when|which day|what day|calendar|date|feasts|festivals)\b", words, re.I):
         asked = [f for f in every().values() if plain(f["name"]) in plain(words)]
         if asked or re.search(r"\b(feasts?|festivals?|holidays?)\b", words, re.I):
             if dates := asked or local(land, town):
-                return "feast", (dates,)
+                yield Entry("feast", "Look up the festival date", value=(dates,), code="DATE")
+                return
     data, choices = scene.actor["data"], []
     for f, year, phase in near(land, town, day):
         for deed in f["Do"]:
@@ -143,10 +144,9 @@ def meant(scene, words, ask):
     joined = any(data.get("joining") == [name, year, deed[0]] for name, year, deed in choices)
     if choices and (joined or re.search(r"\b(join|enter|take part|help|try|volunteer)\b", words, re.I)
                     or lessons._nouns(words) & lessons._nouns(" ".join(d[0] for _, _, d in choices))):
-        lines = [f"{i}. {d[0]}" for i, (_, _, d) in enumerate(choices)]
-        reply = ask(JUDGE, "\n".join([*lines, scene.last, "Player: " + words]), 'root ::= "NO" | ("JOIN " | "HOW ") [0-9]+')
-        if (m := re.match(r"(JOIN|HOW) (\d+)\b", reply)) and int(m[2]) < len(choices):
-            return "feast", (*choices[int(m[2])], m[1])
+        for i, (name, year, deed) in enumerate(choices):
+            for verb, what in (("JOIN", "join"), ("HOW", "describe how I do it")):
+                yield Entry("feast", deed[0], terms=f"{name}, {what}", code=f"{verb} {i}", value=(name, year, deed, verb))
 
 
 def act(scene, marks, choice):

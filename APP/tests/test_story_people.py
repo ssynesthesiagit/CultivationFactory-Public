@@ -391,6 +391,8 @@ def test_what_the_powerful_do_is_seen_by_nobody_who_does_not_look_and_changes_wh
     data, clues = one["data"], one["data"]["clues"]
     assert data["town"] == home and "{" not in str(data)[1:] + one["name"] + one["hidden"] and seen()["schemes"] == [] and said(data["signs"][0])["reach"] == "town" and data["signs"][1] not in one["about"]
     assert one["hidden"] in powers.page(scene()) and "knows nothing of it." in powers.page(scene()) and one["hidden"] not in str(seen())
+    # A single shared word must not turn an ordinary question into hours of investigation.
+    assert not powers.follows("I ask what work earns money.", "The lost cart", "A cart full of money has vanished.")
     assert not powers.meant(scene(), "I sit down and drink my tea") and f"Look into {one['name']}" in powers.meant(scene(), f"I ask somebody about this: {data['signs'][0]}")
     for number, (place, clue) in enumerate(clues):
         with world.saving():

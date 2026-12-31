@@ -241,21 +241,16 @@ def page(scene):
     return " ".join(f"Strangers here may have read {title} and learned how {author} fights. {style}" for title, author, style in sold.values())
 
 
-def meant(scene, words, ask):
-    """The same page, with the first use of the art unless another was named."""
-    if not re.search(r"\b(write down|write up|record|put (?:down|in writing)|write .+ (?:in|into|down))\b", words, re.I) or not scene.actor["body"]["level"]:
-        return
-    one, said = scene.actor, words.lower()
-    choices = offers(one)
-    named = [row for row in choices if row["name"].lower() in said]
-    if not named:
-        picked = ask("Which art does the player write down? Answer with its exact name or NOTHING for another deed.",
-                     f"Arts: {', '.join(row['name'] for row in choices)}\nPlayer: {words}\nAnswer:",
-                     "root ::= " + " | ".join(json.dumps(name) for name in ["NOTHING", *(row["name"] for row in choices)]))
-        named = [row for row in choices if row["name"] == picked]
-    if not named:
-        return
-    base, built = max(named, key=lambda row: len(row["name"]))["key"], []
+def entries(scene, words):
+    """An art offered for writing uses the same design as one picked on the page."""
+    from .nearby import Entry
+    if scene.actor["body"]["level"] and re.search(r"\b(write down|write up|record|put (?:down|in writing)|write .+ (?:in|into|down))\b", words, re.I):
+        for row in offers(scene.actor):
+            yield Entry("scribe", row["name"], terms="write this art down", value=lambda _, key=row["key"]: draft(scene, words, key))
+
+
+def draft(scene, words, base):
+    one, said, built = scene.actor, words.lower(), []
     while True:
         choice = offers(one, base, built)
         if not (talent := next((row for row in choice["more"] if row["name"].lower() in said), None)):
@@ -267,4 +262,4 @@ def meant(scene, words, ask):
     title = re.search(r"""(?:book (?:named|called)|(?:in|into) (?:my |the )?book) ["“]([^"”]+)["”]""", words, re.I)
     if not book and not title and "new book" not in said:
         book = next((row for row in books if row["pages"] < 8), None)
-    return "scribe", json.dumps({"item": book and book["id"], "title": title[1] if title else "", "base": base, "with": built, **use})
+    return json.dumps({"item": book and book["id"], "title": title[1] if title else "", "base": base, "with": built, **use})

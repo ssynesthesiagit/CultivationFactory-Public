@@ -98,15 +98,6 @@ def silent(row: dict, problem: OSError) -> str:
     return f"{row['name']} is not answering. {why} You can also choose another game master."
 
 
-def ahead(row: dict, system: str, page: str) -> None:
-    """Let a local model read the page the next question begins with, so that the next answer starts at once."""
-    if local(row):
-        server, options, page = row["url"].removesuffix("/v1"), row.get("options", {}), page.rstrip()  # Sundance is given no empty lines at the end
-        send = lambda path, body: json.load(urlopen(Request(server + path, json.dumps(body).encode(), {"Content-Type": "application/json"}), timeout=60))
-        whole = send("/apply-template", {"messages": [{"role": "system", "content": system}, {"role": "user", "content": page}], **options})["prompt"]
-        send("/completion", {"prompt": whole[:whole.index(page) + len(page)], "n_predict": 0})
-
-
 def embed(texts: list[str], patience: float) -> list[list[float]]:
     """What each text means, as a list of numbers of length one."""
     request = Request("http://127.0.0.1:8188/v1/embeddings", json.dumps({"input": texts}).encode(), {"Content-Type": "application/json"})

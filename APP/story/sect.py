@@ -512,12 +512,6 @@ def page(scene) -> str:
     out = [PAGE.format(name=name, sect=scene.land["sect"], rank=rank(one)["name"], rights=rank(one)["rights"])]
     if master := _master(scene.world, one):
         out.append(f"Their master is {master['name']}, who works at {_own(one, master['name'])['place']} and forbids a pupil this: {_own(one, master['name'])['forbids']}")
-    if teacher := courses.afternoon(scene):
-        out.append(f"This afternoon {teacher} teaches at {_own(one, teacher)['place']}.")
-    for this in (tests(scene) | asks(scene)).values():
-        out.append(f"{'Whenever they like, they may be tried for the next rank' if this['own'] == 'rank' else this['what'] + ' has asked something of them'}: {this['title']}, at {this['place']}.")
-    if has["called"]:
-        out.append(f"{name} has been called before {_judge(scene, one)}, at {_here(scene)}, and has {max(1, has['called'] - scene.world.now // DAY)} days left to come. It is about this: {_what(has)}.")
     return "\n".join(filter(None, (" ".join(out), _circles(scene))))
 
 
@@ -529,17 +523,9 @@ def record(scene) -> str:
     return BREACH.format(law=scene.land["law"].rstrip("."), who=f"the {scene.land['tribe']}, or {master['name']}" if master else f"the {scene.land['tribe']}", name=one["name"], or_=f"; or did what {master['name']} forbids a pupil: {_own(one, master['name'])['forbids'].rstrip('.')}" if master else "")
 
 
-def meant(scene, words: str) -> dict[str, tuple[str, str, str]]:
-    """What the player's own words can mean by all this (standing.meant)."""
-    if not home(scene):
-        return {}
-    from . import roads  # it reads this module while it loads
+def meant(scene) -> dict[str, tuple[str, str, str]]:
     one, today = scene.actor, scene.world.now // DAY
-    has = of(one)
-    out = {turn["title"]: ("chore", f"{turn['title'] * roads.called(turn['title'], words)} turn duty chore work", f"pays {_pays(turn)} merit") for turn in roster(scene)}
-    out |= {row["about"]: ("homework", f"{row['name']} {row['about']} homework assignment", f"work set by {row['name']}") for row in courses.due(one) if not row["done"]}
-    out |= {title: ("errand", f"{title} {test['place']} test rank raised {test['what']}", f"the test for {test['what']}") for title, test in tests(scene).items()}
-    out |= {title: ("errand", f"{title} {ask['place']} {ask['what']} asks", f"for {ask['what']}") for title, ask in asks(scene).items()}
+    has, out = of(one), {}
     out |= {f"Ask {master['name']} to take you as a pupil": ("pupil", f"{master['name']} pupil master teach apprentice", "a roll") for master in masters(scene) if _free(scene, master)}
     if today >= has["asked"]:
         out |= {f"Petition for {what}": ("petition", f"petition {what}", "an hour") for what in ASKED}

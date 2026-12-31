@@ -130,7 +130,7 @@ A lookout and a runner | The master pays for news of a missing white skiff. Its 
 Two night haulers | The gang needs a strong back for one lift tonight and pays a full shift.
 A toll clerk and a tea seller | The inspector left his list of seized goods in the shop. Owners can claim them at dawn with a receipt.
 Two dredgers | The lost medicine chest is wedged above the mud line. Bring a hook before they fill the lock.
-A skipper and a washerwoman | The dry loft over the rope shop has six beds free tonight. Knock from the towpath.
+A skipper and a washerwoman | The loft above the rope shop smells of tar. I can smell it on your shirts from here.
 Two apprentices | The old lock master will show how to free a jammed beam at first light for a jar of wine.
 Two pin setters | The upper gate pin has worked up a hand's width. The next load is a stone barge.
 A runner and a lookout | The green caps want a traveller carrying a split bamboo case. They have both landings covered.

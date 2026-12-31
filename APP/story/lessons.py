@@ -9,10 +9,6 @@ from .world import DAY, HOUR
 OUT = {"road", "wild", "water", "forbidden"}
 COMMON = set("that this with them they from what when where then have your into over there their about some will look back down just like here want would could around take make more goes tell asks away before after hand hands ".split())
 FOLLOW = re.compile(r"\b(ask about|look closer|(ask|approach|follow|greet|help|speak to|talk to|go over to) (him|her|them|it))\b", re.I)
-JUDGE = """Does the player attend to one of these sights? Answer NO for an unrelated deed or just passing by.
-Answer LOOK and its number for staying, asking about it, looking closer, trying or helping there.
-Only where a Way is given, accept any deed that meets it in spirit. Answer DO and its number, the ability the deed uses,
-the hours it takes (24 per day), and 17 for a terrible ordeal or 13 otherwise. Never require particular words."""
 
 
 @lru_cache(1)
@@ -100,7 +96,8 @@ def _nouns(text):
     return set(re.findall(r"[a-z]{4,}", text.lower())) - COMMON
 
 
-def meant(scene, words, ask):
+def entries(scene, words):
+    from .nearby import Entry
     data, world = scene.actor["data"], scene.world
     if not data.get("noticed"):
         return
@@ -114,20 +111,14 @@ def meant(scene, words, ask):
                 fresh or said & _nouns(row["See"] + " " + row["Closer"])):
             choices.append(name)
         fresh = False
-    if not choices:
-        return
-    sights = []
     for i, name in enumerate(choices):
         row = every()[name]
-        more = f" {row['Closer']} Way: {row['Way']}" if name in data.get("closer", ()) else ""
-        sights.append(f"{i}: {row['See']}{more}")
-    numbers = " | ".join(f'"{i}"' for i in range(len(choices)))
-    skills = " | ".join(f'"{s}"' for s in mortal.ABILITIES)
-    shape = f'root ::= "NO" | "LOOK " n | "DO " n " " ({skills}) " " [1-9] [0-9]? [0-9]? (" 13" | " 17")\nn ::= {numbers}'
-    answer = ask(JUDGE, "\n".join([*sights, f"Last: {scene.last}", f"Player: {words}", "Answer:"]), shape)
-    if answer != "NO":
-        _, index, *cost = answer.split()
-        return "attend", (choices[int(index)], cost)
+        yield Entry("attend", row["See"], code=f"LOOK {i}", value=(name, []))
+        if name in data.get("closer", ()):
+            skills = " | ".join(f'"{s}"' for s in mortal.ABILITIES)
+            yield Entry("attend", row["Closer"] + " " + row["Way"], terms="add ability, hours, difficulty 13 or 17",
+                        code=f"DO {i}", args=f' " " ({skills}) " " [1-9] [0-9]? [0-9]? (" 13" | " 17")',
+                        value=lambda extra, name=name: (name, extra.split()))
 
 
 def receive(scene, name, marks):

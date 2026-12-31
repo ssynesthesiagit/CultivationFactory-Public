@@ -9,11 +9,6 @@ from .world import DAY, named
 
 HERE = manuals.HERE
 
-JUDGE = """Which one of these things does the player actually do? NO if none. Answer the verb and number shown.
-READ reads it, CLOSE examines its making or small details, COPY transcribes it, SELL sells it, GIVE hands it to the named person, LOSE discards it.
-For GIVE, match the recipient the player specifies. If a named recipient isn't listed, answer NO.
-Use the last passage to resolve pronouns, never to substitute another person.
-END only for doing what the description asks in substance, never for speculation or mentioning it."""
 SPOTS = dict(library="librar|shel[fv]", stall="stall|market|counter", inn=r"\binn\b|lodging", house="house|kitchen",
              office="office|clerk|registry", temple="temple|shrine", grave="grave|tomb", body=r"corpse|\bbody\b|the dead",
              wreck="wreck|flotsam", wall="wall|posters?|notice")
@@ -130,7 +125,8 @@ def matters(scene, words):
     return ""
 
 
-def meant(scene, words, ask):
+def entries(scene, words):
+    from .nearby import Entry
     world, one, cases, lines = scene.world, scene.actor, {}, []
     said = lessons._nouns(words)
 
@@ -162,11 +158,9 @@ def meant(scene, words, ask):
             for other in [*scene.people(), *scene.living]:
                 if other != one and named(other["name"], words + " " + scene.last):
                     offer(["GIVE"], (p, item, other), desc + " to " + other["name"])
-    if cases:
-        shape = "root ::= " + " | ".join(f'"{key}"' for key in ["NO", *cases])
-        reply = ask(JUDGE, "\n".join([*lines, "Last: " + scene.last, "Player: " + words, "Answer:"]), shape)
-        if (m := re.match(r"[A-Z]+ \d+\b", reply)) and m[0] in cases:
-            return "paper", (m[0].split()[0], *cases[m[0]])
+    for code, (p, item, other) in cases.items():
+        verb, i = code.split()
+        yield Entry("paper", lines[int(i)].partition(": ")[2], terms={"CLOSE": "examine how it is made", "LOSE": "discard it"}.get(verb, ""), code=code, value=(verb, p, item, other))
 
 
 def finish(scene, marks, p):

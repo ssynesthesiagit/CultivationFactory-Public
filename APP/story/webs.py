@@ -9,11 +9,8 @@ from . import atlas, cargo, dao, families, great, lessons, mortal, powers, purse
 from .world import DAY, GONE, plain
 
 SHELF = Path(__file__).with_name("webs")
-JUDGE = """Does the player follow up a sight or seek out this person? Answer MEET and the number.
-Only for help expressly requested and within what they do, answer HELP, number, service word and optionally | subject | destination.
-Use exact names. For carry give the item name or Letter: followed by its text, then | recipient or town.
-For buy name the good they actually supply, for sell the item, for find the name, for mend the hurt, for papers the alias.
-For anything else answer NO. Never read a request into a passing mention."""
+NEEDS = {"carry": "add | item, or Letter: and its text | recipient or town", "buy": "add | the good they supply", "sell": "add | the item",
+         "find": "add | the name", "mend": "add | the hurt", "papers": "add | the alias"}
 DEED = """Which numbered condition did this character actually fulfil in this passage? Judge deeds, never intentions,
 plans, a mere mention, hearsay or the actions of another. Answer YES and its number, or NO."""
 TELLS = r"betray|sell|sold|tell|told|report|denounce|inform|reveal|give .*(up|away)|names?\b"  # without one of these words nobody is sold out
@@ -161,7 +158,8 @@ def _near(words, about, much):
     return len(lessons._nouns(words) & lessons._nouns(" ".join(about))) >= much
 
 
-def meant(scene, words, ask):
+def entries(scene, words):
+    from .nearby import Entry
     state = kept(scene.actor)
     if not state.get("seen") and not state.get("trust"):
         return
@@ -177,19 +175,12 @@ def meant(scene, words, ask):
             continue
         lines.append(f"{len(choices)}. {name}: {' '.join(seen)} " + (str(web["Does"]) if trusted else ""))
         choices.append((key, p))
-    if not choices:
-        return
-    items = ", ".join(i["name"] for i in scene.items(scene.actor["id"]))
-    numbers = " | ".join(f'"{i}"' for i in range(len(choices)))
-    helps = [f'"HELP {i} {word}"' for i, (key, _) in enumerate(choices) if key in state.get("trust", []) for word in every()[key]["Does"]]
-    shape = f'root ::= "NO" | "MEET " ({numbers})'
-    if helps:
-        shape += ' | (' + ' | '.join(helps) + r') (" | " [^\n]+)?'
-    reply = ask(JUDGE, "\n".join([*lines, f"Carrying: {items}", f"Last: {scene.last}", f"Player: {words}", "Answer:"]), shape)
-    if (said := re.match(r"(?:MEET|HELP) (\d+) ?(\w*)", reply)) and int(said[1]) < len(choices):  # not every storyteller keeps to the shape, and only a friend gets help
-        key, p = choices[int(said[1])]
-        service = said[2] if key in state.get("trust", []) and said[2] in every()[key]["Does"] else ""
-        return "contact", (key, p, words, service, reply.split(" | ")[1:])
+    for i, (key, p) in enumerate(choices):
+        yield Entry("contact", lines[i], code=f"MEET {i}", value=(key, p, words, "", []))
+        if key in state.get("trust", []):
+            for verb, what in every()[key]["Does"].items():
+                yield Entry("contact", what, who=p["name"], terms=NEEDS.get(verb, ""), code=f"HELP {i} {verb}", args=r' (" | " [^\n]+)?',
+                            value=lambda extra, key=key, p=p, v=verb: (key, p, words, v, extra.removeprefix("| ").split(" | ") if extra else []))
 
 
 def contact(scene, marks, choice):

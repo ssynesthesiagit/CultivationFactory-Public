@@ -474,8 +474,9 @@ def _sides(plot: dict) -> tuple[str, str]:
     return f"Warn the {plot['data']['other'].removeprefix('The ')} about {plot['name']}", f"Offer the {plot['data']['one'].removeprefix('The ')} your help with {plot['name']}"
 
 
-def _words(text: str) -> set[str]:
-    return set(re.findall(r"\w{4,}", text.lower())) - COMMON
+def follows(words, title, about):
+    shared = roads._said(words) & roads._said(about) - COMMON
+    return mysteries.LOOKS.search(words) or roads.called(title, words) or KNOWS.search(words) and len(shared) >= 2
 
 
 def meant(scene, words: str) -> dict[str, tuple[str, str, str]]:
@@ -485,9 +486,9 @@ def meant(scene, words: str) -> dict[str, tuple[str, str, str]]:
         warn, aid = _sides(one)
         if mysteries.found(scene.actor, one) == len(one["data"]["clues"]):
             every |= {warn: ("side", f"warn tell inform {one['data']['other']}", ""), aid: ("side", f"offer help join {one['data']['one']}", "")}
-        elif mysteries.LOOKS.search(words) or roads.called(one["name"], words) or KNOWS.search(words) and _words(words) & _words(one["about"]):
+        elif follows(words, one["name"], one["about"]):
             seen = one["data"]["signs"][:one["data"]["shown"]][::-1]
-            every[f"Look into {one['name']}"] = ("trace", words, max(seen, key=lambda sign: len(_words(words) & _words(sign))).rstrip("."))
+            every[f"Look into {one['name']}"] = ("trace", words, max(seen, key=lambda sign: len(roads._said(words) & roads._said(sign) - COMMON)).rstrip("."))
     return every
 
 

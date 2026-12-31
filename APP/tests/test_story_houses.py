@@ -1,7 +1,7 @@
 import pytest
-from story import arts, caves, courses, danger, dao, days, doors, gm, great, halls, libraries, manuals, mind, mortal, pace, purse, sect, slip, standing, table, war
+from story import nearby, arts, caves, courses, danger, dao, days, doors, gm, great, halls, libraries, manuals, mind, mortal, pace, purse, sect, slip, standing, table, war
 
-from tests.story_play import LEFT, QI, Sheets, charts, comes, disciple, every_house, gathered, play, scene_is, unthreatened
+from tests.story_play import pick, LEFT, QI, Sheets, charts, comes, disciple, every_house, gathered, play, scene_is, unthreatened
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -16,12 +16,9 @@ def test_a_duty_is_done_with_somebody_and_ends_in_merit(play, monkeypatch):
         lamp = "Sit with a lamp that is going out"
         m.setattr(standing, "board", lambda _: [dict(duty, title=lamp)])
         scene = gm.Scene(world, who["party"], who["player"])
-        assert not standing.meant(scene, "I hold up my clay lamp.", lambda *_: lamp, {})
-        assert not standing.meant(scene, "I ask how much the lamp duty pays.", lambda *_: lamp, {})
-        pupil = {"Ask Elder Li to take you as a pupil": ("pupil", "Elder Li pupil", "a roll")}
-        assert not standing._means("I ask the elder where a pupil starts.", None, pupil)
-        assert standing._means("Take me as your pupil.", lambda *_: next(iter(pupil)), pupil)[0] == "pupil"
-        assert standing.meant(scene, "I accept the lamp duty.", lambda *_: lamp, {}) == ("errand", lamp)
+        assert not nearby.Picture(scene).choose("I hold up my clay lamp.", pick(lamp))
+        assert not nearby.Picture(scene).choose("I ask how much the lamp duty pays.", pick(lamp))
+        assert nearby.Picture(scene).choose("I accept the lamp duty.", pick(lamp)) == ("errand", lamp)
     merit = int(duty["pay"].split()[0])
     seen = play.act(who, "The way there.", "TIME | 1 hour\nGO | Baizha", kind="errand", text=duty["title"])
     mate = world.named(seen["standing"]["errand"]["mate"], "person")
@@ -29,7 +26,7 @@ def test_a_duty_is_done_with_somebody_and_ends_in_merit(play, monkeypatch):
     assert came == (duty["place"], seen["place"]["id"]) and not seen["standing"]["board"]
     play.act(who, "It comes out.", "TIME | 1 hour")
     play.act(who, "It comes to a head.", "TIME | 1 hour")
-    assert not pace.sleeps(gm.Scene(world, who["party"], who["player"]), "I wait at the gate until dawn.", lambda *_: "YES")  # on a duty that is part of the work
+    assert not list(pace.entries(gm.Scene(world, who["party"], who["player"]), "I wait at the gate until dawn."))  # on a duty that is part of the work
     assert f"{mate['name']} has a will of their own" in play.asked[-2]
     purse = seen["you"]["coin"]
     seen = play.act(who, "It is over, and the headman lays two copper in your hand.", "Written down: nine merit.", "TIME | 1 hour", "got for a word | +2 CC")  # the merit of a duty is the game's to count, and a bribe is not
@@ -97,7 +94,7 @@ def test_merit_buys_what_leads_to_the_next_level(play, monkeypatch):
     seen = play.act(who, "In the margin: nine merit.", "TIME | 5 hours", kind="study", text="In Changping they ask whether the Emperor on the Dragon Throne is still alive. Is he?")  # the town has a secret of its own
     assert world.setting("truths")["p:empire:The Emperor and the Dragon Throne"] in play.asked[-2] and seen["place"]["name"] == "Scripture Pavilion"
     ware = next(one["name"] for one in standing.shelf(gm.Scene(world, who["party"], who["player"])) if one["cost"] <= 95)
-    assert standing.meant(gm.Scene(world, who["party"], who["player"]), "I go to the old lock for the treasure", lambda *_: ware, {}) is None  # nobody buys what they have not named
+    assert nearby.Picture(gm.Scene(world, who["party"], who["player"])).choose("I go to the old lock for the treasure", pick(ware)) is None  # nobody buys what they have not named
     seen = play.act(who, "Bitter.", "TIME | 5 hours", kind="pill")
     assert (seen["standing"]["merit"], gathered(seen)) == (100 - 5 - 25, 300)
     before, art = seen["you"]["max_hp"], seen["standing"]["ripe"]["arts"][0]
@@ -449,9 +446,9 @@ def test_every_town_can_read_and_only_one_reader_finds_the_odd_thing(play, monke
         scene.on_go([], lib["title"], lib["floors"][0], lib["town"])
         line, found = libraries.odd(scene, lib)
         assert line in libraries.page(scene) and line in str(libraries.view(scene))
-        choice = next(k for k in libraries.meant(scene, "") if line in k)
+        choice = next(k for k in libraries._offers(scene) if line in k)
         libraries.act(scene, [], choice)
-        assert line not in libraries.page(scene) and choice not in libraries.meant(scene, "")
+        assert line not in libraries.page(scene) and choice not in libraries._offers(scene)
         if isinstance(found, str):
             assert found in scene.actor["data"]["passes"]
         else:

@@ -19,16 +19,6 @@ HERE = Path(__file__).parent
 OFTEN = 1 / 3  # how often a place on no map is one of them
 MOUTH = """{name} has come upon something that is on no map and that nobody has ever spoken of: {title}, a piece of land that lies folded into the ground here. One sees into it as through warm air, and whoever walks towards it comes out behind it and has been nowhere. {about} Before it sits {who}. They found it two days ago, have not got in either, and tell what they have seen since then. Time runs in there by a clock of its own: {clock} Let that show in something that {who} has seen, and explain it nowhere. \
 How one gets in, known to you alone: {entry} Let one small true piece of that show, among other things, in what can be seen here or in what {who} tells, and never say that it matters. Leave nothing out of what else can be seen here, and make it neither milder nor worse. 140 to 200 words, in short paragraphs. Stop with {name}, who is "you", still outside, before they have said or done anything about it."""
-FITS = """There is a place in a story that opens for one thing only, and nobody in the story knows what it is. You read what opens it and what somebody does before it. Do they do it, or what matters in it: YES or NO?
-
-""" + "\n\n".join(f"What opens it: {entry}\nWhat they do: {does}\nAnswer: {answer}" for entry, does, answer in (
-    ("Set a lit lamp on the lowest stair and blow it out.", "I put the lamp down on the last step and blow it out", "YES"),
-    ("Set a lit lamp on the lowest stair and blow it out.", "I light a lamp and hold it up to see more", "NO"),
-    ("Set a lit lamp on the lowest stair and blow it out.", "I sit down on the lowest stair and wait until something happens", "NO"),
-    ("Say aloud what you have never told anybody.", "I tell the air about the brother I left on the ice, which I have told to nobody", "YES"),
-    ("Say aloud what you have never told anybody.", "I say my name aloud, three times", "NO"),
-    ("Walk through with your shoes on the wrong feet.", "I change my left shoe for my right one and walk in", "YES"),
-    ("Walk through with your shoes on the wrong feet.", "I try everything: backwards, barefoot, singing", "NO"))) + "\n"
 
 
 @lru_cache(maxsize=1)
@@ -61,15 +51,6 @@ def _before(scene) -> dict | None:
     """The one that they stand before and cannot get into."""
     road = None if scene.leads or scene.stays else roads.alone(scene).get(scene.place["name"])
     return road if road and roads.shut(road, scene.actor) else None
-
-
-def fits(scene, words: str, ask) -> tuple[str, str] | None:
-    """Whether the player has thought of it themselves, and does it."""
-    if (road := _before(scene)) and ask(FITS, f"What opens it: {road['entry']}\nWhat they do: {words}\nAnswer:", 'root ::= "YES" | "NO"') == "YES":
-        with scene.world.saving():
-            _opens(scene, road)
-        return "errand", road["title"]
-    return None
 
 
 def meant(scene, words: str) -> dict[str, tuple[str, str, str]]:

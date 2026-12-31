@@ -6,7 +6,7 @@ import pytest
 from combat import aspect_versions
 from creation.forging import PIECES
 from creation.ways import Ways
-from story import arts, atlas, beasts, body, calling, cores, creeds, danger, dao, days, delves, eyes, feasts, fight, folds, games, gm, great, ground, heights, hidden, houses, insight, lessons, lives, meets, models, mortal, mysteries, own, pace, papers, pictures, powers, realm, roots, sagas, sect, slip, souls, standing, table, tales, treasures, trial, walkers, walking, webs
+from story import nearby, arts, atlas, beasts, body, calling, cores, creeds, danger, dao, days, delves, eyes, fight, gm, ground, heights, hidden, houses, insight, lives, meets, models, mortal, mysteries, own, pace, pictures, powers, realm, roots, sagas, sect, slip, table, treasures, trial, webs
 
 
 QI = "Qi Cultivation"  # the path that everybody walks here who wakes
@@ -196,21 +196,41 @@ def play(tmp_path, monkeypatch):
             return f"{name} asks who you are." if "ask her who" in words else f"{name} waves."
         if system == calling.PICK and coming != "Way":
             return "\n".join(f"{name} | It is yours." for name in re.findall(r"^(Way of .+?) \(", talk[-1], re.M)[:calling.MANY])
-        for judge, said, otherwise in ((delves.END, "A B C D E", "NONE"), (delves.HOW, "Athletics", "Survival PLAIN"), (trial.BESIDE, "Zou", "NOBODY"), (lives.JUDGE, "LIFE", "NO"), (lives.FALL, "YES", "NO"), (papers.JUDGE, "READ COPY CLOSE GIVE SELL LOSE END", "NO"), (creeds.ARGUE, "ARGUE", "NO"), (creeds.DEED, "YES", "NO"),
-                                       (games.SIT, "PLAY", "NO"), (games.MOVE, "MOVE CHEAT LEAVE", "NO"), (feasts.JUDGE, "JOIN HOW", "NO"), (walkers.JUDGE, "WALK", "NO"), (webs.JUDGE, "MEET HELP", "NO"), (webs.DEED, "YES", "NO"), (webs.NOTE, "I", "I remember the sight."), (lessons.JUDGE, "LOOK DO", "NO"), (heights.MANNER, "MORTAL WEAKER SHOW", "NO"), (pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (fight.ABLE, "YES", "NO"), (realm.JUDGE, "OWNED PAID MET", "TURNED"), (souls.JUDGE, "YES", "NO"), (folds.FITS, "YES", "NO"), (beasts.EASED, "BREAKS SUITS", "NO"), (calling.ANSWERED, "ASK", "ANSWER"), (trial.JUDGE, "THROUGH GAMBLE REST STILL OUT", "THROUGH | strength | I gain another stretch."), (danger.JUDGE, "Athletics Stealth Constitution Persuasion Insight", "NO"), (danger.GETS, "NO YES", "YES"), (gm.PRESENT, "YES", "NO"), (fight.KILLED, "YES", "NO"), (dao.JUDGE, " ".join(dao.WAYS), "NONE"), (dao.HOLDS, "CARRIED", "HOLLOW"), (sect.FITS, "FITS AGAINST", "NEITHER"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
-                                       (treasures.SEARCHES, "THE Old", "NO"), (tales.REACHES, "YES", "NO"), (tales.ATTENDS, "NO", "YES"), (treasures.USED, "Nine-Breath Minor", "NOTHING"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"), (great.BIDS, "BID", "NOTHING"),
-                                       (pace.TAKES_ON, "YES", "NO"), (pace.LEAVES, "YES", "NO"), (pace.STARTS, "BEGINS", "ELSE"), (pace.SLEEPS, "YES", "NO"), (pace.SEEKS, "YES", "NO"), (walking.SETS_OUT, "YES", "NO"), (pace.MEDITATES, "YES", "NO"), (insight.NAMES, "Cold", "Two Stones in the Sleeve"), (cores.GAVE, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
+        for judge, said, otherwise in ((delves.END, "A B C D E", "NONE"), (delves.HOW, "Athletics", "Survival PLAIN"), (trial.BESIDE, "Zou", "NOBODY"), (lives.FALL, "YES", "NO"), (creeds.ARGUE, "ARGUE", "NO"), (creeds.DEED, "YES", "NO"),
+                                       (webs.DEED, "YES", "NO"), (webs.NOTE, "I", "I remember the sight."), (heights.MANNER, "MORTAL WEAKER SHOW", "NO"), (pictures.JUDGE, "PICTURE", "NO"), (fight.JUDGE, "BLOWS", "NO"), (fight.LOOKS, "YES", "NO"), (fight.ABLE, "YES", "NO"), (realm.JUDGE, "OWNED PAID MET", "TURNED"), (beasts.EASED, "BREAKS SUITS", "NO"), (calling.ANSWERED, "ASK", "ANSWER"), (trial.JUDGE, "THROUGH GAMBLE REST STILL OUT", "THROUGH | strength | I gain another stretch."), (danger.JUDGE, "Athletics Stealth Constitution Persuasion Insight", "NO"), (danger.GETS, "NO YES", "YES"), (gm.PRESENT, "YES", "NO"), (fight.KILLED, "YES", "NO"), (dao.JUDGE, " ".join(dao.WAYS), "NONE"), (dao.HOLDS, "CARRIED", "HOLLOW"), (sect.FITS, "FITS AGAINST", "NEITHER"), (gm.RANKED, "new", "mortal"), (roots.JUDGE, "WRONG", "SO"), (roots.NAMESAKE, "ANOTHER", "KIN"),
+                                       (treasures.SEARCHES, "THE Old", "NO"), (gm.DISCOVERY, "FIND OPEN", "NONE"), (treasures.USED, "Nine-Breath Minor", "NOTHING"), (treasures.WHOSE, "now", "now used up | NOBODY" if "burns away" in talk[-1] else "still there | NO"),
+                                       (insight.NAMES, "Cold", "Two Stones in the Sleeve"), (cores.GAVE, "YES", "NO"), (gm.PAID, "paid got nothing", "got for this | +9 CC +9 merit" if "nine merit" in talk[-1].split("Passage:")[-1] else "nothing | 0")):  # a passage with these words must count for nothing where the game has settled the pay, or what was used
             if system == judge and coming not in said.split():
                 return otherwise
-        if system == pace.TURNS_TO:
-            other = talk[-1].removeprefix("Also there: ").partition(",")[0]
-            return other if "I ask her" in talk[-1] or "I wake her." in talk[-1] else "nobody"
-        if system in (delves.STEPS, delves.ENTERS):
-            steps, does = re.split("The (?:steps|caves):\n", talk[-1])[1].split("\nWhat they do: ")
-            return next((line[0] for line in steps.split("\n") if line[3:].removesuffix(" (walked before)").partition(". ")[0] in does), "NONE")
-        if system == standing.TAKES:  # whoever names it takes it
-            things, does = talk[-1].split("\n")[:2]
-            return next((one for thing in things.removeprefix("The things: ").split("; ") if (one := thing.partition(" (")[0]).removesuffix(atlas.WALKS) in does), "NOTHING")
+        if system == nearby.INTENT:
+            if "\nTALK 0:" in talk[-1] and ("I ask her" in talk[-1] or "I wake her." in talk[-1]):
+                return "TALK 0"
+            if coming == "YES" and (friend := re.search(r"\n(APPROACH \d+):", talk[-1])):
+                script.pop(0)
+                return friend[1]
+            if coming and coming.isupper() and coming.isalpha() and re.search(rf"^{coming} \d+", str(script[0])) and f"\n{coming} " in talk[-1]:
+                prompts.append(talk[-1])
+                return script.pop(0)
+            if coming and f'"{coming}"' in _["shape"]:
+                return script.pop(0)
+            if "\nDATE:" in talk[-1]:
+                return "DATE"
+            if coming == "BEGINS" and "\nBEGIN:" in talk[-1]:
+                script.pop(0)
+                return "BEGIN"
+            for command in ("SLEEP", "SIT", "MARCH", "TURN"):
+                if f"\n{command}:" in talk[-1] and coming == "YES":
+                    script.pop(0)
+                    return command
+            does = talk[-1].rpartition("What they do: ")[2].splitlines()[0]
+            for number, label in named_entries(talk[-1]):
+                if label == "Afternoon class" and ("class" in does or "afternoon" in does) and "morning" not in does:
+                    return number
+                if label == "Common morning lesson" and ("morning" in does or "lesson" in does):
+                    return number
+                if label.removesuffix(atlas.WALKS) in does:
+                    return number
+            return "NOTHING"
         if "\nFACES |" in talk[-1] and coming not in ("BEGAN", "PAST", "FACES"):
             raise OSError
         prompts.append("\n".join(talk))
@@ -227,7 +247,6 @@ def play(tmp_path, monkeypatch):
     monkeypatch.setattr(mortal, "chance", random.Random(1))  # the same luck in every run
     monkeypatch.setattr(models, "ask", ask)
     monkeypatch.setattr(table.Table, "write", lambda *_: None)  # background writing has a script of its own
-    monkeypatch.setattr(models, "ahead", lambda *_: None)
     monkeypatch.setattr(table.Table, "_embed", no_embedding)
     monkeypatch.setattr(ground, "laid", lambda place, *_: {"ground": {"place": "meadow", "lights": "few", "name": place["name"]}})
     monkeypatch.setattr(days, "begin", lambda world, land: (world.set("clock", 16 * 60), world.set("lived empire", -1), [world.set(f"great {each}", 9999) for each in mortal.LANDS]))  # the first afternoon, nothing before it, and no land has a great beast
@@ -271,7 +290,7 @@ def play(tmp_path, monkeypatch):
             begun("_turn", "_goes")
             self.game.away.submit(lambda: None).result()  # what is fought where no player is has been fought as well
             with self.game.world.turn:
-                assert not script, f"the turn asked fewer times than expected: {[one['error'] for one in self.game.live.values()]}"
+                assert not script, f"the turn asked fewer times than expected: {[one.get('error') for one in self.game.live.values()]}, left {script[:3]}"
             return out
 
     begun()
@@ -338,3 +357,21 @@ def seed_country(world, seed):
     world.seed, world.country = seed, {}
     world.set("country seed", seed)
     world.set("districts empire", tangles._lay(world, "empire", world.now // 1440))
+
+def selected(source, scene, words, ask):
+    """Exercise one set of entries with the same choices a real turn uses."""
+    return nearby.choose(scene, words, ask, source.entries(scene, words))
+
+def spoken_price(item):
+    """Read the price off the player's shelf in the words the teller should have."""
+    coins = {"GT": "gold", "ST": "silver", "CC": "copper"}
+    words = " ".join(coins.get(part, part) for part in item["cost"]["text"].split())
+    return f"{item['name']} ({words})"
+
+
+def named_entries(question):
+    return re.findall(r"^(\d+): ([^·\n]+?)(?= ·|$)", question, re.M)
+
+
+def pick(name):
+    return lambda _, question, shape: next((code for code, label in named_entries(question) if label == name), "NOTHING")
