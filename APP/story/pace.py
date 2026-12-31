@@ -81,14 +81,13 @@ def entries(scene, words):
         inn = next((name for name, row in inns.near(scene).items() if row["kind"] == "inns" and roads.called(name, words)), "")
         dawn = list(DAWN.finditer(words))
         when = "then" if any(not one["stays"] for one in dawn) else "until" if dawn else ""
-        yield Entry("sleep", "Spend the night", terms=bed, place=inn, value=f"{bed} | {inn} | {when}", code="SLEEP",
-                    direct=bool(re.fullmatch(r"(?:i )?(?:(?:go|head|return)(?: back)? (?:to|for) (?:my |the )?(?:room|bed|bunk|mat|lodgings|dormitory) and )?(?:go to )?sleep(?: (?:until|till) (?:dawn|morning))?", words.strip(" .!"), re.I)))
+        yield Entry("sleep", "Spend the night", terms=bed, place=inn, value=f"{bed} | {inn} | {when}", code="SLEEP")
     if scene.leads and not forbidden.inside(scene):
         return
     work = jungle.practices(scene, scene.actor)
     drill = DRILL.search(words) and not (work or scene.leads or ASKS.search(words) or scene.out)
     if not work and not scene.leads and (drill and not fight.level(scene.actor) or DAILY.search(words)):
-        yield Entry("routine", words, direct=True)
+        yield Entry("routine", "Practise a drill" if drill else "Write a letter or eat a meal", value=words)
         return
     if not drill and not (WORKS if work else SITS).search(words):
         return
@@ -98,7 +97,7 @@ def entries(scene, words):
     turns = max(mulls, key=lambda one: len(about & {*re.findall(r"\w{4,}", one["what"].lower())}), default={"key": ""})
     for wheel, name in (work or {"": "Cultivate or meditate now"}).items():
         yield Entry("cultivate", name, terms=f"{hours} hours", closed="no hours left today" if standing.left(scene.actor) <= 0 else "",
-                    code=wheel or "SIT", direct=bool(drill), value=f"{hours} | {turns['key']}" + (f" |  | {wheel}" if wheel else ""))
+                    code=wheel or "SIT", value=f"{hours} | {turns['key']}" + (f" |  | {wheel}" if wheel else ""))
 
 
 def spar(scene, marks, _):

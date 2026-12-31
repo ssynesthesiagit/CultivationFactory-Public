@@ -285,7 +285,7 @@ def test_sword_practice_leaves_a_question_the_disciple_can_answer_or_let_go(play
     play.act(who, "You set out together.", kind="errand", text=duty["title"])
     second, answers = sit()
     assert scene().leads and nearby.Picture(scene()).choose(answers[0], None) == ("reflect", answers[0])
-    play.act(who, "The sword goes back into its sheath.", text="I answer: I would ask her first.")
+    play.act(who, pick("Answer the question"), "The sword goes back into its sheath.", text="I answer: I would ask her first.")
     assert scene().actor["data"]["calm"] and "reflection" not in scene().actor["data"]
     third, _ = sit()
     assert len({first, second, third}) == 3
@@ -450,10 +450,10 @@ def test_a_keepers_discovery_and_the_price_stay_with_them(play):
     picked = play.act(who, text=f"I pick up {name}.")
     assert world.thing(item)["holder"] == one["id"] and name in picked["lines"][-1]["text"]
     now = world.now
-    seen = play.act(who, "A question stirs.", text=f"I examine {name}.")
+    seen = play.act(who, pick(f"Examine {name}, part 1"), "A question stirs.", text=f"I examine {name}.")
     card = next(row for row in seen["you"]["items"] if row["id"] == item)
     assert tale["layers"][0][2] in card["treasure"] and "one hour" in card["treasure"] and tale["maker"] not in str(seen) and world.now == now
-    seen = play.act(who, "You catch the motion.", text=f"I use {name}, working 1.")
+    seen = play.act(who, pick(f"Use {name}, part 1"), "You catch the motion.", text=f"I use {name}, working 1.")
     assert world.now == now + gm.HOUR and seen["arts"]["lesson"] and tale["title"] not in str(seen)
     assert tale["voice"] not in treasures.text(world.thing(item), one)
 

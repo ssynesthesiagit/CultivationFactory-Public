@@ -4,7 +4,7 @@ from types import SimpleNamespace
 import pytest
 from story import atlas, body, book, calling, danger, dao, forming, gm, heights, insight, manuals, mind, mortal, pace, purse, scars, sect, signs, slip, standing, table, tales, trial
 
-from tests.story_play import LEFT, QI, Sheets, disciple, gathered, play, scene_is, unthreatened, vow
+from tests.story_play import LEFT, QI, Sheets, disciple, gathered, pick, play, scene_is, unthreatened, vow
 
 pytestmark = pytest.mark.filterwarnings("error::pytest.PytestUnhandledThreadExceptionWarning")  # turns are played in a thread
 
@@ -84,7 +84,7 @@ def test_a_place_at_school_for_two_without_a_trial(play, monkeypatch):
     assert "has never yet seen the place" not in play.asked[-3] and bed not in play.asked[-3]
     assert bed in play.asked[-1] and "awakened" not in seen["you"]
     assert all(not world.thing(p["player"])["data"]["house"].get("home") for p in (who, friend))
-    seen = play.act(who, "They show you your bed.", text="I go to my bed.")
+    seen = play.act(who, pick(mat), "They show you your bed.", text="I go to my bed.")
     assert seen["place"]["name"] == mat and f"has never yet seen the place where they will sleep from now on: {mat}" in play.tellings[-1]
     assert world.thing(who["player"])["data"]["house"]["home"]
     other = world.thing(friend["player"])["data"]

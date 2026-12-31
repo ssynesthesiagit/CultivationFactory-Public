@@ -585,21 +585,21 @@ def test_an_inquiry_does_not_accept_work_or_pay_for_a_bed(play):
     who, world = disciple(play, coin=1000)
     scene = gm.Scene(world, who["party"], who["player"])
     shift = sect.roster(scene)[0]["title"]
-    seen = play.act(who, text="I ask what work is available.")
+    seen = play.act(who, pick("List open jobs and their pay"), text="I ask what work is available.")
     assert shift in next(line["text"] for line in reversed(seen["lines"]) if line["kind"] == "gm")
     assert not seen["standing"]["errand"]
     hall = scene.land["standing"]["disciple"]["at"]
     words = "I go to the duty board to see what work is posted."
-    assert nearby.Picture(scene, words).choose(words, None) == ("visit", hall)
+    assert nearby.Picture(scene, words).choose(words, pick(hall)) == ("visit", hall)
     work = next(row.name for row in nearby.Picture(scene).here if row.kind == "chore")
     words = "I take my turn of duty to " + work
     assert nearby.Picture(scene, words).choose(words, pick(work)) == ("chore", work)
-    seen = play.act(who, "Bo points to the list.", text="I go to the duty board to see what work is posted.")
+    seen = play.act(who, pick(hall), "Bo points to the list.", text="I go to the duty board to see what work is posted.")
     duty = seen["standing"]["board"][0]["title"]
     assert any(duty in line["text"] for line in seen["lines"] if line["kind"] == "note")
     assert not seen["standing"]["errand"] and seen["place"]["name"] == hall
     door = inns.lodging(scene)["name"]
-    seen = play.act(who, "A light over the inn door.", text="I walk to an inn at dusk.")
+    seen = play.act(who, pick(door), "A light over the inn door.", text="I walk to an inn at dusk.")
     assert seen["place"]["name"] == door and world.now % gm.DAY == 18 * gm.HOUR
     assert seen["you"]["coin"] == scene.actor["data"]["coin"]
     guest = gm.Scene(world, who["party"], who["player"])
@@ -688,7 +688,7 @@ def test_a_night_at_an_inn_a_shop_and_a_roof_of_ones_own(play, monkeypatch):
     assert "next" not in world.thing(who["player"])["data"]
     pill, sat = next(row["name"] for row in seen["standing"]["shelf"] if row["cost"]["can"]), seen["you"]["sat"]
     cash = act("visit | " + home["name"])["you"]["coin"]
-    seen = play.act(who, "The sale is done.", text=f"I go to {shop['name']}, buy {pill} and then I cultivate for two hours.")
+    seen = play.act(who, "SIT", "The sale is done.", text=f"I go to {shop['name']}, buy {pill} and then I cultivate for two hours.")
     told = play.tellings[-1][play.tellings[-1].rindex("> "):]
     assert told.index("steps into " + shop["name"]) < told.index("bought") < told.index("cultivated for 2 hours")
     assert seen["you"]["sat"] != sat and "next" not in world.thing(who["player"])["data"]
@@ -698,7 +698,7 @@ def test_a_night_at_an_inn_a_shop_and_a_roof_of_ones_own(play, monkeypatch):
     held = view()["you"]
     seen = play.act(who, f"They name the price of {pill}.", text=f"I go to {shop['name']} and buy {pill}, then go home.")  # dear for them now, and they have not heard what it costs
     assert seen["you"]["coin"] == held["coin"] and "has not bought it yet" in play.tellings[-1]
-    seen = play.act(who, "The key turns.", text="I buy it, then go home.")
+    seen = play.act(who, pick(pill), pick(home["name"]), "The key turns.", text="I buy it, then go home.")
     assert seen["you"]["coin"] < held["coin"] and seen["place"]["name"] == home["name"]
     assert "next" not in world.thing(who["player"])["data"]
     new = play.born(land="jambudvipa")  # and somebody who still waits for the trial sells at the counter's price as well

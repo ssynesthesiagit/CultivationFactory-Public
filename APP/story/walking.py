@@ -152,12 +152,12 @@ def entries(scene, words):
     low = re.sub(r"\b(north|south)[ -](east|west)\b", r"\1\2", words.lower())
     if re.search(r"\b(ask|teach|learn)\b.*\b(history|old stones|past of|old ages|ruins)\b", low):
         if any(one["name"] in courses.read(scene.land["house"]) for one in scene.people()):
-            yield Entry("local", "Ask about history", value="history " + words, direct=True)
+            yield Entry("local", "Ask about history", value="history " + words)
             return
     if site := country.here(scene):
         for action, label in offers(scene, site).items():
             if label.lower() in low or action == "help" and re.search(r"\b(help them|take the job|do the work)\b", low):
-                yield Entry("local", label, value=action, direct=True)
+                yield Entry("local", label, value=action, move=label)
                 return
             if (action.startswith("search") and re.search(r"\b(search|look for|follow|examine)\b.*\b(mark|stones?|stairs?|way down|sign)\b", low)
                     or action.startswith("teach") and re.search(r"\b(ask|learn)\b.*\b(marks?|sign|stones?|history)\b", low)):

@@ -3,7 +3,7 @@ import json
 
 from story import atlas, feasts, games, gm, mortal, sagas
 from story.world import DAY, plain
-from tests.story_play import selected, disciple, play, unthreatened
+from tests.story_play import selected, disciple, pick, play, unthreatened
 
 
 def test_the_year_of_the_coats(play, monkeypatch):
@@ -73,7 +73,7 @@ def test_play_across_the_table(play, monkeypatch):
         unthreatened(world, who)
     play.act(who, f"PLAY 0 {stake}", "He waits.", text="I challenge " + world.thing(friend["player"])["name"])
     assert world.thing(friend["player"])["data"]["coin"] == 200
-    seen = play.act(friend, "Two stakes.", text="I accept.")
+    seen = play.act(friend, pick("Answer invitation"), "Two stakes.", text="I accept.")
     assert seen["you"]["coin"] == 200 - stake
     move = next(iter(g["moves"]))
     seen = play.act(who, "A closed hand.", text=move)
@@ -81,7 +81,7 @@ def test_play_across_the_table(play, monkeypatch):
     monkeypatch.setattr(mortal.chance, "randint", lambda a, b: a)
     seen = play.act(friend, "CHEAT", "They see it.", text="I cheat.")
     assert any(g["Cheat"].split(" | ")[2] in p for p in play.asked)
-    play.act(friend, "He gives in.", text="I concede.")
+    play.act(friend, pick("Leave the game"), "He gives in.", text="I concede.")
     assert world.thing(who["player"])["data"]["coin"] == 200 + stake
 
 

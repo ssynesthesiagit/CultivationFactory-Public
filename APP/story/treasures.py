@@ -163,7 +163,7 @@ def trying(scene, words):
         for item in scene.items(scene.actor["id"]):
             if "origin" in item["data"] and (item["name"].casefold() in words.casefold() or spoken(item, words)):
                 order = re.search(r"\b(?:part|step|working) ([123])\b", words, re.I)
-                return "relic", (item, act[1].lower(), int(order[1]) if order else 1)
+                return item, act[1].lower(), int(order[1]) if order else 1
 
 
 def exposed(scene, item, marks):
