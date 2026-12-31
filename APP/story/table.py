@@ -16,7 +16,7 @@ import traceback
 from combat.busy import busy
 from PIL import Image
 
-from . import afar, arena, arts, atlas, bands, beasts, bets, book, calling, cargo, caves, cores, courses, creeds, crossing, danger, dao, days, delves, doors, eyes, families, feasts, fight, folds, forbidden, forming, fresh, friends, games, gm, great, ground, groves, halls, heaven, heights, herbs, hidden, houses, inns, journal, jungle, lanes, lessons, libraries, lives, manuals, meets, models, mortal, mysteries, nearby, own, pace, papers, peoples, pictures, powers, purse, realm, roads, sagas, scars, sect, slip, slips, souls, springs, standing, stones, tales, tongues, treasures, trial, vast, veins, voice, walkers, walking, walls, war, webs, wilds, writing
+from . import afar, arena, arts, atlas, bands, beasts, bets, body, book, calling, cargo, caves, cores, courses, creeds, crossing, danger, dao, days, delves, doors, eyes, families, feasts, fight, folds, forbidden, forming, fresh, friends, games, gm, great, ground, groves, halls, heaven, heights, herbs, hidden, houses, inns, journal, jungle, lanes, lessons, libraries, lives, manuals, meets, models, mortal, mysteries, nearby, own, pace, papers, peoples, pictures, powers, purse, realm, roads, sagas, scars, sect, slip, slips, souls, springs, standing, stones, tales, tongues, treasures, trial, vast, veins, voice, walkers, walking, walls, war, webs, wilds, writing
 from .world import DAY, GONE, HOUR, SPAN, World, clock_label, counted, listed, named, plain, tale
 
 # Turns with something of their own to do in a town, without a spring or a sight on the side
@@ -1166,6 +1166,24 @@ class Table:
         had = {key: one for key, one in self.booked.get(scene.party["id"], {}).items() if not (one.done() and one.exception())}  # what went wrong is tried again
         wanted = ([now["sides"]] if now and "match" not in now else []) + needed + later
         self.booked[scene.party["id"]] = {key: had.get(key) or self._books(scene, sides) for sides in wanted for key in [self._as_they_are(scene, sides)]}
+        if now and "match" not in now and not fight.watched(scene) and self._as_they_are(scene, now["sides"]) not in had:
+            for one in sum(self._people(scene), []):
+                if not body.frame(one):
+                    self.pen.submit(self._token, scene, one, self.made.get(one["id"]))
+
+    def _token(self, scene, one, sheet):
+        """A face for the board, whether the painter or the maker of the sheet finishes first."""
+        table, project = self.world.bodies.table, one["data"].get("project")
+        if project and table.token_urls([project]):
+            return
+        path, look = pictures.portrait(scene, one, self.world.folder / "pictures", self._judge)
+
+        def ready():
+            key = project or sheet.result()["project"]
+            if not table.token_urls([key]):
+                self._on_sheet(key, pictures.face(path, look))
+
+        pictures.paint({"folder": path.parent, "land": scene.land["looks"], "people": [(path, look)]}, None, ready)
 
     def _books(self, scene: gm.Scene, sides: list[list[int]]) -> Future:
         return self._book(scene.land, self.world.thing(scene.place["id"]), [fight.fighters(scene, side) for side in sides], self._how(scene, sides), self.world.now)

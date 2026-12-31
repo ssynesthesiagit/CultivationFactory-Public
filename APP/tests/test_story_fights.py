@@ -14,6 +14,13 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     monkeypatch.setattr(table.Table, "_embed", lambda self, texts, patience=0: [[1.0] + [0.0] * 767] * len(texts))
     who, world = disciple(play, coin=500)
     sheets = play.game.world.bodies
+    from unittest.mock import Mock
+    sheets.table = Mock(token_urls=Mock(return_value={}))
+    del play.game._token
+    judge = play.game._judge
+    monkeypatch.setattr(play.game, "_judge", lambda q, *args: "Tall, in grey." if q == table.pictures.LOOKS else judge(q, *args))
+    table.Image.new("RGB", (128, 192)).save(card := table.io.BytesIO(), "PNG")
+    monkeypatch.setattr(table.pictures, "paint_scene", lambda words, people, done, **size: done(card.getvalue()))
     play.stage(who, ("PERSON", "Kuang Ren", "a tall disciple, twenty-two", "", "here"))
     blows = ("Kuang Ren | you | blood", "Kuang Ren swings at you.")
     my, yard = world.thing(who["player"])["name"], "Disciples' Terrace"
@@ -22,6 +29,8 @@ def test_blows_are_fought_by_the_game_and_what_they_leave_is_settled(play, monke
     assert "FIGHT | who" not in play.asked[-1] and (seen["fight"]["sides"][0], seen["fight"]["mine"], seen["fight"]["match"]) == ("Kuang Ren, level 2", 1, None)
     seen = play.act(who, kind="fight", text="board")  # the player fights it themselves, and nothing is told before it is over
     assert sheets.fights == [(["Kuang Ren"], [my], yard, by_hand) for by_hand in (False, True)] and (seen["fight"]["match"], sheets.how["light"]) == ("MATCH-2", "pitch dark")
+    play.game.pen.submit(lambda: None).result()
+    assert all({call.args[0] for call in save.call_args_list} == {my, "Kuang Ren"} for save in (sheets.table.save_token, sheets.table.save_picture))
     day, night = (ground.now(world.named(yard, "place"), mortal.region("empire"), hour * 60)["plan"] for hour in (12, 23))  # the place keeps its ground
     assert (day["place"], day["time"], day["lights"], night["place"], night["time"], night["lights"]) == ("meadow", "day", "few", "meadow", "night", "many")
     ren, pill = world.named("Kuang Ren", "person"), {"kind": "consumable", "item_name": "Nine-Breath Recovery Pill"}
