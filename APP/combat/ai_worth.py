@@ -10,6 +10,8 @@ The Dao leans on the same numbers: its weights make harm, control, help or safet
 """
 from __future__ import annotations
 
+from collections import Counter
+
 from .gate2_grid import SquareGrid
 from .gate2_runtime_models import LegalCandidate
 from .gate4_models import ComponentScore
@@ -18,7 +20,7 @@ from .typed_executor import empties_pool
 from .target_knowledge import movement_features
 
 LIFE = 1000
-SUMMON = 0.4         # a summoned creature, next to the one who called it
+SUMMON = 0.4         # the value of a fighter’s summoned creatures together
 CONTROL = 15         # one point of combat/rider_value.py: a lost turn is 8 of them
 NEXT_TURN = 0.5      # a strike that must wait until the next turn
 CALLED_HIT = 0.65    # how often a called creature hits
@@ -68,6 +70,9 @@ class Worth:
         self.life = {row[0]: row[1:] for row in self.profile.get("foes", ()) if row[1] > 0}
         self.down = {row[0] for row in self.profile.get("foes", ())} - set(self.life)
         self.foes = [a for a in context.actors if a.entity_id in self.life and relation(context, self.actor, a) == ENEMY]
+        # A crowd of summons from one fighter should not be worth more than the fighter.
+        summons = Counter(foe.owner_id for foe in self.foes if not foe.primary_combatant)
+        self.target_weight = {foe.entity_id: 1 if foe.primary_combatant else SUMMON / summons[foe.owner_id] for foe in self.foes}
         self.friends = {a.entity_id: a for a in context.actors if a.active and relation(context, self.actor, a) == ALLY}
         self.fighting_friends = any(a.primary_combatant and a.current_hp > 0 and i != self.actor.entity_id for i, a in self.friends.items())
         self.missing = 1 - self.actor.current_hp / max(1, self.actor.maximum_hp)
@@ -121,7 +126,7 @@ class Worth:
     def harm(self, damage, foe):
         left, maximum, _armor = self.life[foe.entity_id]
         worth = self._share(damage, left, maximum) * self.dao["finish" if damage >= left else "harm"]
-        return worth if foe.primary_combatant else worth * SUMMON
+        return worth * self.target_weight[foe.entity_id]
 
     def aims(self, info, foe):
         return not (info.get("needs_sight") and foe.entity_id in self.profile.get("unseen", ()))
@@ -267,7 +272,7 @@ class Worth:
         elif targets:
             already = {c.removeprefix("condition:typed.") for foe in targets.values() for c in foe.conditions}
             if not info.get("for_willing") and (not info.get("conditions") or not set(info["conditions"]) <= already):
-                parts["control"] = sum(points * CONTROL * self.dao["control"] * (1 if foe.primary_combatant else SUMMON)
+                parts["control"] = sum(points * CONTROL * self.dao["control"] * self.target_weight[foe.entity_id]
                                        * self.chance(info, foe) for foe in targets.values())
         elif info.get("calls"):
             parts["command"] = self.calling(candidate, damage)
