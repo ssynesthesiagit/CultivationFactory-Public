@@ -27,7 +27,7 @@ from .rows import ABILITIES
 POWERS = [
     {"id": "supporting", "name": "Supporting character", "line": "Learns one or two extra arts at each level."},
     {"id": "heroic", "name": "Hero", "line": "Learns two extra arts at each level."},
-    {"id": "rival/boss", "name": "Rival or boss", "line": "Learns three extra arts at each level."},
+    {"id": "rival/boss", "name": "Rival or boss", "line": "Learns five extra arts at each level."},
 ]
 
 SCORE_RISES = [{"id": f"{key}:{plus}", "name": f"{path_keys.ABILITY_NAMES[key]} +{plus}"} for plus in (2, 1) for key in ABILITIES]

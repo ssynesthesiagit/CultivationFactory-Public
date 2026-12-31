@@ -913,7 +913,7 @@ class RulesCausalStage2Service:
             state["training_transactions"][txn["attempt_id"]] = txn
             clkey = str(adv["target_cl"])
             if txn["result"] == "success":
-                if kind != "manual_training_attempt":
+                if txn["slot_cost"]:
                     state["trained_success_cost"][clkey] = int(state["trained_success_cost"].get(clkey, 0)) + int(txn["slot_cost"])
                 if kind == "aspect_training_attempt":
                     state["known_aspects"].append(rid)
@@ -926,12 +926,15 @@ class RulesCausalStage2Service:
                     state["typed_none_states"].pop("manuals", None)
         elif kind == RECORDED_ART_CONSTRUCTION_KIND:
             outcome = outputs.get("outcome") if isinstance(outputs, dict) else None
-            if outcome != manual_outcome() or outputs.get("recorded_art") is None:
+            if outcome not in (manual_outcome(), manual_outcome(0)) or outputs.get("recorded_art") is None:
                 raise FoundryError(
                     "RECORDED_ART_CONSTRUCTION_EVENT_INVALID",
                     "A constructed Recorded Art event lacks its exact non-rolled outcome or compiled entry.",
                     details={"event_id": eid},
                 )
+            if outcome["slot_cost"]:
+                clkey = str(adv["target_cl"])
+                state["trained_success_cost"][clkey] = state["trained_success_cost"].get(clkey, 0) + outcome["slot_cost"]
             state["recorded_arts"].append(deepcopy(outputs["recorded_art"]))
             state["typed_none_states"].pop("manuals", None)
         elif kind == "forged_technique_creation":
@@ -1135,18 +1138,12 @@ class RulesCausalStage2Service:
             same_cl = [x for x in occurrences.get(kind, []) if int(x["cl"]) == cl]
             if same_cl:
                 blockers.append(_block("ADVANCEMENT_SLOT_ALREADY_FILLED", pointer, "This CL-specific advancement slot already has a causal event.", kind=kind, cl=cl, prior=same_cl))
-        if kind in {CREATION_TRAINING_ASPECT_KIND, CREATION_TRAINING_TALENT_KIND}:
-            prior_training = [
-                occurrence
-                for training_kind in (CREATION_TRAINING_ASPECT_KIND, CREATION_TRAINING_TALENT_KIND)
-                for occurrence in occurrences.get(training_kind, [])
-                if int(occurrence.get("cl", -1)) == cl
-            ]
-            if len(prior_training) >= CREATION_TRAINING_MAX_PER_CL:
+        if kind in {CREATION_TRAINING_ASPECT_KIND, CREATION_TRAINING_TALENT_KIND, RECORDED_ART_CONSTRUCTION_KIND}:
+            if state["trained_success_cost"].get(str(cl), 0) >= CREATION_TRAINING_MAX_PER_CL:
                 blockers.append(_block(
                     "TRAINED_CHOICE_CAPACITY_EXCEEDED",
                     pointer,
-                    "A CL cannot contain more than three constructed trained choices.",
+                    "A CL cannot contain more than five constructed trained choices.",
                     cl=cl,
                     capacity=CREATION_TRAINING_MAX_PER_CL,
                 ))
@@ -1917,7 +1914,7 @@ class RulesCausalStage2Service:
                 dc = 0
                 dc_formula_id = "TIANXIA.RECORDED_ART.DC.UNRESOLVED"
                 blockers.append(_block("MANUAL_DIFFICULTY_SEMANTICS_UNRESOLVED", pointer, "Recorded Art learning authority is neither Difficulty nor an explicit published override."))
-            slot_cost = 0
+            slot_cost = 1
 
         path = self._resolve_record_after_proof(conn, project_id, state["paths"][0]) if state["paths"] else None
         if not path:
@@ -1942,8 +1939,6 @@ class RulesCausalStage2Service:
         for field, computed, code in tamper_fields:
             if field in params and params[field] != computed:
                 blockers.append(_block(code, pointer + f"/parameters/{field}", "A deterministic output was client-authored or does not match application calculation.", supplied=params[field], computed=computed))
-        if training_type == "recorded_art" and params.get("slot_cost", 0) not in {0, None}:
-            blockers.append(_block("RECORDED_ART_TRAINED_CHOICE_COST_FORBIDDEN", pointer, "Recorded Art study is separate from the three Aspect/talent trained choices."))
         if blockers:
             return None, blockers, [_binding(source, "training_source", access_event_id)], {}
 
@@ -2125,7 +2120,7 @@ class RulesCausalStage2Service:
                 blockers.append(_block(
                     "CREATION_TRAINING_SLOT_INVALID",
                     pointer + "/parameters/slot",
-                    "A constructed training choice requires a slot from one through three.",
+                    "A constructed training choice requires a slot from one through five.",
                 ))
             prior_choices = state.get("creation_training_choices", {}).get(str(cl), [])
             prior_slots = [
@@ -2453,7 +2448,7 @@ class RulesCausalStage2Service:
                 resources_after, resource_bindings, resource_trace = self._resource_recalculation(conn, row["project_id"], state, cl=cl, pb=pb, path=path, current_resources=state["resources"])
                 system_rule = auth
                 free_capacity = int(system_rule.get("level_talent_capacity", 1))
-                trained_capacity = int(system_rule.get("trained_choice_capacity", 3))
+                trained_capacity = CREATION_TRAINING_MAX_PER_CL
                 bindings.extend(hp_bindings + resource_bindings)
                 ability_record_id = state.get("ability_authority_record_id") or system_rule.get("ability_authority_record_id")
                 if ability_record_id:
@@ -2777,10 +2772,6 @@ class RulesCausalStage2Service:
                     else:
                         event_type = "author_metadata"
         elif kind == RECORDED_ART_CONSTRUCTION_KIND:
-            # This lane is deterministic initial-character construction.  It
-            # still uses the same trusted handoff scope as creation training,
-            # but the art itself is a separate record and never consumes a
-            # talent trained-choice slot.
             contract = self._creation_training_contract_for_execution(conn, row["project_id"])
             if contract is None:
                 blockers.append(_block(
@@ -2894,7 +2885,7 @@ class RulesCausalStage2Service:
                     }
                     manual_entry["study_ability"] = study_ability
                     manual_entry["outcome"] = deepcopy(outcome)
-                    manual_entry["counts_against_trained_choices"] = False
+                    manual_entry["counts_against_trained_choices"] = outcome["counts_against_trained_choices"]
                     bindings.extend(manual_bindings)
                     calculation["inputs"] = {
                         "record_id": record["record_id"],
@@ -2911,8 +2902,8 @@ class RulesCausalStage2Service:
                         "learning_dc": deepcopy(manual_entry["learning_dc"]),
                         "study_ability": study_ability,
                         "outcome": deepcopy(outcome),
-                        "counts_against_trained_choices": False,
-                        "slot_cost": 0,
+                        "counts_against_trained_choices": outcome["counts_against_trained_choices"],
+                        "slot_cost": outcome["slot_cost"],
                     }
                     created_records = [record["record_id"]]
         elif kind == "forged_technique_creation":
@@ -3236,8 +3227,7 @@ class RulesCausalStage2Service:
                 ))
         for cl in range(1, target_cl + 1):
             used = int(state["trained_success_cost"].get(str(cl), 0))
-            level_event = next((e for e in events if e["advancement"]["kind"] == "level_advance" and e["advancement"]["target_cl"] == cl), None)
-            cap = int(level_event["advancement"]["calculation"]["outputs"].get("trained_choice_capacity", 3)) if level_event else 3
+            cap = CREATION_TRAINING_MAX_PER_CL
             if used > cap:
                 blockers.append(_block("TRAINED_CHOICE_CAPACITY_EXCEEDED", f"/levels/{cl}/training", "Successful trained-choice costs exceed the published capacity.", used=used, capacity=cap))
         for ent in state["new_aspect_entitlements"]:
@@ -3694,7 +3684,7 @@ class RulesCausalStage2Service:
             training = [deepcopy(e["advancement"]["training_transaction"]) for e in current if e["advancement"].get("training_transaction")]
             successes = sum(t["slot_cost"] for t in training if t["result"] == "success")
             failures = sum(1 for t in training if t["result"] == "failure")
-            cap = int(level_outputs.get("trained_choice_capacity", 3))
+            cap = CREATION_TRAINING_MAX_PER_CL
             cumulative_by_id = {e["event_id"]: e for e in cumulative}
 
             def source_rows(event: dict[str, Any]) -> list[dict[str, Any]]:

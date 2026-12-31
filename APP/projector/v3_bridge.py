@@ -1780,8 +1780,8 @@ def _ordinary_recorded_art_projection_row(
         "source_block_sha256": None,
         "source": deepcopy(record.get("source") or {}),
         "outcome": {"result": "success", "mode": "ordinary_training"},
-        "counts_against_trained_choices": False,
-        "slot_cost": 0,
+        "counts_against_trained_choices": bool(transaction["slot_cost"]),
+        "slot_cost": transaction["slot_cost"],
         "source_packet_ids": [event_packet, source_packet],
         "event_id": event_id,
     }
@@ -1823,7 +1823,7 @@ def _recorded_art_projection_rows(
                     details={"event_id": event_id},
                 )
         elif kind == RECORDED_ART_CONSTRUCTION_KIND:
-            if outputs.get("outcome") != manual_outcome():
+            if outputs.get("outcome") not in (manual_outcome(), manual_outcome(0)):
                 raise FoundryError(
                     "PROJECTION_RECORDED_ART_INVALID",
                     "A constructed Recorded Art event does not carry its exact non-rolled outcome.",
@@ -1967,6 +1967,7 @@ def _recorded_art_projection_rows(
             if isinstance(supplied_learning_dc, dict):
                 learning_dc = deepcopy(supplied_learning_dc)
 
+        cost = (transaction if kind == "manual_training_attempt" else outputs)["slot_cost"]
         source_packet_ids = [packet_by_event[event_id], packet_by_event[source_access_event_id]]
         # The exact event packet is first; duplicate packet IDs are impossible
         # for a causal source event but fail closed if a malformed chain aliases
@@ -2013,8 +2014,8 @@ def _recorded_art_projection_rows(
             "source_block_sha256": source_block_hash,
             "source": deepcopy(record.get("source") or {}),
             "outcome": deepcopy(outputs.get("outcome") if kind == RECORDED_ART_CONSTRUCTION_KIND else {"result": transaction.get("result"), "mode": "ordinary_training"}),
-            "counts_against_trained_choices": False,
-            "slot_cost": 0,
+            "counts_against_trained_choices": bool(cost),
+            "slot_cost": cost,
             "source_packet_ids": source_packet_ids,
             "event_id": event_id,
         })

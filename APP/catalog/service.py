@@ -16,7 +16,7 @@ from contracts.canonical import core_catalog_record
 from contracts.registry import SchemaRegistry
 from aspect_component_authority import build_aspect_automatic_component_authority
 from stage2.insight_authority import compile_insight_stage2_authority
-from creation_training_authority import OPEN_ACCESS_CATEGORIES, CREATION_TRAINING_ASPECT_KIND, CREATION_TRAINING_TALENT_KIND, CREATION_TRAINING_ASPECT_CHANNEL, CREATION_TRAINING_TALENT_CHANNEL
+from creation_training_authority import CREATION_TRAINING_MAX_PER_CL, OPEN_ACCESS_CATEGORIES, CREATION_TRAINING_ASPECT_KIND, CREATION_TRAINING_TALENT_KIND, CREATION_TRAINING_ASPECT_CHANNEL, CREATION_TRAINING_TALENT_CHANNEL
 
 from app.core import (
     CORE_PACK_ID,
@@ -434,7 +434,7 @@ class CoreCatalogImporter:
                     "allowed_channels": ["level-advance"],
                     "minimum_cl": record["minimum_cl"],
                     "level_talent_capacity": 1,
-                    "trained_choice_capacity": 3,
+                    "trained_choice_capacity": CREATION_TRAINING_MAX_PER_CL,
                     "rule_id": f"catalog.{rid}.path-progression.v1",
                 })
             elif is_cat3:

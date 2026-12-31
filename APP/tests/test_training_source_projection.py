@@ -393,6 +393,7 @@ def test_ordinary_recorded_art_template_acquisition_projects_without_quote_fallb
         },
         "advancement": {
             "kind": "manual_training_attempt",
+            "details": {},
             "target_cl": 1,
             "calculation": {"outputs": {"recorded_art": output_art}},
             "training_transaction": {
@@ -404,6 +405,8 @@ def test_ordinary_recorded_art_template_acquisition_projects_without_quote_fallb
                 "training_source_access_event_id": source_access_event_id,
                 "result": "success",
                 "computed_dc": 11,
+                "slot_cost": 1,
+                "attempt_id": "study.alpha",
                 "recorded_arts_learned_this_cl_before": 0,
             },
         },
@@ -420,6 +423,14 @@ def test_ordinary_recorded_art_template_acquisition_projects_without_quote_fallb
         packet_by_event=packet_by_event,
     )
     assert indexes == {event_id: 0}
+    assert rows[0]["counts_against_trained_choices"] and rows[0]["slot_cost"] == 1
+    service = object.__new__(RulesCausalStage2Service)
+    state = _state("project.training")
+    state["trained_success_cost"]["1"] = 4
+    state = service._apply_event(state, event)
+    assert state["trained_success_cost"]["1"] == 5
+    blocked = service._cardinality_blockers(state, "creation_training_talent_acquisition", talent, {"effective_cl": 1}, "/choice")
+    assert [issue["code"] for issue in blocked] == ["TRAINED_CHOICE_CAPACITY_EXCEEDED"]
     assert rows[0]["execution"] == template["payload"]
     assert rows[0]["execution_derivation"]["source_template_hash"] == sha256_json(template)
     assert rows[0]["record_text"] == talent["display_projection"]["full_description"]

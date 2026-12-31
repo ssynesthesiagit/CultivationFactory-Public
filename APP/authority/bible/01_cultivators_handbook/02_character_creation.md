@@ -142,7 +142,7 @@ If you are building directly above CL 1, apply each new Overall CL up to your ta
 | Milestone | What You Gain |
 |---|---|
 | **Every new Overall CL (`n`)** | **+1 Level Talent** from any Aspect you currently know. Total baseline free talents = **`n + 2`** (with active Background). |
-| **Up to 3 Trained Choices per CL** | Optional downtime training choices per CL (learning a new Aspect, training an extra talent, or learning a Recorded Art). Learning any **genuinely new Aspect** automatically grants its Base Abilities **plus 1 free first talent** from that Aspect. |
+| **Up to 5 Trained Choices per CL** | Optional downtime training choices per CL (learning a new Aspect, training an extra talent, or learning a Recorded Art). Learning any **genuinely new Aspect** automatically grants its Base Abilities **plus 1 free first talent** from that Aspect. |
 | **Overall CL 4, 8, 12, 16, 19** | **ASI or Cultivation Insight** (once per character, never per Path): either `+2` to one ability / `+1` to two abilities (up to your Realm cap), **or** 1 Cultivation Insight + `+1` to one of its listed abilities. |
 | **Overall CL 5+** | **Foundation Required:** Standard builds at CL 5+ must choose **1 legal Foundation** from *Book 4* (formed during the Foundation Realm breakthrough). |
 | **Overall CL 15+** | **Immortal Arts Unlock:** Gain **1 Immortal Art** at CL 15, and **+1 new Immortal Art at each CL from 15 onward** (6 total by CL 20). |

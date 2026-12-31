@@ -132,12 +132,12 @@
                   "outcome": {
                     "additionalProperties": false,
                     "properties": {
-                      "counts_against_trained_choices": {"const": false},
+                      "counts_against_trained_choices": {"type": "boolean"},
                       "dice_simulated": {"const": false},
                       "mode": {"const": "automatic_construction"},
                       "result": {"const": "learned"},
                       "schema": {"const": "TianxiaFoundry.ConstructedRecordedArtOutcome.v1"},
-                      "slot_cost": {"const": 0}
+                      "slot_cost": {"enum": [0, 1]}
                     },
                     "required": [
                       "schema",

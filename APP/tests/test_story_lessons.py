@@ -79,7 +79,7 @@ def test_a_movement_waits_for_the_body(play, monkeypatch):
     name, row = next((n, r) for n, r in lessons.every().items() if r["kind"] == "technique" and r["what"] == "tianxia.aspect.air")
     one = scene.actor
     one["data"]["closer"] = [name]
-    one["data"]["practised"] = {"1": 3}
+    one["data"]["practised"] = {"1": 5}
     monkeypatch.setattr(mortal.chance, "randint", lambda a, b: b)
     learned = []
     monkeypatch.setattr(world.bodies, "studies", lambda one, book, move: learned.append(move), raising=False)

@@ -41,11 +41,11 @@ def test_a_technique_stays_as_its_manual_has_it_and_teaches_nothing_else():
 
 def test_a_rolled_character_owns_manuals_and_has_learned_from_some_in_the_place_of_extra_arts(catalog_environment):
     rules = create_app(catalog_environment["settings"]).state.creation.rules()
-    draft = core.fill(rules, {"id": "x", "level": 12, "power": "heroic", "choices": {}}, seed=3)
+    draft = core.fill(rules, {"id": "x", "level": 12, "power": "rival/boss", "choices": {}}, seed=3)
     owned, grown = draft["choices"]["manuals"], sheet.grown(rules, draft, "x")[0]
     learned = manuals.learned(grown)
     assert 3 <= len(owned) <= 18 and [row["id"] for row in grown["manuals"]] == owned and 0 < len(learned) <= 12
-    assert all(len(draft["choices"].get(f"study:{cl}", [])) + len(draft["choices"].get(f"training:{cl}", [])) <= 3 for cl in range(1, 13))
+    assert all(len(draft["choices"].get(f"study:{cl}", [])) + len(draft["choices"].get(f"training:{cl}", [])) == 5 for cl in range(1, 13))
     known = {*grown["aspects_and_talents"]["learned_talent_record_ids"], *grown["aspects_and_talents"]["aspect_record_ids"]}
     assert not known & {*owned, *learned}
     assert next(row["cl"] for row in rules.menus.techniques if row["name"] == "The Court Is Laughing") == 10  # its Domain is printed for level 10, its book for level 1

@@ -72,7 +72,7 @@ def test_arts_cost_qi_and_are_learned_by_days_of_practice(play, monkeypatch):
         unthreatened(world, who)
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: low)
     seen = play.act(who, "Nothing comes.", "TIME | 3 weeks", kind="practise", text=third["name"])
-    assert seen["arts"]["practice"] == 3 and third["name"] in {one["name"] for one in seen["arts"]["open"]} and (world.now - start) // 1440 == 2
+    assert seen["arts"]["practice"] == 5 and third["name"] in {one["name"] for one in seen["arts"]["open"]} and (world.now - start) // 1440 == 2
     monkeypatch.setattr(mortal.chance, "randint", lambda low, high: high)
     seen = play.act(who, "It comes.", "TIME | 3 weeks", kind="practise", text=f"{third['name']}={third['asks'][0]['id']}")  # it leaves something to whoever learns it
     assert third["name"] in {one["name"] for one in seen["arts"]["known"]} and (world.now - start) // 1440 == 3 and world.bodies.which == "gate"
@@ -133,7 +133,7 @@ def test_books_and_people_teach_what_nobody_would_find_out_alone(play, monkeypat
         there.setattr(atlas, "here", lambda scene: atlas.called(scene.land["house"], city))
         coin, dc = view()["you"]["coin"], int(now()["dc"])
         assert does("mend", torn, True)["you"]["coin"] == coin - 25 * 60 and int(now()["dc"]) == dc - manuals.TORN
-    assert does("train", torn, True)["arts"]["practice"] == 2 and knows(air[0]) and now()["shut"] == "You know it already." and arts.does(arts.art(air[0])) in play.asked[-2]
+    assert does("train", torn, True)["arts"]["practice"] == 4 and knows(air[0]) and now()["shut"] == "You know it already." and arts.does(arts.art(air[0])) in play.asked[-2]
 
     # A false one leaves something in whoever believes it to the end
     false, now, _ = gets("art", air[1], "false")
@@ -162,6 +162,9 @@ def test_books_and_people_teach_what_nobody_would_find_out_alone(play, monkeypat
     lesson = view()["manuals"]["teachers"][0]["said"]
     assert lesson.endswith("from Old Hu") and "WHO HERE WOULD TEACH" in manuals.page(gm.Scene(world, who["party"], who["player"]))
     assert not does("taught", lesson, True)["manuals"]["teachers"] and knows(next(key for key, art in manuals.teachable().items() if lesson == f"Learn {art['name']} from Old Hu")) and "Old Hu has spent" in play.asked[-2]
+    assert view()["arts"]["practice"] == 2
+    for art in [row for row in view()["arts"]["open"] if not row["asks"]][:2]:
+        does("practise", art["name"], True)
     assert gets("art", fire, "whole")[1]()["shut"].startswith("Not before your next level")
 
     # A scripture takes the place of the last one, and a sect has copied some for its own
@@ -219,7 +222,7 @@ def test_a_manual_reaches_the_sheet_the_fight_and_the_next_level(play, monkeypat
     assert bodies._sheet(project)["manuals"] == [{"id": book, "learned": []}]
     view = play.act(who, "Ash.", "TIME | 1 minute", kind="train", text=item["name"] + "=" + key)
     one, sheet = gm.Scene(world, who["party"], who["player"]).actor, bodies._sheet(project)
-    assert sheet["manuals"] == [{"id": book, "learned": [key]}] and view["arts"]["practice"] == 2
+    assert sheet["manuals"] == [{"id": book, "learned": [key]}] and view["arts"]["practice"] == 4
     assert not {"tianxia.aspect.ash", "ASH_BASE_ASHFALL", *manuals.library.techniques()[key]["with"]} & (arts.held(one) | arts.met(one))
     me = FACTORY_ACTOR_PREFIX + project
     foe = FACTORY_ACTOR_PREFIX + bodies._make("Wu", "Way of Ash", 1, {})
@@ -228,7 +231,10 @@ def test_a_manual_reaches_the_sheet_the_fight_and_the_next_level(play, monkeypat
     _accept(state.combat, bodies.table, match, lambda action: "Soot in the Teeth" in action.display_name)
     after = play.act(who, "Smoke.", "TIME | 1 minute", text="I use Soot in the Teeth.")
     assert after["arts"]["pools"][0]["left"] == view["arts"]["pools"][0]["left"] - 1
-    assert {row["id"] for row in bodies.ahead(one, QI)["study"]} == {"manual.ash.grey_snow", "manual.ash.the_warm_fingerprint"}
+    ahead = bodies.ahead(one, QI)
+    assert ahead["study_limit"] == 5 and {row["id"] for row in ahead["study"]} == {"manual.ash.grey_snow", "manual.ash.the_warm_fingerprint"}
+    bodies.rise(one, QI, ahead["arts"][0]["key"], study="manual.ash.grey_snow manual.ash.the_warm_fingerprint")
+    assert one["body"]["level"] == 2 and arts.spare(one) == 3
 
 
 def test_reading_a_manual_helps_only_its_parts(play, monkeypatch):
