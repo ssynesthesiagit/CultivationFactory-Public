@@ -318,10 +318,8 @@ def status(scene, on, room):
 def entries(scene, words):
     from .nearby import Entry
     on = inside(scene)
-    yield Entry("depth", "Turn back", "back leave retrace outside", value="back",
-                direct=bool(re.search(r"\b(turn back|head back|go back outside|retrace my steps|leave this place)\b", words, re.I)))
-    yield Entry("depth", "Gather plants", "gather harvest forage herbs plants", value="gather",
-                direct=bool(re.search(r"\b(gather|harvest|forage|search for (plants|herbs))\b", words, re.I)))
+    yield Entry("depth", "Turn back", "back leave retrace outside", value="back")
+    yield Entry("depth", "Gather plants", "gather harvest forage herbs plants", value="gather")
     if "opens" in on["is"] and gate(on["is"], scene.world) < 0 and re.search(r"\b(escape|way out|slip out|break out|get out)\b", words, re.I):
         yield Entry("depth", "Escape by the law of the place", terms=on["is"]["law"], value="escape")
         yield Entry("depth", "Try to escape without using the law of the place", value="shut")

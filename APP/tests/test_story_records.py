@@ -239,6 +239,29 @@ def test_a_world_settles_its_mysteries_once_and_only_the_game_master_is_told(pla
     assert "\n- Changping. " in asked  # a place comes by its name, however little else the words share with its page
 
 
+def test_only_an_exact_move_skips_the_judge(play):
+    who, world = disciple(play)
+    scene = gm.Scene(world, who["party"], who["player"])
+    asked = []
+    def judge(system, prompt, shape):
+        asked.append(prompt)
+        assert '"STORY"' in shape
+        return "STORY"
+    spar = next(r for r in nearby.Picture(scene).here if r.kind == "spar")
+    assert nearby.Picture(scene, spar.move).choose(spar.move, judge) == spar.command()
+    assert not asked
+    for words, entry in (("Ask Qiao Lan to walk me over to the repair sheds and introduce me to whoever teaches lock work. I'll carry her baskets.", "List open jobs and their pay"),
+                         ("I tell the father Lin Bo taught me, and offer to split the tael with Lin Bo if we teach together.", "CLAIM:"),
+                         ("I ask about a friendly spar.", "Friendly spar")):
+        assert nearby.Picture(scene, words).choose(words, judge) is None
+        prompt, = asked
+        assert entry in prompt and f"What they do: {words}" in prompt
+        asked.clear()
+    words = "I ask whether I can sleep here."
+    assert nearby.Picture(scene, words).follow(words, judge) is None
+    assert len(asked) == 1 and "SLEEP:" in asked[0]
+
+
 def test_the_game_settles_the_action_before_the_story(play):
     from story import scars
     who, world = disciple(play)
@@ -247,9 +270,9 @@ def test_the_game_settles_the_action_before_the_story(play):
         scars.leave(scene.actor, "gate")
         scene.keep()
     mark, = scars.view(scene)["marks"]
-    assert nearby.Picture(scene, "I treat my wound.").choose("I treat my wound.", None) == ("treat", mark["name"])
+    assert nearby.Picture(scene, "I treat my wound.").choose("I treat my wound.", pick(mark["name"])) == ("treat", mark["name"])
     before, coins = world.now, scene.actor["data"]["coin"]
-    seen = play.act(who, "The treatment is over.", text="I treat my wound.")
+    seen = play.act(who, pick(mark["name"]), "The treatment is over.", text="I treat my wound.")
     assert play.asked[-1] == play.tellings[-1]
     assert world.now == before + mark["days"] * gm.DAY
     assert seen["you"]["coin"] == coins and seen["place"]["name"] == scene.place["name"]
@@ -314,8 +337,8 @@ def test_a_trade_keeps_each_side_and_the_next_act_belongs_to_the_player(play, mo
     assert nearby.choose(scene, "I roll.", lambda *_: "PLAY 0 10 copper", [stake]) is None
     first, later = nearby.steps("I enter the office and sort the bills, then use the library slip.")
     calls = []
-    assert nearby.Picture(scene, first).choose(first, lambda _, q, shape: calls.append(q) or "NOTHING") is None
-    assert len(calls) == 1 and "NOTHING:" in calls[0] and not any("Enter " + cave["title"] in calls[0] for cave in delves.nearby(scene))
+    assert nearby.Picture(scene, first).choose(first, lambda _, q, shape: calls.append(q) or "STORY") is None
+    assert len(calls) == 1 and "STORY:" in calls[0] and not any("Enter " + cave["title"] in calls[0] for cave in delves.nearby(scene))
     scene_is(play, who, 0)
     # The promise fixes the duration.
     before, judge = world.now, play.game._judge
@@ -387,7 +410,7 @@ def test_a_door_a_pass_and_a_book_share_one_address(play):
         shelf = libraries.view(scene)["floors"]
         assert "books" not in shelf[2]
         words = "I open the sealed floor."
-        kind, refused = nearby.Picture(scene, words).choose(words, None)
+        kind, refused = nearby.Picture(scene, words).choose(words, pick("Floor 3 of " + title))
         assert kind == "closed" and refused.name == "Floor 3 of " + title and refused.who == libraries._keeper(lib)
         book = next(b["name"] for b in shelf[1]["books"] if "read" in b["actions"])
         read = f"Read {book} for two hours"
@@ -432,7 +455,7 @@ def test_school_hours_and_finished_work_change_the_same_choices(play):
     assert teacher and not any(entry.kind == "course" for entry in nearby.Picture(scene).todo)
     with world.saving():
         picture = nearby.Picture(scene)
-        kind, choice = picture.choose(f"I follow {teacher}'s classes.", None)
+        kind, choice = picture.choose(f"I follow {teacher}'s classes.", pick(f"Follow {teacher}'s classes"))
         assert (kind, choice) == ("course", "follow | " + teacher)
         courses.attend(scene, [], choice)
         entry = next(r for r in nearby.Picture(scene).todo if r.kind == "course")

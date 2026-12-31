@@ -105,14 +105,14 @@ def entries(scene, words):
         if scene.actor["id"] not in m["players"]:
             return
         if re.search(r"\b(concede|quit|decline|give up|walk away|leave the game)\b", words, re.I):
-            yield Entry("game", "Leave the game", value="LEAVE", direct=True)
+            yield Entry("game", "Leave the game", value="LEAVE")
         elif scene.actor["id"] != m["turn"] or m.get("invite"):
             accept = scene.actor["id"] == m["turn"] and re.search(r"\b(yes|I accept|I agree|deal|count me in|I.m in)\b", words, re.I)
-            yield Entry("game", "Answer invitation", value="ACCEPT" if accept else "WAIT", direct=True)
+            yield Entry("game", "Answer invitation", value="ACCEPT" if accept else "WAIT")
         else:
             g = every()[m["name"]]
             for i, (move, _, _, seen) in enumerate(g["Move"]):
-                yield Entry("game", move, terms=seen, code=f"MOVE {i}", value=move, direct=plain(move) == plain(words))
+                yield Entry("game", move, terms=seen, code=f"MOVE {i}", value=move, move=move)
             yield Entry("game", "Cheat", terms=g["Cheat"], code="CHEAT", value="CHEAT")
     elif re.search(r"\b(play|sit|challenge|stake|game|round|deal me in|take .+ on)\b", words, re.I):
         friend = next((one for one in scene.living if one != scene.actor and named(one["name"], words)), None)

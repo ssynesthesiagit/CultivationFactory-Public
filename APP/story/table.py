@@ -581,7 +581,7 @@ class Table:
                             if not (onward and meant and later and pace.free(scene)) or "reflection" in scene.actor["data"]:
                                 break
                             part, rest = nearby.steps(later)
-                            following = nearby.Picture(scene, part).follow(part)
+                            following = nearby.Picture(scene, part).follow(part, self._judge)
                             if not following:
                                 break
                             action, item = following
@@ -1398,7 +1398,7 @@ class Table:
             if scene.place["name"] != dest:
                 return kind, text, False
             if kind == "visit" and re.search(r"\b(board|postings)\b", said, re.I):
-                scene.marks.extend({"type": "board", "text": r.terms} for r in nearby._board(scene) if r.words == "board" and r.place == scene.place["name"])
+                scene.marks.extend({"type": "board", "text": r.terms} for r in nearby._board(scene) if r.words == nearby.BOARD and r.place == scene.place["name"])
             if kind == "visit" and scene.place != scene.began:
                 if when := re.search(rf"\b(?:at|until) ({'|'.join(gm.HOURS)})\b", said, re.I):
                     scene.on_time([], "until " + when[1])

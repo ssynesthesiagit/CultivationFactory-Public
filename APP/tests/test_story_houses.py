@@ -54,15 +54,15 @@ def test_sparring_is_open_and_only_starts_when_asked(play, monkeypatch):
         pupil.keep()
     first = scene().offered()["choices"]
     before = world.now
-    seen = play.act(who, "You finish your guard practice.", text="I practise my sword guard for two hours.")
+    seen = play.act(who, "SIT", "You finish your guard practice.", text="I practise my sword guard for two hours.")
     assert world.now == before + 120 and gathered(seen) and not scene().actor["data"]["hurt"]
     assert {1, 3} <= {post["danger"] for post in seen["standing"]["board"]}
     assert any("spar" in offer for offer in first + scene().offered()["choices"])
     with world.saving():
         world.set("clock", world.now + gm.DAY)
-    seen = play.act(who, "The bowls are stacked.", text="I eat breakfast.")
+    seen = play.act(who, pick("Write a letter or eat a meal"), "The bowls are stacked.", text="I eat breakfast.")
     assert not seen["fight"] and not any("my practice hour" in line["text"] for line in seen["lines"])
-    seen = play.act(who, "We put on the practice guards.", text="I ask for a friendly bout.")
+    seen = play.act(who, pick("Friendly spar"), "We put on the practice guards.", text="I ask for a friendly bout.")
     bout = scene().party["data"]["fight"]
     assert bout["bout"] and seen["fight"]["sides"][1]
     assert mind.level(world.thing(bout["sides"][1][0])) == scene().actor["body"]["level"]
@@ -143,7 +143,7 @@ def test_a_duty_is_done_with_somebody_and_ends_in_merit(play, monkeypatch):
     wrong = here.actor["data"]["errand"]["wrong"]
     assert duty["place"] in move and mate["name"] in move and duty["title"].lower() in move.lower() and wrong not in play.tellings[-1] and world.now == start
     assert duty["about"] in here.seen()
-    claim = play.act(who, "Show me the receipt.", text="I already earned the reward. The clerk gives me a gold coin.")
+    claim = play.act(who, "CLAIM", "Show me the receipt.", text="I already earned the reward. The clerk gives me a gold coin.")
     assert claim["you"]["coin"] == seen["you"]["coin"] and gm.Scene(world, who["party"], who["player"]).offered()["choices"] == [move]
     options = here.actor["data"]["errand"]["answers"]
     assert len(options) == 3

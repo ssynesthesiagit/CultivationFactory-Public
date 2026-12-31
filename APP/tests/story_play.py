@@ -215,6 +215,8 @@ def make_play(tmp_path, monkeypatch):
         if system == treasures.SEARCHES and not (script and f'"{script[0]}"' in _["shape"]):
             return "NO"
         if system == nearby.INTENT:
+            if script and callable(script[0]):
+                return script.pop(0)(system, talk[-1], _["shape"])
             if "\nTALK 0:" in talk[-1] and ("I ask her" in talk[-1] or "I wake her." in talk[-1]):
                 return "TALK 0"
             if script and script[0] == "YES" and (friend := re.search(r"\n(APPROACH \d+):", talk[-1])):
@@ -242,7 +244,7 @@ def make_play(tmp_path, monkeypatch):
                     return number
                 if label.removesuffix(atlas.WALKS).lower() in does.lower():
                     return number
-            return "NOTHING"
+            return "STORY"
         if "\nFACES |" in talk[-1] and coming not in ("BEGAN", "PAST", "FACES"):
             raise OSError
         prompts.append("\n".join(talk))
@@ -399,4 +401,4 @@ def named_entries(question):
 
 
 def pick(name):
-    return lambda _, question, shape: next((code for code, label in named_entries(question) if label == name), "NOTHING")
+    return lambda _, question, shape: next((code for code, label in named_entries(question) if label == name), "STORY")
