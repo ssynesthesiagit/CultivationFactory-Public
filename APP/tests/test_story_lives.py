@@ -34,16 +34,16 @@ def test_living_on_three_days_pay(play, monkeypatch):
     assert not selected(lives, scene, "I nap.", lambda *_: 1 / 0)
     for words in ("I ask a senior pupil where a beginner should start.", "I ask if the job pays.", "I work on my balance.", "How do I join?"):
         assert not selected(lives, scene, words, None)
-    seen = play.act(who, f"LIFE {number} JOIN", "She nods.", "TIME | 2 hours", text="I want to join and take the umbrella.")
+    seen = play.act(who, f"LIFE {number} JOIN", "She nods.", text="I want to join and take the umbrella.")
     assert not seen["you"]["level"] and step["name"] in seen["livelihood"][0]["line"]
     assert "lives" not in seen["you"] and life["True"] not in json.dumps(seen, ensure_ascii=False)
     before, coin = world.now, seen["you"]["coin"]
-    seen = play.act(who, f"LIFE {number} WORK", "She points.", "TIME | 2 hours", text=seen["livelihood"][0]["work"])
+    seen = play.act(who, f"LIFE {number} WORK", "She points.", text=seen["livelihood"][0]["work"])
     picked = world.thing(who["player"])["data"]["lives"][SLEEVE]["task"]
     task, _, good, bad, gain = step["tasks"][picked]
     assert task.partition(". ")[0] in seen["livelihood"][0]["line"] and any(task in p for p in play.asked)
     monkeypatch.setattr(mortal.chance, "randint", lambda a, b: b)
-    seen = play.act(who, f"LIFE {number} DO CHA hard advantage", "They agree.", "TIME | 1 day\nCOIN | me | +90 CC", text="I try to charm the clerk.")
+    seen = play.act(who, f"LIFE {number} DO CHA hard advantage", "They agree.", text="I try to charm the clerk.")
     roll = next(line["data"] for line in seen["lines"] if line["kind"] == "roll")
     assert roll["ability"] == "CHA" and roll["edge"] == "advantage" and roll["passed"]
     assert world.now == before + 3 * DAY and seen["you"]["coin"] == coin + step["pay"] // 5

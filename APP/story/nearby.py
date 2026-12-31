@@ -583,7 +583,7 @@ class Picture:
         self.known = ", ".join(row.name for row in self.own if row.kind == "known")
         offers = ((r["data"] or {}).get("choices", []) for r in reversed(scene.lines) if r["kind"] == "gm")
         next(offers, None)  # the passage being offered, even when its first move is visible already
-        self.last_move = scene.before()[1]
+        self.introduction, self.last_move = scene.before(unrecorded=True)
         self.unused = [choice for choice in next(offers, ()) if choice != self.last_move]
 
     @staticmethod
@@ -776,12 +776,12 @@ class Picture:
 
     def records(self):
         scene = self.scene
-        first, later = steps(scene.before()[1])
+        first, later = steps(self.last_move)
         names = "; ".join(dict.fromkeys([*self.company, *(r.name for r in self.here if r.name == r.place and r.name and named(r.name, scene.last))]))
         matters = "; ".join(r.line() for r in self.todo if r.name != later and (r.kind == "promise" or r.name == r.place))
-        news = "\n".join(f"{row['id']}: {courses.news(scene, row)}" for row in scene.mentioned(scene.last))
+        earlier = f"Just before, for names only: {self.introduction}\n" if self.introduction else ""
         return (f"RECORDS for {scene.actor['name']} at {scene.place['name']}, {clock_label(scene.world.now)}.\n"
-                f"HERE AND NEARBY: {names}\nAlready recorded: {matters}\n{news}\nThe player: {first}")
+                f"HERE AND NEARBY: {names}\nAlready recorded: {matters}\n{earlier}The player: {first}")
 
     def choose(self, words, ask, away=()):
         if action := treasures.trying(self.scene, words):

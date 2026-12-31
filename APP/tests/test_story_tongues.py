@@ -25,11 +25,11 @@ def test_a_stranger_learns_to_speak_in_fifteen_days(play):
     roll, _ = danger.rolled(scene, ["Persuasion", "fair", "", "", "", "to ask for help", 0, False])
     assert roll["dc"] == danger.EASE["fair"] + 8
     start = world.now
-    take = lambda days: play.act(who, "The lesson ends.", "TIME | 1 minute", kind="tongue", text=f"lesson|Steppe speech|{days}")
+    take = lambda days: play.act(who, "The lesson ends.", kind="tongue", text=f"lesson|Steppe speech|{days}")
     seen = take(1)
     row = next(row for row in seen["tongues"]["rows"] if row["name"] == "Steppe speech")
     assert row["step"] == "scraps · 11 days to broken" and len(row["words"]) == 12
-    assert "knows scraps of it" in play.asked[-2]
+    assert "knows scraps of it" in play.tellings[-1]
     seen = take(14)
     assert world.now == start + 15 * DAY and seen["you"]["tongues"]["Steppe speech"] == 60
     assert not tongues.page(gm.Scene(world, who["party"])) and not seen["tongues"]["hire"]
@@ -37,7 +37,7 @@ def test_a_stranger_learns_to_speak_in_fifteen_days(play):
 
 def test_an_interpreter_goes_along_then_a_friend_speaks_for_you(play):
     who, world = stranger(play)
-    seen = play.act(who, "The interpreter nods.", "TIME | 1 minute", kind="tongue", text="hire|Interpreter|2")
+    seen = play.act(who, "The interpreter nods.", kind="tongue", text="hire|Interpreter|2")
     scene = gm.Scene(world, who["party"])
     job = scene.party["data"]["interpreter"]
     hired = world.thing(job["id"])
@@ -50,7 +50,7 @@ def test_an_interpreter_goes_along_then_a_friend_speaks_for_you(play):
         scene.passes(world.now + 2 * DAY)
         scene.keep()
         assert not tongues.follows(scene) and world.thing(job["id"])["place"] == job["home"]
-    other = play.born("She arrives.", "TIME | 1 minute", land="steppe", party=who["party"])
+    other = play.born("She arrives.", land="steppe", party=who["party"])
     scene = gm.Scene(world, who["party"], who["player"])
     friend = next(one for one in scene.living if one["id"] == other["player"])
     friend["data"]["trained"].append("Yamato speech")

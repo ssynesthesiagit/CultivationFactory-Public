@@ -28,7 +28,7 @@ def test_in_passing_only_at_dawn(play, monkeypatch):
         world.set("clock", 5 * HOUR)
         assert not lessons.page(scene, False, False)
         scene.keep()
-    play.act(who, "The bell is still.", "TIME | 1 minute", text="I go out for some air.")
+    play.act(who, "The bell is still.", text="I go out for some air.")
     line = next(p for p in play.asked if row["See"] in p)
     assert "no hint" in line and name not in line and row["Closer"] not in line
     scene = _scene(world, who)
@@ -52,17 +52,17 @@ def test_a_strangers_bundle_goes_home_only_once(play, monkeypatch):
             scene.actor["data"]["noticed"] = [name]
             scene.actor["data"]["glimpsed"] = world.now
             scene.keep()
-    play.act(who, "LOOK 0", "He looks at you.", "TIME | 1 minute", text="I stay and ask him about the washing.")
+    play.act(who, "LOOK 0", "He looks at you.", text="I stay and ask him about the washing.")
     assert any(row["Closer"] in p and row["Way"] in p for p in play.asked)
     before = world.now
     coin = world.thing(who["player"])["data"]["coin"]
     monkeypatch.setattr(mortal.chance, "randint", lambda a, b: a)
-    failed = play.act(who, "DO 0 STR 2 13", "You stumble.", "TIME | 1 minute", text="I shoulder the bundle.")
+    failed = play.act(who, "DO 0 STR 2 13", "You stumble.", text="I shoulder the bundle.")
     assert world.now == before + 2 * HOUR and failed["you"]["coin"] == coin - 1
     assert not world.setting("changed places")
     before = world.now
     monkeypatch.setattr(mortal.chance, "randint", lambda a, b: b)
-    seen = play.act(who, "DO 0 STR 3 17", "You carry the washing home.", "TIME | 1 minute", text="I'll carry the bundle home for him.")
+    seen = play.act(who, "DO 0 STR 3 17", "You carry the washing home.", text="I'll carry the bundle home for him.")
     assert world.now == before + 3 * HOUR
     assert any(line["kind"] == "roll" and line["data"]["dc"] == 17 and line["data"]["passed"] for line in seen["lines"])
     assert any(row["Inside"] in p and row["After"] in p for p in play.asked)
