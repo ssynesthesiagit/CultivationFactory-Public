@@ -1,0 +1,482 @@
+{
+  "exiles": {
+    "name": "The Salt Road Exiles",
+    "names": ["Ash Bell", "Lost Reed", "Last Ferry", "Thin Rain", "Snow Line", "Torn Flag"],
+    "ranks": ["Outrider", "Guide", "Deserter"],
+    "paths": ["Qi Cultivation", "Chakra"],
+    "ways": ["Ash", "the Flowing River", "Air", "the Drunken Master", "the Scoundrel", "Athletics"],
+    "formations": ["pair", "chief", "archers", "watch", "duel"],
+    "animals": [],
+    "templates": [],
+    "signs": [
+      "A travel permit hangs in strips from a pole.",
+      "A voice recites the names of villages across the border.",
+      "Someone has rubbed the crest off a row of copper badges.",
+      "The smell of millet cakes rises from a soldier’s old helmet."
+    ]
+  },
+  "oathkeepers": {
+    "name": "The Bound Hands",
+    "names": ["White Cord", "Bronze Seal", "Stone Post", "Still Water", "Clay Hand", "Ninth Knot"],
+    "ranks": ["Witness", "Warden", "Sentinel"],
+    "paths": ["Body Refining", "Qi Cultivation"],
+    "ways": ["the Guardian", "the Shield", "Protection", "Retribution", "Radiance", "the Sword"],
+    "formations": ["watch", "healer", "chief", "pair", "duel"],
+    "animals": [],
+    "templates": [],
+    "signs": [
+      "A wet thumbprint shines below a line of dry ones.",
+      "A bell rings once and a voice answers with a date.",
+      "White cords tie sword hilts to wrists.",
+      "A copy of the oath lies open under four iron weights."
+    ]
+  },
+  "tomb_robbers": {
+    "name": "The Hollow Spades",
+    "names": ["Copper Tooth", "Half Moon", "Gravel", "Lucky Pick", "Gold Thumb", "Candle Stub"],
+    "ranks": ["Digger", "Lookout", "Locksmith"],
+    "paths": ["Chakra", "Spirit Awakening"],
+    "ways": ["Traps", "the Hidden Eye", "Earth", "Shadow", "the Piercing Needle", "Metal"],
+    "formations": ["chief", "pack", "pair", "watch", "archers"],
+    "animals": [],
+    "templates": [],
+    "signs": [
+      "A chisel bites stone in quick taps.",
+      "Fresh dirt falls through a split in a sack.",
+      "A string of burial coins swings from a belt.",
+      "A clay face lies in pieces beside a pry bar."
+    ]
+  },
+  "smugglers": {
+    "name": "The False Bottoms",
+    "names": ["Two Weights", "Bent Nail", "Dry Sock", "Cheap Silk", "White Sack", "Wax Seal"],
+    "ranks": ["Runner", "Porter", "Broker"],
+    "paths": ["Chakra", "Qi Cultivation"],
+    "ways": ["Smoke", "Illusion", "Water", "the Scoundrel", "Thread", "the Hidden Eye"],
+    "formations": ["pair", "chief", "archers", "watch", "pack"],
+    "animals": [],
+    "templates": [],
+    "signs": [
+      "Tea spills from a crate lined with silver bars.",
+      "A guard’s stamp dries on a sheet of blank permits.",
+      "A low whistle draws an answer from inside a barrel.",
+      "Wax flakes off the false bottom of a basket."
+    ]
+  },
+  "bandits": {
+    "name": "The Thorn Toll",
+    "names": ["Red Nick", "Fox Ear", "Blackthorn", "Short Change", "Barb", "Notch"],
+    "ranks": ["Cutpurse", "Toll Guard", "Raider"],
+    "paths": ["Body Refining", "Chakra"],
+    "ways": ["the Axe", "the Saber", "the Berserker", "the Brute", "the Barrage", "Traps"],
+    "formations": ["chief", "archers", "pack", "pair", "duel"],
+    "animals": [],
+    "templates": [],
+    "signs": [
+      "A rope across the way lifts to knee height.",
+      "A knife pins a list of tolls to a plank.",
+      "Someone rattles a bowl full of loose teeth.",
+      "Cut purse strings lie in a heap around a stool."
+    ]
+  },
+  "pirates": {
+    "name": "The Split Oar",
+    "names": ["Keel Hook", "Low Tide", "Sea Crow", "White Wake", "Fishbone", "Half Mast"],
+    "ranks": ["Boarder", "Helmsman", "Harpooner"],
+    "paths": ["Body Refining", "Qi Cultivation"],
+    "ways": ["Water", "Twin Weapons", "the Spear", "Weather", "the Saber", "the Scoundrel"],
+    "formations": ["archers", "chief", "duel", "pack", "pair"],
+    "animals": [],
+    "templates": [],
+    "signs": [
+      "A wet anchor chain scrapes across the floor.",
+      "A torn sail serves as a cloth for dividing coins.",
+      "Tar and lime cling to a coil of rope.",
+      "A whistle sounds the call to board."
+    ]
+  },
+  "rival_party": {
+    "name": "The Other Expedition",
+    "names": ["Maple", "Blue Flask", "Brush", "Long Step", "Long Bow", "North Star"],
+    "ranks": ["Scout", "Scholar", "Trail Guard"],
+    "paths": ["Qi Cultivation", "Chakra", "Spirit Awakening", "Body Refining"],
+    "ways": ["the Sword", "Life", "Spirit Companions", "Force", "the Sniper", "Armaments"],
+    "formations": ["healer", "archers", "watch", "pair", "chief"],
+    "animals": [],
+    "templates": [],
+    "signs": [
+      "A fresh map already marks this door.",
+      "Someone argues about the shares of a find.",
+      "Four packs sit open around a little stove.",
+      "A scout rubs out the last chalk arrow."
+    ]
+  },
+  "blood_cult": {
+    "name": "The Red Cups",
+    "names": ["Cut Palm", "Vein", "Clot", "Red Thread", "Spill", "Red Rim"],
+    "ranks": ["Cup Bearer", "Leech Keeper", "Collector"],
+    "paths": ["Body Refining", "Spirit Awakening"],
+    "ways": ["Blood", "the Harvest", "Pressure Points", "the Berserker", "Life", "Retribution"],
+    "formations": ["chief", "healer", "pack", "duel", "pair"],
+    "animals": [],
+    "templates": [],
+    "signs": [
+      "A red drop strikes a brass cup every few breaths.",
+      "Clean knives lie in a neat row on red cloth.",
+      "A sleeve rolls back over a ladder of small scars.",
+      "A chant stops as a silver lancet changes hands."
+    ]
+  },
+  "death_cult": {
+    "name": "The Last Vigil",
+    "names": ["Hush", "Cold Ash", "Wick", "Grave Moss", "Wax Tear", "Cold Clay"],
+    "ranks": ["Mourner", "Bearer", "Grave Tender"],
+    "paths": ["Spirit Awakening", "Qi Cultivation"],
+    "ways": ["Death", "Darkness", "Ash", "Sound", "the Source", "the Harvest"],
+    "formations": ["watch", "chief", "pack", "pair", "healer"],
+    "animals": [],
+    "templates": [],
+    "signs": [
+      "A mourner sets out an extra pair of straw shoes.",
+      "A soft voice reads tomorrow’s date over an empty coffin.",
+      "Fresh incense burns in a cracked jawbone.",
+      "A white hood turns at the sound of a bell."
+    ]
+  },
+  "soldiers": {
+    "name": "The Broken Standard",
+    "names": ["Red Plume", "Old Brass", "Pike", "Iron Knot", "Broken Drum", "Flank"],
+    "ranks": ["Corporal", "Recruit", "Veteran"],
+    "paths": ["Body Refining", "Qi Cultivation"],
+    "ways": ["the Spear", "the Warleader", "the Shield", "Armaments", "the Barrage", "the Sniper"],
+    "formations": ["archers", "healer", "chief", "watch", "pack"],
+    "animals": [],
+    "templates": [],
+    "signs": [
+      "A drum gives three quiet taps.",
+      "A file of boot prints ends at a rack of spears.",
+      "Someone counts off in a parade voice.",
+      "Oiled shield rims catch the light in a straight line."
+    ]
+  },
+  "hermit_and_beasts": {
+    "name": "The Hermit’s Kin",
+    "names": ["Pine Root", "Wild Millet", "Rock Pool", "Bramble", "Willow", "Long Thorn"],
+    "ranks": ["Keeper", "Forager", "Watcher"],
+    "paths": ["Spirit Awakening", "Chakra"],
+    "ways": ["Spirit Companions", "Verdant Growth", "Beastmastery", "Earth", "the Monkey", "Life"],
+    "formations": ["tamer", "giant", "pair", "chief", "pack"],
+    "animals": ["local", "black_bear", "fox", "giant_owl", "spirit_fox", "heavenly_stag", "stone_monkey"],
+    "templates": ["dire", "elder", "ancient", "sacred", "primordial"],
+    "signs": [
+      "A wooden spoon taps a feeding bowl.",
+      "A handprint and a paw print sit side by side in the dust.",
+      "A worn robe lines a nest.",
+      "A small pot of broth steams beside a pile of bones."
+    ]
+  },
+  "beast_tamers": {
+    "name": "The Brass Whistles",
+    "names": ["Click", "Long Lead", "Flint", "Rawhide", "Hound Tooth", "Chime"],
+    "ranks": ["Trainer", "Handler", "Whistler"],
+    "paths": ["Body Refining", "Spirit Awakening"],
+    "ways": ["Beastmastery", "Chains", "Sound", "Spirit Companions", "the Warleader", "the Spear"],
+    "formations": ["tamer", "chief", "pack", "giant", "pair"],
+    "animals": ["local", "mastiff", "wolfhound", "blood_hawk", "giant_boar", "giant_bat", "winged_tiger", "lion_guardian"],
+    "templates": ["dire", "elder", "ancient", "imperial", "primordial"],
+    "signs": [
+      "A brass whistle gives two sharp notes.",
+      "A leather glove bears deep tooth marks.",
+      "Little bells shake on a row of collars.",
+      "A loop of rope pulls tight around an iron stake."
+    ]
+  },
+  "predators": {
+    "name": "The Red Maw",
+    "names": ["Split Ear", "Hook", "Scar", "Red Mouth", "Red Claw", "Snarl"],
+    "ranks": ["Stalker", "Runt", "Old Fang"],
+    "paths": [],
+    "ways": [],
+    "formations": ["giant", "pair", "pack", "chief", "watch"],
+    "animals": ["meat", "constrictor_snake", "panther", "wolf", "lynx", "giant_weasel", "giant_badger", "dire_wolf", "saber-toothed_tiger", "shadow_panther", "white_tiger"],
+    "templates": ["dire", "elder", "ancient", "desolate", "ancient-desolate", "imperial", "primordial"],
+    "signs": [
+      "A fresh kill hangs just out of reach.",
+      "A low growl comes from behind a pile of stripped ribs.",
+      "A bloody trail ends at a patch of clean floor.",
+      "Two eyes follow the light without blinking."
+    ]
+  },
+  "herd_and_hunter": {
+    "name": "The Cornered Herd",
+    "names": ["Crook", "Stone Brow", "Long Stride", "Tuft", "Broad Back", "Dapple"],
+    "ranks": ["Old Bull", "Yearling", "Calf"],
+    "paths": [],
+    "ways": [],
+    "formations": ["herd", "pack", "pair", "giant", "chief"],
+    "animals": ["elk", "goat", "wild_sheep", "ox", "deer", "giant_elk", "water_buffalo", "giant_goat", "heavenly_stag", "great_spirit_ox"],
+    "templates": ["dire", "elder", "ancient", "sacred", "imperial"],
+    "signs": [
+      "Hoof marks crowd together around a patch of blood.",
+      "A hungry cry cuts through the sound of chewing.",
+      "A horn tip sticks out of a deep scratch.",
+      "Something circles just beyond the churned ground."
+    ]
+  },
+  "hive": {
+    "name": "The Wax Brood",
+    "names": ["Gold Wing", "Clicker", "Husk", "Bristle", "Pin", "Glint"],
+    "ranks": ["Drone", "Worker", "Sting"],
+    "paths": [],
+    "ways": [],
+    "formations": ["pack", "chief", "giant", "pair", "watch"],
+    "animals": ["giant_fly", "giant_spider", "giant_wasp", "swarm_of_insects", "giant_centipede", "giant_fire_beetle", "praying_mantis", "giant_wolf_spider", "hundred_legged_centipede", "dreamweaver_spider"],
+    "templates": ["dire", "elder", "desolate", "ancient-desolate", "imperial", "primordial"],
+    "signs": [
+      "A sheet of warm wax bulges and splits.",
+      "A steady hum shakes dust from the roof.",
+      "A row of empty shells clings to the wall.",
+      "Tiny legs work at a crack in a sealed cell."
+    ]
+  },
+  "spirit_beasts": {
+    "name": "The Old Kin",
+    "names": ["Moon Eye", "Mist", "Ember", "Cloud Step", "Glow", "Dew"],
+    "ranks": ["Ancestor", "Watcher", "Young One"],
+    "paths": [],
+    "ways": [],
+    "formations": ["giant", "chief", "pair", "watch", "pack"],
+    "animals": ["spirits", "fox", "crane", "ape", "giant_owl", "owl", "raven", "spirit_fox", "winged_serpent", "qilin", "nine_tailed_fox", "vermilion_bird"],
+    "templates": ["elder", "ancient", "sacred", "imperial", "primordial"],
+    "signs": [
+      "The tracks shine for a moment after each step.",
+      "A bowl of offerings slides into the dark.",
+      "Pale sparks rise from a patch of shed fur.",
+      "A clear note rings from a little shrine as its guest passes."
+    ]
+  },
+  "poison_garden": {
+    "name": "The Bitter Beds",
+    "names": ["Thistle", "Milk Sap", "Green Finger", "Yew", "Nettle", "Foxglove"],
+    "ranks": ["Gardener", "Grafter", "Herbalist"],
+    "paths": ["Chakra", "Spirit Awakening"],
+    "ways": ["Flowers", "Verdant Growth", "Life", "the Piercing Needle", "the Harvest", "Thread"],
+    "formations": ["tamer", "healer", "pack", "chief", "giant"],
+    "animals": ["constrictor_snake", "cobra", "giant_venomous_snake", "giant_centipede", "scorpion", "giant_wasp", "giant_spider", "giant_toad", "great_scorpion", "horned_serpent"],
+    "templates": ["dire", "elder", "desolate", "ancient-desolate", "sacred"],
+    "signs": [
+      "A gardener’s glove curls up in a spill of sap.",
+      "Dead flies float on a bowl of sweet water.",
+      "A basket of flowers rustles from underneath.",
+      "Fresh cuts on a stem drip green milk."
+    ]
+  },
+  "puppet_masters": {
+    "name": "The Wooden Hands",
+    "names": ["Joint", "Spindle", "Old Lacquer", "Porcelain", "Bobbin", "Latch"],
+    "ranks": ["Carver", "Operator", "Stringer"],
+    "paths": ["Chakra", "Spirit Awakening"],
+    "ways": ["Puppetry", "Thread", "Imbuement", "Chains", "Qiweaving", "Illusion"],
+    "formations": ["chief", "pack", "pair", "archers", "watch"],
+    "animals": [],
+    "templates": [],
+    "signs": [
+      "A wooden foot taps out a walking pace.",
+      "Fine threads tighten over a line of painted faces.",
+      "A hand winds a key in a wooden shoulder.",
+      "A voice speaks from a mask on a stick."
+    ]
+  },
+  "duelists": {
+    "name": "The Chalk Circle",
+    "names": ["First Cut", "Reed Blade", "Silver Tip", "White Sleeve", "Quick Step", "Dawn"],
+    "ranks": ["Challenger", "Second", "Fencer"],
+    "paths": ["Body Refining", "Qi Cultivation"],
+    "ways": ["the Sword", "the Saber", "Twin Weapons", "Weapons", "Retribution", "the Spear"],
+    "formations": ["duel", "pair", "chief", "watch"],
+    "animals": [],
+    "templates": [],
+    "signs": [
+      "A heel draws a line through a chalk circle.",
+      "A silk glove lands in the doorway.",
+      "A sword slides free by the width of a thumb.",
+      "A second sets a sand timer on its end."
+    ]
+  },
+  "mad_pilgrims": {
+    "name": "The Barefoot Procession",
+    "names": ["Dust", "Sun Spot", "Day Bell", "Long Road", "North Wind", "Hill Bell"],
+    "ranks": ["Chanter", "Penitent", "Guide"],
+    "paths": ["Chakra", "Spirit Awakening"],
+    "ways": ["the Source", "Yang", "Radiance", "the Jester", "Gravity", "Sound"],
+    "formations": ["pack", "chief", "healer", "pair", "duel"],
+    "animals": [],
+    "templates": [],
+    "signs": [
+      "Bare footprints run up the wall and stop.",
+      "A voice calls out the same mile number again and again.",
+      "A pilgrim pours good water into a worn shoe.",
+      "A prayer wheel spins so fast its axle smokes."
+    ]
+  },
+  "escaped_prisoners": {
+    "name": "The Loose Irons",
+    "names": ["Rasp", "Link", "Rat Hole", "Old Lock", "Shackle", "Splinter"],
+    "ranks": ["Fugitive", "Sapper", "Chain Mate"],
+    "paths": ["Body Refining", "Chakra"],
+    "ways": ["Chains", "Wrestling", "the Brute", "Athletics", "the Scoundrel", "the Iron Fist"],
+    "formations": ["pack", "chief", "pair", "watch", "duel"],
+    "animals": [],
+    "templates": [],
+    "signs": [
+      "A cut ankle ring rolls in a slow circle.",
+      "A file rasps against a chain.",
+      "A prison shirt hangs inside out to hide its number.",
+      "A bent spoon scrapes mortar out of a joint."
+    ]
+  },
+  "treasure_eaters": {
+    "name": "The Coin Nest",
+    "names": ["Brass Belly", "Chip", "Clink", "Gold Fleck", "Copper Nose", "Bead"],
+    "ranks": ["Hoarder", "Snatcher", "Cracker"],
+    "paths": [],
+    "ways": [],
+    "formations": ["pack", "pair", "chief", "giant", "watch"],
+    "animals": ["giant_lizard", "giant_rat", "swarm_of_rats", "magpie", "macaque", "giant_badger", "giant_crab", "giant_ape", "stone_monkey", "six_eared_macaque"],
+    "templates": ["dire", "elder", "ancient", "imperial", "primordial"],
+    "signs": [
+      "A half-chewed coin spins across the floor.",
+      "A heap of gems shifts with a crunch.",
+      "Two tooth marks meet in the middle of a silver bar.",
+      "A broken lock still hangs from a strip of chest lid."
+    ]
+  },
+  "shadow_troupe": {
+    "name": "The Backstage Players",
+    "names": ["Stage Left", "Silk Fan", "Half Smile", "Last Bow", "Blue Mask", "Drum Roll"],
+    "ranks": ["Dancer", "Comic", "Singer"],
+    "paths": ["Chakra", "Spirit Awakening"],
+    "ways": ["Shadow", "Illusion", "Beauty", "Music", "the Jester", "Darkness"],
+    "formations": ["pair", "archers", "duel", "chief", "healer"],
+    "animals": [],
+    "templates": [],
+    "signs": [
+      "A painted smile peers over a dark curtain.",
+      "A pair of clappers snaps shut.",
+      "A moving shadow bows before its owner does.",
+      "White face powder drifts from a rolled mat."
+    ]
+  },
+  "storm_chasers": {
+    "name": "The Copper Kites",
+    "names": ["Gust", "Thunderhead", "Wire", "High Sail", "Cumulus", "Hail"],
+    "ranks": ["Climber", "Kite Hand", "Observer"],
+    "paths": ["Qi Cultivation", "Spirit Awakening"],
+    "ways": ["Weather", "Lightning", "Air", "Sound", "Force", "the Barrage"],
+    "formations": ["archers", "tamer", "pair", "chief", "giant"],
+    "animals": ["giant_eagle", "blood_hawk", "eagle", "giant_owl", "giant_bat", "thunder_roc", "winged_serpent", "great_peng"],
+    "templates": ["dire", "elder", "desolate", "sacred", "primordial"],
+    "signs": [
+      "A copper kite line spits sparks.",
+      "A voice counts the beats between flash and thunder.",
+      "A wet weather vane turns in a gloved hand.",
+      "Iron nails jump on the skin of a drum."
+    ]
+  },
+  "forge_brothers": {
+    "name": "The Quench Line",
+    "names": ["Soot", "Red Heat", "Tongs", "Bellows", "Black Hand", "Bright Edge"],
+    "ranks": ["Smith", "Striker", "Apprentice"],
+    "paths": ["Body Refining", "Qi Cultivation"],
+    "ways": ["the Blacksmith", "Metal", "Fire", "Imbuement", "Destruction", "the Axe"],
+    "formations": ["chief", "pair", "watch", "duel", "pack"],
+    "animals": [],
+    "templates": [],
+    "signs": [
+      "A hammer rings twice and waits for the answer.",
+      "Sparks fall from the hem of a leather apron.",
+      "Hot iron hisses in a bucket of oil.",
+      "A blade glows red between two pairs of tongs."
+    ]
+  },
+  "sunken_crew": {
+    "name": "The Drowned Watch",
+    "names": ["Barnacle", "Green Rope", "Bilge", "Sounding Lead", "Foam", "Sea Glass"],
+    "ranks": ["Deckhand", "Diver", "Boatswain"],
+    "paths": ["Spirit Awakening", "Qi Cultivation"],
+    "ways": ["Water", "Death", "the Flowing River", "Pressure Points", "Gravity", "Darkness"],
+    "formations": ["tamer", "chief", "pack", "giant", "pair"],
+    "animals": ["giant_crab", "crab", "otter", "crocodile", "giant_crocodile", "giant_constrictor_snake", "great_spirit_crab", "xuanwu"],
+    "templates": ["dire", "elder", "ancient", "desolate", "imperial", "primordial"],
+    "signs": [
+      "Water runs out of a sailor’s boots at every step.",
+      "A ship’s bell sounds under a wet blanket.",
+      "Seaweed hangs from a coil of knotted rope.",
+      "A salt-stiff logbook opens to the last watch."
+    ]
+  },
+  "ice_born": {
+    "name": "The Rime Walkers",
+    "names": ["Blue Lip", "Drift", "Hoarfrost", "Thin Ice", "Chill", "Cloud Bank"],
+    "ranks": ["Trapper", "Ice Cutter", "Pathfinder"],
+    "paths": ["Qi Cultivation", "Body Refining"],
+    "ways": ["Ice", "Glass", "Air", "the Hidden Eye", "Protection", "the Spear"],
+    "formations": ["giant", "tamer", "pair", "archers", "watch"],
+    "animals": ["arctic_fox", "lynx", "wolf", "elk", "polar_bear", "snow_leopard", "mammoth", "white_tiger", "spirit_fox"],
+    "templates": ["dire", "elder", "ancient", "sacred", "primordial"],
+    "signs": [
+      "A fringe of frost grows along a fresh track.",
+      "A short breath leaves a cloud of ice dust.",
+      "Meltwater freezes around the edge of a footprint.",
+      "A hook drags a block of clear ice over the floor."
+    ]
+  },
+  "sand_nomads": {
+    "name": "The Well Seekers",
+    "names": ["Dust Kite", "Red Dune", "Salt Eye", "Mirage", "Clay Jar", "Shade"],
+    "ranks": ["Rider", "Water Scout", "Guide"],
+    "paths": ["Chakra", "Qi Cultivation"],
+    "ways": ["Sand", "Glass", "Earth", "Traps", "the Sniper", "Weather"],
+    "formations": ["archers", "tamer", "chief", "pair", "giant"],
+    "animals": ["camel", "jackal", "giant_lizard", "cobra", "giant_scorpion", "great_scorpion", "golden_crow"],
+    "templates": ["dire", "elder", "desolate", "ancient-desolate", "primordial"],
+    "signs": [
+      "A water skin drips into a measuring cup.",
+      "A reed pipe whistles through a mouthful of grit.",
+      "A sand map lies between four pegs.",
+      "A blue head cloth shakes out a stream of sand."
+    ]
+  },
+  "body_refiners": {
+    "name": "The Stone Yard",
+    "names": ["Granite", "Brick Dust", "Oak Back", "Ox Neck", "Hammer", "Plank"],
+    "ranks": ["Wrestler", "Boxer", "Student"],
+    "paths": ["Body Refining"],
+    "ways": ["the Iron Fist", "Wrestling", "Athletics", "the Monkey", "the Drunken Master", "Yang"],
+    "formations": ["duel", "chief", "pair", "pack", "watch"],
+    "animals": [],
+    "templates": [],
+    "signs": [
+      "A fist leaves a neat dent in a post.",
+      "The floor shakes as a stone weight comes down.",
+      "A torn hand wrap trails through a bowl of chalk.",
+      "A stack of bricks breaks with a single crack."
+    ]
+  },
+  "two_enemies": {
+    "name": "The Broken Truce",
+    "names": ["Split Flag", "Half Seal", "Double Knot", "Truce Bell", "White Flag", "Left Hand"],
+    "ranks": ["Envoy", "Rival", "Turncoat"],
+    "paths": [],
+    "ways": [],
+    "formations": ["feud"],
+    "animals": [],
+    "templates": [],
+    "signs": [
+      "Two flags hang on opposite sides of a fresh grave.",
+      "A voice calls for a truce until the strangers are gone.",
+      "A chalk line divides two cooking fires.",
+      "Arrows of two colours stick out of the same shield."
+    ]
+  }
+}

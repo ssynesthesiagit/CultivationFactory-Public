@@ -1,0 +1,175 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "desolate",
+  "primordial"
+ ],
+ "name": "The Pagoda Beneath the Eaves",
+ "color": "#de856e",
+ "land": "ladder",
+ "habitat": "height",
+ "place": "pagoda",
+ "places": [
+  "pagoda",
+  "cliff_temple",
+  "rope_gorge",
+  "cliff_walks",
+  "mountain_monastery"
+ ],
+ "hazards": [
+  "rubble",
+  "obsidian"
+ ],
+ "shape": "gallery",
+ "aspects": [
+  "Gravity",
+  "Air",
+  "Protection"
+ ],
+ "layouts": [
+  "descent",
+  "spiral",
+  "tower",
+  "gauntlet"
+ ],
+ "denizens": [
+  "oathkeepers",
+  "body_refiners",
+  "mad_pilgrims",
+  "duelists",
+  "storm_chasers"
+ ],
+ "plots": [
+  "last_disciple",
+  "rescue",
+  "escape_only",
+  "broken_ritual",
+  "race_with_rivals",
+  "the_hunt"
+ ],
+ "look": "vermilion beams against a pale sky below",
+ "about": "A pagoda hangs point down from a cliff. Bare wood pulls loose things up toward the cliff and red lacquer pulls them down into open sky.",
+ "rooms": [
+  "Finial Path",
+  "Rafter Stair",
+  "Eaves Court",
+  "Rope Choir",
+  "Tile Ladder",
+  "Lacquer Landing",
+  "Sparrow Loft",
+  "Bell Mouth",
+  "Bracket Walk",
+  "Painter's Rest"
+ ],
+ "details": [
+  "A fallen plum sticks to a bare beam overhead.",
+  "A red bead drops past the roof into open sky.",
+  "A painter scrapes a patch clear to park a pot overhead.",
+  "Boot soles have one red half and one bare half.",
+  "Loose nails rattle against unpainted rafters.",
+  "A sparrow nests on the underside of a step.",
+  "A brush drips down while its bare handle strains up.",
+  "A tea tray hangs from the cliff by a bare wooden peg.",
+  "A red ladder pulls tight against its upper rope.",
+  "A worn stripe down the stair holds a line of dust overhead.",
+  "A bronze bell hangs sideways between two beams.",
+  "A flake of red paint falls out of sight.",
+  "A carpenter planes a handhold down to pale wood.",
+  "A loose tile rocks at the border of two colours."
+ ],
+ "finds": [
+  "a jar of red lacquer",
+  "a scraper with a hooked end",
+  "a pair of split wooden soles",
+  "a plumb line with two bobs",
+  "a sparrow charm from the eaves",
+  "a strip of unpainted cedar",
+  "a pot tied to a wrist loop",
+  "a brass roof corner",
+  "a diagram of the hanging stairs",
+  "a hinge with a silk brake",
+  "a tile stamped on both sides",
+  "a paintbrush wrapped in wire"
+ ],
+ "lord": "Painter of the Last Beam",
+ "aim": "set the pagoda loose with one last coat",
+ "lords": [
+  {
+   "name": "Painter of the Last Beam",
+   "sign": "A stripe of wet red creeps across the supports.",
+   "aim": "set the pagoda loose with one last coat"
+  },
+  {
+   "name": "Carpenter of the Cliff",
+   "sign": "Pale shavings cling to the rafters.",
+   "aim": "strip the hall back to bare wood"
+  },
+  {
+   "name": "Pilgrim of the Lowest Point",
+   "sign": "Knotted prayer ropes trail into the sky.",
+   "aim": "touch the finial before the wind turns"
+  },
+  {
+   "name": "Captain of the Roof Guard",
+   "sign": "Red sandals hang in pairs from guard ropes.",
+   "aim": "hold the eaves against climbers from below"
+  }
+ ],
+ "challenges": {
+  "trap": {
+   "text": "A thin red coat peels off the step. A tray of loose spikes underneath starts to lift toward the bare wood.",
+   "skills": [
+    "Perception",
+    "Sleight of Hand"
+   ],
+   "answer": "Slide the tray clear before the spikes shoot up."
+  },
+  "barrier": {
+   "text": "A red hatch pulls down across the stair. A carpenter's plane lies in a wall loop.",
+   "skills": [
+    "Athletics",
+    "Investigation"
+   ],
+   "answer": "Shave off the lacquer and the bare hatch lifts toward the cliff."
+  },
+  "lock": {
+   "text": "A tool chest has a row of little shutters showing red or bare wood.",
+   "skills": [
+    "Sleight of Hand",
+    "Investigation"
+   ],
+   "answer": "The pins pull in opposite directions and free the lid.",
+   "clue": "A painter's diagram marks the shutters from left to right. Red, Bare, Red."
+  },
+  "puzzle": {
+   "text": "Bare wood pulls a loose nail toward the cliff above and red lacquer pulls it down. Where can a carpenter put loose nails to keep them overhead?",
+   "skills": [
+    "Perception",
+    "Investigation"
+   ],
+   "answer": "The bare beam holds them against the cliff.",
+   "options": [
+    "On a bare beam",
+    "On a red tile",
+    "On a red rail"
+   ]
+  },
+  "trial": {
+   "text": "A novice hangs by one red sandal. A single climber can reach the buckle from a bare bracket.",
+   "skills": [
+    "Acrobatics",
+    "Sleight of Hand"
+   ],
+   "answer": "The sandal drops away and the novice grips the bracket."
+  },
+  "bargain": {
+   "text": "A painter trades a place in a net strung between the beams for a find from the pagoda.",
+   "skills": [
+    "Persuasion",
+    "Acrobatics"
+   ],
+   "answer": "The painter closes the net above and below."
+  }
+ }
+}

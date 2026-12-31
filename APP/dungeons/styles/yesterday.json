@@ -1,0 +1,175 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "desolate"
+ ],
+ "name": "Yesterday Village",
+ "color": "#ddae87",
+ "land": "steppe",
+ "habitat": "open",
+ "place": "farm_village",
+ "places": [
+  "farm_village",
+  "mill_village",
+  "village",
+  "meadow",
+  "field"
+ ],
+ "hazards": [
+  "rubble",
+  "ice"
+ ],
+ "shape": "hall",
+ "aspects": [
+  "the Harvest",
+  "Life",
+  "the Flowing River"
+ ],
+ "layouts": [
+  "ring",
+  "loop_of_loops",
+  "twin",
+  "spine"
+ ],
+ "denizens": [
+  "herd_and_hunter",
+  "exiles",
+  "bandits",
+  "mad_pilgrims",
+  "rival_party"
+ ],
+ "plots": [
+  "wedding_or_funeral",
+  "betrayal",
+  "rescue",
+  "lost_expedition",
+  "theft",
+  "trial_of_the_dead"
+ ],
+ "look": "low peach sunlight on weathered straw",
+ "about": "Visitors walk forward while the village lives its day backwards. Watch where a thing came from to see where it will go.",
+ "rooms": [
+  "Threshing Yard",
+  "Mill Race",
+  "Sheep Lane",
+  "Bakery Steps",
+  "Well Green",
+  "Milking Shed",
+  "Fairground",
+  "Orchard Gate",
+  "Hay Loft",
+  "Butter Stall"
+ ],
+ "details": [
+  "A loaf comes apart into flour and water.",
+  "A woman walks backwards out of a farewell hug.",
+  "Wool climbs from a sack onto a sheep.",
+  "Smoke pours into the chimney in a tidy line.",
+  "A broken pot gathers its pieces from the road.",
+  "A calf backs along its own hoofprints, leaving smooth mud.",
+  "A coin leaps from the till to a buyer's palm.",
+  "A bucket of water sinks into the well and rises empty.",
+  "A roast apple turns green on a branch.",
+  "A blacksmith lifts a hammer and a dent pops out.",
+  "A long shadow draws back under a fence post.",
+  "A wedding knot comes loose between two still hands.",
+  "A hen walks away backwards with a grain on her beak.",
+  "A broom lays dust in the corners."
+ ],
+ "finds": [
+  "a bill signed before the sale",
+  "a spool that gathers loose thread",
+  "a loaf wrapped in a flour sack",
+  "a wool cap with one growing tuft",
+  "a wedding invitation for yesterday",
+  "a clay shard tugging toward its pot",
+  "a backward mill dial",
+  "a copper coin on a long string",
+  "a butter mould carved with sheep",
+  "an apple shrinking to a seed",
+  "a comb full of straw",
+  "a calendar with a fresh first page"
+ ],
+ "lord": "Miller of Yesterday",
+ "aim": "get the winter grain back into the fields",
+ "lords": [
+  {
+   "name": "Miller of Yesterday",
+   "sign": "Grain streams uphill toward a painted wheel.",
+   "aim": "get the winter grain back into the fields"
+  },
+  {
+   "name": "Bride of the Morning",
+   "sign": "A train of white silk winds back onto its loom.",
+   "aim": "reach the hour before the wedding promise"
+  },
+  {
+   "name": "The Village Buyer",
+   "sign": "Coins leap into a purse with a square patch.",
+   "aim": "take back every penny spent at the fair"
+  },
+  {
+   "name": "The Oldest Child",
+   "sign": "Smaller and smaller shoes line the road.",
+   "aim": "find the family before it leaves town"
+  }
+ ],
+ "challenges": {
+  "trap": {
+   "text": "Split logs leap back onto a chopping block. An axe is about to fly up from the stump to its hook.",
+   "skills": [
+    "Perception",
+    "Acrobatics"
+   ],
+   "answer": "Duck below the arc as the axe returns."
+  },
+  "barrier": {
+   "text": "A hay wagon blocks the lane. The tracks behind it run back into a shed with shut doors.",
+   "skills": [
+    "Athletics",
+    "Survival"
+   ],
+   "answer": "Open the shed so the wagon can roll back inside."
+  },
+  "lock": {
+   "text": "A cash drawer unwinds its sales through a row of coin slots.",
+   "skills": [
+    "Investigation",
+    "Sleight of Hand"
+   ],
+   "answer": "The last coin rolls home and the drawer springs out.",
+   "clue": "A receipt lists sales of Tea, Wool, Milk. The refund line reads Milk, Wool, Tea."
+  },
+  "puzzle": {
+   "text": "A cart went from the well to the mill and then to the fair. The day now runs backwards. Where will the cart stop first after leaving the fair?",
+   "skills": [
+    "Investigation",
+    "Survival"
+   ],
+   "answer": "The mill was the last stop before the fair.",
+   "options": [
+    "The mill",
+    "The well",
+    "The sheep pen"
+   ]
+  },
+  "trial": {
+   "text": "A lamb backs toward a broken fence along its hoofprints. One person can guide it through the gap.",
+   "skills": [
+    "Animal Handling",
+    "Acrobatics"
+   ],
+   "answer": "The lamb slips neatly between the posts."
+  },
+  "bargain": {
+   "text": "An innkeeper offers a room for a find to put back on her shelf before opening time.",
+   "skills": [
+    "Persuasion",
+    "Insight"
+   ],
+   "answer": "The beds make themselves as the innkeeper backs out."
+  }
+ }
+}

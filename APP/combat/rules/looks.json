@@ -137,20 +137,6 @@
   "yang": "warm golden-red sunlight",
   "yin": "cool silver-black moonlight"
  },
- "dungeons": {
-  "kiln": "molten orange furnace light, blackened brick, showers of copper sparks",
-  "glacier": "icy turquoise glacier walls, frost crystals and cold white mist",
-  "tide": "dark teal sea spray and barnacle covered timber, pearl light",
-  "sand": "sunset gold dunes and brass celestial rings in dusty shadows",
-  "roots": "jade green leaves and luminous amber fruit under twisted roots",
-  "silk": "strands of indigo silk, violet shadows, glinting gold threads",
-  "tomb": "carved stone arches and pale violet ghost lights",
-  "storm": "dark storm clouds and forks of blue lightning on a mountain peak",
-  "vow": "crimson temple pillars, drifting incense and golden bells",
-  "stage": "scarlet curtains and glowing amber paper lanterns",
-  "prism": "turquoise and violet quartz crystals in a dark mine",
-  "hunt": "verdigris bronze lattice and sunlit jungle leaves"
- },
  "templates": {
   "dire": "vivid crimson stripes, jagged black spikes and glaring red eyes, crackling scarlet lightning",
   "elder": "silver white crest and a long weathered ivory brow, amber eyes",

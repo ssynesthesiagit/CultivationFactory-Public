@@ -35,6 +35,7 @@ async function load(path, body) {
     $("error").textContent = error.message;
     $("error").scrollIntoView({block: "nearest"});
   } finally {
+    $("working").textContent = "";
     main.inert = false;
   }
 }
@@ -47,8 +48,7 @@ function choices(container, name, rows, selected) {
     };
     $(container).append(h("label", {},
       h("input", {type: "radio", name, value: row.id, checked: row.id === selected, onchange: choose}),
-      row.ground && h("span", {class: "sample", style: {"--stone": row.color,
-        "background-image": `url("${pictureOf(terrain(row.ground).file)}")`}}), row.name));
+      row.name));
     if (row.id === selected) choose();
   }
 }
@@ -74,7 +74,30 @@ function setup(data) {
   $("setup").hidden = false;
   $("seed").value = data.seed;
   $("level").value = data.level;
-  choices("styles", "style", data.styles, data.style);
+  const styles = $("styles");
+  const pretty = key => key.replaceAll("_", " ").replace(/^./, c => c.toUpperCase());
+  const groups = new Map();
+  for (const row of data.styles) {
+    if (!groups.has(row.land)) groups.set(row.land, h("optgroup", {label: pretty(row.land)}));
+    groups.get(row.land).append(new Option(row.name, row.id));
+  }
+  styles.append(...groups.values());
+  styles.onchange = () => {
+    const row = data.styles.find(r => r.id === styles.value);
+    const invent = styles.value === "invent";
+    $("wish").disabled = $("wish").hidden = !invent;
+    $("custom").hidden = !row;
+    $("pins").replaceChildren();
+    $("styleNote").textContent = row?.about || (invent ? "The game master will write a new place and keep it here." : "The seed chooses the place and its inhabitants.");
+    if (!row) return;
+    document.body.style.setProperty("--stone", row.color);
+    for (const [name, values] of Object.entries(row.pins)) {
+      const select = h("select", {name}, new Option("Let the seed choose", ""));
+      for (const v of values) select.append(new Option(name === "denizens" ? data.companies[v] : pretty(v), v));
+      $("pins").append(h("label", {}, pretty(name), select));
+    }
+  };
+  styles.onchange();
   choices("difficulties", "difficulty", data.difficulties, "standard");
   const fighters = new Map(data.fighters.map(row => [row.project_id, row]));
   let party = data.party;
@@ -125,8 +148,9 @@ function setup(data) {
   }
   $("setup").onsubmit = event => {
     event.preventDefault();
-    const {style, difficulty} = Object.fromEntries(new FormData(event.target));
-    load(base, {style, difficulty, party, seed: $("seed").value, level: +$("level").value,
+    const options = Object.fromEntries(new FormData(event.target));
+    if (options.style === "invent") $("working").textContent = "The game master is writing your dungeon. This may take about half a minute.";
+    load(base, {...options, party, seed: $("seed").value, level: +$("level").value,
       size: +$("size").value, who_plays: Object.fromEntries([...teamPlayers].filter(([id]) => party.includes(id)))});
   };
   if (data.runs.length) {
@@ -190,6 +214,7 @@ function showRun(run) {
   const here = run.rooms.find(room => room.id === run.here);
   $("where").textContent = here.name;
   $("story").textContent = run.text;
+  $("goal").textContent = run.goal;
   $("message").textContent = run.message;
   const roll = run.roll;
   $("roll").replaceChildren();
@@ -223,7 +248,11 @@ function svg(tag, attrs, ...children) {
 function floorPlan(run, here, act) {
   const plan = $("plan");
   const tile = terrain(run.ground);
-  const paper = svg("svg", {"aria-label": "Explored floor"});
+  const level = here.floor ?? 0;
+  const rooms = run.rooms.filter(room => (room.floor ?? 0) === level);
+  const across = Math.max(...rooms.map(r => r.width)) + 8;
+  const down = Math.max(...rooms.map(r => r.height)) + 8;
+  const paper = svg("svg", {"aria-label": `Explored floor ${level}`});
   const size = tile.squares;
   paper.append(svg("defs", {},
     svg("pattern", {id: "ground", patternUnits: "userSpaceOnUse", width: size, height: size},
@@ -242,8 +271,9 @@ function floorPlan(run, here, act) {
     node.onclick = () => act(action.id);
   }
   let current;
-  for (const room of run.rooms) {
-    const x = room.x * 38, y = room.y * 32, w = room.width, h = room.height;
+  const notes = [];
+  for (const room of rooms) {
+    const x = room.x * across, y = room.y * down, w = room.width, h = room.height;
     const group = svg("g", {transform: `translate(${x - w / 2} ${y - h / 2})`});
     const points = room.outline.join(" ");
     const hereNow = room === here;
@@ -252,14 +282,30 @@ function floorPlan(run, here, act) {
     group.append(floor);
     if (hereNow) current = group;
     else route(group, exits.find(([, id]) => id === room.id)?.[0]);
-    for (const [direction, destination] of Object.entries(room.exits)) {
+    const barred = Object.keys(room.barred ?? {});
+    const stairs = [];
+    for (const direction of new Set([...Object.keys(room.exits), ...barred])) {
+      const shut = barred.includes(direction);
+      const oneWay = room.oneway?.includes(direction);
+      if (direction === "Up" || direction === "Down") {
+        const label = oneWay ? "↓ Drop" : direction === "Up" ? "▲ Up" : "▼ Down";
+        stairs.push({direction, label});
+        if (hereNow) notes.push(oneWay ? "One-way drop" : label);
+        continue;
+      }
+      const destination = room.exits[direction];
       const [dx, dy] = directions[direction];
       const door = dx ? w / 2 : h / 2;
-      const end = destination ? (dx ? 19 : 16) : door + 4;
+      const end = destination ? (dx ? across : down) / 2 : door + 4;
       const passage = svg("g", {transform: `translate(${x} ${y}) rotate(${Math.atan2(dy, dx) * 180 / Math.PI})`},
         svg("path", {class: "tunnel", d: `M${door - 1} 0H${end}`}),
         svg("path", {class: "edge", d: `M${door - 1} -1.5H${end} M${door - 1} 1.5H${end}`}));
-      if (!destination) {
+      if (shut) {
+        passage.append(svg("title", {}, `${direction} barred`),
+          svg("path", {stroke: "var(--cf-deep-gold)", "stroke-width": .7,
+            d: `M${door + 1} -2V2m1.4 0V-2`}));
+        if (hereNow) notes.push(`${direction} barred`);
+      } else if (!destination) {
         passage.append(svg("path", {class: "arrow", d: `M${end - 2.6} -1.1l1.4 1.1 -1.4 1.1`}));
         if (hereNow) route(passage, direction);
       }
@@ -268,13 +314,24 @@ function floorPlan(run, here, act) {
     }
     for (const [x, y] of room.cover) floor.append(svg("rect", {x, y, width: 1, height: 1, class: "cover"}));
     for (const [x, y] of room.hazards) floor.append(svg("path", {class: "hazard", d: `M${x} ${y + 1}l.5 -1 .5 1z`}));
-    const lines = [""];
+    const lines = [hereNow && h <= 10 ? "◆" : ""];
     for (const word of room.name.split(" ")) {
-      if (lines.at(-1).length + word.length > 17) lines.push("");
+      if (lines.at(-1).length + word.length > w * .75) lines.push("");
       lines[lines.length - 1] = (lines.at(-1) + " " + word).trim();
     }
-    if (hereNow) lines.unshift("◆ You");
-    lines.forEach((line, i) => floor.append(svg("text", {x: w / 2, y: h / 2 + .65 + (i - (lines.length - 1) / 2) * 2.4}, line)));
+    if (hereNow && h > 10) lines.unshift("◆ You");
+    const top = h / 2 - (lines.length - 1) * 1.2 - (stairs.length ? 2 : 0);
+    lines.forEach((line, i) => floor.append(svg("text", {x: w / 2, y: top + .65 + i * 2.4}, line)));
+    stairs.forEach(({direction, label}, i) => {
+      const x = w / 2 + (i - (stairs.length - 1) / 2) * 10;
+      const y = top + lines.length * 2.4 + 1;
+      const stair = svg("g", {},
+        svg("rect", {x: x - 4.7, y: y - 2, width: 9.4, height: 4, rx: .65,
+          fill: "var(--cf-deep-panel)", stroke: "var(--cf-deep-gold)", "stroke-width": .2}),
+        svg("text", {x, y: y + .65}, label));
+      if (hereNow) route(stair, direction);
+      floor.append(stair);
+    });
     paper.append(group);
   }
   plan.replaceChildren(paper);
@@ -286,7 +343,7 @@ function floorPlan(run, here, act) {
     const box = current.getBoundingClientRect(), frame = plan.getBoundingClientRect();
     plan.scrollBy(box.x + box.width / 2 - frame.x - frame.width / 2, box.y + box.height / 2 - frame.y - frame.height / 2);
   }
-  $("position").textContent = "◆ " + here.name;
+  $("position").textContent = [`◆ ${here.name}`, `Floor ${level}`, ...notes].join(" · ");
   $("fit").onclick = () => {
     const fit = plan.classList.toggle("fit");
     $("fit").setAttribute("aria-pressed", String(fit));

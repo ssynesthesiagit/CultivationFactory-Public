@@ -1,0 +1,175 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial"
+ ],
+ "name": "The War of the Two Nests",
+ "color": "#b87345",
+ "land": "jambudvipa",
+ "habitat": "wood",
+ "place": "hollow_tree",
+ "places": [
+  "hollow_tree",
+  "jungle",
+  "beast_den",
+  "mushroom_cave",
+  "forest_camp"
+ ],
+ "hazards": [
+  "deep_sand",
+  "rubble"
+ ],
+ "shape": "warren",
+ "aspects": [
+  "Beastmastery",
+  "the Warleader",
+  "Earth"
+ ],
+ "layouts": [
+  "twin",
+  "nest",
+  "maze",
+  "descent"
+ ],
+ "denizens": [
+  "hive",
+  "beast_tamers",
+  "two_enemies",
+  "poison_garden",
+  "predators"
+ ],
+ "plots": [
+  "two_masters",
+  "siege",
+  "rescue",
+  "theft",
+  "the_hunt",
+  "plague_ward"
+ ],
+ "look": "red earth and green light through chewed leaves",
+ "about": "Red ants and black ants the size of dogs fight over a fallen fig tree. The reds follow the smell of peel and the blacks follow sap.",
+ "rooms": [
+  "Peel Road",
+  "Sap Trench",
+  "Egg Vault",
+  "Leaf Barracks",
+  "Queen's Root",
+  "Pulp Fort",
+  "Ant Bridge",
+  "Seed Dump",
+  "Nurse Tunnel",
+  "Bark Border"
+ ],
+ "details": [
+  "Red scouts follow a curl of peel dragged on a string.",
+  "Black jaws snap shut on a sap-stained boot.",
+  "A white egg fills a broken basket.",
+  "A black column marches in a circle around a leaking sap pot.",
+  "Red workers carry a fig in pieces.",
+  "A strip of clean sand divides two scented roads.",
+  "The click of jaws travels down a hollow root.",
+  "A wounded scout taps the dirt with one feeler.",
+  "Leaf shields pile up against a thorn fence.",
+  "Nurses turn pale grubs toward a warm wall.",
+  "A trail of peel leads straight into a pit.",
+  "A branch sags under a living chain of ants.",
+  "The two patrols cross without a glance where rain has washed the ground.",
+  "A human scout scrubs both boots with sand."
+ ],
+ "finds": [
+  "a sealed pot of fig sap",
+  "a pouch of dried peel",
+  "a scout's double-ended scent brush",
+  "a shield cut from a fig leaf",
+  "a shed jaw with a leather grip",
+  "a wax model of the two nests",
+  "a thorn spear with a sap notch",
+  "a basket lined with soft grub silk",
+  "a length of root chewed hollow",
+  "a fig seed carved into a whistle",
+  "a clay nurse mask",
+  "a flask of scentless wash"
+ ],
+ "lord": "Marshal of the Red Column",
+ "aim": "take the trunk before the fruit falls",
+ "lords": [
+  {
+   "name": "Marshal of the Red Column",
+   "sign": "Strips of peel mark a broad advance.",
+   "aim": "take the trunk before the fruit falls"
+  },
+  {
+   "name": "Keeper of the Black Brood",
+   "sign": "Sap arrows point away from the eggs.",
+   "aim": "move the brood under cover of battle"
+  },
+  {
+   "name": "The Scent Broker",
+   "sign": "Two brushes hang from every belt.",
+   "aim": "sell both armies the same road"
+  },
+  {
+   "name": "Warden of the Fig Tree",
+   "sign": "Clean sand covers the roots around the trunk.",
+   "aim": "turn both columns away from the living bark"
+  }
+ ],
+ "challenges": {
+  "trap": {
+   "text": "A buried skin of sap bulges under the trail. Black scouts wait with feelers high.",
+   "skills": [
+    "Survival",
+    "Perception"
+   ],
+   "answer": "Cover the skin with a plank so no boot breaks it."
+  },
+  "barrier": {
+   "text": "A red column fills the tunnel from wall to wall. A basket of fragrant peel sits on a side ledge.",
+   "skills": [
+    "Animal Handling",
+    "Nature"
+   ],
+   "answer": "Draw a peel trail onto the ledge and the column bends after it."
+  },
+  "lock": {
+   "text": "A scout's cache has scent jars that turn on pegs.",
+   "skills": [
+    "Nature",
+    "Sleight of Hand"
+   ],
+   "answer": "The pegs line up and the bark lid rises.",
+   "clue": "A scout's sketch gives the order by smell. Peel, Sap, Peel."
+  },
+  "puzzle": {
+   "text": "Red ants follow peel and black ants follow sap. Which trail will draw just the black patrol away from the eggs?",
+   "skills": [
+    "Animal Handling",
+    "Nature"
+   ],
+   "answer": "Sap draws the black patrol and leaves the reds on their own road.",
+   "options": [
+    "Sap alone",
+    "Peel alone",
+    "Sap mixed with peel"
+   ]
+  },
+  "trial": {
+   "text": "A nurse ant struggles with an egg caught in a forked root. Only one helper fits beside her.",
+   "skills": [
+    "Animal Handling",
+    "Athletics"
+   ],
+   "answer": "The egg slides free and the nurse carries it home."
+  },
+  "bargain": {
+   "text": "A tree guard will share a clean platform above the scent trails for a find from the nests.",
+   "skills": [
+    "Persuasion",
+    "Survival"
+   ],
+   "answer": "The guard hauls up the ladder behind the last boot."
+  }
+ }
+}

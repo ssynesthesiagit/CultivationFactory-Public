@@ -1,0 +1,177 @@
+{
+ "name": "The Branching Crown",
+ "color": "#ee8077",
+ "land": "ocean",
+ "habitat": "sea",
+ "shape": "hall",
+ "hazards": [
+  "rubble",
+  "deep_sand"
+ ],
+ "aspects": [
+  "Life",
+  "Verdant Growth",
+  "Protection"
+ ],
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "sacred",
+  "imperial"
+ ],
+ "about": "Each reef clan grows a claim to the throne from a cutting of the crown. Tonight two branches have joined.",
+ "rooms": [
+  "Graft Throne",
+  "Nursery Pool",
+  "Salt Banquet",
+  "Red Steps",
+  "Envoys' Basin",
+  "Branch Gallery",
+  "Gift Reef",
+  "Tide Garden",
+  "Pearl Dais",
+  "Heirs' Bath"
+ ],
+ "details": [
+  "A tiny crab wears a loop of gold.",
+  "Two ribbons disappear into one branch.",
+  "The throne has grown around a cushion.",
+  "Clear water trickles from a carved conch.",
+  "White tips show where a saw passed.",
+  "A servant brushes mud off a living seal.",
+  "A silver fork has taken root in the table.",
+  "A row of pink buds closes in shadow.",
+  "Little fish shelter under a crown.",
+  "A ribbon of eggs binds two stems.",
+  "Names curl around the rims of basins.",
+  "A broken twig bleeds milky drops.",
+  "Two empty robes share one hook.",
+  "A gardener measures a branch with silk."
+ ],
+ "finds": [
+  "a living brooch in a wet wrap",
+  "a shell cup with two lips",
+  "a pair of gold grafting pins",
+  "a clan ribbon sewn with shells",
+  "a tiny saw of shark teeth",
+  "a saltwater flask",
+  "a fan of red lace coral",
+  "an invitation for two heirs",
+  "a gardener's family tree",
+  "a spoon cut from a conch",
+  "a polished crab shell",
+  "a crown cast in soft wax"
+ ],
+ "places": [
+  "coral_shore",
+  "palace_hall",
+  "spirit_garden",
+  "sea_isles",
+  "sect_court"
+ ],
+ "layouts": [
+  "spokes",
+  "nest",
+  "great_hall",
+  "twin"
+ ],
+ "denizens": [
+  "duelists",
+  "oathkeepers",
+  "poison_garden",
+  "spirit_beasts",
+  "rival_party",
+  "two_enemies"
+ ],
+ "plots": [
+  "wedding_or_funeral",
+  "two_masters",
+  "broken_ritual",
+  "the_heist_auction",
+  "betrayal",
+  "plague_ward"
+ ],
+ "place": "coral_shore",
+ "look": "pink dawn on wet coral fans and mother-of-pearl",
+ "lords": [
+  {
+   "name": "Regent of the Joined Branch",
+   "sign": "Two seals meet on every ribbon.",
+   "aim": "seat both heirs on one throne"
+  },
+  {
+   "name": "The Pale Gardener",
+   "sign": "Bleached twigs lie in bowls of fresh water.",
+   "aim": "cut the sickness out of the royal stock"
+  },
+  {
+   "name": "Prince of the Shears",
+   "sign": "A single clean cut divides each pair of flowers.",
+   "aim": "sever the bond before the vote"
+  },
+  {
+   "name": "The Crab Herald",
+   "sign": "Small claw prints surround the royal seal.",
+   "aim": "win a seat for the reef keepers"
+  }
+ ],
+ "lord": "Regent of the Joined Branch",
+ "aim": "seat both heirs on one throne",
+ "challenges": {
+  "trap": {
+   "text": "A string of fish heads draws snapping crabs into the aisle.",
+   "skills": [
+    "Animal Handling",
+    "Perception"
+   ],
+   "answer": "Dropping the bait into the pool draws the claws away."
+  },
+  "barrier": {
+   "text": "Living branches have grown through the handles of the gate.",
+   "skills": [
+    "Nature",
+    "Athletics"
+   ],
+   "answer": "The branches bend with the wash and slip free."
+  },
+  "lock": {
+   "text": "A dowry box has shell clasps shaped like stages of growth.",
+   "skills": [
+    "Sleight of Hand",
+    "Nature"
+   ],
+   "answer": "The shell halves part around a bed of wet silk.",
+   "clue": "The dowry ribbon shows bud, branch, crown from clasp to tip."
+  },
+  "puzzle": {
+   "text": "Only a cutting still joined to the crown may vote. Red joins gold, gold joins the crown and white lies loose. Which vote must be struck out?",
+   "skills": [
+    "Insight",
+    "Nature"
+   ],
+   "answer": "White alone has no living link to the crown.",
+   "options": [
+    "White",
+    "Red",
+    "Gold"
+   ]
+  },
+  "trial": {
+   "text": "A court gardener needs one steady hand to bind a split graft before the tide lifts it.",
+   "skills": [
+    "Medicine",
+    "Sleight of Hand"
+   ],
+   "answer": "The binding holds as water passes over the graft."
+  },
+  "bargain": {
+   "text": "An envoy offers the shade of a great sea fan in return for a court gift.",
+   "skills": [
+    "Persuasion",
+    "History"
+   ],
+   "answer": "The envoy spreads a mat where the spray falls cool."
+  }
+ }
+}

@@ -1,0 +1,174 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial"
+ ],
+ "name": "The Hundred Paddy Dam",
+ "color": "#9fb953",
+ "land": "yamato",
+ "habitat": "water",
+ "shape": "gallery",
+ "hazards": [
+  "rubble",
+  "deep_sand"
+ ],
+ "aspects": [
+  "Earth",
+  "Water",
+  "the Harvest"
+ ],
+ "about": "One town needs the reservoir drained before the bank breaks. The next has just planted rice in the spillway.",
+ "challenges": {
+  "trap": {
+   "text": "The gate handle spins back hard whenever the current lifts the pawl.",
+   "skills": [
+    "Investigation",
+    "Athletics"
+   ],
+   "answer": "Seat a spare peg behind the pawl."
+  },
+  "barrier": {
+   "text": "Wet clay is sliding off the path in sheets.",
+   "skills": [
+    "Survival",
+    "Athletics"
+   ],
+   "answer": "Lay reed mats over the slide and peg them down."
+  },
+  "lock": {
+   "text": "Three village seals slide along the wheel brake.",
+   "skills": [
+    "History",
+    "Sleight of Hand"
+   ],
+   "answer": "The brake lifts off the rim.",
+   "clue": "A copy of the water pact puts Hill above Mill above Ford."
+  },
+  "puzzle": {
+   "text": "Three cuts drain to different fields. East floods homes and west floods rice. Which one leads to the empty pasture?",
+   "skills": [
+    "Survival",
+    "Investigation"
+   ],
+   "answer": "Only the north cut is left.",
+   "options": [
+    "North",
+    "East",
+    "West"
+   ]
+  },
+  "trial": {
+   "text": "Farmers need a pair of hands to plug a leak while they pack clay around it.",
+   "skills": [
+    "Athletics",
+    "Survival"
+   ],
+   "answer": "The jet dwindles to a damp patch."
+  },
+  "bargain": {
+   "text": "A field cook offers a dry hay loft for a find the town can use.",
+   "skills": [
+    "Persuasion",
+    "Survival"
+   ],
+   "answer": "The cook brings up a pot of rice."
+  }
+ },
+ "places": [
+  "rice_village",
+  "rice_terraces",
+  "terraces",
+  "reed_marsh",
+  "farm_village"
+ ],
+ "layouts": [
+  "twin",
+  "spine",
+  "islands",
+  "descent"
+ ],
+ "denizens": [
+  "soldiers",
+  "exiles",
+  "oathkeepers",
+  "storm_chasers",
+  "two_enemies"
+ ],
+ "plots": [
+  "flooding",
+  "two_masters",
+  "siege",
+  "rescue",
+  "betrayal"
+ ],
+ "place": "rice_village",
+ "look": "green rice shoots and black timbers in storm light",
+ "rooms": [
+  "Gate Wheel",
+  "Seed Bed",
+  "Crab Ditch",
+  "Gauge Post",
+  "Clay Bank",
+  "Spillway",
+  "Watch Hut",
+  "Feeder Pond",
+  "Reed Screen",
+  "Village Ford"
+ ],
+ "details": [
+  "A muddy jet spurts from a rat hole.",
+  "Seedlings bob in straight rows.",
+  "A heron stands on a drowned scarecrow.",
+  "Two crews pull opposite ends of a rope.",
+  "A drum calls workers to the bank.",
+  "Crabs climb the gauge post.",
+  "A crack runs between two bare feet in the clay.",
+  "An empty rice bowl floats upside down.",
+  "The water reaches a fresh knife mark.",
+  "A flag dips toward the fields.",
+  "A farmer carries seedlings in a hat.",
+  "A raft of reeds turns in a slow circle.",
+  "Sacks of clay settle with a sigh.",
+  "Rain drums on a line of shields."
+ ],
+ "finds": [
+  "a brass gate pin",
+  "a bundle of young rice",
+  "a clay patching paddle",
+  "a carved flood gauge",
+  "a village water pact",
+  "a drum strap",
+  "a crab basket",
+  "a survey cord",
+  "a seed jar sealed with wax",
+  "a map of fallow fields",
+  "a reed rain cape",
+  "a wheel handle"
+ ],
+ "lords": [
+  {
+   "name": "Head of the High Bank",
+   "sign": "Red flags call for a full release.",
+   "aim": "empty the lake before the bank splits"
+  },
+  {
+   "name": "Speaker for the Flats",
+   "sign": "Seedlings lie across the wheel spokes.",
+   "aim": "hold back the flood until the crop is moved"
+  },
+  {
+   "name": "Ditch Digger",
+   "sign": "White stakes cross an unused field.",
+   "aim": "cut a third channel through the lord's pasture"
+  },
+  {
+   "name": "Keeper of Shares",
+   "sign": "Water ration sticks lie snapped in half.",
+   "aim": "restore the old division by force"
+  }
+ ],
+ "lord": "Head of the High Bank",
+ "aim": "empty the lake before the bank splits"
+}

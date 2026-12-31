@@ -1,0 +1,174 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial"
+ ],
+ "name": "The Pardon Yard",
+ "color": "#9c9a87",
+ "land": "empire",
+ "ground": "dungeon_brick",
+ "habitat": "stone",
+ "shape": "hall",
+ "hazards": [
+  "rubble",
+  "fire"
+ ],
+ "aspects": [
+  "Chains",
+  "the Guardian",
+  "Retribution"
+ ],
+ "about": "The prison has sold the same pardon to six families. At sundown the guards will release whoever wears the right chain.",
+ "challenges": {
+  "trap": {
+   "text": "A loose bar is wired to a row of spring cuffs.",
+   "skills": [
+    "Investigation",
+    "Sleight of Hand"
+   ],
+   "answer": "Wind the wire around a fixed bar."
+  },
+  "barrier": {
+   "text": "The count gate shuts whenever the guard leaves the treadle.",
+   "skills": [
+    "Athletics",
+    "Deception"
+   ],
+   "answer": "A sack in a guard's coat holds the treadle down."
+  },
+  "lock": {
+   "text": "The records box has a wheel for each shift.",
+   "skills": [
+    "History",
+    "Sleight of Hand"
+   ],
+   "answer": "A drawer of duplicate pardons slides out.",
+   "clue": "A duty sheet marks the wheels dawn, noon, dawn."
+  },
+  "puzzle": {
+   "text": "The real pardon was stamped after the seal chipped at noon. Which paper can be genuine?",
+   "skills": [
+    "Investigation",
+    "Insight"
+   ],
+   "answer": "Only the dusk print shows the damage at the right time.",
+   "options": [
+    "Chipped print at dusk",
+    "Whole print at dusk",
+    "Chipped print at dawn"
+   ]
+  },
+  "trial": {
+   "text": "A prisoner needs a cuff slipped over a swollen hand without leaving a file mark.",
+   "skills": [
+    "Medicine",
+    "Sleight of Hand"
+   ],
+   "answer": "Soap and a tight wrap let the hand slide free."
+  },
+  "bargain": {
+   "text": "A cook will hide guests behind the ovens for something from the yard.",
+   "skills": [
+    "Persuasion",
+    "Deception"
+   ],
+   "answer": "The cook stacks bread trays across the gap."
+  }
+ },
+ "places": [
+  "prison",
+  "fortress",
+  "fortress_wall",
+  "sect_courtyard"
+ ],
+ "layouts": [
+  "nest",
+  "spokes",
+  "gauntlet",
+  "ring"
+ ],
+ "denizens": [
+  "escaped_prisoners",
+  "soldiers",
+  "oathkeepers",
+  "two_enemies",
+  "bandits"
+ ],
+ "plots": [
+  "prison_break",
+  "rescue",
+  "betrayal",
+  "siege",
+  "two_masters"
+ ],
+ "place": "prison",
+ "look": "thin bars of daylight on grey iron",
+ "rooms": [
+  "Intake Bench",
+  "Shackle Forge",
+  "Visiting Screen",
+  "Exercise Pen",
+  "Pardon Desk",
+  "Key Walk",
+  "Bread Hatch",
+  "Chain Bath",
+  "Release Gate",
+  "Watch Box"
+ ],
+ "details": [
+  "Six names crowd a single line.",
+  "A file rasps behind a cough.",
+  "A mother pushes coins through the screen.",
+  "A chain has fresh solder on one link.",
+  "Straw sticks out of a guard's sleeve.",
+  "A bell rings for a head count.",
+  "Ink runs off a damp pardon.",
+  "A bowl scrapes along the bars.",
+  "The key board holds a row of wax copies.",
+  "A haircut lies in a neat pile.",
+  "Two wrists share a single cuff.",
+  "A scrap of paper passes between bare toes.",
+  "The date on a seal is still warm.",
+  "A guard calls a number and six voices answer."
+ ],
+ "finds": [
+  "a pardon with six thumbprints",
+  "a strip of saw teeth",
+  "a hollow key handle",
+  "a roster on linen",
+  "a loose copper link",
+  "a guard's cap badge",
+  "a pair of felt slippers",
+  "a wax seal with a chipped rim",
+  "a twist of gate money",
+  "a chalk rubbing of a chain",
+  "a family petition",
+  "a file baked into a bun"
+ ],
+ "lords": [
+  {
+   "name": "Seller of Pardons",
+   "sign": "The same seal hangs from six purses.",
+   "aim": "leave with the gate money"
+  },
+  {
+   "name": "Prisoner Seven",
+   "sign": "Seven scratches mark each open cuff.",
+   "aim": "switch chains with the chosen prisoner"
+  },
+  {
+   "name": "Head Turnkey",
+   "sign": "A key grates twice in every door.",
+   "aim": "hold the whole yard until the count agrees"
+  },
+  {
+   "name": "Mother of Six",
+   "sign": "Six lunch bundles bear the same stitch.",
+   "aim": "bring all six claimants home"
+  }
+ ],
+ "lord": "Seller of Pardons",
+ "aim": "leave with the gate money"
+}

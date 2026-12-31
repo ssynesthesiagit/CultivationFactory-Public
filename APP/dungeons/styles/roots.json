@@ -1,0 +1,175 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "sacred",
+  "primordial"
+ ],
+ "name": "Orchard Under the Hill",
+ "color": "#8cb764",
+ "land": "jambudvipa",
+ "habitat": "wood",
+ "place": "hollow_tree",
+ "hazards": [
+  "rubble",
+  "deep_sand"
+ ],
+ "shape": "warren",
+ "aspects": [
+  "Verdant Growth",
+  "Flowers"
+ ],
+ "about": "The trees fruit underground. The gardeners have sworn to let no seed see daylight.",
+ "rooms": [
+  "Sap Well",
+  "Root Cellar",
+  "Graft House",
+  "Nursery",
+  "Heartwood",
+  "Pollen Loft",
+  "Spore Bed",
+  "Picking Stair",
+  "Cider Press",
+  "Seed Vault"
+ ],
+ "details": [
+  "A branch curls around a dropped knife.",
+  "Pale fruit creaks on its stems.",
+  "A damp ladder has put out leaves.",
+  "A basket has taken root in the floor.",
+  "A pale moth sleeps inside a blossom.",
+  "Sap drips into a row of tiny cups.",
+  "A thorn pins a glove to the wall.",
+  "A branch carries three kinds of fruit.",
+  "A ladder disappears into a tangle of hair roots.",
+  "Something knocks inside a hollow pear.",
+  "A line of beetles follows a streak of juice.",
+  "A clean cut oozes milky beads.",
+  "A black cloth covers a crack in the roof.",
+  "The smell of cider rises through the boards."
+ ],
+ "finds": [
+  "a seed wrapped in gold foil",
+  "a jade pruning hook",
+  "a bottle of moonfruit sap",
+  "a graft from the first tree",
+  "a pouch of red pollen",
+  "a pear with a paper skin",
+  "a tiny saw for cutting grafts",
+  "a jar of sleeping bees",
+  "a cup carved from a plum pit",
+  "a folded cloth of pressed leaves",
+  "a packet of white bark",
+  "a wax seal shaped like a bud"
+ ],
+ "lord": "Gardener of the First Tree",
+ "aim": "keep the new grafts alive",
+ "challenges": {
+  "trap": {
+   "text": "A treadle opens a trough of caustic sap across the nursery path.",
+   "skills": [
+    "Nature",
+    "Sleight of Hand"
+   ],
+   "answer": "Jam the treadle with a forked twig."
+  },
+  "barrier": {
+   "text": "Roots cinch a hatch to its stone collar.",
+   "skills": [
+    "Athletics",
+    "Nature"
+   ],
+   "answer": "Loosen the living roots without tearing them."
+  },
+  "lock": {
+   "text": "Three seed-shaped buttons keep the graft cabinet shut.",
+   "skills": [
+    "Sleight of Hand",
+    "Nature"
+   ],
+   "answer": "The spring buried in the handle releases.",
+   "clue": "A graft label lists the sequence Plum, Pear, Plum."
+  },
+  "puzzle": {
+   "text": "Pick the last fruit to ripen. Red ripens before gold. The pale fruit needs one more frost than gold. Which do you pick?",
+   "skills": [
+    "Nature",
+    "Investigation"
+   ],
+   "answer": "The pale fruit needs the final frost.",
+   "options": [
+    "Pale fruit",
+    "Gold fruit",
+    "Red fruit"
+   ]
+  },
+  "trial": {
+   "text": "A thorn vine holds a chick by one wing. Every tug draws it tighter.",
+   "skills": [
+    "Animal Handling",
+    "Nature"
+   ],
+   "answer": "The vine slackens and the chick hops free."
+  },
+  "bargain": {
+   "text": "A gardener offers clean moss bedding for something recovered in the orchard.",
+   "skills": [
+    "Persuasion",
+    "Nature"
+   ],
+   "answer": "The gardener spreads fresh moss under the roots."
+  }
+ },
+ "places": [
+  "hollow_tree",
+  "mushroom_cave",
+  "jungle",
+  "spirit_garden",
+  "old_forest"
+ ],
+ "layouts": [
+  "nest",
+  "sunken",
+  "maze",
+  "descent"
+ ],
+ "denizens": [
+  "poison_garden",
+  "hive",
+  "hermit_and_beasts",
+  "treasure_eaters",
+  "spirit_beasts"
+ ],
+ "plots": [
+  "plague_ward",
+  "theft",
+  "waking_beast",
+  "last_disciple",
+  "burning",
+  "broken_ritual"
+ ],
+ "look": "soft green light through damp amber sap",
+ "lords": [
+  {
+   "name": "Gardener of the First Tree",
+   "sign": "Each young branch wears a splint of polished bone.",
+   "aim": "keep the new grafts alive"
+  },
+  {
+   "name": "Old Mother Moth",
+   "sign": "Soft white dust coats the open flowers.",
+   "aim": "feed the first hatch on the sweetest fruit"
+  },
+  {
+   "name": "The Cider King",
+   "sign": "Fresh barrel hoops hang from low branches.",
+   "aim": "press the entire crop before it can sprout"
+  },
+  {
+   "name": "Guard of the Dark Orchard",
+   "sign": "Black cloth plugs even the smallest cracks.",
+   "aim": "keep every seed below ground"
+  }
+ ]
+}

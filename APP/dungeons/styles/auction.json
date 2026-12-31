@@ -1,0 +1,174 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial"
+ ],
+ "name": "The Last Candle Sale",
+ "color": "#c07394",
+ "land": "empire",
+ "ground": "dark_wood",
+ "habitat": "open",
+ "shape": "gallery",
+ "hazards": [
+  "fire",
+  "ash"
+ ],
+ "aspects": [
+  "Illusion",
+  "the Scoundrel",
+  "Shadow"
+ ],
+ "about": "At this night auction the last bid before the candle dies wins. Someone is buying up the doors with people still inside.",
+ "challenges": {
+  "trap": {
+   "text": "A raised floorboard lifts a bidding paddle beside a very costly lot.",
+   "skills": [
+    "Investigation",
+    "Sleight of Hand"
+   ],
+   "answer": "Unhook the paddle from the board."
+  },
+  "barrier": {
+   "text": "Porters have chained the only free door to a cart.",
+   "skills": [
+    "Athletics",
+    "Deception"
+   ],
+   "answer": "Roll the cart through and swing the door back."
+  },
+  "lock": {
+   "text": "A strongbox accepts lot tags on three hooks.",
+   "skills": [
+    "Sleight of Hand",
+    "Insight"
+   ],
+   "answer": "The lid springs up with a little bow.",
+   "clue": "The seller lists the hooks as fan, comb, mirror."
+  },
+  "puzzle": {
+   "text": "The last bid before dark wins. A fan rises, then a cane, then the flame dies, then a flag rises. Who wins?",
+   "skills": [
+    "Perception",
+    "Insight"
+   ],
+   "answer": "The cane made the last bid in the light.",
+   "options": [
+    "Cane",
+    "Fan",
+    "Flag"
+   ]
+  },
+  "trial": {
+   "text": "A bidder needs a warning passed across the room without making a bid.",
+   "skills": [
+    "Performance",
+    "Deception"
+   ],
+   "answer": "A staged sneeze carries the warning under the caller's voice."
+  },
+  "bargain": {
+   "text": "A broker will lend a private box in return for a fresh lot.",
+   "skills": [
+    "Persuasion",
+    "Deception"
+   ],
+   "answer": "A velvet curtain closes across the box."
+  }
+ },
+ "places": [
+  "auction_house",
+  "theatre",
+  "market_street",
+  "warehouse"
+ ],
+ "layouts": [
+  "great_hall",
+  "spokes",
+  "twin",
+  "loop_of_loops"
+ ],
+ "denizens": [
+  "smugglers",
+  "shadow_troupe",
+  "duelists",
+  "treasure_eaters",
+  "rival_party"
+ ],
+ "plots": [
+  "the_heist_auction",
+  "theft",
+  "betrayal",
+  "escape_only",
+  "two_masters"
+ ],
+ "place": "auction_house",
+ "look": "violet screens and low yellow candlelight",
+ "rooms": [
+  "Bidder Rail",
+  "Lot Cage",
+  "Wax Table",
+  "Curtained Box",
+  "Porter Lane",
+  "Sample Dais",
+  "Receipt Booth",
+  "Door Rack",
+  "Whisper Bench",
+  "Lamp Gallery"
+ ],
+ "details": [
+  "A porter numbers the hinges.",
+  "Wax drips onto a signed bid.",
+  "A fan rises behind a screen.",
+  "Two men carry a door away upright.",
+  "A buyer tests the weight of a key.",
+  "The caller speaks faster as the flame sinks.",
+  "A bid comes from an empty chair.",
+  "Wind curls under the curtain.",
+  "A porter measures the exit.",
+  "A price tag hangs from a sleeping dog.",
+  "Someone pinches a wick shorter.",
+  "A silver paddle flashes in the dark.",
+  "A parcel rattles when its number comes up.",
+  "A chalk price doubles in a blink."
+ ],
+ "finds": [
+  "a numbered door hinge",
+  "a silver bid paddle",
+  "a candle with a lead core",
+  "a sealed reserve price",
+  "a buyer's veil",
+  "a receipt for the back door",
+  "a sample of false jade",
+  "a jewelled wick cutter",
+  "a catalogue of exits",
+  "a purse of bidding chips",
+  "a brass lot tag",
+  "a folding spyglass"
+ ],
+ "lords": [
+  {
+   "name": "Buyer Behind Silk",
+   "sign": "A silk glove bids on every exit.",
+   "aim": "own the only way out"
+  },
+  {
+   "name": "Candle Trimmer",
+   "sign": "Fresh wick ends lie under the rival boxes.",
+   "aim": "end the sale on a friend's bid"
+  },
+  {
+   "name": "Caller of Empty Seats",
+   "sign": "A speaking tube runs to an empty chair.",
+   "aim": "drive the price past the buyers' means"
+  },
+  {
+   "name": "Porter King",
+   "sign": "Chalk arrows route sold goods to one cart.",
+   "aim": "leave with the lots before payment"
+  }
+ ],
+ "lord": "Buyer Behind Silk",
+ "aim": "own the only way out"
+}

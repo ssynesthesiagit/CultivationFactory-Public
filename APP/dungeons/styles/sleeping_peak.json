@@ -1,0 +1,173 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "desolate",
+  "primordial"
+ ],
+ "name": "The Mountain That Rolls Over",
+ "color": "#ad9174",
+ "land": "ladder",
+ "habitat": "height",
+ "place": "heights",
+ "places": [
+  "heights",
+  "cliff_walks",
+  "pine_forest",
+  "cave",
+  "beast_belly"
+ ],
+ "hazards": [
+  "rubble",
+  "ice"
+ ],
+ "shape": "warren",
+ "aspects": [
+  "Earth",
+  "Gravity"
+ ],
+ "layouts": [
+  "spine",
+  "descent",
+  "twin",
+  "spiral"
+ ],
+ "denizens": [
+  "hermit_and_beasts",
+  "mad_pilgrims",
+  "beast_tamers",
+  "predators",
+  "storm_chasers"
+ ],
+ "plots": [
+  "waking_beast",
+  "rescue",
+  "lost_expedition",
+  "escape_only",
+  "the_hunt"
+ ],
+ "look": "amber dawn on tilted granite and pine",
+ "about": "The mountain sleeps on its side. When both nostrils whistle it rolls over, and the far wall becomes the floor.",
+ "rooms": [
+  "Ear Pass",
+  "Nose Caves",
+  "Pine Comb",
+  "Shoulder Road",
+  "Rib Fault",
+  "Cradle Camp",
+  "Belt Trail",
+  "Snore Vent",
+  "Chin Bluff",
+  "Hip Lake"
+ ],
+ "details": [
+  "Rope loops hang within reach on every face of the rock.",
+  "A mule sleeps strapped into a padded hoop.",
+  "Needles drift out of a pine forest on the wall.",
+  "One nostril blows warm air through the scree.",
+  "A pond has left a wet ring overhead.",
+  "A cart has wheels on its roof.",
+  "Two sets of stairs meet at a right angle.",
+  "A yawn cracks a boulder clean across.",
+  "Old campsites cling to opposite cliffs.",
+  "A cook snaps a lid over the soup at the first whistle.",
+  "Pebbles hop in time with a deep pulse.",
+  "A shrine swings level on a pin.",
+  "A goat tests the wall with one hoof.",
+  "A whole pine slides past a slit in the rock."
+ ],
+ "finds": [
+  "a belt with a cliff hook",
+  "a map with two north arrows",
+  "a folding cup on a pivot",
+  "a tuft of moss warm as skin",
+  "a buckle from a mule cradle",
+  "a jar of snore salt",
+  "a wedge of soft granite",
+  "a pair of studded gloves",
+  "a shepherd's rolling cage",
+  "a pine cone full of lake mud",
+  "a charcoal rubbing of a giant fingerprint",
+  "a whistle carved from a loose tooth"
+ ],
+ "lord": "Shepherd of the Summit",
+ "aim": "bring the flock across on the next turn",
+ "lords": [
+  {
+   "name": "Shepherd of the Summit",
+   "sign": "A crook taps twice before each roll.",
+   "aim": "bring the flock across on the next turn"
+  },
+  {
+   "name": "Surgeon of the Pass",
+   "sign": "Packs of bitter herbs plug cracks in the rock.",
+   "aim": "pull the thorn that keeps the mountain restless"
+  },
+  {
+   "name": "Rider of the Ridge",
+   "sign": "Fresh saddle straps span a ravine.",
+   "aim": "ride the sleeper all the way to the coast"
+  },
+  {
+   "name": "Chief of the Wall Camp",
+   "sign": "Square tents hang from iron rings.",
+   "aim": "hold the high ground whichever way it lies"
+  }
+ ],
+ "challenges": {
+  "trap": {
+   "text": "A load of stone hangs in a net with an open side facing the next floor.",
+   "skills": [
+    "Athletics",
+    "Survival"
+   ],
+   "answer": "Lace the open side shut before the stones shift."
+  },
+  "barrier": {
+   "text": "A huge millwheel fills the cut and a second whistle is starting.",
+   "skills": [
+    "Acrobatics",
+    "Athletics"
+   ],
+   "answer": "Ride the rim as the wheel rolls into its new bed."
+  },
+  "lock": {
+   "text": "A travel chest has a loose ball inside a winding track.",
+   "skills": [
+    "Sleight of Hand",
+    "Investigation"
+   ],
+   "answer": "The ball drops into the catch and the lid slips free.",
+   "clue": "A packing slip shows how to tilt the chest. Left, away, left."
+  },
+  "puzzle": {
+   "text": "Two whistles mean the far wall will be underfoot. Where should a catcher spread the net to land flat on the new floor?",
+   "skills": [
+    "Survival",
+    "Perception"
+   ],
+   "answer": "The far wall takes the weight after the turn.",
+   "options": [
+    "Against the far wall",
+    "On the present floor",
+    "Against the near wall"
+   ]
+  },
+  "trial": {
+   "text": "A lone climber hangs asleep in a twisted harness. One person can reach the buckle from the lip.",
+   "skills": [
+    "Acrobatics",
+    "Sleight of Hand"
+   ],
+   "answer": "The straps lie flat and the climber can breathe again."
+  },
+  "bargain": {
+   "text": "A shepherd rents out spare slings for anything found on the trail.",
+   "skills": [
+    "Persuasion",
+    "Animal Handling"
+   ],
+   "answer": "The slings rock gently through the turn."
+  }
+ }
+}

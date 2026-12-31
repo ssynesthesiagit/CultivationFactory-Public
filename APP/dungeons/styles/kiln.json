@@ -1,0 +1,176 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "desolate",
+  "ancient-desolate"
+ ],
+ "name": "The Red Kilns",
+ "color": "#dc6c40",
+ "land": "empire",
+ "ground": "burned",
+ "habitat": "stone",
+ "place": "furnace_hall",
+ "hazards": [
+  "fire",
+  "ash",
+  "lava"
+ ],
+ "shape": "hall",
+ "aspects": [
+  "Fire",
+  "Metal",
+  "Ash"
+ ],
+ "about": "The last firing has lasted a hundred years. The founders still owe a sword.",
+ "rooms": [
+  "Bellows",
+  "Casting Pit",
+  "Slag Run",
+  "Annealing Vault",
+  "Crucible",
+  "Quench Pool",
+  "Charcoal Ramp",
+  "Hilt Bench",
+  "Pattern Store",
+  "Debt Office"
+ ],
+ "details": [
+  "A hammer strikes every seventh breath.",
+  "The bricks sweat beads of iron.",
+  "Clay moulds hang like empty coats.",
+  "An unpaid bill curls above the coals.",
+  "A blade casts two shadows in the heat.",
+  "A smith weighs a handful of sparks.",
+  "A sword rack holds only handles.",
+  "Sweat hisses on the anvil.",
+  "Fresh charcoal slides down a chute.",
+  "A bronze creditor holds out an empty hand.",
+  "Water boils in a row of helmets.",
+  "A clay thumbprint marks every mould.",
+  "An apprentice counts hammer blows aloud.",
+  "The bellows draw in a scrap of the bill."
+ ],
+ "finds": [
+  "a blade still soft at the edge",
+  "a copper tally for a missing sword",
+  "a packet of smokeless coal",
+  "a whetstone veined with gold",
+  "a pair of fireproof tongs",
+  "a clay model of the promised sword",
+  "an iron debt ring",
+  "a charred order book",
+  "a vial of quench oil",
+  "a bronze guard shaped like a bat",
+  "a roll of smith's wire",
+  "a cracked heat tile"
+ ],
+ "lord": "Keeper of the Last Heat",
+ "aim": "keep the furnace fed until the debt is paid",
+ "challenges": {
+  "trap": {
+   "text": "A trip wire runs through the bellows. One puff will scatter burning filings.",
+   "skills": [
+    "Sleight of Hand",
+    "Investigation"
+   ],
+   "answer": "Pin the leather cheek before cutting the wire."
+  },
+  "barrier": {
+   "text": "The slag gate has sagged into its stone channel.",
+   "skills": [
+    "Athletics",
+    "Arcana"
+   ],
+   "answer": "Lift it while its hinges are hot."
+  },
+  "lock": {
+   "text": "Three stamped sliders seal the annealing cabinet.",
+   "skills": [
+    "Sleight of Hand",
+    "Investigation"
+   ],
+   "answer": "The sliders click and the cabinet opens.",
+   "clue": "A smith's chalk note reads Coal, Iron, Water in that order."
+  },
+  "puzzle": {
+   "text": "The mould admits the metal that a lodestone lifts. Which ingot fits?",
+   "skills": [
+    "Nature",
+    "Investigation"
+   ],
+   "answer": "The lodestone lifts the iron ingot.",
+   "options": [
+    "Iron",
+    "Copper",
+    "Tin"
+   ]
+  },
+  "trial": {
+   "text": "A smith with blistered hands asks one volunteer to steady the tongs.",
+   "skills": [
+    "Medicine",
+    "Athletics"
+   ],
+   "answer": "The hot blade settles into the mould."
+  },
+  "bargain": {
+   "text": "A furnace hand offers a warm bench for something recovered from the kilns.",
+   "skills": [
+    "Persuasion",
+    "Insight"
+   ],
+   "answer": "The hand clears a sheltered bench by the coals."
+  }
+ },
+ "places": [
+  "furnace_hall",
+  "smithy_street",
+  "lava_cave",
+  "quarry"
+ ],
+ "layouts": [
+  "spine",
+  "great_hall",
+  "descent",
+  "gauntlet"
+ ],
+ "denizens": [
+  "forge_brothers",
+  "body_refiners",
+  "soldiers",
+  "puppet_masters",
+  "treasure_eaters"
+ ],
+ "plots": [
+  "burning",
+  "last_disciple",
+  "siege",
+  "theft",
+  "broken_ritual",
+  "waking_beast"
+ ],
+ "look": "orange glare on soot and hammered bronze",
+ "lords": [
+  {
+   "name": "Keeper of the Last Heat",
+   "sign": "A line of live coals leads to the oldest forge.",
+   "aim": "keep the furnace fed until the debt is paid"
+  },
+  {
+   "name": "Collector in Bronze",
+   "sign": "A metal hand has stamped every unpaid bill.",
+   "aim": "take the kiln itself as payment"
+  },
+  {
+   "name": "Last Apprentice",
+   "sign": "Practice blades grow straighter along the wall.",
+   "aim": "finish the sword from the master's scraps"
+  },
+  {
+   "name": "Coal Mother",
+   "sign": "Empty baskets pile up at the furnace mouth.",
+   "aim": "cut off the fuel and free the smiths"
+  }
+ ]
+}

@@ -1,0 +1,175 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial"
+ ],
+ "name": "House of the Adopted Crane",
+ "color": "#bd7261",
+ "land": "yamato",
+ "ground": "tatami",
+ "habitat": "wood",
+ "shape": "hall",
+ "hazards": [
+  "ash",
+  "fire"
+ ],
+ "aspects": [
+  "Spirit Companions",
+  "Protection",
+  "Shadow"
+ ],
+ "about": "The clan has scraped an adopted daughter off its family tree. The ancestors refuse their supper until she has a seat.",
+ "challenges": {
+  "trap": {
+   "text": "A bowed floorboard tips a bowl of hot incense ash onto the kneeling mat.",
+   "skills": [
+    "Perception",
+    "Sleight of Hand"
+   ],
+   "answer": "Move the bowl to the fixed shelf."
+  },
+  "barrier": {
+   "text": "A screen of linked portraits folds back across the way whenever one frame moves.",
+   "skills": [
+    "History",
+    "Investigation"
+   ],
+   "answer": "Fold the two parents together and the screen stays shut against the wall."
+  },
+  "lock": {
+   "text": "A family chest has three sockets for carved birds.",
+   "skills": [
+    "Religion",
+    "Sleight of Hand"
+   ],
+   "answer": "A cedar tray slides out.",
+   "clue": "The wedding portrait shows a crane between two sparrows on the chest."
+  },
+  "puzzle": {
+   "text": "The seating scroll puts each child beside a parent. Mother's left seat holds her son and the right is empty. Where does her adopted daughter belong?",
+   "skills": [
+    "History",
+    "Insight"
+   ],
+   "answer": "The right seat is the only free place beside her mother.",
+   "options": [
+    "Mother's right",
+    "Guest bench",
+    "Mother's left"
+   ]
+  },
+  "trial": {
+   "text": "An elder can recall the missing name only in the tune of a cradle song.",
+   "skills": [
+    "Performance",
+    "Insight"
+   ],
+   "answer": "The name comes clearly at the end of the refrain."
+  },
+  "bargain": {
+   "text": "A cousin offers the guest room for a keepsake to lay before the family.",
+   "skills": [
+    "Persuasion",
+    "Religion"
+   ],
+   "answer": "The cousin turns down the quilts."
+  }
+ },
+ "places": [
+  "ancestral_hall",
+  "temple_hall",
+  "great_room",
+  "graveyard",
+  "maple_grove"
+ ],
+ "layouts": [
+  "nest",
+  "loop_of_loops",
+  "spokes",
+  "great_hall"
+ ],
+ "denizens": [
+  "oathkeepers",
+  "death_cult",
+  "exiles",
+  "spirit_beasts",
+  "two_enemies"
+ ],
+ "plots": [
+  "wedding_or_funeral",
+  "trial_of_the_dead",
+  "broken_ritual",
+  "last_disciple",
+  "two_masters"
+ ],
+ "place": "ancestral_hall",
+ "look": "candlelit black lacquer and white paper cranes",
+ "rooms": [
+  "Name Shelf",
+  "Offering Kitchen",
+  "Portrait Walk",
+  "Adoption Alcove",
+  "Memorial Garden",
+  "Guest Mat",
+  "Incense Stair",
+  "Kin Table",
+  "Crest Screen",
+  "Ash Bowl"
+ ],
+ "details": [
+  "Untouched rice steams before each tablet.",
+  "A pale scar cuts through the family tree.",
+  "A paper crane carries a grain in its beak.",
+  "One cushion lies face down.",
+  "A portrait turns toward an empty place.",
+  "A child's height marks climb a post.",
+  "An old sleeve bears a newly stitched crest.",
+  "A spoon taps a bowl for attention.",
+  "A loose name strip rocks on the floor.",
+  "A guest cup stands among the family cups.",
+  "Smoke curls around a missing tablet.",
+  "Two mothers share a painted frame.",
+  "A brush has left white hairs in the paste.",
+  "A small handprint shows through fresh paint."
+ ],
+ "finds": [
+  "a cedar adoption tablet",
+  "a family tree on silk",
+  "a crane carved from a chopstick",
+  "a pair of matching crests",
+  "a portrait hidden in a fan",
+  "a pouch of incense",
+  "a child's first writing brush",
+  "a signed witness ribbon",
+  "a silver rice spoon",
+  "a rubbing of a lost name",
+  "a folded place card",
+  "a lacquer repair box"
+ ],
+ "lords": [
+  {
+   "name": "Elder of the Main Line",
+   "sign": "Fresh paste covers the side branches.",
+   "aim": "keep the estate in the eldest son's hands"
+  },
+  {
+   "name": "Aunt of the White Crane",
+   "sign": "Paper wings mark a child's path to the table.",
+   "aim": "restore the daughter's seat"
+  },
+  {
+   "name": "Keeper of Supper",
+   "sign": "Empty bowls sound like little bells.",
+   "aim": "feed every branch before the candles fail"
+  },
+  {
+   "name": "Son in Mourning",
+   "sign": "A black sleeve covers the heir's portrait.",
+   "aim": "trade the inheritance for peace at dinner"
+  }
+ ],
+ "lord": "Elder of the Main Line",
+ "aim": "keep the estate in the eldest son's hands"
+}

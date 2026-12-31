@@ -1,0 +1,176 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial"
+ ],
+ "name": "The Cottage of Many Guests",
+ "color": "#d59159",
+ "land": "empire",
+ "ground": "wood_floor",
+ "habitat": "wood",
+ "place": "great_room",
+ "places": [
+  "great_room",
+  "palace_kitchen",
+  "ancestral_hall",
+  "warehouse",
+  "bath_house"
+ ],
+ "hazards": [
+  "fire",
+  "rubble"
+ ],
+ "shape": "hall",
+ "aspects": [
+  "Illusion",
+  "Protection",
+  "Thread"
+ ],
+ "layouts": [
+  "maze",
+  "nest",
+  "loop_of_loops",
+  "great_hall"
+ ],
+ "denizens": [
+  "exiles",
+  "escaped_prisoners",
+  "puppet_masters",
+  "bandits",
+  "rival_party"
+ ],
+ "plots": [
+  "rescue",
+  "escape_only",
+  "prison_break",
+  "lost_expedition",
+  "wedding_or_funeral",
+  "the_hunt"
+ ],
+ "look": "honey light through cedar screens",
+ "about": "The cottage has one window and room for a town. Each extra place set at table grows a guest room, and clearing it folds the room away.",
+ "rooms": [
+  "Supper Passage",
+  "Linen Stair",
+  "Guest Wing",
+  "Tea Landing",
+  "Cupboard Lane",
+  "Bedding Loft",
+  "Wash Court",
+  "Serving Hatch",
+  "Quilt Gallery",
+  "Pantry Mile"
+ ],
+ "details": [
+  "A sparrow outside the same window watches from six rooms.",
+  "A maid lifts a bowl and a distant door snaps shut.",
+  "A ladle hangs from a mile of twine.",
+  "The hearth is visible through both ends of a hall.",
+  "A mouse drags a spoon and a tiny room unfolds.",
+  "A door bears the same chip as a blue plate.",
+  "An old man wheels clean towels down a long slope.",
+  "Coats hang in order of arrival.",
+  "A table leaf slides out through the wall.",
+  "Someone has nailed a place setting to the boards.",
+  "A child's bed fits inside a folded napkin.",
+  "The smell of burnt rice drifts from a far horizon.",
+  "An umbrella stands open between two closing walls.",
+  "A hundred wet boots crowd one small mat."
+ ],
+ "finds": [
+  "a spoon marked West Wing",
+  "a napkin folded like a bed",
+  "a list of guests on a long ribbon",
+  "a cedar door the size of a palm",
+  "a silver chopstick rest",
+  "a tiny brass warming pan",
+  "a pantry map drawn on a tray",
+  "a plate with a keyhole",
+  "a pincushion full of house keys",
+  "a blue cup with a window in it",
+  "a spool of laundry line",
+  "a name card for an unborn guest"
+ ],
+ "lord": "Host of a Thousand Cousins",
+ "aim": "seat the whole village before supper",
+ "lords": [
+  {
+   "name": "Host of a Thousand Cousins",
+   "sign": "Invitations arrive under the door on little wheels.",
+   "aim": "seat the whole village before supper"
+  },
+  {
+   "name": "Keeper of the Linen",
+   "sign": "Every occupied room has a red quilt.",
+   "aim": "keep the last guest from being folded away"
+  },
+  {
+   "name": "The Uninvited Aunt",
+   "sign": "A woman's name is scratched into every bowl.",
+   "aim": "claim every room for her side of the family"
+  },
+  {
+   "name": "Captain of the Clearing Crew",
+   "sign": "Bare tables trail down the hall.",
+   "aim": "shrink the house to fit on a cart"
+  }
+ ],
+ "challenges": {
+  "trap": {
+   "text": "A cat paws at the bowl that keeps this room open. The walls twitch with each tap.",
+   "skills": [
+    "Animal Handling",
+    "Sleight of Hand"
+   ],
+   "answer": "Fasten the bowl to its tray and lure the cat away."
+  },
+  "barrier": {
+   "text": "A folded room pinches the passage shut. A spare place mat lies beside a stack of bowls.",
+   "skills": [
+    "Investigation",
+    "Athletics"
+   ],
+   "answer": "Set another place and stretch the new room wide."
+  },
+  "lock": {
+   "text": "The family silver lies behind a latch of nested serving trays.",
+   "skills": [
+    "History",
+    "Sleight of Hand"
+   ],
+   "answer": "The trays slide apart to reveal the silver.",
+   "clue": "A seating plan gives the serving order. Aunt, Guest, Host."
+  },
+  "puzzle": {
+   "text": "A guest is still asleep in the room tied to the blue bowl. Clearing a bowl folds its room shut. How can the table be wiped without folding that room?",
+   "skills": [
+    "Insight",
+    "Investigation"
+   ],
+   "answer": "The blue place stays set throughout.",
+   "options": [
+    "Wipe around the blue bowl",
+    "Stack all the bowls",
+    "Clear blue first"
+   ]
+  },
+  "trial": {
+   "text": "A child calls from a room folding into a napkin. One guest can hold the setting steady while she crawls out.",
+   "skills": [
+    "Athletics",
+    "Sleight of Hand"
+   ],
+   "answer": "A small hand pushes the last fold aside."
+  },
+  "bargain": {
+   "text": "The cook offers a guest bed for something worth putting on the mantel.",
+   "skills": [
+    "Persuasion",
+    "Performance"
+   ],
+   "answer": "A fresh place at the table opens a room with clean sheets."
+  }
+ }
+}

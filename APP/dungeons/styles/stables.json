@@ -1,0 +1,177 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial"
+ ],
+ "name": "Stables of the Night March",
+ "color": "#b58b62",
+ "land": "jambudvipa",
+ "ground": "dirt",
+ "habitat": "open",
+ "place": "beast_stable",
+ "hazards": [
+  "rubble",
+  "deep_sand"
+ ],
+ "shape": "hall",
+ "aspects": [
+  "Beastmastery",
+  "Chains",
+  "Athletics"
+ ],
+ "about": "At night the elephants walk in single file to the river. Someone has swapped the lead cow's bell with a war bell.",
+ "places": [
+  "beast_stable",
+  "army_camp",
+  "bath_house",
+  "palace_kitchen",
+  "field"
+ ],
+ "layouts": [
+  "spine",
+  "great_hall",
+  "gauntlet",
+  "ring"
+ ],
+ "denizens": [
+  "beast_tamers",
+  "soldiers",
+  "herd_and_hunter",
+  "body_refiners",
+  "exiles"
+ ],
+ "plots": [
+  "waking_beast",
+  "rescue",
+  "the_hunt",
+  "siege",
+  "betrayal",
+  "last_disciple",
+  "theft"
+ ],
+ "look": "amber lamplight on grey hide and teak posts",
+ "rooms": [
+  "Cane Store",
+  "Mounting Block",
+  "Mud Bath",
+  "Calf Pen",
+  "Harness Loft",
+  "River Ramp",
+  "Bell Rack",
+  "Saddle Yard",
+  "Rice Kitchen",
+  "Parade Arch"
+ ],
+ "details": [
+  "A tusk has polished a post smooth.",
+  "Palm leaves fan a sleeping calf.",
+  "A long wet line marks the reach of a trunk.",
+  "Chopped cane sticks to the floor.",
+  "A stool lies flat inside a round print.",
+  "A chain trails from a split ring.",
+  "Two men haul a single saddle.",
+  "A low rumble rattles the bowls.",
+  "A trunk tests the air through a window.",
+  "A bath brush hangs from a pole.",
+  "The rice balls are bigger than melons.",
+  "A small bell has been packed with wool.",
+  "A war banner serves as a towel.",
+  "A gate swings wide at a soft double tap."
+ ],
+ "finds": [
+  "a bell tongue wrapped in felt",
+  "a bundle of sweet cane",
+  "a driver's knee pad",
+  "a silver harness stud",
+  "a jar of foot balm",
+  "a roll of saddle cloth",
+  "a whistle cut from bamboo",
+  "a map of the river walk",
+  "a calf's first ankle cord",
+  "a giant rice spoon",
+  "a copper brow plate",
+  "a brush of stiff palm fibre"
+ ],
+ "lords": [
+  {
+   "name": "Captain of the War Line",
+   "sign": "Red pennants hang from the tallest saddles.",
+   "aim": "turn the night walk into a charge"
+  },
+  {
+   "name": "Auntie of the Calves",
+   "sign": "Small trunks reach out at a low whistle.",
+   "aim": "keep the calves out of the draft"
+  },
+  {
+   "name": "Rider Without a Mount",
+   "sign": "A dusty saddle bears a fresh garland.",
+   "aim": "win back the lead cow's trust"
+  },
+  {
+   "name": "Dealer in Bells",
+   "sign": "Empty hooks carry little price tags.",
+   "aim": "sell the river signal to the highest bidder"
+  }
+ ],
+ "lord": "Captain of the War Line",
+ "aim": "turn the night walk into a charge",
+ "challenges": {
+  "trap": {
+   "text": "The feed gate swings back towards the war bell above the lead cow.",
+   "skills": [
+    "Animal Handling",
+    "Sleight of Hand"
+   ],
+   "answer": "A wad of fodder muffles the striker."
+  },
+  "barrier": {
+   "text": "A bull stands across the ramp with his back to a pile of prickly husks.",
+   "skills": [
+    "Animal Handling",
+    "Athletics"
+   ],
+   "answer": "With the husks swept away he backs into his stall."
+  },
+  "lock": {
+   "text": "A tack room latch works like a pair of tug reins.",
+   "skills": [
+    "Sleight of Hand",
+    "Animal Handling"
+   ],
+   "answer": "The bolt slips out of its loop.",
+   "clue": "The tack boy practises Left, Both, Right on a spare pair."
+  },
+  "puzzle": {
+   "text": "The cow steps forward at two soft taps and backs up at one. A calf stands against her tail. How can the driver make room for it?",
+   "skills": [
+    "Animal Handling",
+    "Perception"
+   ],
+   "answer": "Two soft taps move her away from the calf.",
+   "options": [
+    "Two soft taps",
+    "One soft tap",
+    "Hold her still"
+   ]
+  },
+  "trial": {
+   "text": "A young elephant holds out a sore foot for one person to pull a stone from the pad.",
+   "skills": [
+    "Medicine",
+    "Animal Handling"
+   ],
+   "answer": "The foot comes down flat again."
+  },
+  "bargain": {
+   "text": "The night cook takes curios from the stalls in trade for supper and a bunk.",
+   "skills": [
+    "Persuasion",
+    "Survival"
+   ],
+   "answer": "Hot rice arrives on a leaf beside the bunk."
+  }
+ }
+}

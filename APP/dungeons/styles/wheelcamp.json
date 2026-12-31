@@ -1,0 +1,176 @@
+{
+ "name": "The Rolling Fair",
+ "color": "#d99847",
+ "land": "steppe",
+ "habitat": "open",
+ "shape": "gallery",
+ "hazards": [
+  "rubble",
+  "fire"
+ ],
+ "aspects": [
+  "Beastmastery",
+  "Athletics",
+  "the Harvest"
+ ],
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial"
+ ],
+ "about": "Giant wagons carry an entire fair across the grass. The lead teams have bolted with the bridges between wagons still down.",
+ "rooms": [
+  "Yoke Deck",
+  "Axle Kitchen",
+  "Wool Cart",
+  "Wheelwright's Bench",
+  "Fiddle Wagon",
+  "Drover's Rail",
+  "Hay Loft",
+  "Prize Pens",
+  "Harness Stall",
+  "Tea Pavilion"
+ ],
+ "details": [
+  "A wheel taller than a tent throws up clods.",
+  "Tea slops from cups in perfect time.",
+  "A striped awning snaps loose.",
+  "The road streams past a missing board.",
+  "A goat braces all four feet.",
+  "A hawker calls prices into the wind.",
+  "A rope bridge drags through tall grass.",
+  "An axle squeals on every turn.",
+  "Someone has lashed a cradle to a flour sack.",
+  "Grease spatters the underside of a rug.",
+  "A gap widens between two wagons.",
+  "A fiddler keeps time with the wheels.",
+  "A loose rein snakes along the rail.",
+  "A pot rolls to the back of the cart."
+ ],
+ "finds": [
+  "a prize rosette",
+  "a horn of axle grease",
+  "a brass wheel pin",
+  "a roll of felt tack",
+  "a waxed fiddle bow",
+  "a handful of sweet oats",
+  "a folding tea tray",
+  "a drover's red pennant",
+  "a leather brake strap",
+  "a wooden racing cup",
+  "a purse of fair tokens",
+  "a strip of striped canvas"
+ ],
+ "places": [
+  "nomad_camp",
+  "market_street",
+  "beast_stable",
+  "army_camp",
+  "meadow",
+  "village_stage"
+ ],
+ "layouts": [
+  "spine",
+  "islands",
+  "gauntlet",
+  "twin"
+ ],
+ "denizens": [
+  "beast_tamers",
+  "bandits",
+  "herd_and_hunter",
+  "duelists",
+  "exiles"
+ ],
+ "plots": [
+  "race_with_rivals",
+  "rescue",
+  "burning",
+  "the_hunt",
+  "the_heist_auction",
+  "wedding_or_funeral"
+ ],
+ "place": "nomad_camp",
+ "look": "wheat gold sunlight through striped canvas on oak wheels",
+ "lords": [
+  {
+   "name": "Marshal of the Fair",
+   "sign": "Red pennants signal a halt down the line.",
+   "aim": "stop the teams before the ravine"
+  },
+  {
+   "name": "The Racing Cook",
+   "sign": "Hot coals bounce from a runaway stove.",
+   "aim": "win the lead spot for the kitchen cart"
+  },
+  {
+   "name": "Queen of the Pens",
+   "sign": "The pens stand open toward the grass.",
+   "aim": "turn the prize herd loose"
+  },
+  {
+   "name": "The Last Wheelwright",
+   "sign": "A chalk cross marks every cracked spoke.",
+   "aim": "cut the failing wagons out of the train"
+  }
+ ],
+ "lord": "Marshal of the Fair",
+ "aim": "stop the teams before the ravine",
+ "challenges": {
+  "trap": {
+   "text": "A loose strap is winding around the axle and pulling the floor mat with it.",
+   "skills": [
+    "Perception",
+    "Sleight of Hand"
+   ],
+   "answer": "Slice the strap clear of the mat before the next turn."
+  },
+  "barrier": {
+   "text": "A drawbridge bounces off the faster wagon ahead.",
+   "skills": [
+    "Acrobatics",
+    "Athletics"
+   ],
+   "answer": "A running jump puts the bridge hook over the far rail."
+  },
+  "lock": {
+   "text": "The strongbox has little wheels with different numbers of spokes.",
+   "skills": [
+    "Sleight of Hand",
+    "Investigation"
+   ],
+   "answer": "The wheels mesh and pull back the lid.",
+   "clue": "A toy cart bears the strongbox mark and the spoke counts six, eight, four."
+  },
+  "puzzle": {
+   "text": "The bridge can bear one full wool bale or two half bales. A half bale is stuck halfway across. Which load can still be slid over in one trip?",
+   "skills": [
+    "Survival",
+    "Investigation"
+   ],
+   "answer": "The stuck bale leaves room for half a bale by weight.",
+   "options": [
+    "One half bale",
+    "Two half bales",
+    "One full bale"
+   ]
+  },
+  "trial": {
+   "text": "A riderless lead mare drags her reins. One rider can reach her from the shaft.",
+   "skills": [
+    "Animal Handling",
+    "Acrobatics"
+   ],
+   "answer": "The mare slows to a trot beside the wagon."
+  },
+  "bargain": {
+   "text": "A rug seller offers a soft berth for something new to show at the next fair.",
+   "skills": [
+    "Persuasion",
+    "Performance"
+   ],
+   "answer": "The seller unrolls a thick rug between the bales."
+  }
+ }
+}

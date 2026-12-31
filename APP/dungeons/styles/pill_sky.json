@@ -1,0 +1,176 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "sacred"
+ ],
+ "name": "Weather in the Pill Furnace",
+ "color": "#cf8756",
+ "land": "empire",
+ "ground": "jade_floor",
+ "habitat": "stone",
+ "place": "furnace_hall",
+ "places": [
+  "furnace_hall",
+  "smoke_house",
+  "palace_kitchen",
+  "lava_cave",
+  "bath_house"
+ ],
+ "hazards": [
+  "fire",
+  "ash"
+ ],
+ "shape": "hall",
+ "aspects": [
+  "Weather",
+  "Fire",
+  "Smoke"
+ ],
+ "layouts": [
+  "spokes",
+  "great_hall",
+  "spiral",
+  "sunken"
+ ],
+ "denizens": [
+  "poison_garden",
+  "forge_brothers",
+  "body_refiners",
+  "storm_chasers",
+  "smugglers"
+ ],
+ "plots": [
+  "plague_ward",
+  "burning",
+  "broken_ritual",
+  "theft",
+  "race_with_rivals",
+  "flooding"
+ ],
+ "look": "apricot steam under a copper dome",
+ "about": "Inside the pill furnace, each cloud rains the last herb fed to the fire. The cooks change the weather by changing the fuel.",
+ "rooms": [
+  "Mint Flue",
+  "Honey Basin",
+  "Rain Pan",
+  "Cinder Orchard",
+  "Powder Stair",
+  "Dew Rack",
+  "Grinding Court",
+  "Copper Sky",
+  "Pellet Mill",
+  "Root Bunker"
+ ],
+ "details": [
+  "A cloud smells of the ginger burning below.",
+  "A stray mint leaf turns a patch of rain cool.",
+  "Sticky drops string between the rafters.",
+  "A brass swallow dips its beak in the steam.",
+  "A cook catches hail in a soup spoon.",
+  "Wet pills roll downhill in little streams.",
+  "A bundle of dried peppers bears a storm warning.",
+  "A copper gutter spits green foam.",
+  "Clouds circle the shaft of a pestle.",
+  "A thin skin of sugar cracks underfoot.",
+  "A rat shelters under a broad tea leaf.",
+  "A rack of roots hangs above the weather vane.",
+  "A cook tastes the rain and crosses a herb off a list.",
+  "Round dents in the lid match the biggest pills."
+ ],
+ "finds": [
+  "a spoon that measures rainfall",
+  "a copper box of mint leaves",
+  "a storm chart on rice paper",
+  "a ginger hailstone in wax",
+  "a sieve of fine gold wire",
+  "a pellet stamped with a cloud",
+  "a dry bundle of licorice",
+  "a tiny pestle with a hollow end",
+  "a bottle of bitter dew",
+  "a rain cape made of tea leaves",
+  "a packet of bright yellow pollen",
+  "a clay jar marked First Boil"
+ ],
+ "lord": "Cook of the Copper Sky",
+ "aim": "brew enough fever pills for the capital",
+ "lords": [
+  {
+   "name": "Cook of the Copper Sky",
+   "sign": "A ladle beats a warning before each shower.",
+   "aim": "brew enough fever pills for the capital"
+  },
+  {
+   "name": "The Pepper Merchant",
+   "sign": "Red dust trickles from cut sacks.",
+   "aim": "spoil a rival's batch with a pepper storm"
+  },
+  {
+   "name": "Keeper of the Dry Shelf",
+   "sign": "Waxed cloth covers the drying racks.",
+   "aim": "stop the rain until the pills set"
+  },
+  {
+   "name": "The Starving Physician",
+   "sign": "Half a ration hangs beside each dose.",
+   "aim": "save the last edible roots from the fire"
+  }
+ ],
+ "challenges": {
+  "trap": {
+   "text": "A feeder tips hot peppers toward the fire. A red cloud over the grate already stings the eyes.",
+   "skills": [
+    "Nature",
+    "Sleight of Hand"
+   ],
+   "answer": "Catch the peppers in the empty scoop and close the feeder."
+  },
+  "barrier": {
+   "text": "Honey rain has glued a hatch shut. A kettle of clear hot water rocks beside it.",
+   "skills": [
+    "Athletics",
+    "Survival"
+   ],
+   "answer": "Soften the sugar with hot water and pry the hatch up."
+  },
+  "lock": {
+   "text": "A medicine safe opens to a recipe set on brass herb wheels.",
+   "skills": [
+    "Medicine",
+    "Investigation"
+   ],
+   "answer": "The measured dose drops into a pan and lifts the bolt.",
+   "clue": "A label lists the layers from the bottom up. Root, Bud, Leaf."
+  },
+  "puzzle": {
+   "text": "Rain takes the taste of the last herb burned. The cook adds ginger, then mint, then shuts the feeder. What will the next shower taste of?",
+   "skills": [
+    "Nature",
+    "Medicine"
+   ],
+   "answer": "Mint went in last and scents the shower.",
+   "options": [
+    "Mint",
+    "Ginger",
+    "Both in equal parts"
+   ]
+  },
+  "trial": {
+   "text": "A young cook stands under a shower of bitter drops. One taster must tell her which of two matching jars holds the spoiled brew.",
+   "skills": [
+    "Medicine",
+    "Perception"
+   ],
+   "answer": "The sour smell gives away the bad jar."
+  },
+  "bargain": {
+   "text": "A miller offers a dry cot under the sieve for a sample from the furnace.",
+   "skills": [
+    "Persuasion",
+    "Medicine"
+   ],
+   "answer": "The miller sweeps the powder off the cot."
+  }
+ }
+}

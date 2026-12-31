@@ -1,0 +1,176 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "sacred"
+ ],
+ "name": "The School Without Dismissal",
+ "color": "#96bca7",
+ "land": "ladder",
+ "ground": "pale_wood",
+ "habitat": "stone",
+ "place": "great_library",
+ "places": [
+  "great_library",
+  "sect_court",
+  "mountain_monastery",
+  "sutra_hall",
+  "ruined_sect"
+ ],
+ "hazards": [
+  "rubble",
+  "ash"
+ ],
+ "shape": "hall",
+ "aspects": [
+  "Sound",
+  "Puppetry",
+  "the Iron Fist"
+ ],
+ "layouts": [
+  "great_hall",
+  "ring",
+  "gauntlet",
+  "spokes"
+ ],
+ "denizens": [
+  "puppet_masters",
+  "body_refiners",
+  "duelists",
+  "oathkeepers",
+  "escaped_prisoners"
+ ],
+ "plots": [
+  "last_disciple",
+  "prison_break",
+  "broken_ritual",
+  "rescue",
+  "siege",
+  "betrayal"
+ ],
+ "look": "chalk dust in green lamplight over slate",
+ "about": "A mistake starts the lesson over. The pupils have grown old trying to get a wooden teacher to admit its own error.",
+ "rooms": [
+  "Chalk Yard",
+  "Recital Steps",
+  "Copy Room",
+  "Practice Court",
+  "Tutor's Box",
+  "Dinner Gong",
+  "Ink Monitor's Desk",
+  "Punishment Bench",
+  "Prize Shelf",
+  "Graduation Gate"
+ ],
+ "details": [
+  "A grey beard trails across a child's desk.",
+  "The teacher counts six fingers on a five-fingered hand.",
+  "A fresh sum appears under a century of scratches.",
+  "Grooves in the floor trace the same kick over and over.",
+  "The class says the wrong word in perfect time.",
+  "A red brush ticks like a clock.",
+  "A sparrow has lined its nest with failed essays.",
+  "Every pupil in a class portrait wears the same patched cuff.",
+  "A pot of rice turns back to grain at the first correction.",
+  "An old woman hides a crib sheet under her braid.",
+  "A wooden jaw catches on the word “sorry.”",
+  "An empty desk raises its lid to answer.",
+  "A bell rope ends just short of the tallest chair.",
+  "A slate marked TEACHER has never seen a red stroke."
+ ],
+ "finds": [
+  "a red correction brush",
+  "a slate with a sum on both faces",
+  "a diploma dated next spring",
+  "a brass finger joint",
+  "a bag of chalk ends",
+  "a primer with an angry margin note",
+  "a lunch tin marked Class of One",
+  "a wax ear from a tutor",
+  "a perfect copy of a blot",
+  "a set of counting beans",
+  "a gold star cut from a gong",
+  "a wooden tongue with a cracked peg"
+ ],
+ "lord": "First Pupil",
+ "aim": "make the teacher sit the final exam",
+ "lords": [
+  {
+   "name": "First Pupil",
+   "sign": "An old hand has written the date on every desk.",
+   "aim": "make the teacher sit the final exam"
+  },
+  {
+   "name": "Inspector of Perfect Copies",
+   "sign": "Even the ink stains have red ticks.",
+   "aim": "erase every difference between the pupils"
+  },
+  {
+   "name": "Head of Wooden Tutors",
+   "sign": "A jaw clicks through the roll in the dark.",
+   "aim": "keep the class until every answer matches the book"
+  },
+  {
+   "name": "The Truant Captain",
+   "sign": "Paper darts point to loose window bars.",
+   "aim": "get the youngest pupils over the wall"
+  }
+ ],
+ "challenges": {
+  "trap": {
+   "text": "Each wrong answer sends a cane sweeping down the row. A stuck hand keeps pointing at the wrong sum.",
+   "skills": [
+    "Investigation",
+    "Sleight of Hand"
+   ],
+   "answer": "Free the thumb and turn the hand to the correct line."
+  },
+  "barrier": {
+   "text": "A line of practice dummies starts its drill over whenever the last dummy misses a bow.",
+   "skills": [
+    "Athletics",
+    "Performance"
+   ],
+   "answer": "Guide the last dummy through the bow and the line parts."
+  },
+  "lock": {
+   "text": "A prize drawer bears a row of ivory subject tabs.",
+   "skills": [
+    "History",
+    "Investigation"
+   ],
+   "answer": "The tabs spell out the day's lesson and the drawer opens.",
+   "clue": "A timetable under the ink blot reads Sums, Verse, Sums."
+  },
+  "puzzle": {
+   "text": "The class repeats until someone marks the teacher's mistake. The teacher writes that half of eight is three. Whose slate needs a red mark?",
+   "skills": [
+    "Insight",
+    "Investigation"
+   ],
+   "answer": "Four is half of eight, so the teacher must take the correction.",
+   "options": [
+    "The teacher's",
+    "The pupil who wrote four",
+    "The pupil who drew four dots"
+   ]
+  },
+  "trial": {
+   "text": "A pupil loses her place as soon as the chorus starts. She needs one voice to hold her part.",
+   "skills": [
+    "Performance",
+    "Insight"
+   ],
+   "answer": "She finishes the verse a beat ahead of the chorus."
+  },
+  "bargain": {
+   "text": "The hall monitor trades a nap behind the map for a curiosity to show the class.",
+   "skills": [
+    "Deception",
+    "Persuasion"
+   ],
+   "answer": "The monitor unrolls the map all the way to the floor."
+  }
+ }
+}

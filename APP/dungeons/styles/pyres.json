@@ -1,0 +1,174 @@
+{
+ "templates": [
+  "dire",
+  "ancient",
+  "sacred"
+ ],
+ "name": "The Common Flame",
+ "color": "#d47a53",
+ "land": "jambudvipa",
+ "habitat": "open",
+ "place": "graveyard",
+ "hazards": [
+  "fire",
+  "ash"
+ ],
+ "shape": "gallery",
+ "aspects": [
+  "Ash",
+  "Death",
+  "Smoke"
+ ],
+ "about": "Here every household lights its pyre from a neighbour's fire. The last family must keep a live coal for the first stranger of the morning.",
+ "places": [
+  "graveyard",
+  "ash_slope",
+  "ancestral_hall",
+  "dead_forest",
+  "smoke_house"
+ ],
+ "layouts": [
+  "ring",
+  "loop_of_loops",
+  "spine",
+  "islands"
+ ],
+ "denizens": [
+  "death_cult",
+  "oathkeepers",
+  "exiles",
+  "mad_pilgrims",
+  "shadow_troupe"
+ ],
+ "plots": [
+  "wedding_or_funeral",
+  "burning",
+  "trial_of_the_dead",
+  "broken_ritual",
+  "betrayal",
+  "plague_ward"
+ ],
+ "look": "low orange coals in powder grey ash",
+ "rooms": [
+  "Strangers' Hearth",
+  "Sandalwood Stack",
+  "Wash Steps",
+  "Ash Walk",
+  "Family Niches",
+  "Shroud Bench",
+  "Ember Shed",
+  "Dawn Gate",
+  "Smoke Yard",
+  "Clay Urn Stall"
+ ],
+ "details": [
+  "Two households share a long taper.",
+  "A handprint shows white on a black post.",
+  "Clay lids chatter in the heat.",
+  "A row of empty sandals faces the gate.",
+  "A woman fans a coal with a letter.",
+  "A string of white flowers is brown at one end.",
+  "A shovel stands in a pot of milk.",
+  "Wind has swept the ash into little ridges.",
+  "A brass scoop passes through a hole in the wall.",
+  "One pile of wood has a wet sheet over it.",
+  "A bell hangs low enough for a child to ring.",
+  "A clay bird sits on each family urn.",
+  "A pair of tongs glows at the tips.",
+  "A chalk line keeps the wood carts back."
+ ],
+ "finds": [
+  "a lidded ember cup",
+  "a roll of clean white thread",
+  "a pinch of sandalwood dust",
+  "a broad copper scoop",
+  "a clay bird with a family mark",
+  "a pair of long tongs",
+  "a fan made from a palm leaf",
+  "a twist of oiled wick",
+  "a mourner's brass ring",
+  "a pot of cooling paste",
+  "a slip naming the next household",
+  "a linen bag of cold ash"
+ ],
+ "lords": [
+  {
+   "name": "Keeper of the Morning Coal",
+   "sign": "A trail of sparks leads towards the gate.",
+   "aim": "save one coal for the first stranger"
+  },
+  {
+   "name": "Lord of the Private Fire",
+   "sign": "A high fence surrounds a single flame.",
+   "aim": "make every family buy a light"
+  },
+  {
+   "name": "Widow of the Last House",
+   "sign": "White cords tie the tongs shut.",
+   "aim": "keep the watch until her missing son arrives"
+  },
+  {
+   "name": "Sweeper of Names",
+   "sign": "Fresh clay covers the family marks.",
+   "aim": "give the nameless dead a place beside the rich"
+  }
+ ],
+ "lord": "Keeper of the Morning Coal",
+ "aim": "save one coal for the first stranger",
+ "challenges": {
+  "trap": {
+   "text": "A gust through a cracked screen blows hot ash straight across the path.",
+   "skills": [
+    "Perception",
+    "Survival"
+   ],
+   "answer": "A damp shroud over the crack catches the ash."
+  },
+  "barrier": {
+   "text": "A wood cart has tipped into a bed of live coals across the walk.",
+   "skills": [
+    "Athletics",
+    "Survival"
+   ],
+   "answer": "The long handles serve as levers to roll the cart clear."
+  },
+  "lock": {
+   "text": "A clay box for the dawn coal has three sliding vents marked with birds.",
+   "skills": [
+    "Religion",
+    "Sleight of Hand"
+   ],
+   "answer": "The lid turns without smothering the coal.",
+   "clue": "A potter's stamp shows which vents to slide in order. Crow, Dove, Crow."
+  },
+  "puzzle": {
+   "text": "Only a neighbour may light a family's pyre. The east house has a flame and the west house needs one. Who can carry it over?",
+   "skills": [
+    "Religion",
+    "Insight"
+   ],
+   "answer": "The east house is a neighbour with a living flame.",
+   "options": [
+    "The east house cook",
+    "The west house cook",
+    "The west house elder"
+   ]
+  },
+  "trial": {
+   "text": "One mourner must cross the windy yard alone with an ember in a shallow spoon.",
+   "skills": [
+    "Survival",
+    "Acrobatics"
+   ],
+   "answer": "The ember lights the waiting wick."
+  },
+  "bargain": {
+   "text": "The flower seller offers a place to sleep behind the garlands for a keepsake from the grounds.",
+   "skills": [
+    "Persuasion",
+    "Religion"
+   ],
+   "answer": "She hangs a fresh curtain of flowers across the nook."
+  }
+ }
+}

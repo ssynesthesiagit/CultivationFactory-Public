@@ -1,0 +1,175 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient-desolate",
+  "primordial"
+ ],
+ "name": "Harbour of the Dry Sea",
+ "color": "#dfc786",
+ "land": "desert",
+ "habitat": "sand",
+ "place": "dragon_bones",
+ "hazards": [
+  "deep_sand",
+  "rubble"
+ ],
+ "shape": "gallery",
+ "aspects": [
+  "Chains",
+  "Death",
+  "the Axe"
+ ],
+ "about": "The sea dried up around a fleet of wrecks. Salvagers walk the ships to market on rollers cut from the ribs of sea beasts.",
+ "places": [
+  "dragon_bones",
+  "salt_waste",
+  "ship_deck",
+  "badlands",
+  "warehouse"
+ ],
+ "layouts": [
+  "islands",
+  "spine",
+  "loop_of_loops",
+  "twin"
+ ],
+ "denizens": [
+  "pirates",
+  "sunken_crew",
+  "tomb_robbers",
+  "forge_brothers",
+  "treasure_eaters"
+ ],
+ "plots": [
+  "theft",
+  "lost_expedition",
+  "race_with_rivals",
+  "the_heist_auction",
+  "waking_beast",
+  "siege"
+ ],
+ "look": "bleached ribs against rusty hulls in full sun",
+ "rooms": [
+  "Rib Dock",
+  "Keel Trench",
+  "Skull Light",
+  "Scrap Quay",
+  "Tow Yard",
+  "Jaw Gate",
+  "Keel Auction",
+  "Anchor Field",
+  "Spine Walk",
+  "Sail Shed"
+ ],
+ "details": [
+  "A dry crab rattles inside a skull.",
+  "A ship lists on a cracked rib.",
+  "Straight tracks run across an old seabed.",
+  "A bone roller pops out behind a keel.",
+  "A sail casts a moving patch of shade.",
+  "A line of winches creaks in turn.",
+  "A tally of hulls is cut into a tooth.",
+  "An anchor lies in a nest of dry weed.",
+  "A long rib bows under a loaded cart.",
+  "A polished joint serves as a pulley.",
+  "A torn net holds a pile of nails.",
+  "The tip of a mast pokes out of the sand.",
+  "A red flag marks a rotten deck.",
+  "A chain runs through the eye of a skull."
+ ],
+ "finds": [
+  "a tooth with a ship number",
+  "a bone axle pin",
+  "a brass salvage claim",
+  "a spool of tarred twine",
+  "a hook for pulling nails",
+  "a dried starfish in a tin",
+  "a miniature keel jack",
+  "a patch of captain's sailcloth",
+  "a chart of buried masts",
+  "a ship's badge in green copper",
+  "a pouch of bone dice",
+  "a little pot of roller grease"
+ ],
+ "lords": [
+  {
+   "name": "Admiral of the Land Fleet",
+   "sign": "Fresh paint covers old ship names.",
+   "aim": "haul the fleet to a living sea"
+  },
+  {
+   "name": "Broker of Ribs",
+   "sign": "Price marks run along each skeleton.",
+   "aim": "strip the last great beast to the spine"
+  },
+  {
+   "name": "The Stranded Pilot",
+   "sign": "A trail of flags curves around buried rocks.",
+   "aim": "steer a hospital ship clear of the breakers' yard"
+  },
+  {
+   "name": "Captain of the Bone Hooks",
+   "sign": "Long hooks dangle over the tow lanes.",
+   "aim": "take the richest wreck as it rolls past"
+  }
+ ],
+ "lord": "Admiral of the Land Fleet",
+ "aim": "haul the fleet to a living sea",
+ "challenges": {
+  "trap": {
+   "text": "A taut cable runs through a cracked jaw. The teeth spread with every turn of the winch.",
+   "skills": [
+    "Perception",
+    "Survival"
+   ],
+   "answer": "A spare chain takes the strain off the jaw."
+  },
+  "barrier": {
+   "text": "A keel has slipped off its rollers into the tow lane. A jack lies beside the hull.",
+   "skills": [
+    "Athletics",
+    "Investigation"
+   ],
+   "answer": "The jack lifts the keel far enough to fit a rib underneath."
+  },
+  "lock": {
+   "text": "The salvage locker takes a knot tied around three belaying pins.",
+   "skills": [
+    "Survival",
+    "Sleight of Hand"
+   ],
+   "answer": "The cord pulls all three catches at once.",
+   "clue": "The locker cord runs around pins marked Stern, Bow, Mast in that order on a sailor's sketch."
+  },
+  "puzzle": {
+   "text": "A ship rolls east on loose ribs that the crew must reuse ahead of the bow. Where can they fetch the next free rib?",
+   "skills": [
+    "Survival",
+    "Investigation"
+   ],
+   "answer": "The keel leaves the westernmost rib free as it rolls east.",
+   "options": [
+    "Behind the stern to the west",
+    "Ahead of the bow to the east",
+    "Under the middle of the keel"
+   ]
+  },
+  "trial": {
+   "text": "One rigger has to ride a moving hull and drop a loop over a passing post.",
+   "skills": [
+    "Acrobatics",
+    "Sleight of Hand"
+   ],
+   "answer": "The loop catches and the hull swings into its berth."
+  },
+  "bargain": {
+   "text": "A wreck cook trades a berth in an upturned boat for a piece of salvage.",
+   "skills": [
+    "Persuasion",
+    "History"
+   ],
+   "answer": "The cook sets a kettle beside a low hammock."
+  }
+ }
+}

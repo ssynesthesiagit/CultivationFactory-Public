@@ -1,0 +1,175 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "desolate",
+  "primordial"
+ ],
+ "name": "The Swords That Choose",
+ "color": "#9eafcb",
+ "land": "ladder",
+ "habitat": "height",
+ "place": "sword_graveyard",
+ "places": [
+  "sword_graveyard",
+  "battlefield",
+  "cliff_temple",
+  "graveyard",
+  "heights"
+ ],
+ "hazards": [
+  "obsidian",
+  "rubble"
+ ],
+ "shape": "warren",
+ "aspects": [
+  "the Sword",
+  "Armaments",
+  "Retribution"
+ ],
+ "layouts": [
+  "gauntlet",
+  "spine",
+  "spokes",
+  "spiral"
+ ],
+ "denizens": [
+  "duelists",
+  "oathkeepers",
+  "tomb_robbers",
+  "forge_brothers",
+  "mad_pilgrims"
+ ],
+ "plots": [
+  "trial_of_the_dead",
+  "last_disciple",
+  "race_with_rivals",
+  "two_masters",
+  "theft",
+  "slay_the_keeper"
+ ],
+ "look": "cold silver edges in violet mountain shade",
+ "about": "The buried swords choose their visitors by the work of their hands. A blade turns its grip toward a welcome trade and its edge toward a stranger.",
+ "rooms": [
+  "Hilt Field",
+  "Widow's Cairn",
+  "Grip Test",
+  "Rust Stairs",
+  "Sheath Pit",
+  "Maker's Path",
+  "Guard Ridge",
+  "Tang Shrine",
+  "Pommel Well",
+  "Edge Walk"
+ ],
+ "details": [
+  "A row of hilts bows toward a potter kneading clay.",
+  "A sword turns edge on to a hand in a borrowed glove.",
+  "One grip has the deep creases of a ploughman's palm.",
+  "A blade hums to the rasp of a file.",
+  "A child's wooden sword stands among the steel.",
+  "A baker has left flour on a guard.",
+  "Broken blades point toward a basket of tools.",
+  "A sword follows a needle through a hem.",
+  "A handprint in rust shows a missing thumb.",
+  "A blade with a blunt tip leans over a hoe.",
+  "A courier's passing feet draw no movement from the steel.",
+  "Calluses are inked on a stone chart.",
+  "A row of edges parts for a woman tying a net.",
+  "A sheath holds a bundle of old trade slips."
+ ],
+ "finds": [
+  "a grip wrapped in sail twine",
+  "a smith's thumb guard",
+  "a roll of handprints",
+  "a guard shaped like a loom",
+  "a pommel full of wheat",
+  "a file worn smooth at one end",
+  "a mason's blade stamp",
+  "a sheath of pressed bark",
+  "a swordsmith's debt book",
+  "a copper practice needle",
+  "a rust print of a palm",
+  "a split whetstone in a cloth sling"
+ ],
+ "lord": "Registrar of Hands",
+ "aim": "record the trade of every chosen hand",
+ "lords": [
+  {
+   "name": "Registrar of Hands",
+   "sign": "Black ink stains the handles of farm tools.",
+   "aim": "record the trade of every chosen hand"
+  },
+  {
+   "name": "Champion of Empty Scabbards",
+   "sign": "Splintered sheaths lie in pairs.",
+   "aim": "make a sword choose a fighter again"
+  },
+  {
+   "name": "The Weaver in Mail",
+   "sign": "Linen runs between the tips of blades.",
+   "aim": "take the family sword back to the loom"
+  },
+  {
+   "name": "Last Apprentice of the Forge",
+   "sign": "New grips lie beside the oldest graves.",
+   "aim": "find a hand for every orphaned blade"
+  }
+ ],
+ "challenges": {
+  "trap": {
+   "text": "A rake of blades turns sharp side out when idle fingers near the handles. A half-woven mat lies at their feet.",
+   "skills": [
+    "Sleight of Hand",
+    "Perception"
+   ],
+   "answer": "Keep weaving until the edges turn away."
+  },
+  "barrier": {
+   "text": "A wall of swords leans over a broken cart. The hilts twitch each time the wheelwright fits a spoke.",
+   "skills": [
+    "Athletics",
+    "Insight"
+   ],
+   "answer": "Help seat the wheel and the blades salute the work."
+  },
+  "lock": {
+   "text": "Three tools fit the dents in a sword case.",
+   "skills": [
+    "Investigation",
+    "History"
+   ],
+   "answer": "The case takes the marks of all three trades and opens.",
+   "clue": "A rubbing shows the marks in order. Awl, Plane, File."
+  },
+  "puzzle": {
+   "text": "A blade offers its grip to anyone mending cloth and its edge to everyone else. Which visitor should reach for it?",
+   "skills": [
+    "Insight",
+    "Perception"
+   ],
+   "answer": "The needle moving through the tear earns the hilt.",
+   "options": [
+    "A sailor patching a sail",
+    "A tailor at rest",
+    "A soldier sharpening a knife"
+   ]
+  },
+  "trial": {
+   "text": "A sword with a hook for a tip waits for one visitor to tie a fishing knot under its edge.",
+   "skills": [
+    "Survival",
+    "Sleight of Hand"
+   ],
+   "answer": "The hook takes the line and the grip swings forward."
+  },
+  "bargain": {
+   "text": "A leather worker trades a place behind the hide screens for a find from the graves.",
+   "skills": [
+    "Persuasion",
+    "History"
+   ],
+   "answer": "The worker ties the screens shut against the wind."
+  }
+ }
+}

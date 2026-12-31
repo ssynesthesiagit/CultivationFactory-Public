@@ -1,0 +1,176 @@
+{
+ "name": "The Riderless Mound",
+ "color": "#ae855b",
+ "land": "steppe",
+ "habitat": "open",
+ "shape": "warren",
+ "hazards": [
+  "rubble",
+  "deep_sand"
+ ],
+ "aspects": [
+  "Spirit Companions",
+  "Death",
+  "Beastmastery"
+ ],
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "sacred",
+  "primordial"
+ ],
+ "about": "A horse lord was buried with an empty saddle. Each night a white mare comes to choose who will ride out in it.",
+ "rooms": [
+  "Turf Door",
+  "Saddle Vault",
+  "Oat Pit",
+  "Bronze Herd",
+  "Bridle Path",
+  "Milk Altar",
+  "Groom's Bed",
+  "Mane Shrine",
+  "Mounting Block",
+  "Hoof Court"
+ ],
+ "details": [
+  "Fresh hoofprints circle an empty pair of boots.",
+  "A tuft of white hair catches on a nail.",
+  "Milk trembles in a shallow cup.",
+  "Grass roots trail from the roof.",
+  "The clay grooms all kneel on the same side.",
+  "A leather saddle squeaks under no weight.",
+  "A mouthful of oats is missing from an offering.",
+  "A horse snorts behind the turf.",
+  "Gold leaf flakes off a bronze foal.",
+  "A stirrup swings against the wall.",
+  "Warm breath clouds a polished shield.",
+  "A long braid binds two gateposts.",
+  "One stone horse faces away from the herd.",
+  "A trough has been scrubbed clean."
+ ],
+ "finds": [
+  "a white horsehair braid",
+  "a gold cheekpiece",
+  "a mare's milk cup",
+  "a pair of soft riding boots",
+  "a clay foal with a loose leg",
+  "a bone currycomb",
+  "a silver stirrup",
+  "a felt saddle cover",
+  "a grass doll on horseback",
+  "a gilt oat measure",
+  "a groom's burial song",
+  "a wheel of hard cheese"
+ ],
+ "places": [
+  "stone_tomb",
+  "beast_stable",
+  "graveyard",
+  "ancestral_hall",
+  "meadow"
+ ],
+ "layouts": [
+  "spiral",
+  "nest",
+  "descent",
+  "ring"
+ ],
+ "denizens": [
+  "tomb_robbers",
+  "spirit_beasts",
+  "oathkeepers",
+  "beast_tamers",
+  "mad_pilgrims"
+ ],
+ "plots": [
+  "trial_of_the_dead",
+  "wedding_or_funeral",
+  "race_with_rivals",
+  "theft",
+  "last_disciple",
+  "the_hunt"
+ ],
+ "place": "stone_tomb",
+ "look": "low butter lamps on turf walls and beaten gold",
+ "lords": [
+  {
+   "name": "Groom of the Empty Saddle",
+   "sign": "A clean brush rests beside each offering.",
+   "aim": "let the mare choose her own rider"
+  },
+  {
+   "name": "The Unhorsed Heir",
+   "sign": "New boot prints stamp over every hoof mark.",
+   "aim": "claim the saddle by birth"
+  },
+  {
+   "name": "The Bronze Foal",
+   "sign": "Tiny dents cross the beaten earth in pairs.",
+   "aim": "lead the mare back to the buried herd"
+  },
+  {
+   "name": "The Last Mourner",
+   "sign": "Black ribbons cover the mounting stones.",
+   "aim": "keep the rider in the mound for one more night"
+  }
+ ],
+ "lord": "Groom of the Empty Saddle",
+ "aim": "let the mare choose her own rider",
+ "challenges": {
+  "trap": {
+   "text": "A buried stirrup catches a foot and draws a heavy saddle down from a peg.",
+   "skills": [
+    "Perception",
+    "Animal Handling"
+   ],
+   "answer": "Hang the stirrup over the saddle horn."
+  },
+  "barrier": {
+   "text": "A bronze team stands across the door with a stiff yoke through both handles.",
+   "skills": [
+    "Athletics",
+    "Investigation"
+   ],
+   "answer": "Slip the yoke pins and back the team away."
+  },
+  "lock": {
+   "text": "A harness chest is fastened with three carved horse heads.",
+   "skills": [
+    "Sleight of Hand",
+    "Animal Handling"
+   ],
+   "answer": "The heads turn on their pins and the straps slacken.",
+   "clue": "A groom's drawing shows the heads facing left, left, right."
+  },
+  "puzzle": {
+   "text": "The burial song says the mare follows her foal and the rider follows the mare. Which figure goes first through the turf door?",
+   "skills": [
+    "Religion",
+    "History"
+   ],
+   "answer": "The foal leads both mare and rider.",
+   "options": [
+    "Foal",
+    "Rider",
+    "Mare"
+   ]
+  },
+  "trial": {
+   "text": "The white mare lowers her head for one visitor but shies at the sound of metal.",
+   "skills": [
+    "Animal Handling",
+    "Performance"
+   ],
+   "answer": "Soft humming holds her still while the bit comes free."
+  },
+  "bargain": {
+   "text": "A groom offers clean straw and hot milk for a gift to bury with the rider.",
+   "skills": [
+    "Persuasion",
+    "Religion"
+   ],
+   "answer": "The groom pours the milk beside a bed of straw."
+  }
+ }
+}

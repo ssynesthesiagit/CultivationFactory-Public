@@ -1,0 +1,175 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial",
+  "primordial"
+ ],
+ "name": "The Jade Menagerie",
+ "color": "#62ae86",
+ "land": "jambudvipa",
+ "habitat": "open",
+ "place": "beast_den",
+ "hazards": [
+  "deep_sand",
+  "rubble"
+ ],
+ "shape": "warren",
+ "aspects": [
+  "Beastmastery",
+  "Blood"
+ ],
+ "about": "The cages stand open. The royal hunt has changed sides.",
+ "rooms": [
+  "Feeding Pit",
+  "Keeper's Walk",
+  "Water Hole",
+  "Bone Yard",
+  "Royal Blind",
+  "Decoy Pond",
+  "Hound Run",
+  "Snare Lane",
+  "Beaters' Camp",
+  "Trophy Walk"
+ ],
+ "details": [
+  "Fresh tracks circle a snapped chain.",
+  "Something has gnawed the ivory bars.",
+  "Grass grows through a discarded crown.",
+  "A stuffed deer turns slowly on a rope.",
+  "A striped tail vanishes into grass.",
+  "A horn call sends birds up in a line.",
+  "A hunter's boot sits in a sprung trap.",
+  "Fresh meat hangs just beyond a gate.",
+  "A monkey wears a string of medals.",
+  "A net holds a bundle of empty coats.",
+  "A water bowl trembles between heavy steps.",
+  "A hide screen has eye holes at three heights.",
+  "A drag mark ends at a tree trunk.",
+  "A peacock picks at the gold on a spear."
+ ],
+ "finds": [
+  "an ivory whistle",
+  "a green tooth on a chain",
+  "a royal hunting token",
+  "a collar sized for a tiger",
+  "a feather preserved in jade",
+  "a decoy duck on a string",
+  "a cat mask edged in fur",
+  "a roll of scent cloth",
+  "a whistle plug of beeswax",
+  "a horn with a dented mouth",
+  "a bundle of blunt arrows",
+  "a trapper's folding stool"
+ ],
+ "lord": "Warden of the Open Cages",
+ "aim": "drive out the last of the hunters",
+ "challenges": {
+  "trap": {
+   "text": "A feeding latch releases the partitions above the keeper's walk.",
+   "skills": [
+    "Sleight of Hand",
+    "Animal Handling"
+   ],
+   "answer": "Hook the partitions in place before touching it."
+  },
+  "barrier": {
+   "text": "An empty trough has overturned against the royal blind.",
+   "skills": [
+    "Athletics",
+    "Survival"
+   ],
+   "answer": "Roll it upright and clear the door."
+  },
+  "lock": {
+   "text": "The medicine chest locks with three jaw-shaped clasps.",
+   "skills": [
+    "Sleight of Hand",
+    "Animal Handling"
+   ],
+   "answer": "The teeth relax and the lid opens.",
+   "clue": "A keeper's slate gives the combination Fang, Beak, Claw."
+  },
+  "puzzle": {
+   "text": "Three pens stand in a row. The hare is at an end. The cat is left of both other animals. Which animal is in the middle?",
+   "skills": [
+    "Nature",
+    "Animal Handling"
+   ],
+   "answer": "The cat and hare occupy the two ends, leaving the finch in the middle.",
+   "options": [
+    "Finch",
+    "Cat",
+    "Hare"
+   ]
+  },
+  "trial": {
+   "text": "A keeper asks one volunteer to approach a limping cat without cornering it.",
+   "skills": [
+    "Animal Handling",
+    "Medicine"
+   ],
+   "answer": "The cat stays still while the volunteer examines its paw."
+  },
+  "bargain": {
+   "text": "A keeper offers a sheltered blind for something recovered from the pens.",
+   "skills": [
+    "Persuasion",
+    "Animal Handling"
+   ],
+   "answer": "The keeper clears fresh straw beneath the blind."
+  }
+ },
+ "places": [
+  "beast_den",
+  "beast_stable",
+  "jungle",
+  "field",
+  "forest_camp"
+ ],
+ "layouts": [
+  "nest",
+  "islands",
+  "ring",
+  "maze"
+ ],
+ "denizens": [
+  "beast_tamers",
+  "predators",
+  "herd_and_hunter",
+  "spirit_beasts",
+  "two_enemies"
+ ],
+ "plots": [
+  "the_hunt",
+  "waking_beast",
+  "rescue",
+  "escape_only",
+  "race_with_rivals",
+  "siege"
+ ],
+ "look": "leaf green light through ivory bars",
+ "lords": [
+  {
+   "name": "Warden of the Open Cages",
+   "sign": "Every broken padlock hangs on the same long wire.",
+   "aim": "drive out the last of the hunters"
+  },
+  {
+   "name": "Master of the Beaters",
+   "sign": "Small red flags narrow the trail to a point.",
+   "aim": "drive the loose beasts back into the pens"
+  },
+  {
+   "name": "The Crownless Rider",
+   "sign": "Royal saddle cloths lie torn into bandages.",
+   "aim": "get the wounded beaters home alive"
+  },
+  {
+   "name": "Keeper of the Bait",
+   "sign": "Fresh cuts of meat mark a winding path.",
+   "aim": "lure the oldest cat into the royal blind"
+  }
+ ]
+}

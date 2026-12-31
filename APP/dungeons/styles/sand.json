@@ -1,0 +1,177 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "desolate",
+  "ancient-desolate",
+  "primordial"
+ ],
+ "name": "The Buried Observatory",
+ "color": "#deb262",
+ "land": "desert",
+ "ground": "red_sand",
+ "habitat": "sand",
+ "place": "dunes",
+ "hazards": [
+  "deep_sand",
+  "obsidian"
+ ],
+ "shape": "hall",
+ "aspects": [
+  "Sand",
+  "Glass",
+  "Earth"
+ ],
+ "about": "A brass sky turns under the dunes. Its stars mark the wells that still hold water.",
+ "rooms": [
+  "Sun Dial",
+  "Glass Well",
+  "Star Chamber",
+  "Meridian",
+  "Dust Bowl",
+  "Eclipse Pit",
+  "Lens Bench",
+  "Moon Track",
+  "Sky Drum",
+  "Chart Loft"
+ ],
+ "details": [
+  "The sand pours upwards into a funnel.",
+  "A bronze moon is caught in its track.",
+  "Mirrors throw a thin line of noon across the dark.",
+  "A brass pin drops into a map with a click.",
+  "A strip of black cloth hides a bright star.",
+  "A jar catches dust from a moving gear.",
+  "Little blue flags spring up on a relief map.",
+  "A mirror follows a patch of empty sky.",
+  "A bead of water rolls along a brass groove.",
+  "A tilted chair faces a hole in the roof.",
+  "A slate lists wells beside their depths.",
+  "A glass eye magnifies a single grain.",
+  "The moon's shadow crosses a painted road.",
+  "A rope turns the whole ceiling by hand."
+ ],
+ "finds": [
+  "a compass that points down",
+  "a brass star with six holes",
+  "a lens of smoked glass",
+  "a chart of wandering wells",
+  "a sundial the size of a coin",
+  "a folding star rule",
+  "a clock spring of beaten gold",
+  "a well marker in blue enamel",
+  "a sailor's night chart",
+  "a bottle of fine polishing sand",
+  "a tube of spare moon pins",
+  "a black cloth sewn with silver dots"
+ ],
+ "lord": "Reader of Dry Stars",
+ "aim": "erase every route to the last well",
+ "challenges": {
+  "trap": {
+   "text": "A sunbeam warms a latch above a chute full of powdered glass.",
+   "skills": [
+    "Investigation",
+    "Perception"
+   ],
+   "answer": "Shade the latch before crossing under it."
+  },
+  "barrier": {
+   "text": "A bronze meridian wheel is buried up to its axle.",
+   "skills": [
+    "Athletics",
+    "Survival"
+   ],
+   "answer": "Clear the axle and roll the wheel aside."
+  },
+  "lock": {
+   "text": "The star cabinet opens to a sequence of engraved moons.",
+   "skills": [
+    "Sleight of Hand",
+    "Arcana"
+   ],
+   "answer": "The moon pins slide out of the way.",
+   "clue": "An astronomer's margin note reads Crescent, Full, New."
+  },
+  "puzzle": {
+   "text": "The dial has lost its hand. At local noon, which of the day's shadow marks falls nearest the base?",
+   "skills": [
+    "Investigation",
+    "Nature"
+   ],
+   "answer": "The shortest shadow marks noon.",
+   "options": [
+    "Shortest",
+    "Longest",
+    "Middle"
+   ]
+  },
+  "trial": {
+   "text": "A keeper asks one volunteer to align a wandering star with the notch in his chart.",
+   "skills": [
+    "Arcana",
+    "Investigation"
+   ],
+   "answer": "The star holds steady above the notch."
+  },
+  "bargain": {
+   "text": "A well tender offers shade and a cup for something recovered beneath the dunes.",
+   "skills": [
+    "Persuasion",
+    "Insight"
+   ],
+   "answer": "The tender draws a bucket and unrolls a mat."
+  }
+ },
+ "places": [
+  "dunes",
+  "crystal_desert",
+  "great_library",
+  "pagoda",
+  "badlands"
+ ],
+ "layouts": [
+  "tower",
+  "spiral",
+  "spokes",
+  "descent"
+ ],
+ "denizens": [
+  "sand_nomads",
+  "storm_chasers",
+  "treasure_eaters",
+  "rival_party",
+  "forge_brothers"
+ ],
+ "plots": [
+  "theft",
+  "lost_expedition",
+  "race_with_rivals",
+  "broken_ritual",
+  "last_disciple",
+  "the_heist_auction"
+ ],
+ "look": "brass starlight on sand and smoked glass",
+ "lords": [
+  {
+   "name": "Reader of Dry Stars",
+   "sign": "Well names vanish under strokes of black ink.",
+   "aim": "erase every route to the last well"
+  },
+  {
+   "name": "The Brass Astronomer",
+   "sign": "Small weights hang from the crooked stars.",
+   "aim": "set the brass sky right before the eclipse"
+  },
+  {
+   "name": "Surveyor of Thirst",
+   "sign": "A price in silver stands beside each blue flag.",
+   "aim": "auction the water charts to the caravans"
+  },
+  {
+   "name": "Keeper of the False Moon",
+   "sign": "A second moon rolls in the shadow of the first.",
+   "aim": "lead the raiders to a well full of dust"
+  }
+ ]
+}

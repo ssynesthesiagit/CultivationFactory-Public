@@ -1,0 +1,175 @@
+{
+ "name": "The Breath Well",
+ "color": "#85d8c5",
+ "land": "ocean",
+ "habitat": "sea",
+ "shape": "warren",
+ "hazards": [
+  "deep_sand",
+  "rubble"
+ ],
+ "aspects": [
+  "Water",
+  "Athletics",
+  "Sound"
+ ],
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "sacred"
+ ],
+ "about": "Divers descend a flooded shaft in weighted baskets. Someone has crossed the lines that call them back.",
+ "rooms": [
+  "Basket Lip",
+  "Plumb Drop",
+  "Shell Bed",
+  "Air Shelf",
+  "Pump Cage",
+  "Signal Post",
+  "Sorting Sieve",
+  "Weight Rack",
+  "Bell Pool",
+  "Rope Drum"
+ ],
+ "details": [
+  "A wet rope jerks twice.",
+  "A string of bubbles breaks against the rock.",
+  "An empty basket rises fast.",
+  "A chalk mark records a dive in breaths.",
+  "A reed pipe whistles at the joint.",
+  "Two lines rub in the same groove.",
+  "A mallet rests on a cracked oyster.",
+  "A pair of sandals waits by a towel.",
+  "A lead weight bears a thumbprint.",
+  "A lamp floats in a little dish.",
+  "A winch handle turns backwards.",
+  "One strand of rope is bright red.",
+  "Water squirts from a patched hose.",
+  "A diver coughs somewhere below."
+ ],
+ "finds": [
+  "a pearl the colour of smoke",
+  "a pair of horn goggles",
+  "a little lead fish",
+  "an oyster knife with a thumb guard",
+  "a braided wrist loop",
+  "a line marked in fathoms",
+  "a bag of polished shell chips",
+  "a breath tally on bamboo",
+  "a coil of hollow reed",
+  "a cork belt",
+  "a bronze pump valve",
+  "a matched pair of seed pearls"
+ ],
+ "places": [
+  "lake_cave",
+  "mine",
+  "sunken_tomb",
+  "coral_shore",
+  "quarry"
+ ],
+ "layouts": [
+  "descent",
+  "sunken",
+  "twin",
+  "spiral"
+ ],
+ "denizens": [
+  "smugglers",
+  "rival_party",
+  "sunken_crew",
+  "treasure_eaters",
+  "exiles"
+ ],
+ "plots": [
+  "rescue",
+  "race_with_rivals",
+  "flooding",
+  "lost_expedition",
+  "betrayal",
+  "the_heist_auction"
+ ],
+ "place": "lake_cave",
+ "look": "turquoise ripples on chalk walls and woven cane",
+ "lords": [
+  {
+   "name": "Master of the Haul",
+   "sign": "A red cord runs from each basket to the same drum.",
+   "aim": "bring every basket up before the ropes part"
+  },
+  {
+   "name": "The Deep Bidder",
+   "sign": "Prices are pinned to the longest lines.",
+   "aim": "buy the catch before it sees the sun"
+  },
+  {
+   "name": "The Shell Nurse",
+   "sign": "Young oysters sit in little cradles of net.",
+   "aim": "put the breeding shells beyond reach"
+  },
+  {
+   "name": "The Spare Hand",
+   "sign": "A sixth glove hangs beside five diving rigs.",
+   "aim": "take the place of the missing diver"
+  }
+ ],
+ "lord": "Master of the Haul",
+ "aim": "bring every basket up before the ropes part",
+ "challenges": {
+  "trap": {
+   "text": "A foot loop tightens as a basket drops away.",
+   "skills": [
+    "Acrobatics",
+    "Perception"
+   ],
+   "answer": "Lift the loop onto a post before the weight falls."
+  },
+  "barrier": {
+   "text": "Two crossed lines jam the basket lift.",
+   "skills": [
+    "Athletics",
+    "Investigation"
+   ],
+   "answer": "Taking the strain on a spare drum frees the crossing."
+  },
+  "lock": {
+   "text": "The pearl safe opens to pulls on a short cord.",
+   "skills": [
+    "Sleight of Hand",
+    "Performance"
+   ],
+   "answer": "The cord goes slack and the safe swings open.",
+   "clue": "Three marks beside the safe symbol show a long pull and two short ones."
+  },
+  "puzzle": {
+   "text": "Red and blue lines have swapped baskets. Green stayed put. Which line now lifts the diver who went down on red?",
+   "skills": [
+    "Investigation",
+    "Perception"
+   ],
+   "answer": "Blue now runs to the red basket.",
+   "options": [
+    "Blue",
+    "Red",
+    "Green"
+   ]
+  },
+  "trial": {
+   "text": "The pump tender has collapsed. One person must keep the bell full of air while he recovers.",
+   "skills": [
+    "Athletics",
+    "Medicine"
+   ],
+   "answer": "The bell stops sinking and the tender sits up."
+  },
+  "bargain": {
+   "text": "A sorter offers a turn on the warm drying mats for something to add to the day's catch.",
+   "skills": [
+    "Persuasion",
+    "Deception"
+   ],
+   "answer": "The sorter rolls out a mat by the pump."
+  }
+ }
+}

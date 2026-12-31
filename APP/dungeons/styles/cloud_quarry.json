@@ -1,0 +1,174 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "desolate",
+  "primordial"
+ ],
+ "name": "The Cloud Cutters",
+ "color": "#a0d9ef",
+ "land": "ladder",
+ "habitat": "height",
+ "place": "quarry",
+ "places": [
+  "quarry",
+  "rope_gorge",
+  "cliff_camp",
+  "spirit_isles"
+ ],
+ "hazards": [
+  "ice",
+  "rubble"
+ ],
+ "shape": "gallery",
+ "aspects": [
+  "Weather",
+  "Air",
+  "Water"
+ ],
+ "layouts": [
+  "islands",
+  "tower",
+  "spine",
+  "twin"
+ ],
+ "denizens": [
+  "storm_chasers",
+  "smugglers",
+  "forge_brothers",
+  "rival_party",
+  "treasure_eaters"
+ ],
+ "plots": [
+  "theft",
+  "flooding",
+  "race_with_rivals",
+  "siege",
+  "lost_expedition",
+  "the_heist_auction"
+ ],
+ "look": "white glare through blue blocks of mist",
+ "about": "Cut cloud floats until it takes on water. The quarry crews use rain to lower whole streets to the valleys.",
+ "rooms": [
+  "Saw Rail",
+  "Mist Block Yard",
+  "Rain Crane",
+  "Dry Docking Hook",
+  "Thunder Seam",
+  "Drip Scales",
+  "Ballast Pool",
+  "Tether Field",
+  "Hail Shed",
+  "Launch Lip"
+ ],
+ "details": [
+  "A block of fog strains against a chain.",
+  "A wet thumbprint dents the top of a cloud.",
+  "Water runs from a saw cut in a steady thread.",
+  "A row of houses bobs on a single white slab.",
+  "A cutter dries a brick over a lamp and lets it rise.",
+  "A torn cloud leaks a tiny shower.",
+  "Chisels hang from wrist cords.",
+  "A rain barrel slowly pulls a crane arm down.",
+  "A slice of sunset shows through the spoil heap.",
+  "A ladder dangles from a passing doorstep.",
+  "Two workers wring out a paving stone.",
+  "A chalk line runs through a bank of mist.",
+  "Ice chips rattle inside a grey block.",
+  "A shipping label gives a village and a height."
+ ],
+ "finds": [
+  "a spool of cloud saw wire",
+  "a brick tethered to a lead ring",
+  "a stoppered sample of grey rain",
+  "a crane driver's height chart",
+  "a fine copper drizzle rose",
+  "a pair of cork knee pads",
+  "a jar of blue hail",
+  "a contract for a floating garden",
+  "a cloud stamp with a dry handle",
+  "a brass drip counter",
+  "a survey flag on a silk line",
+  "a roof tile light enough to float"
+ ],
+ "lord": "Foreman of the Rain Shift",
+ "aim": "land a street before the valley dries up",
+ "lords": [
+  {
+   "name": "Foreman of the Rain Shift",
+   "sign": "A blue stencil marks every loaded gutter.",
+   "aim": "land a street before the valley dries up"
+  },
+  {
+   "name": "Dealer in Clear Skies",
+   "sign": "Sold tags hang from the darkest clouds.",
+   "aim": "corner the season's supply of rain"
+  },
+  {
+   "name": "Master of the High Saw",
+   "sign": "A singing wire runs through the biggest slab.",
+   "aim": "cut a palace free of its moorings"
+  },
+  {
+   "name": "The Water Thief",
+   "sign": "Little pipes lead from the barrels into a coat sleeve.",
+   "aim": "keep the cargo aloft until the buyers pay twice"
+  }
+ ],
+ "challenges": {
+  "trap": {
+   "text": "A leaking trough is soaking the cloud that holds up a rack of saws.",
+   "skills": [
+    "Perception",
+    "Sleight of Hand"
+   ],
+   "answer": "Swing the spout away and drain the slab before it sinks."
+  },
+  "barrier": {
+   "text": "A bridge of dry cloud floats above its sockets. A hose hangs by the near end.",
+   "skills": [
+    "Survival",
+    "Athletics"
+   ],
+   "answer": "Wet the span evenly until both ends settle."
+  },
+  "lock": {
+   "text": "The crane cab has three valves feeding a water lock.",
+   "skills": [
+    "Investigation",
+    "Sleight of Hand"
+   ],
+   "answer": "The floats rise to the same mark and free the door.",
+   "clue": "A grease print on the valve chart marks Mist, Rain, Drain in order."
+  },
+  "puzzle": {
+   "text": "A crew needs to lower one of three identical cloud blocks. Water makes cloud sink. Which block should they untie for the fastest descent?",
+   "skills": [
+    "Nature",
+    "Investigation"
+   ],
+   "answer": "The soaked block carries the most water.",
+   "options": [
+    "The soaked block",
+    "The dry block",
+    "The lightly misted block"
+   ]
+  },
+  "trial": {
+   "text": "A cutter rides a rising offcut with a rope around his ankle. One hand at the brake can slow him down.",
+   "skills": [
+    "Athletics",
+    "Perception"
+   ],
+   "answer": "The line pays out smoothly until the cutter grabs a hook."
+  },
+  "bargain": {
+   "text": "A crane driver wants a souvenir from the works in exchange for a dry bunk.",
+   "skills": [
+    "Persuasion",
+    "Survival"
+   ],
+   "answer": "The bunk swings in the lee of a cloud block."
+  }
+ }
+}

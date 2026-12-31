@@ -1,0 +1,173 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "primordial"
+ ],
+ "name": "A Walk in the River Scroll",
+ "color": "#73999a",
+ "land": "yamato",
+ "habitat": "water",
+ "place": "river_ferry",
+ "places": [
+  "river_ferry",
+  "bamboo_grove",
+  "maple_grove",
+  "water_town"
+ ],
+ "hazards": [
+  "rubble",
+  "deep_sand"
+ ],
+ "shape": "gallery",
+ "aspects": [
+  "Illusion",
+  "Water",
+  "the Flowing River"
+ ],
+ "layouts": [
+  "islands",
+  "spine",
+  "ring",
+  "twin"
+ ],
+ "denizens": [
+  "shadow_troupe",
+  "smugglers",
+  "hermit_and_beasts",
+  "rival_party"
+ ],
+ "plots": [
+  "lost_expedition",
+  "rescue",
+  "escape_only",
+  "flooding",
+  "theft",
+  "broken_ritual"
+ ],
+ "look": "thin blue ink on warm mulberry paper",
+ "about": "A painted ferry carries visitors into a scroll. Wet ink can still be moved with a brush, but the dry strokes hold like stone.",
+ "rooms": [
+  "Margin Bank",
+  "Ferry Stroke",
+  "Vermilion Seal",
+  "Bleeding Ford",
+  "Brush Grove",
+  "Paper Rapids",
+  "White Bend",
+  "Wash Hills",
+  "Ink Pool",
+  "Roller Bridge"
+ ],
+ "details": [
+  "A wet pine trails behind a passing sleeve.",
+  "Paper fibres show through the riverbed.",
+  "A fisherman has only half a face where the ink ran out.",
+  "A red seal presses a patch of reeds flat.",
+  "Fresh rain drags a mountain down the page.",
+  "A dry black line stands up like a fence.",
+  "A brush hair as thick as a pole spans a ditch.",
+  "Two ducks swim in a drop of wash.",
+  "A thumbprint bends a row of houses.",
+  "The river stops at a strip of bare paper.",
+  "A boatman stirs his oar in a pot of blue.",
+  "The distant hills curl around a wooden roller.",
+  "A heron pecks a hole through the sky.",
+  "A wet footpath clings to the tip of a reed."
+ ],
+ "finds": [
+  "a brush with a river on its tip",
+  "a flat paper fish still flapping",
+  "a red seal cut in half",
+  "a strip of unused sky",
+  "a flake of dry waterfall",
+  "a ferry ticket signed by the painter",
+  "a thumbnail sketch of the far bank",
+  "a reed pen full of dusk",
+  "a cake of blue ink",
+  "a paper umbrella with a real shadow",
+  "a rubbing of the painter's mark",
+  "a cork from a bottle of rain"
+ ],
+ "lord": "Painter of the Far Bank",
+ "aim": "finish the river before the ink dries",
+ "lords": [
+  {
+   "name": "Painter of the Far Bank",
+   "sign": "Fresh brush marks push the shore farther away.",
+   "aim": "finish the river before the ink dries"
+  },
+  {
+   "name": "Ferryman in Profile",
+   "sign": "A single painted eye watches from the boats.",
+   "aim": "ferry the unfinished people out of the scroll"
+  },
+  {
+   "name": "Owner of the Red Seal",
+   "sign": "Red squares cover rival signatures.",
+   "aim": "stamp a claim on every painted hill"
+  },
+  {
+   "name": "Washer of Brushes",
+   "sign": "Clear pools spread where buildings stood.",
+   "aim": "wash the valley back to blank paper"
+  }
+ ],
+ "challenges": {
+  "trap": {
+   "text": "A wet black stroke runs downhill toward a flock of painted arrows. The first arrow is coming loose.",
+   "skills": [
+    "Perception",
+    "Sleight of Hand"
+   ],
+   "answer": "Blot the stroke before it wets the rest."
+  },
+  "barrier": {
+   "text": "A bridge ends halfway across the river. The last few strokes still shine beside a fan brush.",
+   "skills": [
+    "Performance",
+    "Investigation"
+   ],
+   "answer": "Draw the wet strokes out to the bank."
+  },
+  "lock": {
+   "text": "A scroll case has three revolving bands of scenery.",
+   "skills": [
+    "History",
+    "Investigation"
+   ],
+   "answer": "The scene joins across the bands and the end cap comes off.",
+   "clue": "A sketch shows the view from left to right. Peak, Pine, Boat."
+  },
+  "puzzle": {
+   "text": "A dry line holds like stone and wet ink moves with a brush. Which path can be bent around a hole in the paper right now?",
+   "skills": [
+    "Investigation",
+    "Perception"
+   ],
+   "answer": "The glossy stroke still gives under the brush.",
+   "options": [
+    "The still-wet road",
+    "The dry ridge",
+    "The dry canal"
+   ]
+  },
+  "trial": {
+   "text": "A painted boy has lost the line from his kite. One brush stroke must join his fist to the bobbing tail.",
+   "skills": [
+    "Sleight of Hand",
+    "Performance"
+   ],
+   "answer": "The line dries taut and the boy reels in the kite."
+  },
+  "bargain": {
+   "text": "A boatwoman will draw a sheltered cove in exchange for something worth painting.",
+   "skills": [
+    "Persuasion",
+    "Performance"
+   ],
+   "answer": "A few strokes close the cove against the current."
+  }
+ }
+}

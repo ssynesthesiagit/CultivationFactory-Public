@@ -1,0 +1,174 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial"
+ ],
+ "name": "The Copper Famine",
+ "color": "#c88c49",
+ "land": "empire",
+ "ground": "great_blocks",
+ "habitat": "stone",
+ "shape": "hall",
+ "hazards": [
+  "fire",
+  "ash"
+ ],
+ "aspects": [
+  "Metal",
+  "the Blacksmith",
+  "Gravity"
+ ],
+ "about": "The mint buys grain with hollow coins. The bakers have brought their scales to the gates.",
+ "challenges": {
+  "trap": {
+   "text": "A coin chute tips the press clutch when a hand reaches inside.",
+   "skills": [
+    "Investigation",
+    "Sleight of Hand"
+   ],
+   "answer": "Lift the clutch hook clear of the chute."
+  },
+  "barrier": {
+   "text": "A mound of blanks slides back across the stairs with every scoop.",
+   "skills": [
+    "Athletics",
+    "Investigation"
+   ],
+   "answer": "Open the scrap drain below the pile."
+  },
+  "lock": {
+   "text": "Two pans hang from the wage safe.",
+   "skills": [
+    "Sleight of Hand",
+    "Investigation"
+   ],
+   "answer": "The beam lifts the bolt.",
+   "clue": "A clerk's sketch shows two coins on the left and five on the right."
+  },
+  "puzzle": {
+   "text": "One of three coins is hollow and light. Red and blue balance, so which is hollow?",
+   "skills": [
+    "Investigation",
+    "Perception"
+   ],
+   "answer": "The two equal coins must both be solid.",
+   "options": [
+    "Green",
+    "Red",
+    "Blue"
+   ]
+  },
+  "trial": {
+   "text": "A baker needs proof before the guard returns. The rim of a suspect coin has a seam.",
+   "skills": [
+    "Sleight of Hand",
+    "Investigation"
+   ],
+   "answer": "The halves come apart with the clay intact."
+  },
+  "bargain": {
+   "text": "A porter wants a sample from the mint for the bread line in exchange for shelter.",
+   "skills": [
+    "Persuasion",
+    "Insight"
+   ],
+   "answer": "He rolls a flour cart across the hiding place."
+  }
+ },
+ "places": [
+  "furnace_hall",
+  "smithy_street",
+  "warehouse",
+  "great_room"
+ ],
+ "layouts": [
+  "spokes",
+  "gauntlet",
+  "great_hall",
+  "twin"
+ ],
+ "denizens": [
+  "forge_brothers",
+  "soldiers",
+  "treasure_eaters",
+  "smugglers",
+  "two_enemies"
+ ],
+ "plots": [
+  "theft",
+  "siege",
+  "betrayal",
+  "burning",
+  "race_with_rivals"
+ ],
+ "place": "furnace_hall",
+ "look": "amber furnace light on green copper scales",
+ "rooms": [
+  "Blank Press",
+  "Pay Window",
+  "Clay Core Bench",
+  "Strike Floor",
+  "Bread Queue",
+  "Scrap Bin",
+  "Cooling Rack",
+  "Balance Bridge",
+  "Die Store",
+  "Counting Cage"
+ ],
+ "details": [
+  "A coin splits under a boot. White clay spills out.",
+  "Bakers beat flour scoops against the shutters.",
+  "Hot copper drips from a ladle.",
+  "A pay clerk bites a coin and spits.",
+  "Flour prints mark the weigh pans.",
+  "Round plugs litter the floor.",
+  "The press shakes dust off the beams.",
+  "A rat licks dough off a weight.",
+  "One stack of coins leans sideways.",
+  "The bread price has been rubbed out twice.",
+  "A punch cuts neat holes in a copper strip.",
+  "A brass pointer sticks short of level.",
+  "A hand reaches through the grille with an empty purse.",
+  "Baskets of clay bear the mark of the treasury."
+ ],
+ "finds": [
+  "a split coin with a clay heart",
+  "a baker's true weight",
+  "a die bearing two ears of wheat",
+  "a roll of unpaid wages",
+  "a purse of copper skins",
+  "a loaf stamped with a price",
+  "a tiny folding balance",
+  "a sheet of blank discs",
+  "a copper testing file",
+  "a receipt for clay",
+  "a brass pan on chains",
+  "a wax cast of the pay seal"
+ ],
+ "lords": [
+  {
+   "name": "Master of Small Change",
+   "sign": "Small coins rattle inside a walking stick.",
+   "aim": "buy the harvest before the coins split"
+  },
+  {
+   "name": "Bread Captain",
+   "sign": "Flour handprints cover the pay notices.",
+   "aim": "make the mint pay in solid metal"
+  },
+  {
+   "name": "Die Cutter",
+   "sign": "A wheat stalk is missing from each new stamp.",
+   "aim": "smuggle the true dies out in bread"
+  },
+  {
+   "name": "Chief Weigher",
+   "sign": "Lead plugs fill the official weights.",
+   "aim": "burn the bakers' proof"
+  }
+ ],
+ "lord": "Master of Small Change",
+ "aim": "buy the harvest before the coins split"
+}

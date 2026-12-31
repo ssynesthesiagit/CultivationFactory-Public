@@ -1,5 +1,4 @@
-"""Draw a dungeon for the game master. The world keeps its recipe and the ordinary cave record of play."""
-from functools import lru_cache
+"""Draw a dungeon for the game master. The world keeps the drawn floor and the ordinary cave record of play."""
 from random import Random
 
 import dungeons
@@ -8,12 +7,7 @@ from . import atlas, beasts, dao, treasures
 NEW = dict(title="an uncharted dungeon", Told="There is a passage under the town.", Mouth="Steps lead out of the light.", jobs=[], floors=[{}])
 
 
-@lru_cache(32)
-def floor(style, seed, level, size, difficulty):
-    return dungeons.generate(style, seed, level, size, difficulty)
-
-
-def generate(scene, style="", *, seed=None, size=10, difficulty="standard"):
+def generate(scene, style="", *, seed=None, size=10, difficulty=None):
     """Open an entrance here and return the entire private plan. No choices are required from the GM."""
     land, world = scene.land["key"], scene.world
     at, place = atlas.where(scene), world.town(scene.place["id"])
@@ -21,16 +15,16 @@ def generate(scene, style="", *, seed=None, size=10, difficulty="standard"):
     level = scene.place["data"].get("level", at.get("level", 1))
     seed = str(seed if seed is not None else f"{world.seed}/{land}/{place}")
     styles = dungeons.STYLES
-    if style:
+    if style and style not in styles:
         words = style.casefold()
         style = next(k for k, v in styles.items() if k in words or v["name"].casefold().removeprefix("the ") in words)
-    else:
-        style = Random(seed).choice([k for k, v in styles.items() if v["land"] == land])
-    recipe = [style, seed, level, size, difficulty]
-    plan = floor(*recipe)
-    world.bodies.prepare_dungeon(plan)
+    elif not style:
+        style = Random(seed).choice([k for k in dungeons.WRITTEN if styles[k]["land"] == land])
+    difficulty = difficulty or scene.place["data"].get("difficulty", "standard")
+    plan = dungeons.generate(style, seed, level, size, difficulty, plot="slay_the_keeper",
+                             challenges=styles[style]["challenges"])
     base = title = f"{plan['title']} at {town}"
-    site = dict(place=place, town=town, recipe=recipe)
+    site = dict(place=place, town=town, floor=plan)
     with world.saving():
         sites = world.setting("dungeons", {})
         number = 1
@@ -51,18 +45,14 @@ def sites(scene):
 
 
 def entrance(title, site):
-    style, _, level, *_ = site["recipe"]
-    theme = dungeons.STYLES[style]
-    here = dict(name=theme["name"], level=level, Feel=theme["about"], Breath="any | The air draws steadily inwards.")
-    return dict(title=title, town=site["town"], Told=theme["about"], Mouth=NEW["Mouth"], jobs=[], floors=[here],
-                Law="Keep unsearched places and answers to yourself.", recipe=site["recipe"])
+    plan = site["floor"]
+    here = dict(name=plan["title"], level=plan["level"], Feel=plan["about"], Breath="any | The air draws steadily inwards.")
+    return dict(title=title, town=site["town"], Told=plan["about"], Mouth=NEW["Mouth"], jobs=[], floors=[here],
+                Law="Keep unsearched places and answers to yourself.", plan=plan)
 
 
-@lru_cache(32)
-def net(*recipe):
-    plan = floor(*recipe)
+def net(plan):
     rooms, rounds, all_rooms = {}, {}, plan["rooms"]
-    theme = dungeons.STYLES[plan["style"]]
     first = plan["entrance"]
     for key in sorted(all_rooms, key=lambda k: k != first):
         room = all_rooms[key]
@@ -70,16 +60,13 @@ def net(*recipe):
         ways = {all_rooms[to]["name"]: (direction, f"They go {direction.lower()}.", 10, "secret" if direction in room["hidden"] else "")
                 for direction, to in room["exits"].items()}
         through = room["challenge"]
-        look = room["clue"] or " ".join(f"A hidden passage opens to the {d.lower()}." for d in room["hidden"])
-        here = rooms[name] = dict(floor=1, ways=ways, goods=[], See=room["text"], Look=look,
+        here = rooms[name] = dict(floor=1, ways=ways, goods=[], See=room["text"], Look="", source=room,
                                   ground=room["plan"] | {"dungeon_style": plan["style"]}, stash=room["stash"], find=room["find"], x=room["x"], y=room["y"])
-        if room["clue"]:
-            here["reveals"] = all_rooms[room["reveals"]]["name"]
         if through:
             here.update(Stop=through["text"], Through=through["answer"] + " (" + " or ".join(through["skills"]) + ")",
-                        Take=room["find"] or f"A token from {theme['name']}.")
+                        Take=room["find"] or f"A token from {plan['title']}.")
         for i, foe in enumerate(room["foes"]):
-            aim = "Defend the feeding ground." if foe["role"] == "hunter" else "Sworn to " + theme["aim"] + "."
+            aim = "Defend the feeding ground." if foe["role"] == "hunter" else "Sworn to " + plan["aim"] + "."
             rounds[f"{key}/{i}"] = dict(about=aim, trace="Movement carries through the passage.", level=foe["level"],
                                         animal=foe.get("animal", ""), floor=1, route=[name], foe=foe)
     return rooms, rounds

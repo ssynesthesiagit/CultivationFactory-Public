@@ -1,3 +1,4 @@
+from dungeons import STYLES
 from story import atlas, dao, delves, fight, gm, ground, mortal, nearby, pace, roads
 from tests.story_play import disciple, play
 
@@ -158,7 +159,8 @@ def test_uncharted_entrance_uses_the_town_and_keeps_the_same_floor(play):
     assert not scene.world.setting("dungeons")
     entered = play.act(who, "Steps descend.", kind="delve", text=entry)["delves"]
     plan = delves.generate(scene)
-    assert plan["level"] == scene.city["level"] and plan["style"] == "sand"
+    assert plan["level"] == scene.city["level"] and STYLES[plan["style"]]["land"] == "desert"
+    assert scene.world.setting("dungeons")[plan["title"]]["floor"]["rooms"] == plan["rooms"]
     assert TITLE in delves.view(scene)["sites"]
     assert entered["here"] == plan["rooms"][plan["entrance"]]["name"]
     play.act(who, "Daylight.", kind="delve", text=delves.BACK)
@@ -198,7 +200,7 @@ def test_uncharted_search_reveals_a_way_on_both_maps_and_a_find_only_once(play):
 def test_uncharted_watch_enters_the_fight_together_on_the_chamber_ground(play):
     who, world = disciple(play)
     scene = gm.Scene(world, who["party"], who["player"])
-    plan = delves.generate(scene, "kiln", seed="watch")
+    plan = delves.generate(scene, "kiln", seed="2")
     room = next(r for r in plan["rooms"].values() if r["kind"] == "battle" and "animal" in r["foes"][0])
     with world.saving():
         delves.act(scene, [], "Enter " + plan["title"])
@@ -210,4 +212,5 @@ def test_uncharted_watch_enters_the_fight_together_on_the_chamber_ground(play):
         fight.begins(scene, [[lead], scene.living], "blood")
         company = [world.thing(key) for key in scene.party["data"]["fight"]["sides"][0]]
         assert [one["data"]["beast"] for one in company] == [foe["build"] for foe in room["foes"]]
-        assert ground.now(world.thing(scene.place["id"]), scene.land, world.now)["plan"]["chamber"] == room["plan"]["chamber"]
+        field = ground.now(world.thing(scene.place["id"]), scene.land, world.now)["plan"]
+        assert all(field[k] == v for k, v in room["plan"].items())

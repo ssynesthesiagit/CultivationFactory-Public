@@ -1,0 +1,175 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "sacred"
+ ],
+ "name": "The Well of Two Towns",
+ "color": "#42aeaa",
+ "land": "jambudvipa",
+ "ground": "moss",
+ "habitat": "stone",
+ "place": "terraces",
+ "hazards": [
+  "rubble",
+  "deep_sand"
+ ],
+ "shape": "gallery",
+ "aspects": [
+  "Water",
+  "Gravity"
+ ],
+ "about": "Two towns draw from opposite stairways. Each full pot set down on one side sinks a step on the other.",
+ "places": [
+  "terraces",
+  "bath_house",
+  "sunken_tomb",
+  "lake_cave",
+  "cliff_walks"
+ ],
+ "layouts": [
+  "descent",
+  "twin",
+  "spiral",
+  "sunken"
+ ],
+ "denizens": [
+  "two_enemies",
+  "smugglers",
+  "oathkeepers",
+  "rival_party",
+  "escaped_prisoners"
+ ],
+ "plots": [
+  "flooding",
+  "two_masters",
+  "rescue",
+  "race_with_rivals",
+  "siege",
+  "lost_expedition"
+ ],
+ "look": "green water light on cut sandstone",
+ "rooms": [
+  "Bucket Landing",
+  "Widows' Steps",
+  "Overflow Lip",
+  "Chain House",
+  "Halfway Shrine",
+  "Potters' Stair",
+  "Flood Mark",
+  "Cool Arcade",
+  "Balance Beam",
+  "Spring Mouth"
+ ],
+ "details": [
+  "A wet footprint sinks into stone.",
+  "A tin cup bobs on a chain.",
+  "Two sets of numbers run in opposite directions.",
+  "A crab scuttles into a socket.",
+  "Water spurts between the slabs.",
+  "A basket of bricks hangs over the shaft.",
+  "Little clay feet mark the safe edge.",
+  "A woman calls a weight across the gap.",
+  "A worn groove fits a pot on its side.",
+  "A line of ants breaks at a moving joint.",
+  "A bucket rises full of rubble.",
+  "Green slime ends at a child's height.",
+  "A rope ladder reaches just short of the water.",
+  "A bronze axle groans underfoot."
+ ],
+ "finds": [
+  "a nesting set of copper cups",
+  "a chalk list of bucket weights",
+  "a rope marked in arm lengths",
+  "a silver toe ring",
+  "a clay brick stamped with two towns",
+  "a cork float",
+  "a little brass plumb line",
+  "a pot of axle grease",
+  "a chain link worn paper thin",
+  "a waxed water bag",
+  "a carved stair peg",
+  "a wet purse of ferry coins"
+ ],
+ "lords": [
+  {
+   "name": "Master of the Balance",
+   "sign": "A neat stack of weights stands on every landing.",
+   "aim": "hold both stairs level until the sick have crossed"
+  },
+  {
+   "name": "Potters' Champion",
+   "sign": "Shards of red clay jam the hinges.",
+   "aim": "sink the far stair for good"
+  },
+  {
+   "name": "Diver of the Deep Spring",
+   "sign": "A reed pokes up beside each drain.",
+   "aim": "find the stone that plugs the spring"
+  },
+  {
+   "name": "Thief of Measures",
+   "sign": "Lead filings dust the scales.",
+   "aim": "sell the missing weights back to both towns"
+  }
+ ],
+ "lord": "Master of the Balance",
+ "aim": "hold both stairs level until the sick have crossed",
+ "challenges": {
+  "trap": {
+   "text": "A leaking bucket holds the stair up. Its last trickle is running out.",
+   "skills": [
+    "Perception",
+    "Survival"
+   ],
+   "answer": "A plug of wet clay holds the water in."
+  },
+  "barrier": {
+   "text": "A flight of steps has tipped flat against the wall. A ballast basket hangs within reach.",
+   "skills": [
+    "Athletics",
+    "Investigation"
+   ],
+   "answer": "Loose stones in the basket bring the steps down."
+  },
+  "lock": {
+   "text": "The pump handle has a sliding weight with three stops.",
+   "skills": [
+    "Sleight of Hand",
+    "Investigation"
+   ],
+   "answer": "The handle drops into gear.",
+   "clue": "A pump tender scratched Near, Far, Near into a cup."
+  },
+  "puzzle": {
+   "text": "Each pot on the far stair sinks this landing one notch. To raise it two notches to the bridge, what should the far porter do?",
+   "skills": [
+    "Investigation",
+    "Insight"
+   ],
+   "answer": "Removing two pots raises the landing to the bridge.",
+   "options": [
+    "Take off two pots",
+    "Add two pots",
+    "Take off one pot"
+   ]
+  },
+  "trial": {
+   "text": "A porter with a broken yoke needs one person to carry two full jars up a rocking stair.",
+   "skills": [
+    "Acrobatics",
+    "Athletics"
+   ],
+   "answer": "Both jars reach the ledge without spilling."
+  },
+  "bargain": {
+   "text": "A water seller will take a find from the well for a place on the dry ledge.",
+   "skills": [
+    "Persuasion",
+    "Insight"
+   ],
+   "answer": "The seller lays down a folded quilt."
+  }
+ }
+}

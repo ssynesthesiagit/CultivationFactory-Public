@@ -1,0 +1,175 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "sacred"
+ ],
+ "name": "The Master's Last Nap",
+ "color": "#a394cf",
+ "land": "ladder",
+ "habitat": "stone",
+ "place": "spirit_realm",
+ "places": [
+  "spirit_realm",
+  "spirit_garden",
+  "sect_courtyard",
+  "great_room",
+  "mountain_monastery"
+ ],
+ "hazards": [
+  "ash",
+  "rubble"
+ ],
+ "shape": "warren",
+ "aspects": [
+  "Illusion",
+  "Sound",
+  "Death"
+ ],
+ "layouts": [
+  "maze",
+  "islands",
+  "loop_of_loops",
+  "sunken"
+ ],
+ "denizens": [
+  "spirit_beasts",
+  "hermit_and_beasts",
+  "shadow_troupe",
+  "mad_pilgrims",
+  "oathkeepers"
+ ],
+ "plots": [
+  "last_disciple",
+  "trial_of_the_dead",
+  "waking_beast",
+  "wedding_or_funeral",
+  "rescue",
+  "escape_only"
+ ],
+ "look": "lavender dusk on soft folds of linen",
+ "about": "The master died asleep, halfway through telling a story. Each time a listener finishes a sentence the dream takes it literally.",
+ "rooms": [
+  "Pillow Hill",
+  "Bedside Sea",
+  "Story Steps",
+  "Breath Garden",
+  "Half-Told Road",
+  "Listener's Seat",
+  "Quilt Valley",
+  "Tea Cloud",
+  "Bedpost Grove",
+  "Curtain Falls"
+ ],
+ "details": [
+  "A voice says, “The sky was full of…” and waits.",
+  "Someone whispers “peaches” and ripe fruit patters down.",
+  "A road ends in a long pause.",
+  "A sleeper's sleeve forms a range of hills.",
+  "A cough shakes dust from a grove of bedposts.",
+  "A paper bird repeats the last word it heard.",
+  "A wolf with a sheep's tail waits beside a crossed-out line.",
+  "A teacup tips and a warm tide comes in.",
+  "A child mouths an ending behind both hands.",
+  "The word snow hangs in the air and melts.",
+  "A pause in the story lasts long enough for weeds to grow.",
+  "A pillow seam runs straight across the moon.",
+  "A listener has stuffed wool in the beak of a talkative crow.",
+  "A snore ripples through a pond of tea."
+ ],
+ "finds": [
+  "a scrap of the unfinished story",
+  "a feather as long as a walking stick",
+  "a pillow button carved with a moon",
+  "a jar of whispered endings",
+  "a paper bird with a word under its wing",
+  "a cup with a tide mark",
+  "a silk bookmark warm at one end",
+  "a pinch of snow that spells its name",
+  "a tiny bedpost with roots",
+  "a bundle of wool earplugs",
+  "a peach stone with a line of verse",
+  "a portrait of the master wide awake"
+ ],
+ "lord": "The First Listener",
+ "aim": "hear the story end in the master's own words",
+ "lords": [
+  {
+   "name": "The First Listener",
+   "sign": "A child's corrections crowd the margins.",
+   "aim": "hear the story end in the master's own words"
+  },
+  {
+   "name": "Keeper of the Bedside",
+   "sign": "Thick felt covers the mouths of bells.",
+   "aim": "leave the final sentence unfinished"
+  },
+  {
+   "name": "The Paper Heir",
+   "sign": "Folded birds practise a new ending.",
+   "aim": "write a pupil into the master's will"
+  },
+  {
+   "name": "Reader of the Funeral Verse",
+   "sign": "A black ribbon marks the last page.",
+   "aim": "finish the funeral before the tale begins again"
+  }
+ ],
+ "challenges": {
+  "trap": {
+   "text": "“It began to rain…” A parrot draws breath to say “knives.”",
+   "skills": [
+    "Animal Handling",
+    "Performance"
+   ],
+   "answer": "Teach the bird to say petals in time for the shower."
+  },
+  "barrier": {
+   "text": "The road stops at a chasm. The master murmurs, “Across the gap lay a long…”",
+   "skills": [
+    "Performance",
+    "Insight"
+   ],
+   "answer": "Finish with bridge and the boards reach the far side."
+  },
+  "lock": {
+   "text": "A book clasp has three little mouths waiting for the end of a sentence.",
+   "skills": [
+    "History",
+    "Performance"
+   ],
+   "answer": "The last word turns into a key and slips into the clasp.",
+   "clue": "A loose leaf reads, “The lock swallowed a little gold key.” The last three words are underlined."
+  },
+  "puzzle": {
+   "text": "Whatever ends the sentence comes true. The master says, “The boat was tied to the pier with…” What will hold it there?",
+   "skills": [
+    "Insight",
+    "Survival"
+   ],
+   "answer": "A rope appears between boat and pier.",
+   "options": [
+    "A stout rope",
+    "A puff of smoke",
+    "A handful of sand"
+   ]
+  },
+  "trial": {
+   "text": "Two children offer different endings at once. One storyteller must lead them through a single verse together.",
+   "skills": [
+    "Performance",
+    "Persuasion"
+   ],
+   "answer": "Their voices meet and the two wavering roads join."
+  },
+  "bargain": {
+   "text": "A listener offers a quiet fold of the quilt for an object to put in the next story.",
+   "skills": [
+    "Persuasion",
+    "Performance"
+   ],
+   "answer": "The listener tucks the quilt under the edge of a hill."
+  }
+ }
+}

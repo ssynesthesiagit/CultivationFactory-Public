@@ -1,0 +1,174 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial"
+ ],
+ "name": "The Mill of Drawn Swords",
+ "color": "#8da4b0",
+ "land": "yamato",
+ "ground": "wood_floor",
+ "habitat": "stone",
+ "shape": "gallery",
+ "hazards": [
+  "obsidian",
+  "rubble"
+ ],
+ "aspects": [
+  "the Sword",
+  "Metal",
+  "the Saber"
+ ],
+ "about": "The river drives a mill that sharpens swords. A broken feed now sends bare blades down the grain chutes to town.",
+ "challenges": {
+  "trap": {
+   "text": "A strap catches loose cloth and draws it toward the grindstone.",
+   "skills": [
+    "Perception",
+    "Acrobatics"
+   ],
+   "answer": "Guide the strap onto the idle wheel."
+  },
+  "barrier": {
+   "text": "A steady fall of blades cuts across the path.",
+   "skills": [
+    "Athletics",
+    "Investigation"
+   ],
+   "answer": "Swing the grain chute over to the scrap cart."
+  },
+  "lock": {
+   "text": "The tool rack locks on three toothed rings.",
+   "skills": [
+    "Sleight of Hand",
+    "Investigation"
+   ],
+   "answer": "The teeth mesh and the rack drops open.",
+   "clue": "Grease marks on a work sheet show the settings two, five, two."
+  },
+  "puzzle": {
+   "text": "Each meshed gear turns opposite its neighbour. The first turns left. Which way does the third turn?",
+   "skills": [
+    "Investigation",
+    "Perception"
+   ],
+   "answer": "The middle turns right and the third turns left again.",
+   "options": [
+    "Left",
+    "Right",
+    "It stays still"
+   ]
+  },
+  "trial": {
+   "text": "A polisher needs a partner to catch a long blade by the handles at either end.",
+   "skills": [
+    "Acrobatics",
+    "Sleight of Hand"
+   ],
+   "answer": "The edge lands flat on the polishing pad."
+  },
+  "bargain": {
+   "text": "A miller trades a quiet grain bin for something rescued from the machinery.",
+   "skills": [
+    "Persuasion",
+    "Insight"
+   ],
+   "answer": "The miller stops the feed and lays out burlap."
+  }
+ },
+ "places": [
+  "mill_village",
+  "smithy_street",
+  "furnace_hall",
+  "river_ferry"
+ ],
+ "layouts": [
+  "gauntlet",
+  "spine",
+  "ring",
+  "spiral"
+ ],
+ "denizens": [
+  "forge_brothers",
+  "duelists",
+  "puppet_masters",
+  "soldiers",
+  "body_refiners"
+ ],
+ "plots": [
+  "siege",
+  "rescue",
+  "theft",
+  "betrayal",
+  "last_disciple"
+ ],
+ "place": "mill_village",
+ "look": "white sparks against wet slate and spinning steel",
+ "rooms": [
+  "Hilt Rack",
+  "Belt Run",
+  "Grinding Wheel",
+  "Sword Hopper",
+  "Flour Chute",
+  "River Brake",
+  "Oil Trough",
+  "Edge Bench",
+  "Axle Walk",
+  "Sack Floor"
+ ],
+ "details": [
+  "A flour sack splits from within.",
+  "Sparks die in a puddle of oil.",
+  "A blade slides past hilt first.",
+  "The floor jumps once per turn.",
+  "A leather belt slaps a post.",
+  "Steel filings stick to a wet sleeve.",
+  "A wooden tooth flies off a gear.",
+  "A whetstone spins with a low hum.",
+  "A torn sack trails from the axle.",
+  "A sword point draws circles in spilled flour.",
+  "The waterwheel groans under fresh weight.",
+  "A scabbard rattles down an empty pipe.",
+  "A farmer beats a warning on a pan.",
+  "A rat runs along the still side of a belt."
+ ],
+ "finds": [
+  "a nicked sword blank",
+  "a miller's belt knife",
+  "a jar of honing oil",
+  "a leather arm guard",
+  "a spare gear tooth",
+  "a flour sack full of hilts",
+  "a brake shoe",
+  "a strip of shark skin",
+  "a blade wrapped in straw",
+  "a steel measuring ring",
+  "a felt polishing pad",
+  "a sketch of the drive belts"
+ ],
+ "lords": [
+  {
+   "name": "Master of Edges",
+   "sign": "Every test cut goes through three sacks.",
+   "aim": "keep the stones turning for the army"
+  },
+  {
+   "name": "One Armed Miller",
+   "sign": "A single glove hangs by the river brake.",
+   "aim": "give the mill back to the grain crews"
+  },
+  {
+   "name": "Captain of the Chute",
+   "sign": "Army marks cover the flour carts.",
+   "aim": "arm the town under cover of a grain delivery"
+  },
+  {
+   "name": "Wheel Duelist",
+   "sign": "Two sets of footprints circle the moving axle.",
+   "aim": "win a bout on the turning wheel"
+  }
+ ],
+ "lord": "Master of Edges",
+ "aim": "keep the stones turning for the army"
+}

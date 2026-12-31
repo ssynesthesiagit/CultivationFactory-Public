@@ -1,0 +1,173 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial"
+ ],
+ "name": "The Lending Mountain",
+ "color": "#a69760",
+ "land": "empire",
+ "ground": "carpet",
+ "habitat": "wood",
+ "shape": "gallery",
+ "hazards": [
+  "fire",
+  "ash"
+ ],
+ "aspects": [
+  "Thread",
+  "Sound",
+  "the Hidden Eye"
+ ],
+ "about": "Every book taken from the great library leaves a gap in the stairs. A reader at the top has just ordered a hundred volumes.",
+ "challenges": {
+  "trap": {
+   "text": "A tempting red spine supports the foot of a ladder.",
+   "skills": [
+    "Perception",
+    "Investigation"
+   ],
+   "answer": "Slip a blank volume under the foot."
+  },
+  "barrier": {
+   "text": "A whole flight is out on loan. Empty book baskets hang from a belt.",
+   "skills": [
+    "Athletics",
+    "Acrobatics"
+   ],
+   "answer": "Turn the belt into a moving stair."
+  },
+  "lock": {
+   "text": "The rare book lift takes three catalogue tiles.",
+   "skills": [
+    "History",
+    "Investigation"
+   ],
+   "answer": "The basket rises with its covers open.",
+   "clue": "The old index files the lift under Birds, Wings, Flight."
+  },
+  "puzzle": {
+   "text": "Five books form a stair in order from I to V. A reader takes II and the book just below V. Which book still holds the middle step?",
+   "skills": [
+    "History",
+    "Investigation"
+   ],
+   "answer": "The reader took II and IV, leaving III in the middle.",
+   "options": [
+    "III",
+    "II",
+    "IV"
+   ]
+  },
+  "trial": {
+   "text": "A copyist hangs by a bookmark with both hands full of wet pages.",
+   "skills": [
+    "Acrobatics",
+    "Sleight of Hand"
+   ],
+   "answer": "The pages land flat on a shelf and the copyist climbs up."
+  },
+  "bargain": {
+   "text": "A binder offers a hammock for a find to put in the library collection.",
+   "skills": [
+    "Persuasion",
+    "History"
+   ],
+   "answer": "The hammock hangs between two stout cases."
+  }
+ },
+ "places": [
+  "great_library",
+  "pagoda",
+  "sutra_hall",
+  "great_room"
+ ],
+ "layouts": [
+  "tower",
+  "spiral",
+  "islands"
+ ],
+ "denizens": [
+  "oathkeepers",
+  "mad_pilgrims",
+  "puppet_masters",
+  "rival_party",
+  "treasure_eaters"
+ ],
+ "plots": [
+  "theft",
+  "burning",
+  "rescue",
+  "last_disciple",
+  "race_with_rivals"
+ ],
+ "place": "great_library",
+ "look": "gold dust in slanted light over cedar shelves",
+ "rooms": [
+  "Atlas Landing",
+  "Binding Loft",
+  "Index Well",
+  "Scroll Bridge",
+  "Book Lift",
+  "Copy Desk",
+  "Paste Kitchen",
+  "Loan Window",
+  "Folio Stair",
+  "Reading Cage"
+ ],
+ "details": [
+  "A stair slides into a waiting hand.",
+  "A ladder ends at a book plate.",
+  "Someone whispers a title down a tube.",
+  "A shelf bows under a single atlas.",
+  "Paste bubbles in an iron pot.",
+  "A heel mark crosses a painted sea.",
+  "A book cart rolls by on ceiling rails.",
+  "Fine print covers both sides of a step.",
+  "A moth flutters inside a paper globe.",
+  "The return slot spits out a sandal.",
+  "A brush copies a crack in the floor.",
+  "A rope bookmark hangs within reach.",
+  "A reader straddles two shelves.",
+  "Dust falls through a widening gap."
+ ],
+ "finds": [
+  "a brass shelf compass",
+  "a folding atlas of the stairs",
+  "a cedar book shoe",
+  "a loan slip for a hundred books",
+  "a brush with a hollow stem",
+  "a pot of rice paste",
+  "a silk page weight",
+  "an index sewn into a cuff",
+  "a reading lens",
+  "a bundle of blank spines",
+  "a librarian's thumb guard",
+  "a map of the ceiling rails"
+ ],
+ "lords": [
+  {
+   "name": "Reader at the Summit",
+   "sign": "Orders fall from above in a shower of slips.",
+   "aim": "pull up every route to the top"
+  },
+  {
+   "name": "Binder in Blue",
+   "sign": "Blue stitches hold the landings together.",
+   "aim": "bind the stairs into one unlendable book"
+  },
+  {
+   "name": "Keeper of Returns",
+   "sign": "Overdue notices stick to the soles of shoes.",
+   "aim": "recover the missing steps from private shelves"
+  },
+  {
+   "name": "Atlas Thief",
+   "sign": "Continents have been cut out along their shores.",
+   "aim": "steal the road home from every map"
+  }
+ ],
+ "lord": "Reader at the Summit",
+ "aim": "pull up every route to the top"
+}

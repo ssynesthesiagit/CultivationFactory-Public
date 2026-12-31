@@ -130,7 +130,7 @@ class Crawl:
             self.cave, self.rooms, self.rounds = uncharted.NEW, {}, {}
         else:
             self.cave = uncharted.entrance(title, self.world.setting("dungeons")[title])
-            self.rooms, self.rounds = uncharted.net(*self.cave["recipe"])
+            self.rooms, self.rounds = uncharted.net(self.cave["plan"])
         self.state = self.world.setting(self.key, dict(places={}, opened=[], searched=[], people={}, dead={}, moved={}, jobs={}, trails=[]))
         self.room = self.rooms.get(self.name, {})
         self.floor = self.cave["floors"][self.room.get("floor", 1) - 1]
@@ -158,6 +158,12 @@ class Crawl:
         return [name for name, place in self.state["places"].items() if place in met]
 
     def paths(self, name):
+        if "plan" in self.cave:
+            from dungeons import events
+            room = self.rooms[name]
+            seen = [self.rooms[k]["source"]["id"] for k in self.state["places"]]
+            doors = events.doors(room["source"], self.state.get("revealed", ()), {"seen": seen})
+            return {to: way for to, way in room["ways"].items() if way[0] in doors}
         known = self.state["searched"] + self.state.get("revealed", [])
         return {to: way for to, way in self.rooms[name]["ways"].items()
                 if way[3] != "secret" or name in known or to in known}
@@ -209,7 +215,7 @@ class Crawl:
         if "ground" in self.room:
             plan = self.room["ground"]
             doors = [way[0] for way in self.paths(self.name).values()]
-            ground = plan | {"chamber": plan["chamber"] | {"doors": doors}}
+            ground = plan | {"chamber": plan["chamber"] | {"doors": doors}} if "chamber" in plan else plan
             if place["data"].get("ground") != ground:
                 place["data"]["ground"] = ground
                 self.world.change(place["id"], data=place["data"])
@@ -326,6 +332,8 @@ class Crawl:
         if not r:
             if choice in dict(self.offers()):
                 return self.mission(marks, choice)
+            if "plan" in self.cave:
+                self.world.bodies.prepare_dungeon(self.cave["plan"])
             data["returning"] = [scene.place["id"]]
             self.arrive(marks, next(iter(self.rooms)))
             return self.cave["Mouth"] + " They enter together."
@@ -352,8 +360,8 @@ class Crawl:
                 return "They have already searched here."
             s["searched"].append(name)
             if "ground" in r:
-                if "reveals" in r:
-                    s.setdefault("revealed", []).append(r["reveals"])
+                from dungeons import events
+                clue = events.discover(r["source"], self.cave["plan"]["rooms"], s.setdefault("found", []), s.setdefault("revealed", []))
                 self.ground()
                 for item in (r["stash"], r["find"] if "Stop" not in r else ""):
                     if item:
@@ -414,7 +422,7 @@ def view(scene):
             paths, depth = crawl.paths(name), crawl.rooms[name]["floor"]
             ways = {to: "open" if sorted([name, to]) in s["trails"] else "untried" for to in paths if to in walked}
             rooms.append(dict(name=name, depth=depth, side=crawl.cave["floors"][depth-1]["name"], ways=ways, unknown=len(paths)-len(ways)))
-        if "recipe" in crawl.cave:
+        if "plan" in crawl.cave:
             for room in rooms:
                 room["depth"] = crawl.rooms[room["name"]]["y"]
             rooms.sort(key=lambda r: crawl.rooms[r["name"]]["x"])

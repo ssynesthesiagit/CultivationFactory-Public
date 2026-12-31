@@ -1,0 +1,174 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "desolate",
+  "primordial"
+ ],
+ "name": "Thunder on the High Walk",
+ "color": "#829fec",
+ "land": "ladder",
+ "habitat": "height",
+ "place": "lightning_peak",
+ "hazards": [
+  "obsidian",
+  "fire"
+ ],
+ "shape": "gallery",
+ "aspects": [
+  "Lightning",
+  "Weather"
+ ],
+ "about": "Copper kites draw lightning down to the mountain. A crew of runners races each strike.",
+ "rooms": [
+  "Kite Mast",
+  "Wire Bridge",
+  "Thunder Drum",
+  "Cloud Shelf",
+  "Copper Spire",
+  "Grounding Pit",
+  "Tail Rack",
+  "Runner's Turn",
+  "Relay Steps",
+  "Strike Gauge"
+ ],
+ "details": [
+  "A blue spark leaps between two nails.",
+  "A rope hums a rising note.",
+  "The smell of rain comes before a flash.",
+  "A runner waits a breath after the echo before stepping out.",
+  "Rain hisses off a copper footprint.",
+  "A kite dives and a line of wet posts lights up.",
+  "A row of clay handles breaks the length of a wire.",
+  "A gust turns every tail in the rack at once.",
+  "Charred flags mark the ends of past races.",
+  "A runner rubs wax into the soles of her shoes.",
+  "The drummer watches the ridge through a slit in a shield.",
+  "A bolt jumps a missing link and melts the ends.",
+  "Drops of copper cool in a trough of rain.",
+  "A scorched finish rope lies in two neat halves."
+ ],
+ "finds": [
+  "a coil of braided copper",
+  "a scorched kite tail",
+  "a drumstick split by lightning",
+  "a lightning rod of black glass",
+  "a forked wind chime",
+  "a waxed relay sash",
+  "a clay grip for a live wire",
+  "a runner's storm log",
+  "a brass reel with a thumb brake",
+  "a winner's pin shaped like a flash",
+  "a silk patch for a torn kite",
+  "a glass tube of melted sand"
+ ],
+ "lord": "Caller of the White Bolt",
+ "aim": "catch the first bolt of the new storm",
+ "challenges": {
+  "trap": {
+   "text": "A loose copper wire carries each drum strike to a handrail.",
+   "skills": [
+    "Arcana",
+    "Sleight of Hand"
+   ],
+   "answer": "Tie it away from the rail with dry kite cord."
+  },
+  "barrier": {
+   "text": "A kite mast has dropped across the wire bridge.",
+   "skills": [
+    "Athletics",
+    "Acrobatics"
+   ],
+   "answer": "Use its guy rope to swing it clear."
+  },
+  "lock": {
+   "text": "Three wind arrows secure the weather chest.",
+   "skills": [
+    "Sleight of Hand",
+    "Survival"
+   ],
+   "answer": "The brass catch falls away from the chest.",
+   "clue": "A rigger's note gives the sequence East, North, West."
+  },
+  "puzzle": {
+   "text": "A strike charges the bridge for three breaths. Its echo comes after two. When is the first safe step?",
+   "skills": [
+    "Perception",
+    "Arcana"
+   ],
+   "answer": "One breath after the echo, the charge is spent.",
+   "options": [
+    "One breath after the echo",
+    "On the echo",
+    "On the strike"
+   ]
+  },
+  "trial": {
+   "text": "An iron coffer rattles on the cloud shelf. A keeper asks one volunteer to tether it.",
+   "skills": [
+    "Athletics",
+    "Sleight of Hand"
+   ],
+   "answer": "The coffer holds fast when the gust hits."
+  },
+  "bargain": {
+   "text": "A kite tender offers a windbreak for something recovered from the high walk.",
+   "skills": [
+    "Persuasion",
+    "Survival"
+   ],
+   "answer": "The tender stretches canvas around a dry shelf."
+  }
+ },
+ "places": [
+  "lightning_peak",
+  "rope_gorge",
+  "heights",
+  "cliff_walks",
+  "cliff_camp"
+ ],
+ "layouts": [
+  "spine",
+  "islands",
+  "tower",
+  "gauntlet"
+ ],
+ "denizens": [
+  "storm_chasers",
+  "rival_party",
+  "forge_brothers",
+  "body_refiners",
+  "smugglers"
+ ],
+ "plots": [
+  "race_with_rivals",
+  "rescue",
+  "burning",
+  "theft",
+  "lost_expedition",
+  "broken_ritual"
+ ],
+ "look": "white lightning on rain-dark copper",
+ "lords": [
+  {
+   "name": "Caller of the White Bolt",
+   "sign": "White forks scar the tops of the masts.",
+   "aim": "catch the first bolt of the new storm"
+  },
+  {
+   "name": "Captain of the Relay",
+   "sign": "Fresh handprints shine on the relay posts.",
+   "aim": "bring the charge down to the valley forge"
+  },
+  {
+   "name": "Cutter of Kite Lines",
+   "sign": "Severed tails stream from a hooked pole.",
+   "aim": "ground every kite before the next strike"
+  },
+  {
+   "name": "The Last Runner",
+   "sign": "A lone set of prints crosses each scorch mark.",
+   "aim": "beat the bolt across the longest span"
+  }
+ ]
+}

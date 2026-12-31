@@ -1,0 +1,175 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial"
+ ],
+ "name": "The Galloping Post",
+ "color": "#b5784e",
+ "land": "empire",
+ "ground": "dry_grass",
+ "habitat": "open",
+ "shape": "warren",
+ "hazards": [
+  "rubble",
+  "fire"
+ ],
+ "aspects": [
+  "Beastmastery",
+  "Air",
+  "the Warleader"
+ ],
+ "about": "Two orders race out of the post yard, one to attack and one to stand down. The horses have all been saddled backwards.",
+ "challenges": {
+  "trap": {
+   "text": "A bell tied under a saddle will startle the whole string of ponies.",
+   "skills": [
+    "Animal Handling",
+    "Perception"
+   ],
+   "answer": "Wrap the clapper in hay."
+  },
+  "barrier": {
+   "text": "Riderless horses circle across the gate at a gallop.",
+   "skills": [
+    "Animal Handling",
+    "Acrobatics"
+   ],
+   "answer": "Guide the lead horse into a side pen."
+  },
+  "lock": {
+   "text": "A dispatch tube has a collar of turning road signs.",
+   "skills": [
+    "Survival",
+    "Sleight of Hand"
+   ],
+   "answer": "The inner tube slides free.",
+   "clue": "The route sewn under the saddle reads ford, hill, ford."
+  },
+  "puzzle": {
+   "text": "A horse can run four miles before a change. The fort is seven miles away. Which single change leaves both runs within reach?",
+   "skills": [
+    "Survival",
+    "Investigation"
+   ],
+   "answer": "Four miles out leaves three for the fresh horse.",
+   "options": [
+    "At mile four",
+    "At mile two",
+    "At mile six"
+   ]
+  },
+  "trial": {
+   "text": "A groom needs someone to change a saddle on a nervous mare during a horn call.",
+   "skills": [
+    "Animal Handling",
+    "Performance"
+   ],
+   "answer": "The mare keeps eating through the call."
+  },
+  "bargain": {
+   "text": "A tired rider offers a bunk for a find to carry home.",
+   "skills": [
+    "Persuasion",
+    "Animal Handling"
+   ],
+   "answer": "The rider takes the next watch."
+  }
+ },
+ "places": [
+  "beast_stable",
+  "caravanserai",
+  "army_camp",
+  "village",
+  "field"
+ ],
+ "layouts": [
+  "ring",
+  "gauntlet",
+  "twin",
+  "spine"
+ ],
+ "denizens": [
+  "soldiers",
+  "beast_tamers",
+  "bandits",
+  "oathkeepers",
+  "two_enemies"
+ ],
+ "plots": [
+  "race_with_rivals",
+  "betrayal",
+  "siege",
+  "theft",
+  "rescue"
+ ],
+ "place": "beast_stable",
+ "look": "red signal flags in dusty dawn light",
+ "rooms": [
+  "Remount Pen",
+  "Dispatch Rail",
+  "Saddle Shed",
+  "Mile Court",
+  "Hay Loft",
+  "Signal Roof",
+  "Courier Bunk",
+  "Hoof Bath",
+  "Change Gate",
+  "Pigeon Run"
+ ],
+ "details": [
+  "A horse backs up to a mounting block.",
+  "A pigeon pecks a broken seal.",
+  "A rider sleeps upright against a post.",
+  "The same hoofprint heads both ways.",
+  "Two horns sound different calls.",
+  "A leather bag ticks with beetles.",
+  "A flag hangs upside down.",
+  "A groom counts horses by lantern light.",
+  "A fresh mile marker points into a stall.",
+  "Red wax spots a white mane.",
+  "A road map flaps on a hay fork.",
+  "Harness buckles strain against twisted straps.",
+  "A messenger drinks from a horse trough.",
+  "A boot sticks out of a feed bin."
+ ],
+ "finds": [
+  "a recall order in red silk",
+  "a map of short cuts",
+  "a horn with a split mouthpiece",
+  "a saddle buckle filed thin",
+  "a pigeon ring",
+  "a hoof pick",
+  "a packet of courier tea",
+  "a relay badge",
+  "a dispatch tube with two ends",
+  "a horsehair tassel",
+  "a stable key",
+  "an order to march"
+ ],
+ "lords": [
+  {
+   "name": "Rider of the Red Bag",
+   "sign": "Red wax marks every fresh mount.",
+   "aim": "deliver the attack order first"
+  },
+  {
+   "name": "Pigeon Mistress",
+   "sign": "Soft coos come from the mail sacks.",
+   "aim": "send the recall over the riders' heads"
+  },
+  {
+   "name": "Master of Remounts",
+   "sign": "Hobbles link the fastest horses in pairs.",
+   "aim": "keep both orders here until dawn"
+  },
+  {
+   "name": "False Bugler",
+   "sign": "The departure call comes from a feed bin.",
+   "aim": "turn the relief riders down the wrong road"
+  }
+ ],
+ "lord": "Rider of the Red Bag",
+ "aim": "deliver the attack order first"
+}

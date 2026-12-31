@@ -1,0 +1,176 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial",
+  "primordial"
+ ],
+ "name": "The Drowned Customs House",
+ "color": "#39b6ab",
+ "land": "ocean",
+ "ground": "wet_stones",
+ "habitat": "sea",
+ "place": "lake_cave",
+ "hazards": [
+  "deep_sand",
+  "rubble"
+ ],
+ "shape": "gallery",
+ "aspects": [
+  "Water",
+  "Weather"
+ ],
+ "about": "The tide brings unpaid cargo through the sea gate twice a day.",
+ "rooms": [
+  "Dry Dock",
+  "Weigh House",
+  "Brine Pool",
+  "Chain Walk",
+  "Shell Wharf",
+  "Bonded Store",
+  "Tea Loft",
+  "Inspection Pier",
+  "Tally Desk",
+  "Confiscated Goods"
+ ],
+ "details": [
+  "Barnacles seal the shutters.",
+  "Something heavy rolls in the undertow.",
+  "A line of salt cuts the murals in half.",
+  "A clerk dries receipts over a brazier.",
+  "The floor tips toward a brass drain.",
+  "A crate of oranges bumps against the wall.",
+  "Six wet handprints mark the toll board.",
+  "A balance holds a wet boot and a gold bar.",
+  "The tax on silk has been scratched out.",
+  "A loaded net hangs just above the water.",
+  "A barrel leaks pepper through a tiny hole.",
+  "Blue wax plugs the keyholes.",
+  "A fish flaps inside a counting tray.",
+  "A bell rings as a parcel floats past."
+ ],
+ "finds": [
+  "a pearl with a customs seal",
+  "a roll of oiled charts",
+  "a brass diver's weight",
+  "a lacquered tide clock",
+  "a chest of untaxed tea",
+  "a clerk's waterproof sleeves",
+  "a forged salt permit",
+  "a pouch of clipped coins",
+  "a stamp for spoiled goods",
+  "a bolt of sailcloth",
+  "a hollow scale weight",
+  "a jar of pickled plums"
+ ],
+ "lord": "Collector of the Ninth Tide",
+ "aim": "collect a toll on everything the sea returns",
+ "challenges": {
+  "trap": {
+   "text": "A cargo hook trips a weighted chain across the dock.",
+   "skills": [
+    "Perception",
+    "Sleight of Hand"
+   ],
+   "answer": "Knot the loose chain to a bollard before approaching."
+  },
+  "barrier": {
+   "text": "A swollen floodgate cuts off the chain walk.",
+   "skills": [
+    "Athletics",
+    "Investigation"
+   ],
+   "answer": "Ease it up just enough to duck under."
+  },
+  "lock": {
+   "text": "Three brass wheels on the weigh chest bear cargo marks.",
+   "skills": [
+    "Sleight of Hand",
+    "Investigation"
+   ],
+   "answer": "The counterweights fall and the lid lifts.",
+   "clue": "A cargo chit lists the combination Pearl, Rope, Salt."
+  },
+  "puzzle": {
+   "text": "Duty is one coin per coil, two per lantern and nothing for food. The manifest lists three coils, two lanterns and six loaves. What do you pay?",
+   "skills": [
+    "History",
+    "Investigation"
+   ],
+   "answer": "Three coins for rope and four for lanterns settle the bill.",
+   "options": [
+    "Seven coins",
+    "Five coins",
+    "Thirteen coins"
+   ]
+  },
+  "trial": {
+   "text": "A ferryman asks one volunteer to match his marked oar to a ship on the quay.",
+   "skills": [
+    "History",
+    "Perception"
+   ],
+   "answer": "The matching prow stamp earns his nod."
+  },
+  "bargain": {
+   "text": "A dock attendant offers a dry berth for something recovered from the customs rooms.",
+   "skills": [
+    "Persuasion",
+    "Deception"
+   ],
+   "answer": "The attendant shakes out dry blankets."
+  }
+ },
+ "places": [
+  "lake_cave",
+  "canal_market",
+  "warehouse",
+  "river_ferry",
+  "water_town"
+ ],
+ "layouts": [
+  "sunken",
+  "twin",
+  "islands",
+  "loop_of_loops"
+ ],
+ "denizens": [
+  "smugglers",
+  "pirates",
+  "sunken_crew",
+  "oathkeepers",
+  "two_enemies"
+ ],
+ "plots": [
+  "the_heist_auction",
+  "flooding",
+  "theft",
+  "betrayal",
+  "siege",
+  "two_masters"
+ ],
+ "look": "green waterlight on salt-stained brick and tarnished brass",
+ "lords": [
+  {
+   "name": "Collector of the Ninth Tide",
+   "sign": "Even the driftwood bears a tax stamp.",
+   "aim": "collect a toll on everything the sea returns"
+  },
+  {
+   "name": "Mistress of False Bottoms",
+   "sign": "Empty crates rattle when tipped.",
+   "aim": "slip the seized silver out with the spoiled fish"
+  },
+  {
+   "name": "The Dry Clerk",
+   "sign": "A trail of chalk dots runs above the flood line.",
+   "aim": "save the debt rolls before the tide turns"
+  },
+  {
+   "name": "Captain Half Duty",
+   "sign": "Every second cargo seal has been cut away.",
+   "aim": "split the haul with the night watch"
+  }
+ ]
+}

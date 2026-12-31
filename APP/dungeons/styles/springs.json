@@ -1,0 +1,174 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial"
+ ],
+ "name": "The Boiling Carp Baths",
+ "color": "#76c9b8",
+ "land": "yamato",
+ "ground": "bamboo_slats",
+ "habitat": "water",
+ "shape": "hall",
+ "hazards": [
+  "fire",
+  "rubble"
+ ],
+ "aspects": [
+  "Water",
+  "Fire",
+  "the Flowing River"
+ ],
+ "about": "The hot spring has broken through the floor. Bathers in wooden tubs drift past the windows calling for cold water.",
+ "challenges": {
+  "trap": {
+   "text": "A loose tile rocks on a live steam pipe.",
+   "skills": [
+    "Perception",
+    "Investigation"
+   ],
+   "answer": "Vent the pipe into the empty tub."
+  },
+  "barrier": {
+   "text": "Boiling water sheets across the walk from a broken spout.",
+   "skills": [
+    "Athletics",
+    "Survival"
+   ],
+   "answer": "Turn a gutter under the spout to carry the flow away."
+  },
+  "lock": {
+   "text": "A cedar locker has sliding fish with coloured tails.",
+   "skills": [
+    "Sleight of Hand",
+    "Perception"
+   ],
+   "answer": "The fish line up and the door swings free.",
+   "clue": "A bath token shows a red tail between two blue tails."
+  },
+  "puzzle": {
+   "text": "The sign calls for twice as much cold water as hot. Two hot buckets are in the tub. How many cold buckets go in?",
+   "skills": [
+    "Medicine",
+    "Investigation"
+   ],
+   "answer": "Four cold buckets make twice the hot measure.",
+   "options": [
+    "Four",
+    "Two",
+    "Six"
+   ]
+  },
+  "trial": {
+   "text": "A bather with a scalded foot is trying to climb out of a spinning tub.",
+   "skills": [
+    "Medicine",
+    "Athletics"
+   ],
+   "answer": "The tub steadies against the bank for a dry landing."
+  },
+  "bargain": {
+   "text": "A towel seller trades the cool linen loft for something salvaged from the baths.",
+   "skills": [
+    "Persuasion",
+    "Medicine"
+   ],
+   "answer": "The seller spreads clean sheets beneath an open window."
+  }
+ },
+ "places": [
+  "bath_house",
+  "lake_cave",
+  "stilt_houses",
+  "village"
+ ],
+ "layouts": [
+  "sunken",
+  "ring",
+  "nest",
+  "descent"
+ ],
+ "denizens": [
+  "hermit_and_beasts",
+  "exiles",
+  "spirit_beasts",
+  "body_refiners",
+  "mad_pilgrims"
+ ],
+ "plots": [
+  "rescue",
+  "flooding",
+  "waking_beast",
+  "plague_ward",
+  "escape_only"
+ ],
+ "place": "bath_house",
+ "look": "milky steam against wet cypress and blue tiles",
+ "rooms": [
+  "Plunge Pool",
+  "Towel Loft",
+  "Spring Mouth",
+  "Soap Bench",
+  "Cooling Race",
+  "Cedar Tub",
+  "Steam Porch",
+  "Foot Bath",
+  "Mixing Well",
+  "Sandal Rack"
+ ],
+ "details": [
+  "An egg cooks in the gutter.",
+  "A tub bumps the window frame.",
+  "Steam clears around a trickle of cold water.",
+  "A wooden carp spits boiling foam.",
+  "Sandals float past in pairs.",
+  "A ladle handle curls in the heat.",
+  "A frog sits on the only cool tile.",
+  "A towel flaps over a floor vent.",
+  "Mineral rings stripe the posts.",
+  "Someone poles a tub with a broom.",
+  "A bamboo pipe knocks against the wall.",
+  "Soap bubbles collect under the rafters.",
+  "The cold tap hisses.",
+  "A wave of heat fogs the mirrors."
+ ],
+ "finds": [
+  "a long bamboo dipper",
+  "a cake of pine soap",
+  "a copper cold tap",
+  "a cork bath pillow",
+  "a wooden carp plug",
+  "a robe with a room key",
+  "a jar of mineral salts",
+  "a cedar float",
+  "a pair of high sandals",
+  "a woven steam fan",
+  "a tub repair kit",
+  "a painted spring map"
+ ],
+ "lords": [
+  {
+   "name": "Mistress of Steam",
+   "sign": "Fresh towels plug the cold inlets.",
+   "aim": "keep the deepest bath hot for a single guest"
+  },
+  {
+   "name": "Carp Keeper",
+   "sign": "Carved fish all point to the spring mouth.",
+   "aim": "free the fish trapped beneath the boards"
+  },
+  {
+   "name": "Tub Pilot",
+   "sign": "Broom handles stand ready at each window.",
+   "aim": "float the stranded guests to the river"
+  },
+  {
+   "name": "Cold Water Thief",
+   "sign": "Blue pipes lead away under the fence.",
+   "aim": "sell the whole cold stream to a rival inn"
+  }
+ ],
+ "lord": "Mistress of Steam",
+ "aim": "keep the deepest bath hot for a single guest"
+}

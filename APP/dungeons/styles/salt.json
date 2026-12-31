@@ -1,0 +1,173 @@
+{
+ "templates": [
+  "dire",
+  "elder",
+  "ancient",
+  "imperial"
+ ],
+ "name": "The Vanishing Stair",
+ "color": "#d7bfa4",
+ "land": "empire",
+ "ground": "salt_flat",
+ "habitat": "stone",
+ "shape": "warren",
+ "hazards": [
+  "rubble",
+  "deep_sand"
+ ],
+ "aspects": [
+  "Earth",
+  "Water",
+  "Sand"
+ ],
+ "about": "Fresh water is eating through a stair cut in rock salt. The miners below are raising their children in empty buckets.",
+ "challenges": {
+  "trap": {
+   "text": "The lift brake rests on a salt block under a steady drip.",
+   "skills": [
+    "Perception",
+    "Sleight of Hand"
+   ],
+   "answer": "Replace the block with a stone."
+  },
+  "barrier": {
+   "text": "The last steps have washed into a steep slide.",
+   "skills": [
+    "Athletics",
+    "Survival"
+   ],
+   "answer": "Cut toe holds in the dry side wall."
+  },
+  "lock": {
+   "text": "A cargo cage hangs shut on a whistle catch.",
+   "skills": [
+    "Performance",
+    "Investigation"
+   ],
+   "answer": "The cage opens onto its loading ledge.",
+   "clue": "A liftman's card gives the release call as long, short, short."
+  },
+  "puzzle": {
+   "text": "Fresh water eats a finger of salt each hour here. Which of these salt steps will last more than two hours?",
+   "skills": [
+    "Nature",
+    "Investigation"
+   ],
+   "answer": "Only the thickest step has salt left after two hours.",
+   "options": [
+    "Three fingers thick",
+    "Two fingers thick",
+    "One finger thick"
+   ]
+  },
+  "trial": {
+   "text": "A bucket spins above the shaft with a boy clinging to its lip.",
+   "skills": [
+    "Athletics",
+    "Acrobatics"
+   ],
+   "answer": "A line around the handle steadies him."
+  },
+  "bargain": {
+   "text": "A mule tender trades a dry bunk for gear brought up from below.",
+   "skills": [
+    "Animal Handling",
+    "Persuasion"
+   ],
+   "answer": "The tender makes up a bed in clean straw."
+  }
+ },
+ "places": [
+  "mine",
+  "stone_cave",
+  "lake_cave",
+  "quarry"
+ ],
+ "layouts": [
+  "descent",
+  "spiral",
+  "sunken"
+ ],
+ "denizens": [
+  "escaped_prisoners",
+  "exiles",
+  "smugglers",
+  "hermit_and_beasts",
+  "predators"
+ ],
+ "plots": [
+  "flooding",
+  "rescue",
+  "lost_expedition",
+  "escape_only",
+  "siege"
+ ],
+ "place": "mine",
+ "look": "white salt ribs in blue bucket lamp light",
+ "rooms": [
+  "Bucket Landing",
+  "Pick Face",
+  "Brine Sump",
+  "Cradle Shaft",
+  "Mule Turn",
+  "Pump Foot",
+  "Salt Stair",
+  "Dry Shelf",
+  "Rope Drum",
+  "Lick Stone"
+ ],
+ "details": [
+  "A wet step snaps off and falls for a long time.",
+  "Someone has padded a bucket with straw.",
+  "Drops bore little wells in the floor.",
+  "A mule chews the rail.",
+  "A row of boots hangs above the wet line.",
+  "A child calls up a pipe for another rope.",
+  "Square pillars taper to thin ankles.",
+  "A pump coughs up white grit.",
+  "Salt crusts the hairs of a brush.",
+  "A knot passes slowly through a pulley.",
+  "A blanket swings between two hooks.",
+  "Pick marks end halfway up a wall.",
+  "The roof leaks straight into a drinking cup.",
+  "A chalk arrow points up a smooth slope."
+ ],
+ "finds": [
+  "a child's bucket harness",
+  "a lump of pink salt",
+  "a coil of dry hemp",
+  "a pump valve wrapped in hide",
+  "a tin of axle grease",
+  "a mule bell packed with wool",
+  "a rope gauge",
+  "a map scratched on a pick head",
+  "a jar of fresh water",
+  "a pair of spiked clogs",
+  "a tally of lifted families",
+  "a salt rose in straw"
+ ],
+ "lords": [
+  {
+   "name": "Captain of the Lift",
+   "sign": "A whistle calls for cargo while children wait.",
+   "aim": "raise the sale salt first"
+  },
+  {
+   "name": "Water Finder",
+   "sign": "Blue pegs trace a spring under the steps.",
+   "aim": "cut a new bed for the spring"
+  },
+  {
+   "name": "Mule Driver",
+   "sign": "Harness bells climb the shaft one by one.",
+   "aim": "save the pit herd before the stair goes"
+  },
+  {
+   "name": "Salt Widow",
+   "sign": "Black ribbons count the missing buckets.",
+   "aim": "keep the lift running until every family is out"
+  }
+ ],
+ "lord": "Captain of the Lift",
+ "aim": "raise the sale salt first"
+}

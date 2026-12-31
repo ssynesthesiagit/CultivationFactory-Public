@@ -50,14 +50,22 @@ def build(plan: dict, seed: int) -> tuple[dict, dict, list[str]]:
 
 
 def chamber(site):
-    """Draw the same cut corners, doorways and squares the party saw on the floor plan."""
+    """Draw the four edges and the intervening cliffs from the floor plan's polygon."""
+    from .shapes import rectangle
+
     room = site.plan["chamber"]
     site.floor = room["ground"]
     w, h = site.w, site.h
     points = room["outline"]
-    for i, (direction, corner) in enumerate(zip(("North", "East", "South", "West"), ((0, 0), (w, 0), (w, h), (0, h)))):
-        start, end = points[2*i:2*i+2]
-        site.cliff([points[2*i-1], corner, start])
+    corners = [(0, 0), (w, 0), (w, h), (0, h)]
+    edges = [[j for j, p in enumerate(points) if p[axis] == corner[axis]]
+             for axis, corner in zip((1, 0, 1, 0), corners)]
+    for i, direction in enumerate(("North", "East", "South", "West")):
+        a, b = edges[i]
+        start, end = points[a], points[b]
+        last = edges[i-1][1]
+        cut = points[last:a+1] if last < a else points[last:] + points[:a+1]
+        site.cliff([corners[i], *cut])
         if direction in room["doors"]:
             dx, dy = ((1, 0), (0, 1), (-1, 0), (0, -1))[i]
             x, y = (w + dy*w)//2, (h - dx*h)//2
@@ -65,9 +73,20 @@ def chamber(site):
             site.wall([(x+2*dx, y+2*dy), end], "rock_cliff")
         else:
             site.wall([start, end], "rock_cliff")
-    hazard = DATA["hazards"][site.plan["hazard"]]
-    for x, y in room["cover"]:
-        site.put("pillar", x+.5, y+.5, rot=0, scale=.8)
-    for x, y in room["hazards"]:
-        site.ground(hazard["floor"], area=[[x, y], [x+1, y], [x+1, y+1], [x, y+1]])
-    site.materials.append({"material": f"terrain:{hazard['terrain']}", "cells": room["hazards"]})
+
+    for floor, terrain, *box in room.get("features", []):
+        site.ground(floor, area=rectangle(*box), terrain=terrain)
+    for x, y, u, v, ft in room.get("walls", []):
+        if min(u-x, v-y) == 1:
+            site.wall([(x+.5, y+.5), (u-.5, v-.5)], room["look"], ft)
+        else:
+            site.cliff(rectangle(x, y, u, v), ft, room["look"])
+    for x, y in room.get("steps", []):
+        site.put("stone_steps", x+.5, y+.5, rot=0)
+    for kind, cells in (room["props"] if "props" in room else {"pillar": room["cover"]}).items():
+        for x, y in cells:
+            site.put(kind, x+.5, y+.5, rot=0, scale=.9)
+    if room["hazards"]:
+        hazard = DATA["hazards"][site.plan["hazard"]]
+        for layer in ("terrain", "floor"):
+            site.materials.append({"material": f"{layer}:{hazard[layer]}", "cells": room["hazards"]})
