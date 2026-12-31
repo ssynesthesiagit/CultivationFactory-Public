@@ -56,6 +56,7 @@ Strike a focused shard of ringing Thunder Qi at one creature or object (ranged *
 - **Body Resonance Strike *(Body Refining or GM approval, 1 Stamina/CP on melee/unarmed hit)*:** Add **`+1d6` Thunder** (`+2d6` CL 11) and apply **Resonance** vs armored/armed/Construct foes.
 - **Counter-Chant *(Reaction within 60 ft when foe casts Verbal spell or uses Voice/chant, 2 CP)*:** Opposed Sound Check—on success, crack its voice (impose Disadvantage on its attack/check, grant Advantage on saves vs it, or force a Concentration save).
 - **Tremor Listening & Silent Step Between Notes:** Touching floors/walls extends *Read the Vibration* to **120 feet** along connected surfaces; *Silent Step* shifts **5 feet** (`10 ft` in *Dampen Sound*) silently after Dodge/Disengage/Focus.
+- **Clap in the Dark *(Bonus Action, Range: Self, Duration: Until the end of this turn, Cost: 1 CP)*:** You clap once and read the returning sound. You gain **Blindsight 30 feet** for the duration. Every creature within 90 feet that hears the clap learns the space you clapped in. You must be able to hear the echo.
 
 ---
 

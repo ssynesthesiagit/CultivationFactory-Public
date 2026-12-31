@@ -315,7 +315,7 @@ def piercing_area(ctx, row, *, turn=None):
             # "equals": what the barrier of somebody as high as its user does unless a Cultivation Check beats the maker's DC:
             # "stop" the line, or "hold" with its own defenses.
             held = row.get('equals') and maker is not None and (theirs := numbers_of(engine, maker)).get('cl', 0) >= ctx.numbers['cl'] \
-                and not cultivation_check(engine, actor, ctx.numbers, theirs['save_dc'], ctx.source)
+                and not cultivation_check(engine, actor, ctx.numbers, theirs['save_dc'], ctx.source, foe=target.zone if isinstance(target, WallSection) else target.component)
             struck.add(key)
             amount, damage_type = te.damage_roll(ctx, damage)
             result = deal(engine, actor, target, [(amount, damage_type)], ctx.source, multiplier=int(row.get('object_multiplier') or 1),
@@ -2011,7 +2011,7 @@ def alter_zone(ctx, row):
         return republish(engine, zone, ctx.source)
     from .area_safety import save_dc
     dc = save_dc(engine, zone)
-    roll, success = cultivation_check_detail(engine, actor, ctx.numbers, dc, ctx.source, row["check"])
+    roll, success = cultivation_check_detail(engine, actor, ctx.numbers, dc, ctx.source, row["check"], foe=zone)
     if roll.total <= dc - 5:
         zones.remove(engine, zone, "DESTABILIZED")
     elif success:
@@ -2424,6 +2424,9 @@ EFFECTS: dict[str, Callable[[Any, dict[str, Any]], Any]] = {
     "next_damage_taken_bonus": penalty_instances.apply,
     "deny_teleport": granted_movement.deny_teleport,
     "gain_sense": senses.gain_sense,
+    "learn_space": senses.learn_space,
+    "share_sighting": senses.share_sighting,
+    "silence_item": senses.silence_item,
     "terrain_patch": terrain_materials.terrain_patch,
     "if_target": terrain_materials.if_target,
     "damage_then": terrain_materials.damage_then,

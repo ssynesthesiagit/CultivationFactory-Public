@@ -423,8 +423,10 @@ def _inspect(ctx, row):
                 (target_knowledge.concealed(f) or stealth.veil(engine, reader, f))]
         if not foes:
             return tell('No hidden foes in reach.')
-        dc = max(max(cultivation_dc(engine, f), f.conditions[i].data.get('stealth_total', 0) if (i := stealth.hidden(f)) else 0) for f in foes)
-        margin = roll_aspect(ctx, row['check'], dc).total - dc
+        dc, foe = max(((max(cultivation_dc(engine, f), f.conditions[i].data.get('stealth_total', 0) if (i := stealth.hidden(f)) else 0), f)
+                       for f in foes), key=lambda pair: pair[0])
+        veil = stealth.veil(engine, reader, foe) or next((c for c in foe.conditions.values() if c.condition_id == stealth.INVISIBLE), None)
+        margin = roll_aspect(ctx, row['check'], dc, foe=veil).total - dc
         if margin >= 0:
             text = f'Hidden foes: {len(foes)}' if margin >= 5 else 'Hidden presence'
             if margin >= 10:
@@ -463,7 +465,7 @@ def _inspect(ctx, row):
                        (link := (obj.component or {}).get(KEY)) and target.entity_id in (link['holder'], link['owner'])), None)
         maker = engine.state.actors[anchor.component[KEY]['owner']] if anchor else target
     dc = cultivation_dc(engine, maker)
-    margin = roll_aspect(ctx, row['check'], dc).total - dc
+    margin = roll_aspect(ctx, row['check'], dc, foe=held if kind == 'trigger' else anchor and anchor.component[KEY]).total - dc
     if margin < 0:
         return
     if kind == 'trigger':

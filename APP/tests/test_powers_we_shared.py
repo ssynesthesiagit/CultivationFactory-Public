@@ -387,3 +387,32 @@ def test_a_teleport_out_of_an_area_is_answered_and_undone():
         f.e._active_intent = None
         ended.append(f.foe.position)
     assert ended == [away, start]
+
+
+def test_cultivation_check_weighs_the_two_sources():
+    from tests.test_feed_summary import format_history_feed, render, visible
+
+    f = Fight(["SPEAR_BASE_SPEAR_THRUST"], cl=10)
+    source = next(a.source_definition_id for a in f.e.action_catalog.values() if a.owner_id == ME)
+    for level, mode in [(6, "ADVANTAGE"), (14, "DISADVANTAGE"), (10, "NORMAL")]:
+        roll, _ = cultivation_check_detail(f.e, f.me, {"cl": 10}, 15, source, foe={"source_cl": level})
+        assert roll.mode == mode
+        if level != 10:
+            feed = format_history_feed([f.e.events[-1].model_dump(mode="json")], [roll.model_dump(mode="json")],
+                                       post_state={}, actor_names={ME: "Tester"}, definition_names={source: "Break seal"})
+            line, = visible(render([feed]))
+            assert mode.capitalize() in line and "4 levels" in line
+
+
+def test_six_levels_higher_ends_a_technique_without_a_roll_or_extra_margin():
+    from combat.effect_endings import _check
+
+    f = Fight(["SPEAR_BASE_SPEAR_THRUST"], cl=10)
+    action = next(a for a in f.e.action_catalog.values() if a.owner_id == ME)
+    ctx = typed_executor.Context(f.e, f.me, action, None, {"numbers": {"cl": 10}}, [f.foe], f.foe)
+    f.e._apply_condition(f.foe, "condition:typed.bound", action.source_definition_id, FOE,
+                         expires_on="UNTIL_REMOVED", data={"source_cl": 4})
+    held = next(c for c in f.foe.conditions.values() if c.condition_id == "condition:typed.bound")
+    before = len(f.e.events)
+    assert _check(ctx, f.foe, held, {"name": "Cultivation Check"}) == 0
+    assert [e.event_type for e in f.e.events[before:]] == ["PASSIVE_TRIGGERED"]

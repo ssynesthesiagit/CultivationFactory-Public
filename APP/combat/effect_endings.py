@@ -1191,17 +1191,14 @@ def pattern_dc(engine: Any, action: Any, cl: int, save_dc: int) -> int:
     return 10 + max(1, spent or cl // 2)
 
 
-def beats_pattern(ctx: Any, check: dict[str, Any], dc: int, against: Any = None) -> bool:
-    return _margin(ctx, check, dc, against) >= 0
-
-
-def _margin(ctx: Any, check: dict[str, Any], dc: int, against: Any = None) -> int:
+def _margin(ctx: Any, check: dict[str, Any], dc: int, against=None, foe=None) -> int:
     """How far the check beats the DC. A pattern of Rank half the user's Proficiency Bonus or less comes apart without a roll."""
     from .on_hit_data import roll_aspect
 
     if check.get("pattern") and dc <= 10 + int(ctx.numbers.get("pb") or 0) // 2:
         return 0
-    return roll_aspect(ctx, check.get("name") or "Cultivation Check", dc, check, against).total - dc
+    shared = ctx.damage_cache.setdefault("_shared_check", {}) if check.get("shared") else None
+    return roll_aspect(ctx, check.get("name") or "Cultivation Check", dc, check, against, foe=foe, shared=shared).total - dc
 
 
 def unwoven(ctx: Any, bearer: Any, maker: Any, rank: int, kind: str = "pattern_unwoven") -> None:
@@ -1242,13 +1239,10 @@ def known_source_cl(engine: Any, item: Any) -> int | None:
 
 def source_cl(ctx: Any, item: Any) -> int:
     """Effect authority: recorded owning-Path Source CL, legacy technique CL, then caster CL."""
-    action = source_action(ctx.engine, item)
-    numbers = (((getattr(action, "parameters", None) or {}).get("typed") or {}).get("numbers") or {}) if action is not None else {}
-    if numbers.get("source_cl") or numbers.get("cl"):
-        return int(numbers.get("source_cl") or numbers["cl"])
+    from .source_expressions import technique_source
     from .cultivation_access import cl
 
-    return cl(ctx.engine, str(getattr(item, "source_actor_id", "") or ""))
+    return technique_source(ctx.engine, item)[0] or cl(ctx.engine, str(getattr(item, "source_actor_id", "") or ""))
 
 
 # Shared effect-instance API for effect_transfer, halo_eater, end_effect and path_numbers (combat/path_numbers.py). These are the
@@ -1444,7 +1438,7 @@ def may_change(ctx, holder, item):
     for lock in list(holder.conditions.values()):
         if lock.condition_id != CONDITION_PREFIX + "effect_guard" or lock.data["ends_with_instance"] != key:
             continue
-        margin = _margin(ctx, {"name": lock.data["contest"]}, lock.data["dc"], holder)
+        margin = _margin(ctx, {"name": lock.data["contest"]}, lock.data["dc"], holder, lock)
         if margin < 0:
             return False
         if margin >= 5:
@@ -1460,10 +1454,10 @@ def treatment(ctx, holder, item, check):
     penalty = item.data.get("treatment_dc", 0)
     if penalty:
         ctx.engine._update_condition_data(holder, item, {k: v for k, v in item.data.items() if k != "treatment_dc"}, ctx.source)
-    return _margin(ctx, check, _dc(ctx, item, check) + penalty, holder)
+    return _margin(ctx, check, _dc(ctx, item, check) + penalty, holder, item)
 
 
-def _check(ctx: Any, holder: Any, item: Any, check: dict[str, Any]) -> int:
+def _check(ctx: Any, holder: Any, item: Any, check: dict[str, Any], *, graded=False) -> int:
     """How far the check beats the effect's DC: below 0 it fails, 0 when it needs no roll."""
     if getattr(item, "data", None) and item.data.get("treatment_dc") and check.get("name") in ("Restoration Check", "Soul Check", "Life Check"):
         return treatment(ctx, holder, item, check)
@@ -1472,12 +1466,7 @@ def _check(ctx: Any, holder: Any, item: Any, check: dict[str, Any]) -> int:
         return 0  # an ordinary effect of a lower source needs no roll
     if check.get("only_secret") and not is_secret_inheritance(catalog_action(ctx.engine, item.source_definition_id)):
         return 0  # "non-Secret ... automatically; Secret effects contested by Cultivation Check"
-    if check.get("shared"):  # one roll for every creature the ability touches
-        if "_shared_check" not in ctx.damage_cache:
-            from .on_hit_data import roll_aspect
-            ctx.damage_cache["_shared_check"] = roll_aspect(ctx, check["name"], _dc(ctx, item, check), check, holder).total
-        return ctx.damage_cache["_shared_check"] - _dc(ctx, item, check)
-    return _margin(ctx, check, _dc(ctx, item, check), holder)
+    return _margin(ctx, check, _dc(ctx, item, check), holder, None if graded else item)
 
 
 def _when(eff: dict[str, Any], ctx: Any, holder: Any, rounds: Any) -> tuple[int, Any, str]:
@@ -1603,6 +1592,7 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
     ``remember: true`` lets a later repeat_save with ``conditions: "ended"`` repeat only the condition actually ended in this use."""
     from . import typed_executor
     from .area_safety import resists_cleansing
+    from .source_expressions import can_dispel
 
     if grip := eff.get("remember_holders"):
         ctx.damage_cache["holders"] = [c.source_actor_id for c in ctx.actor.conditions.values()
@@ -1616,7 +1606,8 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
     for holder in holders:
         if holder is None or not holder.active:
             continue
-        eligible = [row for row in found(ctx.engine, holder, eff) if not eff.get("tried") or row[1] == ctx.typed["tried"]]
+        eligible = [row for row in found(ctx.engine, holder, eff) if (not eff.get("tried") or row[1] == ctx.typed["tried"])
+                    and ((check or {}).get("only_secret") or can_dispel(ctx.engine, ctx.numbers, row[2]))]
         if eff.get("known_only"):
             from .source_expressions import mechanic_of
             known = {mechanic_of(action) for action in ctx.engine.action_catalog.values() if action.owner_id == ctx.actor.entity_id}
@@ -1721,7 +1712,7 @@ def end_effect(ctx: Any, eff: dict[str, Any]) -> None:
                     continue
                 success = False
             else:
-                margin = _check(ctx, holder, item, check) if check is not None else 0
+                margin = _check(ctx, holder, item, check, graded=base.get("by_cl_gap")) if check is not None else 0
                 success = margin >= 0
                 if retry and margin <= -retry:
                     ctx.actor.turn_flags[blocked + key] = ctx.engine.state.round_number

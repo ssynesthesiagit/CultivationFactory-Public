@@ -1472,6 +1472,8 @@ def _breaks(engine: Any, zone: ZoneState, source: str) -> bool:
     """Whether a wall that something shatters outright falls: its owner may still turn that (effect_cover.withstands)."""
     from .effect_cover import hit_points_left, sections_of, stats, withstands
 
+    if zone.trigger_profile.get("domain"):
+        return False
     if stats(zone) is None:
         return True
     section = sections_of(zone)[0]
@@ -2910,7 +2912,7 @@ def edge_save(engine: Any, mover: ActorState, start: Position, end: Position, *,
                          if start in z.affected_cells or end in z.affected_cells), default=0) if rule.get("aspect") or rule.get("check") else 0
             if rule.get("aspect"):
                 from .source_expressions import cultivation_check_detail, numbers_of
-                roll, passed = cultivation_check_detail(engine, mover, numbers_of(engine, mover), dc - bonus, zone.source_definition_id, rule["aspect"])
+                roll, passed = cultivation_check_detail(engine, mover, numbers_of(engine, mover), dc - bonus, zone.source_definition_id, rule["aspect"], foe=zone)
                 if not passed:
                     return _stop(zone, row["name"], mover, "cross the edge")
                 if roll.total >= dc + rule["free_by"]:
@@ -3857,16 +3859,16 @@ def _prevails(engine, zone, creature, conflict, moment):
         until = area.trigger_profile['domain'].get('muted', {}).get(conflict)
         return until and engine.state.actors[until[0]].turns_started < until[1]
 
-    def roll(area):
+    def roll(area, mode):
         actor = engine.state.actors[area.owner_id]
         domain, numbers = area.trigger_profile['domain'], area.trigger_profile['numbers']
         bonus = numbers['pb'] + numbers['key_mod']
         if domain.get('used') != current:
             bonus += domain['bonus']
             domain['used'] = current
-        check = engine.roll_check(modifier=bonus, actor_id=area.owner_id, reason='CHECK:Domain', skill='Domain Check')
+        check = engine.roll_check(modifier=bonus, actor_id=area.owner_id, reason='CHECK:Domain', skill='Domain Check', modes=(mode,))
         engine._record_roll(check)
-        return check.total
+        return check
 
     if muted(zone):
         return False
@@ -3881,12 +3883,17 @@ def _prevails(engine, zone, creature, conflict, moment):
         results = first.trigger_profile['domain'].setdefault('contests', {})
         key = conflict + ':' + second.zone_id
         if results.get(key, [None])[0] != current:
-            a, b = roll(first), roll(second)
+            from .source_expressions import opposed_modes
+            left, right = opposed_modes(first.trigger_profile["numbers"], second.trigger_profile["numbers"])
+            from .roll_reasons import text
+            rolls = roll(first, left), roll(second, right)
+            a, b = (r.total for r in rolls)
+            explanation = " ".join(text(r.mode, r.mode_sources) for r in rolls if r.mode_sources)
             winner, loser = (first, second) if a >= b else (second, first)
             results[key] = [current, winner.zone_id]
             actor = engine.state.actors[winner.owner_id]
             domain, numbers = loser.trigger_profile['domain'], loser.trigger_profile['numbers']
-            note(engine, winner.source_definition_id, actor, f'Domain Checks {a} against {b}: {actor.display_name} prevails.')
+            note(engine, winner.source_definition_id, actor, f'Domain Checks {a} against {b} {explanation}: {actor.display_name} prevails.')
             if abs(a - b) >= 5:
                 domain.setdefault('muted', {})[conflict] = [winner.owner_id, actor.turns_started + 1]
             if abs(a - b) >= 10:

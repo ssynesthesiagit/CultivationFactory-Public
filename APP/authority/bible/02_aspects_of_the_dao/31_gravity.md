@@ -102,6 +102,10 @@ Target one creature or object (Large -> Huge CL 5 -> Gargantuan CL 11). Willing 
 - **Gravitic Armor (Bonus Action, Conc 1 min, 5 CP):** **`+2 AC`**, **Resistance** to Bludgeoning/Piercing/Slashing, Advantage vs Grapple/Prone/forced movement, and immunity to ordinary fall damage.
 - **Orbit-Breaking Guard (*Orbiting Guard*, Reaction on melee miss):** Slide attacker 10 ft around you, shift 10 ft freely, or force Dexterity save or **Prone** (plus **`2d8` Force** if *Gravitic Armor* is active).
 
+### Weigh the Empty Sky
+**Prerequisite:** CL 10+ | **Action** | **Range:** 90 ft | **Area:** 30-ft radius | **Duration:** Concentration, up to 1 minute | **Cost:** 6 CP
+You feel the pull of every airborne enemy within 30 feet of a point in range. You pinpoint those enemies through darkness, Invisibility and hiding. As a Bonus Action, you may draw one of them straight down up to 30 feet on a failed Strength save. The descent deals no damage. You lose track of it when it lands.
+
 ---
 
 ## Nascent Soul Realm Talents (CL 15+)

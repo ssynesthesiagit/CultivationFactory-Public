@@ -4261,7 +4261,8 @@ class Gate2Engine:
             sources = check_modes(actor, ability, skill, engine=self)
             sources.update(m for m in modes if m in {"ADVANTAGE", "DISADVANTAGE"})
             from .roll_reasons import remember, source, condition_source
-            remember(self, [source(self, m, effect='Check-specific effect') for m in modes])
+            for mode in modes:
+                remember(self, getattr(mode, 'mode_sources', ()) or [source(self, mode, effect='Check-specific effect')])
             for condition, row in condition_rule_instances(actor, engine=self):
                 table = row.get('check_mode') or {}
                 for key in (ability, skill, 'ALL'):
@@ -4897,7 +4898,7 @@ class Gate2Engine:
 
             ability = str(repeat.get("ability") or "CON").upper()
             shaped = typed_reactions.on_d20_pending(self, holder, "save", ability=ability, conditions=set(named))
-            roll = cultivation_check_detail(self, holder, numbers_of(self, holder), dc, c.source_definition_id)[0] if repeat.get("check") else \
+            roll = cultivation_check_detail(self, holder, numbers_of(self, holder), dc, c.source_definition_id, foe=c)[0] if repeat.get("check") else \
                 self._roll_save(holder, ability, dc, c.source_definition_id,
                                    extra_mode=extra_mode,
                                    **({'receipt_source_id': roll_source} if roll_source else {}),

@@ -12,6 +12,7 @@ import pytest
 from combat import typed_reactions, zones
 from combat.factory_compiler import compile_character
 from tests.generic_reactions_support import FOE
+from tests.h1_support import script
 from combat.gate2_runtime_models import ActionIntent, Position
 from tests.auto_support import ME, _engine
 from tests.test_reaction_effects_r6 import _typed_action, _use
@@ -343,9 +344,11 @@ def test_steal_heaven_does_not_apply_both_contested_outcomes_automatically():
     bundle, engine = _fight('daemonic_cultivation', talent)
     me, foe = engine.state.actors[ME], engine.state.actors[FOE]
     before = dict(me.resources)
-    rows = [r for r in bundle['typed_reactions'] if r['feature_id'] == talent]
-    for row in rows:
-        typed_reactions._run_generic_effects(engine, me, foe, row, row['effects'])
+    row, = (r for r in bundle['typed_reactions'] if r['feature_id'] == talent)
+    script(engine, [19, 18, 1])  # the lower-level caster wins even with Disadvantage
+    typed_reactions._run_generic_effects(engine, me, foe, row, row['effects'])
+    check, = _events(engine, 'CHECK_ROLLED')
+    assert check.payload['target']['mode'] == 'DISADVANTAGE' and not check.payload['success']
     assert not _events(engine, 'RESOURCE_GAINED')
     assert me.resources == before
     assert not me.modifiers and not foe.modifiers

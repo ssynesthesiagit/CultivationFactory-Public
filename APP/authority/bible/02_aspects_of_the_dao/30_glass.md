@@ -88,6 +88,10 @@ Explode a Glass Surface (or launch a fan of refracted blades) into enemies (Dext
 - **Faultline Transfer & Prism Step:** Bounce another Faultline Mark 5 ft when spending a mark (*Faultline Transfer*); move through allies/panes during *Refracted Step* imposing Disadvantage on the foe's next Opportunity Attack (*Prism Step*).
 - **Wall-Touch Scripture (*Contact Pane*) & Hidden Crack Study (CL 7+):** Expand *Contact Pane* to 2/3/4 squares by Realm; Study through glass adds `+PB` and marks the target.
 
+### Silver in the Cut
+**Prerequisite:** CL 5+ | **Action** | **Area:** 30-ft cone | **Duration:** Until the end of your next turn | **Cost:** 4 CP
+You scatter silvered glass in a cone. Each enemy in it makes a Dexterity save, taking **6d6 Slashing damage** on a failure or half as much on a success. On a failure, splinters shine through its skin. It sheds Bright Light for 5 feet and gains no benefit from being Hidden or Invisible for the duration. Magical darkness can smother the light.
+
 ---
 
 ## Core Formation Realm Talents (CL 10+)

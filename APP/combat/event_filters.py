@@ -981,6 +981,15 @@ def _in_state(engine: Any, owner: Any, who: Any, state: str | list[str]) -> bool
     if state == "hovering":
         from .flight import profile
         return profile(engine, who).hover
+    if state == "airborne enemy":
+        from .falling import supported
+        return opposed(who, owner) and not supported(engine, who)
+    if state == "ringing metal":
+        from .senses import ringing_items
+        return bool(ringing_items(engine, who))
+    if state == "sees enemy":
+        from .senses import seen_enemies
+        return bool(seen_enemies(engine, who))
     if state == "flying":
         from .falling import remains_aloft
 

@@ -94,6 +94,10 @@ When two Commanded allies have the same hostile creature within reach, each gain
 - **Command From the Hill *(Prereq: Verbal Commands)*:** Center Standards up to **120 feet** away via voice, flags, telepathy, or Formation relay.
 - **Master's Presence *(Prereq: Rallying Speech)*:** Allies starting within 5 ft gain **`PB` Temp HP**, Advantage vs Charmed/Frightened, or immediately clear Frightened from lower-CL foes.
 
+### Borrow the Scout's Eyes
+**Prerequisite:** CL 10+ | **Bonus Action** | **Range:** 60 ft | **Duration:** Until the start of your next turn | **Cost:** Expend Martial Focus
+You call for a bearing from one willing ally in range who can hear you. Choose one enemy that ally can see. You and each ally within range who hears the reply know that enemy's exact space while the scout sees it. The scout and you both lose the benefits of hiding when you speak.
+
 ---
 
 ## Nascent Soul Realm Talents (CL 15+)

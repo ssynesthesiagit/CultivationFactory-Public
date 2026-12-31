@@ -90,8 +90,67 @@ def combine_modes(modes: Any) -> str:
     return "NORMAL"
 
 
+def contest_mode(ours, theirs, protected=False):
+    """Source CL sets one contribution, before other Advantage and Disadvantage cancel."""
+    from .roll_reasons import ExplainedMode, source
+
+    if not ours or not theirs or abs(ours - theirs) <= 2:
+        return "NORMAL"
+    gap = ours - theirs
+    if gap >= 6 and not protected:
+        return "CLEAN"
+    mode = "ADVANTAGE" if gap > 0 else "DISADVANTAGE"
+    why = f"the acting technique is {abs(gap)} levels {'higher' if gap > 0 else 'lower'}"
+    return ExplainedMode(mode, [source(None, mode, effect="Source CL", why=why)])
+
+
+def opposed_modes(left, right):
+    """Opposed checks need both totals. At +6 hinder the weaker check instead."""
+    a, b = (n.get("source_cl") or n.get("cl") for n in (left, right))
+    mode = contest_mode(a, b)
+    return ("NORMAL", contest_mode(b, a)) if mode == "CLEAN" else (mode, "NORMAL")
+
+
+def technique_source(engine, foe):
+    from .observer_information import catalog_action
+
+    data = foe if isinstance(foe, dict) else getattr(foe, "trigger_profile", None) or getattr(foe, "data", None) or {}
+    action = getattr(foe, "action", None) or catalog_action(engine, getattr(foe, "source_definition_id", None))
+    typed = (action.parameters.get("typed") or {}) if action else {}
+    numbers = getattr(foe, "numbers", None) or data.get("numbers") or typed.get("numbers") or data
+    level = data.get("source_cl") or numbers.get("source_cl") or (data.get("source_profile") or {}).get("source_cl") or numbers.get("cl")
+    return level, action, data
+
+
+def can_dispel(engine, numbers, foe):
+    """Ordinary dispels cannot undo the Domain or Secret Inheritance of a higher Realm."""
+    from .observer_information import is_secret_inheritance
+    from .realm_bands import higher
+
+    level, action, data = technique_source(engine, foe)
+    own = numbers.get("source_cl") or numbers.get("cl")
+    if not level or not own or not higher(level, own):
+        return True
+    tags = (data.get("source_profile") or {}).get("source_tags") or ()
+    return not (data.get("domain") or "Domain" in tags or "domain" in tags or is_secret_inheritance(action))
+
+
+def contest(ctx, foe):
+    from .history_feed import note
+    from .observer_information import is_secret_inheritance
+
+    if foe is None:
+        return "NORMAL"
+    theirs, action, data = technique_source(ctx.engine, foe)
+    ours = ctx.numbers.get("source_cl") or ctx.numbers.get("cl")
+    mode = contest_mode(ours, theirs, data.get("artifact") or is_secret_inheritance(action))
+    if mode == "CLEAN":
+        note(ctx.engine, ctx.source, ctx.actor, f"{ctx.actor.display_name} succeeds without rolling. The technique is {ours - theirs} levels higher.")
+    return mode
+
+
 def cultivation_check_detail(engine: Any, actor: Any, numbers: dict[str, Any], dc: int, source: str,
-                             check_name: str = "Cultivation Check", modes: Any = None) -> tuple[Any, bool]:
+                             check_name: str = "Cultivation Check", modes: Any = None, *, foe=None) -> tuple[Any, bool]:
     """``cultivation_check`` with the rolled check returned, for callers that report the total.
 
     ``modes`` are unresolved check modes ("ADVANTAGE"/"DISADVANTAGE") from the actor's own scoped check
@@ -104,8 +163,12 @@ def cultivation_check_detail(engine: Any, actor: Any, numbers: dict[str, Any], d
 
     action = engine.action_catalog.get(source) or next(iter(engine.action_catalog.values()))
     ctx = Context(engine, actor, action, None, {"numbers": dict(numbers)}, [actor], actor, {})
+    mode = contest(ctx, foe)
+    if mode == "CLEAN":
+        from types import SimpleNamespace
+        return SimpleNamespace(total=dc), True
     modifier = int(numbers.get("pb") or 0) + int(numbers.get("key_mod") or 0) + sum(int(x) for x in (_exhaustion_check_penalty(ctx, actor),) if isinstance(x, int))
-    roll = engine.roll_check(modifier=modifier, actor_id=actor.entity_id, reason=f"CHECK:{source}", skill=check_name, modes=modes or ())
+    roll = engine.roll_check(modifier=modifier, actor_id=actor.entity_id, reason=f"CHECK:{source}", skill=check_name, modes=(*(modes or ()), mode))
     engine._record_roll(roll)
     roll = floored(engine, actor, roll, dc)
     success = roll.total >= dc
@@ -114,9 +177,9 @@ def cultivation_check_detail(engine: Any, actor: Any, numbers: dict[str, Any], d
     return roll, success
 
 
-def cultivation_check(engine: Any, actor: Any, numbers: dict[str, Any], dc: int, source: str, check_name: str = "Cultivation Check") -> bool:
+def cultivation_check(engine: Any, actor: Any, numbers: dict[str, Any], dc: int, source: str, check_name: str = "Cultivation Check", *, foe=None) -> bool:
     """A Cultivation Check (d20 + Proficiency Bonus + key ability modifier + check_bonus hooks, Advantage or
     Disadvantage when ``modes`` names one, check_floor applied) against ``dc``, recorded as CHECK_ROLLED; True on success.
     ``numbers`` are the roller's own compiled numbers (a native creature without them rolls d20 + 0).
     """
-    return cultivation_check_detail(engine, actor, numbers, dc, source, check_name)[1]
+    return cultivation_check_detail(engine, actor, numbers, dc, source, check_name, foe=foe)[1]

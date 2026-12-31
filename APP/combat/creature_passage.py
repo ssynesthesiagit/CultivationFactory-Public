@@ -431,7 +431,7 @@ def escape_hold(ctx, row):
     if choice:
         other = engine.state.actors[choice[0]]
         engine._spend_resource(actor, row["pool"], row["cp"], ctx.source)
-        if cultivation_check(engine, actor, ctx.numbers, numbers_of(engine, other)["save_dc"], ctx.source):
+        if cultivation_check(engine, actor, ctx.numbers, numbers_of(engine, other)["save_dc"], ctx.source, foe=grips[choice[0]]):
             engine._remove_condition(actor, grips[choice[0]].condition_id, ctx.source)
             ctx.damage_cache["after_step"] = (other, row["effects"])
 

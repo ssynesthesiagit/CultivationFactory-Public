@@ -4127,5 +4127,116 @@
     }
    ]
   }
+ },
+ "tianxia.talent.metal.a_bell_in_every_blade": {
+  "activation": {
+   "economy": "action"
+  },
+  "cost": [
+   [
+    {
+     "resource": "cp",
+     "amount": 10
+    }
+   ]
+  ],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "minutes",
+   "amount": 1
+  },
+  "effects": [
+   {
+    "type": "zone",
+    "name": "A Bell in Every Blade",
+    "applies_to": "creatures_in_area",
+    "distance_ft": 90,
+    "follows_owner": true,
+    "profile": {
+     "pinpoints": [
+      {
+       "viewer": {
+        "who": "ally",
+        "is": "hearing"
+       },
+       "subject": {
+        "who": "any",
+        "is": "ringing metal"
+       }
+      },
+      {
+       "viewer": {
+        "who": "hostile",
+        "is": "hearing"
+       },
+       "subject": {
+        "who": "self"
+       }
+      }
+     ]
+    }
+   }
+  ],
+  "area": {
+   "size_ft": 90,
+   "shape": "emanation",
+   "centered_on_self": true
+  },
+  "use_limit": "once_per_long_rest",
+  "while_active": [
+   {
+    "name": "Silence a Ringing Item",
+    "economy": "bonus_action",
+    "state": "standing a bell in every blade",
+    "activation": {
+     "needs_target": [
+      "inside a bell in every blade",
+      "ringing metal"
+     ]
+    },
+    "range": {
+     "kind": "feet",
+     "feet": 90
+    },
+    "target": {
+     "kind": "any_creature"
+    },
+    "requires_perception": true,
+    "through_solid": true,
+    "effects": [
+     {
+      "type": "silence_item",
+      "duration": "until_start_of_your_next_turn"
+     },
+     {
+      "type": "save",
+      "ability": "con",
+      "dc": "technique_save_dc",
+      "applies_to": "target",
+      "on_fail": [
+       {
+        "type": "damage",
+        "applies_to": "target",
+        "dice": {
+         "count": 7,
+         "sides": 8
+        },
+        "damage_types": [
+         "thunder"
+        ]
+       }
+      ],
+      "on_success": [
+       {
+        "type": "half_damage",
+        "applies_to": "target"
+       }
+      ]
+     }
+    ]
+   }
+  ]
  }
 }

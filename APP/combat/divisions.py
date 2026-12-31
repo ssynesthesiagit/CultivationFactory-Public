@@ -84,7 +84,7 @@ def crosses(engine: Any, zone: Any, actor: Any, seen: dict[Any, bool] | None) ->
     key = ("divided", zone.zone_id)
     if key not in seen:
         seen[key] = cultivation_check(engine, actor, numbers_of(engine, actor), zone.trigger_profile["numbers"]["save_dc"],
-                                      zone.source_definition_id, "Cultivation Check to cross " + zone.trigger_profile["name"])
+                                      zone.source_definition_id, "Cultivation Check to cross " + zone.trigger_profile["name"], foe=zone)
     return seen[key]
 
 

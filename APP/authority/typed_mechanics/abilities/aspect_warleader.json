@@ -4119,5 +4119,53 @@
     }
    ]
   }
+ },
+ "tianxia.talent.warleader.borrow_the_scouts_eyes": {
+  "activation": {
+   "economy": "bonus_action",
+   "needs_target": [
+    "hearing",
+    "sees enemy"
+   ],
+   "needs": [
+    "hearing"
+   ]
+  },
+  "cost": [
+   [
+    {
+     "resource": "martial_focus",
+     "amount": 1
+    }
+   ]
+  ],
+  "range": {
+   "kind": "feet",
+   "feet": 60
+  },
+  "duration": {
+   "kind": "until_start_of_your_next_turn"
+  },
+  "effects": [
+   {
+    "type": "choose_willing",
+    "target_only": true,
+    "range_ft": 60,
+    "effects": [
+     {
+      "type": "share_sighting",
+      "range_ft": 60,
+      "duration": "until_start_of_your_next_turn"
+     }
+    ]
+   }
+  ],
+  "target": {
+   "kind": "ally",
+   "other_ally": true,
+   "unseen_exception": {
+    "hearing": true
+   }
+  }
  }
 }

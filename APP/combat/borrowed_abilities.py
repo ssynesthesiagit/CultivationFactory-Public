@@ -94,7 +94,7 @@ def take_ability(ctx: Any, eff: dict[str, Any]) -> None:
         if severe and ctx.actor.resources[QI] >= cost and pick(ctx.engine, ctx.actor, "copy", eff["name"], ["copy"], subject=source,
                 labels={"copy": f"{eff['name']} ({cost} Qi)"}, preferred=["copy"]):
             if (numbers["cl"] <= ctx.numbers["cl"] and not is_secret_inheritance(action)
-                    or cultivation_check(ctx.engine, ctx.actor, ctx.numbers, numbers["save_dc"], ctx.source)):
+                    or cultivation_check(ctx.engine, ctx.actor, ctx.numbers, numbers["save_dc"], ctx.source, foe=action)):
                 ctx.engine._spend_resource(ctx.actor, QI, cost, ctx.source)
                 return run_effects(ctx, [{**eff["record"], "condition_data": {**eff["record"]["condition_data"], "copied": packet.source_id}}])
         return run_effects(ctx, [eff["area" if typed.get("area") else "single"]])

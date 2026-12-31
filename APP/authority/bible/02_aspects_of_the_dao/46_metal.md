@@ -102,6 +102,7 @@ Your flesh becomes indestructible celestial bronze-and-starlight metal surrounde
 - **Mountain-Ore Dictate (Action, 120 ft, 8 CP):** Tear raw metal out of the earth or ruins to raise a **60-ft metal fortress wall** (`AC 18`, `25 × CL` HP) or crush a **30-ft radius** under collapsing iron pillars (Dex save, `11d10` Bludgeoning + Restrained).
 - **Bell of Shattered Weapons (Action, 60-ft radius, 8 CP):** Con save or foes take **`9d10` Thunder** and lose Concentration. Metal wielders also drop their weapons and attack at Disadvantage through your next turn.
 - **Heaven-Piercing Nail (Action, 150 ft, 8 CP):** Impale one creature with a colossal sky-nail: Str save (`12d10` Piercing, half on save) + pinned to the ground (**Restrained**, Fly Speed 0, teleportation blocked until freed via Action Str save).
+- **A Bell in Every Blade (Action, Area: 90-ft Emanation, Duration: 1 minute, Cost: 10 CP, Use Limit: Once per Long Rest):** You set every metal weapon and suit of metal armor in the area ringing. You and allies in the area who can hear the ringing pinpoint each creature in the area carrying such a weapon or wearing such armor, even through walls, darkness, Invisibility and hiding. An enemy that hears the ringing also pinpoints you. As a Bonus Action, you may silence one ringing item until the start of your next turn and deal **7d8 Thunder damage** to its bearer, halved on a successful Constitution save.
 
 ---
 

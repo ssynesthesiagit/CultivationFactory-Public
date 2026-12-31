@@ -284,14 +284,21 @@ def _check_boost(ctx: Any, name: str, boost: dict[str, Any]) -> int:
     return min(plus * paid, most)
 
 
-def roll_aspect(ctx: Any, name: str, dc: int, check: dict[str, Any] | None = None, against: Any = None) -> Any:
+def roll_aspect(ctx: Any, name: str, dc: int, check: dict[str, Any] | None = None, against: Any = None, *, foe=None, shared=None) -> Any:
     """The user's Aspect check (d20 + PB + key modifier), rolled and written to the log; ``total`` decides. ``check`` adds
     "area" (what the area it is made against is called), "advantage", a flat "bonus" or "pb", "double_pb_from_cl" and "boost"; a condition rule's check_mode and check_bonus
     (combat/roll_checkpoints.py) name the check they change ({"Qiweaving Check": "pb"})."""
     from .roll_checkpoints import floored
     from .typed_executor import _exhaustion_check_penalty
 
+    from .source_expressions import contest
     engine, actor, numbers, check = ctx.engine, ctx.actor, ctx.numbers or {}, check or {}
+    mode = contest(ctx, foe)
+    if mode == "CLEAN":
+        from types import SimpleNamespace
+        return SimpleNamespace(total=dc)
+    if shared is not None and mode in shared:
+        return shared[mode]
     pb = int(numbers.get("pb") or 0)
     bonus = int(check["fixed"]) if check.get("fixed") is not None else pb + int(numbers.get("key_mod") or 0)  # a printed "+7"
     bonus += sum(int(x) for x in (_exhaustion_check_penalty(ctx, actor),) if isinstance(x, int))
@@ -311,26 +318,28 @@ def roll_aspect(ctx: Any, name: str, dc: int, check: dict[str, Any] | None = Non
     with engine.d20_scope({"kind": "check", "actor_id": actor.entity_id, "target_id": ctx.target.entity_id if ctx.target else None,
                            "source_id": ctx.source, "source_actor_id": actor.entity_id, "dc": dc, "reason": reason, "named": check.get("area") or ()}):
         roll = engine.roll_check(modifier=bonus, actor_id=actor.entity_id, reason=reason, skill=name,
-                                 modes=(("ADVANTAGE",) if check.get("advantage") else ()) + (("DISADVANTAGE",) if check.get("disadvantage") else ()))
+                                 modes=(mode,) + (("ADVANTAGE",) if check.get("advantage") else ()) + (("DISADVANTAGE",) if check.get("disadvantage") else ()))
     engine._record_roll(roll)
     roll = floored(engine, actor, roll, dc)
     engine._append_event("CHECK_ROLLED", ctx.source, actor_id=actor.entity_id, target_ids=((against or actor).entity_id,),
                          payload={"actor": roll.model_dump(mode="json"), "dc": dc, "success": roll.total >= dc, "skill": name})
+    if shared is not None:
+        shared[mode] = roll
     return roll
 
 
-def trigger_dc(ctx: Any, source: Any) -> int:
+def trigger_dc(ctx: Any, source: Any) -> tuple[int, Any]:
     """A check against the incoming technique, or its user's DC for an ordinary blow or push."""
     from .effect_endings import cultivation_dc
     from .event_filters import in_flight
 
     incoming = in_flight(ctx.engine)
     if incoming and incoming.actor is source and incoming.numbers.get("save_dc"):
-        return incoming.numbers["save_dc"]
-    return cultivation_dc(ctx.engine, source)
+        return incoming.numbers["save_dc"], incoming
+    return cultivation_dc(ctx.engine, source), None
 
 
-def aspect_check(ctx: Any, eff: dict[str, Any]) -> None:
+def aspect_check(ctx: Any, eff: dict[str, Any], *, foe=None) -> None:
     from . import typed_executor
 
     engine, actor = ctx.engine, ctx.actor
@@ -340,7 +349,7 @@ def aspect_check(ctx: Any, eff: dict[str, Any]) -> None:
     elif eff.get("dc_of") == "hit":
         dc = engine._typed_pending_attack["total"]
     elif eff.get("dc_of") == "trigger":
-        dc = trigger_dc(ctx, ctx.target)
+        dc, foe = trigger_dc(ctx, ctx.target)
         # A returned effect uses the DC it was checked against, not the responder's.
         ctx = replace(ctx, typed={**ctx.typed, "numbers": {**numbers, "save_dc": dc}})
     elif eff.get("dc_of") == "save_dc":
@@ -361,6 +370,7 @@ def aspect_check(ctx: Any, eff: dict[str, Any]) -> None:
         from .source_expressions import numbers_of
 
         held = next(held for held in ctx.target.conditions.values() if held.condition_id == f"condition:typed.{eff['condition']}")
+        foe = held
         dc = int(numbers_of(engine, engine.state.actors[held.source_actor_id])["save_dc"])
     elif eff.get("dc_of") == "cr" and ctx.target is not None:  # "DC = 10 + 1/2 CR": a creature built by level has its level as its CR
         from .source_expressions import numbers_of
@@ -373,7 +383,7 @@ def aspect_check(ctx: Any, eff: dict[str, Any]) -> None:
         from .source_expressions import numbers_of
 
         roller = replace(ctx, actor=ctx.target, typed={**ctx.typed, "numbers": numbers_of(engine, ctx.target)})
-    roll = roll_aspect(roller, str(eff.get("name") or "Check"), dc, eff.get("check"))
+    roll = roll_aspect(roller, str(eff.get("name") or "Check"), dc, eff.get("check"), foe=foe)
     success = roll.total >= dc
     rows = list(eff.get("on_success" if success else "on_failure") or [])
     if success and roll.total - dc >= 5:

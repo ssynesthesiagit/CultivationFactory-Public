@@ -50,10 +50,11 @@ def test_barrier_tie_and_near_side_follower(monkeypatch, die, passed):
     zones.sync_walls(f.e)
     f.ally.reaction_available = True
     f.me_uses("Slip the Body")
-    h.script(f.e, [die])
+    h.script(f.e, [1, die])  # CL 15 against a CL 10 wall
     with picking("to 5,6", "Follow through", "to 5,7"):
         f.me_uses("Walk the Unheld Boundary")
     check = h.last(f.e, "CHECK_ROLLED").payload
+    assert check["actor"]["mode"] == "ADVANTAGE"
     assert (check["actor"]["total"], check["dc"], check["success"]) == (die + 5, 17, passed)
     assert (f.me.position.x, f.ally.position.x) == ((5, 5) if passed else (3, 3))
     assert f.ally.reaction_available != passed and f.pool("chakra") == 23
