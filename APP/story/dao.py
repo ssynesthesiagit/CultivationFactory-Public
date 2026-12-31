@@ -318,7 +318,7 @@ def answers(scene, text: str, ask) -> dict:
     if "path" in data and way == mine:
         data.update(calm=data.get("calm", 0) + 1 + (moves or bool(tried(scene))), unrest=data.get("unrest", [])[:-1])
         order = TRUE
-        marks.append({"type": "rest", "text": "Something in you has come to rest, and wants to be put into words: you find it under You" if ripe(one) else "Something in you comes to rest"})
+        marks.append({"type": "rest", "text": "Put your insight into words. If your deeds bear it out, gain 1d4 on every breakthrough and a quarter of a level of attainment." if ripe(one) else "Something in you comes to rest"})
     elif "path" in data and way == ACROSS.get(mine):
         data["unrest"] = [*data.get("unrest", []), text]
         order = AGAINST
@@ -348,6 +348,30 @@ def ripe(one: dict) -> bool:
     """Whether they are ready to say what they have understood about themselves."""
     data = one["data"]
     return "path" in data and bool(nature(one)) and data.get("calm", 0) >= RIPE + 2 * data.get("understood", 0)
+
+
+def teachings():
+    rows = (mortal.REGIONS / "questions.md").read_text().split("\n## ")[1:]
+    return {title: [line.split(" | ") for line in body.strip().splitlines()] for title, _, body in (row.partition("\n") for row in rows)}
+
+
+QUESTIONS = teachings()
+WORDS = dict(QUESTIONS.pop("What I have understood"))
+
+
+def reflect(one):
+    way, data = leads(one), one["data"]
+    rows = QUESTIONS.get(way, QUESTIONS["Other Ways"])
+    seen = data.setdefault("considered", [])
+    choices = [row for row in rows if row[0] not in seen]
+    if not choices:
+        return ""
+    subject = data.get("lesson") or (data["deeds"][-1]["text"] if data.get("deeds") else way)
+    words = set(re.findall(r"\w{5,}", subject.lower()))
+    row = max(choices, key=lambda r: len(words.intersection(re.findall(r"\w{5,}", " ".join(r).lower()))))
+    seen.append(row[0])
+    data["reflection"] = [line.format(way=way) for line in row]
+    return data["reflection"][0]
 
 
 def claim(one: dict, said: str) -> str:

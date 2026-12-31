@@ -262,6 +262,35 @@ def test_an_overheard_technique_leads_to_its_manual(play):
     assert "What the House Left Behind" in next(row["note"] for row in found["journal"]["closed"] if row["name"] == lead["name"])
 
 
+def test_sword_practice_leaves_a_question_the_disciple_can_answer_or_let_go(play, monkeypatch):
+    who, world = disciple(play, aspect="Way of the Sword")
+    monkeypatch.setattr(pace, "left", LEFT)
+    monkeypatch.setattr(gm, "ENOUGH", 99)
+    scene = lambda: gm.Scene(world, who["party"], who["player"])
+
+    def sit():
+        with world.saving():
+            unthreatened(world, who)
+        seen = play.act(who, "The blade turns.", "TIME | 1 minute", kind="cultivate", text="2 |  | ")
+        assert "Meridian Regulation" in seen["sits"]["progress"]
+        question, *answers = scene().actor["data"]["reflection"]
+        assert any(line["text"].startswith(question) for line in seen["lines"])
+        assert scene().offered()["choices"][:3] == answers
+        return question, answers
+
+    first, replies = sit()
+    now = world.now
+    seen = play.act(who, "The training post stands.", "TIME | 1 minute", text=replies[0])
+    assert seen["arts"]["lesson"] and "reflection" not in scene().actor["data"] and world.now == now
+    second, _ = sit()
+    play.act(who, "The sword goes back into its sheath.", "TIME | 1 minute", text="I answer: I would ask her first.")
+    assert scene().actor["data"]["calm"] and "reflection" not in scene().actor["data"]
+    third, _ = sit()
+    assert len({first, second, third}) == 3
+    play.act(who, "You sleep.", "TIME | 1 minute", kind="sleep")
+    assert "reflection" not in scene().actor["data"]
+
+
 def test_a_class_includes_the_exercise_and_earns_credit_at_once(play):
     key = "jambudvipa/coats"
     who, world = disciple(play, land=key)

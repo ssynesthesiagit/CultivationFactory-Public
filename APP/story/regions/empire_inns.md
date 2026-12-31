@@ -39,11 +39,11 @@ Night: The shrine keeper fed the offerings to flooded farms. Borrow enough grain
 
 ## The High Shelf
 village | 1
-Host: Shan | he, 74 | He reads with a lamp balanced on his shoulder. | He wants a letter from his daughter with one word he taught her himself.
-Common: Parents of sect pupils lie under a shelf of little shoes. They try to guess how tall to make the next coats.
+Host: Shan | he, 74 | He keeps the guest house of a little Buddhist monastery and reads with a lamp balanced on his shoulder. | He wants a letter from his daughter with one word he taught her himself.
+Common: A nun makes up travellers’ beds under a shelf of little shoes. Visiting parents try to guess how tall to make the next coats.
 Room: For 1 ST there's a sewing basket and a bed wide enough to lay out a robe.
 Quiet: Bundles of winter coats line the loft. Finish a hem to earn the key.
-Table: Shan grills bean curd. He knows which Inner Disciples have leave for the first time in ten years.
+Table: Shan grills bean curd. A wandering monk teaches a breath for the uphill road, one long sigh to three short steps. Shan knows which Inner Disciples have leave.
 Night: A grey sleeve reaches down to take a pair of shoes. The pupil begs you to bring her father back. He saw her split a tree with the edge of her hand and bolted into the fields. She'll teach you the stroke. He has set boar traps behind him.
 
 ## The Plum Stones
@@ -139,7 +139,7 @@ Night: A clerk begs you to turn the great tube towards the grain yard. He'll let
 ## The Homeward Boat
 city | 2
 Host: Bin | he, 39 | He wears a white mourning band cut from a sail. | He wants to bring his father home from the field of unclaimed dead.
-Common: Bearers lie six to a side on planks. The foreman reads the upstream fares. A coffin of rank gets the men with all their teeth.
+Common: Bearers lie six to a side on planks. A Daoist priest ties a river seal to the prow and a Buddhist nun reads for the dead. The family pays them both.
 Room: For 2 ST there's a low altar and room to set out a whole farewell meal.
 Quiet: The mourning room has thick earthen walls. Give the name of someone you want left in peace.
 Table: Bin stews turnips with ham. The bearers know which bridge weighs a funeral party on the way back.

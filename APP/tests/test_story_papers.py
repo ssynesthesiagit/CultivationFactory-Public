@@ -186,7 +186,8 @@ def test_every_paper_and_creed(play, monkeypatch):
             _, choice = selected(papers, scene, how, lambda _, q, shape: next(line.partition(":")[0] for line in q.splitlines() if line.startswith("END ") and line.partition(": ")[2].partition(" · ")[0] == how))
             assert text in papers.act(scene, [], choice)[1]
         beliefs = creeds.every()
-        assert len(beliefs) == 56
+        assert len(beliefs) == 59
+        assert creeds.keepers()["Sister Ruo"] == "The River Register"
         for name, row in beliefs.items():
             assert all(row[field] for field in ("kind", "Where", "Who", "Holds", "Daily", "Breaks", "True", "Law", "Leave")), name
             assert len(row["Argues"]) == len(row["Join"]) == 3 and all(row["Argues"] + row["Join"]), name

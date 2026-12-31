@@ -13,7 +13,7 @@ import re
 
 from combat import realm_bands
 
-from . import arts, atlas, bands, beasts, book, caves, cores, dao, days, families, forbidden, forming, groves, heaven, heights, herbs, hidden, inns, insight, jungle, manuals, meets, mind, mortal, purse, realm, roads, sagas, scars, sect, slips, springs, treasures, trial, veins
+from . import arts, atlas, bands, beasts, book, caves, cores, dao, days, families, forbidden, forming, groves, heaven, heights, herbs, hidden, inns, insight, jungle, manuals, meets, mind, mortal, purse, realm, roads, sagas, scars, sect, signs, slips, springs, treasures, trial, veins
 from .world import DAY, HOUR, clock_label, listed
 
 PASSAGES, SPOILT = 4, 2  # how long an errand is, and the failed rolls that spoil it
@@ -1046,7 +1046,9 @@ def climb(scene, marks: list[dict], chosen: str, ask) -> tuple[dict, str]:
 
 SITS = 10  # hours of cultivation that a body bears between two nights
 WATCH = 12  # what it is against to sit undisturbed where nobody keeps the door
-CULTIVATES = "({name} {where} and cultivated for {hours}.{back} It is {when}. Write in two or three sentences how the qi gathers in them, in the image of {nature}.{over} Then tell in a few words what has changed around them while they sat.)"
+INWARD = "Write two sentences in the second person. You are seated in meditation. Show the image you hold in your mind and how it changes with your practice."
+CULTIVATES = """({name} {where} and cultivated for {hours} with {method}.{back} It is {when}.{over}
+{way}: {principle} Its shadow: {shadow}. {today} This is an exercise of the imagination. {question})"""
 BROKEN = "({name} {started} at {place}, where nobody keeps watch. After {hours} something or somebody came too near, the breath broke off, and nothing has come of it. It is {when}. Show who or what it is, out of what lives or goes about there, close and concrete, and stop before {name} decides anything.)"
 
 
@@ -1165,9 +1167,48 @@ def cultivate(scene, marks: list[dict], chosen: str, answer: str = "") -> tuple[
     if this := insight.turned(one, key):
         got, over = insight.dawns(one, this, hours, name)
         marks += got
+    marks.append({"type": "done", "text": progress(one), "who": one["id"]})
     if work:
         return None, f"({jungle.practice(one, wheel)} They kept at it for {many(hours)}.{back} It is {clock_label(world.now)}.{over} {gift})"
-    return None, CULTIVATES.format(name=one["name"], where=sits, hours=many(hours), back=back, when=clock_label(world.now), nature=dao.every()[dao.leads(one)]["nature"], over=over) + (f" ({gift})" if gift else "")
+    way, data = dao.leads(one), one["data"]
+    question = dao.reflect(one)
+    today = f"Today's sign: {signs.of(world, one)['now']['shape']}."
+    if data.get("lesson"):
+        today += f" Recall the lesson: {data['lesson']}."
+    elif data.get("deeds"):
+        today += f" Recall their choice: {data['deeds'][-1]['text']}."
+    return None, CULTIVATES.format(name=one["name"], where=sits, hours=many(hours), back=back, when=clock_label(world.now), method=one["body"]["method"], way=way,
+                                     principle=dao.every()[way]["principle"], shadow=dao.every()[way]["shadow"], question=f"Imagine the moment just before this choice: {question}" if question else "", today=today, over=over) + (f" ({gift})" if gift else "")
+
+
+def progress(one):
+    rooms = room(one)
+    path = min(rooms, key=rooms.get)
+    level = one["body"]["paths"][path]["level"]
+    steps = ("", "Qi Sensing", "Meridian Regulation", "a Qi subpath", "an attribute or insight", "Foundation and Qi Armor")
+    def step(n):
+        return steps[n] if path == "Qi Cultivation" and n < len(steps) else mortal.rung(n)
+    now = f"{path} · {step(level)}. Vault · {arts.pools(one)}"
+    if level == TOP:
+        return now
+    missing = f"{rooms[path]} attainment to go" if rooms[path] else scars.shuts(one) or "ready for a breakthrough"
+    return f"{now} Next comes {step(level + 1)} · {missing}."
+
+
+def reply(scene, marks, words):
+    one, data = scene.actor, scene.actor["data"]
+    question, art, _, practise = data.pop("reflection")
+    if words == art and not data.get("lesson"):
+        data["lesson"] = "to " + words.removeprefix("I ").rstrip(".")
+        gained = "Advantage on your next art practice."
+    elif words in (art, practise) and any(room(one).values()):
+        marks += gain(one, one["body"]["level"])
+        gained = progress(one)
+    else:
+        data.update(calm=data.get("calm", 0) + 1, unrest=data.get("unrest", [])[:-1])
+        gained = "Calm +1." if not dao.ripe(one) else "You can put your insight into words for a permanent 1d4 on breakthroughs."
+    marks.append({"type": "got", "text": gained})
+    return None, f"({one['name']} considers: {question} Their answer: {words} {gained} In two sentences show how the answer changes their practice. No time passes.)"
 
 
 def sits(scene) -> dict | None:
@@ -1181,7 +1222,7 @@ def sits(scene) -> dict | None:
     if len(one["body"]["paths"]) > 1 and (path := ripe(one)):
         bonus = breath(scene, one, path=path)[1]
     return {"left": left(one), "hour": rate, "practices": practices, "site": bonus, "calm": calm, "grove": groves.sits(scene), "cave": here and caves.held(scene.world, one), "chamber": here and kind.get("chamber"), "watch": 0 if _quiet(scene) else _watch(scene),
-            "back": not one["data"].get("filled"), "mulls": insight.view(one)}
+            "back": not one["data"].get("filled"), "mulls": insight.view(one), "progress": progress(one)}
 
 
 def prepare(scene, marks: list[dict], how: str) -> tuple[dict | None, str]:
