@@ -297,6 +297,7 @@ class Scene:
         self.formed: int | None = None  # in whom a Core has formed in this turn: the passage that tells it knows no more of it than they do
         self.texts: dict[str, dict] = {}  # what the player has asked for that stands in a library, and in which
         self.marks: list[dict] = []  # what the dice have cost, for the player to see once it is told
+        self.talk = None  # one public event said aloud here, heard only when this passage is saved
         self.find: dict | None = None  # what they have come upon in this turn, for tales.keeps()
         self.hunts = False  # whether they go after somebody in this turn whom they mean to fight
         self.stopped = ""  # what the game master is told of the search that has stopped them at a gate in this turn
@@ -598,8 +599,6 @@ class Scene:
             out.extend(self.person(p, p in with_them, meaning) for p in [*self.apart, *with_them])
             if "past" in one["data"]:
                 out.append(souls.page(self))
-            if journal.ASKS.search(words) and (news := self.news()):
-                out.append("Local news: " + "; ".join(courses.news(self, row) for row in news))
             if kept := world.things("pinned=1 AND id IN (SELECT thing FROM knows WHERE who=?)", one["id"]):
                 out.extend(f"{p['name']}: {p['about']} {' '.join(world.notes(p['id'], 'fact', 4))}" for p in kept)
             dead = [p for p in world.things("kind='person' AND state='dead'") if named(p["name"], self.last + " " + words)]
@@ -1276,22 +1275,26 @@ class Scene:
         if text:
             self.world.happened(text, place=self.place["id"], region=self.party["region"], reach=reach, about={self.actor["id"], *here, *named})
 
-    def overheard(self) -> list[dict]:
-        """Only someone speaking here can pass on a public event they know about."""
-        if not pace.free(self) or self.out or not tongues.follows(self):
-            return []
-        present = {p["id"]: p for p in self.people() if named(p["name"], self.last) and "beast" not in p["data"]}
-        if not present:
-            return []
-        news = self.news(12)
-        involved = {(r["event"], r["thing"]) for r in self.world.rows(
-            f"SELECT event,thing FROM part WHERE event IN ({','.join('?' for _ in news)})", *(row["id"] for row in news))}
-        for row in news:
-            speaker = next((p for key, p in present.items() if (row["id"], key) in involved or row["place"] == self.place["id"]), None)
-            if speaker:
-                self.world.db.execute("INSERT OR IGNORE INTO heard VALUES(?,?)", (self.actor["id"], row["id"]))
-                where = self.world.thing(row["place"])["name"]
-                name, words = speaker["name"], row["text"]
-                told = f'{name} describes what happened at {where}. “{words}”' if (row["id"], speaker["id"]) in involved else f'“{words}” {name} points out the spot.'
-                return [{"type": "talk", "text": told, "event": row["id"], "where": where}]
-        return []
+    def overheard(self, words):
+        """A neighbour can pass along public news. People take an interest in their peers."""
+        if self.out or not pace.free(self):
+            return
+        speakers = [(p, mind.level(p)) for p in self.people() if "beast" not in p["data"]]
+        if not speakers or not (news := self.news(60)):
+            return
+        ranks = {}
+        for person in self.world.rows("SELECT event,name,about,data FROM part JOIN thing ON thing.id=part.thing "
+                                      "WHERE kind='person' AND event IN (SELECT value FROM json_each(?))", str([r["id"] for r in news])):
+            person["data"] = json.loads(person["data"])
+            ranks.setdefault(person["event"], set()).add(mind.level(person))
+
+        topic = roads._said(words) if journal.ASKS.search(words) else set()
+        def interest(pair):
+            row, (speaker, level) = pair
+            peer = any(abs(level - rank) <= 1 for rank in ranks.get(row["id"], ()))
+            return bool(topic and topic & roads._said(row["text"])), row["reach"] == "world", peer, row["near"], row["reach"] == "region", row["at"]
+
+        row, (speaker, _) = max(((r, p) for r in news for p in speakers), key=interest)
+        where = self.world.thing(row["place"])["name"]
+        words = f'{speaker["name"]} passes on word from {where}. “{row["text"]}”'
+        return {"type": "talk", "text": words, "speaker": speaker["id"], "event": row["id"], "where": where}

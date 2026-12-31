@@ -132,16 +132,6 @@ def _judge(scene, one: dict) -> str:
     return f"whoever has taken over from {judge}" if (scene.world.named(judge, "person") or {"state": ""})["state"] else judge
 
 
-def _news(one: dict, text: str) -> None:
-    """Something that the next passage has to tell."""
-    one["data"]["word"] = [*one["data"].get("word", []), text]
-
-
-def tells(scene) -> str:
-    """What has come for the character since the last passage, for the game master."""
-    return f"({' '.join(word)} Bring it into this passage, close and concrete, and stop before {scene.actor['name']} answers.)" if (word := scene.actor["data"].pop("word", None)) else ""
-
-
 def goes_on(scene) -> list[dict]:
     """What the days bring for whoever belongs to a house: the end of a month, a master who waits for something or has had enough, and a call to account.
     Nothing of it comes in the middle of an errand, and nobody is called who is far from the house. Returns what each of them should be told."""
@@ -168,17 +158,15 @@ def goes_on(scene) -> list[dict]:
             fault(one, marks, "did not come when called", 2)
             has["called"] = 0
         if late and _step(has) >= 5:
-            _news(one, TEXT["GONE"].format(sect=mortal.region(one["data"]["sect"])["sect"], judge=_judge(scene, one), name=one["name"], out=_texts(one)["court"]["out"]))
-            _out(scene, marks, one)
+            _out(scene, marks, one, TEXT["GONE"].format(sect=mortal.region(one["data"]["sect"])["sect"], judge=_judge(scene, one), name=one["name"], out=_texts(one)["court"]["out"]))
         elif not has["called"] and sum(weight for _, weight in has["faults"]) >= CALLED and home(scene, one):
             has["called"] = today + CALLS
-            _news(one, TEXT["CALL"].format(sect=mortal.region(one["data"]["sect"])["sect"], name=one["name"], judge=_judge(scene, one), days=CALLS, what=_what(has)))
-            marks.append({"type": "odds", "text": f"{one['name']} is called before {_judge(scene, one)}, and has {CALLS} days to come"})
+            marks.append({"type": "odds", "text": TEXT["CALL"].format(sect=mortal.region(one["data"]["sect"])["sect"], name=one["name"], judge=_judge(scene, one), days=CALLS, what=_what(has))})
         out += [{**mark, "who": one["id"]} for mark in marks]
     return out
 
 
-def _out(scene, marks: list[dict], one: dict) -> None:
+def _out(scene, marks: list[dict], one: dict, notice="") -> None:
     """From now on they belong to no house. Their name there, their merit and their room are gone, and people talk."""
     world, data, house = scene.world, one["data"], mortal.region(one["data"]["sect"])
     sect, land = house["sect"], house["key"]
@@ -188,7 +176,7 @@ def _out(scene, marks: list[dict], one: dict) -> None:
     data.update(trial="sectless", sect=land, merit=0, was=sect, left=[*data.get("left", []), house["house"]], heat={**data.get("heat", {}), land: data.get("heat", {}).get(land, 0) + 3})
     world.set("caves", {title: row for title, row in world.setting("caves", {}).items() if row["who"] != one["id"]})
     world.happened(f"{one['name']} does not belong to the {sect} any more.", place=scene.place["id"], region=land, reach="region", about=[one["id"]])
-    marks.append({"type": "gone", "text": f"{one['name']} does not belong to the {sect} any more"})
+    marks.append({"type": "gone", "text": notice or f"{one['name']} does not belong to the {sect} any more"})
 
 
 def _here(scene) -> str:
@@ -211,7 +199,6 @@ def hearing(scene, marks: list[dict], chosen: str) -> tuple[dict | None, str]:
         step = (max(0, stands_at - 2), min(5, stands_at + 1)) if how == "argue" else (0, min(5, stands_at + 2))
         step, held = step[not roll["passed"]], f", and {judge} {'believes them' if roll['passed'] else 'does not believe a word of it'}"
     has.update(faults=[], called=0, judged=has["judged"] + (step > 0))
-    one["data"].pop("word", None)
     if step == 1:
         scene.on_merit(marks, name, f"-{min(FINE, one['data'].get('merit', 0))} merit", "as a fine")
     elif step == 2:
@@ -376,8 +363,8 @@ def _waits(scene, marks: list[dict], one: dict, today: int) -> None:
         this.update(past=this["past"] + 1, ask=this["past"] + 1, until=this["until"] + WAITS)
     if master["state"] or world.bond(master["id"], one["id"]) < 0:
         of(one)["master"] = None
-        marks.append({"type": "gone", "text": f"{master['name']} is no longer the master of {one['name']}"})
-        _news(one, TEXT["LOST"].format(master=master["name"], name=one["name"], leaves=f"{master['name']} is {master['state']}." if master["state"] else _own(one, master["name"])["leaves"]))
+        leaves = f"{master['name']} is {master['state']}." if master["state"] else _own(one, master["name"])["leaves"]
+        marks.append({"type": "gone", "text": TEXT["LOST"].format(master=master["name"], name=one["name"], leaves=leaves)})
 
 
 def asks(scene) -> dict[str, dict]:

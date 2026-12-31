@@ -13,25 +13,34 @@ def test_news_reaches_a_disciple_once_and_has_somewhere_to_follow_it(play, monke
         host = scene()
         sect.of(host.actor)["home"] = True
         host.keep()
-        story = "Senior Sister Kuang saw two stewards duel over a sack of rice. The shorter one won."
+        story = "Steward Luo saw two stewards duel over a sack of rice. The shorter one won."
         speaker = world.named("Senior Sister Kuang", "person")
-        world.change(speaker["id"], place=host.place["id"])
-        event = world.happened(story, place=host.place["id"], region="empire", reach="town", at=world.now - gm.HOUR, about=[speaker["id"]])
-        world.happened("The private wager.", place=host.place["id"], region="empire", reach="here")
+        hall = world.named("Merit Hall", "place")["id"]
+        for person in host.people():
+            world.change(person["id"], place=hall)
+        inn = world.add("place", "The Halfway Inn", "", region="empire")
+        witness = world.add("person", "Steward Luo", "A steward", place=inn, region="empire", data={"level": mind.level(speaker)})
+        event = world.happened(story, place=inn, region="empire", reach="region", at=world.now - 3 * gm.DAY, about=[witness])
+        world.happened("The private wager.", place=inn, region="empire", reach="here", at=world.now - 3 * gm.DAY)
     monkeypatch.setattr(pace, "left", LEFT)
     scene_is(play, who, 0)
-    quiet = play.act(who, "You eat alone. Two stewards argue over a sack of rice.", text="I have breakfast.")
-    assert not quiet["news"]
-    seen = play.act(who, "Senior Sister Kuang takes the last bench.", text="I make room for Kuang.")
-    heard = [line for line in seen["lines"] if (line.get("data") or {}).get("event") == event]
-    assert len(heard) == 1 and story in heard[0]["text"] and seen["news"][0]["text"] == story
+    assert not scene().people()
+    quiet = play.act(who, "You eat alone.", text="I have breakfast.")
+    assert not quiet["news"] and story not in play.tellings[-1]
+    with world.saving():
+        world.change(speaker["id"], place=host.place["id"])
+    seen = play.act(who, "Steam rises from the bowl.", text="I finish my porridge.")
+    assert story in play.tellings[-1] and speaker["name"] in play.tellings[-1] and "The private wager" not in play.tellings[-1]
+    heard, = [line for line in seen["lines"] if story in line["text"]]
+    assert heard["data"]["event"] == event and heard["data"]["speaker"] == speaker["id"] and speaker["name"] in heard["text"]
+    assert [row["text"] for row in seen["news"]] == [story] and all("The private wager" not in line["text"] for line in seen["lines"])
     assert all(row["id"] != event for row in scene().news(60))
     ask = next(move for move in scene().offered()["choices"] if "confirm that story" in move)
     before = world.now
     place = seen["place"]["id"]
     seen = play.act(who, text=ask)
     assert world.now == before + 20 and len(seen["news"]) == 1 and seen["place"]["id"] == place
-    assert story in scene().last and speaker["name"] in scene().last and "The private wager" not in scene().last
+    assert story in scene().last and "Steward Luo was there." in scene().last and "The private wager" not in scene().last
 
 
 def test_sparring_is_open_and_only_starts_when_asked(play, monkeypatch):
@@ -294,8 +303,11 @@ def test_a_house_keeps_count_of_what_its_people_do(play, monkeypatch):
     assert not does("rest")["called"]
     seen = does("you", "I strike a sleeper in the dormitory.", "BREACH | the house | Struck a sleeper in the dormitory.")
     assert seen["called"]["judge"] == "Elder Fan" and seen["faults"] == ["did one of the three services owed in a month", "struck a sleeper in the dormitory"]
-    play.act(who, told)
-    assert "Word has come from the" in play.tellings[-1] and "Bo dips into their merit" not in play.tellings[-1]
+    summons, = [line for line in look()["lines"] if "Word has come from the" in line["text"]]
+    assert summons["kind"] == "note" and summons["who"] == who["player"] and "stand before Elder Fan" in summons["text"]
+    after = play.act(who, told)
+    assert [line["id"] for line in after["lines"] if "Word has come from the" in line["text"]] == [summons["id"]]
+    assert "Bo dips into their merit" not in play.tellings[-1]
     seen = does("hearing", "own")
     assert not seen["called"] and not seen["faults"] and look()["standing"]["merit"] == 0 and "Bo dips into their merit" in play.tellings[-1]
     puts(month=[today() - 45, 0])
@@ -344,8 +356,8 @@ def test_a_house_keeps_count_of_what_its_people_do(play, monkeypatch):
     with world.saving():
         world.feels(kuang, who["player"], -3, "")
     assert not does("you", f"I disobey Kuang: {seen['master']['forbids']}", f"BREACH | Kuang | {seen['master']['forbids']}")["master"]
-    play.act(who, told)
-    assert "no longer" in play.tellings[-1] and sect.texts("empire")["masters"][0]["leaves"] in play.tellings[-1]
+    loss, = [line for line in look()["lines"] if "is no longer" in line["text"] and "master" in line["text"]]
+    assert loss["who"] == who["player"] and sect.texts("empire")["masters"][0]["leaves"] in loss["text"]
 
     # What they may ask for, and how it ends for whoever does not come when they are called. Nobody is called who is far away
     assert does("petition", "archive")["reads"] == 1 and look()["standing"]["costs"]["reading"]["text"] == "for nothing"
@@ -359,8 +371,10 @@ def test_a_house_keeps_count_of_what_its_people_do(play, monkeypatch):
         assert bool(does("rest")["called"]) is called
     puts(faults=[["took this from the shelf without paying: a lamp", 3]], called=today(), judged=1)
     assert does("rest") is None and data()["trial"] == "sectless" and look()["standing"]["kind"] == "sectless"
+    order, = [line for line in look()["lines"] if "has settled it without them" in line["text"]]
+    assert order["who"] == who["player"] and "one of theirs no longer" in order["text"]
     play.act(who, told)
-    assert "has settled it without them" in play.tellings[-1] and "once of the" in play.tellings[-1]
+    assert "once of the" in play.tellings[-1]
 
 
 def test_a_disciple_follows_a_title_to_another_house(play, monkeypatch):

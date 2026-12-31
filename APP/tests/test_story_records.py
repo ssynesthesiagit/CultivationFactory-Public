@@ -176,7 +176,10 @@ def test_one_characters_deed_reaches_another_later(play):
         play.game.world.set("clock", play.game.world.now + 120)
     play.stage(soon, ("PLACE", "Cai Mo's lane", "narrow"))
     assert play.act(soon, "People talk.", text="I walk to Cai Mo's lane.")["place"]["name"] == "Cai Mo's lane"
-    play.act(soon, "People talk.", text="I listen for news of the granary.")
+    play.stage(soon, ("PERSON", "Ferrywoman Qin", "a carter with a wet coat", "", "here"))
+    scene_is(play, soon, 0)
+    heard = play.act(soon, "People talk.", text="I listen for news of the granary.")
+    assert any("Ferrywoman Qin" in row["text"] and "burned the west granary" in row["text"] for row in heard["lines"])
     assert "burned the west granary" in play.tellings[-1] and play.game.world.thing(first["player"])["name"] not in play.tellings[-1]
     play.game.delete(first["player"])
     with play.game.world.saving():
@@ -330,7 +333,10 @@ def test_a_challenge_holds_the_menu_until_i_leave(play, monkeypatch):
     assert not any(line["kind"] == "roll" for line in scene.lines[-3:])
     play.act(who, "Geng steps aside.", text=moves[-1])
     scene = gm.Scene(world, who["party"], who["player"])
-    assert not nearby.Picture(scene).current and "spar" in " ".join(scene.offered()["choices"])
+    picture, ordinary = nearby.Picture(scene), scene.offered()["choices"]
+    assert not picture.current and any(row.kind == "spar" for row in picture.here)
+    assert set(moves).isdisjoint(ordinary) and any(row.move in ordinary for row in picture.available())
+    assert not world.rows("SELECT event FROM heard WHERE who=?", who["player"])
 
 
 def test_giving_ones_word_closes_exactly_that_promise_in_one_move(play, monkeypatch):

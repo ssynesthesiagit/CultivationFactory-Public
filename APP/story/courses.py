@@ -62,15 +62,6 @@ def _plan(name: str, course: dict, step: int) -> str:
     return PLAN.format(name=name, step=("first", "second", "last")[step - 1], year=course["year"])
 
 
-def news(scene, row: dict) -> str:
-    """Tell the game master what the pupils are up to. The journal gets only the public event."""
-    for name, course in read(scene.land["house"]).items():
-        for step, text in enumerate(TALK, 1):
-            if row["text"] == text.format(name=name):
-                return row["text"] + _plan(name, course, step)
-    return row["text"]
-
-
 def here(scene, action: str) -> list[str]:
     """Only a conversation brings out a teacher's past and opinions of other people."""
     out = []
