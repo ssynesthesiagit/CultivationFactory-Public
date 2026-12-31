@@ -318,6 +318,7 @@ APP/tests/test_starting_kits.py	printed background and path kits resolve correct
 APP/tests/test_starting_kit_stage2_route.py	starting kit record and weapon coverage survive Stage 2	APP/character_creation/constructed_arts/records.py:build_starting_kit_record
 APP/tests/test_starting_loadout.py	starting weapons usable and carried correctly at table	APP/combat/carry.py:occupancy
 APP/tests/test_starting_proficiency_projection.py	proficiency lock projects to ledger and sheet	APP/projector/v3_bridge.py:_project_starting_proficiency_skills
+APP/tests/test_cultivation_damage.py	Three levels of cultivation double damage once before defenses and change the preview and computer decisions	APP/combat/source_authority.py:damage_multiplier
 APP/tests/test_stateload1_core.py	checkpoint state reads match full loads, cache bounded	APP/combat/tabletop_service.py:state
 APP/tests/test_stateload1.py	state reads skip choices; events answer during menu builds	APP/combat/tabletop_service.py:state
 APP/tests/test_statespeed_f1.py	fog perception cached per viewer, refreshed on version change	APP/combat/tabletop_service.py:_fog_perception

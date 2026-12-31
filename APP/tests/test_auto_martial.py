@@ -35,7 +35,7 @@ def _bundle(aspect, talents, kit, extra_aspects=()):
 
 
 def _engine(bundle, foe_at=(4, 6)):
-    engine = Gate4ControllerEngine(ROOT, match_seed="MARTIAL", typed_bundles=(bundle, foe_bundle()),
+    engine = Gate4ControllerEngine(ROOT, match_seed="MARTIAL", typed_bundles=(bundle, foe_bundle(cl=bundle["cl"])),
                                    roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
                                                  "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": foe_at[0], "y": foe_at[1]}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)
@@ -230,7 +230,7 @@ def test_following_strike_goes_at_a_different_enemy_once_a_lead_attack_has_hit()
     assert (bonus["Bi Shou (Dagger) Paired Strike"], bonus["Bi Shou (Dagger) Paired Strike (Ambidexterity)"]) == (0, 3)
 
     second = "actor:factory.second_foe"
-    engine = Gate4ControllerEngine(ROOT, match_seed="MARTIAL", typed_bundles=(bundle, foe_bundle(), foe_bundle(second)),
+    engine = Gate4ControllerEngine(ROOT, match_seed="MARTIAL", typed_bundles=(bundle, foe_bundle(cl=bundle["cl"]), foe_bundle(second, cl=bundle["cl"])),
                                    roster_setup={"primary_actor_ids": [ME, FOE, second], "team_by_actor": {ME: "team:a", FOE: "team:b", second: "team:b"},
                                                  "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}, second: {"x": 2, "y": 6}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)

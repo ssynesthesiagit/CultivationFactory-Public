@@ -83,7 +83,7 @@ class Craft(Worth):
             near = [(slot, harm) for reach, harm, slot in self.arts(foe.entity_id, self.actor.armor_class) if reach + self.walk(foe) >= feet]
             blow = sum(max((harm for s, harm in near if s == slot), default=0) for slot in ("ACTION", "BONUS_ACTION"))
         else: blow = .65 * FOE_TURN * self.actor.maximum_hp * ((1 if feet <= self.threat(foe) else .2) if foe.entity_id in self.seen else next((p for far, p in USUAL if feet <= far), 0))
-        return self.tempo * self.scale * self.own_harm(blow) * (.5 if self.fighting_friends else 1)
+        return self.tempo * self.scale * self.own_harm(blow * self.danger[foe.entity_id]) * (.5 if self.fighting_friends else 1)
 
     def _exposed(self, foe, feet):
         """With a blow on offer it strikes first, and looks where to stand afterwards."""

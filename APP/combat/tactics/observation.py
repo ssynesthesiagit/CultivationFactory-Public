@@ -148,6 +148,8 @@ class Exchange:
                     and (who, art) == origin[:2] and reply in origin[2]):
                 log.reflecting.add(reply)
             pending = data.get("rolled_or_pending_damage") or 0
+            if data.get("level_doubled"):
+                pending *= 2
             absorbed = packet and packet[0] == target and who in allies
             if absorbed:
                 _, defence, before, after = packet

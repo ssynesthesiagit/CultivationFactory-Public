@@ -136,7 +136,7 @@ def test_nightmare_feaster():
 
 # Answers to what the foe or an ally does.
 def test_burden_the_blade(monkeypatch):
-    monkeypatch.setattr(h1_support, "foe_bundle", lambda: h1_support.bundle([], actor_id=FOE, cl=10, kit=SWORD_KIT))
+    monkeypatch.setattr(h1_support, "foe_bundle", lambda cl: h1_support.bundle([], actor_id=FOE, cl=10, kit=SWORD_KIT))
     f = Fight([T + "earth.burden_the_blade_the_ground_keeps_score_burden#burden_the_blade"])
     lost = []
     for burdened in (False, True):

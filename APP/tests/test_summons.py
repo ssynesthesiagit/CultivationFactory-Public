@@ -28,9 +28,9 @@ def _sheet(talents: list[str], pb: int = 4, cl: int = 10) -> dict:
     }
 
 
-def _engine(talents: list[str], **plan) -> Gate2Engine:
+def _engine(talents: list[str], *, foe_cl=10, **plan) -> Gate2Engine:
     bundle = compile_character(_sheet(talents), actor_id=OWNER, summon_plan=plan or None)
-    engine = Gate2Engine(ROOT, match_seed="SUMMONS", typed_bundles=(bundle, foe_bundle()),
+    engine = Gate2Engine(ROOT, match_seed="SUMMONS", typed_bundles=(bundle, foe_bundle(cl=foe_cl)),
                          roster_setup={"primary_actor_ids": [OWNER, FOE], "team_by_actor": {OWNER: "team:a", FOE: "team:b"},
                                        "starting_positions": {OWNER: {"x": 3, "y": 6}, FOE: {"x": 12, "y": 6}}})
     return engine

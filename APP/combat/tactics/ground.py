@@ -4,6 +4,7 @@ from __future__ import annotations
 from itertools import combinations
 from math import dist
 
+from ..ai_tactics import damage_factor
 from .exchange import cost, estimate, value
 from .replies import reply, shared_loss
 from ..walk_features import movement_features
@@ -143,6 +144,7 @@ class Ground:
         seen = turn.log.distance[t] if turn.level >= 4 else 0
         nearest = self.ally_distance[t] >= feet
         harm, near, middle, approach = reply(feet, nearest, seen)
+        harm *= damage_factor(turn.ctx.tactics, t, turn.me.entity_id)
         # A personal sighting refines the population estimate. Reaching
         # further than a melee-limited attacker changes the next exchange.
         if seen and seen <= 10 and feet > 40:

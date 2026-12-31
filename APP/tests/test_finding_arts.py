@@ -24,7 +24,7 @@ def fight(index):
     teams = {ME: "a", ALLY: "a", FOE: "b"}
     e = Gate4ControllerEngine(ROOT, match_seed="FIND", typed_bundles=(
         bundle("tianxia.talent." + ARTS[index], cl=15, kit=kit("armor.shield")),
-        bundle([], actor_id=ALLY), bundle([], actor_id=FOE, kit=kit("weapon.jian"))),
+        bundle([], actor_id=ALLY, cl=15), bundle([], actor_id=FOE, cl=15, kit=kit("weapon.jian"))),
         roster_setup={"primary_actor_ids": list(teams), "team_by_actor": teams,
                       "starting_positions": {ME: {"x": 3, "y": 6}, ALLY: {"x": 3, "y": 7}, FOE: {"x": 4, "y": 6}}})
     finish_direct_setup(e)

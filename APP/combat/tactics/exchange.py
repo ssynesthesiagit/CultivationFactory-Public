@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from ..ai_tactics import damage_factor
 from .bearing import preference
 from .discipline import expression
 from .calibration import accuracy, forecast
@@ -76,7 +77,7 @@ def estimate(turn, source, info, target, damage, feet=None, *, share=1.):
         expected = .53 * expected + .47 * .87 * odds
         strikes = max(1, info.get("strikes", 1))
         p = .64 * p + .36 * (1 - (1 - odds) ** strikes)
-    amount = damage * expected * share / p
+    amount = damage * damage_factor(turn.ctx.tactics, turn.me.entity_id, target) * expected * share / p
     if turn.level >= 3 and not attack and info.get("save"):
         test = info["save"], target
         passed, failed = log.saved[test], log.failed[test]

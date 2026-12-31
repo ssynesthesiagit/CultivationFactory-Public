@@ -140,11 +140,15 @@ def divinities() -> dict[str, str]:
     return {aspect: row["aspect"] for aspect, row in sorted(beast.DIVINE["aspects"].items(), key=lambda one: one[1]["aspect"])}
 
 
+def _built_card(creature: dict[str, Any]) -> dict[str, Any]:
+    return _card(creature["animal"], creature["body"], (creature.get("cultivation") or {}).get("cl", 0), creature.get("divine"), creature.get("template"), "great" in creature)
+
+
 @lru_cache(maxsize=512)
 def made(project_id: str, written: str) -> dict[str, Any]:
     """A creature among the fighters, for the fighter picker."""
     creature = beast.build(**json.loads(written)["beast"])
-    return {"project_id": project_id, "display_name": creature["name"], "creature": True, "token_url": picture(project_id), **_card(creature["animal"], creature["body"], (creature.get("cultivation") or {}).get("cl", 0), creature.get("divine"), creature.get("template"), "great" in creature)}
+    return {"project_id": project_id, "display_name": creature["name"], "creature": True, "token_url": picture(project_id), **_built_card(creature)}
 
 
 @lru_cache(maxsize=None)
@@ -385,6 +389,7 @@ def sheet(build: dict[str, Any]) -> dict[str, Any]:
     if hide := _defenses(body):
         abilities.add("Hide", "; ".join(f"{word.title()}: {body[word]}" for word in ("resistances", "immunities") if body.get(word)), "passive", {"blocks": hide})
     path, level = (BY_SHORT_NAME[cultivation["path"]], cultivation["cl"]) if cultivation else (None, body.get("level", 1))
+    match = _built_card(made)["cultivation_level"]  # the level it is a match for: a beast that never cultivated is not a beginner
     key = cultivation["key"] if cultivation else body["attack_key"] or "STR"
     features = [f"{path}.feature.{name}" for name, since in FEATURES.get(cultivation["path"], {}).items() if level >= since] if cultivation else []
     return {
@@ -397,7 +402,7 @@ def sheet(build: dict[str, Any]) -> dict[str, Any]:
             "primary_resource": {"name": cultivation["pool"], "maximum": cultivation["maximum"]} if cultivation else None, "saving_throws": body["saves"],
             "skills": [{"skill": skill, "ability": SKILL_ABILITY[skill], "bonus": bonus, "proficiency": "proficient"} for skill, bonus in body["skills"].items()]},
         "path_and_subpath": {"path_feature_record_ids": features, "feature_build_choices": {feature: CHOICES[feature] for feature in features if feature in CHOICES}},
-        "aspects_and_talents": {}, "equipment": [], "own_pools": abilities.pools, "own_abilities": abilities.records, "own_numbers": abilities.numbers,
+        "aspects_and_talents": {}, "equipment": [], "own_pools": abilities.pools, "own_abilities": abilities.records, "own_numbers": {ability: {"cl": match, **row} for ability, row in abilities.numbers.items()},
         "senses": [{"feature_id": "senses", "sense": sense.lower(), "range_ft": int(feet), "when": abilities.sense_when.get(sense.lower(), "always")} for sense, feet in re.findall(r"(Darkvision|Blindsight|Tremorsense|Truesight) (\d+) ft", body["senses"])],
         "nature": nature(made["animal"], cultivation), "instinct": made["animal"] in beast.ANIMALS and not cultivation, "creature": made}
 

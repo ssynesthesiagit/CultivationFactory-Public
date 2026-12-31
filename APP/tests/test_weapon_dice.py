@@ -70,7 +70,7 @@ def _bundle(items, *, dc):
 def _cyclone_cut(items, *, dc):
     """Use Cyclone Cut on an adjacent foe: (the damage rolls, the damage types committed, hit points the foe lost, what the actor spent)."""
     bundle = _bundle(items, dc=dc)
-    engine = Gate4ControllerEngine(ROOT, match_seed="DICE", typed_bundles=(bundle, foe_bundle()),
+    engine = Gate4ControllerEngine(ROOT, match_seed="DICE", typed_bundles=(bundle, foe_bundle(cl=bundle["cl"])),
                                    roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
                                                  "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)

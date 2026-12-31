@@ -149,7 +149,7 @@ def test_a_closed_system_is_forced_open_and_an_affliction_waits_in_a_needle():
     """Catches: a system that stays shut (or stays open once the price is paid), and an effect that is lost between its two bearers."""
     from combat.effect_endings import round_token
     subpath = "tianxia.subpath.qi.meridian_physician.feature."
-    f = Fight([subpath + "open_the_twelve_gates", subpath + "extract_and_redirect_affliction", "AIR_BASE_WIND_LASH"], cl=18, qi=30, kit=kit("weapon.gun"))
+    f = Fight([subpath + "open_the_twelve_gates", subpath + "extract_and_redirect_affliction", "AIR_BASE_WIND_LASH"], cl=18, foe_cl=1, qi=30, kit=kit("weapon.gun"))
     source = next(key for key, action in f.e.action_catalog.items() if action.owner_id == FOE)
     f.e._apply_condition(f.me, "condition:typed.system_sealed_air", source, FOE, expires_on=None, data={"label": "Suppressed: Air"})
     names = lambda: {c.display_name for c in f.e.legal_candidates()}

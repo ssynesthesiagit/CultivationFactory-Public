@@ -13,7 +13,7 @@ DREAM = T + "dreams.dream_sovereign_incarnation_sovereign_form"
 
 
 def _fight(*talents):
-    engine = Gate2Engine(ROOT, match_seed="FORMS", typed_bundles=(compile_character(_sheet(list(talents), cl=17), actor_id=OWNER), foe_bundle()),
+    engine = Gate2Engine(ROOT, match_seed="FORMS", typed_bundles=(compile_character(_sheet(list(talents), cl=17), actor_id=OWNER), foe_bundle(cl=17)),
                          roster_setup={"primary_actor_ids": [OWNER, FOE], "team_by_actor": {OWNER: "team:a", FOE: "team:b"},
                                        "starting_positions": {OWNER: {"x": 3, "y": 6}, FOE: {"x": 4, "y": 6}}})
     enemy = engine.state.actors[FOE]

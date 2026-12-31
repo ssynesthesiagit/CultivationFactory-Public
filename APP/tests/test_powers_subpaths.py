@@ -145,7 +145,7 @@ def test_shake_off_conditions():
     for fid, button, target, condition in (
             (BODY + "five_viscera_immortal_furnace.feature.refine_the_impure", "Refine the Impure: Poisoned", None, "poisoned"),
             ("tianxia.path.spirit_awakening.feature.spiritual_exorcism", "Spiritual Exorcism", ME, "frightened")):
-        f = Fight([fid], qi=6)
+        f = Fight([fid], qi=6, foe_cl=1)
         _stamina(f)
         _stamina(f, pool="resonance")
         f.save(ME, "CON", False, condition)

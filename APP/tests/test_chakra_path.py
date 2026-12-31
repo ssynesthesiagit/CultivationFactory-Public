@@ -34,7 +34,7 @@ def bout(cl, opened, *, apex=(), center=(), mixed=False):
     bundle = json.loads(canonical_bytes(combat.compile_character(sheet, actor_id=h.ME)))  # as a stored fight has it: the keys are sorted
     with patch.dict(FOE_SHEET["ability_scores_and_statistics"], hit_points={"maximum": 2000}):
         engine = h.Gate4ControllerEngine(
-            h.ROOT, match_seed="H1", typed_bundles=(bundle, h.bundle([], actor_id=h.ALLY, cl=cl), h.foe_bundle()),
+            h.ROOT, match_seed="H1", typed_bundles=(bundle, h.bundle([], actor_id=h.ALLY, cl=cl), h.foe_bundle(cl=cl)),
             roster_setup={"primary_actor_ids": [h.ME, h.ALLY, h.FOE],
                           "team_by_actor": {h.ME: "a", h.ALLY: "a", h.FOE: "b"},
                           "starting_positions": {h.ME: {"x": 3, "y": 6}, h.ALLY: {"x": 3, "y": 7}, h.FOE: {"x": 4, "y": 6}}})
@@ -204,7 +204,7 @@ def test_paid_heat_is_part_of_the_punch_before_guard_and_temporary_hp():
     guard = "tianxia.path.body_refining.feature.stamina_guard"
     doc = h.sheet([guard], primary="Stamina", cl=5)
     doc["identity"].update(path="Body Refining", key_ability="CON", proficiency_bonus=3)
-    with patch.object(h, "foe_bundle", lambda: h.compile_character(doc, actor_id=h.FOE)), picking("wait"):
+    with patch.object(h, "foe_bundle", lambda cl: h.compile_character(doc, actor_id=h.FOE)), picking("wait"):
         f = bout(5, ["furnace", "root"])
     h.ready(f.e)
     f.foe.temporary_hp = 4

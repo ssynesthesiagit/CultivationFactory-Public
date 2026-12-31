@@ -30,7 +30,7 @@ PRIMARY_ID = "talent:fake.fire"
 def _fight(seed):
     """Same fight as test_effect_durations._fight, with the foe's own bundle: the roster names the foe, so it must be compiled."""
     engine = Gate4ControllerEngine(ROOT, match_seed=seed,
-                                   typed_bundles=(compile_character(_sheet([*DARK]), actor_id=ME), foe_bundle()),
+                                   typed_bundles=(compile_character(_sheet([*DARK]), actor_id=ME), foe_bundle(cl=10)),
                                    roster_setup={"primary_actor_ids": [ME, H1_FOE], "team_by_actor": {ME: "team:a", H1_FOE: "team:b"},
                                                  "starting_positions": {ME: {"x": 3, "y": 6}, H1_FOE: {"x": 10, "y": 6}}})
     _my_turn(engine)

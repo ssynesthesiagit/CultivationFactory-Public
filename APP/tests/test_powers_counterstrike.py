@@ -171,7 +171,7 @@ def test_powerful_counter_adds_a_die_for_each_attack_given_up():
 
 @pytest.fixture
 def foe_knows(monkeypatch):
-    return lambda *ids: monkeypatch.setattr(h1, "foe_bundle", lambda: h1.bundle(list(ids), actor_id=FOE, cl=5))
+    return lambda *ids: monkeypatch.setattr(h1, "foe_bundle", lambda cl: h1.bundle(list(ids), actor_id=FOE, cl=5))
 
 
 @pytest.mark.parametrize("save,broken", [(LOW, True), (HIGH, False)])

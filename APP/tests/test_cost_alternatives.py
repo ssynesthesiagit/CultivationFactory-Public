@@ -85,7 +85,7 @@ def _costs(bundle):
 
 def _engine(bundle, *, foe_at=(4, 6), foe_large=False, **resources):
     """A turn with the foe next to us, its AC out of reach; ``resources`` overrides what the actor holds (qi=0, martial_focus=1 ...)."""
-    engine = Gate4ControllerEngine(ROOT, match_seed="COSTS", typed_bundles=(bundle, foe_bundle()),
+    engine = Gate4ControllerEngine(ROOT, match_seed="COSTS", typed_bundles=(bundle, foe_bundle(cl=bundle["cl"])),
                                    roster_setup={"primary_actor_ids": [ME, FOE], "team_by_actor": {ME: "team:a", FOE: "team:b"},
                                                  "starting_positions": {ME: {"x": 3, "y": 6}, FOE: {"x": foe_at[0], "y": foe_at[1]}}})
     engine.state.current_slot_index = engine.state.initiative_order.index(ME)

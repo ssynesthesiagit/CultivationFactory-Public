@@ -265,7 +265,7 @@ def test_the_pick_on_the_sheet_sets_the_damage_type(pick, dealt, taken):
 
 
 def test_qi_devourer_cannot_take_more_than_the_fallen_creatures_level():
-    f = fight("qi-devourer")
+    f = fight("qi-devourer", foe_cl=1)
     pool(f, QI, 1)
     f.foe.current_hp = 1
     f.me_hits()

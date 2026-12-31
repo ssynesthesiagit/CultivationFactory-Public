@@ -3924,7 +3924,7 @@ def _commit_damage_reduction_values(engine, actor, protected, row, pending, redu
         share = (pending - reduced) // (2 if taker.get("half") else 1)
         engine._commit_damage(nearest(engine, actor, taker["summon"], protected, taker.get("within_ft")), share,
                               str(getattr(engine, "_typed_pending_damage_type", None) or "UNTYPED"), row["feature_id"], actor.entity_id,
-                              None, reaction_depth=1)
+                              None, reaction_depth=1, source_flags=("transferred",))
     if reduced < pending and (delay := next((e for e in row.get("effects") or [] if e.get("type") == "defer_damage"), None)):
         from .deferred_damage import defer
         if any(e.get("one_at_a_time") for e in row["effects"] if isinstance(e, dict)):  # what it held back before arrives first
@@ -4045,7 +4045,7 @@ def _offer_ally_damaged(engine: Any, target: Any, attacker: Any, pending: int, r
                             return pending
                         engine._commit_damage(bearer, hurt, str(getattr(engine, "_typed_pending_damage_type", None) or "UNTYPED"),
                                               row["feature_id"], source_actor_id or bystander.entity_id, None, reaction_depth=reaction_depth + 1,
-                                              source_flags=("unreducible",) if taken_over.get("unreducible") else ())
+                                              source_flags=("transferred", "unreducible") if taken_over.get("unreducible") else ("transferred",))
                     reduced, rest = _commit_damage_reduction_values(engine, bystander, target,
                         row, pending, reduced, budget, rest, attacker)
                     if move[1] and not reduced:

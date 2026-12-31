@@ -157,14 +157,14 @@ def finish_direct_setup(engine):
             candidate_id=candidate.candidate_id, state_version=candidate.state_version, actor_id=candidate.actor_id))
 
 
-def duel(mids, *, allies=(), foe_team_size=1, seed="H1", primary="Qi", cl=10, ally_mids=None, surprised=(), **kw):
+def duel(mids, *, allies=(), foe_team_size=1, foe_cl=None, seed="H1", primary="Qi", cl=10, ally_mids=None, surprised=(), **kw):
     """ME owns ``mids``; ALLY (optional) owns ``ally_mids``; the Gate 2 sparring foe stands next to ME. Returns the engine, ME's turn open."""
     bundles = [bundle(mids, primary=primary, cl=cl, **kw)]
     if ally_mids is not None:
         bundles.append(bundle(ally_mids, actor_id=ALLY, primary=primary, cl=cl))
     ids = [b["actor_id"] for b in bundles]
     engine = Gate4ControllerEngine(
-        ROOT, match_seed=seed, typed_bundles=(*bundles, foe_bundle()),
+        ROOT, match_seed=seed, typed_bundles=(*bundles, foe_bundle(cl=cl if foe_cl is None else foe_cl)),
         roster_setup={"primary_actor_ids": [*ids, FOE], "surprised": list(surprised), "team_by_actor": {**{i: "team:a" for i in ids}, FOE: "team:b"},
                       "starting_positions": {ME: {"x": 3, "y": 6}, **({ALLY: {"x": 3, "y": 7}} if ALLY in ids else {}), FOE: {"x": 4, "y": 6}}})
     finish_direct_setup(engine)
