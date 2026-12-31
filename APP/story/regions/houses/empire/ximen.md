@@ -121,9 +121,21 @@ To win a Keeper's hood, find an oak willing to give a beam for the roof of the t
 The Table for Two | 6 | 2
 Two clan chiefs each want the head of a stag for their father's grave. It was killed on the last day of their feud. Earn your place beside the woods by dividing the stag and getting the chiefs to eat together before their armed sons return.
 - Their aunt offers her own grave for both fathers. The chiefs have always counted her as part of the dowry of the woods.
+  - I ask their aunt to preside over a shared head and a joint burial. | Persuasion
+  - I dedicate the head to both fathers at their aunt's grave before serving the meat. | Religion
+  - I shame the chiefs at table for counting their living aunt among the goods. | Intimidation
 - One clan sold its right to the head to buy rice. Its chief will fight to keep his sons from hearing how poor they are.
+  - I offer the poorer chief an antler as a private courtesy from the buyer. | Persuasion
+  - I call the sale a wager lost in the hunt and serve the winner first. | Deception
+  - I split the skull down the middle before either chief can contest the portions. | Strength
 - The stag was the companion of a dead hunter. His widow has brought his will asking that the pair be buried together.
+  - I plead the widow's case over a meal of venison and reserve the head for burial. | Persuasion
+  - I consecrate the antlers for the fathers and the rest for the hunter's grave. | Religion
+  - I hide the head for the widow while serving the chiefs matching cuts. | Stealth
 - An arrow in the neck proves that a third clan took the first shot. Its hunters demand the head and both chiefs want the arrow burnt.
+  - I use the angle of the wound to argue how much the first shot earned. | Investigation
+  - I broker the head for the hunters and a shared haunch for the chiefs. | Persuasion
+  - I work the arrow loose unnoticed and give each chief half the head. | Sleight of Hand
 
 # Turns
 ## Change the mourning silk

@@ -120,9 +120,21 @@ To earn the silver lamp of a Witness, hear a Yao bride give her consent in the l
 The Hall without Doors | 6 | 2
 To win a seat at the family table, settle a dispute over the ground the Yao want for a new hospital. By supper the last tenant must have a home he accepts and the sick must have their land.
 - He tends the old dukes' graves. He offers his cottage for the ward if the new beds face the names of the dead.
+  - I bargain for a keeper's corner in the ward and every bed facing the names. | Persuasion
+  - I consecrate the cottage for keeper and sick together, each bed facing a duke's name. | Religion
+  - I work out where beds can face the names and still leave the keeper sleeping space. | Investigation
 - The clerk has offered him a fine house on the river. A boatman brings his family up to the hall to explain that they live in it.
+  - I broker a shared river house with the boatman's family and the last tenant. | Persuasion
+  - I threaten to expose the clerk's offer unless he finds a home the tenant accepts. | Intimidation
+  - I pass the tenant off as the new landlord entitled to lodge with the family. | Deception
 - He will share a house with his brother. The brother is coming with a sword to settle the quarrel that divided their father's land.
+  - I broker a place at his brother's hearth in exchange for peace over their inheritance. | Persuasion
+  - I catch the sword arm and force his brother to hear the offer of shared lodging. | Athletics
+  - I call on the brothers to honour their father's spirit by sharing one hearth. | Religion
 - The Lady's cousin sent soldiers to pull the roof off at dawn. The tenant has taken their captain prisoner and wants the cousin tried first.
+  - I propose a trial here with the tenant's house moved intact in exchange for the captain. | Persuasion
+  - I pose as the Lady's messenger ordering the soldiers to move his house pending trial. | Deception
+  - I threaten the soldiers with their captain's captivity unless they rebuild his home off hospital ground. | Intimidation
 
 # Turns
 ## Wake the sleepers gently

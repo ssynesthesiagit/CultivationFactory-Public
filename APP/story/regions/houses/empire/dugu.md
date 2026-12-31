@@ -121,9 +121,21 @@ To take charge of a bench, seat the widows of two brothers who killed each other
 The Free Bridge | 7 | 3
 To sit at the family table, bring the last keeper of the old toll road across the bridge to dinner. Seventeen families have sent people to hear him account for the travellers who disappeared on his watch.
 - The road keeper has put his last toll on his own head. The families quarrel over who gets to pay it.
+  - I propose seventeen equal shares in the last toll and a common hearing over dinner. | Persuasion
+  - I hoist the keeper onto my shoulders and cross while the families quarrel. | Athletics
+  - I announce that his account at dinner constitutes payment under the old toll rules. | Deception
 - The families have agreed to forgive him if he brings their dead home. He can show them the pit only while the water is low.
+  - I hurry the keeper down to the pit and back across before the water rises. | Athletics
+  - I read the waterline and lead the families past the pit to dinner. | Survival
+  - I plead for one witness to view the pit while the others wait across the bridge. | Persuasion
 - He comes with a prisoner who has spent sixty years paying off a toll. The old man begs to be carried to his own village first.
+  - I carry the prisoner home first with the keeper walking beside me. | Athletics
+  - I urge the old man to come across and give his account before the keeper's. | Persuasion
+  - I threaten the keeper with sixty years' toll unless he carries his prisoner home first. | Intimidation
 - The keeper's daughter has taken his place in the litter. She means to answer for him while he flees downriver.
+  - I sprint downriver to catch the keeper and haul him back to his litter. | Athletics
+  - I persuade his daughter to call him back and face the families together. | Persuasion
+  - I shout after the keeper that the families have accepted his daughter's account. | Deception
 
 # Turns
 ## Bring down the old guests

@@ -119,9 +119,21 @@ Two families want to see the funeral of a Steppe rider and a sentry who died cha
 The Upper Cloth | 5 | 2
 The old vultures need to eat before the young ones swoop down. To earn a Carver's axe, cut a bullock apart at the joints on the best funeral linen and feed every old bird. Return the linen whole or the next funeral will have to wait.
 - A prize hen has got one long spur through the linen. Her mate takes a lowering of the head for a challenge.
+  - I keep my chin high and ease the cloth off the spur by touch. | Sleight of Hand
+  - I toss a joint to the mate before I bend over the hen. | Animal Handling
+  - I lift the linen and the startled hen together to eye level. | Strength
 - The bullock bears the army brand. The quartermaster wants it eaten first so nobody can prove he sold the winter stores.
+  - I cut around the brand and keep the marked hide beneath the linen. | Sleight of Hand
+  - I hold the branded piece overhead and call the quartermaster to account. | Intimidation
+  - I offer the branded cut to the hungriest old bird before the others gather. | Animal Handling
 - A young bird has swallowed a fishing line with the offal. It is choking and the old birds dare not approach while it struggles.
+  - I take the young bird between my knees and ease out the line. | Medicine
+  - I lure the old birds to the far side with the bullock's joints. | Animal Handling
+  - I carry the struggling youngster clear of the linen under one arm. | Athletics
 - A gust pulls two pegs out. The only weight handy is a live ram that bolts at the sight of the axe.
+  - I sit on the loose edge and finish cutting from my knees. | Acrobatics
+  - I hide the axe behind my back and coax the ram onto the cloth. | Animal Handling
+  - I drive the two loose pegs back with the flat of the axe. | Strength
 
 # Turns
 ## Sort the beaks

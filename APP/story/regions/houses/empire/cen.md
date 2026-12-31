@@ -113,17 +113,41 @@ Leaves: She dives to recover everything the pupil lost in training and has it la
 The Lamprey Hall | 3 | 2
 A prince whose father died under the ice swears he'll drink only what the Queen drinks. To earn a Keeper's place, serve them both at supper and see them safely through the toast. If anything goes wrong, his escort will seize the ferry.
 - The prince insists the Queen's taster swallow first. A royal kinsman may share her cup. A servant's lips would spoil it.
+  - I tip the taster's portion into his open mouth without touching his lips. | Sleight of Hand
+  - I persuade the prince to take the first swallow himself as royal kin. | Persuasion
+  - I pass the Queen's taster off as a distant cousin of her house. | Deception
 - The Queen has put a sleeping draught in her wine to end the visit early. The prince's guard will draw at the first yawn.
+  - I urge the Queen to confess the draught before the guard mistakes sleep for death. | Persuasion
+  - I act out a contagious fit of yawning before either royal drinks. | Performance
+  - I tell the escort a yawn here honours the dead beneath the ice. | Deception
 - The prince recognises his father's cup among the spoils on the table. He demands it back before he drinks.
+  - I present the cup to the prince in a silent tribute to his father. | Performance
+  - I coax the Queen into returning the cup as her gift of welcome. | Persuasion
+  - I slide his father's cup out of the spoils beneath my serving hand. | Sleight of Hand
 - The hostess has a fever that passes through the lips. Her maid begs for a clean cup without offending the prince.
+  - I pour the prince's share into a clean cup before the Queen drinks. | Sleight of Hand
+  - I commend separate cups to the prince as a precaution against the fever. | Medicine
+  - I invent a royal mourning custom requiring two cups poured from one drink. | Deception
 
 ## The white ribbon for two shores
 The Ribbon Gallery | 6 | 2
 To join the Winter Court, settle a feud over a fishing ground by tonight's wedding. Both shores must accept the division before the bride sails or her brothers will take the fishing boats by force.
 - The groom brings a line knotted by the Audit. It measures the ground at low water, when the best fishing belongs to a cow shed.
+  - I lay the knotted line along the channels that still hold fish at ebb. | Nature
+  - I urge both shores to trade turns fishing wherever the water reaches. | Persuasion
+  - I shift the groom's knots to divide the fishing clear of the shed. | Sleight of Hand
 - One shore has lost every able rower in the feud. Its widows want a share of the catch delivered to their doors.
+  - I bargain for doorstep deliveries in return for fishing rights on the widows' shore. | Persuasion
+  - I shame the surviving rowers with a wedding lament for the widows' dead. | Performance
+  - I threaten to call in the bride's brothers unless the boats serve both shores. | Intimidation
 - The groom means to drown the bride's eldest brother on the crossing. His steersman asks for protection before he will testify.
+  - I offer the steersman my arm across the gallery to testify before both families. | Persuasion
+  - I threaten the groom with exposure unless he accepts equal shares and stays ashore. | Intimidation
+  - I tell the groom the brothers already know and demand a public peace. | Deception
 - The fish have moved to a third shore. Its owner will admit both families if both elders acknowledge her son's right to inherit their fleet.
+  - I press both elders to name her son heir in the wedding vows. | Persuasion
+  - I couch the inheritance in wedding verse that sounds like a blessing to the elders. | Deception
+  - I threaten the elders with an empty fishing season unless they acknowledge her son. | Intimidation
 
 # Turns
 ## Cut breathing holes

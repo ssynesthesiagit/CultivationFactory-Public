@@ -121,9 +121,21 @@ To become a Second, find a person a dying potter will trust with his kiln until 
 The Double Garden | 6 | 2
 Nobody has claimed a dead bearer's body and his grave already lies open. Earn your place at the table by finding someone willing to lie beside him. At dusk the creditors will take back any unused burial ground and sell it to the town.
 - A Wuma guard offers his hair. His charge has bought the right to all of him down to the nails.
+  - I argue that burying the guard's hair beside a bearer honours his charge. | Persuasion
+  - I distinguish shed hair from a living man's property under burial custom. | Religion
+  - I tuck the offered hair beneath the dead bearer's head unseen. | Sleight of Hand
 - His partner of thirty years is willing. The man's sons will stop feeding him if he gives up his place in the family tomb.
+  - I appeal to the sons to feed their father wherever he lies at last. | Persuasion
+  - I consecrate the adjoining plot as an extension of the family tomb. | Religion
+  - I disguise his pledge as a farewell from one old workmate to another. | Deception
 - The other bearers offer a little hair apiece. The creditors insist on a whole grave and have brought a buyer.
+  - I bluff the creditors that each lock reserves a full bearer's length by law. | Deception
+  - I persuade the buyer to take the plot for his own eventual burial beside the bearer. | Persuasion
+  - I perform a common burial rite claiming the whole grave for the bearers. | Religion
 - A stranger arrives with the other half of the dead man's pay tally. She wants the grave for herself and his pension for her son.
+  - I fit the tally together to establish her claim and her son's pension. | Investigation
+  - I bargain for her place beside him with the pension left undecided. | Persuasion
+  - I bluff that only those already pledged to burial can claim a bearer's pension. | Deception
 
 # Turns
 ## Move the buckets

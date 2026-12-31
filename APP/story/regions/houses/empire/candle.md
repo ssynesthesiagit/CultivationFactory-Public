@@ -111,17 +111,41 @@ Leaves: She turns down the corner of the page and lets them take their time waki
 The Hall of the Living | 6 | 2
 Nine people are crossing the orchard with tapers lit from their own candles. Guard the candles to earn a Keeper's coat. Each flame bends with its twin in a draught, so call the walkers back as soon as the flames lean or one gust could put both out.
 - A gust comes off the shrine fan. The keeper may shut it only when the portrait of summer has been taken down.
+  - I take down summer's portrait and call for the fan to stop. | Athletics
+  - I stand between the fan and the candles with my arms spread. | Constitution
+  - I sing the walkers back before the draught bows another flame. | Performance
 - A nurse in the orchard needs all nine walkers to lift a tomb slab off her patient. Calling them back will leave him trapped.
+  - I give the nurse time for one lift and shelter the candles myself. | Constitution
+  - I call the nine to make their lift together at the first lull. | Performance
+  - I recall the walkers and beg the nurse to take me in their place. | Persuasion
 - The oldest walker begs for two more steps to get his wife out of the rain. The flame above his name is bending already.
+  - I order the oldest walker back and call to his wife to follow. | Intimidation
+  - I cup his candle close between my palms for two more steps. | Constitution
+  - I appeal to the nearest walker to take his wife instead. | Persuasion
 - All nine press against the door to come in. Opening it wide enough for them together will put out the shortest candle.
+  - I call the walkers in one by one through a narrow opening. | Persuasion
+  - I hold the door against all nine until the shortest flame stands straight. | Strength
+  - I crouch over the shortest candle and open the door behind my back. | Acrobatics
 
 ## Through the third course
 The Trying Table | 5 | 3
 A man lies sealed alive in a tomb and the examiner must keep watch. Take his candle and his wax likeness to dinner in his place. To earn a Bearer's cloak, persuade the wardens to open the tomb by the third course.
 - The guest of honour wants the likeness to bow lower. By court measure a dead man owes exactly that much.
+  - I bow low beside the upright likeness to pay the difference myself. | Performance
+  - I insist the guest hear the living man's case before demanding a dead man's bow. | Persuasion
+  - I tilt the candle toward the guest to cast a lower bow in shadow. | Sleight of Hand
 - The wardens sent wax doubles too. Only the serving man can open the tomb and he fears losing his post.
+  - I make the doubles nod together as I ask the serving man for release. | Deception
+  - I offer to answer for the serving man's post before the examiner. | Persuasion
+  - I hold a flame to a wax warden and demand the tomb be opened. | Intimidation
 - The examiner rushes in from his watch to arrest a guest whose breath put out a table candle. The guest has the only key and threatens to swallow it.
+  - I catch the guest's wrist and turn his hand away from his mouth. | Athletics
+  - I beg the examiner to trade safe passage for the key. | Persuasion
+  - I distract the guest with the likeness and slip the key from his fingers. | Sleight of Hand
 - A warden recognises the prisoner as his brother. Opening the tomb will cost him the estate he inherited and he calls for guards.
+  - I call on the guards to witness a living heir's claim before arresting anyone. | Persuasion
+  - I threaten to name the warden at dinner as his brother's killer. | Intimidation
+  - I pass the likeness off as a stranger and demand the tomb be checked. | Deception
 
 # Turns
 ## Fit the fingers for dinner

@@ -119,9 +119,21 @@ A dying father has chosen tomorrow's walk and his six relatives must approve it 
 The Brief Shade | 6 | 3
 To become a Designer of Ends, stage a duel that ends at the fall of the last petal. Both fighters want to walk away alive. The court has paid to see blood on the victor's blade and will punish a sham.
 - The court wants to see whether a pair of lower blades can draw noble blood. The winner loses his marriage.
+  - I call for a binding double touch at petalfall to spare both marriages. | Performance
+  - I direct the lower blades towards a shallow cut across a noble knuckle. | Medicine
+  - I urge the fighters to stake one marriage openly on first blood. | Persuasion
 - The loser has coated his blade with sap that keeps a cut open. He means to have his revenge with a scratch.
+  - I order a binding parry to trap the poisoned blade until the last petal. | Performance
+  - I catch the loser's sword arm myself as the victor strikes. | Athletics
+  - I threaten to expose the sap unless the loser offers his bare sword hand. | Intimidation
 - Silk threads hold the petals in place. A jealous gardener has tied them to the arch so that one pull will bring it down on the fighters.
+  - I tease the threads off the petals without putting weight on the arch. | Sleight of Hand
+  - I draw the fight beyond the arch with a sweeping change of ground. | Performance
+  - I brace the arch on my shoulders for the pull that ends the duel. | Strength
 - Both men hired the same dancer to take the cut in their place. She demands double pay and a way off the gravel unseen.
+  - I bargain for double pay and a hidden exit between the bowing fighters. | Persuasion
+  - I dismiss the dancer and coach the fighters through a shallow forearm cut. | Medicine
+  - I dance across the gravel myself to cover her retreat after the cut. | Performance
 
 # Turns
 ## Gather the dew for the guests

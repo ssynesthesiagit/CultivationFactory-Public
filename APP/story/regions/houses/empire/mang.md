@@ -108,16 +108,40 @@ Leaves: He walks with the pupil into daylight by degrees so that their eyes will
 The Winding Posts | 5 | 2
 An old silk merchant has paid to be carried across at the Winding Posts wearing a blindfold for his daughter's wedding at dusk. Get him there to earn a Guide's hook. He means to tell the bride exactly how the journey went.
 - The merchant is afraid of heights and has tied himself to the post under his robe. He begs for more time.
+  - I ease his knot loose under the robe as I lift him. | Sleight of Hand
+  - I talk him through one last breath against the post before we cross. | Persuasion
+  - I free him and carry him across with a tale of solid ground underfoot. | Deception
 - His other daughter wants him home to prevent the sale of her loom. She has taken the carrying straps.
+  - I carry the blindfolded merchant on my back without the straps. | Athletics
+  - I urge him to forbid the sale aloud in exchange for the straps. | Persuasion
+  - I snatch the straps from his daughter's grasp and sling him up. | Sleight of Hand
 - His heart is failing. His physician insists on coming too, though the foot rope is rated for two adults together.
+  - I send the physician across first and carry the merchant to his waiting care. | Athletics
+  - I judge each step by the merchant's pulse with the physician calling from behind. | Medicine
+  - I coax the merchant into walking beside his physician while I guide from the post. | Persuasion
 - The bride sends back the dowry halfway across. The merchant offers double fare to turn round before his creditors see him.
+  - I keep my footing through the merchant's protests and carry him on to the wedding. | Acrobatics
+  - I urge him to face his creditors for the sake of his daughter's wedding. | Persuasion
+  - I turn him round on my back and pretend we're heading home. | Deception
 ## The choice of a road
 The High Pears | 7 | 2
 Tonight's rain will bring the hillside down on the highest farm. Lead everyone down and bring what they'll need to earn a living through winter. Leave that behind and the family will deny you a seat among the Sixty.
 - They breed silkworms. The trays must stay level and the only cart road runs under the loosest part of the slope.
+  - I lead the family down on foot with the trays balanced across our forearms. | Acrobatics
+  - I pick a level winding descent for the tray bearers away from the cart road. | Survival
+  - I rush the trays along the cart road before the loose earth gives way. | Athletics
 - They raise pack mules. The stallion has caught his foot between two rocks and the mares refuse to leave him.
+  - I wrench the rocks apart to free the stallion for the descent. | Strength
+  - I coax him into backing his hoof out along the angle it entered. | Animal Handling
+  - I lead the boldest mare downhill by keeping her turned towards the trapped stallion. | Animal Handling
 - The family earns its keep guarding a grave. The sons have begun to dig up the coffin to carry it down with them.
+  - I take the heavy end of the coffin and lead the family downhill. | Athletics
+  - I argue that guarding the grave from below still earns the family its winter keep. | Persuasion
+  - I lead a formal transfer of the grave to safer ground with the sons as bearers. | Religion
 - Their only income is rent from a tenant who has paid in grain. He needs that grain to feed his own people on the road.
+  - I bargain a road ration for his people and carry the remaining rent downhill. | Persuasion
+  - I measure out the smallest travelling portions that will sustain both households through the descent. | Survival
+  - I urge the tenant to feed both households on the road in lieu of rent. | Persuasion
 
 # Turns
 ## Take in the white lawn

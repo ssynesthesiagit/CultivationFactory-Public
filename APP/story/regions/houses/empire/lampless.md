@@ -119,9 +119,21 @@ A guest needs to get to bed carrying hot soup, and you must guide him from the r
 The Soft Passage | 6 | 2
 A nightmare has escaped from the lamp and is moving from bed to bed. The sleepers may follow it right off the roof. To earn the Keeper's gloves, step into the nightmare and lead it up the Bare Stair into daylight before they do.
 - The sleepers dream of a fire. They are trying to throw each other into the spring and one of them cannot swim.
+  - I carry the helpless swimmer up the Bare Stair through the dream fire. | Athletics
+  - I cry that the spring is boiling and lead the flight upstairs. | Deception
+  - I play the fleeing fire itself, drawing the dream up into daylight. | Performance
 - The last sleeper is meeting her dead husband in the dream. She has tied herself to the bed and begs to stay until he finishes his farewell.
+  - I gather her husband's last words into a farewell song on the Bare Stair. | Performance
+  - I plead with her husband to finish his farewell as we climb together. | Persuasion
+  - I lure the nightmare upstairs by mimicking her husband's voice from the landing. | Performance
 - A dream of a wolf hunt has sent the sleepers after a visitor. He has climbed onto the roof and threatens to jump.
+  - I howl like a wounded wolf and lead the hunt up the Bare Stair. | Performance
+  - I slip between the hunters and their quarry to take the chase upstairs myself. | Acrobatics
+  - I call the hunt after imaginary tracks turning up the Bare Stair. | Deception
 - A Keeper went into the dream first and lost his way. He calls from the far end of the passage while his body climbs the stairs.
+  - I answer the Keeper with a marching song to guide his dream self upstairs. | Performance
+  - I catch his climbing body and shoulder it straight up into daylight. | Athletics
+  - I follow his voice through the dream and retrace my steps with him to daylight. | Survival
 
 # Turns
 ## Strip a sentence

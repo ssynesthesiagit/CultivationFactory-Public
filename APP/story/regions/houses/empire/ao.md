@@ -114,17 +114,41 @@ Leaves: He returns the full weight to everything the pupil owns and pays a porte
 The Chain Towers | 5 | 2
 A pepper ship is leaking outside the harbour chain. Rescue the crew before the falling tide leaves the ship on the reef and you'll earn a Pilot's coat. Keep the chain raised. Something inside the harbour has been tugging on it all night.
 - The master has a pass for pepper alone. He offers to enter the crew as so many sacks. The weighers bring hooks.
+  - I call the crew over the chain as shipwrecked sailors and challenge the weighers. | Intimidation
+  - I bargain for weighing the living cargo on its own feet without hooks. | Persuasion
+  - I distract the weighers with a tale of seawater spoiling the pepper. | Deception
 - The weight against the chain is a fishing boat dragged under on the last tide. Its men are alive in a pocket of air beneath the hull.
+  - I dive beneath the hull and guide the trapped men out one by one. | Athletics
+  - I call the pepper crew to help roll the fishing boat upright against the chain. | Persuasion
+  - I swim down the taut chain and heave the fishing boat free. | Strength
 - The ship will clear the chain if she loses her ballast. Her captain took on bronze statues from an island graveyard and the islanders have come to claim them.
+  - I offer the islanders their bronze statues if they help unload the ship now. | Persuasion
+  - I pitch the bronze overboard under the islanders' eyes to lighten the ship. | Strength
+  - I guide the pepper crew under the raised chain, leaving the ballast aboard. | Athletics
 - The captain has deliberately run her aground. He wants a Pilot aboard to answer for the wreck when his creditors come down from Danpu.
+  - I stay on the chain and talk the crew over without their captain. | Persuasion
+  - I board as a witness and call the captain's scheme out to his men. | Intimidation
+  - I pose as the Pilot he wants and order the crew off first. | Deception
 
 ## The last boat inland
 The Hall of Home Ports | 7 | 2
 The oldest people in the lower streets need to practise escaping a flood. To earn a seat at the Bride's table, get them upriver before the tide turns. The family takes its pick of the boats first, so you'll have to manage with what's left.
 - The boats for people born outside the harbour have gone to fetch the family tablets. The old pilots offer to steal them back.
+  - I stage a quarrel over seats to cover the pilots stealing the boats back. | Performance
+  - I press the family to let the elders ride beside the tablets. | Persuasion
+  - I pack the remaining boats by weight, ignoring where each elder was born. | Survival
 - The main line has filled the last three boats with silver. The eldest aunt will let the boatmen unload it if a sworn retainer stays to guard it.
+  - I urge the eldest aunt to swear me in beside the silver. | Persuasion
+  - I pass myself off as a sworn retainer and call the boatmen over. | Deception
+  - I shoulder the nearest boat's silver ashore and defy the eldest aunt. | Strength
 - The boatmen want the wages still owing from last year's rehearsal. Their wives stand across the slipway with the oars in their hands.
+  - I rally the elders to demand the boatmen's pay before anyone boards. | Persuasion
+  - I tell the wives last year's wages are waiting at the upriver landing. | Deception
+  - I wade along the bank and push a boatload of elders upriver without oars. | Athletics
 - The oldest resident keeps the chain watch. He refuses to leave his tower until someone who can read the strain in the links takes his place.
+  - I take the old man's watch and read the pull through my palms. | Perception
+  - I urge the elders to put their surest hands on the links for him. | Persuasion
+  - I recite a string of invented readings with a pilot's confidence. | Deception
 
 # Turns
 ## Scrub the wedding steps

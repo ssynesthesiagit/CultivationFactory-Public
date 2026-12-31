@@ -112,17 +112,41 @@ Leaves: He stands up to say goodbye. Several neighbours come down to the fence f
 The Garden of Samples | 5 | 2
 The buyers want a wild animal to choose a garden before sunset. To earn a yard of your own, offer it six model gardens. A choice counts only if it goes in, leaves and goes back freely. If it refuses all six, defend its decision before the buyers.
 - A buyer has locked the guest in a hollow tree full of meat. His gardener will give up the key if offered work here.
+  - I offer the gardener a turn tending the six gardens for the key. | Persuasion
+  - I slip the key from the gardener and open the hollow tree. | Sleight of Hand
+  - I threaten to expose the buyer unless he frees the guest for judging. | Intimidation
 - A crane wants a pond full of fish from a rival garden. The two owners are enemies at court and each wants the crane for himself.
+  - I broker a loan of fish with equal court honours for both owners. | Persuasion
+  - I coax the crane through all six gardens with the calls of feeding cranes. | Animal Handling
+  - I defend the crane's refusal on the merits of a well stocked pond. | Nature
 - The guest comes out in a pearl collar. A thread runs back into the buyer's sleeve and he pulls when he thinks the judge has turned away.
+  - I catch the thread round my finger and snap it behind the pearls. | Sleight of Hand
+  - I call the judge's attention to the exact instant the sleeve twitches. | Perception
+  - I warn the buyer to shed the collar or face the judge himself. | Intimidation
 - All six gardens copy the same estate. The guest digs where a pit trap stands in the real garden. The gardener knows what happened to its mate.
+  - I press the gardener to tell the buyers what became of the mate. | Persuasion
+  - I read the digging as a warning and defend the guest's refusal. | Animal Handling
+  - I scratch out the false pit in one garden and offer another visit. | Survival
 
 ## Settle the quarrel over shade
 The Sitting Tree | 6 | 3
 Two families want the last patch of shade at midday. To become an Elder, settle the dispute by having each councillor vote with a fig in the basket of the family they favour. Mark out the winner's ground and keep the peace until the shade moves on.
 - The tiger drops a fig in each basket. He wants the families to share. The smaller beasts say they will be eaten in their sleep.
+  - I urge the tiger to stand watch over the smaller sleepers as his share. | Persuasion
+  - I count the tiger's figs against each other and scratch out the majority's ground. | Investigation
+  - I stake my authority on separate sleeping hours and threaten to evict hunters. | Intimidation
 - A colony of stinging ants loses. They demand to be carried to the next patch of shade inside the mouth of whoever announces the result.
+  - I announce the vote and carry the ants under my tongue despite their stings. | Constitution
+  - I coax the colony into the losing basket for the journey instead. | Animal Handling
+  - I bargain the ants down to one mouthful of delegates. | Persuasion
 - A clutch of eggs hatches during the count. The chicks follow the first voter they see and both sides claim their votes.
+  - I draw the chicks aside with a brooding call while counting councillors alone. | Animal Handling
+  - I invoke council precedent on voters still too young to carry figs. | History
+  - I persuade both families to grant the chicks shade regardless of the tally. | Persuasion
 - A python has swallowed the goat who speaks for the other family. The goat is still calling for a recount and the python is getting sleepy.
+  - I massage the sleepy python's coils to bring the goat back up. | Animal Handling
+  - I call each fig aloud for the goat to count from inside. | Performance
+  - I threaten to strike the python's vote unless he spits out the opposition. | Intimidation
 
 # Turns
 ## Sweep round the dish

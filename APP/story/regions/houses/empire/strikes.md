@@ -112,17 +112,41 @@ Leaves: He takes the crab off his knuckle and shows the pupil how far their last
 Scorched Mast | 5 | 2
 A farmer's mother wants to see how well you can keep a white hen dry in a storm. To become a Fork Reader, climb onto the barn roof at the first thunder and shield the hen on the ridge without taking shelter yourself. She'll count the drops it shakes off.
 - The hen wears the little brass tube for a rain appeal. The farmer's mother wants a wet paper inside a dry bird.
+  - I draw the appeal through wet fingers and slip it back into the tube. | Sleight of Hand
+  - I tilt the brass mouth into the rain beneath my sheltering chin. | Acrobatics
+  - I coax the hen to tuck her head and let the tube hang clear. | Animal Handling
 - A hole in the roof lets warm steam up from the cows. Drops are already forming on the underside of the bird's wings.
+  - I spread the wings under my chest and wick the droplets off with my palms. | Animal Handling
+  - I straddle the hole to divert the steam with my thighs. | Acrobatics
+  - I hold the hen clear of the steam under my arms through the downpour. | Constitution
 - A neighbour has tied his hayrick to the pole with wet fishing line. Cut it and the hen loses the perch she clings to.
+  - I take the pole's weight on my shoulder and work the wet line free. | Strength
+  - I coax the hen onto my forearm before loosening the hayrick's tether. | Animal Handling
+  - I balance across the taut line to shelter the hen without disturbing her perch. | Acrobatics
 - The hen has begun to lay. The old woman demands a warm egg as well and another storm is coming.
+  - I catch the egg against my belly without lifting my hands from the hen. | Acrobatics
+  - I keep the egg warm under one arm through the second storm. | Constitution
+  - I coax the hen to settle over the egg between my sheltering elbows. | Animal Handling
 
 ## Spare the barley
 The Missed Acre | 6 | 3
 The whole village needs seed barley from this field for next year. Earn the title of Point of the Cape by standing in the unburnt footprint between nine scorched circles and drawing the lightning onto yourself. Save enough barley for each household to cut a sheaf.
 - The Assembly claims the nine marks as star falls. Its man has driven iron pins into the middle of each for his survey.
+  - I yank the survey pins free and bunch them in my fist inside the footprint. | Strength
+  - I order the surveyor to reclaim his iron on pain of losing the seed crop. | Intimidation
+  - I draw the stroke past the nine iron points into my raised hands. | Cultivation
 - A farmer has sown his last grain in the footprint because he thought it safe. He stands over it and refuses to move.
+  - I lift the farmer bodily out of the footprint and take his place. | Strength
+  - I urge him to trust his winter share to the barley beyond my feet. | Persuasion
+  - I stand astride his sowing and draw the stroke away from his head. | Cultivation
 - Farmers have laid wire under the barley to draw the lightning into their empty poles. They plan to sell the charge in Hanwan.
+  - I wrench the buried wire from the poles and grip it in the footprint. | Strength
+  - I bargain for the farmers to run their charge through me first. | Persuasion
+  - I draw the bolt down my spine before it can reach the poles. | Cultivation
 - The bolt has split into nine forks. Bringing them together will save the barley but the thunder will break every window on the cape.
+  - I gather all nine forks into my chest and let the windows take the thunder. | Cultivation
+  - I stagger the nine strikes down my arms to break up the thunder. | Cultivation
+  - I brace for nine separate blows with my feet planted in the footprint. | Constitution
 
 # Turns
 ## Free the fringes

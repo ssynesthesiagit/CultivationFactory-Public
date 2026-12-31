@@ -111,17 +111,41 @@ Leaves: She asks the stag which of them he wants to follow and accepts his choic
 The Standing Deeds | 6 | 2
 A dying father wants all twenty of his family at one table for a last meal together. Earn the title of Witness in Leaf by finding a tree willing to give them a table before tonight. Show the clerk the tree's mark of consent at both ends.
 - The oak that holds his late wife offers a bough if the family will bring her down to sit beside him.
+  - I climb the oak and lower his wife into the family's arms for supper. | Athletics
+  - I ask the oak to bend low enough to seat her without parting them. | Persuasion
+  - I call her to her husband's side with the rites for feeding the dead. | Religion
 - A timber lord has bought the middle of the table on the strength of a nod in a high wind. He has brought a lawyer for each end.
+  - I demonstrate the wind's part in the nod by comparing the neighbouring crowns. | Nature
+  - I bargain for the family to use the middle until the last plate leaves. | Persuasion
+  - I threaten to expose the lord's windy bargain unless his lawyers yield both ends. | Intimidation
 - The elm promised its only sound bough to a boatman. He will release it if the family ferries him to work until he can mend his boat.
+  - I bargain for the family to take turns ferrying him for the bough. | Persuasion
+  - I show the boatman how to mend his boat with the table's offcuts. | Survival
+  - I tell the elm the boatman has already accepted the family's offer of passage. | Deception
 - Both marks grant wood for a bed. The father asked for it himself and his sons refuse to admit he will never sit up again.
+  - I persuade the sons to gather round a bed wide enough to serve twenty. | Persuasion
+  - I work out how to fit twenty places along the two marked bed rails. | Investigation
+  - I demonstrate a reclining position that lets their father eat safely with them. | Medicine
 
 ## A pace for the inn
 The Forward Acre | 8 | 3
 The Travelling Hearth is an inn on three sledges and the forest moves closer at dawn. If the roots catch it they'll tip the fire into the sleeping rooms. Earn your place as a forester by shifting all three sledges one pace towards the capital before then.
 - A tax man is asleep in the kitchen. Move him along with it and the next village can claim the whole year's road money.
+  - I carry the sleeping tax man out before hauling the kitchen forward. | Athletics
+  - I wake him and plead the next village's claim to the year's road money. | Persuasion
+  - I ease the kitchen forward under him without waking him to the change of village. | Stealth
 - A root has grown through the floor under a sick guest. The oak will withdraw it if somebody carries him out without waking him.
+  - I cradle the guest's head against my chest and tread softly past the oak. | Stealth
+  - I time the lift to his breathing and keep his sick body level. | Medicine
+  - I plead with the oak to lift him gently on its root instead. | Persuasion
 - The trees offer to walk round the inn if one guest stays to tell them about the road for a year. The widow offers her son's services.
+  - I bargain for the trees to spare the sledges in exchange for my own road tales. | Persuasion
+  - I hold the trees with a tale of the road while I haul each sledge forward. | Performance
+  - I heave the sledges forward myself and leave the widow's son his year. | Strength
 - A new iron shoe runs the length of the kitchen sledge. The leading leaves are hanging directly over the men sent to take it off.
+  - I shoulder the kitchen sledge ahead on its new shoe to clear the men. | Strength
+  - I read the sway of the leading leaves and direct the men through a safe opening. | Nature
+  - I scramble onto the moving kitchen and sweep the branches clear with my weight. | Acrobatics
 
 # Turns
 ## Fit a left foot

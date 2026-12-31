@@ -109,16 +109,40 @@ Leaves: She takes down the pupil's orders and walks with them through every gate
 The Embroidery Hall | 4 | 2
 A poor prince promised that his family would pay his late brother's debts. Take his place at the hearing with the creditors and settle matters by noon so his brother's widow can keep living in her home. That earns you the right to wear yellow.
 - A creditor offers to take the dead man's place at the spring rites. He brings his own tablet, already gilded.
+  - I argue for a guest's place at the rites in settlement of the debt. | Persuasion
+  - I install the creditor's gilded tablet in the dead man's place at the hearing. | Religion
+  - I threaten to denounce the gilded tablet as fraud unless he releases the house. | Intimidation
 - A creditor will release the house in exchange for the prince's yellow collar. He intends to wear it past the palace guard tonight.
+  - I bargain for the widow's house against delivery of the collar tomorrow morning. | Persuasion
+  - I warn the creditor what the palace guard might do to a false prince. | Intimidation
+  - I claim the guard already knows about tonight's disguise and demand easier terms. | Deception
 - The brother has come back alive. He begs to be kept outside because the widow has drawn a pension since his reported death.
+  - I call the living debtor inside and argue the widow owes his creditors nothing. | Persuasion
+  - I take his terms outside and present them as his brother's offer. | Deception
+  - I threaten to expose the pension unless he assumes his debts and protects her tenancy. | Intimidation
 - The prince has already sold the roof beams. The buyers have men on the tiles and will take a year's wages to come down.
+  - I bargain for the buyers to take the beams when the widow quits the house. | Persuasion
+  - I bluff that the prince sold only the beams already off the roof. | Deception
+  - I threaten to hold the buyers answerable for every man who falls. | Intimidation
 ## A lesson in government
 The Court of Little Causes | 6 | 3
 A tutor stands accused of teaching a young cousin to rule because the boy has been settling disputes. To sit with the royal family, defend the tutor at this evening's hearing. Prove to the magistrate before it ends that every dispute was within the boy's own household.
 - The last case was a quarrel over rice. A servant called the ruling wise. His mother begs to be allowed to beat him for flattery.
+  - I urge the mother to describe her son's household service instead of beating him. | Persuasion
+  - I reenact the rice quarrel as a household squabble, including the servant's praise. | Performance
+  - I trace the rice claims back to the boy's household through the servant's testimony. | Investigation
 - The tutor once governed a province. He has been giving the boy his old judgements to correct and paying the servants to act them out.
+  - I stage one provincial judgement twice, playing both governor and hired servant. | Performance
+  - I match each supposed petitioner to a servant paid for that lesson. | Investigation
+  - I urge the magistrate to distinguish correcting homework from governing a province. | Persuasion
 - The boy heard a petition from a whole regiment. Its captain says every man in it draws a wage from the boy's mother.
+  - I lead the captain through the pay arrangements linking every soldier to the household. | Investigation
+  - I argue that a regiment in the mother's pay belongs to her household. | Persuasion
+  - I present the captain as head servant and parade his ranks in domestic order. | Performance
 - The magistrate has orders to bring back a conviction. He offers to accept a confession from the person who put the tutor's name forward.
+  - I confess to proposing the tutor myself and swear the cases were domestic. | Deception
+  - I offer a confession to recommending the tutor in exchange for accepting the household defence. | Persuasion
+  - I threaten to repeat his offer publicly unless he hears the household evidence fairly. | Intimidation
 
 # Turns
 ## Match the mourning silk

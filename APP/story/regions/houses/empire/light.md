@@ -112,17 +112,41 @@ Leaves: He comes down between them and the sea for the last time and stays till 
 The Warm Exchange | 6 | 2
 Twelve keepers need two full hours of sleep apiece and someone to wake them in time to reach the lamp. Get them through three changes of watch to earn your wick. Half the glasses that measure the hours have stopped because the sand got wet.
 - Two keepers refuse to turn in until their missing boat comes back. Their relief has already been up all night.
+  - I keep lookout for the missing boat through both men's sleeping hours. | Constitution
+  - I put the anxious pair on first watch and bargain their relief two hours in bed. | Persuasion
+  - I mimic a returning boat's hail to get the two away from the lamp. | Deception
 - The first six have finished their sleep and pretend to be deaf to the call. The second six threaten to throw them out onto the stone.
+  - I heave the first six out of bed before the others reach them. | Strength
+  - I whisper an offer of shorter watches just loud enough to catch the pretenders. | Deception
+  - I lead the second six in a rousing watch song beside the sleepers' ears. | Performance
 - A keeper has died with a hand tucked under his cheek. His mate offers to do both watches if allowed to leave him there till morning.
+  - I take the dead keeper's turn myself and leave his mate time to mourn. | Constitution
+  - I bargain shorter turns for everyone to cover the dead man's hours till morning. | Persuasion
+  - I lead a bedside farewell to persuade his mate to release the body now. | Religion
 - A broken glass has cut a sleeper's foot. He can tend the wick if somebody carries him up all those steps.
+  - I shoulder the injured keeper and climb the lamp steps in one push. | Athletics
+  - I press the cut closed and guide his weight onto the sound foot upstairs. | Medicine
+  - I organise a relay of rested keepers to carry him up by stages. | Persuasion
 
 ## A name on the sea
 The Great Lamp | 5 | 3
 One ship off Oil Landing is in trouble. To earn the title of Landfall, pick her out and guide her past the reefs with your light. The crew who bring ships in to moor will stay ashore until she signals her name.
 - Wreckers have stolen the ship's name board and are signalling from the reef. They mean to capture the mooring crew for ransom.
+  - I track the moving hull against the fixed reef and light her way alone. | Perception
+  - I play my light over the wreckers to expose their footing to the mooring crew. | Perception
+  - I warn the mooring crew to demand the name again inside the reefs. | Persuasion
 - Two ships signal the same name. The captain sold his old ship with her name still on her. Only the old one has a broken mast.
+  - I pick out the broken mast in the lamplight and guide her in first. | Perception
+  - I signal the sound ship to stand offshore until her namesake makes harbour. | Persuasion
+  - I lay a course for both ships wide enough for the old one's drift. | Survival
 - The ship is a little fishing boat with a blind man at the oars. He holds up a wet licence for somebody to read.
+  - I angle the light across the wet licence to read the name ashore. | Perception
+  - I sing the turns past the reefs in time with the blind man's strokes. | Performance
+  - I urge the mooring crew to accept the raised licence and call him in. | Persuasion
 - A keeper has turned a petal of the lamp to look for her son in the water. Put it straight and the sea goes dark round him.
+  - I turn the petal from the boy and train its beam between the reefs. | Perception
+  - I guide the ship with the remaining petals by following the reef's white edges. | Perception
+  - I talk the keeper through alternating sweeps across her son and the channel. | Persuasion
 
 # Turns
 ## Pair the socks

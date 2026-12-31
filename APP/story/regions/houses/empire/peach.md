@@ -111,17 +111,41 @@ Leaves: He takes out the stool after dark and gives a very fair account of the p
 The Upper Stalls | 4 | 2
 A passenger in a closed litter has spent half his life learning to break wrists with his fan. To earn your long sleeves, take one unbruised peach from inside without stopping the four bearers. It doesn't count if he gives it to you.
 - The gentleman has put the peach on his head under his hat. He is the official come up to see about the hat tax.
+  - I tip the hat by its brim and palm the peach underneath. | Sleight of Hand
+  - I cry out about an untaxed hat and snatch the peach during my sham inspection. | Deception
+  - I swing upside down beside the official and scoop the peach into my elbow. | Acrobatics
 - The passenger has promised his bearers double wages if the peach reaches Qianjie. They turn the litter upside down at each bend to shake off climbers.
+  - I hang beneath the litter and reach inside on the turn. | Athletics
+  - I match their roll at the bend and cradle the peach against my belly. | Acrobatics
+  - I shout that Qianjie lies behind us and steal the peach in the confusion. | Deception
 - He offers the peach on a bare palm. Ink Bottom rides on the roof to see whether the pupil takes a gift and breaks the law.
+  - I knock his wrist upwards and pluck the peach out of the air. | Sleight of Hand
+  - I dare him to defend the peach against a proper theft. | Persuasion
+  - I feign a bite at his fingers to snatch the peach on the recoil. | Deception
 - He has sliced the only peach and spread it on his fan to dry. The last fruit stall is about to pass below the window.
+  - I strip every slice off the open fan in one gentle pass. | Sleight of Hand
+  - I bounce a stall peach off my elbow through the window and catch it inside. | Acrobatics
+  - I feign a fruit delivery through the window and pocket the whole peach inside. | Deception
 
 ## The elder's place
 The Two Forks | 6 | 2
 An Elder Cousin will race you for the right to join their ranks. Start with each other's hats pulled down over your eyes, race to the peach in the cage and eat more than half of it in front of the six elders.
 - The other hat has a live nest of paper wasps in the crown. A keeper on the ground wants it brought down entire.
+  - I ease the occupied hat onto a fork without disturbing the nest. | Animal Handling
+  - I swing down to deliver the whole hat to the keeper before racing back. | Acrobatics
+  - I keep my head steady through the stings and race with the nest aboard. | Constitution
 - The peach splits into equal halves when the cage opens. Ink Bottom insists on a winner before either runner may climb down.
+  - I palm a sliver from the Cousin's half and eat it with mine. | Sleight of Hand
+  - I pin one half beneath my chin and bite deep into the other. | Acrobatics
+  - I bluff that Ink Bottom awards ties to whoever offers the first bite. | Deception
 - The Cousin has broken a wrist. He will concede the race if he can take the first bite for his mother, who has never seen him lose.
+  - I bargain for one little bite in his mother's honour and the rest for me. | Persuasion
+  - I stage a grand defeat for his mother while eating my winning share. | Performance
+  - I race him outright on the route that needs two sound wrists. | Athletics
 - The branch under the cage has split. It will hold one runner. The other is halfway across when the split reaches the trunk.
+  - I hang below the broken branch and offer my back as a bridge. | Athletics
+  - I spring past the Cousin straight for the cage without touching the split. | Acrobatics
+  - I coax the Cousin back by offering him just under half the peach. | Persuasion
 
 # Turns
 ## Pick the winter ears

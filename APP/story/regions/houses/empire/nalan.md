@@ -116,9 +116,21 @@ A man the Duke owes money to has come to strip the silk off the musicians' backs
 The Cabinet of Obligations | 6 | 2
 A village has been paying interest on a debt since the canals were dug. To earn a seat beside the Duke, put an end to those payments. First find another income for the twelve old servants who live on them, before the collectors ride out tonight.
 - The village offers twelve cottages rent free. The servants once collected the interest at sword point and are afraid to go there.
+  - I broker leases on the twelve cottages so the servants can live elsewhere. | Persuasion
+  - I lead the twelve in a public apology to win them a welcome. | Performance
+  - I assure the servants their old victims have all moved away. | Deception
 - A general offers his pension if the servants join his household. His last twelve men went into exile with the Duke's son.
+  - I negotiate household posts that pay the twelve even in exile. | Persuasion
+  - I use the fate of his last twelve to shame the general into unconditional support. | Intimidation
+  - I sell the servants on joining by calling the exile a court appointment. | Deception
 - The collectors have kept half the interest for years. Their captain offers to give back his share if his men go free.
+  - I bargain for the captain's share as a pension fund in exchange for mercy. | Persuasion
+  - I threaten the whole company with the Duke's wrath unless they restore every share. | Intimidation
+  - I bluff that the first collector to fund the twelve earns immunity. | Deception
 - The oldest servant holds the original loan. She will burn it if the village takes her disowned daughter back into its register.
+  - I urge the village to restore the daughter and hire the twelve instead of paying interest. | Persuasion
+  - I work out twelve shares of the village savings as pensions against the daughter's return. | Investigation
+  - I threaten to expose the disowning unless the village registers her and supports the twelve. | Intimidation
 
 # Turns
 ## Air the trains

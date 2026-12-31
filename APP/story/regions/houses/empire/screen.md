@@ -111,17 +111,41 @@ Leaves: She wishes them good fortune on the road and sends a shower after them a
 The Returning Bridge | 5 | 2
 The magistrate pays for any likeness that helps catch a fugitive, and the players have made a puppet of him. Earn a speaking part by taking over the puppet halfway across the bridge. Keep the limp exactly the same so nobody spots the change of hands.
 - The fugitive has been sitting in the pit for two nights. He begs for a change of limp before the magistrate's runner arrives.
+  - I keep the limp and give the puppet a voice quite unlike the fugitive's. | Performance
+  - I urge the fugitive to change his own walk while I take the rods. | Persuasion
+  - I hide the change of hands behind a deep limping bow towards the pit. | Sleight of Hand
 - The returning player has strapped her crooked fingers to the rods to keep her grip. Undoing the straps will take the whole crossing.
+  - I take her wrists in mine and work the limp through her fingers. | Performance
+  - I slip my fingers under the straps and ease hers out one by one. | Sleight of Hand
+  - I swing behind her at midspan and steer her elbows through the crossing. | Acrobatics
 - The puppet has learnt what happens to the man at the end of the play. It throws its rods into the gully and runs.
+  - I catch the runaway at the hips and work its limp by hand. | Athletics
+  - I lure it back into my hands with a whispered promise of a happier ending. | Deception
+  - I take the puppet's part myself and limp the rest of the crossing. | Performance
 - The fugitive's brother limps on the other side. His cousins have brought the watch to see which brother the troupe means to accuse.
+  - I keep the limp dead true and name neither brother in my speech. | Performance
+  - I turn the puppet towards the watch to reverse the apparent limp. | Sleight of Hand
+  - I announce a composite portrait of both brothers while taking over the limp. | Deception
 
 ## A full house on credit
 The White Calico | 7 | 3
 The players owe the tailors two hundred years' worth of bills. Win the lamp by performing the last act of The Landlord of the Rain for them before midnight. If every tailor stays to hear the last line they'll forgive the debt, otherwise they'll take the costumes.
 - The tailors hold a licence for clothes worn by men. If the Landlord undresses they can seize his robe.
+  - I play the undressing entirely in mime over a tightly closed robe. | Performance
+  - I argue the licence ends the instant the robe leaves his shoulders. | Persuasion
+  - I tuck the loose robe back through its own sleeves to suggest bare arms. | Sleight of Hand
 - The Landlord refuses to come out of his little room. He wants a tailor to mend the hole in his umbrella first.
+  - I coax a tailor into mending the umbrella as part of the last act. | Persuasion
+  - I pinch the hole shut with a fold and work the umbrella myself. | Sleight of Hand
+  - I deliver the Landlord's lines through the door in his own complaining voice. | Performance
 - A rival troupe promises the tailors double the debt if they leave early. The youngest tailor needs his share tonight to save his shop.
+  - I race through the last act to leave the youngest time for his shop. | Performance
+  - I urge the older tailors to cover the youngest's share tonight for his loyalty. | Persuasion
+  - I spread word that the rival troupe owes double already and cannot pay. | Deception
 - The road company needs the same puppet tonight. The wagon master has packed his legs and refuses to leave without the rest.
+  - I play the Landlord up to his waist in imaginary floodwater. | Performance
+  - I bargain for one last act aboard the wagon before it rolls. | Persuasion
+  - I slip the puppet's legs out of the packing under the master's nose. | Sleight of Hand
 
 # Turns
 ## Give the town its knees

@@ -111,17 +111,41 @@ Leaves: He leans on their gate for the length of the last story and leaves his a
 The Patching Green | 6 | 2
 The next crew needs a full cart of ash to smother any fire in the forge. Fit a hot iron rim to the cartwheel and bring up a full load of sweepings before the shift changes to earn a Second Hammer's cap.
 - The axle bears the mark of a condemned forge. Take it past the guard and the cart belongs to Justice.
+  - I pack the axle mark with sweepings and wheel the cart past the guard. | Sleight of Hand
+  - I stop short of the guard and carry the sweepings uphill in armfuls. | Constitution
+  - I offer Justice the cart as soon as the next crew has its ash. | Persuasion
 - A wedding procession has hired the cart as a bed for the dowry. The bride wants a lift away from both families while they argue about the delay.
+  - I tuck the bride in among the sweepings and take the uphill road. | Stealth
+  - I enlist the bride to help pull the cart in plain sight. | Persuasion
+  - I shout that the forge needs its ash and push through the procession. | Intimidation
 - The tyre expands as it cools and will slip off on the climb. A smith can fix it if the careless blowers are named for punishment.
+  - I name the blowers to the smith and press for an immediate repair. | Persuasion
+  - I take the blame myself and tell the smith I worked the bellows. | Deception
+  - I keep my shoulder against the loosening tyre all the way up. | Constitution
 - A live coal buried in the sweepings has set the cart alight. The carter begs for help unloading before the whole load is lost.
+  - I dig the burning coal out with the heel of my hand. | Constitution
+  - I tip the cart toward the carter and help him rake out the load. | Athletics
+  - I smother the burning boards with cold sweepings from the other end. | Survival
 
 ## Take the mountain off shift
 The Tooth Works | 8 | 3
 All the forge crews need to sit down together for their yearly dinner. To earn the title of Heir to the Heat, bring them all in and seal each vent with its stone. If one opens during the meal, fire will sweep through the empty forges.
 - The last stone has fallen in. A blower offers his iron apron as a cover if somebody will help him hold it down against the heat.
+  - I hold the iron down beside the blower until the crews finish eating. | Constitution
+  - I wedge the folded apron tight against the inside of the vent. | Strength
+  - I persuade the crews to take short turns holding the apron through dinner. | Persuasion
 - Pressure under the stones is splitting the floor. Sister Flowstone can let it out under the charcoal stacks, at the cost of Clinker's winter fuel.
+  - I call for Flowstone to vent the pressure and start shifting Clinker's charcoal. | Athletics
+  - I ease up one stone a finger's width to bleed the pressure before dinner. | Sleight of Hand
+  - I press Flowstone to sacrifice the winter fuel before the floor gives way. | Persuasion
 - Three smiths owe War a hot axle by noon. Their fathers stand surety in levy collars.
+  - I set the other crews to helping the three finish the axle first. | Persuasion
+  - I take the heaviest hammering on myself to hurry the axle along. | Strength
+  - I shame the crews into eating early so the smiths can return before noon. | Intimidation
 - The chief's lowest hoop breaks at the join. Only the iron of the griddle is long enough to put round the crack before it spreads.
+  - I bend the griddle iron around the crack before the chief loses another hoop. | Strength
+  - I talk the crews into giving up their griddle for the chief's repair. | Persuasion
+  - I brace the broken join with my shoulder until the last mouthful. | Constitution
 
 # Turns
 ## Take the grit off the butter

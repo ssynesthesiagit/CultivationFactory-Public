@@ -111,17 +111,41 @@ Leaves: He opens the sack of spent gravel and picks out every miss for them to t
 The Boarding School | 5 | 2
 Six new sailors have to deliver breakfast for twelve to the nearest ship, and their little boat leaks. To earn the title of Sounding Lead, take them across and board the ship. Rescue anyone who falls in before the cook calls for his pot.
 - An officer has painted the load line on the boat for fresh water. His son demands they put half the breakfast ashore.
+  - I explain the extra lift of salt water to the officer's son. | Nature
+  - I shift the heavy pot amidships and trim the boat by the actual waterline. | Survival
+  - I swim alongside holding the stern to spare the cutter my weight. | Athletics
 - A prisoner begs for a place in the cutter. His guards will throw breakfast over the side if he gets one.
+  - I bargain for the prisoner to work his passage bailing under guard. | Persuasion
+  - I slip the prisoner aboard among the six while the guards watch breakfast. | Stealth
+  - I threaten to name the guards to the cook if they touch his breakfast. | Intimidation
 - The pot plugs the leak exactly. The man steering offers to sit on the hole while the others board, although he cannot swim.
+  - I take the steersman's place over the leak and swim clear last. | Athletics
+  - I talk the sailors through boarding with the pot still planted until the last step. | Persuasion
+  - I balance on the gunwale to lift the pot as the steersman steps aboard. | Acrobatics
 - The defenders are all down with the flux. Their surgeon flies the yellow rag and begs for breakfast at the end of a pole.
+  - I steady the breakfast pot at the pole's far end against the swell. | Strength
+  - I agree with the surgeon on a clean boarding place apart from the sick. | Medicine
+  - I vault aboard from the cutter to take the pole myself. | Acrobatics
 
 ## The first command
 The Prize Deck | 8 | 3
 To earn the right to stand for captain, bring everyone off a captured junk breaking up on the reef. Save enough dry silk to pay the boarding party too. They owe the innkeeper their entire share.
 - A merchant has wrapped his seal in the best bolt. Save it dry and he can still claim the people he bought.
+  - I ease the seal out of the dry bolt and drop it overboard unnoticed. | Sleight of Hand
+  - I bargain with the merchant for everyone's freedom in exchange for his dry seal. | Persuasion
+  - I shoulder the best bolt with its seal inside and carry both clear of the surf. | Athletics
 - A navy launch is taking survivors aboard as bait. Its officer throws one back each time the rescuers draw out of bowshot.
+  - I keep the rescue within bowshot and dare the officer to throw me back first. | Intimidation
+  - I swim under the launch's stern to catch the next survivor thrown back. | Athletics
+  - I feign a struggle with the survivors to keep the launch alongside within bowshot. | Deception
 - The silk is dry because a cultivator holds back the sea in the hold. He will let go when his feet leave the planks.
+  - I carry the silk out first and double back for the cultivator through the flood. | Athletics
+  - I pry up the planks under the cultivator and lift him with them. | Strength
+  - I time our last load and his jump to the long pause between breakers. | Survival
 - The master can sail her off on the high tide. He demands custody of the men who moved the reef lights to wreck her.
+  - I urge the wreckers to submit to the master for the passage off the reef. | Persuasion
+  - I bluff that the men responsible are already shut away aboard the junk. | Deception
+  - I threaten to leave the master on his reef unless he sails everyone clear. | Intimidation
 
 # Turns
 ## Comb out the weed

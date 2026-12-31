@@ -111,17 +111,41 @@ Leaves: She makes tea for two at their last lesson and drinks both cups while th
 The Long Drum | 5 | 2
 Five miners need hauling out of the practice pit and one will slip off the chain. Bring all five safely up onto the boards to become a Hook Tender. The examiners ring for dinner halfway through, but nobody on the shift eats until you finish.
 - A mine judge insists a wrestler count as lifting gear. His boot is already slipping off the chain.
+  - I catch the wrestler by the ankle and haul him over the boards. | Strength
+  - I order the wrestler to hook his knee through the chain before he slips. | Intimidation
+  - I argue that a man on the chain counts among the five. | Persuasion
 - The examiners have sent down five sacks of salt instead. A winder lies trapped under them. Cutting sacks that bear the Throne's seal carries a fine.
+  - I roll the sealed sacks off the winder one at a time. | Strength
+  - I risk the fine and slit the sacks away from the winder's face. | Sleight of Hand
+  - I shout for the examiners to pull the load clear on the chain. | Persuasion
 - A striker has padlocked the drum. She wants a public promise to join her tomorrow before she will let the five come up.
+  - I pledge my place beside her tomorrow in full hearing of the examiners. | Performance
+  - I warn her the whole hungry shift will know who locked the drum. | Intimidation
+  - I grasp the chain above the pit and haul without the drum. | Strength
 - The empty stirrup has caught in a tunnel. A rival crew stealing brine there will free it for a promise of silence.
+  - I bargain for their silence about the delay in return for mine about the brine. | Persuasion
+  - I give the chain a hard sideways snap to shake the stirrup free. | Strength
+  - I shout down that the examiners are coming to inspect the jam. | Deception
 
 ## The order to come up
 The Singer's Landing | 7 | 3
 The miners in shaft Nine need someone to warn them if the air turns foul. To become Caller Below, spend a shift at the speaking tube and call them up at the first sign. A false alarm costs a day's salt and the callers vote on who pays.
 - The air reader is paid by the safe shift. He begs to send his wife down with the warning instead.
+  - I call the miners up and name the reader's wages as my reason. | Persuasion
+  - I demand the reader swear to the air before the miners stay another minute. | Intimidation
+  - I talk the reader into giving the warning himself to spare his wife. | Persuasion
 - Gas makes the crew sing the lowering song instead of the lifting song. The winders will obey whichever tune they hear most clearly.
+  - I sing the lifting song into the tube at the top of my lungs. | Performance
+  - I call the crew into the lifting song at the turn of their verse. | Persuasion
+  - I mimic the winders' own voices shouting to lift shaft Nine. | Deception
 - The only way to stop gas spreading through the shaft is to close a door. Two pipe setters are still on the far side.
+  - I keep calling the setters through the door until my breath gives out. | Constitution
+  - I order the crew to seal the shaft and leave the two setters behind. | Intimidation
+  - I talk the pipe setters through shutting the door from their side. | Persuasion
 - The tube brings down a vote from above to stay put until a buyer has seen the yield. The first hand has begun to sway.
+  - I sing the lifting call straight over the vote from above. | Performance
+  - I call for the buyer to stand beside the swaying hand before deciding. | Intimidation
+  - I claim the buyer has seen enough and wants the crew above. | Deception
 
 # Turns
 ## Comb the hemp joints

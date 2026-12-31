@@ -111,17 +111,41 @@ Leaves: He jumps down at the next milestone and waves till the dust settles. The
 The Sorting Walk | 5 | 2
 Nine runners are coming in from the marsh and each has a bag for a different runner on the next stretch. Take each bag at speed and pass it on without breaking stride to earn your black edging. Drop one and you carry it back to Luoyan yourself.
 - A runner is falling as he arrives. Both his hands are through the straps and somebody will have to go down with him.
+  - I dive into a shoulder roll beside him and come up carrying the bag. | Acrobatics
+  - I haul him across my back midstride and run him through the exchange. | Strength
+  - I whip both loops over his fingers as I step across his fall. | Sleight of Hand
 - The last two runners are escaped prisoners still chained together. The gaoler will seize them and both bags when he catches up.
+  - I sprint between the pair and pass both bags ahead of the gaoler. | Athletics
+  - I hide the double handoff behind the backs of the outgoing runners. | Stealth
+  - I order the gaoler aside in the voice of an Imperial courier. | Deception
 - Rain has washed the province off a bag. The runner knows the village name and two relays claim to serve it.
+  - I match the village name to the old province boundaries and pass accordingly. | History
+  - I listen for the province in the runner's pronunciation and choose my relay. | Perception
+  - I call for the neighbouring villages and pass to the runner whose route fits. | Investigation
 - A rider puts in a tenth bag and rings his road bell. By Imperial law every other letter must come to rest till his has passed.
+  - I race the tenth bag past the line before the marsh runners reach it. | Athletics
+  - I swing the other bags backwards against my stride to still them at the bell. | Acrobatics
+  - I challenge the rider's precedence on the exact wording of Imperial road law. | History
 
 ## A house on the move
 The Inward Slot | 8 | 3
 A woman in a curtained chair must receive a letter in person. To earn your white coat, get her signature and put the receipt through the Inward Slot before she finishes the course. Her eight bearers are fresh.
 - She drops a receipt at every bend to shake off her creditors. Only the one with a thumbprint pressed into red wax will count.
+  - I watch for the ridges in the wax and scoop up the signed receipt. | Perception
+  - I take the receipt straight from her thumb before she can drop it. | Sleight of Hand
+  - I persuade her to press her thumb into the wax while I hold the receipt. | Persuasion
 - The passenger is hiding among the bearers. Her maid rides in the chair to draw the fire of archers waiting on the ridge.
+  - I pick out the passenger by her awkward grip and run the letter alongside. | Perception
+  - I slip under the poles to deliver the letter unseen from the ridge. | Stealth
+  - I call for a change of bearers to bring the passenger under cover. | Deception
 - The bearers have orders to take a steep short cut if a red vest draws level. The last man on the poles has a broken shoe.
+  - I sprint ahead on the steep path to meet the chair coming up. | Athletics
+  - I creep up behind the broken shoe and reach through the rear curtain. | Stealth
+  - I talk the last bearer into calling a halt for his shoe. | Persuasion
 - The passenger is a judge hearing an appeal. She must deliver her verdict as soon as the letter arrives. The condemned man's wife is blocking the road.
+  - I plead for the wife to walk beside us and speak before delivery. | Persuasion
+  - I vault the blockade and put the letter straight into the judge's hands. | Acrobatics
+  - I slip the letter through the curtain behind the wife's back. | Stealth
 
 # Turns
 ## Turn the shoes

@@ -111,17 +111,41 @@ Leaves: From the far side of the square she pushes the pupil gently over the lin
 The Small Quarry | 5 | 2
 The dealers leave tonight and they'll only buy a stone face in one piece. To become a Plain Face, cut the head you've carved free of the quarry wall. Chip your neighbour's stone and you'll spend another winter carving beside them.
 - The two heads share an ear. The other pupil needs the price of a horse for her journey home and refuses to sell a damaged face.
+  - I leave her the whole ear and carve another from my stone cheek. | Sleight of Hand
+  - I bargain for a joint sale with the horse price coming out first. | Persuasion
+  - I trace the grain through the shared ear to split it evenly between faces. | Investigation
 - A frost crack runs up the neck. Sister Paring offers to seal it if the candidate will tell the buyer where it runs.
+  - I show the buyer the frost crack and vouch for Sister Paring's repair. | Persuasion
+  - I cut above the frost crack to give the face a shorter neck. | Sleight of Hand
+  - I read the chalk grain to free the head with the cracked neck supported. | Investigation
 - The quarryman sold this piece of chalk twice. His widow brings the other buyer, a mason who needs it for a grave today.
+  - I bargain for the mason to take the wall behind my carving for his grave. | Persuasion
+  - I slice the face free in shallow relief to leave a grave slab. | Sleight of Hand
+  - I sell the mason on using my whole head as the grave marker. | Persuasion
 - The candidate signed the stone over to the kitchen last autumn for meals. The cook wants his winter fuel paid for before he releases it.
+  - I bargain for the dealers to pay the cook directly before I cut. | Persuasion
+  - I claim the winter fuel is already on its way to the kitchen. | Deception
+  - I threaten to tell the dealers who spoiled the sale unless the cook extends credit. | Intimidation
 
 ## The last useful prop
 The Obvious Hall | 6 | 3
 To join the council, accept ownership of the last timber holding up the bank below the hall. Replace it with stone before supper. If the bank slips it will bury the cart road and everyone waiting there.
 - Works owns the beam down to the waterline. The sawyer's crew have dammed the stream to get a better price.
+  - I break open the dam to bring the waterline back up the beam. | Strength
+  - I bargain for the crew to take the exposed wood as their share after replacement. | Persuasion
+  - I invoke the old stream boundary to claim the timber above its usual level. | History
 - The carters built a widow's cottage against the lower end. She will let them dismantle it when she has somewhere dry to sleep.
+  - I persuade the elders to lodge the widow in the hall through the work. | Persuasion
+  - I fit the stone beside the cottage to leave its supporting timber in place. | Investigation
+  - I lift the cottage wall onto stone before drawing out the beam. | Strength
 - The seventh elder has written in the grass that the bank is moving. The clerk refuses to clear the road until he sees it move himself.
+  - I sight along the grass writing against the beam to show the clerk any drift. | Perception
+  - I shout the carters off the road on the seventh elder's authority. | Intimidation
+  - I mimic the cracking of timber to start a retreat from the bank. | Performance
 - The work has exposed army stores under the hill. The captain orders his archers to keep everyone away until his men have emptied them.
+  - I negotiate a place among the captain's men to set stone as they unload. | Persuasion
+  - I creep along the waterline below the archers to replace the prop. | Stealth
+  - I warn the captain his stores go under the bank unless he admits me. | Intimidation
 
 # Turns
 ## Sort the day's leavings

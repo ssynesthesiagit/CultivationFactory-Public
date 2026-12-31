@@ -111,17 +111,41 @@ Leaves: He rolls up the ford from his end and waits for the pupil to find their 
 Brushwater | 6 | 2
 A donkey carrying medicine has to cross Brushwater's dry river bed at sunset, and the painted bridge has a gap in the middle. To become Setter of Edges, paint in the missing span so the old river still shows between the planks.
 - A toll collector has bought the missing span. He will sit for his portrait if he can keep his hand out.
+  - I paint him at the near end, palm out beneath the donkey's nose. | Performance
+  - I bargain for a single crossing as the price of his portrait. | Persuasion
+  - I paint the collector's open hand large enough to bridge the gap. | Arcana
 - The donkey's owner has hidden stolen lapis under the medicine. The guards will tear up the bridge if he gets across.
+  - I tease the lapis out without disturbing the medicine and show the guards. | Sleight of Hand
+  - I stand between the donkey and its owner and order him to stay behind. | Intimidation
+  - I bargain for the medicine to cross in the guards' own custody. | Persuasion
 - A traveller offers the missing span from his sketch. It leads straight into his courtyard, where he means to charge a toll.
+  - I paint a second exit through the courtyard wall for the donkey. | Arcana
+  - I offer to paint the traveller into the crossing for one free passage. | Persuasion
+  - I copy only the planks from his sketch, leaving the courtyard out. | Sleight of Hand
 - The banks show the river a hundred years apart. The first apple rolled across comes out a shrivelled pip on the far side.
+  - I paint the river's reflection backward between the planks to reverse the passing years. | Arcana
+  - I paint both bridgeheads as they stood before the river dried up. | History
+  - I persuade the owner to send the donkey from the older bank instead. | Persuasion
 
 ## One more window
 Willow Ford | 8 | 2
 A family in the painting of Willow Ford lost their home when it peeled off a damp wall. To become Keeper of a Prospect, find them room to eat together tonight on the north bank. Somebody already owns every bit of dry plaster there.
 - The land clerk still sees the house on his copy. He offers to climb in and serve the eviction himself.
+  - I persuade the clerk to lend the family his copy for one last supper. | Persuasion
+  - I bluff a north bank owner into granting supper to avoid the clerk's visit. | Deception
+  - I transfer the outline of the missing house from his copy to the north bank. | Sleight of Hand
 - The family consists of seven portraits of one woman at different ages. The eldest refuses to live through her first marriage again.
+  - I seat the eldest at the head and paint the others as her guests. | Performance
+  - I ask the eldest to host supper in the years before her wedding. | Persuasion
+  - I claim space for one woman and hang all seven portraits around it. | Deception
 - A forger has written himself a deed to the last clear strip. He demands a lifetime at the inn to give it up.
+  - I hold the deed against the claimed strip and pick holes in its boundaries. | Investigation
+  - I offer him a painted lifetime at the inn for one real evening. | Persuasion
+  - I threaten to read his deed aloud to every owner on the bank. | Intimidation
 - A boatman offers space on his deck if the painters give him a current strong enough to carry his cargo home. It would flood the quay.
+  - I paint a narrow current under the keel with slack water beside the quay. | Nature
+  - I bargain for the deck in exchange for helping haul his cargo home. | Persuasion
+  - I paint the boatman a strong current and risk the quay for our supper. | Arcana
 
 # Turns
 ## Pick the gold out of the blue

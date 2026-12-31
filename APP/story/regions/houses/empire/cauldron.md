@@ -111,17 +111,41 @@ Leaves: He seals a spoonful of their best broth in a jar and gives it to them ag
 The Forty Mouths | 5 | 2
 To become Cook of Ten, feed ten captured officers hot fish before they march to prison. Their captain has ordered them to refuse it. He believes the school puts poison in the food of its enemies.
 - A fish carried across the line counts as tribute. The eldest officer asks to eat standing in the river.
+  - I wade out with the fish and serve it against the current. | Athletics
+  - I invite the officers across the line to eat at my side. | Persuasion
+  - I call the meal payment for the march and challenge anyone to call it tribute. | Performance
 - The youngest officer saw his captain slip powder into the gills. He will speak if his own portion goes to the captain.
+  - I slip the youngest officer's portion in front of the captain without attracting notice. | Sleight of Hand
+  - I call on the youngest to accuse his captain before anyone eats. | Persuasion
+  - I threaten to serve the captain every gill unless he names the powder. | Intimidation
 - The officers will eat if the victors leave the court. The guards have orders to keep every prisoner in sight.
+  - I post the guards outside the entrance with a clear view of the meal. | Persuasion
+  - I shame the officers for fearing the sight of their own defeat. | Intimidation
+  - I serve the officers just outside the court under the guards' eyes. | Persuasion
 - The captain has already eaten a little and fallen ill. The taster recognises a fish that sickens only those who drank wine with it.
+  - I tend the captain and keep the hot fish from everyone who drank wine. | Medicine
+  - I make a show of eating a hot portion without touching wine. | Performance
+  - I press the taster to explain the captain's illness before the officers march. | Persuasion
 
 ## Relieve the Front Stove
 The Front Stove | 8 | 3
 To win a captain's cleaver, take over the roast at a state banquet. The captain has collapsed from the heat. The guests leave for a night march at dusk and need the strength of a full helping each.
 - A censor has brought scales. His share must weigh less than his superior's, down to the last drop of fat.
+  - I balance the servings on the censor's scales and tip one drop toward his superior. | Sleight of Hand
+  - I give the censor the leanest full cut and leave his superior the fat. | Perception
+  - I invite the censor to weigh the portions himself while I carve. | Persuasion
 - The captain stretched the meat with river weed to feed the bearers too. The officers have seen green in the gravy and demand another roast.
+  - I serve the bearers first and dare the officers to take their share. | Intimidation
+  - I call the weed a marching ration prescribed for long nights. | Deception
+  - I offer the officers the brownest cuts and save the gravy for the bearers. | Persuasion
 - A taster finds the bitter patch where a hunter's poisoned arrow went in. He can cut it out if somebody turns the burning joint by hand.
+  - I turn the burning joint with my palms while the taster cuts. | Constitution
+  - I take the bitter end off in one generous cut away from the arrow wound. | Medicine
+  - I plead for smaller portions and set the whole suspect section aside. | Persuasion
 - The captain promised the crackling to both regiments to keep the peace. Each has sent a champion to watch the carving.
+  - I split the crackling into alternating strips under both champions' eyes. | Sleight of Hand
+  - I ask one champion to divide the crackling and the other to choose first. | Persuasion
+  - I crumble the crust over every helping before either champion can object. | Sleight of Hand
 
 # Turns
 ## Send up the right flag

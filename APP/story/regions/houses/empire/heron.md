@@ -112,17 +112,41 @@ Leaves: He brings their boat up to the steps on a wave and leaves them to get it
 The Feeding Ground | 6 | 2
 The white eel comes out as the tide falls, and you can win a creek of your own by spearing it. Aim for the only soft spot on its back, a patch the size of a copper coin. Miss once and you'll never be able to spear it again.
 - An old fork mark crosses the patch. The middle prong left a little name burnt into the flesh, very like {name}'s own.
+  - I sight along the middle scar and drive my spear through the little name. | Perception
+  - I brace against the ebb and thrust beside the lettering to spare it. | Athletics
+  - I read the twist of the eel's spine and spear the patch as it turns. | Nature
 - A Wader who missed it yesterday has lost his temper. His fork is coming down and will meet the spear at the patch.
+  - I knock the falling fork aside with my shaft and thrust. | Athletics
+  - I duck under his arm and spear the patch ahead of him. | Acrobatics
+  - I cry that my hand is caught on his fork and thrust for the patch. | Deception
 - A fisherman glued a copper over the soft spot. He earns a living showing visitors the eel that no Wader can take.
+  - I slip the spearhead beneath the copper's edge and stab sideways. | Sleight of Hand
+  - I drive the point hard enough to punch through copper and hide together. | Strength
+  - I threaten to expose the fisherman's trick unless he peels off the copper. | Intimidation
 - It comes out backwards in the jaws of an eel from the pension pool. A thrust through both would strike a protected fish.
+  - I watch the pension eel's jaws for a gap and stab through it. | Perception
+  - I ram the spear through both fish before the white one disappears. | Strength
+  - I tickle the pension eel's jaw with the shaft to loosen its bite before striking. | Animal Handling
 
 ## A passage for the salt boat
 The Single Plank | 7 | 3
 The crew of a salt boat need you to steer them under the plank at high tide. The guard standing on it gets one chance to stab you with his spear. Keep everyone alive and the salt dry to earn the white coat of a Far Bank.
 - The guard already struck at the boat years ago. He claims a new hull makes it a new target. The owner kept the plank with the hole.
+  - I cite the hole in the old plank as proof he's had his turn. | Persuasion
+  - I feint a turn to draw his one thrust wide. | Deception
+  - I duck the spear as I steer the new hull under the plank. | Acrobatics
 - The crew are prisoners going back to the salt prison. They would rather risk the spear than let the boat through.
+  - I shoulder the prisoners aside and hold the boat on course under the plank. | Athletics
+  - I urge the prisoners to stay low through the crossing for their shipmates' sake. | Persuasion
+  - I feign a retreat to fool the prisoners as I swing under the plank. | Deception
 - The boat rides a hand too high. In place of the salt stands a locked chest with air holes. Someone inside is begging for water.
+  - I smash the chest apart and lay the pieces flat for clearance. | Strength
+  - I watch the water against the plank and steer through at its lowest dip. | Perception
+  - I urge the crew to heel the boat just enough to clear the plank. | Persuasion
 - The guard's son has taken the tiller to keep his father from striking. The guard tells him where he wants his body buried.
+  - I wrest the tiller from the guard's son and shield him with my back. | Athletics
+  - I steer beside his son and dare the guard to strike his own flesh. | Intimidation
+  - I duck with the guard's son and steer from below the gunwale. | Acrobatics
 
 # Turns
 ## Take the measure of a miss

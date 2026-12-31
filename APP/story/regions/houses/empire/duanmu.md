@@ -120,9 +120,21 @@ A bride must bow to her dead mother before entering her husband's village or her
 The Ground of the Unplaced | 6 | 2
 Two villages each claim a dead Keeper's mile of road. He promised a stone to each, and both sent young men to die defending the road. Decide which village gets the mile before the pavers seal his grave tonight to earn a place at the family table.
 - His last mile was walked in irons. Justice claims the distance from the gate to the block.
+  - I trace the Keeper's last free mile and award it to the village nearest its end. | Investigation
+  - I argue the irons paid Justice enough and favour the village nearer the gate. | Persuasion
+  - I dedicate the road to the village nearest the block in the Keeper's funeral rites. | Religion
 - One village drove the other off its land during the war. Its elders have brought both sets of seals to claim the mile.
+  - I separate the seized seals by their impressions and award the mile to the dispossessed. | Investigation
+  - I threaten the elders with loss of both seals unless they concede the mile. | Intimidation
+  - I urge the displaced village to trade the mile for its land back. | Persuasion
 - The Keeper is still breathing. He begs to be carried to the village he betrayed so he can beg forgiveness before he dies.
+  - I carry the Keeper to the village he betrayed with the mile as restitution. | Athletics
+  - I plead for forgiveness at his graveside and offer the injured village the road. | Persuasion
+  - I lead the Keeper through a dying confession granting the mile to those he betrayed. | Religion
 - The villages stand on opposite banks. A bridge would serve both, but the ferrymen have brought axes to keep their living.
+  - I bargain for the bridge on one bank's mile with tolls for the ferrymen. | Persuasion
+  - I judge which bank needs the road most by reading the flood marks. | Survival
+  - I demand the axes as surety for awarding the mile to the ferrymen's bank. | Intimidation
 
 # Turns
 ## Take the toll in news

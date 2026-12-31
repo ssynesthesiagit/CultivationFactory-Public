@@ -119,9 +119,21 @@ Lady Zhai wants a carp to taste just like one she ate fifty years ago. Listen th
 The Locked Larder | 8 | 2
 A guest behind the brass hatch in the larder needs feeding until dawn. To become a Keeper, lay a cloth outside and serve the guest without peeping in. The judges weigh each dish afterwards and deduct everything the guest ate from your next meal.
 - A laundress inside needs the whole cloth to wrap a guest for burial. She pulls at the hem and begs for help before the judges arrive.
+  - I whip the cloth from under the dishes into the laundress's waiting hands. | Sleight of Hand
+  - I urge the laundress to wrap the dead at the hatch while I serve outside. | Persuasion
+  - I hold my end against her pull and keep serving through the hatch. | Strength
 - The guest has lost all appetite to the famine cloth. He will try to eat if somebody describes a dish his wife once made.
+  - I draw out his memories of his wife's cooking and recite the dish back. | Persuasion
+  - I pretend his wife taught me today's dish and describe every mouthful. | Deception
+  - I act out a wife's supper preparations by sound alone outside the hatch. | Performance
 - A tenant has brought the seed he owes in rent. The guest demands it boiled for supper. Without it the tenant has nothing to sow.
+  - I plead for the guest to accept my whole next meal's worth instead of seed. | Persuasion
+  - I serve the usual supper under a grand name for boiled seed. | Deception
+  - I sort out enough sound seed for sowing and boil the rest. | Nature
 - The judge's son offers to slip weights into the empty dishes. In return he wants the key to the larder for an hour alone with the cloth.
+  - I threaten to tell his father unless he leaves the dishes alone. | Intimidation
+  - I pretend to accept his bargain and send him hunting for an imaginary key. | Deception
+  - I keep the dishes moving too swiftly for him to slip in weights. | Sleight of Hand
 
 # Turns
 ## Find the pepper in the fold

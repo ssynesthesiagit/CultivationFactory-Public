@@ -111,17 +111,41 @@ Leaves: She unravels the scarf she made during the lessons and gives back the wo
 The Slope of the Small Bells | 7 | 2
 To earn the Striker's glove, carry a bell weighing a hundredweight across the gorge on a single rope. Hang it before evening and keep it silent all the way. If Bonze Zuo hears so much as a ring, he'll send you back to the start.
 - The War clerk wants a note for his records. He'll pass a rubbed impression if it shows the lip uncracked.
+  - I offer the clerk the silent bell's lip to feel for himself. | Persuasion
+  - I press his record against the rim and rub the edge with my thumb. | Sleight of Hand
+  - I sing the clerk a bell note without touching the metal. | Performance
 - An eagle has nested inside with two young. The mother will attack the bearer the moment either youngster cries out.
+  - I croon to the young birds at each sway of the rope. | Animal Handling
+  - I keep the nest level against my chest as I cross. | Acrobatics
+  - I take the mother's blows across my shoulders without breaking stride. | Constitution
 - A woman is giving birth in the house below. Her family beg for a delay because one stroke could bring the snow down on their roof.
+  - I wait for the birth and race the evening light across the gorge. | Acrobatics
+  - I cup the bell's tongue against my chest and cross above the house. | Sleight of Hand
+  - I plead the family's case with Zuo and ask him to extend the trial. | Persuasion
 - The bell is a tin copy. Whoever hangs it signs for delivery of the bronze and must answer for the missing metal.
+  - I carry the copy across and insist Zuo witness the metal before I hang it. | Persuasion
+  - I tie the copy below its proper place in protest over the missing bronze. | Acrobatics
+  - I hang the tin and sign for bronze under a false name. | Deception
 
 ## One clean stroke
 The Hall of the Dumb Bell | 4 | 2
 To speak for the house as a Tongue, make the dumb bell sound once before evening. It fills the hall and has no clapper. Only nine people in sixty years have managed it without cracking the bronze.
 - Brother Mallet knows where to press inside to make the bell ring at a touch. He wants the next avalanche delayed for a day.
+  - I offer Mallet a day's watch on the slope in exchange for the spot. | Persuasion
+  - I pretend the delay is already arranged and hold out my hand for guidance. | Deception
+  - I watch where Mallet looks inside the bell and press there myself. | Insight
 - A novice has slipped inside to sleep. One stroke will deafen him for good, and the prior will end the test if anybody leaves the benches.
+  - I call the novice awake from my bench and urge him out. | Persuasion
+  - I imitate the prior's voice ordering the novice out of the bronze. | Deception
+  - I lean as far as the bench allows and thump a warning through the floor. | Strength
 - The examiner wrote down the right note. His runner will hum it in exchange for a winter pass.
+  - I lean close to the examiner's writing and read the note upside down. | Perception
+  - I hum a deliberately sour note to tempt the runner into correcting me. | Deception
+  - I try to sound the bell with a rising note of my own. | Performance
 - Somebody has painted over a crack. A clean stroke will split the bronze and the last person to touch it must pay for a new bell.
+  - I call the examiner over and insist he uncover the crack before the stroke. | Persuasion
+  - I lift the paint with my nail to expose the hidden split. | Sleight of Hand
+  - I keep my hands off the bell and sing the bronze into answering. | Performance
 
 # Turns
 ## Knock the snow off the shoulders

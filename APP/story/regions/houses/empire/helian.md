@@ -112,17 +112,41 @@ Leaves: He cuts the straps to the pupil's measure one last time and sends them a
 The Seventh Bend | 5 | 2
 Carts are approaching the Seventh Bend and the cliff is about to give way. To earn a Captain's sword, take charge as soon as stones start falling. Decide which carts can get through, lower the barrier and get the rest under cover before the cliff falls.
 - A cart carries the pay of the garrison beyond the pass. The soldiers have given their captain until dark before they march home.
+  - I run beside the pay cart, calling the gaps between falling stones. | Perception
+  - I drop the barrier and shoulder the garrison pay across on foot. | Athletics
+  - I urge the drivers to clear the road for the soldiers' wages. | Persuasion
 - The first driver has chained his wheels to the barrier. He wants his missing wife found before another cart crosses the place where she fell.
+  - I climb down where his wife fell, calling her name between showers of stone. | Athletics
+  - I wrench the chained barrier aside with the cart to clear a lane. | Strength
+  - I talk him into unchaining his wheels to let a search party through. | Persuasion
 - The only safe shelter is a family tomb. Its keeper will open it to blood relations and anyone willing to marry one tonight.
+  - I claim kinship through a forgotten branch and usher my cousins inside. | Deception
+  - I offer myself in marriage and plead for shelter for my wedding guests. | Persuasion
+  - I force the tomb open wide enough for the last driver. | Strength
 - The stones come from above the shelter itself. A goatherd can lead the waiting people to safety if they abandon their carts.
+  - I rally the drivers behind the goatherd with a count of falling stones. | Persuasion
+  - I pick a way for the carts clear of the stones above the shelter. | Survival
+  - I haul the barrier down across the road and chase stragglers after the goatherd. | Intimidation
 
 ## The price of a march
 The Hall of the Widows | 6 | 3
 The soldiers trapped in a watchtower under siege have called for help. To earn a seat on the council, lead a force to rescue them yourself or persuade the widows to surrender the tower and buy the soldiers' freedom before nightfall.
 - The besiegers are the garrison's families. Their sons have served twice their term and the captain has locked them in.
+  - I lead the families against the tower door to free their sons. | Athletics
+  - I urge the widows to surrender the tower directly to the soldiers' mothers. | Persuasion
+  - I pose as the captain's relief and order the overdue men out. | Deception
 - The ransom is the winter pension of the ninth regiment's widows. They offer it freely until one asks where she will live.
+  - I lead the relief past the siege lines while the widows keep their pensions. | Stealth
+  - I ask the widows to make room in their homes for one another before paying. | Persuasion
+  - I bargain down the ransom by offering the tower with its garrison withdrawn intact. | Persuasion
 - The garrison surrendered yesterday. The captain's daughter slipped out to ask for help because the captors have begun selling prisoners.
+  - I lead a charge straight between the captors and their customers. | Athletics
+  - I urge the widows to buy the prisoners back before the next sale. | Persuasion
+  - I pass my relief force off as buyers taking delivery of the entire garrison. | Deception
 - The only path runs under the bows of the Marshal's border cousins. They offer passage in exchange for a seat at council.
+  - I offer the cousins my own prospective seat for passage with the relief. | Persuasion
+  - I lead my force beneath the bows in the guise of surrendering troops. | Deception
+  - I lay the cousins' price before the widows and argue for ransom instead. | Persuasion
 
 # Turns
 ## Sweep the ninth regiment's ground

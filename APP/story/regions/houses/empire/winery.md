@@ -111,17 +111,41 @@ Leaves: He sends them the cushion with the stuffing taken out and a note to say 
 The Bad Stair | 4 | 2
 A sleepy uncle needs help getting up the crooked stairs. To become Kinsman of the Jar, help him up, deliver his jar upstairs and bring back his thumbprint before the accounts close. Break the jar and you lose a month's wages.
 - Halfway up he demands a toast to his banished brother. His mother is watching from below and has sworn to disown anyone who drinks to him.
+  - I raise the jar and sing the brother's health without taking a drink. | Performance
+  - I shield my sip from his mother's eyes behind his sleepy head. | Stealth
+  - I talk him into saving the toast for the privacy of the upper room. | Persuasion
 - He has put his thumb through the handle and cannot pull it free. He begs for the jar to be broken before his hand goes numb.
+  - I press the swelling down and ease his thumb backwards through the handle. | Medicine
+  - I snap the handle against the stair and carry the jar up by its neck. | Strength
+  - I balance the jar on my shoulder with his hand resting loose in the handle. | Acrobatics
 - A tax man on the landing spots the missing duty mark. He will let the jar through if the uncle names the seller.
+  - I coax my uncle to name the seller before the accounts close. | Persuasion
+  - I claim the jar came straight from his mother's private stores. | Deception
+  - I crowd the tax man against the landing wall and muscle the jar past. | Athletics
 - The uncle falls asleep on the last step. His daughter offers to press his thumb to the receipt while he sleeps, though he disputes the price.
+  - I rouse him gently enough to get a waking print without dropping the jar. | Medicine
+  - I steady his sleeping hand while his daughter takes the disputed print. | Sleight of Hand
+  - I argue for a thumbprint acknowledging delivery alone and wake him to hear the terms. | Persuasion
 
 ## Settle a vintage
 The Row of Big Relations | 6 | 2
 Two brothers refuse to dance together, but their wines still carry the steps they danced while treading the grapes. Blend the wines for dinner to earn the cellar key. Unless each brother recognises his own steps in the blend they'll divide the vineyard tomorrow.
 - The elder hired a servant to tread. A servant's step in the family blend gives his widow the right to draw wine for life.
+  - I urge the elder to honour his hired feet and pour the widow's share first. | Persuasion
+  - I dance the servant's tread as the elder's own invention to disguise the widow's claim. | Deception
+  - I taste for the point where the servant's step gets lost beneath the younger brother's. | Perception
 - The younger brother has a broken hip. His wife begs for a weak blend because one turn of his old dance could cripple him.
+  - I thin his part to the faintest step I can still taste. | Perception
+  - I support his broken hip through a seated version of the blended dance. | Medicine
+  - I dance both parts myself and invite the brothers to call their steps from memory. | Performance
 - The wine gives both men the limp of their missing father. Their mother knows he came home in secret and begs them to keep his creditors away.
+  - I weave the limp into a comic dance to give the family a public excuse. | Performance
+  - I persuade both brothers to taste in private and keep their father's secret. | Persuasion
+  - I blame the limp on a spoiled vintage and serve each man his share. | Deception
 - Each brother secretly trod the other's dance to mock him. Their little sister saw them and will show the family unless they make peace.
+  - I enlist their sister to bargain for peace before she names the dancers. | Persuasion
+  - I perform both mocking dances at dinner and invite the brothers to laugh together. | Performance
+  - I present each borrowed step as a secret tribute from one brother to the other. | Deception
 
 # Turns
 ## Fit the feet to the year

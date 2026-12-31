@@ -111,17 +111,41 @@ Leaves: He coils the rope they shared on the first crossing and hands it to the 
 The Long Map | 6 | 2
 Twelve dead travellers need a guide to the fork above the well. To become Keeper of the Middle, send six home when the first bell rings and bring the other six back for shoes. Send one the wrong way and a family waits another winter.
 - The front six enlisted together and follow their sergeant everywhere. His widow has come to take him alone down the other road.
+  - I persuade the widow to walk beside the whole company until the six reach home. | Persuasion
+  - I imitate the sergeant ordering his men home while she takes him aside. | Performance
+  - I catch the sergeant by the waist and carry him back among his six. | Athletics
 - Six wives dug a false fork to escape the night toll. They offer to show the way if the walker will risk the guards.
+  - I take the wives' road and slip both parties past the guards in turn. | Stealth
+  - I pick out the older track by the wear of feet above the well. | Survival
+  - I pass the twelve off as road workers testing the new fork for the guards. | Deception
 - A customer has live scorpions in his boots. He asks to borrow the walker's boots until the stinging stops.
+  - I lend him my boots and walk the return road barefoot. | Constitution
+  - I coax the scorpions out by turning the dark boot mouths towards shelter. | Animal Handling
+  - I carry him back for shoes with his bare feet off the ground. | Athletics
 - Seven turn together. A living guard has joined the line to catch the walker who pockets the shoe money.
+  - I watch for breath among the seven and turn its owner aside. | Perception
+  - I announce a shoe money inspection to draw the living guard out of line. | Deception
+  - I appeal to the guard to walk beside me and watch my hands instead. | Persuasion
 
 ## The last hundred paces
 End of the Line | 5 | 2
 To earn the First Bell, lead a dead man through the practice gate that once belonged to his family. Let the woman playing his widow question him. Settle him in his grave under the tree before dawn or lose the bell.
 - The widow crossed the Dust to get away. She has a release from the living man. The guild wants one from the dead.
+  - I coax him to answer her questions with a fresh release before burial. | Persuasion
+  - I present the living man's release as one he gave beyond the gate. | Deception
+  - I make her reading of the release part of his funeral vows. | Religion
 - A storm took the tree. He refuses to lie down until somebody tells him what became of the plums he planted.
+  - I read the storm's trail in the soil and tell him where his plums went. | Survival
+  - I tell him the children ate every last plum before the storm. | Deception
+  - I sing him a lament for the scattered plums as I lead him to rest. | Performance
 - A living guard sleeps in the grave. He is the dead man's son and swore to keep the guild from burying his father away from home.
+  - I hoist the sleeping guard out and lay his father in his place. | Athletics
+  - I wake the son and argue that the family gate makes this home ground. | Persuasion
+  - I imitate his father's voice calling him home from beyond the gate. | Performance
 - The traveller remembers his old courtyard under a hundred paces of sand. He begs the walker to dig down to his dog's grave before he lies down.
+  - I talk him into counting the sand above his dog as their common grave. | Persuasion
+  - I imitate a dog's sleepy welcome from the foot of the tree. | Performance
+  - I trace his courtyard in the sand and dedicate the grave to both companions. | Religion
 
 # Turns
 ## Get the brims level

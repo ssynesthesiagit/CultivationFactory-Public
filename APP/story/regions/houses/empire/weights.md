@@ -111,17 +111,41 @@ Leaves: He unlocks the spoons, thanks the men for their patience and gives the p
 The Block Orchard | 4 | 2
 To become a Reader at the Block, read the charge sewn inside a condemned man's coat before the axe falls at noon. Give the signal only when the prisoner has heard every word. A missed word puts you on the block.
 - The man who wore it is deaf. He has asked to read the charge on the lips of the witness who betrayed him.
+  - I persuade the witness to face him and repeat each word after me. | Persuasion
+  - I mouth the charge slowly myself in the betrayer's very manner. | Performance
+  - I trace each word across his palm with a fingertip as I read. | Sleight of Hand
 - The coat has been turned inside out. The charge on the other side names the headsman and he has already lifted his axe.
+  - I catch the lifted haft and hold it fast while I read both charges. | Strength
+  - I bellow the headsman's name first to scare him into waiting for the rest. | Intimidation
+  - I whip the coat right side out and declaim the prisoner's charge without stumbling. | Performance
 - The last line names a second victim. Her mother insists that her daughter came home last night and begs for time to fetch her.
+  - I stretch the final line into a long lament to give her time. | Performance
+  - I appeal for the daughter to hear her own name before I signal. | Persuasion
+  - I read straight through her cries in a voice pitched to reach the block. | Performance
 - A patch from a red wedding coat covers the date. The bride can prove the accused was at her wedding that day if she admits whom she married.
+  - I tease the wedding stitches apart and read the hidden date aloud. | Sleight of Hand
+  - I urge the bride to name her spouse before I reach the date. | Persuasion
+  - I piece together the date from the raised stitching beneath the red cloth. | Investigation
 
 ## Delivery of a murder
 The Open Bench | 7 | 3
 A murder here carries a weight so heavy it took six Bearers to bring it up the steps. Earn a Bearer's coat by deciding who must carry it before sundown. If nobody takes it the widow gets it back. She's brought a handcart.
 - The dead man bought his death from the Office. His sons have the apology. The family rate puts a sixth on each Bearer.
+  - I invoke the family rate and press each Bearer to shoulder a sixth. | Persuasion
+  - I use the sons' apology to trace responsibility for the weight back to the Office. | Investigation
+  - I threaten to proclaim the purchase unless the sons take their father's burden. | Intimidation
 - An entire village pulled the rope. The strongest man came to take the weight alone and collapsed on the steps. His neighbours refuse to come in.
+  - I roll the weight down the steps to the neighbours who pulled together. | Strength
+  - I plead with the village to carry one share for every hand on the rope. | Persuasion
+  - I shame the neighbours with a public account of their strongest man's collapse. | Intimidation
 - A hired man served the killer's sentence. He will take the weight too if he can sit in judgement when the killer comes up for another murder.
+  - I plead for the hired man's place in judgement as payment for carrying twice. | Persuasion
+  - I bluff him that taking the weight entitles him to judge the next case. | Deception
+  - I threaten the killer with his hireling's judgement unless he bears this murder himself. | Intimidation
 - The supposed victim walks in alive. His wife wants the grave opened to find out whose murder she has carried for eleven years.
+  - I argue that the returned husband owes his wife a turn with the weight. | Persuasion
+  - I open the grave and match the remains to the murder before assigning its burden. | Investigation
+  - I threaten to denounce the living man as a fraud unless he takes the cart. | Intimidation
 
 # Turns
 ## Grease the long irons

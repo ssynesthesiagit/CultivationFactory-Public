@@ -122,9 +122,21 @@ The family will give away a daughter's garden at dusk unless her descendants com
 The Market of Returned Goods | 6 | 3
 The last woman held as a slave in the armoury may be sold today when her owner's heirs sell the estate. Bring her home to earn a seat at the table. The family can offer gold or a servant willing to take her place.
 - The armoury pays a bounty for returning lost weapons. Her first bill of sale calls her a sword. She insists on collecting.
+  - I argue from the bill that a sword returning herself earns the bounty. | Persuasion
+  - I pass her off as the finder of a lost sword bearing her name. | Deception
+  - I threaten to expose the armoury's trade in people unless they pay her directly. | Intimidation
 - Her husband is bound to a different master across the street. She refuses to leave him alone in his last winter.
+  - I bargain across the street for both spouses' freedom with the family gold. | Persuasion
+  - I offer the willing servant for her husband's place and gold for hers. | Persuasion
+  - I pose as their new master's agent to lead both home together. | Deception
 - The buyer is a captain who recognises the family axe. He will trade her for the head of the man who carried it in the fire.
+  - I offer the captain a head's weight in family gold instead. | Persuasion
+  - I claim the axe bearer perished in the fire and offer a servant instead. | Deception
+  - I threaten to name the captain's blood price before the heirs unless he accepts gold. | Intimidation
 - She has been free for years and stayed to get the others out. She wants the gold for a cart and an escort for twelve runaways.
+  - I bargain for a cart with the family's gold and offer myself as escort. | Persuasion
+  - I lead her and the twelve home by back ways with the gold intact. | Stealth
+  - I pass the runaways off as a purchased household travelling under my escort. | Deception
 
 # Turns
 ## Teach the dogs a scent

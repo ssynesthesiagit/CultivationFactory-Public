@@ -111,17 +111,41 @@ Leaves: She lays a peach between them, cuts it in equal halves and waits until t
 The Nine Geese | 4 | 2
 Twelve dancers must take dinner up a narrow staircase. Lead them up in step to earn a Hide Captain's coat, keeping the goose turning on the spit as you go. Don't spill any hot oil from the pan because the dancers behind you are barefoot.
 - The goose is due a salute at every landing. It was bought with the pay of an absent colonel.
+  - I beat out a salute with my feet while keeping the spit turning. | Performance
+  - I balance the turning spit on one shoulder to salute at each landing. | Acrobatics
+  - I coax the dancers to salute in pairs while their neighbours carry dinner. | Persuasion
 - A dead company cook blocks the landing. His men have marched all night without a meal and he has brought plates for every one.
+  - I offer the cook the first drippings for his men's empty plates. | Persuasion
+  - I lead the dancers in a marching song to draw the cook upstairs. | Performance
+  - I shoulder past the dead cook with the pan held high and level. | Athletics
 - A Heel has lost a tooth in the oil. His father at the high table offers a silver for its return before the gravy goes out.
+  - I flick the tooth out against the pan's rim with the turning spit. | Sleight of Hand
+  - I bear the heat long enough to pluck the tooth from the oil. | Constitution
+  - I talk the father into taking the pan upstairs to fish it out himself. | Persuasion
 - At the second landing a line of thirsty dancers comes down the wrong way. Their captain offers to take the goose overhead if given the dripping.
+  - I bargain away the dripping for the captain's help carrying the goose overhead. | Persuasion
+  - I call a backward dancing step for the descending line to follow upstairs. | Performance
+  - I twist sideways under the descending arms with the pan snug against my ribs. | Acrobatics
 
 ## Take the left road
 The Empty Pace | 7 | 3
 A marching army of the dead will trample the village market tonight unless you beat the drum to lead them left at the new fork. Guide the whole army to become Keeper of the Gap. The last drummer turned the officers and lost their men in the alleys.
 - The market flag bears the old regimental colours. A left turn there is a call to fall in for pay.
+  - I beat the left wheel early and carry the march straight past the colours. | Performance
+  - I recall the regiment's old order of calls and put dismissal before the turn. | History
+  - I shout that pay has moved up the left road and drum them after it. | Deception
 - Fresh graves line the left bank. The dead there march a pace too fast and drive the leading soldiers back into the village.
+  - I match the fresh graves' quick step and drum the whole column up to speed. | Performance
+  - I race ahead drumming to draw the newly dead farther along the bank. | Athletics
+  - I threaten the fresh dead with another burial unless they give the column room. | Intimidation
 - A cart of cavalry hides blocks the left road. The horses that draw it know the sound of a charge and refuse to move.
+  - I croon to the horses between soft strokes of the left turn. | Animal Handling
+  - I drag the cart sideways by its shafts to clear the left road. | Strength
+  - I drum a slow baggage march with no hint of a charge. | Performance
 - One officer will turn only at the call to retreat. It takes one stroke more than the march and would drown out the dead drummer.
+  - I tuck the extra stroke into the pause before the dead drummer starts. | Performance
+  - I listen for a gap in the dead drummer's rhythm and slip the extra beat inside. | Perception
+  - I convince the officer a left wheel counts as retreat from the market. | Persuasion
 
 # Turns
 ## Fish the teeth out

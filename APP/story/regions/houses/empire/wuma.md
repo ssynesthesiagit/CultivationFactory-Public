@@ -109,16 +109,40 @@ Leaves: She has them walk the quay with her to lift the last of their cords.
 The Long Partition | 6 | 2
 To be entrusted with a life, guard a young envoy through his last night here. His escort rides at dawn. He has given orders to admit nobody until then, including the woman he came to marry.
 - The bride has learnt that the escort sold his route to a rival. She insists on telling him herself because she recognised his brother's handwriting.
+  - I coach the bride to pitch her warning through the door in a carrying whisper. | Performance
+  - I slip her inside unseen to tell him whose hand sold the route. | Stealth
+  - I urge him through the door to dismiss the escort on his bride's word. | Persuasion
 - He took a sleeping draught meant for two. The physician needs to get in now and the envoy has barred the door inside.
+  - I smash the bar out of its sockets with my shoulder for the physician. | Strength
+  - I work my fingertips through the crack and lift the bar from outside. | Sleight of Hand
+  - I hammer out the dawn call to rouse him into opening for his escort. | Performance
 - A second guard is already in his room. She says she has served him since birth and shows the wound he gave her tonight.
+  - I dress her wound and take her place between the envoy and the door. | Medicine
+  - I judge from her voice whether to stand beside her or shield him from her. | Insight
+  - I wrestle her out of the room and hold the door against her return. | Athletics
 - The envoy has gone out through the wall in a guard's coat. His empty bed is still warm and a rider is following his tracks.
+  - I follow the warm trail through the wall and race to overtake the envoy. | Athletics
+  - I lay a second trail of guard's tracks to draw the rider away. | Survival
+  - I call the rider back with a false report of the envoy's return. | Deception
 ## The claim of the heir
 The Quay of Second Service | 5 | 3
 Two sons each claim the right to take their late mother's guard home. Earn a seat with the Elders by deciding who has the right and getting the guard onto his boat before ice blocks the channel. Otherwise both armed parties will be here all winter.
 - The elder was adopted out. His mother took him back with her last breath. The guard caught it. To give evidence he must let it go.
+  - I urge the guard to spend that last breath for the elder son's claim. | Persuasion
+  - I uphold the younger's claim by reciting the adoption customs before both parties. | History
+  - I accept the elder's return on the guard's silent oath over the breath. | Religion
 - The guard will jump into the lake if sent to either son. She saw them drown their mother and wants to speak to the Queen.
+  - I persuade the younger to take her aboard as the Queen's witness under my protection. | Persuasion
+  - I threaten both sons with a public accusation unless one lends her passage to the Queen. | Intimidation
+  - I pass her off as a royal messenger entitled to command the elder's boat. | Deception
 - The younger son is the heir. He offers to free the guard if she first takes the blame for the elder son's murder of a fisherman.
+  - I press the younger to free her aboard his boat without a false confession. | Persuasion
+  - I threaten to name the fisherman's killer unless the heir releases her at embarkation. | Intimidation
+  - I bluff the heir that the elder has confessed and take her aboard for release. | Deception
 - The mother's boat comes back under its own sail. She is alive and wants the guard beside her when she confronts her sons.
+  - I slip the guard aboard her mistress's boat behind the backs of both parties. | Stealth
+  - I call on both sons to acknowledge their mother's better right before she lands. | Persuasion
+  - I force a passage through the armed parties to return the guard to her mistress. | Athletics
 
 # Turns
 ## Put the dogs to bed

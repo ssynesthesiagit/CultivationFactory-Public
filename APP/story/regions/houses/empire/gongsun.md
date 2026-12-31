@@ -113,17 +113,41 @@ Leaves: He walks the riverbank with the pupil to show them where they can still 
 The South Gate Works | 6 | 2
 The people of Second Tide need their wells kept free of salt water as the tide turns. To win command of a section of the wall, take charge of the south gate tonight. Let the last boat carrying stone through and close both halves before the sea reaches the wells.
 - Salt water turns the village wells into state pans. A buyer has put earnest money down on the one beside his house.
+  - I persuade the buyer to reclaim his earnest money while the well still runs sweet. | Persuasion
+  - I threaten to name the buyer before Second Tide if he delays the gates. | Intimidation
+  - I heave both halves shut on the boat's wake before the buyer can interfere. | Strength
 - One gate sticks on a coffin weighted with stone. A voice inside calls for the judge by her childhood name.
+  - I wrench the coffin clear of the gate and drag it ashore unopened. | Strength
+  - I pry the lid up and tip the stones out to float the speaker clear. | Athletics
+  - I urge the pilot to tow the coffin clear for the judge to open. | Persuasion
 - The pilot has brought the wrong stone. The builders demand he turn back in a channel scarcely wider than his boat.
+  - I urge the builders to let the pilot turn inside the gates. | Persuasion
+  - I read the current and guide the pilot through sideways drift into the inner water. | Survival
+  - I shout a false change of orders admitting the stone for the south gate. | Deception
 - The wells are rising early. The keeper offers to let the boat through if the new Master accepts the cost of a year's drinking water.
+  - I argue for sharing the year's cost across every load of stone admitted. | Persuasion
+  - I bluff that the new Master already accepted the keeper's terms. | Deception
+  - I haul the gates shut by hand as the last of the stone clears. | Strength
 
 ## Draw the next hundred years
 The Long Drawing Room | 8 | 2
 Families will have to move to make room for the new wall. To earn a say in the plans, mark out a route that saves the inner harbour and get every household along it to agree to move before the quarry contracts are sealed tonight.
 - A school can be shifted only to the east. The teacher offers to fail the whole street and close for the year.
+  - I draw the wall west of the school and urge the street to move east together. | Persuasion
+  - I fit an eastward school move into the shortest route clear of the harbour. | Investigation
+  - I threaten to expose the teacher's bargain unless he backs an eastern move without failures. | Intimidation
 - The tenants have agreed to move to high ground. The landowner has just sold it for a marriage portion.
+  - I urge the landowner to include the tenants' rents in the marriage portion. | Persuasion
+  - I redraw the wall to leave the tenants room below the ground already sold. | Investigation
+  - I threaten to announce the double dealing at the wedding unless the tenants keep their move. | Intimidation
 - A widow has a plan that saves every house by closing the harbour to warships. The admiral calls it treason.
+  - I champion the widow's narrow harbour mouth before the households and the admiral. | Persuasion
+  - I calculate a bend wide enough for warships at the cost of the fewest houses. | Investigation
+  - I disguise the widow's restriction as a temporary closure during quarry work. | Deception
 - A whole street rests on the old sea wall. Its tenants demand the cost of new foundations before they let the builders take their stones.
+  - I bargain for new foundations as the first delivery under tonight's quarry contracts. | Persuasion
+  - I trace a second line inland that leaves the old stones supporting the street. | Investigation
+  - I lead the street in a public pledge to move together once the foundations are laid. | Performance
 
 # Turns
 ## Mark the second tide

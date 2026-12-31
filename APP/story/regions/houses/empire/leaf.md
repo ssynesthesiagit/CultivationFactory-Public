@@ -111,17 +111,41 @@ Leaves: He walks the pupil to the far door with a hand under their elbow and let
 The Listening Rows | 5 | 2
 Six beginners need you to lead the song that makes tea trees shed their tender leaves. To earn the blue apron, sing enough leaves off the tallest row to fill a basket without touching the trees. Make the last leaf fall straight into the examiner's cup.
 - One singer learnt the words in the high camp. To the tall row his version means that somebody is coming up with a saw.
+  - I take the high camp verse alone and change the saw to a basket. | Performance
+  - I coax the singer into humming while the other five carry the words. | Persuasion
+  - I sing the saw retreating down the hill until the tallest branches relax. | Performance
 - A flock of white birds takes the top part beautifully. For every tip they sing off they swallow the next one down.
+  - I pitch our song below the flock and shake loose the lower tips first. | Performance
+  - I mimic a bird of prey between verses to scatter the hungry singers. | Animal Handling
+  - I let the birds take their share and time the final note between bites. | Perception
 - The last tree holds a nest in its top fork. The mother bird attacks anyone singing high enough to shake the branch.
+  - I sing the last leaf loose from a lower branch in my deepest voice. | Performance
+  - I draw the mother's attack onto myself while the beginners sing the last note. | Animal Handling
+  - I dodge the diving bird without breaking the high note over the cup. | Acrobatics
 - A rival buyer sings the note that closes the buds. He has bought tomorrow's harvest cheap and wants today's tips in it.
+  - I lead six voices against his one and hold the opening note longer. | Constitution
+  - I slip our picking verse into the breaths between his closing notes. | Performance
+  - I threaten to tell the growers how he fattens tomorrow's harvest. | Intimidation
 
 ## The cold handover
 The Pavilion of Returned Guests | 6 | 3
 Two prisoners need to get home while the kettle is still hot. Once it cools the guards may attack again. To earn a Hand's coat, exchange the men and get each to his own door with his captain's cup to prove he's free.
 - One man has been better fed in captivity than he ever was at home. His own cook has come with a dish to tempt him through.
+  - I ask the cook to carry the dish just ahead of him all the way home. | Persuasion
+  - I pretend his captain's cup entitles him to that supper every night. | Deception
+  - I scoop him up with his cup and race home ahead of the cook. | Athletics
 - The cups look alike until filled. Hot water reveals an order in blue on one cup to hang the bearer as soon as he steps outside.
+  - I hold the marked cup up to the guards and demand the order withdrawn. | Intimidation
+  - I slip the marked cup behind my back as we pass the guards. | Sleight of Hand
+  - I pass the blue writing off as a cancelled sentence under the truce. | Deception
 - The prisoners have become fast friends. Each insists on seeing the other safely through his door before turning his back on the guards.
+  - I offer to watch the guards myself while the friends walk home together. | Persuasion
+  - I lead them backwards from door to door with their eyes on the guards. | Acrobatics
+  - I hustle both men past the guards together before either can turn back. | Athletics
 - A guard has brought a small kettle under his coat. He offers another hour of truce at the door in exchange for his father's captured sword.
+  - I urge the guard to honour the truce for his father's good name alone. | Persuasion
+  - I bluff that the captured sword is already on its way home. | Deception
+  - I set a punishing pace to reach both doors on the first kettle. | Constitution
 
 # Turns
 ## Sort the white tips

@@ -111,17 +111,41 @@ Leaves: He sits up with them until any fever they have taken from a patient has 
 The Stud Walk | 5 | 2
 The breeders need the last of a hundred centipedes brought home alive to breed. To become Keeper of a Line, lead it past all five breeders on a silk leash and drink a toast with each of them on the way.
 - Two have survived together. They bite through the silk when separated, and the breeders will grant only one a place in the trough.
+  - I lead both abreast on the silk and plead for a shared place. | Persuasion
+  - I settle one in the trough with its mate pressed close outside. | Animal Handling
+  - I loop the silk behind both heads to keep their jaws off it during separation. | Sleight of Hand
 - A breeder slipped her own beast into the jar yesterday. Her earring is still in its jaws. She offers a harmless toast in return for the earring.
+  - I work the earring free under cover of accepting her toast. | Sleight of Hand
+  - I lead her beast past all five with the earring displayed as proof. | Animal Handling
+  - I demand five harmless toasts for keeping quiet about the breeder's trick. | Intimidation
 - A small, well-fed frog comes out. It can tell the breeders how it got in and offers to keep silent if the keeper who dropped it gets to stay.
+  - I bargain for the keeper's place in exchange for the frog's full account. | Persuasion
+  - I parade the frog as a centipede transformed by its hundred victories. | Deception
+  - I threaten to name the keeper unless the frog accounts for every missing beast. | Intimidation
 - The survivor attacks its mother. A friend borrowed the money to buy her and will lose his farm if she dies.
+  - I haul the survivor back on its silk before it bites deep. | Athletics
+  - I coax the mother out of striking distance while her offspring follows. | Animal Handling
+  - I slip a turn of silk round the attacker's jaws for the walk. | Sleight of Hand
 
 ## The poor relation's feast
 The Family Dinner | 6 | 3
 The sixty poorest relatives of the five families must drink poisoned toasts at dinner. To become Host of a Court, feed them all and keep them well enough to stand and bow to Father Yun afterwards. You can afford just ten common remedies.
 - All sixty have agreed to pour for their host at once. An uncle offers to collect the cups in a basin for one long draught.
+  - I take the basin in one draught and fight to keep my feet. | Constitution
+  - I palm each cup sideways to spill my share into the uncle's basin. | Sleight of Hand
+  - I propose a single host's cup filled with one drop from each guest. | Persuasion
 - A visiting Sun has bought every extra cure in the market. He will supply the table if seated above the widow whose land he took.
+  - I urge the widow to yield her seat for sixty lives. | Persuasion
+  - I threaten to recite the history of his landholding unless the Sun supplies everyone. | Intimidation
+  - I seat him above her for the cures and quietly reverse the dinner order. | Deception
 - A nephew too lame to stand asks to be carried for the bow. His father would rather drag him home than let the family see his legs.
+  - I carry my nephew through the bow with his legs tucked behind mine. | Athletics
+  - I persuade his father to stand beside him and share his weight with me. | Persuasion
+  - I lead a bow on one knee to spare my nephew standing alone. | Performance
 - The guests' pet toad has swallowed the purse of remedies. Its owner begs for time to coax it to spit them up before the cooks cut it open.
+  - I coax the toad to disgorge the purse into its owner's hands. | Animal Handling
+  - I talk the cooks into giving the owner until the first toast. | Persuasion
+  - I direct the cooks' cut to spare the purse and its contents. | Medicine
 
 # Turns
 ## Comb the velvet legs

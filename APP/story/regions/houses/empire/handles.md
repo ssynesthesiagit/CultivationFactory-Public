@@ -112,17 +112,41 @@ Leaves: He returns the pupil's first coat, washed and pressed, with little plum 
 The Hall of Presentations | 4 | 2
 A visiting lord expects you to present a drawn sword and make the customary cut in front of two hundred cousins. To become an Offered Hand, win his recommendation and get the sword back in its sheath without giving the family any reason to fight a duel.
 - A cousin offers his queue for the cut. He wants the hall to witness his release from a vow of service.
+  - I slice the queue cleanly at its tip and sheath the blade in one motion. | Sleight of Hand
+  - I persuade my cousin to accept a cut through the air above his queue. | Persuasion
+  - I proclaim his release in a ringing voice and cut the whole queue before the cousins. | Performance
 - The sword once rejected the visitor in public. It leaps from {name}'s hands towards him and he dares it to refuse him again.
+  - I catch the flying hilt and turn the leap into a sweeping salute. | Acrobatics
+  - I wrench the blade aside and force its point down into the sheath. | Strength
+  - I shout for the visitor to take the hilt and share the customary cut with me. | Persuasion
 - The case is an inch too short. Fang offers a longer one if {name} will put his nephew's name on the recommendation.
+  - I bargain for Fang's longer case with a separate introduction for his nephew. | Persuasion
+  - I trick Fang into lending the case for a rehearsal before the real recommendation. | Deception
+  - I threaten to repeat Fang's price before the cousins unless he lends the case freely. | Intimidation
 - The eldest cousin claims the sword owes her a duel. She bares her neck and dares {name} to make the first cut.
+  - I skim a single hair above her neck and slip the blade home. | Sleight of Hand
+  - I urge the eldest cousin to accept the visitor's salute in settlement of the debt. | Persuasion
+  - I play the sword's surrender with a kneeling cut well below her chin. | Performance
 
 ## A place among the chairs
 The Audience of Forty Years | 6 | 3
 A man drew his sword by mistake and now he has to cut something. To earn a Keeper's chair, escort him across the court and find him something to cut before tea. If a seated Keeper draws a sword to stop him, they lose forty years and the test ends.
 - A petitioner holds out a writ. Cut along the red line and the prisoner named on it goes free.
+  - I steady the writ between my fingers and guide his edge along the red line. | Sleight of Hand
+  - I persuade the petitioner to offer a blank corner and leave the prisoner bound. | Persuasion
+  - I fold the writ to hide the red line and present the fold as marked. | Deception
 - There is blood on the blade. A Keeper will swear the cut already took place if he learns who was hurt.
+  - I claim the blood as mine and usher the swordsman past the Keeper. | Deception
+  - I press the Keeper to accept the blood itself as witness enough. | Persuasion
+  - I guide the edge across my palm and show the Keeper who took the cut. | Constitution
 - The Keepers recognise the man who murdered their teacher. They are prepared to lose forty years to avenge her.
+  - I plead for judgement after tea and offer my sleeve for the cut. | Persuasion
+  - I hustle the murderer across behind my back and catch his edge on my sleeve. | Athletics
+  - I announce a condemned man's last walk and offer my palm for his final cut. | Deception
 - The blade refuses to cut anything except a white hair. Its bearer is bald and a single white hair seals each Keeper's sword.
+  - I coax a Keeper to offer the loose end of a seal without drawing. | Persuasion
+  - I guide the blade across a single seal while holding the sword firmly sheathed. | Sleight of Hand
+  - I distract the court with a deep bow as I steer his edge under a seal. | Performance
 
 # Turns
 ## Warm the camellia oil

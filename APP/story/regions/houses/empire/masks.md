@@ -111,17 +111,41 @@ Leaves: He asks the guest which of the pupil's little attentions it would like c
 The Foot Round | 6 | 2
 To become a Bed Keeper, find six beds for injured pilgrims before their cart reaches the gate. Six patients must agree to go home and reach the Receiving Chair on foot to show they can manage the journey.
 - The six who can walk promised to carry a seventh up to see the afternoon bouts. He expects to die tonight.
+  - I shoulder the seventh myself and urge the six towards the Receiving Chair. | Athletics
+  - I talk the six into making the Chair their first stop on his ride. | Persuasion
+  - I give him a ringside account of the bouts to win their release. | Performance
 - All six live behind the quarantine rope. A landlord wants a week's rent in advance for the only empty house outside it.
+  - I bargain for a week's grace against six tenants' combined rent. | Persuasion
+  - I bluff the landlord that the quarantine rope goes round empty houses next. | Deception
+  - I persuade the six to offer the landlord a week's labour in place of rent. | Persuasion
 - All six want to know their chances of falling ill again at home. The first man to ask has lost his wife to this same fever.
+  - I judge each patient's risk of relapse from the course of the fever. | Medicine
+  - I read the widower's fears and put the risk in terms he can bear. | Insight
+  - I urge all six to weigh the pilgrims' certain injuries against their own uncertain danger. | Persuasion
 - The six are ready. Their families refuse to take them back until the physician who sent them here admits the village well is fouled.
+  - I press the physician to own his mistake before the six families. | Persuasion
+  - I imitate the physician confessing what he knows about the well. | Deception
+  - I offer the families my own medical judgment on the well in his stead. | Medicine
 
 ## The shortest circuit
 Fever Fence | 8 | 3
 To earn the Cord, use a hundred paces of rope to close off houses where hot floors mean the guest fever has escaped. Keep a path to the well open or the whole village goes thirsty tonight.
 - The heat follows a party of bearers carrying the fever's own bed. They intend to cool it in the well.
+  - I wrest the bed round and drive the bearers back inside my loop. | Athletics
+  - I shout that cold water wakes the fever and rope off the bed. | Deception
+  - I talk the bearers into setting the bed down well short of the path. | Persuasion
 - The only heat comes from the stoves where the families cook for the ward. Rope them in and the patients miss supper.
+  - I distinguish stove heat from fever heat and leave the kitchens open. | Medicine
+  - I run the rope behind the stoves with room to pass supper across. | Survival
+  - I convince the cooks to carry supper out before I close the circuit. | Persuasion
 - Two streets agree to move into one house to save rope. The man whose name stands over the door wants a physician's promise that all will walk out.
+  - I appeal to the householder's pride in sheltering two streets under his name. | Persuasion
+  - I pose as a physician and solemnly guarantee every guest a safe departure. | Deception
+  - I trace a shorter circuit round both streets using their common walls. | Investigation
 - Cellar families sleep under the proposed line. They can hear the orders through the grates and begin passing their bedding out onto the well path.
+  - I heave the bedding back through the grates and rope beyond the cellars. | Strength
+  - I call down safe directions for passing bedding out inside the cordon. | Survival
+  - I persuade the families to leave their bedding below and come up inside the line. | Persuasion
 
 # Turns
 ## Let out the ties

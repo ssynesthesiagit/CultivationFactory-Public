@@ -112,17 +112,41 @@ Leaves: She takes a cutting of their scent and grows a small yellow flower which
 The Dancing Shelf | 5 | 2
 The blossom on a grove of dying trees won't last till morning without water. To become a Field Bee, show the Hive the way there by dancing and persuade half of them to carry water. Voting ends the moment the first pail leaves the shelf.
 - Another dancer is describing a much shorter path to the same trees. It goes over a coffin the family has asked to be left in peace.
+  - I dance the long way round, giving the coffin a mourner's bow. | Performance
+  - I match the shorter dance and urge the bearers to fly silently overhead. | Persuasion
+  - I work a narrow detour round the coffin into the other dancer's steps. | Performance
 - A scout bee dances the way to a fire beyond the trees. Half the water bearers want to save their homes first.
+  - I dance a single outward journey with the grove as our first watering stop. | Performance
+  - I urge half the bearers to follow each dance and divide the water equally. | Persuasion
+  - I dance the trees catching fire and the flames running on towards home. | Performance
 - The only water left is in the queen's footbath. Her keeper says she is coming down to drink for the first time in days.
+  - I dance my route beside the bath and beg the keeper for half. | Persuasion
+  - I mime a queen drinking her fill before the pails dip behind her. | Performance
+  - I claim the queen ordered her bath emptied over the blossom tonight. | Deception
 - A fruit grower offers all his water for a promise to tend his trees first. His neighbours have already lost one crop.
+  - I dance the grower's trees first and swear to tend them before their neighbours. | Performance
+  - I bargain for one pail at his trees before we water his neighbours. | Persuasion
+  - I dance two routes with equal starts while pretending both lead to his trees. | Deception
 
 ## A swarm of one's own
 The Lip | 8 | 3
 The first swarm of the rains could be washed off the cliff in the storm. To become a Swarm Bearer, carry the bees across the ravine on your shoulders and lead them into an empty coffin. Wait until they follow willingly before you shut the lid.
 - The family have brought the man who paid for the coffin to inspect it. He is well enough to sit up and object.
+  - I invite the buyer to inspect his coffin by watching the swarm settle inside. | Persuasion
+  - I carry the swarm past his face and dare him to keep objecting. | Intimidation
+  - I ease the bees into the coffin behind the inspecting family's backs. | Stealth
 - The swarm keeps flying back to feed a young queen left in the old comb. The last Swarm Bearer refuses to part with her.
+  - I coax the young queen onto my shoulder beside her nurses. | Animal Handling
+  - I invite the last Swarm Bearer to carry her alongside me. | Persuasion
+  - I slip the queen's bit of comb away under the feeding swarm. | Sleight of Hand
 - A salt train is coming over the only bridge. The mules have learnt to roll about on their backs at the first smell of honey.
+  - I hurry the swarm across ahead of the first mule's nose. | Athletics
+  - I guide the leading mule backwards off the bridge with my shoulders turned away. | Animal Handling
+  - I edge along the outside of the bridge below the mules' noses. | Acrobatics
 - The bees dance directions to another coffin. Its owner died this morning and the family have yet to say goodbye.
+  - I answer their dance with the way to the empty coffin. | Performance
+  - I beg the family to say goodbye with the swarm dancing round their dead. | Persuasion
+  - I coax the first arrivals back onto my shoulders for the journey to emptier quarters. | Animal Handling
 
 # Turns
 ## Clean the telling holes

@@ -121,9 +121,21 @@ One miner died just after his last blow with the pick, before anyone counted the
 The Dead Men's Claim | 7 | 3
 The mint has enough metal for just two more days. To dine with the partners, buy the right to dig through land belonging to the dead to reach a new seam of copper. Get the living miners to agree to the terms before dusk.
 - The dead want their children freed from the mine debts. The clerk who owns the debts will exchange them for a share of the seam.
+  - I bargain a share of the copper for every child's release before digging. | Persuasion
+  - I threaten the clerk with a closed mine unless he cancels the debts outright. | Intimidation
+  - I urge the miners to buy the children's debts together from their first earnings. | Persuasion
 - The dead will open the way only through a gallery flooded with brine. The crew demand wages for their widows before they go in.
+  - I bargain for the widows' wages in advance against the first copper out. | Persuasion
+  - I threaten the mint with idle furnaces unless the widows get paid today. | Intimidation
+  - I urge the crew to claim the first copper for their widows before entering. | Persuasion
 - The dead ask to be moved into the family tomb. The main line will surrender a vault if the new partner gives up their own burial place.
+  - I offer my burial place for the vault and ask the miners to witness. | Persuasion
+  - I plead for the dead to share my place under the family burial rites. | Religion
+  - I threaten to blame the main line for every idle pick unless they yield the vault. | Intimidation
 - The dead offer free passage one man at a time. The crew know the air will last just long enough for two men working together.
+  - I bargain for two men underground together in return for a share of copper. | Persuasion
+  - I propose sending two miners through separately to work together beyond the entrance. | Persuasion
+  - I threaten to leave the seam untouched unless the dead admit a working pair. | Intimidation
 
 # Turns
 ## Fill the lamps below

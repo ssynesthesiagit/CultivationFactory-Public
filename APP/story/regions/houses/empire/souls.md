@@ -119,9 +119,21 @@ The tide brought in a homeless ghost who gave a different name at every door. To
 The Marriage Raft | 6 | 2
 To become Keeper of a Landing, marry two ghosts on the raft and find them one room by the turn of the tide. The bride insists on a sea view. The groom will lose his berth if he stays ashore alone.
 - The bride is on the groom's papers as a household beast. The pilot will carry her for half fare if she wears a lead.
+  - I plead for the marriage vows to supersede the beast entry on his papers. | Persuasion
+  - I work the lead into a bridal knot for the half fare crossing. | Religion
+  - I present the beast entry as a sailor's pet name for his wife. | Deception
 - Both hired the same living woman to bow for them. She cannot stand on both sides of the curtain and wants another pair of knees.
+  - I kneel for the groom and match the woman's bows across the curtain. | Religion
+  - I whirl the curtain round her between bows to change the bridal side. | Acrobatics
+  - I argue for one common bow to bind the couple as a single household. | Persuasion
 - The bride sees the rock where her first husband drowned her. She demands his arrest before she will take her vows.
+  - I conduct a formal arrest in effigy at the sight of the drowning rock. | Religion
+  - I convince her to take the groom as witness against her first husband by marrying now. | Persuasion
+  - I announce her first husband's arrest in my most official voice. | Deception
 - The groom's family have brought the promised room in a jar. The bride fits through the neck but the groom gets stuck.
+  - I chip the neck away by degrees to leave a broad sea window. | Sleight of Hand
+  - I twist the groom sideways and push his shoulders through together. | Strength
+  - I persuade the couple to take the raft itself as their open seaside room. | Persuasion
 
 # Turns
 ## Fan the names dry

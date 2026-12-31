@@ -113,17 +113,41 @@ Leaves: She takes them out on a still morning and walks the whole length of the 
 The Winter Pens | 5 | 2
 To earn a Rider's clasp, bring a family and its sheep through a gate barely wide enough for a horse before the snow closes the road. Count the sheep aloud for the men who collect the toll.
 - Half the sheep wear a widow's brand. The toll man counts her as a rider's weather wife. She has a Tuoba marriage hide.
+  - I read the marriage hide aloud between counts to establish the widow's standing. | History
+  - I urge the toll man to count her branded half as a married woman's flock. | Persuasion
+  - I turn the branded flanks away from him as I call one running count. | Animal Handling
 - The shepherd has sewn an army banner into his coat. The toll men will take the flock for the army if they see the colours.
+  - I tuck the colours under his collar while counting the flock through. | Sleight of Hand
+  - I keep the shepherd behind my back and out of sight throughout the count. | Stealth
+  - I pass the sewn colours off as spoils from a defeated army. | Deception
 - The toll men want a lamb in ten instead of one in fifty. Their captain has stopped sending them meat.
+  - I bargain for the old rate in return for carrying their complaint to the captain. | Persuasion
+  - I call every tenth lamb louder and drive the toll animals aside. | Animal Handling
+  - I threaten to report the extra lambs as stolen army meat. | Intimidation
 - A wolf has come through among the ewes. The youngest shepherd calls it by name and stands between it and the pack.
+  - I call the wolf by its name and heel it past the gate. | Animal Handling
+  - I lift the youngest clear and wrestle the wolf away from the ewes. | Athletics
+  - I persuade the shepherd to lead his friend through separately after my count. | Persuasion
 
 ## The right to water
 The Hall of the Great Tent | 6 | 2
 Two camps need to water their horses at the same well tonight. Earn a seat in the tent by getting an agreement to share it written down and laid on the drum. Both chiefs have brought their daughters to seal the bargain in marriage.
 - The daughters married each other last winter. They want their own camp and a third share of the water written into the treaty.
+  - I plead for three equal shares on the strength of last winter's marriage. | Persuasion
+  - I slip a third watering turn into the written terms beneath the marriage pledge. | Sleight of Hand
+  - I invoke the wedding vows to bind both camps to water the new household. | Religion
 - One chief has filled the well with stones to keep an army out. He needs the other camp's men to help clear it.
+  - I broker first drink for the camp that lends its men to clear the well. | Persuasion
+  - I threaten to name the chief who stopped the well unless he pledges equal turns. | Intimidation
+  - I pass the stones off as a joint defence and call for shared labour and water. | Deception
 - The well lies south of the wall since the last rebuilding. Its keeper will let the horses through if both chiefs surrender their bows.
+  - I bargain for the keeper to hold both bows only until the horses leave. | Persuasion
+  - I argue for passage from the course of the wall before the rebuilding. | History
+  - I bluff the keeper that both chiefs have already surrendered their bows at the wall. | Deception
 - One daughter has taken service in the levy. Her captain wants twenty gold to release her and will seize the horses in payment.
+  - I propose a marriage under arms with the daughter still serving her captain. | Persuasion
+  - I threaten the captain with both camps' anger if he touches the treaty horses. | Intimidation
+  - I pass the watering muster off as levy duty to keep her in service. | Deception
 
 # Turns
 ## Divide the first meat
