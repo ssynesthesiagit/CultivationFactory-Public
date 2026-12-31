@@ -160,9 +160,21 @@ def _search_step(engine, viewer, candidates, policy, hostiles, recent, *, sighti
     careful = any(word in ' '.join(policy.role).lower() for word in ('defen', 'stealth', 'guard', 'skirmish'))
     # Terrain distances back from the goal give a route around walls rather than a straight line pull.
     remaining = _distances(goal, lambda a, b: step_legal(b, a), distance)
+    from .falling import cushion, settings, supported
+    def risk(c):
+        if c.metadata.get("movement_mode") != "jump_down" or settings(viewer)[1]:
+            return 0
+        p = c.destination
+        depth = next(((z-h)*5 for h in range(z-1, -1, -1) if supported(engine, viewer, p.model_copy(update={"z": h}))),
+                     z*5 + grid.drop_at(p, footprint))
+        # Cushion consumes the climbing allowance on landing, never while planning.
+        ignored, less = cushion(engine, viewer.model_copy(update={"turn_flags": viewer.turn_flags.copy()}), depth)
+        harm = max(0, 3.5 * min(20, (depth-ignored)//10) - less)
+        return harm * (viewer.speed_ft / 5) / max(1, viewer.current_hp + viewer.temporary_hp)
+
     def rank(c):
         cell = (c.destination.x, c.destination.y)
-        return (remaining.get(cell, len(distance)), -int(careful and cell in grid.cover), c.movement_cost_ft, c.candidate_id)
+        return (remaining.get(cell, len(distance)) + risk(c), -int(careful and cell in grid.cover), c.movement_cost_ft, c.candidate_id)
     best, here = min(rows, key=rank, default=None), remaining.get(start, 0)
     if best and remaining.get((best.destination.x, best.destination.y), len(distance)) < here:
         return best
@@ -171,7 +183,7 @@ def _search_step(engine, viewer, candidates, policy, hostiles, recent, *, sighti
         return shut
     # Public routes cannot predict an occupied passage or a temporary movement restriction: go and look from
     # elsewhere, at the end of the walk that leads farthest from here.
-    return min(rows, key=lambda c: (-max(abs(c.destination.x-start[0]), abs(c.destination.y-start[1])), c.candidate_id))
+    return min(rows, key=lambda c: (risk(c) - max(abs(c.destination.x-start[0]), abs(c.destination.y-start[1])), c.candidate_id))
 
 
 def paces_in_contact(*, can_act: bool, hostiles, before_ft, after_ft,

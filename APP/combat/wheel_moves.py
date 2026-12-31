@@ -141,6 +141,8 @@ def prices(engine, actor, source, costs):
 
 def payment(engine, actor, name, options, *, reaction=False, attack=False):
     from .control_modes import ai_controlled
+    if not reaction and len(options) == 1:
+        return next(iter(options))
     if ai_controlled(engine, actor):
         return "blood" if attack or "points" not in options else "points"
     choice = pick(engine, actor, "move_price", name, list(options), labels=options, subject=actor,
