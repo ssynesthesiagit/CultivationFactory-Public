@@ -163,3 +163,41 @@ def test_powder_hits_friends_too_but_only_glass_damages_and_lights():
         assert can_see(e, foe, me) == (i == 8) and can_see(e, foe, ally) == (i == 8)
         assert e._has_condition(foe, LIGHT) == (i == 9)
         assert hp - foe.current_hp == (12 if i == 9 else 0)
+
+
+def test_seek_before_walking_then_strike_the_new_square():
+    from combat.daoheart.controller import DaoheartController
+    from combat.tactics import TacticsController
+    from tests.test_sol175_search import context
+
+    for player in (TacticsController(), DaoheartController()):
+        e, me, _, foe = fight(1)
+        hide(e, foe, "invisible")
+        foe.position = foe.position.model_copy(update={"y": 5})
+        before = context(e)
+        assert before.search_move_candidate_id
+        cast = player.choose_primary_action(before).intent
+        assert next(c.display_name for c in before.legal_candidates if c.candidate_id == cast.candidate_id) == "Clap in the Dark"
+        e.execute_intent(cast)
+        after = context(e)
+        assert personal_target(e, me, foe).position == foe.position
+        strike = player.choose_primary_action(after).intent
+        assert FOE in strike.target_ids
+        e.execute_intent(strike)
+        assert any(event.event_type == "ATTACK_ROLLED" and FOE in event.target_ids for event in e.events)
+
+
+def test_no_search_when_a_living_enemy_is_already_located():
+    from combat.daoheart.controller import DaoheartController
+    from combat.tactics import TacticsController
+    from tests.test_sol175_search import context
+
+    e, me, _, foe = fight(1)
+    e._apply_condition(me, senses.SENSE, "test:eyes", ME, expires_on="UNTIL_REMOVED",
+                       data={"sense": "blindsight", "range_ft": 10})
+    assert located(e, me, foe)
+    ctx = context(e)
+    art = next(c for c in ctx.legal_candidates if c.display_name == "Clap in the Dark")
+    for player in (TacticsController(), DaoheartController()):
+        scores = player.choose_primary_action(ctx).record.scored_alternatives
+        assert next(s.total for s in scores if s.candidate_id == art.candidate_id) <= 0

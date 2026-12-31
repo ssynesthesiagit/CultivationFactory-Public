@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from ..ai_worth import opportunity
 from ..ai_tactics import damage_factor
 from .bearing import preference
 from .discipline import expression
@@ -265,6 +266,8 @@ def technique(turn, c):
         parts["repeated_setting"] = -4000
         return result
     parts["cost"] = -cost(turn, prices)
+    if opportunity(turn.ctx, turn.me, info, c, parts):
+        return result
     if facts.get("self_harm"):
         parts["own_harm"] = -870 * max(1, facts.get("self_expected_damage") or 0) / turn.hp
     if "readied" in info:

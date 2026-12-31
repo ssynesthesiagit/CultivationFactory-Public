@@ -580,7 +580,7 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
             return f"{who} takes {amount} damage{_tail(when)}"
         from .typed_executor import static_formula
 
-        if formula and formula not in _FORMULAS and (value := static_formula(formula, typed.get("numbers") or {})[0]):
+        if formula and formula != "none" and (value := static_formula(formula, typed.get("numbers") or {})[0]) is not None:
             return f"{who} takes {value} {types} damage{_tail(when)}".replace("  ", " ")
         if formula and formula != "none":
             base = f"{who} takes damage equal to {_FORMULAS.get(formula, _words(formula))}"
@@ -661,9 +661,7 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
         levels = int(effect.get("amount") or 1)
         return f"{who} gains {levels} level{'s' if levels != 1 else ''} of Exhaustion"
     if kind == "temp_hp":
-        formula = str(effect.get("formula") or "")
-        amount = ("equal to your Proficiency Bonus" if formula == "pb" and not effect.get("flat")
-                  else _amount(effect, typed))
+        amount = _amount(effect, typed)
         if not amount:
             return ""
         return f"{who} gains " + (f"Temporary Hit Points {amount}" if amount.startswith("equal") else f"{amount} Temporary Hit Points") + _tail(when)
@@ -725,7 +723,8 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
             when = "against that attack" if typed.get("trigger") else "against the next attack until the start of your next turn"
         return f"{who} gains {amount:+d} AC {when}" if amount and when else ""
     if kind in ("advantage", "disadvantage"):
-        rolls = str(effect.get("on") or "").strip().rstrip(".")
+        from .roll_mode_semantics import roll_words
+        rolls = roll_words(effect).strip().rstrip(".") if effect.get("on") else ""
         if (effect.get("roll_target") or {}).get("kind") == "incoming_attack":
             return f"{'the next attack' if effect.get('shared_next_attack') else 'each attack'} against {who[:1].lower()}{who[1:]} has {kind.capitalize()}{_tail(when)}"
         moment = str(effect.get("roll")).startswith("triggering") or typed.get("forged_from") and (rolls.startswith(("this ", "triggering")) or not (effect.get("roll_target") or {}).get("kind"))
@@ -883,7 +882,7 @@ def _delivery(row: dict[str, Any], typed: dict[str, Any]) -> list[str]:
         if effect.get("type") == "save":
             lines.append(_save_outcome(effect, typed, who="Each creature affected") + ".")
         elif effect.get("type") == "extra_targets":
-            lines.append(f"The same on {effect['count']} more {'ally' if effect.get('who') == 'ally' else 'foe'} within its range." if _again(effect, effects)
+            lines.append(f"Repeat the technique on {effect['count']} more {'ally' if effect.get('who') == 'ally' else 'foe'} within its range." if _again(effect, effects)
                          else _others(effect, typed) + ".")
     from .forged import _walk
 
@@ -966,7 +965,7 @@ def _cost_line(row: dict[str, Any]) -> str:
             continue
         amount = int(amount or 0)
         if amount:
-            parts.append(f"{amount} {resource_name(str(resource))}")
+            parts.append(f"{amount} {resource_name(str(resource), amount)}")
     return f"Cost: {', '.join(parts)}." if parts else "Cost: none."
 
 

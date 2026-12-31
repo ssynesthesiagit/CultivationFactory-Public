@@ -8,6 +8,7 @@ from ..ai_tactics import damage_factor
 from .exchange import cost, estimate, value
 from .replies import reply, shared_loss
 from ..walk_features import movement_features
+from ..ai_worth import fleeting_aim
 
 
 class Ground:
@@ -130,6 +131,8 @@ class Ground:
                 if self.weapons and info.get("throws"):
                     worth -= self.weapons.sacrifice(info, hit)
                 if feet <= limit and self.ready[slot]:
+                    if t in turn.ctx.tactics.get("unseen", ()) and not info.get("needs_sight"):
+                        worth += fleeting_aim(turn.me, info)
                     if slot == "ACTION":
                         main = max(main, worth)
                     else:
@@ -251,7 +254,7 @@ class Ground:
             path["advance"] = path.get("advance", 0.) * .25
         path["initiative"] = (1.1 if not turn.log.waiting else .48) * change
 
-    def counterplay(self, p, nearest, next_turn, later, path, spent):
+    def counterplay(self, p, next_turn, later, path, spent):
         """Change the range after a strike if we can deny a reply without losing our own.
 
         Estimate the next approach from visible movement and actual contacts.
@@ -261,7 +264,7 @@ class Ground:
         turn = self.turn
         if not spent or turn.log.waiting >= 2 or path.get("hazard") or path.get("risk"):
             return
-        if self.offered or nearest <= self.near or not later or next_turn < max(12, .80 * later):
+        if self.offered or not later or next_turn < max(12, .80 * later):
             return
         if not any(turn.actions.get(k, {}).get("attack") for k in turn.log.used):
             return
@@ -282,9 +285,9 @@ class Ground:
                     opened += mass
                 elif after <= limit < now:
                     danger += mass
-        improvement = min(1.2, opened) - 1.2 * danger
-        if improvement > 0 and nearest > 35:
-            # Prefer a concrete crossing to a token step in open ground.
+        # A step can deny several replies even if the closest foe stays in reach.
+        improvement = opened - 1.2 * danger
+        if improvement > 0:
             path["withdraw"] = max(path.get("withdraw", 0),
                                    (105 + min(92, later * .50)) * improvement * turn.dao.guard)
         elif improvement < 0:
@@ -400,7 +403,7 @@ class Ground:
                 path["flank"] = 1.18 * flank + 12
         if turn.level == 5:
             self.opening_step(p, path, distance, nearest)
-            self.counterplay(p, nearest, next_turn, later, path, spent)
+            self.counterplay(p, next_turn, later, path, spent)
             if (spent and nearest <= 35 and distance <= 35 and not (frame and frame.harms)
                     and not any(path.get(k, 0) > 0 for k in ("escape", "withdraw", "flank", "reach", "spread"))):
                 # Don't bounce in and out of contact for small differences

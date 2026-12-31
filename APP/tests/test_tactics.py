@@ -916,3 +916,17 @@ def test_mixed_fight_dispatches_both_players_and_preserves_effort_on_rematch(tmp
                                            computer_players={l: "tactics", r: "daoheart"}, computer_skill={r: 2})
     assert manual["metadata"]["computer_players"] == {l: "tactics", r: "daoheart"}
     assert manual["metadata"]["computer_skill"] == {l: 4, r: 2}
+
+
+def test_passage_needs_enough_travel_to_reach_a_free_square_beyond_the_blocker():
+    from tests.h1_support import duel, ME, FOE as blocker
+    from tests.test_sol175_search import context
+
+    engine = duel("ATHLETICS_BASE_ATHLETIC_TRAINING")
+    engine.grid.blocked = frozenset((x, y) for x in range(engine.grid.width) for y in (5, 7))
+    for feet, reachable in ((5, False), (15, True)):
+        engine.state.actors[ME].movement_remaining_ft = feet
+        ctx = context(engine)
+        tumble = next(c for c in ctx.legal_candidates if c.display_name.endswith(": Tumble"))
+        assert (blocker in ctx.tactics["actions"][tumble.source_definition_id]["crossings"]) == reachable
+        assert (technique(Turn(ctx, 5), tumble).total > 0) == reachable

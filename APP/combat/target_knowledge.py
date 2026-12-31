@@ -14,7 +14,7 @@ from typing import Any
 from . import senses
 from .candidate_knowledge import active, perceived_ids, target_allowed
 from .gate2_runtime_models import Position
-from .read_queries import pure, memo, invariant_query, read_frame
+from .read_queries import pure, invariant_query, read_frame, shared_query
 from .shot_geometry import sight_action
 from .space import point
 from .stealth import hidden
@@ -52,10 +52,10 @@ def can_see(engine: Any, viewer: Any, target: Any) -> bool:
     # a route query projects one creature object across many positions inside
     # one read-only frame. Retain the queried objects too, so a short-lived
     # projected actor's identity cannot be recycled for another footprint.
-    return memo(engine, ('can_see', permitted, id(viewer), point(viewer.position),
-                         id(target), point(target.position), sight_action(engine, viewer)),
-                lambda: (viewer, target, viewer.entity_id == target.entity_id or
-                         senses.perceives(engine, viewer, target, locate_concealed=True)))[2]
+    key = ('can_see', permitted, id(viewer), point(viewer.position),
+           id(target), point(target.position), sight_action(engine, viewer))
+    return shared_query(engine, key, lambda: (viewer, target, viewer.entity_id == target.entity_id or
+                        senses.perceives(engine, viewer, target, locate_concealed=True)))[2]
 
 
 @pure
@@ -366,14 +366,15 @@ def recent_events(engine: Any, viewer: Any, events: Any) -> tuple[dict, ...]:
             continue
         if restricted and (event.actor_id in unknown_ids or unknown_ids.intersection(event.target_ids)):
             continue
-        document = event.model_dump(mode='json')
         if event.event_type == 'MOVEMENT_COMMITTED' and viewer.team_id not in event.payload.get('observed_by', []):
             continue
         if event.actor_id in concealed_ids:
             continue
-        document['payload'] = {key: value for key, value in document['payload'].items()
-                               if not key.startswith('gate3_') and key not in
-                               OBSERVATION_RECEIPT_KEYS | _PRIVATE_RECEIPT_FIELDS}
+        # Leave the reducer snapshots out before serialization. They can
+        # contain a whole fighter and the controller never receives them.
+        omitted = OBSERVATION_RECEIPT_KEYS | _PRIVATE_RECEIPT_FIELDS | {
+            key for key in event.payload if key.startswith('gate3_')}
+        document = event.model_dump(mode='json', exclude={'payload': omitted})
         referenced = payload_actor_ids(document['payload'], opponent_ids) if restricted else set()
         if unknown_ids.intersection(referenced):
             continue

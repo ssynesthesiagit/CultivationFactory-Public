@@ -1,6 +1,7 @@
 """The Spirit Awakening Path's features in a fight: one test per shared rule they run on.
 Each: what the printed text gives when its condition holds, and nothing when it does not."""
 from combat import typed_executor, zones
+from combat.source_expressions import can_dispel
 from combat.typed_executor import mark_condition_id
 from tests.foundation_fight import *
 
@@ -110,6 +111,7 @@ def test_domain():
             press(f, "Domain Manifestation")
             zone = next(z for z in f.e.state.zones.values() if z.active)
             assert (zone.radius_cells, points - f.me.resources["resource:core.resonance"]) == (cells, price), cl
+            assert not can_dispel(f.e, {"source_cl": 14}, zone) and can_dispel(f.e, {"source_cl": cl}, zone)  # a lower Realm cannot undo it
         spike(f)
         for _ in range(8):
             use(f.e, "End turn", None, actor_id=f.e.deciding_actor().entity_id)

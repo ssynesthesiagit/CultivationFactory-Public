@@ -459,14 +459,38 @@ def long_rest(row):
     return "long rest" in str(row.get("use_limit")).lower().replace("_", " ")
 
 
+def _crossings(engine, actor, foes, candidates):
+    """Only buy passage if a walk through the creature opens a new destination."""
+    from . import creature_passage, motion, movement_costs, posture, voluntary_movement
+    stops = {c.destination for c in candidates if c.kind == "MOVE"}
+    budget = actor.movement_remaining_ft // engine._drag_multiplier(actor)
+    for foe in foes:
+        if _distance(actor.position, foe.position) + 5 > budget or not engine._effective_speed(actor):
+            continue
+        occupied, ends, slow, _ = creature_passage.geometry(engine, actor, observed=True)
+        through = set(engine._actor_cells(foe))
+        paths = engine.grid.reachable(actor.position, movement_ft=budget, footprint=engine._walking_footprint(actor),
+            occupied_cells=occupied - through, end_blocked_cells=ends | through,
+            difficult_cells=engine._hostile_difficult_cells(actor) | slow | (set() if motion.ignores_difficult(engine, actor) else through),
+            extra_step_cost_ft=movement_costs.surcharge(engine, actor), extra_step_multiplier=posture.walking_extra(engine, actor),
+            edge_surcharge=movement_costs.walk_edge_surcharge(engine, actor), edge_allowed=voluntary_movement.edge_predicate(engine, actor))
+        if any(p not in stops and foe.position in path for p, (path, _) in paths.items()):
+            yield foe.entity_id
+
+
 def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=None):
     """Own-sheet and current cover receipt, using only the projected known roster."""
     from .gate2_engine import ac_now
+    from creation.menus import finds
     from .stealth import foes as enemies, veil
     from .target_knowledge import can_see, located, needs_sight
     foes = [a for a in known_actors if a.active and relation(engine, actor, a) == ENEMY
             and located(engine, actor, engine.state.actors[a.entity_id])]
+    missing = [a for a in own_frame.creatures if a.relation == ENEMY and a.mode == "LAST_OBSERVED"] if own_frame else []
     guesses = [] if foes else _remembered_guesses(engine, actor, known_actors, own_frame)
+    reported = [a.entity_id for a in missing if engine.events[a.observed_sequence - 1].event_type == "TARGETS_OBSERVED"
+                and not any(e.actor_id == actor.entity_id and e.event_type == "INTENT_ACCEPTED"
+                            for e in engine.events[a.observed_sequence:])]
     nearest = min(foes, key=lambda a: (_distance(actor.position, a.position), a.entity_id), default=None)
     # Cover is a geometric estimate, not knowledge of an opponent's hidden weapon list.
     cover = engine.grid.cover_bonus(nearest.position, actor.position) if nearest else 0
@@ -560,6 +584,11 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                 **({"harms_friend": True} if aid in friendly and action.target_kind != "SELF" and not typed.get("area") and (
                     _works_against(typed["effects"]) if effects else strike) else {}),
             }
+            if aid in offered and effects and finds(typed["effects"]):
+                near = any(_distance(actor.position, a.position) <= max(30, actions[aid]["range"]) for a in missing)
+                actions[aid]["locate"] = (.5 if near else .25) * (.5 if "save" in kinds else 1.) if missing or not foes else 0.
+            if aid in offered and any(e.get("type") == "creature_passage" and e.get("requires_mark") for e in effects):
+                actions[aid]["crossings"] = list(_crossings(engine, actor, foes, candidates))
             if aid in offered and "extra_targets" in kinds and action.target_kind == "HOSTILE_ENTITY" and damage:
                 aimed = {key for c in candidates if c.source_definition_id == aid for key in c.target_ids}
                 if jumps := _jumps(engine, actor, action, effects, foes, aimed):
@@ -624,7 +653,7 @@ def owned_profile(engine, actor, known_actors=(), candidates=(), *, own_frame=No
                                 for e in row.get("effects", ()) if e.get("type") == "gain_resource" and e.get("flat", 0) >= actor.resource_maximums.get(e["resource_id"], 1)}),
             "actions": actions, "maximums": dict(actor.resource_maximums),
             "active_sources": sorted(active), "current_cover": int(cover),
-            "guesses": guesses,
+            "guesses": guesses, "reported": reported,
             "lost_from": _lost_from(engine, actor, [engine.state.actors[a.entity_id] for a in foes], candidates),
             "unseen": [a.entity_id for a in foes if not can_see(engine, actor, engine.state.actors[a.entity_id])],
             # How hurt and how well guarded a foe in sight looks: life left (none once it is down), most life, Armor Class.

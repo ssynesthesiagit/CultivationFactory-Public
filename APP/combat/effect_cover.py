@@ -477,7 +477,7 @@ def wall_actions(info: dict[str, Any]) -> list[Any] | None:
         source_definition_id=f"action:typed.{info['short']}.wall_attack", display_name="Attack a wall section", owner_id=info["actor_id"],
         economy=EconomyKind.ACTION, resolution_kind="TYPED", target_kind="CELL", range_ft=reach,
         parameters={"typed": {"effects": [{"type": "wall_attack", "attack_kind": attack.get("attack_kind"), "count": int(attack.get("count") or 1),
-                                           "evidence": f"Attack one 5-foot section of a solid wall with {name} (its AC and hit points are its text's)."}],
+                                           "evidence": f"Attack one 5-foot section of a solid wall with {name}. Use the AC and hit points listed for the wall."}],
                               # Typed range is projectile delivery; catalog range also stores melee reach.
                               "object_melee": typed.get("range_ft") is None, "object_weapon_group": group,
                               "object_weapon": dict(typed.get("weapon") or {}), "object_weapon_source": source, "mundane": typed.get("mundane"), "numbers": dict(typed.get("numbers") or {}),

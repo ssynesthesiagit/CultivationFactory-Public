@@ -795,6 +795,12 @@ def batch_rows(engine: Any, actor_id: str, sources: list[str]) -> list[dict]:
     return [row for entry in out.get(actor_id, []) for row in entry.get("modifiers", [])]
 
 
+def _modifier_controls(catalog):
+    return [(action, [(group, fields(group), description(group)) for group in modifiers])
+            for action in catalog.values()
+            if (modifiers := controls(action.source_definition_id, action.parameters.get("typed") or {}))]
+
+
 def presentation(menu: dict | None, engine: Any, out: dict, *, families: set[str] | None = None) -> None:
     """Add modifier rows/selectors to the existing Darkness Options transport."""
     # Old fights still issue the original candidates. Keep them out of the action bar.
@@ -802,20 +808,18 @@ def presentation(menu: dict | None, engine: Any, out: dict, *, families: set[str
         source = group["source_definition_id"]
         if ".rider." in source:
             group["shape"] = source.partition(".rider.")[0]
-    for action in engine.action_catalog.values():
-        typed = action.parameters.get("typed") or {}
+    from .catalog_queries import catalog_fact
+    for action, modifiers in catalog_fact(engine, "modifier_controls", _modifier_controls):
         item = source = action.source_definition_id
-        modifiers = controls(item, typed)
-        if not modifiers or (families is not None and item not in families):
+        if families is not None and item not in families:
             continue
         actor = engine.state.actors.get(action.owner_id)
         if actor is None or not _shared_setting_available(engine, actor, action):
             continue
         if action.parameters.get("requires_held_weapon") and source not in _possessed_families(engine, actor):
             continue  # A borrowed action names one exact physical weapon, as before.
-        for modifier in modifiers:
+        for modifier, values, text in modifiers:
             prefix = stem(item, modifier["id"])
-            values = fields(modifier)
             def button(field, value):
                 source = f"{prefix}.{field}.{value}"
                 live = menu and menu.get("manual") and menu["actor_id"] == action.owner_id
@@ -856,5 +860,4 @@ def presentation(menu: dict | None, engine: Any, out: dict, *, families: set[str
                                       "all_options": all_options, "allowed_by_effect": allowed})
             entry.setdefault("modifiers", []).append({"name": modifier["name"], "on": bool(saved["on"]), "selectors": selectors,
                 **button("on", "toggle"),
-                "description": description(modifier),
-                "cost": " or ".join(price(p) for p in payment_choices(modifier).values())})
+                "description": text, "cost": " or ".join(values["payment"][k] for k in values["payment"] if k != "ask")})

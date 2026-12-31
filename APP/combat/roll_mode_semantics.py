@@ -58,7 +58,7 @@ def require_roll_target(effect, source_id=None):
 def roll_words(effect):
     """The roll an Advantage or Disadvantage row changes, for its label: the printed words, else what the row names."""
     if effect.get("on"):
-        return effect["on"]
+        return effect["on"].removeprefix(f"{effect['type'].title()} on ")
     roll = effect["roll_target"]
     once = roll.get("next") or roll.get("first")
     names = {"STR": "Strength", "DEX": "Dexterity", "CON": "Constitution", "INT": "Intelligence", "WIS": "Wisdom", "CHA": "Charisma"}

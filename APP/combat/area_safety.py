@@ -139,21 +139,21 @@ def _preview(engine, actor, action, destination, *, actors=None, foes_only=False
     def direct():
         effects = typed.get('effects')
         choice = next((row for row in rows(effects) if row.get('type') == 'rider_choose_area_recipients'), None)
-        return _risk(ctx, effects), choice
+        spec = typed.get('zone_spec')
+        if spec and spec.get("shapes"):
+            # Runtime pays activation costs before it chooses affordable shaping.
+            funded = actor.model_copy(update={'resources': dict(actor.resources)})
+            for resource, cost in action.costs:
+                funded.resources[resource] = funded.resources.get(resource, 0) - int(cost)
+            spec, _ = zones.shaped_spec(engine, funded, spec)
+        # A second field can carry its own centre, recipients and turn-start effects.
+        fields = [row["zone_spec"] for row in typed.get("effects", ()) if row.get("type") == "zone" and row.get("zone_spec")]
+        if spec:
+            fields.append(spec)
+        return _risk(ctx, effects), choice, fields
 
-    direct_risk, choice = invariant_query(engine, key, direct, refs=(action, actor, *targets))
+    direct_risk, choice, fields = invariant_query(engine, key, direct, refs=(action, actor, *targets))
     risk = dict(direct_risk)
-    spec = typed.get('zone_spec')
-    if spec and spec.get("shapes"):
-        # Runtime pays activation costs before it chooses affordable shaping.
-        funded = actor.model_copy(update={'resources': dict(actor.resources)})
-        for resource, cost in action.costs:
-            funded.resources[resource] = funded.resources.get(resource, 0) - int(cost)
-        spec, _ = zones.shaped_spec(engine, funded, spec)
-    # A second field can carry its own centre, recipients and turn-start effects.
-    fields = [row["zone_spec"] for row in typed.get("effects", ()) if row.get("type") == "zone" and row.get("zone_spec")]
-    if spec:
-        fields.append(spec)
     for spec in fields:
         if not (spec.get("triggers") or spec.get("move_through")):
             continue

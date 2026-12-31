@@ -90,11 +90,6 @@ def _possible_hits(engine, actor, action, sample):
 
 def squares(grid, intent, levels):
     """The chosen square, a sample, or rows in map order until the menu finds a witness."""
-    from .area_knowledge import needs_sight
-    from .read_queries import shared_query
-    from .senses import perceives_cell
-    from .targeting import line_of_effect
-
     asked, bound = _SQUARES.get(), _RANGE.get()
     if intent is None and asked is not None:
         sample = [position for position in asked if position.z in levels]
@@ -107,17 +102,18 @@ def squares(grid, intent, levels):
     engine, actor, action = bound
     volume = engine._effect_volume(actor)
     xs, ys = _bounds(grid, volume, action)
-    # Point origins needing sight share the same clear, visible squares. Work row by row
-    # so a menu that finds a witness near the start never has to scan the rest of the map.
-    seen = needs_sight(engine, action)
-    key = ('aim_row', id(grid), id(actor), _spot(actor.position), frozenset(volume), xs, tuple(levels), seen)
-
-    def row(y):
-        points = (Position(x=x, y=y, z=z) for x in xs for z in levels)
-        return tuple(p for p in points if not seen or (
-            line_of_effect(engine, actor, destination=p) and perceives_cell(engine, actor, p)))
-
-    return (p for y in ys for p in shared_query(engine, (key, y), lambda: row(y), refs=(grid, actor)))
+    if _QUERY.get():
+        if action.parameters.get('object_area') and not engine.state.objects:
+            return ()
+        ground = ((action.parameters.get('typed') or {}).get('area') or {}).get('on_own')
+        if ground and action.radius_ft is not None:
+            from .zones import owned
+            # Only the columns of the caster's field can witness this menu.
+            columns = {(c.y, c.x) for zone in owned(engine, actor, ground) for c in zone.affected_cells}
+            return (Position(x=x, y=y, z=z) for y, x in sorted(columns) if x in xs and y in ys for z in levels)
+    # The native loop already checks sight and line of effect. A menu often
+    # stops at its first legal square, so never probe the rest of its row.
+    return (Position(x=x, y=y, z=z) for y in ys for x in xs for z in levels)
 
 
 @contextmanager
@@ -331,10 +327,12 @@ def search(engine, root, context, *, budget=None, held=None):
     def probe(points, *, bounded=True):
         """Score the squares not looked at yet; the squares of a bounded look are weighed while the budget lasts."""
         points = [p for p in points if 0 <= p.x < width and 0 <= p.y < height]
-        new = [p for p in points if _spot(p) not in seen and p.x in xs and p.y in ys]
         bounded = bounded and budget is not None
-        if bounded and scored and not budget.open():
-            return
+        # Once a score exists, the remaining checkpoints bound the exact
+        # prefix we can inspect, including repeats and out-of-range aims.
+        if bounded and scored:
+            points = points[:budget.left]
+        new = [p for p in points if _spot(p) not in seen and p.x in xs and p.y in ys]
         rows = _rows_at(engine, root, new, held)
         for point in points:
             if bounded and scored and not budget.step():

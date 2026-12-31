@@ -51,6 +51,22 @@ def test_ashfall_leaves_ash_terrain_that_ends_with_its_concentration():
     assert not zones.typed_zones(engine)
 
 
+def test_group_healing_estimate_counts_only_allies_inside_the_area():
+    from combat.support_estimates import recovery
+
+    engine = _engine()
+    _cast(engine, "Ashfall", Position(x=13, y=6))
+    owner, ally = engine.state.actors[OWNER], engine.state.actors[FOE]
+    ally.team_id = owner.team_id
+    ally.current_hp = ally.maximum_hp - 8
+    row = {"type": "extra_targets", "who": "ally", "count": "any", "range_ft": None, "requires_state": "inside Ashfall",
+           "effects": [{"type": "healing", "applies_to": "target", "flat": 5}]}
+    action = next(a for a in engine.action_catalog.values() if a.display_name == "Ashfall")
+    aid = action.model_copy(update={"parameters": {"typed": {"effects": [row], "numbers": {}}}})
+    candidate = next(c for c in engine.legal_candidates() if c.kind == "END_TURN")
+    assert recovery(engine, owner, candidate, aid) == [{"target_id": FOE, "healing_hp": 5, "temporary_hp": 0}]
+
+
 def test_a_foe_entering_or_starting_its_turn_inside_meets_soot_in_the_lungs_once_a_turn():
     engine = _engine()
     _cast(engine, "Ashfall + Soot in the Lungs", Position(x=13, y=6))

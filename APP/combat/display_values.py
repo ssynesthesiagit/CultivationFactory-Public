@@ -25,6 +25,8 @@ def display_formula_value(name: str | None, numbers: dict[str, Any], *,
     number combat rolls rather than the key-ability fallback.
     """
     from .typed_executor import static_formula
+    if name and name.startswith("self_mod_") and name.removeprefix("self_mod_").upper() in numbers.get("ability_mods", {}):
+        return numbers["ability_mods"][name.removeprefix("self_mod_").upper()]
     value, _rest = static_formula(name, numbers, attack_ability_modifier=attack_ability_modifier)
     if value is not None:
         return value

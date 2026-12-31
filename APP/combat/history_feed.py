@@ -656,7 +656,7 @@ def format_history_feed(
             data = payload["data"]
             if data.get("hidden"):
                 continue
-            summary = f"{targets or actor}: {data['label']}." if data.get("label") else f"{source} updated {data.get('name') or condition_label(payload['condition_id'])} on {targets or actor}."
+            summary = f"{targets or actor}: {data['label'].rstrip('.')}." if data.get("label") else f"{source} updated {data.get('name') or condition_label(payload['condition_id'])} on {targets or actor}."
         elif event_type == "ATTACK_CRITICAL_RESOLVED":
             outcome = "a critical hit" if payload["critical"] else "a normal hit"
             summary = f"{actor}'s attack against {targets} was {outcome}."
@@ -679,9 +679,9 @@ def format_history_feed(
             elif not (data.get("name") or data.get("label")) and not printed_name(named) and not str(condition_id or "").endswith(_CARRY + _STEALTH):
                 condition_line = f"{_name(record.get('source_definition_id'), definition_names) if record else source} no longer affects {targets or actor}"
                 summary = condition_line + "."
-            elif mark:
+            elif mark and printed_name(mark):
                 condition_name = mark if mark.casefold().endswith("mark") else f"{mark} mark"
-                summary = f"The {mark} was removed from {targets or actor}."
+                summary = f"The {condition_name} was removed from {targets or actor}."
             elif str(condition_id or "").endswith(_CARRY):
                 condition_line = summary = _carry_line(condition_id, False, targets or actor, source, data)
             elif str(condition_id or "").endswith(_STEALTH):
@@ -878,7 +878,8 @@ def format_history_feed(
             summary = f"{actor}'s {source} set {targets or actor}'s Hit Points to {payload.get('after', '?')}. {payload.get('reason', '')}"
         elif event_type == "SAVE_AUTO_FAILED":
             automatic_failures.add((actor_id, source_id))
-            summary = f"{actor} automatically failed the {payload.get('ability') or ''} save against {source} (condition)."
+            from .tabletop import saving_throw_text
+            summary = f"{actor} automatically failed the {saving_throw_text(payload, {})} against {source} (condition)."
         elif event_type == "MOVEMENT_GRANTED" and payload.get('log'):
             summary = str(payload['log'])
         elif event_type == "MOVEMENT_GRANTED" and int(payload.get("distance_ft") or 0) < 0:

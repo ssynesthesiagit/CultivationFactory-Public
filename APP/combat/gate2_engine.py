@@ -2063,6 +2063,20 @@ class Gate2Engine:
         return out
 
     def _action_candidates(self, actor: ActorState, action: ActionDefinition, *, intent=None) -> list[LegalCandidate]:
+        source = action.source_definition_id
+        if action.economy == EconomyKind.ACTION and not actor.action_available:
+            return deny(source, 'ACTION', 'Your action has already been used this turn.')
+        if action.economy == EconomyKind.BONUS_ACTION and not actor.bonus_action_available:
+            return deny(source, 'BONUS_ACTION', 'Your Bonus Action has already been used this turn.')
+        if action.economy == EconomyKind.REACTION:
+            # A Reaction is only offered through its own trigger window (a foe leaving reach,
+            # damage application, ...), never as a primary turn intent -- for AI and human
+            # seats alike. Trigger handlers pay through their reaction-spending
+            # path, including any printed additional-reaction or free-use grants.
+            return deny(source, 'REACTION', 'Use this Reaction when its trigger occurs; it is not an action on your turn.')
+        from .primary_intents import allows_primary
+        if not allows_primary(action):
+            return deny(source, 'PARENT_OPTION', 'Choose this option when you use its ability; it cannot be used by itself.')
         if intent is None and lazy_menu.active(self):
             return self._action_candidates_impl(actor, action)
         out = []
@@ -2092,19 +2106,6 @@ class Gate2Engine:
 
     def _action_candidates_impl(self, actor: ActorState, action: ActionDefinition, *, intent=None) -> list[LegalCandidate]:
         source = action.source_definition_id
-        if action.economy == EconomyKind.ACTION and not actor.action_available:
-            return deny(source, 'ACTION', 'Your action has already been used this turn.')
-        if action.economy == EconomyKind.BONUS_ACTION and not actor.bonus_action_available:
-            return deny(source, 'BONUS_ACTION', 'Your Bonus Action has already been used this turn.')
-        if action.economy == EconomyKind.REACTION:
-            # A Reaction is only offered through its own trigger window (a foe leaving reach,
-            # damage application, ...), never as a primary turn intent -- for AI and human
-            # seats alike. Trigger handlers pay through their reaction-spending
-            # path, including any printed additional-reaction or free-use grants.
-            return deny(source, 'REACTION', 'Use this Reaction when its trigger occurs; it is not an action on your turn.')
-        from .primary_intents import allows_primary
-        if not allows_primary(action):
-            return deny(source, 'PARENT_OPTION', 'Choose this option when you use its ability; it cannot be used by itself.')
         funded = funded_action(self, actor, action)
         if funded is False or funded is None and not self._can_pay(actor, action.costs, source_id=action.source_definition_id):
             return []

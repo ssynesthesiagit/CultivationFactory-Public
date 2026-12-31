@@ -206,12 +206,12 @@ def replacement_actions(info: dict[str, Any]) -> list[Any] | None:
             "economy": EconomyKind.NONE,
             "parameters": {**action.parameters, "typed": one, REST: True,
                            "expected_damage": int(int(action.parameters.get("expected_damage") or 0) / max(1, int(attack.get("count") or 1))),
-                           "description": "One more attack of your Attack action, after a Special Attack replaced one of its attacks."}}))
+                           "description": "Make one of the attacks remaining in your Attack action."}}))
         out.append(action.model_copy(update={
             "source_definition_id": f"{action.source_definition_id}.attack_action_begin",
             "display_name": f"{action.display_name} (one attack; choose the rest)",
             "parameters": {**out[-1].parameters, REST: False, "begins_attack_action": True,
-                           "description": "Spend your Action to make one weapon attack, then choose the remaining attacks of the same Attack action."}}))
+                           "description": "Spend your Action to make this attack, then choose your remaining attacks."}}))
     compiled = {action.source_definition_id for action in out}
     for action in info.get("actions") or []:
         if (action.owner_id != info["actor_id"] or action.economy != EconomyKind.ACTION

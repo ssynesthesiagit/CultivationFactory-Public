@@ -69,17 +69,21 @@ def menu_recovery(engine, actor, candidate, action):
 
 def group_recovery(engine, actor, candidate, action):
     """The same estimate for the allies an `extra_targets` row reaches: as many as it counts, the neediest first."""
-    from .extra_targets import _count
+    from .extra_targets import _count, feet_from_user, fits
     from .typed_executor import Context
     typed = action.parameters.get("typed") or {}
     row = next((e for e in typed.get("effects") or () if e.get("type") == "extra_targets" and e.get("who") == "ally"), None)
     if row is None:
         return None
+    reach = feet_from_user(engine, actor, action, row)
+    if reach is None:
+        return None
     single = action.model_copy(update={"parameters": {**action.parameters, "typed": {**typed, "effects": row["effects"]}}})
     found = []
     for ally in engine.state.actors.values():
         if (ally.team_id == actor.team_id and not (row.get("exclude_self") and ally is actor)
-                and ("range_ft" not in row or engine._distance_actor_to_actor(actor, ally) <= row["range_ft"])):
+                and (not reach or not row.get("range_from_user", True) or engine._distance_actor_to_actor(actor, ally) <= reach)
+                and fits(engine, actor, ally, row)):
             aimed = candidate.model_copy(update={"target_ids": (ally.entity_id,)})
             found += recovery(engine, actor, aimed, single) or menu_recovery(engine, actor, aimed, single) or ()
     found.sort(key=lambda gain: -gain["healing_hp"] - gain["temporary_hp"])
