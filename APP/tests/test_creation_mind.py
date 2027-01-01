@@ -12,7 +12,7 @@ from combat.factory_compiler import compile_character, equipment_list
 from creation import advice, core, mind, sheet
 from creation.climb import INSIGHTS
 from creation.dice import Dice
-from creation.forging import LISTS
+from creation.forging import FIRST, LISTS
 from creation.immortal import Workshop
 from creation.leveling import Leveling
 from creation.menus import finds, jobs
@@ -110,6 +110,29 @@ def test_whatever_is_put_into_a_technique_or_taken_out_shows_in_its_words(catalo
                     others = [key for key in design[group["key"]] if key != row["id"]]
                     assert words({**design, group["key"]: others if row["chosen"] else [*others, row["id"]]}) != words(design), row["name"]
     assert len(tried) > 40
+
+
+def test_an_art_says_what_it_does_and_what_a_technique_gets_and_fits_more_than_a_ward(catalog_environment):
+    """The one part of Killing Pounce the forge had no words for closed every form but the Ward, which takes nothing from it."""
+    rules = create_app(catalog_environment["settings"]).state.creation.rules()
+    smith = core.smith(rules, core.fill(rules, {"id": "x", "level": 15, "power": "heroic", "choices": {"path": ["tianxia.path.chakra"], "aspect": ["tianxia.aspect.predator"]}}, seed=1))
+
+    def asked(art, form):
+        answer = smith.answer({**FIRST, "primary": art, "form": form, "job": "finish"})
+        return answer["design"]["form"], *({group["key"]: group[part] for group in answer["groups"]} for part in ("rows", "hint"))
+
+    pounce = "tianxia.talent.predator.killing_pounce"
+    form, rows, hints = asked(pounce, "ward")
+    strike, card = (next(row for row in rows[key] if row["id"] == one) for key, one in (("form", "strike"), ("primary", pounce)))
+    assert form == "ward" and not strike["why_not"]  # its Resistance comes from the blow, and the way out is open
+    assert asked("tianxia.talent.predator.name_the_prey", "ward")[0] != "ward"  # a mark gives a Ward nothing
+    assert "reduce its Speed by 10 feet" in card["line"] and "if it bears your Prey mark, it takes" in card["gives"]
+    single = []
+    for art in smith.fitting:  # where an art leaves no choice of form, the page says so
+        _, rows, hints = asked(art, "strike")
+        single.append(sum(not row["why_not"] for row in rows["form"]) == 1)
+        assert bool(hints["form"]) == single[-1], art
+    assert any(single) and not all(single)
 
 
 def test_silver_buys_what_it_can_pay_for(catalog_environment):

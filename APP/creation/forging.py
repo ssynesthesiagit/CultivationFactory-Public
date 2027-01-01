@@ -22,7 +22,9 @@ from combat import action_text, forged, rider_value, table_advance, wheel_moves
 from combat.effect_harm import classify_effect
 from combat.factory_compiler import compile_character
 from combat.table_levelup import ROOT
+from combat.status_text import printed_rules
 from combat.typed_executor import static_formula
+from creation.menus import does
 from factory_authoring.typed_mechanics import dice_for_cl
 
 Design = dict[str, Any]
@@ -217,6 +219,8 @@ class Forge:
             return "This effect answers a trigger of its own." if self.reacts(design) else "This form cannot carry that effect."
         if self.table["forms"][design["form"]]["delivery"] in ("attack", "area", "zone") and all(row.get("applies_to") == "self" for row in mechanic["effects"]):
             return "This form reaches others, and this effect only helps you."
+        if design["form"] == "ward" and all(row["type"] == "temp_hp" and row.get("formula") == self.table["forms"]["ward"].get("temp_hp_formula", "pb") for row in mechanic["effects"]):
+            return "This form has nothing of that effect to give."
         if any(row["type"] == "zone" and not row.get("triggers") for row in mechanic["effects"]):
             return "Ground or air that stays works on foes, and this effect does nothing to them."
         if any(row["type"] == "save" and not action_text._outcomes(row["on_fail"], {"numbers": self.numbers, "duration": {}, "area": {}}) for row in mechanic["effects"]):
@@ -418,6 +422,15 @@ class Forge:
             text = action_text._join(words)
             said[key] = text and text[0].upper() + text[1:] + "."
         return said
+
+    @cached_property
+    def fitting(self) -> set[str]:
+        """The arts at least one form can carry."""
+        def carries(key: str, form: str) -> bool:
+            design = {**FIRST, "primary": key, "form": form}
+            return not self.problem({**design, "choices": {"trigger": self.trigger(form)}} if self.reacts(design) else design)
+
+        return {key for key in self.sources if self.brings.get(key) and any(carries(key, form) for form in self.forms)}
 
     def grown(self, design: Design, random: chance.Random, apart: Iterable[Design] = ()) -> Design:
         """The design with the pieces that make it better at its job, up to the Realm's Complexity limit."""
@@ -627,7 +640,7 @@ class Forge:
             return {"id": key, "name": name, "line": line, "chosen": chosen, "why_not": "" if chosen else why, **more}
 
         def arts(why: Any, chosen: Any, more: Any = lambda key: {}) -> list[dict[str, Any]]:
-            rows = [row(key, each["display_name"], self.gives[key], key in chosen, why(key), group=self.aspects[each["aspect_id"]], **more(key))
+            rows = [row(key, each["display_name"], does(printed_rules()[key]), key in chosen, why(key), gives=self.gives[key], group=self.aspects[each["aspect_id"]], **more(key))
                     for key, each in self.sources.items() if self.brings.get(key)]
             near = {self.aspects[key]: weight for key, weight in self.near.items()}
             return sorted(rows, key=lambda each: (-near[each["group"]], each["group"], each["name"]))
@@ -639,7 +652,7 @@ class Forge:
         price = lambda each: f"{each['cp']} CP, {each['complexity']} Complexity"
         own = lambda key: forged.own_cp(self.mechanics[key])
         rows = {
-            "primary": arts(lambda key: "", [design["primary"]], lambda key: {"price": f"{own(key)} CP on its own"}),
+            "primary": arts(lambda key: "" if key in self.fitting else "No form can carry what it does.", [design["primary"]], lambda key: {"price": f"{own(key)} CP on its own"}),
             "form": [row(key, each["display_name"], self.table["forms"][key]["line"], key == design["form"], self.problem({**bare, "form": key}),
                          price=price({"cp": max(each["starting_cp"], own(design["primary"])), "complexity": each["complexity"]})) for key, each in self.forms.items()],
             "augments": [row(key, each["display_name"], self.table["augments"][key]["line"], key in design["augments"], listed("augments", key), price=price(each),
@@ -648,7 +661,8 @@ class Forge:
             "secondaries": [each for each in arts(lambda key: listed("secondaries", key), design["secondaries"], lambda key: {"price": price({"cp": forged.second_cp(design["form"], self.mechanics[key]), "complexity": 1})}) if each["group"] != self.aspects[self.sources[design["primary"]]["aspect_id"]]],
             "drawbacks": [row(key, each["display_name"], self.table["drawbacks"][key]["line"], key in design["drawbacks"], listed("drawbacks", key), price=f"saves {each['cp_reduction']} CP")
                           for key, each in self.drawbacks.items()]}
-        about = {"form": ("How it is used", "", True), "primary": ("The art it is made of", "", True), "augments": ("What makes it stronger", "", False),
+        only = all(each["why_not"] for each in rows["form"] if not each["chosen"]) and f"{self.sources[design['primary']]['display_name']} can only be used like this. Choose another art for another form."
+        about = {"form": ("How it is used", only or "", True), "primary": ("The art it is made of", "", True), "augments": ("What makes it stronger", "", False),
                  "secondaries": ("An art of another Aspect in it", "Everything it does joins in, its damage too.", False), "drawbacks": ("What it asks in return", "Makes it cheaper, never simpler.", False)}
         found = [{"key": key, "title": title, "hint": hint, "one": one, "rows": rows[key]} for key, (title, hint, one) in about.items()]
         if self.reacts(design):

@@ -40,6 +40,7 @@
 .piece-pick:not(:disabled):hover { background: var(--cf-panel-2); }
 .piece-pick small { color: var(--cf-muted); font-size: var(--text-xs); }
 .piece-pick span { grid-column: 1 / -1; color: var(--cf-muted); font-size: var(--text-xs); line-height: 1.4; }
+.piece-pick .piece-gives { margin-top: var(--space-2); color: var(--cf-text); }
 .piece-pick:disabled { cursor: default; }
 .is-closed .piece-pick b { color: var(--cf-muted); }
 .is-closed .piece-pick span { color: var(--cf-gold-text); }

@@ -752,13 +752,19 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
         else:
             state = _named_state(who, effect, typed, when)
         return state and state + (f", and at the start of each of its turns {_join(each)}" if each else "")
+    if kind == "rider_repeat_group":  # what it holds lasts and ends together
+        return _join(_outcomes(effect.get("effects"), typed, who=who))
+    if kind == "periodic_damage_state":
+        return f"at the start of each of its turns while {_condition_name(effect['requires_condition'])}, {_join(_outcomes(effect['damage'], typed, who=who))}"
+    if kind == "if_bloodied":
+        return _outcome({"type": "if_target_state", "states": ["bloodied"], "effects": effect["effects"]}, typed, who=who)
+    if kind == "if_target_state" and not set(effect) - _ASKS_STATE:
+        one = f"{who[0].lower()}{who[1:]}"
+        states = [*(_being(state, one) for state in effect.get("states") or []), *(f"{one} is {_condition_name(state)}" for state in effect.get("conditions") or [])]
+        children, others = (_outcomes(effect.get(key), typed, who=one) for key in ("effects", "otherwise"))
+        return f"if {' or '.join(states)}, {_join(children)}" + (f"; otherwise {_join(others)}" if others else "") if states and children else ""
     if kind == "if_state" and not effect.get("names") and not effect.get("otherwise"):
-        def being(state: Any) -> str:
-            if isinstance(state, list):  # all of these
-                return " and ".join(map(being, state))
-            return f"{who} bears your {state.removeprefix('marked ')}" if state.startswith("marked ") else f"{who} is {_words(state)}"
-
-        states = [*(f"you are {_words(state)}" for state in effect.get("states") or []), *map(being, effect.get("target_states") or [])]
+        states = [*(f"you are {_words(state)}" for state in effect.get("states") or []), *(_being(state, who) for state in effect.get("target_states") or [])]
         children = _outcomes(effect.get("effects"), typed, who=who)
         return f"if {' or '.join(states)}, " + _join(children) if states and children else ""
     if kind == "ac_bonus":
@@ -783,6 +789,29 @@ def _outcome(effect: dict[str, Any], typed: dict[str, Any], *, who: str = "it") 
     # An effect kind this plug-in does not name: fall back to the owner's own evidence line for
     # the row rather than dropping a real effect or inventing one.
     return f"Printed component rule: {effect['evidence']}" if effect.get("evidence") and not typed.get("forged_from") else ""
+
+
+#: What a row that asks for a state of its target may say, to have words of its own.
+_ASKS_STATE = {"type", "applies_to", "harmful", "states", "conditions", "effects", "otherwise"}
+
+
+def _being(state: Any, who: str) -> str:
+    """What a creature must be for a state to hold, said of this one: "bear your Prey mark" is "it bears your Prey mark"."""
+    from .refusal_words import need
+
+    if isinstance(state, list):  # all of these
+        return " and ".join(_being(each, who) for each in state)
+    if "|" in state and not state[0].isdigit():  # any of these
+        return " or ".join(_being(each, who) for each in state.split("|"))
+    said = need(state)
+    no, (verb, _, rest) = said.startswith("not "), said.removeprefix("not ").partition(" ")
+    if verb == "be":
+        verb = "is not" if no else "is"
+    elif no:
+        verb = f"does not {verb}"
+    else:
+        verb = "has" if verb == "have" else f"{verb[:-1]}ies" if verb.endswith("ry") else f"{verb}s"
+    return f"{who} {verb} {rest}"
 
 
 def _named_state(who: str, effect: dict[str, Any], typed: dict[str, Any], when: str) -> str:
@@ -1059,6 +1088,14 @@ def forged_untold(mechanic: dict[str, Any], numbers: dict[str, Any], trigger: st
     typed = {**mechanic, "numbers": numbers, "area": mechanic.get("area") or {}, "duration": mechanic.get("duration") or {}, "trigger": trigger}
     return any(row.get("type") not in _CARRIERS and not _outcome(row, typed) or not trigger and "trigger" in str(row.get("formula")) for row in _walk([
         each for row in mechanic["effects"] if not _again(row, mechanic["effects"]) for each in (row["effects"] if row.get("type") == "extra_targets" else [row])]))
+
+
+def told(row: dict[str, Any], trigger: str) -> bool:
+    """Whether a technique with this trigger has words for what the row does."""
+    if row.get("type") in ("save", "extra_targets"):
+        return any(row.get(key) for key in ("on_fail", "on_success", "effects"))
+    typed = {"forged_from": True, "numbers": {"cl": 1, "pb": 2}, "area": {}, "duration": {}, "trigger": trigger}
+    return row.get("type") in _CARRIERS or bool(_outcome(row, typed))
 
 
 #: Rows that deliver others, or have a line of their own in ``_delivery``.

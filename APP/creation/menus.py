@@ -165,10 +165,20 @@ def _effect_types(value: Any, found: set[str]) -> set[str]:
     return found
 
 
+def _rules(text: str) -> list[str]:
+    """The lines of an art's printed text past its requirement, action, cost and range."""
+    return [row for row in text.split("\n") if row.strip() and not re.match(r"\s*(\*\*[^*]*\*\*[^|]*\|.*|\*\*(Prerequisite|Requires|Cost|Range|Duration|Trigger|Action|Bonus Action|Reaction)\b.*|#.*)$", row)]
+
+
 def does_line(text: str) -> str:
-    """The first sentence of what an art does, past its printed requirement, action, cost and range."""
-    says = [row for row in text.split("\n") if row.strip() and not re.match(r"\s*(\*\*[^*]*\*\*[^|]*\|.*|\*\*(Prerequisite|Requires|Cost|Range|Duration|Trigger|Action|Bonus Action|Reaction)\b.*|#.*)$", row)]
-    return line("\n".join(says)) or line(text)
+    """The first sentence of what an art does."""
+    return line("\n".join(_rules(text))) or line(text)
+
+
+def does(text: str) -> str:
+    """All an art does, as it is printed, without its table and its closing words."""
+    rows = [re.sub(r"^\s*[-•]\s*", "", row) for row in _rules(text) if not re.match(r"\s*(\|.*|\*[^*].*[^*]\*)$", row)]
+    return clip(" ".join(map(plain_text, rows)), 700) or line(text)
 
 
 def arts_in(record_id: str, name: str) -> list[str]:

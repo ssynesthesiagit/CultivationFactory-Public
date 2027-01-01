@@ -1,6 +1,7 @@
 """Which second effect a Base Form can carry, as the compiler judges it (combat.forged.secondary_fit)."""
 import json
 
+from combat.action_text import forged_untold
 from combat.factory_compiler import TYPED_AUTHORITY
 from combat.forged import PRINTED_PATH, mechanic_for, price, rules, secondary_fit
 from character_creation.constructed_arts import forging_authority as printed
@@ -121,6 +122,29 @@ def test_a_counter_built_on_an_event_talent_answers_that_event():
     # The same technique as a Strike lands the first of the talent's effects on whoever it hits.
     strike = mechanic_for({**counter, "base_form": {"form_id": "strike"}, "action_type": "action"}, MECHANICS)
     assert [row["type"] for row in strike["effects"][0]["on_hit"]] == ["damage"]
+
+
+def test_an_art_that_deals_damage_gives_its_blow_to_a_technique_and_keeps_what_only_it_can_do(caplog):
+    """Killing Pounce bites deeper into your Prey in a Strike too. Drive the Vessel's vessel and the foes around an arrow's first stay with the art, and so does an art paid in HP."""
+    from tests.foundation_fight import FOE, Fight
+
+    pounce, vessel = "tianxia.talent.predator.killing_pounce", "tianxia.talent.chakra_imbuement.drive_the_vessel"
+    arrow, banyan = "tianxia.talent.barrage.one_arrow_becomes_ten_thousand", "tianxia.talent.drain.hungry_banyan_root_canon"
+    strike = lambda art: {"technique_id": "forged:blow", "name": "Blow", "base_form": {"form_id": "strike"}, "primary_aspect_effect": {"talent_id": art, "talent_name": "Art"}, "action_type": "action"}
+    f = Fight([pounce, "tianxia.talent.predator.name_the_prey"], cl=12, qi=30, forged=[strike(pounce)])
+
+    def blows():
+        f.foe.current_hp = f.foe.maximum_hp
+        start = len(f.e.events)
+        f.me_hits("Blow")
+        return sum(e.event_type == "DAMAGE_COMMITTED" for e in f.e.events[start:])
+
+    before = blows()
+    f.me_uses("Name the Prey", FOE)
+    assert before and blows() == before + 1 and not caplog.records
+    for art, gives in ((vessel, ["damage"]), (arrow, ["damage", "ignore_resistance"])):
+        assert [row["type"] for row in mechanic_for(strike(art), MECHANICS)["effects"][0]["on_hit"]] == gives
+    assert forged_untold(mechanic_for(strike(banyan), MECHANICS), {"cl": 12, "pb": 4, "key_mod": 4, "save_dc": 16, "ability_mods": {}})
 
 
 def test_a_technique_costs_what_its_arts_cost():

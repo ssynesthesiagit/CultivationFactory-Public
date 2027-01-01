@@ -61,8 +61,8 @@ def reached(rows: Any, cl: int) -> Any:
 
 def _inside(effect: dict[str, Any]) -> list[dict[str, Any]] | None:
     """What a row brings that only says how it reaches a creature -- the event it answers, the foes it picks, the
-    user's own check -- which the Base Form replaces. None for a row that is itself the effect."""
-    if effect.get("type") == "on_event" or effect.get("type") == "extra_targets" and effect.get("who") == "hostile":
+    user's own check, that it stands beside it -- which the Base Form replaces. None for a row that is itself the effect."""
+    if effect.get("type") in ("on_event", "if_adjacent", "rider_after_failed_save") or effect.get("type") == "extra_targets" and effect.get("who") == "hostile":
         inner = effect.get("effects") or []
         return [{"type": "if_creature_kind", "kinds": effect["kinds"], "effects": inner}] if inner and effect.get("kinds") else inner
     return effect.get("on_success") or [] if effect.get("type") == "aspect_check" else None
@@ -128,10 +128,40 @@ def payload(mechanic: dict[str, Any]) -> dict[str, Any]:
     rest = [copy.deepcopy(effect) for effect in effects if effect.get("type") not in _NOT_PAYLOAD and effect.get("applies_to") != "self"]
     rest = [effect for effect in rest if effect["type"] != "on_event"] or rest
     if rest and (inside := _inside(rest[0])) is not None:
-        ends = rest[0].get("actor") or ()  # the source's own state coming to its end is no gift
-        carried = payload({"effects": [row for row in inside if row.get("type") != "remove_condition" or row.get("condition") not in ends]})
+        own_states = rest[0].get("actor") or []
+        ends = {"state." * dotted + state for state in ([own_states] if isinstance(own_states, str) else own_states) for dotted in (False, True)}
+        # the source's own state coming to its end is no gift
+        carried = payload({"effects": [row for row in inside if row.get("type") != "remove_condition" or not ends.issuperset(row.get("conditions") or [row.get("condition")])]})
         return {**carried, "own": [*own, *carried["own"]]}
     return {"effects": rest, "ability": None, "half": False, "own": own}
+
+
+#: What an art asks of its user for what it does: no technique has the one without the other.
+_PRICE = {"hp_cost", "spend_mark"}
+
+
+def _portable(carried: dict[str, Any], trigger: str) -> dict[str, Any]:
+    """"Its dice, damage type, and save form the core payload" (Cultivator's Handbook ch. 18): an art that deals damage always gives
+    a technique its blow. What else it does comes along where a technique can do it; the rest stays with the art."""
+    from .action_text import told
+
+    def kept(rows: list[dict[str, Any]], around: bool) -> list[dict[str, Any]]:
+        found = []
+        for row in rows:
+            row = {**row, **{key: kept(row[key], around) for key in ("on_hit", "on_fail", "on_success", "effects", "then") if isinstance(row.get(key), list)}}
+            if row.get("type") == "extra_targets" and row.get("who") != "ally":  # the Base Form says itself which foes it reaches
+                found += row["effects"] if around else []
+            elif row.get("type") != "move_to_aim" and told(row, trigger):  # and how its user gets there
+                found.append(row)
+        return found
+
+    if _damage(carried["effects"]) is None or any(row.get("type") in _PRICE for row in _walk([*carried["effects"], *carried["own"]])):
+        return carried
+    for around in (False, True):  # an art that only hurts the foes around gives that blow
+        made = {**carried, "effects": kept(carried["effects"], around), "own": kept(carried["own"], around)}
+        if _damage(made["effects"]):
+            return made
+    return carried
 
 
 def _deals(effect: dict[str, Any]) -> bool:
@@ -182,10 +212,13 @@ def _linger(row: dict[str, Any], more: int) -> None:
 
 
 def _helps(row: dict[str, Any], source: str) -> bool:
-    """A row that is good for the creature it reaches, itself or in all it wraps."""
+    """A row that is good for the creature it reaches, itself or in all it wraps. What only its user gets from it is not."""
+    inner = row.get("effects") or []
+    if inner and all(each.get("applies_to") == "self" for each in inner):
+        return False
     rule = (row.get("condition_data") or {}).get("rule")
     harm = classify_effect({"rule": rule} if row["type"] == "condition" and rule else row, source_id=source)
-    return harm is False or harm is None and bool(row.get("effects")) and all(_helps(inner, source) for inner in row["effects"])
+    return harm is False or harm is None and bool(inner) and all(_helps(each, source) for each in inner)
 
 
 def _saved(effect: dict[str, Any], ability: str) -> dict[str, Any]:
@@ -203,7 +236,8 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
     base_form = technique.get("base_form") or {}
     form_id = str(base_form.get("form_id") or str(base_form.get("display_name") or "strike").strip().lower())
     form = table["forms"].get(form_id) or table["forms"]["strike"]
-    base = payload(primary)
+    told_by = str((technique.get("table_choices") or {}).get("trigger") or "") if str(technique.get("action_type")) == "reaction" else ""
+    base = _portable(payload(primary), told_by)
     if base.get('rejected'):
         return None  # Never offer/pay for a primary whose actual effect cannot be carried.
     success = base.get('success') or []
@@ -219,7 +253,7 @@ def mechanic_for(technique: dict[str, Any], mechanics: dict[str, Any], table: di
     for secondary in technique.get("secondary_aspect_effects") or []:
         mechanic = mechanics[secondary["talent_id"]]
         arts.append(mechanic)
-        extra = payload(mechanic)
+        extra = _portable(payload(mechanic), told_by)
         if extra.get('rejected') or extra.get('success'):
             return None  # Dropping a selected secondary silently also misrepresents the technique.
         hits += extra["effects"]
