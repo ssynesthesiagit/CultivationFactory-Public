@@ -430,7 +430,14 @@ class Menus:
                   line="Hardly anyone has one: a gift once a fight, and a price that never sleeps.")
 
     def does(self, record_id: str) -> dict[str, str]:
-        """What a base ability to pick from does, in a line: the longest of its text, past the action, range and cost."""
+        """What a form to pick from does, in a line. Of an ability the longest of its text, past the action, range and cost; of an Aspect
+        its own line; of an entry in a chapter ("82_weather.md#Wind Sign") that entry."""
+        chapter, _, entry = record_id.partition("#")
+        if chapter.endswith(".md"):
+            text = (ROOT / "authority/bible/02_aspects_of_the_dao" / chapter).read_text(encoding="utf-8")
+            return {"line": clip(plain_text(next(row for row in text.splitlines() if f"**{entry}:**" in row)))}
+        if about := next((row["line"] for row in self.aspects if row["id"] == record_id), ""):
+            return {"line": about}
         shown = record_display(record_id)
         return {"line": clip(plain_text(max(shown["text"].split("\n"), key=len)))} if shown else {}
 

@@ -7,7 +7,7 @@ import pytest
 
 from app.api import create_app
 from character_creation import feature_choices
-from combat import table_advance
+from combat import table_advance, table_growth
 from combat.factory_compiler import compile_character, equipment_list
 from creation import advice, core, mind, sheet
 from creation.climb import INSIGHTS
@@ -310,8 +310,8 @@ def test_a_version_of_an_aspect_closes_what_it_gives_up_and_brings_its_gift(cata
     plain = core.fill(rules, {"id": "x", "level": 3, "power": "supporting", "choices": {"path": ["tianxia.path.body_refining"], "aspect": [home]}}, seed=3)
     assert "versions" not in plain["choices"]  # nobody gives something up unasked
     chosen = {**plain, "choices": {**plain["choices"], "versions": [version]}}
-    gift, = (slot for slot in Walk(rules, rules.menus, chosen).missing if slot.startswith("gift:"))
     draft = core.fill(rules, chosen, seed=3)
+    gift, = (slot for slot in draft["choices"] if slot.startswith("gift:"))
     project = state.creation.make(draft)
     have = table_advance.known(table.combat._factory_owner_sheet(project))["talents"]
     assert version in have and draft["choices"][gift][0] in have
@@ -348,6 +348,33 @@ def test_a_way_begins_with_what_its_page_names(catalog_environment):
     bond, field = ["TAL_QIWEAVING_QI_BOND"], [feature_choices.begins("TAL_QIWEAVING_TURBULENT_FIELD")[0]]
     assert weaver(**{pick: bond, "aspect_talent": field}).dropped and not weaver(**{pick: bond, "aspect_talent": ["TAL_QIWEAVING_READ_CURRENT"]}).dropped
     assert weaver(aspect_talent=field).taught["qiweaving_packages"] == ["TAL_QIWEAVING_TURBULENT_FIELD"]
+
+
+def test_a_way_trains_and_teaches_something_else_to_the_trained(catalog_environment):
+    """Otherwise somebody of the Hidden Eye sneaks untrained, or a smith's child gets from Blacksmith what it had before."""
+    state = create_app(catalog_environment["settings"]).state
+    rules, routes = state.creation.rules(), state.creation.rules().menus.routes
+    smith = next(row["background_talent_choice_id"] for row in routes("tianxia.background.executioner_s_child"))  # brings Smith's Tools
+    made = lambda **choices: state.agent_seats.table.combat._factory_owner_sheet(state.creation.make(core.fill(rules, {"id": "x", "level": 1, "power": "heroic", "choices": {
+        "path": ["tianxia.path.qi_cultivation"], **choices}}, seed=3)))
+    hidden = made(aspect=["tianxia.aspect.the_hidden_eye"])
+    stealth, = (row for row in hidden["ability_scores_and_statistics"]["skills"] if row["skill"] == "Stealth")
+    assert stealth["proficiency"] == "proficient"
+    forge = made(aspect=["tianxia.aspect.blacksmith"], background=["tianxia.background.executioner_s_child"], background_talent=[smith], **{"pick:tianxia.aspect.blacksmith.training": ["mason_s_tools"]})
+    assert {"Smith's Tools", "Mason's Tools"} <= set(table_growth.training(forge))
+
+
+def test_who_was_never_asked_what_a_way_trains_is_asked_at_the_next_level(catalog_environment):
+    """Otherwise a character from before never gets the training that its Way promises."""
+    state = create_app(catalog_environment["settings"]).state
+    rules, leveling, pick = state.creation.rules(), Leveling(state.creation), "tianxia.aspect.air.training"
+    project = state.creation.make(core.fill(rules, {"id": "x", "level": 2, "power": "heroic", "choices": {"path": ["tianxia.path.qi_cultivation"], "aspect": ["tianxia.aspect.air"]}}, seed=3))
+    saved = leveling.stand(project)["saved"]
+    state.agent_seats.table.buttons.save_advancement(project, {**saved, "feature_choices": [row for row in saved["feature_choices"] if row["feature_id"] != pick]})
+    asked, = (step for step in leveling.look(project, 3, {})["steps"] if step["slot"] == f"pick:{pick}")
+    leveling.rise(project, 3, {f"pick:{pick}": [asked["options"][0]["id"]]})
+    sheet = leveling.stand(project)["sheet"]
+    assert asked["options"][0]["name"] in table_growth.training(sheet) and not feature_choices.acquisition_menu(sheet)
 
 
 def test_an_art_that_holds_several_names_them_all(catalog_environment):

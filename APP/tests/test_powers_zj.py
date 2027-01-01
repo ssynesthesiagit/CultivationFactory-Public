@@ -155,6 +155,7 @@ def test_a_reaction_strike_is_made_with_the_weapon_in_hand(own, signature, force
     """Catches: Weapon-Breaking Retort striking with a bare fist while a sword is held, answering a hit, or stopping the fight for the
     owner of a power that asks which weapon struck (a Signature Weapon's 2d8 on a Method, the Proficiency Bonus of an untrained one)."""
     f = Fight(parts(RETORT, *own), cl=20, focus=1, kit=SWORD_KIT)
+    f.foe.armor_class = 5  # easy to hit, trained in the sword or not
     if signature:
         with picking("Jian", "Breaking"):
             typed_reactions.on_own_event(f.e, f.me, None, "initiative")

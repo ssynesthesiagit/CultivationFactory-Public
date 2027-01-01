@@ -15,7 +15,7 @@ QI = "Qi Cultivation"  # the path that everybody walks here who wakes
 class Sheets:
     """Stands in for the game's own character sheets, which need the whole game around them."""
     ARTS = ["ASH_TAL_ASHEN_BURIAL", "ASH_TAL_CINDER_BURST", "ASH_TAL_CREMATION_PRISON", "ASH_TAL_RUINOUS_ASH"]
-    HOME = {"id": "HOME", "name": "What home taught", "way": "Way of Air", "aspect": "tianxia.aspect.air", "art": "AIR_BASE_WIND_LASH", "arts": dict.fromkeys(dao.PATHS, ARTS), "asks": dict.fromkeys(dao.PATHS, [])}
+    HOME = {"id": "HOME", "name": "What home taught", "way": "Way of Air", "aspect": "tianxia.aspect.air", "art": "AIR_BASE_WIND_LASH", "arts": dict.fromkeys(dao.PATHS, ARTS), "trains": dict.fromkeys(dao.PATHS, []), "asks": dict.fromkeys(dao.PATHS, [])}
 
     VERSIONS = [{"id": "version.air.breath_bound_scripture", "group": "Way of Air", "name": "Breath-Bound Scripture", "line": "Hold your breath."},
                 {"id": "version.water.salt_bitter_scripture", "group": "Way of Water", "name": "Salt-Bitter Scripture", "line": "Water burns wounds."},
@@ -25,8 +25,8 @@ class Sheets:
         self.ways = Ways(folder / "ways")
         self.kept, self.rose, self.fights, self.borne, self.goes, self.brings, self.written, self.cores = {}, [], [], {}, {"won": 0}, {}, [], {}
 
-    def offer(self, background, ways):
-        return {"homes": [self.HOME], "ways": {way: {path: {"arts": self.ARTS, "firsts": dict.fromkeys(self.ARTS, []), "homes": ["HOME"]} for path in dao.PATHS} for way in ways}, "asks": dict.fromkeys(dao.PATHS, {})}
+    def offer(self, background, ways, trained=()):
+        return {"homes": [self.HOME], "ways": {way: {path: {"arts": self.ARTS, "firsts": dict.fromkeys(self.ARTS, []), "trains": [], "homes": ["HOME"]} for path in dao.PATHS} for way in ways}, "asks": dict.fromkeys(dao.PATHS, {})}
 
     def build(self, one, learned=(), **_):
         data = one["data"]

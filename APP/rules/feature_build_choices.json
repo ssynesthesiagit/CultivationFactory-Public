@@ -176,6 +176,7 @@
       {
         "id": "locking_gate",
         "name": "Locking Gate",
+        "record": "FORMATIONS_BASE_LOCKING_GATE",
         "grants": {
           "formation_patterns": [
             "locking_gate"
@@ -185,6 +186,7 @@
       {
         "id": "sensing_eye",
         "name": "Sensing Eye",
+        "record": "FORMATIONS_BASE_SENSING_EYE",
         "grants": {
           "formation_patterns": [
             "sensing_eye"
@@ -194,6 +196,7 @@
       {
         "id": "veiled_road",
         "name": "Veiled Road",
+        "record": "FORMATIONS_BASE_VEILED_ROAD",
         "grants": {
           "formation_patterns": [
             "veiled_road"
@@ -203,6 +206,7 @@
       {
         "id": "nourishing_cycle",
         "name": "Nourishing Cycle",
+        "record": "FORMATIONS_BASE_NOURISHING_CYCLE",
         "grants": {
           "formation_patterns": [
             "nourishing_cycle"
@@ -212,6 +216,7 @@
       {
         "id": "suppressing_vein",
         "name": "Suppressing Vein",
+        "record": "FORMATIONS_BASE_SUPPRESSING_VEIN",
         "grants": {
           "formation_patterns": [
             "suppressing_vein"
@@ -221,6 +226,7 @@
       {
         "id": "killing_line",
         "name": "Killing Line",
+        "record": "FORMATIONS_BASE_KILLING_LINE",
         "grants": {
           "formation_patterns": [
             "killing_line"
@@ -237,62 +243,7 @@
       "field": "formation_patterns",
       "repeatable": true
     },
-    "options": [
-      {
-        "id": "locking_gate",
-        "name": "Locking Gate",
-        "grants": {
-          "formation_patterns": [
-            "locking_gate"
-          ]
-        }
-      },
-      {
-        "id": "sensing_eye",
-        "name": "Sensing Eye",
-        "grants": {
-          "formation_patterns": [
-            "sensing_eye"
-          ]
-        }
-      },
-      {
-        "id": "veiled_road",
-        "name": "Veiled Road",
-        "grants": {
-          "formation_patterns": [
-            "veiled_road"
-          ]
-        }
-      },
-      {
-        "id": "nourishing_cycle",
-        "name": "Nourishing Cycle",
-        "grants": {
-          "formation_patterns": [
-            "nourishing_cycle"
-          ]
-        }
-      },
-      {
-        "id": "suppressing_vein",
-        "name": "Suppressing Vein",
-        "grants": {
-          "formation_patterns": [
-            "suppressing_vein"
-          ]
-        }
-      },
-      {
-        "id": "killing_line",
-        "name": "Killing Line",
-        "grants": {
-          "formation_patterns": [
-            "killing_line"
-          ]
-        }
-      }
-    ]
+    "options_of": "FORMATIONS_BASE_FORMATION_TRAINING"
   },
   "tianxia.subpath.qi.five_elements_cultivator.feature.fivefold_attunement": {
     "source_id": "tianxia.subpath.qi.five_elements_cultivator.feature.fivefold_attunement",
@@ -4501,6 +4452,7 @@
       {
         "id": "air",
         "name": "Air",
+        "record": "tianxia.aspect.air",
         "grants": {
           "spirit_natures": [
             "air"
@@ -4510,6 +4462,7 @@
       {
         "id": "alchemy",
         "name": "Alchemy",
+        "record": "tianxia.aspect.alchemy",
         "grants": {
           "spirit_natures": [
             "alchemy"
@@ -4519,6 +4472,7 @@
       {
         "id": "ash",
         "name": "Ash",
+        "record": "tianxia.aspect.ash",
         "grants": {
           "spirit_natures": [
             "ash"
@@ -4528,6 +4482,7 @@
       {
         "id": "athletics",
         "name": "Athletics",
+        "record": "tianxia.aspect.athletics",
         "grants": {
           "spirit_natures": [
             "athletics"
@@ -4537,6 +4492,7 @@
       {
         "id": "axes",
         "name": "Axe",
+        "record": "tianxia.aspect.axes",
         "grants": {
           "spirit_natures": [
             "axes"
@@ -4546,6 +4502,7 @@
       {
         "id": "barrage",
         "name": "Barrage",
+        "record": "tianxia.aspect.barrage",
         "grants": {
           "spirit_natures": [
             "barrage"
@@ -4555,6 +4512,7 @@
       {
         "id": "beastmastery",
         "name": "Beastmastery",
+        "record": "tianxia.aspect.beastmastery",
         "grants": {
           "spirit_natures": [
             "beastmastery"
@@ -4564,6 +4522,7 @@
       {
         "id": "beauty",
         "name": "Beauty",
+        "record": "tianxia.aspect.beauty",
         "grants": {
           "spirit_natures": [
             "beauty"
@@ -4573,6 +4532,7 @@
       {
         "id": "berserker",
         "name": "Berserker",
+        "record": "tianxia.aspect.berserker",
         "grants": {
           "spirit_natures": [
             "berserker"
@@ -4582,6 +4542,7 @@
       {
         "id": "blacksmith",
         "name": "Blacksmith",
+        "record": "tianxia.aspect.blacksmith",
         "grants": {
           "spirit_natures": [
             "blacksmith"
@@ -4591,6 +4552,7 @@
       {
         "id": "blood",
         "name": "Blood",
+        "record": "tianxia.aspect.blood",
         "grants": {
           "spirit_natures": [
             "blood"
@@ -4600,6 +4562,7 @@
       {
         "id": "brute",
         "name": "Brute",
+        "record": "tianxia.aspect.brute",
         "grants": {
           "spirit_natures": [
             "brute"
@@ -4609,6 +4572,7 @@
       {
         "id": "chains",
         "name": "Chains",
+        "record": "tianxia.aspect.chains",
         "grants": {
           "spirit_natures": [
             "chains"
@@ -4618,6 +4582,7 @@
       {
         "id": "daemonic_cultivation",
         "name": "Daemon",
+        "record": "tianxia.aspect.daemonic_cultivation",
         "grants": {
           "spirit_natures": [
             "daemonic_cultivation"
@@ -4627,6 +4592,7 @@
       {
         "id": "dark",
         "name": "Darkness",
+        "record": "tianxia.aspect.dark",
         "grants": {
           "spirit_natures": [
             "dark"
@@ -4636,6 +4602,7 @@
       {
         "id": "death",
         "name": "Death",
+        "record": "tianxia.aspect.death",
         "grants": {
           "spirit_natures": [
             "death"
@@ -4645,6 +4612,7 @@
       {
         "id": "destruction",
         "name": "Destruction",
+        "record": "tianxia.aspect.destruction",
         "grants": {
           "spirit_natures": [
             "destruction"
@@ -4654,6 +4622,7 @@
       {
         "id": "disease",
         "name": "Disease",
+        "record": "tianxia.aspect.disease",
         "grants": {
           "spirit_natures": [
             "disease"
@@ -4663,6 +4632,7 @@
       {
         "id": "dreams",
         "name": "Dreams",
+        "record": "tianxia.aspect.dreams",
         "grants": {
           "spirit_natures": [
             "dreams"
@@ -4672,6 +4642,7 @@
       {
         "id": "drunken_style",
         "name": "Drunken Master",
+        "record": "tianxia.aspect.drunken_style",
         "grants": {
           "spirit_natures": [
             "drunken_style"
@@ -4681,6 +4652,7 @@
       {
         "id": "dual_wielding",
         "name": "Twin Weapons",
+        "record": "tianxia.aspect.dual_wielding",
         "grants": {
           "spirit_natures": [
             "dual_wielding"
@@ -4690,6 +4662,7 @@
       {
         "id": "earth",
         "name": "Earth",
+        "record": "tianxia.aspect.earth",
         "grants": {
           "spirit_natures": [
             "earth"
@@ -4699,6 +4672,7 @@
       {
         "id": "equipment",
         "name": "Armaments",
+        "record": "tianxia.aspect.equipment",
         "grants": {
           "spirit_natures": [
             "equipment"
@@ -4708,6 +4682,7 @@
       {
         "id": "fate",
         "name": "Fate",
+        "record": "tianxia.aspect.fate",
         "grants": {
           "spirit_natures": [
             "fate"
@@ -4717,6 +4692,7 @@
       {
         "id": "fire",
         "name": "Fire",
+        "record": "tianxia.aspect.fire",
         "grants": {
           "spirit_natures": [
             "fire"
@@ -4726,6 +4702,7 @@
       {
         "id": "flowers",
         "name": "Flowers",
+        "record": "tianxia.aspect.flowers",
         "grants": {
           "spirit_natures": [
             "flowers"
@@ -4735,6 +4712,7 @@
       {
         "id": "flowing_river",
         "name": "Flowing River",
+        "record": "tianxia.aspect.flowing_river",
         "grants": {
           "spirit_natures": [
             "flowing_river"
@@ -4744,6 +4722,7 @@
       {
         "id": "force",
         "name": "Force",
+        "record": "tianxia.aspect.force",
         "grants": {
           "spirit_natures": [
             "force"
@@ -4753,6 +4732,7 @@
       {
         "id": "formations",
         "name": "Formations",
+        "record": "tianxia.aspect.formations",
         "grants": {
           "spirit_natures": [
             "formations"
@@ -4762,6 +4742,7 @@
       {
         "id": "glass",
         "name": "Glass",
+        "record": "tianxia.aspect.glass",
         "grants": {
           "spirit_natures": [
             "glass"
@@ -4771,6 +4752,7 @@
       {
         "id": "gravity",
         "name": "Gravity",
+        "record": "tianxia.aspect.gravity",
         "grants": {
           "spirit_natures": [
             "gravity"
@@ -4780,6 +4762,7 @@
       {
         "id": "guardian",
         "name": "Guardian",
+        "record": "tianxia.aspect.guardian",
         "grants": {
           "spirit_natures": [
             "guardian"
@@ -4789,6 +4772,7 @@
       {
         "id": "harvesting_gathering",
         "name": "Harvest",
+        "record": "tianxia.aspect.harvesting_gathering",
         "grants": {
           "spirit_natures": [
             "harvesting_gathering"
@@ -4798,6 +4782,7 @@
       {
         "id": "hunger",
         "name": "Hunger",
+        "record": "tianxia.aspect.hunger",
         "grants": {
           "spirit_natures": [
             "hunger"
@@ -4807,6 +4792,7 @@
       {
         "id": "ice",
         "name": "Ice",
+        "record": "tianxia.aspect.ice",
         "grants": {
           "spirit_natures": [
             "ice"
@@ -4816,6 +4802,7 @@
       {
         "id": "illusion",
         "name": "Illusion",
+        "record": "tianxia.aspect.illusion",
         "grants": {
           "spirit_natures": [
             "illusion"
@@ -4825,6 +4812,7 @@
       {
         "id": "imbuement",
         "name": "Imbuement",
+        "record": "tianxia.aspect.imbuement",
         "grants": {
           "spirit_natures": [
             "imbuement"
@@ -4834,6 +4822,7 @@
       {
         "id": "ink",
         "name": "Ink",
+        "record": "tianxia.aspect.ink",
         "grants": {
           "spirit_natures": [
             "ink"
@@ -4843,6 +4832,7 @@
       {
         "id": "iron_fist",
         "name": "Iron Fist",
+        "record": "tianxia.aspect.iron_fist",
         "grants": {
           "spirit_natures": [
             "iron_fist"
@@ -4852,6 +4842,7 @@
       {
         "id": "jester",
         "name": "Jester",
+        "record": "tianxia.aspect.jester",
         "grants": {
           "spirit_natures": [
             "jester"
@@ -4861,6 +4852,7 @@
       {
         "id": "karma",
         "name": "Karma",
+        "record": "tianxia.aspect.karma",
         "grants": {
           "spirit_natures": [
             "karma"
@@ -4870,6 +4862,7 @@
       {
         "id": "life",
         "name": "Life",
+        "record": "tianxia.aspect.life",
         "grants": {
           "spirit_natures": [
             "life"
@@ -4879,6 +4872,7 @@
       {
         "id": "lightning",
         "name": "Lightning",
+        "record": "tianxia.aspect.lightning",
         "grants": {
           "spirit_natures": [
             "lightning"
@@ -4888,6 +4882,7 @@
       {
         "id": "magma",
         "name": "Magma",
+        "record": "tianxia.aspect.magma",
         "grants": {
           "spirit_natures": [
             "magma"
@@ -4897,6 +4892,7 @@
       {
         "id": "metal",
         "name": "Metal",
+        "record": "tianxia.aspect.metal",
         "grants": {
           "spirit_natures": [
             "metal"
@@ -4906,6 +4902,7 @@
       {
         "id": "monkey_style",
         "name": "Monkey",
+        "record": "tianxia.aspect.monkey_style",
         "grants": {
           "spirit_natures": [
             "monkey_style"
@@ -4915,6 +4912,7 @@
       {
         "id": "music",
         "name": "Music",
+        "record": "tianxia.aspect.music",
         "grants": {
           "spirit_natures": [
             "music"
@@ -4924,6 +4922,7 @@
       {
         "id": "poison",
         "name": "Poison",
+        "record": "tianxia.aspect.poison",
         "grants": {
           "spirit_natures": [
             "poison"
@@ -4933,6 +4932,7 @@
       {
         "id": "pressure_points",
         "name": "Pressure Points",
+        "record": "tianxia.aspect.pressure_points",
         "grants": {
           "spirit_natures": [
             "pressure_points"
@@ -4942,6 +4942,7 @@
       {
         "id": "protection",
         "name": "Protection",
+        "record": "tianxia.aspect.protection",
         "grants": {
           "spirit_natures": [
             "protection"
@@ -4951,6 +4952,7 @@
       {
         "id": "puppetry",
         "name": "Puppetry",
+        "record": "tianxia.aspect.puppetry",
         "grants": {
           "spirit_natures": [
             "puppetry"
@@ -4960,6 +4962,7 @@
       {
         "id": "qiweaving",
         "name": "Qiweaving",
+        "record": "tianxia.aspect.qiweaving",
         "grants": {
           "spirit_natures": [
             "qiweaving"
@@ -4969,6 +4972,7 @@
       {
         "id": "radiance",
         "name": "Radiance",
+        "record": "tianxia.aspect.radiance",
         "grants": {
           "spirit_natures": [
             "radiance"
@@ -4978,6 +4982,7 @@
       {
         "id": "retribution",
         "name": "Retribution",
+        "record": "tianxia.aspect.retribution",
         "grants": {
           "spirit_natures": [
             "retribution"
@@ -4987,6 +4992,7 @@
       {
         "id": "sabers",
         "name": "Saber",
+        "record": "tianxia.aspect.sabers",
         "grants": {
           "spirit_natures": [
             "sabers"
@@ -4996,6 +5002,7 @@
       {
         "id": "sand",
         "name": "Sand",
+        "record": "tianxia.aspect.sand",
         "grants": {
           "spirit_natures": [
             "sand"
@@ -5005,6 +5012,7 @@
       {
         "id": "scoundrel",
         "name": "Scoundrel",
+        "record": "tianxia.aspect.scoundrel",
         "grants": {
           "spirit_natures": [
             "scoundrel"
@@ -5014,6 +5022,7 @@
       {
         "id": "sect_stewardship",
         "name": "Sect Stewardship",
+        "record": "tianxia.aspect.sect_stewardship",
         "grants": {
           "spirit_natures": [
             "sect_stewardship"
@@ -5023,6 +5032,7 @@
       {
         "id": "shadow",
         "name": "Shadow",
+        "record": "tianxia.aspect.shadow",
         "grants": {
           "spirit_natures": [
             "shadow"
@@ -5032,6 +5042,7 @@
       {
         "id": "shield",
         "name": "Shield",
+        "record": "tianxia.aspect.shield",
         "grants": {
           "spirit_natures": [
             "shield"
@@ -5041,6 +5052,7 @@
       {
         "id": "smoke",
         "name": "Smoke",
+        "record": "tianxia.aspect.smoke",
         "grants": {
           "spirit_natures": [
             "smoke"
@@ -5050,6 +5062,7 @@
       {
         "id": "sniper",
         "name": "Sniper",
+        "record": "tianxia.aspect.sniper",
         "grants": {
           "spirit_natures": [
             "sniper"
@@ -5059,6 +5072,7 @@
       {
         "id": "sound",
         "name": "Sound",
+        "record": "tianxia.aspect.sound",
         "grants": {
           "spirit_natures": [
             "sound"
@@ -5068,6 +5082,7 @@
       {
         "id": "source",
         "name": "Source",
+        "record": "tianxia.aspect.source",
         "grants": {
           "spirit_natures": [
             "source"
@@ -5077,6 +5092,7 @@
       {
         "id": "space",
         "name": "Space",
+        "record": "tianxia.aspect.space",
         "grants": {
           "spirit_natures": [
             "space"
@@ -5086,6 +5102,7 @@
       {
         "id": "spear",
         "name": "Spear",
+        "record": "tianxia.aspect.spear",
         "grants": {
           "spirit_natures": [
             "spear"
@@ -5095,6 +5112,7 @@
       {
         "id": "stars",
         "name": "Stars",
+        "record": "tianxia.aspect.stars",
         "grants": {
           "spirit_natures": [
             "stars"
@@ -5104,6 +5122,7 @@
       {
         "id": "sword",
         "name": "Sword",
+        "record": "tianxia.aspect.sword",
         "grants": {
           "spirit_natures": [
             "sword"
@@ -5113,6 +5132,7 @@
       {
         "id": "talismans",
         "name": "Talismans",
+        "record": "tianxia.aspect.talismans",
         "grants": {
           "spirit_natures": [
             "talismans"
@@ -5122,6 +5142,7 @@
       {
         "id": "the_hidden_eye",
         "name": "Hidden Eye",
+        "record": "tianxia.aspect.the_hidden_eye",
         "grants": {
           "spirit_natures": [
             "the_hidden_eye"
@@ -5131,6 +5152,7 @@
       {
         "id": "the_piercing_needle",
         "name": "Piercing Needle",
+        "record": "tianxia.aspect.the_piercing_needle",
         "grants": {
           "spirit_natures": [
             "the_piercing_needle"
@@ -5140,6 +5162,7 @@
       {
         "id": "thread",
         "name": "Thread",
+        "record": "tianxia.aspect.thread",
         "grants": {
           "spirit_natures": [
             "thread"
@@ -5149,6 +5172,7 @@
       {
         "id": "trap",
         "name": "Traps",
+        "record": "tianxia.aspect.trap",
         "grants": {
           "spirit_natures": [
             "trap"
@@ -5158,6 +5182,7 @@
       {
         "id": "unmaking",
         "name": "Unmaking",
+        "record": "tianxia.aspect.unmaking",
         "grants": {
           "spirit_natures": [
             "unmaking"
@@ -5167,6 +5192,7 @@
       {
         "id": "verdant_growth",
         "name": "Verdant Growth",
+        "record": "tianxia.aspect.verdant_growth",
         "grants": {
           "spirit_natures": [
             "verdant_growth"
@@ -5176,6 +5202,7 @@
       {
         "id": "void",
         "name": "Void",
+        "record": "tianxia.aspect.void",
         "grants": {
           "spirit_natures": [
             "void"
@@ -5185,6 +5212,7 @@
       {
         "id": "warleader",
         "name": "Warleader",
+        "record": "tianxia.aspect.warleader",
         "grants": {
           "spirit_natures": [
             "warleader"
@@ -5194,6 +5222,7 @@
       {
         "id": "water",
         "name": "Water",
+        "record": "tianxia.aspect.water",
         "grants": {
           "spirit_natures": [
             "water"
@@ -5203,6 +5232,7 @@
       {
         "id": "wax",
         "name": "Wax",
+        "record": "tianxia.aspect.wax",
         "grants": {
           "spirit_natures": [
             "wax"
@@ -5212,6 +5242,7 @@
       {
         "id": "weapons",
         "name": "Weapons",
+        "record": "tianxia.aspect.weapons",
         "grants": {
           "spirit_natures": [
             "weapons"
@@ -5221,6 +5252,7 @@
       {
         "id": "weather",
         "name": "Weather",
+        "record": "tianxia.aspect.weather",
         "grants": {
           "spirit_natures": [
             "weather"
@@ -5230,6 +5262,7 @@
       {
         "id": "wrestling",
         "name": "Wrestling",
+        "record": "tianxia.aspect.wrestling",
         "grants": {
           "spirit_natures": [
             "wrestling"
@@ -5239,6 +5272,7 @@
       {
         "id": "yang",
         "name": "Yang",
+        "record": "tianxia.aspect.yang",
         "grants": {
           "spirit_natures": [
             "yang"
@@ -5248,6 +5282,7 @@
       {
         "id": "yin",
         "name": "Yin",
+        "record": "tianxia.aspect.yin",
         "grants": {
           "spirit_natures": [
             "yin"
@@ -5299,6 +5334,7 @@
       {
         "id": "wind",
         "name": "Wind",
+        "record": "82_weather.md#Wind Sign",
         "grants": {
           "weather_signs": [
             "wind"
@@ -5308,6 +5344,7 @@
       {
         "id": "rain",
         "name": "Rain",
+        "record": "82_weather.md#Rain Sign",
         "grants": {
           "weather_signs": [
             "rain"
@@ -5317,6 +5354,7 @@
       {
         "id": "cold",
         "name": "Cold",
+        "record": "82_weather.md#Cold Sign",
         "grants": {
           "weather_signs": [
             "cold"
@@ -5326,6 +5364,7 @@
       {
         "id": "heat",
         "name": "Heat",
+        "record": "82_weather.md#Heat Sign",
         "grants": {
           "weather_signs": [
             "heat"
@@ -5335,6 +5374,7 @@
       {
         "id": "dry",
         "name": "Dry",
+        "record": "82_weather.md#Dry Sign",
         "grants": {
           "weather_signs": [
             "dry"
@@ -5344,6 +5384,7 @@
       {
         "id": "thunder",
         "name": "Thunder",
+        "record": "82_weather.md#Thunder Sign",
         "grants": {
           "weather_signs": [
             "thunder"

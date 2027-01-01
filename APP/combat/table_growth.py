@@ -123,7 +123,9 @@ def need_reason(need: dict[str, Any]) -> str:
 
 
 def training(sheet: dict[str, Any]) -> list[str]:
-    """Proficiencies on a finished sheet, including the tool chosen at origin."""
+    """Proficiencies on a finished sheet, including the tool chosen at origin and what the Aspects teach by themselves."""
+    from character_creation.feature_choices import trainings
+
     birth = sheet.get("background_and_origin") or {}
     skills = (sheet.get("ability_scores_and_statistics") or {}).get("skills") or []
     names = [row["skill"] for row in skills if proficiency_rank(row) or row.get("proficient")]
@@ -133,6 +135,7 @@ def training(sheet: dict[str, Any]) -> list[str]:
     proficiencies = sheet.get("proficiencies") or {}
     for group in ("skills", "tools", "armor", "weapons"):
         names.extend(proficiencies.get(group) or [])
+    names.extend(trainings(sheet.get("aspects_and_talents") or {}))
     if "shield" in granted_tool_keys(names):
         names.append("Shields")
     return names

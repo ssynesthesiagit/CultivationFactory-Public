@@ -1,0 +1,72 @@
+{
+ "tianxia.aspect.air": [
+  {"one_of": ["Acrobatics", "Athletics", "Perception", "Performance", "Survival"], "talent_from": 1}
+ ],
+ "tianxia.aspect.alchemy": [
+  {"one_of": ["Alchemist's Supplies"], "talent_from": 1}
+ ],
+ "tianxia.aspect.athletics": [
+  {"one_of": ["Athletics", "Acrobatics"], "talent_from": 2}
+ ],
+ "tianxia.aspect.axes": [
+  {"one_of": ["Axes"], "talent_from": 1, "known_by": "Martial Weapons"},
+  {"one_of": ["Athletics", "Intimidation", "Survival", "Woodcarver's Tools", "Smith's Tools"]}
+ ],
+ "tianxia.aspect.beastmastery": [
+  {"one_of": ["Animal Handling"], "talent_from": 1}
+ ],
+ "tianxia.aspect.blacksmith": [
+  {"one_of": ["Smith's Tools"], "else": ["Alchemist's Supplies", "Calligrapher's Supplies", "Carpenter's Tools", "Cartographer's Tools", "Cook's Utensils", "Jeweler's Tools", "Leatherworker's Tools", "Mason's Tools", "Painter's Supplies", "Tinker's Tools", "Weaver's Tools", "Woodcarver's Tools"]}
+ ],
+ "tianxia.aspect.drunken_style": [
+  {"one_of": ["Acrobatics", "Performance"], "talent_from": 2}
+ ],
+ "tianxia.aspect.flowing_river": [
+  {"one_of": ["Athletics", "Acrobatics", "Insight"], "talent_from": 3}
+ ],
+ "tianxia.aspect.formations": [
+  {"one_of": ["Arcana", "Investigation", "Religion", "Survival", "Calligrapher's Supplies", "Cartographer's Tools", "Mason's Tools", "Tinker's Tools"]}
+ ],
+ "tianxia.aspect.harvesting_gathering": [
+  {"one_of": ["Herbalism Kit", "Nature", "Survival", "Medicine", "Land Vehicles", "Woodcarver's Tools", "Mason's Tools", "Cartographer's Tools"]}
+ ],
+ "tianxia.aspect.iron_fist": [
+  {"one_of": ["Athletics", "Acrobatics", "Medicine"], "talent_from": 3}
+ ],
+ "tianxia.aspect.jester": [
+  {"one_of": ["Performance", "Deception", "Acrobatics"], "talent_from": 3}
+ ],
+ "tianxia.aspect.pressure_points": [
+  {"one_of": ["Medicine", "Sleight of Hand"], "talent_from": 2, "first_talents": true}
+ ],
+ "tianxia.aspect.puppetry": [
+  {"one_of": ["Woodcarver's Tools", "Weaver's Tools", "Smith's Tools", "Tinker's Tools", "Calligrapher's Supplies", "Sleight of Hand"], "talent_from": 1}
+ ],
+ "tianxia.aspect.scoundrel": [
+  {"one_of": ["Sleight of Hand"], "talent_from": 1}
+ ],
+ "tianxia.aspect.shield": [
+  {"one_of": ["Shields"], "talent_from": 1}
+ ],
+ "tianxia.aspect.sniper": [
+  {"one_of": ["1 ranged or thrown weapon"], "talent_from": 1, "known_by": "Martial Weapons"}
+ ],
+ "tianxia.aspect.spear": [
+  {"one_of": ["Spears"], "talent_from": 1, "known_by": "Martial Weapons"}
+ ],
+ "tianxia.aspect.talismans": [
+  {"one_of": ["Calligrapher's Supplies"]}
+ ],
+ "tianxia.aspect.the_hidden_eye": [
+  {"one_of": ["Stealth"], "talent_from": 1, "without": ["tianxia.talent.the_hidden_eye.advisory_stalker_prereq_cooperative_stealth"]}
+ ],
+ "tianxia.aspect.trap": [
+  {"one_of": ["Thieves' Tools"], "talent_from": 1}
+ ],
+ "tianxia.aspect.unmaking": [
+  {"one_of": ["Intimidation", "Medicine", "Arcana", "Martial Weapons", "Smith's Tools", "Alchemist's Supplies"], "talent_from": 1}
+ ],
+ "tianxia.aspect.weapons": [
+  {"one_of": ["Three weapons"], "talent_from": 1, "known_by": "Martial Weapons", "still": true}
+ ]
+}

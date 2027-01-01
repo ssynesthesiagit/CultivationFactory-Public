@@ -511,19 +511,28 @@ def _has_property(properties: str, name: str) -> bool:
     return bool(re.search(rf"(?<![\w-]){re.escape(name)}(?![\w-])", properties or ""))
 
 
+def weapon_classes(paths: list[str], trained: list[str]) -> set[str]:
+    """The classes of weapon that somebody on these Paths, or ``trained`` by an Aspect, can use."""
+    classes = _weapon_rules()["proficiency"]["classes"]
+    return {name for owner in (*paths, *trained) for name in classes.get(owner, ())}
+
+
 def _weapon_proficiency(owner_sheet: dict[str, Any], ids: list[str], weapons: list[dict[str, Any]], *, choices: bool = True) -> list[bool]:
     """Owner 2026-09-26 ("proficiency if applicable"): each Path's weapon training (a Path added later adds its
     own), plus the Aspect abilities, talents and Subpath features that grant a weapon group, all listed in
     combat/rules/weapon_specials.json. A grant that lets the player choose ("one saber-profile weapon", Sniper
     Training's one ranged weapon) is not recorded on the sheet, so it covers the weapons the character carries,
     the treasure weapon first."""
+    from character_creation.feature_choices import trainings
     from factory_authoring.starting_kits import _authorities
 
     rules = _weapon_rules().get("proficiency") or {}
     catalog = _authorities()[1]
     paths = (owner_sheet.get("path_and_subpath") or {}).get("path_record_ids") or []
-    classes = {name for path in paths for name in (rules.get("classes_by_path") or {}).get(path, [])}
-    owned = set(ids) | set((owner_sheet.get("aspects_and_talents") or {}).get("aspect_record_ids") or [])
+    block = owner_sheet.get("aspects_and_talents") or {}
+    trained = trainings(block)
+    classes = weapon_classes(paths, trained)
+    owned = {*ids, *trained, *(block.get("aspect_record_ids") or [])}
     names = [weapon["item_id"].split(".")[-1] for weapon in weapons]
     proficient = [(catalog.get(weapon["item_id"]) or {}).get("proficiency") in classes for weapon in weapons]
     for key, grant in (rules.get("grants") or {}).items():

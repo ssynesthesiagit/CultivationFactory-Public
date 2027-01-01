@@ -89,6 +89,7 @@ class Walk:
         self.dropped: list[dict[str, str]] = []
         self.opens: dict[str, int] = {}  # the level from which this character may take an Aspect, talent or Insight
         self.have: dict[str, Any] = {"cl": 1, "pb": 2, "paths": [], "aspects": set(), "talents": set()}
+        self.brought: list[str] = []  # the Aspect and the talent of the Background
         self.insights: list[str] = []
         self.subpaths: list[str] = []
         self.features: list[str] = []  # what its Paths and Subpaths have taught it
@@ -226,9 +227,9 @@ class Walk:
             if talent:
                 route = next(row for row in routes if row["background_talent_choice_id"] == talent[0])
                 self.choices["background_aspect"] = [route["background_aspect_choice_id"]]
-                self.learn_aspect(route["canonical_aspect_id"])
-                self.have["talents"].add(route["canonical_talent_id"])
-                self.learned(route["canonical_talent_id"], 1)
+                self.brought = [route["canonical_aspect_id"], route["canonical_talent_id"]]
+                self.have["aspects"].add(self.brought[0])
+                self.have["talents"].update(table_advance.base_ability_index().get(self.brought[0], []), self.brought[1:])
             abilities = self.menus.background_abilities(picked[0])
             self.rise("origin", "background_ability", "Ability scores the Background raises", abilities, {})
         origin = self.slot("origin", "origin", "Origin Insight", self.menus.origins, shared="origins")
@@ -260,6 +261,8 @@ class Walk:
             held.update({name: path_keys.path_name(path_id) for name in picked})
 
     def dao(self) -> None:
+        for record_id in self.brought:  # what the Background taught asks its questions once the Path has trained the character
+            self.learned(record_id, 1)
         body = {"line": INWARD} if self.have["paths"] == [path_access.BODY] else {}
         aspect = self.slot("dao", "aspect", "First Aspect", self.menus.aspects, why=lambda key: self.why_aspect(key, known_is_fine=True), shared="aspects", **body)
         if aspect:
@@ -647,7 +650,6 @@ class Walk:
         """What the character brings to the list of Insights at this point of the walk."""
         names = [{"name": resource_name(resource["resource_id"])} for path_id in self.have["paths"]
                  for resource in published_path_records()[path_id]["compatibility"]["factory"]["stage2_authority"]["resources"]]
-        from .sheet import proficient
         return table_growth.standing({
             "background_and_origin": self.sheet.get("background_and_origin") if hasattr(self, "sheet") else {
                 f"{key}_record_id": self.choices[key][0] for key in ("background", "origin") if self.choices.get(key)},
@@ -658,7 +660,12 @@ class Walk:
             "path_and_subpath": {"subpath_record_ids": self.subpaths, "path_feature_record_ids": self.features, "feature_build_choices": self.built},
             "ability_scores_and_statistics": {"primary_resource": {"name": names[0]["name"] if names else "", "definitions": names},
                                               "abilities": [{"ability": key, "score": score} for key, score in self.scores.items()]},
-        }, trained=table_growth.training(self.sheet) if hasattr(self, "sheet") else proficient(self.rules, self.choices))
+        }, trained=self.trained())
+
+    def trained(self) -> list[str]:
+        """The skills and tools it has been trained in so far."""
+        from .sheet import proficient
+        return [*(table_growth.training(self.sheet) if hasattr(self, "sheet") else proficient(self.rules, self.choices)), *feature_choices.trainings(self.taught)]
 
     def learn_aspect(self, aspect_id: str) -> None:
         if aspect_id in self.have["aspects"]:
@@ -690,13 +697,16 @@ class Walk:
     def pick_learning(self, key: str, contract: dict[str, Any], cl: int) -> None:
         """Which of several forms was learned: a formation pattern, a saber method."""
         field = contract["acquisition"]["field"]
+        if "gift" in contract:
+            self.train_by_aspect(key, contract, cl)
+            return
         known = self.taught.setdefault(field, [])
         rows, name, aspect_id = self.open_forms(contract), f"pick:{key}", contract["acquisition"].get("aspect_id")
         legal = [form for form, row in rows.items() if not row["why"]]
         began = [*self.wanted.get("aspect_talent", ()), *self.wanted.get(f"bonus:{aspect_id}", ())]
         if name not in self.wanted and (fits := [form for form in legal if set(began) & set(feature_choices.begins(form))]):
             self.wanted = {**self.wanted, name: fits}  # the first talent, chosen already, says which form it belongs to
-        picked = self.slot("arts", name, contract["name"], [{"id": form, "name": row["name"], **self.menus.does(form)} for form, row in rows.items()], why=lambda form: rows[form]["why"], level=cl)
+        picked = self.slot("arts", name, contract["name"], [{"id": form, "name": row["name"], **self.menus.does(row["record"])} for form, row in rows.items()], why=lambda form: rows[form]["why"], level=cl)
         if aspect_id:
             self.forms[aspect_id] = picked or legal
         if not picked:
@@ -705,10 +715,22 @@ class Walk:
         known += [value for option in contract["options"] if option["id"] in picked for value in option["grants"][field]]
         self.settle_bases()
 
+    def train_by_aspect(self, key: str, contract: dict[str, Any], cl: int) -> None:
+        """What a new Aspect trains the character in, or the talent it teaches somebody trained already."""
+        name = f"pick:{key}"
+        chosen = {choice for slot, picks in self.wanted.items() if slot != name for choice in picks} if self.dice else ()
+        options = [{"id": option["id"], "name": option["name"], **(self.menus.does(option["id"]) if option["id"] in self.menus.talents else {})}
+                   for option in feature_choices.open_gifts(contract, self.trained(), self.have["paths"], self.have["talents"])
+                   if option["id"] not in self.menus.talents or option["id"] not in chosen and self.why_talent(option["id"]) is None]
+        for picked in self.one_or_ask("arts", name, contract["name"], options, level=cl) if options else ():
+            self.taught[key] = [picked]
+            if picked in self.menus.talents:
+                self.learn_talent(picked, cl)
+
     def open_forms(self, contract: dict[str, Any]) -> dict[str, dict[str, Any]]:
         """The forms not learned yet, each with ``why`` it cannot be learned now."""
         field = contract["acquisition"]["field"]
-        return {option["id"]: {"name": option["name"], "why": feature_choices.unmet(option, self.have["paths"], self.have["aspects"])}
+        return {option["id"]: {"name": option["name"], "record": option.get("record", option["id"]), "why": feature_choices.unmet(option, self.have["paths"], self.have["aspects"])}
                 for option in contract["options"] if not set(option["grants"][field]) & set(self.taught.get(field, ()))}
 
     # ------------------------------------------------------------------ the answer

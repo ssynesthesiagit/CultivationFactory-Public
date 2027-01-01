@@ -77,7 +77,7 @@ def test_learning_at_the_table_is_rules_checked_and_the_gm_can_grant_past_them(t
     assert [(row["id"], row["gm"]) for row in added] == [(legal["id"], False), (blocked["id"], True)]
     sheet = service.combat._factory_owner_sheet(PID)
     assert {legal["id"], blocked["id"]} <= set(sheet["aspects_and_talents"]["learned_talent_record_ids"])
-    service.add_advancement(PID, "aspect", "tianxia.aspect.air")
+    service.add_advancement(PID, "aspect", "tianxia.aspect.air", feature_choices={"tianxia.aspect.air.training": "survival"})
     sheet = service.combat._factory_owner_sheet(PID)
     assert "tianxia.aspect.air" in sheet["aspects_and_talents"]["aspect_record_ids"]
     assert "AIR_BASE_WIND_LASH" in sheet["aspects_and_talents"]["automatic_aspect_component_record_ids"]

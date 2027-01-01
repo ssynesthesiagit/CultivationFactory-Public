@@ -7101,7 +7101,8 @@ def _probe_sdmerge42_beastmastery_training(tmp_path, monkeypatch):
         return value
 
     def learned(value):
-        return table_advance.apply(value, {"aspects": [{"id": aspect}]}, mechanics)
+        taught = [{"feature_id": f"{aspect}.training", "choice": "animal_handling"}] if value["aspects_and_talents"]["learned_talent_record_ids"] else []
+        return table_advance.apply(value, {"aspects": [{"id": aspect, "feature_choices": taught}]}, mechanics)
 
     plain = bm_sheet([], [{"skill": skill, "bonus": 3, "proficiency_multiplier": 0}])
     bundle = compile_character(plain, actor_id=actor_id)
@@ -7116,7 +7117,7 @@ def _probe_sdmerge42_beastmastery_training(tmp_path, monkeypatch):
     # Trainer's printed Expertise is rank 2 and must survive.
     expert = learned(bm_sheet([trainer], [{"skill": skill, "bonus": 3, "proficiency_multiplier": 0}]))
     ranked = compile_character(expert, actor_id=actor_id)
-    assert ranked["skills"][skill] == 11 and ranked["skill_proficiency"][skill] == 2
+    assert ranked["skills"][skill] == 10 and ranked["skill_proficiency"][skill] == 2
 
 
 def _probe_sdmerge42_damage_priority(tmp_path, monkeypatch):

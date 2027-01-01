@@ -1343,6 +1343,7 @@ class Table:
         one, land, marks = scene.actor, scene.land, []
         data, name = one["data"], one["name"]
         aspect, path, scripture, option, taught, *learned, said = (part.strip() for part in chosen.split("|", 7))
+        learned[-1], *trains = learned[-1].split()
         way, home = dao.aspects()[aspect], next(each for each in self.world.bodies.offer(data["background"], [])["homes"] if each["id"] == taught.partition("=")[0])
         gear, coin, picks = mortal.kit(data["background"], path, option, [*wants, *(item["name"] for item in scene.items(one["id"]))], [home["art"], *(art.partition("=")[0] for art in learned)], [way["record"], home["aspect"]])
         method = dao.methods()[scripture]
@@ -1359,7 +1360,7 @@ class Table:
         for over in ("offer", "dying", "calls", "passed", "answered"):
             data.pop(over, None)
         alone = data.pop("book", None)
-        data["project"] = self.world.bodies.build(one, home=taught, method=scripture, learned=learned, kit=option, picks=picks)
+        data["project"] = self.world.bodies.build(one, home=taught, method=scripture, learned=learned, kit=option, picks=picks, trains=trains)
         waiting = self.world.folder / "pictures" / f"{one['id']}.json"
         if waiting.exists():
             self._on_sheet(data["project"], json.loads(waiting.read_text()))
@@ -1721,7 +1722,7 @@ class Table:
         """Everything that somebody chooses when they wake, and what people in this land make of the ``odd`` paths. Whoever has woken by a book has chosen their path and scripture with it."""
         book = dao.methods().get(data.get("book"))
         ways = [{**dao.aspects()[way["name"]], **calling.told()[way["name"]], **way} for way in data["offer"]["ways"]]
-        first = self.world.bodies.offer(data["background"], [way["name"] for way in ways])
+        first = self.world.bodies.offer(data["background"], [way["name"] for way in ways], data["trained"])
         opens = [[home["art"] for home in first["homes"]], *(row["arts"] for paths in first["ways"].values() for row in paths.values()), *(keys for home in first["homes"] for keys in home["arts"].values())]
         rests = {path: mortal.key({**data, "path": path}) for path in dao.PATHS}
         return {"odd": odd, "rests": {path: f"{key}, {mortal.signed(mortal.mod(data['abilities'][key]))}" for path, key in rests.items()},

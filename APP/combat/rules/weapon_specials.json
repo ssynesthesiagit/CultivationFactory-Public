@@ -241,7 +241,7 @@
   }
  },
  "proficiency": {
-  "classes_by_path": {
+  "classes": {
    "tianxia.path.body_refining": [
     "simple",
     "martial"
@@ -251,6 +251,9 @@
    ],
    "tianxia.path.spirit_awakening": [
     "simple"
+   ],
+   "Martial Weapons": [
+    "martial"
    ]
   },
   "groups": {
@@ -383,7 +386,7 @@
     "group": "any",
     "choose": 2
    },
-   "tianxia.aspect.weapons": {
+   "Three weapons": {
     "group": "any",
     "choose": 3
    },
