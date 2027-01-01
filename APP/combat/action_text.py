@@ -977,8 +977,8 @@ def _delivery(row: dict[str, Any], typed: dict[str, Any]) -> list[str]:
             lines.append(said[0].upper() + said[1:] + ".")
 
     # An Augment's own saves: each is a separate roll against a separate target.
-    for effect in effects[1:]:
-        if effect.get("type") == "save":
+    for effect in effects:
+        if effect.get("type") == "save" and effect is not first:
             lines.append(_save_outcome(effect, typed, who="Each creature affected") + ".")
         elif effect.get("type") == "extra_targets":
             lines.append(f"Repeat the technique on {effect['count']} more {'ally' if effect.get('who') == 'ally' else 'foe'} within its range." if _again(effect, effects)

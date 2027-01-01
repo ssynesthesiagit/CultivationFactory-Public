@@ -262,6 +262,9 @@ def test_hidden_focus_asks_whether_an_enemy_can_see_you_not_whether_you_took_the
         held = [key for key, row in f.me.conditions.items() if row.condition_id == "condition:typed." + name]
         f.me.conditions.pop(held[0])
         assert not offered()
+    hide(f.e, f.foe, "unconscious")
+    assert offered() and "Hide" in {c.display_name for c in f.e.legal_candidates()}
+    f.foe.conditions.clear()
     hide(f.e, f.me, "invisible")
     f.me_uses("Hidden Focus", ME)
     assert f.me.resources[senses.MARTIAL_FOCUS] == 1

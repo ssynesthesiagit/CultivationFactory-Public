@@ -1203,7 +1203,7 @@ def create_app(
 
     @app.post("/api/tabletop/characters/{project_id}/powering")
     def tabletop_character_powering(project_id: str, body: TabletopPoweringRequest) -> dict[str, Any]:
-        return _tabletop(lambda: tabletop.save_powering(project_id, body.model_dump(mode="json")))
+        return _tabletop(lambda: tabletop.save_powering(project_id, body.choices))
 
     register_story_routes(app, settings=settings, tabletop=tabletop)
 

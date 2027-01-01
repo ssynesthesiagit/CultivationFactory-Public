@@ -44,6 +44,7 @@ from typing import Any, Iterable
 # The history feed reads a match's journal incrementally (combat/journal_feed.py):
 # the table asks for the events after the sequence it already holds, so a poll
 # costs the records appended since, not the whole fight.
+from . import paying
 from .effect_rows import walk_effects
 from .journal_feed import HIDDEN_LOG_EVENT_TYPES, journal_since
 from .prepared_actions import READY_TEXT
@@ -2528,6 +2529,11 @@ def auto_buttons(bundle: dict[str, Any], summary: dict[str, Any]) -> list[dict[s
             **({"variant": row["variant"]} if row.get("variant") else {}),
             **({"weapon_copy": copy} if (copy := _weapon_copy_meta(row)) else {}),
         })
+    payers = {name: paid_by for row in bundle.get("action_catalog") or [] if (paid_by := paying.shown(row))
+              for name in (row["source_definition_id"], paid_by["key"])}
+    for button in (*buttons, *shapes):  # the pool picked for an ability pays everything added to it too (combat/paying.py)
+        if paid_by := payers.get(button["combat"]["source_definition_id"]):
+            button["paid_by"] = paid_by
     # Augments first (alphabetical), then the talent choices: plain, single talents, pairs.
     shapes.sort(key=lambda row: (0, str(row["modifier"]["name"])) if row.get("augment") or row.get("attack_modifier") else (1, len(row["shape"]["talents"]), str(row["modifier"]["name"])))
     for shape in shapes:  # each area talent sits under the ability it shapes, after its augmented versions
@@ -2594,24 +2600,6 @@ def normalize_custom_buttons(document: dict[str, Any], known_ids: set[str]) -> d
     return {"schema": BUTTONS_SCHEMA, "buttons": buttons[:60],
             "layout": {"hidden": [str(value) for value in layout.get("hidden") or []][:400],
                        "pinned": [str(value) for value in layout.get("pinned") or []][:40]}}
-
-
-def normalize_powering(document: dict[str, Any], choosable: dict[str, list[str]]) -> dict[str, str]:
-    """Validate an owner's Powering Path choices: action id -> pool name,
-    restricted to the character's actual choosable abilities and their available pools."""
-    if not isinstance(document, dict) or not isinstance(document.get("choices"), dict):
-        raise TabletopError("POWERING_INVALID", "Powering choices must be a JSON object: {\"choices\": {action id: pool}}.")
-    result: dict[str, str] = {}
-    for action_id, pool in document["choices"].items():
-        action_id = str(action_id)
-        pools = choosable.get(action_id)
-        if pools is None:
-            raise TabletopError("POWERING_UNKNOWN_ACTION", f"'{action_id}' is not a choosable ability.")
-        pool = str(pool).strip().lower()
-        if pool not in pools:
-            raise TabletopError("POWERING_INVALID_POOL", f"'{action_id}' cannot be powered by '{pool}'.")
-        result[action_id] = pool
-    return result
 
 
 # Thread serialization complements the per-character file lock in ButtonStore.transaction: one reentrant lock
@@ -2815,9 +2803,10 @@ class ButtonStore:
         return current
 
     @serialized_write
-    def save_powering(self, project_id: str, document: dict[str, Any], choosable: dict[str, list[str]]) -> dict[str, Any]:
+    def save_powering(self, project_id: str, choices: dict[str, str]) -> dict[str, Any]:
+        """Which pool pays these abilities from now on (combat/paying.py)."""
         current = self.get(project_id)
-        current["powering"] = normalize_powering(document, choosable)
+        current["powering"] = {**current["powering"], **choices}
         _atomic_write(self._path(project_id), (json.dumps(current, indent=1) + "\n").encode("utf-8"))
         return current
 

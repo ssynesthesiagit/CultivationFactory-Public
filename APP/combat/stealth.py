@@ -36,6 +36,11 @@ def foes(engine: Any, actor: ActorState) -> list[ActorState]:
     return [other for other in engine.state.actors.values() if other.active and opposed(other, actor)]
 
 
+def watchers(engine: Any, actor: ActorState) -> list[ActorState]:
+    """The enemies that could notice it: those who are not unconscious."""
+    return [foe for foe in foes(engine, actor) if not any(held.condition_id.endswith("unconscious") for held in foe.conditions.values())]
+
+
 def concealment_permission(engine: Any, actor: ActorState, inside: str | None = None) -> bool:
     """Live, ability-defined permission to Hide in lesser concealment.
 
@@ -53,7 +58,7 @@ def concealment_permission(engine: Any, actor: ActorState, inside: str | None = 
 
 def in_cover(engine: Any, actor: ActorState) -> bool:
     """Every enemy that sees it sees it past cover."""
-    return all(engine._cover_bonus_actor_to_actor(foe, actor) for foe in foes(engine, actor) if sees(engine, foe, actor))
+    return all(engine._cover_bonus_actor_to_actor(foe, actor) for foe in watchers(engine, actor) if sees(engine, foe, actor))
 
 
 def stalks(engine: Any, actor: ActorState) -> bool:
@@ -94,7 +99,7 @@ def can_hide(engine: Any, actor: ActorState, inside: str | None = None) -> bool:
                 and engine._distance_actor_to_actor(actor, a) <= 5 for a in engine.state.actors.values())
     if inside == "anywhere" or inside == "covered" and in_cover(engine, actor):
         return True
-    return concealment_permission(engine, actor, "obscured" if inside == "covered" else inside) or not any(sees(engine, foe, actor) for foe in foes(engine, actor))
+    return concealment_permission(engine, actor, "obscured" if inside == "covered" else inside) or not any(sees(engine, foe, actor) for foe in watchers(engine, actor))
 
 
 def veil(engine, viewer, target, *, search=False, sense="sight"):
@@ -209,7 +214,7 @@ def after_move(engine: Any, mover: ActorState) -> None:
     iid = hidden(mover)
     if iid is None or mover.turn_flags.get("stay_hidden") or concealment_permission(engine, mover, (mover.conditions[iid].data or {}).get("inside")):
         return
-    if any(sees(engine, foe, mover) for foe in foes(engine, mover)):
+    if any(sees(engine, foe, mover) for foe in watchers(engine, mover)):
         reveal(engine, mover, "move", "seen")
 
 

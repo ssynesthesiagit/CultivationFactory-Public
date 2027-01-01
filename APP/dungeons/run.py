@@ -195,7 +195,12 @@ def _spoils(run, pack):
 def view(state, key):
     run = json.loads(_file(state, key).read_text())
     floor = run["floor"]
-    if run["match"] and arena.over(state.combat, run["match"]):
+    if run["match"] and not state.combat._match_dir(run["match"]).is_dir():  # deleted from the saved fights before its end
+        run.update(match=None, status="exploring", message="That fight was deleted. They still stand in your way.")
+        if run.get("watch"):
+            run["facing"] = "hunt"
+        _save(state, run)
+    elif run["match"] and arena.over(state.combat, run["match"]):
         engine = state.combat._load_session(run["match"]).engine
         pack, watch, prize, ambush = _current(run, floor)["foes"], run.get("watch"), run.get("prize"), run.pop("ambush", "")
         run.update(match=None, status="exploring", message="", roll=None)

@@ -36,7 +36,7 @@ test('one answer that takes the Reaction gives way to another, free ones are add
 });
 
 test('an answer names the trigger it has in the fighter\'s own rules', () => {
-  const h = ask([shield, focus], {plan: {all: true, each: {}, choices: [{...row('ability.shield', 'ask'), when: 'An enemy within 30 feet attacks'}]}});
+  const h = ask([shield, focus], {plan: {all: true, each: {}, by_itself: [], choices: [{...row('ability.shield', 'ask'), when: 'An enemy within 30 feet attacks'}]}});
   assert.match(text(h.dialog), /Trigger: An enemy within 30 feet attacks/);
 });
 
@@ -85,7 +85,7 @@ test('the amount of an answer is picked in the window and priced there', () => {
 });
 
 test('the setting of an answer can be changed inside the question without answering it', () => {
-  const plan = {all: 'ask', each: {}, choices: [row('ability.shield', 'ask'), row('ability.focus', 'ask', false)]};
+  const plan = {all: 'ask', each: {}, by_itself: [], choices: [row('ability.shield', 'ask'), row('ability.focus', 'ask', false)]};
   let changed = 0;
   const h = ask([shield, focus], {plan, changed: () => changed++});
   h.pick('i shield');
@@ -105,7 +105,7 @@ test('prices of one pool are added up', () => assert.equal(total(['2 Stamina + 1
 
 test('the list sets one reaction, one half or all, and follows what another window set', () => {
   installDOM('<body></body>');
-  const plan = {all: 'ask', each: {}, choices: [row('a', 'ask'), row('b', 'ask'), row('c', 'ask', false)]};
+  const plan = {all: 'ask', each: {}, by_itself: [], choices: [row('a', 'ask'), row('b', 'ask'), row('c', 'ask', false)]};
   let saves = 0;
   const list = createReactions(plan, {save: () => saves++, rules: () => 'Printed rules.'});
   const set = (label, value) => list.node.querySelectorAll('.rx-set').find(node => node.getAttribute('aria-label').startsWith(`${label}:`))
@@ -130,6 +130,6 @@ test('the list sets one reaction, one half or all, and follows what another wind
 test('the sheet away from the table shows its reactions in its own section', async () => {
   installDOM('<body></body>');
   const {createFight} = await import('../static/tabletop/character-sheet.js');
-  const view = createFight({buttons: [], reaction_plan: {all: 'ask', each: {}, choices: [row('shield', 'ask')]}}, {press() {}, presets: {}, saveReactions() {}});
+  const view = createFight({buttons: [], reaction_plan: {all: 'ask', each: {}, by_itself: [], choices: [row('shield', 'ask')]}}, {press() {}, presets: {}, saveReactions() {}});
   assert.match(text(view.fight), /shield/);
 });

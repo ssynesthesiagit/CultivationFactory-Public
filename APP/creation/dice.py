@@ -39,7 +39,7 @@ class Dice:
         if name == "people":
             return [options[0]["id"]]  # Human; another people is the player's own choice
         if optional:
-            needs = self.found(walk.level) if name == "manuals" else self.extra(walk, int(name.partition(":")[2])) if name.startswith("extra_lessons:") else self.random.randint(0, 1) if name.startswith("study:") else 0 if name in ("wielded", "second_path", "versions", "core", "hunger", "treasure_weapon_grade", "treasure_armor_grade") or name.startswith("raise:") else 1
+            needs = self.found(walk.level) if name == "manuals" else self.extra(walk, int(name.partition(":")[2])) if name.startswith("extra_lessons:") else 0 if name in ("wielded", "second_path", "versions", "core", "hunger", "treasure_weapon_grade", "treasure_armor_grade") or name.startswith("raise:") else 1
         if name == "treasure_weapon":  # a weapon the character cannot handle is no treasure
             options = [row for row in options if row["group"].startswith("Suits")]
         kind = name.split(":")[0]
@@ -152,7 +152,7 @@ class Dice:
     def _pick(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         return 100.0 if option["id"].upper() in {walk.choices[f"key:{path_id}"][0] for path_id in walk.have["paths"]} else 1.0
 
-    def graded(self, walk: Any, option: dict[str, Any]) -> float:
+    def graded(self, walk: Any, name: str, option: dict[str, Any]) -> float:
         """The finer treasures more often, those made for the character's Aspects, and what mortals make as seldom as other goods for copper."""
         if "price" in option:
             return 1.5 ** (self.hand(walk, option["line"]) - 10) if option["group"] == "Weapons" else 0.02

@@ -1,22 +1,13 @@
-"""Action cost alternatives (fix/action-cost-alternatives, hunt 3 bug 2).
+"""An ability with more than one printed way to pay: "Cost: 12 Stamina or 12 CP" (Monkey Style's Great Sage Equal to Heaven).
 
-"Cost: 12 Stamina or 12 CP" (Monkey Style's Great Sage Equal to Heaven, and 82 more actions, bonus actions and reactions) is paid in
-ONE of the printed ways.  ``_costs`` used to read only the first, so a character without that pool -- Jia Fengshan (Qi), Jiang Xi
-(Resonance), Shi Xunyun -- got a row it could never pay and forced fight F3-07 offered only END_TURN.  The compiler now reads every
-printed way: the character pays in whichever it holds pools for.  A character that holds the pools for more than one way gets one row
-per way (the first printed way keeps the ability's name and id, the others are suffixed "(12 Qi)", "(2 Stamina)", "(Martial Focus)"
-like the modifier rows of test_cost_alternatives.py), because the engine pays a row's costs all together and a row cannot choose
-between pools when it is used; a character with one pool, or whose ways all cost the same there, still gets one row.
-
-The modifiers K left out are covered at the bottom: a Martial-Focus-only "2 Spear Resource or expend Martial Focus" (Army-Breaking
-Thrust, Pinning Strike) and an extra-CP-only "spend 1 Stamina or 1 CP" (Nullifying Strike).
+It is paid in ONE of the printed ways. Ways that differ only in the pool of Cultivation Points are one row, paid from the pool
+picked for it (combat/paying.py, tests/test_powering_path.py); a way that pays something else besides, such as Martial Focus,
+is a row of its own, "(Martial Focus)", like the modifier rows of test_cost_alternatives.py.
 """
-
-import re
 
 import pytest
 
-from tests.test_cost_alternatives import (AXE_KIT, AXES, FAIL, QI_ONLY, QI_STAMINA, STAMINA_ONLY, SWORD, _bundle, _costs, _engine,
+from tests.test_cost_alternatives import (AXE_KIT, AXES, FAIL, QI_ONLY, QI_STAMINA, STAMINA_ONLY, SWORD, _bundle, _engine,
                                           _legal, _pay)
 
 MONKEY, VOID, SPEAR = "tianxia.aspect.monkey_style", "tianxia.aspect.void", "tianxia.aspect.spear"
@@ -25,7 +16,6 @@ SPEAR_KIT = {"starting_kit": {"items": [{"item_id": "tianxia.mortal.weapon.qiang
 POOLS = ("qi", "stamina", "resonance", "martial_focus")
 
 GREAT_SAGE_KEY, GREAT_SAGE = "tianxia.talent.monkey_style.great_sage_equal_to_heaven_sovereign_form", "Great Sage Equal to Heaven"
-GREAT_SAGE_QI = GREAT_SAGE + " (12 Qi)"
 ROOT_HEWING_KEY = "tianxia.talent.axes.sever_the_standard_root_hewing_passage_authority_utility"
 SEVER_KEY, SEVER = "tianxia.talent.axes.sever_the_standard_root_hewing_passage_authority_utility", "Fu (Short Axe) attack: Sever the Standard"
 
@@ -56,11 +46,10 @@ def _great_sage(**kw):
 # ------------------------------------------------------------------------------------ a pool the first way does not name
 
 
-@pytest.mark.parametrize("primary,pool", [(QI_ONLY, "qi"), (STAMINA_ONLY, "stamina"), (RESONANCE_ONLY, "resonance")],
-                         ids=["qi-only", "stamina-only", "resonance-only"])
-def test_great_sage_is_legal_and_paid_in_the_pool_a_single_pool_character_holds(primary, pool):
-    """"12 Stamina or 12 CP": a Qi or Resonance character has no Stamina, so it pays the 12 CP (hunt 3: it was never legal); a Stamina
-    character pays the 12 Stamina.  One pool, one row, no suffix."""
+@pytest.mark.parametrize("primary,pool", [(QI_ONLY, "qi"), (STAMINA_ONLY, "stamina"), (RESONANCE_ONLY, "resonance"), (QI_STAMINA, "qi")],
+                         ids=["qi-only", "stamina-only", "resonance-only", "both"])
+def test_great_sage_is_legal_and_paid_in_the_pool_the_character_holds(primary, pool):
+    """"12 Stamina or 12 CP": a Qi or Resonance character has no Stamina, so it pays the 12 CP; one row, whatever it holds."""
     bundle = _great_sage(primary=primary)
     assert _ways(bundle, GREAT_SAGE) == {GREAT_SAGE: [(pool, 12)]}
     engine = _engine(bundle)
@@ -68,39 +57,6 @@ def test_great_sage_is_legal_and_paid_in_the_pool_a_single_pool_character_holds(
     lost, events = _lost(engine, GREAT_SAGE)
     assert lost == {pool: 12}
     assert {event.payload.get("resource_id", "").split(".")[-1] for event in events} >= {pool}
-
-
-def test_a_character_with_both_pools_gets_a_row_per_way_and_each_pays_only_its_own():
-    """The first printed way (Stamina) keeps the name; the CP way is "(12 Qi)" for a character whose CP is Qi."""
-    bundle = _great_sage()
-    assert _ways(bundle, GREAT_SAGE) == {GREAT_SAGE: [("stamina", 12)], GREAT_SAGE_QI: [("qi", 12)]}
-    assert _lost(_engine(bundle), GREAT_SAGE)[0] == {"stamina": 12}
-    assert _lost(_engine(bundle), GREAT_SAGE_QI)[0] == {"qi": 12}
-
-
-@pytest.mark.parametrize("held,legal", [
-    ({}, {GREAT_SAGE, GREAT_SAGE_QI}),
-    ({"qi": 0}, {GREAT_SAGE}),
-    ({"stamina": 0}, {GREAT_SAGE_QI}),
-    ({"qi": 11}, {GREAT_SAGE}),
-    ({"stamina": 11}, {GREAT_SAGE_QI}),
-    ({"qi": 0, "stamina": 0}, set()),
-], ids=["both", "no-qi", "no-stamina", "11-qi", "11-stamina", "neither"])
-def test_only_the_ways_the_actor_can_afford_are_legal(held, legal):
-    """The menu (and the AI) only ever sees the ways that can be paid now; draining one pool leaves the other way."""
-    assert {name for name in _legal(_engine(_great_sage(), **held)) if name.startswith(GREAT_SAGE)} == legal
-
-
-def test_the_ways_of_one_action_share_its_once_per_rest_use():
-    """Great Sage is once per rest: using it in Stamina must not leave the Qi row usable."""
-    bundle = _great_sage()
-    rows = _costs(bundle)
-    counters = {resource for name in (GREAT_SAGE, GREAT_SAGE_QI) for resource, _ in rows[name] if resource.startswith("resource:uses.")}
-    assert len(counters) == 1  # one counter for both rows
-    engine = _engine(bundle)
-    _pay(engine, GREAT_SAGE)
-    engine.state.actors["actor:factory.costs"].bonus_action_available = True  # not the bonus action: the rest use
-    assert not {name for name in _legal(engine) if name.startswith(GREAT_SAGE)}
 
 
 # -------------------------------------------------------------------------- a menu action, and ways that name Martial Focus
@@ -114,8 +70,8 @@ def test_a_way_that_pays_martial_focus_and_a_pool(monkeypatch):
     """"2 CP, or Expend Focus + 1 CP": the second way is one row costing both."""
     monkeypatch.setattr("combat.terrain_materials.commands", lambda engine, who: True)  # a foe with a standard to sever
     bundle = _bundle(AXES, [SEVER_KEY], AXE_KIT)
-    assert _ways(bundle, SEVER) == {SEVER: [("qi", 2)], SEVER + " (Martial Focus + 1 Qi)": [("martial_focus", 1), ("qi", 1)]}
-    assert _lost(_engine(bundle), SEVER + " (Martial Focus + 1 Qi)")[0] == {"martial_focus": 1, "qi": 1}
+    assert _ways(bundle, SEVER) == {SEVER: [("qi", 2)], SEVER + " (Martial Focus + 1 CP)": [("martial_focus", 1), ("qi", 1)]}
+    assert _lost(_engine(bundle), SEVER + " (Martial Focus + 1 CP)")[0] == {"martial_focus": 1, "qi": 1}
     assert _ways(_bundle(AXES, [SEVER_KEY], AXE_KIT, primary=STAMINA_ONLY), SEVER) == {
         SEVER: [("stamina", 2)], SEVER + " (Martial Focus + 1 Stamina)": [("martial_focus", 1), ("stamina", 1)]}
 
@@ -123,11 +79,10 @@ def test_a_way_that_pays_martial_focus_and_a_pool(monkeypatch):
 # ---------------------------------------------------------------------------------------------- reactions and the caps
 
 
-@pytest.mark.parametrize("primary,pool", [(QI_ONLY, "qi"), (STAMINA_ONLY, "stamina"), (QI_STAMINA, "stamina")],
+@pytest.mark.parametrize("primary,pool", [(QI_ONLY, "qi"), (STAMINA_ONLY, "stamina"), (QI_STAMINA, "qi")],
                          ids=["qi-only", "stamina-only", "both-pools"])
-def test_a_reaction_pays_the_first_printed_way_the_character_can(primary, pool):
-    """Laughing Theft of Timing is "4 Stamina or 4 CP".  A reaction compiles to one row (combat/typed_reactions.py is not changed):
-    a Qi-only character pays 4 CP, one with Stamina pays that, the first printed way."""
+def test_a_reaction_pays_the_printed_way_the_character_can(primary, pool):
+    """Laughing Theft of Timing is "4 Stamina or 4 CP"."""
     bundle = _bundle(MONKEY, ["tianxia.talent.monkey_style.core_monkey_mastery#laughing_theft_of_timing"], AXE_KIT, primary=primary)
     rows = [row for row in bundle["typed_reactions"] if row["feature_id"] == "tianxia.talent.monkey_style.core_monkey_mastery#laughing_theft_of_timing"]
     assert len(rows) == 1
@@ -140,17 +95,14 @@ DAEMONIC_TALENTS = ["TAL_DAEMONIC_CULTIVATION_DAEMONIC_AUGMENT", "TAL_DAEMONIC_C
                     "tianxia.talent.daemonic_cultivation.black_sun_over_the_dantian_corrupt_the_righteous_law"]
 
 
-def test_a_second_pool_adds_ways_not_abilities_and_the_caps_count_abilities():
-    seen = {}
-    for label, primary in (("qi", QI_ONLY), ("stamina", STAMINA_ONLY), ("both", QI_STAMINA)):
-        bundle = _bundle(DAEMONIC, DAEMONIC_TALENTS, AXE_KIT, primary=primary, cl=15)
-        menus = {a["display_name"]: m for a in bundle["action_catalog"]
-                 if (m := a["parameters"].get("typed", {}).get("use_modifiers", {}).get(DAEMONIC_TALENTS[0]))}
-        seen[label] = {re.sub(r" \([^)]*\)$", "", name) for name in menus}
-    assert seen["qi"] == seen["stamina"] == seen["both"] and len(seen["both"]) == 14
-    for name, pool in (("Demon Seed", "qi"), ("Demon Seed (1 Stamina)", "stamina")):
-        assert _ways(bundle, name)[name] == [(pool, 1)]
-        assert _paid(menus[name]["payments"][0]) == [(pool, 1)]
+@pytest.mark.parametrize("aspect,talents", [
+    (DAEMONIC, DAEMONIC_TALENTS),  # "1 CP or 1 Stamina" added to what is used
+    (SWORD, ["TAL_SWORD_SEVERING_FATE", "tianxia.talent.sword.core_sword_souls_crescents#heaven_cutting_crescent"]),  # attacks
+    (VOID, ["tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike"]),  # added to an attack
+], ids=["augments", "attacks", "added to an attack"])
+def test_a_second_pool_adds_no_rows_and_pays_the_same(aspect, talents):
+    qi, both = (_ways(_bundle(aspect, talents, AXE_KIT, primary=primary, cl=15), "") for primary in (QI_ONLY, QI_STAMINA))
+    assert {name.replace(" Qi)", " CP)"): paid for name, paid in qi.items()} == both
 
 
 def test_optional_augment_spends_only_the_chosen_price():
@@ -162,40 +114,7 @@ def test_optional_augment_spends_only_the_chosen_price():
     assert fight.pool("qi") == 4 and fight.me.temporary_hp == 4
 
 
-def test_attacks_printed_cp_or_stamina_get_a_row_per_way():
-    """Severing Fate ("15 CP or 15 Stamina", one button per printed cut) and Heaven-Cutting Crescent ("6 CP or 6 Stamina"),
-    for each pool setup."""
-    talents = ["TAL_SWORD_SEVERING_FATE", "tianxia.talent.sword.core_sword_souls_crescents#heaven_cutting_crescent"]
-
-    def ways(**kwargs):
-        rows = _ways(_bundle(SWORD, talents, AXE_KIT, cl=15, **kwargs), "")
-        return {name: paid for name, paid in rows.items() if name.startswith(("Severing Fate", "Heaven-Cutting")) and " + " not in name}
-
-    for primary, pool in ((QI_ONLY, "qi"), (STAMINA_ONLY, "stamina")):
-        one = ways(primary=primary)
-        assert one.pop("Heaven-Cutting Crescent") == [(pool, 6)]
-        assert one and all(paid == [(pool, 15)] for paid in one.values())
-    both = ways()
-    assert both.pop("Heaven-Cutting Crescent") == [("qi", 6)] and both.pop("Heaven-Cutting Crescent (6 Stamina)") == [("stamina", 6)]
-    qi = {name: paid for name, paid in both.items() if " (15 Stamina)" not in name}
-    stamina = {name.replace(" (15 Stamina)", ""): paid for name, paid in both.items() if name not in qi}
-    assert qi and qi.keys() == stamina.keys()
-    assert all(paid == [("qi", 15)] for paid in qi.values()) and all(paid == [("stamina", 15)] for paid in stamina.values())
-
-
 # ------------------------------------------------------------------------------------------- the leftovers from K's modifiers
-
-
-def test_nullifying_strike_is_paid_2_cp_or_2_stamina_on_every_pressure():
-    """Every Void Pressure x Nullifying Strike action keeps both printed prices."""
-    two = _ways(_bundle(VOID, ["tianxia.talent.void.nullifying_strikes_barrier_erasure_spell_consumption#nullifying_strike"], AXE_KIT), "Void Needle")
-    rows = {name: paid for name, paid in two.items() if " + Nullifying Strike" in name and "(at a wall)" not in name}
-    groups = {}
-    for name, paid in rows.items():
-        groups.setdefault(re.sub(r" \(2 Stamina\)$", "", name), []).extend(map(tuple, [paid]))
-    assert set(groups) == {f"Void Needle: {pressure} + Nullifying Strike"
-                           for pressure in ("Empty Vitality", "Cost Lock", "Unsettle Invisibility")}
-    assert all(sorted(ways) == [(("qi", 2),), (("stamina", 2),)] for ways in groups.values()), groups
 
 
 ARMY_BREAKING, PINNING = "Spear Thrust: Push Target + Army-Breaking Thrust: ", "Spear Thrust: Push Target + Pinning Strike: "
