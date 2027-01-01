@@ -149,7 +149,7 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
             plus.get("only"), "Its techniques cost") + f" {_dearer(plus)} Cultivation Points" + _one_system(plus))
     if rule.get("cp_cap"):
         cap = rule["cp_cap"]
-        lines.append(f"It can't spend more than {cap['most']} Cultivation Points " + ("in one turn" if cap.get("per") == "turn" else "on one technique")
+        lines.append(f"It can't spend more than {str(cap['most']).replace('pb', 'your Proficiency Bonus in')} Cultivation Points " + ("in one turn" if cap.get("per") == "turn" else "on one technique")
                      if cap["most"] else "It can't spend Cultivation Points")
     if rule.get("no_regeneration"):
         lines.append("It regains no Hit Points from regeneration")
@@ -199,8 +199,8 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append("It takes no falling damage")
     if rule.get("death_saves_held"):
         lines.append("Damage causes it no failed death saving throws")
-    if rule.get("traced"):
-        lines.append(f"Whoever caused this knows where it is within {rule['traced']} feet")
+    if traced := rule.get("traced"):  # True and a million feet: wherever it is
+        lines.append("Whoever caused this knows where it is" + (f" within {traced} feet" if 1 < traced < 1_000_000 else ""))
     if rule.get("sees_from"):
         lines.append("It also sees and hears from the place of its creatures")
     if turned := rule.get("damage_turned"):
@@ -288,6 +288,10 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append(f"It can't willingly cross the edge of the {rule['no_crossing'].title()}")
     if "target_within_ft" in rule:
         lines.append(f"It can affect only creatures within {rule['target_within_ft']} feet of it")
+    if rule.get("loses_cover"):
+        lines.append("It has no Cover")
+    if rule.get("no_jumping"):
+        lines.append("It can't jump")
     if rule.get("flight_disabled"):
         lines.append("It can't fly" + (" unless it can hover" if rule.get("flight_disabled_unless_hover") else ""))
     if rule.get("teleport_save"):
@@ -340,7 +344,7 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
     if rule.get("concentration_mode") in mode:
         lines.append(f"{mode[rule['concentration_mode']]} on Concentration saving throws")
     if (rule.get("save_against") or {}).get("of_source"):
-        lines.append(f"{mode[rule['save_against']['mode']]} on saving throws against the abilities of whoever caused this")
+        lines.append(f"{mode[rule['save_against']['mode']]} on {'its next saving throw' if rule['save_against'].get('next') else 'saving throws'} against the abilities of whoever caused this")
     if rule.get("temp_hp_halved"):
         lines.append("Temporary Hit Points it gains are halved")
     if rule.get("healing_halved"):
@@ -363,7 +367,7 @@ def mechanics(rule: dict[str, Any]) -> list[str]:
         lines.append(f"It can't Hide within {rule['no_hide_near_source_ft']} feet of whoever caused this without Total Cover")
     if rule.get("immunity_as_resistance"):
         named = rule["immunity_as_resistance"]
-        lines.append("Its damage Immunities count as Resistance" if named is True else f"Its Immunity to {_listed(named)} damage counts as Resistance")
+        lines.append("Its damage Immunities count as Resistance" if named is True else f"Its Immunity to {_listed([name.lower() for name in named])} damage counts as Resistance")
     if rule.get("no_advantage"):
         lines.append("It can't have Advantage on attack rolls")
     if rule.get("no_advantage_against_source"):

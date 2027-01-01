@@ -38394,6 +38394,9 @@
     "event": "own_hit",
     "once_group": "handspan",
     "by": "self",
+    "of": [
+     "unarmed"
+    ],
     "on": "enemy",
     "own_turn": true,
     "within_ft": 10,
