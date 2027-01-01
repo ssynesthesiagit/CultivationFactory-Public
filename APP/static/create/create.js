@@ -26,7 +26,7 @@ const EXAMPLES = ["A blind swordswoman who hears lies", "A drunk monk who throws
 const FIELDS = [["name", "Name", 1], ["title", "Title", 1], ["concept", "In one sentence", 2], ["fights", "How they fight", 3], ["looks", "Looks", 3], ["manner", "Manner", 3], ["past", "Past", 4]];
 
 let options = null; // GET /start
-let draft = null, look = null, past = [], view = null, chapter = "", asking = null, stale = false, heard = null, failed = "", work = null; // heard: the draft that look answers
+let draft = null, look = null, past = [], view = null, chapter = "", asking = null, stale = false, heard = null, failed = "", work = null, asks = false; // heard: the draft that look answers; asks: the player made the last change
 const texts = new Map(), tries = new Map();
 
 // ---------------------------------------------------------------- the draft
@@ -71,6 +71,7 @@ const doneShare = () => needed().filter(c => c.done).length / needed().length;
 
 /** Every change goes through here: shown at once, then asked about. */
 function change(next, {undo = true} = {}) {
+  asks = undo;
   if (undo) { past = [...past.slice(-30), draft]; notice(""); }
   draft = next;
   tries.clear();
@@ -92,6 +93,7 @@ function refresh() {
         names = new Map([...Object.values(look.lists), ...look.chapters.flatMap(c => c.slots.map(s => s.options || []))].flat().map(o => [o.id, o.name]));
         if (!stale) draft = heard = agreed(draft, look);
         if (look.dropped.length) notice(`Let go, because it no longer fits: ${look.dropped.map(d => d.name).join(", ")}.`);
+        if (!stale && asks && look.dropped.length > 1 && !confirm(`${look.dropped.length} things you chose would go with that: ${look.dropped.map(d => d.name).join(", ")}.\n\nLet them all go?`)) takeBack();
         paint();
       }
     } catch { notice(failed = "The rules did not answer. What you chose is still here: choose on, or load the page again."); } finally { asking = null; }

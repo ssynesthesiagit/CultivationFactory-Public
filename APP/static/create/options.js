@@ -90,20 +90,20 @@ export function createPicker(title, actions) {
     if (!isClosed(option)) actions.change(slots, option, byId).then(said => put(change, said));
   }
 
-  function rowOf(option) {
-    let row = rows.get(option.id);
+  function rowOf(option, key = option.id) {
+    let row = rows.get(key);
     if (!row) {
       row = {option, line: h("span", {class: `option-line${option.whole ? " is-whole" : ""}`}), level: h("small")};
       const face = [h("b", null, option.name), (option.does || options.length <= SHORT && option.group) && h("small", null, option.does || option.group), row.level, row.line];
       if (option.line) {
         row.ring = h("button", {type: "button", class: "ring", "aria-label": `Take ${option.name}`, onclick: () => take(row.option)});
         row.head = h("button", {type: "button", class: "option-head", "aria-expanded": "false", tip: card(option), onclick: () => open(row)}, face);
-        row.node = h("article", {class: "option", dataset: {id: option.id}}, row.ring, row.head);
+        row.node = h("article", {class: "option", dataset: {id: key}}, row.ring, row.head);
       } else { // nothing printed to open: a skill, an ability
         row.ring = h("button", {type: "button", class: "option-head"}, face);
-        row.node = h("article", {class: "option is-plain", dataset: {id: option.id}, onclick: () => row.ring.disabled || take(row.option)}, h("span", {class: "ring"}), row.ring); // the circle takes it too
+        row.node = h("article", {class: "option is-plain", dataset: {id: key}, onclick: () => row.ring.disabled || take(row.option)}, h("span", {class: "ring"}), row.ring); // the circle takes it too
       }
-      rows.set(option.id, row);
+      rows.set(key, row);
     }
     row.option = option;
     paintRow(row);
@@ -133,7 +133,7 @@ export function createPicker(title, actions) {
       put(node.querySelector(".count"), [`${mine ? `${mine} of ${members.length} chosen` : `${members.filter(option => !isClosed(option)).length || "none"} to choose from`}`, since].filter(Boolean).join(", "));
     };
     node.count();
-    const show = () => { if (node.open && !box.childElementCount) box.append(...members.map(option => rowOf(option).node)); };
+    const show = () => { if (node.open && !box.childElementCount) box.append(...members.map(option => rowOf(option, name === GOOD ? GOOD + option.id : option.id).node)); };
     node.addEventListener("toggle", show);
     show();
     return node;
@@ -150,11 +150,12 @@ export function createPicker(title, actions) {
     const shown = all.filter(o => (!does || o.does === does) && (!query || words(`${o.name} ${o.line} ${o.group || ""}`).includes(query)));
     const groups = new Map(), best = long && all.some(o => o.best);
     for (const option of shown) {
-      const name = best && option.best ? GOOD : long && option.group || (best ? "All others" : "");
-      if (!groups.has(name)) groups.set(name, []);
-      groups.get(name).push(option);
+      for (const name of [...best && option.best ? [GOOD] : [], long && option.group || (best ? "All" : "")]) {
+        if (!groups.has(name)) groups.set(name, []);
+        groups.get(name).push(option);
+      }
     }
-    const sorted = [...groups].sort(([a], [b]) => (b === GOOD) - (a === GOOD));
+    const first = name => name === GOOD ? 2 : Number(Boolean(group.since?.has(name))), sorted = [...groups].sort(([a], [b]) => first(b) - first(a));
     opened = null;
     rows.forEach(row => { row.more?.remove(); row.takeButton = null; row.node.classList.remove("is-open"); row.head?.setAttribute("aria-expanded", "false"); });
     list.classList.toggle("is-plain", shown.every(o => !o.line));
@@ -232,7 +233,7 @@ export function createPicker(title, actions) {
     put(hint, tab.hint ?? group.hint ?? "");
     told.hidden = !group.told;
     if (group.told && told.shown !== group.told) { told.open = options.length < 9; print(toldText, told.shown = group.told); }
-    if (now !== drawn) { drawn = now; rows.forEach((row, id) => byId.has(id) || rows.delete(id)); redraw(); } else {
+    if (now !== drawn) { drawn = now; rows.forEach((row, key) => byId.has(row.option.id) || rows.delete(key)); redraw(); } else {
       rows.forEach(row => { row.option = byId.get(row.option.id); paintRow(row); });
       for (const box of list.children) box.count?.();
     }
