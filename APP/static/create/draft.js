@@ -3,16 +3,30 @@
 const picksIn = (slot, choices) => choices[slot.slot] || [];
 const first = slot => slot.group ? 0 : slot.optional ? 2 : 1; // places for one Aspect's arts, then what must be filled, then extras
 
-/** The choices after a tap on an option: let go, swapped, or put into the lowest place it fits. Null when no place is left. */
-export function taking(slots, choices, option) {
+/** The places that a tap on an option changes, with what is in them then: let go, swapped, or put into the lowest place it fits.
+    Where those are full, arts already taken move down to make room. Null when no place is left. */
+export function taking(slots, choices, option, known) {
   const holder = slots.find(slot => picksIn(slot, choices).includes(option.id));
-  if (holder) return {slot: holder.slot, picks: picksIn(holder, choices).filter(id => id !== option.id)};
+  if (holder) return {[holder.slot]: picksIn(holder, choices).filter(id => id !== option.id)};
   if (slots.length === 1 && slots[0].needs === 1 || /:\d$/.test(option.id)) { // one place; "+1" goes together with another "+1"
     const beside = option.id.endsWith(":1") ? picksIn(slots[0], choices).filter(id => id.endsWith(":1")).slice(-1) : [];
-    return {slot: slots[0].slot, picks: [...beside, option.id]};
+    return {[slots[0].slot]: [...beside, option.id]};
   }
-  const free = [...slots].sort((a, b) => first(a) - first(b)).find(slot => picksIn(slot, choices).length < slot.needs && (option.cl || 1) <= (slot.level || 40) && (!slot.group || slot.group === option.group));
-  return free ? {slot: free.slot, picks: [...picksIn(free, choices), option.id]} : null;
+  const places = [...slots].sort((a, b) => first(a) - first(b)), full = new Set();
+  const settle = (one, now) => {
+    const open = places.filter(slot => !full.has(slot) && (one.cl || 1) <= (slot.level || 40) && (!slot.group || slot.group === one.group));
+    const free = open.find(slot => picksIn(slot, choices).length < slot.needs);
+    if (free) return {...now, [free.slot]: [...picksIn(free, choices), one.id]};
+    for (const slot of open) {
+      full.add(slot);
+      for (const id of picksIn(slot, choices)) {
+        const made = known.get(id)?.cl && settle(known.get(id), {...now, [slot.slot]: picksIn(slot, choices).map(other => other === id ? one.id : other)});
+        if (made) return made;
+      }
+    }
+    return null;
+  };
+  return settle(option, {});
 }
 
 /** What the AI or the dice made of the draft they were asked about, with what the player chose since. What was kept by then is in their

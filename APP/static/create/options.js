@@ -52,7 +52,7 @@ export function createPicker(title, actions) {
     const row = rows.get(event.target.closest?.(".option")?.dataset.id);
     clearTimeout(waiting);
     if (!row || isClosed(row.option)) return actions.takeOff();
-    waiting = setTimeout(() => actions.tryOn(slots, row.option), 110);
+    waiting = setTimeout(() => actions.tryOn(slots, row.option, byId), 110);
   };
   if (matchMedia("(hover: hover)").matches) list.addEventListener("pointerover", aim);
   list.addEventListener("focusin", event => event.target.matches(":focus-visible") && aim(event));
@@ -65,9 +65,9 @@ export function createPicker(title, actions) {
   function take(option) {
     clearTimeout(waiting);
     folded = false;
-    const next = taking(slots, choices, option), before = lacking(), adds = next?.picks.includes(option.id);
+    const next = taking(slots, choices, option, byId), before = lacking(), adds = next && !holder(option.id);
     put(note, next ? "" : slots.some(slot => picks(slot).length < slot.needs) ? `${option.name} opens at level ${option.cl}, and the places from there on are taken.` : "Every place is taken. Let one go first.");
-    if (next) actions.choose(next.slot, next.picks, option, adds);
+    if (next) actions.choose(next, option, adds);
     if (!adds || lacking() || !before && !(slots.length === 1 && picks(slots[0]).length === slots[0].needs)) return;
     folded = true; // a long list closes over what was chosen from it, so what comes next is in sight
     drawPlaces();
@@ -87,7 +87,7 @@ export function createPicker(title, actions) {
     row.head.setAttribute("aria-expanded", "true");
     paintRow(row);
     print(body, option.id);
-    if (!isClosed(option)) actions.change(slots, option).then(said => put(change, said));
+    if (!isClosed(option)) actions.change(slots, option, byId).then(said => put(change, said));
   }
 
   function rowOf(option) {
@@ -255,7 +255,7 @@ export function createScores(actions) {
   const left = h("span", {class: "tally"}), pin = pinButton(actions, "scores", "the ability scores"), rows = new Map(), body = h("div", {class: "score-rows"});
   const node = h("section", {class: "choice", "aria-label": "Ability scores"}, h("header", null, h("h2", null, "Ability scores"), left, pin.node), h("p", {class: "hint"}, "Spend the points. Higher scores cost more, and 15 is the most before your Background adds to it."), body);
   const spent = () => Object.values(values).reduce((sum, value) => sum + slot.points.costs[value], 0);
-  const step = (id, by) => { values = {...values, [id]: values[id] + by}; actions.choose("scores", Object.entries(values).map(([k, v]) => `${k}:${v}`), {name: `${rows.get(id).name} ${values[id]}`}, true); };
+  const step = (id, by) => { values = {...values, [id]: values[id] + by}; actions.choose({scores: Object.entries(values).map(([k, v]) => `${k}:${v}`)}, {name: `${rows.get(id).name} ${values[id]}`}, true); };
   return {node, update(group, draft, summary) {
     slot = group.tabs[0].slots[0];
     values = Object.fromEntries([...slot.options.map(o => [o.id, 8]), ...(draft.choices.scores || slot.picked).map(pick => pick.split(":")).map(([k, v]) => [k, +v])]);

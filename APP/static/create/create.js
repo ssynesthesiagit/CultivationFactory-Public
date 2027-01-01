@@ -101,9 +101,9 @@ function refresh() {
 const actions = {
   kept: slot => draft.kept.includes(slot),
   pin: slot => change({...draft, kept: actions.kept(slot) ? draft.kept.filter(s => s !== slot) : [...draft.kept, slot]}),
-  choose(slot, picks, option, took) {
+  choose(places, option, took) {
     say(`${option.name} ${took ? "taken" : "let go"}`);
-    change({...draft, choices: {...draft.choices, [slot]: picks}, kept: [...draft.kept.filter(s => s !== slot), ...picks.length ? [slot] : []]});
+    change({...draft, choices: {...draft.choices, ...places}, kept: [...draft.kept.filter(s => !(s in places)), ...Object.keys(places).filter(s => places[s].length)]});
   },
   /** All arts of a long list at once; the Aspects among their places stay. */
   clear(slots, isMine) {
@@ -122,19 +122,19 @@ const actions = {
   known: id => texts.get(id),
   name: id => names.get(id),
   async text(id) { if (!texts.has(id)) texts.set(id, await net.text(id)); return texts.get(id); },
-  async tried(slots, option) {
-    const next = taking(slots, draft.choices, option);
+  async tried(slots, option, known) {
+    const next = taking(slots, draft.choices, option, known);
     if (!next) return null;
-    const key = `${next.slot}=${next.picks}`;
-    if (!tries.has(key)) tries.set(key, net.lookAt({...draft, choices: {...draft.choices, [next.slot]: next.picks}}, true));
+    const key = JSON.stringify(next);
+    if (!tries.has(key)) tries.set(key, net.lookAt({...draft, choices: {...draft.choices, ...next}}, true));
     return (await tries.get(key)).sheet;
   },
-  async tryOn(slots, option) {
-    const mine = actions.trying = {}, sheet = await actions.tried(slots, option);
+  async tryOn(slots, option, known) {
+    const mine = actions.trying = {}, sheet = await actions.tried(slots, option, known);
     if (sheet && mine === actions.trying) side.tryOn(sheet, slots.some(s => draft.choices[s.slot]?.includes(option.id)) ? `Without ${option.name}` : option.name);
   },
   takeOff() { actions.trying = null; side.takeOff(); },
-  async change(slots, option) { const sheet = await actions.tried(slots, option); return sheet ? changeWords(compare(look.sheet, sheet)).replace(/^./, c => c.toUpperCase()) || "Changes no number on the sheet." : ""; },
+  async change(slots, option, known) { const sheet = await actions.tried(slots, option, known); return sheet ? changeWords(compare(look.sheet, sheet)).replace(/^./, c => c.toUpperCase()) || "Changes no number on the sheet." : ""; },
 };
 
 // ---------------------------------------------------------------- the AI and the dice
