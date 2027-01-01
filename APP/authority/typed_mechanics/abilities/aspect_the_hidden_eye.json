@@ -3533,6 +3533,34 @@
    }
   ]
  },
+ "tianxia.talent.the_hidden_eye.shadow_at_your_heel_stalker": {
+  "activation": {
+   "economy": "bonus_action",
+   "trigger": null,
+   "requirement": null,
+   "needs": [
+    "focused"
+   ],
+   "modifies": null,
+   "trigger_reading": null
+  },
+  "cost": [],
+  "range": {
+   "kind": "self"
+  },
+  "duration": {
+   "kind": "instant",
+   "amount": null,
+   "concentration": false
+  },
+  "effects": [
+   {
+    "type": "basic_action",
+    "action": "hide",
+    "applies_to": "self"
+   }
+  ]
+ },
  "tianxia.talent.the_hidden_eye.shifty_poisoner_120_ft": {
   "activation": {
    "economy": "passive"
