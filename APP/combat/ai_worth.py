@@ -153,6 +153,8 @@ class Worth:
         # Its fighting friends share the blows; alone it cannot win by staying away.
         left = max(1, self.actor.current_hp + self.actor.temporary_hp)
         self.danger = {f.entity_id: damage_factor(self.profile, f.entity_id, self.actor.entity_id) for f in self.foes}
+        # A wound tells us to expect another blow even when it tells us nothing about where to aim.
+        self.under_fire = self.profile.get("under_fire", False)
         def deadly(factor):
             return LIFE / 2 * min(1, FOE_TURN * self.actor.maximum_hp / left * factor) ** 2 * (0.6 if self.fighting_friends else 0.2)
         self.deadly = deadly(1)
@@ -424,6 +426,14 @@ class Worth:
         best = 0
         for key, (turns, loss, aims) in info["unlocks"].items():
             hit = self.actions[key]
+            risk = self.own_harm(loss)
+            if shield := info.get("absorption"):
+                incoming = FOE_TURN * self.actor.maximum_hp * (sum(self.danger.values()) + self.under_fire)
+                if incoming >= self.actor.current_hp + self.actor.temporary_hp:
+                    through = incoming - shield + loss if incoming >= shield else 0
+                    # Surviving the turn saves a whole life, even at the last hit point.
+                    risk = -LIFE if through < self.actor.current_hp + self.actor.temporary_hp else 0
+                    best = max(best, -risk)
             if not aims or any(left.get(pool, 0) < n for pool, n in hit["costs"]):
                 continue
             slot = hit["economy"]
@@ -453,13 +463,6 @@ class Worth:
                     targets = facts.get("hostile_damage_by_id") or {i: facts.get("expected_damage", move["damage"]) for i in c.target_ids}
                     before = max(before, value(move, targets))
             after = max(value(hit, targets) for targets in aims)
-            risk = self.own_harm(loss)
-            if shield := info.get("absorption"):
-                # When the next enemy turns could finish us, compare the damage reaching us with and without protection.
-                incoming = FOE_TURN * self.actor.maximum_hp * sum(self.danger.values())
-                if incoming >= self.actor.current_hp + self.actor.temporary_hp:
-                    through = incoming - shield + loss if incoming >= shield else 0
-                    risk = self.own_harm(through) - self.own_harm(incoming)
             best = max(best, (after - before) * self.dao["setup"] - risk)
         return best
 
@@ -506,7 +509,7 @@ class Worth:
         return worth
 
     def guard(self, candidate, info):
-        near = sum(1 if foe.primary_combatant else SUMMON for foe in self.foes if _feet(self.actor.position, foe.position) <= 40)
+        near = self.under_fire + sum(1 if foe.primary_combatant else SUMMON for foe in self.foes if _feet(self.actor.position, foe.position) <= 40)
         if info.get("defense"):
             if self.offered and not self.fighting_friends:
                 return 0  # nobody else will win the fight meanwhile

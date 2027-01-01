@@ -398,7 +398,7 @@ def technique(turn, c):
         if turn.me.action_available and any(5 < turn.distance(turn.me.position, a.position) <= 20 for a in turn.foes.values()):
             parts["reach"] = 19
     elif info.get("defense"):
-        parts["guard"] = (9 * dao.guard if log.waiting < 2 else 3.) if turn.foes else 0
+        parts["guard"] = (9 * dao.guard if log.waiting < 2 else 3.) if turn.foes or turn.ctx.tactics.get("under_fire") else 0
     elif info.get("calls") and not result.blows:
         parts["command"] = 650 * info["damage"] / turn.me.maximum_hp
     elif info.get("commands"):

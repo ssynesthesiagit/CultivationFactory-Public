@@ -1711,6 +1711,11 @@ def defend(engine: Any, target: Any, amount: int, damage_type: str, source_defin
     # Whole-hit amounts (the "reduce before Resistance" rows) share the hit's ledger so a native mixed hit pays each once.
     amount = max(0, amount - _whole_hit_reduction(engine, target, amount, damage_type, source_definition_id,
                                                   source_actor_id, found, {} if whole_hit is None else whole_hit))
+    from .pending_damage import packet_scratch
+    depth = (packet_scratch(engine) or {}).get("before_resistance")
+    if amount and depth is not None:
+        amount = on_damage(engine, target, amount, depth, source_definition_id, source_actor_id,
+                           damage_type=damage_type, before_resistance=True)
     if found["resist"]:
         amount //= 2
     if found["vulnerable"]:
@@ -4338,11 +4343,13 @@ def _reserve_reaction(engine, target, attacker, row, pending, reduced, source_ac
 
 
 def _generic_damage_responses(engine: Any, target: Any, attacker: Any | None, pending: int, reaction_depth: int,
-                              source_actor_id: str | None, damage_info: dict[str, Any], *, free_only: bool) -> tuple[int, bool]:
+                              source_actor_id: str | None, damage_info: dict[str, Any], *, free_only: bool, before_resistance=False) -> tuple[int, bool]:
     """"When you take damage" rows: at most one that spends the Reaction, and every free one (each with its own
     once-per limit) -- a paid answer no longer silences a free one. (pending, fired)."""
     fired, reacted = False, free_only
     for row in _ordered_generic_rows(engine, target.entity_id, "damaged", attacker):
+        if bool(row.get("before_resistance")) != before_resistance:
+            continue
         if not pending:
             break
         with _row_guard(engine, target, attacker, row):
@@ -4434,7 +4441,7 @@ def _zero_damage_move(engine, target, attacker, row):
 
 
 def on_damage(engine: Any, target: Any, pending: int, reaction_depth: int, source_definition_id: str | None = None,
-              source_actor_id: str | None = None, *, damage_type: str = "", defer_zero_hp: bool = False) -> int:
+              source_actor_id: str | None = None, *, damage_type: str = "", defer_zero_hp: bool = False, before_resistance=False) -> int:
     """Resolve damage responses; native commitment defers zero-HP decisions to its final checkpoint."""
     from .effect_eligibility import stopped
 
@@ -4443,7 +4450,18 @@ def on_damage(engine: Any, target: Any, pending: int, reaction_depth: int, sourc
     previous, triggering = getattr(engine, "_typed_pending_damage_type", None), getattr(engine, "_typed_trigger_damage", 0)
     engine._typed_pending_damage_type = damage_type or previous  # what every reduction and grant here reads
     engine._typed_pending_damage_by = source_definition_id  # the action that deals it: a damage_reduced line's "dealt_aspects"
+    from .paid_relocation import preserve_pending
+    preserve_pending(engine, "_typed_trigger_damage")
+    preserve_pending(engine, "_typed_damage_origin")
+    _expire_marks(engine)
+    engine._typed_trigger_damage = pending  # "half the triggering damage" (Harm Returned, R6)
+    engine._typed_damage_origin = (source_definition_id, damage_type)
     try:
+        if before_resistance:
+            from .pending_damage import prepare
+            prepare(engine, pending, engine._active_intent)
+            return _generic_damage_responses(engine, target, engine.state.actors.get(source_actor_id), pending,
+                reaction_depth, source_actor_id, {"ranged": None, "pending": pending}, free_only=False, before_resistance=True)[0]
         passage = returning(target)
         guarded = passage and passage.source_definition_id in target.turn_flags.get(f"typed_hit_reduced_by:{source_actor_id}", ())
         left = _damage_window(engine, target, pending, reaction_depth, source_definition_id, source_actor_id,
@@ -4459,13 +4477,7 @@ def on_damage(engine: Any, target: Any, pending: int, reaction_depth: int, sourc
 
 def _damage_window(engine: Any, target: Any, pending: int, reaction_depth: int, source_definition_id: str | None,
                    source_actor_id: str | None, *, damage_type: str, defer_zero_hp: bool) -> int:
-    from .paid_relocation import preserve_pending
-    preserve_pending(engine, "_typed_trigger_damage")
-    preserve_pending(engine, "_typed_damage_origin")
     from .activation_payments import reaction_completed
-    _expire_marks(engine)
-    engine._typed_trigger_damage = pending  # "half the triggering damage" (Harm Returned, R6)
-    engine._typed_damage_origin = (source_definition_id, damage_type)
     from .gate2_runtime_models import DiceSpec
 
     pending = carry(engine, target, pending)
@@ -5093,8 +5105,9 @@ def on_attacked(engine: Any, attacker: Any, target: Any, spec: dict[str, Any], i
                 attack_ac = [{**e, "applies_to": "self", "amount": _ac_amount(engine, target, row, e)} for e in ac_effects
                              if e.get("duration") == "triggering_attack"]
                 rest = [e for e in row.get("effects") or [] if not (isinstance(e, dict) and (e in penalty_effects or e in ac_effects or after_roll and e.get("type") == "damage_modifier"))]
-                park(target, attacker.entity_id, sum(_generic_amount(engine, target, row, e) for e in reductions), row["feature_id"], engine=engine,
-                     reactor_id=target.entity_id)
+                if reductions:
+                    rest.append({"type": "held_defense", "applies_to": "self", "duration": "triggering_attack",
+                                 "before_resistance": True, "flat": sum(_generic_amount(engine, target, row, e) for e in reductions)})
                 _run_generic_effects(engine, target, attacker, row, [*attack_ac, *rest], intent, attack_spec=spec)
                 engine._append_event("REACTION_RESOLVED", row["feature_id"], actor_id=target.entity_id, target_ids=(attacker.entity_id,),
                                      payload={**({"stands_for": row["stands_for"]} if row.get("stands_for") else {}), "checkpoint": ("ATTACK_ROLLED_BEFORE_DAMAGE" if after_roll else "ATTACK_DECLARED"), "attack_penalty": penalty, "ac_bonus": ac_amount})

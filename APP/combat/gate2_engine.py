@@ -3606,6 +3606,10 @@ class Gate2Engine:
         typed_target = target.entity_id in getattr(self, "typed_actor_ids", set())
         additional = None if typed_target else typed_reactions.additional_defenses(self, target, damage_type, source_definition_id, source_actor_id)
         typed_kind = str(damage_type).upper()
+        if intent is not None and reaction_depth <= 2 and typed_target and any(
+                row.get("before_resistance") for row in self.typed_reaction_rows.get(target.entity_id, ())):
+            from .pending_damage import packet_scratch
+            packet_scratch(self)["before_resistance"] = reaction_depth
         if components:
             pending,defended_components=typed_reactions.defend_components(self,target,components,source_definition_id,source_actor_id,native=not typed_target)
             damage_type = defended_components[0][1] if len(defended_components) == 1 else 'MIXED'

@@ -111,6 +111,22 @@ def test_interposing_shield_takes_pb_off_the_triggering_attack():
         taken[len(extra)] = swing(f, ME, 19)
     assert taken[0] - taken[1] == 4
 
+    f = Fight([AD, "TAL_SHIELD_INTERPOSING_SHIELD"], kit=KIT)
+    f.e._add_modifier(f.me, AD, "damage_resistance", "set", "SLASHING", "damage_types", expires_on="UNTIL_REMOVED")
+    before = f.me.current_hp
+    f.foe_hits(30)
+    assert before - f.me.current_hp == (30 - 4) // 2
+
+    f = Fight([AD, "TAL_SHIELD_INTERPOSING_SHIELD"], kit=KIT)
+    f.me.armor_class = f.ally.armor_class = 5
+    strike = next(a for a in f.e.action_catalog.values() if a.owner_id == FOE and a.display_name == "Unarmed Strike")
+    f.e.state.current_actor_id, f.me.reaction_available = FOE, True
+    script(f.e, (19, 4))
+    f.e._active_intent = f._intent(FOE, ALLY)
+    ctx = typed_executor.Context(f.e, f.foe, strike, f.e._active_intent, {"numbers": {"attack_bonus": 8}}, [f.ally], f.ally)
+    typed_executor.run_effects(ctx, [{"type": "cleave"}])
+    assert f.me.reaction_available is False and not has(f.me, "held_defense")  # only Cleave's own blow was lessened
+
 
 def test_shield_without_distance_reaches_far():
     ids = [AD, "TAL_SHIELD_COVER_ALLY", FOUND + "shield_flight_rescue"]
