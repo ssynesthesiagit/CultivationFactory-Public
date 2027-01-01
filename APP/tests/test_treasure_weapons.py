@@ -72,6 +72,24 @@ def test_purchases_respect_budget_signature_grade_and_attunement():
         resolve_treasure_catalog(target_cl=18, background_id=ORPHAN, path_id=BODY, wondrous_ids=wondrous, consumable_ids=[])
 
 
+def test_whoever_goes_without_keeps_the_money_and_the_poor_buy_treasures_too():
+    from character_creation.constructed_arts.records import construct_starting_kit
+    from factory_authoring.treasure_catalog import consumable_options, treasure_plan, wondrous_options
+
+    poor = "tianxia.background.criminal_runner"
+    both, bare = (treasure_plan(15, poor, BODY, weapon_taken=taken, armor_taken=taken) for taken in (True, False))
+    assert (both["budget_gt"], both["purse_gt"], bare["purse_gt"]) == (12100, 1100, 12100)
+    wonder = min(wondrous_options(both, []), key=lambda row: -row["value_gt"])
+    pill = consumable_options(both, [], [wonder["treasure_id"]])[0]
+
+    def coin(**shopping):
+        return construct_starting_kit(background_id=poor, path_id=BODY, path_option="option_b", picks={}, seed="purse", **shopping)["resolved"]["coin_cc"]
+
+    spent = wonder["value_gt"] + pill["batch_price_gt"]
+    bought = {"target_cl": 15, "wondrous_ids": [wonder["treasure_id"]], "consumable_ids": [pill["consumable_id"]]}
+    assert coin(treasure_purchases=bought) - coin() == round((12100 - spent) * 100)
+
+
 def test_heaven_mark_holds_one_more():
     heaven_mark = "tianxia.treasure.material.heaven_mark_violet_gold"
     grade = weapon_grade(18, HEIR)["grade"]

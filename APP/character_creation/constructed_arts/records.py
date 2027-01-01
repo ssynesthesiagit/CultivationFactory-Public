@@ -735,7 +735,8 @@ def construct_starting_kit(
     adds the character's signature treasure weapon (Treasury and Armory);
     ``treasure_armor`` ({chassis_id, material_id, enhancement_ids, target_cl})
     its treasure armour (Chapter 3); ``treasure_purchases`` ({wondrous_ids,
-    consumable_ids, target_cl}) Wondrous Treasures and consumables (Chapters 4-5).
+    consumable_ids, target_cl}) Wondrous Treasures and consumables (Chapters 4-5);
+    what the budget of that level has left after all of these is coin.
     ``wielded`` is the weapon in hand when a fight begins: an item of the kit,
     "treasure_weapon", or "unarmed".
     """
@@ -824,7 +825,10 @@ def construct_starting_kit(
                 path_id=path_id,
                 wondrous_ids=bought["wondrous_ids"],
                 consumable_ids=bought["consumable_ids"],
+                weapon_taken="treasure_weapon" in inputs,
+                armor_taken="treasure_armor" in inputs,
             )
+            resolved["coin_cc"] += round(resolved["treasure_purchases"]["left_gt"] * 100)
     except (FoundryError, KeyError, TypeError, ValueError) as exc:
         raise FoundryError("STARTING_KIT_RECORD_INVALID", "The starting kit cannot be resolved.", details={"cause": getattr(exc, "code", type(exc).__name__)}) from exc
     return {
